@@ -29,7 +29,7 @@ struct FlightCrashLandStartHandler : public IHandlerFunctor {
     // flat union member was: const FlightCrashLandStartHandler_vtbl* vtbl; // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD FlightCrashLandStartHandler* DeletingDtor(char deleteFlags /* src: GUESS (high) */);       // sub_1407d3f10
+    SKD_METHOD FlightCrashLandStartHandler* DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */);       // sub_1407d3f10
 };
 
 static_assert(sizeof(FlightCrashLandStartHandler) == 0x10, "FlightCrashLandStartHandler layout");

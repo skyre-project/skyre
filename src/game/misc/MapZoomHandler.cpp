@@ -67,7 +67,7 @@ char MapZoomHandler::ProcessButton_140998ff0(ButtonEvent* src__p /* src: GUESS (
 
 // sub_14099f9f0  name: MapZoomHandler::~MapZoomHandler  // src: COMMONLIB (vtable slot 0x0: ~MapZoomHandler() override)
 // MenuEventHandler scalar deleting dtor: set vtable, free if flags&1, return this.
-MapZoomHandler* MapZoomHandler::DeletingDtor(char flags /* src: GUESS (high) */) {
+MapZoomHandler* MapZoomHandler::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(14099f9f0);
     *((void**)this) = MenuEventHandler_vftable;
     if (flags & 1)

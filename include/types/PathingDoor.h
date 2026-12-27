@@ -87,7 +87,7 @@ struct PathingDoor : public BSPathingDoor {
     SKD_METHOD bool IsEqual(char** aspOtherDoor /* name src: FO4_PDB */);        // sub_1404e1b70
     SKD_METHOD int GetDebugName(char* dst /* src: GUESS (medium) */, int capacity /* src: GUESS (medium) */); // sub_1404e1bf0
     SKD_METHOD unsigned* QDoor(uint32_t* out /* src: GUESS (medium) */);        // sub_1404e1d00
-    SKD_METHOD void* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_1404e2030
+    SKD_METHOD void* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1404e2030
     SKD_METHOD void* Destruct_1404e0dc0();              // sub_1404e0dc0
     static SKD_METHOD unsigned int GetClassType();      // sub_1404e0e70
     SKD_METHOD uint64_t Write_1404e0ee0(PathingStreamSaveGame* a2); // sub_1404e0ee0

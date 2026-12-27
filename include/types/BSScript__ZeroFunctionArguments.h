@@ -29,7 +29,7 @@ struct BSScript__ZeroFunctionArguments : public BSScript__IFunctionArguments {
     // flat union member was: const BSScript__ZeroFunctionArguments_vtbl* vtbl; // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BSScript__ZeroFunctionArguments* DeletingDtor(char flags /* src: GUESS (medium) */); // sub_140384d40
+    SKD_METHOD BSScript__ZeroFunctionArguments* DeletingDtor(unsigned int flags /* src: GUESS (medium) */); // sub_140384d40
     SKD_METHOD char ClearArgs(long long args /* src: GUESS (medium) */); // sub_141496d10
 };
 

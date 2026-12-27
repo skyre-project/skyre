@@ -358,7 +358,7 @@ unsigned int NiParticlesData::RemoveParticle_140f14e40(unsigned short particleIn
 }
 
 // sub_140f150a0  name: NiParticlesData::~NiParticlesData  // src: COMMONLIB (vtable slot 0x0: ~NiParticlesData() override)
-NiParticlesData* NiParticlesData::DeletingDtor(char flags /* src: GUESS (medium) */) {
+NiParticlesData* NiParticlesData::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140f150a0);
     (*(void**)this) = NiParticlesData_vftable;
     crt_NiFree((char*)this->positions);  // src: GUESS (low)

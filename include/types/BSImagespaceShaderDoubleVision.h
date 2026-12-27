@@ -51,7 +51,7 @@ struct BSImagespaceShaderDoubleVision : public BSImagespaceShader {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BSImagespaceShaderDoubleVision* Construct();      // sub_1414f9260
-    SKD_METHOD BSImagespaceShaderDoubleVision* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_141508340
+    SKD_METHOD BSImagespaceShaderDoubleVision* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_141508340
 };
 
 static_assert(sizeof(BSImagespaceShaderDoubleVision) == 0x1A8, "BSImagespaceShaderDoubleVision layout");

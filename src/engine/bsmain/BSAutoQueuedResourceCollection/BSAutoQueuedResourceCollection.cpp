@@ -31,7 +31,7 @@ void BSAutoQueuedResourceCollection::Destruct_TESModelAndAnimationHandles() {
 }
 
 // sub_140152470  name: BSAutoQueuedResourceCollection<AnimationSystemUtils::TESModelAndAnimationHandles>::`scalar deleting destructor'  // src: LE_MAP (??_G?$BSAutoQueuedResourceCollection@VTESModelAndAnimationHandles@AnimationSystemUtils@@@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$BSAutoQueuedResourceCollection@VTESModelAndAnimationHandles@AnimationSystemUtils@@)
-BSAutoQueuedResourceCollection* BSAutoQueuedResourceCollection::DeletingDtor_TESModelAndAnimationHandles(char freeFlags /* src: GUESS (medium) */) {
+BSAutoQueuedResourceCollection* BSAutoQueuedResourceCollection::DeletingDtor_TESModelAndAnimationHandles(unsigned int freeFlags /* src: GUESS (medium) */) {
     SKD_FN(140152470);
     (*(void**)this) = BSAutoQueuedResourceCollection_AnimationSystemUtils_TESModelAndAnimationHandles_vftable;
     char* member = (char*)((void**)this)[1];  // src: GUESS (medium) (held object released below)
@@ -67,7 +67,7 @@ void BSAutoQueuedResourceCollection::Destruct_14019a840() {
 
 // sub_14019bab0  name: BSAutoQueuedResourceCollection<BShkbHkxDB::QueuedHandles>::`scalar deleting destructor'  // src: LE_MAP (??_G?$BSAutoQueuedResourceCollection@VQueuedHandles@BShkbHkxDB@@@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$BSAutoQueuedResourceCollection@VQueuedHandles@BShkbHkxDB@@)
 // Scalar deleting dtor for BSAutoQueuedResourceCollection<BShkbHkxDB::QueuedHandles>; frees this if flags&1.
-BSAutoQueuedResourceCollection* BSAutoQueuedResourceCollection::DeletingDtor_14019bab0(char flags /* src: GUESS (high) */) {
+BSAutoQueuedResourceCollection* BSAutoQueuedResourceCollection::DeletingDtor_14019bab0(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(14019bab0);
     *(char**)this = BSAutoQueuedResourceCollection_BShkbHkxDB_QueuedHandles_vftable;
     // Held object sits at +8; the header does not name this field yet.
@@ -107,7 +107,7 @@ void BSAutoQueuedResourceCollection::Destruct_TESQueuedHandles() {
 }
 
 // sub_1401b4420  name: BSAutoQueuedResourceCollection<TESModelDB::TESQueuedHandles>::`scalar deleting destructor'  // src: LE_MAP (??_G?$BSAutoQueuedResourceCollection@VTESQueuedHandles@TESModelDB@@@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$BSAutoQueuedResourceCollection@VTESQueuedHandles@TESModelDB@@)
-BSAutoQueuedResourceCollection* BSAutoQueuedResourceCollection::DeletingDtor_TESQueuedHandles(char flags /* src: GUESS (high) */) {
+BSAutoQueuedResourceCollection* BSAutoQueuedResourceCollection::DeletingDtor_TESQueuedHandles(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(1401b4420);
     (*(void**)this) = BSAutoQueuedResourceCollection_TESModelDB_TESQueuedHandles_vftable;
     char* sharedRef = (char*)this->queuedHandles;  // src: GUESS (medium)
@@ -148,7 +148,7 @@ void BSAutoQueuedResourceCollection::Destruct_1401ec190() {
 
 // sub_1401ec2d0  name: BSAutoQueuedResourceCollection<BSTextureDB::QueuedHandles>::~BSAutoQueuedResourceCollection  // src: EXE (RTTI ?$BSAutoQueuedResourceCollection@VQueuedHandles@BSTextureDB; scalar deleting destructor slot 0 of vtbl_1417fafa0)
 // BSAutoQueuedResourceCollection<BSTextureDB::QueuedHandles> scalar deleting dtor: vtbl set, release +8 ref, optional free.
-BSAutoQueuedResourceCollection* BSAutoQueuedResourceCollection::DeletingDtor_1401ec2d0(char flags) {
+BSAutoQueuedResourceCollection* BSAutoQueuedResourceCollection::DeletingDtor_1401ec2d0(unsigned int flags) {
     SKD_FN(1401ec2d0);
     (*(void**)this) = BSAutoQueuedResourceCollection_BSTextureDB_QueuedHandles_vftable;
     char* handles = (char*)this->queuedHandles;  // src: GUESS (medium) (queued handles object held at +8)
@@ -192,7 +192,7 @@ __int64 BSAutoQueuedResourceCollection::Destruct_1404346e0() {
 }
 
 // sub_140434940  name: BSAutoQueuedResourceCollection<BSFaceGenDB::TRI::QueuedHandles>::`scalar deleting destructor'  // src: LE_MAP (??_G?$BSAutoQueuedResourceCollection@VQueuedHandles@TRI@BSFaceGenDB@@@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$BSAutoQueuedResourceCollection@VQueuedHandles@TRI@BSFaceGenDB@@)
-BSAutoQueuedResourceCollection* BSAutoQueuedResourceCollection::DeletingDtor_140434940(char flags /* src: GUESS (medium) */) {
+BSAutoQueuedResourceCollection* BSAutoQueuedResourceCollection::DeletingDtor_140434940(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140434940);
     (*(void**)this) = BSAutoQueuedResourceCollection_BSFaceGenDB_TRI_QueuedHandles_vftable;
     char* queue = (char*)((void**)this)[1];  // src: GUESS (medium)

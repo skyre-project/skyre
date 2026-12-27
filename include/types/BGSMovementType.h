@@ -98,7 +98,7 @@ struct BGSMovementType : public TESForm {
     SKD_METHOD long long* Construct();                  // sub_140393250
     SKD_METHOD void** Destruct();                       // sub_1403932c0
     SKD_METHOD unsigned InitItemImpl_140393700();       // sub_140393700
-    SKD_METHOD void* DeletingDtor(char freeMemory);       // sub_140393c20
+    SKD_METHOD void* DeletingDtor(unsigned int freeMemory);       // sub_140393c20
     static SKD_METHOD long long LoadMaxSpeeds(TESFile* self, unsigned* out /* src: GUESS (low) */); // sub_140393780
 };
 

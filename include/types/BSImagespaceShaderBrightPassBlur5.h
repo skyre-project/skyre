@@ -51,7 +51,7 @@ struct BSImagespaceShaderBrightPassBlur5 : public BSImagespaceShader {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BSImagespaceShaderBrightPassBlur5* Construct();                    // sub_1414f7520
-    SKD_METHOD BSImagespaceShaderBrightPassBlur5* DeletingDtor(char deleteFlags /* src: GUESS (medium) */);       // sub_141508000
+    SKD_METHOD BSImagespaceShaderBrightPassBlur5* DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */);       // sub_141508000
     SKD_METHOD const char** GetShaderMacros_141509ef0(const char** out); // sub_141509ef0
 };
 

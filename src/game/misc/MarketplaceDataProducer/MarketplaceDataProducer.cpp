@@ -108,7 +108,7 @@ void MarketplaceDataProducer::Destruct_140590ea0() {
 
 // sub_1405965a0  name: MarketplaceDataProducer::~MarketplaceDataProducer  // src: GUESS (confidence: high) (resets vtable, tears down members, conditionally frees a 0x78-byte object when flag bit 1 is set)
 // MarketplaceDataProducer teardown (vtable set, member cleanup, optional delete when a2&1)
-MarketplaceDataProducer* MarketplaceDataProducer::DeletingDtor(char freeFlags /* src: GUESS (medium) */) {
+MarketplaceDataProducer* MarketplaceDataProducer::DeletingDtor(unsigned int freeFlags /* src: GUESS (medium) */) {
     SKD_FN(1405965a0);
     (*(void**)this) = MarketplaceDataProducer_vftable;
     sub_140596750(this);  // src: GUESS (low)

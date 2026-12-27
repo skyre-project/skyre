@@ -138,7 +138,7 @@ struct Sky {
     SKD_METHOD void FillColorBlend(float* blend /* src: GUESS (low) */, TESWeather* gate /* src: GUESS (low) */, Opaque_140416760_unusedArg* unusedArg /* src: GUESS (low) */, int* outModeA /* src: GUESS (low) */, int* outModeB /* src: GUESS (low) */); // sub_140416760
     SKD_METHOD void PreloadWorldMapSkyTextures();       // sub_140418880
     SKD_METHOD void UpdateSkyStaticReferences();        // sub_1404190c0
-    SKD_METHOD Sky* DeletingDtor(unsigned char a2);       // sub_140419860
+    SKD_METHOD Sky* DeletingDtor(unsigned int a2);       // sub_140419860
     SKD_METHOD void UpdateWeather();                    // sub_140412810
     SKD_METHOD bool IsDaytime();                        // sub_1404115b0
     SKD_METHOD TESClimate* SetCurrentClimate(TESForm* climateArg /* src: GUESS (low) */, bool forceUpdate /* src: GUESS (medium) */); // sub_140414f00

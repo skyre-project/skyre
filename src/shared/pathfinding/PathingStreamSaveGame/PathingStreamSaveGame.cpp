@@ -425,7 +425,7 @@ char PathingStreamSaveGame::DoWritePlayIdleResult(long long* keyPtr /* src: GUES
 
 // sub_1407acaf0  name: PathingStreamSaveGame::`scalar deleting destructor'  // src: FO4_PDB (PathingStreamSaveGame::`scalar deleting destructor', vtable sim 0.73)
 // BSPathingStreamWrite scalar deleting dtor: set vtable, free if flag bit 0 set, return this.
-PathingStreamSaveGame* PathingStreamSaveGame::DeletingDtor(char flags /* src: GUESS (medium) */) {
+PathingStreamSaveGame* PathingStreamSaveGame::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1407acaf0);
     (*(void**)this) = BSPathingStreamWrite_vftable;
     if ((flags & 1) != 0)

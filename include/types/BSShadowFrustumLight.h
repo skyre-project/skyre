@@ -68,7 +68,7 @@ struct BSShadowFrustumLight : public BSShadowLight {
     SKD_METHOD void* Construct(float fov /* src: GUESS (medium) */, float falloff /* src: GUESS (low) */, float nearDist /* src: GUESS (medium) */, float farDist /* src: GUESS (medium) */);           // sub_1415872e0
     SKD_METHOD void* Destruct();                        // sub_141587970
     SKD_METHOD void SetLight_141587ae0(NiLight* light /* src: GUESS (medium) */); // sub_141587ae0
-    SKD_METHOD BSShadowFrustumLight* DeletingDtor(char deleteFlags /* src: GUESS (medium) */);       // sub_141587ef0
+    SKD_METHOD BSShadowFrustumLight* DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */);       // sub_141587ef0
 };
 
 static_assert(sizeof(BSShadowFrustumLight) == 0x578, "BSShadowFrustumLight layout");

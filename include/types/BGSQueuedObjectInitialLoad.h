@@ -45,7 +45,7 @@ struct BGSQueuedObjectInitialLoad : public BGSQueuedTerrainUpdate {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD unsigned int IsQueuedObjectTypeValid();  // sub_14051b430
     SKD_METHOD void* Perform(long long arg2 /* src: GUESS (low) unused */, long long attachArg /* src: GUESS (low) forwarded to Attach */);      // sub_14051b460
-    SKD_METHOD BGSQueuedObjectInitialLoad* DeletingDtor(char freeSelf /* src: GUESS (medium) */);       // sub_14051c240
+    SKD_METHOD BGSQueuedObjectInitialLoad* DeletingDtor(unsigned int freeSelf /* src: GUESS (medium) */);       // sub_14051c240
     SKD_METHOD unsigned int AreAllEntriesFlagged();     // sub_14051c5b0
 };
 

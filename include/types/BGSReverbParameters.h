@@ -98,7 +98,7 @@ struct BGSReverbParameters : public TESForm {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD long long Construct();                   // sub_140328b80
     SKD_METHOD unsigned int Load_140328c10(TESFile* mod); // sub_140328c10
-    SKD_METHOD BGSReverbParameters* DeletingDtor(char deleteFlag /* src: GUESS (high) */);       // sub_140329020
+    SKD_METHOD BGSReverbParameters* DeletingDtor(unsigned int deleteFlag /* src: GUESS (high) */);       // sub_140329020
     SKD_METHOD float DoGetDecayTime();                  // sub_140328e80
     SKD_METHOD float DoGetDecayHFRatio();               // sub_140328ea0
     SKD_METHOD float DoGetDensity();                    // sub_140328f40

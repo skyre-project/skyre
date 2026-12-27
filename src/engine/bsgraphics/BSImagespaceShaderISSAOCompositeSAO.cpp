@@ -45,7 +45,7 @@ BSImagespaceShaderISSAOCompositeSAO* BSImagespaceShaderISSAOCompositeSAO::Constr
 
 // sub_141508ed0  name: BSImagespaceShaderISSAOCompositeSAO::~BSImagespaceShaderISSAOCompositeSAO  // src: GUESS (confidence: high) (calls base-style cleanup on self, then frees 0x1a8-byte object when flags bit 0 is set scalar deleti)
 // sub_141508ed0: calls sub_1415647f0(this); if (flags & 1) sub_1415a743c(this, 0x1a8) (scalar-deleting style); returns this.
-BSImagespaceShaderISSAOCompositeSAO* BSImagespaceShaderISSAOCompositeSAO::DeletingDtor(char flags /* src: GUESS (high) */) {
+BSImagespaceShaderISSAOCompositeSAO* BSImagespaceShaderISSAOCompositeSAO::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(141508ed0);
     this->Destruct_1415647f0();
     // bit 0 requests freeing the object (scalar deleting destructor)

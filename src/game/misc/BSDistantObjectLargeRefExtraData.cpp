@@ -55,7 +55,7 @@ BSDistantObjectLargeRefExtraData* BSDistantObjectLargeRefExtraData::Construct_14
 
 // sub_140ff6ec0  name: BSDistantObjectLargeRefExtraData::`scalar deleting destructor'  // src: GUESS (confidence: high) (by vtable slot: slot 0x0 of NiRefObject; 480 of 480 other sourced functions in this slot have the name)
 // NiBooleanExtraData scalar deleting dtor (sets vtable, base dtor, conditional free 0x20 bytes)
-BSDistantObjectLargeRefExtraData* BSDistantObjectLargeRefExtraData::DeletingDtor(char freeFlag /* src: GUESS (medium) */) {
+BSDistantObjectLargeRefExtraData* BSDistantObjectLargeRefExtraData::DeletingDtor(unsigned int freeFlag /* src: GUESS (medium) */) {
     SKD_FN(140ff6ec0);
     // Install the NiBooleanExtraData vtable before running the base destructor.
     *((void**)this) = NiBooleanExtraData_vftable;

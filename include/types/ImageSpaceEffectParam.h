@@ -23,7 +23,7 @@ struct ImageSpaceEffectParam {
     // flat union member was: const ImageSpaceEffectParam_vtbl* vtbl;       // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD ImageSpaceEffectParam* DeletingDtor(char flags);       // sub_14152b560
+    SKD_METHOD ImageSpaceEffectParam* DeletingDtor(unsigned int flags);       // sub_14152b560
 };
 
 static_assert(sizeof(ImageSpaceEffectParam) == 0x8, "ImageSpaceEffectParam layout");

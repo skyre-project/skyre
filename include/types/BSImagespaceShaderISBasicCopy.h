@@ -50,7 +50,7 @@ struct BSImagespaceShaderISBasicCopy : public BSImagespaceShader {
     // flat union member was: const BSImagespaceShaderISBasicCopy_vtbl* vtbl; // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BSImagespaceShaderISBasicCopy* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_1415086d0
+    SKD_METHOD BSImagespaceShaderISBasicCopy* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1415086d0
 };
 
 static_assert(sizeof(BSImagespaceShaderISBasicCopy) == 0x1A8, "BSImagespaceShaderISBasicCopy layout");

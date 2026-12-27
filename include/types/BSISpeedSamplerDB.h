@@ -31,7 +31,7 @@ struct BSISpeedSamplerDB {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void** sub_140bdd620();                  // sub_140bdd620
-    SKD_METHOD BSISpeedSamplerDB* DeletingDtor(char flags);  // sub_140bdde30
+    SKD_METHOD BSISpeedSamplerDB* DeletingDtor(unsigned int flags);  // sub_140bdde30
 };
 
 static_assert(sizeof(BSISpeedSamplerDB) == 0x48, "BSISpeedSamplerDB layout");

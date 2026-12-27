@@ -140,7 +140,7 @@ struct BSLeafAnimNode : public BSFadeNode {
     SKD_METHOD void* CreateClone(NiCloningProcess* arCloneData /* name src: FO4_PDB */); // sub_1414e8770
     SKD_METHOD BSLeafAnimNode* Construct_1414e88f0();   // sub_1414e88f0
     SKD_METHOD BSLeafAnimNode* Construct_1414e8950(volatile signed int* ctorArg /* src: GUESS (low) */); // sub_1414e8950
-    SKD_METHOD BSLeafAnimNode* DeletingDtor(unsigned char flags /* src: GUESS (medium) (bit 0 selects free) */);       // sub_1414e8af0
+    SKD_METHOD BSLeafAnimNode* DeletingDtor(unsigned int flags /* src: GUESS (medium) (bit 0 selects free) */);       // sub_1414e8af0
     static SKD_METHOD BSLeafAnimNode* Create();         // sub_1414e8880
     static SKD_METHOD void* Create_1414e8a90();         // sub_1414e8a90
 };

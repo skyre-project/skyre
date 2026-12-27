@@ -199,7 +199,7 @@ char ImageSpaceEffectRadialBlur::UpdateParams() {
 }
 
 // sub_1415663d0  name: ImageSpaceEffectRadialBlur::~ImageSpaceEffectRadialBlur  // src: FNV_XBOX_PDB (vtable slot 0x0 of ImageSpaceEffectRadialBlur, by order between named slots)
-ImageSpaceEffectRadialBlur* ImageSpaceEffectRadialBlur::DeletingDtor(char freeFlag /* src: GUESS (medium) */) {
+ImageSpaceEffectRadialBlur* ImageSpaceEffectRadialBlur::DeletingDtor(unsigned int freeFlag /* src: GUESS (medium) */) {
     SKD_FN(1415663d0);
     *(char**)this = ImageSpaceEffectRadialBlur_vftable;
     Struct_14153d860* refHolder = (Struct_14153d860*)this->effectParams.data;  // src: GUESS (medium) field at +0x30 holds a pointer to a ref slot

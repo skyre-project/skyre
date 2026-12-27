@@ -59,7 +59,7 @@ struct TrainingMenu : public IMenu, public BSTEventSinkT<MenuOpenCloseEvent> {
     virtual SKD_METHOD BSEventNotifyControl ProcessEvent(const MenuOpenCloseEvent* a_event_ /* src: GUESS (high) */, BSTEventSourceT<MenuOpenCloseEvent>* a_eventSource) override; // base BSTEventSink<MenuOpenCloseEvent> at 30, slot 001  sub_140985840
     SKD_METHOD void TrainSkill();                       // sub_140985a90
     SKD_METHOD void UpdateDisplay();                    // sub_140985c70
-    SKD_METHOD TrainingMenu* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_140986290
+    SKD_METHOD TrainingMenu* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140986290
     SKD_METHOD void Destruct_1409854a0();               // sub_1409854a0
     SKD_METHOD __int64 UpdateTrainer(long long* newRef /* src: GUESS (medium) */); // sub_1409858e0
     static SKD_METHOD TrainingMenu* Create();           // sub_1409863b0

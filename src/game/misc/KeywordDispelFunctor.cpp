@@ -47,7 +47,7 @@ long long KeywordDispelFunctor::Visit(ActiveEffect* effect /* src: GUESS (medium
 
 // sub_1405d4980  name: KeywordDispelFunctor::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of MagicTarget::ForEachActiveEffectVisitor; the LE vtable of the class has the same number of slots and this function there; 7 of 7 other sourced functions in this slot have the name)
 // ForEachActiveEffectVisitor scalar deleting dtor: set vptr, optional sized delete(0x18), return this
-KeywordDispelFunctor* KeywordDispelFunctor::DeletingDtor(char flags /* src: GUESS (medium) */) {
+KeywordDispelFunctor* KeywordDispelFunctor::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1405d4980);
     *(char**)this = MagicTarget_ForEachActiveEffectVisitor_vftable;
     if ((flags & 1) != 0)

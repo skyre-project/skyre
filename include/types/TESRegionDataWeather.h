@@ -55,7 +55,7 @@ struct TESRegionDataWeather : public TESRegionData {
     SKD_METHOD TESRegionDataWeather* ConstructSelf_140253c20(); // sub_140253c20
     SKD_METHOD void BlendInto(TESRegionData* apRegionData /* name src: FO4_PDB */, int aiTotalBlending /* name src: FO4_PDB */);          // sub_140253d20
     SKD_METHOD void Destruct();                         // sub_140253ec0
-    SKD_METHOD TESRegionDataWeather* DeletingDtor(char deleteFlags /* src: GUESS (medium) */);       // sub_140253ef0
+    SKD_METHOD TESRegionDataWeather* DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */);       // sub_140253ef0
 };
 
 static_assert(sizeof(TESRegionDataWeather) == 0x20, "TESRegionDataWeather layout");

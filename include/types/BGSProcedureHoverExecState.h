@@ -51,7 +51,7 @@ struct BGSProcedureHoverExecState : public BGSTypedItem {
     SKD_METHOD void SaveGame(char* buf /* src: GUESS (medium) */); // sub_140475770
     SKD_METHOD void LoadGame(BGSLoadGameBuffer* src /* src: GUESS (medium) */); // sub_140475820
     SKD_METHOD void InitLoadGame(char* src /* src: GUESS (low) */);    // sub_140475950
-    SKD_METHOD BGSProcedureHoverExecState* DeletingDtor(char flags /* src: GUESS (high) bit 0 requests sized delete */);       // sub_140475b60
+    SKD_METHOD BGSProcedureHoverExecState* DeletingDtor(unsigned int flags /* src: GUESS (high) bit 0 requests sized delete */);       // sub_140475b60
 };
 
 static_assert(sizeof(BGSProcedureHoverExecState) == 0x20, "BGSProcedureHoverExecState layout");

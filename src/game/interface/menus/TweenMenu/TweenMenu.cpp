@@ -471,7 +471,7 @@ long long TweenMenu::PostDisplay_140988250() {
 
 // sub_140988f20  name: TweenMenu::~TweenMenu  // src: COMMONLIB (vtable slot 0x0: ~TweenMenu() override)
 // sub_140988f20: TweenMenu ctor (vtable store, init calls, flag-driven tail); returns this.
-TweenMenu* TweenMenu::DeletingDtor(char flags /* src: GUESS (medium) */) {
+TweenMenu* TweenMenu::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140988f20);
     (*(void**)this) = TweenMenu_vftable;
     UIBlurManager_DecrementBlurCount(g_pUIBlurManager);

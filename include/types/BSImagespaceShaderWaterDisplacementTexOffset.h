@@ -51,7 +51,7 @@ struct BSImagespaceShaderWaterDisplacementTexOffset : public BSImagespaceShader 
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BSImagespaceShaderWaterDisplacementTexOffset* Construct();           // sub_141505ef0
-    SKD_METHOD BSImagespaceShaderWaterDisplacementTexOffset* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_141509950
+    SKD_METHOD BSImagespaceShaderWaterDisplacementTexOffset* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_141509950
 };
 
 static_assert(sizeof(BSImagespaceShaderWaterDisplacementTexOffset) == 0x1A8, "BSImagespaceShaderWaterDisplacementTexOffset layout");

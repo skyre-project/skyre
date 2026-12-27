@@ -51,7 +51,7 @@ struct BSImagespaceShaderRefraction : public BSImagespaceShader {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BSImagespaceShaderRefraction* Construct();           // sub_141505350
-    SKD_METHOD BSImagespaceShaderRefraction* DeletingDtor(char flags /* src: GUESS (high) */);       // sub_141509790
+    SKD_METHOD BSImagespaceShaderRefraction* DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_141509790
 };
 
 static_assert(sizeof(BSImagespaceShaderRefraction) == 0x1A8, "BSImagespaceShaderRefraction layout");

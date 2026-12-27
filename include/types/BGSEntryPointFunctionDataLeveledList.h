@@ -47,7 +47,7 @@ struct BGSEntryPointFunctionDataLeveledList : public BGSEntryPointFunctionData {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD char LoadField(TESFile* file /* src: GUESS (medium) */); // sub_14038e3c0
     SKD_METHOD TESLevItem* ResolveLeveledList(TESForm* ctx); // sub_14038e430
-    SKD_METHOD BGSEntryPointFunctionDataLeveledList* DeletingDtor(char flags /* src: GUESS (medium) */);  // sub_14038ec80
+    SKD_METHOD BGSEntryPointFunctionDataLeveledList* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);  // sub_14038ec80
 };
 
 static_assert(sizeof(BGSEntryPointFunctionDataLeveledList) == 0x10, "BGSEntryPointFunctionDataLeveledList layout");

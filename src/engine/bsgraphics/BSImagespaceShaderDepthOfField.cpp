@@ -54,7 +54,7 @@ BSImagespaceShaderDepthOfField* BSImagespaceShaderDepthOfField::Construct() {
 
 // sub_1415081c0  name: BSImagespaceShaderDepthOfField::`scalar deleting destructor'  // src: FO4_PDB (BSImagespaceShaderDepthOfField::`scalar deleting destructor', vtinherit sim 0.74)
 // sub_1415081c0: calls sub_1415647f0(a1); if (a2 & 1) calls the sub_1415a743c thunk with (a1, 0x1a8); returns a1.
-BSImagespaceShaderDepthOfField* BSImagespaceShaderDepthOfField::DeletingDtor(char deleteObject /* src: GUESS (medium) */) {
+BSImagespaceShaderDepthOfField* BSImagespaceShaderDepthOfField::DeletingDtor(unsigned int deleteObject /* src: GUESS (medium) */) {
     SKD_FN(1415081c0);
     this->Destruct_1415647f0();
     // bit 0 selects the release thunk, which is passed the object size 0x1a8

@@ -225,7 +225,7 @@ bool BSFaceGenKeyframeExclusive::NotEqual(BSFaceGenKeyframe* keyframe__p /* src:
 }
 
 // sub_140432370  name: BSFaceGenKeyframeExclusive::`scalar deleting destructor'  // src: GUESS (confidence: high) (by vtable slot: slot 0x0 of BSFaceGenKeyframe; 2 of 2 other sourced functions in this slot have the name)
-BSFaceGenKeyframeExclusive* BSFaceGenKeyframeExclusive::DeletingDtor(char flags /* src: GUESS (medium) */) {
+BSFaceGenKeyframeExclusive* BSFaceGenKeyframeExclusive::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140432370);
     *(char**)this = BSFaceGenKeyframe_vftable;
     if ((flags & 1) != 0)

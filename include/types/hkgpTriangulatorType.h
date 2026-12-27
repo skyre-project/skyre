@@ -37,7 +37,7 @@ struct hkgpTriangulatorType : public hkgpTriangulatorBase {
     uint32_t unk5C;                           // 5C  std::uint32_t
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD hkgpTriangulatorType* DeletingDtor(char flags /* src: GUESS (high) */);     // sub_141151380
+    SKD_METHOD hkgpTriangulatorType* DeletingDtor(unsigned int flags /* src: GUESS (high) */);     // sub_141151380
 };
 
 static_assert(sizeof(hkgpTriangulatorType) == 0x60, "hkgpTriangulatorType layout");

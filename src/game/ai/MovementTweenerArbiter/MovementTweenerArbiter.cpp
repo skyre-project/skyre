@@ -583,7 +583,7 @@ long long MovementTweenerArbiter::SaveGame(PathingStreamSaveGame* sink /* src: G
 
 // sub_141232e90  name: MovementTweenerArbiter::~MovementTweenerArbiter  // src: GUESS (confidence: high) (resets vtables, releases held controller and tweeners, optional free of 0x188-byte object)
 // MovementTweenerArbiter deleting dtor (vtables reset, releases held tweeners, optional free of 0x188-byte object).
-MovementTweenerArbiter* MovementTweenerArbiter::DeletingDtor(char a2 /* src: GUESS (medium) */) {
+MovementTweenerArbiter* MovementTweenerArbiter::DeletingDtor(unsigned int a2 /* src: GUESS (medium) */) {
     SKD_FN(141232e90);
     Guard g{((char*)this)};
     (*(void**)this) = MovementTweenerArbiter_vftable;

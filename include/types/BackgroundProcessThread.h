@@ -37,7 +37,7 @@ struct BackgroundProcessThread : public BSTaskThread {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void Destruct();                         // sub_140194d80
     SKD_METHOD unsigned long long ThreadProc_140194e00(); // sub_140194e00
-    SKD_METHOD BackgroundProcessThread* DeletingDtor(char deleteFlag /* src: GUESS (high) */);       // sub_14019be90
+    SKD_METHOD BackgroundProcessThread* DeletingDtor(unsigned int deleteFlag /* src: GUESS (high) */);       // sub_14019be90
     SKD_METHOD void QueueObjectToBucket(clib::BSTArray<void>* obj /* src: GUESS (medium) */); // sub_1401951d0
 };
 

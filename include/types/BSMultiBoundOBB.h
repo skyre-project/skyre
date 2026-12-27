@@ -116,7 +116,7 @@ struct BSMultiBoundOBB : public BSMultiBoundAABB {
     uint16_t pad66;                           // 66  std::uint16_t
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BSMultiBoundOBB* DeletingDtor(char flags);       // sub_140213af0
+    SKD_METHOD BSMultiBoundOBB* DeletingDtor(unsigned int flags);       // sub_140213af0
     SKD_METHOD BSMultiBoundOBB* Construct();            // sub_140fcf800
     SKD_METHOD void GetVertices(float* corners /* src: GUESS (medium) */); // sub_140fcf840
     SKD_METHOD unsigned CheckBound(float* a2);           // sub_140fcfb20

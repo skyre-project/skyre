@@ -41,7 +41,7 @@ struct MovementMessageFreezeDirection : public MovementMessage {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD unsigned int GetType_14121ad90();        // sub_14121ad90
     SKD_METHOD unsigned int Read(char* source /* src: GUESS (low) */); // sub_14121ae30
-    SKD_METHOD MovementMessageFreezeDirection* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_14121ae70
+    SKD_METHOD MovementMessageFreezeDirection* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_14121ae70
     static SKD_METHOD unsigned GetClassType();          // sub_14121add0
     SKD_METHOD int64_t Write_14121ae10(PathingStreamSaveGame* pathingStreamSaveGame); // sub_14121ae10
 };

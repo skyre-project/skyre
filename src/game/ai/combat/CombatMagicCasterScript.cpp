@@ -122,7 +122,7 @@ long long CombatMagicCasterScript::NotifyStopCast_140838570(CombatController* a_
 }
 
 // sub_140840fe0  name: CombatMagicCasterScript::~CombatMagicCasterScript  // src: COMMONLIB (vtable slot 0x0: ~CombatMagicCasterScript() override)
-CombatMagicCasterScript* CombatMagicCasterScript::DeletingDtor(char deleteFlags /* src: GUESS (medium) */) {
+CombatMagicCasterScript* CombatMagicCasterScript::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(140840fe0);
     *(void**)this = CombatMagicCaster_vftable;
     CombatInventoryItemMagic* refHolder = this->inventoryItem;  // src: GUESS (low) ref-counted member at +0x10

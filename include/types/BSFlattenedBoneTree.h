@@ -134,7 +134,7 @@ struct BSFlattenedBoneTree : public NiNode {
     SKD_METHOD void Destruct();                         // sub_140ef4980
     SKD_METHOD long long UpdateRigidDownwardPass(NiUpdateData* upd, unsigned flags);           // sub_140ef4d70
     SKD_METHOD BSFlattenedBoneTree* Construct(unsigned short n /* src: GUESS (low) */);           // sub_140ef4ef0
-    SKD_METHOD BSFlattenedBoneTree* DeletingDtor_140ef5620(char freeMemory /* src: GUESS (medium) */); // sub_140ef5620
+    SKD_METHOD BSFlattenedBoneTree* DeletingDtor_140ef5620(unsigned int freeMemory /* src: GUESS (medium) */); // sub_140ef5620
     SKD_METHOD void CopyMembers(BSFlattenedBoneTree* dst /* src: GUESS (medium) */, Opaque_140ef4030_ctx* ctx /* src: GUESS (medium) */); // sub_140ef4030
     SKD_METHOD int GetBoneIndex(Struct_14069e080* key /* src: GUESS (medium) */);  // sub_140ef4a40
     SKD_METHOD NiNode* GetOrCreateBoneNode(int recordIndex /* src: GUESS (medium) */, bool createIfMissing /* src: GUESS (medium) */); // sub_140ef4af0

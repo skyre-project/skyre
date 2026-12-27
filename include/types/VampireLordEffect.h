@@ -63,7 +63,7 @@ struct VampireLordEffect : public ActiveEffect {
     // flat union member was: const VampireLordEffect_vtbl* vtbl;           // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD VampireLordEffect* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_1405c7c30
+    SKD_METHOD VampireLordEffect* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1405c7c30
 };
 
 static_assert(sizeof(VampireLordEffect) == 0x90, "VampireLordEffect layout");

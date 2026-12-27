@@ -40,7 +40,7 @@ struct TESAttackDamageForm : public BaseFormComponent {
     uint32_t pad0C;                           // 0C  std::uint32_t
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD TESAttackDamageForm* DeletingDtor(char deleteFlags /* src: GUESS (medium) */);       // sub_1401df1a0
+    SKD_METHOD TESAttackDamageForm* DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */);       // sub_1401df1a0
     SKD_METHOD void SetAttackDamage(unsigned short b);  // sub_1401df190
 };
 

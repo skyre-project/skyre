@@ -54,7 +54,7 @@ struct SimpleAnimationGraphManagerLoadingTask : public IAnimationGraphManagerLoa
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void* Destruct();                        // sub_140556780
-    SKD_METHOD SimpleAnimationGraphManagerLoadingTask* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_140556920
+    SKD_METHOD SimpleAnimationGraphManagerLoadingTask* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140556920
 };
 
 static_assert(sizeof(SimpleAnimationGraphManagerLoadingTask) == 0x2D8, "SimpleAnimationGraphManagerLoadingTask layout");

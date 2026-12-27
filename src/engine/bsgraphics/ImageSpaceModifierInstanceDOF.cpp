@@ -104,7 +104,7 @@ void ImageSpaceModifierInstanceDOF::PrintInfo(char* dstBuf /* src: GUESS (low) *
 
 // sub_1402a5560  name: ImageSpaceModifierInstanceDOF::~ImageSpaceModifierInstanceDOF  // src: COMMONLIB (vtable slot 0x0: ~ImageSpaceModifierInstanceDOF() override)
 // sub_1402a5560: calls sub_1402a52d0(this); if (flags & 1) sub_1415a743c(this, 0x78); returns this
-ImageSpaceModifierInstanceDOF* ImageSpaceModifierInstanceDOF::DeletingDtor(char a2) {
+ImageSpaceModifierInstanceDOF* ImageSpaceModifierInstanceDOF::DeletingDtor(unsigned int a2) {
     SKD_FN(1402a5560);
     this->ImageSpaceModifierInstance::Destruct();
     if ((a2 & 1) != 0)

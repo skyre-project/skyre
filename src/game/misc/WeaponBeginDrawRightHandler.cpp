@@ -41,7 +41,7 @@ char WeaponBeginDrawRightHandler::executeHandler(Actor* actor /* src: GUESS (hig
 }
 
 // sub_1407d47b0  name: WeaponBeginDrawRightHandler::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IHandlerFunctor<Actor,BSFixedStringCI>; the LE vtable of the class has the same number of slots and this function there; 21 of 21 other sourced functions in this slot have the name)
-WeaponBeginDrawRightHandler* WeaponBeginDrawRightHandler::DeletingDtor(char flags) {
+WeaponBeginDrawRightHandler* WeaponBeginDrawRightHandler::DeletingDtor(unsigned int flags) {
     SKD_FN(1407d47b0);
     void** self = (void**)this;
     *self = IHandlerFunctor_Actor_BSFixedStringCI_vftable;

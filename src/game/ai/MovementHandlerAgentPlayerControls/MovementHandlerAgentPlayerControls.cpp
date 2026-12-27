@@ -862,7 +862,7 @@ void MovementHandlerAgentPlayerControls::SetInputType(int aeInputType /* name sr
 
 // sub_1407a4d90  name: MovementHandlerAgentPlayerControls::`scalar deleting destructor'  // src: LE_MAP (??_GMovementHandlerAgentPlayerControls@@UAEPAXI@Z, matched by vtable slot 0x0 of MovementHandlerAgentPlayerControls)
 // MovementHandlerAgentPlayerControls scalar deleting destructor (sub_1407a4d90).
-MovementHandlerAgentPlayerControls* MovementHandlerAgentPlayerControls::DeletingDtor(char freeSelf /* src: GUESS (medium) */) {
+MovementHandlerAgentPlayerControls* MovementHandlerAgentPlayerControls::DeletingDtor(unsigned int freeSelf /* src: GUESS (medium) */) {
     SKD_FN(1407a4d90);
     (*(void**)this) = MovementHandlerAgentPlayerControls_vftable;
     this->__vftable_IMovementHandlerAgent_ = MovementHandlerAgentPlayerControls_vftable_IMovementHandlerAgent;

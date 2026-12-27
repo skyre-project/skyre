@@ -54,7 +54,7 @@ struct CombatPathingRequestAdapter : public CombatPathingRequest {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void SaveGame(char* context /* src: GUESS (low) */); // sub_1408e5430
     SKD_METHOD void LoadGame(BGSLoadGameBuffer* ctx /* src: GUESS (low) */);       // sub_1408e5490
-    SKD_METHOD CombatPathingRequestAdapter* DeletingDtor(char deleteFlags /* src: GUESS (medium) */);       // sub_1408e6740
+    SKD_METHOD CombatPathingRequestAdapter* DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */);       // sub_1408e6740
     SKD_METHOD CombatPathingRequestAdapter* Construct(PathingRequestFly* request /* src: GUESS (medium) */);           // sub_1408ef190
     static SKD_METHOD int GetType_1408e7bd0();          // sub_1408e7bd0
 };

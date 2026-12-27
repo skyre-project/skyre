@@ -18,7 +18,7 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 extern "C" char DAT_1418eec18[];
 
 // sub_14098d840  name: FaderData::~FaderData  // src: COMMONLIB (vtable slot 0x0: ~FaderData() override)
-FaderData* FaderData::DeletingDtor(char flag /* src: GUESS (medium) */) {
+FaderData* FaderData::DeletingDtor(unsigned int flag /* src: GUESS (medium) */) {
     SKD_FN(14098d840);
     // refcounted helper at +0x10; release it and destroy when the count hits zero
     Struct_14098d840_refObj* refObj = (Struct_14098d840_refObj*)this->callback;  // src: GUESS (medium)

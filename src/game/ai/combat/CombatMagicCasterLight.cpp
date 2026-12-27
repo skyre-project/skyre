@@ -70,7 +70,7 @@ bool CombatMagicCasterLight::CheckStopCast(CombatController* apCombatController 
 }
 
 // sub_14083f680  name: CombatMagicCasterLight::~CombatMagicCasterLight  // src: COMMONLIB (vtable slot 0x0: ~CombatMagicCasterLight() override)
-CombatMagicCasterLight* CombatMagicCasterLight::DeletingDtor(char flags /* src: GUESS (low) */) {
+CombatMagicCasterLight* CombatMagicCasterLight::DeletingDtor(unsigned int flags /* src: GUESS (low) */) {
     SKD_FN(14083f680);
     *(void**)this = CombatMagicCaster_vftable;
     CombatInventoryItemMagic* refCounted = this->inventoryItem;  // src: GUESS (medium) owned ref at +0x10

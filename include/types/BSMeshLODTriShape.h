@@ -131,7 +131,7 @@ struct BSMeshLODTriShape : public BSTriShape {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BSMeshLODTriShape* Construct();           // sub_14156fc90
     SKD_METHOD char OnVisible(NiCullingProcess* cullProcess /* src: GUESS (low) */, unsigned int alphaGroupIndex /* src: GUESS (low) */);           // sub_14156fee0
-    SKD_METHOD BSMeshLODTriShape* DeletingDtor(char flags /* src: GUESS (high) */);       // sub_1415700e0
+    SKD_METHOD BSMeshLODTriShape* DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_1415700e0
     SKD_METHOD long long CopyMembers(BSMeshLODTriShape* dst /* src: GUESS (medium) */, NiCloningProcess* context /* src: GUESS (low) */); // sub_14156fa80
     static SKD_METHOD BSMeshLODTriShape* CreateObject_14156fbd0(); // sub_14156fbd0
     SKD_METHOD unsigned GetStartIndex();                // sub_14156fcd0

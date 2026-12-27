@@ -36,7 +36,7 @@ struct BGShkMatFadeController : public BShkFloatController {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void Sync(void** arOutput /* name src: FO4_PDB */);            // sub_1407db350
-    SKD_METHOD BGShkMatFadeController* DeletingDtor(char deleteFlags /* src: GUESS (medium) */);       // sub_1407db3e0
+    SKD_METHOD BGShkMatFadeController* DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */);       // sub_1407db3e0
 };
 
 static_assert(sizeof(BGShkMatFadeController) == 0x20, "BGShkMatFadeController layout");

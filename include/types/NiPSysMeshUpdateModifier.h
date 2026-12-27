@@ -109,7 +109,7 @@ struct NiPSysMeshUpdateModifier : public NiPSysModifier {
     SKD_METHOD int SaveBinary_140fa1930(NiStream* stream /* src: GUESS (high) */); // sub_140fa1930
     SKD_METHOD __int64 Initialize(char* owner /* src: GUESS (low) */, uint16_t index /* src: GUESS (medium) */);       // sub_140fa1eb0
     SKD_METHOD __int64 PostLinkObject();                // sub_140fa20e0
-    SKD_METHOD NiPSysMeshUpdateModifier* DeletingDtor(char flags /* src: GUESS (high) */);       // sub_140fa2290
+    SKD_METHOD NiPSysMeshUpdateModifier* DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_140fa2290
     SKD_METHOD NiPSysMeshUpdateModifier* Construct_140fa1b60(const char* pcName /* name src: FO4_PDB */); // sub_140fa1b60
     SKD_METHOD NiPSysMeshUpdateModifier* Construct_140fa2160(); // sub_140fa2160
     SKD_METHOD void* CreateClone_140fa1410(NiCloningProcess* cloningProcess); // sub_140fa1410

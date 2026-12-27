@@ -35,7 +35,7 @@ struct ExtraRandomTeleportMarker : public BSExtraData {
     TESObjectREFR* marker;                    // 10
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD ExtraRandomTeleportMarker* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_14017d760
+    SKD_METHOD ExtraRandomTeleportMarker* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_14017d760
 };
 
 static_assert(sizeof(ExtraRandomTeleportMarker) == 0x18, "ExtraRandomTeleportMarker layout");

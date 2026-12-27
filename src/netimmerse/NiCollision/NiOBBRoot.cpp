@@ -115,7 +115,7 @@ long long NiOBBRoot::FindCollisions(NiOBBRoot* other /* src: GUESS (high) */, vo
 }
 
 // sub_140f262a0  name: NiOBBRoot::`scalar deleting destructor'  // src: FO4_PDB (NiOBBRoot::`scalar deleting destructor', vtable sim 0.81)
-NiOBBRoot* NiOBBRoot::DeletingDtor(char flags /* src: GUESS (medium) */) {
+NiOBBRoot* NiOBBRoot::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140f262a0);
     *(char**)this = NiOBBRoot_vftable;
     NiOBBNode* member = this->tree;  // src: GUESS (medium) child object at +0x10

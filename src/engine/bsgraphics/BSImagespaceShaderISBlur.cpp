@@ -51,7 +51,7 @@ BSImagespaceShaderISBlur* BSImagespaceShaderISBlur::Construct() {
 
 // sub_141508710  name: BSImagespaceShaderISBlur::~BSImagespaceShaderISBlur  // src: GUESS (confidence: high) (calls base cleanup, frees 0x1a8-byte object when flag bit0 set, returns this scalar deleting destruc)
 // sub_141508710: run base cleanup on this; if flag bit0 set, release with size 0x1a8; return this.
-BSImagespaceShaderISBlur* BSImagespaceShaderISBlur::DeletingDtor(char flags /* src: GUESS (medium) */) {
+BSImagespaceShaderISBlur* BSImagespaceShaderISBlur::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(141508710);
     this->Destruct_1415647f0();
     // bit0 requests freeing the object (sized free, 0x1a8 bytes)

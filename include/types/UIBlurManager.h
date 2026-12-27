@@ -43,7 +43,7 @@ struct UIBlurManager : public BSTSingletonSDM, public BSTEventSink {
     SKD_METHOD UIBlurManager* Construct();              // sub_14098c910
     SKD_METHOD short IncrementBlurCount();              // sub_14098ca60
     SKD_METHOD BSEventNotifyControl ProcessEvent();     // sub_14098c9c0
-    SKD_METHOD UIBlurManager* DeletingDtor(char freeFlags /* src: GUESS (medium) */);       // sub_14098cb10
+    SKD_METHOD UIBlurManager* DeletingDtor(unsigned int freeFlags /* src: GUESS (medium) */);       // sub_14098cb10
 };
 
 static_assert(sizeof(UIBlurManager) == 0x20, "UIBlurManager layout");

@@ -31,7 +31,7 @@ struct IMovementQueryActorAvoidance : public IMovementInterface {
     // flat union member was: const IMovementQueryActorAvoidance_vtbl* vtbl; // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD IMovementQueryActorAvoidance* DeletingDtor(char deleteFlags /* src: GUESS (medium) */);       // sub_14121f940
+    SKD_METHOD IMovementQueryActorAvoidance* DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */);       // sub_14121f940
 };
 
 static_assert(sizeof(IMovementQueryActorAvoidance) == 0x8, "IMovementQueryActorAvoidance layout");

@@ -50,7 +50,7 @@ struct BSImagespaceShaderGreyScale : public BSImagespaceShader {
     // flat union member was: const BSImagespaceShaderGreyScale_vtbl* vtbl; // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BSImagespaceShaderGreyScale* DeletingDtor(char flags);       // sub_1415083d0
+    SKD_METHOD BSImagespaceShaderGreyScale* DeletingDtor(unsigned int flags);       // sub_1415083d0
 };
 
 static_assert(sizeof(BSImagespaceShaderGreyScale) == 0x1A8, "BSImagespaceShaderGreyScale layout");

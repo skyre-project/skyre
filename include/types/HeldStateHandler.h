@@ -44,7 +44,7 @@ struct HeldStateHandler : public PlayerInputHandler {
     uint32_t pad14;                           // 14  std::uint32_t
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD HeldStateHandler* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_1407b1ae0
+    SKD_METHOD HeldStateHandler* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1407b1ae0
     SKD_METHOD void UpdateHeldStateActive(const ButtonEvent* a2); // sub_1407ad430
     SKD_METHOD void SetHeldStateActive(unsigned char b); // sub_1407b4e40
 };

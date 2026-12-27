@@ -45,7 +45,7 @@ struct ImageSpaceEffectOption : public ImageSpaceEffect {
     clib::NiTArray<bool> options;             // 90  NiTPrimitiveArray<bool>
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD ImageSpaceEffectOption* DeletingDtor(char a2);       // sub_141552080
+    SKD_METHOD ImageSpaceEffectOption* DeletingDtor(unsigned int a2);       // sub_141552080
     SKD_METHOD ImageSpaceEffectOptionBlock* InitOptionFlags(); // sub_14052f6a0
 };
 

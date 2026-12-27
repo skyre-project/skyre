@@ -17,7 +17,7 @@ TESTexture1024* TESTexture1024::Construct() {
 
 // sub_140309cf0  name: TESTexture1024::~TESTexture1024  // src: COMMONLIB (vtable slot 0x0: ~TESTexture1024() override)
 // sub_140309cf0: scalar deleting dtor (base dtor, then sized delete of 0x10 bytes if flags&1), returns this
-TESTexture1024* TESTexture1024::DeletingDtor(char flags) {
+TESTexture1024* TESTexture1024::DeletingDtor(unsigned int flags) {
     SKD_FN(140309cf0);
     this->Destruct();
     if (flags & 1)

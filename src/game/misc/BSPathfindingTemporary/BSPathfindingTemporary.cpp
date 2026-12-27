@@ -46,7 +46,7 @@ void BSPathfindingTemporary::Destruct_1404de720() {
 }
 
 // sub_1404deed0  name: BSPathfindingTemporary<BSPathingSolution>::`scalar deleting destructor'  // src: FO4_PDB (BSPathfindingTemporary<BSPathingSolution>::`scalar deleting destructor', vtable sim 0.70)
-BSPathfindingTemporary* BSPathfindingTemporary::DeletingDtor_BSPathingSolution(char flags /* src: GUESS (medium) */) {
+BSPathfindingTemporary* BSPathfindingTemporary::DeletingDtor_BSPathingSolution(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1404deed0);
     (*(void**)this) = BSPathfindingTemporary_BSPathingSolution_vftable;
     // +8 holds a refcount that is decremented before the member cleanup
@@ -58,7 +58,7 @@ BSPathfindingTemporary* BSPathfindingTemporary::DeletingDtor_BSPathingSolution(c
 }
 
 // sub_1404def20  name: BSPathfindingTemporary<PathingRequest>::`scalar deleting destructor'  // src: LE_MAP (??_G?$BSPathfindingTemporary@VPathingRequest@@@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$BSPathfindingTemporary@VPathingRequest@@)
-BSPathfindingTemporary* BSPathfindingTemporary::DeletingDtor_PathingRequest(char freeMemory /* src: GUESS (medium) */) {
+BSPathfindingTemporary* BSPathfindingTemporary::DeletingDtor_PathingRequest(unsigned int freeMemory /* src: GUESS (medium) */) {
     SKD_FN(1404def20);
     (*(void**)this) = BSPathfindingTemporary_PathingRequest_vftable;
     _InterlockedDecrement((volatile long*)&this->refCount);
@@ -70,7 +70,7 @@ BSPathfindingTemporary* BSPathfindingTemporary::DeletingDtor_PathingRequest(char
 
 // sub_1404def70  name: BSPathfindingTemporary<PathingRequestClosePoint>::`scalar deleting destructor'  // src: LE_MAP (??_G?$BSPathfindingTemporary@VPathingRequestClosePoint@@@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$BSPathfindingTemporary@VPathingRequestClosePoint@@)
 // sub_1404def70: scalar deleting dtor for BSPathfindingTemporary<PathingRequestClosePoint>
-BSPathfindingTemporary* BSPathfindingTemporary::DeletingDtor_PathingRequestClosePoint(char freeFlags /* src: GUESS (medium) */) {
+BSPathfindingTemporary* BSPathfindingTemporary::DeletingDtor_PathingRequestClosePoint(unsigned int freeFlags /* src: GUESS (medium) */) {
     SKD_FN(1404def70);
     // reset vtable to the base class before tearing down members
     (*(void**)this) = BSPathfindingTemporary_PathingRequestClosePoint_vftable;
@@ -84,7 +84,7 @@ BSPathfindingTemporary* BSPathfindingTemporary::DeletingDtor_PathingRequestClose
 }
 
 // sub_1404defd0  name: BSPathfindingTemporary<PathingRequestSafeStraightLine>::~BSPathfindingTemporary  // src: GUESS (confidence: high) (deleting destructor, vtbl store, base dtor, sized free)
-BSPathfindingTemporary* BSPathfindingTemporary::DeletingDtor_PathingRequestSafeStraightLine(char flags /* src: GUESS (medium) */) {
+BSPathfindingTemporary* BSPathfindingTemporary::DeletingDtor_PathingRequestSafeStraightLine(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1404defd0);
     (*(void**)this) = BSPathfindingTemporary_PathingRequestSafeStraightLine_vftable;
     _InterlockedDecrement((volatile long*)&this->refCount);
@@ -97,7 +97,7 @@ BSPathfindingTemporary* BSPathfindingTemporary::DeletingDtor_PathingRequestSafeS
 }
 
 // sub_1404e5c10  name: BSPathfindingTemporary<PathingDoor>::`scalar deleting destructor'  // src: LE_MAP (??_G?$BSPathfindingTemporary@VPathingDoor@@@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$BSPathfindingTemporary@VPathingDoor@@)
-BSPathfindingTemporary* BSPathfindingTemporary::DeletingDtor_PathingDoor(char flags /* src: GUESS (medium) */) {
+BSPathfindingTemporary* BSPathfindingTemporary::DeletingDtor_PathingDoor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1404e5c10);
     (*(void**)this) = BSPathfindingTemporary_PathingDoor_vftable;
     _InterlockedDecrement((volatile long*)&this->refCount);

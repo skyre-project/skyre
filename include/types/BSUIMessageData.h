@@ -32,7 +32,7 @@ struct BSUIMessageData : public IUIMessageData {
     unsigned char data[0x8];                          // 20  Data
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BSUIMessageData* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_14066caf0
+    SKD_METHOD BSUIMessageData* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_14066caf0
 };
 
 static_assert(sizeof(BSUIMessageData) == 0x28, "BSUIMessageData layout");

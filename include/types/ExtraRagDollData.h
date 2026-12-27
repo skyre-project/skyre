@@ -35,7 +35,7 @@ struct ExtraRagDollData : public BSExtraData {
     RagDollData* ragDollData;                 // 10
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD void* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_14017d720
+    SKD_METHOD void* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_14017d720
     SKD_METHOD void** Destruct();                       // sub_140181dc0
 };
 

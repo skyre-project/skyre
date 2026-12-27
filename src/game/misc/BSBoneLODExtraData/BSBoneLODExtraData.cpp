@@ -348,7 +348,7 @@ BSBoneLODExtraData* BSBoneLODExtraData::Destruct() {
 
 // sub_140fffe50  name: BSBoneLODExtraData::`scalar deleting destructor'  // src: LE_MAP (??_GBSBoneLODExtraData@@UAEPAXI@Z, matched by vtable slot 0x0 of BSBoneLODExtraData)
 // BSBoneLODExtraData scalar deleting dtor: vptr store, member/base dtors, optional free(size 0x30).
-BSBoneLODExtraData* BSBoneLODExtraData::DeletingDtor(char deleteFlags /* src: GUESS (medium) */) {
+BSBoneLODExtraData* BSBoneLODExtraData::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(140fffe50);
     // slot 0 is the vtable pointer; the vtbl is kept as a raw address here
     ((void**)this)[0] = BSBoneLODExtraData_vftable;

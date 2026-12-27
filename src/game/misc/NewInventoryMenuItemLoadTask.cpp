@@ -110,7 +110,7 @@ namespace {
 
 // sub_14093f810  name: NewInventoryMenuItemLoadTask::`scalar deleting destructor'  // src: LE_MAP (??_GNewInventoryMenuItemLoadTask@@UAEPAXI@Z, matched by vtable slot 0x0 of NewInventoryMenuItemLoadTask)
 // sub_14093f810: calls three init/cleanup helpers on a1 (+0x58, +0x38, a1), then conditionally calls sub_1415a743c(a1, 0x90) when bit 0 of a2 is set; returns a1.
-NewInventoryMenuItemLoadTask* NewInventoryMenuItemLoadTask::DeletingDtor(char flags /* src: GUESS (medium) */) {
+NewInventoryMenuItemLoadTask* NewInventoryMenuItemLoadTask::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14093f810);
     BSTArray_BSQueuedResourceCollection_HandleEntry_BSTSmallArrayHeapAllocator_Clear(&this->resourceHandles);
     BSResource_IEntryDB_PostFlushNotify_dtor(this->unk38);

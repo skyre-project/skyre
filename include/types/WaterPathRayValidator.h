@@ -19,7 +19,7 @@ struct WaterPathRayValidator : public ISmoothingRayValidator {
     virtual ~WaterPathRayValidator();            // slot 000 (no vtable struct)
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD WaterPathRayValidator* DeletingDtor(char deleteFlags /* src: GUESS (high) */);       // sub_141243c60
+    SKD_METHOD WaterPathRayValidator* DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */);       // sub_141243c60
 };
 
 static_assert(sizeof(WaterPathRayValidator) == 0x8, "WaterPathRayValidator layout");

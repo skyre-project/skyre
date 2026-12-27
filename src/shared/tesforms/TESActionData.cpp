@@ -279,7 +279,7 @@ struct TESActionData_14078da40 {
 }
 
 // sub_140240770  name: TESActionData::~TESActionData  // src: COMMONLIB (vtable slot 0x0: virtual ~TESActionData() override)
-TESActionData* TESActionData::DeletingDtor(unsigned char flags /* src: GUESS (medium) */) {
+TESActionData* TESActionData::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140240770);
     (*(const TESActionData_vtbl**)(this)) = (const TESActionData_vtbl*)BGSActionData_vftable;
     BSFixedString_Release(&this->targetAnimEvent);

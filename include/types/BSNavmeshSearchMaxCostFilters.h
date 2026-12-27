@@ -32,7 +32,7 @@ struct BSNavmeshSearchMaxCostFilters : public BSNavmeshSearchFilters {
     unsigned char _pad_1C4[0x4];
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BSNavmeshSearchMaxCostFilters* DeletingDtor(char flags /* src: GUESS (high) */);       // sub_1404f0960
+    SKD_METHOD BSNavmeshSearchMaxCostFilters* DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_1404f0960
     SKD_METHOD bool CanCrossEdge(char* arTraversalData /* name src: FO4_PDB */, float* arfInOutCost /* name src: FO4_PDB */);   // sub_1404f09e0
 };
 

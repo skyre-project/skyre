@@ -210,7 +210,7 @@ void ProcessListMovementInterface::ForEachMovementController(Opaque_140779f00_di
 
 // sub_14077a030  name: ProcessListMovementInterface::`scalar deleting destructor'  // src: LE_MAP (??_GProcessListMovementInterface@@UAEPAXI@Z, matched by vtable slot 0x0 of ProcessListMovementInterface)
 // sub_14077a030: IMovementFormIDManager ctor/scalar-deleting dtor; clears global, optionally frees (size 8).
-ProcessListMovementInterface* ProcessListMovementInterface::DeletingDtor(char deleteFlags /* src: GUESS (medium) */) {
+ProcessListMovementInterface* ProcessListMovementInterface::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(14077a030);
     *((void**)this) = IMovementFormIDManager_vftable;
     g_pProcessListMovementInterface = 0;

@@ -36,7 +36,7 @@ struct ExtraEditorRefMoveData : public BSExtraData {
     uint32_t pad34;                           // 34  std::uint32_t
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD ExtraEditorRefMoveData* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_14018f220
+    SKD_METHOD ExtraEditorRefMoveData* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_14018f220
     SKD_METHOD void* Construct_140185530(const void* source /* src: GUESS (high) (optional source record, may be null) */); // sub_140185530
 };
 

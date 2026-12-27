@@ -35,7 +35,7 @@ struct ExtraFavorCost : public BSExtraData {
     uint32_t pad14;                           // 14  std::uint32_t
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD void* DeletingDtor(char deleteFlags /* src: GUESS (medium) */);       // sub_14017c940
+    SKD_METHOD void* DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */);       // sub_14017c940
 };
 
 static_assert(sizeof(ExtraFavorCost) == 0x18, "ExtraFavorCost layout");

@@ -49,7 +49,7 @@ int NiBoundingVolume::SaveBinary(NiStream* niStream /* src: GUESS (medium) */) {
 }
 
 // sub_140f38340  name: NiBoundingVolume::`scalar deleting destructor'  // src: FO4_PDB (NiBoundingVolume::`scalar deleting destructor', vtable sim 0.73)
-NiBoundingVolume* NiBoundingVolume::DeletingDtor(char flags /* src: GUESS (medium) */) {
+NiBoundingVolume* NiBoundingVolume::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140f38340);
     *(void**)this = NiBoundingVolume_vftable;
     if ((flags & 1) != 0)

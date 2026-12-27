@@ -78,7 +78,7 @@ struct TelekinesisEffect : public ActiveEffect {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD TESForm* Start_1405e5c30();              // sub_1405e5c30
-    SKD_METHOD TelekinesisEffect* DeletingDtor(char deleteFlags /* src: GUESS (medium) */);       // sub_1405e6050
+    SKD_METHOD TelekinesisEffect* DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */);       // sub_1405e6050
     SKD_METHOD unsigned char TryGrabTarget();           // sub_1405e6450
     SKD_METHOD int ThrowObject(const bhkMouseSpringAction* spring /* src: GUESS (high) */); // sub_1405e6120
 };

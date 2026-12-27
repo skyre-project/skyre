@@ -214,7 +214,7 @@ long long NiPSysVolumeEmitter::ComputeInitialPositionAndVelocity(long long kPosi
 
 // sub_140fc08d0  name: NiPSysVolumeEmitter::~NiPSysVolumeEmitter  // src: FNV_XBOX_PDB (vtable slot 0x0 of NiPSysVolumeEmitter, by order between named slots)
 // sub_140fc08d0: teardown via sub_140fa1360, then optional sized free (0x78) when flag bit 0 is set; returns self.
-NiPSysVolumeEmitter* NiPSysVolumeEmitter::DeletingDtor(char flags /* src: GUESS (medium) */) {
+NiPSysVolumeEmitter* NiPSysVolumeEmitter::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140fc08d0);
     this->Destruct();
     // bit 0 set: the object was heap-allocated, so free it with its 0x78-byte size

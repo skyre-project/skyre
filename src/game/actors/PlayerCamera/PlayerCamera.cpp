@@ -1424,7 +1424,7 @@ __int64 PlayerCamera::UpdateThirdPerson(unsigned char arg /* src: GUESS (low) */
 
 // sub_1408fc670  name: PlayerCamera::~PlayerCamera  // src: COMMONLIB (vtable slot 0x0: ~PlayerCamera() override)
 // sub_1408fc670: call sub_1408f7b20(this); if (flag & 1) sub_1415a743c(this, 0x168); return this.
-PlayerCamera* PlayerCamera::DeletingDtor(char a2) {
+PlayerCamera* PlayerCamera::DeletingDtor(unsigned int a2) {
     SKD_FN(1408fc670);
     this->ReleaseMembers();
     if ((a2 & 1) != 0)

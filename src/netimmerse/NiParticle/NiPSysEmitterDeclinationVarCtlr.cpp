@@ -154,7 +154,7 @@ fail:
 
 // sub_140fae390  name: NiPSysEmitterDeclinationVarCtlr::~NiPSysEmitterDeclinationVarCtlr  // src: FNV_XBOX_PDB (vtable slot 0x0 of NiPSysEmitterDeclinationVarCtlr, by order between named slots)
 // sub_140fae390: deleting-dtor style wrapper; base cleanup, optional sized free (0x60) if flag bit0 set, returns this.
-NiPSysEmitterDeclinationVarCtlr* NiPSysEmitterDeclinationVarCtlr::DeletingDtor(char f) {
+NiPSysEmitterDeclinationVarCtlr* NiPSysEmitterDeclinationVarCtlr::DeletingDtor(unsigned int f) {
     SKD_FN(140fae390);
     ((NiPSysModifierCtlr*)this)->Destruct();
     if ((f & 1) != 0)

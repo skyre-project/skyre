@@ -385,7 +385,7 @@ AnimationClipDataSingleton* AnimationClipDataSingleton::Construct() {
 }
 
 // sub_140541390  name: AnimationClipDataSingleton::`scalar deleting destructor'  // src: LE_MAP (??_GAnimationClipDataSingleton@@UAEPAXI@Z, matched by vtable slot 0x0 of AnimationClipDataSingleton)
-void* AnimationClipDataSingleton::DeletingDtor(char flags /* src: GUESS (medium) */) {
+void* AnimationClipDataSingleton::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140541390);
     Struct_140541390_base* base = (Struct_140541390_base*)this;  // src: GUESS (medium) (byte-offset view of the same object, for the +8 / +0x18 subobjects)
     (*(void**)(this)) = AnimationClipDataSingleton_vftable;

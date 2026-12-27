@@ -77,7 +77,7 @@ bool NiVertWeightsExtraData::IsEqual(NiObject* object /* src: GUESS (medium) */)
 }
 
 // sub_140f09440  name: NiVertWeightsExtraData::`scalar deleting destructor'  // src: LE_MAP (??_GNiVertWeightsExtraData@@UAEPAXI@Z, matched by vtable slot 0x0 of NiVertWeightsExtraData; was: NiVertWeightsExtraData::~NiVertWeightsExtraData (src: FNV_XBOX_PDB))
-NiVertWeightsExtraData* NiVertWeightsExtraData::DeletingDtor(char flags) {
+NiVertWeightsExtraData* NiVertWeightsExtraData::DeletingDtor(unsigned int flags) {
     SKD_FN(140f09440);
     *((void**)this) = NiVertWeightsExtraData_vftable;
     this->Destruct_140ef9b00();

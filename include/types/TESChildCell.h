@@ -26,7 +26,7 @@ struct TESChildCell {
     // flat union member was: const TESChildCell_vtbl* vtbl;                // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD TESChildCell* DeletingDtor(char deleteFlags /* src: GUESS (medium) */);       // sub_1402b6290
+    SKD_METHOD TESChildCell* DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */);       // sub_1402b6290
 };
 
 static_assert(sizeof(TESChildCell) == 0x8, "TESChildCell layout");

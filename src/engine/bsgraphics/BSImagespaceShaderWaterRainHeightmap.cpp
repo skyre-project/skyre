@@ -121,7 +121,7 @@ BSImagespaceShaderWaterRainHeightmap* BSImagespaceShaderWaterRainHeightmap::Cons
 }
 
 // sub_141509a10  name: BSImagespaceShaderWaterRainHeightmap::`scalar deleting destructor'  // src: FO4_PDB (BSImagespaceShaderWaterRainHeightmap::`scalar deleting destructor', vtinherit sim 0.74)
-BSImagespaceShaderWaterRainHeightmap* BSImagespaceShaderWaterRainHeightmap::DeletingDtor(char freeFlags /* src: GUESS (high) */) {
+BSImagespaceShaderWaterRainHeightmap* BSImagespaceShaderWaterRainHeightmap::DeletingDtor(unsigned int freeFlags /* src: GUESS (high) */) {
     SKD_FN(141509a10);
     this->Destruct_1415647f0();
     // bit 0 of the flag requests freeing the 0x1a8-byte object

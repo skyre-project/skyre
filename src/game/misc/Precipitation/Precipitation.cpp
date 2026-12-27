@@ -259,7 +259,7 @@ __int64 Precipitation::RenderMask(void* transformBlock /* src: GUESS (medium) wr
 }
 
 // sub_1404102d0  name: Precipitation::~Precipitation  // src: COMMONLIB (vtable slot 0x0: virtual ~Precipitation())
-Precipitation* Precipitation::DeletingDtor(char freeFlags /* src: GUESS (medium) */) {
+Precipitation* Precipitation::DeletingDtor(unsigned int freeFlags /* src: GUESS (medium) */) {
     SKD_FN(1404102d0);
     (*(void**)this) = Precipitation_vftable;
     BSGeometry* ref = this->currentPrecip;  // src: GUESS (medium)

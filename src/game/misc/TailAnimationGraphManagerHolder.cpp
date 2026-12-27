@@ -151,7 +151,7 @@ void TailAnimationGraphManagerHolder::DetachWeaponManagerImpl(void* queryRef /* 
 }
 
 // sub_140557240  name: TailAnimationGraphManagerHolder::`scalar deleting destructor'  // src: LE_MAP (??_GTailAnimationGraphManagerHolder@@UAEPAXI@Z, matched by vtable slot 0x0 of TailAnimationGraphManagerHolder)
-TailAnimationGraphManagerHolder* TailAnimationGraphManagerHolder::DeletingDtor(char flag /* src: GUESS (low) (bit 0 requests free) */) {
+TailAnimationGraphManagerHolder* TailAnimationGraphManagerHolder::DeletingDtor(unsigned int flag /* src: GUESS (low) (bit 0 requests free) */) {
     SKD_FN(140557240);
     void** vptrSlot = (void**)this;  // src: GUESS (medium) (points at the vptr; written twice below)
     *vptrSlot = TailAnimationGraphManagerHolder_vftable;

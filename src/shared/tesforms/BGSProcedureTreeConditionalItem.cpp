@@ -36,7 +36,7 @@ void* BGSProcedureTreeConditionalItem::Destruct() {
 
 // sub_140458ef0  name: BGSProcedureTreeConditionalItem::`scalar deleting destructor'  // src: FO4_PDB (order: between 140458e70 and 140458f40; bytes partly alike, no other candidate close, 2 direct neighbours paired; FO4 size 110, here 76)
 // sub_140458ef0: scalar deleting destructor for BGSProcedureTreeConditionalItem (size 0x10)
-BGSProcedureTreeConditionalItem* BGSProcedureTreeConditionalItem::DeletingDtor(char flags /* src: GUESS (medium) (bit 0 = free memory after destruction) */) {
+BGSProcedureTreeConditionalItem* BGSProcedureTreeConditionalItem::DeletingDtor(unsigned int flags /* src: GUESS (medium) (bit 0 = free memory after destruction) */) {
     SKD_FN(140458ef0);
     *(void**)this = BGSProcedureTreeConditionalItem_vftable;
     TESCondition_dtor(&this->conditions);

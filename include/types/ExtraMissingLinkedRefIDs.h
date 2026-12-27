@@ -34,7 +34,7 @@ struct ExtraMissingLinkedRefIDs : public BSExtraData {
     clib::ExtraMissingLinkedRefIDs__Array entries; // 10  Array
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BSExtraData* DeletingDtor(char deleteFlag /* src: GUESS (medium) */);       // sub_14017d1c0
+    SKD_METHOD BSExtraData* DeletingDtor(unsigned int deleteFlag /* src: GUESS (medium) */);       // sub_14017d1c0
     SKD_METHOD void Append(BGSKeyword* elemA /* src: GUESS (medium) */, unsigned int elemB /* src: GUESS (medium) */); // sub_1401893c0
 };
 

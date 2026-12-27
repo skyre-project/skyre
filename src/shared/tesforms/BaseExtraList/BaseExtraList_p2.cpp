@@ -446,7 +446,7 @@ unsigned long long BaseExtraList::sub_140173ee0() {
 
 // sub_14017c090  name: BaseExtraList::__vecDelDtor  // src: GUESS (confidence: high) (scalar deleting dtor, vtbl slot 0)
 // Scalar deleting dtor: base dtor, then sized delete (0x18) when flag bit 0 is set; returns this.
-BaseExtraList* BaseExtraList::Destruct_14017c090(unsigned char flags /* src: GUESS (high) */) {
+BaseExtraList* BaseExtraList::Destruct_14017c090(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(14017c090);
     this->Destruct();
     // bit 0 selects sized delete of the 0x18-byte object

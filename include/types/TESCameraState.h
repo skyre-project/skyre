@@ -51,7 +51,7 @@ struct TESCameraState : public BSIntrusiveRefCounted {
     uint32_t pad1C;                           // 1C  std::uint32_t
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD TESCameraState* DeletingDtor(char flags /* src: GUESS (high) */);       // sub_140249fd0
+    SKD_METHOD TESCameraState* DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_140249fd0
     SKD_METHOD void Update_14024a090(void* a2__p);      // sub_14024a090
 };
 

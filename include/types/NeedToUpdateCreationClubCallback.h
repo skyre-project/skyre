@@ -29,7 +29,7 @@ struct NeedToUpdateCreationClubCallback : public IMessageBoxCallback {
     // flat union member was: const NeedToUpdateCreationClubCallback_vtbl* vtbl; // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD NeedToUpdateCreationClubCallback* DeletingDtor(char flags /* src: GUESS (high) */);       // sub_14095e670
+    SKD_METHOD NeedToUpdateCreationClubCallback* DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_14095e670
 };
 
 static_assert(sizeof(NeedToUpdateCreationClubCallback) == 0x10, "NeedToUpdateCreationClubCallback layout");

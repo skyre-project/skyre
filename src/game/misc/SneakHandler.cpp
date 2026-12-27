@@ -43,7 +43,7 @@ extern "C" UserEvents* DAT_1432048d0;
 
 // sub_1407b1d80  name: SneakHandler::~SneakHandler  // src: COMMONLIB (vtable slot 0x0: ~SneakHandler() override)
 // PlayerInputHandler scalar deleting destructor: set vtable, optionally free (size 0x10), return this.
-SneakHandler* SneakHandler::DeletingDtor(char freeMemory /* src: GUESS (high) */) {
+SneakHandler* SneakHandler::DeletingDtor(unsigned int freeMemory /* src: GUESS (high) */) {
     SKD_FN(1407b1d80);
     *((void**)this) = PlayerInputHandler_vftable;
     // bit 0 set: scalar deleting destructor frees the 0x10-byte object

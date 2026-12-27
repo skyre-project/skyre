@@ -315,7 +315,7 @@ __int64 BGSBodyPartData::QueueModelsImpl(__int64 ctx /* src: GUESS (low) */, uns
 
 // sub_14038c590  name: BGSBodyPartData::~BGSBodyPartData  // src: COMMONLIB (vtable slot 0x0: ~BGSBodyPartData() override)
 // Destructor for BGSBodyPartData-derived object: resets vtables, frees 6 slot pointers, optional delete.
-BGSBodyPartData* BGSBodyPartData::DeletingDtor(char freeSelf /* src: GUESS (high) */) {
+BGSBodyPartData* BGSBodyPartData::DeletingDtor(unsigned int freeSelf /* src: GUESS (high) */) {
     SKD_FN(14038c590);
     (*(void**)this) = BGSBodyPartData_vftable;
     BGSBodyPart** slot = this->parts;  // src: GUESS (medium) walks the 6 part pointers

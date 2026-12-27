@@ -99,7 +99,7 @@ struct Pathing {
     SKD_METHOD float GetWaterHeight(void* location /* src: GUESS (medium) */); // sub_1404da980
     SKD_METHOD unsigned int GetPathingCell(float* location /* src: GUESS (high) */, long long* recordHandle /* src: GUESS (medium) */, long long* cellOut /* src: GUESS (medium) */);           // sub_1404dad80
     SKD_METHOD BSEventNotifyControl ProcessEvent(void* evt__p);          // sub_1404dbad0
-    SKD_METHOD Pathing* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_1404df070
+    SKD_METHOD Pathing* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1404df070
     SKD_METHOD bool GetPathingCell(void* b, TESObjectCELL* cell /* src: GUESS (high) */, TESWorldSpace* worldSpace /* src: GUESS (high) */, void* e); // sub_1404db070
     SKD_METHOD void* MakePathingLocation(Struct_1411b6f20* result /* src: GUESS (medium) */, TESObjectREFR* owner /* src: GUESS (low) */); // sub_1404d7280
     SKD_METHOD void* MakePathingLocation(void* out /* src: GUESS (medium) */, void* locationData /* src: GUESS (low) */, TESForm* form /* src: GUESS (medium) */); // sub_1404d74c0

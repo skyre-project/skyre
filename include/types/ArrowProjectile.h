@@ -286,7 +286,7 @@ struct ArrowProjectile : public MissileProjectile {
     SKD_METHOD long long UpdateImpl_1407de080(float delta /* src: GUESS (high) */); // sub_1407de080
     SKD_METHOD void SaveGame_1407de120(BGSSaveGameBuffer* apSaveGameBuffer /* name src: FO4_PDB */); // sub_1407de120
     SKD_METHOD unsigned long long Handle3DLoaded_1407de270(); // sub_1407de270
-    SKD_METHOD void* DeletingDtor(char deleteFlag /* src: GUESS (high) */);       // sub_1407de750
+    SKD_METHOD void* DeletingDtor(unsigned int deleteFlag /* src: GUESS (high) */);       // sub_1407de750
     SKD_METHOD float GetWeaponSpeedMult_1407ddfa0();    // sub_1407ddfa0
     SKD_METHOD bool ShouldBeLimited_1407ddfe0();        // sub_1407ddfe0
 };

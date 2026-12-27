@@ -107,7 +107,7 @@ struct bhkHeightFieldShape : public bhkShape {
     // flat union member was: const bhkHeightFieldShape_vtbl* vtbl;         // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD bhkHeightFieldShape* DeletingDtor(char a2);       // sub_1410b1b30
+    SKD_METHOD bhkHeightFieldShape* DeletingDtor(unsigned int a2);       // sub_1410b1b30
     SKD_METHOD void** Destruct_1410ec530();             // sub_1410ec530
 };
 

@@ -65,7 +65,7 @@ struct BGSProcedureSay : public BGSProcedureTyped {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void Process(char* dataPtr /* src: GUESS (low) */); // sub_140482fb0
-    SKD_METHOD BGSProcedureSay* DeletingDtor(char shouldFree /* src: GUESS (medium) */);       // sub_140483670
+    SKD_METHOD BGSProcedureSay* DeletingDtor(unsigned int shouldFree /* src: GUESS (medium) */);       // sub_140483670
     static SKD_METHOD void InitSDM();                       // sub_140483380
 };
 

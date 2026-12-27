@@ -47,7 +47,7 @@ struct MenuOpenHandler : public MenuEventHandler {
     uint32_t unk14;                           // 14  std::uint32_t
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD MenuOpenHandler* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_140960c20
+    SKD_METHOD MenuOpenHandler* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140960c20
     SKD_METHOD unsigned int ProcessButton_140961580(ButtonEvent* event /* src: GUESS (high) */); // sub_140961580
     SKD_METHOD unsigned long long ProcessKinect(Opaque_140961a90_event* event /* src: GUESS (high) */);           // sub_140961a90
     SKD_METHOD unsigned int CanProcess_140962180(InputEvent* event /* src: GUESS (high) */); // sub_140962180

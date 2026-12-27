@@ -112,7 +112,7 @@ unsigned int PathSmootherRayCastUsePreferredTris::CheckSegmentAgainstNavMesh(cha
 
 // sub_14120dde0  name: PathSmootherRayCastUsePreferredTris::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IPathSmootherRayCast; the LE vtable of the class has the same number of slots and this function there; 2 of 2 other sourced functions in this slot have the name)
 // IPathSmootherRayCast scalar deleting dtor: set vtable, optional sized delete(this, 16).
-PathSmootherRayCastUsePreferredTris* PathSmootherRayCastUsePreferredTris::DeletingDtor(char flags /* src: GUESS (medium) */) {
+PathSmootherRayCastUsePreferredTris* PathSmootherRayCastUsePreferredTris::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14120dde0);
     // Install the IPathSmootherRayCast vtable.
     *(void**)this = IPathSmootherRayCast_vftable;

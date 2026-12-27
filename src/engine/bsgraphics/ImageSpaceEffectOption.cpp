@@ -27,7 +27,7 @@ static_assert(sizeof(Struct_14052f6a0_data) == 0x8, "Struct_14052f6a0_data layou
 
 // sub_141552080  name: ImageSpaceEffectOption::~ImageSpaceEffectOption  // src: COMMONLIB (vtable slot 0x0: ~ImageSpaceEffectOption() override)
 // sub_141552080: reset NiTArray<bool> vtable at +0x90, release +0x98 array, teardown; optional free (size 0xA8) on bit0.
-ImageSpaceEffectOption* ImageSpaceEffectOption::DeletingDtor(char a2) {
+ImageSpaceEffectOption* ImageSpaceEffectOption::DeletingDtor(unsigned int a2) {
     SKD_FN(141552080);
     try {
         *(void**)(&this->options) = NiTArray_bool_NiTMallocInterface_bool_vftable;

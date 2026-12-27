@@ -134,7 +134,7 @@ struct NiTriStrips : public NiTriBasedGeom {
     SKD_METHOD NiTriStrips* Create_140f19c50(unsigned short numPoints /* src: GUESS (low) */, NiPoint3* dataPtr /* src: GUESS (low) */, short stripCount /* src: GUESS (low) */, unsigned short arg5 /* src: GUESS (low) */, void* arg6 /* src: GUESS (low) */, void* arg7 /* src: GUESS (low) */); // sub_140f19c50
     SKD_METHOD NiTriStrips* Destruct(NiSkinInstance* pkModelData /* name src: FO4_PDB */);           // sub_140f19d30
     SKD_METHOD NiTriStrips* Construct_140f19d60();      // sub_140f19d60
-    SKD_METHOD NiTriStrips* DeletingDtor(char a2);       // sub_140f19e40
+    SKD_METHOD NiTriStrips* DeletingDtor(unsigned int a2);       // sub_140f19e40
     static SKD_METHOD NiTriStrips* CreateObject();      // sub_140f194a0
     static SKD_METHOD NiTriStrips* Create_140f19d90();  // sub_140f19d90
 };

@@ -30,7 +30,7 @@ struct AttackWinEndHandler : public IHandlerFunctor {
     // flat union member was: const AttackWinEndHandler_vtbl* vtbl;         // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD AttackWinEndHandler* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_1407d39d0
+    SKD_METHOD AttackWinEndHandler* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1407d39d0
     SKD_METHOD bool executeHandler_1407cc610(Actor* a2); // sub_1407cc610
 };
 

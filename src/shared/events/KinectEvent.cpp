@@ -9,7 +9,7 @@ extern "C" char DAT_1419350d0[];
 extern "C" char vtbl_141a23c20[];
 
 // sub_140cfa560  name: KinectEvent::~KinectEvent  // src: COMMONLIB (vtable slot 0x0: ~KinectEvent() override)
-KinectEvent* KinectEvent::DeletingDtor(char flags /* src: GUESS (medium) */) {
+KinectEvent* KinectEvent::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140cfa560);
     // destroy the two embedded members at +0x28 and +0x18
     BSFixedString_Release(&this->heard);

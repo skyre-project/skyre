@@ -26,7 +26,7 @@ char IPathingNodeGenerator::AddPathingNode(Struct_1412418c0* arLocation /* name 
 }
 
 // sub_141243bd0  name: IPathingNodeGenerator::`scalar deleting destructor'  // src: FO4_PDB (IPathingNodeGenerator::`scalar deleting destructor', vtable sim 0.73)
-IPathingNodeGenerator* IPathingNodeGenerator::DeletingDtor(char flags /* src: GUESS (medium) */) {
+IPathingNodeGenerator* IPathingNodeGenerator::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(141243bd0);
     *(void**)this = IPathingNodeGenerator_vftable;
     if ((flags & 1) != 0)

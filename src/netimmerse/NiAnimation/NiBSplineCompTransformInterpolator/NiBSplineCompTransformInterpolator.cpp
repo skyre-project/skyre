@@ -335,7 +335,7 @@ unsigned int NiBSplineCompTransformInterpolator::Update(float keyTime /* src: GU
 
 // sub_140f7a290  name: NiBSplineCompTransformInterpolator::~NiBSplineCompTransformInterpolator  // src: FNV_XBOX_PDB (vtable slot 0x0 of NiBSplineCompTransformInterpolator, by order between named slots)
 // sub_140f7a290: calls sub_140f977d0; if (a2 & 1) calls sub_1415a743c(a1, 0x78); returns a1.
-long long NiBSplineCompTransformInterpolator::DeletingDtor(char a2) {
+long long NiBSplineCompTransformInterpolator::DeletingDtor(unsigned int a2) {
     SKD_FN(140f7a290);
     ((NiBSplineInterpolator*)this)->Destruct();
     if ((a2 & 1) != 0)

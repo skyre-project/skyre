@@ -42,7 +42,7 @@ long long BGSAction::Destruct() {
 
 // sub_140389080  name: BGSAction::~BGSAction  // src: COMMONLIB (vtable slot 0x0: ~BGSAction() override)
 // BGSAction scalar deleting dtor: set vptr, base/member dtors, conditional sized free (0x30)
-BGSAction* BGSAction::DeletingDtor(char flags /* src: GUESS (medium) */) {
+BGSAction* BGSAction::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140389080);
     *(void**)this = BGSAction_vftable;
     ((void (*)(void*))TESForm_ClearData)(this);

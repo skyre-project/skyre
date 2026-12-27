@@ -307,7 +307,7 @@ NiPSysColliderManager* NiPSysColliderManager::Construct_140faa030() {
 }
 
 // sub_140faa120  name: NiPSysColliderManager::`scalar deleting destructor'  // src: LE_MAP (??_GNiPSysColliderManager@@UAEPAXI@Z, API3 amb_w1 Haiku 5.5 pick c1 (vtinherit, matcher candidates, single-name LE address; class precision on held-out truth 588/588 with truth among candidates, 625/625 counting CommonLib-vs-LE naming differences); was: NiPSysColliderManager::~NiPSysColliderManager (src: FNV_XBOX_PDB))
-NiPSysColliderManager* NiPSysColliderManager::DeletingDtor(char a2) {
+NiPSysColliderManager* NiPSysColliderManager::DeletingDtor(unsigned int a2) {
     SKD_FN(140faa120);
     NiPSysCollider* v = this->colliders;
     if (v && _InterlockedExchangeAdd((volatile long*)(&v->_refCount), -1) == 1)

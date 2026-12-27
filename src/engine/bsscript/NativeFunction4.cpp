@@ -219,7 +219,7 @@ struct Guard {
 
 // sub_140a0d270  name: BSScript::NativeFunction4<Actor,bool,bool,BGSListForm *,bool,bool>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of BSScript::IFunction; 295 of 295 other sourced functions in this slot have the name)
 // sub_140a0d270: scalar deleting thunk; base dtor, then sized free (0x58) if flag bit 0 set; returns this.
-NativeFunction4* NativeFunction4::DeletingDtor_Actor(char flags /* src: GUESS (high) */) {
+NativeFunction4* NativeFunction4::DeletingDtor_Actor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(140a0d270);
     BSScript_NF_util_NativeFunctionBase_dtor((BSScript__NF_util__NativeFunctionBase*)this);
     if ((flags & 1) != 0)
@@ -311,7 +311,7 @@ bool NativeFunction4::MarshallAndDispatch(void* base /* src: GUESS (medium) */, 
 }
 
 // sub_140a1a540  name: BSScript::NativeFunction6<BGSMessage,void,BSFixedString const & __ptr64,float,float,int,BSFixedString const & __ptr64,int>::`scalar deleting destructor'  // src: FO4_PDB (BSScript::NativeFunction6<BGSMessage,void,BSFixedString const & __ptr64,float,float,int,BSFixedString const & __ptr64,int>::`scalar deleting destructor', tufill sim 0.74)
-NativeFunction4* NativeFunction4::Destruct_140a1a540(unsigned char flags) {
+NativeFunction4* NativeFunction4::Destruct_140a1a540(unsigned int flags) {
     SKD_FN(140a1a540);
     BSScript_NF_util_NativeFunctionBase_dtor((BSScript__NF_util__NativeFunctionBase*)this);
     // bit 0 requests freeing the object itself (size 0x58)
@@ -402,7 +402,7 @@ unsigned int NativeFunction4::Invoke(int* selfHandle /* src: GUESS (medium) hand
 
 // sub_140a2aa30  name: BSScript::NativeFunction4<BSScript::StaticFunctionTag,Actor * __ptr64,float,float,float,float>::`scalar deleting destructor'  // src: FO4_PDB (BSScript::NativeFunction4<BSScript::StaticFunctionTag,Actor * __ptr64,float,float,float,float>::`scalar deleting destructor', vtable sim 0.74)
 // sub_140a2aa30: scalar deleting dtor (base dtor, then conditional free of 0x58-byte object)
-NativeFunction4* NativeFunction4::DeletingDtor_Global_FloatFloatFloatFloat_ToActor(char deleteFlags /* src: GUESS (medium) */) {
+NativeFunction4* NativeFunction4::DeletingDtor_Global_FloatFloatFloatFloat_ToActor(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(140a2aa30);
     BSScript_NF_util_NativeFunctionBase_dtor((BSScript__NF_util__NativeFunctionBase*)this);
     // bit 0 of the flags requests freeing the 0x58-byte object
@@ -413,7 +413,7 @@ NativeFunction4* NativeFunction4::DeletingDtor_Global_FloatFloatFloatFloat_ToAct
 
 // sub_140a2aa70  name: BSScript::NativeFunction4<BSScript::StaticFunctionTag,void,bool,bool,float,float>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of BSScript::IFunction; 288 of 288 other functions with a known name in this slot have it; the LE vtable of the class too)
 // sub_140a2aa70: scalar deleting destructor; calls base dtor, frees 0x58-byte object if flag bit 0 set, returns this.
-NativeFunction4* NativeFunction4::DeletingDtor_Global_BoolBoolFloatFloat(char freeFlag /* src: GUESS (medium) */) {
+NativeFunction4* NativeFunction4::DeletingDtor_Global_BoolBoolFloatFloat(unsigned int freeFlag /* src: GUESS (medium) */) {
     SKD_FN(140a2aa70);
     BSScript_NF_util_NativeFunctionBase_dtor((BSScript__NF_util__NativeFunctionBase*)this);
     if ((freeFlag & 1) != 0)
@@ -423,7 +423,7 @@ NativeFunction4* NativeFunction4::DeletingDtor_Global_BoolBoolFloatFloat(char fr
 
 // sub_140a2aab0  name: BSScript::NativeFunction4<BSScript::StaticFunctionTag,bool,TESObjectREFR *,BSFixedString const &,TESObjectREFR *,BSFixedString const &>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of BSScript::IFunction; 295 of 295 other sourced functions in this slot have the name)
 // sub_140a2aab0: scalar deleting destructor (dtor, then sized delete if flag bit0 set), returns this
-NativeFunction4* NativeFunction4::DeletingDtor_Global_TESObjectREFRStringTESObjectREFRString_ToBool(char flags /* src: GUESS (medium) */) {
+NativeFunction4* NativeFunction4::DeletingDtor_Global_TESObjectREFRStringTESObjectREFRString_ToBool(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140a2aab0);
     BSScript_NF_util_NativeFunctionBase_dtor((BSScript__NF_util__NativeFunctionBase*)this);
     // bit0 requests freeing the object itself (sized delete, 0x58 bytes)
@@ -481,7 +481,7 @@ bool NativeFunction4::InvokeFloat4(void* unusedArg /* src: GUESS (low) */, void*
 }
 
 // sub_140a55b90  name: BSScript::NativeFunction4<TESObjectREFR,TESObjectREFR *,TESForm *,unsigned int,bool,bool>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of BSScript::IFunction; 295 of 295 other sourced functions in this slot have the name)
-NativeFunction4* NativeFunction4::DeletingDtor_TESObjectREFR_TESFormUIntBoolBool_ToTESObjectREFR(char flags /* src: GUESS (medium) */) {
+NativeFunction4* NativeFunction4::DeletingDtor_TESObjectREFR_TESFormUIntBoolBool_ToTESObjectREFR(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140a55b90);
     BSScript_NF_util_NativeFunctionBase_dtor((BSScript__NF_util__NativeFunctionBase*)this);
     if ((flags & 1) != 0)
@@ -491,7 +491,7 @@ NativeFunction4* NativeFunction4::DeletingDtor_TESObjectREFR_TESFormUIntBoolBool
 
 // sub_140a55bd0  name: BSScript::NativeFunction4<TESObjectREFR,bool,float,float,float,float>::`scalar deleting destructor'  // src: FO4_PDB (BSScript::NativeFunction4<TESObjectREFR,bool,float,float,float,float>::`scalar deleting destructor', vtable sim 0.74)
 // sub_140a55bd0: scalar deleting destructor (base dtor, then sized free of 0x58 bytes if flag bit0 set); returns this.
-NativeFunction4* NativeFunction4::DeletingDtor_TESObjectREFR_FloatFloatFloatFloat_ToBool(char flags /* src: GUESS (medium) */) {
+NativeFunction4* NativeFunction4::DeletingDtor_TESObjectREFR_FloatFloatFloatFloat_ToBool(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140a55bd0);
     // base destructor runs first, then the object is freed only when bit0 requests it
     BSScript_NF_util_NativeFunctionBase_dtor((BSScript__NF_util__NativeFunctionBase*)this);
@@ -502,7 +502,7 @@ NativeFunction4* NativeFunction4::DeletingDtor_TESObjectREFR_FloatFloatFloatFloa
 
 // sub_140a55c10  name: BSScript::NativeFunction4<TESObjectREFR,bool,TESForm * __ptr64,unsigned int,bool,TESObjectREFR * __ptr64>::`scalar deleting destructor'  // src: FO4_PDB (BSScript::NativeFunction4<TESObjectREFR,bool,TESForm * __ptr64,unsigned int,bool,TESObjectREFR * __ptr64>::`scalar deleting destructor', vtable sim 0.74)
 // sub_140a55c10: calls sub_1414aa340(self); if (flags & 1) sub_1415a743c(self, 0x58); returns self.
-NativeFunction4* NativeFunction4::DeletingDtor_TESObjectREFR_TESFormUIntBoolTESObjectREFR_ToBool(unsigned char flags) {
+NativeFunction4* NativeFunction4::DeletingDtor_TESObjectREFR_TESFormUIntBoolTESObjectREFR_ToBool(unsigned int flags) {
     SKD_FN(140a55c10);
     BSScript_NF_util_NativeFunctionBase_dtor((BSScript__NF_util__NativeFunctionBase*)this);
     if ((flags & 1) != 0)

@@ -170,7 +170,7 @@ unsigned PathingRequestFlyAction::GetStaticTypeID() {
 
 // sub_1404f5ec0  name: PathingRequestFlyAction::~PathingRequestFlyAction  // src: GUESS (confidence: high) (vtable slot 0 of PathingRequestFlyAction; calls destructor sub_1404e3290, frees 0x160 bytes when flags&1)
 // Destructor-style helper: calls sub_1404e3290(this), then if (flags & 1) calls sub_1415a743c(this, 0x160); returns this.
-PathingRequestFlyAction* PathingRequestFlyAction::DeletingDtor(char flags /* src: GUESS (medium) */) {
+PathingRequestFlyAction* PathingRequestFlyAction::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1404f5ec0);
     PathingRequest_dtor(this);  // src: GUESS (low)
     if ((flags & 1) != 0)

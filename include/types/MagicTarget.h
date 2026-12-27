@@ -65,7 +65,7 @@ struct MagicTarget {
     uint32_t pad14;                           // 14  std::uint32_t
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD long long DeletingDtor(char deleteFlags /* src: GUESS (medium) */);       // sub_14017df70
+    SKD_METHOD long long DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */);       // sub_14017df70
     SKD_METHOD void** Destruct();                       // sub_1405d0d60
     SKD_METHOD void Dispel(TESBoundObject* key /* src: GUESS (medium) */, unsigned char flag /* src: GUESS (medium) */);                // sub_1405d0db0
     SKD_METHOD bool Dispel(SpellItem* key /* src: GUESS (medium) */, int* id /* src: GUESS (medium) */, ActiveEffect* other /* src: GUESS (medium) */);                 // sub_1405d0ed0

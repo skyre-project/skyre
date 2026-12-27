@@ -10,7 +10,7 @@ extern "C" unsigned int PatrolRefData_dtor(void* a);  // 1404a1270
 
 // sub_14017d550  name: ExtraPatrolRefData::~ExtraPatrolRefData  // src: COMMONLIB (vtable slot 0x0: virtual ~ExtraPatrolRefData())
 // sub_14017d550: conditional sized release of self (calls sub_1401860c0, then sub_1415a743c(self, 0x18) if flags&1); returns self. (src: GUESS (low))
-long long ExtraPatrolRefData::DeletingDtor(char flags /* src: GUESS (medium) */) {
+long long ExtraPatrolRefData::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14017d550);
     ExtraPatrolRefData* self /* src: GUESS (high) */ = this;
     self->Destruct();

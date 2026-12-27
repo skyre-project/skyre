@@ -393,7 +393,7 @@ __int64 BGSMusicPaletteTrack::DoFinish(unsigned char immediate /* src: GUESS (me
 
 // sub_140325490  name: BGSMusicPaletteTrack::~BGSMusicPaletteTrack  // src: COMMONLIB (vtable slot 0x0: ~BGSMusicPaletteTrack() override)
 // sub_140325490: scalar deleting dtor (vector-destruct +0x20 array, base dtor, optional delete)
-BGSMusicPaletteTrack* BGSMusicPaletteTrack::DeletingDtor(char a2) {
+BGSMusicPaletteTrack* BGSMusicPaletteTrack::DeletingDtor(unsigned int a2) {
     SKD_FN(140325490);
     CRT_EHVectorDestructorIterator(this->layers, 0x18, 3, BGSMusicPaletteTrack_dtor_25320);
     this->Destruct();

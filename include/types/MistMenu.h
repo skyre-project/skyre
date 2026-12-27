@@ -90,7 +90,7 @@ struct MistMenu : public IMenu, public SimpleAnimationGraphManagerHolder {
     SKD_METHOD char ProcessMouseMove(char* args /* src: GUESS (low) */); // sub_140965340
     SKD_METHOD unsigned char InitLogo(float self /* src: GUESS (medium) */, float* rotationOut /* src: GUESS (medium) */, float* translation /* src: GUESS (medium) */, char* def /* src: GUESS (medium) */);              // sub_140965e80
     SKD_METHOD void InitCamera(char* a2);               // sub_140966320
-    SKD_METHOD MistMenu* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_140966be0
+    SKD_METHOD MistMenu* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140966be0
     SKD_METHOD void Destruct();                         // sub_140964980
     SKD_METHOD char ProcessThumbstick(ButtonEvent* event /* src: GUESS (high) */); // sub_140965280
     SKD_METHOD void RotateModel(float angleDelta /* src: GUESS (medium) */);     // sub_1409666f0

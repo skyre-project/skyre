@@ -7,7 +7,7 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 
 // sub_1404e0860  name: BSPathingCell::~BSPathingCell  // src: COMMONLIB (vtable slot 0x0: virtual ~BSPathingCell())
 // BSPathingCell scalar deleting destructor: set vptr; if (flags & 1) free(this, 0x10); return this.
-BSPathingCell* BSPathingCell::DeletingDtor(char flags /* src: GUESS (medium) */) {
+BSPathingCell* BSPathingCell::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1404e0860);
     // Store the BSPathingCell vtable pointer into the object.
     *((void**)this) = BSPathingCell_vftable;

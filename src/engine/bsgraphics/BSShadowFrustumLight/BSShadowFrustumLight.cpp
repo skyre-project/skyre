@@ -341,7 +341,7 @@ void BSShadowFrustumLight::SetLight_141587ae0(NiLight* light /* src: GUESS (medi
 }
 
 // sub_141587ef0  name: BSShadowFrustumLight::~BSShadowFrustumLight  // src: COMMONLIB (vtable slot 0x0: ~BSShadowFrustumLight() override)
-BSShadowFrustumLight* BSShadowFrustumLight::DeletingDtor(char deleteFlags /* src: GUESS (medium) */) {
+BSShadowFrustumLight* BSShadowFrustumLight::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(141587ef0);
     // vptr reset to the BSShadowFrustumLight vtable before teardown
     *(void**)this = BSShadowFrustumLight_vftable;

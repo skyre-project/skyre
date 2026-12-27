@@ -36,7 +36,7 @@ struct TESTexture1024 : public TESTexture {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD TESTexture1024* Construct();             // sub_140309b20
-    SKD_METHOD TESTexture1024* DeletingDtor(char flags);       // sub_140309cf0
+    SKD_METHOD TESTexture1024* DeletingDtor(unsigned int flags);       // sub_140309cf0
 };
 
 static_assert(sizeof(TESTexture1024) == 0x10, "TESTexture1024 layout");

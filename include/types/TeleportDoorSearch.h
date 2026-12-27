@@ -55,7 +55,7 @@ struct TeleportDoorSearch : public AStarSearch {
     SKD_METHOD bool BuildNodePath(unsigned* startHandle /* src: GUESS (medium) */, unsigned* goalHandle /* src: GUESS (medium) */, Struct_1404e48b0* outPath /* src: GUESS (medium) */, int mode /* src: GUESS (medium) */, float cost /* src: GUESS (medium) */, long long callback /* src: GUESS (medium) */, unsigned flags /* src: GUESS (medium) */); // sub_1404e48b0
     SKD_METHOD char GetNodeConnections(Struct_1404e4cf0* ctx /* src: GUESS (low) */, unsigned int* allocState /* src: GUESS (low) */); // sub_1404e4cf0
     SKD_METHOD char IsGoalNode(Struct_1404e51f0* query /* src: GUESS (low) */);   // sub_1404e51f0
-    SKD_METHOD TeleportDoorSearch* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_1404e5c60
+    SKD_METHOD TeleportDoorSearch* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1404e5c60
     SKD_METHOD bool AdvanceBucketQueue();               // sub_1404e6460
     SKD_METHOD void FlattenResultList(void* head__p, clib::BSTArray<void>* outA /* src: GUESS (low) */, clib::BSTArray<void>* outB /* src: GUESS (low) */); // sub_1404e5300
 };

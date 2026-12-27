@@ -56,7 +56,7 @@ struct CellLoaderTask : public IOTask {
     SKD_METHOD long long Run_1402a12e0();               // sub_1402a12e0
     SKD_METHOD long long Finish_1402a1460();            // sub_1402a1460
     SKD_METHOD unsigned long long PostProcess_1402a1500(); // sub_1402a1500
-    SKD_METHOD CellLoaderTask* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_1402a2d20
+    SKD_METHOD CellLoaderTask* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1402a2d20
 };
 
 static_assert(sizeof(CellLoaderTask) == 0x40, "CellLoaderTask layout");

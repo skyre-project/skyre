@@ -9,7 +9,7 @@ extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 // sub_140ce90a0  name: IMemoryHeap::~IMemoryHeap  // src: COMMONLIB (vtable slot 0x0: ~IMemoryHeap() override = default)
 // sub_140ce90a0 -- scalar deleting destructor of a small (8-byte) memory-store object:
 // run the base destructor, then free the object when flags&1.
-IMemoryHeap* IMemoryHeap::DeletingDtor(char flags) {
+IMemoryHeap* IMemoryHeap::DeletingDtor(unsigned int flags) {
     SKD_FN(140ce90a0);
     IMemoryHeap_dtor_ebe10(this);
     if (flags & 1) operator_delete_sized(this, 8);

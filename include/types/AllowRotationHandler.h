@@ -31,7 +31,7 @@ struct AllowRotationHandler : public IHandlerFunctor {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD char executeHandler(Actor* handle /* src: GUESS (medium) */); // sub_1407ce850
-    SKD_METHOD AllowRotationHandler* DeletingDtor(char deleteFlag /* src: GUESS (medium) */);       // sub_1407d3790
+    SKD_METHOD AllowRotationHandler* DeletingDtor(unsigned int deleteFlag /* src: GUESS (medium) */);       // sub_1407d3790
 };
 
 static_assert(sizeof(AllowRotationHandler) == 0x10, "AllowRotationHandler layout");

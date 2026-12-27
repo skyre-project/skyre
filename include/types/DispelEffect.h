@@ -63,7 +63,7 @@ struct DispelEffect : public ActiveEffect {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD DispelEffect* Construct(TESObjectREFR* apCaster /* name src: FO4_PDB */, MagicItem* apSpell /* name src: FO4_PDB */, long long apEffect /* name src: FO4_PDB */);           // sub_1405c64f0
-    SKD_METHOD DispelEffect* DeletingDtor(char flags /* src: GUESS (high) */);       // sub_1405c67e0
+    SKD_METHOD DispelEffect* DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_1405c67e0
     static SKD_METHOD DispelEffect* Instantiate(TESObjectREFR* initA /* src: GUESS (low) */, MagicItem* initB /* src: GUESS (low) */, long long initC /* src: GUESS (low) */); // sub_1405c6520
 };
 

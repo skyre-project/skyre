@@ -173,7 +173,7 @@ void* ConcreteExplosionFactory::Create(char* arData /* name src: FO4_PDB */) {
 
 // sub_14064b310  name: ConcreteExplosionFactory<ChainExplosion,1>::`scalar deleting destructor'  // src: LE_MAP (??_G?$ConcreteExplosionFactory@VChainExplosion@@$00@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$ConcreteExplosionFactory@VChainExplosion@@$00)
 // ConcreteExplosionFactory<ChainExplosion,1> scalar deleting dtor: sets vptr, base dtor, optional delete(this,8).
-ConcreteExplosionFactory* ConcreteExplosionFactory::DeletingDtor_ChainExplosion(char deleteFlags /* src: GUESS (medium) */) {
+ConcreteExplosionFactory* ConcreteExplosionFactory::DeletingDtor_ChainExplosion(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(14064b310);
     try {
         *((void**)this) = ConcreteExplosionFactory_ChainExplosion_1_vftable;
@@ -220,7 +220,7 @@ __int64 ConcreteExplosionFactory::Create(__int64 arData /* name src: FO4_PDB */ 
 
 // sub_1407e34e0  name: ConcreteExplosionFactory<Explosion,0>::`scalar deleting destructor'  // src: LE_MAP (??_G?$ConcreteExplosionFactory@VExplosion@@$0A@@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$ConcreteExplosionFactory@VExplosion@@$0A@)
 // sub_1407e34e0: IExplosionFactory ctor (lazy-init guard globals, vtbl store, optional dtor-call on bit 0 of a2).
-ConcreteExplosionFactory* ConcreteExplosionFactory::DeletingDtor_Explosion(char flags /* src: GUESS (medium) */) {
+ConcreteExplosionFactory* ConcreteExplosionFactory::DeletingDtor_Explosion(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1407e34e0);
     if (!g_ConcreteExplosionFactory_Explosion_0_delete_flag) {
         g_ConcreteExplosionFactory_Explosion_0_delete_ptr = 0;

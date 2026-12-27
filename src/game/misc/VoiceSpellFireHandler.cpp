@@ -65,7 +65,7 @@ char VoiceSpellFireHandler::executeHandler(Actor* self /* src: GUESS (high) */) 
 
 // sub_1407d4780  name: VoiceSpellFireHandler::~VoiceSpellFireHandler  // src: COMMONLIB (vtable slot 0x0: ~VoiceSpellFireHandler() override)
 // IHandlerFunctor<Actor,BSFixedStringCI> scalar deleting destructor (vtable store, conditional free of 0x10 bytes).
-VoiceSpellFireHandler* VoiceSpellFireHandler::DeletingDtor(char flags) {
+VoiceSpellFireHandler* VoiceSpellFireHandler::DeletingDtor(unsigned int flags) {
     SKD_FN(1407d4780);
     *((void**)this) = IHandlerFunctor_Actor_BSFixedStringCI_vftable;
     // Bit 0 of flags is the "free storage" request from the deleting-destructor convention.

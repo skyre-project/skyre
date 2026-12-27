@@ -557,7 +557,7 @@ bool TESWaterForm::Activate(TESObjectREFR* targetRef /* src: GUESS (medium) */, 
 }
 
 // sub_1403078e0  name: TESWaterForm::~TESWaterForm  // src: COMMONLIB (vtable slot 0x0: ~TESWaterForm() override)
-TESWaterForm* TESWaterForm::DeletingDtor(char a2) {
+TESWaterForm* TESWaterForm::DeletingDtor(unsigned int a2) {
     SKD_FN(1403078e0);
     this->Destruct();
     if (a2 & 1) ((void (*)(void*, unsigned))operator_delete_sized)(this, 0x260);

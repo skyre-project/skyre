@@ -161,7 +161,7 @@ struct MovementControllerNPC {
     SKD_METHOD unsigned PostWarpToMessage(void* a2, unsigned* a3); // sub_140798d30
     SKD_METHOD int PostMessageA(unsigned long long* aspMessage /* name src: FO4_PDB */);     // sub_140798e20
     SKD_METHOD unsigned SendMessageA(MovementMessageFreezeDirection* callCtx /* src: GUESS (low) */);     // sub_140798ef0
-    SKD_METHOD MovementControllerNPC* DeletingDtor(char a2);       // sub_14079a7b0
+    SKD_METHOD MovementControllerNPC* DeletingDtor(unsigned int a2);       // sub_14079a7b0
     SKD_METHOD unsigned int GetControlsDriven_140796ac0(); // sub_140796ac0
     SKD_METHOD unsigned char ClearPendingMessagesOfType(unsigned int arg /* src: GUESS (low) */); // sub_140797c60
     SKD_METHOD char DoSetMotionDrivenFlight();          // sub_1407984d0

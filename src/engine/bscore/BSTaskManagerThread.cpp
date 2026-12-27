@@ -152,7 +152,7 @@ uint32_t BSTaskManagerThread::ThreadProc() {
 
 // sub_140fc4750  name: BSTaskManagerThread::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of BSThread; 4 of 4 other sourced functions in this slot have the name)
 // BSTaskThread teardown: reset vtable, CloseHandle x2, base cleanup, conditional free(size 0x70).
-BSTaskManagerThread* BSTaskManagerThread::DeletingDtor(char freeFlag /* src: GUESS (medium) */) {
+BSTaskManagerThread* BSTaskManagerThread::DeletingDtor(unsigned int freeFlag /* src: GUESS (medium) */) {
     SKD_FN(140fc4750);
     (*(void**)(this)) = BSTaskThread_vftable;
     CloseHandle(this->taskEventEventHandle);

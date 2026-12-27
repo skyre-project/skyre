@@ -135,7 +135,7 @@ struct BSFaceGenNiNode : public NiNode {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void Destruct();                         // sub_140439590
     SKD_METHOD void UpdateAllChildrenMorphData(bool a2); // sub_140439970
-    SKD_METHOD BSFaceGenNiNode* DeletingDtor(char deleteFlags /* src: GUESS (medium) */);       // sub_14043aba0
+    SKD_METHOD BSFaceGenNiNode* DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */);       // sub_14043aba0
     SKD_METHOD BSFaceGenNiNode* Construct();            // sub_140439500
     SKD_METHOD void UpdateFaceGenAnimation(char* updateRecord /* src: GUESS (high) */); // sub_14043a4e0
     SKD_METHOD void CopyFrom(BSFaceGenNiNode* dst /* src: GUESS (high) */, NiCloningProcess* ctx /* src: GUESS (low) */); // sub_140439450

@@ -425,7 +425,7 @@ void FOIslandActivationListener::entitySetMotionTypeCallback(void* a2) {
 }
 
 // sub_1403fd3e0  name: FOIslandActivationListener::`scalar deleting destructor'  // src: LE_MAP (??_GFOIslandActivationListener@@UAEPAXI@Z, matched by vtable slot 0x0 of FOIslandActivationListener)
-FOIslandActivationListener* FOIslandActivationListener::DeletingDtor(char flags) {
+FOIslandActivationListener* FOIslandActivationListener::DeletingDtor(unsigned int flags) {
     SKD_FN(1403fd3e0);
     (*(void**)&static_cast<hkpEntityListener&>(*this)) = hkpEntityListener_vftable;  // hkpEntityListener base vptr
     (*(void**)this) = hkpIslandActivationListener_vftable;  // own vptr

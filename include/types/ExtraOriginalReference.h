@@ -35,7 +35,7 @@ struct ExtraOriginalReference : public BSExtraData {
     uint32_t pad14;                           // 14  std::uint32_t
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD ExtraOriginalReference* DeletingDtor(char deleteFlags /* src: GUESS (medium) */);       // sub_14017d450
+    SKD_METHOD ExtraOriginalReference* DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */);       // sub_14017d450
 };
 
 static_assert(sizeof(ExtraOriginalReference) == 0x18, "ExtraOriginalReference layout");

@@ -53,7 +53,7 @@ void AttachDistant3DTask::PostProcess_140192e40() {
 }
 
 // sub_14019bda0  name: AttachDistant3DTask::~AttachDistant3DTask  // src: FNV_XBOX_PDB (vtable slot 0x0 of AttachDistant3DTask, by order between named slots)
-AttachDistant3DTask* AttachDistant3DTask::DeletingDtor(char flags /* src: GUESS (medium) */) {
+AttachDistant3DTask* AttachDistant3DTask::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14019bda0);
     try {
         BSFadeNode* refCounted = this->node;  // src: GUESS (medium)

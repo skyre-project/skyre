@@ -11,7 +11,7 @@ extern "C" char vtbl_1417ed3d0[];
 extern "C" uint32_t DAT_14219e55c;
 
 // sub_14018f610  name: ExtraPackage::~ExtraPackage  // src: COMMONLIB (vtable slot 0x0: ~ExtraPackage() override)
-void* ExtraPackage::DeletingDtor(char flags /* src: GUESS (medium) */) {
+void* ExtraPackage::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14018f610);
     ExtraPackage* self /* src: GUESS (high) */ = this;
     // Reset the vtable pointer to ExtraPackage's.

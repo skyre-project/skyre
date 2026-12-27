@@ -62,7 +62,7 @@ struct TESCustomPackageData : public TESPackageData {
     SKD_METHOD long long InitKeepAnEyeOnPackageData(TESObjectREFR* srcArg /* src: GUESS (low) */, char* refA__p /* src: GUESS (low) */, char* refB__p /* src: GUESS (low) */); // sub_14049f440
     SKD_METHOD void BuildWarnToLeaveProcedureTree();    // sub_14049f570
     SKD_METHOD void CreateEscortFollowerPackage(char* sourceRef /* src: GUESS (medium) */, char* callback /* src: GUESS (medium) */, float followDistance /* src: GUESS (low) */, float followRadius /* src: GUESS (low) */, bool flagSet /* src: GUESS (low) */, char flagByte /* src: GUESS (low) */); // sub_14049f9a0
-    SKD_METHOD TESCustomPackageData* DeletingDtor(char deleteFlags /* src: GUESS (high) */);       // sub_14049fec0
+    SKD_METHOD TESCustomPackageData* DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */);       // sub_14049fec0
     SKD_METHOD const char* GetName(void* apPackData__p); // sub_14049f2b0
     SKD_METHOD unsigned char SetName(long long apPackData /* name src: FO4_PDB */, long long acName /* name src: FO4_PDB */); // sub_14049f2f0
     SKD_METHOD void* Destruct();                        // sub_14049ee70

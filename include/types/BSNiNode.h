@@ -120,7 +120,7 @@ struct BSNiNode : public NiNode {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BSNiNode* Construct_141005040();         // sub_141005040
     SKD_METHOD BSNiNode* Construct_141005070(char* src /* src: GUESS (high) */, bool checkRtti /* src: GUESS (medium) */); // sub_141005070
-    SKD_METHOD BSNiNode* DeletingDtor(char flags /* src: GUESS (high) */);       // sub_141005450
+    SKD_METHOD BSNiNode* DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_141005450
     static SKD_METHOD int SetNewName(void* self__p, const char* suffix /* src: GUESS (medium) */); // sub_141005390
     SKD_METHOD void CopyMembers_141005030(void* b, void* c); // sub_141005030
 };

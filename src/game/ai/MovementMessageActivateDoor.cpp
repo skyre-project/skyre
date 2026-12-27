@@ -234,7 +234,7 @@ char MovementMessageActivateDoor::Prepare(Struct_1412176b0* ctx /* src: GUESS (l
 }
 
 // sub_1412178a0  name: MovementMessageActivateDoor::~MovementMessageActivateDoor  // src: GUESS (confidence: medium) (resets vtables, releases unk10 refcount, frees self when a2 bit 0 set)
-MovementMessageActivateDoor* MovementMessageActivateDoor::DeletingDtor(char freeFlag /* src: GUESS (medium) */) {
+MovementMessageActivateDoor* MovementMessageActivateDoor::DeletingDtor(unsigned int freeFlag /* src: GUESS (medium) */) {
     SKD_FN(1412178a0);
     (*(void**)(this)) = MovementMessageActivateDoor_vftable;
     (*(void**)&static_cast<IPathFollowerAction&>(*this)) = MovementMessageActivateDoor_vftable_IPathFollowerAction;

@@ -31,7 +31,7 @@ struct PlayerBedEnterHandler : public BedEnterHandler {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD char executeHandler(Actor* self);        // sub_1407cd100
-    SKD_METHOD PlayerBedEnterHandler* DeletingDtor(char flags /* src: GUESS (high) */);       // sub_1407d44e0
+    SKD_METHOD PlayerBedEnterHandler* DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_1407d44e0
 };
 
 static_assert(sizeof(PlayerBedEnterHandler) == 0x10, "PlayerBedEnterHandler layout");

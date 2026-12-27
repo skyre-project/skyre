@@ -22,11 +22,11 @@ struct BSPathfindingTemporary {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void Destruct_1404de6f0();               // sub_1404de6f0
     SKD_METHOD void Destruct_1404de720();               // sub_1404de720
-    SKD_METHOD BSPathfindingTemporary* DeletingDtor_BSPathingSolution(char flags /* src: GUESS (medium) */); // sub_1404deed0
-    SKD_METHOD BSPathfindingTemporary* DeletingDtor_PathingRequest(char freeMemory /* src: GUESS (medium) */); // sub_1404def20
-    SKD_METHOD BSPathfindingTemporary* DeletingDtor_PathingRequestClosePoint(char freeFlags /* src: GUESS (medium) */); // sub_1404def70
-    SKD_METHOD BSPathfindingTemporary* DeletingDtor_PathingRequestSafeStraightLine(char flags /* src: GUESS (medium) */); // sub_1404defd0
-    SKD_METHOD BSPathfindingTemporary* DeletingDtor_PathingDoor(char flags /* src: GUESS (medium) */); // sub_1404e5c10
+    SKD_METHOD BSPathfindingTemporary* DeletingDtor_BSPathingSolution(unsigned int flags /* src: GUESS (medium) */); // sub_1404deed0
+    SKD_METHOD BSPathfindingTemporary* DeletingDtor_PathingRequest(unsigned int freeMemory /* src: GUESS (medium) */); // sub_1404def20
+    SKD_METHOD BSPathfindingTemporary* DeletingDtor_PathingRequestClosePoint(unsigned int freeFlags /* src: GUESS (medium) */); // sub_1404def70
+    SKD_METHOD BSPathfindingTemporary* DeletingDtor_PathingRequestSafeStraightLine(unsigned int flags /* src: GUESS (medium) */); // sub_1404defd0
+    SKD_METHOD BSPathfindingTemporary* DeletingDtor_PathingDoor(unsigned int flags /* src: GUESS (medium) */); // sub_1404e5c10
     SKD_METHOD BSPathfindingTemporary* DeletingDtor_PathingRequestCover(unsigned int flags /* src: GUESS (medium) */); // sub_14071d140
 };
 

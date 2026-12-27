@@ -40,7 +40,7 @@ struct PathingSpace : public BSPathingSpace {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD unsigned int GetType();                  // sub_1404e3910
     SKD_METHOD bool GetMaximumHeightAtPosition(float* origin /* src: GUESS (low) */, float radius /* src: GUESS (low) */, float* outValue /* src: GUESS (medium) */); // sub_1404e3a10
-    SKD_METHOD PathingSpace* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_1404e3a80
+    SKD_METHOD PathingSpace* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1404e3a80
     SKD_METHOD PathingSpace* Construct_1404e3890(TESWorldSpace* worldSpace, void* object__p); // sub_1404e3890
     static SKD_METHOD unsigned int GetClassType();      // sub_1404e3940
     SKD_METHOD bool IsEqual_1404e3970(void* a2__p);     // sub_1404e3970

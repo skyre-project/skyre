@@ -107,7 +107,7 @@ struct NiPSysRadialFieldModifier : public NiPSysFieldModifier {
     SKD_METHOD int LoadBinary_140fb7820(NiStream* stream /* src: GUESS (medium) */); // sub_140fb7820
     SKD_METHOD NiPSysRadialFieldModifier* Construct_140fb7960(const char* name /* src: GUESS (medium) */, void* parent /* src: GUESS (low) */, float strength /* src: GUESS (low) */, float falloff /* src: GUESS (low) */, char flag /* src: GUESS (low) */, float param7 /* src: GUESS (low) */, float clampValue /* src: GUESS (medium) */); // sub_140fb7960
     SKD_METHOD NiPSysRadialFieldModifier* Construct_140fb7ef0(); // sub_140fb7ef0
-    SKD_METHOD NiPSysRadialFieldModifier* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_140fb8180
+    SKD_METHOD NiPSysRadialFieldModifier* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140fb8180
     static SKD_METHOD void* CreateObject();             // sub_140fb78a0
     static SKD_METHOD void* Create();                   // sub_140fb80d0
 };

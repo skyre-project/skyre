@@ -123,7 +123,7 @@ struct bhkWorldObject : public bhkSerializable {
     SKD_METHOD void* Destruct();                        // sub_141047ae0
     SKD_METHOD bool MoveToWorld_141047d00(bhkWorld* world /* src: GUESS (high) */); // sub_141047d00
     SKD_METHOD long long AdjustRefCount(unsigned char increment /* src: GUESS (high) */);           // sub_1410483b0
-    SKD_METHOD bhkWorldObject* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_1410485f0
+    SKD_METHOD bhkWorldObject* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1410485f0
     SKD_METHOD void UpdateConstraints(char add /* src: GUESS (low) */); // sub_14105a190
     SKD_METHOD HavokCollidableRecord* GetCollidable();  // sub_141047b20
     SKD_METHOD void UpdateCFilter();                    // sub_141047ba0

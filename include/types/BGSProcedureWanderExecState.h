@@ -56,7 +56,7 @@ struct BGSProcedureWanderExecState : public BGSTypedItem {
     SKD_METHOD void SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (high) */); // sub_140495060
     SKD_METHOD char ProcessHigh(char*** actorHandle /* src: GUESS (medium) */, char flag /* src: GUESS (low) */);   // sub_140495370
     SKD_METHOD void ProcessLow(char*** actorSlot /* src: GUESS (low) */, char flag /* src: GUESS (low) */);   // sub_140495d10
-    SKD_METHOD BGSProcedureWanderExecState* DeletingDtor(char deleteFlags /* src: GUESS (medium) */);       // sub_1404961b0
+    SKD_METHOD BGSProcedureWanderExecState* DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */);       // sub_1404961b0
     SKD_METHOD void* Init(BGSAIWorldLocationPointRadius* source /* src: GUESS (low) */, bool flag /* src: GUESS (low) */, float value /* src: GUESS (low) */);          // sub_140494de0
     SKD_METHOD void LoadGame(BGSLoadGameBuffer* buf);   // sub_1404951a0
 };

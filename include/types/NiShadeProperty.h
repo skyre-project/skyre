@@ -104,7 +104,7 @@ struct NiShadeProperty : public NiProperty {
     // flat union member was: const NiShadeProperty_vtbl* vtbl;             // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD NiShadeProperty* DeletingDtor(char flags);       // sub_140f0f0b0
+    SKD_METHOD NiShadeProperty* DeletingDtor(unsigned int flags);       // sub_140f0f0b0
     SKD_METHOD void* CreateClone_140f0ed10(NiCloningProcess* a2); // sub_140f0ed10
     static SKD_METHOD NiObjectNET* _SDMInit();          // sub_140f0ef10
     static SKD_METHOD void _SDMShutdown();              // sub_140f0efc0

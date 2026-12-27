@@ -316,7 +316,7 @@ unsigned char BSFaceGenModel::ApplyMorphToExistingMesh(void* ctx /* src: GUESS (
 }
 
 // sub_140435cb0  name: BSFaceGenModel::~BSFaceGenModel  // src: COMMONLIB (vtable slot 0x0: ~BSFaceGenModel() override)
-BSFaceGenModel* BSFaceGenModel::DeletingDtor(char flags /* src: GUESS (medium) */) {
+BSFaceGenModel* BSFaceGenModel::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140435cb0);
     // Base vtable is installed first so the child release below runs against the base layout.
     (*(void**)this) = BSFaceGenModel_vftable;

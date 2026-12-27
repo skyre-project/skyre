@@ -10,7 +10,7 @@ struct Opaque_141204450_va;
 struct Opaque_141204500_va;
 
 // sub_1411cc230  name: IPathBuilderTracker::~IPathBuilderTracker  // src: GUESS (confidence: medium) (calls a base teardown on self, then frees it when flag bit 0 is set scalar deleting destructor patte)
-IPathBuilderTracker* IPathBuilderTracker::DeletingDtor(char flags /* src: GUESS (medium) */) {
+IPathBuilderTracker* IPathBuilderTracker::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1411cc230);
     IPathBuilderTracker_dtor_04430(this);
     if ((flags & 1) != 0)

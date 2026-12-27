@@ -39,7 +39,7 @@ struct TESWeightForm : public BaseFormComponent {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD TESWeightForm* CopyComponent_1401f3760(BaseFormComponent* rhs /* src: GUESS (high) */); // sub_1401f3760
-    SKD_METHOD TESWeightForm* DeletingDtor(char flags /* src: GUESS (high) */);       // sub_1401f38d0
+    SKD_METHOD TESWeightForm* DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_1401f38d0
     static SKD_METHOD float GetFormWeight(TESForm* self); // sub_1401f37b0
 };
 

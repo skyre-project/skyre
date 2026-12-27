@@ -234,7 +234,7 @@ void CombatInventoryItemMelee::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer /* n
 
 // sub_14082f220  name: CombatInventoryItemMelee::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of NiRefObject; the LE vtable of the class has the same number of slots and this function there; 480 of 480 other sourced functions in this slot have the name)
 // sub_14082f220: scalar-deleting dtor wrapper for CII (dtor body, then sized free of 0x38 bytes if flag bit 0 set)
-CombatInventoryItemMelee* CombatInventoryItemMelee::DeletingDtor(char flags) {
+CombatInventoryItemMelee* CombatInventoryItemMelee::DeletingDtor(unsigned int flags) {
     SKD_FN(14082f220);
     CombatInventoryItem_dtor_2cd30((CII*)this);
     if (flags & 1)

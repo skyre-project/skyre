@@ -400,7 +400,7 @@ void BSParticleShader::SetupGeometry(uint8_t* a_pass /* src: GUESS (low) */) {
 
 // sub_14157a870  name: BSParticleShader::`scalar deleting destructor'  // src: FO4_PDB (BSParticleShader::`scalar deleting destructor', vtinherit sim 0.69)
 // BSParticleShader ctor: sets vtables, clears global, runs two init calls, optional tail call on a2&1; returns this.
-BSParticleShader* BSParticleShader::DeletingDtor(char flags /* src: GUESS (low) */) {
+BSParticleShader* BSParticleShader::DeletingDtor(unsigned int flags /* src: GUESS (low) */) {
     SKD_FN(14157a870);
     try {
         (*(void**)this) = BSParticleShader_vftable;

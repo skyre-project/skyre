@@ -40,7 +40,7 @@ struct SprintHandler : public HeldStateHandler {
     // flat union member was: const SprintHandler_vtbl* vtbl;               // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD SprintHandler* DeletingDtor(char deleteFlags /* src: GUESS (medium) */);       // sub_1407b1db0
+    SKD_METHOD SprintHandler* DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */);       // sub_1407b1db0
     SKD_METHOD void ProcessButton(ButtonEvent* a2__p /* src: GUESS (low) sprint handler state */);                // sub_1407b3b40
 };
 

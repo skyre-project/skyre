@@ -51,7 +51,7 @@ struct BSImagespaceShaderISSAOCompositeSAOFog : public BSImagespaceShader {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BSImagespaceShaderISSAOCompositeSAOFog* Ctor(); // sub_141500320
-    SKD_METHOD BSImagespaceShaderISSAOCompositeSAOFog* DeletingDtor(char flags /* src: GUESS (high) */);       // sub_141508f10
+    SKD_METHOD BSImagespaceShaderISSAOCompositeSAOFog* DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_141508f10
     SKD_METHOD const char** GetShaderMacros_14150ab20(const char** out /* src: GUESS (medium) */); // sub_14150ab20
 };
 

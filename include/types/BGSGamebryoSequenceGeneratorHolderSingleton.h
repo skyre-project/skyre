@@ -40,7 +40,7 @@ struct BGSGamebryoSequenceGeneratorHolderSingleton : public BSTSingletonSDM, pub
     SKD_METHOD unsigned int ActivateSequenceImpl(hkbBehaviorGraph* behaviorGraph /* src: GUESS (medium) */, BGSGamebryoSequenceGenerator* generator /* src: GUESS (medium) */, float timeOffset /* src: GUESS (low) */, Opaque_14054c830_context* context /* src: GUESS (low) */);         // sub_14054c830
     SKD_METHOD char DeactivateSequenceImpl(BGSGamebryoSequenceGenerator* arGamebryoSequenceGeneratorC /* name src: FO4_PDB */); // sub_14054ca10
     SKD_METHOD char UpdateSequenceImpl(BGSGamebryoSequenceGenerator* arGamebryoSequenceGeneratorC /* name src: FO4_PDB */, float* arfSequenceLength /* name src: FO4_PDB */);    // sub_14054ca40
-    SKD_METHOD BGSGamebryoSequenceGeneratorHolderSingleton* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_14054ce70
+    SKD_METHOD BGSGamebryoSequenceGeneratorHolderSingleton* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_14054ce70
     SKD_METHOD void* InitSingletonInstance();           // sub_14054c7e0
 };
 

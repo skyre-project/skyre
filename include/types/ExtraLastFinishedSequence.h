@@ -34,7 +34,7 @@ struct ExtraLastFinishedSequence : public BSExtraData {
     clib::BSFixedString lastSequenceName;     // 10  BSFixedString
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD void* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_14017ce70
+    SKD_METHOD void* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_14017ce70
 };
 
 static_assert(sizeof(ExtraLastFinishedSequence) == 0x18, "ExtraLastFinishedSequence layout");

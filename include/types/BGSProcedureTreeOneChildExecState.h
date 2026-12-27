@@ -52,7 +52,7 @@ struct BGSProcedureTreeOneChildExecState : public IProcedureTreeExecState {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void** Destruct_140456b10();             // sub_140456b10
     SKD_METHOD void** Destruct_140456f90();             // sub_140456f90
-    SKD_METHOD BGSProcedureTreeOneChildExecState* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_140458f40
+    SKD_METHOD BGSProcedureTreeOneChildExecState* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140458f40
     SKD_METHOD void ResetChild();                       // sub_14045b070
     SKD_METHOD void SetChildState(unsigned long long apChildState /* name src: FO4_PDB */, unsigned long long** arContext /* name src: FO4_PDB */);  // sub_14048b140
     SKD_METHOD void SaveGame(BGSSaveGameBuffer* apSaveGameBuffer /* name src: FO4_PDB */, CustomActorPackageData* apCustomData /* name src: FO4_PDB */);  // sub_14048b1e0

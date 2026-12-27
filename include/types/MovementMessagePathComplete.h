@@ -37,7 +37,7 @@ struct MovementMessagePathComplete : public MovementMessagePathEvent {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void** Destruct();                       // sub_141236f00
-    SKD_METHOD MovementMessagePathComplete* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_141237680
+    SKD_METHOD MovementMessagePathComplete* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_141237680
     SKD_METHOD unsigned GetType_141237880();            // sub_141237880
     SKD_METHOD MovementMessagePathComplete* Construct_141236eb0(void* volatile* requestPtr /* src: GUESS (medium) */, volatile long* volatile* pathPtr /* src: GUESS (medium) */); // sub_141236eb0
 };

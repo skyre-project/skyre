@@ -673,7 +673,7 @@ NiGeometryData* NiGeometryData::Construct_140efb920() {
 }
 
 // sub_140efbe60  name: NiGeometryData::~NiGeometryData  // src: COMMONLIB (vtable slot 0x0: ~NiGeometryData() override)
-NiGeometryData* NiGeometryData::DeletingDtor(char flags /* src: GUESS (medium) */) {
+NiGeometryData* NiGeometryData::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140efbe60);
     (*(void**)this) = NiGeometryData_vftable;
     NiAdditionalGeometryData* rc = this->additionalGeomData;  // src: GUESS (medium)

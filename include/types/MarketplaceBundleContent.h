@@ -46,7 +46,7 @@ struct MarketplaceBundleContent : public MarketplaceContent {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD MarketplaceBundleContent* Construct_14058d1c0(void* srcRecord /* src: GUESS (medium) */); // sub_14058d1c0
-    SKD_METHOD MarketplaceBundleContent* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_14058f060
+    SKD_METHOD MarketplaceBundleContent* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_14058f060
 };
 
 static_assert(sizeof(MarketplaceBundleContent) == 0x100, "MarketplaceBundleContent layout");

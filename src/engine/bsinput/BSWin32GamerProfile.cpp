@@ -18,7 +18,7 @@ extern "C" void crt_Init_thread_header(void* guard);
 
 // sub_140cfad30  name: BSWin32GamerProfile::~BSWin32GamerProfile  // src: GUESS (confidence: high) (sets vtable, calls base dtor, conditionally frees 0xc8-byte object via flag bit 0)
 // BSWin32GamerProfile scalar deleting dtor: set vtable, base dtor, optional sized delete(0xc8).
-BSWin32GamerProfile* BSWin32GamerProfile::DeletingDtor(char flags /* src: GUESS (medium) */) {
+BSWin32GamerProfile* BSWin32GamerProfile::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140cfad30);
     *(void**)this = BSWin32GamerProfile_vftable;
     this->Destruct();  // src: GUESS (low)

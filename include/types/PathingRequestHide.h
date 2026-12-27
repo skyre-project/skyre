@@ -53,7 +53,7 @@ struct PathingRequestHide : public PathingRequest {
     SKD_METHOD unsigned int GetTypeId();                // sub_1404f7cf0
     SKD_METHOD long long Write(PathingStreamSaveGame* target /* src: GUESS (low) */);   // sub_1404f7d70
     SKD_METHOD long long Read(PathingStreamLoadGame* target /* src: GUESS (low) */);              // sub_1404f7dc0
-    SKD_METHOD PathingRequestHide* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_1404f7e10
+    SKD_METHOD PathingRequestHide* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1404f7e10
     SKD_METHOD void* sub_1404f7c70(PathingRequestHide* self /* src: FO4_PDB */ /* src: GUESS (low) */); // sub_1404f7c70
     static SKD_METHOD unsigned GetClassType_1404f7d30(); // sub_1404f7d30
 };

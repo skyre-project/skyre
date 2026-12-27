@@ -25,7 +25,7 @@ struct BSScript__ISavePatcherInterface {
     // flat union member was: const BSScript__ISavePatcherInterface_vtbl* vtbl; // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BSScript__ISavePatcherInterface* Destruct_1409f08e0(char flags /* src: GUESS (low) */); // sub_1409f08e0
+    SKD_METHOD BSScript__ISavePatcherInterface* Destruct_1409f08e0(unsigned int flags /* src: GUESS (low) */); // sub_1409f08e0
 };
 
 static_assert(sizeof(BSScript__ISavePatcherInterface) == 0x8, "BSScript__ISavePatcherInterface layout");

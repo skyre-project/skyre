@@ -62,7 +62,7 @@ struct CombatMagicCasterReanimate : public CombatMagicCaster {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD unsigned int CheckStartCast_140837980(CombatController* combatController /* src: GUESS (high) */); // sub_140837980
-    SKD_METHOD CombatMagicCasterReanimate* DeletingDtor(char deleteFlags /* src: GUESS (medium) */);       // sub_14084d9a0
+    SKD_METHOD CombatMagicCasterReanimate* DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */);       // sub_14084d9a0
     SKD_METHOD CombatMagicCasterReanimate* Construct(volatile long* caster /* src: GUESS (medium) */);           // sub_140837660
     SKD_METHOD void* Destruct();                        // sub_1408376f0
     static SKD_METHOD bool IsTargetValid(CombatMagicCaster* self, void* context /* src: GUESS (low) */, Actor* target /* src: GUESS (medium) */); // sub_140837f30

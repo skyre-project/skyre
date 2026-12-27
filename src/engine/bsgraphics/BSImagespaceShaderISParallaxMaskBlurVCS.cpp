@@ -38,7 +38,7 @@ BSImagespaceShaderISParallaxMaskBlurVCS* BSImagespaceShaderISParallaxMaskBlurVCS
 
 // sub_141508c50  name: BSImagespaceShaderISParallaxMaskBlurVCS::~BSImagespaceShaderISParallaxMaskBlurVCS  // src: GUESS (confidence: high) (calls base cleanup, conditionally sized-frees 0x1a8 bytes on flags&1, returns this)
 // sub_141508c50: deleting-dtor wrapper; calls base cleanup, then sized delete (0x1a8) if flags&1; returns this.
-BSImagespaceShaderISParallaxMaskBlurVCS* BSImagespaceShaderISParallaxMaskBlurVCS::DeletingDtor(char flags /* src: GUESS (high) (tested as flags&1 in comment) */) {
+BSImagespaceShaderISParallaxMaskBlurVCS* BSImagespaceShaderISParallaxMaskBlurVCS::DeletingDtor(unsigned int flags /* src: GUESS (high) (tested as flags&1 in comment) */) {
     SKD_FN(141508c50);
     this->Destruct_1415647f0();
     if ((flags & 1) != 0)

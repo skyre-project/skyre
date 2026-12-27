@@ -6,7 +6,7 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 
 // sub_140baf170  name: BSLimbIKModifierCastInfo::`scalar deleting destructor'  // src: LE_MAP (??_GBSLimbIKModifierCastInfo@@UAEPAXI@Z, matched by vtable slot 0x0 of BSLimbIKModifierCastInfo)
 // sub_140baf170: calls sub_140baf0e0(p); if (flags & 1) calls sub_1415a743c(p, 8); returns p.
-BSLimbIKModifierCastInfo* BSLimbIKModifierCastInfo::DeletingDtor(char flags /* src: GUESS (medium) */) {
+BSLimbIKModifierCastInfo* BSLimbIKModifierCastInfo::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140baf170);
     BSLimbIKModifierCastInfo_dtor(this);
     // bit 0 of flags selects the extra call with argument 8

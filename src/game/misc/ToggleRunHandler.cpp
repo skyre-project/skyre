@@ -22,7 +22,7 @@ static_assert(sizeof(Struct_1407b3c60_a3) == 0x28, "Struct_1407b3c60_a3 layout")
 }
 
 // sub_1407b1e10  name: ToggleRunHandler::~ToggleRunHandler  // src: COMMONLIB (vtable slot 0x0: ~ToggleRunHandler() override)
-ToggleRunHandler* ToggleRunHandler::DeletingDtor(char flags /* src: GUESS (medium) */) {
+ToggleRunHandler* ToggleRunHandler::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1407b1e10);
     *((void**)this) = PlayerInputHandler_vftable;
     // bit 0 requests freeing the object; the 0x10 size is passed to the free routine

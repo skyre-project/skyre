@@ -15,7 +15,7 @@ extern "C" UIMessageQueue* DAT_1421a05c0;
 extern "C" InterfaceStrings* DAT_1421a05c8;  // class: InterfaceStrings (src: COMMONLIB InterfaceStrings::Singleton; layout checked against the original constructor)
 
 // sub_140575b00  name: IUIMessageData::~IUIMessageData  // src: COMMONLIB (vtable slot 0x0: virtual ~IUIMessageData() = default)
-IUIMessageData* IUIMessageData::DeletingDtor(char flags /* src: GUESS (medium) */) {
+IUIMessageData* IUIMessageData::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140575b00);
     *((void**)this) = IUIMessageData_vftable;
     if ((flags & 1) != 0)

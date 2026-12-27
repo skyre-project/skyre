@@ -97,7 +97,7 @@ static_assert(sizeof(Struct_1410005b0_typeKey) == 0x18, "Struct_1410005b0_typeKe
 extern "C" char DAT_14331c4a8[];
 
 // sub_140fd2970  name: BSNodeReferences::`scalar deleting destructor'  // src: LE_MAP (??_GBSNodeReferences@@MAEPAXI@Z, matched by vtable slot 0x0 of BSNodeReferences; was: BSNodeReferences::~BSNodeReferences (src: FNV_XBOX_PDB))
-BSNodeReferences* BSNodeReferences::DeletingDtor(unsigned char freeMemory /* src: GUESS (medium) */) {
+BSNodeReferences* BSNodeReferences::DeletingDtor(unsigned int freeMemory /* src: GUESS (medium) */) {
     SKD_FN(140fd2970);
     *(void**)this = BSNodeReferences_vftable;
     unsigned short nodeIndex;  // src: GUESS (medium)

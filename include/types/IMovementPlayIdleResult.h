@@ -29,7 +29,7 @@ struct IMovementPlayIdleResult {
     // flat union member was: const IMovementPlayIdleResult_vtbl* vtbl;     // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD IMovementPlayIdleResult* DeletingDtor(char flags /* src: GUESS (low) (only bit 0 is tested) */);       // sub_1411d2c90
+    SKD_METHOD IMovementPlayIdleResult* DeletingDtor(unsigned int flags /* src: GUESS (low) (only bit 0 is tested) */);       // sub_1411d2c90
 };
 
 static_assert(sizeof(IMovementPlayIdleResult) == 0x8, "IMovementPlayIdleResult layout");

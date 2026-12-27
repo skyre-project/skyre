@@ -34,7 +34,7 @@ struct LoadingMenuData : public IUIMessageData {
     unsigned char _pad_1C[0x4];
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD LoadingMenuData* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_14098d930
+    SKD_METHOD LoadingMenuData* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_14098d930
 };
 
 static_assert(sizeof(LoadingMenuData) == 0x20, "LoadingMenuData layout");

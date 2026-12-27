@@ -197,7 +197,7 @@ BSImagespaceShaderISIBLensFlares* BSImagespaceShaderISIBLensFlares::Construct() 
 
 // sub_141508a90  name: BSImagespaceShaderISIBLensFlares::~BSImagespaceShaderISIBLensFlares  // src: GUESS (confidence: high) (calls a destructor body, then conditionally sized-frees 0x1A8 bytes on flag bit 0 scalar deleting dt)
 // sub_141508a90: calls sub_1415647f0(this); if (a2 & 1) sub_1415a743c(this, 0x1a8) (sized free); returns this.
-BSImagespaceShaderISIBLensFlares* BSImagespaceShaderISIBLensFlares::DeletingDtor(char freeMemory /* src: GUESS (medium) */) {
+BSImagespaceShaderISIBLensFlares* BSImagespaceShaderISIBLensFlares::DeletingDtor(unsigned int freeMemory /* src: GUESS (medium) */) {
     SKD_FN(141508a90);
     this->Destruct_1415647f0();
     // bit 0 of the flags requests a sized free of the 0x1A8-byte object

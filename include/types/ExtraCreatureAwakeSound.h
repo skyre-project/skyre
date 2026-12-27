@@ -34,7 +34,7 @@ struct ExtraCreatureAwakeSound : public BSExtraData {
     uint32_t pad1C;                           // 1C  std::uint32_t
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD void* DeletingDtor(char flags /* src: GUESS (high) */);       // sub_14017c6b0
+    SKD_METHOD void* DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_14017c6b0
 };
 
 static_assert(sizeof(ExtraCreatureAwakeSound) == 0x20, "ExtraCreatureAwakeSound layout");

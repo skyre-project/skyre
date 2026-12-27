@@ -28,7 +28,7 @@ BSImagespaceShaderBlur3* BSImagespaceShaderBlur3::Construct() {
 
 // sub_141507e00  name: BSImagespaceShaderBlur3::~BSImagespaceShaderBlur3  // src: COMMONLIB (vtable slot 0x0: ~BSImagespaceShaderBlur3() override)
 // sub_141507e00: dtor-style helper: base teardown, then if (flag & 1) sized free (0x1a8); returns this.
-BSImagespaceShaderBlur3* BSImagespaceShaderBlur3::DeletingDtor(char a2) {
+BSImagespaceShaderBlur3* BSImagespaceShaderBlur3::DeletingDtor(unsigned int a2) {
     SKD_FN(141507e00);
     this->Destruct_1415647f0();
     if ((a2 & 1) != 0)

@@ -105,7 +105,7 @@ struct TESObjectANIO : public TESForm, public TESModelTextureSwap {
     SKD_METHOD TESObjectANIO* Construct();              // sub_14027b620
     SKD_METHOD void Destruct();                         // sub_14027b6e0
     SKD_METHOD unsigned int InitItemImpl_14027b9b0();   // sub_14027b9b0
-    SKD_METHOD TESObjectANIO* DeletingDtor(char freeMemory /* src: GUESS (medium) */);       // sub_14027bae0
+    SKD_METHOD TESObjectANIO* DeletingDtor(unsigned int freeMemory /* src: GUESS (medium) */);       // sub_14027bae0
 };
 
 static_assert(sizeof(TESObjectANIO) == 0x68, "TESObjectANIO layout");

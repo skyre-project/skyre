@@ -19,7 +19,7 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 extern "C" char DAT_1417e5f20[];
 
 // sub_14017c560  name: ExtraCellWaterEnvMap::~ExtraCellWaterEnvMap  // src: COMMONLIB (vtable slot 0x0: virtual ~ExtraCellWaterEnvMap())
-void* ExtraCellWaterEnvMap::DeletingDtor(char flags /* src: GUESS (medium) */) {
+void* ExtraCellWaterEnvMap::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14017c560);
     ExtraCellWaterEnvMap* self /* src: GUESS (high) */ = this;
     Struct_14017c560_obj* obj = (Struct_14017c560_obj*)self;  // src: GUESS (medium) alias of self, used for field offsets

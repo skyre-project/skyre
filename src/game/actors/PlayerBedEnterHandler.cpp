@@ -38,7 +38,7 @@ char PlayerBedEnterHandler::executeHandler(Actor* self) {
 
 // sub_1407d44e0  name: PlayerBedEnterHandler::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IHandlerFunctor<Actor,BSFixedStringCI>; the LE vtable of the class has the same number of slots and this function there; 21 of 21 other sourced functions in this slot have the name)
 // sub_1407d44e0: IHandlerFunctor<Actor,BSFixedStringCI> scalar deleting dtor (vtable store, delete if flag&1, size 0x10)
-PlayerBedEnterHandler* PlayerBedEnterHandler::DeletingDtor(char flags /* src: GUESS (high) */) {
+PlayerBedEnterHandler* PlayerBedEnterHandler::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(1407d44e0);
     // Reset the vtable pointer, then free the 0x10-byte object if bit 0 (delete flag) is set.
     *((void**)this) = IHandlerFunctor_Actor_BSFixedStringCI_vftable;

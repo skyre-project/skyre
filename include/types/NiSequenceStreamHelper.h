@@ -92,7 +92,7 @@ struct NiSequenceStreamHelper : public NiObjectNET {
     // flat union member was: const NiSequenceStreamHelper_vtbl* vtbl;      // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD NiSequenceStreamHelper* DeletingDtor(char flags);       // sub_140f88310
+    SKD_METHOD NiSequenceStreamHelper* DeletingDtor(unsigned int flags);       // sub_140f88310
     static SKD_METHOD NiSequenceStreamHelper* Create(); // sub_140f881b0
     static SKD_METHOD NiSequenceStreamHelper* Create_140f88260(); // sub_140f88260
 };

@@ -45,7 +45,7 @@ struct NiBoundingVolume {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD int SaveBinary(NiStream* niStream /* src: GUESS (medium) */);     // sub_140f25b40
-    SKD_METHOD NiBoundingVolume* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_140f38340
+    SKD_METHOD NiBoundingVolume* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140f38340
     static SKD_METHOD __int64 FindIntersect(float deltaTime /* src: GUESS (medium) */, long long volumeA /* src: GUESS (medium) */, long long velocityA /* src: GUESS (medium) */, long long volumeB /* src: GUESS (medium) */, long long velocityB /* src: GUESS (medium) */, long long collideTime /* src: GUESS (medium) */, long long contactPoint /* src: GUESS (medium) */, char calcNormals /* src: GUESS (medium) */, long long normalA /* src: GUESS (medium) */, long long normalB /* src: GUESS (medium) */); // sub_140f25c60
     static SKD_METHOD __int64 TestTriIntersect(float unused /* src: GUESS (low) */, void* self /* src: GUESS (medium) */, void* arg3__p, void* arg4__p); // sub_140f25dc0
     static SKD_METHOD char FindTriIntersect(float time /* src: GUESS (low) */, void* volume__p, void* a3, void* a4, void* a5, void* a6, void* a7, void* a8, void* a9, char a10, void* a11, void* a12); // sub_140f25e20

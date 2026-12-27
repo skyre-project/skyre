@@ -24,7 +24,7 @@ bool LeftHandSpellFireHandler::executeHandler(TESObjectREFR* ref /* src: GUESS (
 
 // sub_1407d4300  name: LeftHandSpellFireHandler::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IHandlerFunctor<Actor,BSFixedStringCI>; the LE vtable of the class has the same number of slots and this function there; 21 of 21 other sourced functions in this slot have the name)
 // IHandlerFunctor<Actor,BSFixedStringCI> scalar deleting dtor: set vptr, conditional sized delete(16), return this.
-LeftHandSpellFireHandler* LeftHandSpellFireHandler::DeletingDtor(char freeFlags /* src: GUESS (medium) */) {
+LeftHandSpellFireHandler* LeftHandSpellFireHandler::DeletingDtor(unsigned int freeFlags /* src: GUESS (medium) */) {
     SKD_FN(1407d4300);
     *((void**)this) = IHandlerFunctor_Actor_BSFixedStringCI_vftable;
     // bit 0 set: the caller asked for the object to be freed with its 16-byte size

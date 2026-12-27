@@ -196,7 +196,7 @@ unsigned long long VelocityObstacle__Utilities__BuildOpenEdgeListsVisitor::Visit
 
 // sub_14124a9b0  name: VelocityObstacle::Utilities::BuildOpenEdgeListsVisitor::`scalar deleting destructor'  // src: FO4_PDB (VelocityObstacle::Utilities::BuildOpenEdgeListsVisitor::`scalar deleting destructor', vtable sim 0.74)
 // sub_14124a9b0: scalar deleting dtor for a 0x30-byte object; calls dtor body, frees if flag bit 0 set, returns this.
-VelocityObstacle__Utilities__BuildOpenEdgeListsVisitor* VelocityObstacle__Utilities__BuildOpenEdgeListsVisitor::DeletingDtor(char flags /* src: GUESS (medium) */) {
+VelocityObstacle__Utilities__BuildOpenEdgeListsVisitor* VelocityObstacle__Utilities__BuildOpenEdgeListsVisitor::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14124a9b0);
     BSPathing_EdgeFoundVisitor_dtor_be700((void**)this);  // src: GUESS (low)
     // bit 0 of flags requests freeing the 0x30-byte block

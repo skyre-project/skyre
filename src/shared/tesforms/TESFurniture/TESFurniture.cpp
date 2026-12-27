@@ -738,7 +738,7 @@ char TESFurniture::CalculateDoFavor(Actor* activator, char a3, TESObjectREFR* to
 // TESObjectACTI-derived member teardown (sub_140279780), releases the workbench array at +0xc8 (allocator
 // part sub_140ce0ed0/sub_140ce0f30, size part at +0xd8), runs the base destructor sub_140279690 and, when
 // bit 0 of the flags argument is set, frees the 0xf0-byte object. Returns this.
-TESFurniture* TESFurniture::DeletingDtor(char flags /* src: GUESS (medium) */) {
+TESFurniture* TESFurniture::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14026feb0);
     // Reinstall the vtable for each base-class sub-object before teardown.
     (*(void**)this) = TESFurniture_vftable;

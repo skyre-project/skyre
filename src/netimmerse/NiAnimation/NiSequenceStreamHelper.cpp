@@ -42,7 +42,7 @@ struct TagScope_140f88260 {
 
 // sub_140f88310  name: NiSequenceStreamHelper::`scalar deleting destructor'  // src: LE_MAP (??_GNiSequenceStreamHelper@@UAEPAXI@Z, API3 amb_w1 Haiku 5.5 pick c1 (vtinherit, matcher candidates, single-name LE address; class precision on held-out truth 588/588 with truth among candidates, 625/625 counting CommonLib-vs-LE naming differences); was: NiSequenceStreamHelper::~NiSequenceStreamHelper (src: FNV_XBOX_PDB))
 // sub_140f88310: calls sub_140eeabc0(self); if (flags & 1) sub_1415a743c(self, 0x30); returns self.
-NiSequenceStreamHelper* NiSequenceStreamHelper::DeletingDtor(char flags) {
+NiSequenceStreamHelper* NiSequenceStreamHelper::DeletingDtor(unsigned int flags) {
     SKD_FN(140f88310);
     Node* self = (Node*)this;
     NiObjectNET_dtor_eabc0(self);

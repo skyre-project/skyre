@@ -91,7 +91,7 @@ extern "C" long long BSScatterTable_Insert_10b80(void* a1, void* a2, void* a3, v
 
 // sub_14083ba30  name: CombatBlackboardKey<AITimer>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of CombatBlackboardKeyBase; the LE vtable of the class has the same number of slots and this function there; 1 of 1 other sourced functions in this slot have the name)
 // sub_14083ba30: calls sub_140eb1100(self+8), sub_140810230(self), optionally sub_1415a743c(self, 0x10) on flags&1; returns self. (src: GUESS (low))
-CombatBlackboardKey* CombatBlackboardKey::DeletingDtor_AITimer(char flags /* src: GUESS (medium) */) {
+CombatBlackboardKey* CombatBlackboardKey::DeletingDtor_AITimer(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14083ba30);
     BSFixedString_Release((clib::BSFixedString*)((char*)this + 8));
     CombatBlackboardKeyBase_dtor((void**)this);  // src: GUESS (low)
@@ -129,7 +129,7 @@ CombatBlackboardKey* CombatBlackboardKey::Construct_14084c6c0(Opaque_14084c6c0_n
 
 // sub_140855860  name: CombatBlackboardKey<AITimeStamp>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of CombatBlackboardKeyBase; the LE vtable of the class has the same number of slots and this function there; 1 of 1 other sourced functions in this slot have the name)
 // sub_140855860: call sub_140eb1100(this+8), sub_140810230(this), optionally sub_1415a743c(this,0x10); return this.
-CombatBlackboardKey* CombatBlackboardKey::DeletingDtor_AITimeStamp(char flags /* src: GUESS (medium) */) {
+CombatBlackboardKey* CombatBlackboardKey::DeletingDtor_AITimeStamp(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140855860);
     BSFixedString_Release((clib::BSFixedString*)((char*)this + 8));  // src: GUESS (low)
     CombatBlackboardKeyBase_dtor((void**)this);  // src: GUESS (low)
@@ -189,7 +189,7 @@ void* CombatBlackboardKey::LoadObject(BGSLoadGameBuffer* keyStr /* src: GUESS (m
 
 // sub_14089ece0  name: CombatBlackboardKey<BSTTuple<TESObjectREFR *,AITimeStamp> >::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x0 of CombatBlackboardKeyBase; 1 of 1 other sourced functions in this slot have the name)
 // sub_14089ece0: calls sub_140eb1100(a1+8), sub_140810230(a1); if (a2&1) sub_1415a743c(a1,0x10); returns a1
-CombatBlackboardKey* CombatBlackboardKey::DeletingDtor_BSTTuple(char flags /* src: GUESS (medium) */) {
+CombatBlackboardKey* CombatBlackboardKey::DeletingDtor_BSTTuple(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14089ece0);
     // first call works on the embedded subobject at offset 8
     BSFixedString_Release((clib::BSFixedString*)((Struct_14089ece0_this*)this)->unk08);
@@ -238,7 +238,7 @@ void* CombatBlackboardKey::SaveObject(void* dst /* src: GUESS (medium) */, const
 
 // sub_1408f2d40  name: CombatBlackboardKey<float>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of CombatBlackboardKeyBase; the LE vtable of the class has the same number of slots and this function there; 1 of 1 other sourced functions in this slot have the name)
 // sub_1408f2d40: init a1 sub-object at +8, base init, optional release when (a2&1); returns a1
-CombatBlackboardKey* CombatBlackboardKey::DeletingDtor_float(char flags /* src: GUESS (medium) */) {
+CombatBlackboardKey* CombatBlackboardKey::DeletingDtor_float(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1408f2d40);
     // sub-object at +8 is initialised first
     BSFixedString_Release((clib::BSFixedString*)((char*)this + 8));

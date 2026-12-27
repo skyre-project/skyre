@@ -208,7 +208,7 @@ void CombatInventoryItemRanged::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer /* 
 }
 
 // sub_14082f260  name: CombatInventoryItemRanged::~CombatInventoryItemRanged  // src: GUESS (confidence: medium) (vtbl slot 0 deleting dtor; flag bit 1 frees 0x40 bytes)
-CombatInventoryItemRanged* CombatInventoryItemRanged::DeletingDtor(unsigned char flags /* src: GUESS (high) */) {
+CombatInventoryItemRanged* CombatInventoryItemRanged::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(14082f260);
     // base teardown first, then free the block when the delete bit is set
     CombatInventoryItem_dtor_2cd30((CII*)this);

@@ -41,7 +41,7 @@ extern "C" int DAT_14331b304;
 // sub_140ec3d80 -- BSTaskletManager destructor (scalar deleting): install the vtable, close the owned
 // event/thread handle at +0x10 (kernel32 CloseHandle via the IAT), free the object when bit 0 of
 // `flags` is set. Returns self.
-BSTaskletManager* BSTaskletManager::DeletingDtor(unsigned char flags /* src: GUESS (medium) */) {
+BSTaskletManager* BSTaskletManager::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140ec3d80);
     (*(const BSTaskletManager_vtbl**)this) = (const BSTaskletManager_vtbl*)vtbl_141a42fc0;
     CloseHandle(this->instanceSema);

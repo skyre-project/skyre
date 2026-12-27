@@ -60,7 +60,7 @@ struct BSEffectShaderMaterial : public BSShaderMaterial {
     SKD_METHOD BSEffectShaderMaterial* Construct();           // sub_1415560a0
     SKD_METHOD void Destruct();                         // sub_141556130
     SKD_METHOD long long CopyMembers_141556270(BSShaderMaterial* other /* src: GUESS (high) */); // sub_141556270
-    SKD_METHOD BSEffectShaderMaterial* DeletingDtor(char a2);       // sub_141556630
+    SKD_METHOD BSEffectShaderMaterial* DeletingDtor(unsigned int a2);       // sub_141556630
     static SKD_METHOD void InitDefaultMaterial();       // sub_141556510
 };
 

@@ -35,7 +35,7 @@ struct BSResourceStreamParser : public BSResourceNiBinaryStream, public BSStream
     // flat union member was: const BSResourceStreamParser_vtbl* vtbl;      // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BSResourceStreamParser* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_1411722c0
+    SKD_METHOD BSResourceStreamParser* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1411722c0
     SKD_METHOD void Destruct();                         // sub_141572270
 };
 

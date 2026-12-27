@@ -30,7 +30,7 @@ struct TESFormUIData : public IUIMessageData {
     TESForm* data;                            // 10
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD void** DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_14098d900
+    SKD_METHOD void** DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_14098d900
 };
 
 static_assert(sizeof(TESFormUIData) == 0x18, "TESFormUIData layout");

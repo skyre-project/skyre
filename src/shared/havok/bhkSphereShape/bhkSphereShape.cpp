@@ -148,7 +148,7 @@ struct TagScope_1410899b0 {
 
 // sub_1402f9660  name: bhkSphereShape::~bhkSphereShape  // src: FNV_XBOX_PDB (vtable slot 0x0 of bhkSphereShape, by order between named slots)
 // sub_1402f9660: call sub_141089970; if (flag & 1) release this via sub_1415a743c(this, 0x28); return this.
-bhkSphereShape* bhkSphereShape::DeletingDtor(char a2) {
+bhkSphereShape* bhkSphereShape::DeletingDtor(unsigned int a2) {
     SKD_FN(1402f9660);
     bhkSphereShape_dtor_89970(this);
     if ((a2 & 1) != 0)

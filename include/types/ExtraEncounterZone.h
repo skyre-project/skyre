@@ -35,7 +35,7 @@ struct ExtraEncounterZone : public BSExtraData {
     BGSEncounterZone* zone;                   // 10
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD void** DeletingDtor(char deleteFlags /* src: GUESS (medium) */);       // sub_14017c890
+    SKD_METHOD void** DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */);       // sub_14017c890
 };
 
 static_assert(sizeof(ExtraEncounterZone) == 0x18, "ExtraEncounterZone layout");

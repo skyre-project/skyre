@@ -90,7 +90,7 @@ float NiCapsuleCapsuleIntersector::Pseudodistance(float* dirA /* src: GUESS (low
 
 // sub_140f45fa0  name: NiCapsuleCapsuleIntersector::`scalar deleting destructor'  // src: FO4_PDB (NiCapsuleCapsuleIntersector::`scalar deleting destructor', vtable sim 0.74)
 // sub_140f45fa0: scalar deleting dtor wrapper (base dtor, then conditional free of 0x60-byte object, returns this)
-NiCapsuleCapsuleIntersector* NiCapsuleCapsuleIntersector::DeletingDtor(char deleteFlag /* src: GUESS (medium) */) {
+NiCapsuleCapsuleIntersector* NiCapsuleCapsuleIntersector::DeletingDtor(unsigned int deleteFlag /* src: GUESS (medium) */) {
     SKD_FN(140f45fa0);
     NiIntersector_dtor(this);  // src: GUESS (low)
     // bit 0 of the flag requests freeing the 0x60-byte allocation

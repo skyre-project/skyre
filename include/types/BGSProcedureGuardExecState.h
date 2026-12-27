@@ -46,7 +46,7 @@ struct BGSProcedureGuardExecState : public BGSTypedItem {
     unsigned char _pad_10[0x8];
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BGSProcedureGuardExecState* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_140458db0
+    SKD_METHOD BGSProcedureGuardExecState* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140458db0
     SKD_METHOD void** Destruct();                       // sub_140473ae0
     SKD_METHOD void RecycleChildren();                  // sub_140473b70
     SKD_METHOD long long SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (medium) */); // sub_140473c10

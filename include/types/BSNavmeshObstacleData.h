@@ -56,7 +56,7 @@ struct BSNavmeshObstacleData : public NiRefObject {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BSNavmeshObstacleData* Construct();           // sub_1411f2630
     SKD_METHOD void** Destruct();                       // sub_1411f26f0
-    SKD_METHOD BSNavmeshObstacleData* DeletingDtor(unsigned char flags /* src: GUESS (medium) */);       // sub_1411f28b0
+    SKD_METHOD BSNavmeshObstacleData* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1411f28b0
 };
 
 static_assert(sizeof(BSNavmeshObstacleData) == 0xC0, "BSNavmeshObstacleData layout");

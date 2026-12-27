@@ -23,7 +23,7 @@ struct ResponseDefinitionMissPolicy {
     // flat union member was: const ResponseDefinitionMissPolicy_vtbl* vtbl; // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD ResponseDefinitionMissPolicy* DeletingDtor(char flags /* src: GUESS (medium) */);  // sub_1407db190
+    SKD_METHOD ResponseDefinitionMissPolicy* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);  // sub_1407db190
 };
 
 static_assert(sizeof(ResponseDefinitionMissPolicy) == 0x8, "ResponseDefinitionMissPolicy layout");

@@ -27,7 +27,7 @@ struct ISmoothingRayValidator {
     // flat union member was: const ISmoothingRayValidator_vtbl* vtbl;      // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD ISmoothingRayValidator* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_141243c00
+    SKD_METHOD ISmoothingRayValidator* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_141243c00
 };
 
 static_assert(sizeof(ISmoothingRayValidator) == 0x8, "ISmoothingRayValidator layout");

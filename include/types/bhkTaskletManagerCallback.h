@@ -28,7 +28,7 @@ struct bhkTaskletManagerCallback : public BSTaskletManagerCallback {
     // flat union member was: const bhkTaskletManagerCallback_vtbl* vtbl;   // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD bhkTaskletManagerCallback* DeletingDtor(char freeFlags /* src: GUESS (medium) */);       // sub_141048660
+    SKD_METHOD bhkTaskletManagerCallback* DeletingDtor(unsigned int freeFlags /* src: GUESS (medium) */);       // sub_141048660
 };
 
 static_assert(sizeof(bhkTaskletManagerCallback) == 0x8, "bhkTaskletManagerCallback layout");

@@ -132,7 +132,7 @@ struct NiBlendQuaternionInterpolator : public NiBlendInterpolator {
     float quaternionValueZ;                   // 54  // src: GAMEBRYO_SRC +0x54 (old: unk54)
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD NiBlendQuaternionInterpolator* DeletingDtor(char a2);       // sub_140f74da0
+    SKD_METHOD NiBlendQuaternionInterpolator* DeletingDtor(unsigned int a2);       // sub_140f74da0
     SKD_METHOD NiBlendQuaternionInterpolator* Construct_140f74830(char baseFlag /* src: GUESS (low) */, float baseFloat /* src: GUESS (low) */, unsigned char baseByte /* src: GUESS (low) */); // sub_140f74830
     SKD_METHOD char Update(float evalTime /* src: GUESS (medium) */, NiObjectNET* interpTarget /* src: GUESS (medium) */, void* outValue /* src: GUESS (medium) */); // sub_140f74870
     SKD_METHOD NiBlendQuaternionInterpolator* Construct_140f74950(); // sub_140f74950

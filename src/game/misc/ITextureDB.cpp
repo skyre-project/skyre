@@ -7,7 +7,7 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 
 // sub_140fd7880  name: ITextureDB::`scalar deleting destructor'  // src: LE_MAP (??_GITextureDB@@UAEPAXI@Z, matched by vtable slot 0x0 of ITextureDB)
 // sub_140fd7880: ITextureDB scalar deleting dtor (vtable store, optional sized free(this,8), return this)
-ITextureDB* ITextureDB::DeletingDtor(unsigned char flags /* src: GUESS (medium) */) {
+ITextureDB* ITextureDB::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140fd7880);
     *(void**)this = ITextureDB_vftable;
     // bit 0 requests freeing the object after the vtable reset

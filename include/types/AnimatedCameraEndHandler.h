@@ -30,7 +30,7 @@ struct AnimatedCameraEndHandler : public IHandlerFunctor {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD char executeHandler_1407cf3d0();         // sub_1407cf3d0
-    SKD_METHOD AnimatedCameraEndHandler* DeletingDtor(char flags /* src: GUESS (high) */);       // sub_1407d37f0
+    SKD_METHOD AnimatedCameraEndHandler* DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_1407d37f0
 };
 
 static_assert(sizeof(AnimatedCameraEndHandler) == 0x10, "AnimatedCameraEndHandler layout");

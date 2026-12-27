@@ -77,7 +77,7 @@ extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
 extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
 
 // sub_1408e66c0  name: CombatPathingRequestStandard::`scalar deleting destructor'  // src: LE_MAP (??_GCombatPathingRequestStandard@@UAEPAXI@Z, API3 amb_w1 Haiku 5.5 pick c1 (vtable, matcher candidates, single-name LE address; class precision on held-out truth 588/588 with truth among candidates, 625/625 counting CommonLib-vs-LE naming differences))
-CombatPathingRequestStandard* CombatPathingRequestStandard::DeletingDtor(char freeSelf /* src: GUESS (high) */) {
+CombatPathingRequestStandard* CombatPathingRequestStandard::DeletingDtor(unsigned int freeSelf /* src: GUESS (high) */) {
     SKD_FN(1408e66c0);
     volatile long* refCount = (volatile long*)this->updatingPath;  // src: GUESS (medium)
     *((void**)this) = CombatPathingRequest_vftable;

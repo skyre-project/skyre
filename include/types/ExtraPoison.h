@@ -37,7 +37,7 @@ struct ExtraPoison : public BSExtraData {
     uint32_t pad1C;                           // 1C  std::uint32_t
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD ExtraPoison* DeletingDtor(unsigned char flags /* src: GUESS (medium) */);       // sub_14017d590
+    SKD_METHOD ExtraPoison* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_14017d590
     SKD_METHOD void** Destruct();                       // sub_140184b00
     SKD_METHOD void SetPoison(AlchemyItem* apItem /* name src: FO4_PDB */); // sub_140184b90
 };

@@ -5,7 +5,7 @@ extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a
 
 // sub_1405c7d70  name: ConcussionEffect::~ConcussionEffect  // src: COMMONLIB (vtable slot 0x13: virtual ~ConcussionEffect())
 // Scalar deleting destructor for a 0x90-byte object: runs dtor, then sized delete if flags&1; returns this.
-ConcussionEffect* ConcussionEffect::DeletingDtor(unsigned char flags /* src: GUESS (high) */) {
+ConcussionEffect* ConcussionEffect::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(1405c7d70);
     this->Destruct_1405bccd0();
     // bit 0 set: the caller wants the storage freed (sized delete of 0x90 bytes)

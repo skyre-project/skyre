@@ -94,7 +94,7 @@ char KillActorHandler::executeHandler(Actor* key /* src: GUESS (low) */) {
 
 // sub_1407d4240  name: KillActorHandler::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IHandlerFunctor<Actor,BSFixedStringCI>; the LE vtable of the class has the same number of slots and this function there; 21 of 21 other sourced functions in this slot have the name)
 // IHandlerFunctor<Actor,BSFixedStringCI> scalar deleting dtor (vtbl store, conditional free of 0x10 bytes)
-KillActorHandler* KillActorHandler::DeletingDtor(char flags /* src: GUESS (medium) */) {
+KillActorHandler* KillActorHandler::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1407d4240);
     *((void**)this) = IHandlerFunctor_Actor_BSFixedStringCI_vftable;
     if ((flags & 1) != 0)

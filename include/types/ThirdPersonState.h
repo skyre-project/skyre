@@ -101,7 +101,7 @@ struct ThirdPersonState : public TESCameraState {
     uint32_t unkE4;                           // E4  std::uint32_t
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD ThirdPersonState* DeletingDtor(unsigned char flags);       // sub_14055d4e0
+    SKD_METHOD ThirdPersonState* DeletingDtor(unsigned int flags);       // sub_14055d4e0
     SKD_METHOD void* Begin_1408fd390();                 // sub_1408fd390
     SKD_METHOD void Update();                           // sub_1408fd590
     SKD_METHOD bool CanProcess(InputEvent* a_event /* src: COMMONLIB */); // sub_1408fdca0

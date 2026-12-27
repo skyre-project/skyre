@@ -242,7 +242,7 @@ long long BSShader::SetupBoneMatrices(NiSkinInstance* skinInstance /* src: GUESS
 
 // sub_1415796f0  name: BSShader::~BSShader  // src: COMMONLIB (vtable slot 0x0: ~BSShader() override)
 // sub_1415796f0: scalar deleting dtor for BSShader-derived object (vptr setup, member teardown, refcount dec, optional sized delete)
-BSShader* BSShader::DeletingDtor(char flags /* src: GUESS (medium) */) {
+BSShader* BSShader::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1415796f0);
     (*(void**)this) = BSShader_vftable;
     (*(void**)&static_cast<NiBoneMatrixSetterI&>(*this)) = BSShader_vftable_NiBoneMatrixSetterI;

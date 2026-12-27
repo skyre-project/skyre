@@ -218,7 +218,7 @@ bool BSDoorHavokController::TargetIsRequiredType() {
 }
 
 // sub_140737ef0  name: BSDoorHavokController::~BSDoorHavokController  // src: FNV_XBOX_PDB (vtable slot 0x0 of BSDoorHavokController, by order between named slots)
-BSDoorHavokController* BSDoorHavokController::DeletingDtor(char flags /* src: GUESS (high) */) {
+BSDoorHavokController* BSDoorHavokController::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(140737ef0);
     (*(void**)this) = BSDoorHavokController_vftable;
     this->dtor();

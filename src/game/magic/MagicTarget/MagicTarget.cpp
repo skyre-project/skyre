@@ -575,7 +575,7 @@ struct Eff {
 
 // sub_14017df70  name: MagicTarget::~MagicTarget  // src: COMMONLIB (vtable slot 0x0: virtual ~MagicTarget())
 // sub_14017df70: calls sub_1405d0d60(this); if (flag & 1) sub_1415a743c(this, 0x18); returns this.
-long long MagicTarget::DeletingDtor(char deleteFlags /* src: GUESS (medium) */) {
+long long MagicTarget::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(14017df70);
     this->Destruct();  // src: GUESS (low)
     // bit 0 of the flags requests the deleting variant: free the object with size 0x18

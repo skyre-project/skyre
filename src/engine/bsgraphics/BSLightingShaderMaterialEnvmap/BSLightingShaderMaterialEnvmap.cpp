@@ -283,7 +283,7 @@ void BSLightingShaderMaterialEnvmap::LoadBinary(NiStream* kStream /* name src: F
 }
 
 // sub_141528ca0  name: BSLightingShaderMaterialEnvmap::~BSLightingShaderMaterialEnvmap  // src: COMMONLIB (vtable slot 0x0: ~BSLightingShaderMaterialEnvmap() override)
-BSLightingShaderMaterialEnvmap* BSLightingShaderMaterialEnvmap::DeletingDtor(char deleteFlags /* src: GUESS (medium) */) {
+BSLightingShaderMaterialEnvmap* BSLightingShaderMaterialEnvmap::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(141528ca0);
     BSLightingShaderMaterialEnvmap* self = this;
     *(void**)self = BSLightingShaderMaterialEnvmap_vftable;

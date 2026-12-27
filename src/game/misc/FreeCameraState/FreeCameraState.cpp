@@ -290,7 +290,7 @@ char FreeCameraState::ProcessButton(char* sourceObj /* src: GUESS (low) */) {
 
 // sub_1408fc5b0  name: FreeCameraState::~FreeCameraState  // src: COMMONLIB (vtable slot 0x0: ~FreeCameraState() override)
 // sub_1408fc5b0: deleting-dtor wrapper; runs sub_1408f5e10(this), frees 0x50 bytes if (flags & 1), returns this.
-FreeCameraState* FreeCameraState::DeletingDtor(char a2) {
+FreeCameraState* FreeCameraState::DeletingDtor(unsigned int a2) {
     SKD_FN(1408fc5b0);
     PlayerInputHandler_dtor_f5e10((char*)this);
     if ((a2 & 1) != 0)

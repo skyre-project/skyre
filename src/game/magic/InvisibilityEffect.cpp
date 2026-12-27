@@ -166,7 +166,7 @@ void InvisibilityEffect::Finish() {
 
 // sub_1405c9270  name: InvisibilityEffect::~InvisibilityEffect  // src: COMMONLIB (vtable slot 0x13: virtual ~InvisibilityEffect())
 // Scalar deleting destructor (size 0x98): base dtor, optional sized delete when flags&1, returns this.
-InvisibilityEffect* InvisibilityEffect::DeletingDtor(char flags) {
+InvisibilityEffect* InvisibilityEffect::DeletingDtor(unsigned int flags) {
     SKD_FN(1405c9270);
     this->Destruct_1405bccd0();
     if (flags & 1)

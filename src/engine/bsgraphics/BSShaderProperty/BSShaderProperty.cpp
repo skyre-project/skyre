@@ -428,7 +428,7 @@ bool BSShaderProperty::QCanBeAffectedByLight(BSLight* light /* src: GUESS (mediu
 
 // sub_1414e8580  name: BSShaderProperty::~BSShaderProperty  // src: COMMONLIB (vtable slot 0x0: ~BSShaderProperty() override)
 // sub_1414e8580: calls sub_1414e7640(self); if (flag & 1) sub_1415a743c(self, 0x88); returns self.
-BSShaderProperty* BSShaderProperty::DeletingDtor(char a2) {
+BSShaderProperty* BSShaderProperty::DeletingDtor(unsigned int a2) {
     SKD_FN(1414e8580);
     this->DestroyMembers();
     if ((a2 & 1) != 0)

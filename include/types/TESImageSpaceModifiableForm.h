@@ -39,7 +39,7 @@ struct TESImageSpaceModifiableForm : public BaseFormComponent {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD TESImageSpaceModifier* InitComponent(TESForm* form /* src: GUESS (medium) */);             // sub_1401e8670
-    SKD_METHOD TESImageSpaceModifiableForm* DeletingDtor(char freeFlag /* src: GUESS (medium) */);       // sub_1401e8760
+    SKD_METHOD TESImageSpaceModifiableForm* DeletingDtor(unsigned int freeFlag /* src: GUESS (medium) */);       // sub_1401e8760
 };
 
 static_assert(sizeof(TESImageSpaceModifiableForm) == 0x10, "TESImageSpaceModifiableForm layout");

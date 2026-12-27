@@ -6,7 +6,7 @@ extern "C" char DAT_141ac1298[];
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 
 // sub_1411fda60  name: MovementArbitrationAverage<float>::`scalar deleting destructor'  // src: FO4_PDB (MovementArbitrationAverage<float>::`scalar deleting destructor', vtable sim 0.73)
-MovementArbitrationAverage* MovementArbitrationAverage::DeletingDtor(char flags /* src: GUESS (medium) */) {
+MovementArbitrationAverage* MovementArbitrationAverage::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1411fda60);
     *(void**)this = MovementArbitrationScheme_float_vftable;
     if ((flags & 1) != 0)

@@ -102,7 +102,7 @@ struct BGSVoiceType : public TESForm {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD long long* Construct();                  // sub_1403aeb50
     SKD_METHOD void** Destruct();                       // sub_1403aeb90
-    SKD_METHOD BGSVoiceType* DeletingDtor(unsigned char deleteFlag /* src: GUESS (medium) */);       // sub_1403aedb0
+    SKD_METHOD BGSVoiceType* DeletingDtor(unsigned int deleteFlag /* src: GUESS (medium) */);       // sub_1403aedb0
 };
 
 static_assert(sizeof(BGSVoiceType) == 0x38, "BGSVoiceType layout");

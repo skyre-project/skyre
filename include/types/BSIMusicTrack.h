@@ -46,7 +46,7 @@ struct BSIMusicTrack {
     uint32_t pad0C;                           // 0C  std::uint32_t
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BSIMusicTrack* DeletingDtor(char flags /* src: GUESS (high) */);       // sub_140326f10
+    SKD_METHOD BSIMusicTrack* DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_140326f10
     SKD_METHOD unsigned int GetMusicStatus_140325560(); // sub_140325560
 };
 

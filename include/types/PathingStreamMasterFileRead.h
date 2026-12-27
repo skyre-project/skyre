@@ -68,7 +68,7 @@ struct PathingStreamMasterFileRead : public BSPathingStreamRead {
     PathingStreamReadContext* file;           // 18  (retail code: PathingStreamReadContext)  // src: FO4_PDB (confidence: medium) PathingStreamMasterFileRead::pFile (old: unk18)
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD PathingStreamMasterFileRead* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_1404c1db0
+    SKD_METHOD PathingStreamMasterFileRead* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1404c1db0
     SKD_METHOD unsigned GetTypeId();                    // sub_1404e3ab0
     SKD_METHOD char DoRead(char* out /* src: GUESS (high) */);   // sub_1404e3af0
     SKD_METHOD bool Read(unsigned char* out /* src: GUESS (high) */); // sub_1404e3b40

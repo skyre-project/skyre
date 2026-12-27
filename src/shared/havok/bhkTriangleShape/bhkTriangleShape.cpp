@@ -355,7 +355,7 @@ long long bhkTriangleShape::SaveBinary_1410b22a0(NiStream* stream /* src: GUESS 
 
 // sub_1410b2590  name: bhkTriangleShape::~bhkTriangleShape  // src: FNV_XBOX_PDB (vtable slot 0x0 of bhkTriangleShape, by order between named slots)
 // bhkTriangleShape scalar deleting dtor: vtable reset, base dtors, counter dec, optional free(0x28).
-bhkTriangleShape* bhkTriangleShape::DeletingDtor(unsigned char flags /* src: GUESS (medium) */) {
+bhkTriangleShape* bhkTriangleShape::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1410b2590);
     (*(void**)this) = bhkTriangleShape_vftable;
     this->bhkSerializable::Kill();  // bhkSerializable base dtor step

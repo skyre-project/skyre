@@ -76,7 +76,7 @@ struct BSSystemUtility {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void* Destroy();                         // sub_141599550
-    SKD_METHOD BSSystemUtility* DeletingDtor(char flags /* src: GUESS (low) */);       // sub_141599860
+    SKD_METHOD BSSystemUtility* DeletingDtor(unsigned int flags /* src: GUESS (low) */);       // sub_141599860
     SKD_METHOD long long Destroy_141599310();           // sub_141599310
     SKD_METHOD __int64 Initialize(const char* name /* src: GUESS (medium) */, __int64 extra3 /* src: GUESS (low) */, unsigned int flags /* src: GUESS (low) */, unsigned char mode /* src: GUESS (low) */, unsigned char flag /* src: GUESS (low) */, __int64 ctx7 /* src: GUESS (low) */, __int64 ctx8 /* src: GUESS (low) */); // sub_141599110
     SKD_METHOD unsigned int GetField120();              // sub_141599450

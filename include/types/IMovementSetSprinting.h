@@ -31,7 +31,7 @@ struct IMovementSetSprinting : public IMovementInterface {
     // flat union member was: const IMovementSetSprinting_vtbl* vtbl;       // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD IMovementSetSprinting* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_1407a63f0
+    SKD_METHOD IMovementSetSprinting* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1407a63f0
     static SKD_METHOD void* QClassType();               // sub_14079ad20
 };
 

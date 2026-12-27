@@ -8,7 +8,7 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 
 // sub_140326f10  name: BSIMusicTrack::~BSIMusicTrack  // src: COMMONLIB (vtable slot 0x0: virtual ~BSIMusicTrack())
 // sub_140326f10: BSIMusicTrack scalar deleting dtor (set vtable; if (flags & 1) delete this, size 0x10)
-BSIMusicTrack* BSIMusicTrack::DeletingDtor(char flags /* src: GUESS (high) */) {
+BSIMusicTrack* BSIMusicTrack::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(140326f10);
     // Reset vtable pointer to BSIMusicTrack's vtable before any freeing.
     *((void**)this) = BSIMusicTrack_vftable;

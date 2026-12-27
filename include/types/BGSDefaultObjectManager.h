@@ -104,7 +104,7 @@ struct BGSDefaultObjectManager : public TESForm, public BSTSingletonImplicit {
     static SKD_METHOD BGSDefaultObjectManager* func();  // sub_1401c8530
     SKD_METHOD BGSDefaultObjectManager* Construct();           // sub_14031b830
     SKD_METHOD void InitItemImpl(Opaque_14031bad0_arg2* arg2 /* src: GUESS (low) */, Opaque_14031bad0_arg3* arg3 /* src: GUESS (low) */, Opaque_14031bad0_arg4* arg4 /* src: GUESS (low) */);           // sub_14031bad0
-    SKD_METHOD BGSDefaultObjectManager* DeletingDtor(char flags /* src: GUESS (high) (deleting-dtor flag bit 0) */);       // sub_14031bd50
+    SKD_METHOD BGSDefaultObjectManager* DeletingDtor(unsigned int flags /* src: GUESS (high) (deleting-dtor flag bit 0) */);       // sub_14031bd50
     static SKD_METHOD char* GetStaticTable();           // sub_14031c080
     static SKD_METHOD TESCombatStyle* GetEnabledDefaultObjectPtr(); // sub_140269db0
 };

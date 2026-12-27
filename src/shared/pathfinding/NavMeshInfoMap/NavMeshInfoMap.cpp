@@ -986,7 +986,7 @@ void NavMeshInfoMap::BuildListOfConnectedInfos_1404c5190(char* apNavMeshInfo /* 
 
 // sub_1404c78b0  name: NavMeshInfoMap::~NavMeshInfoMap  // src: COMMONLIB (vtable slot 0x0: ~NavMeshInfoMap() override)
 // sub_1404c78b0: NavMeshInfoMap ctor/teardown with optional sized free (flags bit 0).
-NavMeshInfoMap* NavMeshInfoMap::DeletingDtor_1404c78b0(char flags) {
+NavMeshInfoMap* NavMeshInfoMap::DeletingDtor_1404c78b0(unsigned int flags) {
     SKD_FN(1404c78b0);
     try {
         (*(void**)this) = NavMeshInfoMap_vftable;

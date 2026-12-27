@@ -87,7 +87,7 @@ NiKeyBasedInterpolator* NiKeyBasedInterpolator::Construct_140f6e9c0() {
 }
 
 // sub_140f6e9f0  name: NiKeyBasedInterpolator::~NiKeyBasedInterpolator  // src: COMMONLIB (vtable slot 0x0: ~NiKeyBasedInterpolator() override)
-NiKeyBasedInterpolator* NiKeyBasedInterpolator::DeletingDtor(char freeFlags /* src: GUESS (medium) */) {
+NiKeyBasedInterpolator* NiKeyBasedInterpolator::DeletingDtor(unsigned int freeFlags /* src: GUESS (medium) */) {
     SKD_FN(140f6e9f0);
     *(void**)this = NiKeyBasedInterpolator_vftable;
     NiInterpolator_dtor_6cc00(this);

@@ -121,7 +121,7 @@ struct NiPSysPlanarCollider : public NiPSysCollider {
     SKD_METHOD long long Update(float time /* src: GUESS (medium) */, NiPSysData* particleData /* src: GUESS (medium) */, unsigned short index /* src: GUESS (high) */, int* stateOut /* src: GUESS (low) */, int flags /* src: GUESS (low) */, void* context /* src: GUESS (low) */); // sub_140fb67c0
     SKD_METHOD void UpdatePlane();                      // sub_140fb68d0
     SKD_METHOD unsigned long long ProcessClone(char* table__p /* src: GUESS (low) */);           // sub_140fb6f90
-    SKD_METHOD NiPSysPlanarCollider* DeletingDtor(char freeMemory /* src: GUESS (high) */);       // sub_140fb7200
+    SKD_METHOD NiPSysPlanarCollider* DeletingDtor(unsigned int freeMemory /* src: GUESS (high) */);       // sub_140fb7200
     SKD_METHOD unsigned CopyMembers_140fb5a80(unsigned* pkDest /* name src: FO4_PDB */, NiCloningProcess* kCloning /* name src: FO4_PDB */); // sub_140fb5a80
     static SKD_METHOD NiPSysPlanarCollider* CreateObject(); // sub_140fb5d60
 };

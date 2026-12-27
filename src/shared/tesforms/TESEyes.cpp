@@ -180,7 +180,7 @@ bool TESEyes::Load(TESFile* mod /* src: GUESS (high) */) {
 
 // sub_1403b32b0  name: TESEyes::~TESEyes  // src: COMMONLIB (vtable slot 0x0: ~TESEyes() override)
 // sub_1403b32b0: TESEyes constructor; optional sized delete (size 0x48) when bit0 of a2 set.
-TESEyes* TESEyes::DeletingDtor(char freeFlags /* src: GUESS (medium) */) {
+TESEyes* TESEyes::DeletingDtor(unsigned int freeFlags /* src: GUESS (medium) */) {
     SKD_FN(1403b32b0);
     ((void**)this)[0] = TESEyes_vftable;
     *(void**)&static_cast<TESFullName&>(*this) = TESEyes_vftable_TESFullName;

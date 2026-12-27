@@ -458,7 +458,7 @@ SummonPlacementEffect* SummonPlacementEffect::Construct_1405e5120() {
 
 // sub_1405e5300  name: SummonPlacementEffect::`scalar deleting destructor'  // src: FO4_PDB (order: between 1405e5250 and 1405e5350; bytes partly alike, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 85, here 52)
 // Scalar deleting dtor: base dtor, conditional sized free (0xA0 bytes), returns this.
-SummonPlacementEffect* SummonPlacementEffect::DeletingDtor(char flags) {
+SummonPlacementEffect* SummonPlacementEffect::DeletingDtor(unsigned int flags) {
     SKD_FN(1405e5300);
     this->DtorBody();
     if (flags & 1)

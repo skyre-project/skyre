@@ -46,7 +46,7 @@ struct ActorMover {
     SKD_METHOD long long StartTimedEffect(float x /* src: GUESS (low) */, float duration /* src: GUESS (medium) */, float arg4 /* src: GUESS (low) */, float arg5 /* src: GUESS (low) */); // sub_140790970
     SKD_METHOD bool GetNextTeleportDoorOnLoadedPath(unsigned* outValue /* src: GUESS (medium) */, Opaque_140792260_outRecord* outRecord /* src: GUESS (medium) */); // sub_140792260
     SKD_METHOD unsigned char sub_140792450(void** handle /* src: GUESS (medium) */); // sub_140792450
-    SKD_METHOD ActorMover* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_140792e00
+    SKD_METHOD ActorMover* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140792e00
     SKD_METHOD void ClearPath();                        // sub_140790790
     SKD_METHOD bool IsStopping();                       // sub_140791cb0
     SKD_METHOD unsigned char SetRefCountedTarget(void** srcRef /* src: GUESS (medium) */); // sub_1407924b0

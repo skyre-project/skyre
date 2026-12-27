@@ -31,7 +31,7 @@ struct DisableCharacterPitchHandler : public IHandlerFunctor {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD char executeHandler(Opaque_1407cf1a0_obj* obj /* src: GUESS (low) */); // sub_1407cf1a0
-    SKD_METHOD DisableCharacterPitchHandler* DeletingDtor(char flags);       // sub_1407d3d00
+    SKD_METHOD DisableCharacterPitchHandler* DeletingDtor(unsigned int flags);       // sub_1407d3d00
 };
 
 static_assert(sizeof(DisableCharacterPitchHandler) == 0x10, "DisableCharacterPitchHandler layout");

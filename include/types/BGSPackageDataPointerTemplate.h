@@ -58,15 +58,15 @@ struct BGSPackageDataPointerTemplate : public BGSNamedPackageData {
     SKD_METHOD void* Destruct_IPackageData();           // sub_140450620
     SKD_METHOD void** Destruct_IPackageDataAIWorldLocationHandle(); // sub_140450690
     SKD_METHOD void** Destruct_140454360();             // sub_140454360
-    SKD_METHOD BGSPackageDataPointerTemplate* DeletingDtor_IPackageDataAIWorldLocationHandle(char flags /* src: GUESS (low) */); // sub_14044f5b0
+    SKD_METHOD BGSPackageDataPointerTemplate* DeletingDtor_IPackageDataAIWorldLocationHandle(unsigned int flags /* src: GUESS (low) */); // sub_14044f5b0
     SKD_METHOD long long Assign(BGSPackageDataTargetSelector* object /* src: GUESS (low) */);              // sub_14044f630
     SKD_METHOD char IsNotEqual(BGSPackageDataTargetSelector* target /* src: GUESS (low) */); // sub_14044f710
     SKD_METHOD long long LoadPackage_IPackageData(TESFile* stream /* src: GUESS (low) */); // sub_14044f7c0
-    SKD_METHOD BGSPackageDataPointerTemplate* DeletingDtor(char shouldFree /* src: GUESS (medium) */);              // sub_14044f810
+    SKD_METHOD BGSPackageDataPointerTemplate* DeletingDtor(unsigned int shouldFree /* src: GUESS (medium) */);              // sub_14044f810
     SKD_METHOD long long Assign(char* source /* src: GUESS (low) */);                    // sub_1404537c0
     SKD_METHOD char IsNotEqual(void* target /* src: GUESS (medium) */);   // sub_1404538a0
     SKD_METHOD long long LoadPackage_IAITarget(TESFile* arg /* src: GUESS (low) */); // sub_140453950
-    SKD_METHOD BGSPackageDataPointerTemplate* DeletingDtor_IAITarget(char flags /* src: GUESS (medium) */); // sub_1404539a0
+    SKD_METHOD BGSPackageDataPointerTemplate* DeletingDtor_IAITarget(unsigned int flags /* src: GUESS (medium) */); // sub_1404539a0
 };
 
 static_assert(sizeof(BGSPackageDataPointerTemplate) == 0x8, "BGSPackageDataPointerTemplate layout");

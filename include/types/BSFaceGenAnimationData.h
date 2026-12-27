@@ -154,7 +154,7 @@ struct BSFaceGenAnimationData : public NiExtraData {
     SKD_METHOD unsigned long Reset(float weight /* src: GUESS (medium) */, char clearExpression /* src: GUESS (low) */, char clearModifier /* src: GUESS (low) */, char clearCustom /* src: GUESS (low) */, char clearWeights /* src: GUESS (low) */); // sub_1404241d0
     SKD_METHOD unsigned int SetExpressionOverride(int slot /* src: GUESS (medium) */, float value /* src: GUESS (medium) */); // sub_1404248d0
     SKD_METHOD int GetMaxWeightIndex();                 // sub_140425c60
-    SKD_METHOD BSFaceGenAnimationData* DeletingDtor(char deleteFlags /* src: GUESS (medium) */);       // sub_140426b60
+    SKD_METHOD BSFaceGenAnimationData* DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */);       // sub_140426b60
     SKD_METHOD void ResetChannels(float timer /* src: GUESS (medium) */, unsigned char flagA /* src: GUESS (low) */, unsigned char flagB /* src: GUESS (low) */, unsigned char flagC /* src: GUESS (low) */, unsigned char flagD /* src: GUESS (low) */); // sub_140423510
     SKD_METHOD void ResetKeyFrames(float f /* src: GUESS (low) */, unsigned char a /* src: GUESS (medium) */, unsigned char b /* src: GUESS (medium) */, unsigned char c /* src: GUESS (medium) */); // sub_1404236d0
     SKD_METHOD void SetEnabled(char state /* src: GUESS (medium) */); // sub_140423d40

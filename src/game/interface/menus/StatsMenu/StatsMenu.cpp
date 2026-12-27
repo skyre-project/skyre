@@ -2877,7 +2877,7 @@ void StatsMenu::StartCameraAnimating(Opaque_140980280_a2* a2, unsigned int* blen
 
 // sub_140983800  name: StatsMenu::~StatsMenu  // src: COMMONLIB (vtable slot 0x0: ~StatsMenu() override)
 // Conditional post-init dispatch on flag bits of flags; returns self.
-StatsMenu* StatsMenu::DeletingDtor(unsigned char flags /* src: GUESS (medium) */) {
+StatsMenu* StatsMenu::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140983800);
     try {
         this->Destruct();

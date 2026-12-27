@@ -40,7 +40,7 @@ struct FOIslandActivationListener : public hkpIslandActivationListener, public h
     SKD_METHOD void ProcessIslandEntities(hkpSimulationIsland* owner__p /* src: GUESS (medium) */); // sub_1403fcdc0
     SKD_METHOD void entityAddedCallback(hkpWorldObject* self /* src: GUESS (medium) */);    // sub_1403fd240
     SKD_METHOD void entitySetMotionTypeCallback(void* a2); // sub_1403fd370
-    SKD_METHOD FOIslandActivationListener* DeletingDtor(char flags);       // sub_1403fd3e0
+    SKD_METHOD FOIslandActivationListener* DeletingDtor(unsigned int flags);       // sub_1403fd3e0
     __declspec(noinline) void AddToWorld(ahkpWorld* owner /* src: GUESS (medium) */); // sub_1403fcc30
     __declspec(noinline) void RemoveFromWorld(ahkpWorld* obj /* src: GUESS (high) */); // sub_1403fccc0
 };

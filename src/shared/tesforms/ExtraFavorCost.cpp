@@ -8,7 +8,7 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 
 // sub_14017c940  name: ExtraFavorCost::~ExtraFavorCost  // src: COMMONLIB (vtable slot 0x0: ~ExtraFavorCost() override)
 // BSExtraData scalar deleting dtor (vtable store, conditional free of 0x18-byte object)
-void* ExtraFavorCost::DeletingDtor(char deleteFlags /* src: GUESS (medium) */) {
+void* ExtraFavorCost::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(14017c940);
     ExtraFavorCost* self /* src: GUESS (high) */ = this;
     // bit 0 set: free the 0x18-byte object after the vtable store

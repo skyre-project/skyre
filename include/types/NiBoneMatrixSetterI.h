@@ -25,7 +25,7 @@ struct NiBoneMatrixSetterI {
     // flat union member was: const NiBoneMatrixSetterI_vtbl* vtbl;         // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD NiBoneMatrixSetterI* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_1415797a0
+    SKD_METHOD NiBoneMatrixSetterI* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1415797a0
 };
 
 static_assert(sizeof(NiBoneMatrixSetterI) == 0x8, "NiBoneMatrixSetterI layout");

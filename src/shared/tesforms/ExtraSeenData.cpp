@@ -22,7 +22,7 @@ void* ExtraSeenData::Destruct() {
 
 // sub_140156510  name: ExtraSeenData::~ExtraSeenData  // src: COMMONLIB (vtable slot 0x0: ~ExtraSeenData() override)
 // ExtraSeenData deleting dtor: reset vtables, release +0x10 via vslot0, optionally free self.
-ExtraSeenData* ExtraSeenData::DeletingDtor(char flags /* src: GUESS (medium) */) {
+ExtraSeenData* ExtraSeenData::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140156510);
     char** self = (char**)this;  // src: GUESS (high) object being destroyed
     *self = ExtraSeenData_vftable;  // vtable set to the base-class table first

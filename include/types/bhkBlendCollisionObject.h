@@ -130,7 +130,7 @@ struct bhkBlendCollisionObject : public bhkCollisionObject {
     SKD_METHOD void Update();                           // sub_14108cdd0
     SKD_METHOD void UpdateWorldData(char* src /* src: GUESS (low) */);  // sub_14108d310
     SKD_METHOD char SetMotionType(int state /* src: GUESS (low) */, char* head /* src: GUESS (low) */, char refresh /* src: GUESS (low) */); // sub_14108d430
-    SKD_METHOD bhkBlendCollisionObject* DeletingDtor(char shouldFree /* src: GUESS (medium) */);       // sub_14108d930
+    SKD_METHOD bhkBlendCollisionObject* DeletingDtor(unsigned int shouldFree /* src: GUESS (medium) */);       // sub_14108d930
     SKD_METHOD bhkBlendCollisionObject* Construct_14108cd10(); // sub_14108cd10
     SKD_METHOD bhkWorldM* CopyFrom(bhkBlendCollisionObject* dst /* src: GUESS (medium) */, NiCloningProcess* context /* src: GUESS (low) */); // sub_14108ca00
     SKD_METHOD void AddRef();                           // sub_14108d720

@@ -56,7 +56,7 @@ struct ImageSpaceEffectFullScreenBlur : public ImageSpaceEffect {
     SKD_METHOD char UpdateParams();                     // sub_141584800
     SKD_METHOD void* BorrowTextures();                  // sub_1415849a0
     SKD_METHOD char* ReturnTextures_141584a90();        // sub_141584a90
-    SKD_METHOD ImageSpaceEffectFullScreenBlur* DeletingDtor(char freeFlag /* src: GUESS (medium) */);       // sub_141584bd0
+    SKD_METHOD ImageSpaceEffectFullScreenBlur* DeletingDtor(unsigned int freeFlag /* src: GUESS (medium) */);       // sub_141584bd0
     SKD_METHOD unsigned int IsActive_141583f80();       // sub_141583f80
 };
 

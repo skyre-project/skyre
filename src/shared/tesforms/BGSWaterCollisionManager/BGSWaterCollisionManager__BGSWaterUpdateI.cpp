@@ -533,7 +533,7 @@ BGSWaterCollisionManager__BGSWaterUpdateI* BGSWaterCollisionManager__BGSWaterUpd
 
 // sub_1402f8e60  name: BGSWaterCollisionManager::BGSWaterUpdateI::`scalar deleting destructor'  // src: FO4_PDB (BGSWaterCollisionManager::BGSWaterUpdateI::`scalar deleting destructor', vtable sim 0.74)
 // sub_1402f8e60: call sub_140524ee0; if (flags & 1) sub_1415a743c(obj, 0x40); return obj.
-BGSWaterCollisionManager__BGSWaterUpdateI* BGSWaterCollisionManager__BGSWaterUpdateI::Destruct_1402f8e60(char flags /* src: GUESS (medium) */) {
+BGSWaterCollisionManager__BGSWaterUpdateI* BGSWaterCollisionManager__BGSWaterUpdateI::Destruct_1402f8e60(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1402f8e60);
     BGSWaterCollisionManager_BGSWaterUpdateI_dtor(this);
     // bit 0 of flags requests the 0x40 follow-up call on this

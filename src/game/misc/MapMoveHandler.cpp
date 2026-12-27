@@ -28,7 +28,7 @@ bool MapMoveHandler::CanProcess(InputEvent* event__p /* src: GUESS (medium) */) 
 
 // sub_14099f9c0  name: MapMoveHandler::~MapMoveHandler  // src: COMMONLIB (vtable slot 0x0: ~MapMoveHandler() override)
 // sub_14099f9c0: MenuEventHandler scalar deleting destructor (sets vtable; frees 0x20 bytes if a2&1).
-MapMoveHandler* MapMoveHandler::DeletingDtor(char flags /* src: GUESS (medium) */) {
+MapMoveHandler* MapMoveHandler::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14099f9c0);
     *(void**)this = MenuEventHandler_vftable;
     if ((flags & 1) != 0)

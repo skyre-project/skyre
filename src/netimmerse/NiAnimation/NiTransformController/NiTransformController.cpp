@@ -483,7 +483,7 @@ char NiTransformController::InterpTargetIsCorrectType(char* pkTarget /* name src
 }
 
 // sub_140f6a170  name: NiTransformController::~NiTransformController  // src: FNV_XBOX_PDB (vtable slot 0x0 of NiTransformController, by order between named slots)
-NiTransformController* NiTransformController::DeletingDtor(char flags /* src: GUESS (medium) */) {
+NiTransformController* NiTransformController::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140f6a170);
     NiTransformInterpolator* interp = (NiTransformInterpolator*)(this->interpolator);  // src: GUESS (medium) (field unk48, released below)
     if (interp && _InterlockedExchangeAdd((volatile long*)&interp->_refCount, -1) == 1)

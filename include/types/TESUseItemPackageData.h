@@ -50,7 +50,7 @@ struct TESUseItemPackageData : public TESPackageData {
     SKD_METHOD char Compare(void* apCompare /* name src: FO4_PDB */);    // sub_1404a14c0
     SKD_METHOD __int64 SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (medium) */);           // sub_1404a1540
     SKD_METHOD void LoadGame(BGSLoadGameBuffer* buf /* src: GUESS (medium) */);              // sub_1404a15a0
-    SKD_METHOD TESUseItemPackageData* DeletingDtor(char freeFlag /* src: GUESS (medium) */);       // sub_1404a1640
+    SKD_METHOD TESUseItemPackageData* DeletingDtor(unsigned int freeFlag /* src: GUESS (medium) */);       // sub_1404a1640
 };
 
 static_assert(sizeof(TESUseItemPackageData) == 0x10, "TESUseItemPackageData layout");

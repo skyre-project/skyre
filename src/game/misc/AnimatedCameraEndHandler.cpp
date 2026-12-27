@@ -19,7 +19,7 @@ char AnimatedCameraEndHandler::executeHandler_1407cf3d0() {
 
 // sub_1407d37f0  name: AnimatedCameraEndHandler::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IHandlerFunctor<Actor,BSFixedStringCI>; the LE vtable of the class has the same number of slots and this function there; 21 of 21 other sourced functions in this slot have the name)
 // IHandlerFunctor<Actor,BSFixedStringCI> scalar deleting dtor (vtbl store; if (flags&1) free(this,0x10); return this)
-AnimatedCameraEndHandler* AnimatedCameraEndHandler::DeletingDtor(char flags /* src: GUESS (high) */) {
+AnimatedCameraEndHandler* AnimatedCameraEndHandler::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(1407d37f0);
     *((void**)this) = IHandlerFunctor_Actor_BSFixedStringCI_vftable;
     // bit 0 of flags requests freeing the object (deleting dtor)

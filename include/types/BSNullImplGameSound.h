@@ -78,7 +78,7 @@ struct BSNullImplGameSound : public BSGameSound {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BSNullImplGameSound* Construct_140cd6a20(Opaque_140cd6180_initArg* initArg /* src: GUESS (low) */);           // sub_140cd6a20
-    SKD_METHOD BSNullImplGameSound* DeletingDtor(char freeMemory /* src: GUESS (medium) */);       // sub_140cd6c10
+    SKD_METHOD BSNullImplGameSound* DeletingDtor(unsigned int freeMemory /* src: GUESS (medium) */);       // sub_140cd6c10
 };
 
 static_assert(sizeof(BSNullImplGameSound) == 0xD8, "BSNullImplGameSound layout");

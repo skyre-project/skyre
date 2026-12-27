@@ -1247,7 +1247,7 @@ void TESObjectDOOR::LinkRandomTeleportDoors(TESObjectREFR* otherRef /* src: GUES
 // handle array at +0xb8 (inside module-TLS allocation tag 0x65 for the first release), runs the member and base
 // teardown chain (BGSOpenCloseForm @+0x88, TESDestructibleForm @+0x78, TESModel @+0x40, TESFullName @+0x30)
 // and finally sub_140279110 on the form base; frees the 0xd0-byte object when bit 0 of a2 is set. Returns this.
-TESObjectDOOR* TESObjectDOOR::DeletingDtor(char flags /* src: GUESS (medium) */) {
+TESObjectDOOR* TESObjectDOOR::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140285820);
     (*(void**)this) = TESObjectDOOR_vftable;
     (*(void**)&static_cast<TESFullName&>(*this)) = TESObjectDOOR_vftable_TESFullName;

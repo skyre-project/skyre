@@ -19,7 +19,7 @@ extern "C" char DAT_1418520f8[];
 
 // sub_1403158d0  name: ConcreteObjectFormFactory<BGSAcousticSpace,16,64,8>::`scalar deleting destructor'  // src: GUESS (confidence: high) (by vtable slot: slot 0x0 of IFormFactory; 67 of 67 other sourced functions in this slot have the name)
 // sub_1403158d0: ConcreteFormFactory<BGSAcousticSpace,16> dtor thunk; sets vptrs, base-release, optional sized free (flag bit 0).
-ConcreteObjectFormFactory* ConcreteObjectFormFactory::DeletingDtor_BGSAcousticSpace(char flags /* src: GUESS (medium) */) {
+ConcreteObjectFormFactory* ConcreteObjectFormFactory::DeletingDtor_BGSAcousticSpace(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1403158d0);
     try {
         // First vptr: the BGSAcousticSpace factory vtable.
@@ -38,7 +38,7 @@ ConcreteObjectFormFactory* ConcreteObjectFormFactory::DeletingDtor_BGSAcousticSp
 
 // sub_140327090  name: ConcreteObjectFormFactory<BGSMusicTrackFormWrapper,116,77,8>::`scalar deleting destructor'  // src: GUESS (confidence: high) (by vtable slot: slot 0x0 of IFormFactory; 67 of 67 other sourced functions in this slot have the name)
 // sub_140327090: factory ctor (ConcreteFormFactory<BGSMusicTrackFormWrapper,116>); optional sized free when bit0 set
-ConcreteObjectFormFactory* ConcreteObjectFormFactory::DeletingDtor_BGSMusicTrackFormWrapper(unsigned char flags /* src: GUESS (medium) */) {
+ConcreteObjectFormFactory* ConcreteObjectFormFactory::DeletingDtor_BGSMusicTrackFormWrapper(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140327090);
     try {
         // this's first qword is the vtable pointer, set before and after the sub-init call
@@ -58,7 +58,7 @@ ConcreteObjectFormFactory* ConcreteObjectFormFactory::DeletingDtor_BGSMusicTrack
 
 // sub_140327950  name: ConcreteObjectFormFactory<BGSMusicType,109,68,8>::`scalar deleting destructor'  // src: GUESS (confidence: high) (by vtable slot: slot 0x0 of IFormFactory; 67 of 67 other sourced functions in this slot have the name)
 // sub_140327950: ConcreteFormFactory<BGSMusicType,109> dtor (vptr swap, optional delete of 0x10 bytes)
-ConcreteObjectFormFactory* ConcreteObjectFormFactory::DeletingDtor_BGSMusicType(char flags /* src: GUESS (medium) */) {
+ConcreteObjectFormFactory* ConcreteObjectFormFactory::DeletingDtor_BGSMusicType(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140327950);
     try {
         *(void**)this = ConcreteFormFactory_BGSMusicType_109_vftable;
@@ -108,7 +108,7 @@ ConcreteObjectFormFactory* ConcreteObjectFormFactory::ctor(unsigned int flags /*
 
 // sub_14032a120  name: ConcreteObjectFormFactory<BGSSoundDescriptorForm,128,94,8>::`scalar deleting destructor'  // src: GUESS (confidence: high) (by vtable slot: slot 0x0 of IFormFactory; 67 of 67 other sourced functions in this slot have the name)
 // ConcreteFormFactory<BGSSoundDescriptorForm,128> ctor/dtor thunk: vtable swaps, optional delete of 0x10-byte object.
-ConcreteObjectFormFactory* ConcreteObjectFormFactory::DeletingDtor_BGSSoundDescriptorForm(char flags /* src: GUESS (medium) */) {
+ConcreteObjectFormFactory* ConcreteObjectFormFactory::DeletingDtor_BGSSoundDescriptorForm(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14032a120);
     try {
         *(void**)this = ConcreteFormFactory_BGSSoundDescriptorForm_128_vftable;
@@ -125,7 +125,7 @@ ConcreteObjectFormFactory* ConcreteObjectFormFactory::DeletingDtor_BGSSoundDescr
 
 // sub_14032ae80  name: ConcreteObjectFormFactory<BGSSoundOutput,131,98,8>::`scalar deleting destructor'  // src: GUESS (confidence: high) (by vtable slot: slot 0x0 of IFormFactory; 67 of 67 other sourced functions in this slot have the name)
 // sub_14032ae80: ctor setting ConcreteFormFactory<BGSSoundOutput,131> then IFormFactory vtable; optional sized free (flags&1).
-ConcreteObjectFormFactory* ConcreteObjectFormFactory::DeletingDtor_BGSSoundOutput(char flags /* src: GUESS (high) */) {
+ConcreteObjectFormFactory* ConcreteObjectFormFactory::DeletingDtor_BGSSoundOutput(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(14032ae80);
     try {
         // first vtable: ConcreteFormFactory<BGSSoundOutput,131>
@@ -143,7 +143,7 @@ ConcreteObjectFormFactory* ConcreteObjectFormFactory::DeletingDtor_BGSSoundOutpu
 
 // sub_140388560  name: ConcreteObjectFormFactory<TESSound,15,23,8>::`scalar deleting destructor'  // src: GUESS (confidence: high) (by vtable slot: slot 0x0 of IFormFactory; 67 of 67 other sourced functions in this slot have the name)
 // Scalar-deleting-style teardown of ConcreteFormFactory<TESSound,15>: resets vptrs, calls sub_1401e2e40(15), and frees via sub_1415a743c(this,0x10) when bit0 of the flag is set.
-ConcreteObjectFormFactory* ConcreteObjectFormFactory::DeletingDtor_TESSound(char flags /* src: GUESS (medium) */) {
+ConcreteObjectFormFactory* ConcreteObjectFormFactory::DeletingDtor_TESSound(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140388560);
     try {
         *((void**)this) = ConcreteFormFactory_TESSound_15_vftable;

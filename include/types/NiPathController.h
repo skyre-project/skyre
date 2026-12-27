@@ -131,7 +131,7 @@ struct NiPathController : public NiTimeController {
     SKD_METHOD void Update(float* time /* src: GUESS (medium) */);           // sub_140f82aa0
     SKD_METHOD long long ProcessClone(NiCloningProcess* kCloning /* name src: FO4_PDB */);           // sub_140f83160
     SKD_METHOD NiPathController* Construct(char* pkPathData /* name src: FO4_PDB */ /* src: GUESS (low) */, char* pkPctData /* name src: FO4_PDB */ /* src: GUESS (low) */);           // sub_140f831b0
-    SKD_METHOD NiPathController* DeletingDtor(char deleteFlags /* src: GUESS (medium) */);       // sub_140f84690
+    SKD_METHOD NiPathController* DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */);       // sub_140f84690
     SKD_METHOD unsigned int CopyMembers(NiPathController* pkDest /* name src: FO4_PDB */, void* kCloning /* name src: FO4_PDB */); // sub_140f82170
     SKD_METHOD void ReplacePathData(void* arg2 /* src: GUESS (low) */, int arg3 /* src: GUESS (low) */, int arg4 /* src: GUESS (low) */); // sub_140f82da0
     SKD_METHOD unsigned char ReplacePctData(void* pkKeys /* name src: FO4_PDB */, int uiNumKeys /* name src: FO4_PDB */, int eType /* name src: FO4_PDB */);    // sub_140f82f30

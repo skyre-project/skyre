@@ -31,7 +31,7 @@ struct InitTESThread : public BSThread {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD long long Shutdown();                    // sub_14065ef90
-    SKD_METHOD InitTESThread* Destruct_140661d20(char flags /* src: GUESS (high) */); // sub_140661d20
+    SKD_METHOD InitTESThread* Destruct_140661d20(unsigned int flags /* src: GUESS (high) */); // sub_140661d20
     SKD_METHOD __int64 WaitFinished();                  // sub_14065efc0
 };
 

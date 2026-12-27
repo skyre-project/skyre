@@ -108,7 +108,7 @@ struct bhkEntity : public bhkWorldObject {
     // flat union member was: const bhkEntity_vtbl* vtbl;                   // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD bhkEntity* DeletingDtor_1402f9380(char a2); // sub_1402f9380
+    SKD_METHOD bhkEntity* DeletingDtor_1402f9380(unsigned int a2); // sub_1402f9380
     SKD_METHOD void* DeletingDtor_141082fd0(long long flags /* src: GUESS (low) */); // sub_141082fd0
     SKD_METHOD void Kill(__int64 unused /* src: GUESS (low) */);             // sub_1410830c0
     SKD_METHOD void* LoadBinary_141083110(NiStream* stream /* src: GUESS (high) */); // sub_141083110

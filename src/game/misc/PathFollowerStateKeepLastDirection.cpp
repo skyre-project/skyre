@@ -132,7 +132,7 @@ void* PathFollowerStateKeepLastDirection::LoadGame(PathingStreamLoadGame* stream
 }
 
 // sub_141246d90  name: PathFollowerStateKeepLastDirection::`scalar deleting destructor'  // src: FO4_PDB (PathFollowerStateKeepLastDirection::`scalar deleting destructor', vtable sim 0.71)
-PathFollowerStateKeepLastDirection* PathFollowerStateKeepLastDirection::DeletingDtor(char flags) {
+PathFollowerStateKeepLastDirection* PathFollowerStateKeepLastDirection::DeletingDtor(unsigned int flags) {
     SKD_FN(141246d90);
     *(void**)this = PathFollowerStateKeepLastDirection_vftable;
     IPathFollowerState_dtor((void**)this);

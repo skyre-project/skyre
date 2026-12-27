@@ -19,7 +19,7 @@ extern "C" char BGSSaveLoadManager_IsLoadingAllowed();  // 140623310
 extern "C" long long BGSSaveLoadManager_QueueSaveLoadTask(BGSSaveLoadManager* rcx, unsigned int edx);  // 140625850
 
 // sub_140960c50  name: QuickSaveLoadHandler::~QuickSaveLoadHandler  // src: COMMONLIB (vtable slot 0x0: ~QuickSaveLoadHandler() override)
-QuickSaveLoadHandler* QuickSaveLoadHandler::DeletingDtor(char flags /* src: GUESS (medium) */) {
+QuickSaveLoadHandler* QuickSaveLoadHandler::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140960c50);
     *((void**)this) = MenuEventHandler_vftable;
     // bit 0 of flags requests freeing the object (16-byte size)

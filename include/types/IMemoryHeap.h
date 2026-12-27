@@ -53,7 +53,7 @@ struct IMemoryHeap : public IMemoryStore {
     // flat union member was: const IMemoryHeap_vtbl* vtbl;                 // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD IMemoryHeap* DeletingDtor(char flags);       // sub_140ce90a0
+    SKD_METHOD IMemoryHeap* DeletingDtor(unsigned int flags);       // sub_140ce90a0
     SKD_METHOD void DeallocateAlignImpl_140cebe40(char* b); // sub_140cebe40
 };
 

@@ -11,7 +11,7 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 extern "C" long long NiObject_RegisterStreamables(NiObject* a1, NiStream* a2);  // 140edc7b0
 
 // sub_140f009d0  name: NiAVObjectPalette::~NiAVObjectPalette  // src: COMMONLIB (vtable slot 0x0: ~NiAVObjectPalette() override = default)
-NiAVObjectPalette* NiAVObjectPalette::DeletingDtor(char freeFlags /* src: GUESS (medium) */) {
+NiAVObjectPalette* NiAVObjectPalette::DeletingDtor(unsigned int freeFlags /* src: GUESS (medium) */) {
     SKD_FN(140f009d0);
     *((void**)this) = NiRefObject_vftable;
     _InterlockedDecrement(&NiRefObject_ms_uiObjects);

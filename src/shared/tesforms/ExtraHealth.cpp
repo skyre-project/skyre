@@ -8,7 +8,7 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 
 // sub_14017ccd0  name: ExtraHealth::~ExtraHealth  // src: COMMONLIB (vtable slot 0x0: ~ExtraHealth() override = default)
 // BSExtraData scalar deleting dtor: set vtable; if (flags & 1) free(this, 0x18); return this.
-ExtraHealth* ExtraHealth::DeletingDtor(char flags /* src: GUESS (high) */) {
+ExtraHealth* ExtraHealth::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(14017ccd0);
     *(void**)this = BSExtraData_vftable;
     // bit 0 set: the dtor also frees the 0x18-byte object

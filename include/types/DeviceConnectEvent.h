@@ -35,7 +35,7 @@ struct DeviceConnectEvent : public InputEvent {
     uint32_t pad1C;                           // 1C  std::uint32_t
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD DeviceConnectEvent* DeletingDtor(char flags /* src: GUESS (high) */);       // sub_140cfa530
+    SKD_METHOD DeviceConnectEvent* DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_140cfa530
 };
 
 static_assert(sizeof(DeviceConnectEvent) == 0x20, "DeviceConnectEvent layout");

@@ -155,7 +155,7 @@ struct BSTempEffect : public NiObject {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BSTempEffect* Construct_1404a9820();     // sub_1404a9820
     SKD_METHOD BSTempEffect* Construct_1404a9860(TESObjectCELL* cell /* src: GUESS (medium) */, float lifetime /* src: GUESS (high) */); // sub_1404a9860
-    SKD_METHOD BSTempEffect* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_1404a9f20
+    SKD_METHOD BSTempEffect* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1404a9f20
     SKD_METHOD unsigned int GetManagerHandlesSaveLoad_1404b7c40(); // sub_1404b7c40
     SKD_METHOD void Destruct_1404a98e0();               // sub_1404a98e0
 };

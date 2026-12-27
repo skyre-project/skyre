@@ -73,7 +73,7 @@ void* BSGameDataSystemUtility::Construct() {
 }
 
 // sub_14159a600  name: BSGameDataSystemUtility::~BSGameDataSystemUtility  // src: GUESS (confidence: high) (resets vtable, destroys four members, conditionally frees 0x6d8-byte object scalar deleting dtor)
-BSGameDataSystemUtility* BSGameDataSystemUtility::DeletingDtor(char flag /* src: GUESS (medium) */) {
+BSGameDataSystemUtility* BSGameDataSystemUtility::DeletingDtor(unsigned int flag /* src: GUESS (medium) */) {
     SKD_FN(14159a600);
     (*(void**)this) = BSGameDataSystemUtility_vftable;
     BSTArray_BSFixedString_dtor((char**)&this->installedDlcIds);

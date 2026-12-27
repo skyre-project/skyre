@@ -9,7 +9,7 @@ extern "C" void* BSParticleShaderEmitter_dtor_355b0(BSParticleShaderEmitter*);  
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 
 // sub_1405e2000  name: BSParticleShaderObjectEmitter::~BSParticleShaderObjectEmitter  // src: COMMONLIB (vtable slot 0x0: ~BSParticleShaderObjectEmitter() override)
-BSParticleShaderObjectEmitter* BSParticleShaderObjectEmitter::DeletingDtor(char flags /* src: GUESS (medium) */) {
+BSParticleShaderObjectEmitter* BSParticleShaderObjectEmitter::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1405e2000);
     // refcounted member at +0xED0; release it if this is the last reference
     NiAVObject* refObj = this->targetRoot;  // src: GUESS (medium)

@@ -36,7 +36,7 @@ struct ExtraHealthPerc : public BSExtraData {
     uint32_t pad14;                           // 14  std::uint32_t
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD ExtraHealthPerc* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_14017cd00
+    SKD_METHOD ExtraHealthPerc* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_14017cd00
 };
 
 static_assert(sizeof(ExtraHealthPerc) == 0x18, "ExtraHealthPerc layout");

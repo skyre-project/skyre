@@ -6,7 +6,7 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 
 // sub_140bbcfe0  name: BSSynchronizedClipGeneratorUtils::FindEventFunctor::`scalar deleting destructor'  // src: LE_MAP (??_GFindEventFunctor@BSSynchronizedClipGeneratorUtils@@UAEPAXI@Z, matched by vtable slot 0x0 of BSSynchronizedClipGeneratorUtils::FindEventFunctor)
 // sub_140bbcfe0: call sub_140bbc550(this); if (flags & 1) sub_1415a743c(this, 8); return this.
-BSSynchronizedClipGeneratorUtils__FindEventFunctor* BSSynchronizedClipGeneratorUtils__FindEventFunctor::DeletingDtor(char flags /* src: GUESS (medium) */) {
+BSSynchronizedClipGeneratorUtils__FindEventFunctor* BSSynchronizedClipGeneratorUtils__FindEventFunctor::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140bbcfe0);
     BSSynchronizedClipGeneratorUtils_FindEventFunctor_dtor(this);  // src: GUESS (low)
     if (flags & 1)

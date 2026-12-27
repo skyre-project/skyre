@@ -260,7 +260,7 @@ void FurnitureCameraState::GetTranslation(void* context__p /* src: GUESS (low) *
 }
 
 // sub_1408fc5f0  name: FurnitureCameraState::~FurnitureCameraState  // src: COMMONLIB (vtable slot 0x0: ~FurnitureCameraState() override)
-FurnitureCameraState* FurnitureCameraState::DeletingDtor(char freeFlags /* src: GUESS (medium) */) {
+FurnitureCameraState* FurnitureCameraState::DeletingDtor(unsigned int freeFlags /* src: GUESS (medium) */) {
     SKD_FN(1408fc5f0);
     TESCameraState_dtor_f6610((void**)this);  // src: GUESS (low)
     if ((freeFlags & 1) != 0)

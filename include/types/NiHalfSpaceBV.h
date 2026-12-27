@@ -60,7 +60,7 @@ struct NiHalfSpaceBV : public NiBoundingVolume {
     SKD_METHOD NiHalfSpaceBV* Clone_140f39f50();        // sub_140f39f50
     SKD_METHOD bool operator==(NiHalfSpaceBV* kABV /* name src: FO4_PDB */); // sub_140f3a000
     SKD_METHOD bool operator!=(void* other);            // sub_140f3a070
-    SKD_METHOD NiHalfSpaceBV* DeletingDtor(char flags);       // sub_140f3bcb0
+    SKD_METHOD NiHalfSpaceBV* DeletingDtor(unsigned int flags);       // sub_140f3bcb0
     SKD_METHOD long long Create_140f3bce0();            // sub_140f3bce0
     SKD_METHOD void SetPlane(const float* kPlane /* name src: FO4_PDB */);      // sub_140f39dd0
     static SKD_METHOD bool HalfSpaceTriTestIntersect(float a1 /* src: GUESS (low) */, NiHalfSpaceBV* plane /* src: GUESS (medium) */, float* origin /* src: GUESS (medium) */, float* p0 /* src: GUESS (low) */, float* p1 /* src: GUESS (low) */, float* p2 /* src: GUESS (low) */, float* p3 /* src: GUESS (low) */); // sub_140f3a470

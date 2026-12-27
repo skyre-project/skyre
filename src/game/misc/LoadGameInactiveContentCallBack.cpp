@@ -369,7 +369,7 @@ void LoadGameInactiveContentCallBack::Run(uint8_t a2) {
 
 // sub_14062e020  name: LoadGameInactiveContentCallBack::~LoadGameInactiveContentCallBack  // src: GUESS (confidence: high) (scalar deleting dtor: resets vptrs, releases members, frees 0x68-byte object when flag set)
 // LoadGameInactiveContentCallBack dtor (scalar deleting variant): reset vptrs, release members, optionally free (size 0x68).
-LoadGameInactiveContentCallBack* LoadGameInactiveContentCallBack::DeletingDtor(char freeSelf /* src: GUESS (medium) */) {
+LoadGameInactiveContentCallBack* LoadGameInactiveContentCallBack::DeletingDtor(unsigned int freeSelf /* src: GUESS (medium) */) {
     SKD_FN(14062e020);
     // install this class's vtable before releasing members
     *(void**)this = LoadGameInactiveContentCallBack_vftable;

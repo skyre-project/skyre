@@ -44,7 +44,7 @@ struct TagScope_14029dff0 {
 
 // sub_14029cd40  name: QueuedPromoteLocationReferencesTask::~QueuedPromoteLocationReferencesTask  // src: GUESS (confidence: high) (vtbl slot 0 __vecDelDtor, frees 0x58-byte object)
 // sub_14029cd40: scalar deleting wrapper - runs base routine, conditionally frees 0x58-byte object, returns this
-QueuedPromoteLocationReferencesTask* QueuedPromoteLocationReferencesTask::DeletingDtor(unsigned char flags) {
+QueuedPromoteLocationReferencesTask* QueuedPromoteLocationReferencesTask::DeletingDtor(unsigned int flags) {
     SKD_FN(14029cd40);
     this->Destruct();
     if ((flags & 1) != 0)

@@ -457,7 +457,7 @@ void* BSDismemberSkinInstance::Destruct() {
 
 // sub_140ef6ea0  name: BSDismemberSkinInstance::~BSDismemberSkinInstance  // src: COMMONLIB (vtable slot 0x0: ~BSDismemberSkinInstance() override)
 // BSDismemberSkinInstance dtor (vtable reset, release +0x90 buffer, base dtor, optional delete)
-char* BSDismemberSkinInstance::DeletingDtor(char flags /* src: GUESS (high) */) {
+char* BSDismemberSkinInstance::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(140ef6ea0);
     (*(void**)this) = BSDismemberSkinInstance_vftable;
     DismemberPartitionEntry* partitions = this->partitions;

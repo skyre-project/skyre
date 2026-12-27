@@ -84,7 +84,7 @@ struct NativeFunction11 {
     uint64_t stub;                            // 50  std::uint64_t  // src: FO4_PDB +0x50 (old: unk50)
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD NativeFunction11* DeletingDtor(char flags /* src: GUESS (medium) */);  // sub_140a55150
+    SKD_METHOD NativeFunction11* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);  // sub_140a55150
     SKD_METHOD unsigned int MarshallAndDispatch(unsigned* targetRef /* src: GUESS (medium) object resolved to the bound self argument */, void* nativeCtx /* src: GUESS (low) first argument forwarded to the native fn */, unsigned callFlags /* src: GUESS (low) second argument forwarded to the native fn */, unsigned long long* outVar /* src: GUESS (medium) receives a copy of the default variant */, char** frame /* src: GUESS (high) stack frame passed to the script stack helpers */); // sub_140a57e90
 };
 

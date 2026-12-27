@@ -27,7 +27,7 @@ struct IPackageDataTypeCheck {
     // flat union member was: const IPackageDataTypeCheck_vtbl* vtbl;       // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD IPackageDataTypeCheck* DeletingDtor(unsigned char flags /* src: GUESS (high) */);       // sub_14045d7a0
+    SKD_METHOD IPackageDataTypeCheck* DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_14045d7a0
 };
 
 static_assert(sizeof(IPackageDataTypeCheck) == 0x8, "IPackageDataTypeCheck layout");

@@ -29,7 +29,7 @@ struct BSCacheDriveSystemUtility {
     // flat union member was: const BSCacheDriveSystemUtility_vtbl* vtbl;   // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BSCacheDriveSystemUtility* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_14159ef50
+    SKD_METHOD BSCacheDriveSystemUtility* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_14159ef50
     SKD_METHOD void Destruct_14159ee80();               // sub_14159ee80
     SKD_METHOD void Initialize(unsigned char abClearCacheDrive /* name src: FO4_PDB */); // sub_14159eea0
     SKD_METHOD void* Construct_14159ef30();             // sub_14159ef30

@@ -31,7 +31,7 @@ struct NiSearchPath {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD bool GetNextSearchPath(void* outList /* src: GUESS (low) */, unsigned mode /* src: GUESS (low) */); // sub_140eaf0d0
-    SKD_METHOD NiSearchPath* DeletingDtor(char flags);       // sub_140eaf260
+    SKD_METHOD NiSearchPath* DeletingDtor(unsigned int flags);       // sub_140eaf260
     SKD_METHOD bool SetFilePath(const char* pcFilePath /* name src: FO4_PDB */); // sub_140eaefd0
     SKD_METHOD char SetReferencePath(char* pcReferencePath /* name src: FO4_PDB */); // sub_140eaf020
 };

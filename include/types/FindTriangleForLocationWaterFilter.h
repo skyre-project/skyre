@@ -30,7 +30,7 @@ struct FindTriangleForLocationWaterFilter : public FindTriangleForLocationFilter
     // flat union member was: const FindTriangleForLocationWaterFilter_vtbl* vtbl; // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD FindTriangleForLocationWaterFilter* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_1411c53c0
+    SKD_METHOD FindTriangleForLocationWaterFilter* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1411c53c0
     SKD_METHOD unsigned int IsValidTri_1411b8fe0(void* posA__p, BSNavmesh* owner /* src: GUESS (medium) */, unsigned short index /* src: GUESS (medium) */, void* posB__p); // sub_1411b8fe0
 };
 

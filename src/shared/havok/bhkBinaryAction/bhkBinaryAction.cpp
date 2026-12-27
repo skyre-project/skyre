@@ -207,7 +207,7 @@ struct TagScope_1410edd40 {
 
 // sub_1410bd120  name: bhkBinaryAction::~bhkBinaryAction  // src: FNV_XBOX_PDB (vtable slot 0x0 of bhkBinaryAction, by order between named slots)
 // sub_1410bd120: calls sub_1410eda80(a1); if (a2 & 1) sub_1415a743c(a1, 0x20); returns a1.
-bhkBinaryAction* bhkBinaryAction::DeletingDtor_1410bd120(char a2) {
+bhkBinaryAction* bhkBinaryAction::DeletingDtor_1410bd120(unsigned int a2) {
     SKD_FN(1410bd120);
     bhkBinaryAction_dtor_eda80(this);
     if ((a2 & 1) != 0)

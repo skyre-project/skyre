@@ -141,7 +141,7 @@ struct BGSTextureSet : public TESBoundObject, public BSTextureSet {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BGSTextureSet* Construct();              // sub_14032ce50
     SKD_METHOD void SetTexture(Opaque_14032d910_texture* texture /* src: GUESS (low) */, NiSourceTexture* srcTexture);           // sub_14032d910
-    SKD_METHOD BGSTextureSet* DeletingDtor(char freeSelf /* src: GUESS (medium) */);       // sub_14032ddf0
+    SKD_METHOD BGSTextureSet* DeletingDtor(unsigned int freeSelf /* src: GUESS (medium) */);       // sub_14032ddf0
     SKD_METHOD char* GetTESTexture(int idx);            // sub_14032d630
     SKD_METHOD void SetBGSTextureFilename(int slotIndex /* src: GUESS (high) */, Opaque_14032d680_value* value /* src: GUESS (medium) */); // sub_14032d680
     SKD_METHOD BSTextureSet* GetAsShaderTextureSet();   // sub_14032d700

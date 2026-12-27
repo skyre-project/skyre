@@ -39,7 +39,7 @@ char SkyrimVM__SleepStopEventFunctor::sub_1409e7b30(void* out__p) {
 
 // sub_1409f0e10  name: SkyrimVM::SleepStopEventFunctor::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of BSScript::IFunctionArguments; the LE vtable of the class has the same number of slots and this function there; 2 of 2 other sourced functions in this slot have the name)
 // sub_1409f0e10: call sub_141496cd0(this); if (flag & 1) sub_1415a743c(this, 0x18); return this
-SkyrimVM__SleepStopEventFunctor* SkyrimVM__SleepStopEventFunctor::Destruct_1409f0e10(char flags /* src: GUESS (medium) */) {
+SkyrimVM__SleepStopEventFunctor* SkyrimVM__SleepStopEventFunctor::Destruct_1409f0e10(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1409f0e10);
     BSScript_IFunctionArguments_dtor(this);
     if ((flags & 1) != 0)

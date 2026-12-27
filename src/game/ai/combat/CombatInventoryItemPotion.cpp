@@ -20,7 +20,7 @@ extern "C" void crt_Init_thread_header(void* guard);
 // sub_14083bd60  name: CombatInventoryItemPotion::~CombatInventoryItemPotion  // src: COMMONLIB (vtable slot 0x0: ~CombatInventoryItemPotion() override)
 // sub_14083bd60: scalar deleting dtor for CII (runs base dtor; if flag bit0, frees 0x50-byte block); returns this
 // locals: src: GUESS (confidence: medium) (named from their use)
-void* CombatInventoryItemPotion::DeletingDtor(char flags) {
+void* CombatInventoryItemPotion::DeletingDtor(unsigned int flags) {
     SKD_FN(14083bd60);
     CII* cii = (CII*)this;
     CombatInventoryItem_dtor_2cd30(cii);

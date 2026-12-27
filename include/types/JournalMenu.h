@@ -66,7 +66,7 @@ struct JournalMenu : public IMenu, public MenuEventHandler, public BSTEventSinkT
     SKD_METHOD unsigned int PostDisplay_1409ac480();    // sub_1409ac480
     SKD_METHOD bool CanProcess(ButtonEvent* event /* src: GUESS (high) */);           // sub_1409acd50
     SKD_METHOD char ProcessThumbstick(ButtonEvent* event);       // sub_1409acd90
-    SKD_METHOD void* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_1409ad350
+    SKD_METHOD void* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1409ad350
     SKD_METHOD JournalMenu* Construct();                // sub_1409abaf0
     SKD_METHOD void Destruct();                         // sub_1409abcb0
     static SKD_METHOD void* LoadGame(BGSLoadGameBuffer* self); // sub_1409ad110

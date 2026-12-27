@@ -699,7 +699,7 @@ void BGSShaderParticleGeometryData::CreateShaderGeometry(float scale /* src: GUE
 
 // sub_1402a0ac0  name: BGSShaderParticleGeometryData::~BGSShaderParticleGeometryData  // src: COMMONLIB (vtable slot 0x0: ~BGSShaderParticleGeometryData() override)
 // sub_1402a0ac0: ctor-style teardown: set vptr, release members at +0x38/+0x20/+0x30, optional free (size 0x48)
-BGSShaderParticleGeometryData* BGSShaderParticleGeometryData::DeletingDtor(char freeSelf /* src: GUESS (medium) */) {
+BGSShaderParticleGeometryData* BGSShaderParticleGeometryData::DeletingDtor(unsigned int freeSelf /* src: GUESS (medium) */) {
     SKD_FN(1402a0ac0);
     BGSShaderParticleGeometryData* base = this;  // raw base, members touched by offset below (src: GUESS (low))
     (*(void**)this) = BGSShaderParticleGeometryData_vftable;  // reset vptr to this class's vtable

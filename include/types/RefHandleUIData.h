@@ -30,7 +30,7 @@ struct RefHandleUIData : public IUIMessageData {
     uint32_t pad0C_14;                        // 14  std::uint32_t
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD RefHandleUIData* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_14098d8d0
+    SKD_METHOD RefHandleUIData* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_14098d8d0
 };
 
 static_assert(sizeof(RefHandleUIData) == 0x18, "RefHandleUIData layout");

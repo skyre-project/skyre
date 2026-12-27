@@ -206,7 +206,7 @@ char BSLookIKNote::ParseTextKey(Struct_140f8bce0* ctx /* src: GUESS (low) */) {
 
 // sub_140f8bfe0  name: BSLookIKNote::~BSLookIKNote  // src: FNV_XBOX_PDB (vtable slot 0x0 of BSLookIKNote, by order between named slots)
 // sub_140f8bfe0: calls sub_140f8a7f0(this); if (flag & 1) sub_1415a743c(this, 0x20); returns this.
-BSLookIKNote* BSLookIKNote::DeletingDtor(char a2) {
+BSLookIKNote* BSLookIKNote::DeletingDtor(unsigned int a2) {
     SKD_FN(140f8bfe0);
     NiRefObject_dtor_8a7f0(this);
     if ((a2 & 1) != 0)

@@ -131,7 +131,7 @@ __int64 NiSourceTexture::Destruct() {
 }
 
 // sub_140ef3df0  name: NiSourceTexture::~NiSourceTexture  // src: COMMONLIB (vtable slot 0x0: ~NiSourceTexture() override)
-NiSourceTexture* NiSourceTexture::DeletingDtor(char freeMemory /* src: GUESS (medium) */) {
+NiSourceTexture* NiSourceTexture::DeletingDtor(unsigned int freeMemory /* src: GUESS (medium) */) {
     SKD_FN(140ef3df0);
     (*(void**)this) = NiSourceTexture_vftable;
     void* tex = this->rendererTexture;  // src: GUESS (medium) renderer texture handle

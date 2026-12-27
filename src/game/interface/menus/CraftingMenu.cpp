@@ -585,7 +585,7 @@ void CraftingMenu::PostDisplay() {
 
 // sub_14091d350  name: CraftingMenu::~CraftingMenu  // src: COMMONLIB (vtable slot 0x0: ~CraftingMenu() override)
 // CraftingMenu teardown: set vtable, release members, optional virtual dispatch / free (sub_14091d350).
-CraftingMenu* CraftingMenu::DeletingDtor(char flags /* src: GUESS (medium) */) {
+CraftingMenu* CraftingMenu::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14091d350);
     *((void**)this) = CraftingMenu_vftable;
     ControlMap_LoadStoredControls((char*)(*(void**)&ControlMap_pInstance));

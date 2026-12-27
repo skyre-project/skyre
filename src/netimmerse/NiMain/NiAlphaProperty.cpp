@@ -53,7 +53,7 @@ struct TagScope {
 // sub_14020b3d0  name: NiAlphaProperty::~NiAlphaProperty  // src: COMMONLIB (vtable slot 0x0: ~NiAlphaProperty() override)
 // sub_14020b3d0 -- NiAlphaProperty scalar deleting destructor (object size 0x38): runs the
 // NiObjectNET-level destructor sub_140eeabc0, then sized-deletes when flags&1.
-NiAlphaProperty* NiAlphaProperty::DeletingDtor(char flags) {
+NiAlphaProperty* NiAlphaProperty::DeletingDtor(unsigned int flags) {
     SKD_FN(14020b3d0);
     NiObjectNET_dtor_eabc0(this);
     if (flags & 1) operator_delete_sized(this, 0x38);

@@ -211,7 +211,7 @@ struct BSParticleShaderGeometry {
     uint32_t unk17C;                          // 17C  std::uint32_t
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BSParticleShaderGeometry* DeletingDtor(char deleteFlag /* src: GUESS (medium) */);       // sub_14026d310
+    SKD_METHOD BSParticleShaderGeometry* DeletingDtor(unsigned int deleteFlag /* src: GUESS (medium) */);       // sub_14026d310
     SKD_METHOD short BSParticleShaderGeometry:: UpdateParticles(NiUpdateData* arg /* src: GUESS (medium) */); // sub_141533bf0
 };
 

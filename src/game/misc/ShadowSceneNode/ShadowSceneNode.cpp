@@ -1081,7 +1081,7 @@ void ShadowSceneNode::SetPortalGraph(BSPortalGraph* ctx) {
 
 // sub_141514280  name: ShadowSceneNode::~ShadowSceneNode  // src: COMMONLIB (vtable slot 0x0: ~ShadowSceneNode() override)
 // deleting dtor: sub_14150c000(this); if (flags & 1) free(this, 0x308); return this
-ShadowSceneNode* ShadowSceneNode::DeletingDtor(char a2) {
+ShadowSceneNode* ShadowSceneNode::DeletingDtor(unsigned int a2) {
     SKD_FN(141514280);
     this->Destruct();
     if ((a2 & 1) != 0)

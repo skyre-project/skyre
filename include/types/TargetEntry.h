@@ -44,7 +44,7 @@ struct TargetEntry : public bhkTTNode {
     unsigned char _pad_54[0xC];
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD TargetEntry* DeletingDtor(char flags /* src: GUESS (high) */);       // sub_1403f7910
+    SKD_METHOD TargetEntry* DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_1403f7910
 };
 
 static_assert(sizeof(TargetEntry) == 0x60, "TargetEntry layout");

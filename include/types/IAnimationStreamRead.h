@@ -49,7 +49,7 @@ struct IAnimationStreamRead {
     // flat union member was: const IAnimationStreamRead_vtbl* vtbl;        // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD IAnimationStreamRead* DeletingDtor(char flags);       // sub_1402fe2f0
+    SKD_METHOD IAnimationStreamRead* DeletingDtor(unsigned int flags);       // sub_1402fe2f0
 };
 
 static_assert(sizeof(IAnimationStreamRead) == 0x8, "IAnimationStreamRead layout");

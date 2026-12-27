@@ -99,7 +99,7 @@ bool BSTArrayAllocatorFunctor::Reallocate_14020c3a0(unsigned newCount /* src: GU
 }
 
 // sub_14032c870  name: BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<8> >::`scalar deleting destructor'  // src: LE_MAP (??_G?$BSTArrayAllocatorFunctor@V?$BSTSmallArrayHeapAllocator@$07@@@@UAEPAXI@Z, matched by vtable slot 0x3 of ?$BSTArrayAllocatorFunctor@V?$BSTSmallArrayHeapAllocator@$07@@)
-BSTArrayAllocatorFunctor* BSTArrayAllocatorFunctor::DeletingDtor_14032c870(char flags /* src: GUESS (medium) */) {
+BSTArrayAllocatorFunctor* BSTArrayAllocatorFunctor::DeletingDtor_14032c870(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14032c870);
     *(char**)this = BSTArrayBase_IAllocatorFunctor_vftable;
     if ((flags & 1) != 0)
@@ -116,7 +116,7 @@ bool BSTArrayAllocatorFunctor::Reallocate_14032ca90(unsigned newCount /* src: GU
 }
 
 // sub_140438e70  name: BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<4> >::`scalar deleting destructor'  // src: LE_MAP (??_G?$BSTArrayAllocatorFunctor@V?$BSTSmallArrayHeapAllocator@$03@@@@UAEPAXI@Z, matched by vtable slot 0x3 of ?$BSTArrayAllocatorFunctor@V?$BSTSmallArrayHeapAllocator@$03@@)
-BSTArrayAllocatorFunctor* BSTArrayAllocatorFunctor::DeletingDtor_140438e70(char flags /* src: GUESS (medium) */) {
+BSTArrayAllocatorFunctor* BSTArrayAllocatorFunctor::DeletingDtor_140438e70(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140438e70);
     // Reset the object's vtable pointer before any free.
     *((void**)this) = BSTArrayBase_IAllocatorFunctor_vftable;
@@ -136,7 +136,7 @@ bool BSTArrayAllocatorFunctor::InsertGap(unsigned newCount /* src: GUESS (low) *
 }
 
 // sub_1404e9690  name: BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<24> >::`scalar deleting destructor'  // src: LE_MAP (??_G?$BSTArrayAllocatorFunctor@V?$BSTSmallArrayHeapAllocator@$0BI@@@@@UAEPAXI@Z, matched by vtable slot 0x3 of ?$BSTArrayAllocatorFunctor@V?$BSTSmallArrayHeapAllocator@$0BI@@@)
-BSTArrayAllocatorFunctor* BSTArrayAllocatorFunctor::DeletingDtor_1404e9690(char freeFlag /* src: GUESS (medium) */) {
+BSTArrayAllocatorFunctor* BSTArrayAllocatorFunctor::DeletingDtor_1404e9690(unsigned int freeFlag /* src: GUESS (medium) */) {
     SKD_FN(1404e9690);
     // Point the data pointer at the shared empty sentinel; optionally free the object.
     *((void**)this) = BSTArrayBase_IAllocatorFunctor_vftable;
@@ -209,7 +209,7 @@ bool BSTArrayAllocatorFunctor::AppendElements(unsigned newCount /* src: GUESS (m
 
 // sub_140551820  name: BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<72> >::`scalar deleting destructor'  // src: GUESS (confidence: medium) (by vtable slot: slot 0x3 of BSTArrayBase::IAllocatorFunctor; 26 of 27 other sourced functions in this slot have the name)
 // sub_140551820: BSTArrayBase::IAllocatorFunctor scalar deleting dtor (vtable store, optional free of 0x10 bytes)
-BSTArrayAllocatorFunctor* BSTArrayAllocatorFunctor::DeletingDtor_140551820(char flags /* src: GUESS (medium) */) {
+BSTArrayAllocatorFunctor* BSTArrayAllocatorFunctor::DeletingDtor_140551820(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140551820);
     // Install the functor's vtable pointer first, as the dtor does.
     *(char**)this = BSTArrayBase_IAllocatorFunctor_vftable;
@@ -250,7 +250,7 @@ BSTArrayAllocatorFunctor* BSTArrayAllocatorFunctor::scalar_deleting_dtor(char fl
 }
 
 // sub_1407a1f20  name: BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<40> >::`scalar deleting destructor'  // src: LE_MAP (??_G?$BSTArrayAllocatorFunctor@V?$BSTSmallArrayHeapAllocator@$0CI@@@@@UAEPAXI@Z, matched by vtable slot 0x3 of ?$BSTArrayAllocatorFunctor@V?$BSTSmallArrayHeapAllocator@$0CI@@@)
-BSTArrayAllocatorFunctor* BSTArrayAllocatorFunctor::DeletingDtor_1407a1f20(char flags /* src: GUESS (medium) */) {
+BSTArrayAllocatorFunctor* BSTArrayAllocatorFunctor::DeletingDtor_1407a1f20(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1407a1f20);
     // Store the vtable pointer first; the optional free below runs after it.
     *(char**)this = BSTArrayBase_IAllocatorFunctor_vftable;
@@ -311,7 +311,7 @@ bool BSTArrayAllocatorFunctor::Resize_1407a2670(unsigned newCount /* src: GUESS 
 }
 
 // sub_1407dc720  name: BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<160> >::`scalar deleting destructor'  // src: LE_MAP (??_G?$BSTArrayAllocatorFunctor@V?$BSTSmallArrayHeapAllocator@$0KA@@@@@UAEPAXI@Z, matched by vtable slot 0x3 of ?$BSTArrayAllocatorFunctor@V?$BSTSmallArrayHeapAllocator@$0KA@@@)
-BSTArrayAllocatorFunctor* BSTArrayAllocatorFunctor::DeletingDtor_1407dc720(char flags /* src: GUESS (medium) */) {
+BSTArrayAllocatorFunctor* BSTArrayAllocatorFunctor::DeletingDtor_1407dc720(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1407dc720);
     // Install this class's vtable first.
     *((void**)this) = BSTArrayBase_IAllocatorFunctor_vftable;
@@ -349,7 +349,7 @@ bool BSTArrayAllocatorFunctor::Reallocate_1407dd0c0(unsigned newCount /* src: GU
 
 // sub_14082b9b0  name: BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<2048> >::`scalar deleting destructor'  // src: FO4_PDB (BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<2048> >::`scalar deleting destructor', vtable sim 0.73)
 // sub_14082b9b0: BSTArrayBase::IAllocatorFunctor scalar deleting dtor (vtable store, conditional free of 0x10 bytes)
-BSTArrayAllocatorFunctor* BSTArrayAllocatorFunctor::DeletingDtor_14082b9b0(char flags /* src: GUESS (medium) */) {
+BSTArrayAllocatorFunctor* BSTArrayAllocatorFunctor::DeletingDtor_14082b9b0(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14082b9b0);
     *((void**)this) = BSTArrayBase_IAllocatorFunctor_vftable;
     // bit 0 requests freeing the object's 0x10-byte storage
@@ -390,7 +390,7 @@ char* BSTArrayAllocatorFunctor::sub_140860ba0(char* src__p /* src: GUESS (high) 
 
 // sub_1408fc480  name: BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<104> >::`scalar deleting destructor'  // src: FO4_PDB (BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<104> >::`scalar deleting destructor', vtable sim 0.73)
 // Scalar deleting dtor for BSTArrayBase::IAllocatorFunctor: set vtable, optionally free (size 0x10), return this.
-BSTArrayAllocatorFunctor* BSTArrayAllocatorFunctor::DeletingDtor_1408fc480(char freeMemory /* src: GUESS (medium) */) {
+BSTArrayAllocatorFunctor* BSTArrayAllocatorFunctor::DeletingDtor_1408fc480(unsigned int freeMemory /* src: GUESS (medium) */) {
     SKD_FN(1408fc480);
     *(void**)this = BSTArrayBase_IAllocatorFunctor_vftable;
     if ((freeMemory & 1) != 0)
@@ -408,7 +408,7 @@ bool BSTArrayAllocatorFunctor::Reallocate_1408fc980(unsigned newCount /* src: GU
 
 // sub_14091d0e0  name: BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<12> >::`scalar deleting destructor'  // src: LE_MAP (??_G?$BSTArrayAllocatorFunctor@V?$BSTSmallArrayHeapAllocator@$0M@@@@@UAEPAXI@Z, matched by vtable slot 0x3 of ?$BSTArrayAllocatorFunctor@V?$BSTSmallArrayHeapAllocator@$0M@@@)
 // sub_14091d0e0: BSTArrayBase::IAllocatorFunctor scalar deleting dtor (vtable store, optional free(this,0x10)).
-BSTArrayAllocatorFunctor* BSTArrayAllocatorFunctor::DeletingDtor_14091d0e0(char deleteFlags /* src: GUESS (high) */) {
+BSTArrayAllocatorFunctor* BSTArrayAllocatorFunctor::DeletingDtor_14091d0e0(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(14091d0e0);
     *(char**)this = BSTArrayBase_IAllocatorFunctor_vftable;
     if ((deleteFlags & 1) != 0)
@@ -426,7 +426,7 @@ bool BSTArrayAllocatorFunctor::Reallocate_140924a10(unsigned newCount /* src: GU
 
 // sub_14093f700  name: BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<224> >::`scalar deleting destructor'  // src: GUESS (confidence: medium) (by vtable slot: slot 0x3 of BSTArrayBase::IAllocatorFunctor; 26 of 27 other sourced functions in this slot have the name)
 // sub_14093f700: BSTArrayBase::IAllocatorFunctor scalar deleting dtor (vtable store, optional free of 0x10 bytes, returns this)
-BSTArrayAllocatorFunctor* BSTArrayAllocatorFunctor::DeletingDtor_14093f700(char flags /* src: GUESS (high) */) {
+BSTArrayAllocatorFunctor* BSTArrayAllocatorFunctor::DeletingDtor_14093f700(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(14093f700);
     *((void**)this) = BSTArrayBase_IAllocatorFunctor_vftable;
     // bit 0 of flags: deleting variant, free the 0x10-byte object
@@ -462,7 +462,7 @@ bool BSTArrayAllocatorFunctor::ReallocateWithGap(unsigned newCount /* src: GUESS
 
 // sub_140cd8550  name: BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<128> >::`scalar deleting destructor'  // src: LE_MAP (??_G?$BSTArrayAllocatorFunctor@V?$BSTSmallArrayHeapAllocator@$0IA@@@@@UAEPAXI@Z, matched by vtable slot 0x3 of ?$BSTArrayAllocatorFunctor@V?$BSTSmallArrayHeapAllocator@$0IA@@@)
 // sub_140cd8550: BSTArrayBase::IAllocatorFunctor scalar deleting dtor (vptr store, optional free(this, 0x10))
-BSTArrayAllocatorFunctor* BSTArrayAllocatorFunctor::DeletingDtor_140cd8550(char flags /* src: GUESS (medium) */) {
+BSTArrayAllocatorFunctor* BSTArrayAllocatorFunctor::DeletingDtor_140cd8550(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140cd8550);
     *(void**)this = BSTArrayBase_IAllocatorFunctor_vftable;
     if ((flags & 1) != 0)
@@ -480,7 +480,7 @@ bool BSTArrayAllocatorFunctor::Reallocate_140cd8980(unsigned newCount /* src: GU
 
 // sub_1411c9560  name: BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<176> >::`scalar deleting destructor'  // src: FO4_PDB (BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<176> >::`scalar deleting destructor', vtable sim 0.73)
 // sub_1411c9560: BSTArrayBase::IAllocatorFunctor scalar deleting dtor (set vptr, optional free of 0x10-byte object, return this)
-BSTArrayAllocatorFunctor* BSTArrayAllocatorFunctor::DeletingDtor_1411c9560(char flags /* src: GUESS (medium) */) {
+BSTArrayAllocatorFunctor* BSTArrayAllocatorFunctor::DeletingDtor_1411c9560(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1411c9560);
     *(void**)this = BSTArrayBase_IAllocatorFunctor_vftable;
     if ((flags & 1) != 0)
@@ -518,7 +518,7 @@ bool BSTArrayAllocatorFunctor::Reallocate_1412273b0(unsigned newCount /* src: GU
 
 // sub_14123e080  name: BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<96> >::`scalar deleting destructor'  // src: FO4_PDB (BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<96> >::`scalar deleting destructor', vtable sim 0.73)
 // sub_14123e080: BSTArrayBase::IAllocatorFunctor scalar deleting dtor (vtable store, free if flag&1, return this)
-BSTArrayAllocatorFunctor* BSTArrayAllocatorFunctor::DeletingDtor_14123e080(char flags /* src: GUESS (medium) */) {
+BSTArrayAllocatorFunctor* BSTArrayAllocatorFunctor::DeletingDtor_14123e080(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14123e080);
     // Store the IAllocatorFunctor vtable pointer into the object's first slot.
     *((void**)this) = BSTArrayBase_IAllocatorFunctor_vftable;

@@ -137,7 +137,7 @@ NiPoint3InterpController* NiPoint3InterpController::Construct() {
 }
 
 // sub_140f97e50  name: NiPoint3InterpController::~NiPoint3InterpController  // src: FNV_XBOX_PDB (vtable slot 0x0 of NiPoint3InterpController, by order between named slots)
-NiPoint3InterpController* NiPoint3InterpController::DeletingDtor(char flags /* src: GUESS (medium) */) {
+NiPoint3InterpController* NiPoint3InterpController::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140f97e50);
     {
         // unk48 holds a refcounted interpolator; drop our reference before the base dtor

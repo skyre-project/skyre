@@ -124,7 +124,7 @@ extern "C" void ReleaseRefCountedRange_c6f70(long long param_1, unsigned int par
 extern "C" void sub_1411eb040(void* self, void* slot);
 
 // sub_1404c1d80  name: BSPathingStreamRead::`scalar deleting destructor'  // src: FO4_PDB (BSPathingStreamRead::`scalar deleting destructor', vtable sim 0.73)
-BSPathingStreamRead* BSPathingStreamRead::DeletingDtor(char flags /* src: GUESS (low) */) {
+BSPathingStreamRead* BSPathingStreamRead::DeletingDtor(unsigned int flags /* src: GUESS (low) */) {
     SKD_FN(1404c1d80);
     // Install the class vtable first; bit 0 of flags requests freeing the object.
     *(void**)this = BSPathingStreamRead_vftable;

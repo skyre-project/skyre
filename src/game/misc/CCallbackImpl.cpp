@@ -10,7 +10,7 @@ extern "C" char DAT_141b51800[];
 
 // sub_141598fc0  name: CCallbackImpl::~CCallbackImpl  // src: GUESS (confidence: medium) (scalar deleting destructor; unregisters from Steam when flag bit 0 set, resets vtable, optionally fr)
 // sub_141598fc0: CCallbackImpl<1> deleting destructor (vtable reset, SteamAPI_UnregisterCallback, optional free)
-CCallbackImpl* CCallbackImpl::DeletingDtor_141598fc0(char deleteFlags /* src: GUESS (medium) */) {
+CCallbackImpl* CCallbackImpl::DeletingDtor_141598fc0(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(141598fc0);
     if (this->callbackFlags & 1)
         SteamAPI_UnregisterCallback(this);

@@ -243,7 +243,7 @@ NiPSysVortexFieldModifier* NiPSysVortexFieldModifier::Construct_140fbc780() {
 
 // sub_140fbcfc0  name: NiPSysVortexFieldModifier::~NiPSysVortexFieldModifier  // src: FNV_XBOX_PDB (vtable slot 0x0 of NiPSysVortexFieldModifier, by order between named slots)
 // sub_140fbcfc0: run base teardown on this; if flag bit0 set, sized-free this (0x60); return this.
-NiPSysVortexFieldModifier* NiPSysVortexFieldModifier::DeletingDtor(char flag) {
+NiPSysVortexFieldModifier* NiPSysVortexFieldModifier::DeletingDtor(unsigned int flag) {
     SKD_FN(140fbcfc0);
     this->Destruct();
     // bit0 of flag requests a sized delete of the 0x60-byte object

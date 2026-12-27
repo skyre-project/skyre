@@ -31,7 +31,7 @@ struct IGiftMenuScriptCallback : public BSIntrusiveRefCounted {
     uint32_t pad0C;                           // 0C  std::uint32_t
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD IGiftMenuScriptCallback* DeletingDtor(char flags /* src: GUESS (high) */);       // sub_140a0d410
+    SKD_METHOD IGiftMenuScriptCallback* DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_140a0d410
 };
 
 static_assert(sizeof(IGiftMenuScriptCallback) == 0x10, "IGiftMenuScriptCallback layout");

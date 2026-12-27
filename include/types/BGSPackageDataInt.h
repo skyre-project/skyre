@@ -48,7 +48,7 @@ struct BGSPackageDataInt : public BGSPackageDataSaveableTemplate {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void SaveGame(char* buf /* src: GUESS (medium) */); // sub_14044dae0
-    SKD_METHOD BGSPackageDataInt* DeletingDtor(unsigned char freeAfter /* src: GUESS (low) */);       // sub_14044ec10
+    SKD_METHOD BGSPackageDataInt* DeletingDtor(unsigned int freeAfter /* src: GUESS (low) */);       // sub_14044ec10
 };
 
 static_assert(sizeof(BGSPackageDataInt) == 0x18, "BGSPackageDataInt layout");

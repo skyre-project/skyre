@@ -15,8 +15,8 @@ struct BSTObjectDictionary {
     virtual ~BSTObjectDictionary();              // slot 000 (no vtable struct)
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BSTObjectDictionary* DeletingDtor_BSFixedStringCI(unsigned char flags /* src: GUESS (high) */); // sub_1407db040
-    SKD_METHOD BSTObjectDictionary* DeletingDtor_Actor(char flags /* src: GUESS (medium) */); // sub_1407db0a0
+    SKD_METHOD BSTObjectDictionary* DeletingDtor_BSFixedStringCI(unsigned int flags /* src: GUESS (high) */); // sub_1407db040
+    SKD_METHOD BSTObjectDictionary* DeletingDtor_Actor(unsigned int flags /* src: GUESS (medium) */); // sub_1407db0a0
 };
 
 static_assert(sizeof(BSTObjectDictionary) == 0x8, "BSTObjectDictionary layout");

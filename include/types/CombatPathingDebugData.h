@@ -44,7 +44,7 @@ struct CombatPathingDebugData : public CombatObject {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void* Construct();                       // sub_1408e5e30
-    SKD_METHOD CombatPathingDebugData* DeletingDtor(char freeFlags /* src: GUESS (medium) */);       // sub_1408e75d0
+    SKD_METHOD CombatPathingDebugData* DeletingDtor(unsigned int freeFlags /* src: GUESS (medium) */);       // sub_1408e75d0
     SKD_METHOD unsigned GetObjectType_1408e7ac0();      // sub_1408e7ac0
 };
 

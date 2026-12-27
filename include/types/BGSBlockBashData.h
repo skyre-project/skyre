@@ -41,7 +41,7 @@ struct BGSBlockBashData : public BaseFormComponent {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void InitComponent(TESObjectARMO* formData /* src: GUESS (low) */); // sub_1401d2270
-    SKD_METHOD BGSBlockBashData* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_1401d23c0
+    SKD_METHOD BGSBlockBashData* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1401d23c0
 };
 
 static_assert(sizeof(BGSBlockBashData) == 0x18, "BGSBlockBashData layout");

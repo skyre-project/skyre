@@ -674,7 +674,7 @@ unsigned char ActorMover::sub_140792450(void** handle /* src: GUESS (medium) */)
 
 // sub_140792e00  name: ActorMover::~ActorMover  // src: COMMONLIB (vtable slot 0x0: virtual ~ActorMover())
 // ActorMover scalar deleting dtor: set vtable, conditionally free (size 0x10), return this
-ActorMover* ActorMover::DeletingDtor(char flags /* src: GUESS (medium) */) {
+ActorMover* ActorMover::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140792e00);
     *(void**)this = ActorMover_vftable;
     // bit 0 of flags requests the delete path (size 0x10)

@@ -48,7 +48,7 @@ BSImagespaceShaderHDRTonemapBlendCinematicFade* BSImagespaceShaderHDRTonemapBlen
 
 // sub_141508650  name: BSImagespaceShaderHDRTonemapBlendCinematicFade::`scalar deleting destructor'  // src: FO4_PDB (BSImagespaceShaderHDRTonemapBlendCinematicFade::`scalar deleting destructor', vtinherit sim 0.74)
 // sub_141508650: call sub_1415647f0(this); if (flags & 1) sub_1415a743c(this, 0x1a8); return this.
-BSImagespaceShaderHDRTonemapBlendCinematicFade* BSImagespaceShaderHDRTonemapBlendCinematicFade::DeletingDtor(char flags /* src: GUESS (medium) */) {
+BSImagespaceShaderHDRTonemapBlendCinematicFade* BSImagespaceShaderHDRTonemapBlendCinematicFade::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(141508650);
   this->Destruct_1415647f0();
   if (flags & 1)

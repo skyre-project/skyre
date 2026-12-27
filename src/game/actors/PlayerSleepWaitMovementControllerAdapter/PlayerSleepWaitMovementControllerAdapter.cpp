@@ -100,7 +100,7 @@ BSEventNotifyControl PlayerSleepWaitMovementControllerAdapter::ProcessEvent(Posi
 
 // sub_140650fe0  name: PlayerSleepWaitMovementControllerAdapter::`scalar deleting destructor'  // src: LE_MAP (??_GPlayerSleepWaitMovementControllerAdapter@@UAEPAXI@Z, matched by vtable slot 0x0 of PlayerSleepWaitMovementControllerAdapter)
 // BSTEventSink multi-base ctor (sets 5 vptrs); if (a2&1) calls free-like sub_1415a743c(this,0x28); returns this.
-PlayerSleepWaitMovementControllerAdapter* PlayerSleepWaitMovementControllerAdapter::DeletingDtor(char flags /* src: GUESS (medium) */) {
+PlayerSleepWaitMovementControllerAdapter* PlayerSleepWaitMovementControllerAdapter::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140650fe0);
     // vptr stores run from the last base slot down to the primary vtable; order is kept
     (*(void**)&static_cast<BSTEventSinkT<PositionPlayerEvent>&>(*this)) = BSTEventSink_PositionPlayerEvent_vftable;

@@ -117,7 +117,7 @@ void NiBooleanExtraData::SaveBinary(NiStream* stream /* src: GUESS (medium) */) 
 // sub_140f100f0  name: NiBooleanExtraData::~NiBooleanExtraData  // src: COMMONLIB (vtable slot 0x0: ~NiBooleanExtraData() override)
 // sub_140f100f0 -- NiBooleanExtraData scalar-deleting destructor: reset the vtable, run the NiExtraData base
 // destructor, and free the 0x20-byte block when bit 0 of the flags argument is set.
-void* NiBooleanExtraData::DeletingDtor(unsigned char flags /* src: GUESS (medium) */) {
+void* NiBooleanExtraData::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140f100f0);
     NiBooleanExtraData* self = this;
     *((void**)self) = vtbl_141a4ce38;

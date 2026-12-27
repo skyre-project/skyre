@@ -65,7 +65,7 @@ struct TESRegionDataObjects : public TESRegionData {
     SKD_METHOD char LoadRegionDataObjects(TESFile* file /* src: GUESS (medium) */); // sub_140252550
     SKD_METHOD TESRegionDataObjects* Clone();           // sub_1402527a0
     SKD_METHOD void* CreateAndInit(TESRegionData* apRegionData /* src: FO4_PDB */ /* name src: FO4_PDB */ /* src: GUESS (low) */); // sub_140252850
-    SKD_METHOD TESRegionDataObjects* DeletingDtor(char freeFlag /* src: GUESS (medium) */);       // sub_140252b10
+    SKD_METHOD TESRegionDataObjects* DeletingDtor(unsigned int freeFlag /* src: GUESS (medium) */);       // sub_140252b10
     SKD_METHOD unsigned int GetGeneratedObjects_140252b70(); // sub_140252b70
     SKD_METHOD TESRegionObjectList* GetObjectList_140252b90(); // sub_140252b90
     SKD_METHOD void SetGeneratedObjects_140252ba0(unsigned char b); // sub_140252ba0

@@ -49,7 +49,7 @@ struct DialogueMenu : public IMenu, public BSTEventSinkT<MenuOpenCloseEvent> {
     SKD_METHOD DialogueMenu* Construct();               // sub_14092a450
     SKD_METHOD uint32_t ProcessMessage_14092a5a0(UIMessage* message /* src: GUESS (high) */); // sub_14092a5a0
     virtual SKD_METHOD BSEventNotifyControl ProcessEvent(const MenuOpenCloseEvent* event_ /* src: GUESS (low) */, BSTEventSourceT<MenuOpenCloseEvent>* a_eventSource) override; // base BSTEventSink<MenuOpenCloseEvent> at 30, slot 001  sub_14092ad40
-    SKD_METHOD DialogueMenu* DeletingDtor(unsigned char flags /* src: GUESS (medium) */);       // sub_14092bb20
+    SKD_METHOD DialogueMenu* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_14092bb20
     SKD_METHOD void Construct_14092a530();              // sub_14092a530
     SKD_METHOD void CloseMenu();                        // sub_14092ac70
     SKD_METHOD void ShowDialogueText(const char** textArg /* src: GUESS (low) */); // sub_14092af00

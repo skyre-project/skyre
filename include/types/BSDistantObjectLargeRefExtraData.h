@@ -95,7 +95,7 @@ struct BSDistantObjectLargeRefExtraData : public NiBooleanExtraData {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BSDistantObjectLargeRefExtraData* Construct_140ff6cd0(); // sub_140ff6cd0
     SKD_METHOD BSDistantObjectLargeRefExtraData* Construct_140ff6d20(char flag /* src: GUESS (medium) */); // sub_140ff6d20
-    SKD_METHOD BSDistantObjectLargeRefExtraData* DeletingDtor(char freeFlag /* src: GUESS (medium) */);       // sub_140ff6ec0
+    SKD_METHOD BSDistantObjectLargeRefExtraData* DeletingDtor(unsigned int freeFlag /* src: GUESS (medium) */);       // sub_140ff6ec0
     static SKD_METHOD BSDistantObjectLargeRefExtraData* Create(); // sub_140ff6c30
     static SKD_METHOD BSDistantObjectLargeRefExtraData* Create_140ff6e20(); // sub_140ff6e20
 };

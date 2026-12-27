@@ -109,7 +109,7 @@ struct NiFloatController : public NiTimeController {
     NiFloatData* floatData;                   // 50  (retail code: NiFloatData)  // src: FNV_XBOX_PDB +0x50 (old: unk50)
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD NiFloatController* DeletingDtor(char flag);       // sub_140f864d0
+    SKD_METHOD NiFloatController* DeletingDtor(unsigned int flag);       // sub_140f864d0
     SKD_METHOD void SetUnk50Ref(NiStream* source /* src: GUESS (low) */); // sub_140f98230
     SKD_METHOD void Destruct();                         // sub_140f98370
     SKD_METHOD unsigned int ReplaceAnim(int uiNumKeys /* name src: FO4_PDB */, unsigned int* pkKeys /* name src: FO4_PDB */, int eType /* name src: FO4_PDB */);   // sub_140f98420

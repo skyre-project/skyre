@@ -155,7 +155,7 @@ void BSFaceGenBaseMorphExtraData::Destruct() {
 
 // sub_140438ea0  name: BSFaceGenBaseMorphExtraData::`scalar deleting destructor'  // src: LE_MAP (??_GBSFaceGenBaseMorphExtraData@@UAEPAXI@Z, matched by vtable slot 0x0 of BSFaceGenBaseMorphExtraData; was: BSFaceGenBaseMorphExtraData::~BSFaceGenBaseMorphExtraData (src: FNV_XBOX_PDB))
 // BSFaceGenBaseMorphExtraData scalar deleting dtor (sub_140438ea0)
-BSFaceGenBaseMorphExtraData* BSFaceGenBaseMorphExtraData::DeletingDtor(unsigned char flags /* src: GUESS (medium) */) {
+BSFaceGenBaseMorphExtraData* BSFaceGenBaseMorphExtraData::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140438ea0);
     (*(void**)this) = BSFaceGenBaseMorphExtraData_vftable;  // reset vtable to base before freeing
     Opaque_140438c50_buffer* buffer = (Opaque_140438c50_buffer*)this->baseVerts;  // src: GUESS (low)

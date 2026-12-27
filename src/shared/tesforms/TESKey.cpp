@@ -101,7 +101,7 @@ long long TESKey::GetDefaultKeyword_140270e20() {
 }
 
 // sub_140270f50  name: TESKey::~TESKey  // src: COMMONLIB (vtable slot 0x0: ~TESKey() override)
-TESKey* TESKey::DeletingDtor(char flag) {
+TESKey* TESKey::DeletingDtor(unsigned int flag) {
     SKD_FN(140270f50);
     (*(void**)this) = TESKey_vftable;
     (*(void**)&static_cast<TESFullName&>(*this)) = TESKey_vftable_TESFullName;

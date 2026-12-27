@@ -5348,7 +5348,7 @@ void PlayerCharacter::EffectAdded_140761690(ActiveEffect* effect /* src: COMMONL
 
 // sub_140769500  name: PlayerCharacter::~PlayerCharacter  // src: COMMONLIB (vtable slot 0x0: ~PlayerCharacter() override)
 // sub_140769500: calls sub_140740690(a1); if (a2 & 1) sub_1415a743c(a1, 0xbf0); returns a1
-PlayerCharacter* PlayerCharacter::DeletingDtor(char a2) {
+PlayerCharacter* PlayerCharacter::DeletingDtor(unsigned int a2) {
     SKD_FN(140769500);
     PlayerCharacter_dtor_40690(this);
     if ((a2 & 1) != 0)

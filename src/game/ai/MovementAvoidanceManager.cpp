@@ -329,7 +329,7 @@ bool MovementAvoidanceManager::CanActorDetectActorForAvoidance(unsigned aiThisAc
 
 // sub_140794a90  name: MovementAvoidanceManager::`scalar deleting destructor'  // src: LE_MAP (??_GMovementAvoidanceManager@@UAEPAXI@Z, matched by vtable slot 0x0 of MovementAvoidanceManager)
 // Dtor-style teardown: resets vtables, releases members at +0x18/+0x28, clears two globals, optional delete (flag bit 0).
-MovementAvoidanceManager* MovementAvoidanceManager::DeletingDtor(char flags /* src: GUESS (medium) */) {
+MovementAvoidanceManager* MovementAvoidanceManager::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140794a90);
     // Base vtable is installed first; the derived one is restored before the delete path.
     (*(void**)this) = MovementAvoidanceManager_vftable;

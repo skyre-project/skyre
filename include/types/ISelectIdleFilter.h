@@ -25,7 +25,7 @@ struct ISelectIdleFilter {
     // flat union member was: const ISelectIdleFilter_vtbl* vtbl;           // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD ISelectIdleFilter* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_1411d2df0
+    SKD_METHOD ISelectIdleFilter* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1411d2df0
 };
 
 static_assert(sizeof(ISelectIdleFilter) == 0x8, "ISelectIdleFilter layout");

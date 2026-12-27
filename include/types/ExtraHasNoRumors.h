@@ -36,7 +36,7 @@ struct ExtraHasNoRumors : public BSExtraData {
     uint32_t pad14;                           // 14  std::uint32_t
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD ExtraHasNoRumors* DeletingDtor(char flags /* src: GUESS (high) */);       // sub_14017cc40
+    SKD_METHOD ExtraHasNoRumors* DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_14017cc40
 };
 
 static_assert(sizeof(ExtraHasNoRumors) == 0x18, "ExtraHasNoRumors layout");

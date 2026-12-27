@@ -295,7 +295,7 @@ char ImageSpaceEffectBlur::UpdateParams() {
 
 // sub_141584af0  name: ImageSpaceEffectBlur::~ImageSpaceEffectBlur  // src: FNV_XBOX_PDB (vtable slot 0x0 of ImageSpaceEffectBlur, by order between named slots)
 // ImageSpaceEffectBlur dtor body: reset vtable, release held refs at +0x30, base cleanup, conditional free (0x98).
-ImageSpaceEffectBlur* ImageSpaceEffectBlur::DeletingDtor(char freeFlags /* src: GUESS (low) */) {
+ImageSpaceEffectBlur* ImageSpaceEffectBlur::DeletingDtor(unsigned int freeFlags /* src: GUESS (low) */) {
     SKD_FN(141584af0);
     ImageSpaceEffectBlur* self = this;  // object being destroyed; vtable is reset first so base calls see the base vtable
     *(void**)self = ImageSpaceEffectBlur_vftable;

@@ -257,7 +257,7 @@ char ImageSpaceEffectWorldMap::UpdateParams() {
 
 // sub_14156a660  name: ImageSpaceEffectWorldMap::~ImageSpaceEffectWorldMap  // src: GUESS (confidence: high) (scalar deleting dtor, frees 0x90 bytes when flags bit 0 is set)
 // ImageSpaceEffectWorldMap scalar deleting dtor: reset vptr, release held object, base teardown, optional free(0x90).
-ImageSpaceEffectWorldMap* ImageSpaceEffectWorldMap::DeletingDtor(char flags /* src: GUESS (medium) */) {
+ImageSpaceEffectWorldMap* ImageSpaceEffectWorldMap::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14156a660);
     (*(void**)this) = ImageSpaceEffectWorldMap_vftable;
     Struct_14153d860* holder = (Struct_14153d860*)this->effectParams.data;  // src: GUESS (low)

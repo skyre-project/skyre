@@ -35,7 +35,7 @@ struct BSScript__IStackCallbackFunctor : public BSIntrusiveRefCounted {
     uint32_t pad0C;                           // 0C  std::uint32_t
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BSScript__IStackCallbackFunctor* Destruct_1409f0920(char flags /* src: GUESS (low) */); // sub_1409f0920
+    SKD_METHOD BSScript__IStackCallbackFunctor* Destruct_1409f0920(unsigned int flags /* src: GUESS (low) */); // sub_1409f0920
 };
 
 static_assert(sizeof(BSScript__IStackCallbackFunctor) == 0x10, "BSScript__IStackCallbackFunctor layout");

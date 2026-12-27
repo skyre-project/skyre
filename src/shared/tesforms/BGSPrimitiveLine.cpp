@@ -32,7 +32,7 @@ void BGSPrimitiveLine::SetRadii(float* extents /* src: GUESS (medium) */) {
 
 // sub_140213a20  name: BGSPrimitiveLine::`scalar deleting destructor'  // src: LE_MAP (??_GBGSPrimitiveLine@@UAEPAXI@Z, matched by vtable slot 0x0 of BGSPrimitiveLine)
 // BGSPrimitive scalar deleting destructor: set vftable, optionally free (size 0x18), return this.
-BGSPrimitiveLine* BGSPrimitiveLine::DeletingDtor(char flags) {
+BGSPrimitiveLine* BGSPrimitiveLine::DeletingDtor(unsigned int flags) {
     SKD_FN(140213a20);
     *((void**)this) = BGSPrimitive_vftable;
     // bit 0 of flags is the "free memory" request of the deleting destructor

@@ -177,7 +177,7 @@ bool SimpleAnimationGraphManagerHolder::ConstructAnimationGraph(void* out__p /* 
 
 // sub_1405567d0  name: SimpleAnimationGraphManagerHolder::~SimpleAnimationGraphManagerHolder  // src: COMMONLIB (vtable slot 0x0: virtual ~IAnimationGraphManagerHolder())
 // SimpleAnimationGraphManagerHolder dtor body: vtbl store, spin-wait, release refs, optional free (freeMemory&1).
-SimpleAnimationGraphManagerHolder* SimpleAnimationGraphManagerHolder::DeletingDtor(char freeMemory /* src: GUESS (medium) */) {
+SimpleAnimationGraphManagerHolder* SimpleAnimationGraphManagerHolder::DeletingDtor(unsigned int freeMemory /* src: GUESS (medium) */) {
     SKD_FN(1405567d0);
     try {
         (*(void**)this) = SimpleAnimationGraphManagerHolder_vftable;

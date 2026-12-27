@@ -51,7 +51,7 @@ struct BSNullImplAudioListener_140cd6850 : BSAudioListener {
 }
 
 // sub_140cd69b0  name: BSNullImplAudioListener::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of BSAudioListener; the LE vtable of the class has the same number of slots and this function there; 2 of 2 other sourced functions in this slot have the name)
-BSNullImplAudioListener* BSNullImplAudioListener::DeletingDtor(char deleteFlag /* src: GUESS (medium) */) {
+BSNullImplAudioListener* BSNullImplAudioListener::DeletingDtor(unsigned int deleteFlag /* src: GUESS (medium) */) {
     SKD_FN(140cd69b0);
     *(void**)this = BSAudioListener_vftable;
     // bit 0 of the flag requests freeing the object's memory

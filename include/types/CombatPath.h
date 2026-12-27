@@ -63,7 +63,7 @@ struct CombatPath : public CombatObject {
     CombatProjectileAimController* pathController; // 30  (retail code: CombatProjectileAimController)  // src: FO4_PDB +0x30 (old: unk30)
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD CombatPath* DeletingDtor(char a2);       // sub_14085e100
+    SKD_METHOD CombatPath* DeletingDtor(unsigned int a2);       // sub_14085e100
     SKD_METHOD CombatPath* Construct(Actor* src /* src: GUESS (medium) (source actor passed to CombatPath ctor) */);           // sub_1408d8ba0
     SKD_METHOD void Destruct(void* lockCtx /* src: GUESS (low) */, void* lockArg3 /* src: GUESS (low) */, void* lockArg4 /* src: GUESS (low) */);           // sub_1408d8c20
     SKD_METHOD void Queue();                            // sub_1408d8fd0

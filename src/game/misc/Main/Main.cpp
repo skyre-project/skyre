@@ -2322,7 +2322,7 @@ char Main::IsRoomVisible(char* apRoom /* name src: FO4_PDB */) {
 
 // sub_140661e20  name: Main::~Main  // src: COMMONLIB (vtable slot 0x0: ~Main() override)
 // sub_140661e20: call sub_140652600(obj); if (flags & 1) release obj with size 0x270; return obj.
-Main* Main::DeletingDtor(char a2) {
+Main* Main::DeletingDtor(unsigned int a2) {
     SKD_FN(140661e20);
     Main_dtor_52600(this);
     if ((a2 & 1) != 0) {

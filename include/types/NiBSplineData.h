@@ -97,7 +97,7 @@ struct NiBSplineData : public NiObject {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD int LoadBinary(char* owner__p /* src: GUESS (low) */);           // sub_140f76b40
     SKD_METHOD NiBSplineData* Construct();              // sub_140f76eb0
-    SKD_METHOD NiBSplineData* DeletingDtor(char deleteFlags /* src: GUESS (medium) */);       // sub_140f77810
+    SKD_METHOD NiBSplineData* DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */);       // sub_140f77810
     SKD_METHOD void** Destruct();                       // sub_140f76ef0
     SKD_METHOD unsigned int InsertControlPoints(const void* newData /* src: GUESS (low) */, int appendCount /* src: GUESS (low) */, int appendStride /* src: GUESS (low) */); // sub_140f76f40
     SKD_METHOD void GetValueDegree3(float t /* src: GUESS (medium) */, float* out /* src: GUESS (medium) */, unsigned channelCount /* src: GUESS (high) */, void* basisHandle /* src: GUESS (medium) */, unsigned channelOffset /* src: GUESS (medium) */);  // sub_140f77110

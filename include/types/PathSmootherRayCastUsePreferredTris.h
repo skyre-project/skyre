@@ -37,7 +37,7 @@ struct PathSmootherRayCastUsePreferredTris : public IPathSmootherRayCast {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD unsigned int CheckSegmentAgainstNavMesh(char* src /* src: GUESS (medium) */, long long ctx /* src: GUESS (low) */, NavmeshPathPoint* dst__p /* src: GUESS (medium) */, float* outDist /* src: GUESS (medium) */); // sub_14120aac0
-    SKD_METHOD PathSmootherRayCastUsePreferredTris* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_14120dde0
+    SKD_METHOD PathSmootherRayCastUsePreferredTris* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_14120dde0
 };
 
 static_assert(sizeof(PathSmootherRayCastUsePreferredTris) == 0x10, "PathSmootherRayCastUsePreferredTris layout");

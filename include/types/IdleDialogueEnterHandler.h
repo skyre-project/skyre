@@ -29,7 +29,7 @@ struct IdleDialogueEnterHandler : public IHandlerFunctor {
     // flat union member was: const IdleDialogueEnterHandler_vtbl* vtbl;    // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD IdleDialogueEnterHandler* DeletingDtor(char deleteFlags /* src: GUESS (medium) */);       // sub_1407d4180
+    SKD_METHOD IdleDialogueEnterHandler* DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */);       // sub_1407d4180
 };
 
 static_assert(sizeof(IdleDialogueEnterHandler) == 0x10, "IdleDialogueEnterHandler layout");

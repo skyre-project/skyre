@@ -102,7 +102,7 @@ BGSAttackData* BGSAttackData::Construct() {
 }
 
 // sub_14044afe0  name: BGSAttackData::~BGSAttackData  // src: COMMONLIB (vtable slot 0x0: ~BGSAttackData() override)
-BGSAttackData* BGSAttackData::DeletingDtor(char flag /* src: GUESS (high) */) {
+BGSAttackData* BGSAttackData::DeletingDtor(unsigned int flag /* src: GUESS (high) */) {
     SKD_FN(14044afe0);
     // Destroy the embedded member at offset 0x10 first.
     BSFixedString_Release(&this->event);

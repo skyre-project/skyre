@@ -209,7 +209,7 @@ bool NiBSplineColorInterpolator::GetChannelPosed(short a2) {
 
 // sub_140f784b0  name: NiBSplineColorInterpolator::~NiBSplineColorInterpolator  // src: FNV_XBOX_PDB (vtable slot 0x0 of NiBSplineColorInterpolator, by order between named slots)
 // sub_140f784b0: call sub_140f977d0; if (flags & 1) sub_1415a743c(this, 0x48); return this
-NiBSplineColorInterpolator* NiBSplineColorInterpolator::DeletingDtor(char a2) {
+NiBSplineColorInterpolator* NiBSplineColorInterpolator::DeletingDtor(unsigned int a2) {
     SKD_FN(140f784b0);
     this->NiBSplineInterpolator::Destruct();
     if ((a2 & 1) != 0)

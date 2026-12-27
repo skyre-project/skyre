@@ -27,7 +27,7 @@ struct BSIRagdollContactListenerModifierSingleton {
     // flat union member was: const BSIRagdollContactListenerModifierSingleton_vtbl* vtbl; // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BSIRagdollContactListenerModifierSingleton* DeletingDtor(char flags /* src: GUESS (medium) */); // sub_140bb1cc0
+    SKD_METHOD BSIRagdollContactListenerModifierSingleton* DeletingDtor(unsigned int flags /* src: GUESS (medium) */); // sub_140bb1cc0
 };
 
 static_assert(sizeof(BSIRagdollContactListenerModifierSingleton) == 0x8, "BSIRagdollContactListenerModifierSingleton layout");

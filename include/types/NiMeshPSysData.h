@@ -119,7 +119,7 @@ struct NiMeshPSysData : public NiPSysData {
     SKD_METHOD long long RemoveParticle_140fa34f0(unsigned short index /* src: GUESS (medium) */);           // sub_140fa34f0
     SKD_METHOD unsigned short SetNumVertices(unsigned short newNumVertices /* src: GUESS (medium) */); // sub_140fa3730
     SKD_METHOD NiMeshPSysData* Construct();             // sub_140fa3b50
-    SKD_METHOD NiMeshPSysData* DeletingDtor(char deleteFlags /* src: GUESS (high) */);       // sub_140fa3d20
+    SKD_METHOD NiMeshPSysData* DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */);       // sub_140fa3d20
     SKD_METHOD __int64 CopyMembers(NiMeshPSysData* dst /* src: GUESS (medium) */, NiCloningProcess* arg3 /* src: GUESS (low) */); // sub_140fa2c80
     SKD_METHOD long long FillPool(unsigned int slot /* src: GUESS (medium) */, NiObject* owner /* src: GUESS (low) */); // sub_140fa2320
     SKD_METHOD void SetNumGenerations(unsigned int newCount /* src: GUESS (medium) */); // sub_140fa3800

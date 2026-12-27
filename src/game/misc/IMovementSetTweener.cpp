@@ -9,7 +9,7 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 
 // sub_141232db0  name: IMovementSetTweener::`scalar deleting destructor'  // src: FO4_PDB (IMovementSetTweener::`scalar deleting destructor', vtable sim 0.71)
 // sub_141232db0: IMovementSetTweener ctor; optional free(this,8) when (flags & 1); returns this
-IMovementSetTweener* IMovementSetTweener::DeletingDtor(char flags /* src: GUESS (medium) */) {
+IMovementSetTweener* IMovementSetTweener::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(141232db0);
     *(void**)this = IMovementSetTweener_vftable;  // sets the vtable pointer
     IMovementInterface_dtor_15fa0(this);  // src: GUESS (low)

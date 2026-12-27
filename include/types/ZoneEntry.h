@@ -43,7 +43,7 @@ struct ZoneEntry : public bhkTTNode {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void** Destruct();                       // sub_1403f6d00
     SKD_METHOD void* FindOrAddEntry(int* key /* src: GUESS (medium) */, long long entryData /* src: GUESS (low) */, unsigned flagBits /* src: GUESS (low) */, bool* isNew /* src: GUESS (medium) */); // sub_1403f6d60
-    SKD_METHOD ZoneEntry* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_1403f7a10
+    SKD_METHOD ZoneEntry* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1403f7a10
     SKD_METHOD ZoneEntry* Construct_1403f6cd0(const uint32_t* a2, void* a3); // sub_1403f6cd0
     SKD_METHOD void EmptyList();                        // sub_1403f6f90
 };

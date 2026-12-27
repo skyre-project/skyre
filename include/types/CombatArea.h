@@ -55,7 +55,7 @@ struct CombatArea : public CombatObject {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void Load(BGSLoadGameBuffer* stream /* src: GUESS (medium) */); // sub_14080e7f0
-    SKD_METHOD CombatArea* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_14080f870
+    SKD_METHOD CombatArea* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_14080f870
 };
 
 static_assert(sizeof(CombatArea) == 0x20, "CombatArea layout");

@@ -35,7 +35,7 @@ struct ExtraRank : public BSExtraData {
     uint32_t pad14;                           // 14  std::uint32_t
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD ExtraRank* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_14017d790
+    SKD_METHOD ExtraRank* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_14017d790
 };
 
 static_assert(sizeof(ExtraRank) == 0x18, "ExtraRank layout");

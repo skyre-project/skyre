@@ -877,7 +877,7 @@ void ConeProjectile::Handle3DLoaded() {
 }
 
 // sub_1407e3380  name: ConeProjectile::~ConeProjectile  // src: COMMONLIB (vtable slot 0x0: ~ConeProjectile() override)
-ConeProjectile* ConeProjectile::DeletingDtor(char freeMemory /* src: GUESS (medium) */) {
+ConeProjectile* ConeProjectile::DeletingDtor(unsigned int freeMemory /* src: GUESS (medium) */) {
     SKD_FN(1407e3380);
     (*(void**)this) = ConeProjectile_vftable;
     *(void**)&static_cast<BSHandleRefObject&>(*this) = ConeProjectile_vftable_BSHandleRefObject;

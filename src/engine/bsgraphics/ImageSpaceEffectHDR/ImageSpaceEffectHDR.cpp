@@ -485,7 +485,7 @@ bool ImageSpaceEffectHDR::UpdateParams() {
 
 // sub_14153dc30  name: ImageSpaceEffectHDR::~ImageSpaceEffectHDR  // src: FNV_XBOX_PDB (vtable slot 0x0 of ImageSpaceEffectHDR, by order between named slots)
 // ImageSpaceEffectHDR ctor: set vtable, clear 9 effect slots at +0x30 (deleting each), reset counters, call sub_141553a30, optional sub_1415a743c.
-void* ImageSpaceEffectHDR::DeletingDtor(char flags /* src: GUESS (medium) */) {
+void* ImageSpaceEffectHDR::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14153dc30);
     ImageSpaceEffectHDR* base = this;  // raw byte view: slot array and counters at offsets not in the header (src: GUESS (low))
     (*(void**)this) = ImageSpaceEffectHDR_vftable;  // stores the vtable pointer at offset 0

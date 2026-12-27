@@ -27,7 +27,7 @@ extern "C" bool sub_140285a30(char* self);
 
 // sub_1407b1ce0  name: ShoutHandler::~ShoutHandler  // src: COMMONLIB (vtable slot 0x0: ~ShoutHandler() override)
 // PlayerInputHandler scalar deleting dtor: member dtor at +0x18, vptr store, conditional free (size 0x20).
-ShoutHandler* ShoutHandler::DeletingDtor(char deleteFlags /* src: GUESS (medium) */) {
+ShoutHandler* ShoutHandler::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(1407b1ce0);
     // destroy embedded member at +0x18
     BSFixedString_Release(&this->userEvent);

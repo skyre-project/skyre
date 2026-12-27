@@ -127,7 +127,7 @@ struct NiTriBasedGeom : public NiGeometry {
     SKD_METHOD unsigned int GetRenderableTris_140f1f3f0(); // sub_140f1f3f0
     SKD_METHOD NiTriBasedGeom* Construct_140f1f420(NiSkinInstance* baseArg /* src: GUESS (low) */); // sub_140f1f420
     SKD_METHOD NiTriBasedGeom* Construct_140f1f450();   // sub_140f1f450
-    SKD_METHOD NiTriBasedGeom* DeletingDtor(char deleteFlags /* src: GUESS (medium) */);       // sub_140f1f480
+    SKD_METHOD NiTriBasedGeom* DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */);       // sub_140f1f480
 };
 
 static_assert(sizeof(NiTriBasedGeom) == 0x138, "NiTriBasedGeom layout");

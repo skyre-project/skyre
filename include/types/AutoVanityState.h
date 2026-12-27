@@ -45,7 +45,7 @@ struct AutoVanityState : public TESCameraState {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void Update();                           // sub_1408f3810
-    SKD_METHOD AutoVanityState* DeletingDtor(char deleteFlags /* src: GUESS (medium) */);       // sub_1408fc4b0
+    SKD_METHOD AutoVanityState* DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */);       // sub_1408fc4b0
     SKD_METHOD void GetTranslation_1408f3a10(float* outPos /* src: GUESS (high) */, float* rot /* src: GUESS (low) */); // sub_1408f3a10
 };
 

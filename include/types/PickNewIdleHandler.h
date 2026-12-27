@@ -31,7 +31,7 @@ struct PickNewIdleHandler : public IHandlerFunctor {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD char executeHandler(Actor* actor /* src: GUESS (high) */); // sub_1407ce130
-    SKD_METHOD PickNewIdleHandler* DeletingDtor(char deleteFlags /* src: GUESS (high) */);       // sub_1407d4450
+    SKD_METHOD PickNewIdleHandler* DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */);       // sub_1407d4450
 };
 
 static_assert(sizeof(PickNewIdleHandler) == 0x10, "PickNewIdleHandler layout");

@@ -13,7 +13,7 @@ extern "C" float DAT_14331c45c;
 extern "C" float DAT_14331c460;
 
 // sub_1401c7300  name: Projectile::LaunchData::`scalar deleting destructor'  // src: LE_MAP (??_GLaunchData@Projectile@@UAEPAXI@Z, matched by vtable slot 0x0 of Projectile::LaunchData)
-void* Projectile__LaunchData::Destruct_1401c7300(char deleteFlag /* src: GUESS (medium) */) {
+void* Projectile__LaunchData::Destruct_1401c7300(unsigned int deleteFlag /* src: GUESS (medium) */) {
     SKD_FN(1401c7300);
     Projectile* self /* src: GUESS (high) */ = (Projectile*)this;
     Projectile_LaunchData_dtor(self);  // src: GUESS (low)

@@ -56,7 +56,7 @@ struct BSNavmeshInfoSearch : public AStarSearch {
     SKD_METHOD void* Construct();                       // sub_1411c7d90
     SKD_METHOD char GetNodeConnections(char* a2, char* a3); // sub_1411c7ec0
     SKD_METHOD bool Pathfind(PathingLockData* req /* src: GUESS (low) */, unsigned* posA /* src: GUESS (medium) */, long long key /* src: GUESS (medium) */, unsigned* target /* src: GUESS (medium) */, long long src /* src: GUESS (low) */, char* outBuf /* src: GUESS (low) */, unsigned hash /* src: GUESS (low) */, char flag /* src: GUESS (low) */);    // sub_1411c8700
-    SKD_METHOD BSNavmeshInfoSearch* DeletingDtor(char deleteFlags /* src: GUESS (medium) */);       // sub_1411c9590
+    SKD_METHOD BSNavmeshInfoSearch* DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */);       // sub_1411c9590
     SKD_METHOD bool AdvanceToNextEvent();               // sub_1411c9c90
 };
 

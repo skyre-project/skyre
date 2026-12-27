@@ -103,39 +103,39 @@ struct NativeFunction1 {
     SKD_METHOD NativeFunction1* Construct_140a54030(const char* fnName /* src: GUESS (medium) */, const char* clsName /* src: GUESS (medium) */, void* handler /* src: GUESS (low) */, long long* arg /* src: GUESS (low) */); // sub_140a54030
     SKD_METHOD NativeFunction1* Construct_140a540e0(const char* name /* src: GUESS (medium) */, const char* cls /* src: GUESS (medium) */, void* target /* src: GUESS (low) */, void** lookupKey /* src: GUESS (low) */); // sub_140a540e0
     SKD_METHOD NativeFunction1* Construct_140a542c0(const char* name /* src: GUESS (high) */, const char* cls /* src: GUESS (high) */, void* target /* src: GUESS (medium) */, void** ownerSlot /* src: GUESS (low) */); // sub_140a542c0
-    SKD_METHOD NativeFunction1* DeletingDtor_ActiveEffect_Float(char flags); // sub_1409fdd90
-    SKD_METHOD NativeFunction1* DeletingDtor_ActiveEffect_TESForm(char flags /* src: GUESS (medium) */); // sub_1409fddd0
+    SKD_METHOD NativeFunction1* DeletingDtor_ActiveEffect_Float(unsigned int flags); // sub_1409fdd90
+    SKD_METHOD NativeFunction1* DeletingDtor_ActiveEffect_TESForm(unsigned int flags /* src: GUESS (medium) */); // sub_1409fddd0
     SKD_METHOD long long Invoke(int* lookupKey /* src: GUESS (low) */, void* handle /* src: GUESS (low) */, unsigned callbackArg /* src: GUESS (low) */, unsigned long long* outVar /* src: GUESS (medium) */, char* ctx__p /* src: GUESS (medium) */);           // sub_1409fe3c0
     SKD_METHOD unsigned int MarshallAndDispatch_ActiveEffect(int* key /* src: GUESS (low) */, long long target /* src: GUESS (low) */, unsigned arg /* src: GUESS (low) */, unsigned long long* out /* src: GUESS (medium) */, char* frame__p /* src: GUESS (medium) */); // sub_1409fe550
     SKD_METHOD NativeFunction1* Construct_140a0b5e0(const char* name /* src: GUESS (medium) (function name string) */, const char* cls /* src: GUESS (medium) (owning class name string) */, void* storedValue /* src: GUESS (low) (stored at +0x50, meaning unknown) */); // sub_140a0b5e0
     SKD_METHOD NativeFunction1* Construct_140a0b9e0(const char* name /* src: GUESS (medium) */, const char* cls /* src: GUESS (medium) */, void* extra /* src: GUESS (low) */); // sub_140a0b9e0
-    SKD_METHOD NativeFunction1* DeletingDtor_Actor_UInt_ToInt(char flags /* src: GUESS (medium) */); // sub_140a0c6f0
-    SKD_METHOD NativeFunction1* DeletingDtor_Actor_Actor_ToInt(char flags /* src: GUESS (high) */); // sub_140a0c730
-    SKD_METHOD NativeFunction1* DeletingDtor_Actor_TESFaction_ToInt(char flag); // sub_140a0c770
-    SKD_METHOD NativeFunction1* DeletingDtor_Actor_Actor_ToUInt(char flags /* src: GUESS (medium) */); // sub_140a0c7b0
-    SKD_METHOD NativeFunction1* DeletingDtor_Actor_String_ToFloat(char deleteFlag /* src: GUESS (high) */); // sub_140a0c7f0
-    SKD_METHOD NativeFunction1* DeletingDtor_Actor_String(char flags /* src: GUESS (medium) */); // sub_140a0c8f0
+    SKD_METHOD NativeFunction1* DeletingDtor_Actor_UInt_ToInt(unsigned int flags /* src: GUESS (medium) */); // sub_140a0c6f0
+    SKD_METHOD NativeFunction1* DeletingDtor_Actor_Actor_ToInt(unsigned int flags /* src: GUESS (high) */); // sub_140a0c730
+    SKD_METHOD NativeFunction1* DeletingDtor_Actor_TESFaction_ToInt(unsigned int flag); // sub_140a0c770
+    SKD_METHOD NativeFunction1* DeletingDtor_Actor_Actor_ToUInt(unsigned int flags /* src: GUESS (medium) */); // sub_140a0c7b0
+    SKD_METHOD NativeFunction1* DeletingDtor_Actor_String_ToFloat(unsigned int deleteFlag /* src: GUESS (high) */); // sub_140a0c7f0
+    SKD_METHOD NativeFunction1* DeletingDtor_Actor_String(unsigned int flags /* src: GUESS (medium) */); // sub_140a0c8f0
     SKD_METHOD NativeFunction1* DeletingDtor_Actor_UInt(unsigned int flags /* src: GUESS (medium) */); // sub_140a0c930
-    SKD_METHOD NativeFunction1* DeletingDtor_Actor_Float(char deleteFlag /* src: GUESS (medium) */); // sub_140a0c970
-    SKD_METHOD NativeFunction1* DeletingDtor_Actor_Actor(char flags /* src: GUESS (medium) */); // sub_140a0c9b0
-    SKD_METHOD NativeFunction1* DeletingDtor_Actor_BGSPerk(char flags /* src: GUESS (medium) */); // sub_140a0c9f0
+    SKD_METHOD NativeFunction1* DeletingDtor_Actor_Float(unsigned int deleteFlag /* src: GUESS (medium) */); // sub_140a0c970
+    SKD_METHOD NativeFunction1* DeletingDtor_Actor_Actor(unsigned int flags /* src: GUESS (medium) */); // sub_140a0c9b0
+    SKD_METHOD NativeFunction1* DeletingDtor_Actor_BGSPerk(unsigned int flags /* src: GUESS (medium) */); // sub_140a0c9f0
     SKD_METHOD NativeFunction1* DeletingDtor_Actor_BGSTextureSet(int flags /* src: GUESS (medium) */); // sub_140a0ca30
-    SKD_METHOD NativeFunction1* DeletingDtor_Actor_TESFaction(char flags /* src: GUESS (medium) */); // sub_140a0ca70
-    SKD_METHOD NativeFunction1* DeletingDtor_Actor_TESForm(char flags); // sub_140a0cab0
-    SKD_METHOD NativeFunction1* DeletingDtor_Actor_TESObjectREFR(char flags); // sub_140a0caf0
-    SKD_METHOD NativeFunction1* DeletingDtor_Actor_TESRace(char flags); // sub_140a0cb30
-    SKD_METHOD NativeFunction1* DeletingDtor_Actor_TESShout(char flags /* src: GUESS (medium) */); // sub_140a0cb70
-    SKD_METHOD NativeFunction1* DeletingDtor_Actor_Bool(char flag /* src: GUESS (high) */); // sub_140a0cbb0
+    SKD_METHOD NativeFunction1* DeletingDtor_Actor_TESFaction(unsigned int flags /* src: GUESS (medium) */); // sub_140a0ca70
+    SKD_METHOD NativeFunction1* DeletingDtor_Actor_TESForm(unsigned int flags); // sub_140a0cab0
+    SKD_METHOD NativeFunction1* DeletingDtor_Actor_TESObjectREFR(unsigned int flags); // sub_140a0caf0
+    SKD_METHOD NativeFunction1* DeletingDtor_Actor_TESRace(unsigned int flags); // sub_140a0cb30
+    SKD_METHOD NativeFunction1* DeletingDtor_Actor_TESShout(unsigned int flags /* src: GUESS (medium) */); // sub_140a0cb70
+    SKD_METHOD NativeFunction1* DeletingDtor_Actor_Bool(unsigned int flag /* src: GUESS (high) */); // sub_140a0cbb0
     SKD_METHOD NativeFunction1* DeletingDtor_Actor_Actor_ToBool(int flags); // sub_140a0cbf0
-    SKD_METHOD NativeFunction1* DeletingDtor_Actor_BGSKeyword_ToBool(char flags /* src: GUESS (medium) */); // sub_140a0cc30
+    SKD_METHOD NativeFunction1* DeletingDtor_Actor_BGSKeyword_ToBool(unsigned int flags /* src: GUESS (medium) */); // sub_140a0cc30
     SKD_METHOD NativeFunction1* DeletingDtor_Actor_BGSPerk_ToBool(unsigned int flags /* src: GUESS (medium) */); // sub_140a0cc70
-    SKD_METHOD NativeFunction1* DeletingDtor_Actor_EffectSetting_ToBool(char flags /* src: GUESS (medium) */); // sub_140a0ccb0
-    SKD_METHOD NativeFunction1* DeletingDtor_Actor_SpellItem_ToBool(char deleteFlag /* src: GUESS (high) */); // sub_140a0ccf0
-    SKD_METHOD NativeFunction1* DeletingDtor_Actor_TESFaction_ToBool(char flags /* src: GUESS (medium) */); // sub_140a0cd30
-    SKD_METHOD NativeFunction1* DeletingDtor_Actor_TESForm_ToBool(char flags); // sub_140a0cd70
-    SKD_METHOD NativeFunction1* DeletingDtor_Actor_TESIdleForm_ToBool(char flags /* src: GUESS (low) */); // sub_140a0cdb0
-    SKD_METHOD NativeFunction1* DeletingDtor_Actor_TESObjectREFR_ToBool(char flags /* src: GUESS (high) */); // sub_140a0cdf0
-    SKD_METHOD NativeFunction1* DeletingDtor_Actor_TESShout_ToBool(char flags /* src: GUESS (medium) */); // sub_140a0ce30
+    SKD_METHOD NativeFunction1* DeletingDtor_Actor_EffectSetting_ToBool(unsigned int flags /* src: GUESS (medium) */); // sub_140a0ccb0
+    SKD_METHOD NativeFunction1* DeletingDtor_Actor_SpellItem_ToBool(unsigned int deleteFlag /* src: GUESS (high) */); // sub_140a0ccf0
+    SKD_METHOD NativeFunction1* DeletingDtor_Actor_TESFaction_ToBool(unsigned int flags /* src: GUESS (medium) */); // sub_140a0cd30
+    SKD_METHOD NativeFunction1* DeletingDtor_Actor_TESForm_ToBool(unsigned int flags); // sub_140a0cd70
+    SKD_METHOD NativeFunction1* DeletingDtor_Actor_TESIdleForm_ToBool(unsigned int flags /* src: GUESS (low) */); // sub_140a0cdb0
+    SKD_METHOD NativeFunction1* DeletingDtor_Actor_TESObjectREFR_ToBool(unsigned int flags /* src: GUESS (high) */); // sub_140a0cdf0
+    SKD_METHOD NativeFunction1* DeletingDtor_Actor_TESShout_ToBool(unsigned int flags /* src: GUESS (medium) */); // sub_140a0ce30
     SKD_METHOD char MarshallAndDispatch_Actor_UInt_ToInt(unsigned* arSelf /* name src: FO4_PDB */, char* arVM /* name src: FO4_PDB */, unsigned auiStackID /* name src: FO4_PDB */, unsigned long long* arRetVal /* name src: FO4_PDB */, char* arStackFrame__p /* name src: FO4_PDB */); // sub_140a0efa0
     SKD_METHOD char MarshallAndDispatch_Actor_Actor_ToInt(int* target /* src: GUESS (low) */, long long a3 /* src: GUESS (low) */, unsigned a4 /* src: GUESS (low) */, long long outVariant /* src: GUESS (medium) */, unsigned long long* ctx__p /* src: GUESS (medium) */); // sub_140a0f0c0
     SKD_METHOD char MarshallAndDispatch_Actor_Actor_ToUInt(int* obj /* src: GUESS (medium) */, long long ctx /* src: GUESS (low) */, unsigned flags /* src: GUESS (low) */, long long out /* src: GUESS (medium) */, unsigned long long* frame__p /* src: GUESS (medium) */); // sub_140a0f280
@@ -159,53 +159,53 @@ struct NativeFunction1 {
     SKD_METHOD char MarshallAndDispatch_Actor_TESIdleForm_ToBool(int* handle /* src: GUESS (medium) */, long long context /* src: GUESS (low) */, unsigned argValue /* src: GUESS (low) */, unsigned long long* outResult /* src: GUESS (medium) */, unsigned long long* sinkRef__p /* src: GUESS (medium) */); // sub_140a10c70
     SKD_METHOD char MarshallAndDispatch_Actor_TESObjectREFR_ToBool(int* target /* src: GUESS (low) */, unsigned long long ctx /* src: GUESS (low) */, unsigned int argTag /* src: GUESS (low) */, unsigned long long* outVariant /* src: GUESS (medium) */, unsigned long long* holder__p /* src: GUESS (low) */); // sub_140a10d40
     SKD_METHOD char MarshallAndDispatch_Actor_TESShout_ToBool(unsigned* handleRef /* src: GUESS (medium) */, void* callArg /* src: GUESS (low) */, unsigned argValue /* src: GUESS (low) */, unsigned long long* dst /* src: GUESS (medium) */, unsigned long long* handleSlot__p /* src: GUESS (medium) */); // sub_140a10e10
-    SKD_METHOD NativeFunction1* DeletingDtor_BGSBaseAlias(char freeSelf /* src: GUESS (medium) */); // sub_140a15450
-    SKD_METHOD NativeFunction1* DeletingDtor_BGSLocAlias(char flags /* src: GUESS (medium) */); // sub_140a172f0
+    SKD_METHOD NativeFunction1* DeletingDtor_BGSBaseAlias(unsigned int freeSelf /* src: GUESS (medium) */); // sub_140a15450
+    SKD_METHOD NativeFunction1* DeletingDtor_BGSLocAlias(unsigned int flags /* src: GUESS (medium) */); // sub_140a172f0
     SKD_METHOD long long MarshallAndDispatch_BGSLocAlias(int* key /* src: GUESS (low) */, long long ctx /* src: GUESS (low) */, unsigned param /* src: GUESS (low) */, long long outDst /* src: GUESS (low) */, unsigned long long* ref__p /* src: GUESS (medium) */); // sub_140a17610
-    SKD_METHOD NativeFunction1* DeletingDtor_BGSLocation_BGSLocationRefType_ToUInt(char flags /* src: GUESS (medium) */); // sub_140a18620
-    SKD_METHOD NativeFunction1* DeletingDtor_BGSLocation_BGSKeyword_ToFloat(char deleteFlags /* src: GUESS (medium) */); // sub_140a18660
-    SKD_METHOD NativeFunction1* DeletingDtor_BGSLocation_Bool(char flags /* src: GUESS (high) */); // sub_140a186a0
-    SKD_METHOD NativeFunction1* DeletingDtor_BGSLocation_BGSLocation_ToBool(char flags /* src: GUESS (medium) */); // sub_140a186e0
-    SKD_METHOD NativeFunction1* DeletingDtor_BGSLocation_BGSLocationRefType_ToBool(char flag); // sub_140a18720
+    SKD_METHOD NativeFunction1* DeletingDtor_BGSLocation_BGSLocationRefType_ToUInt(unsigned int flags /* src: GUESS (medium) */); // sub_140a18620
+    SKD_METHOD NativeFunction1* DeletingDtor_BGSLocation_BGSKeyword_ToFloat(unsigned int deleteFlags /* src: GUESS (medium) */); // sub_140a18660
+    SKD_METHOD NativeFunction1* DeletingDtor_BGSLocation_Bool(unsigned int flags /* src: GUESS (high) */); // sub_140a186a0
+    SKD_METHOD NativeFunction1* DeletingDtor_BGSLocation_BGSLocation_ToBool(unsigned int flags /* src: GUESS (medium) */); // sub_140a186e0
+    SKD_METHOD NativeFunction1* DeletingDtor_BGSLocation_BGSLocationRefType_ToBool(unsigned int flag); // sub_140a18720
     SKD_METHOD char MarshallAndDispatch_BGSLocation_BGSLocationRefType_ToUInt(int* ctx /* src: GUESS (low) */, unsigned long long key /* src: GUESS (low) */, unsigned int flags /* src: GUESS (low) */, unsigned long long* dst /* src: GUESS (medium) */, unsigned long long* src__p /* src: GUESS (medium) */); // sub_140a18c40
     SKD_METHOD char MarshallAndDispatch_140a18d10(int* lookupKey /* src: GUESS (low) */, long long ctx /* src: GUESS (low) */, unsigned int callArg /* src: GUESS (low) */, unsigned long long* outVariant /* src: GUESS (medium) */, unsigned long long* handle /* src: GUESS (low) */);                   // sub_140a18d10
     SKD_METHOD unsigned int MarshallAndDispatch_BGSLocation_Bool(int* arSelf /* name src: FO4_PDB */, void* arVM /* name src: FO4_PDB */, unsigned int auiStackID /* name src: FO4_PDB */, unsigned long long* arRetVal /* name src: FO4_PDB */, void** arStackFrame /* name src: FO4_PDB */); // sub_140a18df0
     SKD_METHOD char MarshallAndDispatch_BGSLocation_BGSLocation_ToBool(unsigned* handle /* src: GUESS (low) */, void* context /* src: GUESS (low) */, unsigned argValue /* src: GUESS (low) */, unsigned long long* result /* src: GUESS (medium) */, unsigned long long* frame__p /* src: GUESS (low) */); // sub_140a18f80
     SKD_METHOD char InvokeBoolCallback(void* target /* src: GUESS (medium) */, void* context /* src: GUESS (medium) */, unsigned int flags /* src: GUESS (low) */, unsigned long long* dst /* src: GUESS (medium) */, unsigned long long* receiver__p /* src: GUESS (medium) */);           // sub_140a19080
-    SKD_METHOD NativeFunction1* DeletingDtor_Global_String(char flag); // sub_140a1a500
+    SKD_METHOD NativeFunction1* DeletingDtor_Global_String(unsigned int flag); // sub_140a1a500
     SKD_METHOD bool MarshallAndDispatch_Global_String(void* reserved /* src: GUESS (low) */, void* target /* src: GUESS (low) */, unsigned int slot /* src: GUESS (low) */, unsigned long long* outVariant /* src: GUESS (medium) */, void** argList /* src: GUESS (medium) */); // sub_140a1a770
-    SKD_METHOD NativeFunction1* DeletingDtor_BGSRefAlias_TESForm(char flags /* src: GUESS (medium) */); // sub_140a1c0d0
-    SKD_METHOD NativeFunction1* DeletingDtor_BGSRefAlias_TESObjectREFR(char flags /* src: GUESS (high) */); // sub_140a1c110
+    SKD_METHOD NativeFunction1* DeletingDtor_BGSRefAlias_TESForm(unsigned int flags /* src: GUESS (medium) */); // sub_140a1c0d0
+    SKD_METHOD NativeFunction1* DeletingDtor_BGSRefAlias_TESObjectREFR(unsigned int flags /* src: GUESS (high) */); // sub_140a1c110
     SKD_METHOD unsigned int MarshallAndDispatch_BGSRefAlias_TESForm(int* key /* src: GUESS (low) */, long long out /* src: GUESS (low) */, unsigned extra /* src: GUESS (low) */, unsigned long long* result /* src: GUESS (medium) */, char* args__p /* src: GUESS (medium) */); // sub_140a1c440
     SKD_METHOD unsigned int MarshallAndDispatch_BGSRefAlias_TESObjectREFR(int* ctx /* src: GUESS (low) */, void* vmArgs /* src: GUESS (low) */, unsigned int funcIdx /* src: GUESS (low) */, unsigned long long* outValue /* src: GUESS (medium) */, void** args /* src: GUESS (medium) */); // sub_140a1c640
-    SKD_METHOD NativeFunction1* DeletingDtor_BGSReferenceEffect(char flags /* src: GUESS (medium) */); // sub_140a1cca0
+    SKD_METHOD NativeFunction1* DeletingDtor_BGSReferenceEffect(unsigned int flags /* src: GUESS (medium) */); // sub_140a1cca0
     SKD_METHOD unsigned int MarshallAndDispatch_BGSReferenceEffect(int* key /* src: GUESS (medium) */, void* arg3 /* src: GUESS (low) */, unsigned int eventId /* src: GUESS (low) */, unsigned long long* out /* src: GUESS (medium) */, unsigned long long* argRef__p /* src: GUESS (medium) */); // sub_140a1ce20
-    SKD_METHOD NativeFunction1* DeletingDtor_BGSScene(unsigned char flags); // sub_140a1da40
+    SKD_METHOD NativeFunction1* DeletingDtor_BGSScene(unsigned int flags); // sub_140a1da40
     SKD_METHOD bool MarshallAndDispatch_BGSScene(unsigned* arSelf /* name src: FO4_PDB */, char* arVM /* name src: FO4_PDB */, unsigned auiStackID /* name src: FO4_PDB */, unsigned long long* arRetVal /* name src: FO4_PDB */, char** arStackFrame /* name src: FO4_PDB */);  // sub_140a1de20
-    SKD_METHOD NativeFunction1* DeletingDtor_BGSShaderParticleGeometryData(char flags /* src: GUESS (medium) */); // sub_140a1e1b0
+    SKD_METHOD NativeFunction1* DeletingDtor_BGSShaderParticleGeometryData(unsigned int flags /* src: GUESS (medium) */); // sub_140a1e1b0
     SKD_METHOD unsigned int CallWithFloatParam(int* ctx /* src: GUESS (low) */, void* arg3 /* src: GUESS (low) */, unsigned arg4 /* src: GUESS (low) */, void* target /* src: GUESS (low) */, void** ref /* src: GUESS (medium) */);           // sub_140a1e3d0
-    SKD_METHOD NativeFunction1* DeletingDtor_BGSSoundCategory(char flags); // sub_140a1ea80
-    SKD_METHOD NativeFunction1* DeletingDtor_Global_TESQuest(char flags /* src: GUESS (medium) */); // sub_140a215f0
-    SKD_METHOD NativeFunction1* DeletingDtor_Global_Bool(char flags /* src: GUESS (medium) */); // sub_140a21630
-    SKD_METHOD NativeFunction1* DeletingDtor_Global_String_ToBool(char flag); // sub_140a21670
+    SKD_METHOD NativeFunction1* DeletingDtor_BGSSoundCategory(unsigned int flags); // sub_140a1ea80
+    SKD_METHOD NativeFunction1* DeletingDtor_Global_TESQuest(unsigned int flags /* src: GUESS (medium) */); // sub_140a215f0
+    SKD_METHOD NativeFunction1* DeletingDtor_Global_Bool(unsigned int flags /* src: GUESS (medium) */); // sub_140a21630
+    SKD_METHOD NativeFunction1* DeletingDtor_Global_String_ToBool(unsigned int flag); // sub_140a21670
     SKD_METHOD char MarshallAndDispatch_Global_TESQuest(void* unusedArg /* src: GUESS (high) */, void* cbContext /* src: GUESS (medium) */, unsigned cbParam /* src: GUESS (medium) */, unsigned long long* outVariant /* src: GUESS (medium) */, void** frame /* src: GUESS (medium) */); // sub_140a21ac0
     SKD_METHOD char MarshallAndDispatch_Global_Bool(void* arSelf /* name src: FO4_PDB */, void* arVM /* name src: FO4_PDB */, unsigned auiStackID /* name src: FO4_PDB */, unsigned long long* arRetVal /* name src: FO4_PDB */, void** arStackFrame /* name src: FO4_PDB */); // sub_140a21cb0
     SKD_METHOD char InvokeVirtualBool(void* frame /* src: GUESS (low) */, void* target /* src: GUESS (low) */, unsigned slot /* src: GUESS (low) */, void* result /* src: GUESS (medium) */, unsigned long long* varRef__p /* src: GUESS (medium) */);           // sub_140a21e10
     SKD_METHOD NativeFunction1* Construct_140a29a20(void* name /* src: GUESS (medium) */, void* cls /* src: GUESS (medium) */, void* data /* src: GUESS (low) */); // sub_140a29a20
     SKD_METHOD NativeFunction1* Construct_140a29c10(const char* name, const char* cls, void* userData /* src: GUESS (low) */); // sub_140a29c10
-    SKD_METHOD NativeFunction1* DeletingDtor_Global_String_ToInt(char flags); // sub_140a2a530
+    SKD_METHOD NativeFunction1* DeletingDtor_Global_String_ToInt(unsigned int flags); // sub_140a2a530
     SKD_METHOD NativeFunction1* DeletingDtor_Global_UInt_ToInt(unsigned int flags /* src: GUESS (medium) */); // sub_140a2a570
-    SKD_METHOD NativeFunction1* DeletingDtor_Global_UInt_ToUInt(char flags /* src: GUESS (medium) */); // sub_140a2a5b0
-    SKD_METHOD NativeFunction1* DeletingDtor_Global_String_ToFloat(char flags /* src: GUESS (medium) */); // sub_140a2a5f0
-    SKD_METHOD NativeFunction1* DeletingDtor_Global_Int(char flags /* src: GUESS (high) */); // sub_140a2a670
-    SKD_METHOD NativeFunction1* DeletingDtor_Global_UInt(char flags); // sub_140a2a6b0
-    SKD_METHOD NativeFunction1* DeletingDtor_Global_Float(char freeMemory /* src: GUESS (medium) */); // sub_140a2a6f0
-    SKD_METHOD NativeFunction1* DeletingDtor_Global_Actor(char flags); // sub_140a2a730
-    SKD_METHOD NativeFunction1* DeletingDtor_Global_TESImageSpaceModifier(char flag); // sub_140a2a770
-    SKD_METHOD NativeFunction1* DeletingDtor_Global_TESObjectREFR(char flags /* src: GUESS (medium) */); // sub_140a2a7b0
+    SKD_METHOD NativeFunction1* DeletingDtor_Global_UInt_ToUInt(unsigned int flags /* src: GUESS (medium) */); // sub_140a2a5b0
+    SKD_METHOD NativeFunction1* DeletingDtor_Global_String_ToFloat(unsigned int flags /* src: GUESS (medium) */); // sub_140a2a5f0
+    SKD_METHOD NativeFunction1* DeletingDtor_Global_Int(unsigned int flags /* src: GUESS (high) */); // sub_140a2a670
+    SKD_METHOD NativeFunction1* DeletingDtor_Global_UInt(unsigned int flags); // sub_140a2a6b0
+    SKD_METHOD NativeFunction1* DeletingDtor_Global_Float(unsigned int freeMemory /* src: GUESS (medium) */); // sub_140a2a6f0
+    SKD_METHOD NativeFunction1* DeletingDtor_Global_Actor(unsigned int flags); // sub_140a2a730
+    SKD_METHOD NativeFunction1* DeletingDtor_Global_TESImageSpaceModifier(unsigned int flag); // sub_140a2a770
+    SKD_METHOD NativeFunction1* DeletingDtor_Global_TESObjectREFR(unsigned int flags /* src: GUESS (medium) */); // sub_140a2a7b0
     SKD_METHOD NativeFunction1* DeletingDtor_Global_TESWordOfPower(unsigned int flags); // sub_140a2a7f0
-    SKD_METHOD NativeFunction1* DeletingDtor_Global_UInt_ToBool(char flags /* src: GUESS (medium) */); // sub_140a2a830
-    SKD_METHOD NativeFunction1* DeletingDtor_Global_TESWordOfPower_ToBool(char flags); // sub_140a2a870
+    SKD_METHOD NativeFunction1* DeletingDtor_Global_UInt_ToBool(unsigned int flags /* src: GUESS (medium) */); // sub_140a2a830
+    SKD_METHOD NativeFunction1* DeletingDtor_Global_TESWordOfPower_ToBool(unsigned int flags); // sub_140a2a870
     SKD_METHOD char MarshallAndDispatch_Global_String_ToInt(void* reserved /* src: GUESS (low) */, void* target /* src: GUESS (medium) */, unsigned flags /* src: GUESS (low) */, void* out /* src: GUESS (medium) */, char* src__p /* src: GUESS (medium) */); // sub_140a2b960
     SKD_METHOD bool MarshallAndDispatch_Global_UInt_ToInt(unsigned* base /* src: GUESS (low) */, char* vm /* src: GUESS (medium) */, unsigned stackId /* src: GUESS (medium) */, unsigned long long* retVal /* src: GUESS (medium) */, char** frame /* src: GUESS (medium) */); // sub_140a2ba30
     SKD_METHOD bool MarshallAndDispatch_Global_UInt_ToUInt(unsigned* arSelf /* name src: FO4_PDB */, char* arVM /* name src: FO4_PDB */, unsigned auiStackID /* name src: FO4_PDB */, unsigned long long* arRetVal /* name src: FO4_PDB */, char** arStackFrame /* name src: FO4_PDB */); // sub_140a2bb40
@@ -216,59 +216,59 @@ struct NativeFunction1 {
     SKD_METHOD bool MarshallAndDispatch_Global_TESImageSpaceModifier(unsigned* base /* src: GUESS (medium) */, char* vm /* src: GUESS (medium) */, unsigned stackId /* src: GUESS (medium) */, unsigned long long* retVal /* src: GUESS (medium) */, char** frame /* src: GUESS (medium) */); // sub_140a2c430
     SKD_METHOD char ExecuteIntArgQuery(void* ctx /* src: GUESS (low) */, void* queryObj /* src: GUESS (low) */, unsigned queryArg /* src: GUESS (low) */, unsigned long long* dst /* src: GUESS (medium) */, unsigned long long* frame__p /* src: GUESS (medium) */); // sub_140a2c860
     SKD_METHOD bool MarshallAndDispatch_Global_TESWordOfPower_ToBool(unsigned* base /* src: GUESS (low) */, char* vm /* src: GUESS (medium) */, unsigned stackId /* src: GUESS (medium) */, unsigned long long* retVal /* src: GUESS (medium) */, char** frame /* src: GUESS (medium) */); // sub_140a2c970
-    SKD_METHOD NativeFunction1* DeletingDtor_IngredientItem(char deleteFlag /* src: GUESS (high) */); // sub_140a2ef90
+    SKD_METHOD NativeFunction1* DeletingDtor_IngredientItem(unsigned int deleteFlag /* src: GUESS (high) */); // sub_140a2ef90
     SKD_METHOD unsigned int CallNativeMethod(int* arSelf /* name src: FO4_PDB */, void* arVM /* name src: FO4_PDB */, unsigned int auiStackID /* name src: FO4_PDB */, unsigned long long* arRetVal /* name src: FO4_PDB */, char** arStackFrame /* name src: FO4_PDB */);           // sub_140a2f3c0
-    SKD_METHOD NativeFunction1* DeletingDtor_BGSListForm_TESForm_ToInt(char flag /* src: GUESS (medium) */); // sub_140a2fed0
-    SKD_METHOD NativeFunction1* DeletingDtor_BGSListForm_TESForm(char flag); // sub_140a2ff50
-    SKD_METHOD NativeFunction1* DeletingDtor_BGSListForm_TESForm_ToBool(char flags /* src: GUESS (medium) */); // sub_140a2ff90
+    SKD_METHOD NativeFunction1* DeletingDtor_BGSListForm_TESForm_ToInt(unsigned int flag /* src: GUESS (medium) */); // sub_140a2fed0
+    SKD_METHOD NativeFunction1* DeletingDtor_BGSListForm_TESForm(unsigned int flag); // sub_140a2ff50
+    SKD_METHOD NativeFunction1* DeletingDtor_BGSListForm_TESForm_ToBool(unsigned int flags /* src: GUESS (medium) */); // sub_140a2ff90
     SKD_METHOD unsigned int MarshallAndDispatch_BGSListForm_TESForm(void* objHandle /* src: GUESS (low) */, void* vm /* src: GUESS (medium) */, unsigned int stackId /* src: GUESS (high) */, unsigned long long* result /* src: GUESS (medium) */, void** stackArgs /* src: GUESS (low) */); // sub_140a30530
     SKD_METHOD char MarshallAndDispatch_BGSListForm_TESForm_ToBool(int* lookup /* src: GUESS (low) */, void* key /* src: GUESS (medium) */, unsigned int arg /* src: GUESS (low) */, unsigned long long* result /* src: GUESS (medium) */, unsigned long long* handle__p /* src: GUESS (low) */); // sub_140a30670
-    SKD_METHOD NativeFunction1* DeletingDtor_Global_Float_ToInt(char flags /* src: GUESS (low) */); // sub_140a315e0
-    SKD_METHOD NativeFunction1* DeletingDtor_Global_Float_ToFloat(char deleteFlags /* src: GUESS (medium) */); // sub_140a31620
+    SKD_METHOD NativeFunction1* DeletingDtor_Global_Float_ToInt(unsigned int flags /* src: GUESS (low) */); // sub_140a315e0
+    SKD_METHOD NativeFunction1* DeletingDtor_Global_Float_ToFloat(unsigned int deleteFlags /* src: GUESS (medium) */); // sub_140a31620
     SKD_METHOD char MarshallAndDispatch_140a316d0(void* arSelf /* name src: FO4_PDB */, void* arVM /* name src: FO4_PDB */, unsigned auiStackID /* name src: FO4_PDB */, unsigned long long* arRetVal /* name src: FO4_PDB */, char** arStackFrame /* name src: FO4_PDB */);           // sub_140a316d0
     SKD_METHOD char MarshallAndDispatch_140a317c0(void* arSelf /* name src: FO4_PDB */, void* arVM /* name src: FO4_PDB */, unsigned auiStackID /* name src: FO4_PDB */, unsigned long long* arRetVal /* name src: FO4_PDB */, unsigned long long* arStackFrame__p /* name src: FO4_PDB */);           // sub_140a317c0
-    SKD_METHOD NativeFunction1* DeletingDtor_TESEffectShader(char flags /* src: GUESS (medium) */); // sub_140a34340
-    SKD_METHOD NativeFunction1* DeletingDtor_TESFaction_TESFaction_ToInt(char flags /* src: GUESS (high) */); // sub_140a36350
-    SKD_METHOD NativeFunction1* DeletingDtor_TESFaction_UInt(char flags /* src: GUESS (medium) */); // sub_140a36390
-    SKD_METHOD NativeFunction1* DeletingDtor_TESFaction_Bool(char flags /* src: GUESS (low) */); // sub_140a363d0
-    SKD_METHOD NativeFunction1* DeletingDtor_TESFaction_TESFaction_ToBool(char deleteFlag /* src: GUESS (medium) */); // sub_140a36410
+    SKD_METHOD NativeFunction1* DeletingDtor_TESEffectShader(unsigned int flags /* src: GUESS (medium) */); // sub_140a34340
+    SKD_METHOD NativeFunction1* DeletingDtor_TESFaction_TESFaction_ToInt(unsigned int flags /* src: GUESS (high) */); // sub_140a36350
+    SKD_METHOD NativeFunction1* DeletingDtor_TESFaction_UInt(unsigned int flags /* src: GUESS (medium) */); // sub_140a36390
+    SKD_METHOD NativeFunction1* DeletingDtor_TESFaction_Bool(unsigned int flags /* src: GUESS (low) */); // sub_140a363d0
+    SKD_METHOD NativeFunction1* DeletingDtor_TESFaction_TESFaction_ToBool(unsigned int deleteFlag /* src: GUESS (medium) */); // sub_140a36410
     SKD_METHOD char MarshallAndDispatch_TESFaction_TESFaction_ToInt(int* obj /* src: GUESS (low) */, long long frame /* src: GUESS (low) */, unsigned flags /* src: GUESS (low) */, long long result /* src: GUESS (medium) */, unsigned long long* stackFrame__p /* src: GUESS (medium) */); // sub_140a36a00
     SKD_METHOD long long MarshallAndDispatch_TESFaction_Bool(unsigned* arSelf /* name src: FO4_PDB */, void* arVM /* name src: FO4_PDB */, unsigned auiStackID /* name src: FO4_PDB */, unsigned long long* arRetVal /* name src: FO4_PDB */, unsigned long long* arStackFrame__p /* name src: FO4_PDB */); // sub_140a36c30
     SKD_METHOD char MarshallAndDispatch_TESFaction_TESFaction_ToBool(unsigned* targetHandle /* src: GUESS (low) */, void* context /* src: GUESS (low) */, unsigned flags /* src: GUESS (low) */, unsigned long long* result /* src: GUESS (medium) */, unsigned long long* frame__p /* src: GUESS (low) */); // sub_140a36d50
-    SKD_METHOD NativeFunction1* DeletingDtor_TESForm_Float(char flags /* src: GUESS (medium) */); // sub_140a39080
-    SKD_METHOD NativeFunction1* DeletingDtor_TESForm_BGSKeyword_ToBool(char flag); // sub_140a390c0
+    SKD_METHOD NativeFunction1* DeletingDtor_TESForm_Float(unsigned int flags /* src: GUESS (medium) */); // sub_140a39080
+    SKD_METHOD NativeFunction1* DeletingDtor_TESForm_BGSKeyword_ToBool(unsigned int flag); // sub_140a390c0
     SKD_METHOD unsigned int MarshallAndDispatch_TESForm(void* resolveCtx /* src: GUESS (low) */, void* vm /* src: GUESS (medium) */, unsigned int stackId /* src: GUESS (medium) */, unsigned long long* result /* src: GUESS (medium) */, void** frame /* src: GUESS (medium) */);   // sub_140a39690
     SKD_METHOD bool MarshallAndDispatch_140a39820(unsigned* argVar /* src: GUESS (low) */, void* callbackCtx /* src: GUESS (low) */, unsigned int callbackArg /* src: GUESS (low) */, unsigned long long* result /* src: GUESS (medium) (dst of packed Variant copy) */, char** stackFrame /* src: GUESS (medium) (passed to frame variable getters) */);           // sub_140a39820
-    SKD_METHOD NativeFunction1* DeletingDtor_TESGlobal(char flag /* src: GUESS (medium) */); // sub_140a3a150
-    SKD_METHOD NativeFunction1* DeletingDtor_TESImageSpaceModifier(char flags /* src: GUESS (high) */); // sub_140a3aa50
-    SKD_METHOD NativeFunction1* DeletingDtor_TESNPC(char flags /* src: GUESS (high) */); // sub_140a3dfb0
+    SKD_METHOD NativeFunction1* DeletingDtor_TESGlobal(unsigned int flag /* src: GUESS (medium) */); // sub_140a3a150
+    SKD_METHOD NativeFunction1* DeletingDtor_TESImageSpaceModifier(unsigned int flags /* src: GUESS (high) */); // sub_140a3aa50
+    SKD_METHOD NativeFunction1* DeletingDtor_TESNPC(unsigned int flags /* src: GUESS (high) */); // sub_140a3dfb0
     SKD_METHOD unsigned int MarshallAndDispatch_TESNPC(unsigned* arSelf /* name src: FO4_PDB */, char* arVM /* name src: FO4_PDB */, unsigned auiStackID /* name src: FO4_PDB */, unsigned long long* arRetVal /* name src: FO4_PDB */, char** arStackFrame /* name src: FO4_PDB */);    // sub_140a3e600
-    SKD_METHOD NativeFunction1* DeletingDtor_TESObjectCELL_Float(unsigned char flags /* src: GUESS (medium) delete flag: bit 0 frees the object */); // sub_140a3fde0
-    SKD_METHOD NativeFunction1* DeletingDtor_TESObjectCELL_TESFaction(char flags); // sub_140a3fe20
-    SKD_METHOD NativeFunction1* DeletingDtor_TESObjectCELL_TESNPC(char flags /* src: GUESS (medium) */); // sub_140a3fe60
-    SKD_METHOD NativeFunction1* DeletingDtor_TESObjectCELL_Bool(char deleteFlags /* src: GUESS (medium) */); // sub_140a3fea0
+    SKD_METHOD NativeFunction1* DeletingDtor_TESObjectCELL_Float(unsigned int flags /* src: GUESS (medium) delete flag: bit 0 frees the object */); // sub_140a3fde0
+    SKD_METHOD NativeFunction1* DeletingDtor_TESObjectCELL_TESFaction(unsigned int flags); // sub_140a3fe20
+    SKD_METHOD NativeFunction1* DeletingDtor_TESObjectCELL_TESNPC(unsigned int flags /* src: GUESS (medium) */); // sub_140a3fe60
+    SKD_METHOD NativeFunction1* DeletingDtor_TESObjectCELL_Bool(unsigned int deleteFlags /* src: GUESS (medium) */); // sub_140a3fea0
     SKD_METHOD long long MarshallAndDispatch_TESObjectCELL_TESFaction(int* ctx /* src: GUESS (low) */, void* target /* src: GUESS (low) */, unsigned argType /* src: GUESS (low) */, unsigned long long* result /* src: GUESS (medium) */, unsigned long long* stackArg__p /* src: GUESS (medium) */); // sub_140a405f0
     SKD_METHOD unsigned int MarshallAndDispatch_140a40800(int* lookup /* src: GUESS (low) */, void* target /* src: GUESS (low) */, unsigned argId /* src: GUESS (low) */, void* outVar /* src: GUESS (low) */, char* frame__p /* src: GUESS (medium) */);           // sub_140a40800
     SKD_METHOD NativeFunction1* Construct_140a54190(const char* name, const char* cls, void* extra /* src: GUESS (low) value stored at +0x50 */); // sub_140a54190
     SKD_METHOD NativeFunction1* Construct_140a54380(const char* name /* src: GUESS (low) */, const char* cls /* src: GUESS (low) */, void* ownerRef /* src: GUESS (low) */); // sub_140a54380
-    SKD_METHOD NativeFunction1* DeletingDtor_TESObjectREFR_String_ToInt(char flag /* src: GUESS (medium) */); // sub_140a55190
-    SKD_METHOD NativeFunction1* DeletingDtor_TESObjectREFR_UInt_ToUInt(char flags /* src: GUESS (medium) */); // sub_140a551d0
-    SKD_METHOD NativeFunction1* DeletingDtor_TESObjectREFR_TESForm_ToUInt(char flags); // sub_140a55210
+    SKD_METHOD NativeFunction1* DeletingDtor_TESObjectREFR_String_ToInt(unsigned int flag /* src: GUESS (medium) */); // sub_140a55190
+    SKD_METHOD NativeFunction1* DeletingDtor_TESObjectREFR_UInt_ToUInt(unsigned int flags /* src: GUESS (medium) */); // sub_140a551d0
+    SKD_METHOD NativeFunction1* DeletingDtor_TESObjectREFR_TESForm_ToUInt(unsigned int flags); // sub_140a55210
     SKD_METHOD NativeFunction1* DeletingDtor_TESObjectREFR_String_ToFloat(unsigned int flags /* src: GUESS (medium) */); // sub_140a55250
-    SKD_METHOD NativeFunction1* DeletingDtor_TESObjectREFR_TESObjectREFR_ToFloat(char flags /* src: GUESS (high) */); // sub_140a55290
-    SKD_METHOD NativeFunction1* DeletingDtor_TESObjectREFR_UInt(unsigned char flags); // sub_140a55350
-    SKD_METHOD NativeFunction1* DeletingDtor_TESObjectREFR_TESObjectREFR(char flags /* src: GUESS (medium) (bit 0 = free-after-dtor flag) */); // sub_140a55390
-    SKD_METHOD NativeFunction1* DeletingDtor_TESObjectREFR_Actor(unsigned char flags /* src: GUESS (high) */); // sub_140a553d0
-    SKD_METHOD NativeFunction1* DeletingDtor_TESObjectREFR_TESFaction(char flags /* src: GUESS (high) */); // sub_140a55410
-    SKD_METHOD NativeFunction1* DeletingDtor_TESObjectREFR_TESForm(char flags /* src: GUESS (medium) */); // sub_140a55450
-    SKD_METHOD NativeFunction1* DeletingDtor_TESObjectREFR_TESNPC(char flags); // sub_140a55490
-    SKD_METHOD NativeFunction1* DeletingDtor_TESObjectREFR_Bool(char flags /* src: GUESS (medium) */); // sub_140a554d0
-    SKD_METHOD NativeFunction1* DeletingDtor_TESObjectREFR_String_ToBool(unsigned char flag); // sub_140a55510
-    SKD_METHOD NativeFunction1* DeletingDtor_TESObjectREFR_Float_ToBool(char deleteFlags /* src: GUESS (medium) */); // sub_140a55550
+    SKD_METHOD NativeFunction1* DeletingDtor_TESObjectREFR_TESObjectREFR_ToFloat(unsigned int flags /* src: GUESS (high) */); // sub_140a55290
+    SKD_METHOD NativeFunction1* DeletingDtor_TESObjectREFR_UInt(unsigned int flags); // sub_140a55350
+    SKD_METHOD NativeFunction1* DeletingDtor_TESObjectREFR_TESObjectREFR(unsigned int flags /* src: GUESS (medium) (bit 0 = free-after-dtor flag) */); // sub_140a55390
+    SKD_METHOD NativeFunction1* DeletingDtor_TESObjectREFR_Actor(unsigned int flags /* src: GUESS (high) */); // sub_140a553d0
+    SKD_METHOD NativeFunction1* DeletingDtor_TESObjectREFR_TESFaction(unsigned int flags /* src: GUESS (high) */); // sub_140a55410
+    SKD_METHOD NativeFunction1* DeletingDtor_TESObjectREFR_TESForm(unsigned int flags /* src: GUESS (medium) */); // sub_140a55450
+    SKD_METHOD NativeFunction1* DeletingDtor_TESObjectREFR_TESNPC(unsigned int flags); // sub_140a55490
+    SKD_METHOD NativeFunction1* DeletingDtor_TESObjectREFR_Bool(unsigned int flags /* src: GUESS (medium) */); // sub_140a554d0
+    SKD_METHOD NativeFunction1* DeletingDtor_TESObjectREFR_String_ToBool(unsigned int flag); // sub_140a55510
+    SKD_METHOD NativeFunction1* DeletingDtor_TESObjectREFR_Float_ToBool(unsigned int deleteFlags /* src: GUESS (medium) */); // sub_140a55550
     SKD_METHOD NativeFunction1* DeletingDtor_TESObjectREFR_TESObjectREFR_ToBool(bool flag); // sub_140a55590
-    SKD_METHOD NativeFunction1* DeletingDtor_TESObjectREFR_BGSKeyword_ToBool(char flags); // sub_140a555d0
-    SKD_METHOD NativeFunction1* DeletingDtor_TESObjectREFR_BGSLocationRefType_ToBool(char flag); // sub_140a55610
-    SKD_METHOD NativeFunction1* DeletingDtor_TESObjectREFR_Bool_ToBool(char flags /* src: GUESS (medium) */); // sub_140a55650
+    SKD_METHOD NativeFunction1* DeletingDtor_TESObjectREFR_BGSKeyword_ToBool(unsigned int flags); // sub_140a555d0
+    SKD_METHOD NativeFunction1* DeletingDtor_TESObjectREFR_BGSLocationRefType_ToBool(unsigned int flag); // sub_140a55610
+    SKD_METHOD NativeFunction1* DeletingDtor_TESObjectREFR_Bool_ToBool(unsigned int flags /* src: GUESS (medium) */); // sub_140a55650
     SKD_METHOD char MarshallAndDispatch_TESObjectREFR_String_ToInt(int* target /* src: GUESS (low) */, void* ctx /* src: GUESS (low) */, unsigned argIndex /* src: GUESS (low) */, void* ctx2 /* src: GUESS (low) */, unsigned long long* frame__p /* src: GUESS (medium) */); // sub_140a58400
     SKD_METHOD char MarshallAndDispatch_TESObjectREFR_UInt_ToUInt(unsigned* arSelf /* name src: FO4_PDB */, char* arVM /* name src: FO4_PDB */, unsigned auiStackID /* name src: FO4_PDB */, unsigned long long* arRetVal /* name src: FO4_PDB */, char* arStackFrame__p /* name src: FO4_PDB */); // sub_140a584f0
     SKD_METHOD char MarshallAndDispatch_TESObjectREFR_String_ToFloat(int* argList /* src: GUESS (low) */, void* ctx /* src: GUESS (low) */, unsigned argIndex /* src: GUESS (low) */, void* result__p, unsigned long long* frame__p /* src: GUESS (medium) */); // sub_140a586e0
@@ -283,17 +283,17 @@ struct NativeFunction1 {
     SKD_METHOD char MarshallAndDispatch_TESObjectREFR_BGSKeyword_ToBool(int* handleSlot /* src: GUESS (low) */, long long context /* src: GUESS (low) */, unsigned flags /* src: GUESS (low) */, unsigned long long* outVariant /* src: GUESS (medium) */, unsigned long long* handleRef__p /* src: GUESS (medium) */); // sub_140a59550
     SKD_METHOD char MarshallAndDispatch_TESObjectREFR_BGSLocationRefType_ToBool(int* target /* src: GUESS (low) */, long long receiver /* src: GUESS (low) */, unsigned argId /* src: GUESS (low) */, unsigned long long* out /* src: GUESS (medium) */, unsigned long long* callArgs__p /* src: GUESS (low) */); // sub_140a59620
     SKD_METHOD char MarshallAndDispatch_TESObjectREFR_Bool_ToBool(void* arSelf /* name src: FO4_PDB */, void* arVM /* name src: FO4_PDB */, unsigned auiStackID /* name src: FO4_PDB */, unsigned long long* arRetVal /* name src: FO4_PDB */, void** arStackFrame /* name src: FO4_PDB */); // sub_140a597d0
-    SKD_METHOD NativeFunction1* DeletingDtor_TESQuest_Bool(char flags /* src: GUESS (medium) */); // sub_140a61550
-    SKD_METHOD NativeFunction1* DeletingDtor_TESQuest_UInt_ToBool(char flag /* src: GUESS (medium) */); // sub_140a61590
-    SKD_METHOD NativeFunction1* DeletingDtor_TESQuest_TESGlobal_ToBool(char flags /* src: GUESS (medium) */); // sub_140a615d0
+    SKD_METHOD NativeFunction1* DeletingDtor_TESQuest_Bool(unsigned int flags /* src: GUESS (medium) */); // sub_140a61550
+    SKD_METHOD NativeFunction1* DeletingDtor_TESQuest_UInt_ToBool(unsigned int flag /* src: GUESS (medium) */); // sub_140a61590
+    SKD_METHOD NativeFunction1* DeletingDtor_TESQuest_TESGlobal_ToBool(unsigned int flags /* src: GUESS (medium) */); // sub_140a615d0
     SKD_METHOD char MarshallAndDispatch_TESQuest_UInt_ToBool(void* arSelf /* name src: FO4_PDB */, void* arVM /* name src: FO4_PDB */, unsigned auiStackID /* name src: FO4_PDB */, unsigned long long* arRetVal /* name src: FO4_PDB */, void** arStackFrame /* name src: FO4_PDB */); // sub_140a61db0
     SKD_METHOD char MarshallAndDispatch_TESQuest_TESGlobal_ToBool(int* key /* src: GUESS (low) */, void* target /* src: GUESS (low) */, unsigned arg /* src: GUESS (low) */, unsigned long long* outResult /* src: GUESS (medium) */, unsigned long long* ref__p /* src: GUESS (medium) */); // sub_140a61ee0
-    SKD_METHOD NativeFunction1* DeletingDtor_TESSound_TESObjectREFR_ToUInt(char flag); // sub_140a62e30
-    SKD_METHOD NativeFunction1* DeletingDtor_TESSound_TESObjectREFR_ToBool(char freeFlag /* src: GUESS (medium) */); // sub_140a62e70
+    SKD_METHOD NativeFunction1* DeletingDtor_TESSound_TESObjectREFR_ToUInt(unsigned int flag); // sub_140a62e30
+    SKD_METHOD NativeFunction1* DeletingDtor_TESSound_TESObjectREFR_ToBool(unsigned int freeFlag /* src: GUESS (medium) */); // sub_140a62e70
     SKD_METHOD char MarshallAndDispatch_TESSound_TESObjectREFR_ToUInt(int* ctx /* src: GUESS (low) */, unsigned long long key /* src: GUESS (low) */, unsigned int kind /* src: GUESS (low) */, unsigned long long* outResult /* src: GUESS (medium) */, unsigned long long* handle__p /* src: GUESS (medium) */); // sub_140a63040
     SKD_METHOD char MarshallAndDispatch_TESSound_TESObjectREFR_ToBool(int* key /* src: GUESS (low) */, unsigned long long target /* src: GUESS (low) */, unsigned int mode /* src: GUESS (low) */, unsigned long long* out /* src: GUESS (medium) */, unsigned long long* args__p /* src: GUESS (low) */); // sub_140a63110
-    SKD_METHOD NativeFunction1* DeletingDtor_TESWeather(unsigned char flag); // sub_140a64850
-    SKD_METHOD NativeFunction1* DeletingDtor_Global_Float_ToBool(char flag); // sub_140a661f0
+    SKD_METHOD NativeFunction1* DeletingDtor_TESWeather(unsigned int flag); // sub_140a64850
+    SKD_METHOD NativeFunction1* DeletingDtor_Global_Float_ToBool(unsigned int flag); // sub_140a661f0
     SKD_METHOD char MarshallAndDispatch_Global_Float_ToBool(void* arSelf /* name src: FO4_PDB */, void* arVM /* name src: FO4_PDB */, unsigned auiStackID /* name src: FO4_PDB */, void* arRetVal /* name src: FO4_PDB */, void** arStackFrame /* name src: FO4_PDB */); // sub_140a66420
     SKD_METHOD char MarshallAndDispatch_Actor_TESFaction_ToInt(void* ctx /* src: GUESS (low) */, void* owner /* src: GUESS (low) */, unsigned flags /* src: GUESS (low) */, void* result /* src: GUESS (medium) */, void** handle /* src: GUESS (medium) */); // sub_140a0f1b0
     SKD_METHOD char MarshallAndDispatch_Actor_TESForm_ToBool(unsigned* lookup /* src: GUESS (low) */, void* ctx /* src: GUESS (low) */, unsigned flags /* src: GUESS (low) */, unsigned long long* out /* src: GUESS (medium) */, unsigned long long* key__p /* src: GUESS (low) */); // sub_140a10ba0
@@ -306,23 +306,23 @@ struct NativeFunction1 {
     SKD_METHOD char MarshallAndDispatch_140a58610(unsigned* handle /* src: GUESS (low) */, char* target /* src: GUESS (low) */, unsigned argCount /* src: GUESS (low) */, unsigned long long* result /* src: GUESS (medium) */, void** owner /* src: GUESS (low) */);           // sub_140a58610
     SKD_METHOD long long MarshallAndDispatch_TESObjectREFR_TESObjectREFR(int* handle /* src: GUESS (medium) */, long long target /* src: GUESS (low) */, unsigned eventId /* src: GUESS (low) */, unsigned long long* outVariant /* src: GUESS (medium) */, unsigned long long* handlePair__p /* src: GUESS (medium) */); // sub_140a58bc0
     SKD_METHOD unsigned int CallWithResult(unsigned* owner /* src: GUESS (low) */, unsigned long long ctx /* src: GUESS (low) */, unsigned int kind /* src: GUESS (low) */, unsigned long long* outResult /* src: GUESS (medium) */, unsigned long long* slot__p /* src: GUESS (low) */);           // sub_140a58f50
-    SKD_METHOD NativeFunction1* DeletingDtor_Actor_UInt_ToSpellItem(char flags /* src: GUESS (medium) */); // sub_140a0c830
-    SKD_METHOD NativeFunction1* DeletingDtor_Actor_UInt_ToTESObjectARMO(char flags /* src: GUESS (high) */); // sub_140a0c870
+    SKD_METHOD NativeFunction1* DeletingDtor_Actor_UInt_ToSpellItem(unsigned int flags /* src: GUESS (medium) */); // sub_140a0c830
+    SKD_METHOD NativeFunction1* DeletingDtor_Actor_UInt_ToTESObjectARMO(unsigned int flags /* src: GUESS (high) */); // sub_140a0c870
     SKD_METHOD bool InvokeWithIntArg(unsigned* ctx /* src: GUESS (low) */, void* ctxObj /* src: GUESS (low) */, unsigned int slot /* src: GUESS (low) */, unsigned long long* out /* src: GUESS (medium) */, void* stackFrame__p /* src: GUESS (medium) */);           // sub_140a0f460
-    SKD_METHOD NativeFunction1* DeletingDtor_Global_UInt_ToString(char flags /* src: GUESS (medium) */); // sub_140a2a4f0
-    SKD_METHOD NativeFunction1* DeletingDtor_Global_UInt_ToTESForm(char flags); // sub_140a2a630
-    SKD_METHOD NativeFunction1* DeletingDtor_BGSListForm_UInt_ToTESForm(char flags /* src: GUESS (medium) */); // sub_140a2ff10
-    SKD_METHOD NativeFunction1* DeletingDtor_TESQuest_UInt_ToBGSBaseAlias(char flag); // sub_140a61510
-    SKD_METHOD NativeFunction1* DeletingDtor_Global_UInt_ToTESWeather(char flags /* src: GUESS (medium) */); // sub_140a64810
+    SKD_METHOD NativeFunction1* DeletingDtor_Global_UInt_ToString(unsigned int flags /* src: GUESS (medium) */); // sub_140a2a4f0
+    SKD_METHOD NativeFunction1* DeletingDtor_Global_UInt_ToTESForm(unsigned int flags); // sub_140a2a630
+    SKD_METHOD NativeFunction1* DeletingDtor_BGSListForm_UInt_ToTESForm(unsigned int flags /* src: GUESS (medium) */); // sub_140a2ff10
+    SKD_METHOD NativeFunction1* DeletingDtor_TESQuest_UInt_ToBGSBaseAlias(unsigned int flag); // sub_140a61510
+    SKD_METHOD NativeFunction1* DeletingDtor_Global_UInt_ToTESWeather(unsigned int flags /* src: GUESS (medium) */); // sub_140a64810
     SKD_METHOD bool MarshallAndDispatch_Actor_UInt_ToTESObjectARMO(unsigned* base /* src: GUESS (medium) */, char* vm /* src: GUESS (high) */, unsigned stackId /* src: GUESS (medium) */, unsigned long long* retVal /* src: GUESS (medium) */, char** frame /* src: GUESS (medium) */); // sub_140a0f570
     SKD_METHOD bool Invoke_140a2b830(void* unusedArg /* src: GUESS (high) */, void* ctx /* src: GUESS (low) */, unsigned int flags /* src: GUESS (low) */, unsigned long long* result /* src: GUESS (medium) */, char** frame /* src: GUESS (medium) */); // sub_140a2b830
     SKD_METHOD char MarshallAndDispatch_Global_UInt_ToTESForm(void* unusedArg /* src: GUESS (high) */, void* vm /* src: GUESS (medium) */, unsigned frameFlags /* src: GUESS (low) */, unsigned long long* returnSlot /* src: GUESS (medium) */, void** frame /* src: GUESS (medium) */); // sub_140a2bd20
     SKD_METHOD char MarshallAndDispatch_BGSListForm_UInt_ToTESForm(void* handle /* src: GUESS (low) */, void* vm /* src: GUESS (medium) */, unsigned stackId /* src: GUESS (medium) */, unsigned long long* result /* src: GUESS (medium) */, void** stack /* src: GUESS (low) */); // sub_140a30420
     SKD_METHOD bool MarshallAndDispatch_TESQuest_UInt_ToBGSBaseAlias(unsigned* base /* src: GUESS (medium) */, char* vm /* src: GUESS (medium) */, unsigned stackId /* src: GUESS (medium) */, unsigned long long* retVal /* src: GUESS (high) */, char** frame /* src: GUESS (medium) */); // sub_140a61b10
-    SKD_METHOD NativeFunction1* DeletingDtor_Actor_Bool_ToTESObjectWEAP(char flags /* src: GUESS (high) */); // sub_140a0c8b0
+    SKD_METHOD NativeFunction1* DeletingDtor_Actor_Bool_ToTESObjectWEAP(unsigned int flags /* src: GUESS (high) */); // sub_140a0c8b0
     SKD_METHOD bool MarshallAndDispatch_Actor_Bool_ToTESObjectWEAP(unsigned* type /* src: GUESS (medium) */, char* vm /* src: GUESS (medium) */, unsigned stackId /* src: GUESS (medium) */, unsigned long long* retVal /* src: GUESS (medium) */, char** frame /* src: GUESS (medium) */); // sub_140a0f680
-    SKD_METHOD NativeFunction1* DeletingDtor_TESObjectREFR_Int_ToTESObjectREFR(char flags); // sub_140a552d0
-    SKD_METHOD NativeFunction1* DeletingDtor_TESObjectREFR_BGSKeyword_ToTESObjectREFR(unsigned char flags); // sub_140a55310
+    SKD_METHOD NativeFunction1* DeletingDtor_TESObjectREFR_Int_ToTESObjectREFR(unsigned int flags); // sub_140a552d0
+    SKD_METHOD NativeFunction1* DeletingDtor_TESObjectREFR_BGSKeyword_ToTESObjectREFR(unsigned int flags); // sub_140a55310
     SKD_METHOD char MarshallAndDispatch_TESObjectREFR_BGSKeyword_ToTESObjectREFR(int* calleeKey /* src: GUESS (low) */, void* vmContext /* src: GUESS (low) */, unsigned argId /* src: GUESS (low) */, unsigned long long* result /* src: GUESS (medium) */, unsigned long long* key__p /* src: GUESS (medium) */); // sub_140a589c0
     SKD_METHOD Struct_140a29b60* Construct_140a29b60(long long name /* src: GUESS (low) */, long long cls /* src: GUESS (low) */, long long arg4 /* src: GUESS (low) */, void** arg5 /* src: GUESS (low) */); // sub_140a29b60
 };

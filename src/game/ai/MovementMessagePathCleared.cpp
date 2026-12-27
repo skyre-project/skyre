@@ -49,7 +49,7 @@ void** MovementMessagePathCleared::Destruct() {
 }
 
 // sub_1412375d0  name: MovementMessagePathCleared::~MovementMessagePathCleared  // src: EXE (stores the vtables MovementMessagePathCleared -> MovementMessagePathEvent -> MovementMessage into its object in this order (RTTI))
-MovementMessagePathCleared* MovementMessagePathCleared::DeletingDtor(char freeFlag /* src: GUESS (low) */) {
+MovementMessagePathCleared* MovementMessagePathCleared::DeletingDtor(unsigned int freeFlag /* src: GUESS (low) */) {
     SKD_FN(1412375d0);
     volatile long* innerRef = (volatile long*)this->path;  // src: GUESS (medium)
     (*(void**)(this)) = MovementMessagePathCleared_vftable;

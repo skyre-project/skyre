@@ -34,7 +34,7 @@ struct ExtraCachedScale : public BSExtraData {
     unsigned char _pad_14[0x4];
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD void* DeletingDtor(unsigned char flags /* src: GUESS (high) */);       // sub_14017c3a0
+    SKD_METHOD void* DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_14017c3a0
 };
 
 static_assert(sizeof(ExtraCachedScale) == 0x18, "ExtraCachedScale layout");

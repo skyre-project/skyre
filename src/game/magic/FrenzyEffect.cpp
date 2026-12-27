@@ -82,7 +82,7 @@ void FrenzyEffect::Finish() {
 
 // sub_1405e5af0  name: FrenzyEffect::~FrenzyEffect  // src: COMMONLIB (vtable slot 0x13: ~FrenzyEffect() override)
 // sub_1405e5af0: scalar deleting destructor (dtor, then sized delete of 0x98 bytes if bit0 of flags is set); returns this.
-FrenzyEffect* FrenzyEffect::DeletingDtor(char flags /* src: GUESS (medium) */) {
+FrenzyEffect* FrenzyEffect::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1405e5af0);
     this->Destruct_1405bccd0();
     // bit0 set: the object was heap-allocated, so free it with its 0x98-byte size

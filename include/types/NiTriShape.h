@@ -131,7 +131,7 @@ struct NiTriShape : public NiTriBasedGeom {
     SKD_METHOD NiTriShape* Construct_140f182d0(unsigned short initA /* src: GUESS (low) */, NiPoint3* initB /* src: GUESS (low) */, unsigned short initC /* src: GUESS (low) */, long long initD /* src: GUESS (low) */); // sub_140f182d0
     SKD_METHOD NiTriShape* Construct_140f18390(NiSkinInstance* pkModelData /* name src: FO4_PDB */); // sub_140f18390
     SKD_METHOD NiTriShape* Construct_140f183f0();       // sub_140f183f0
-    SKD_METHOD void** DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_140f184d0
+    SKD_METHOD void** DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140f184d0
     static SKD_METHOD void* CreateObject();             // sub_140f17be0
     static SKD_METHOD void* Create();                   // sub_140f18420
 };

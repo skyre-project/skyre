@@ -40,7 +40,7 @@ struct BGSPickupPutdownSounds : public BaseFormComponent {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD long long InitComponent(ScrollItem* form /* src: GUESS (medium) */);      // sub_1401db770
-    SKD_METHOD BGSPickupPutdownSounds* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_1401db880
+    SKD_METHOD BGSPickupPutdownSounds* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1401db880
 };
 
 static_assert(sizeof(BGSPickupPutdownSounds) == 0x18, "BGSPickupPutdownSounds layout");

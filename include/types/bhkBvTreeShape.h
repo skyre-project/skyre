@@ -118,7 +118,7 @@ struct bhkBvTreeShape : public bhkShape {
     // flat union member was: const bhkBvTreeShape_vtbl* vtbl;              // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD bhkBvTreeShape* DeletingDtor(char a2);       // sub_1403fb790
+    SKD_METHOD bhkBvTreeShape* DeletingDtor(unsigned int a2);       // sub_1403fb790
     SKD_METHOD void* GetChildShape();                   // sub_1403fb8d0
     SKD_METHOD void LinkObject(BSStream* handle /* src: GUESS (low) */);        // sub_141089f80
     SKD_METHOD void PropagateToChildShape(NiStream* context /* src: GUESS (low) */); // sub_141089fe0

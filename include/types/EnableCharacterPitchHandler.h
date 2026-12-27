@@ -30,7 +30,7 @@ struct EnableCharacterPitchHandler : public IHandlerFunctor {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD char executeHandler(char* handle /* src: GUESS (low) */); // sub_1407cf170
-    SKD_METHOD EnableCharacterPitchHandler* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_1407d3d60
+    SKD_METHOD EnableCharacterPitchHandler* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1407d3d60
 };
 
 static_assert(sizeof(EnableCharacterPitchHandler) == 0x10, "EnableCharacterPitchHandler layout");

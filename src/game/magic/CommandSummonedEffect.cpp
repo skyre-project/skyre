@@ -92,7 +92,7 @@ void CommandSummonedEffect::Start() {
 
 // sub_1405c5100  name: CommandSummonedEffect::~CommandSummonedEffect  // src: COMMONLIB (vtable slot 0x13: virtual ~CommandSummonedEffect())
 // sub_1405c5100: scalar deleting destructor (dtor, then sized delete 0x90 if flags&1), returns this
-CommandSummonedEffect* CommandSummonedEffect::DeletingDtor(char flags) {
+CommandSummonedEffect* CommandSummonedEffect::DeletingDtor(unsigned int flags) {
     SKD_FN(1405c5100);
     this->Destruct_1405bccd0();
     if ((flags & 1) != 0)

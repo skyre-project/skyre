@@ -93,7 +93,7 @@ BSStripParticleSystem* BSStripParticleSystem::Construct() {
 
 // sub_140f9fd70  name: BSStripParticleSystem::~BSStripParticleSystem  // src: COMMONLIB (vtable slot 0x0: ~BSStripParticleSystem() override)
 // sub_140f9fd70: calls sub_140f9ea90(p); if (flag & 1) thunk(p, 0x198); returns p
-BSStripParticleSystem* BSStripParticleSystem::DeletingDtor(char freeFlags /* src: GUESS (medium) */) {
+BSStripParticleSystem* BSStripParticleSystem::DeletingDtor(unsigned int freeFlags /* src: GUESS (medium) */) {
     SKD_FN(140f9fd70);
     NiMeshParticleSystem_ClearParticleList(this);  // src: GUESS (low)
     if ((freeFlags & 1) != 0)

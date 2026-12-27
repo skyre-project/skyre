@@ -39,7 +39,7 @@ struct bhkCharacterStateClimbing : public bhkCharacterState {
     // flat union member was: const bhkCharacterStateClimbing_vtbl* vtbl;   // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD bhkCharacterStateClimbing* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_1410698f0
+    SKD_METHOD bhkCharacterStateClimbing* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1410698f0
     SKD_METHOD void Update_1410c7c20(bhkCharacterController* a2); // sub_1410c7c20
 };
 

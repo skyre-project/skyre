@@ -70,7 +70,7 @@ struct TagScope_140f71af0 {
 }
 
 // sub_140f67140  name: NiPosData::`scalar deleting destructor'  // src: LE_MAP (??_GNiPosData@@UAEPAXI@Z, matched by vtable slot 0x0 of NiPosData; was: NiPosData::~NiPosData (src: FNV_XBOX_PDB))
-NiPosData* NiPosData::DeletingDtor(char a2) {
+NiPosData* NiPosData::DeletingDtor(unsigned int a2) {
     SKD_FN(140f67140);
     this->Destruct();
     if ((a2 & 1) != 0)

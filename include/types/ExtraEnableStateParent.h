@@ -37,7 +37,7 @@ struct ExtraEnableStateParent : public BSExtraData {
     uint32_t parent;                          // 14  ObjectRefHandle
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD void* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_14017c830
+    SKD_METHOD void* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_14017c830
 };
 
 static_assert(sizeof(ExtraEnableStateParent) == 0x18, "ExtraEnableStateParent layout");

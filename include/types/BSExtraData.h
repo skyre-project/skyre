@@ -31,7 +31,7 @@ struct BSExtraData {
     BSExtraData* next;                        // 08
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BSExtraData* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_140156400
+    SKD_METHOD BSExtraData* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140156400
     SKD_METHOD void** Destruct_1402f81a0();             // sub_1402f81a0
     SKD_METHOD long long SetFactionRank(TESFaction* key /* src: GUESS (medium) */, unsigned val /* src: GUESS (medium) */); // sub_1401858f0
     SKD_METHOD void SaveField_0x10(BGSSaveGameBuffer* buf /* src: GUESS (medium) */); // sub_14018b220

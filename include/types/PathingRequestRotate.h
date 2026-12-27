@@ -42,7 +42,7 @@ struct PathingRequestRotate : public PathingRequest {
     SKD_METHOD PathingRequestRotate* Construct_1404f8fc0(); // sub_1404f8fc0
     SKD_METHOD PathingRequestRotate* Construct_1404f9050(void* arRequest /* name src: FO4_PDB */); // sub_1404f9050
     SKD_METHOD long long GetType_1404f9080();           // sub_1404f9080
-    SKD_METHOD PathingRequestRotate* DeletingDtor(char flags /* src: GUESS (medium) */); // sub_1404f9100
+    SKD_METHOD PathingRequestRotate* DeletingDtor(unsigned int flags /* src: GUESS (medium) */); // sub_1404f9100
     static SKD_METHOD int GetClassType_1404f90c0();     // sub_1404f90c0
 };
 

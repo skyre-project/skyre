@@ -133,7 +133,7 @@ unsigned long long MemoryHeap::DecommitPages(HeapBlock* apBlock /* name src: FO4
 
 // sub_140ce8a90  name: MemoryHeap::~MemoryHeap  // src: COMMONLIB (vtable slot 0x0: ~MemoryHeap() override)
 // MemoryHeap scalar deleting destructor.
-MemoryHeap* MemoryHeap::DeletingDtor(unsigned char flags /* src: GUESS (medium) */) {
+MemoryHeap* MemoryHeap::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140ce8a90);
     (*(void**)(this)) = vtbl_141a22590;
     {

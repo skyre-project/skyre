@@ -9,7 +9,7 @@ extern "C" void crt_global_delete(void* block, int size);  // 141177a80
 
 // sub_14109c360  name: bhkCharacterRigidBodyCinfo::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of hkBaseObject; the LE vtable of the class has the same number of slots and this function there; 605 of 608 other sourced functions in this slot have the name)
 // sub_14109c360: cloned from sub_141084d60 (same instruction shape; address references re-pointed by shapeclone.py)
-long long bhkCharacterRigidBodyCinfo::DeletingDtor(char flags /* src: GUESS (medium) */) {
+long long bhkCharacterRigidBodyCinfo::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14109c360);
     try {
         (*(void**)this) = hkBaseObject_vftable;

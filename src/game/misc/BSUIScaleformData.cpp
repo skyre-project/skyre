@@ -6,7 +6,7 @@ extern "C" char DAT_1418eec18[];
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 
 // sub_141169040  name: BSUIScaleformData::~BSUIScaleformData  // src: COMMONLIB (vtable slot 0x0: ~BSUIScaleformData() override)
-BSUIScaleformData* BSUIScaleformData::DeletingDtor(char flags /* src: GUESS (medium) */) {
+BSUIScaleformData* BSUIScaleformData::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(141169040);
     *(void**)this = IUIMessageData_vftable;
     if ((flags & 1) != 0)

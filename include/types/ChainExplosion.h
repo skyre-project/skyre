@@ -258,7 +258,7 @@ struct ChainExplosion : public Explosion, public BSTEventSinkT<BeamProjectileImp
     SKD_METHOD long long LoadGame(BGSLoadGameBuffer* apLoadGameBuffer /* name src: FO4_PDB */);           // sub_14064b980
     SKD_METHOD bool FindNextTarget();                   // sub_14064be80
     SKD_METHOD unsigned SetCurrentTarget(TESObjectREFR* ref /* src: GUESS (medium) */); // sub_14064c130
-    SKD_METHOD ChainExplosion* DeletingDtor(char deleteFlag /* src: GUESS (medium) */);       // sub_14064c740
+    SKD_METHOD ChainExplosion* DeletingDtor(unsigned int deleteFlag /* src: GUESS (medium) */);       // sub_14064c740
     virtual SKD_METHOD BSEventNotifyControl ProcessEvent(const BeamProjectileImpactEvent* src_ /* src: GUESS (medium) */, BSTEventSourceT<BeamProjectileImpactEvent>* listenerSet /* src: GUESS (low) */) override; // base BSTEventSink<BeamProjectileImpactEvent> at 148, slot 001  sub_14064bc70
     SKD_METHOD void* Destruct();                        // sub_14064b510
     SKD_METHOD bool ProcessTarget(float dt /* src: GUESS (medium) */); // sub_14064bd90

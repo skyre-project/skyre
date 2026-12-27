@@ -35,7 +35,7 @@ struct ExtraTeleportName : public BSExtraData {
     BGSMessage* message;                      // 10
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD ExtraTeleportName* DeletingDtor(char flags /* src: GUESS (high) */);       // sub_14017dc90
+    SKD_METHOD ExtraTeleportName* DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_14017dc90
 };
 
 static_assert(sizeof(ExtraTeleportName) == 0x18, "ExtraTeleportName layout");

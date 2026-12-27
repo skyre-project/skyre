@@ -31,7 +31,7 @@ struct LeftHandSpellFireHandler : public IHandlerFunctor {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD bool executeHandler(TESObjectREFR* ref /* src: GUESS (medium) */);       // sub_1407cc6b0
-    SKD_METHOD LeftHandSpellFireHandler* DeletingDtor(char freeFlags /* src: GUESS (medium) */);       // sub_1407d4300
+    SKD_METHOD LeftHandSpellFireHandler* DeletingDtor(unsigned int freeFlags /* src: GUESS (medium) */);       // sub_1407d4300
 };
 
 static_assert(sizeof(LeftHandSpellFireHandler) == 0x10, "LeftHandSpellFireHandler layout");

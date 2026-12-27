@@ -766,7 +766,7 @@ long long bhkLiquidAction::SaveBinary_1410bed30(NiStream* stream /* src: GUESS (
 
 // sub_1410bf2a0  name: bhkLiquidAction::~bhkLiquidAction  // src: FNV_XBOX_PDB (vtable slot 0x0 of bhkLiquidAction, by order between named slots)
 // sub_1410bf2a0: call sub_1410bdad0(self); if (flag & 1) sub_1415a743c(self, 0x58); return self.
-bhkLiquidAction* bhkLiquidAction::DeletingDtor(char a2) {
+bhkLiquidAction* bhkLiquidAction::DeletingDtor(unsigned int a2) {
     SKD_FN(1410bf2a0);
     this->Destruct();
     if ((a2 & 1) != 0)

@@ -43,9 +43,9 @@ struct CombatBehaviorTreeCreateContextNode2 : public CombatBehaviorTreeCreateCon
     unsigned char _pad_34[0x4];
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD CombatBehaviorTreeCreateContextNode2* DeletingDtor_CombatBehaviorContextBlock(char deleteFlag /* src: GUESS (medium) */); // sub_1408812e0
+    SKD_METHOD CombatBehaviorTreeCreateContextNode2* DeletingDtor_CombatBehaviorContextBlock(unsigned int deleteFlag /* src: GUESS (medium) */); // sub_1408812e0
     SKD_METHOD long long UpdateTargetHandle(char* owner /* src: GUESS (medium) */); // sub_1408815f0
-    SKD_METHOD CombatBehaviorTreeCreateContextNode2* DeletingDtor_CombatBehaviorContextMelee(char flags /* src: GUESS (medium) */); // sub_1408ba320
+    SKD_METHOD CombatBehaviorTreeCreateContextNode2* DeletingDtor_CombatBehaviorContextMelee(unsigned int flags /* src: GUESS (medium) */); // sub_1408ba320
     SKD_METHOD long long sub_1408ba5d0(char* ctx /* src: GUESS (medium) */); // sub_1408ba5d0
 };
 

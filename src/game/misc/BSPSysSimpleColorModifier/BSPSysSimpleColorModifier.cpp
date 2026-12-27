@@ -455,7 +455,7 @@ BSPSysSimpleColorModifier* BSPSysSimpleColorModifier::Construct_14157d740() {
 
 // sub_14157dcd0  name: BSPSysSimpleColorModifier::~BSPSysSimpleColorModifier  // src: FNV_XBOX_PDB (vtable slot 0x0 of BSPSysSimpleColorModifier, by order between named slots)
 // sub_14157dcd0: init self via sub_140fa1360; if (flags&1) release via sub_1415a743c(self,0x80); return self
-void** BSPSysSimpleColorModifier::DeletingDtor(char flags /* src: GUESS (medium) */) {
+void** BSPSysSimpleColorModifier::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14157dcd0);
     NiPSysModifier_dtor_a1360(reinterpret_cast<void**>(this));
     if ((flags & 1) != 0)

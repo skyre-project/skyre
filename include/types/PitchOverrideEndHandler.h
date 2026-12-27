@@ -30,7 +30,7 @@ struct PitchOverrideEndHandler : public IHandlerFunctor {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD char ResetStateIfDefault();              // sub_1407cf420
-    SKD_METHOD PitchOverrideEndHandler* DeletingDtor(char flags);       // sub_1407d4480
+    SKD_METHOD PitchOverrideEndHandler* DeletingDtor(unsigned int flags);       // sub_1407d4480
 };
 
 static_assert(sizeof(PitchOverrideEndHandler) == 0x10, "PitchOverrideEndHandler layout");

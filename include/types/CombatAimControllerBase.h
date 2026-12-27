@@ -33,7 +33,7 @@ struct CombatAimControllerBase : public CombatObject {
     // flat union member was: const CombatAimControllerBase_vtbl* vtbl;     // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD CombatAimControllerBase* DeletingDtor(char flags /* src: GUESS (medium) */);  // sub_14080d980
+    SKD_METHOD CombatAimControllerBase* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);  // sub_14080d980
 };
 
 static_assert(sizeof(CombatAimControllerBase) == 0x10, "CombatAimControllerBase layout");

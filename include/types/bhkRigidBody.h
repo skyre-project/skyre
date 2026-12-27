@@ -143,7 +143,7 @@ struct bhkRigidBody : public bhkEntity {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD bhkRigidBody* Construct_1402f7c40(void* info /* src: GUESS (low) */); // sub_1402f7c40
-    SKD_METHOD bhkRigidBody* DeletingDtor(char a2);       // sub_1402f94e0
+    SKD_METHOD bhkRigidBody* DeletingDtor(unsigned int a2);       // sub_1402f94e0
     SKD_METHOD void* LoadBinary_1410568d0(NiStream* stream); // sub_1410568d0
     SKD_METHOD long long LinkObject_141056a60(NiStream* stream); // sub_141056a60
     SKD_METHOD unsigned int RegisterStreamables_141056b40(NiStream* stream /* src: GUESS (high) (RegisterStreamables argument) */); // sub_141056b40

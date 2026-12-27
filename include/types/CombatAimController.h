@@ -65,7 +65,7 @@ struct CombatAimController : public CombatAimControllerBase {
     SKD_METHOD __int64 Destruct();                      // sub_14080a060
     SKD_METHOD unsigned int CheckAim(float threshold /* src: GUESS (medium) */);           // sub_14080a0b0
     SKD_METHOD void* Copy();                            // sub_14080a890
-    SKD_METHOD CombatAimController* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_14080d490
+    SKD_METHOD CombatAimController* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_14080d490
     SKD_METHOD unsigned char GetRelationshipToTarget(); // sub_14080a310
     SKD_METHOD unsigned char GetTargetRelationship();   // sub_14080a4b0
     SKD_METHOD bool GetLastSeenTargetLocation(uint32_t* outPos /* src: GUESS (medium) */);  // sub_14080a650

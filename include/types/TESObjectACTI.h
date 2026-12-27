@@ -162,7 +162,7 @@ struct TESObjectACTI : public TESBoundAnimObject, public TESFullName, public TES
     SKD_METHOD BGSKeyword* InitActivatorData();         // sub_140279d20
     SKD_METHOD long long SaveGame(char* apSaveGameBuffer /* name src: FO4_PDB */);           // sub_14027a5a0
     SKD_METHOD __int64 LoadGame(char* apLoadGameBuffer /* name src: FO4_PDB */);           // sub_14027a5f0
-    SKD_METHOD TESObjectACTI* DeletingDtor(char deleteFlag /* src: GUESS (medium) */);       // sub_14027ad00
+    SKD_METHOD TESObjectACTI* DeletingDtor(unsigned int deleteFlag /* src: GUESS (medium) */);       // sub_14027ad00
     SKD_METHOD __int64 UpdateFormIDMapping(long long extra /* src: GUESS (low) */); // sub_14027a030
     SKD_METHOD char GetCanInteract(TESObjectREFR* ref /* src: GUESS (low) */);            // sub_14027a090
     SKD_METHOD void LoadActivatorData(TESFile* file /* src: GUESS (high) */); // sub_140279900

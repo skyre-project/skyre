@@ -56,7 +56,7 @@ struct BSImagespaceShaderCopyCustomViewport : public BSImagespaceShader {
     int64_t unk1B0;                           // 1B0  std::int64_t
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BSImagespaceShaderCopyCustomViewport* DeletingDtor(unsigned char freeSelf /* src: GUESS (medium) (bit 0 gates the free) */);       // sub_141508100
+    SKD_METHOD BSImagespaceShaderCopyCustomViewport* DeletingDtor(unsigned int freeSelf /* src: GUESS (medium) (bit 0 gates the free) */);       // sub_141508100
     SKD_METHOD void* Construct_14150b7c0();             // sub_14150b7c0
     SKD_METHOD int* ApplyViewport();                    // sub_14150ba00
 };

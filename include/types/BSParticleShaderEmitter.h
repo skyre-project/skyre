@@ -43,7 +43,7 @@ struct BSParticleShaderEmitter : public NiRefObject {
     unsigned char instanceData[0xEA0];                  // 30  ParticleData [78]
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BSParticleShaderEmitter* DeletingDtor(unsigned char flags /* src: GUESS (medium) */);       // sub_1402a0ba0
+    SKD_METHOD BSParticleShaderEmitter* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1402a0ba0
     SKD_METHOD void InitParticleData();                 // sub_141534ef0
     SKD_METHOD uint64_t UpdateParticles(float dt /* src: GUESS (low) */); // sub_1415351a0
     SKD_METHOD void** Destruct();                       // sub_1415355b0

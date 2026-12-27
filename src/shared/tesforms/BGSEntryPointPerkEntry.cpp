@@ -384,7 +384,7 @@ void BGSEntryPointPerkEntry::ApplyPerkEntry(Actor* apActor /* name src: FO4_PDB 
 
 // sub_140398120  name: BGSEntryPointPerkEntry::~BGSEntryPointPerkEntry  // src: COMMONLIB (vtable slot 0x3: ~BGSEntryPointPerkEntry() override)
 // sub_140398120: BGSEntryPointPerkEntry scalar deleting dtor (array + owned ptr teardown, optional delete)
-BGSEntryPointPerkEntry* BGSEntryPointPerkEntry::DeletingDtor(char flags /* src: GUESS (medium) */) {
+BGSEntryPointPerkEntry* BGSEntryPointPerkEntry::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140398120);
     // Reset vtable to the base-class value before tearing down members.
     (*(void**)this) = BGSEntryPointPerkEntry_vftable;

@@ -19,7 +19,7 @@ extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memory
 
 // sub_140213b70  name: BSPortal::~BSPortal  // src: COMMONLIB (vtable slot 0x0: ~BSPortal() override)
 // Scalar deleting dtor: releases refcounted member at +0x128, resets vtable, frees 0x130-byte object if flag bit0 set.
-BSPortal* BSPortal::DeletingDtor(char flags /* src: GUESS (medium) */) {
+BSPortal* BSPortal::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140213b70);
     // sharedGeometry is released as a refcounted object (refcount at +0x10, vtable slot 1 = destroy)
     BSPortalSharedNode* rc = this->sharedGeometry;

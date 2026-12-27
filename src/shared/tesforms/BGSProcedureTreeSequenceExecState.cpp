@@ -17,7 +17,7 @@ extern "C" void BGSProcedureTreeOneChildExecState_LoadGame(void* a, BGSLoadGameB
 
 // sub_1404590c0  name: BGSProcedureTreeSequenceExecState::`scalar deleting destructor'  // src: LE_MAP (??_GBGSProcedureTreeSequenceExecState@@UAEPAXI@Z, API3 amb_w1 Haiku 5.5 pick c1 (vtable, matcher candidates, single-name LE address; class precision on held-out truth 588/588 with truth among candidates, 625/625 counting CommonLib-vs-LE naming differences))
 // BGSProcedureTreeOneChildExecState scalar deleting dtor: resets vptrs, releases child, optionally frees (size 0x18).
-BGSProcedureTreeSequenceExecState* BGSProcedureTreeSequenceExecState::DeletingDtor(char freeFlags /* src: GUESS (medium) */) {
+BGSProcedureTreeSequenceExecState* BGSProcedureTreeSequenceExecState::DeletingDtor(unsigned int freeFlags /* src: GUESS (medium) */) {
     SKD_FN(1404590c0);
     *((void**)this) = BGSProcedureTreeOneChildExecState_vftable;
     BGSProcedureTreeExecStateFactory_DestroySafe(this->childState);  // src: GUESS (low)

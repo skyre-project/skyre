@@ -70,7 +70,7 @@ struct BSQueuedResourceCollectionBase : public QueuedFile, public BSResource__IE
     SKD_METHOD __int64 SubmitForProcessing();           // sub_140fc8490
     SKD_METHOD unsigned int TryBeginProcessing();       // sub_140fc8540
     SKD_METHOD long long SubmitPendingTask();           // sub_140fc8640
-    SKD_METHOD BSQueuedResourceCollectionBase* DeletingDtor(char flags /* src: GUESS (high) */);       // sub_140fc86a0
+    SKD_METHOD BSQueuedResourceCollectionBase* DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_140fc86a0
 };
 
 static_assert(sizeof(BSQueuedResourceCollectionBase) == 0x58, "BSQueuedResourceCollectionBase layout");

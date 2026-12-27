@@ -259,7 +259,7 @@ unsigned BGSPackageDataRefOLD::InternalLoad(TESFile* file /* src: GUESS (medium)
 }
 
 // sub_14044f0c0  name: BGSPackageDataRefOLD::`scalar deleting destructor'  // src: FO4_PDB (BGSPackageDataRefOLD::`scalar deleting destructor', vtable sim 0.69)
-BGSPackageDataRefOLD* BGSPackageDataRefOLD::DeletingDtor(char flag /* src: GUESS (medium) */) {
+BGSPackageDataRefOLD* BGSPackageDataRefOLD::DeletingDtor(unsigned int flag /* src: GUESS (medium) */) {
     SKD_FN(14044f0c0);
     *(int64_t*)&this->unk10 &= -4;
     (*(void**)this) = BGSNamedPackageData_IAITarget_vftable;

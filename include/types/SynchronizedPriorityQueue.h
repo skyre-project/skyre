@@ -37,7 +37,7 @@ struct SynchronizedPriorityQueue {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD SynchronizedPriorityQueue* Construct(unsigned int count /* src: GUESS (medium) */, int n /* src: GUESS (low) */, int prio /* src: GUESS (low) */);           // sub_14019a090
     SKD_METHOD void Destruct();                         // sub_14019b070
-    SKD_METHOD SynchronizedPriorityQueue* DeletingDtor(char flags /* src: GUESS (low) */);       // sub_14019bbb0
+    SKD_METHOD SynchronizedPriorityQueue* DeletingDtor(unsigned int flags /* src: GUESS (low) */);       // sub_14019bbb0
     SKD_METHOD void IncRefCount();                      // sub_14019cf10
     SKD_METHOD SynchronizedPriorityQueue* Init(unsigned count /* src: GUESS (high) */); // sub_14019a6e0
 };

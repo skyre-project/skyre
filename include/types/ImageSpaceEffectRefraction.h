@@ -51,7 +51,7 @@ struct ImageSpaceEffectRefraction : public ImageSpaceEffect {
     SKD_METHOD void Destruct();                         // sub_141565500
     SKD_METHOD long long Setup(char* a2__p /* src: GUESS (medium) */);           // sub_1415655b0
     SKD_METHOD char UpdateParams();                     // sub_141565a20
-    SKD_METHOD ImageSpaceEffectRefraction* DeletingDtor(char freeFlags /* src: GUESS (medium) */);       // sub_141565a70
+    SKD_METHOD ImageSpaceEffectRefraction* DeletingDtor(unsigned int freeFlags /* src: GUESS (medium) */);       // sub_141565a70
 };
 
 static_assert(sizeof(ImageSpaceEffectRefraction) == 0xB0, "ImageSpaceEffectRefraction layout");

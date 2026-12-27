@@ -294,7 +294,7 @@ BSSegmentedTriShape* BSSegmentedTriShape::Construct() {
 
 // sub_140f1e490  name: BSSegmentedTriShape::`scalar deleting destructor'  // src: LE_MAP (??_GBSSegmentedTriShape@@UAEPAXI@Z, matched by vtable slot 0x0 of BSSegmentedTriShape; was: BSSegmentedTriShape::~BSSegmentedTriShape (src: FNV_XBOX_PDB))
 // BSSegmentedTriShape scalar deleting dtor: reset vtable, free +0x138 buffer, base dtor, optional sized delete(0x150).
-BSSegmentedTriShape* BSSegmentedTriShape::DeletingDtor(char freeStorage /* src: GUESS (medium) */) {
+BSSegmentedTriShape* BSSegmentedTriShape::DeletingDtor(unsigned int freeStorage /* src: GUESS (medium) */) {
     SKD_FN(140f1e490);
     try {
         (*(void**)this) = BSSegmentedTriShape_vftable;

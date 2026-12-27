@@ -31,7 +31,7 @@ struct ChairFurnitureExitHandler : public IHandlerFunctor {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD char executeHandler(Actor* actor /* src: GUESS (medium) */);   // sub_1407cd1f0
-    SKD_METHOD ChairFurnitureExitHandler* DeletingDtor(char deleteFlags /* src: GUESS (high) */);       // sub_1407d3c10
+    SKD_METHOD ChairFurnitureExitHandler* DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */);       // sub_1407d3c10
 };
 
 static_assert(sizeof(ChairFurnitureExitHandler) == 0x10, "ChairFurnitureExitHandler layout");

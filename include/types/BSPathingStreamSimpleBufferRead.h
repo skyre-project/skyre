@@ -73,7 +73,7 @@ struct BSPathingStreamSimpleBufferRead : public BSPathingStreamRead {
     SKD_METHOD unsigned int DoRead(uint8_t* out /* src: GUESS (medium) */);   // sub_1411eb5c0
     SKD_METHOD unsigned int DoRead(uint32_t* out /* src: GUESS (medium) */);     // sub_1411eb6e0
     SKD_METHOD unsigned int DoRead(char* out /* src: GUESS (medium) */, Opaque_1411eb7e0_unusedA3* unusedA3 /* src: GUESS (low) */, Opaque_1411eb7e0_unusedA4* unusedA4 /* src: GUESS (low) */);     // sub_1411eb7e0
-    SKD_METHOD BSPathingStreamSimpleBufferRead* DeletingDtor(unsigned char flags /* src: GUESS (high) */);       // sub_141216be0
+    SKD_METHOD BSPathingStreamSimpleBufferRead* DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_141216be0
     SKD_METHOD unsigned int DoRead_1411eb5f0(void* out__p); // sub_1411eb5f0
     SKD_METHOD unsigned int DoRead_1411eb650(uint16_t* out); // sub_1411eb650
     SKD_METHOD unsigned int DoRead_1411eb6b0(uint32_t* out); // sub_1411eb6b0

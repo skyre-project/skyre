@@ -110,7 +110,7 @@ NiFloatInterpController* NiFloatInterpController::Construct() {
 }
 
 // sub_140f98100  name: NiFloatInterpController::~NiFloatInterpController  // src: FNV_XBOX_PDB (vtable slot 0x0 of NiFloatInterpController, by order between named slots)
-NiFloatInterpController* NiFloatInterpController::DeletingDtor(char freeFlag /* src: GUESS (medium) */) {
+NiFloatInterpController* NiFloatInterpController::DeletingDtor(unsigned int freeFlag /* src: GUESS (medium) */) {
     SKD_FN(140f98100);
     NiInterpolator* refObj = this->interpolator;  // src: GUESS (medium) NiInterpolator refcounted at +0x48
     if (refObj && _InterlockedExchangeAdd((volatile long*)&refObj->_refCount, -1) == 1)

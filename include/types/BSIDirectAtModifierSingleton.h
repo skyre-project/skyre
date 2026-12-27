@@ -26,7 +26,7 @@ struct BSIDirectAtModifierSingleton {
     // flat union member was: const BSIDirectAtModifierSingleton_vtbl* vtbl; // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BSIDirectAtModifierSingleton* DeletingDtor(char flags /* src: GUESS (medium) */); // sub_140bb1ba0
+    SKD_METHOD BSIDirectAtModifierSingleton* DeletingDtor(unsigned int flags /* src: GUESS (medium) */); // sub_140bb1ba0
 };
 
 static_assert(sizeof(BSIDirectAtModifierSingleton) == 0x8, "BSIDirectAtModifierSingleton layout");

@@ -40,7 +40,7 @@ struct BSKeyboardDevice : public BSInputDevice {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BSKeyboardDevice* Construct();           // sub_140e124d0
-    SKD_METHOD BSKeyboardDevice* DeletingDtor(char deleteSelf /* src: GUESS (medium) */);       // sub_140e12680
+    SKD_METHOD BSKeyboardDevice* DeletingDtor(unsigned int deleteSelf /* src: GUESS (medium) */);       // sub_140e12680
 };
 
 static_assert(sizeof(BSKeyboardDevice) == 0x70, "BSKeyboardDevice layout");

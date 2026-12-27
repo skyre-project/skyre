@@ -100,7 +100,7 @@ struct BSAnimInteractionMarker : public NiExtraData {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD int LoadBinary_140ff42b0(NiStream* stream /* src: GUESS (medium) */); // sub_140ff42b0
     SKD_METHOD BSAnimInteractionMarker* Construct_140ff44e0(); // sub_140ff44e0
-    SKD_METHOD BSAnimInteractionMarker* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_140ff4660
+    SKD_METHOD BSAnimInteractionMarker* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140ff4660
     static SKD_METHOD BSAnimInteractionMarker* Create(); // sub_140ff4410
     static SKD_METHOD BSAnimInteractionMarker* Create_140ff45a0(); // sub_140ff45a0
     SKD_METHOD unsigned short CopyExtendedHeaderFields(void* dst__p, NiCloningProcess* extra /* src: GUESS (low) */); // sub_140ff4270

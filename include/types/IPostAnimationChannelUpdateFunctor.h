@@ -25,7 +25,7 @@ struct IPostAnimationChannelUpdateFunctor {
     // flat union member was: const IPostAnimationChannelUpdateFunctor_vtbl* vtbl; // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD IPostAnimationChannelUpdateFunctor* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_1406bc7c0
+    SKD_METHOD IPostAnimationChannelUpdateFunctor* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1406bc7c0
 };
 
 static_assert(sizeof(IPostAnimationChannelUpdateFunctor) == 0x8, "IPostAnimationChannelUpdateFunctor layout");

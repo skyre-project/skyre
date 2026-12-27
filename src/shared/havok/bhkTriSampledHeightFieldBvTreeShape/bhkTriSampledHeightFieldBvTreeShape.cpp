@@ -273,7 +273,7 @@ struct ShapeObj {
 
 // sub_1403fb7d0  name: bhkTriSampledHeightFieldBvTreeShape::~bhkTriSampledHeightFieldBvTreeShape  // src: FNV_XBOX_PDB (vtable slot 0x0 of bhkTriSampledHeightFieldBvTreeShape, by order between named slots)
 // sub_1403fb7d0: call sub_141093430; if (flag & 1) sub_1415a743c(this, 0x28); return this.
-bhkTriSampledHeightFieldBvTreeShape* bhkTriSampledHeightFieldBvTreeShape::DeletingDtor_1403fb7d0(char a2) {
+bhkTriSampledHeightFieldBvTreeShape* bhkTriSampledHeightFieldBvTreeShape::DeletingDtor_1403fb7d0(unsigned int a2) {
     SKD_FN(1403fb7d0);
     bhkTriSampledHeightFieldBvTreeShape_dtor_93430(this);
     if (a2 & 1) operator_delete_sized(this, 0x28);

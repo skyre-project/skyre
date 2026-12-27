@@ -252,7 +252,7 @@ BSGeometry* NiColorInterpolator::GetSequenceInterpolator(float startTime /* src:
 }
 
 // sub_140f62d10  name: NiColorInterpolator::~NiColorInterpolator  // src: COMMONLIB (vtable slot 0x0: ~NiColorInterpolator() override)
-NiColorInterpolator* NiColorInterpolator::DeletingDtor(char flags) {
+NiColorInterpolator* NiColorInterpolator::DeletingDtor(unsigned int flags) {
     SKD_FN(140f62d10);
     NiColorData* obj = this->colorData;
     if (obj && _InterlockedExchangeAdd((volatile long*)(&obj->_refCount), -1) == 1)

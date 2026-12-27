@@ -33,7 +33,7 @@ struct ExtraNavMeshPortal : public BSExtraData {
     clib::NAVMESH_PORTAL portal;              // 10  NAVMESH_PORTAL
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD void* DeletingDtor(char flags /* src: GUESS (high) */);       // sub_14017d350
+    SKD_METHOD void* DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_14017d350
 };
 
 static_assert(sizeof(ExtraNavMeshPortal) == 0x20, "ExtraNavMeshPortal layout");

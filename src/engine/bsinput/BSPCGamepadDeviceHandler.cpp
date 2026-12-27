@@ -133,7 +133,7 @@ LABEL_19:
 
 // sub_140e12390  name: BSPCGamepadDeviceHandler::~BSPCGamepadDeviceHandler  // src: COMMONLIB (vtable slot 0x0: ~BSPCGamepadDeviceHandler() override)
 // BSPCGamepadDeviceHandler deleting destructor: restore base vtable, release member at +8, optionally free this (size 0x10).
-BSPCGamepadDeviceHandler* BSPCGamepadDeviceHandler::DeletingDtor(char flags /* src: GUESS (high) */) {
+BSPCGamepadDeviceHandler* BSPCGamepadDeviceHandler::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(140e12390);
     (*(void**)this) = BSPCGamepadDeviceHandler_vftable;
     BSPCGamepadDeviceDelegate* member = this->currentPCGamePadDelegate;  // src: GUESS (medium)

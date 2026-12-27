@@ -36,7 +36,7 @@ struct ExtraAnimationSequencer : public BSExtraData {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD ExtraAnimationSequencer* Construct();        // sub_1401891c0
     SKD_METHOD void* Destruct();                        // sub_140189260
-    SKD_METHOD ExtraAnimationSequencer* DeletingDtor(char flags /* src: GUESS (high) */);       // sub_14018edd0
+    SKD_METHOD ExtraAnimationSequencer* DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_14018edd0
 };
 
 static_assert(sizeof(ExtraAnimationSequencer) == 0x18, "ExtraAnimationSequencer layout");

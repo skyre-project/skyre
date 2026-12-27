@@ -55,7 +55,7 @@ struct BSImagespaceShaderISTemporalAA : public BSImagespaceShader {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BSImagespaceShaderISTemporalAA* BSImagespaceShader_141501750(); // sub_141501750
-    SKD_METHOD BSImagespaceShaderISTemporalAA* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_141509110
+    SKD_METHOD BSImagespaceShaderISTemporalAA* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_141509110
 };
 
 static_assert(sizeof(BSImagespaceShaderISTemporalAA) == 0x1C0, "BSImagespaceShaderISTemporalAA layout");

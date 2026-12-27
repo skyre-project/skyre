@@ -36,7 +36,7 @@ struct ActorTargetCheck : public ProcessLists__GetActorsFilter {
     unsigned char _pad_19[0x7];
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD ActorTargetCheck* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_1405d01e0
+    SKD_METHOD ActorTargetCheck* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1405d01e0
     SKD_METHOD bool IsValidTarget(TESObjectREFR* apActor /* name src: FO4_PDB */);     // sub_1405d0630
     SKD_METHOD char IsValid_14064cac0(TESObjectREFR* target /* src: GUESS (medium) */);       // sub_14064cac0
 };

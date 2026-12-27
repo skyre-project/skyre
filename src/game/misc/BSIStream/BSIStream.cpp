@@ -185,7 +185,7 @@ void BSIStream::Destruct() {
 }
 
 // sub_140fe4e10  name: BSIStream::`scalar deleting destructor'  // src: LE_MAP (??_GBSIStream@@UAEPAXI@Z, matched by vtable slot 0x0 of BSIStream)
-BSIStream* BSIStream::DeletingDtor(char deleteFlag /* src: GUESS (medium) */) {
+BSIStream* BSIStream::DeletingDtor(unsigned int deleteFlag /* src: GUESS (medium) */) {
     SKD_FN(140fe4e10);
     (*(void**)this) = BSIStream_vftable;
     // Member at +8 is a refcounted object; drop our reference before the base dtor runs.

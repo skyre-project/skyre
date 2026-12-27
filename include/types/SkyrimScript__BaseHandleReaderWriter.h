@@ -39,7 +39,7 @@ struct SkyrimScript__BaseHandleReaderWriter : public BSScript__IHandleReaderWrit
     // flat union member was: const SkyrimScript__BaseHandleReaderWriter_vtbl* vtbl; // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD SkyrimScript__BaseHandleReaderWriter* Destruct_1401e77c0(char flags /* src: GUESS (low) */); // sub_1401e77c0
+    SKD_METHOD SkyrimScript__BaseHandleReaderWriter* Destruct_1401e77c0(unsigned int flags /* src: GUESS (low) */); // sub_1401e77c0
     SKD_METHOD bool sub_1409ba880(SaveStorageWrapper* ctx /* src: GUESS (low) */, unsigned long long packed /* src: GUESS (low) */); // sub_1409ba880
     SKD_METHOD bool sub_1409ba920(BSMemStorage* reader /* src: GUESS (medium) */, unsigned __int64* outHandle /* src: GUESS (medium) */); // sub_1409ba920
 };

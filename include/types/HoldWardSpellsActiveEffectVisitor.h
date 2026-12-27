@@ -31,7 +31,7 @@ struct HoldWardSpellsActiveEffectVisitor : public MagicTarget__ForEachActiveEffe
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD int Accept(Struct_1406c7320* obj /* src: GUESS (low) */); // sub_1406c7320
-    SKD_METHOD HoldWardSpellsActiveEffectVisitor* DeletingDtor(char flags /* src: GUESS (medium) */);  // sub_1406c7360
+    SKD_METHOD HoldWardSpellsActiveEffectVisitor* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);  // sub_1406c7360
 };
 
 static_assert(sizeof(HoldWardSpellsActiveEffectVisitor) == 0x8, "HoldWardSpellsActiveEffectVisitor layout");

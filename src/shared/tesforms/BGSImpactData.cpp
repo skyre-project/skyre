@@ -244,7 +244,7 @@ unsigned int BGSImpactData::InitItemImpl_14031dcf0() {
 
 // sub_14031df40  name: BGSImpactData::~BGSImpactData  // src: COMMONLIB (vtable slot 0x0: ~BGSImpactData() override)
 // BGSImpactData ctor (sets both vtables, runs member/base ctors, optional sized delete of 0xB0 bytes).
-BGSImpactData* BGSImpactData::DeletingDtor(char freeFlags /* src: GUESS (medium) */) {
+BGSImpactData* BGSImpactData::DeletingDtor(unsigned int freeFlags /* src: GUESS (medium) */) {
     SKD_FN(14031df40);
     ((void**)this)[0] = BGSImpactData_vftable;
     *(void**)&static_cast<TESModel&>(*this) = BGSImpactData_vftable_TESModel;

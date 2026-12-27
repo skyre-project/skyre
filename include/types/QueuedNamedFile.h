@@ -45,7 +45,7 @@ struct QueuedNamedFile : public QueuedFile {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void ** Destruct();                      // sub_140fc7f80
     SKD_METHOD unsigned int GetName(char* dst /* src: GUESS (medium) */, unsigned int maxCount /* src: GUESS (medium) */); // sub_140fc7fd0
-    SKD_METHOD QueuedNamedFile* DeletingDtor(char freeFlag /* src: GUESS (high) */);       // sub_140fc8100
+    SKD_METHOD QueuedNamedFile* DeletingDtor(unsigned int freeFlag /* src: GUESS (high) */);       // sub_140fc8100
 };
 
 static_assert(sizeof(QueuedNamedFile) == 0x40, "QueuedNamedFile layout");

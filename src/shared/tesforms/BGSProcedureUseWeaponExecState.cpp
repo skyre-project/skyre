@@ -391,7 +391,7 @@ void BGSProcedureUseWeaponExecState::LoadGame(BGSLoadGameBuffer* stream /* src: 
 
 // sub_140494230  name: BGSProcedureUseWeaponExecState::`scalar deleting destructor'  // src: LE_MAP (??_GBGSProcedureUseWeaponExecState@@UAEPAXI@Z, matched by vtable slot 0x0 of BGSProcedureUseWeaponExecState)
 // BGSProcedureUseWeaponExecState-style dtor body: resets vptr, releases 3 owned sub-objects, optional delete.
-BGSProcedureUseWeaponExecState* BGSProcedureUseWeaponExecState::DeletingDtor(unsigned char freeFlags /* src: GUESS (medium) */) {
+BGSProcedureUseWeaponExecState* BGSProcedureUseWeaponExecState::DeletingDtor(unsigned int freeFlags /* src: GUESS (medium) */) {
     SKD_FN(140494230);
     // vptr is set to the base-class table first, so the owned releases below run against the base vtable
     *(void**)this = BGSProcedureUseWeaponExecState_vftable;

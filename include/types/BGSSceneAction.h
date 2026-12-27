@@ -79,7 +79,7 @@ struct BGSSceneAction {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD unsigned char GetInPhaseRange(unsigned phase /* src: GUESS (medium) */); // sub_1403ab0f0
-    SKD_METHOD BGSSceneAction* DeletingDtor(char flags /* src: GUESS (high) */);       // sub_1403ab190
+    SKD_METHOD BGSSceneAction* DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_1403ab190
     static SKD_METHOD BGSSceneAction* CreateAction(int actionType /* src: GUESS (high) */); // sub_1403aabb0
 };
 

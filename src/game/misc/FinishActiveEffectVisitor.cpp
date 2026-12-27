@@ -37,7 +37,7 @@ int FinishActiveEffectVisitor::Accept(char* node /* src: GUESS (medium) list nod
 }
 
 // sub_1405ba920  name: FinishActiveEffectVisitor::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of MagicTarget::ForEachActiveEffectVisitor; the LE vtable of the class has the same number of slots and this function there; 7 of 7 other sourced functions in this slot have the name)
-FinishActiveEffectVisitor* FinishActiveEffectVisitor::DeletingDtor(char flags /* src: GUESS (medium) */) {
+FinishActiveEffectVisitor* FinishActiveEffectVisitor::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1405ba920);
     *((void**)this) = MagicTarget_ForEachActiveEffectVisitor_vftable;
     if ((flags & 1) != 0)

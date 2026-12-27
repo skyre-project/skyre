@@ -45,7 +45,7 @@ struct BGSQueuedTerrainInitialLoad : public BGSQueuedTerrainUpdate {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD unsigned int IsTargetFlagStateSet();     // sub_14051ad70
     SKD_METHOD void Complete();                         // sub_14051ada0
-    SKD_METHOD BGSQueuedTerrainInitialLoad* DeletingDtor(char freeSelf /* src: GUESS (medium) */);       // sub_14051c3e0
+    SKD_METHOD BGSQueuedTerrainInitialLoad* DeletingDtor(unsigned int freeSelf /* src: GUESS (medium) */);       // sub_14051c3e0
     SKD_METHOD unsigned int IsInitialLoadComplete();    // sub_14051c670
 };
 

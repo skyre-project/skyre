@@ -34,7 +34,7 @@ struct ExtraPersistentCell : public BSExtraData {
     TESObjectCELL* persistentCell;            // 10
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD ExtraPersistentCell* DeletingDtor(char flags);       // sub_14018f670
+    SKD_METHOD ExtraPersistentCell* DeletingDtor(unsigned int flags);       // sub_14018f670
 };
 
 static_assert(sizeof(ExtraPersistentCell) == 0x18, "ExtraPersistentCell layout");

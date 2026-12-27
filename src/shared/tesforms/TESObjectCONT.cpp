@@ -543,7 +543,7 @@ char TESObjectCONT::CalculateDoFavor(Actor* activator /* src: GUESS (high) */, c
 
 // sub_140282370  name: TESObjectCONT::~TESObjectCONT  // src: COMMONLIB (vtable slot 0x0: ~TESObjectCONT() override)
 // BGSOpenCloseForm ctor: installs vtable chain, runs member inits, optional 0xD0 free path on a2&1.
-TESObjectCONT* TESObjectCONT::DeletingDtor_140282370(char freeFlag /* src: GUESS (medium) */) {
+TESObjectCONT* TESObjectCONT::DeletingDtor_140282370(unsigned int freeFlag /* src: GUESS (medium) */) {
     SKD_FN(140282370);
     // Install the vtable chain, one slot per base class, then run base destructors.
     (*(void**)this) = TESObjectCONT_vftable;

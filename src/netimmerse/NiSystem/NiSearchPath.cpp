@@ -85,7 +85,7 @@ bool NiSearchPath::GetNextSearchPath(void* outList /* src: GUESS (low) */, unsig
 
 // sub_140eaf260  name: NiSearchPath::`scalar deleting destructor'  // src: LE_MAP (??_GNiSearchPath@@UAEPAXI@Z, matched by vtable slot 0x0 of NiSearchPath)
 // sub_140eaf260 -- NiSearchPath scalar-deleting dtor: set vtable, delete (0x218 bytes) if flag&1.
-NiSearchPath* NiSearchPath::DeletingDtor(char flags) {
+NiSearchPath* NiSearchPath::DeletingDtor(unsigned int flags) {
     SKD_FN(140eaf260);
     *((void**)this) = vtbl_141a41640;
     if (flags & 1) operator_delete_sized(this, 0x218);

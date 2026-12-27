@@ -346,7 +346,7 @@ void ObjectListItem::LoadBuffer(BGSLoadGameBuffer* apLoadGameBuffer /* name src:
 
 // sub_1404532a0  name: ObjectListItem::~ObjectListItem  // src: EXE (stores the vtables ObjectListItem -> IAIWorldLocationHandle into its object in this order (RTTI))
 // sub_1404532a0: ObjectListItem-style ctor (IAIWorldLocationHandle/IPackageData vtables); optional sub_1415a743c(this,0x30) when (a2&1).
-ObjectListItem* ObjectListItem::DeletingDtor(char flags /* src: GUESS (medium) */) {
+ObjectListItem* ObjectListItem::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1404532a0);
     (*(void**)this) = ObjectListItem_vftable;
     (*(void**)&static_cast<IPackageData&>(*this)) = ObjectListItem_vftable_IPackageData;

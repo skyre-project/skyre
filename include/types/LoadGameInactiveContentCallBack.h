@@ -37,7 +37,7 @@ struct LoadGameInactiveContentCallBack : public IMessageBoxCallback {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void** Destruct();                       // sub_14062c230
-    SKD_METHOD LoadGameInactiveContentCallBack* DeletingDtor(char freeSelf /* src: GUESS (medium) */);       // sub_14062e020
+    SKD_METHOD LoadGameInactiveContentCallBack* DeletingDtor(unsigned int freeSelf /* src: GUESS (medium) */);       // sub_14062e020
 };
 
 static_assert(sizeof(LoadGameInactiveContentCallBack) == 0x68, "LoadGameInactiveContentCallBack layout");

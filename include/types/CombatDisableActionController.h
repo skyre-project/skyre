@@ -44,7 +44,7 @@ struct CombatDisableActionController : public CombatObject {
     SKD_METHOD void** Destruct();                       // sub_1408bcbc0
     SKD_METHOD __int64 GetTarget(BGSSaveGameBuffer* dest /* src: GUESS (low) */); // sub_1408bcc40
     SKD_METHOD unsigned int ResolveActorFromFormID(BGSLoadGameBuffer* formIdStr /* src: GUESS (medium) */); // sub_1408bccd0
-    SKD_METHOD CombatDisableActionController* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_1408c0bb0
+    SKD_METHOD CombatDisableActionController* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1408c0bb0
     SKD_METHOD unsigned GetObjectType_1408c21b0();      // sub_1408c21b0
 };
 

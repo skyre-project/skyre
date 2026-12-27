@@ -115,7 +115,7 @@ struct NiLookAtController : public NiTimeController {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD long long ProcessClone(NiCloningProcess* map /* src: GUESS (low) */);       // sub_140f7fa80
-    SKD_METHOD NiLookAtController* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_140f7fc20
+    SKD_METHOD NiLookAtController* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140f7fc20
     SKD_METHOD __int64 CopyMembers(NiLookAtController* dst /* src: GUESS (medium) */, void* arg3 /* src: GUESS (low) */); // sub_140f7f300
     SKD_METHOD void* CreateClone_140f7f1e0(clib::BSTScatterTable* cloningProcess); // sub_140f7f1e0
     static SKD_METHOD NiLookAtController* CreateObject(); // sub_140f7f540

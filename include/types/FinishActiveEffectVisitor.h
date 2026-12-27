@@ -34,7 +34,7 @@ struct FinishActiveEffectVisitor : public MagicTarget__ForEachActiveEffectVisito
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD int Accept(char* node /* src: GUESS (medium) list node being visited */); // sub_1405ba820
-    SKD_METHOD FinishActiveEffectVisitor* DeletingDtor(char flags /* src: GUESS (medium) */);  // sub_1405ba920
+    SKD_METHOD FinishActiveEffectVisitor* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);  // sub_1405ba920
 };
 
 static_assert(sizeof(FinishActiveEffectVisitor) == 0x18, "FinishActiveEffectVisitor layout");

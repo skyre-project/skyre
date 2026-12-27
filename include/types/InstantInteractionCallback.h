@@ -37,7 +37,7 @@ struct InstantInteractionCallback : public IAnimationSetCallbackFunctor, public 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD InstantInteractionCallback* Construct(Actor* payload /* src: GUESS (medium) */, void* const* src /* src: GUESS (medium) */);           // sub_14071a730
     SKD_METHOD void DoAnimationSetLoadedCallback(unsigned int idx /* src: GUESS (medium) */, clib::BSTArray<void>* target /* src: GUESS (medium) */); // sub_14071a780
-    SKD_METHOD void* DeletingDtor(char a2);             // sub_14071d1d0
+    SKD_METHOD void* DeletingDtor(unsigned int a2);             // sub_14071d1d0
 };
 
 static_assert(sizeof(InstantInteractionCallback) == 0x20, "InstantInteractionCallback layout");

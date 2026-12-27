@@ -61,7 +61,7 @@ struct BSLightingShader : public BSShader {
     SKD_METHOD void* Shutdown();                        // sub_1415474a0
     SKD_METHOD unsigned int SetupTechnique(int rawTechnique /* src: GUESS (medium) */);           // sub_141547d20
     SKD_METHOD long long SetupGeometry(char* pass__p /* src: COMMONLIB (a_currentPass) */, unsigned int flags /* src: COMMONLIB (a_flags) */);           // sub_141549550
-    SKD_METHOD BSLightingShader* DeletingDtor(char freeOnDelete /* src: GUESS (medium) */);       // sub_14154cf20
+    SKD_METHOD BSLightingShader* DeletingDtor(unsigned int freeOnDelete /* src: GUESS (medium) */);       // sub_14154cf20
     SKD_METHOD void IncrementKeyRefCount(int key /* src: GUESS (medium) */); // sub_14154aa10
     SKD_METHOD void InitializeTechniques();             // sub_14154b5c0
     SKD_METHOD void FlushShaderLoads();                 // sub_14154afb0

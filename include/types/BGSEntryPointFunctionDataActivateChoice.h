@@ -52,7 +52,7 @@ struct BGSEntryPointFunctionDataActivateChoice : public BGSEntryPointFunctionDat
     uint32_t pad24;                           // 24  std::uint32_t
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BGSEntryPointFunctionDataActivateChoice* DeletingDtor(char freeMemory /* src: GUESS (medium) */);       // sub_14038ebe0
+    SKD_METHOD BGSEntryPointFunctionDataActivateChoice* DeletingDtor(unsigned int freeMemory /* src: GUESS (medium) */);       // sub_14038ebe0
     SKD_METHOD void SetParentPerk_14038ea90(unsigned long long b); // sub_14038ea90
 };
 

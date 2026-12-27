@@ -349,7 +349,7 @@ __forceinline void AppendRecord(const Struct_140599c40_rec* rec) {
 
 // sub_140585a10  name: BSPlatform::BSUserContent::~BSUserContent  // src: GUESS (confidence: high) (calls the named BSUserContent dtor, then frees the 0x2a8-byte block when flag bit 0 is set)
 // sub_140585a10: scalar deleting destructor for a 0x2a8-byte object (dtor, then optional sized free); returns this.
-BSPlatform__BSUserContent* BSPlatform__BSUserContent::Destruct_140585a10(char flags) {
+BSPlatform__BSUserContent* BSPlatform__BSUserContent::Destruct_140585a10(unsigned int flags) {
     SKD_FN(140585a10);
     UserContent* self = (UserContent*)this;
     BSPlatform_BSUserContent_dtor_5d0f0(self);

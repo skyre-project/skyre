@@ -72,7 +72,7 @@ BSWArray* BSWArray::Construct_141002110(unsigned int capacity /* src: GUESS (low
 
 // sub_141002330  name: BSWArray::`scalar deleting destructor'  // src: LE_MAP (??_GBSWArray@@UAEPAXI@Z, matched by vtable slot 0x0 of BSWArray; was: BSWArray::~BSWArray (src: FNV_XBOX_PDB))
 // NiIntegersExtraData scalar deleting destructor: vtable set, member release, base dtor, optional free(0x28).
-BSWArray* BSWArray::DeletingDtor(char flags /* src: GUESS (medium) */) {
+BSWArray* BSWArray::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(141002330);
     try {
         *((void**)this) = NiIntegersExtraData_vftable;

@@ -73,7 +73,7 @@ __int64 NightEyeEffect::Finish_1405d8ca0() {
 
 // sub_1405d8ce0  name: NightEyeEffect::~NightEyeEffect  // src: COMMONLIB (vtable slot 0x13: virtual ~NightEyeEffect())
 // sub_1405d8ce0: scalar deleting destructor thunk (base dtor, optional sized delete of 0x98 bytes), returns this.
-NightEyeEffect* NightEyeEffect::DeletingDtor(char a2) {
+NightEyeEffect* NightEyeEffect::DeletingDtor(unsigned int a2) {
     SKD_FN(1405d8ce0);
     this->Destruct_1405bccd0();
     if ((a2 & 1) != 0)

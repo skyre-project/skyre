@@ -124,7 +124,7 @@ int WerewolfEffect::Finish_1405e7c60() {
 
 // sub_1405e7cf0  name: WerewolfEffect::~WerewolfEffect  // src: COMMONLIB (vtable slot 0x13: virtual ~WerewolfEffect())
 // Constructs `this` via sub_1405bccd0; if (flags & 1), calls sub_1415a743c(this, 0x90) (deleting path); returns this.
-WerewolfEffect* WerewolfEffect::DeletingDtor(char flags /* src: GUESS (medium) */) {
+WerewolfEffect* WerewolfEffect::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1405e7cf0);
     this->Destruct_1405bccd0();
     if ((flags & 1) != 0)

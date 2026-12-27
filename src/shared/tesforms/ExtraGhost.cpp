@@ -9,7 +9,7 @@ extern "C" void operator_delete_sized(void**);  // 1415a743c
 
 // sub_14018f2e0  name: ExtraGhost::~ExtraGhost  // src: COMMONLIB (vtable slot 0x0: ~ExtraGhost() override)
 // BSExtraData scalar deleting dtor: set vtable, optionally free (flag bit 0).
-void* ExtraGhost::DeletingDtor(char flags /* src: GUESS (high) */) {
+void* ExtraGhost::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(14018f2e0);
     ExtraGhost* self /* src: GUESS (high) */ = this;
     *((void**)self) = BSExtraData_vftable;

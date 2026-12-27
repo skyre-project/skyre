@@ -121,7 +121,7 @@ struct bhkConstraintChain : public bhkConstraint {
     // flat union member was: const bhkConstraintChain_vtbl* vtbl;          // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD bhkConstraintChain* DeletingDtor(char a2);       // sub_1410b6f30
+    SKD_METHOD bhkConstraintChain* DeletingDtor(unsigned int a2);       // sub_1410b6f30
     SKD_METHOD __int64 Update(NiStream* a2 /* src: GUESS (low) */); // sub_1410ecd50
     SKD_METHOD char IsEqual(bhkConstraintChain* other /* src: GUESS (medium) */);           // sub_1410ecdf0
     SKD_METHOD void** Destruct();                       // sub_1410ece70

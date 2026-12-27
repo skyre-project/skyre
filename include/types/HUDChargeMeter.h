@@ -38,7 +38,7 @@ struct HUDChargeMeter : public HUDObject {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD HUDChargeMeter* Construct(void** refHandle /* src: GUESS (low) */);           // sub_140938140
-    SKD_METHOD HUDChargeMeter* DeletingDtor(char a2);       // sub_14093be30
+    SKD_METHOD HUDChargeMeter* DeletingDtor(unsigned int a2);       // sub_14093be30
 };
 
 static_assert(sizeof(HUDChargeMeter) == 0x30, "HUDChargeMeter layout");

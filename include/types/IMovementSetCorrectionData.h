@@ -29,7 +29,7 @@ struct IMovementSetCorrectionData : public IMovementInterface {
     // flat union member was: const IMovementSetCorrectionData_vtbl* vtbl;  // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD IMovementSetCorrectionData* DeletingDtor(char shouldFree /* src: GUESS (high) */);       // sub_1412232c0
+    SKD_METHOD IMovementSetCorrectionData* DeletingDtor(unsigned int shouldFree /* src: GUESS (high) */);       // sub_1412232c0
 };
 
 static_assert(sizeof(IMovementSetCorrectionData) == 0x8, "IMovementSetCorrectionData layout");

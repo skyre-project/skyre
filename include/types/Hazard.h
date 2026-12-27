@@ -257,7 +257,7 @@ struct Hazard : public TESObjectREFR {
     SKD_METHOD void Release3DRelatedData_1407edff0();   // sub_1407edff0
     SKD_METHOD long long SaveGame(BGSSaveGameBuffer* apSaveGameBuffer /* name src: FO4_PDB */);           // sub_1407ee360
     SKD_METHOD BSEventNotifyControl ProcessEvent(BSAnimationGraphEvent* a_event /* src: GUESS (medium) */);           // sub_1407ee700
-    SKD_METHOD void* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_1407ef6e0
+    SKD_METHOD void* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1407ef6e0
     SKD_METHOD void Update(float dt /* src: GUESS (medium) */); // sub_1407ee0a0
     SKD_METHOD long long DetachLight();                 // sub_1407ee870
     SKD_METHOD void HandleExpiredReference();           // sub_1407ee900

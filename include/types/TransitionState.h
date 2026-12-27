@@ -56,7 +56,7 @@ struct TransitionState : public TESCameraState {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD int UpdateTargetFromCameraRef();         // sub_140559570
-    SKD_METHOD TransitionState* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_140997390
+    SKD_METHOD TransitionState* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140997390
     static SKD_METHOD void CorrectQuaternion(void* quat__p, float* other /* src: GUESS (medium) */); // sub_140559170
     SKD_METHOD __int64 SetTarget(long long* newRef /* src: GUESS (medium) */, float value /* src: GUESS (low) */); // sub_1405590f0
     SKD_METHOD void Update_1405591d0(void* outRef__p);  // sub_1405591d0

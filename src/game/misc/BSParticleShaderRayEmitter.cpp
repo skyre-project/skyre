@@ -26,7 +26,7 @@ __forceinline float RandomOffset() { return (float)rand() * (2.0f / kRandomMax) 
 }
 
 // sub_1405e2070  name: BSParticleShaderRayEmitter::`scalar deleting destructor'  // src: LE_MAP (??_GBSParticleShaderRayEmitter@@UAEPAXI@Z, matched by vtable slot 0x0 of BSParticleShaderRayEmitter)
-BSParticleShaderRayEmitter* BSParticleShaderRayEmitter::DeletingDtor(char freeMemory /* src: GUESS (high) */) {
+BSParticleShaderRayEmitter* BSParticleShaderRayEmitter::DeletingDtor(unsigned int freeMemory /* src: GUESS (high) */) {
     SKD_FN(1405e2070);
     try {
         NiRefObject* refObj = (NiRefObject*)this->object;  // src: GUESS (low) (refcounted object at +0xee0)

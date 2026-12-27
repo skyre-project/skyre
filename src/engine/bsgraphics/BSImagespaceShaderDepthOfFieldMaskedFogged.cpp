@@ -14,7 +14,7 @@ extern "C" char DAT_141b58020[];
 
 // sub_141508240  name: BSImagespaceShaderDepthOfFieldSplitScreen::`scalar deleting destructor'  // src: FO4_PDB (BSImagespaceShaderDepthOfFieldSplitScreen::`scalar deleting destructor', tufill sim 0.74)
 // sub_141508240: calls sub_1415647f0(self); if (flags & 1) sub_1415a743c(self, 0x1a8); returns self
-BSImagespaceShaderDepthOfFieldMaskedFogged* BSImagespaceShaderDepthOfFieldMaskedFogged::Destruct_141508240(char flags /* src: GUESS (medium) */) {
+BSImagespaceShaderDepthOfFieldMaskedFogged* BSImagespaceShaderDepthOfFieldMaskedFogged::Destruct_141508240(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(141508240);
     // teardown first, then the optional free when bit 0 (delete flag) is set
     this->Destruct_1415647f0();

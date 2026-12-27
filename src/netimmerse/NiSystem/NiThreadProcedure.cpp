@@ -7,7 +7,7 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 
 // sub_14156a740  name: NiThreadProcedure::~NiThreadProcedure  // src: GUESS (confidence: high) (resets vptr to NiThreadProcedure, frees self when flags bit 0 set scalar deleting dtor)
 // NiThreadProcedure scalar deleting dtor: set vptr, optionally free(this, 8), return this
-NiThreadProcedure* NiThreadProcedure::DeletingDtor(char flags /* src: GUESS (medium) */) {
+NiThreadProcedure* NiThreadProcedure::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14156a740);
     *(void**)this = NiThreadProcedure_vftable;  // reset vtable to NiThreadProcedure
     if ((flags & 1) != 0)

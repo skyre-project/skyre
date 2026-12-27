@@ -13,7 +13,7 @@ extern "C" char DAT_1417fffb8[];
 extern "C" long DAT_14331c620;
 
 // sub_141250330  name: BSNavmeshObstacleUndoData::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of NiRefObject; the LE vtable of the class has the same number of slots and this function there; 480 of 480 other sourced functions in this slot have the name)
-BSNavmeshObstacleUndoData* BSNavmeshObstacleUndoData::DeletingDtor(char flags /* src: GUESS (medium) */) {
+BSNavmeshObstacleUndoData* BSNavmeshObstacleUndoData::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(141250330);
     try {
         if (this->addedDisabledLinks.data) {

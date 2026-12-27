@@ -488,7 +488,7 @@ bool BSTaskManager::ShutdownWorkers() {
 }
 
 // sub_140fc4620  name: BSTaskManager::`scalar deleting destructor'  // src: LE_MAP (??_GBSTaskManager@@UAEPAXI@Z, matched by vtable slot 0x0 of BSTaskManager)
-long long BSTaskManager::DeletingDtor(char flags /* src: GUESS (medium) */) {
+long long BSTaskManager::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140fc4620);
     (*(void**)this) = BSTaskManager_vftable;
     // loop over task array; count lives at +0xA8 (inside the unnamed pad)

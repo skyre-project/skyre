@@ -139,7 +139,7 @@ struct TESObjectLAND : public TESForm, public TESChildCell {
     SKD_METHOD void InitDistantTextureBlending();       // sub_1402b2c60
     SKD_METHOD unsigned char InitLandscape();              // sub_1402b3380
     SKD_METHOD void GetVertex(int blockIndex /* src: GUESS (medium) */, int cellIndex /* src: GUESS (medium) */, float* out /* src: GUESS (medium) */);       // sub_1402b3870
-    SKD_METHOD TESObjectLAND* DeletingDtor(char freeMem /* src: GUESS (medium) */);       // sub_1402b62c0
+    SKD_METHOD TESObjectLAND* DeletingDtor(unsigned int freeMem /* src: GUESS (medium) */);       // sub_1402b62c0
     SKD_METHOD void SetLandFlagsAndRefresh(unsigned char flags /* src: GUESS (low) */, unsigned short value /* src: GUESS (low) */); // sub_1402ab510
     SKD_METHOD bool RemoveWeakLayers(unsigned char kind /* src: GUESS (medium) */, float thresh /* src: GUESS (medium) */); // sub_1402ac140
     SKD_METHOD float GetTextureUsePercent(unsigned char quarter /* src: GUESS (high) */, unsigned short layer /* src: GUESS (high) */);  // sub_1402ac1d0

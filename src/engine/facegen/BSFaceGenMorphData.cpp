@@ -8,7 +8,7 @@ extern "C" long DAT_14331c620;
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 
 // sub_140438f40  name: BSFaceGenMorphData::`scalar deleting destructor'  // src: LE_MAP (??_GBSFaceGenMorphData@@UAEPAXI@Z, matched by vtable slot 0x0 of BSFaceGenMorphData; was: BSFaceGenMorphData::~BSFaceGenMorphData (src: FNV_XBOX_PDB))
-BSFaceGenMorphData* BSFaceGenMorphData::DeletingDtor(char flags /* src: GUESS (high) */) {
+BSFaceGenMorphData* BSFaceGenMorphData::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(140438f40);
     // reset vtable to the BSFaceGenMorphData base
     *(void**)this = NiRefObject_vftable;

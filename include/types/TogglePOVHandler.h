@@ -45,7 +45,7 @@ struct TogglePOVHandler : public HeldStateHandler {
     uint32_t pad1C;                           // 1C  std::uint32_t
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD TogglePOVHandler* DeletingDtor(unsigned char deleteFlags /* src: GUESS (high) */);       // sub_1407b1de0
+    SKD_METHOD TogglePOVHandler* DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */);       // sub_1407b1de0
     SKD_METHOD char ProcessButton(ButtonEvent* timing__p /* src: GUESS (low) */, char* state /* src: GUESS (low) */);                // sub_1407b3bc0
 };
 

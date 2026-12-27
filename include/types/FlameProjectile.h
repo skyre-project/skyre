@@ -279,7 +279,7 @@ struct FlameProjectile : public Projectile {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD TESForm* Construct_1407ea200(Struct_1407dfe20* projectileArgs /* src: GUESS (low) (passed straight to base ctor) */); // sub_1407ea200
     SKD_METHOD long long Revert(BGSLoadGameBuffer* a_buf /* src: COMMONLIB (vtable slot 0x12 parameter name) */);           // sub_1407eb240
-    SKD_METHOD void* DeletingDtor(char deleteFlags /* src: GUESS (medium) */);       // sub_1407eb510
+    SKD_METHOD void* DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */);       // sub_1407eb510
     SKD_METHOD FlameProjectile* Construct_1407ea1a0();  // sub_1407ea1a0
     static SKD_METHOD float FindFlameConeAngle(void* self__p); // sub_1407eaff0
     SKD_METHOD long long AddImpact_1407eb270(TESObjectREFR* reference, int* a3, int* a4, long long a5, unsigned a6, bool a7); // sub_1407eb270

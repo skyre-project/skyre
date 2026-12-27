@@ -132,7 +132,7 @@ __forceinline unsigned GetVarType(unsigned* var) {
 
 // sub_140a55d10  name: BSScript::NativeFunction8<TESObjectREFR,void,float,float,float,float,float,float,float,float>::`scalar deleting destructor'  // src: FO4_PDB (BSScript::NativeFunction8<TESObjectREFR,void,float,float,float,float,float,float,float,float>::`scalar deleting destructor', vtable sim 0.74)
 // sub_140a55d10: call init on self; if (flags & 1) call dtor-helper(self, 0x58); return self.
-NativeFunction8* NativeFunction8::DeletingDtor_TESObjectREFR_FloatFloatFloatFloatFloatFloatFloatFloat(char flags /* src: GUESS (high) */) {
+NativeFunction8* NativeFunction8::DeletingDtor_TESObjectREFR_FloatFloatFloatFloatFloatFloatFloatFloat(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(140a55d10);
     BSScript_NF_util_NativeFunctionBase_dtor((BSScript__NF_util__NativeFunctionBase*)this);
     if ((flags & 1) != 0)
@@ -142,7 +142,7 @@ NativeFunction8* NativeFunction8::DeletingDtor_TESObjectREFR_FloatFloatFloatFloa
 
 // sub_140a55d50  name: BSScript::NativeFunction8<TESObjectREFR,bool,BGSImpactDataSet * __ptr64,BSFixedString const & __ptr64,float,float,float,float,bool,bool>::`scalar deleting destructor'  // src: FO4_PDB (BSScript::NativeFunction8<TESObjectREFR,bool,BGSImpactDataSet * __ptr64,BSFixedString const & __ptr64,float,float,float,float,bool,bool>::`scalar deleting destructor', vtable sim 0.74)
 // sub_140a55d50: scalar deleting dtor (base dtor, conditional sized free of 0x58 bytes, returns this)
-NativeFunction8* NativeFunction8::DeletingDtor_TESObjectREFR_BGSImpactDataSetStringFloatFloatFloatFloatBoolBool_ToBool(char flags) {
+NativeFunction8* NativeFunction8::DeletingDtor_TESObjectREFR_BGSImpactDataSetStringFloatFloatFloatFloatBoolBool_ToBool(unsigned int flags) {
     SKD_FN(140a55d50);
     BSScript_NF_util_NativeFunctionBase_dtor((BSScript__NF_util__NativeFunctionBase*)this);
     // bit 0 of flags requests the sized delete of the 0x58-byte object

@@ -88,7 +88,7 @@ struct MovementAgentPathFollowerFlight : public MovementAgent {
     SKD_METHOD unsigned int CalculateAnticipatedLocation(float dt /* src: GUESS (low) */, Opaque_141228600_ctx* ctx /* src: GUESS (low) */); // sub_141228600
     SKD_METHOD unsigned int CalculateAnticipatedLocationAndDirection(float scale /* src: GUESS (low) */, Opaque_141228700_ctxA* ctxA /* src: GUESS (low) */, Struct_1411d8d80* ctxB /* src: GUESS (low) */); // sub_141228700
     SKD_METHOD void SaveGame(PathingStreamSaveGame* visitor /* src: GUESS (medium) */);  // sub_141228880
-    SKD_METHOD void** DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_1412296e0
+    SKD_METHOD void** DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1412296e0
     SKD_METHOD void SetNewPath(Opaque_141228190_src20__p* src20__p, volatile long** src28 /* src: GUESS (medium) */); // sub_141228190
     SKD_METHOD void LoadGame(PathingStreamLoadGame* stream /* src: GUESS (medium) */); // sub_141228a30
     SKD_METHOD void NextCurve(const float* pos /* src: GUESS (medium) */, const float* dir /* src: GUESS (medium) */);           // sub_141228b80

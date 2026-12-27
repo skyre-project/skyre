@@ -7,7 +7,7 @@ extern "C" char DAT_1417e5f20[];
 
 // sub_14017d450  name: ExtraOriginalReference::~ExtraOriginalReference  // src: COMMONLIB (vtable slot 0x0: virtual ~ExtraOriginalReference())
 // sub_14017d450: BSExtraData scalar deleting destructor (sets vftable; frees with size 0x18 if flag bit0 set)
-ExtraOriginalReference* ExtraOriginalReference::DeletingDtor(char deleteFlags /* src: GUESS (medium) */) {
+ExtraOriginalReference* ExtraOriginalReference::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(14017d450);
     // Stamp the vtable first; the free below runs only for the delete variant
     *(void**)this = BSExtraData_vftable;

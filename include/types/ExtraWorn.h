@@ -31,7 +31,7 @@ struct ExtraWorn : public BSExtraData {
     // flat union member was: const ExtraWorn_vtbl* vtbl;                   // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD void* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_14017df10
+    SKD_METHOD void* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_14017df10
 };
 
 static_assert(sizeof(ExtraWorn) == 0x10, "ExtraWorn layout");

@@ -496,7 +496,7 @@ unsigned int BeamProjectile::ShouldUseDesiredTarget_1407e0630() {
 
 // sub_1407e10b0  name: BeamProjectile::~BeamProjectile  // src: COMMONLIB (vtable slot 0x0: ~BeamProjectile() override)
 // Constructs the BSProceduralGeomEvent sink at a1 (vtable at +0x1E0); optional scalar-delete when bit0 of a2 is set.
-BeamProjectile* BeamProjectile::DeletingDtor(char freeFlags /* src: GUESS (medium) */) {
+BeamProjectile* BeamProjectile::DeletingDtor(unsigned int freeFlags /* src: GUESS (medium) */) {
     SKD_FN(1407e10b0);
     this->__vftable_BSTEventSink__1E0 = BSTEventSink_BSProceduralGeomEvent_vftable;
     BeamProjectile_ReleaseSmartPointers(&this->sinks);

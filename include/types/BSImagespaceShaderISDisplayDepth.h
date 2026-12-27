@@ -51,7 +51,7 @@ struct BSImagespaceShaderISDisplayDepth : public BSImagespaceShader {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BSImagespaceShaderISDisplayDepth* BSImagespaceShader_1414fcde0(); // sub_1414fcde0
-    SKD_METHOD BSImagespaceShaderISDisplayDepth* DeletingDtor(char deleteFlags /* src: GUESS (high) */);       // sub_141508910
+    SKD_METHOD BSImagespaceShaderISDisplayDepth* DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */);       // sub_141508910
 };
 
 static_assert(sizeof(BSImagespaceShaderISDisplayDepth) == 0x1A8, "BSImagespaceShaderISDisplayDepth layout");

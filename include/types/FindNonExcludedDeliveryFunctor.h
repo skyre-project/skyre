@@ -31,7 +31,7 @@ struct FindNonExcludedDeliveryFunctor : public MagicItemFindFunctor {
     // flat union member was: const FindNonExcludedDeliveryFunctor_vtbl* vtbl; // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD FindNonExcludedDeliveryFunctor* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_1401525a0
+    SKD_METHOD FindNonExcludedDeliveryFunctor* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1401525a0
     SKD_METHOD bool MatchCondition_140153220(void* a2__p); // sub_140153220
 };
 

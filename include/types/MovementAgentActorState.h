@@ -83,7 +83,7 @@ struct MovementAgentActorState : public MovementPlannerAgent, public IMovementSe
     SKD_METHOD bool IsMovementBlocked();                // sub_1411cad90
     SKD_METHOD long long SaveGame(PathingStreamSaveGame* target /* src: GUESS (low) */);  // sub_1411cade0
     SKD_METHOD unsigned int LoadGame(PathingStreamLoadGame* query /* src: GUESS (medium) */); // sub_1411cae50
-    SKD_METHOD MovementAgentActorState* DeletingDtor(char freeSelf /* src: GUESS (medium) */);       // sub_1411cafd0
+    SKD_METHOD MovementAgentActorState* DeletingDtor(unsigned int freeSelf /* src: GUESS (medium) */);       // sub_1411cafd0
     SKD_METHOD void* Destruct_1411ca630();              // sub_1411ca630
     SKD_METHOD void SetFaceTarget_1411cac60(char* b);   // sub_1411cac60
     static SKD_METHOD unsigned long long* GetStateName(); // sub_1411ca860

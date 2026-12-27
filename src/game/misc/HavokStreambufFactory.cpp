@@ -30,7 +30,7 @@ extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memory
 
 // sub_1403fe6b0  name: HavokStreambufFactory::~HavokStreambufFactory  // src: FNV_XBOX_PDB (vtable slot 0x0 of HavokStreambufFactory, by order between named slots)
 // hkBaseObject ctor/scalar-deleting dtor: set vftable, optional free via TLS allocator (sub_1403fe6b0)
-HavokStreambufFactory* HavokStreambufFactory::DeletingDtor(char flags /* src: GUESS (medium) */) {
+HavokStreambufFactory* HavokStreambufFactory::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1403fe6b0);
     try {
         (*(void**)(this)) = hkBaseObject_vftable;

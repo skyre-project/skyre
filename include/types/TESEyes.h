@@ -106,7 +106,7 @@ struct TESEyes : public TESForm, public TESFullName, public TESTexture {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD TESEyes* Construct();                    // sub_1403b2eb0
     SKD_METHOD void** Destruct();                       // sub_1403b2f40
-    SKD_METHOD TESEyes* DeletingDtor(char freeFlags /* src: GUESS (medium) */);       // sub_1403b32b0
+    SKD_METHOD TESEyes* DeletingDtor(unsigned int freeFlags /* src: GUESS (medium) */);       // sub_1403b32b0
 };
 
 static_assert(sizeof(TESEyes) == 0x48, "TESEyes layout");

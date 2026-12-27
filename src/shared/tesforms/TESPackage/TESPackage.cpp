@@ -1802,7 +1802,7 @@ unsigned long TESPackage::InitializeChosenPackage(Actor* actor /* src: GUESS (me
 
 // sub_14049e890  name: TESPackage::~TESPackage  // src: COMMONLIB (vtable slot 0x0: ~TESPackage() override)
 // Calls sub_140496dd0((TESPackage*)this); if (flag & 1) calls sub_1415a743c(this, 0xe0); returns this.
-TESPackage* TESPackage::DeletingDtor(char a2) {
+TESPackage* TESPackage::DeletingDtor(unsigned int a2) {
     SKD_FN(14049e890);
     this->Destruct();
     if ((a2 & 1) != 0)

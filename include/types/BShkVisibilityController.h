@@ -33,7 +33,7 @@ struct BShkVisibilityController : public BShkFloatController {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void Sync(void** updateData /* src: GUESS (low) */);             // sub_140bde460
-    SKD_METHOD BShkVisibilityController* DeletingDtor(char freeSelf /* src: GUESS (medium) */);       // sub_140bde4d0
+    SKD_METHOD BShkVisibilityController* DeletingDtor(unsigned int freeSelf /* src: GUESS (medium) */);       // sub_140bde4d0
 };
 
 static_assert(sizeof(BShkVisibilityController) == 0x18, "BShkVisibilityController layout");

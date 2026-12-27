@@ -59,7 +59,7 @@ struct MovementParametersFixed : public IMovementParameters {
     SKD_METHOD unsigned int GetHandle();                // sub_14078f830
     SKD_METHOD long long Write(BSPathingStreamWrite* target /* src: FO4_PDB */ /* src: GUESS (medium) */);     // sub_14078f860
     SKD_METHOD __int64 Read(void** archive /* src: GUESS (medium) */);                // sub_14078f8d0
-    SKD_METHOD MovementParametersFixed* DeletingDtor(char freeFlags /* src: GUESS (medium) */);       // sub_14078f930
+    SKD_METHOD MovementParametersFixed* DeletingDtor(unsigned int freeFlags /* src: GUESS (medium) */);       // sub_14078f930
 };
 
 static_assert(sizeof(MovementParametersFixed) == 0x28, "MovementParametersFixed layout");

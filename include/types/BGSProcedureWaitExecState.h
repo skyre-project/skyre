@@ -42,7 +42,7 @@ struct BGSProcedureWaitExecState : public BGSTypedItem {
     uint8_t unk08[8];                         // 08  std::uint8_t [0x8]
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BGSProcedureWaitExecState* DeletingDtor(char flags /* src: GUESS (low) */);       // sub_140459380
+    SKD_METHOD BGSProcedureWaitExecState* DeletingDtor(unsigned int flags /* src: GUESS (low) */);       // sub_140459380
     SKD_METHOD void SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (medium) */);   // sub_140494730
 };
 

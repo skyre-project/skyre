@@ -29,7 +29,7 @@ struct IMovementSetKeepOffsetFromActor : public IMovementInterface {
     // flat union member was: const IMovementSetKeepOffsetFromActor_vtbl* vtbl; // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD IMovementSetKeepOffsetFromActor* DeletingDtor(char releaseFlag /* src: GUESS (low) */);       // sub_1407a8da0
+    SKD_METHOD IMovementSetKeepOffsetFromActor* DeletingDtor(unsigned int releaseFlag /* src: GUESS (low) */);       // sub_1407a8da0
 };
 
 static_assert(sizeof(IMovementSetKeepOffsetFromActor) == 0x8, "IMovementSetKeepOffsetFromActor layout");

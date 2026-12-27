@@ -18,7 +18,7 @@ MovementHandlerAgentSpeedPassThrough* MovementHandlerAgentSpeedPassThrough::Cons
 
 // sub_14122bff0  name: MovementHandlerAgentSpeedPassThrough::~MovementHandlerAgentSpeedPassThrough  // src: GUESS (confidence: high) (scalar deleting thunk: calls base cleanup, conditionally frees 0x20 bytes via flag bit 0, returns th)
 // sub_14122bff0: scalar deleting thunk; base cleanup, optional free of 0x20-byte object, returns this.
-MovementHandlerAgentSpeedPassThrough* MovementHandlerAgentSpeedPassThrough::DeletingDtor(char flags /* src: GUESS (medium) */) {
+MovementHandlerAgentSpeedPassThrough* MovementHandlerAgentSpeedPassThrough::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14122bff0);
     this->Destruct();
     if ((flags & 1) != 0)

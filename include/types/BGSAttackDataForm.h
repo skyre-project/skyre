@@ -43,7 +43,7 @@ struct BGSAttackDataForm : public BaseFormComponent {
     SKD_METHOD void** Destruct_1401d1a10();             // sub_1401d1a10
     SKD_METHOD __int64 CopyComponent_1401d1ac0(BaseFormComponent* rhs); // sub_1401d1ac0
     SKD_METHOD long long InitItem(TESRace* race /* src: GUESS (medium) */);     // sub_1401d1ba0
-    SKD_METHOD BGSAttackDataForm* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_1401d1e10
+    SKD_METHOD BGSAttackDataForm* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1401d1e10
     SKD_METHOD BGSAttackDataForm* Construct();           // sub_1401d19f0
     SKD_METHOD long long Load(TESForm* apOwner /* name src: FO4_PDB */, TESFile* apFile /* name src: FO4_PDB */); // sub_1401d1b50
     SKD_METHOD void AllocateData();                     // sub_1401d1cb0

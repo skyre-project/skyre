@@ -62,7 +62,7 @@ struct WeaponAnimationGraphManagerHolder : public IAnimationGraphManagerHolder, 
     SKD_METHOD WeaponAnimationGraphManagerHolder* Construct();           // sub_140556ad0
     SKD_METHOD void Destruct();                         // sub_140556b00
     SKD_METHOD bool CreateWeaponManager(void* candidate /* src: GUESS (medium) */, Opaque_140556b50_arg* arg /* src: GUESS (low) */); // sub_140556b50
-    SKD_METHOD WeaponAnimationGraphManagerHolder* DeletingDtor(char flags);       // sub_1405572c0
+    SKD_METHOD WeaponAnimationGraphManagerHolder* DeletingDtor(unsigned int flags);       // sub_1405572c0
     SKD_METHOD void DetachWeaponManagerImpl(IAnimationGraphManagerHolder* source /* src: GUESS (low) */); // sub_140556dd0
     SKD_METHOD bool GetAnimationGraphManagerImpl_140556bc0(BSAnimationGraphManager** a_out /* src: COMMONLIB (vtable slot 0x2 parameter a_out) */); // sub_140556bc0
 };

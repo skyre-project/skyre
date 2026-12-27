@@ -500,7 +500,7 @@ int NiOBBNode::FindIntersections(__int64 queryCtx /* src: GUESS (low) */, __int6
 }
 
 // sub_140f409d0  name: NiOBBNode::`scalar deleting destructor'  // src: FO4_PDB (NiOBBNode::`scalar deleting destructor', vtable sim 0.84)
-NiOBBNode* NiOBBNode::DeletingDtor(char flags /* src: GUESS (high) */) {
+NiOBBNode* NiOBBNode::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(140f409d0);
     (*(void**)this) = NiOBBNode_vftable;
     NiOBBNode* left = this->left;

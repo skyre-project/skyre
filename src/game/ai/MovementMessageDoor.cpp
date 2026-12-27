@@ -60,7 +60,7 @@ char MovementMessageDoor::Read(PathingStreamLoadGame* query /* src: GUESS (low) 
 
 // sub_1412179a0  name: MovementMessageDoor::~MovementMessageDoor  // src: GUESS (confidence: high) (sets vptr, releases refcounted member at +0x10, calls base dtor, conditionally frees 0x18-byte objec)
 // MovementMessageDoor scalar deleting dtor: vptr set, release member at +0x10, base dtor, optional delete(this,0x18).
-MovementMessageDoor* MovementMessageDoor::DeletingDtor(char flags /* src: GUESS (medium) */) {
+MovementMessageDoor* MovementMessageDoor::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1412179a0);
     (*(void**)this) = MovementMessageDoor_vftable;
     // Release the refcounted member at +0x10; destroy it when the last reference drops.

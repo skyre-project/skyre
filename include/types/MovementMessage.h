@@ -40,7 +40,7 @@ struct MovementMessage : public BSIntrusiveRefCounted {
     unsigned char _pad_C[0x4];
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD MovementMessage* DeletingDtor(char flags /* src: GUESS (high) */);       // sub_1407a6da0
+    SKD_METHOD MovementMessage* DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_1407a6da0
 };
 
 static_assert(sizeof(MovementMessage) == 0x10, "MovementMessage layout");

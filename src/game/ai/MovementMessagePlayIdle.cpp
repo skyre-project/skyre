@@ -184,7 +184,7 @@ __int64 MovementMessagePlayIdle::Read(PathingStreamLoadGame* a2 /* src: GUESS (l
 
 // sub_14121ab30  name: MovementMessagePlayIdle::~MovementMessagePlayIdle  // src: GUESS (confidence: high) (scalar dtor, flag&1 frees)
 // MovementMessagePlayIdle scalar dtor: resets vptr, releases child at +0xa0, runs base cleanups, frees if flag&1.
-void* MovementMessagePlayIdle::DeletingDtor(unsigned char flag /* src: GUESS (medium) (bit 0 selects delete) */) {
+void* MovementMessagePlayIdle::DeletingDtor(unsigned int flag /* src: GUESS (medium) (bit 0 selects delete) */) {
     SKD_FN(14121ab30);
     MovementMessagePlayIdle* obj = this;  // src: GUESS (low) (byte view of this for offset arithmetic)
     (*(void**)this) = MovementMessagePlayIdle_vftable;

@@ -515,7 +515,7 @@ LABEL_29:
 }
 
 // sub_1404adc40  name: BSTempEffectGeometryDecal::~BSTempEffectGeometryDecal  // src: COMMONLIB (vtable slot 0x0: ~BSTempEffectGeometryDecal() override)
-BSTempEffectGeometryDecal* BSTempEffectGeometryDecal::DeletingDtor(char a2) {
+BSTempEffectGeometryDecal* BSTempEffectGeometryDecal::DeletingDtor(unsigned int a2) {
     SKD_FN(1404adc40);
     this->ReleaseResources();
     if ((a2 & 1) != 0)

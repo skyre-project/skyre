@@ -25,7 +25,7 @@ struct BSScript__IFreezeQuery {
     // flat union member was: const BSScript__IFreezeQuery_vtbl* vtbl;      // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BSScript__IFreezeQuery* Destruct_1409f0800(char flags /* src: GUESS (low) */); // sub_1409f0800
+    SKD_METHOD BSScript__IFreezeQuery* Destruct_1409f0800(unsigned int flags /* src: GUESS (low) */); // sub_1409f0800
 };
 
 static_assert(sizeof(BSScript__IFreezeQuery) == 0x8, "BSScript__IFreezeQuery layout");

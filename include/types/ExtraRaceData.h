@@ -35,7 +35,7 @@ struct ExtraRaceData : public BSExtraData {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void** Destruct();                       // sub_14018d240
-    SKD_METHOD void* DeletingDtor(char deleteFlags /* src: GUESS (high) */);       // sub_14018f7e0
+    SKD_METHOD void* DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */);       // sub_14018f7e0
 };
 
 static_assert(sizeof(ExtraRaceData) == 0x18, "ExtraRaceData layout");

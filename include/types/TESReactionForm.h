@@ -47,7 +47,7 @@ struct TESReactionForm : public BaseFormComponent {
     SKD_METHOD void* ClearReactionList();               // sub_1401efca0
     SKD_METHOD uint32_t GetFactionCombatRelation(TESFaction* key /* src: GUESS (high) */); // sub_1401f0370
     SKD_METHOD void LoadGame(char* reader /* src: GUESS (low) */);         // sub_1401f05e0
-    SKD_METHOD TESReactionForm* DeletingDtor(char deleteFlag /* src: GUESS (medium) */);       // sub_1401f08c0
+    SKD_METHOD TESReactionForm* DeletingDtor(unsigned int deleteFlag /* src: GUESS (medium) */);       // sub_1401f08c0
     SKD_METHOD TESReactionForm* Construct();            // sub_1401ef940
     SKD_METHOD int GetHighestReaction(void* outData__p, unsigned char (*pred)(void*, void*), void* ctx__p); // sub_1401efe00
     SKD_METHOD void InitComponent(TESFaction* fileName /* src: GUESS (low) (passed to file lookup) */);     // sub_1401efb80

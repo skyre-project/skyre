@@ -81,7 +81,7 @@ void StaggerEffect::Start() {
 
 // sub_1405e2de0  name: StaggerEffect::~StaggerEffect  // src: COMMONLIB (vtable slot 0x13: virtual ~StaggerEffect())
 // sub_1405e2de0: scalar deleting destructor (base dtor, optional sized free of 0x90 bytes, returns this)
-StaggerEffect* StaggerEffect::DeletingDtor(char flags /* src: GUESS (high) (bit 0 gates the sized free) */) {
+StaggerEffect* StaggerEffect::DeletingDtor(unsigned int flags /* src: GUESS (high) (bit 0 gates the sized free) */) {
     SKD_FN(1405e2de0);
     this->Destruct_1405bccd0();
     if (flags & 1)

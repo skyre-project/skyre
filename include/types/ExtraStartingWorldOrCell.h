@@ -34,7 +34,7 @@ struct ExtraStartingWorldOrCell : public BSExtraData {
     TESForm* startingWorldOrCell;             // 10
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD void* DeletingDtor(char freeFlags /* src: GUESS (medium) */);       // sub_14017dc20
+    SKD_METHOD void* DeletingDtor(unsigned int freeFlags /* src: GUESS (medium) */);       // sub_14017dc20
 };
 
 static_assert(sizeof(ExtraStartingWorldOrCell) == 0x18, "ExtraStartingWorldOrCell layout");

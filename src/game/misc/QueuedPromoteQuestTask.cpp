@@ -231,7 +231,7 @@ struct Functor_1403e0a50 {
 
 // sub_1403ded70  name: QueuedPromoteQuestTask::~QueuedPromoteQuestTask  // src: GUESS (confidence: high) (runs member cleanup, calls base dtor, then conditionally frees 0x70 bytes; scalar deleting destructo)
 // sub_1403ded70: teardown helper; runs two sub-cleanups, optionally frees (size 0x70), returns this.
-QueuedPromoteQuestTask* QueuedPromoteQuestTask::DeletingDtor(char flag /* src: GUESS (medium) */) {
+QueuedPromoteQuestTask* QueuedPromoteQuestTask::DeletingDtor(unsigned int flag /* src: GUESS (medium) */) {
     SKD_FN(1403ded70);
     sub_1403de3e0(&this->locationReferencesArray);
     this->Destruct();

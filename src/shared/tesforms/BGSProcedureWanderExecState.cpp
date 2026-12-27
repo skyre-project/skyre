@@ -701,7 +701,7 @@ void BGSProcedureWanderExecState::ProcessLow(char*** actorSlot /* src: GUESS (lo
 }
 
 // sub_1404961b0  name: BGSProcedureWanderExecState::`scalar deleting destructor'  // src: LE_MAP (??_GBGSProcedureWanderExecState@@UAEPAXI@Z, matched by vtable slot 0x0 of BGSProcedureWanderExecState)
-BGSProcedureWanderExecState* BGSProcedureWanderExecState::DeletingDtor(char deleteFlags /* src: GUESS (medium) */) {
+BGSProcedureWanderExecState* BGSProcedureWanderExecState::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(1404961b0);
     *(void**)this = BGSProcedureWanderExecState_vftable;
     IAIWorldLocation* handler = this->location;  // src: GUESS (medium)

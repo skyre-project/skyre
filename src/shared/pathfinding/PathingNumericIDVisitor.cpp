@@ -59,7 +59,7 @@ long long PathingNumericIDVisitor::LookupMappedID(unsigned int* arInOutID /* nam
 
 // sub_1404e30a0  name: PathingNumericIDVisitor::`scalar deleting destructor'  // src: FO4_PDB (PathingNumericIDVisitor::`scalar deleting destructor', vtable sim 0.73)
 // BSPathingNumericIDVisitor scalar deleting dtor: set vtable; if (flags&1) sub_1415a743c(this,0x10); return this
-PathingNumericIDVisitor* PathingNumericIDVisitor::DeletingDtor(char flags /* src: GUESS (high) */) {
+PathingNumericIDVisitor* PathingNumericIDVisitor::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(1404e30a0);
     // Store the BSPathingNumericIDVisitor vtable pointer at offset 0.
     *(void**)this = BSPathingNumericIDVisitor_vftable;

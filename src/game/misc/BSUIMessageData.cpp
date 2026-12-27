@@ -13,7 +13,7 @@ extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 
 // sub_14066caf0  name: BSUIMessageData::~BSUIMessageData  // src: COMMONLIB (vtable slot 0x0: ~BSUIMessageData() override)
 // sub_14066caf0: BSUIMessageData deleting destructor (vtbl store, member frees, optional delete)
-BSUIMessageData* BSUIMessageData::DeletingDtor(char flags /* src: GUESS (medium) */) {
+BSUIMessageData* BSUIMessageData::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14066caf0);
     (*(void**)this) = BSUIMessageData_vftable;
     void** str = (void**)this->str;  // src: GUESS (medium)

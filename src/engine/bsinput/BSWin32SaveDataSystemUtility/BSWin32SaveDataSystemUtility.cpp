@@ -276,7 +276,7 @@ BSWin32SaveDataSystemUtility* BSWin32SaveDataSystemUtility::GetSingleton() {
 
 // sub_14159a970  name: BSWin32SaveDataSystemUtility::~BSWin32SaveDataSystemUtility  // src: COMMONLIB (vtable slot 0x0: virtual ~BSSaveDataSystemUtility())
 // sub_14159a970: call sub_14159c280(a1); if (a2 & 1) sub_1415a743c(a1, 0x228); return a1
-BSWin32SaveDataSystemUtility* BSWin32SaveDataSystemUtility::DeletingDtor(char a2) {
+BSWin32SaveDataSystemUtility* BSWin32SaveDataSystemUtility::DeletingDtor(unsigned int a2) {
     SKD_FN(14159a970);
     BSWin32SaveDataSystemUtility_dtor_9c280((void**)this);
     if ((a2 & 1) != 0)

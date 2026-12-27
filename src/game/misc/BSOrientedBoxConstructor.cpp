@@ -52,7 +52,7 @@ struct PointArr {
 }
 
 // sub_141573fd0  name: BSOrientedBoxConstructor::`scalar deleting destructor'  // src: FO4_PDB (order: between 141573f90 and 141574010; bytes partly alike, no other candidate close, 2 direct neighbours paired; FO4 size 85, here 52)
-BSOrientedBoxConstructor* BSOrientedBoxConstructor::DeletingDtor(char a2 /* src: GUESS (medium) (bit 0 = free self) */) {
+BSOrientedBoxConstructor* BSOrientedBoxConstructor::DeletingDtor(unsigned int a2 /* src: GUESS (medium) (bit 0 = free self) */) {
     SKD_FN(141573fd0);
     BSShapeConstructor_dtor(this);
     // bit 0 requests the object's memory be released (size 0x28)

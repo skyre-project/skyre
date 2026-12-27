@@ -331,7 +331,7 @@ void CombatBehaviorResource::ClearOwner(char* expectedKey /* src: GUESS (medium)
 
 // sub_140872810  name: CombatBehaviorResource::`scalar deleting destructor'  // src: LE_MAP (??_GCombatBehaviorResource@@UAEPAXI@Z, matched by vtable slot 0x0 of CombatBehaviorResource)
 // CombatBehaviorResource dtor (vftable reset, member release, optional free of 0x58-byte object)
-CombatBehaviorResource* CombatBehaviorResource::DeletingDtor(char flags /* src: GUESS (medium) */) {
+CombatBehaviorResource* CombatBehaviorResource::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140872810);
     (*(void**)this) = CombatBehaviorResource_vftable;
     BucketMap_Erase(this->controller, this);

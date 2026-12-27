@@ -48,7 +48,7 @@ struct ImageSpaceEffectVolumetricLighting : public ImageSpaceEffect {
     SKD_METHOD void Teardown();                         // sub_14154fb50
     SKD_METHOD __int64 Init(char* ctx__p /* src: GUESS (low) */); // sub_14154fbc0
     SKD_METHOD char SetupConstantBuffer();              // sub_141550010
-    SKD_METHOD ImageSpaceEffectVolumetricLighting* DeletingDtor(char flag /* src: GUESS (medium) (bit 0 selects sized delete) */);       // sub_141550420
+    SKD_METHOD ImageSpaceEffectVolumetricLighting* DeletingDtor(unsigned int flag /* src: GUESS (medium) (bit 0 selects sized delete) */);       // sub_141550420
 };
 
 static_assert(sizeof(ImageSpaceEffectVolumetricLighting) == 0x90, "ImageSpaceEffectVolumetricLighting layout");

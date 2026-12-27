@@ -131,7 +131,7 @@ struct NiPSysEmitterLifeSpanCtlr : public NiPSysModifierFloatCtlr {
     SKD_METHOD NiPSysEmitterLifeSpanCtlr* Construct_140fae9c0(const char* name /* src: GUESS (low) */); // sub_140fae9c0
     SKD_METHOD NiPSysEmitterLifeSpanCtlr* Construct_140fae9f0(); // sub_140fae9f0
     SKD_METHOD bool InterpTargetIsCorrectType(NiObjectNET* subject /* src: FO4_PDB */ /* src: GUESS (low) */);           // sub_140faea20
-    SKD_METHOD NiPSysEmitterLifeSpanCtlr* DeletingDtor(char flags);       // sub_140faeb90
+    SKD_METHOD NiPSysEmitterLifeSpanCtlr* DeletingDtor(unsigned int flags);       // sub_140faeb90
     static SKD_METHOD NiPSysModifierFloatCtlr* CreateObject(); // sub_140fae910
     static SKD_METHOD void** Create();                  // sub_140faeae0
 };

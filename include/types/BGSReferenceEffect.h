@@ -98,7 +98,7 @@ struct BGSReferenceEffect : public TESForm {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD long long* Construct();                  // sub_14029e8f0
     SKD_METHOD unsigned int InitItemImpl_14029eb40();   // sub_14029eb40
-    SKD_METHOD BGSReferenceEffect* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_14029ed80
+    SKD_METHOD BGSReferenceEffect* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_14029ed80
 };
 
 static_assert(sizeof(BGSReferenceEffect) == 0x38, "BGSReferenceEffect layout");

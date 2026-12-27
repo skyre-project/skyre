@@ -54,7 +54,7 @@ struct HavokFileStreambufReader : public hkStreamReader {
     SKD_METHOD void* Destruct();                        // sub_1403fdc90
     SKD_METHOD int read(Opaque_1403fdce0_buffer* buffer /* src: GUESS (low) */, Opaque_1403fdce0_context* context /* src: GUESS (low) */);      // sub_1403fdce0
     SKD_METHOD int seek();                              // sub_1403fdd20
-    SKD_METHOD HavokFileStreambufReader* DeletingDtor(char flags /* src: GUESS (high) */);       // sub_1403fe530
+    SKD_METHOD HavokFileStreambufReader* DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_1403fe530
     SKD_METHOD uint8_t* isOk_1403fdd80(uint8_t* out);   // sub_1403fdd80
     SKD_METHOD unsigned int sysGetFileSize_1403fdda0(); // sub_1403fdda0
 };

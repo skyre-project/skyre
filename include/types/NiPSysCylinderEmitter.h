@@ -113,7 +113,7 @@ struct NiPSysCylinderEmitter : public NiPSysVolumeEmitter {
     SKD_METHOD NiPSysCylinderEmitter* Construct_140f9f630(const char* name /* src: GUESS (medium) */, NiNode* node /* src: GUESS (low) */, float emitterRadius /* src: GUESS (low) */, float emitterHeight /* src: GUESS (low) */, float speed /* src: GUESS (low) */, float speedVariation /* src: GUESS (low) */, float speedFlipRatio /* src: GUESS (low) */, float declination /* src: GUESS (low) */, float declinationVariation /* src: GUESS (low) */, float planarAngle /* src: GUESS (low) */, void* position /* src: GUESS (medium) */, float initialSize /* src: GUESS (low) */, float sizeVariation /* src: GUESS (low) */, float lifeSpan /* src: GUESS (low) */, float lifeSpanVariation /* src: GUESS (low) */); // sub_140f9f630
     SKD_METHOD NiPSysCylinderEmitter* Construct_140f9f740(); // sub_140f9f740
     SKD_METHOD int ComputeVolumeInitialPositionAndVelocity(float* kEmitterToPSys /* name src: FO4_PDB */, float* kPosition /* name src: FO4_PDB */, float* kVelocity /* name src: FO4_PDB */); // sub_140f9f770
-    SKD_METHOD NiPSysCylinderEmitter* DeletingDtor(char flags);       // sub_140f9fa10
+    SKD_METHOD NiPSysCylinderEmitter* DeletingDtor(unsigned int flags);       // sub_140f9fa10
     SKD_METHOD unsigned int CopyMembers(NiPSysCylinderEmitter* pkDest /* name src: FO4_PDB */, long long kCloning /* name src: FO4_PDB */); // sub_140f9f3a0
     static SKD_METHOD NiPSysCylinderEmitter* CreateObject(); // sub_140f9f570
     static SKD_METHOD NiPSysCylinderEmitter* Create();  // sub_140f9f960

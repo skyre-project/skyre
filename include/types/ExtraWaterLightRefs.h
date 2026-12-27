@@ -35,7 +35,7 @@ struct ExtraWaterLightRefs : public BSExtraData {
     clib::BSSimpleList<TESObjectREFR*> refs;  // 10  BSSimpleList<TESObjectREFR*>
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD ExtraWaterLightRefs* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_14017de70
+    SKD_METHOD ExtraWaterLightRefs* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_14017de70
     SKD_METHOD void** Destruct();                       // sub_140183bd0
     SKD_METHOD bool IsNotEqual(const ExtraWaterLightRefs* other);           // sub_140184120
     SKD_METHOD void ClearReferenceData();               // sub_140183e60

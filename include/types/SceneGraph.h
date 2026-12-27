@@ -132,7 +132,7 @@ struct SceneGraph : public BSSceneGraph {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD SceneGraph* Construct(const char* name /* src: GUESS (medium) */, bool flag /* src: GUESS (low) */, volatile int* lock /* src: GUESS (low) */);     // sub_140665640
-    SKD_METHOD SceneGraph* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_140665840
+    SKD_METHOD SceneGraph* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140665840
     SKD_METHOD void RestoreDefaultNearDistance();       // sub_1406656e0
     SKD_METHOD void RestoreDefaultFarDistance();        // sub_140665710
 };

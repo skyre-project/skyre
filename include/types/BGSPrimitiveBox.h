@@ -42,7 +42,7 @@ struct BGSPrimitiveBox : public BGSPrimitive {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD bool IsInside(float* aPoint /* name src: FO4_PDB */);      // sub_140213340
     SKD_METHOD void* MakeMultiBoundShape(const float* akAngle /* name src: FO4_PDB */); // sub_1402133c0
-    SKD_METHOD BGSPrimitiveBox* DeletingDtor(char flags);       // sub_1402139f0
+    SKD_METHOD BGSPrimitiveBox* DeletingDtor(unsigned int flags);       // sub_1402139f0
     SKD_METHOD void* MakeOcclusionBox(const float* pos /* src: GUESS (medium) */);      // sub_140213610
     SKD_METHOD void SetRadii_1402132f0(float* extents /* src: GUESS (medium) */); // sub_1402132f0
 };

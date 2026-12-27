@@ -12,7 +12,7 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 extern "C" BSAudio* BSAudioDataSrc_BSXAudio2DataSrc_delete(BSAudio* self /* src: GUESS (high) */, char freeFlag /* src: GUESS (medium) */);  // 140cdc860
 
 // sub_140cdc860  name: BSAudioDataSrc<BSXAudio2DataSrc>::`scalar deleting destructor'  // src: FO4_PDB (BSAudioDataSrc<BSXAudio2DataSrc>::`scalar deleting destructor', Diaphora partial match (Same constants, ratio 0.733), agrees with candidate rank 1)
-BSAudio* BSAudioDataSrc::DeletingDtor(char freeFlag /* src: GUESS (medium) */) {
+BSAudio* BSAudioDataSrc::DeletingDtor(unsigned int freeFlag /* src: GUESS (medium) */) {
     SKD_FN(140cdc860);
     BSAudio* self /* src: GUESS (high) */ = (BSAudio*)this;
     (*(void**)self) = BSAudioDataSrc_BSXAudio2DataSrc_vftable;

@@ -45,7 +45,7 @@ struct TESProduceForm : public BaseFormComponent {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD long long InitComponent(TESObjectTREE* form /* src: GUESS (medium) */); // sub_1401ee500
-    SKD_METHOD TESProduceForm* DeletingDtor(char deleteFlags /* src: GUESS (high) (bit 0 gates the free, scalar deleting dtor convention) */);       // sub_1401eee40
+    SKD_METHOD TESProduceForm* DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) (bit 0 gates the free, scalar deleting dtor convention) */);       // sub_1401eee40
     SKD_METHOD bool HandleActivate(TESObjectREFR* a2, char* a3); // sub_1401ee5b0
     static SKD_METHOD void UpdateProduce3D(TESObjectREFR* self, NiObject* target /* src: GUESS (medium) */); // sub_1401eeb10
 };

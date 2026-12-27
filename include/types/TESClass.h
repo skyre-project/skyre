@@ -108,7 +108,7 @@ struct TESClass : public TESForm, public TESFullName, public TESDescription, pub
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void Destruct();                         // sub_1403b2810
-    SKD_METHOD TESClass* DeletingDtor(char freeFlag /* src: GUESS (high) */);       // sub_1403b2c20
+    SKD_METHOD TESClass* DeletingDtor(unsigned int freeFlag /* src: GUESS (high) */);       // sub_1403b2c20
     SKD_METHOD unsigned int GetMaximumTrainingLevel();  // sub_1403b2b10
 };
 

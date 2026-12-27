@@ -62,7 +62,7 @@ struct BGSPackageDataBool : public BGSNamedPackageData {
     SKD_METHOD long long Load(TESFile* file /* src: GUESS (high) */); // sub_14044d8e0
     SKD_METHOD void SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (medium) */);   // sub_14044d980
     SKD_METHOD unsigned long long LoadGame(BGSLoadGameBuffer* buffer /* src: GUESS (medium) */);         // sub_14044d9c0
-    SKD_METHOD BGSPackageDataBool* DeletingDtor(char freeFlag /* src: GUESS (medium) */);       // sub_14044e660
+    SKD_METHOD BGSPackageDataBool* DeletingDtor(unsigned int freeFlag /* src: GUESS (medium) */);       // sub_14044e660
     SKD_METHOD void GetDataAsString_14044d7b0(void* text__p, void* form); // sub_14044d7b0
 };
 

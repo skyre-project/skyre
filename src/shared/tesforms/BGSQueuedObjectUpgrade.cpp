@@ -291,7 +291,7 @@ void BGSQueuedObjectUpgrade::ReleaseReferences() {
 
 // sub_14051c2e0  name: BGSQueuedObjectUpgrade::`scalar deleting destructor'  // src: LE_MAP (??_GBGSQueuedObjectUpgrade@@UAEPAXI@Z, matched by vtable slot 0x0 of BGSQueuedObjectUpgrade)
 // BGSQueuedTerrainUpdate scalar deleting dtor: destroy 4-elem array at +0x18, set vptr, optional free(this, 0x40).
-BGSQueuedObjectUpgrade* BGSQueuedObjectUpgrade::DeletingDtor(unsigned char flags /* src: GUESS (medium) */) {
+BGSQueuedObjectUpgrade* BGSQueuedObjectUpgrade::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14051c2e0);
     try {
         // destroy the 4-element array embedded at +0x18

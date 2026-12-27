@@ -185,7 +185,7 @@ void BSLightingShaderMaterialGlowmap::ClearTextures() {
 }
 
 // sub_141528f00  name: BSLightingShaderMaterialGlowmap::~BSLightingShaderMaterialGlowmap  // src: COMMONLIB (vtable slot 0x0: ~BSLightingShaderMaterialGlowmap() override)
-BSLightingShaderMaterialGlowmap* BSLightingShaderMaterialGlowmap::DeletingDtor(char flags /* src: GUESS (high) */) {
+BSLightingShaderMaterialGlowmap* BSLightingShaderMaterialGlowmap::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(141528f00);
     *(void**)this = BSLightingShaderMaterialGlowmap_vftable;
     // glowTexture is released first; its refcount lives at +8 of the object

@@ -7,7 +7,7 @@ extern "C" char DAT_1417e5f20[];
 
 // sub_14017d790  name: ExtraRank::~ExtraRank  // src: COMMONLIB (vtable slot 0x0: ~ExtraRank() override = default)
 // BSExtraData scalar deleting dtor: set vtable; if (flags & 1) free(this, 0x18); return this.
-ExtraRank* ExtraRank::DeletingDtor(char flags /* src: GUESS (medium) */) {
+ExtraRank* ExtraRank::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14017d790);
     // vtable pointer is written first; the delete bit (1) decides whether to free
     *(void**)this = BSExtraData_vftable;

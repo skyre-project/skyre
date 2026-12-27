@@ -62,7 +62,7 @@ struct BGSEntryPointPerkEntry : public BGSPerkEntry {
     SKD_METHOD unsigned int CheckConditionFilters(unsigned int numArgs /* src: GUESS (high) */, char** args /* src: GUESS (medium) */); // sub_1403960d0
     SKD_METHOD long long ClearData_140396350();         // sub_140396350
     SKD_METHOD __int64 InitItem_1403963e0(TESFile* owner); // sub_1403963e0
-    SKD_METHOD BGSEntryPointPerkEntry* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_140398120
+    SKD_METHOD BGSEntryPointPerkEntry* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140398120
     SKD_METHOD unsigned int GetFunction_140398480();    // sub_140398480
     SKD_METHOD BGSEntryPointFunctionData* GetFunctionData_1403984a0(); // sub_1403984a0
 };

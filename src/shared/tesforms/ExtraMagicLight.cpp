@@ -6,7 +6,7 @@
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 
 // sub_14017d180  name: ExtraMagicLight::~ExtraMagicLight  // src: COMMONLIB (vtable slot 0x0: ~ExtraMagicLight() override)
-ExtraMagicLight* ExtraMagicLight::DeletingDtor(char flags /* src: GUESS (medium) */) {
+ExtraMagicLight* ExtraMagicLight::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14017d180);
     this->Destruct();  // src: GUESS (low)
     if ((flags & 1) != 0)

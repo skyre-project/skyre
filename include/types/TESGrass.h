@@ -182,7 +182,7 @@ struct TESGrass : public TESBoundObject, public TESModel {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD TESGrass* Construct();                   // sub_140270300
     SKD_METHOD void Destruct();                         // sub_140270390
-    SKD_METHOD TESGrass* DeletingDtor(char deleteFlags /* src: GUESS (medium) */);       // sub_140270890
+    SKD_METHOD TESGrass* DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */);       // sub_140270890
     SKD_METHOD unsigned int GetDensity_140270900();     // sub_140270900
     SKD_METHOD unsigned int GetMaxSlopeDegrees_140270960(); // sub_140270960
     SKD_METHOD unsigned int GetMinSlopeDegrees_140270990(); // sub_140270990

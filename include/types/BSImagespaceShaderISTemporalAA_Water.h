@@ -51,7 +51,7 @@ struct BSImagespaceShaderISTemporalAA_Water : public BSImagespaceShader {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BSImagespaceShaderISTemporalAA_Water* Construct();           // sub_141501ed0
-    SKD_METHOD BSImagespaceShaderISTemporalAA_Water* DeletingDtor(char flags /* src: GUESS (high) */);       // sub_141509190
+    SKD_METHOD BSImagespaceShaderISTemporalAA_Water* DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_141509190
 };
 
 static_assert(sizeof(BSImagespaceShaderISTemporalAA_Water) == 0x1A8, "BSImagespaceShaderISTemporalAA_Water layout");

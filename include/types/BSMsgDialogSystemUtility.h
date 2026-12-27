@@ -33,7 +33,7 @@ struct BSMsgDialogSystemUtility {
     // flat union member was: const BSMsgDialogSystemUtility_vtbl* vtbl;    // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BSMsgDialogSystemUtility* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_14159f440
+    SKD_METHOD BSMsgDialogSystemUtility* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_14159f440
 };
 
 static_assert(sizeof(BSMsgDialogSystemUtility) == 0x8, "BSMsgDialogSystemUtility layout");

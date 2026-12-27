@@ -51,7 +51,7 @@ struct BSImagespaceShaderRadialBlur : public BSImagespaceShader {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BSImagespaceShaderRadialBlur* Construct();           // sub_141504590
-    SKD_METHOD BSImagespaceShaderRadialBlur* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_1415095d0
+    SKD_METHOD BSImagespaceShaderRadialBlur* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1415095d0
 };
 
 static_assert(sizeof(BSImagespaceShaderRadialBlur) == 0x1A8, "BSImagespaceShaderRadialBlur layout");

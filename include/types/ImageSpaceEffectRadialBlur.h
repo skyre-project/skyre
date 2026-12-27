@@ -48,7 +48,7 @@ struct ImageSpaceEffectRadialBlur : public ImageSpaceEffect {
     SKD_METHOD void Destruct();                         // sub_141565c60
     SKD_METHOD void* Setup(char* src__p /* src: GUESS (low) */);           // sub_141565cd0
     SKD_METHOD char UpdateParams();                     // sub_141565f90
-    SKD_METHOD ImageSpaceEffectRadialBlur* DeletingDtor(char freeFlag /* src: GUESS (medium) */);       // sub_1415663d0
+    SKD_METHOD ImageSpaceEffectRadialBlur* DeletingDtor(unsigned int freeFlag /* src: GUESS (medium) */);       // sub_1415663d0
 };
 
 static_assert(sizeof(ImageSpaceEffectRadialBlur) == 0x90, "ImageSpaceEffectRadialBlur layout");

@@ -79,7 +79,7 @@ void* CombatPathingDebugData::Construct() {
 
 // sub_1408e75d0  name: CombatPathingDebugData::`scalar deleting destructor'  // src: LE_MAP (??_GCombatPathingDebugData@@UAEPAXI@Z, matched by vtable slot 0x0 of CombatPathingDebugData)
 // sub_1408e75d0: release refcounted member at +0x58, three field-release blocks, base dtor, optional deleting free (a2&1).
-CombatPathingDebugData* CombatPathingDebugData::DeletingDtor(char freeFlags /* src: GUESS (medium) */) {
+CombatPathingDebugData* CombatPathingDebugData::DeletingDtor(unsigned int freeFlags /* src: GUESS (medium) */) {
     SKD_FN(1408e75d0);
     try {
         // Drop one reference on the object at +0x58 (refcount at +8); call its slot 0 when the last ref goes.

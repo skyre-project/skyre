@@ -32,7 +32,7 @@ extern "C" NiFile* BSFile_Close_beb50(BSFile* self);
 
 // sub_14159d3a0  name: BSSaveDataSystemUtilityFile::~BSSaveDataSystemUtilityFile  // src: GUESS (confidence: high) (calls a base cleanup then conditionally frees self with size 0xbd0, the scalar deleting-destructor p)
 // Calls sub_14159d290(self); if (flag & 1) sub_1415a743c(self, 0xbd0); returns self.
-BSSaveDataSystemUtilityFile* BSSaveDataSystemUtilityFile::DeletingDtor(char flag /* src: GUESS (medium) */) {
+BSSaveDataSystemUtilityFile* BSSaveDataSystemUtilityFile::DeletingDtor(unsigned int flag /* src: GUESS (medium) */) {
     SKD_FN(14159d3a0);
     BSSaveDataSystemUtilityFile_dtor_9d290(this);
     // bit 0 of flag requests the second cleanup step (size 0xbd0)

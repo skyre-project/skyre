@@ -92,7 +92,7 @@ struct MovementTweenerAgentFixedDelta : public MovementTweenerAgent, public IMov
     SKD_METHOD long long SaveGame(PathingStreamSaveGame* stream /* src: GUESS (low) */);  // sub_141222a20
     SKD_METHOD void LoadGame(Opaque_141222c40_stream__p* stream__p); // sub_141222c40
     SKD_METHOD long long SetCorrectionData(MovementTweenerAgentFixedDelta* agent /* src: GUESS (medium) */);    // sub_141222ea0
-    SKD_METHOD MovementTweenerAgentFixedDelta* DeletingDtor(unsigned char flags /* src: GUESS (medium) */);       // sub_141223300
+    SKD_METHOD MovementTweenerAgentFixedDelta* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_141223300
     SKD_METHOD void Destruct();                         // sub_1412220d0
     SKD_METHOD unsigned Update(float* params /* src: GUESS (medium) */, float* out /* src: GUESS (medium) */); // sub_141222410
     SKD_METHOD int64_t RegisterWithController_1412222d0(MovementControllerNPC* a2); // sub_1412222d0

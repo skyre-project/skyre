@@ -25,7 +25,7 @@ NiAccumulator* NiAccumulator::Construct() {
 }
 
 // sub_140f1ee00  name: NiAccumulator::~NiAccumulator  // src: COMMONLIB (vtable slot 0x0: ~NiAccumulator() override = default)
-NiAccumulator* NiAccumulator::DeletingDtor(char flags /* src: GUESS (medium) */) {
+NiAccumulator* NiAccumulator::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140f1ee00);
     *(char**)this = NiRefObject_vftable;
     _InterlockedDecrement(&NiRefObject_ms_uiObjects);

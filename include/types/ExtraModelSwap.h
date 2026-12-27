@@ -36,7 +36,7 @@ struct ExtraModelSwap : public BSExtraData {
     TESForm* modelSwapForm;                   // 18
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD ExtraModelSwap* DeletingDtor(char flags /* src: GUESS (high) */);       // sub_14017d280
+    SKD_METHOD ExtraModelSwap* DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_14017d280
 };
 
 static_assert(sizeof(ExtraModelSwap) == 0x20, "ExtraModelSwap layout");

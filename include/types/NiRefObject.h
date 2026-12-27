@@ -28,7 +28,7 @@ struct NiRefObject {
     float unk0C;                              // 0C
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD NiRefObject* DeletingDtor(char freeFlags /* src: GUESS (medium) */);       // sub_140213be0
+    SKD_METHOD NiRefObject* DeletingDtor(unsigned int freeFlags /* src: GUESS (medium) */);       // sub_140213be0
     SKD_METHOD char ProcessPendingUpdate();             // sub_140223940
     SKD_METHOD void** Destruct();                       // sub_140263540
     SKD_METHOD void** Destruct_140fb71b0();             // sub_140fb71b0

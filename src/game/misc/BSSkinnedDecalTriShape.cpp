@@ -17,7 +17,7 @@ extern "C" void* DAT_14331d7c0;
 
 // sub_140ef2520  name: BSSkinnedDecalTriShape::`scalar deleting destructor'  // src: GUESS (confidence: high) (by vtable slot: slot 0x0 of NiRefObject; 480 of 480 other sourced functions in this slot have the name)
 // BSTriShape scalar deleting dtor: reset vtable, release +0x138 via global vfunc, run base dtor, optionally free.
-BSSkinnedDecalTriShape* BSSkinnedDecalTriShape::DeletingDtor(char freeMemory /* src: GUESS (medium) */) {
+BSSkinnedDecalTriShape* BSSkinnedDecalTriShape::DeletingDtor(unsigned int freeMemory /* src: GUESS (medium) */) {
     SKD_FN(140ef2520);
     (*(void**)this) = BSTriShape_vftable;
     if (this->rendererData) {

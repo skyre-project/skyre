@@ -35,7 +35,7 @@ struct ExtraTresPassPackage : public BSExtraData {
     uint64_t unk18;                           // 18  std::uint64_t
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD ExtraTresPassPackage* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_14017dd70
+    SKD_METHOD ExtraTresPassPackage* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_14017dd70
     SKD_METHOD void** Destruct();                       // sub_140181a90
 };
 

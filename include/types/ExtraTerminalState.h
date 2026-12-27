@@ -36,7 +36,7 @@ struct ExtraTerminalState : public BSExtraData {
     uint32_t pad14;                           // 14  std::uint32_t
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD ExtraTerminalState* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_14017dcc0
+    SKD_METHOD ExtraTerminalState* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_14017dcc0
 };
 
 static_assert(sizeof(ExtraTerminalState) == 0x18, "ExtraTerminalState layout");

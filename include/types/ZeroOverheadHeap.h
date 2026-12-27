@@ -65,7 +65,7 @@ struct ZeroOverheadHeap : public IMemoryHeap {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD ZeroOverheadHeap* Construct(unsigned long long size, void* name /* src: GUESS (medium) */);           // sub_140ce8b70
     SKD_METHOD void* Destruct();                        // sub_140ce8c20
-    SKD_METHOD ZeroOverheadHeap* DeletingDtor(char flags);       // sub_140ce9140
+    SKD_METHOD ZeroOverheadHeap* DeletingDtor(unsigned int flags);       // sub_140ce9140
     SKD_METHOD char* GetName_140ce8c60();               // sub_140ce8c60
 };
 

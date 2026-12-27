@@ -35,7 +35,7 @@ struct ICellAttachDetachEventSource {
     uint32_t pad54;                           // 5C  std::uint32_t
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD ICellAttachDetachEventSource* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_1401b45b0
+    SKD_METHOD ICellAttachDetachEventSource* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1401b45b0
     SKD_METHOD void Destruct();                         // sub_1402cd120
 };
 

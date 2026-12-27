@@ -40,7 +40,7 @@ BSEventNotifyControl SystemEventAdapter::ProcessPlatformEvent(BSSystemEvent* eve
 
 // sub_1406511a0  name: SystemEventAdapter::~SystemEventAdapter  // src: COMMONLIB (vtable slot 0x0: ~SystemEventAdapter() override)
 // BSTEventSink<BSSystemEvent> scalar deleting dtor: set vptr, optional free (flag bit 0)
-SystemEventAdapter* SystemEventAdapter::DeletingDtor(char flags /* src: GUESS (medium) */) {
+SystemEventAdapter* SystemEventAdapter::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1406511a0);
     *(char**)this = BSTEventSink_BSSystemEvent_vftable;
     if ((flags & 1) != 0)

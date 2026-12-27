@@ -19,7 +19,7 @@ ExtraOcclusionShape* ExtraOcclusionShape::Construct() {
 }
 
 // sub_14018f5a0  name: ExtraOcclusionShape::~ExtraOcclusionShape  // src: COMMONLIB (vtable slot 0x0: virtual ~ExtraOcclusionShape())
-ExtraOcclusionShape* ExtraOcclusionShape::DeletingDtor(char flags /* src: GUESS (medium) */) {
+ExtraOcclusionShape* ExtraOcclusionShape::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14018f5a0);
     try {
         // release the refcounted object held at +0x10; destroy it on last reference

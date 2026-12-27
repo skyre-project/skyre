@@ -160,7 +160,7 @@ struct alignas(16) EventPayload {
 
 // sub_1403f7990  name: TrapTargetEntry::`scalar deleting destructor'  // src: LE_MAP (??_GTrapTargetEntry@@UAEPAXI@Z, matched by vtable slot 0x0 of TrapTargetEntry)
 // bhkTTNode<BSPointerHandle<TESObjectREFR>> scalar dtor/free: set vptr, optional free(0x70), or release via mm.
-TrapTargetEntry* TrapTargetEntry::DeletingDtor(unsigned char flags) {
+TrapTargetEntry* TrapTargetEntry::DeletingDtor(unsigned int flags) {
     SKD_FN(1403f7990);
     try {
         // reset vtable pointer to this class before any free

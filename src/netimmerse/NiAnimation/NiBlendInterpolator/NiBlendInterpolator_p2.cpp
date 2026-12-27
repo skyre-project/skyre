@@ -141,7 +141,7 @@ long long NiBlendInterpolator::Destruct() {
 
 // sub_140f5d540  name: NiBlendInterpolator::`scalar deleting destructor'  // src: LE_MAP (??_GNiBlendInterpolator@@UAEPAXI@Z, matched by vtable slot 0x0 of NiBlendInterpolator; was: NiBlendInterpolator::~NiBlendInterpolator (src: FNV_XBOX_PDB))
 // NiBlendInterpolator-derived scalar deleting dtor: vptr, array dtor, base dtor, optional sized delete.
-NiBlendInterpolator* NiBlendInterpolator::DeletingDtor(char deleteFlags /* src: GUESS (medium) */) {
+NiBlendInterpolator* NiBlendInterpolator::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(140f5d540);
     (*(void**)this) = NiBlendInterpolator_vftable;
     char* interpInfoArray = (char*)this->interpArray;  // src: GUESS (medium)  array of interp info entries (0x20 bytes each)

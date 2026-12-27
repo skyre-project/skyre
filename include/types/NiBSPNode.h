@@ -135,7 +135,7 @@ struct NiBSPNode : public NiNode {
     SKD_METHOD void* OnVisible(NiCullingProcess* kCuller /* name src: FO4_PDB */); // sub_140f10460
     SKD_METHOD NiBSPNode* Construct();                  // sub_140f10830
     SKD_METHOD void CopyMembers(NiBSPNode* dst /* src: GUESS (high) */, NiCloningProcess* ctx /* src: GUESS (medium) */);    // sub_140f10240
-    SKD_METHOD NiBSPNode* DeletingDtor(char flags);       // sub_140f108a0
+    SKD_METHOD NiBSPNode* DeletingDtor(unsigned int flags);       // sub_140f108a0
     static SKD_METHOD NiBSPNode* Create();              // sub_140f103c0
     static SKD_METHOD NiBSPNode* Create_140f107a0();    // sub_140f107a0
 };

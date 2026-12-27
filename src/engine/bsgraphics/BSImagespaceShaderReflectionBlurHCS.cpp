@@ -50,7 +50,7 @@ BSImagespaceShaderReflectionBlurHCS* BSImagespaceShaderReflectionBlurHCS::Constr
 
 // sub_141509690  name: BSImagespaceShaderReflectionBlurHCS::~BSImagespaceShaderReflectionBlurHCS  // src: GUESS (confidence: high) (calls base dtor on self, conditionally frees 0x1a8-byte block on flag bit0, returns self)
 // sub_141509690: deleting-style dtor: run dtor, optionally free this (size 0x1a8) when flag bit0 set, return this.
-BSImagespaceShaderReflectionBlurHCS* BSImagespaceShaderReflectionBlurHCS::DeletingDtor(char flags /* src: GUESS (medium) */) {
+BSImagespaceShaderReflectionBlurHCS* BSImagespaceShaderReflectionBlurHCS::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(141509690);
     this->Destruct_1415647f0();
     if ((flags & 1) != 0)

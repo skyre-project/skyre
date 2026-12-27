@@ -31,7 +31,7 @@ struct FindByEffectSettingFunctor : public MagicItemFindFunctor {
     // flat union member was: const FindByEffectSettingFunctor_vtbl* vtbl;  // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD FindByEffectSettingFunctor* DeletingDtor(char flags /* src: GUESS (low) */);  // sub_1402405f0
+    SKD_METHOD FindByEffectSettingFunctor* DeletingDtor(unsigned int flags /* src: GUESS (low) */);  // sub_1402405f0
 };
 
 static_assert(sizeof(FindByEffectSettingFunctor) == 0x18, "FindByEffectSettingFunctor layout");

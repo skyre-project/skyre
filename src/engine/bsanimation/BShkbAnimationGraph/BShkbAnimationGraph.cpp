@@ -2767,7 +2767,7 @@ char BShkbAnimationGraph::SetVariableInt(unsigned long long* key /* src: GUESS (
 
 // sub_140bd9970  name: BShkbAnimationGraph::~BShkbAnimationGraph  // src: COMMONLIB (vtable slot 0x0: ~BShkbAnimationGraph() override)
 // sub_140bd9970: flag-driven release/dispatch on object a1 (calls via mm singleton at DAT_14369a810)
-BShkbAnimationGraph* BShkbAnimationGraph::DeletingDtor(char a2) {
+BShkbAnimationGraph* BShkbAnimationGraph::DeletingDtor(unsigned int a2) {
     SKD_FN(140bd9970);
     try {
         this->Destruct();

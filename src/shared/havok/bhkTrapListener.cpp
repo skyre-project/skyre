@@ -10,7 +10,7 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 
 // sub_140408a80  name: bhkTrapListener::`scalar deleting destructor'  // src: LE_MAP (??_GbhkTrapListener@@UAEPAXI@Z, matched by vtable slot 0x0 of bhkTrapListener; was: bhkTrapListener::~bhkTrapListener (src: FNV_XBOX_PDB))
 // hkpPhantomListener scalar deleting destructor (sub_140408a80)
-bhkTrapListener* bhkTrapListener::DeletingDtor(char deleteFlags /* src: GUESS (medium) */) {
+bhkTrapListener* bhkTrapListener::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(140408a80);
     // Restore the hkpPhantomListener vtable, run base cleanup, then re-set the outer vtable.
     this->__vftable_hkpPhantomListener_ = hkpPhantomListener_vftable;

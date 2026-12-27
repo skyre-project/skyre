@@ -344,7 +344,7 @@ long long BGSHazard::QueueModelsImpl(Struct_140262530* ctx /* src: GUESS (low) *
 }
 
 // sub_140262730  name: BGSHazard::~BGSHazard  // src: COMMONLIB (vtable slot 0x0: ~BGSHazard() override)
-BGSHazard* BGSHazard::DeletingDtor(char deleteFlag /* src: GUESS (medium) (bit 0 selects free) */) {
+BGSHazard* BGSHazard::DeletingDtor(unsigned int deleteFlag /* src: GUESS (medium) (bit 0 selects free) */) {
     SKD_FN(140262730);
     (*(void**)this) = BGSHazard_vftable;
     (*(void**)&static_cast<TESFullName&>(*this)) = BGSHazard_vftable_TESFullName;

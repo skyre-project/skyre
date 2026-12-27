@@ -7,7 +7,7 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 
 // sub_14017d280  name: ExtraModelSwap::~ExtraModelSwap  // src: COMMONLIB (vtable slot 0x0: virtual ~ExtraModelSwap())
 // BSExtraData scalar deleting dtor: set vtable, optionally free (size 0x20), return this
-ExtraModelSwap* ExtraModelSwap::DeletingDtor(char flags /* src: GUESS (high) */) {
+ExtraModelSwap* ExtraModelSwap::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(14017d280);
     *(void**)this = BSExtraData_vftable;
     // bit 0 of flags: free the object after destruction

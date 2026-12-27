@@ -87,7 +87,7 @@ struct AccumulatingValueModifierEffect : public ValueModifierEffect {
     SKD_METHOD AccumulatingValueModifierEffect* Construct(Actor* callbackOwner /* src: GUESS (low) */, MagicItem* initArg3 /* src: GUESS (low) */, void* initArg4 /* src: GUESS (low) */);           // sub_1405ba0c0
     SKD_METHOD long long Start_1405ba3f0();             // sub_1405ba3f0
     SKD_METHOD void ModifyOnUpdate_1405ba610(float delta /* src: GUESS (medium) */); // sub_1405ba610
-    SKD_METHOD AccumulatingValueModifierEffect* DeletingDtor(char flag);       // sub_1405ba8b0
+    SKD_METHOD AccumulatingValueModifierEffect* DeletingDtor(unsigned int flag);       // sub_1405ba8b0
 };
 
 static_assert(sizeof(AccumulatingValueModifierEffect) == 0xA8, "AccumulatingValueModifierEffect layout");

@@ -357,7 +357,7 @@ void NiDefaultAVObjectPalette::ResetAndFillFromScenegraph() {
 }
 
 // sub_140f00a10  name: NiDefaultAVObjectPalette::~NiDefaultAVObjectPalette  // src: COMMONLIB (vtable slot 0x0: ~NiDefaultAVObjectPalette() override)
-void* NiDefaultAVObjectPalette::DeletingDtor(char flags /* src: GUESS (medium) bit 0 = free the object */) {
+void* NiDefaultAVObjectPalette::DeletingDtor(unsigned int flags /* src: GUESS (medium) bit 0 = free the object */) {
     SKD_FN(140f00a10);
     Struct_140f00a10_base* base = (Struct_140f00a10_base*)this;  // src: GUESS (medium) raw byte view of the object for offset writes
     (*(void**)this) = NiDefaultAVObjectPalette_vftable;

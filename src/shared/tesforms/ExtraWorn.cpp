@@ -7,7 +7,7 @@ extern "C" char DAT_1417e5f20[];
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 
 // sub_14017df10  name: ExtraWorn::~ExtraWorn  // src: COMMONLIB (vtable slot 0x0: ~ExtraWorn() override)
-void* ExtraWorn::DeletingDtor(char flags /* src: GUESS (medium) */) {
+void* ExtraWorn::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14017df10);
     ExtraWorn* self /* src: GUESS (high) */ = this;
     *((void**)self) = BSExtraData_vftable;

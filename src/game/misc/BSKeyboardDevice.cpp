@@ -58,7 +58,7 @@ BSKeyboardDevice* BSKeyboardDevice::Construct() {
 }
 
 // sub_140e12680  name: BSKeyboardDevice::~BSKeyboardDevice  // src: COMMONLIB (vtable slot 0x0: ~BSKeyboardDevice() override)
-BSKeyboardDevice* BSKeyboardDevice::DeletingDtor(char deleteSelf /* src: GUESS (medium) */) {
+BSKeyboardDevice* BSKeyboardDevice::DeletingDtor(unsigned int deleteSelf /* src: GUESS (medium) */) {
     SKD_FN(140e12680);
     (*(void**)this) = BSInputDevice_vftable;
     this->ClearButtonMaps();  // src: GUESS (low)

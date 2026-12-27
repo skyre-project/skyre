@@ -102,7 +102,7 @@ struct WeaponEnchantmentController : public ReferenceEffectController {
     SKD_METHOD WeaponEnchantmentController* Construct(Opaque_1405dcb90_owner* owner, long long* target, MagicItem* c); // sub_1405dcb90
     SKD_METHOD void** Destruct();                       // sub_1405dcc60
     SKD_METHOD long long SetAttachRoot();               // sub_1405dcfd0
-    SKD_METHOD WeaponEnchantmentController* DeletingDtor(char flags /* src: GUESS (high) */);       // sub_1405dd250
+    SKD_METHOD WeaponEnchantmentController* DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_1405dd250
     SKD_METHOD Actor* GetTargetReference_1405dccc0();   // sub_1405dccc0
 };
 

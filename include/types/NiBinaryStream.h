@@ -39,7 +39,7 @@ struct NiBinaryStream {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD bool sub_140541600(char* outArr__p /* src: GUESS (medium) */, char* idArr__p /* src: GUESS (medium) */, int maxLines /* src: GUESS (medium) */); // sub_140541600
-    SKD_METHOD NiBinaryStream* DeletingDtor(char flags);       // sub_140eae4a0
+    SKD_METHOD NiBinaryStream* DeletingDtor(unsigned int flags);       // sub_140eae4a0
     SKD_METHOD int VisitChildrenAndAccumulate(void* context__p, void* target__p); // sub_140614140
     SKD_METHOD int ReadTrackedBytes(long long ctx /* src: GUESS (low) */, long long extra /* src: GUESS (low) */); // sub_140614170
     SKD_METHOD void WriteSizedValue(int val /* src: GUESS (medium) */, int type /* src: GUESS (medium) */); // sub_1406141e0

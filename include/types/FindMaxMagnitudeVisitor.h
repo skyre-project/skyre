@@ -34,7 +34,7 @@ struct FindMaxMagnitudeVisitor : public MagicTarget__ForEachActiveEffectVisitor 
     unsigned char _pad_14[0x4];
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD FindMaxMagnitudeVisitor* DeletingDtor(char flags /* src: GUESS (high) */);       // sub_1405ba8f0
+    SKD_METHOD FindMaxMagnitudeVisitor* DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_1405ba8f0
 };
 
 static_assert(sizeof(FindMaxMagnitudeVisitor) == 0x18, "FindMaxMagnitudeVisitor layout");

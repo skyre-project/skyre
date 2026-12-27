@@ -40,7 +40,7 @@ extern "C" unsigned int DAT_14369a278;
 
 // sub_1408af580  name: CombatBehaviorTreeNodeObject1<CombatBehaviorRepeat,CombatBehaviorRepeat::FLAGS>::`scalar deleting destructor'  // src: FO4_PDB (CombatBehaviorTreeNodeObject1<CombatBehaviorRepeat,CombatBehaviorRepeat::FLAGS>::`scalar deleting destructor', vtable sim 0.74)
 // sub_1408af580: deleting-dtor style wrapper; runs base teardown, conditionally frees with size 0x30, returns self.
-CombatBehaviorTreeNodeObject1* CombatBehaviorTreeNodeObject1::DeletingDtor_CombatBehaviorRepeat_FLAGS(char flags /* src: GUESS (high) */) {
+CombatBehaviorTreeNodeObject1* CombatBehaviorTreeNodeObject1::DeletingDtor_CombatBehaviorRepeat_FLAGS(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(1408af580);
     this->Destruct();
     // bit 0 of flags requests freeing the object's storage

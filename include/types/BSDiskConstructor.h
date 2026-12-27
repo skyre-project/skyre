@@ -35,7 +35,7 @@ struct BSDiskConstructor : public BSShapeConstructor {
     uint32_t slices;                          // 14  std::uint32_t  // src: FO4_PDB +0x14 (old: unk14)
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BSDiskConstructor* DeletingDtor(unsigned char flags /* src: GUESS (high) */);       // sub_141573f50
+    SKD_METHOD BSDiskConstructor* DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_141573f50
 };
 
 static_assert(sizeof(BSDiskConstructor) == 0x18, "BSDiskConstructor layout");

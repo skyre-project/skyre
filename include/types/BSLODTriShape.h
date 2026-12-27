@@ -134,7 +134,7 @@ struct BSLODTriShape : public NiTriShape {
     SKD_METHOD int RenderGeometry(NiStream* kStream /* name src: FO4_PDB */); // sub_140f1b3b0
     SKD_METHOD BSLODTriShape* Construct_140f1b4e0(NiSkinInstance* baseArg /* src: GUESS (low) */, const uint32_t* initData /* src: GUESS (medium) */); // sub_140f1b4e0
     SKD_METHOD BSLODTriShape* Construct_140f1b540();    // sub_140f1b540
-    SKD_METHOD BSLODTriShape* DeletingDtor(char flags /* src: GUESS (high) */);       // sub_140f1b8c0
+    SKD_METHOD BSLODTriShape* DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_140f1b8c0
     SKD_METHOD __int64 CopyMembers(BSLODTriShape* dest /* src: GUESS (medium) */, __int64 context /* src: GUESS (low) */); // sub_140f1b2d0
     SKD_METHOD int GetStartIndex();                     // sub_140f1b570
     SKD_METHOD bool GetRenderable(unsigned int flagsA /* src: GUESS (medium) */, unsigned int flagsB /* src: GUESS (medium) */, bool checkB /* src: GUESS (low) */); // sub_140f1b610

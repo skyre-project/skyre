@@ -35,7 +35,7 @@ struct ExtraForcedLandingMarker : public BSExtraData {
     uint32_t pad14;                           // 14  std::uint32_t
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD ExtraForcedLandingMarker* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_14017ca20
+    SKD_METHOD ExtraForcedLandingMarker* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_14017ca20
 };
 
 static_assert(sizeof(ExtraForcedLandingMarker) == 0x18, "ExtraForcedLandingMarker layout");

@@ -25,7 +25,7 @@ extern "C" unsigned DAT_14369a278;
 extern "C" char DAT_14194a038[];
 
 // sub_14083be00  name: CombatInventoryItemScroll::~CombatInventoryItemScroll  // src: COMMONLIB (vtable slot 0x0: ~CombatInventoryItemScroll() override)
-CombatInventoryItemScroll* CombatInventoryItemScroll::DeletingDtor(char flags) {
+CombatInventoryItemScroll* CombatInventoryItemScroll::DeletingDtor(unsigned int flags) {
     SKD_FN(14083be00);
     CII* self = (CII*)this;
     CombatInventoryItem_dtor_2cd30(self);

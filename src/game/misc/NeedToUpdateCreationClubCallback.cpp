@@ -58,7 +58,7 @@ void NeedToUpdateCreationClubCallback::Run(uint8_t button) {
 
 // sub_14095e670  name: NeedToUpdateCreationClubCallback::~NeedToUpdateCreationClubCallback  // src: COMMONLIB (vtable slot 0x0: ~NeedToUpdateCreationClubCallback() override)
 // IMessageBoxCallback scalar deleting destructor: set vptr, optionally free (size 0x10), return this.
-NeedToUpdateCreationClubCallback* NeedToUpdateCreationClubCallback::DeletingDtor(char flags /* src: GUESS (high) */) {
+NeedToUpdateCreationClubCallback* NeedToUpdateCreationClubCallback::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(14095e670);
     *(void**)this = IMessageBoxCallback_vftable;
     if ((flags & 1) != 0)

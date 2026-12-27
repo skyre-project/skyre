@@ -47,7 +47,7 @@ struct BSPathingCellManager : public BSTSingletonExplicit {
     // flat union member was: const BSPathingCellManager_vtbl* vtbl;        // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BSPathingCellManager* DeletingDtor(char flags /* src: GUESS (low) */);       // sub_1404df030
+    SKD_METHOD BSPathingCellManager* DeletingDtor(unsigned int flags /* src: GUESS (low) */);       // sub_1404df030
 };
 
 static_assert(sizeof(BSPathingCellManager) == 0x8, "BSPathingCellManager layout");

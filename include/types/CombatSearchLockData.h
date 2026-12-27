@@ -36,7 +36,7 @@ struct CombatSearchLockData : public PathingLockData {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD unsigned int CanTraverse(char** objRef /* src: GUESS (low) */, unsigned* param3 /* src: GUESS (low) */);   // sub_1408c9c90
-    SKD_METHOD CombatSearchLockData* DeletingDtor(char releaseFlag /* src: GUESS (medium) */);       // sub_1408cbf60
+    SKD_METHOD CombatSearchLockData* DeletingDtor(unsigned int releaseFlag /* src: GUESS (medium) */);       // sub_1408cbf60
     SKD_METHOD int GetType_1408cfb90();                 // sub_1408cfb90
 };
 

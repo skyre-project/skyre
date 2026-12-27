@@ -401,7 +401,7 @@ void CreditsMenu::Call(Struct_140929620* params /* src: GUESS (medium) */) {
 
 // sub_140929d40  name: CreditsMenu::~CreditsMenu  // src: COMMONLIB (vtable slot 0x0: ~CreditsMenu() override)
 // CreditsMenu ctor (+ optional scalar delete of 0x40 bytes), sub_140929d40
-CreditsMenu* CreditsMenu::DeletingDtor(char flags /* src: GUESS (medium) */) {
+CreditsMenu* CreditsMenu::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140929d40);
     *(char**)this = CreditsMenu_vftable;
     this->__vftable_GFxFunctionHandler_ = CreditsMenu_vftable_GFxFunctionHandler;

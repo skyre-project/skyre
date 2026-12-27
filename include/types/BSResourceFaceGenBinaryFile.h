@@ -65,7 +65,7 @@ struct BSResourceFaceGenBinaryFile {
     SKD_METHOD char seek(int offset);                             // sub_1404276f0
     SKD_METHOD void CloseStream();                      // sub_140427720
     SKD_METHOD void Destruct();                         // sub_1404277e0
-    SKD_METHOD BSResourceFaceGenBinaryFile* DeletingDtor(char freeMemory /* src: GUESS (medium) */);       // sub_1404278f0
+    SKD_METHOD BSResourceFaceGenBinaryFile* DeletingDtor(unsigned int freeMemory /* src: GUESS (medium) */);       // sub_1404278f0
     SKD_METHOD unsigned char openForRead(unsigned long long* srcName /* src: GUESS (medium) */, Struct_1404271e0* owner /* src: GUESS (low) */); // sub_1404271e0
     SKD_METHOD bool valid_140427750();                  // sub_140427750
 };

@@ -765,7 +765,7 @@ void TESTopicInfo::Revert(BGSLoadFormBuffer* apLoadGameBuffer /* name src: FO4_P
 
 // sub_1403f45f0  name: TESTopicInfo::~TESTopicInfo  // src: COMMONLIB (vtable slot 0x0: ~TESTopicInfo() override)
 // TESTopicInfo deleting destructor: set vtable, run member/base dtors, free(this, 0x50) if flag bit0.
-TESTopicInfo* TESTopicInfo::DeletingDtor(char flags /* src: GUESS (medium) */) {
+TESTopicInfo* TESTopicInfo::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1403f45f0);
     (*(void**)this) = TESTopicInfo_vftable;
     this->TESTopicInfo::ClearData();

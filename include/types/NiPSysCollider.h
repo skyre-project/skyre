@@ -118,7 +118,7 @@ struct NiPSysCollider : public NiObject {
     SKD_METHOD uint64_t ProcessClone(char* cloneMap__p /* src: GUESS (medium) */);           // sub_140fc1fe0
     SKD_METHOD NiPSysCollider* Construct_140fc2130(float unk10Value /* src: GUESS (low) */, char unk14Value /* src: GUESS (low) */, char unk15Value /* src: GUESS (low) */, NiPSysSpawnModifier* spawnModifier /* src: GUESS (medium) */); // sub_140fc2130
     SKD_METHOD NiPSysCollider* Construct_140fc21d0();   // sub_140fc21d0
-    SKD_METHOD NiPSysCollider* DeletingDtor(char flags);       // sub_140fc2240
+    SKD_METHOD NiPSysCollider* DeletingDtor(unsigned int flags);       // sub_140fc2240
     SKD_METHOD void* ResolveNextCollider(float time /* src: GUESS (medium) */, void* arg3 /* src: GUESS (low) */, NiPSysData* arg4 /* src: GUESS (low) */, unsigned short arg5 /* src: GUESS (low) */, void* arg6 /* src: GUESS (low) */);             // sub_140fc1ef0
 };
 

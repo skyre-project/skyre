@@ -34,7 +34,7 @@ struct EffectsCausingDamageFunctor : public MagicTarget__ForEachActiveEffectVisi
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD int Visit(ActiveEffect* activeEffect /* src: GUESS (medium) */); // sub_1405d4400
-    SKD_METHOD EffectsCausingDamageFunctor* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_1405d4850
+    SKD_METHOD EffectsCausingDamageFunctor* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1405d4850
 };
 
 static_assert(sizeof(EffectsCausingDamageFunctor) == 0x10, "EffectsCausingDamageFunctor layout");

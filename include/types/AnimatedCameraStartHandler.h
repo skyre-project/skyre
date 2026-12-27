@@ -32,7 +32,7 @@ struct AnimatedCameraStartHandler : public IHandlerFunctor {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD char executeHandler(Opaque_1407cf370_arg2* arg2 /* src: GUESS (low) */, Opaque_1407cf370_value* arPayload /* name src: FO4_PDB */); // sub_1407cf370
-    SKD_METHOD AnimatedCameraStartHandler* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_1407d3820
+    SKD_METHOD AnimatedCameraStartHandler* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1407d3820
 };
 
 static_assert(sizeof(AnimatedCameraStartHandler) == 0x10, "AnimatedCameraStartHandler layout");

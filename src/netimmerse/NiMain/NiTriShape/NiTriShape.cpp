@@ -136,7 +136,7 @@ NiTriShape* NiTriShape::Construct_140f183f0() {
 
 // sub_140f184d0  name: NiTriShape::~NiTriShape  // src: COMMONLIB (vtable slot 0x0: ~NiTriShape() override)
 // sub_140f184d0: NiTriShape scalar deleting destructor (vptr store, base dtor, conditional free of 0x138 bytes)
-void** NiTriShape::DeletingDtor(char flags /* src: GUESS (medium) */) {
+void** NiTriShape::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140f184d0);
     NiTriShape* self /* src: GUESS (high) */ = this;
     *((void**)self) = NiTriShape_vftable;

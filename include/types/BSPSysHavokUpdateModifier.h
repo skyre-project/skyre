@@ -118,7 +118,7 @@ struct BSPSysHavokUpdateModifier : public NiPSysMeshUpdateModifier {
     SKD_METHOD char Update(float value /* src: GUESS (low) */, Struct_140f9dd10* data /* src: GUESS (low) */);        // sub_140f9dd10
     SKD_METHOD __int64 Initialize(Struct_140fa1eb0* ctx /* src: GUESS (low) */, unsigned short index /* src: GUESS (low) */, Opaque_140f9ddc0_data* data /* src: GUESS (low) */);     // sub_140f9ddc0
     SKD_METHOD long long PostLinkObject();              // sub_140f9df50
-    SKD_METHOD BSPSysHavokUpdateModifier* DeletingDtor(char freeMemory /* src: GUESS (medium) */);       // sub_140f9e330
+    SKD_METHOD BSPSysHavokUpdateModifier* DeletingDtor(unsigned int freeMemory /* src: GUESS (medium) */);       // sub_140f9e330
     SKD_METHOD long long CopyMembers(BSPSysHavokUpdateModifier* dest /* src: GUESS (medium) */, long long arg /* src: GUESS (low) */); // sub_140f9d8e0
     static SKD_METHOD BSPSysHavokUpdateModifier* CreateObject(); // sub_140f9db10
     SKD_METHOD void SetCollisionObjectHandler(void* apHandler /* name src: FO4_PDB */); // sub_140f9dc90

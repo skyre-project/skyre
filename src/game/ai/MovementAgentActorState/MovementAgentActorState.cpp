@@ -454,7 +454,7 @@ unsigned int MovementAgentActorState::LoadGame(PathingStreamLoadGame* query /* s
 }
 
 // sub_1411cafd0  name: MovementAgentActorState::~MovementAgentActorState  // src: GUESS (confidence: high) (resets vtables, releases members and refcounts, then frees `this` 0x78 when bit 0 is set, the scalar)
-MovementAgentActorState* MovementAgentActorState::DeletingDtor(char freeSelf /* src: GUESS (medium) */) {
+MovementAgentActorState* MovementAgentActorState::DeletingDtor(unsigned int freeSelf /* src: GUESS (medium) */) {
     SKD_FN(1411cafd0);
     MovementControllerNPC* controllerNPC;  // src: GUESS (medium)
     MovementParameters* params;  // src: GUESS (medium)

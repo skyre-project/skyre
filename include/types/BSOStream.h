@@ -29,7 +29,7 @@ struct BSOStream {
     SKD_METHOD BSOStream* OpenOStream(const char* name /* src: GUESS (medium) */, Opaque_140eceac0_p4* arg3 /* src: GUESS (low) */);         // sub_140fe4900
     SKD_METHOD BSOStream* Construct_140fe49f0(void* handle__p); // sub_140fe49f0
     SKD_METHOD long long Destruct();                    // sub_140fe4af0
-    SKD_METHOD BSOStream* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_140fe4e90
+    SKD_METHOD BSOStream* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140fe4e90
 };
 
 static_assert(sizeof(BSOStream) == 0x10, "BSOStream layout");

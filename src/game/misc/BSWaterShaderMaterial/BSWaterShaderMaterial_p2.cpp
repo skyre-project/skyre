@@ -10,7 +10,7 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 // sub_14155aef0  name: BSWaterShaderMaterial::~BSWaterShaderMaterial  // src: COMMONLIB (vtable slot 0x0: ~BSWaterShaderMaterial() override)
 // sub_14155aef0: call sub_14155a4e0(a1); if (a2 & 1) call thunk sub_1415a743c(a1, 0x180); return a1.
 // locals: src: GUESS (confidence: medium) (named from their use)
-void* BSWaterShaderMaterial::DeletingDtor(char flags) {
+void* BSWaterShaderMaterial::DeletingDtor(unsigned int flags) {
     SKD_FN(14155aef0);
     Obj* result = (Obj*)this;
     BSWaterShaderMaterial_dtor_5a4e0(result);

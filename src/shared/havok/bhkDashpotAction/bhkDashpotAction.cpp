@@ -359,7 +359,7 @@ long long bhkDashpotAction::ConvertEndianness(NiStream* ctx /* src: GUESS (low) 
 
 // sub_1410bda50  name: bhkDashpotAction::~bhkDashpotAction  // src: FNV_XBOX_PDB (vtable slot 0x0 of bhkDashpotAction, by order between named slots)
 // sub_1410bda50: bhkDashpotAction scalar deleting destructor (vptr store, base dtor, instance count--, optional free of 0x20 bytes).
-bhkDashpotAction* bhkDashpotAction::DeletingDtor(char flags /* src: GUESS (medium) */) {
+bhkDashpotAction* bhkDashpotAction::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1410bda50);
     // vptr is reset to this class's vtable before the base dtor runs
     (*(void**)this) = bhkDashpotAction_vftable;

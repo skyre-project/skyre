@@ -231,7 +231,7 @@ bool NiBoxBV::operator!=(void* other /* src: GUESS (medium) */) {
 
 // sub_140f38370  name: NiBoxBV::`scalar deleting destructor'  // src: FO4_PDB (NiBoxBV::`scalar deleting destructor', vtable sim 0.73)
 // NiBoundingVolume scalar deleting destructor (vftable store, conditional free of 0x48 bytes).
-NiBoxBV* NiBoxBV::DeletingDtor(char flags) {
+NiBoxBV* NiBoxBV::DeletingDtor(unsigned int flags) {
     SKD_FN(140f38370);
     (*(const NiBoxBV_vtbl**)this) = (const NiBoxBV_vtbl*)NiBoundingVolume_vftable;
     if (flags & 1)

@@ -518,7 +518,7 @@ void ImageSpaceEffectWaterDisplacement::Render(BSTriShape* screen /* src: GUESS 
 
 // sub_14155c090  name: ImageSpaceEffectWaterDisplacement::~ImageSpaceEffectWaterDisplacement  // src: FNV_XBOX_PDB (vtable slot 0x0 of ImageSpaceEffectWaterDisplacement, by order between named slots)
 // Constructor-like routine: sets vtable, releases 9 owned slots, drops refcount at +0x90, calls base cleanup, optional delete.
-ImageSpaceEffectWaterDisplacement* ImageSpaceEffectWaterDisplacement::DeletingDtor(char flags /* src: GUESS (high) */) {
+ImageSpaceEffectWaterDisplacement* ImageSpaceEffectWaterDisplacement::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(14155c090);
     ImageSpaceEffectWaterDisplacement* self = this;  // src: GUESS (high) object the routine tears down
     *(char**)self = ImageSpaceEffectWaterDisplacement_vftable;

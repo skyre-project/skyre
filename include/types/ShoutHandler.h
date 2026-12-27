@@ -43,7 +43,7 @@ struct ShoutHandler : public PlayerInputHandler {
     clib::BSFixedString userEvent;            // 18  BSFixedString  // src: GUESS (confidence: medium) (assigned the button event's user event name when the button is first pressed)
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD ShoutHandler* DeletingDtor(char deleteFlags /* src: GUESS (medium) */);       // sub_1407b1ce0
+    SKD_METHOD ShoutHandler* DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */);       // sub_1407b1ce0
     SKD_METHOD void ProcessButton(float* ref /* src: GUESS (low) */);           // sub_1407b3960
 };
 

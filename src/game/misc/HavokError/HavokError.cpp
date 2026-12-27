@@ -190,7 +190,7 @@ HavokError* HavokError::Construct_1403fdfb0() {
 
 // sub_1403fe3e0  name: HavokError::~HavokError  // src: FNV_XBOX_PDB (vtable slot 0x0 of HavokError, by order between named slots)
 // sub_1403fe3e0: HavokError scalar deleting destructor
-HavokError* HavokError::DeletingDtor(char flags /* src: GUESS (medium) (free flags bitmask) */) {
+HavokError* HavokError::DeletingDtor(unsigned int flags /* src: GUESS (medium) (free flags bitmask) */) {
     SKD_FN(1403fe3e0);
     HavokError* self = this;
     ((HavokError_1403fe3e0*)self)->HavokError_1403fe3e0::~HavokError_1403fe3e0();

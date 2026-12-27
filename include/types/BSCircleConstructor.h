@@ -33,7 +33,7 @@ struct BSCircleConstructor : public BSShapeConstructor {
     uint32_t slices;                          // 0C  std::uint32_t  // src: FO4_PDB +0xC (old: unk0C)
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BSCircleConstructor* DeletingDtor(char deleteFlags /* src: GUESS (medium) */);       // sub_141573ed0
+    SKD_METHOD BSCircleConstructor* DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */);       // sub_141573ed0
 };
 
 static_assert(sizeof(BSCircleConstructor) == 0x10, "BSCircleConstructor layout");

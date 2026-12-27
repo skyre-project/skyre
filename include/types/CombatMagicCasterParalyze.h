@@ -52,7 +52,7 @@ struct CombatMagicCasterParalyze : public CombatMagicCaster {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD unsigned int CheckStartCast_140838230(CombatController* target /* src: GUESS (low) */); // sub_140838230
-    SKD_METHOD CombatMagicCasterParalyze* DeletingDtor(char freeFlag /* src: GUESS (medium) */);       // sub_140840cd0
+    SKD_METHOD CombatMagicCasterParalyze* DeletingDtor(unsigned int freeFlag /* src: GUESS (medium) */);       // sub_140840cd0
     SKD_METHOD unsigned GetObjectType_140850b70();      // sub_140850b70
     static SKD_METHOD bool CheckShouldEquip(CombatController* apCombatController /* name src: FO4_PDB */, CombatInventoryItemMagicT* apMagicItem /* name src: FO4_PDB */); // sub_140837fd0
     SKD_METHOD void** Construct_14084b6c0();            // sub_14084b6c0

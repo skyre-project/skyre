@@ -30,7 +30,7 @@ struct bhkOnStartupCallback : public bhkTaskletManagerCallback {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void operator()();                       // sub_1410486a0
-    SKD_METHOD bhkOnStartupCallback* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_1410487b0
+    SKD_METHOD bhkOnStartupCallback* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1410487b0
 };
 
 static_assert(sizeof(bhkOnStartupCallback) == 0x8, "bhkOnStartupCallback layout");

@@ -75,7 +75,7 @@ struct BGSSceneActionDialogue : public BGSSceneAction {
     uint32_t emotionValue;                    // 3C  std::uint32_t
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BGSSceneActionDialogue* DeletingDtor(char a2);       // sub_1403ab1c0
+    SKD_METHOD BGSSceneActionDialogue* DeletingDtor(unsigned int a2);       // sub_1403ab1c0
     SKD_METHOD char EndAction(BGSScene* scene /* src: GUESS (medium) */);        // sub_1403ab8b0
     SKD_METHOD unsigned int GetEmotionType_1403ab280(); // sub_1403ab280
     SKD_METHOD bool QFaceHeadTrackTarget();             // sub_1403ab2a0

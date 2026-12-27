@@ -56,7 +56,7 @@ char BGSAIWorldLocation::HasAnyLocationData() {
 
 // sub_1404496c0  name: BGSAIWorldLocation::`scalar deleting destructor'  // src: LE_MAP (??_GBGSAIWorldLocation@@UAEPAXI@Z, matched by vtable slot 0x0 of BGSAIWorldLocation)
 // IAIWorldLocation scalar deleting destructor: set vftable, conditionally free, return this.
-BGSAIWorldLocation* BGSAIWorldLocation::DeletingDtor(char flags /* src: GUESS (medium) */) {
+BGSAIWorldLocation* BGSAIWorldLocation::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1404496c0);
     *(char**)this = IAIWorldLocation_vftable;
     if ((flags & 1) != 0)  // bit 0 of the deleting-destructor flags: free the object

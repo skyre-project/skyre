@@ -8,7 +8,7 @@ extern "C" char vtbl_141a470c8[];
 
 // sub_140317c90  name: NiTLargePrimitiveArray<TESForm * __ptr64>::`scalar deleting destructor'  // src: FO4_PDB (NiTLargePrimitiveArray<TESForm * __ptr64>::`scalar deleting destructor', vtable sim 0.68)
 // Scalar deleting dtor for NiTLargeArray<TESForm*>: reset vptr, free member buffer, optionally sized-delete this (0x20).
-NiTLargePrimitiveArray* NiTLargePrimitiveArray::DeletingDtor_TESForm(char deleteFlags /* src: GUESS (medium) */) {
+NiTLargePrimitiveArray* NiTLargePrimitiveArray::DeletingDtor_TESForm(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(140317c90);
     try {
         ((void**)this)[0] = NiTLargeArray_TESForm_Ptr_NiTMallocInterface_TESForm_Ptr_vftable;

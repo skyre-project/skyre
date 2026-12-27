@@ -204,7 +204,7 @@ bool NiBSplineFloatInterpolator::GetChannelPosed(short a2) {
 
 // sub_140f7a9b0  name: NiBSplineFloatInterpolator::~NiBSplineFloatInterpolator  // src: FNV_XBOX_PDB (vtable slot 0x0 of NiBSplineFloatInterpolator, by order between named slots)
 // sub_140f7a9b0: scalar deleting destructor (base dtor, conditional free of 0x38-byte object, return this)
-NiBSplineFloatInterpolator* NiBSplineFloatInterpolator::DeletingDtor(char a2) {
+NiBSplineFloatInterpolator* NiBSplineFloatInterpolator::DeletingDtor(unsigned int a2) {
     SKD_FN(140f7a9b0);
     this->NiBSplineInterpolator::Destruct();
     if ((a2 & 1) != 0)

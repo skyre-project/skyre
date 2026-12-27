@@ -37,27 +37,27 @@ struct ConcreteTempEffectFactory : public ITempEffectFactory {
     SKD_METHOD BSTempEffect* CreateTempEffect();        // sub_1404a9200
     SKD_METHOD BSTempEffect* Create_1404a9300();           // sub_1404a9300
     SKD_METHOD BSTempEffect* Create_1404a9400();        // sub_1404a9400
-    SKD_METHOD ConcreteTempEffectFactory* DeletingDtor_1404a9490(char flags /* src: GUESS (medium) */); // sub_1404a9490
+    SKD_METHOD ConcreteTempEffectFactory* DeletingDtor_1404a9490(unsigned int flags /* src: GUESS (medium) */); // sub_1404a9490
     SKD_METHOD void* Create_1404a9500();                // sub_1404a9500
     SKD_METHOD void* CreateEffect();                    // sub_1404a9600
     SKD_METHOD BSTempEffect* Create_BSTempEffectSPG();     // sub_1404b4ae0
-    SKD_METHOD ConcreteTempEffectFactory* DeletingDtor_BSTempEffectSPG(char deleteFlag /* src: GUESS (high) */); // sub_1404b4b70
+    SKD_METHOD ConcreteTempEffectFactory* DeletingDtor_BSTempEffectSPG(unsigned int deleteFlag /* src: GUESS (high) */); // sub_1404b4b70
     SKD_METHOD BSTerrainEffect* Create_BSTerrainEffect(); // sub_1404b6940
-    SKD_METHOD ConcreteTempEffectFactory* DeletingDtor_BSTerrainEffect(char freeFlag /* src: GUESS (medium) */); // sub_1404b6a90
+    SKD_METHOD ConcreteTempEffectFactory* DeletingDtor_BSTerrainEffect(unsigned int freeFlag /* src: GUESS (medium) */); // sub_1404b6a90
     SKD_METHOD ReferenceEffect* Create_ModelReferenceEffect(); // sub_1405d6660
-    SKD_METHOD ConcreteTempEffectFactory* DeletingDtor_ModelReferenceEffect(unsigned char flags /* src: GUESS (medium) */); // sub_1405d6770
+    SKD_METHOD ConcreteTempEffectFactory* DeletingDtor_ModelReferenceEffect(unsigned int flags /* src: GUESS (medium) */); // sub_1405d6770
     SKD_METHOD ReferenceEffect* Create_ReferenceEffect(); // sub_1405daee0
     SKD_METHOD ConcreteTempEffectFactory* DeletingDtor_ReferenceEffect(int flags /* src: GUESS (medium) */); // sub_1405daf70
     SKD_METHOD void* Create_ShaderReferenceEffect();    // sub_1405ddf10
-    SKD_METHOD ConcreteTempEffectFactory* DeletingDtor_ShaderReferenceEffect(char deleteFlags /* src: GUESS (medium) */); // sub_1405de0b0
+    SKD_METHOD ConcreteTempEffectFactory* DeletingDtor_ShaderReferenceEffect(unsigned int deleteFlags /* src: GUESS (medium) */); // sub_1405de0b0
     SKD_METHOD void* Destruct_ShaderReferenceEffect();  // sub_1405e1be0
-    SKD_METHOD ConcreteTempEffectFactory* DeletingDtor_SummonPlacementEffect(char flags /* src: GUESS (medium) */); // sub_1405e2e80
+    SKD_METHOD ConcreteTempEffectFactory* DeletingDtor_SummonPlacementEffect(unsigned int flags /* src: GUESS (medium) */); // sub_1405e2e80
     SKD_METHOD void** Destruct_SummonPlacementEffect(); // sub_1405e51a0
-    SKD_METHOD ConcreteTempEffectFactory* DeletingDtor_1404a9190(char flags /* src: GUESS (medium) */); // sub_1404a9190
-    SKD_METHOD ConcreteTempEffectFactory* DeletingDtor_1404a9290(char flags /* src: GUESS (medium) */); // sub_1404a9290
-    SKD_METHOD ConcreteTempEffectFactory* DeletingDtor_1404a9390(char flags /* src: GUESS (medium) */); // sub_1404a9390
-    SKD_METHOD ConcreteTempEffectFactory* DeletingDtor_1404a9590(char flags /* src: GUESS (medium) */); // sub_1404a9590
-    SKD_METHOD ConcreteTempEffectFactory* DeletingDtor_1404a9690(char deleteFlag /* src: GUESS (medium) */); // sub_1404a9690
+    SKD_METHOD ConcreteTempEffectFactory* DeletingDtor_1404a9190(unsigned int flags /* src: GUESS (medium) */); // sub_1404a9190
+    SKD_METHOD ConcreteTempEffectFactory* DeletingDtor_1404a9290(unsigned int flags /* src: GUESS (medium) */); // sub_1404a9290
+    SKD_METHOD ConcreteTempEffectFactory* DeletingDtor_1404a9390(unsigned int flags /* src: GUESS (medium) */); // sub_1404a9390
+    SKD_METHOD ConcreteTempEffectFactory* DeletingDtor_1404a9590(unsigned int flags /* src: GUESS (medium) */); // sub_1404a9590
+    SKD_METHOD ConcreteTempEffectFactory* DeletingDtor_1404a9690(unsigned int deleteFlag /* src: GUESS (medium) */); // sub_1404a9690
     SKD_METHOD void* Create_SummonPlacementEffect();    // sub_1405e2e20
 };
 

@@ -51,7 +51,7 @@ struct BSImagespaceShaderISMinifyContrast : public BSImagespaceShader {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BSImagespaceShaderISMinifyContrast* Construct();           // sub_1414feb90
-    SKD_METHOD BSImagespaceShaderISMinifyContrast* DeletingDtor(char freeFlag /* src: GUESS (medium) */);       // sub_141508bd0
+    SKD_METHOD BSImagespaceShaderISMinifyContrast* DeletingDtor(unsigned int freeFlag /* src: GUESS (medium) */);       // sub_141508bd0
 };
 
 static_assert(sizeof(BSImagespaceShaderISMinifyContrast) == 0x1A8, "BSImagespaceShaderISMinifyContrast layout");

@@ -71,7 +71,7 @@ struct BSTimerModifier : public hkbModifier {
     SKD_METHOD BSTimerModifier* Construct_140bbbc60();  // sub_140bbbc60
     SKD_METHOD void* Clone();                           // sub_140bbbcd0
     SKD_METHOD void Update(void** ctx /* src: GUESS (low) */, float dt /* src: GUESS (medium) */);           // sub_140bbbd30
-    SKD_METHOD BSTimerModifier* DeletingDtor(unsigned char flags /* src: GUESS (medium) */);       // sub_140bbbf00
+    SKD_METHOD BSTimerModifier* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140bbbf00
     SKD_METHOD void Activate_140bbbd20();               // sub_140bbbd20
 };
 

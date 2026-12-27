@@ -42,7 +42,7 @@ struct BSJobs__JobThread : public BSThread {
     unsigned char _pad_A75[0x3];
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BSJobs__JobThread* Destruct_140ebabb0(char flags); // sub_140ebabb0
+    SKD_METHOD BSJobs__JobThread* Destruct_140ebabb0(unsigned int flags); // sub_140ebabb0
     SKD_METHOD long long ProcessJobQueue(char* listToFinish); // sub_140ebc4b0
     SKD_METHOD BSJobs__JobThread* JobThread();          // sub_140ebd020
     SKD_METHOD char* FindHighestPrioritySlot(void* grp__p); // sub_140ebde40

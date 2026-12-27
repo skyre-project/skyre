@@ -507,7 +507,7 @@ bool BSNavmeshInfoSearch::Pathfind(PathingLockData* lockData /* src: GUESS (high
 
 // sub_1411c9590  name: BSNavmeshInfoSearch::`scalar deleting destructor'  // src: FO4_PDB (BSNavmeshInfoSearch::`scalar deleting destructor', vtable sim 0.71)
 // sub_1411c9590: BSNavmeshInfoSearch scalar deleting destructor (vptr set, dtor, optional sized free)
-BSNavmeshInfoSearch* BSNavmeshInfoSearch::DeletingDtor(char deleteFlags /* src: GUESS (medium) */) {
+BSNavmeshInfoSearch* BSNavmeshInfoSearch::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(1411c9590);
     // Reset the vptr to the BSNavmeshInfoSearch vtable before running the base dtor.
     *(void**)this = BSNavmeshInfoSearch_vftable;

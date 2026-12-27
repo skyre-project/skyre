@@ -51,7 +51,7 @@ struct BGSMusicTrack : public BSIMusicTrack {
     SKD_METHOD BGSMusicTrack* Construct();              // sub_140326d30
     SKD_METHOD void** Destruct();                       // sub_140326d50
     SKD_METHOD long long LoadConditions(TESFile* apFile /* name src: FO4_PDB */); // sub_140326df0
-    SKD_METHOD BGSMusicTrack* DeletingDtor(char freeSelf /* src: GUESS (medium) */);       // sub_140326ea0
+    SKD_METHOD BGSMusicTrack* DeletingDtor(unsigned int freeSelf /* src: GUESS (medium) */);       // sub_140326ea0
 };
 
 static_assert(sizeof(BGSMusicTrack) == 0x20, "BGSMusicTrack layout");

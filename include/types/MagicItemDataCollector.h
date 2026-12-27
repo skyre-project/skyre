@@ -42,7 +42,7 @@ struct MagicItemDataCollector : public MagicItemTraversalFunctor {
     uint32_t pad4C;                           // 4C  std::uint32_t
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD MagicItemDataCollector* DeletingDtor(char a2);       // sub_1405c2a80
+    SKD_METHOD MagicItemDataCollector* DeletingDtor(unsigned int a2);       // sub_1405c2a80
     SKD_METHOD unsigned int operator()(char* apItem /* name src: FO4_PDB */);    // sub_1405d5c80
     SKD_METHOD void** Destruct_1405c2790();             // sub_1405c2790
 };

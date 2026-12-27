@@ -29,7 +29,7 @@ struct IAllowEGMCacheClear : public BSTSingletonExplicit {
     // flat union member was: const IAllowEGMCacheClear_vtbl* vtbl;         // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD IAllowEGMCacheClear* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_1407694c0
+    SKD_METHOD IAllowEGMCacheClear* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1407694c0
 };
 
 static_assert(sizeof(IAllowEGMCacheClear) == 0x8, "IAllowEGMCacheClear layout");

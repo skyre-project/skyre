@@ -69,7 +69,7 @@ long long CombatTargetLocation::Load(BGSLoadGameBuffer* buf /* src: GUESS (low) 
 
 // sub_14085d260  name: CombatTargetLocation::`scalar deleting destructor'  // src: LE_MAP (??_GCombatTargetLocation@@UAEPAXI@Z, matched by vtable slot 0x0 of CombatTargetLocation)
 // CombatTargetLocation teardown: set vtable, run base cleanups, optionally free (flag bit 0).
-CombatTargetLocation* CombatTargetLocation::DeletingDtor(char flags /* src: GUESS (medium) */) {
+CombatTargetLocation* CombatTargetLocation::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14085d260);
     (*(void**)this) = CombatTargetLocation_vftable;  // reset vtable to CombatTargetLocation before base cleanup
     CombatTargetMap_UnreserveTarget(((Struct_140858a40_pCombatManager*)pCombatManager)->unk38, this);  // src: GUESS (low)

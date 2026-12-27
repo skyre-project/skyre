@@ -67,7 +67,7 @@ struct CureEffect : public ActiveEffect {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD CureEffect* Construct_1405c5140(TESObjectREFR* baseArg2 /* src: GUESS (low) */, MagicItem* baseArg3 /* src: GUESS (low) */, long long baseArg4 /* src: GUESS (low) */, int value /* src: GUESS (low) */); // sub_1405c5140
     SKD_METHOD CureEffect* Construct_1405c5180(TESObjectREFR* arg2 /* src: GUESS (low) */, MagicItem* arg3 /* src: GUESS (low) */, long long arg4 /* src: GUESS (low) */, int value /* src: GUESS (low) */); // sub_1405c5180
-    SKD_METHOD CureEffect* DeletingDtor(char flags /* src: GUESS (high) */);       // sub_1405c55b0
+    SKD_METHOD CureEffect* DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_1405c55b0
 };
 
 static_assert(sizeof(CureEffect) == 0x98, "CureEffect layout");

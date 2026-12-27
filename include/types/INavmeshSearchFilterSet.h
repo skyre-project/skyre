@@ -25,7 +25,7 @@ struct INavmeshSearchFilterSet {
     // flat union member was: const INavmeshSearchFilterSet_vtbl* vtbl;     // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD INavmeshSearchFilterSet* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_1411ff640
+    SKD_METHOD INavmeshSearchFilterSet* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1411ff640
 };
 
 static_assert(sizeof(INavmeshSearchFilterSet) == 0x8, "INavmeshSearchFilterSet layout");

@@ -189,7 +189,7 @@ BSImagespaceShaderNonHDRBlur15* BSImagespaceShaderNonHDRBlur15::Construct() {
 
 // sub_141509490  name: BSImagespaceShaderNonHDRBlur15::`scalar deleting destructor'  // src: FO4_PDB (BSImagespaceShaderNonHDRBlur15::`scalar deleting destructor', vtinherit sim 0.74)
 // sub_141509490: run base teardown on object; if flag bit0 set, free it with size 0x1a8; return object.
-BSImagespaceShaderNonHDRBlur15* BSImagespaceShaderNonHDRBlur15::DeletingDtor(char flags /* src: GUESS (high) */) {
+BSImagespaceShaderNonHDRBlur15* BSImagespaceShaderNonHDRBlur15::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(141509490);
     this->Destruct_1415647f0();
     if ((flags & 1) != 0)

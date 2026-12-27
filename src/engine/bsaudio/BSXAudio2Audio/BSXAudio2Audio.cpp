@@ -585,7 +585,7 @@ void* BSXAudio2Audio::GetReceiver(void** receiverOut /* src: GUESS (medium) */, 
 }
 
 // sub_140cd85b0  name: BSXAudio2Audio::~BSXAudio2Audio  // src: COMMONLIB (vtable slot 0x0: ~BSXAudio2Audio() override)
-BSXAudio2Audio* BSXAudio2Audio::DeletingDtor(char flags /* src: GUESS (medium) */) {
+BSXAudio2Audio* BSXAudio2Audio::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140cd85b0);
     (*(void**)this) = BSAudio_vftable;
     if (flags & 1)

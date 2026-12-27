@@ -34,7 +34,7 @@ struct ExtraItemDropper : public BSExtraData {
     uint32_t pad14;                           // 14  std::uint32_t
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD ExtraItemDropper* DeletingDtor(char flags /* src: GUESS (high) */);       // sub_14017cdc0
+    SKD_METHOD ExtraItemDropper* DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_14017cdc0
 };
 
 static_assert(sizeof(ExtraItemDropper) == 0x18, "ExtraItemDropper layout");

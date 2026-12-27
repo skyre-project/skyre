@@ -187,7 +187,7 @@ void* BSShaderResourceManager::CreateEffectShaderProperty(unsigned char value /*
 }
 
 // sub_1415829d0  name: BSShaderResourceManager::~BSShaderResourceManager  // src: GUESS (confidence: high) (scalar deleting destructor pattern: sets vptr, conditional sized free on bit 0, returns this)
-BSShaderResourceManager* BSShaderResourceManager::DeletingDtor(char flags /* src: GUESS (medium) */) {
+BSShaderResourceManager* BSShaderResourceManager::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1415829d0);
     // Store the vtable pointer first; the free below happens only for the delete variant (bit 0).
     *(void**)this = IRendererResourceManager_vftable;

@@ -8,7 +8,7 @@ extern "C" char DAT_1417fffb8[];
 extern "C" long DAT_14331c620;
 
 // sub_14071d190  name: DetectionListener::~DetectionListener  // src: COMMONLIB (vtable slot 0x0: ~DetectionListener() override)
-DetectionListener* DetectionListener::DeletingDtor(char freeFlags /* src: GUESS (high) */) {
+DetectionListener* DetectionListener::DeletingDtor(unsigned int freeFlags /* src: GUESS (high) */) {
     SKD_FN(14071d190);
     *((void**)this) = NiRefObject_vftable;
     _InterlockedDecrement(&NiRefObject_ms_uiObjects);

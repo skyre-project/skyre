@@ -46,7 +46,7 @@ struct CreditsMenu : public IMenu {
     SKD_METHOD CreditsMenu* Construct();                // sub_140929240
     SKD_METHOD void Destruct();                         // sub_1409292e0
     SKD_METHOD void Call(Struct_140929620* params /* src: GUESS (medium) */); // sub_140929620
-    SKD_METHOD CreditsMenu* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_140929d40
+    SKD_METHOD CreditsMenu* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140929d40
     SKD_METHOD void SendCreditsText(void* target__p, void* path /* src: GUESS (medium) */); // sub_140929910
     SKD_METHOD CreditsMenu* Construct_140929e90();      // sub_140929e90
     SKD_METHOD void AppendTextFileToHtml(Struct_140929910* sinkA /* src: GUESS (medium) */, Struct_140929910* sinkB /* src: GUESS (medium) */, void* path /* src: GUESS (medium) */); // sub_140929a80

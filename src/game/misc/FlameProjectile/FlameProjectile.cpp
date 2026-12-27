@@ -604,7 +604,7 @@ bool FlameProjectile::ShouldUseDesiredTarget() {
 
 // sub_1407eb510  name: FlameProjectile::~FlameProjectile  // src: COMMONLIB (vtable slot 0x0: ~FlameProjectile() override)
 // sub_1407eb510: scalar deleting destructor (dtor, then optional free of 0x1e8-byte object), returns this
-void* FlameProjectile::DeletingDtor(char deleteFlags /* src: GUESS (medium) */) {
+void* FlameProjectile::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(1407eb510);
     Projectile* self /* src: GUESS (high) */ = this;
     // base dtor runs first; bit 0 of the flags requests the sized free

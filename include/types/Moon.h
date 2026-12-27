@@ -57,7 +57,7 @@ struct Moon : public SkyObject {
     SKD_METHOD void Destruct_14040d7a0();                         // sub_14040d7a0
     SKD_METHOD unsigned int Init_14040d930(NiNode* root /* src: GUESS (high) */); // sub_14040d930
     SKD_METHOD unsigned int Update_14040e0f0(Sky* sky /* src: GUESS (high) */);           // sub_14040e0f0
-    SKD_METHOD Moon* DeletingDtor_14040e9f0(char a2);             // sub_14040e9f0
+    SKD_METHOD Moon* DeletingDtor_14040e9f0(unsigned int a2);             // sub_14040e9f0
     SKD_METHOD char** RemoveTextures();                 // sub_14040e770
     static SKD_METHOD char UpdatePhase(Sky* apSky /* name src: FO4_PDB */); // sub_14040d370
     SKD_METHOD void AddRandomTexturePath(Sky* sky, Struct_14040d030* object /* src: GUESS (low) */); // sub_14040e8b0

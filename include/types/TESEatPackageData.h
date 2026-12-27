@@ -48,7 +48,7 @@ struct TESEatPackageData : public TESPackageData {
     SKD_METHOD void Copy(TESForm* form /* src: GUESS (low) */);                // sub_1404a0670
     SKD_METHOD char Compare(void* apCompare /* name src: FO4_PDB */);           // sub_1404a0750
     SKD_METHOD void LoadGame(BGSLoadGameBuffer* buffer /* src: GUESS (medium) */);           // sub_1404a0830
-    SKD_METHOD TESEatPackageData* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_1404a08d0
+    SKD_METHOD TESEatPackageData* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1404a08d0
 };
 
 static_assert(sizeof(TESEatPackageData) == 0x10, "TESEatPackageData layout");

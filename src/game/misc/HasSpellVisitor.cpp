@@ -18,7 +18,7 @@ static_assert(sizeof(Struct_1406da950_self) == 0x18, "Struct_1406da950_self layo
 
 // sub_1406dac00  name: HasSpellVisitor::`scalar deleting destructor'  // src: LE_MAP (??_GHasSpellVisitor@@UAEPAXI@Z, matched by vtable slot 0x0 of HasSpellVisitor)
 // Scalar deleting dtor for Actor::ForEachSpellVisitor: set vtable, free (size 0x18) if bit0 of flag set.
-HasSpellVisitor* HasSpellVisitor::DeletingDtor(char deleteFlags /* src: GUESS (high) */) {
+HasSpellVisitor* HasSpellVisitor::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(1406dac00);
     // Stamp the visitor's vtable before any optional free.
     *(void**)this = Actor_ForEachSpellVisitor_vftable;

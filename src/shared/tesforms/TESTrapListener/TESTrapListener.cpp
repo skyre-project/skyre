@@ -564,7 +564,7 @@ bool TESTrapListener::ContactPointRemovedCallback(Struct_140408200* collisionEve
 }
 
 // sub_140408940  name: TESTrapListener::`scalar deleting destructor'  // src: LE_MAP (??_GTESTrapListener@@UAEPAXI@Z, matched by vtable slot 0x0 of TESTrapListener)
-TESTrapListener* TESTrapListener::DeletingDtor(char freeSelf /* src: GUESS (medium) */) {
+TESTrapListener* TESTrapListener::DeletingDtor(unsigned int freeSelf /* src: GUESS (medium) */) {
     SKD_FN(140408940);
     (*(void**)this) = TESTrapListener_vftable;
     (*(void**)&static_cast<bhkTrapListener&>(*this)) = TESTrapListener_vftable_bhkTrapListener;

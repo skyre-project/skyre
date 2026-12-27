@@ -55,7 +55,7 @@ struct BSNavmeshSearch : public AStarSearch {
     SKD_METHOD BSNavmeshSearch* Construct();            // sub_1411ff670
     SKD_METHOD bool BuildNodePath(char* start__p /* src: GUESS (medium) */, char* goal__p /* src: GUESS (medium) */, long long result__p /* src: GUESS (medium) */, long long scratch /* src: GUESS (medium) */, long long userCtx /* src: GUESS (medium) */); // sub_1411ff790
     SKD_METHOD bool GetNodeConnections(char* expanded /* src: GUESS (medium) */, char* found /* src: GUESS (medium) */); // sub_1411ffbc0
-    SKD_METHOD BSNavmeshSearch* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_141200190
+    SKD_METHOD BSNavmeshSearch* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_141200190
 };
 
 static_assert(sizeof(BSNavmeshSearch) == 0x1B0, "BSNavmeshSearch layout");

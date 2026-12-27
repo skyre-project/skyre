@@ -391,7 +391,7 @@ void* CombatPathBuilderT::CreateSearch() {
 
 // sub_1408588c0  name: CombatPathBuilderT<CombatPathBuilderStandard,CombatPathingGoalPolicyFindTargetLocation,CombatPathingSearchPolicyStandard>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IPathBuilder; the LE vtable of the class has the same number of slots and this function there; 4 of 4 other sourced functions in this slot have the name)
 // sub_1408588c0: scalar deleting destructor (array dtor at +0x90, member dtor +0x50, base dtor, optional sized delete 0x1a0)
-CombatPathBuilderT* CombatPathBuilderT::DeletingDtor_CombatPathBuilderStandard_CombatPathingGoalPolicyFindTargetLocation(char deleteFlags /* src: GUESS (medium) */) {
+CombatPathBuilderT* CombatPathBuilderT::DeletingDtor_CombatPathBuilderStandard_CombatPathingGoalPolicyFindTargetLocation(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(1408588c0);
     try {
         // destroy the 2-element array at +0x90 (0x88 bytes each), then the member at +0x50
@@ -409,7 +409,7 @@ CombatPathBuilderT* CombatPathBuilderT::DeletingDtor_CombatPathBuilderStandard_C
 
 // sub_1408885e0  name: CombatPathBuilderT<CombatPathBuilderOpen,CombatPathingGoalPolicyRetreat,CombatPathingSearchPolicyStandard>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IPathBuilder; the LE vtable of the class has the same number of slots and this function there; 4 of 4 other sourced functions in this slot have the name)
 // sub_1408885e0: deleting destructor (dtor body, optional free of 0xd8-byte object), returns this
-CombatPathBuilderT* CombatPathBuilderT::DeletingDtor_CombatPathBuilderOpen_CombatPathingGoalPolicyRetreat(char deleteFlags /* src: GUESS (high) */) {
+CombatPathBuilderT* CombatPathBuilderT::DeletingDtor_CombatPathBuilderOpen_CombatPathingGoalPolicyRetreat(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(1408885e0);
     CombatRayCastPath_dtor(((Struct_1408885e0_this*)this)->unk50);  // src: GUESS (low)
     ((CombatPathBuilder*)this)->Destruct();  // src: GUESS (low)
@@ -420,7 +420,7 @@ CombatPathBuilderT* CombatPathBuilderT::DeletingDtor_CombatPathBuilderOpen_Comba
 
 // sub_140888620  name: CombatPathBuilderT<CombatPathBuilderStandard,CombatPathingGoalPolicyStandard,CombatPathingSearchPolicyStandard>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IPathBuilder; the LE vtable of the class has the same number of slots and this function there; 4 of 4 other sourced functions in this slot have the name)
 // sub_140888620: teardown of object (vec-dtor +0x90, member dtor +0x50, base dtor, optional delete 0x1A0 bytes)
-CombatPathBuilderT* CombatPathBuilderT::DeletingDtor_CombatPathBuilderStandard_CombatPathingGoalPolicyStandard(char freeMemory /* src: GUESS (medium) */) {
+CombatPathBuilderT* CombatPathBuilderT::DeletingDtor_CombatPathBuilderStandard_CombatPathingGoalPolicyStandard(unsigned int freeMemory /* src: GUESS (medium) */) {
     SKD_FN(140888620);
     // Destroy the 2-element array at +0x90 before the rest of the object
     CRT_EHVectorDestructorIterator(((Struct_1408588c0_this*)this)->unk90, 0x88, 2, CombatRayCastPath_dtor);
@@ -521,7 +521,7 @@ void* CombatPathBuilderT::CreateSearch_CombatPathBuilderOpen_CombatPathingGoalPo
 
 // sub_14088f3c0  name: CombatPathBuilderT<CombatPathBuilderOpen,CombatPathingGoalPolicyFindAttackLocation,CombatPathingSearchPolicyStandard>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IPathBuilder; the LE vtable of the class has the same number of slots and this function there; 4 of 4 other sourced functions in this slot have the name)
 // sub_14088f3c0: deleting-dtor shape; tears down at this+0x50 and this, frees 0xd8-byte object when flag bit0 set, returns this.
-CombatPathBuilderT* CombatPathBuilderT::DeletingDtor_CombatPathBuilderOpen_CombatPathingGoalPolicyFindAttackLocation(char flags /* src: GUESS (medium) */) {
+CombatPathBuilderT* CombatPathBuilderT::DeletingDtor_CombatPathBuilderOpen_CombatPathingGoalPolicyFindAttackLocation(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14088f3c0);
     CombatRayCastPath_dtor(((Struct_1408885e0_this*)this)->unk50);  // src: GUESS (low)
     ((CombatPathBuilder*)this)->Destruct();  // src: GUESS (low)
@@ -565,7 +565,7 @@ void* CombatPathBuilderT::CreateSearch_CombatPathBuilderOpen_CombatPathingGoalPo
 
 // sub_1408948e0  name: CombatPathBuilderT<CombatPathBuilderOpen,CombatPathingGoalPolicyFlankDistant,CombatPathingSearchPolicyStandard>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IPathBuilder; the LE vtable of the class has the same number of slots and this function there; 4 of 4 other sourced functions in this slot have the name)
 // sub_1408948e0: cleanup helper on object at this+0x50 and this; optional free (size 0xd8) when flag bit 0 set; returns this.
-CombatPathBuilderT* CombatPathBuilderT::DeletingDtor_CombatPathBuilderOpen_CombatPathingGoalPolicyFlankDistant(char flags /* src: GUESS (medium) */) {
+CombatPathBuilderT* CombatPathBuilderT::DeletingDtor_CombatPathBuilderOpen_CombatPathingGoalPolicyFlankDistant(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1408948e0);
     CombatRayCastPath_dtor(((Struct_1408885e0_this*)this)->unk50);  // src: GUESS (low)
     ((CombatPathBuilder*)this)->Destruct();  // src: GUESS (low)
@@ -607,7 +607,7 @@ void* CombatPathBuilderT::CreateSearch_CombatPathBuilderOpen_CombatPathingGoalPo
 
 // sub_14089ea90  name: CombatPathBuilderT<CombatPathBuilderOpen,CombatPathingGoalPolicyFlee,CombatPathingSearchPolicyStandard>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IPathBuilder; the LE vtable of the class has the same number of slots and this function there; 4 of 4 other sourced functions in this slot have the name)
 // sub_14089ea90: calls sub_140860a70(this+0x50), sub_1408decc0(this); if (flags&1) thunk(this,0xd8); returns this.
-CombatPathBuilderT* CombatPathBuilderT::DeletingDtor_CombatPathBuilderOpen_CombatPathingGoalPolicyFlee(char flags /* src: GUESS (medium) */) {
+CombatPathBuilderT* CombatPathBuilderT::DeletingDtor_CombatPathBuilderOpen_CombatPathingGoalPolicyFlee(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14089ea90);
     CombatRayCastPath_dtor(((Struct_1408885e0_this*)this)->unk50);  // src: GUESS (low)
     ((CombatPathBuilder*)this)->Destruct();  // CombatPathBuilder::~CombatPathBuilder (src: GUESS (low))
@@ -641,7 +641,7 @@ void* CombatPathBuilderT::CreateSearch_CombatPathBuilderOpen_CombatPathingGoalPo
 
 // sub_14089ebb0  name: CombatPathBuilderT<CombatPathBuilderOpen,CombatPathingGoalPolicyFindHideCover,CombatPathingSearchPolicyStandard>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IPathBuilder; the LE vtable of the class has the same number of slots and this function there; 4 of 4 other sourced functions in this slot have the name)
 // sub_14089ebb0: conditional-delete style helper; tears down this+0x50 and this, optionally calls sized thunk, returns this.
-CombatPathBuilderT* CombatPathBuilderT::DeletingDtor_CombatPathBuilderOpen_CombatPathingGoalPolicyFindHideCover(char flags /* src: GUESS (medium) */) {
+CombatPathBuilderT* CombatPathBuilderT::DeletingDtor_CombatPathBuilderOpen_CombatPathingGoalPolicyFindHideCover(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14089ebb0);
     CombatRayCastPath_dtor(((Struct_1408885e0_this*)this)->unk50);  // src: GUESS (low)
     ((CombatPathBuilder*)this)->Destruct();  // src: GUESS (low)
@@ -682,7 +682,7 @@ void* CombatPathBuilderT::CreateSearch_CombatPathBuilderOpen_CombatPathingGoalPo
 
 // sub_1408bd490  name: CombatPathBuilderT<CombatPathBuilderOpen,CombatPathingGoalPolicyExitWater,CombatPathingSearchPolicyStandard>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IPathBuilder; the LE vtable of the class has the same number of slots and this function there; 4 of 4 other sourced functions in this slot have the name)
 // Deleting destructor: sub_140860a70(this+0x50), sub_1408decc0(this), if (flag&1) free(this, 0xd8); returns this.
-CombatPathBuilderT* CombatPathBuilderT::DeletingDtor_CombatPathBuilderOpen_CombatPathingGoalPolicyExitWater(char flags /* src: GUESS (high) */) {
+CombatPathBuilderT* CombatPathBuilderT::DeletingDtor_CombatPathBuilderOpen_CombatPathingGoalPolicyExitWater(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(1408bd490);
     CombatRayCastPath_dtor(((Struct_1408885e0_this*)this)->unk50);  // src: GUESS (low)
     ((CombatPathBuilder*)this)->Destruct();  // src: GUESS (low)
@@ -722,7 +722,7 @@ void* CombatPathBuilderT::CreateSearch_CombatPathBuilderStandard_CombatPathingGo
 
 // sub_1408bd5f0  name: CombatPathBuilderT<CombatPathBuilderStandard,CombatPathingGoalPolicyReturnToCombatArea,CombatPathingSearchPolicyStandard>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IPathBuilder; the LE vtable of the class has the same number of slots and this function there; 4 of 4 other sourced functions in this slot have the name)
 // sub_1408bd5f0: scalar deleting destructor (vector-dtor array at +0x90, member at +0x50, base dtor, optional sized free 0x1a0)
-CombatPathBuilderT* CombatPathBuilderT::DeletingDtor_CombatPathBuilderStandard_CombatPathingGoalPolicyReturnToCombatArea(char deleteFlags /* src: GUESS (medium) */) {
+CombatPathBuilderT* CombatPathBuilderT::DeletingDtor_CombatPathBuilderStandard_CombatPathingGoalPolicyReturnToCombatArea(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(1408bd5f0);
     CRT_EHVectorDestructorIterator(((Struct_1408588c0_this*)this)->unk90, 0x88, 2, CombatRayCastPath_dtor);  // src: GUESS (low)
     BSPathingLocation_dtor_b6ab0(((Struct_1408588c0_this*)this)->unk50);  // src: GUESS (low)
@@ -735,7 +735,7 @@ CombatPathBuilderT* CombatPathBuilderT::DeletingDtor_CombatPathBuilderStandard_C
 
 // sub_1408c6610  name: CombatPathBuilderT<CombatPathBuilderOpen,CombatPathingGoalPolicySearchWander,CombatPathingSearchPolicyStandard>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IPathBuilder; the LE vtable of the class has the same number of slots and this function there; 4 of 4 other sourced functions in this slot have the name)
 // sub_1408c6610: calls sub_140860a70(this+0x50), sub_1408decc0(this); if (flag&1) sub_1415a743c(this, 0xd8); returns this
-CombatPathBuilderT* CombatPathBuilderT::DeletingDtor_CombatPathBuilderOpen_CombatPathingGoalPolicySearchWander(char flags /* src: GUESS (medium) */) {
+CombatPathBuilderT* CombatPathBuilderT::DeletingDtor_CombatPathBuilderOpen_CombatPathingGoalPolicySearchWander(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1408c6610);
     CombatRayCastPath_dtor(((Struct_1408885e0_this*)this)->unk50);  // src: GUESS (low)
     ((CombatPathBuilder*)this)->Destruct();  // src: GUESS (low)
@@ -773,7 +773,7 @@ CombatPathBuilderT* CombatPathBuilderT::CreateSearch_CombatPathBuilderOpen_Comba
 }
 
 // sub_1408c6760  name: CombatPathBuilderT<CombatPathBuilderOpen,CombatPathingGoalPolicySearch,CombatPathingSearchPolicyStandard>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IPathBuilder; the LE vtable of the class has the same number of slots and this function there; 4 of 4 other sourced functions in this slot have the name)
-CombatPathBuilderT* CombatPathBuilderT::DeletingDtor_CombatPathBuilderOpen_CombatPathingGoalPolicySearch(char deleteFlags /* src: GUESS (high) */) {
+CombatPathBuilderT* CombatPathBuilderT::DeletingDtor_CombatPathBuilderOpen_CombatPathingGoalPolicySearch(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(1408c6760);
     CombatRayCastPath_dtor(((Struct_1408885e0_this*)this)->unk50);  // src: GUESS (low)
     ((CombatPathBuilder*)this)->Destruct();  // src: GUESS (low)
@@ -822,7 +822,7 @@ CombatPathBuilderT* CombatPathBuilderT::DeletingDtor_CombatPathBuilderOpen_Comba
 
 // sub_1408e7590  name: CombatPathBuilderT<CombatPathBuilderOpen,CombatPathingGoalPolicyLocation,CombatPathingSearchPolicyStandard>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IPathBuilder; the LE vtable of the class has the same number of slots and this function there; 4 of 4 other sourced functions in this slot have the name)
 // sub_1408e7590: calls sub_140860a70(self+0x50), sub_1408decc0(self); if (flags&1) frees self (size 0xd8); returns self.
-CombatPathBuilderT* CombatPathBuilderT::DeletingDtor_CombatPathBuilderOpen_CombatPathingGoalPolicyLocation(char flags /* src: GUESS (high) bit 0 selects delete */) {
+CombatPathBuilderT* CombatPathBuilderT::DeletingDtor_CombatPathBuilderOpen_CombatPathingGoalPolicyLocation(unsigned int flags /* src: GUESS (high) bit 0 selects delete */) {
     SKD_FN(1408e7590);
     CombatRayCastPath_dtor(((Struct_1408885e0_this*)this)->unk50);
     ((CombatPathBuilder*)this)->Destruct();

@@ -130,7 +130,7 @@ struct NiCamera : public NiAVObject {
     SKD_METHOD void CaptureSharedState();               // sub_140935fb0
     SKD_METHOD NiCamera* Construct();                   // sub_140eef9a0
     SKD_METHOD bool WindowPointToRay(int x /* src: GUESS (high) */, int y /* src: GUESS (high) */, float* outB /* src: GUESS (medium) */, float* outA /* src: GUESS (medium) */, float width /* src: GUESS (high) */, float height /* src: GUESS (high) */); // sub_140ef0050
-    SKD_METHOD NiCamera* DeletingDtor(char deleteFlags /* src: GUESS (medium) */);       // sub_140ef1a10
+    SKD_METHOD NiCamera* DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */);       // sub_140ef1a10
     SKD_METHOD void ScreenSpaceBoundBoundNoClip(const float* sphere /* src: GUESS (high) */, float* outMin /* src: GUESS (high) */, float* outMax /* src: GUESS (high) */, float wLimit /* src: GUESS (high) */); // sub_140ef0970
     SKD_METHOD unsigned long long WorldPtToScreenPtNoClip(float* worldPoint /* src: GUESS (high) */, float* screenX /* src: GUESS (medium) */, float* screenY /* src: GUESS (medium) */, float* depth /* src: GUESS (medium) */, float minAbsW /* src: GUESS (medium) */); // sub_140ef0fb0
     SKD_METHOD void WorldToCameraMatrix();              // sub_140ef1310

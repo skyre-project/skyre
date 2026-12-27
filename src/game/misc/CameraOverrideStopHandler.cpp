@@ -23,7 +23,7 @@ char CameraOverrideStopHandler::executeHandler(TESObjectREFR* ref /* src: GUESS 
 }
 
 // sub_1407d3b80  name: CameraOverrideStopHandler::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IHandlerFunctor<Actor,BSFixedStringCI>; the LE vtable of the class has the same number of slots and this function there; 21 of 21 other sourced functions in this slot have the name)
-CameraOverrideStopHandler* CameraOverrideStopHandler::DeletingDtor(char flags /* src: GUESS (medium) */) {
+CameraOverrideStopHandler* CameraOverrideStopHandler::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1407d3b80);
     *((void**)this) = IHandlerFunctor_Actor_BSFixedStringCI_vftable;
     if ((flags & 1) != 0)

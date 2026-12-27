@@ -677,7 +677,7 @@ void NiSwitchNode::OnVisible(NiCullingProcess* process /* src: GUESS (high) */, 
 
 // sub_140eee310  name: NiSwitchNode::~NiSwitchNode  // src: COMMONLIB (vtable slot 0x0: ~NiSwitchNode() override)
 // sub_140eee310: NiTArray<unsigned> ctor-like init; sets vftable, calls helpers, conditional free thunk, returns self.
-NiSwitchNode* NiSwitchNode::DeletingDtor(char flag) {
+NiSwitchNode* NiSwitchNode::DeletingDtor(unsigned int flag) {
     SKD_FN(140eee310);
     try {
         this->childRevID.__vftable = NiTArray_int_NiTMallocInterface_int_vftable;

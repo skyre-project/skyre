@@ -99,7 +99,7 @@ struct BGSFootstepSet : public TESForm {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD long long Construct();                   // sub_14031cc70
     SKD_METHOD long long InitItemImpl_14031d180();      // sub_14031d180
-    SKD_METHOD BGSFootstepSet* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_14031d370
+    SKD_METHOD BGSFootstepSet* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_14031d370
     SKD_METHOD BGSFootstep* FindFootstep(unsigned bucketIndex /* src: GUESS (medium) */, long long* key /* src: GUESS (medium) */); // sub_14031ccd0
     SKD_METHOD void Destruct_14031d290();               // sub_14031d290
 };

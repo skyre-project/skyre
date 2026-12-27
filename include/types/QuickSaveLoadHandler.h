@@ -41,7 +41,7 @@ struct QuickSaveLoadHandler : public MenuEventHandler {
     // flat union member was: const QuickSaveLoadHandler_vtbl* vtbl;        // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD QuickSaveLoadHandler* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_140960c50
+    SKD_METHOD QuickSaveLoadHandler* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140960c50
     SKD_METHOD char ProcessButton_140961dd0(ButtonEvent* obj__p /* src: GUESS (medium) */); // sub_140961dd0
 };
 

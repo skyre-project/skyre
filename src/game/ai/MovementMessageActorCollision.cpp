@@ -18,7 +18,7 @@ extern "C" void crt_Init_thread_header(void* guard);
 
 // sub_1407a6de0  name: MovementMessageActorCollision::`scalar deleting destructor'  // src: LE_MAP (??_GMovementMessageActorCollision@@UAEPAXI@Z, matched by vtable slot 0x0 of MovementMessageActorCollision)
 // sub_1407a6de0: MovementMessageActorCollision scalar deleting destructor (vtbl store, base dtor, optional delete of 0x18 bytes)
-MovementMessageActorCollision* MovementMessageActorCollision::DeletingDtor(char deleteFlags /* src: GUESS (medium) */) {
+MovementMessageActorCollision* MovementMessageActorCollision::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(1407a6de0);
     *((void**)this) = MovementMessageActorCollision_vftable;
     MovementMessage_dtor(this);  // src: GUESS (low)

@@ -44,7 +44,7 @@ struct QueuedPromoteQuestTask : public QueuedPromoteReferencesTask {
     clib::BSTArray<void> locationReferencesArray; // 58  BSTArray<void>  // src: FO4_PDB +0x58 (old: unk58)
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD QueuedPromoteQuestTask* DeletingDtor(char flag /* src: GUESS (medium) */);       // sub_1403ded70
+    SKD_METHOD QueuedPromoteQuestTask* DeletingDtor(unsigned int flag /* src: GUESS (medium) */);       // sub_1403ded70
     SKD_METHOD unsigned AddValueToKeyedArray(int value /* src: GUESS (medium) */, BGSLocation* key /* src: GUESS (medium) */); // sub_1403def40
     SKD_METHOD long long Finish_1403df6e0();            // sub_1403df6e0
     SKD_METHOD int* Run_1403e0a50();                    // sub_1403e0a50

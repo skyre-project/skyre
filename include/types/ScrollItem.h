@@ -188,7 +188,7 @@ struct ScrollItem : public SpellItem, public TESModelTextureSwap, public BGSDest
     // ---- class methods (classhdr.py) ----
     SKD_METHOD ScrollItem* Construct();                 // sub_140154800
     SKD_METHOD __int64 InitItemImpl_140154940();        // sub_140154940
-    SKD_METHOD ScrollItem* DeletingDtor(char a2);       // sub_140154c60
+    SKD_METHOD ScrollItem* DeletingDtor(unsigned int a2);       // sub_140154c60
 };
 
 static_assert(sizeof(ScrollItem) == 0x168, "ScrollItem layout");

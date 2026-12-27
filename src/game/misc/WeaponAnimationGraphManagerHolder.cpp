@@ -165,7 +165,7 @@ long long WeaponAnimationGraphManagerHolder::SetManagerAsDependent(char* source 
 }
 
 // sub_1405572c0  name: WeaponAnimationGraphManagerHolder::~WeaponAnimationGraphManagerHolder  // src: COMMONLIB (vtable slot 0x0: virtual ~IAnimationGraphManagerHolder())
-WeaponAnimationGraphManagerHolder* WeaponAnimationGraphManagerHolder::DeletingDtor(char flags) {
+WeaponAnimationGraphManagerHolder* WeaponAnimationGraphManagerHolder::DeletingDtor(unsigned int flags) {
     SKD_FN(1405572c0);
     ((void**)this)[0] = WeaponAnimationGraphManagerHolder_vftable;
     BSAnimationGraphManager* animationGraphManager = this->animationGraphManager;

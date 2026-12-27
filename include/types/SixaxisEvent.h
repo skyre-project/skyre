@@ -33,7 +33,7 @@ struct SixaxisEvent : public IDEvent {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD SixaxisEvent* Construct_1407b1380();     // sub_1407b1380
-    SKD_METHOD SixaxisEvent* DeletingDtor(char flags /* src: GUESS (high) */);       // sub_1407b1d30
+    SKD_METHOD SixaxisEvent* DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_1407b1d30
 };
 
 static_assert(sizeof(SixaxisEvent) == 0x90, "SixaxisEvent layout");

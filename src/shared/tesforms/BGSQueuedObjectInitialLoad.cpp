@@ -93,7 +93,7 @@ void* BGSQueuedObjectInitialLoad::Perform(long long arg2 /* src: GUESS (low) unu
 }
 
 // sub_14051c240  name: BGSQueuedObjectInitialLoad::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of BGSQueuedTerrainUpdate; 3 of 3 other functions with a known name in this slot have it; the LE vtable of the class too)
-BGSQueuedObjectInitialLoad* BGSQueuedObjectInitialLoad::DeletingDtor(char freeSelf /* src: GUESS (medium) */) {
+BGSQueuedObjectInitialLoad* BGSQueuedObjectInitialLoad::DeletingDtor(unsigned int freeSelf /* src: GUESS (medium) */) {
     SKD_FN(14051c240);
     Struct_14051b430* refHolder = this->newBlock;  // src: GUESS (medium) (refcounted member at +0x18)
     if (refHolder) {

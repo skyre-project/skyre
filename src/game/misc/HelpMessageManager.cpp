@@ -257,7 +257,7 @@ BSEventNotifyControl HelpMessageManager::ProcessEvent(void** objRef /* src: GUES
 
 // sub_14093c160  name: HelpMessageManager::`scalar deleting destructor'  // src: LE_MAP (??_GHelpMessageManager@@UAEPAXI@Z, matched by vtable slot 0x0 of HelpMessageManager)
 // sub_14093c160: scalar deleting dtor for BSTEventSink<InputEvent*>; runs member dtors, resets vptr and global, frees if flag bit0 set.
-HelpMessageManager* HelpMessageManager::DeletingDtor(char deleteFlags /* src: GUESS (medium) */) {
+HelpMessageManager* HelpMessageManager::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(14093c160);
     BSTArray_BSFixedString_dtor((char**)((void**)this + 5));
     sub_14093b8a0((void**)this + 2);

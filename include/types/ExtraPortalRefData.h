@@ -35,7 +35,7 @@ struct ExtraPortalRefData : public BSExtraData {
     PortalLinkedRefData* data;                // 10
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD void* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_14017d5d0
+    SKD_METHOD void* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_14017d5d0
     SKD_METHOD void** Destruct();                       // sub_1401863d0
     SKD_METHOD unsigned int IsNotEqual_140186420(BSExtraData* rhs); // sub_140186420
 };

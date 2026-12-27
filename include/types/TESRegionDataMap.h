@@ -50,7 +50,7 @@ struct TESRegionDataMap : public TESRegionData {
     SKD_METHOD void** Construct_140251de0();            // sub_140251de0
     SKD_METHOD TESRegionDataMap* ConstructSelf_140251e70(); // sub_140251e70
     SKD_METHOD void BlendInto(TESRegionData* src, int aiTotalBlending /* name src: FO4_PDB */);          // sub_140251f50
-    SKD_METHOD TESRegionDataMap* DeletingDtor(char flags);       // sub_1402520c0
+    SKD_METHOD TESRegionDataMap* DeletingDtor(unsigned int flags);       // sub_1402520c0
     SKD_METHOD char LoadRegionDataMap(TESFile* apFile /* name src: FO4_PDB */); // sub_140251e10
 };
 

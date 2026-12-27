@@ -431,7 +431,7 @@ unsigned BSPathingRequest::FillPathingRecord(Struct_1411cbfd0* outRecord /* src:
 }
 
 // sub_1411cc160  name: BSPathingRequest::~BSPathingRequest  // src: COMMONLIB (vtable slot 0x0: virtual ~BSPathingRequest())
-BSPathingRequest* BSPathingRequest::DeletingDtor(char flags /* src: GUESS (low) */) {
+BSPathingRequest* BSPathingRequest::DeletingDtor(unsigned int flags /* src: GUESS (low) */) {
     SKD_FN(1411cc160);
     // Stores the vtable pointer at offset 0, then tears down members from highest offset down.
     *((void**)this) = BSPathingRequest_vftable;

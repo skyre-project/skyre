@@ -31,7 +31,7 @@ struct AttackStopHandler : public IHandlerFunctor {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD char executeHandler(Actor* obj /* src: GUESS (low) */); // sub_1407cc650
-    SKD_METHOD AttackStopHandler* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_1407d39a0
+    SKD_METHOD AttackStopHandler* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1407d39a0
 };
 
 static_assert(sizeof(AttackStopHandler) == 0x10, "AttackStopHandler layout");

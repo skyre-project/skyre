@@ -39,7 +39,7 @@ struct IOTask : public BSTask {
     // flat union member was: const IOTask_vtbl* vtbl;                      // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD IOTask* DeletingDtor(char deleteFlags /* src: GUESS (medium) */);       // sub_14019bf20
+    SKD_METHOD IOTask* DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */);       // sub_14019bf20
 };
 
 static_assert(sizeof(IOTask) == 0x18, "IOTask layout");

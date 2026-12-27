@@ -397,7 +397,7 @@ long long IOManager::InitFlagWrapper() {
 
 // sub_140fc73e0  name: IOManager::`scalar deleting destructor'  // src: LE_MAP (??_GIOManager@@UAEPAXI@Z, matched by vtable slot 0x0 of IOManager)
 // IOManager deleting destructor: resets vptr, tears down members at +0xE0/+0xC0/+0xD0, base dtor, optional delete(0x128).
-IOManager* IOManager::DeletingDtor(char freeMemory /* src: GUESS (medium) (bit 0 gates the delete call) */) {
+IOManager* IOManager::DeletingDtor(unsigned int freeMemory /* src: GUESS (medium) (bit 0 gates the delete call) */) {
     SKD_FN(140fc73e0);
     (*(void**)this) = IOManager_vftable;
     SynchronizedPriorityQueue* child = this->postProcessQueue;  // src: GUESS (low)

@@ -82,7 +82,7 @@ void TESPatrolPackageData::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer /* name 
 
 // sub_1404a1350  name: TESPatrolPackageData::`scalar deleting destructor'  // src: LE_MAP (??_GTESPatrolPackageData@@UAEPAXI@Z, matched by vtable slot 0x0 of TESPatrolPackageData)
 // TESPackageData scalar deleting destructor: set vtable, optionally free (size 0x10), return this.
-TESPatrolPackageData* TESPatrolPackageData::DeletingDtor(char deleteFlags /* src: GUESS (high) */) {
+TESPatrolPackageData* TESPatrolPackageData::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(1404a1350);
     (*(void**)this) = TESPackageData_vftable;
     if ((deleteFlags & 1) != 0)

@@ -41,7 +41,7 @@ struct TESHealthForm : public BaseFormComponent {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD long long Copy(BaseFormComponent* baseComp /* src: GUESS (medium) */); // sub_1401e8500
-    SKD_METHOD TESHealthForm* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_1401e8570
+    SKD_METHOD TESHealthForm* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1401e8570
     SKD_METHOD unsigned int GetHealth(); // sub_1401e85a0
 };
 

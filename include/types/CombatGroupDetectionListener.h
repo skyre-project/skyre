@@ -37,7 +37,7 @@ struct CombatGroupDetectionListener : public DetectionListener {
     void* combatGroup;                        // 10  // src: FO4_PDB +0x10 (old: unk10)
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD void* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_140822b60
+    SKD_METHOD void* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140822b60
 };
 
 static_assert(sizeof(CombatGroupDetectionListener) == 0x18, "CombatGroupDetectionListener layout");

@@ -33,7 +33,7 @@ struct FxResponseArgsList : public FxResponseArgsBase {
     uint64_t unk18;                           // 18  std::uint64_t
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD FxResponseArgsList* DeletingDtor(char freeSelf /* src: GUESS (medium) */);       // sub_140904ce0
+    SKD_METHOD FxResponseArgsList* DeletingDtor(unsigned int freeSelf /* src: GUESS (medium) */);       // sub_140904ce0
     SKD_METHOD FxResponseArgsList* Construct();           // sub_1409725e0
 };
 

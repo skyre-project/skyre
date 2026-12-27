@@ -311,7 +311,7 @@ void BSLightingShaderMaterialEye::LoadBinary(NiStream* kStream /* name src: FO4_
 }
 
 // sub_141528d90  name: BSLightingShaderMaterialEye::~BSLightingShaderMaterialEye  // src: COMMONLIB (vtable slot 0x0: ~BSLightingShaderMaterialEye() override)
-BSLightingShaderMaterialEye* BSLightingShaderMaterialEye::DeletingDtor(char flags /* src: GUESS (medium) */) {
+BSLightingShaderMaterialEye* BSLightingShaderMaterialEye::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(141528d90);
     try {
         *(void**)this = BSLightingShaderMaterialEye_vftable;

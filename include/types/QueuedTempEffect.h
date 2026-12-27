@@ -50,7 +50,7 @@ struct QueuedTempEffect : public IOTask {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD bool Update();                           // sub_140194c20
     SKD_METHOD unsigned int GetDebugName(char* buf /* src: GUESS (medium) */, unsigned int size /* src: GUESS (medium) */); // sub_140194c70
-    SKD_METHOD QueuedTempEffect* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_14019c2f0
+    SKD_METHOD QueuedTempEffect* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_14019c2f0
     SKD_METHOD void* Construct_140194b90(void* effect, uint8_t priority); // sub_140194b90
 };
 

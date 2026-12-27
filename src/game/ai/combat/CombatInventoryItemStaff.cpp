@@ -26,7 +26,7 @@ extern "C" void crt_Init_thread_header(void* guard);
 
 // sub_14083bc50  name: CombatInventoryItemStaff::~CombatInventoryItemStaff  // src: COMMONLIB (vtable slot 0x0: ~CombatInventoryItemStaff() override)
 // Scalar deleting destructor for a 0x50-byte object: runs dtor, frees if flags&1, returns this.
-CombatInventoryItemStaff* CombatInventoryItemStaff::DeletingDtor(char flags /* src: GUESS (medium) */) {
+CombatInventoryItemStaff* CombatInventoryItemStaff::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14083bc50);
     // base dtor first, then optional free with the object's 0x50 size
     ((CombatInventoryItem*)this)->Destruct();

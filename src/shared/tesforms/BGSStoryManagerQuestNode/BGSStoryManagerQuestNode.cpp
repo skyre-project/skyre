@@ -526,7 +526,7 @@ void BGSStoryManagerQuestNode::LoadGame(BGSLoadFormBuffer* buf /* src: GUESS (me
 
 // sub_140539190  name: BGSStoryManagerQuestNode::~BGSStoryManagerQuestNode  // src: COMMONLIB (vtable slot 0x0: ~BGSStoryManagerQuestNode() override)
 // Deleting-dtor body for BGSStoryManagerNodeBase-derived object: tears down members, resets vptr, optionally frees.
-BGSStoryManagerQuestNode* BGSStoryManagerQuestNode::DeletingDtor(unsigned char deleteFlags /* src: GUESS (high) */) {
+BGSStoryManagerQuestNode* BGSStoryManagerQuestNode::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(140539190);
     // childrenLastRun array: release storage if allocated, then reset its header
     if (this->childrenLastRun.data) {

@@ -19,7 +19,7 @@ extern "C" GuardActorPackageData* GuardActorPackageData_ctor(void* mem);
 
 // sub_1404a21e0  name: ActorPackageData::`scalar deleting destructor'  // src: LE_MAP (??_GActorPackageData@@UAEPAXI@Z, matched by vtable slot 0x0 of ActorPackageData)
 // sub_1404a21e0: calls sub_1406e0fe0(this); if (flag & 1) sub_1415a743c(this, 8); returns this.
-ActorPackageData* ActorPackageData::DeletingDtor(char flags /* src: GUESS (low) */) {
+ActorPackageData* ActorPackageData::DeletingDtor(unsigned int flags /* src: GUESS (low) */) {
     SKD_FN(1404a21e0);
     ActorPackageData_dtor(this);
     if ((flags & 1) != 0)

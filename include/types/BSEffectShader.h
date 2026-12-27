@@ -55,7 +55,7 @@ struct BSEffectShader : public BSShader {
     SKD_METHOD void SetupMaterial(const BSEffectShaderMaterial* material /* src: GUESS (high) */);           // sub_141556c40
     SKD_METHOD int64_t SetupGeometry(char* a2__p);           // sub_141557090
     SKD_METHOD void* RestoreGeometry(void* stateRef__p /* src: GUESS (low) */, unsigned char stateBits /* src: GUESS (low) */);  // sub_141557f50
-    SKD_METHOD BSEffectShader* DeletingDtor(char flags /* src: GUESS (high) */);       // sub_141558850
+    SKD_METHOD BSEffectShader* DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_141558850
     SKD_METHOD void SetupGeometryMembrane(uint64_t geom /* src: GUESS (medium) */, const void* worldMtx /* src: GUESS (low) */, const void* viewMtx /* src: GUESS (low) */, const void* projMtx /* src: GUESS (low) */, uint64_t lightData /* src: GUESS (low) */, uint64_t vsConst /* src: GUESS (medium) */, uint64_t psConst /* src: GUESS (medium) */, bool skipStates /* src: GUESS (low) */);   // sub_141558160
     SKD_METHOD char LoadShaders(BSIStream* context /* src: GUESS (low) */); // sub_141556810
     static SKD_METHOD void GetTechniqueName_141558590(unsigned int flags /* src: GUESS (high) */, char* buf /* src: GUESS (high) */, unsigned int bufSize /* src: GUESS (high) */); // sub_141558590

@@ -40,7 +40,7 @@ struct HelpMessageManager : public BSTSingletonSDM, public BSTEventSink {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void sub_140931d60();                    // sub_140931d60
     SKD_METHOD BSEventNotifyControl ProcessEvent(void** objRef /* src: GUESS (low) */);             // sub_140931e80
-    SKD_METHOD HelpMessageManager* DeletingDtor(char deleteFlags /* src: GUESS (medium) */);       // sub_14093c160
+    SKD_METHOD HelpMessageManager* DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */);       // sub_14093c160
     SKD_METHOD void LoadItemAndStringArrays(BGSLoadGameBuffer* buf /* src: GUESS (high) */); // sub_140931ab0
     SKD_METHOD void AddHelpMessage(void* const* key1 /* src: GUESS (medium) */, void* const* key2 /* src: GUESS (medium) */, float scale /* src: GUESS (low) */, float weight /* src: GUESS (low) */, int prio /* src: GUESS (low) */); // sub_1409311c0
     SKD_METHOD void EndCurrentShowing();                // sub_140931e30

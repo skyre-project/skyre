@@ -104,7 +104,7 @@ struct BSWindModifier : public NiPSysModifier {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BSWindModifier* Ctor();                  // sub_140fd8d90
-    SKD_METHOD BSWindModifier* DeletingDtor(char flags /* src: GUESS (high) */);       // sub_140fd8f50
+    SKD_METHOD BSWindModifier* DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_140fd8f50
     SKD_METHOD unsigned int CopyMembers_140fd8ba0(void* apDest__p, NiCloningProcess* arCloneData /* name src: FO4_PDB */); // sub_140fd8ba0
     static SKD_METHOD BSWindModifier* CreateObject();   // sub_140fd8d00
     static SKD_METHOD void SetWind(float scale /* src: GUESS (medium) */, float angle /* src: GUESS (medium) */, float unused /* src: GUESS (low) */); // sub_140fd8dd0

@@ -130,7 +130,7 @@ struct NiPSysEmitterInitialRadiusCtlr : public NiPSysModifierFloatCtlr {
     SKD_METHOD NiPSysEmitterInitialRadiusCtlr* Construct_140fae5c0(const char* name /* src: GUESS (medium) */); // sub_140fae5c0
     SKD_METHOD NiPSysEmitterInitialRadiusCtlr* Construct_140fae5f0(); // sub_140fae5f0
     SKD_METHOD bool InterpTargetIsCorrectType(NiObjectNET* ctx /* src: FO4_PDB */ /* src: GUESS (low) */);           // sub_140fae620
-    SKD_METHOD NiPSysEmitterInitialRadiusCtlr* DeletingDtor(char a2);       // sub_140fae790
+    SKD_METHOD NiPSysEmitterInitialRadiusCtlr* DeletingDtor(unsigned int a2);       // sub_140fae790
     static SKD_METHOD NiPSysEmitterInitialRadiusCtlr* CreateObject(); // sub_140fae510
     static SKD_METHOD NiPSysEmitterInitialRadiusCtlr* Create(); // sub_140fae6e0
 };

@@ -363,7 +363,7 @@ LABEL_13:
 }
 
 // sub_140fc02b0  name: BSPSysInheritVelocityModifier::`scalar deleting destructor'  // src: LE_MAP (??_GBSPSysInheritVelocityModifier@@UAEPAXI@Z, matched by vtable slot 0x0 of BSPSysInheritVelocityModifier)
-BSPSysInheritVelocityModifier* BSPSysInheritVelocityModifier::DeletingDtor(char flags /* src: GUESS (medium) */) {
+BSPSysInheritVelocityModifier* BSPSysInheritVelocityModifier::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140fc02b0);
     // vtable slot 0 (__vftable) is written before the base dtor runs
     (*(void**)this) = BSPSysInheritVelocityModifier_vftable;

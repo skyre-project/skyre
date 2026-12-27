@@ -161,7 +161,7 @@ bool NiPSysInitialRotAngleCtlr::InterpTargetIsCorrectType(NiObjectNET* ctx__p /*
 
 // sub_140fb1f90  name: NiPSysInitialRotAngleCtlr::~NiPSysInitialRotAngleCtlr  // src: FNV_XBOX_PDB (vtable slot 0x0 of NiPSysInitialRotAngleCtlr, by order between named slots)
 // Deleting destructor thunk: run body on this, optionally sized-delete (0x60), return this.
-NiPSysInitialRotAngleCtlr* NiPSysInitialRotAngleCtlr::DeletingDtor(char flags) {
+NiPSysInitialRotAngleCtlr* NiPSysInitialRotAngleCtlr::DeletingDtor(unsigned int flags) {
     SKD_FN(140fb1f90);
     ((NiPSysModifierCtlr*)this)->Destruct();
     if (flags & 1)

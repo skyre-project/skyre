@@ -450,7 +450,7 @@ void NiPSysMeshEmitter::ComputeInitialPositionAndVelocity(void* arg2 /* src: GUE
 
 // sub_140fb4c50  name: NiPSysMeshEmitter::`scalar deleting destructor'  // src: LE_MAP (??_GNiPSysMeshEmitter@@UAEPAXI@Z, matched by vtable slot 0x0 of NiPSysMeshEmitter; was: NiPSysMeshEmitter::~NiPSysMeshEmitter (src: FNV_XBOX_PDB))
 // Teardown for an object holding two NiTArray<NiPointer<>> members; optionally frees itself (flags bit 0).
-NiPSysMeshEmitter* NiPSysMeshEmitter::DeletingDtor(char flags /* src: GUESS (medium) */) {
+NiPSysMeshEmitter* NiPSysMeshEmitter::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140fb4c50);
     NiPSysMeshEmitter* const emitter = this;  // src: GUESS (high) typed view of the object
     emitter->skinnedEmitterData.__vftable = NiTArray_NiPointer_NiGeometry_NiTNewInterface_NiPointer_NiGeometry_vftable;

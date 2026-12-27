@@ -5372,7 +5372,7 @@ void TESObjectCELL::CreateLoadedData() {
 
 // sub_1402d39c0  name: TESObjectCELL::~TESObjectCELL  // src: COMMONLIB (vtable slot 0x0: ~TESObjectCELL() override)
 // sub_1402d39c0: call sub_1402b7f10(this); if (flag & 1) sub_1415a743c(this, 0x148); return this
-TESObjectCELL* TESObjectCELL::DeletingDtor(char a2) {
+TESObjectCELL* TESObjectCELL::DeletingDtor(unsigned int a2) {
     SKD_FN(1402d39c0);
     this->ReleaseMembers();
     if ((a2 & 1) != 0)

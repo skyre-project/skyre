@@ -142,7 +142,7 @@ void* BGSPrimitiveBox::MakeMultiBoundShape(const float* akAngle /* name src: FO4
 
 // sub_1402139f0  name: BGSPrimitiveBox::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of BGSPrimitive; the LE vtable of the class has the same number of slots and this function there; 2 of 2 other sourced functions in this slot have the name)
 // BGSPrimitive scalar deleting dtor: set vtable, optionally free (size 0x18), return this.
-BGSPrimitiveBox* BGSPrimitiveBox::DeletingDtor(char flags) {
+BGSPrimitiveBox* BGSPrimitiveBox::DeletingDtor(unsigned int flags) {
     SKD_FN(1402139f0);
     *(char**)this = BGSPrimitive_vftable;
     if ((flags & 1) != 0)

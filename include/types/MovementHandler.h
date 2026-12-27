@@ -40,7 +40,7 @@ struct MovementHandler : public PlayerInputHandler {
     // flat union member was: const MovementHandler_vtbl* vtbl;             // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD MovementHandler* DeletingDtor(char deleteFlags /* src: GUESS (medium) */);       // sub_1407b1c10
+    SKD_METHOD MovementHandler* DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */);       // sub_1407b1c10
     SKD_METHOD void HandleEvent(float* obj /* src: GUESS (low) */, Struct_1407b37c0* out /* src: GUESS (low) */);   // sub_1407b37c0
 };
 

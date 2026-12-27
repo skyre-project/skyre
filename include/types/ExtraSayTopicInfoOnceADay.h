@@ -37,7 +37,7 @@ struct ExtraSayTopicInfoOnceADay : public BSExtraData {
     SKD_METHOD ExtraSayTopicInfoOnceADay* Construct_140186b80(); // sub_140186b80
     SKD_METHOD ExtraSayTopicInfoOnceADay* Construct_140186c10(long long entry /* src: GUESS (low) */); // sub_140186c10
     SKD_METHOD void** Destruct();                       // sub_140186d10
-    SKD_METHOD ExtraSayTopicInfoOnceADay* DeletingDtor(char freeSelf /* src: GUESS (medium) */);       // sub_14018fac0
+    SKD_METHOD ExtraSayTopicInfoOnceADay* DeletingDtor(unsigned int freeSelf /* src: GUESS (medium) */);       // sub_14018fac0
 };
 
 static_assert(sizeof(ExtraSayTopicInfoOnceADay) == 0x18, "ExtraSayTopicInfoOnceADay layout");

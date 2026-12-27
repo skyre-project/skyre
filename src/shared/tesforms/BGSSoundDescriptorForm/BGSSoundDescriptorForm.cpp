@@ -372,7 +372,7 @@ char BGSSoundDescriptorForm::DoResolve(Struct_14032a830* resolution /* src: GUES
 
 // sub_14032ab60  name: BGSSoundDescriptorForm::~BGSSoundDescriptorForm  // src: COMMONLIB (vtable slot 0x0: ~BGSSoundDescriptorForm() override)
 // sub_14032ab60: BGSSoundDescriptorForm teardown; unregisters from sound table, base dtor, optional free (flags&1).
-BGSSoundDescriptorForm* BGSSoundDescriptorForm::DeletingDtor(char flags /* src: GUESS (medium) */) {
+BGSSoundDescriptorForm* BGSSoundDescriptorForm::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14032ab60);
     unsigned descKey;  // src: GUESS (medium) sound type key read from the descriptor
     BGSSoundDescriptor* descriptor;  // src: GUESS (medium) the attached sound descriptor

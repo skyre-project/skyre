@@ -7,7 +7,7 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 
 // sub_1402857c0  name: IFadeDoneCallback::`scalar deleting destructor'  // src: LE_MAP (??_GIFadeDoneCallback@@UAEPAXI@Z, matched by vtable slot 0x0 of IFadeDoneCallback)
 // IFadeDoneCallback scalar deleting dtor: set vptr, optionally free(this, 0x10), return this.
-IFadeDoneCallback* IFadeDoneCallback::DeletingDtor(char flags /* src: GUESS (medium) */) {
+IFadeDoneCallback* IFadeDoneCallback::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1402857c0);
     *(void**)this = IFadeDoneCallback_vftable;
     // bit 0 of flags requests freeing the 0x10-byte object

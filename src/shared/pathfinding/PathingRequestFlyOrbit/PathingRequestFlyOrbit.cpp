@@ -85,7 +85,7 @@ void PathingRequestFlyOrbit::Save(BSPathingStreamWrite* writer /* src: FO4_PDB *
 
 // sub_1404f76e0  name: PathingRequestFlyOrbit::~PathingRequestFlyOrbit  // src: GUESS (confidence: medium) (deleting-dtor wrapper, frees 0x140 bytes)
 // Deleting-style wrapper: run base teardown, optionally free 0x140-byte block, return this.
-PathingRequestFlyOrbit* PathingRequestFlyOrbit::DeletingDtor(char freeFlag /* src: GUESS (high) */) {
+PathingRequestFlyOrbit* PathingRequestFlyOrbit::DeletingDtor(unsigned int freeFlag /* src: GUESS (high) */) {
     SKD_FN(1404f76e0);
     PathingRequest_dtor(this);  // src: GUESS (low)
     if ((freeFlag & 1) != 0)

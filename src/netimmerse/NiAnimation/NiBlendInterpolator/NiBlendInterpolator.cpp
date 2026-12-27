@@ -800,7 +800,7 @@ NiBlendInterpolator* NiBlendInterpolator::Construct_140f5ccf0() {
 
 // sub_140f68630  name: NiBlendInterpolator::ScalarDeletingDtor  // src: GUESS (confidence: medium) (calls base dtor sub_140f5c300, then frees 0x48-byte object when flags bit0 set)
 // sub_140f68630: scalar deleting destructor (base dtor, then sized free if bit0 of flags)
-NiBlendInterpolator* NiBlendInterpolator::ScalarDeletingDtor(char flags /* src: GUESS (high) */) {
+NiBlendInterpolator* NiBlendInterpolator::ScalarDeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(140f68630);
     this->Destruct();  // src: GUESS (low)
     // bit0 of flags requests the sized delete (0x48 bytes) after the base destructor runs

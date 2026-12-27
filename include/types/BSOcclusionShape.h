@@ -98,7 +98,7 @@ struct BSOcclusionShape : public NiObject {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BSOcclusionShape* Construct();           // sub_140fdb650
-    SKD_METHOD BSOcclusionShape* DeletingDtor(char freeFlag /* src: GUESS (medium) */);       // sub_140fdc610
+    SKD_METHOD BSOcclusionShape* DeletingDtor(unsigned int freeFlag /* src: GUESS (medium) */);       // sub_140fdc610
     static SKD_METHOD char TestLineSegmentAllPlanes(float* akPoint0 /* name src: FO4_PDB */, float* akPoint1 /* name src: FO4_PDB */, float* akPlane0 /* name src: FO4_PDB */, Struct_140fdb980* akPlanes /* name src: FO4_PDB */); // sub_140fdb830
     static SKD_METHOD unsigned char TestQuadVisible(Struct_140fdb980* volume /* src: GUESS (high) */, float* quad /* src: GUESS (high) */, bool* outside /* src: GUESS (medium) */); // sub_140fdb980
 };

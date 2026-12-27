@@ -34,7 +34,7 @@ struct ExtraActorCause : public BSExtraData {
     ActorCause* actorCause;                   // 10  NiPointer<ActorCause>
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD ExtraActorCause* DeletingDtor(char flags);       // sub_14017c180
+    SKD_METHOD ExtraActorCause* DeletingDtor(unsigned int flags);       // sub_14017c180
 };
 
 static_assert(sizeof(ExtraActorCause) == 0x18, "ExtraActorCause layout");

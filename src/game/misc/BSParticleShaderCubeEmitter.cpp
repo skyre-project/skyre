@@ -18,7 +18,7 @@ extern "C" float DAT_14331c460;
 
 // sub_1402a0b60  name: BSParticleShaderCubeEmitter::~BSParticleShaderCubeEmitter  // src: COMMONLIB (vtable slot 0x0: ~BSParticleShaderCubeEmitter() override)
 // sub_1402a0b60: call sub_1415355b0; if (flags & 1) sub_1415a743c(obj, 0xfe0); return obj
-BSParticleShaderCubeEmitter* BSParticleShaderCubeEmitter::DeletingDtor(char flags /* src: GUESS (medium) */) {
+BSParticleShaderCubeEmitter* BSParticleShaderCubeEmitter::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1402a0b60);
     BSParticleShaderEmitter_dtor_355b0((BSParticleShaderEmitter*)this);  // src: GUESS (low)
     if (flags & 1)  // scalar deleting destructor: free when bit 0 is set

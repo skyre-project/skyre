@@ -323,7 +323,7 @@ void* BGSPerkRankArray::AllocatePerkRankArray(unsigned int auiCount /* name src:
 
 // sub_1401db650  name: BGSPerkRankArray::~BGSPerkRankArray  // src: COMMONLIB (vtable slot 0x0: ~BGSPerkRankArray() override)
 // sub_1401db650: scalar deleting dtor for BGSPerkRankArray/BaseFormComponent (vptr reset, base dtor, optional sized delete 0x18)
-BGSPerkRankArray* BGSPerkRankArray::DeletingDtor(char flags /* src: GUESS (medium) */) {
+BGSPerkRankArray* BGSPerkRankArray::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1401db650);
     try {
         *(void**)this = BGSPerkRankArray_vftable;

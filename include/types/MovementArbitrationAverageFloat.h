@@ -28,7 +28,7 @@ struct MovementArbitrationAverageFloat : public MovementArbitrationAverage {
     // flat union member was: const MovementArbitrationAverageFloat_vtbl* vtbl; // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD MovementArbitrationAverageFloat* DeletingDtor(char deleteFlags /* src: GUESS (medium) */);       // sub_1411fdb80
+    SKD_METHOD MovementArbitrationAverageFloat* DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */);       // sub_1411fdb80
 };
 
 static_assert(sizeof(MovementArbitrationAverageFloat) == 0x10, "MovementArbitrationAverageFloat layout");

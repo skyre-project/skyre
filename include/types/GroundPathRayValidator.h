@@ -31,7 +31,7 @@ struct GroundPathRayValidator : public ISmoothingRayValidator {
     // flat union member was: const GroundPathRayValidator_vtbl* vtbl;      // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD GroundPathRayValidator* DeletingDtor(char deleteFlags /* src: GUESS (medium) */);       // sub_141243ba0
+    SKD_METHOD GroundPathRayValidator* DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */);       // sub_141243ba0
     SKD_METHOD bool ValidateZDelta_141241420(float* origin /* src: GUESS (medium) */, float* target /* src: GUESS (medium) */); // sub_141241420
     SKD_METHOD bool ValidateCastResult_141241490(void* a2__p, void* a3__p); // sub_141241490
 };

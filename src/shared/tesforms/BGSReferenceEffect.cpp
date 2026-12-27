@@ -166,7 +166,7 @@ unsigned int BGSReferenceEffect::InitItemImpl_14029eb40() {
 
 // sub_14029ed80  name: BGSReferenceEffect::~BGSReferenceEffect  // src: COMMONLIB (vtable slot 0x0: ~BGSReferenceEffect() override)
 // BGSReferenceEffect scalar deleting destructor: set vtable, base dtor, optional free(0x38).
-BGSReferenceEffect* BGSReferenceEffect::DeletingDtor(char flags /* src: GUESS (medium) */) {
+BGSReferenceEffect* BGSReferenceEffect::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14029ed80);
     *((void**)this) = BGSReferenceEffect_vftable;
     this->Destruct();

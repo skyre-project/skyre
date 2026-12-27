@@ -21,7 +21,7 @@ extern "C" void operator_delete_sized(void*);  // 1415a743c
 
 // sub_1409925d0  name: UIMessageDataPtr<Actor>::`scalar deleting destructor'  // src: LE_MAP (??_G?$UIMessageDataPtr@VActor@@@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$UIMessageDataPtr@VActor@@)
 // sub_1409925d0: IUIMessageData dtor body (release payload at +0x10, set vtable, optional free when a2&1)
-void* UIMessageDataPtr::DeletingDtor(char flags /* src: GUESS (medium) */) {
+void* UIMessageDataPtr::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1409925d0);
     try {
         UIMessageDataPtr* self = this;  // src: GUESS (medium) (alias of the message object)

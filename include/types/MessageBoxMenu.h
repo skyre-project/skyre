@@ -54,7 +54,7 @@ struct MessageBoxMenu : public IMenu {
     SKD_METHOD long long Accept_140962e80(FxDelegateHandler__CallbackProcessor* processor /* src: GUESS (high) */); // sub_140962e80
     SKD_METHOD int ProcessMessage_140963050(UIMessage* message /* src: GUESS (medium) */); // sub_140963050
     SKD_METHOD void RemoveMessageFromQueue(MessageBoxData* message /* src: GUESS (medium) */); // sub_140963410
-    SKD_METHOD IMenu* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_140964150
+    SKD_METHOD IMenu* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140964150
     SKD_METHOD void ShowMessage();                      // sub_140963530
     SKD_METHOD unsigned char QueueMessage();            // sub_140962a90
     static SKD_METHOD void buttonPress(FxDelegateArgs* self /* src: GUESS (low) */); // sub_140962f50

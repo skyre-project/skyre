@@ -38,7 +38,7 @@ struct BSNavmeshInfoMap : public BSTSingletonExplicit {
     // flat union member was: const BSNavmeshInfoMap_vtbl* vtbl;            // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BSNavmeshInfoMap* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_1411f01d0
+    SKD_METHOD BSNavmeshInfoMap* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1411f01d0
     SKD_METHOD void TraverseConnectedNavmeshInfos(void* seed__p, void* visitor /* src: GUESS (medium) */); // sub_1411ef920
     SKD_METHOD BSNavmeshInfoMap* Construct_1411ef8d0(); // sub_1411ef8d0
     SKD_METHOD __int64 FindPreferredConnectedNavmeshInfosFromPoint(Struct_14120a0b0* item /* src: GUESS (medium) */, void* userData__p, float radius /* src: GUESS (medium) */, void* infoArray__p); // sub_1411eff00

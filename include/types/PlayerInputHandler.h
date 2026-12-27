@@ -43,7 +43,7 @@ struct PlayerInputHandler {
     uint32_t pad0C;                           // 0C  std::uint32_t
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD PlayerInputHandler* DeletingDtor(char flag);       // sub_14055d4b0
+    SKD_METHOD PlayerInputHandler* DeletingDtor(unsigned int flag);       // sub_14055d4b0
 };
 
 static_assert(sizeof(PlayerInputHandler) == 0x10, "PlayerInputHandler layout");

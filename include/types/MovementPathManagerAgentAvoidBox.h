@@ -84,7 +84,7 @@ struct MovementPathManagerAgentAvoidBox : public MovementPathManagerAgent {
     SKD_METHOD void ClearPath();                        // sub_14122f8f0
     SKD_METHOD __int64 SaveGame(PathingStreamSaveGame* visitor /* src: GUESS (medium) */); // sub_14122f9e0
     SKD_METHOD void LoadGame(PathingStreamLoadGame* arStream /* name src: FO4_PDB */); // sub_14122fac0
-    SKD_METHOD MovementPathManagerAgentAvoidBox* DeletingDtor(char deleteFlags /* src: GUESS (medium) */);       // sub_141230440
+    SKD_METHOD MovementPathManagerAgentAvoidBox* DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */);       // sub_141230440
     SKD_METHOD unsigned Update();                       // sub_14122fb60
     SKD_METHOD void RegisterWithController_14122f5c0(unsigned long long b); // sub_14122f5c0
     static SKD_METHOD unsigned long long* GetSingleton(); // sub_14122f680

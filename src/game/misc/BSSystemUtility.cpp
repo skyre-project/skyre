@@ -166,7 +166,7 @@ void* BSSystemUtility::Destroy() {
 
 // sub_141599860  name: BSSystemUtility::~BSSystemUtility  // src: COMMONLIB (vtable slot 0x0: virtual ~BSSystemUtility())
 // sub_141599860: BSEventSink<BSGamepadEvent> ctor (vtable store, member init at +8, optional delete with size 0x128)
-BSSystemUtility* BSSystemUtility::DeletingDtor(char flags /* src: GUESS (low) */) {
+BSSystemUtility* BSSystemUtility::DeletingDtor(unsigned int flags /* src: GUESS (low) */) {
     SKD_FN(141599860);
     *((void**)this) = BSTEventSink_BSGamepadEvent_vftable;
     sub_141599770((char*)this + 8);  // src: GUESS (low)

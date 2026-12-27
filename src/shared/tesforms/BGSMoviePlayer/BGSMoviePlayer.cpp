@@ -284,7 +284,7 @@ BSEventNotifyControl BGSMoviePlayer::ProcessEvent(void** head /* src: GUESS (med
 
 // sub_140644b20  name: BGSMoviePlayer::~BGSMoviePlayer  // src: COMMONLIB (vtable slot 0x0: ~BGSMoviePlayer() override)
 // BGSMoviePlayer ctor (+ optional free when flags&1); returns this.
-BGSMoviePlayer* BGSMoviePlayer::DeletingDtor(char freeFlags /* src: GUESS (medium) */) {
+BGSMoviePlayer* BGSMoviePlayer::DeletingDtor(unsigned int freeFlags /* src: GUESS (medium) */) {
     SKD_FN(140644b20);
     try {
         (*(void**)(this)) = BGSMoviePlayer_vftable;

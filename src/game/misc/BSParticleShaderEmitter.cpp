@@ -137,7 +137,7 @@ extern "C" volatile int DAT_14369ac98;
 extern "C" long DAT_14331c620;
 
 // sub_1402a0ba0  name: BSParticleShaderEmitter::~BSParticleShaderEmitter  // src: COMMONLIB (vtable slot 0x0: virtual ~BSParticleShaderEmitter())
-BSParticleShaderEmitter* BSParticleShaderEmitter::DeletingDtor(unsigned char flags /* src: GUESS (medium) */) {
+BSParticleShaderEmitter* BSParticleShaderEmitter::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1402a0ba0);
     BSParticleShaderEmitter_dtor_355b0(this);  // src: GUESS (low)
     if (flags & 1)

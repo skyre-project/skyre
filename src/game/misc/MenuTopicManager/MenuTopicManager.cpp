@@ -1619,7 +1619,7 @@ L51:
 
 // sub_1405f2520  name: MenuTopicManager::~MenuTopicManager  // src: COMMONLIB (vtable slot 0x0: ~MenuTopicManager() override)
 // sub_1405f2520: event-sink class teardown (vptr reset, member dtors, optional delete of 0xd8-byte object)
-MenuTopicManager* MenuTopicManager::DeletingDtor(char deleteFlag /* src: GUESS (medium) */) {
+MenuTopicManager* MenuTopicManager::DeletingDtor(unsigned int deleteFlag /* src: GUESS (medium) */) {
     SKD_FN(1405f2520);
     (*(void**)this) = MenuTopicManager_vftable;
     *(char**)&this->unk08 = MenuTopicManager_vftable_BSTEventSink;

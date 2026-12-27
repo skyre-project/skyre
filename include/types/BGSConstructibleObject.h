@@ -107,7 +107,7 @@ struct BGSConstructibleObject : public TESForm {
     SKD_METHOD void Destruct();                         // sub_14025de00
     SKD_METHOD unsigned int InitItemImpl_14025e2c0();   // sub_14025e2c0
     SKD_METHOD char CanBeCreatedOnWorkbench(char* a2, char a3); // sub_14025e3b0
-    SKD_METHOD BGSConstructibleObject* DeletingDtor(char flag);       // sub_14025e7a0
+    SKD_METHOD BGSConstructibleObject* DeletingDtor(unsigned int flag);       // sub_14025e7a0
     SKD_METHOD float GetCraftingCostScale();            // sub_140421be0
     SKD_METHOD bool CheckRequirementsMet();             // sub_14025e420
     SKD_METHOD char PlayerPassesConditions();           // sub_14025e600

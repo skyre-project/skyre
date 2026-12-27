@@ -1206,7 +1206,7 @@ bool NavMesh::CollapseEdge(unsigned short vA /* src: GUESS (low) */, unsigned sh
 
 // sub_1404c0300  name: NavMesh::~NavMesh  // src: COMMONLIB (vtable slot 0x0: ~NavMesh() override)
 // NavMesh scalar-deleting-style dtor: resets vptrs, releases members, bases dtor, optional free (sub_1404c0300)
-NavMesh* NavMesh::DeletingDtor_1404c0300(char deleteFlags /* src: GUESS (medium) */) {
+NavMesh* NavMesh::DeletingDtor_1404c0300(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(1404c0300);
     NavMesh* const navMesh = this;  // src: GUESS (high) same object as this, typed for the unk110 field
     ((void**)this)[0] = NavMesh_vftable;

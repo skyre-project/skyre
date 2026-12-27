@@ -369,7 +369,7 @@ NiPSysData* NiPSysData::Construct() {
 
 // sub_140fab640  name: NiPSysData::~NiPSysData  // src: COMMONLIB (vtable slot 0x0: ~NiPSysData() override)
 // NiPSysData deleting dtor (sub_140fab640): vtbl store, member releases, base dtor, optional sized free.
-NiPSysData* NiPSysData::DeletingDtor(char flags /* src: GUESS (medium) */) {
+NiPSysData* NiPSysData::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140fab640);
     (*(void**)this) = NiPSysData_vftable;
     NiParticleInfo* particleInfo = this->particleInfo;

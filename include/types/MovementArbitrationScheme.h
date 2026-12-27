@@ -33,10 +33,10 @@ struct MovementArbitrationScheme : public BSIntrusiveRefCounted {
     unsigned char _pad_C[0x4];
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD MovementArbitrationScheme* DeletingDtor_float(char deleteFlag /* src: GUESS (medium) */); // sub_1411fdaf0
-    SKD_METHOD MovementArbitrationScheme* DeletingDtor_BSTSmartPointer(char flags /* src: GUESS (high) */); // sub_1411fdb20
-    SKD_METHOD MovementArbitrationScheme* DeletingDtor_NiPoint3(char flags /* src: GUESS (high) */); // sub_1411fdb50
-    SKD_METHOD MovementArbitrationScheme* DeletingDtor_MovementVector(char flags /* src: GUESS (high) (bit 0 gates the delete call) */); // sub_141250b90
+    SKD_METHOD MovementArbitrationScheme* DeletingDtor_float(unsigned int deleteFlag /* src: GUESS (medium) */); // sub_1411fdaf0
+    SKD_METHOD MovementArbitrationScheme* DeletingDtor_BSTSmartPointer(unsigned int flags /* src: GUESS (high) */); // sub_1411fdb20
+    SKD_METHOD MovementArbitrationScheme* DeletingDtor_NiPoint3(unsigned int flags /* src: GUESS (high) */); // sub_1411fdb50
+    SKD_METHOD MovementArbitrationScheme* DeletingDtor_MovementVector(unsigned int flags /* src: GUESS (high) (bit 0 gates the delete call) */); // sub_141250b90
 };
 
 static_assert(sizeof(MovementArbitrationScheme) == 0x10, "MovementArbitrationScheme layout");

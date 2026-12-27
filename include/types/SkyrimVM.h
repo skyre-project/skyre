@@ -319,7 +319,7 @@ struct SkyrimVM : public BSTSingletonSDM, public BSScript__IFreezeQuery, public 
     SKD_METHOD void ClearAll();                         // sub_1409e3fb0
     SKD_METHOD bool SaveVMState(void* ctx /* src: GUESS (low) */, SaveStorageWrapper* out /* src: GUESS (medium) */); // sub_1409e4c90
     SKD_METHOD bool LoadGameImpl(BSMemStorage* stream /* src: GUESS (medium) */, char* outFlag /* src: GUESS (medium) */); // sub_1409e5840
-    SKD_METHOD SkyrimVM* DeletingDtor(char a2);         // sub_1409f0d90
+    SKD_METHOD SkyrimVM* DeletingDtor(unsigned int a2);         // sub_1409f0d90
     SKD_METHOD bool SaveStackCallback(void* stream__p, void** callbackSlot /* src: GUESS (medium) */); // sub_1409d7080
     SKD_METHOD bool QueuePostRenderCall(void** key /* src: GUESS (medium) */); // sub_1409dae10
     SKD_METHOD __int64 ProcessEvent(TESEquipEvent* evt__p);       // sub_1409dc4a0

@@ -580,7 +580,7 @@ bool BSOcclusionPlane::TestIntersection(float* point /* src: GUESS (medium) */) 
 }
 
 // sub_140fe9bd0  name: BSOcclusionPlane::~BSOcclusionPlane  // src: COMMONLIB (vtable slot 0x0: ~BSOcclusionPlane() override)
-BSOcclusionPlane* BSOcclusionPlane::DeletingDtor(char flags /* src: GUESS (medium) */) {
+BSOcclusionPlane* BSOcclusionPlane::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140fe9bd0);
     *(void**)this = NiRefObject_vftable;
     _InterlockedDecrement(&NiRefObject_ms_uiObjects);

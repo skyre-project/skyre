@@ -34,7 +34,7 @@ struct ExtraEditorID : public BSExtraData {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD ExtraEditorID* Construct(const char* apEditorID /* name src: FO4_PDB */);           // sub_1401561f0
-    SKD_METHOD BSExtraData* DeletingDtor(char freeFlags /* src: GUESS (medium) */);       // sub_140156430
+    SKD_METHOD BSExtraData* DeletingDtor(unsigned int freeFlags /* src: GUESS (medium) */);       // sub_140156430
 };
 
 static_assert(sizeof(ExtraEditorID) == 0x18, "ExtraEditorID layout");

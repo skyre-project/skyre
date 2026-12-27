@@ -31,7 +31,7 @@ struct AnticipateAttackHandler : public IHandlerFunctor {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD char executeHandler(Actor* arActor /* name src: FO4_PDB */, unsigned long long* arPayload /* name src: FO4_PDB */);               // sub_1407ccd50
-    SKD_METHOD AnticipateAttackHandler* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_1407d38e0
+    SKD_METHOD AnticipateAttackHandler* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1407d38e0
 };
 
 static_assert(sizeof(AnticipateAttackHandler) == 0x10, "AnticipateAttackHandler layout");

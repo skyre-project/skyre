@@ -121,7 +121,7 @@ struct TESObject : public TESForm {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD TESObject* Construct();                  // sub_140275af0
-    SKD_METHOD TESObject* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_1402791c0
+    SKD_METHOD TESObject* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1402791c0
     SKD_METHOD long long FindGeometryByName(const char* cpName /* name src: FO4_PDB */); // sub_140275fa0
     SKD_METHOD int GetScaledModelFileName(TESObjectREFR* ref /* src: GUESS (medium) */, char* dst /* src: GUESS (high) */); // sub_1402760a0
     SKD_METHOD int GetLODFlatFileName(TESObjectREFR* ref /* src: GUESS (low) */, char* outPath /* src: GUESS (high) */); // sub_140276140

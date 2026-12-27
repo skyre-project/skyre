@@ -45,7 +45,7 @@ void BSResource___A0x5f811faa__LooseFileStreamBase::Destruct_140ed5610() {
 // sub_140ed58c0  name: LooseFileStreamBase::~LooseFileStreamBase  // src: GUESS (confidence: high) (calls base dtor sub_140ed5610, then frees 0x30-byte object when flag bit 0 is set)
 // sub_140ed58c0 -- deleting destructor of a 0x30-byte BSResource stream base (LooseFileStreamBase): runs the
 // base destructor sub_140ed5610 and, if bit 0 of the flag is set, frees the 0x30-byte object. Returns this.
-BSResource___A0x5f811faa__LooseFileStreamBase* BSResource___A0x5f811faa__LooseFileStreamBase::Destruct_140ed58c0(char flags /* src: GUESS (medium) */) {
+BSResource___A0x5f811faa__LooseFileStreamBase* BSResource___A0x5f811faa__LooseFileStreamBase::Destruct_140ed58c0(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140ed58c0);
     this->Destruct_140ed5610();
     if (flags & 1) operator_delete_sized(this, 0x30);

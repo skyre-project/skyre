@@ -1010,7 +1010,7 @@ unsigned char IAnimationGraphManagerHolder::SetGraphVariableBoolLocked(void* con
 }
 
 // sub_140555d90  name: IAnimationGraphManagerHolder::~IAnimationGraphManagerHolder  // src: COMMONLIB (vtable slot 0x0: virtual ~IAnimationGraphManagerHolder())
-IAnimationGraphManagerHolder* IAnimationGraphManagerHolder::DeletingDtor(char flags /* src: GUESS (medium) */) {
+IAnimationGraphManagerHolder* IAnimationGraphManagerHolder::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140555d90);
     *(void**)this = IAnimationGraphManagerHolder_vftable;
     if ((flags & 1) != 0)

@@ -43,7 +43,7 @@ struct IMovementMotionDrivenControl : public IMovementInterface {
     // flat union member was: const IMovementMotionDrivenControl_vtbl* vtbl; // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD IMovementMotionDrivenControl* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_14079a6f0
+    SKD_METHOD IMovementMotionDrivenControl* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_14079a6f0
 };
 
 static_assert(sizeof(IMovementMotionDrivenControl) == 0x8, "IMovementMotionDrivenControl layout");

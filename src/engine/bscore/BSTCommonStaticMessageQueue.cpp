@@ -204,7 +204,7 @@ BSTCommonStaticMessageQueue* BSTCommonStaticMessageQueue::BSTaskQueue() {
 }
 
 // sub_1411f78f0  name: BSTCommonStaticMessageQueue<NiPointer<NiAVObject>,256>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of BSTMessageQueue<NiPointer<NiAVObject> >; the LE vtable of the class has the same number of slots and this function there; 1 of 1 other sourced functions in this slot have the name)
-BSTCommonStaticMessageQueue* BSTCommonStaticMessageQueue::DeletingDtor_NiPointer(char flags /* src: GUESS (medium) */) {
+BSTCommonStaticMessageQueue* BSTCommonStaticMessageQueue::DeletingDtor_NiPointer(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1411f78f0);
     *(void**)this = BSTMessageQueue_NiPointer_NiAVObject_vftable;  // install vtable pointer
     if ((flags & 1) != 0)

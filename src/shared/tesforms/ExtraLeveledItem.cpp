@@ -8,7 +8,7 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 
 // sub_14017cef0  name: ExtraLeveledItem::~ExtraLeveledItem  // src: COMMONLIB (vtable slot 0x0: ~ExtraLeveledItem() override)
 // BSExtraData scalar deleting destructor: set vtable, optionally free (size 0x18), return this.
-void* ExtraLeveledItem::DeletingDtor(char flags /* src: GUESS (high) */) {
+void* ExtraLeveledItem::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(14017cef0);
     ExtraLeveledItem* self /* src: GUESS (high) */ = this;
     // vtable pointer is the first qword of the object

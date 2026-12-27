@@ -44,7 +44,7 @@ struct BGSPrimitivePlane : public BGSPrimitive {
     SKD_METHOD bool IsInside(float* aPoint /* name src: FO4_PDB */);        // sub_140213020
     SKD_METHOD void* CreateRenderObject();              // sub_1402130a0
     SKD_METHOD void* CreatePortal();                    // sub_140213170
-    SKD_METHOD BGSPrimitivePlane* DeletingDtor(char flags);       // sub_140213a50
+    SKD_METHOD BGSPrimitivePlane* DeletingDtor(unsigned int flags);       // sub_140213a50
     SKD_METHOD void SetRadii_140212fe0(void* v__p);     // sub_140212fe0
 };
 

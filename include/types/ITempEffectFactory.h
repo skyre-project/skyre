@@ -26,7 +26,7 @@ struct ITempEffectFactory {
     // flat union member was: const ITempEffectFactory_vtbl* vtbl;          // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD ITempEffectFactory* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_1404a90d0
+    SKD_METHOD ITempEffectFactory* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1404a90d0
     SKD_METHOD void* InitFactoryVtable();               // sub_1404a9d30
     SKD_METHOD void** ConstructWithStaticTable();       // sub_1404a9d80
     SKD_METHOD void** Construct_1404a9dd0();            // sub_1404a9dd0

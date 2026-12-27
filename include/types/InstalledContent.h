@@ -42,7 +42,7 @@ struct InstalledContent : public BSTSingletonSDM, public BSTEventSink {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD InstalledContent* ScriptEventSource();   // sub_140607ce0
     SKD_METHOD BSEventNotifyControl ProcessEvent();     // sub_140609560
-    SKD_METHOD InstalledContent* DeletingDtor(char flags /* src: GUESS (medium) (bit 0 selects delete of the 0x58 block) */);       // sub_14060ae60
+    SKD_METHOD InstalledContent* DeletingDtor(unsigned int flags /* src: GUESS (medium) (bit 0 selects delete of the 0x58 block) */);       // sub_14060ae60
     SKD_METHOD void UpdateItemEntries();                // sub_140607f40
     SKD_METHOD unsigned char HasEntry(char* rec /* src: GUESS (low) */); // sub_1406081b0
     SKD_METHOD void* sub_140608580(const char* name /* src: GUESS (low) */, const char* value /* src: GUESS (low) */); // sub_140608580

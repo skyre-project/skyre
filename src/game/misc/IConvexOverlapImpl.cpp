@@ -57,7 +57,7 @@ struct SolverCtx {
 
 // sub_141151590  name: IConvexOverlapImpl::`scalar deleting destructor'  // src: FO4_PDB (IConvexOverlapImpl::`scalar deleting destructor', vtable sim 0.96)
 // sub_141151590: IConvexOverlap scalar deleting destructor (sets vtable, optional free of 8-byte object, returns this).
-IConvexOverlapImpl* IConvexOverlapImpl::DeletingDtor(char freeFlag /* src: GUESS (medium) */) {
+IConvexOverlapImpl* IConvexOverlapImpl::DeletingDtor(unsigned int freeFlag /* src: GUESS (medium) */) {
     SKD_FN(141151590);
     *((void**)this) = hkgpMesh_IConvexOverlap_vftable;
     // bit 0 requests freeing the 8-byte object after the vtable reset

@@ -157,7 +157,7 @@ BSLODTriShape* BSLODTriShape::Construct_140f1b540() {
 
 // sub_140f1b8c0  name: BSLODTriShape::`scalar deleting destructor'  // src: FO4_PDB (BSLODTriShape::`scalar deleting destructor', vtinherit sim 0.79)
 // sub_140f1b8c0: base dtor on this; if (flags & 1) sized delete(this, 0x148); return this.
-BSLODTriShape* BSLODTriShape::DeletingDtor(char flags /* src: GUESS (high) */) {
+BSLODTriShape* BSLODTriShape::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(140f1b8c0);
     NiTriShape_dtor_183c0(this);
     if ((flags & 1) != 0)

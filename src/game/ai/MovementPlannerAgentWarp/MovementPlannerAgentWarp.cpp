@@ -898,7 +898,7 @@ bool MovementPlannerAgentWarp::BuildBackwardRequest(char** requestOut /* src: GU
 
 // sub_1407aa870  name: MovementPlannerAgentWarp::`scalar deleting destructor'  // src: LE_MAP (??_GMovementPlannerAgentWarp@@UAEPAXI@Z, matched by vtable slot 0x0 of MovementPlannerAgentWarp)
 // MovementPlannerAgentWarp scalar deleting dtor (sub_1407aa870)
-void** MovementPlannerAgentWarp::DeletingDtor(char deleteFlags /* src: GUESS (medium) */) {
+void** MovementPlannerAgentWarp::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(1407aa870);
     void** objMem /* src: GUESS (medium) */ = (void**)this;
     MovementPlannerAgentWarp* const self = (MovementPlannerAgentWarp*)objMem;  // typed view of the same object (src: GUESS (low))

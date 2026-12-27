@@ -319,7 +319,7 @@ BSEventNotifyControl Journal_SystemTab::ProcessEvent() {
 
 // sub_1409a7f90  name: Journal_SystemTab::~Journal_SystemTab  // src: COMMONLIB (vtable slot 0x0: ~Journal_SystemTab() override)
 // Journal_SystemTab-style ctor: sets vtables, registers event sinks, optional virtual call / free by flags in a2.
-Journal_SystemTab* Journal_SystemTab::DeletingDtor(char flags /* src: GUESS (medium) */) {
+Journal_SystemTab* Journal_SystemTab::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1409a7f90);
     Pin pin;
     (*(void**)this) = Journal_SystemTab_vftable;

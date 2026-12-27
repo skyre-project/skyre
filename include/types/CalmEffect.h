@@ -72,7 +72,7 @@ struct CalmEffect : public TargetValueModifierEffect {
     // flat union member was: const CalmEffect_vtbl* vtbl;                  // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD CalmEffect* DeletingDtor(char flags);       // sub_1405e5a70
+    SKD_METHOD CalmEffect* DeletingDtor(unsigned int flags);       // sub_1405e5a70
 };
 
 static_assert(sizeof(CalmEffect) == 0x98, "CalmEffect layout");

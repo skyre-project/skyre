@@ -44,7 +44,7 @@ struct AttachDistant3DTask : public IOTask {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void PostProcess_140192e40();            // sub_140192e40
-    SKD_METHOD AttachDistant3DTask* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_14019bda0
+    SKD_METHOD AttachDistant3DTask* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_14019bda0
 };
 
 static_assert(sizeof(AttachDistant3DTask) == 0x28, "AttachDistant3DTask layout");

@@ -267,7 +267,7 @@ NiPSysGrowFadeModifier* NiPSysGrowFadeModifier::Construct_140fb1a90() {
 
 // sub_140fb1b90  name: NiPSysGrowFadeModifier::`scalar deleting destructor'  // src: LE_MAP (??_GNiPSysGrowFadeModifier@@UAEPAXI@Z, API3 amb_w1 Haiku 5.5 pick c1 (vtinherit, matcher candidates, single-name LE address; class precision on held-out truth 588/588 with truth among candidates, 625/625 counting CommonLib-vs-LE naming differences); was: NiPSysGrowFadeModifier::~NiPSysGrowFadeModifier (src: FNV_XBOX_PDB))
 // sub_140fb1b90: call sub_140fa1360((NiPSysModifier*)self); if (flags & 1) sub_1415a743c(self, 0x48); return self.
-NiPSysGrowFadeModifier* NiPSysGrowFadeModifier::DeletingDtor(char flags) {
+NiPSysGrowFadeModifier* NiPSysGrowFadeModifier::DeletingDtor(unsigned int flags) {
     SKD_FN(140fb1b90);
     this->Destruct();
     if (flags & 1)

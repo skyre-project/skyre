@@ -34,7 +34,7 @@ struct TESPackageData {
     // flat union member was: const TESPackageData_vtbl* vtbl;              // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD TESPackageData* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_14049ec20
+    SKD_METHOD TESPackageData* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_14049ec20
 };
 
 static_assert(sizeof(TESPackageData) == 0x8, "TESPackageData layout");

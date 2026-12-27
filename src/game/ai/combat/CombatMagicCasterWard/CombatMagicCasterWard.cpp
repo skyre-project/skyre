@@ -417,7 +417,7 @@ bool CombatMagicCasterWard::CheckForIncomingProjectile(char* owner__p /* src: GU
 
 // sub_14083e300  name: CombatMagicCasterWard::~CombatMagicCasterWard  // src: COMMONLIB (vtable slot 0x0: ~CombatMagicCasterWard() override)
 // CombatMagicCaster scalar deleting dtor: reset vptr, release +0x10 refcounted ptr, base dtor, optional free (size 0x28).
-CombatMagicCasterWard* CombatMagicCasterWard::DeletingDtor(char freeMemory /* src: GUESS (medium) */) {
+CombatMagicCasterWard* CombatMagicCasterWard::DeletingDtor(unsigned int freeMemory /* src: GUESS (medium) */) {
     SKD_FN(14083e300);
     (*(void**)this) = CombatMagicCaster_vftable;
     CombatInventoryItemMagic* refCount = this->inventoryItem;  // src: GUESS (medium) (+0x10 refcounted ptr per comment)

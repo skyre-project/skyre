@@ -73,7 +73,7 @@ struct MovementHandlerAgentSprintActionTrigger : public MovementHandlerAgent, pu
     SKD_METHOD long long SaveGame(PathingStreamSaveGame* arStream /* name src: FO4_PDB */);         // sub_1407a6120
     SKD_METHOD __int64 LoadGame(PathingStreamLoadGame* objRef /* src: GUESS (medium) */);       // sub_1407a6170
     SKD_METHOD void DoSprintAction(bool sprinting /* src: GUESS (medium) */); // sub_1407a61e0
-    SKD_METHOD MovementHandlerAgentSprintActionTrigger* DeletingDtor(char deleteFlags /* src: GUESS (medium) */);        // sub_1407a6430
+    SKD_METHOD MovementHandlerAgentSprintActionTrigger* DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */);        // sub_1407a6430
     SKD_METHOD void* GetAgentType_1407a5b20();          // sub_1407a5b20
 };
 

@@ -97,7 +97,7 @@ struct ImageSpaceModifierInstanceTemp : public ImageSpaceModifierInstance {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD ImageSpaceModifierInstanceTemp* Construct(float a, float b, void* ref, float c);           // sub_1402a4630
-    SKD_METHOD ImageSpaceModifierInstanceTemp* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_1402a56b0
+    SKD_METHOD ImageSpaceModifierInstanceTemp* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1402a56b0
 };
 
 static_assert(sizeof(ImageSpaceModifierInstanceTemp) == 0x30, "ImageSpaceModifierInstanceTemp layout");

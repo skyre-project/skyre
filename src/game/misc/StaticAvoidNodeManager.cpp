@@ -486,7 +486,7 @@ int StaticAvoidNodeManager::GetAvoidNodesForNavmesh(unsigned long long arNavmesh
 
 // sub_1407b67f0  name: StaticAvoidNodeManager::`scalar deleting destructor'  // src: LE_MAP (??_GStaticAvoidNodeManager@@UAEPAXI@Z, matched by vtable slot 0x0 of StaticAvoidNodeManager)
 // sub_1407b67f0: ctor for object with two vtables; member at +0x20; optional scalar delete (size 0x50)
-StaticAvoidNodeManager* StaticAvoidNodeManager::DeletingDtor(char deleteFlag /* src: GUESS (medium) */) {
+StaticAvoidNodeManager* StaticAvoidNodeManager::DeletingDtor(unsigned int deleteFlag /* src: GUESS (medium) */) {
     SKD_FN(1407b67f0);
     (*(void**)this) = StaticAvoidNodeManager_vftable;
     (*(void**)&static_cast<BSTEventSinkT<CellAttachDetachEvent>&>(*this)) = StaticAvoidNodeManager_vftable_BSTSingletonExplicit;

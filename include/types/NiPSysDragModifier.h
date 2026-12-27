@@ -110,7 +110,7 @@ struct NiPSysDragModifier : public NiPSysModifier {
     SKD_METHOD NiPSysDragModifier* Construct_140facb40(const char* name /* src: GUESS (medium) */, void* dragObj /* src: GUESS (medium) */, unsigned int* axis /* src: GUESS (medium) */, float percentage /* src: GUESS (medium) */, float range /* src: GUESS (medium) */, float falloff /* src: GUESS (medium) */); // sub_140facb40
     SKD_METHOD char Update(float currentTime /* src: GUESS (medium) */, NiPSysData* particleData /* src: GUESS (medium) */, float* positions /* src: GUESS (medium) */);    // sub_140facbf0
     SKD_METHOD NiPSysDragModifier* Construct_140fad1e0(); // sub_140fad1e0
-    SKD_METHOD NiPSysDragModifier* DeletingDtor(char flags);       // sub_140fad2e0
+    SKD_METHOD NiPSysDragModifier* DeletingDtor(unsigned int flags);       // sub_140fad2e0
     SKD_METHOD unsigned int CopyFrom(NiPSysDragModifier* pkDest /* name src: FO4_PDB */, void* kCloning /* name src: FO4_PDB */); // sub_140fac7a0
     static SKD_METHOD NiPSysDragModifier* CreateObject(); // sub_140facaa0
     static SKD_METHOD NiPSysDragModifier* Create();     // sub_140fad250

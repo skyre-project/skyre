@@ -53,7 +53,7 @@ struct bhkBipedOrientationController : public bhkICharOrientationController, pub
     SKD_METHOD void SetClampedBlendValue(bhkCharacterController* self /* src: GUESS (medium) */, float value /* src: GUESS (medium) */); // sub_1410a07f0
     SKD_METHOD void* AdjustMovingBumpedObjectImpl(char* obj /* src: GUESS (medium) */, void* targetPos__p, float scale /* src: GUESS (medium) */, void* outVec__p); // sub_1410a08b0
     SKD_METHOD unsigned int CalculatePitchAndRollImpl(bhkCharacterController* self /* src: GUESS (high) */); // sub_1410a09c0
-    SKD_METHOD bhkBipedOrientationController* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_1410a0b70
+    SKD_METHOD bhkBipedOrientationController* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1410a0b70
     SKD_METHOD bhkICharOrientationController* Construct_1410a0790(); // sub_1410a0790
 };
 

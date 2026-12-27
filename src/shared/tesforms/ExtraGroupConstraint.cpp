@@ -36,7 +36,7 @@ ExtraGroupConstraint* ExtraGroupConstraint::Construct(unsigned kind /* src: GUES
 
 // sub_14018f310  name: ExtraGroupConstraint::~ExtraGroupConstraint  // src: COMMONLIB (vtable slot 0x0: virtual ~ExtraGroupConstraint())
 // BSExtraData scalar deleting destructor (sub_14018f310): member dtors, vtable store, optional free (size 0x48).
-ExtraGroupConstraint* ExtraGroupConstraint::DeletingDtor(char deleteFlags /* src: GUESS (medium) */) {
+ExtraGroupConstraint* ExtraGroupConstraint::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(14018f310);
     BSFixedString_Release(&this->attachNodeNameB);
     BSFixedString_Release(&this->attachNodeNameA);

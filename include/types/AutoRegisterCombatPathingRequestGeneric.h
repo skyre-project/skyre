@@ -35,18 +35,18 @@ struct AutoRegisterCombatPathingRequestGeneric : public AutoRegisterSmartPtrDeri
     // flat union member was: const AutoRegisterCombatPathingRequestGeneric_vtbl* vtbl; // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD AutoRegisterCombatPathingRequestGeneric* DeletingDtor_CombatPathingGoalPolicyFindAttackLocation(char flags /* src: GUESS (medium) */); // sub_14088f860
-    SKD_METHOD AutoRegisterCombatPathingRequestGeneric* DeletingDtor_CombatPathingGoalPolicyFindHideCover(char deleteFlags /* src: GUESS (medium) */); // sub_1408a25f0
-    SKD_METHOD AutoRegisterCombatPathingRequestGeneric* DeletingDtor_CombatPathingGoalPolicyFlee(char freeFlag /* src: GUESS (medium) */); // sub_1408a4250
-    SKD_METHOD AutoRegisterCombatPathingRequestGeneric* DeletingDtor_CombatPathingGoalPolicyExitWater(char flags /* src: GUESS (high) */); // sub_1408bf900
-    SKD_METHOD AutoRegisterCombatPathingRequestGeneric* DeletingDtor_CombatPathingGoalPolicySearch(char flags /* src: GUESS (high) */); // sub_1408cbf00
-    SKD_METHOD AutoRegisterCombatPathingRequestGeneric* DeletingDtor_CombatPathingGoalPolicySearchWander(char flags /* src: GUESS (high) */); // sub_1408cc520
-    SKD_METHOD AutoRegisterCombatPathingRequestGeneric* DeletingDtor_CombatPathingGoalPolicyFindCover(char flags /* src: GUESS (medium) */); // sub_1408d54a0
-    SKD_METHOD AutoRegisterCombatPathingRequestGeneric* DeletingDtor_CombatPathingGoalPolicyRetreat(char flags /* src: GUESS (medium) */); // sub_1408eca00
-    SKD_METHOD AutoRegisterCombatPathingRequestGeneric* DeletingDtor_CombatPathingGoalPolicyFindTargetLocation(char flags /* src: GUESS (low) (only bit 0 is tested) */); // sub_14085e5d0
-    SKD_METHOD AutoRegisterCombatPathingRequestGeneric* DeletingDtor_CombatPathingGoalPolicyFlank(char deleteFlags /* src: GUESS (high) */); // sub_140893970
-    SKD_METHOD unsigned long long* DeletingDtor_CombatPathingGoalPolicyFlankDistant(char flags /* src: GUESS (low) */); // sub_140893e30
-    SKD_METHOD AutoRegisterCombatPathingRequestGeneric* DeletingDtor_CombatPathingGoalPolicyReturnToCombatArea(char flags /* src: GUESS (medium) */); // sub_1408bdaf0
+    SKD_METHOD AutoRegisterCombatPathingRequestGeneric* DeletingDtor_CombatPathingGoalPolicyFindAttackLocation(unsigned int flags /* src: GUESS (medium) */); // sub_14088f860
+    SKD_METHOD AutoRegisterCombatPathingRequestGeneric* DeletingDtor_CombatPathingGoalPolicyFindHideCover(unsigned int deleteFlags /* src: GUESS (medium) */); // sub_1408a25f0
+    SKD_METHOD AutoRegisterCombatPathingRequestGeneric* DeletingDtor_CombatPathingGoalPolicyFlee(unsigned int freeFlag /* src: GUESS (medium) */); // sub_1408a4250
+    SKD_METHOD AutoRegisterCombatPathingRequestGeneric* DeletingDtor_CombatPathingGoalPolicyExitWater(unsigned int flags /* src: GUESS (high) */); // sub_1408bf900
+    SKD_METHOD AutoRegisterCombatPathingRequestGeneric* DeletingDtor_CombatPathingGoalPolicySearch(unsigned int flags /* src: GUESS (high) */); // sub_1408cbf00
+    SKD_METHOD AutoRegisterCombatPathingRequestGeneric* DeletingDtor_CombatPathingGoalPolicySearchWander(unsigned int flags /* src: GUESS (high) */); // sub_1408cc520
+    SKD_METHOD AutoRegisterCombatPathingRequestGeneric* DeletingDtor_CombatPathingGoalPolicyFindCover(unsigned int flags /* src: GUESS (medium) */); // sub_1408d54a0
+    SKD_METHOD AutoRegisterCombatPathingRequestGeneric* DeletingDtor_CombatPathingGoalPolicyRetreat(unsigned int flags /* src: GUESS (medium) */); // sub_1408eca00
+    SKD_METHOD AutoRegisterCombatPathingRequestGeneric* DeletingDtor_CombatPathingGoalPolicyFindTargetLocation(unsigned int flags /* src: GUESS (low) (only bit 0 is tested) */); // sub_14085e5d0
+    SKD_METHOD AutoRegisterCombatPathingRequestGeneric* DeletingDtor_CombatPathingGoalPolicyFlank(unsigned int deleteFlags /* src: GUESS (high) */); // sub_140893970
+    SKD_METHOD unsigned long long* DeletingDtor_CombatPathingGoalPolicyFlankDistant(unsigned int flags /* src: GUESS (low) */); // sub_140893e30
+    SKD_METHOD AutoRegisterCombatPathingRequestGeneric* DeletingDtor_CombatPathingGoalPolicyReturnToCombatArea(unsigned int flags /* src: GUESS (medium) */); // sub_1408bdaf0
     SKD_METHOD AutoRegisterCombatPathingRequestGeneric* Construct_140860230(); // sub_140860230
     SKD_METHOD AutoRegisterCombatPathingRequestGeneric* Construct_CombatPathingGoalPolicyFindCover(); // sub_1408d6380
 };

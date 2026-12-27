@@ -246,7 +246,7 @@ void NiTextKeyExtraData::Destruct() {
 }
 
 // sub_140f89060  name: NiTextKeyExtraData::`scalar deleting destructor'  // src: LE_MAP (??_GNiTextKeyExtraData@@UAEPAXI@Z, matched by vtable slot 0x0 of NiTextKeyExtraData; was: NiTextKeyExtraData::~NiTextKeyExtraData (src: FNV_XBOX_PDB))
-NiTextKeyExtraData* NiTextKeyExtraData::DeletingDtor(char freeSelf /* src: GUESS (high) */) {
+NiTextKeyExtraData* NiTextKeyExtraData::DeletingDtor(unsigned int freeSelf /* src: GUESS (high) */) {
     SKD_FN(140f89060);
     (*(void**)this) = NiTextKeyExtraData_vftable;
     void* keys = this->keys;

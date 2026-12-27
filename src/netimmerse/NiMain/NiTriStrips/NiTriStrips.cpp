@@ -221,7 +221,7 @@ NiTriStrips* NiTriStrips::Construct_140f19d60() {
 
 // sub_140f19e40  name: NiTriStrips::`scalar deleting destructor'  // src: LE_MAP (??_GNiTriStrips@@UAEPAXI@Z, API3 amb_w1 Haiku 5.5 pick c1 (vtinherit, matcher candidates, single-name LE address; class precision on held-out truth 588/588 with truth among candidates, 625/625 counting CommonLib-vs-LE naming differences); was: NiTriStrips::~NiTriStrips (src: FNV_XBOX_PDB))
 // sub_140f19e40: call sub_140f1f3c0(self); if (flag & 1) sub_1415a743c(self, 0x138); return self.
-NiTriStrips* NiTriStrips::DeletingDtor(char a2) {
+NiTriStrips* NiTriStrips::DeletingDtor(unsigned int a2) {
     SKD_FN(140f19e40);
     NiTriBasedGeom_dtor((void**)this);
     if (a2 & 1)

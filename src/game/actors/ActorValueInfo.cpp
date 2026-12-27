@@ -546,7 +546,7 @@ bool ActorValueInfo::Load(TESFile* mod) {
 
 // sub_140446cb0  name: ActorValueInfo::~ActorValueInfo  // src: COMMONLIB (vtable slot 0x0: ~ActorValueInfo() override)
 // sub_140446cb0: deleting destructor for an ActorValueInfo-derived object (frees member arrays, optionally frees self size 0x128)
-ActorValueInfo* ActorValueInfo::DeletingDtor(char flags /* src: GUESS (medium) */) {
+ActorValueInfo* ActorValueInfo::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140446cb0);
     // ONE 0x50 object at retail rsp0-0x58: ctorBuf (+0x0), innerBuf (+0x8, sub_1404469c0 inits it), the BSTArray {data, cap}
     // at +0x30 and its size at +0x40; sub_140446550 reads/grows it all through rdx

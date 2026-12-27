@@ -86,7 +86,7 @@ bool BGSVoiceType::Load(TESFile* mod) {
 
 // sub_1403aedb0  name: BGSVoiceType::~BGSVoiceType  // src: COMMONLIB (vtable slot 0x0: ~BGSVoiceType() override)
 // sub_1403aedb0: BGSVoiceType scalar deleting destructor (vtable set, base/member dtors, optional free of 0x38 bytes)
-BGSVoiceType* BGSVoiceType::DeletingDtor(unsigned char deleteFlag /* src: GUESS (medium) */) {
+BGSVoiceType* BGSVoiceType::DeletingDtor(unsigned int deleteFlag /* src: GUESS (medium) */) {
     SKD_FN(1403aedb0);
     *(void**)this = BGSVoiceType_vftable;
     ((void (*)(void*))TESForm_ClearData)(this);

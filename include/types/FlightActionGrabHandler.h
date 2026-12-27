@@ -30,7 +30,7 @@ struct FlightActionGrabHandler : public IHandlerFunctor {
     // flat union member was: const FlightActionGrabHandler_vtbl* vtbl;     // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD FlightActionGrabHandler* DeletingDtor(char deleteFlags /* src: GUESS (medium) */);       // sub_1407d3e80
+    SKD_METHOD FlightActionGrabHandler* DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */);       // sub_1407d3e80
     SKD_METHOD uint64_t executeHandler_1407cd8c0(TESObjectREFR* reference, void* a3__p); // sub_1407cd8c0
 };
 

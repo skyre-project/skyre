@@ -309,7 +309,7 @@ BSAsyncRequest* BSAsyncRequest::DeletingDtor_BNetResult_UInt64_ContentIdResoluti
 
 // sub_1412828b0  name: BSPlatform::BSAsyncRequest<std::function<void __cdecl(BSPlatform::BNetResult,unsigned __int64,BSTArray<BSPlatform::BSUserContent,BSTArrayHeapAllocator> const &)> >::`scalar deleting destructor'  // src: GUESS (confidence: high) (by vtable slot: slot 0x0 of BSPlatform::BSAsyncRequestBase; 2 of 2 other sourced functions in this slot have the name)
 // sub_1412828b0: release this+0x80 via vtable, clear slot, run sub_1412b2090, optionally free(this, 0x88)
-BSAsyncRequest* BSAsyncRequest::DeletingDtor_BNetResult_UInt64_BSUserContent_BSTArrayHeapAllocator(char freeFlag /* src: GUESS (medium) */) {
+BSAsyncRequest* BSAsyncRequest::DeletingDtor_BNetResult_UInt64_BSUserContent_BSTArrayHeapAllocator(unsigned int freeFlag /* src: GUESS (medium) */) {
     SKD_FN(1412828b0);
     Struct_1412828b0_embedded* embedded = (Struct_1412828b0_embedded*)((Struct_141282840_this*)this)->unk48;  // src: GUESS (low) embedded subobject at +0x48
     void* held = this->callbackImpl;  // src: GUESS (medium) object at +0x80
@@ -343,7 +343,7 @@ BSAsyncRequest* BSAsyncRequest::DeletingDtor_BNetResult_UInt64_char(int flags /*
 }
 
 // sub_141282990  name: BSPlatform::BSAsyncRequest<std::function<void __cdecl(BSPlatform::BNetResult,unsigned __int64,BSPlatform::BSContentId)> >::`scalar deleting destructor'  // src: GUESS (confidence: high) (by vtable slot: slot 0x0 of BSPlatform::BSAsyncRequestBase; 2 of 2 other sourced functions in this slot have the name)
-BSAsyncRequest* BSAsyncRequest::DeletingDtor_BNetResult_UInt64_BSContentId(char flags /* src: GUESS (low) */) {
+BSAsyncRequest* BSAsyncRequest::DeletingDtor_BNetResult_UInt64_BSContentId(unsigned int flags /* src: GUESS (low) */) {
     SKD_FN(141282990);
     BSAsyncRequest* self = this;
     Struct_141282990_subobj* subobj = (Struct_141282990_subobj*)&(*(unsigned char(*)[56])(&self->unk48));  // src: GUESS (low) embedded subobject at +0x48
@@ -416,7 +416,7 @@ void BSAsyncRequest::sub_141283650() {
 
 // sub_141294350  name: BSPlatform::BSAsyncRequest<std::function<void __cdecl(BSPlatform::BNetResult,unsigned __int64,BSPlatform::BNetStreamStatus,unsigned char *,unsigned __int64)> >::`scalar deleting destructor'  // src: GUESS (confidence: high) (by vtable slot: slot 0x0 of BSPlatform::BSAsyncRequestBase; 2 of 2 other sourced functions in this slot have the name)
 // sub_141294350: release member at +0x80 via vfunc+0x20, clear it, call sub_1412b2090, conditionally sub_1415a743c(this,0x88).
-BSAsyncRequest* BSAsyncRequest::DeletingDtor_BNetResult_UInt64_BNetStreamStatus(char flags /* src: GUESS (low) */) {
+BSAsyncRequest* BSAsyncRequest::DeletingDtor_BNetResult_UInt64_BNetStreamStatus(unsigned int flags /* src: GUESS (low) */) {
     SKD_FN(141294350);
     Struct_141294350_subobj* subobj = (Struct_141294350_subobj*)((Struct_141282840_this*)this)->unk48;  // src: GUESS (low)
     void* member = this->callbackImpl;  // src: GUESS (medium)
@@ -448,7 +448,7 @@ long long BSAsyncRequest::sub_1412947c0() {
 
 // sub_14129a140  name: BSPlatform::BSAsyncRequest<std::function<void __cdecl(BSPlatform::BNetResult,unsigned __int64)> >::`scalar deleting destructor'  // src: GUESS (confidence: high) (by vtable slot: slot 0x0 of BSPlatform::BSAsyncRequestBase; 2 of 2 other sourced functions in this slot have the name)
 // sub_14129a140: release owned sub-object at +0x80, run base cleanup, optional sized free; returns this
-BSAsyncRequest* BSAsyncRequest::DeletingDtor_BNetResult_unsigned__int64(char flags /* src: GUESS (low) */) {
+BSAsyncRequest* BSAsyncRequest::DeletingDtor_BNetResult_unsigned__int64(unsigned int flags /* src: GUESS (low) */) {
     SKD_FN(14129a140);
     // Address of the object's inline slot at +0x48; the owned pointer is compared against it.
     const char* inlineSlot = (char*)((Struct_141282840_this*)this)->unk48;  // src: GUESS (medium)
@@ -484,7 +484,7 @@ __int64 BSAsyncRequest::sub_14129a820() {
 
 // sub_1412acea0  name: BSPlatform::BSAsyncRequest<std::function<void __cdecl(BSPlatform::BNetResult,unsigned __int64,BSTArray<BSPlatform::BSEntitlement,BSTArrayHeapAllocator> const &)> >::`scalar deleting destructor'  // src: GUESS (confidence: high) (by vtable slot: slot 0x0 of BSPlatform::BSAsyncRequestBase; 2 of 2 other sourced functions in this slot have the name)
 // sub_1412acea0: release member at +0x80 via vtbl+0x20, clear it, call sub_1412b2090, optional sub_1415a743c(this,0x88); returns this.
-BSAsyncRequest* BSAsyncRequest::DeletingDtor_BNetResult_UInt64_BSEntitlement(char flags /* src: GUESS (low) */) {
+BSAsyncRequest* BSAsyncRequest::DeletingDtor_BNetResult_UInt64_BSEntitlement(unsigned int flags /* src: GUESS (low) */) {
     SKD_FN(1412acea0);
     Struct_1412acea0_subObj* subObj = (Struct_1412acea0_subObj*)((Struct_141282840_this*)this)->unk48;  // src: GUESS (medium)
     char* owned = (char*)this->callbackImpl;  // src: GUESS (medium)
@@ -501,7 +501,7 @@ BSAsyncRequest* BSAsyncRequest::DeletingDtor_BNetResult_UInt64_BSEntitlement(cha
 }
 
 // sub_1412acf10  name: BSPlatform::BSAsyncRequest<std::function<void __cdecl(BSPlatform::BNetResult,unsigned __int64,BSTArray<BSPlatform::BSLegalDocument,BSTArrayHeapAllocator> const &)> >::`scalar deleting destructor'  // src: GUESS (confidence: high) (by vtable slot: slot 0x0 of BSPlatform::BSAsyncRequestBase; 2 of 2 other sourced functions in this slot have the name)
-BSAsyncRequest* BSAsyncRequest::DeletingDtor_BNetResult_UInt64_BSLegalDocument(char flag /* src: GUESS (medium) (tested with &1 to decide the optional free) */) {
+BSAsyncRequest* BSAsyncRequest::DeletingDtor_BNetResult_UInt64_BSLegalDocument(unsigned int flag /* src: GUESS (medium) (tested with &1 to decide the optional free) */) {
     SKD_FN(1412acf10);
     Struct_1412acf10_subobj* subobj = (Struct_1412acf10_subobj*)((Struct_141282840_this*)this)->unk48;  // src: GUESS (medium) (this+0x48 base used for comparison and store)
     char* held = (char*)this->callbackImpl;  // src: GUESS (medium) (object at +0x80 with vtable)
@@ -517,7 +517,7 @@ BSAsyncRequest* BSAsyncRequest::DeletingDtor_BNetResult_UInt64_BSLegalDocument(c
 }
 
 // sub_1412acf80  name: BSPlatform::BSAsyncRequest<std::function<void __cdecl(BSPlatform::BNetResult,unsigned __int64,int)> >::`scalar deleting destructor'  // src: GUESS (confidence: high) (by vtable slot: slot 0x0 of BSPlatform::BSAsyncRequestBase; 2 of 2 other sourced functions in this slot have the name)
-BSAsyncRequest* BSAsyncRequest::DeletingDtor_BNetResult_UInt64_int(char flags /* src: GUESS (medium) */) {
+BSAsyncRequest* BSAsyncRequest::DeletingDtor_BNetResult_UInt64_int(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1412acf80);
     char* child = (char*)this->callbackImpl;  // src: GUESS (medium) owned sub-object at +0x80
     if (child) {

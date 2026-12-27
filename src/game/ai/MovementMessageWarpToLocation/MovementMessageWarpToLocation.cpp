@@ -116,7 +116,7 @@ long long MovementMessageWarpToLocation::Read(void** arStream /* name src: FO4_P
 }
 
 // sub_141217df0  name: MovementMessageWarpToLocation::~MovementMessageWarpToLocation  // src: GUESS (confidence: medium) (vtable store, base dtor, delete flag, 0x50 size)
-MovementMessageWarpToLocation* MovementMessageWarpToLocation::DeletingDtor(char deleteFlag /* src: GUESS (high) */) {
+MovementMessageWarpToLocation* MovementMessageWarpToLocation::DeletingDtor(unsigned int deleteFlag /* src: GUESS (high) */) {
     SKD_FN(141217df0);
     *((void**)this) = MovementMessageWarpToLocation_vftable;
     BSPathingLocation_dtor_b6ab0((void**)this + 2);  // src: GUESS (low)

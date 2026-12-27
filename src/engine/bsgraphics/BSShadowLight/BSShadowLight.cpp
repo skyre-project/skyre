@@ -159,7 +159,7 @@ void BSShadowLight::SetShadowMapCount(unsigned n /* src: GUESS (medium) */) {
 
 // sub_14155d890  name: BSShadowLight::~BSShadowLight  // src: COMMONLIB (vtable slot 0x0: ~BSShadowLight() override)
 // BSShadowLight deleting-style teardown: reset vtable, destroy array entries and members, optional free (flags&1).
-BSShadowLight* BSShadowLight::DeletingDtor(char flags /* src: GUESS (medium) */) {
+BSShadowLight* BSShadowLight::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14155d890);
     (*(void**)this) = BSShadowLight_vftable;
     for (unsigned i = 0; i < this->shadowMapCount; ++i)  // src: GUESS (high)

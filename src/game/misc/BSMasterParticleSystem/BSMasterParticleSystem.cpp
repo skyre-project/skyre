@@ -345,7 +345,7 @@ void BSMasterParticleSystem::Destruct() {
 
 // sub_140ffc390  name: BSMasterParticleSystem::~BSMasterParticleSystem  // src: COMMONLIB (vtable slot 0x0: ~BSMasterParticleSystem() override)
 // BSMasterParticleSystem deleting-dtor body: sets vtable, tears down members, optionally frees (size 0x168).
-BSMasterParticleSystem* BSMasterParticleSystem::DeletingDtor(char deleteFlags /* src: GUESS (low) */) {
+BSMasterParticleSystem* BSMasterParticleSystem::DeletingDtor(unsigned int deleteFlags /* src: GUESS (low) */) {
     SKD_FN(140ffc390);
     *(void**)this = BSMasterParticleSystem_vftable;
     if (this->particles.data) {

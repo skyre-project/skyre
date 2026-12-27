@@ -50,7 +50,7 @@ struct TESWaterObject : public NiRefObject {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD TESWaterObject* Construct(char* newObj /* src: GUESS (medium) */);           // sub_140527e40
-    SKD_METHOD TESWaterObject* DeletingDtor(char deleteFlags /* src: GUESS (medium) */);       // sub_14052f0b0
+    SKD_METHOD TESWaterObject* DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */);       // sub_14052f0b0
 };
 
 static_assert(sizeof(TESWaterObject) == 0x78, "TESWaterObject layout");

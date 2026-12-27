@@ -1496,7 +1496,7 @@ struct OutResult {
 }
 
 // sub_1411c52e0  name: BSPathing::~BSPathing  // src: COMMONLIB (vtable slot 0x0: virtual ~BSPathing())
-BSPathing* BSPathing::DeletingDtor(char flags /* src: GUESS (medium) */) {
+BSPathing* BSPathing::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1411c52e0);
     // install the BSPathing vtable pointers (slots 0 and 1) before any teardown
     ((void**)this)[0] = BSPathing_vftable;

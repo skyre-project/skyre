@@ -42,7 +42,7 @@ __forceinline void startEffect(void* fx /* src: GUESS (high) */, Node* list /* s
 
 // sub_1402f90a0  name: ReferenceEffectController::~ReferenceEffectController  // src: COMMONLIB (vtable slot 0x0: virtual ~ReferenceEffectController() = default)
 // sub_1402f90a0: run base cleanup on this; if (flags & 1) free it with size 8; return this
-ReferenceEffectController* ReferenceEffectController::DeletingDtor(char flags /* src: GUESS (medium) */) {
+ReferenceEffectController* ReferenceEffectController::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1402f90a0);
     ReferenceEffectController_dtor_dbe70(this);
     // flags bit 0 = delete-this flag from the deleting destructor

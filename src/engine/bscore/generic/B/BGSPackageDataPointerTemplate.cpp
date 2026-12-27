@@ -125,7 +125,7 @@ extern "C" char DAT_1420eeb50[];
 extern "C" void BGSNamedPackageData_IAITarget_LoadPackage(void* a1, TESFile* a2);  // 14044ecf0
 
 // sub_14044f5b0  name: BGSPackageDataPointerTemplate<IPackageDataAIWorldLocationHandle,PackageLocation,&BSFixedString const kPackageDataLocationTypeName>::`scalar deleting destructor'  // src: GUESS (confidence: high) (by vtable slot: slot 0x0 of IAIWorldLocationHandle; 10 of 10 other sourced functions in this slot have the name)
-BGSPackageDataPointerTemplate* BGSPackageDataPointerTemplate::DeletingDtor_IPackageDataAIWorldLocationHandle(char flags /* src: GUESS (low) */) {
+BGSPackageDataPointerTemplate* BGSPackageDataPointerTemplate::DeletingDtor_IPackageDataAIWorldLocationHandle(unsigned int flags /* src: GUESS (low) */) {
     SKD_FN(14044f5b0);
     BGSPackageDataPointerTemplate_dtor_50690(this);  // src: GUESS (low)
     if (flags & 1)
@@ -192,7 +192,7 @@ long long BGSPackageDataPointerTemplate::LoadPackage_IPackageData(TESFile* strea
 
 // sub_14044f810  name: BGSPackageDataPointerTemplate<IPackageData,PackageTarget,kPackageDataTargetSelectorTypeName>::`scalar deleting destructor'  // src: FO4_PDB (BGSPackageDataPointerTemplate<IPackageData,PackageTarget,kPackageDataTargetSelectorTypeName>::`scalar deleting destructor', callerprop (fixpoint) sim 0.74)
 // sub_14044f810: calls sub_140450620; if (a2 & 1) calls sub_1415a743c(a1, 0x18); returns a1.
-BGSPackageDataPointerTemplate* BGSPackageDataPointerTemplate::DeletingDtor(char shouldFree /* src: GUESS (medium) */) {
+BGSPackageDataPointerTemplate* BGSPackageDataPointerTemplate::DeletingDtor(unsigned int shouldFree /* src: GUESS (medium) */) {
     SKD_FN(14044f810);
     BGSPackageDataPointerTemplate_dtor_50620(this);  // src: GUESS (low)
     // bit 0 of the flag selects a sized release of the object (0x18 bytes)
@@ -262,7 +262,7 @@ long long BGSPackageDataPointerTemplate::LoadPackage_IAITarget(TESFile* arg /* s
 
 // sub_1404539a0  name: BGSPackageDataPointerTemplate<IAITarget,PackageTarget,&BSFixedString const kPackageDataRef2TypeName>::`scalar deleting destructor'  // src: GUESS (confidence: high) (by vtable slot: slot 0x0 of IAIWorldLocationHandle; 10 of 10 other sourced functions in this slot have the name)
 // sub_1404539a0: scalar deleting dtor - base dtor, then optional free(this, 0x20) when flag bit0 set; returns this.
-BGSPackageDataPointerTemplate* BGSPackageDataPointerTemplate::DeletingDtor_IAITarget(char flags /* src: GUESS (medium) */) {
+BGSPackageDataPointerTemplate* BGSPackageDataPointerTemplate::DeletingDtor_IAITarget(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1404539a0);
     this->Destruct_140454360();
     if ((flags & 1) != 0)

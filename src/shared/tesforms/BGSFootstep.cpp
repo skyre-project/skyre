@@ -191,7 +191,7 @@ long long BGSFootstep::InitItemImpl_14031ca20() {
 
 // sub_14031cac0  name: BGSFootstep::~BGSFootstep  // src: COMMONLIB (vtable slot 0x0: ~BGSFootstep() override)
 // sub_14031cac0: calls sub_140eb1100(self+0x20), sub_1401e3350(self), and optionally sub_1415a743c(self, 0x30) when flag bit 0 is set; returns self.
-BGSFootstep* BGSFootstep::DeletingDtor(char a2) {
+BGSFootstep* BGSFootstep::DeletingDtor(unsigned int a2) {
     SKD_FN(14031cac0);
     BSFixedString_Release(&this->tag);
     this->Destruct();

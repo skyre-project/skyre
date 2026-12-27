@@ -31,7 +31,7 @@ struct AnimatedCameraDeltaStartHandler : public IHandlerFunctor {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD char executeHandler(Actor* unusedArg2 /* src: FO4_PDB */ /* src: GUESS (low) */, long long arPayload /* name src: FO4_PDB */); // sub_1407cf3a0
-    SKD_METHOD AnimatedCameraDeltaStartHandler* DeletingDtor(char flags /* src: GUESS (high) */);       // sub_1407d37c0
+    SKD_METHOD AnimatedCameraDeltaStartHandler* DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_1407d37c0
 };
 
 static_assert(sizeof(AnimatedCameraDeltaStartHandler) == 0x10, "AnimatedCameraDeltaStartHandler layout");

@@ -34,7 +34,7 @@ struct ExtraOpenCloseActivateRef : public BSExtraData {
     uint32_t pad14;                           // 14  std::uint32_t
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD void* DeletingDtor(char freeFlags /* src: GUESS (medium) */);       // sub_14017d420
+    SKD_METHOD void* DeletingDtor(unsigned int freeFlags /* src: GUESS (medium) */);       // sub_14017d420
 };
 
 static_assert(sizeof(ExtraOpenCloseActivateRef) == 0x18, "ExtraOpenCloseActivateRef layout");

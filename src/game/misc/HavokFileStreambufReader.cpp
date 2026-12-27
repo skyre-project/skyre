@@ -107,7 +107,7 @@ int HavokFileStreambufReader::seek() {
 
 // sub_1403fe530  name: HavokFileStreambufReader::~HavokFileStreambufReader  // src: FNV_XBOX_PDB (vtable slot 0x0 of HavokFileStreambufReader, by order between named slots)
 // sub_1403fe530: HavokFileStreambufReader scalar deleting destructor
-HavokFileStreambufReader* HavokFileStreambufReader::DeletingDtor(char flags /* src: GUESS (high) */) {
+HavokFileStreambufReader* HavokFileStreambufReader::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(1403fe530);
     HavokFileStreambufReader* self /* src: GUESS (high) */ = this;
     ((HavokFileStreambufReader_1403fe530*)self)->HavokFileStreambufReader_1403fe530::~HavokFileStreambufReader_1403fe530();

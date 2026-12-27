@@ -112,7 +112,7 @@ struct bhkGenericConstraint : public bhkConstraint {
     // flat union member was: const bhkGenericConstraint_vtbl* vtbl;        // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD bhkGenericConstraint* DeletingDtor(char a2);       // sub_1410b8cc0
+    SKD_METHOD bhkGenericConstraint* DeletingDtor(unsigned int a2);       // sub_1410b8cc0
     SKD_METHOD void* Destruct_1410c3770(void* unused /* src: GUESS (low) */); // sub_1410c3770
     SKD_METHOD void** CreateAndAttachRefObject(void* arg /* src: GUESS (low) */); // sub_1410c3880
     SKD_METHOD bhkSerializable* GetOrCreateCinfo(bool* wasNull /* src: GUESS (medium) */); // sub_1410c3980

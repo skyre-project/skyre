@@ -35,7 +35,7 @@ struct ExtraLocationRefType : public BSExtraData {
     BGSLocationRefType* locRefType;           // 10
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD void* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_14017d110
+    SKD_METHOD void* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_14017d110
 };
 
 static_assert(sizeof(ExtraLocationRefType) == 0x18, "ExtraLocationRefType layout");

@@ -5607,7 +5607,7 @@ LABEL_SET_OUT_TRUE:
 
 // sub_1409f0d90  name: SkyrimVM::~SkyrimVM  // src: COMMONLIB (vtable slot 0x0: ~SkyrimVM() override)
 // sub_1409f0d90: calls sub_1409d6580(self); if (flag & 1) sub_1415a743c(self); returns self.
-SkyrimVM* SkyrimVM::DeletingDtor(char a2) {
+SkyrimVM* SkyrimVM::DeletingDtor(unsigned int a2) {
     SKD_FN(1409f0d90);
     this->Destruct();
     if ((a2 & 1) != 0)

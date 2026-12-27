@@ -274,7 +274,7 @@ char BSLightingShaderPropertyFloatController::InterpTargetIsCorrectType(void* sr
 }
 
 // sub_14157b000  name: BSLightingShaderPropertyFloatController::`scalar deleting destructor'  // src: FO4_PDB (BSLightingShaderPropertyFloatController::`scalar deleting destructor', vtinherit sim 0.67)
-BSLightingShaderPropertyFloatController* BSLightingShaderPropertyFloatController::DeletingDtor(char freeFlags /* src: GUESS (medium) */) {
+BSLightingShaderPropertyFloatController* BSLightingShaderPropertyFloatController::DeletingDtor(unsigned int freeFlags /* src: GUESS (medium) */) {
     SKD_FN(14157b000);
     BSLightingShaderPropertyFloatController* const ctlr = this;  // src: GUESS (high)
     NiInterpolator* interp = ctlr->interpolator;  // src: GUESS (medium)

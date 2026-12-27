@@ -44,7 +44,7 @@ void** ExtraLight::Destruct() {
 }
 
 // sub_14018f470  name: ExtraLight::~ExtraLight  // src: COMMONLIB (vtable slot 0x0: ~ExtraLight() override)
-unsigned long long* ExtraLight::DeletingDtor(char flags /* src: GUESS (medium) */) {
+unsigned long long* ExtraLight::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14018f470);
     ExtraLight* self /* src: GUESS (high) */ = this;
     (*(void**)self) = ExtraLight_vftable;

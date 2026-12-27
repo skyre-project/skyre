@@ -33,7 +33,7 @@ extern "C" __declspec(dllimport) int strncpy_s(char* dst, unsigned long long n, 
 
 // sub_1401925a0  name: INISettingCollection::~INISettingCollection  // src: COMMONLIB (vtable slot 0x0: ~INISettingCollection() override)
 // sub_1401925a0: calls sub_14019afb0(this); if (flags & 1) sub_1415a743c(this, 0x128); returns this
-INISettingCollection* INISettingCollection::DeletingDtor(char a2) {
+INISettingCollection* INISettingCollection::DeletingDtor(unsigned int a2) {
     SKD_FN(1401925a0);
     SettingCollectionList_Setting_dtor(this);
     if ((a2 & 1) != 0)

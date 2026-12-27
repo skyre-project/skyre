@@ -53,7 +53,7 @@ void* MovementHandlerAgent::GetPipelineStageInterface(const uint64_t* typeTag /*
 
 // sub_141224140  name: MovementHandlerAgent::~MovementHandlerAgent  // src: GUESS (confidence: high) (resets vptrs, calls base dtors, conditionally frees 0x20-byte object, scalar deleting pattern)
 // MovementHandlerAgent dtor (scalar deleting variant): reset vptrs, base dtors, optional free(0x20).
-MovementHandlerAgent* MovementHandlerAgent::DeletingDtor(char freeMemory /* src: GUESS (medium) */) {
+MovementHandlerAgent* MovementHandlerAgent::DeletingDtor(unsigned int freeMemory /* src: GUESS (medium) */) {
     SKD_FN(141224140);
     (*(void**)this) = MovementHandlerAgent_vftable;
     void** ifaceVptr = &this->__vftable_IMovementHandlerAgent_;  // src: GUESS (low) secondary vptr at +0x18

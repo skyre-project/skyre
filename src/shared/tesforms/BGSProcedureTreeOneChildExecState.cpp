@@ -101,7 +101,7 @@ void** BGSProcedureTreeOneChildExecState::Destruct_140456f90() {
 }
 
 // sub_140458f40  name: BGSProcedureTreeOneChildExecState::`scalar deleting destructor'  // src: LE_MAP (??_GBGSProcedureTreeOneChildExecState@@UAEPAXI@Z, matched by vtable slot 0x0 of BGSProcedureTreeOneChildExecState)
-BGSProcedureTreeOneChildExecState* BGSProcedureTreeOneChildExecState::DeletingDtor(char flags /* src: GUESS (medium) */) {
+BGSProcedureTreeOneChildExecState* BGSProcedureTreeOneChildExecState::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140458f40);
     // vtable is swapped to the base class around the child release
     *(void**)this = BGSProcedureTreeOneChildExecState_vftable;

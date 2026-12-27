@@ -554,7 +554,7 @@ void CombatPathingRequestMultiGoal::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer
 
 // sub_1408e69d0  name: CombatPathingRequestMultiGoal::`scalar deleting destructor'  // src: LE_MAP (??_GCombatPathingRequestMultiGoal@@UAEPAXI@Z, matched by vtable slot 0x0 of CombatPathingRequestMultiGoal)
 // sub_1408e69d0: CombatPathingRequest scalar/base dtor body (vtable store, member teardown, optional sized delete).
-CombatPathingRequestMultiGoal* CombatPathingRequestMultiGoal::DeletingDtor(char deleteFlags /* src: GUESS (medium) (bit 0 gates the sized delete) */) {
+CombatPathingRequestMultiGoal* CombatPathingRequestMultiGoal::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) (bit 0 gates the sized delete) */) {
     SKD_FN(1408e69d0);
     char* scratchSlot;  // src: GUESS (low)
     if (*(void**)&this->goalLocationArray) {

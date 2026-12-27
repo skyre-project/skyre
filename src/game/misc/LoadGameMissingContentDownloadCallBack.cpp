@@ -460,7 +460,7 @@ void LoadGameMissingContentDownloadCallBack::Run(char mode /* src: GUESS (medium
 
 // sub_14062e100  name: LoadGameMissingContentDownloadCallBack::~LoadGameMissingContentDownloadCallBack  // src: GUESS (confidence: high) (scalar deleting dtor pattern; vtable reset, member teardown, frees 0x68-byte object when bit 0 set)
 // sub_14062e100: LoadGameMissingContentDownloadCallBack scalar deleting dtor (size 0x68)
-LoadGameMissingContentDownloadCallBack* LoadGameMissingContentDownloadCallBack::DeletingDtor(char deleteFlags /* src: GUESS (medium) */) {
+LoadGameMissingContentDownloadCallBack* LoadGameMissingContentDownloadCallBack::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(14062e100);
     // Reset vtable to the base class before tearing down members.
     *((char**)this) = LoadGameMissingContentDownloadCallBack_vftable;

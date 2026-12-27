@@ -413,7 +413,7 @@ bool NiBinaryStream::sub_140541600(char* outArr__p /* src: GUESS (medium) */, ch
 
 // sub_140eae4a0  name: NiBinaryStream::~NiBinaryStream  // src: COMMONLIB (vtable slot 0x0: virtual ~NiBinaryStream())
 // sub_140eae4a0 -- NiBinaryStream scalar-deleting dtor: set vtable, delete (0x20 bytes) if flag&1.
-NiBinaryStream* NiBinaryStream::DeletingDtor(char flags) {
+NiBinaryStream* NiBinaryStream::DeletingDtor(unsigned int flags) {
     SKD_FN(140eae4a0);
     *((void**)this) = vtbl_141a414d8;
     if (flags & 1) operator_delete_sized(this, 0x20);

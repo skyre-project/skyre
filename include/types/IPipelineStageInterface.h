@@ -23,7 +23,7 @@ struct IPipelineStageInterface {
     // flat union member was: const IPipelineStageInterface_vtbl* vtbl;     // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD IPipelineStageInterface* DeletingDtor(char flags /* src: GUESS (low) */);       // sub_1411d2db0
+    SKD_METHOD IPipelineStageInterface* DeletingDtor(unsigned int flags /* src: GUESS (low) */);       // sub_1411d2db0
 };
 
 static_assert(sizeof(IPipelineStageInterface) == 0x8, "IPipelineStageInterface layout");

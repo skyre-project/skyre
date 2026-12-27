@@ -198,7 +198,7 @@ unsigned int BGSOpenCloseForm::GetOpenState() {
 
 // sub_14027acd0  name: BGSOpenCloseForm::~BGSOpenCloseForm  // src: COMMONLIB (vtable slot 0x0: virtual ~BGSOpenCloseForm())
 // BGSOpenCloseForm scalar deleting destructor: set vtable, optionally free (size 8), return this.
-BGSOpenCloseForm* BGSOpenCloseForm::DeletingDtor(char flags /* src: GUESS (medium) */) {
+BGSOpenCloseForm* BGSOpenCloseForm::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14027acd0);
     *(void**)this = BGSOpenCloseForm_vftable;  // base vtable
     if ((flags & 1) != 0)

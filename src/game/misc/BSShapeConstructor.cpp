@@ -7,7 +7,7 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 
 // sub_141574050  name: BSShapeConstructor::`scalar deleting destructor'  // src: LE_MAP (??_GBSShapeConstructor@@UAEPAXI@Z, matched by vtable slot 0x0 of BSShapeConstructor)
 // sub_141574050: calls sub_14158fb70(a1); if (a2 & 1) calls sub_1415a743c(a1, 8); returns a1.
-long long BSShapeConstructor::DeletingDtor(char flags /* src: GUESS (medium) */) {
+long long BSShapeConstructor::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(141574050);
     BSShapeConstructor_dtor(this);
     // bit 0 of flags selects the extra call with argument 8

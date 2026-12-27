@@ -152,7 +152,7 @@ void BGSActionData::Destruct_1402402e0() {
 
 // sub_140240510  name: BGSActionData::~BGSActionData  // src: COMMONLIB (vtable slot 0x0: virtual ~BGSActionData() override)
 // BGSActionData scalar deleting destructor: vtbl store, member teardown, base dtor, optional free(0x60).
-BGSActionData* BGSActionData::DeletingDtor(char deleteFlag /* src: GUESS (high) */) {
+BGSActionData* BGSActionData::DeletingDtor(unsigned int deleteFlag /* src: GUESS (high) */) {
     SKD_FN(140240510);
     // Reset the vtable to the base class before tearing down members.
     (*(void**)this) = BGSActionData_vftable;

@@ -37,7 +37,7 @@ struct ExtraPrimitive : public BSExtraData {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void* Destruct_140179eb0();              // sub_140179eb0
-    SKD_METHOD ExtraPrimitive* DeletingDtor(char freeFlag /* src: GUESS (medium) */);       // sub_14017d610
+    SKD_METHOD ExtraPrimitive* DeletingDtor(unsigned int freeFlag /* src: GUESS (medium) */);       // sub_14017d610
     __declspec(noinline) void Destruct_14016d700(BGSPrimitiveBox* val /* src: GUESS (medium) */); // sub_14016d700
 };
 

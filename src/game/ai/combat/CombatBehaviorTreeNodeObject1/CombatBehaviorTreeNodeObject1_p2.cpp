@@ -9,7 +9,7 @@ extern "C" long long CombatDisableAimController_Create(unsigned long long base, 
 
 // sub_140878a40  name: CombatBehaviorTreeNodeObject1<CombatBehaviorDisableAim,CombatAimController::PRIORITY>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of CombatBehaviorTreeNode; the LE vtable of the class has the same number of slots and this function there; 199 of 199 other sourced functions in this slot have the name)
 // sub_140878a40: calls sub_140875320((CombatBehaviorTreeNode*)self); if (flag & 1) thunk(self, 0x30); returns self
-CombatBehaviorTreeNodeObject1* CombatBehaviorTreeNodeObject1::DeletingDtor_CombatBehaviorDisableAim(char flag) {
+CombatBehaviorTreeNodeObject1* CombatBehaviorTreeNodeObject1::DeletingDtor_CombatBehaviorDisableAim(unsigned int flag) {
     SKD_FN(140878a40);
     this->Destruct();
     if (flag & 1)

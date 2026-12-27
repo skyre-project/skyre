@@ -41,7 +41,7 @@ struct BSBoneSwitchGeneratorBoneData : public hkbBindable {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD long long collectBindables(hkbBindableCollector* visitor /* src: FO4_PDB */ /* src: GUESS (medium) */); // sub_140bb3810
     SKD_METHOD BSBoneSwitchGeneratorBoneData* Construct(BSBoneSwitchGeneratorBoneData* src__p /* src: GUESS (medium) */);     // sub_140bb3880
-    SKD_METHOD BSBoneSwitchGeneratorBoneData* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_140bb3990
+    SKD_METHOD BSBoneSwitchGeneratorBoneData* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140bb3990
 };
 
 static_assert(sizeof(BSBoneSwitchGeneratorBoneData) == 0x40, "BSBoneSwitchGeneratorBoneData layout");

@@ -7,7 +7,7 @@ extern "C" char DAT_141acaf08[];
 
 // sub_141243c60  name: WaterPathRayValidator::`scalar deleting destructor'  // src: FO4_PDB (WaterPathRayValidator::`scalar deleting destructor', vtable sim 0.73)
 // sub_141243c60: ISmoothingRayValidator scalar deleting dtor (vftable store, conditional free of size 8)
-WaterPathRayValidator* WaterPathRayValidator::DeletingDtor(char deleteFlags /* src: GUESS (high) */) {
+WaterPathRayValidator* WaterPathRayValidator::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(141243c60);
     void** self /* src: GUESS (high) */ = (void**)this;
     *self = ISmoothingRayValidator_vftable;  // vftable store

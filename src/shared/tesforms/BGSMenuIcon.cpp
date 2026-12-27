@@ -117,7 +117,7 @@ bool BGSMenuIcon::Load(TESFile* mod) {
 
 // sub_140323360  name: BGSMenuIcon::~BGSMenuIcon  // src: COMMONLIB (vtable slot 0x0: ~BGSMenuIcon() override)
 // BGSMenuIcon scalar deleting ctor/dtor: set vptrs, teardown subobjects, optionally free (size 0x30).
-BGSMenuIcon* BGSMenuIcon::DeletingDtor(char flags /* src: GUESS (medium) */) {
+BGSMenuIcon* BGSMenuIcon::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140323360);
     try {
         ((void**)this)[0] = BGSMenuIcon_vftable;

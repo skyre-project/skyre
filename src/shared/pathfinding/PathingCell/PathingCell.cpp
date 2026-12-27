@@ -253,7 +253,7 @@ unsigned int PathingCell::IsInSameSpace(void** aspOtherCell /* name src: FO4_PDB
 }
 
 // sub_1404e0890  name: PathingCell::~PathingCell  // src: COMMONLIB (vtable slot 0x0: ~PathingCell() override)
-PathingCell* PathingCell::DeletingDtor(char flags /* src: GUESS (medium) */) {
+PathingCell* PathingCell::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1404e0890);
     *(void**)this = BSPathingCell_vftable;
     if ((flags & 1) != 0)

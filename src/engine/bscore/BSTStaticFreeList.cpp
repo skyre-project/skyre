@@ -598,7 +598,7 @@ BSTStaticFreeList* BSTStaticFreeList::Construct_1409ec060() {
 
 // sub_1414c88f0  name: BSTStaticFreeList<BSScript::Internal::FunctionMessage,1024>::~FunctionMessage,1024>  // src: EXE (stores the vtables BSTStaticFreeList<BSScript::Internal::FunctionMessage,1024> -> BSTFreeList<BSScript::Internal::FunctionMessage> into its object in this order (RTTI))
 // ctor: BSTStaticFreeList<FunctionMessage,1024> init, then BSTFreeList base vtable; optional delete
-BSTStaticFreeList* BSTStaticFreeList::DeletingDtor_FunctionMessage(char freeAfterInit /* src: GUESS (medium) */) {
+BSTStaticFreeList* BSTStaticFreeList::DeletingDtor_FunctionMessage(unsigned int freeAfterInit /* src: GUESS (medium) */) {
     SKD_FN(1414c88f0);
     BSTStaticFreeList* self /* src: GUESS (high) */ = this;
     try {

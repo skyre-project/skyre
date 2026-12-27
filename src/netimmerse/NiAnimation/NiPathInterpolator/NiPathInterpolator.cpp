@@ -579,7 +579,7 @@ long long NiPathInterpolator::ProcessClone_140f65a90(long long cloning /* src: G
 }
 
 // sub_140f67050  name: NiPathInterpolator::`scalar deleting destructor'  // src: LE_MAP (??_GNiPathInterpolator@@UAEPAXI@Z, matched by vtable slot 0x0 of NiPathInterpolator; was: NiPathInterpolator::~NiPathInterpolator (src: FNV_XBOX_PDB))
-NiPathInterpolator* NiPathInterpolator::DeletingDtor(char deleteFlags /* src: GUESS (high) */) {
+NiPathInterpolator* NiPathInterpolator::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(140f67050);
     (*(void**)this) = NiPathInterpolator_vftable;
     NiObject* refObj = this->pathData;  // src: GUESS (medium) refcounted object at +0x28

@@ -55,7 +55,7 @@ struct BSPathingStreamWrite {
     // flat union member was: const BSPathingStreamWrite_vtbl* vtbl;        // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BSPathingStreamWrite* DeletingDtor(char flags /* src: GUESS (medium) */);  // sub_1407a1fe0
+    SKD_METHOD BSPathingStreamWrite* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);  // sub_1407a1fe0
 };
 
 static_assert(sizeof(BSPathingStreamWrite) == 0x8, "BSPathingStreamWrite layout");

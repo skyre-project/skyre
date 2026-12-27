@@ -32,7 +32,7 @@ struct RevertSelectedSpellFunctor : public SaveLoadMagicCasterVisitor {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD char operator()(int aeCastingSource /* name src: FO4_PDB */);    // sub_1406bbc50
-    SKD_METHOD RevertSelectedSpellFunctor* DeletingDtor(char flags /* src: GUESS (medium) */);  // sub_1406bc860
+    SKD_METHOD RevertSelectedSpellFunctor* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);  // sub_1406bc860
 };
 
 static_assert(sizeof(RevertSelectedSpellFunctor) == 0x10, "RevertSelectedSpellFunctor layout");

@@ -30,7 +30,7 @@ struct RightHandSpellCastHandler : public IHandlerFunctor {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD bool executeHandler(void* source /* src: GUESS (low) */);  // sub_1407cc8c0
-    SKD_METHOD RightHandSpellCastHandler* DeletingDtor(char flags);  // sub_1407d4600
+    SKD_METHOD RightHandSpellCastHandler* DeletingDtor(unsigned int flags);  // sub_1407d4600
 };
 
 static_assert(sizeof(RightHandSpellCastHandler) == 0x10, "RightHandSpellCastHandler layout");

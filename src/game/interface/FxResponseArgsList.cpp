@@ -40,7 +40,7 @@ struct MemberArr {
 
 // sub_140904ce0  name: FxResponseArgsList::`scalar deleting destructor'  // src: LE_MAP (??_GFxResponseArgsList@@UAEPAXI@Z, matched by vtable slot 0x0 of FxResponseArgsList)
 // Reset FxResponseArgsBase vtable, notify global via vslot 0x60, optionally free (size 0x20).
-FxResponseArgsList* FxResponseArgsList::DeletingDtor(char freeSelf /* src: GUESS (medium) */) {
+FxResponseArgsList* FxResponseArgsList::DeletingDtor(unsigned int freeSelf /* src: GUESS (medium) */) {
     SKD_FN(140904ce0);
     // Releases the two held values (ReleaseGFxValueArray) before the vtable reset.
     ReleaseGFxValueArray(this->values, (long long)this->unk10);

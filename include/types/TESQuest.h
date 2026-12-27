@@ -185,7 +185,7 @@ struct TESQuest : public BGSStoryManagerTreeForm, public TESFullName {
     SKD_METHOD bool IsNotTargetedByTrackedActors();     // sub_1403da770
     SKD_METHOD void RemoveTypedListEntry(Struct_1403dab70* entry /* src: GUESS (medium) */); // sub_1403dab70
     SKD_METHOD void UpdateScenes();                     // sub_1403db310
-    SKD_METHOD TESQuest* DeletingDtor(char a2);         // sub_1403dedb0
+    SKD_METHOD TESQuest* DeletingDtor(unsigned int a2);         // sub_1403dedb0
     SKD_METHOD void ForceRefIntoAlias(unsigned stage, TESForm* ref); // sub_1403d4fa0
     SKD_METHOD void InsertSortedStageIndex(unsigned short* key /* src: GUESS (medium) */); // sub_1403cfa80
     SKD_METHOD void AddObjective(char* item /* src: GUESS (low) */); // sub_1403cfc20

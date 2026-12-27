@@ -230,7 +230,7 @@ void CombatMagicCasterOffensive::LoadGame(BGSLoadGameBuffer* buf) {
 }
 
 // sub_14083def0  name: CombatMagicCasterOffensive::~CombatMagicCasterOffensive  // src: COMMONLIB (vtable slot 0x0: ~CombatMagicCasterOffensive() override)
-CombatMagicCasterOffensive* CombatMagicCasterOffensive::DeletingDtor(unsigned char flags /* src: GUESS (high) */) {
+CombatMagicCasterOffensive* CombatMagicCasterOffensive::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(14083def0);
     (*(void**)this) = CombatMagicCaster_vftable;
     // inventoryItem is a NiPointer: drop our reference, free it when the count hits zero

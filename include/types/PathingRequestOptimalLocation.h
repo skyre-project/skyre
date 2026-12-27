@@ -52,7 +52,7 @@ struct PathingRequestOptimalLocation : public PathingRequest {
     SKD_METHOD unsigned int GetTypeID();                // sub_1404f8cc0
     SKD_METHOD void Serialize(BSPathingStreamWrite* receiver /* src: FO4_PDB */ /* src: GUESS (low) */); // sub_1404f8d40
     SKD_METHOD long long Read(char* arStream /* name src: FO4_PDB */);  // sub_1404f8db0
-    SKD_METHOD PathingRequestOptimalLocation* DeletingDtor(char freeMemory /* src: GUESS (high) */);       // sub_1404f8e20
+    SKD_METHOD PathingRequestOptimalLocation* DeletingDtor(unsigned int freeMemory /* src: GUESS (high) */);       // sub_1404f8e20
     SKD_METHOD PathingRequestOptimalLocation* operator=(void* aRequest /* name src: FO4_PDB */); // sub_1404f8c30
     static SKD_METHOD unsigned GetClassType_1404f8d00(); // sub_1404f8d00
 };

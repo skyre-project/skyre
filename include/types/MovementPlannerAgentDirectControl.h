@@ -52,7 +52,7 @@ struct MovementPlannerAgentDirectControl : public MovementPlannerAgent {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD MovementPlannerAgentDirectControl* Construct_1407a77b0();           // sub_1407a77b0
-    SKD_METHOD MovementPlannerAgentDirectControl* DeletingDtor(char freeSelf /* src: GUESS (high) */);       // sub_1407a7d20
+    SKD_METHOD MovementPlannerAgentDirectControl* DeletingDtor(unsigned int freeSelf /* src: GUESS (high) */);       // sub_1407a7d20
     SKD_METHOD void ClearTargetMovement();              // sub_1407a7c50
     SKD_METHOD void RegisterWithController_1407a7890(unsigned long long b); // sub_1407a7890
     SKD_METHOD void* GetAgentType_1407a78d0();          // sub_1407a78d0

@@ -99,7 +99,7 @@ struct BSBoneLODExtraData : public NiExtraData {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD __int64 SaveBinary_140fff640(NiStream* stream /* src: GUESS (high) */); // sub_140fff640
     SKD_METHOD BSBoneLODExtraData* Destruct();            // sub_140fff850
-    SKD_METHOD BSBoneLODExtraData* DeletingDtor(char deleteFlags /* src: GUESS (medium) */);       // sub_140fffe50
+    SKD_METHOD BSBoneLODExtraData* DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */);       // sub_140fffe50
     static SKD_METHOD void* CreateObject();             // sub_140fff720
     SKD_METHOD void AddBoneLODData(unsigned int key /* src: GUESS (medium) */, void* src__p); // sub_140fff970
     static SKD_METHOD BSBoneLODExtraData* Create();     // sub_140fffa90

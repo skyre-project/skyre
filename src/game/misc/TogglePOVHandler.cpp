@@ -23,7 +23,7 @@ extern "C" float DAT_1420b8658;
 extern "C" UserEvents* DAT_1432048d0;
 
 // sub_1407b1de0  name: TogglePOVHandler::~TogglePOVHandler  // src: COMMONLIB (vtable slot 0x0: ~TogglePOVHandler() override)
-TogglePOVHandler* TogglePOVHandler::DeletingDtor(unsigned char deleteFlags /* src: GUESS (high) */) {
+TogglePOVHandler* TogglePOVHandler::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(1407b1de0);
     *(char**)this = PlayerInputHandler_vftable;
     if ((deleteFlags & 1) != 0)

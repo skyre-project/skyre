@@ -102,7 +102,7 @@ struct BGSStoryManagerTreeForm : public TESForm {
     uint32_t pad24;                           // 24  std::uint32_t
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BGSStoryManagerTreeForm* DeletingDtor(char freeSelf /* src: GUESS (medium) */);       // sub_1401c72c0
+    SKD_METHOD BGSStoryManagerTreeForm* DeletingDtor(unsigned int freeSelf /* src: GUESS (medium) */);       // sub_1401c72c0
 };
 
 static_assert(sizeof(BGSStoryManagerTreeForm) == 0x28, "BGSStoryManagerTreeForm layout");

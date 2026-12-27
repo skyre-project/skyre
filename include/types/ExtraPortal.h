@@ -34,7 +34,7 @@ struct ExtraPortal : public BSExtraData {
     BSPortal* portal;                         // 10  NiPointer<BSPortal>
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD ExtraPortal* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_14018f770
+    SKD_METHOD ExtraPortal* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_14018f770
     SKD_METHOD ExtraPortal* Construct_140184e40();      // sub_140184e40
 };
 

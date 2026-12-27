@@ -109,7 +109,7 @@ struct ActiveEffect {
     SKD_METHOD void Destruct_1405bccd0() noexcept;      // sub_1405bccd0
     SKD_METHOD void StartSound();                       // sub_1405bd510
     SKD_METHOD __int64 InRange();                       // sub_1405bd6b0
-    SKD_METHOD ActiveEffect* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_1405beac0
+    SKD_METHOD ActiveEffect* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1405beac0
     SKD_METHOD float GetMagnitude();                    // sub_1405bb0a0
     SKD_METHOD void Dispel(char force /* src: GUESS (medium) */); // sub_1405bb3b0
     SKD_METHOD void Adjust(float scale /* src: GUESS (medium) */, bool gate /* src: GUESS (low) */);                    // sub_1405bada0

@@ -66,7 +66,7 @@ TESRace* TESRaceForm::InitComponent(TESForm* form /* src: GUESS (medium) */) {
 
 // sub_1401ef910  name: TESRaceForm::~TESRaceForm  // src: COMMONLIB (vtable slot 0x0: ~TESRaceForm() override)
 // BaseFormComponent scalar deleting dtor: set vptr, conditionally free (size 0x10), return this.
-TESRaceForm* TESRaceForm::DeletingDtor(char flags /* src: GUESS (medium) */) {
+TESRaceForm* TESRaceForm::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1401ef910);
     *(void**)this = BaseFormComponent_vftable;
     // bit 0 of flags is the delete-this request from the scalar deleting dtor

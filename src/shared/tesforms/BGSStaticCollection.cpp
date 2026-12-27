@@ -208,7 +208,7 @@ void BGSStaticCollection::InitItemImpl() {
 
 // sub_140266e30  name: BGSStaticCollection::~BGSStaticCollection  // src: COMMONLIB (vtable slot 0x0: ~BGSStaticCollection() override)
 // BGSStaticCollection scalar-deleting-style dtor: vptr reset, TLS-tagged base dtor, member/base dtors, optional free(0x68).
-BGSStaticCollection* BGSStaticCollection::DeletingDtor(char flag) {
+BGSStaticCollection* BGSStaticCollection::DeletingDtor(unsigned int flag) {
     SKD_FN(140266e30);
     ((void**)this)[0] = BGSStaticCollection_vftable;
     ((void**)this)[6] = BGSStaticCollection_vftable_TESModelTextureSwap;

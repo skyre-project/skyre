@@ -56,7 +56,7 @@ extern "C" int DAT_14369ac98;
 
 // sub_1402dc8c0  name: NiTMap<NiAVObject*,QUEUED_ATTACH>::~NiTMap  // src: GUESS (confidence: medium) (scalar deleting dtor; resets two vtables, runs base dtor twice, frees buffer at +0x10, conditionally)
 // sub_1402dc8c0: NiTMap<NiAVObject*,QUEUED_ATTACH> scalar deleting dtor (frees this if flag&1).
-NiTMap* NiTMap::DeletingDtor_NiAVObject(char flag /* src: GUESS (medium) (bit 0 gates the free) */) {
+NiTMap* NiTMap::DeletingDtor_NiAVObject(unsigned int flag /* src: GUESS (medium) (bit 0 gates the free) */) {
     SKD_FN(1402dc8c0);
     Struct_1402dc8c0_self* self = (Struct_1402dc8c0_self*)this;
     // Vtable pointers are set per base class before each base dtor runs.

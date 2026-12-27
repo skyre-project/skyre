@@ -62,7 +62,7 @@ struct FutBinaryFileC {
     SKD_METHOD long long* changeFileId(void* other__p); // sub_14159fcb0
     SKD_METHOD char readHeader_1415a0890(void* buf__p, unsigned int size /* src: GUESS (medium) */, unsigned int count /* src: GUESS (medium) */); // sub_1415a0890
     SKD_METHOD bool openForAppend_1415a0620(void* a2__p); // sub_1415a0620
-    SKD_METHOD FutBinaryFileC* sub_140427950(char flags /* src: GUESS (medium) */); // sub_140427950
+    SKD_METHOD FutBinaryFileC* sub_140427950(unsigned int flags /* src: GUESS (medium) */); // sub_140427950
 };
 
 static_assert(sizeof(FutBinaryFileC) == 0x50, "FutBinaryFileC layout");

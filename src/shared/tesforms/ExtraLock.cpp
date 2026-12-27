@@ -41,7 +41,7 @@ __forceinline int GetBucket(int val) {
 
 // sub_14017d140  name: ExtraLock::~ExtraLock  // src: COMMONLIB (vtable slot 0x0: ~ExtraLock() override)
 // sub_14017d140: run sub_140180eb0; if (flags & 1) free a1 with size 0x18; return a1.
-__int64 ExtraLock::DeletingDtor(char flags /* src: GUESS (medium) */) {
+__int64 ExtraLock::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14017d140);
     ExtraLock* self /* src: GUESS (high) */ = this;
     self->Destruct();  // src: GUESS (low)

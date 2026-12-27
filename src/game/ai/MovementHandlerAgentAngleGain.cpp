@@ -207,7 +207,7 @@ void MovementHandlerAgentAngleGain::UpdateSmallDelta(Struct_14122b6a0* io /* src
 
 // sub_14122bce0  name: MovementHandlerAgentAngleGain::~MovementHandlerAgentAngleGain  // src: GUESS (confidence: high) (runs class dtor sub_141223f50, frees 0x20-byte object when flag bit 0 set, returns this)
 // sub_14122bce0: scalar deleting destructor (dtor, then optional free of 0x20-byte object), returns this
-MovementHandlerAgentAngleGain* MovementHandlerAgentAngleGain::DeletingDtor(char deleteFlags /* src: GUESS (high) */) {
+MovementHandlerAgentAngleGain* MovementHandlerAgentAngleGain::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(14122bce0);
     this->Destruct();
     if ((deleteFlags & 1) != 0)

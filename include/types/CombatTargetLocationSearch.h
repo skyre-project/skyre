@@ -57,7 +57,7 @@ struct CombatTargetLocationSearch : public CombatObject {
     SKD_METHOD CombatTargetLocationSearch* Construct(Actor* targetObj /* src: GUESS (low) */, TESForm* targetForm /* src: GUESS (medium) */, float searchRadius /* src: GUESS (low) */);           // sub_140858db0
     SKD_METHOD void Save(BGSSaveGameBuffer* stream /* src: GUESS (medium) */); // sub_14085a0f0
     SKD_METHOD void LoadGame_14085a3c0(BGSLoadGameBuffer* stream /* src: GUESS (high) */); // sub_14085a3c0
-    SKD_METHOD CombatTargetLocationSearch* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_14085d2d0
+    SKD_METHOD CombatTargetLocationSearch* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_14085d2d0
     static SKD_METHOD float CalculateActorSize(Actor* self); // sub_14085a050
     SKD_METHOD bool FindGoal(unsigned short* handle /* src: GUESS (low) */, CombatNavmeshSearchT* actor /* src: GUESS (low) */); // sub_140858f30
     SKD_METHOD unsigned int CalculateGoalLocations(CombatNavmeshSearch* actor /* src: GUESS (medium) */); // sub_140859230

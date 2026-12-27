@@ -694,7 +694,7 @@ void BGSProcedureEscort::InitFollowers(char*** pkgData /* src: GUESS (low) */) {
 
 // sub_140467d30  name: BGSProcedureEscort::`scalar deleting destructor'  // src: LE_MAP (??_GBGSProcedureEscort@@UAEPAXI@Z, matched by vtable slot 0x0 of BGSProcedureEscort)
 // sub_140467d30: BGSProcedureEscort scalar deleting destructor (vptr set, base dtor, optional free of 0x38 bytes)
-BGSProcedureEscort* BGSProcedureEscort::DeletingDtor(char flags /* src: GUESS (medium) */) {
+BGSProcedureEscort* BGSProcedureEscort::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140467d30);
     *((void**)this) = BGSProcedureEscort_vftable;
     this->Destruct();

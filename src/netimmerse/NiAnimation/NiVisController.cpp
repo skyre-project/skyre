@@ -178,7 +178,7 @@ char NiVisController::InterpTargetIsCorrectType(char* pkTarget /* name src: FO4_
 
 // sub_140f8a580  name: NiVisController::~NiVisController  // src: FNV_XBOX_PDB (vtable slot 0x0 of NiVisController, by order between named slots)
 // sub_140f8a580: refcounted-member release + base dtor + conditional scalar delete (size 0x50); returns this
-NiVisController* NiVisController::DeletingDtor(char deleteFlags /* src: GUESS (medium) */) {
+NiVisController* NiVisController::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(140f8a580);
     NiVisController* const visCtrl = this;  // src: GUESS (medium)
     try {

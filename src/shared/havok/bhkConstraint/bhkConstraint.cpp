@@ -274,7 +274,7 @@ extern "C" long long bhkSerializable_CopyMembers(bhkSerializable* a, bhkSerializ
 
 // sub_1403f9350  name: bhkConstraint::~bhkConstraint  // src: FNV_XBOX_PDB (vtable slot 0x0 of bhkConstraint, by order between named slots)
 // sub_1403f9350: call sub_141091830; if (flag & 1) sub_1415a743c(this, 0x20); return this
-bhkConstraint* bhkConstraint::DeletingDtor(char a2) {
+bhkConstraint* bhkConstraint::DeletingDtor(unsigned int a2) {
     SKD_FN(1403f9350);
     bhkConstraint_dtor_91830(this);
     if ((a2 & 1) != 0)

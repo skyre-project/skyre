@@ -5,7 +5,7 @@ extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a
 
 // sub_141508180  name: BSImagespaceShaderCopyScaleBias::`scalar deleting destructor'  // src: FO4_PDB (BSImagespaceShaderCopyScaleBias::`scalar deleting destructor', vtinherit sim 0.74)
 // Calls sub_1415647f0(this), conditionally sub_1415a743c(this, 0x1a8) on flag bit 0, returns this.
-BSImagespaceShaderCopyScaleBias* BSImagespaceShaderCopyScaleBias::DeletingDtor(char flags /* src: GUESS (medium) */) {
+BSImagespaceShaderCopyScaleBias* BSImagespaceShaderCopyScaleBias::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(141508180);
     this->Destruct_1415647f0();
     // bit 0 of flags selects the optional call with size 0x1a8

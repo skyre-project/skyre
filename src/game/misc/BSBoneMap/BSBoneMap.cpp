@@ -321,7 +321,7 @@ void** BSBoneMap::Destruct() {
 
 // sub_140ff3f80  name: BSBoneMap::`scalar deleting destructor'  // src: LE_MAP (??_GBSBoneMap@@UAEPAXI@Z, matched by vtable slot 0x0 of BSBoneMap)
 // BSBoneMap scalar deleting-dtor body: tear down entries, free self if flag&1.
-BSBoneMap* BSBoneMap::DeletingDtor(char flags /* src: GUESS (high) */) {
+BSBoneMap* BSBoneMap::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(140ff3f80);
     (*(void**)this) = BSBoneMap_vftable;
     // entry walks an array of 0x18-byte records; each holds a pointer at +0x10

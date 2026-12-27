@@ -83,7 +83,7 @@ int HealthDamageFunctor::operator()(char* apItem /* name src: FO4_PDB */) {
 
 // sub_140804ca0  name: HealthDamageFunctor::~HealthDamageFunctor  // src: GUESS (confidence: medium) (scalar deleting dtor; writes vtable, frees 0x20-byte object when bit 0 set. The source comment names)
 // MagicItemTraversalFunctor scalar deleting dtor: set vtable, conditionally free (size 0x20).
-HealthDamageFunctor* HealthDamageFunctor::DeletingDtor(char freeMemory /* src: GUESS (medium) */) {
+HealthDamageFunctor* HealthDamageFunctor::DeletingDtor(unsigned int freeMemory /* src: GUESS (medium) */) {
     SKD_FN(140804ca0);
     // Write the vtable pointer first; the deleting dtor frees only when bit 0 is set.
     (*(void**)this) = MagicItemTraversalFunctor_vftable;

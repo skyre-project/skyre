@@ -227,7 +227,7 @@ void CombatAreaRadius::Load(BGSLoadGameBuffer* stream /* src: GUESS (medium) */)
 
 // sub_14080f8b0  name: CombatAreaRadius::`scalar deleting destructor'  // src: LE_MAP (??_GCombatAreaRadius@@UAEPAXI@Z, matched by vtable slot 0x0 of CombatAreaRadius)
 // sub_14080f8b0: CombatArea scalar deleting destructor (vtbl store, base dtor, optional free of 0x50 bytes).
-CombatAreaRadius* CombatAreaRadius::DeletingDtor(char flags /* src: GUESS (low) */) {
+CombatAreaRadius* CombatAreaRadius::DeletingDtor(unsigned int flags /* src: GUESS (low) */) {
     SKD_FN(14080f8b0);
     *(void**)this = CombatArea_vftable;  // store CombatArea vtable pointer
     NiRefObject_dtor_54f30(this);  // base class destructor (src: GUESS (low))

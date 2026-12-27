@@ -121,7 +121,7 @@ float NiSphereTriIntersector::Pseudodistance(float* vecA /* src: GUESS (low) */,
 
 // sub_140f4a090  name: NiSphereTriIntersector::`scalar deleting destructor'  // src: FO4_PDB (NiSphereTriIntersector::`scalar deleting destructor', vtable sim 0.74)
 // sub_140f4a090: calls sub_140f436e0(this); if (flag & 1) sub_1415a743c(this, 0x78); returns this.
-NiSphereTriIntersector* NiSphereTriIntersector::DeletingDtor(char flag /* src: GUESS (medium) */) {
+NiSphereTriIntersector* NiSphereTriIntersector::DeletingDtor(unsigned int flag /* src: GUESS (medium) */) {
     SKD_FN(140f4a090);
     NiIntersector_dtor((void**)this);  // src: GUESS (low)
     // bit 0 of flag selects the extra call with argument 0x78

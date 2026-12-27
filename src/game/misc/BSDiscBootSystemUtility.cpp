@@ -28,7 +28,7 @@ int BSDiscBootSystemUtility::Initialize(const char* src /* src: GUESS (medium) *
 }
 
 // sub_14159f700  name: BSDiscBootSystemUtility::`scalar deleting destructor'  // src: FO4_PDB (BSDiscBootSystemUtility::`scalar deleting destructor', vtable sim 0.73)
-BSDiscBootSystemUtility* BSDiscBootSystemUtility::DeletingDtor(char flags /* src: GUESS (medium) */) {
+BSDiscBootSystemUtility* BSDiscBootSystemUtility::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14159f700);
     *(void**)this = BSDiscBootSystemUtility_vftable;
     if ((flags & 1) != 0)

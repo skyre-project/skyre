@@ -99,7 +99,7 @@ struct TESWordOfPower : public TESForm, public TESFullName {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void** Construct_140388b60();            // sub_140388b60
-    SKD_METHOD TESWordOfPower* DeletingDtor(char flag /* src: GUESS (medium) */);       // sub_140388d90
+    SKD_METHOD TESWordOfPower* DeletingDtor(unsigned int flag /* src: GUESS (medium) */);       // sub_140388d90
 };
 
 static_assert(sizeof(TESWordOfPower) == 0x38, "TESWordOfPower layout");

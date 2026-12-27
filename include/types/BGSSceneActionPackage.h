@@ -68,7 +68,7 @@ struct BGSSceneActionPackage : public BGSSceneAction {
     clib::BSTArray<TESPackage*> packages;     // 28  BSTArray<TESPackage*>
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD void* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_1403ab1f0
+    SKD_METHOD void* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1403ab1f0
     SKD_METHOD void UpdateAction_1403ac2e0(BGSScene* scene /* src: GUESS (medium) */); // sub_1403ac2e0
 };
 

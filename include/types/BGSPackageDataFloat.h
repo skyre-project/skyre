@@ -49,7 +49,7 @@ struct BGSPackageDataFloat : public BGSPackageDataSaveableTemplate {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (high) */); // sub_14044da60
-    SKD_METHOD BGSPackageDataFloat* DeletingDtor(char flag /* src: GUESS (medium) */);       // sub_14044e920
+    SKD_METHOD BGSPackageDataFloat* DeletingDtor(unsigned int flag /* src: GUESS (medium) */);       // sub_14044e920
     SKD_METHOD void GetDataAsString(void* text__p, void* form); // sub_14044da30
 };
 

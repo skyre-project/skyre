@@ -953,7 +953,7 @@ void PackageLocation::LoadGame(BGSLoadGameBuffer* buf /* src: GUESS (medium) */)
 }
 
 // sub_1404a5600  name: PackageLocation::~PackageLocation  // src: COMMONLIB (vtable slot 0x0: ~PackageLocation() override)
-PackageLocation* PackageLocation::DeletingDtor(char freeMem /* src: GUESS (high) */) {
+PackageLocation* PackageLocation::DeletingDtor(unsigned int freeMem /* src: GUESS (high) */) {
     SKD_FN(1404a5600);
     this->locType = 0xFF;
     this->rad = 0;

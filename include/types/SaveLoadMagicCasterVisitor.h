@@ -25,7 +25,7 @@ struct SaveLoadMagicCasterVisitor {
     // flat union member was: const SaveLoadMagicCasterVisitor_vtbl* vtbl;  // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD SaveLoadMagicCasterVisitor* DeletingDtor(char deleteFlags /* src: GUESS (high) */);       // sub_1406bc8c0
+    SKD_METHOD SaveLoadMagicCasterVisitor* DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */);       // sub_1406bc8c0
 };
 
 static_assert(sizeof(SaveLoadMagicCasterVisitor) == 0x8, "SaveLoadMagicCasterVisitor layout");

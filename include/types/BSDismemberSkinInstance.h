@@ -115,7 +115,7 @@ struct BSDismemberSkinInstance : public NiSkinInstance {
     SKD_METHOD void* Construct(BSDismemberSkinInstance* src, char* cloneProcess);           // sub_140ef64b0
     SKD_METHOD void RenderImmediate(Opaque_140ef6970_context* context /* src: GUESS (low) */);  // sub_140ef6970
     SKD_METHOD void* Destruct();                        // sub_140ef6e20
-    SKD_METHOD char* DeletingDtor(char flags /* src: GUESS (high) */);       // sub_140ef6ea0
+    SKD_METHOD char* DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_140ef6ea0
     SKD_METHOD long long CopyPartitionState(BSDismemberSkinInstance* dst /* src: GUESS (medium) */, NiCloningProcess* copyContext /* src: GUESS (low) */); // sub_140ef5eb0
     SKD_METHOD void SetPartitionBuffer(unsigned char* buffer /* src: GUESS (medium) */, unsigned int count /* src: GUESS (medium) */); // sub_140ef6760
     SKD_METHOD void UpdateDismemberPartion(unsigned short key /* src: GUESS (high) */, unsigned char value /* src: GUESS (high) */); // sub_14021fe10

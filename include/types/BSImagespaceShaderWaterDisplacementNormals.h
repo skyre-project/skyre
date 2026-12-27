@@ -51,7 +51,7 @@ struct BSImagespaceShaderWaterDisplacementNormals : public BSImagespaceShader {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BSImagespaceShaderWaterDisplacementNormals* Construct();                  // sub_141505c70
-    SKD_METHOD BSImagespaceShaderWaterDisplacementNormals* DeletingDtor(char flags /* src: GUESS (medium) (bit 0 selects the free path) */);       // sub_1415098d0
+    SKD_METHOD BSImagespaceShaderWaterDisplacementNormals* DeletingDtor(unsigned int flags /* src: GUESS (medium) (bit 0 selects the free path) */);       // sub_1415098d0
 };
 
 static_assert(sizeof(BSImagespaceShaderWaterDisplacementNormals) == 0x1A8, "BSImagespaceShaderWaterDisplacementNormals layout");

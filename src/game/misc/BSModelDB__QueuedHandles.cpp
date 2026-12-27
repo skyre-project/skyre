@@ -38,7 +38,7 @@ extern "C" volatile long DAT_14331f57c;
 
 // sub_1401527f0  name: BSModelDB::QueuedHandles::`scalar deleting destructor'  // src: LE_MAP (??_GQueuedHandles@BSModelDB@@UAEPAXI@Z, matched by vtable slot 0x0 of BSModelDB::QueuedHandles)
 // sub_1401527f0: calls sub_140fc9870(); if (a2 & 1) releases a1 with size 0x88; returns a1.
-BSModelDB__QueuedHandles* BSModelDB__QueuedHandles::Destruct_1401527f0(char freeSelf /* src: GUESS (medium) */) {
+BSModelDB__QueuedHandles* BSModelDB__QueuedHandles::Destruct_1401527f0(unsigned int freeSelf /* src: GUESS (medium) */) {
     SKD_FN(1401527f0);
     this->Destruct_140fc9870();
     // bit 0 of the flag decides whether the object's 0x88-byte block is released

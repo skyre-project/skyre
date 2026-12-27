@@ -68,7 +68,7 @@ BSXFlags* BSXFlags::Construct_140fd2f10(int flags /* src: GUESS (medium) */) {
 // sub_140fd30c0 - BSXFlags deleting destructor (scalar deleting dtor of the NiIntegerExtraData
 // base chain): reset the vtable to NiIntegerExtraData, run the NiExtraData base dtor and free
 // the 0x20-byte block when bit 0 of the flags argument is set. Returns the object.
-void* BSXFlags::DeletingDtor(char flags /* src: GUESS (medium) */) {
+void* BSXFlags::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140fd30c0);
     BSXFlags* self /* src: GUESS (high) */ = this;
     *((void**)self) = vtbl_141a4da08;

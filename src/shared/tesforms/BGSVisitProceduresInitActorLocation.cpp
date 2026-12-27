@@ -95,7 +95,7 @@ void BGSVisitProceduresInitActorLocation::SetInitialRef(unsigned* handlePtr /* s
 }
 
 // sub_140496680  name: BGSVisitProceduresInitActorLocation::`scalar deleting destructor'  // src: LE_MAP (??_GBGSVisitProceduresInitActorLocation@@UAEPAXI@Z, matched by vtable slot 0x0 of BGSVisitProceduresInitActorLocation)
-BGSVisitProceduresInitActorLocation* BGSVisitProceduresInitActorLocation::DeletingDtor(char deleteFlags /* src: GUESS (high) */) {
+BGSVisitProceduresInitActorLocation* BGSVisitProceduresInitActorLocation::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(140496680);
     try {
         *((void**)this) = BGSVisitProceduresInitActorLocation_vftable;

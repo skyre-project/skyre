@@ -106,7 +106,7 @@ struct NiSourceTexture : public NiTexture {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD __int64 Destruct();                      // sub_140ef3cc0
-    SKD_METHOD NiSourceTexture* DeletingDtor(char freeMemory /* src: GUESS (medium) */);       // sub_140ef3df0
+    SKD_METHOD NiSourceTexture* DeletingDtor(unsigned int freeMemory /* src: GUESS (medium) */);       // sub_140ef3df0
     SKD_METHOD NiSourceTexture* Construct();            // sub_140ef3c00
 };
 

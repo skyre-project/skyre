@@ -140,7 +140,7 @@ struct BGSHazard : public TESBoundObject, public TESFullName, public TESModel, p
     SKD_METHOD void Destruct();                         // sub_140261f30
     SKD_METHOD long long InitItemImpl_1402622f0();      // sub_1402622f0
     SKD_METHOD long long QueueModelsImpl(Struct_140262530* ctx /* src: GUESS (low) */, unsigned flags /* src: GUESS (low) */, Opaque_140262530_extra* extra /* src: GUESS (low) */);  // sub_140262530
-    SKD_METHOD BGSHazard* DeletingDtor(char deleteFlag /* src: GUESS (medium) (bit 0 selects free) */);       // sub_140262730
+    SKD_METHOD BGSHazard* DeletingDtor(unsigned int deleteFlag /* src: GUESS (medium) (bit 0 selects free) */);       // sub_140262730
     SKD_METHOD long long TestHavokLayer();              // sub_1402624f0
     SKD_METHOD long long GetDecalTextureSet(unsigned key /* src: GUESS (low) */); // sub_1402624a0
 };

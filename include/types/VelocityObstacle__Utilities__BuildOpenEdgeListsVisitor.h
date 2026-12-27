@@ -34,7 +34,7 @@ struct VelocityObstacle__Utilities__BuildOpenEdgeListsVisitor : public BSPathing
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD unsigned long long VisitEdge(BSNavmesh* navmesh /* src: GUESS (medium) */, unsigned short edge /* src: GUESS (low) */, unsigned edgeId /* src: GUESS (low) */); // sub_14124a490
-    SKD_METHOD VelocityObstacle__Utilities__BuildOpenEdgeListsVisitor* DeletingDtor(char flags /* src: GUESS (medium) */); // sub_14124a9b0
+    SKD_METHOD VelocityObstacle__Utilities__BuildOpenEdgeListsVisitor* DeletingDtor(unsigned int flags /* src: GUESS (medium) */); // sub_14124a9b0
 };
 
 static_assert(sizeof(VelocityObstacle__Utilities__BuildOpenEdgeListsVisitor) == 0x30, "VelocityObstacle__Utilities__BuildOpenEdgeListsVisitor layout");

@@ -148,7 +148,7 @@ NiBSplineData* NiBSplineData::Construct() {
 }
 
 // sub_140f77810  name: NiBSplineData::`scalar deleting destructor'  // src: LE_MAP (??_GNiBSplineData@@UAEPAXI@Z, matched by vtable slot 0x0 of NiBSplineData; was: NiBSplineData::~NiBSplineData (src: FNV_XBOX_PDB))
-NiBSplineData* NiBSplineData::DeletingDtor(char deleteFlags /* src: GUESS (medium) */) {
+NiBSplineData* NiBSplineData::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(140f77810);
     // bit 0 of the flags frees the object (0x28 bytes)
     (*(void**)this) = NiBSplineData_vftable;

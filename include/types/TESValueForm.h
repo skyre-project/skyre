@@ -41,7 +41,7 @@ struct TESValueForm : public BaseFormComponent {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD TESValueForm* CopyComponent_1401f34e0(BaseFormComponent* apCopyFC /* name src: FO4_PDB */); // sub_1401f34e0
     SKD_METHOD TESForm* SetFormValue(int value /* src: GUESS (medium) */);      // sub_1401f3610
-    SKD_METHOD TESValueForm* DeletingDtor(char flags /* src: GUESS (high) */);       // sub_1401f36d0
+    SKD_METHOD TESValueForm* DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_1401f36d0
     static SKD_METHOD int GetFormValue(TESObjectWEAP* self); // sub_1401f3560
     SKD_METHOD __int64 SaveGame(void* buffer__p);       // sub_1401f3660
 };

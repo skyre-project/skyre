@@ -20,7 +20,7 @@ extern "C" unsigned DAT_1420ceee0[4];
 extern "C" unsigned long long BGSPrimitive_Create(unsigned id, void* v, void* c);
 
 // sub_1402139c0  name: BGSPrimitive::`scalar deleting destructor'  // src: LE_MAP (??_GBGSPrimitive@@UAEPAXI@Z, matched by vtable slot 0x0 of BGSPrimitive)
-BGSPrimitive* BGSPrimitive::DeletingDtor(char flags /* src: GUESS (medium) */) {
+BGSPrimitive* BGSPrimitive::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1402139c0);
     *(void**)this = BGSPrimitive_vftable;
     if ((flags & 1) != 0)

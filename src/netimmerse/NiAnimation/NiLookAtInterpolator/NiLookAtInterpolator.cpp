@@ -615,7 +615,7 @@ BSGeometry* NiLookAtInterpolator::GetSequenceInterpolator(float startTime /* src
 
 // sub_140f81120  name: NiLookAtInterpolator::`scalar deleting destructor'  // src: LE_MAP (??_GNiLookAtInterpolator@@UAEPAXI@Z, matched by vtable slot 0x0 of NiLookAtInterpolator; was: NiLookAtInterpolator::~NiLookAtInterpolator (src: FNV_XBOX_PDB))
 // NiLookAtInterpolator ctor (vtable, member ctors/dtors, array ctor, optional delete(0x68))
-NiLookAtInterpolator* NiLookAtInterpolator::DeletingDtor(char deleteFlag /* src: GUESS (high) */) {
+NiLookAtInterpolator* NiLookAtInterpolator::DeletingDtor(unsigned int deleteFlag /* src: GUESS (high) */) {
     SKD_FN(140f81120);
     // reset the vtable to this class before tearing down members
     (*(void**)this) = NiLookAtInterpolator_vftable;

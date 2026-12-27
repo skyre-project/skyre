@@ -36,7 +36,7 @@ struct LoadGameMagicCasterVisitor : public SaveLoadMagicCasterVisitor {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD char operator()(int aeCastingSource /* name src: FO4_PDB */); // sub_1406bb7b0
-    SKD_METHOD LoadGameMagicCasterVisitor* DeletingDtor(char flags);       // sub_1406bc800
+    SKD_METHOD LoadGameMagicCasterVisitor* DeletingDtor(unsigned int flags);       // sub_1406bc800
 };
 
 static_assert(sizeof(LoadGameMagicCasterVisitor) == 0x20, "LoadGameMagicCasterVisitor layout");

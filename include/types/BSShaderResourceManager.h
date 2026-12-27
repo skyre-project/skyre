@@ -115,7 +115,7 @@ struct BSShaderResourceManager : public IRendererResourceManager {
     SKD_METHOD void LoadSourceTextureFromStream_141582680(NiSourceTexture* texture /* src: GUESS (medium) */, char unusedArg /* src: GUESS (low) */); // sub_141582680
     SKD_METHOD char* CreateSkinPartitionBuffer_141582760(unsigned size /* src: GUESS (medium) */, void* src /* src: GUESS (medium) */, unsigned long long a4 /* src: GUESS (low) */); // sub_141582760
     SKD_METHOD void* CreateEffectShaderProperty(unsigned char value /* src: GUESS (low) */); // sub_1415827c0
-    SKD_METHOD BSShaderResourceManager* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_1415829d0
+    SKD_METHOD BSShaderResourceManager* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1415829d0
     SKD_METHOD long long CreateDynamicTriShape(unsigned int flags /* src: GUESS (low) */, int index /* src: GUESS (low) */, unsigned int slot /* src: GUESS (low) */, unsigned long long arg5 /* src: GUESS (low) */, unsigned long long arg6 /* src: GUESS (low) */, unsigned long long arg7 /* src: GUESS (low) */, const void* data /* src: GUESS (medium) */); // sub_1415821c0
     SKD_METHOD long long GetTextureWidthHeight_141582730(void* shaderInfo__p, int* out /* src: GUESS (medium) */, int* a4); // sub_141582730
 };

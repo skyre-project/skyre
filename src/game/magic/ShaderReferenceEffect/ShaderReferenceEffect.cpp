@@ -2136,7 +2136,7 @@ BSParticleShaderObjectEmitter* ShaderReferenceEffect::CreateEmitter(BSShaderProp
 
 // sub_1405e2100  name: ShaderReferenceEffect::~ShaderReferenceEffect  // src: COMMONLIB (vtable slot 0x0: ~ShaderReferenceEffect() override)
 // sub_1405e2100: calls sub_1405de540((ShaderReferenceEffect*)self); if (flag & 1) sub_1415a743c(self, 0x138); returns self
-ShaderReferenceEffect* ShaderReferenceEffect::DeletingDtor(char a2) {
+ShaderReferenceEffect* ShaderReferenceEffect::DeletingDtor(unsigned int a2) {
     SKD_FN(1405e2100);
     this->Destruct();
     if ((a2 & 1) != 0)

@@ -35,7 +35,7 @@ struct ExtraCellSkyRegion : public BSExtraData {
     TESRegion* skyRegion;                     // 10
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD void* DeletingDtor(char freeSelf /* src: GUESS (high) */);       // sub_14017c530
+    SKD_METHOD void* DeletingDtor(unsigned int freeSelf /* src: GUESS (high) */);       // sub_14017c530
 };
 
 static_assert(sizeof(ExtraCellSkyRegion) == 0x18, "ExtraCellSkyRegion layout");

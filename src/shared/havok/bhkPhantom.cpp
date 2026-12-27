@@ -21,7 +21,7 @@ extern "C" char bhkWorld_RemovePhantom(bhkSerializable*, void*);  // 14104a6e0
 
 // sub_1402f9400  name: bhkPhantom::~bhkPhantom  // src: COMMONLIB (vtable slot 0x0: ~bhkPhantom() override)
 // sub_1402f9400: calls sub_141083220; if (a2 & 1) calls sub_1415a743c(a1, 0x30); returns a1.
-bhkPhantom* bhkPhantom::DeletingDtor_1402f9400(char flags /* src: GUESS (medium) */) {
+bhkPhantom* bhkPhantom::DeletingDtor_1402f9400(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1402f9400);
     bhkPhantom_dtor_83220(this);  // src: GUESS (low)
     // bit 0 of flags selects the deleting variant: free the 0x30-byte block after destruction

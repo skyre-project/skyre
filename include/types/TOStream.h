@@ -25,7 +25,7 @@ struct TOStream {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD TOStream* Construct(void** src /* src: GUESS (high) */);           // sub_140fe4bd0
     SKD_METHOD unsigned int Destruct();                 // sub_140fe4cc0
-    SKD_METHOD TOStream* DeletingDtor(char flags /* src: GUESS (medium) */);  // sub_140fe4dd0
+    SKD_METHOD TOStream* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);  // sub_140fe4dd0
 };
 
 static_assert(sizeof(TOStream) == 0x20, "TOStream layout");

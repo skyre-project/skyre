@@ -397,7 +397,7 @@ char ImageSpaceEffectVolumetricLighting::SetupConstantBuffer() {
 
 // sub_141550420  name: ImageSpaceEffectVolumetricLighting::~ImageSpaceEffectVolumetricLighting  // src: GUESS (confidence: high) (sets vtable, releases +0x30 slot, calls ImageSpaceEffect::Teardown, optional sized free deleting dto)
 // ImageSpaceEffectVolumetricLighting dtor body: vtbl set, slot release, base teardown, optional sized free.
-ImageSpaceEffectVolumetricLighting* ImageSpaceEffectVolumetricLighting::DeletingDtor(char flag /* src: GUESS (medium) (bit 0 selects sized delete) */) {
+ImageSpaceEffectVolumetricLighting* ImageSpaceEffectVolumetricLighting::DeletingDtor(unsigned int flag /* src: GUESS (medium) (bit 0 selects sized delete) */) {
     SKD_FN(141550420);
     (*(void**)this) = ImageSpaceEffectVolumetricLighting_vftable;
     ImageSpaceEffectParam* obj = (ImageSpaceEffectParam*)*(void***)this->effectParams.data;  // src: GUESS (medium) (slot at +0x30 holds a pointer-to-slot)

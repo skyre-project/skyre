@@ -35,7 +35,7 @@ long long WeaponAnimationLoadedCallback::DoAnimationSetLoadedCallback(Opaque_140
 
 // sub_140735a50  name: WeaponAnimationLoadedCallback::`scalar deleting destructor'  // src: LE_MAP (??_GWeaponAnimationLoadedCallback@@UAEPAXI@Z, matched by vtable slot 0x0 of WeaponAnimationLoadedCallback)
 // IAnimationSetCallbackFunctor scalar deleting dtor (size 0x28): sets vptr, conditional delete.
-WeaponAnimationLoadedCallback* WeaponAnimationLoadedCallback::DeletingDtor(char deleteFlag /* src: GUESS (medium) */) {
+WeaponAnimationLoadedCallback* WeaponAnimationLoadedCallback::DeletingDtor(unsigned int deleteFlag /* src: GUESS (medium) */) {
     SKD_FN(140735a50);
     void** self /* src: GUESS (high) */ = (void**)this;
     *self = IAnimationSetCallbackFunctor_vftable;  // installs the functor's vtable pointer

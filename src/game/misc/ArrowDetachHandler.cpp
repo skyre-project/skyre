@@ -38,7 +38,7 @@ char ArrowDetachHandler::executeHandler(Actor* actor /* src: GUESS (high) */) {
 }
 
 // sub_1407d3940  name: ArrowDetachHandler::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IHandlerFunctor<Actor,BSFixedStringCI>; 19 of 19 other functions with a known name in this slot have it; the LE vtable of the class too)
-ArrowDetachHandler* ArrowDetachHandler::DeletingDtor(char flags /* src: GUESS (medium) */) {
+ArrowDetachHandler* ArrowDetachHandler::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1407d3940);
     *(char**)this = IHandlerFunctor_Actor_BSFixedStringCI_vftable;
     // bit 0 of flags requests freeing the 0x10-byte object

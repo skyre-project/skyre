@@ -128,7 +128,7 @@ extern "C" unsigned char DAT_14207b170;
 
 // sub_1403cbb40  name: ActorValueOwner::~ActorValueOwner  // src: COMMONLIB (vtable slot 0x0: virtual ~ActorValueOwner())
 // ActorValueOwner scalar deleting dtor: set vptr; if (flags & 1) free(this, 8); return this.
-ActorValueOwner* ActorValueOwner::DeletingDtor(char flags /* src: GUESS (medium) */) {
+ActorValueOwner* ActorValueOwner::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1403cbb40);
     *((void**)this) = ActorValueOwner_vftable;
     // bit 0 of flags requests freeing the object (scalar deleting dtor)

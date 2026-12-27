@@ -37,7 +37,7 @@ struct ExtraHavok : public BSExtraData {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD char* Construct(bhkWorld* refObj /* src: GUESS (medium) */);           // sub_1401561a0
-    SKD_METHOD void* DeletingDtor(char freeMemory /* src: GUESS (high) */);       // sub_140156480
+    SKD_METHOD void* DeletingDtor(unsigned int freeMemory /* src: GUESS (high) */);       // sub_140156480
 };
 
 static_assert(sizeof(ExtraHavok) == 0x20, "ExtraHavok layout");

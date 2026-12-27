@@ -41,7 +41,7 @@ struct ExtraFactionChanges : public BSExtraData {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD ExtraFactionChanges* Construct_14017b1f0(); // sub_14017b1f0
-    SKD_METHOD void* DeletingDtor(char freeFlag /* src: GUESS (medium) */);       // sub_14017c8c0
+    SKD_METHOD void* DeletingDtor(unsigned int freeFlag /* src: GUESS (medium) */);       // sub_14017c8c0
     SKD_METHOD void* Construct_1401856a0(const char* src /* src: GUESS (medium) */); // sub_1401856a0
     SKD_METHOD unsigned IsMemberActive(TESFaction* key /* src: GUESS (medium) faction used as the map key */); // sub_140185a80
     SKD_METHOD bool HasFactionRankNone(TESFaction* key /* src: GUESS (high) */); // sub_140185b20

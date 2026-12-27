@@ -94,7 +94,7 @@ struct BSFaceGenBaseMorphExtraData : public NiExtraData {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BSFaceGenBaseMorphExtraData* Construct(BSDynamicTriShape* form /* src: GUESS (medium) morph source object */, char* extra /* src: GUESS (medium) caller's extra vertex array */);           // sub_140438a50
     SKD_METHOD void Destruct();                         // sub_140438c50
-    SKD_METHOD BSFaceGenBaseMorphExtraData* DeletingDtor(unsigned char flags /* src: GUESS (medium) */);       // sub_140438ea0
+    SKD_METHOD BSFaceGenBaseMorphExtraData* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140438ea0
     SKD_METHOD void* AccessBaseVerts();                 // sub_140438cd0
     SKD_METHOD void* ResetAllBaseVertices(NiObjectNET* handle /* src: GUESS (low) (vtable call on it, slot 0x60) */); // sub_140438ce0
     SKD_METHOD void* AllocateBaseVerts();               // sub_140438910

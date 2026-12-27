@@ -106,7 +106,7 @@ void* BSMultiIndexTriShape::Destruct() {
 }
 
 // sub_141575500  name: BSMultiIndexTriShape::~BSMultiIndexTriShape  // src: COMMONLIB (vtable slot 0x0: ~BSMultiIndexTriShape() override)
-BSMultiIndexTriShape* BSMultiIndexTriShape::DeletingDtor(char flags /* src: GUESS (medium) */) {
+BSMultiIndexTriShape* BSMultiIndexTriShape::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(141575500);
     (*(const BSMultiIndexTriShape_vtbl**)this) = (const BSMultiIndexTriShape_vtbl*)BSMultiIndexTriShape_vftable;
     void* altIndexBuffer = this->altIndexBuffer;

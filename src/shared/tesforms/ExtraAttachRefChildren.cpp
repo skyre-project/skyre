@@ -9,7 +9,7 @@ extern "C" char DAT_1417e5f20[];
 
 // sub_14017c2e0  name: ExtraAttachRefChildren::~ExtraAttachRefChildren  // src: COMMONLIB (vtable slot 0x0: virtual ~ExtraAttachRefChildren())
 // BSExtraData scalar deleting dtor: member dtor at +0x10, vptr store, conditional free(this, 0x20).
-ExtraAttachRefChildren* ExtraAttachRefChildren::DeletingDtor(char deleteFlags /* src: GUESS (medium) */) {
+ExtraAttachRefChildren* ExtraAttachRefChildren::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(14017c2e0);
     // member dtor: BSSimpleList_ClearNodes over the child list at +0x10
     ExtraRoomRefDataBlock_BSSimpleList_ClearNodes((ExtraRoomRefDataBlock*)&this->children);

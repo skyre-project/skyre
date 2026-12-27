@@ -41,7 +41,7 @@ struct DetectionCollector : public DetectionListener {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD __int64 AddDetectionEntry(ActorKnowledge* apKnowledge /* name src: FO4_PDB */); // sub_1407c4e70
-    SKD_METHOD long long DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_1407c4fe0
+    SKD_METHOD long long DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1407c4fe0
     SKD_METHOD void** Destruct();                       // sub_1407c4da0
     SKD_METHOD void* Construct_1407c4d10(int a2);       // sub_1407c4d10
     SKD_METHOD void Start();                            // sub_1407c4de0

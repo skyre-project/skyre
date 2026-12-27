@@ -7,7 +7,7 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 
 // sub_14078da10  name: SyncQueueObj::~SyncQueueObj  // src: COMMONLIB (vtable slot 0x0: virtual ~SyncQueueObj())
 // SyncQueueObj scalar deleting destructor: set vtable, conditionally free (size 0x10).
-SyncQueueObj* SyncQueueObj::DeletingDtor(char flags /* src: GUESS (high) */) {
+SyncQueueObj* SyncQueueObj::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(14078da10);
     // Install the SyncQueueObj vtable before the optional free.
     *((void**)this) = SyncQueueObj_vftable;

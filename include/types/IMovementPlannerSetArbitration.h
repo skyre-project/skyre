@@ -39,7 +39,7 @@ struct IMovementPlannerSetArbitration : public IMovementInterface {
     // flat union member was: const IMovementPlannerSetArbitration_vtbl* vtbl; // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD IMovementPlannerSetArbitration* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_141226c70
+    SKD_METHOD IMovementPlannerSetArbitration* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_141226c70
 };
 
 static_assert(sizeof(IMovementPlannerSetArbitration) == 0x8, "IMovementPlannerSetArbitration layout");

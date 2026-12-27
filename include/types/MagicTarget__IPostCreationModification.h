@@ -26,7 +26,7 @@ struct MagicTarget__IPostCreationModification {
     // flat union member was: const MagicTarget__IPostCreationModification_vtbl* vtbl; // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD MagicTarget__IPostCreationModification* Destruct_1405c46a0(char flags /* src: GUESS (low) */); // sub_1405c46a0
+    SKD_METHOD MagicTarget__IPostCreationModification* Destruct_1405c46a0(unsigned int flags /* src: GUESS (low) */); // sub_1405c46a0
 };
 
 static_assert(sizeof(MagicTarget__IPostCreationModification) == 0x8, "MagicTarget__IPostCreationModification layout");

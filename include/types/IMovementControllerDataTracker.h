@@ -25,7 +25,7 @@ struct IMovementControllerDataTracker {
     // flat union member was: const IMovementControllerDataTracker_vtbl* vtbl; // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD IMovementControllerDataTracker* DeletingDtor(char flags);       // sub_141216c10
+    SKD_METHOD IMovementControllerDataTracker* DeletingDtor(unsigned int flags);       // sub_141216c10
 };
 
 static_assert(sizeof(IMovementControllerDataTracker) == 0x8, "IMovementControllerDataTracker layout");

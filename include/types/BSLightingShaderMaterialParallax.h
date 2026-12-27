@@ -58,7 +58,7 @@ struct BSLightingShaderMaterialParallax : public BSLightingShaderMaterialBase {
     SKD_METHOD void Destruct();                         // sub_141525d30
     SKD_METHOD long long CopyMembers_141525e50(BSShaderMaterial* src /* src: GUESS (high) */); // sub_141525e50
     SKD_METHOD long long OnLoadTextureSet(void* a_arg1 /* src: COMMONLIB (vtable slot 0x8 OnLoadTextureSet) */, volatile long* a_textureSet /* src: COMMONLIB (vtable slot 0x8 OnLoadTextureSet) */);           // sub_141525f40
-    SKD_METHOD BSLightingShaderMaterialParallax* DeletingDtor(char deleteFlags /* src: GUESS (medium) */);       // sub_1415290b0
+    SKD_METHOD BSLightingShaderMaterialParallax* DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */);       // sub_1415290b0
 };
 
 static_assert(sizeof(BSLightingShaderMaterialParallax) == 0xA8, "BSLightingShaderMaterialParallax layout");

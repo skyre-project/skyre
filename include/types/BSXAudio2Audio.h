@@ -60,7 +60,7 @@ struct BSXAudio2Audio : public BSAudio {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void* ReleaseGameSound_140cd6fb0(BSGameSound* gameSound); // sub_140cd6fb0
     SKD_METHOD BSXAudio2Audio* Construct();             // sub_140cd7020
-    SKD_METHOD BSXAudio2Audio* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_140cd85b0
+    SKD_METHOD BSXAudio2Audio* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140cd85b0
     SKD_METHOD unsigned long long Init();               // sub_140cd7090
     SKD_METHOD void* ReleaseSourceVoice(BSXAudio2GameSound* sound /* src: GUESS (medium) */); // sub_140cd7a60
     static SKD_METHOD void* InitSDM();                  // sub_140cd8360

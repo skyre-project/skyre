@@ -35,7 +35,7 @@ struct BSDiscBootSystemUtility {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD int Initialize(const char* src /* src: GUESS (medium) */, unsigned value /* src: GUESS (medium) */, char flag /* src: GUESS (medium) */); // sub_14159f620
-    SKD_METHOD BSDiscBootSystemUtility* DeletingDtor(char flags /* src: GUESS (medium) */);  // sub_14159f700
+    SKD_METHOD BSDiscBootSystemUtility* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);  // sub_14159f700
     SKD_METHOD void Destruct_14159f600();               // sub_14159f600
 };
 

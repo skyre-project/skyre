@@ -108,7 +108,7 @@ long long SpecificItemCollector::addRayHit(char* body /* src: GUESS (medium) */,
 
 // sub_1404043a0  name: SpecificItemCollector::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x1 of hkpRayHitCollector; the LE vtables of the classes with this slot have it there)
 // hkpRayHitCollector scalar deleting destructor: set vtable, conditionally free via TLS allocator or sub_141177a80.
-SpecificItemCollector* SpecificItemCollector::DeletingDtor(char flags /* src: GUESS (medium) */) {
+SpecificItemCollector* SpecificItemCollector::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1404043a0);
     (*(void**)this) = hkpRayHitCollector_vftable;
     if ((flags & 1) != 0) {

@@ -483,7 +483,7 @@ void MovementHandlerAgentSprintActionTrigger::DoSprintAction(bool sprinting /* s
 
 // sub_1407a6430  name: MovementHandlerAgentSprintActionTrigger::`scalar deleting destructor'  // src: LE_MAP (??_GMovementHandlerAgentSprintActionTrigger@@UAEPAXI@Z, matched by vtable slot 0x0 of MovementHandlerAgentSprintActionTrigger)
 // Constructs MovementHandlerAgentSprintActionTrigger (two bases); optional sized delete when deleteFlags&1.
-MovementHandlerAgentSprintActionTrigger* MovementHandlerAgentSprintActionTrigger::DeletingDtor(char deleteFlags /* src: GUESS (medium) */) {
+MovementHandlerAgentSprintActionTrigger* MovementHandlerAgentSprintActionTrigger::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(1407a6430);
     // primary vtable at +0, base vtables at +0x18 and +0x20
     (*(void**)this) = MovementHandlerAgentSprintActionTrigger_vftable;

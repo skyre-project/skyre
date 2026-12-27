@@ -42,7 +42,7 @@ struct BGSEntryPointFunctionData {
     // flat union member was: const BGSEntryPointFunctionData_vtbl* vtbl;   // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BGSEntryPointFunctionData* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_14038ebb0
+    SKD_METHOD BGSEntryPointFunctionData* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_14038ebb0
     static SKD_METHOD BGSEntryPointFunctionDataOneValue* CreateFunctionDataOfType(int entryType /* src: GUESS (high) */, BGSPerk* initValue /* src: GUESS (medium) */, uint16_t initWord /* src: GUESS (medium) */); // sub_14038e0f0
 };
 

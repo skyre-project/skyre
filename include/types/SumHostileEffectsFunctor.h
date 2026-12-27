@@ -33,7 +33,7 @@ struct SumHostileEffectsFunctor : public MagicItemTraversalFunctor {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD long long operator()(char* source__p /* src: GUESS (low) */);    // sub_1406daa10
-    SKD_METHOD SumHostileEffectsFunctor* DeletingDtor(char flags /* src: GUESS (high) */);       // sub_1406dac60
+    SKD_METHOD SumHostileEffectsFunctor* DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_1406dac60
 };
 
 static_assert(sizeof(SumHostileEffectsFunctor) == 0x20, "SumHostileEffectsFunctor layout");

@@ -158,7 +158,7 @@ struct TESPackage : public TESForm {
     SKD_METHOD bool GetShouldReserveTarget();           // sub_14049d1c0
     SKD_METHOD char Revert(BGSLoadGameBuffer* buf /* src: GUESS (low) */);           // sub_14049d7a0
     SKD_METHOD unsigned long InitializeChosenPackage(Actor* actor /* src: GUESS (medium) */, Opaque_14049db00_unk3* unk3 /* src: GUESS (low) */, Opaque_14049db00_unk4* unk4 /* src: GUESS (low) */); // sub_14049db00
-    SKD_METHOD TESPackage* DeletingDtor(char a2);       // sub_14049e890
+    SKD_METHOD TESPackage* DeletingDtor(unsigned int a2);       // sub_14049e890
     SKD_METHOD bool MatchesLinkedForm(long long candidate /* src: GUESS (medium) */); // sub_1402f05b0
     SKD_METHOD unsigned char CopyAllFlags(TESPackage* src /* src: GUESS (high) */);     // sub_140496fb0
     SKD_METHOD void SetPackageSchedule(void* value__p); // sub_140498390

@@ -453,7 +453,7 @@ void TrainingMenu::UpdateDisplay() {
 
 // sub_140986290  name: TrainingMenu::~TrainingMenu  // src: COMMONLIB (vtable slot 0x0: ~TrainingMenu() override)
 // sub_140986290: call sub_1409854a0(obj); if bit0 set, either call vtable+0x60 on the global or call sub_141177a80(obj,0xF0) when bit2 set; returns obj.
-TrainingMenu* TrainingMenu::DeletingDtor(char flags /* src: GUESS (medium) */) {
+TrainingMenu* TrainingMenu::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140986290);
     try {
         this->Destruct_1409854a0();

@@ -31,7 +31,7 @@ struct ExtraCannotWear : public BSExtraData {
     // flat union member was: const ExtraCannotWear_vtbl* vtbl;             // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD ExtraCannotWear* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_14017c400
+    SKD_METHOD ExtraCannotWear* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_14017c400
 };
 
 static_assert(sizeof(ExtraCannotWear) == 0x10, "ExtraCannotWear layout");

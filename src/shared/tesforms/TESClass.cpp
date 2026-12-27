@@ -155,7 +155,7 @@ bool TESClass::Load(TESFile* mod) {
 
 // sub_1403b2c20  name: TESClass::~TESClass  // src: COMMONLIB (vtable slot 0x0: ~TESClass() override)
 // sub_1403b2c20: constructor for a form-component object; optional free (size 0x78) when a2&1; returns this.
-TESClass* TESClass::DeletingDtor(char freeFlag /* src: GUESS (high) */) {
+TESClass* TESClass::DeletingDtor(unsigned int freeFlag /* src: GUESS (high) */) {
     SKD_FN(1403b2c20);
     ((void**)this)[0] = TESClass_vftable;
     *(void**)&static_cast<TESFullName&>(*this) = TESClass_vftable_TESFullName;

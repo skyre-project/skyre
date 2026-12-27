@@ -159,7 +159,7 @@ extern "C" void BSTaskPool_dtor(void* self);  // 140fca770
 // sub_14050d9c0  name: BSResource::EntryDB<BGSBttDB::DBTraits>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x0 of BSResource::IEntryDB; 1 of 1 other functions with a known name in this slot have it)
 // sub_14050d9c0: cloned from sub_140fcaaf0 (same instruction shape; address references re-pointed by shapeclone.py)
 // Drains the 8 per-bucket intrusive lists at +0x130..+0x1f0 into sub_14050e210, then runs teardown (sub_14050e550/sub_14050d5f0/sub_140ecd4c0) and optional sub_1415a743c.
-void* EntryDB::DeletingDtor_14050d9c0(char a2 /* src: GUESS (low) */) {
+void* EntryDB::DeletingDtor_14050d9c0(unsigned int a2 /* src: GUESS (low) */) {
     SKD_FN(14050d9c0);
     Struct_14050d9c0_base* base = (Struct_14050d9c0_base*)this;  // src: GUESS (medium)
     base->unk00 = BSResource_EntryDB_BGSBttDB_DBTraits_vftable;
@@ -263,7 +263,7 @@ long long EntryDB::AddEntryLocked(void* recordKey /* src: GUESS (low) */, void* 
 // sub_140bc6b40  name: BSResource::EntryDB<BShkbHkxDB::DBTraits>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of BSResource::IEntryDB; 4 of 4 other sourced functions in this slot have the name)
 // sub_140bc6b40: cloned from sub_140fcaaf0 (same instruction shape; address references re-pointed by shapeclone.py)
 // Drains the 8 per-bucket intrusive lists at +0x130..+0x1f0 into sub_140bc7860, then runs teardown (sub_140bc7f40/sub_140bc6660/sub_140ecd4c0) and optional sub_1415a743c.
-void* EntryDB::DeletingDtor_140bc6b40(char runPostCleanup /* src: GUESS (low) */) {
+void* EntryDB::DeletingDtor_140bc6b40(unsigned int runPostCleanup /* src: GUESS (low) */) {
     SKD_FN(140bc6b40);
     Struct_140bc6b40_base* base = (Struct_140bc6b40_base*)this;  // src: GUESS (high) alias of self, same object
     base->unk00 = BSResource_EntryDB_BShkbHkxDB_DBTraits_vftable;
@@ -328,7 +328,7 @@ void* EntryDB::DeletingDtor_140bc6b40(char runPostCleanup /* src: GUESS (low) */
 
 // sub_140fcaaf0  name: BSResource::EntryDB<BSModelDB::DBTraits>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of BSResource::IEntryDB; 4 of 4 other sourced functions in this slot have the name)
 // Drains the 8 per-bucket intrusive lists at +0x130..+0x1f0 into sub_14020b8d0, then runs teardown (sub_140fcb2f0/sub_140fca770/sub_140ecd4c0) and optional sub_1415a743c.
-void* EntryDB::DeletingDtor_140fcaaf0(char flags /* src: GUESS (medium) */) {
+void* EntryDB::DeletingDtor_140fcaaf0(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140fcaaf0);
     Struct_140fcaaf0_base* base = (Struct_140fcaaf0_base*)this;  // src: GUESS (medium) base pointer to the same object as self
     base->unk00 = BSResource_EntryDB_BSModelDB_DBTraits_vftable;

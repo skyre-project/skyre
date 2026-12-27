@@ -33,7 +33,7 @@ struct ExtraDroppedItemList : public BSExtraData {
     clib::BSSimpleList<uint32_t> droppedItemList; // 10  BSSimpleList<ObjectRefHandle>
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD ExtraDroppedItemList* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_14017c780
+    SKD_METHOD ExtraDroppedItemList* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_14017c780
     SKD_METHOD void** Destruct();                       // sub_140184ec0
 };
 

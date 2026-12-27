@@ -107,7 +107,7 @@ struct BGSProcedureSandboxExecState : public BGSTypedItem {
     SKD_METHOD void LoadGame(BGSLoadGameBuffer* buf /* src: GUESS (high) */, CustomActorPackageData* ctx /* src: GUESS (low) */); // sub_140481b10
     SKD_METHOD void InitLoadGame(char* ctx /* src: GUESS (low) */);     // sub_140482090
     SKD_METHOD void ScanWorld(Actor* userData /* src: GUESS (low) */, bool forceRecord /* src: GUESS (medium) */);        // sub_1404823e0
-    SKD_METHOD BGSProcedureSandboxExecState* DeletingDtor(char deleting /* src: GUESS (medium) */);       // sub_140482bc0
+    SKD_METHOD BGSProcedureSandboxExecState* DeletingDtor(unsigned int deleting /* src: GUESS (medium) */);       // sub_140482bc0
     SKD_METHOD void PickProcedure(unsigned long long** pkgRefHolder /* src: GUESS (medium) */, Actor* actor /* src: GUESS (high) */, unsigned char forceFlag /* src: GUESS (high) */);     // sub_14047fff0
     SKD_METHOD long long Process(Struct_14047da90* arContext /* name src: FO4_PDB */); // sub_14047e1a0
     SKD_METHOD unsigned char MoveToNextLocation();      // sub_14047f670

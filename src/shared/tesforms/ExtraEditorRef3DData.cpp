@@ -65,7 +65,7 @@ void** ExtraEditorRef3DData::Destruct() {
 
 // sub_14018f100  name: ExtraEditorRef3DData::~ExtraEditorRef3DData  // src: COMMONLIB (vtable slot 0x0: virtual ~ExtraEditorRef3DData())
 // ExtraEditorRef3DData deleting destructor: release members at +0x10/+0x18, reset vtable to BSExtraData, optional delete (size 0x20).
-ExtraEditorRef3DData* ExtraEditorRef3DData::DeletingDtor(char freeSelf /* src: GUESS (medium) */) {
+ExtraEditorRef3DData* ExtraEditorRef3DData::DeletingDtor(unsigned int freeSelf /* src: GUESS (medium) */) {
     SKD_FN(14018f100);
     *((void**)this) = ExtraEditorRef3DData_vftable;
     volatile NiAVObject* ownerRefA = this->data3D;  // src: GUESS (medium)

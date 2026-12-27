@@ -8,7 +8,7 @@ extern "C" char DAT_1417e5f20[];
 
 // sub_14017c5e0  name: ExtraCharge::~ExtraCharge  // src: COMMONLIB (vtable slot 0x0: ~ExtraCharge() override = default)
 // BSExtraData scalar deleting dtor: set vftable, optionally free (size 0x18), return this.
-ExtraCharge* ExtraCharge::DeletingDtor(char deleteFlags /* src: GUESS (medium) */) {
+ExtraCharge* ExtraCharge::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(14017c5e0);
     *((void**)this) = BSExtraData_vftable;  // install ExtraCharge vftable
     if ((deleteFlags & 1) != 0)  // bit 0 requests freeing the object (0x18 bytes)

@@ -39,7 +39,7 @@ struct CombatPathBuilderOpen : public CombatPathBuilder {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD CombatPathBuilderOpen* Construct(void** initArg /* src: GUESS (low) */, volatile long** ownerRef /* src: GUESS (low) */);           // sub_1408e1620
     SKD_METHOD void Update();                           // sub_1408e16b0
-    SKD_METHOD void* DeletingDtor(char flag);           // sub_1408e3890
+    SKD_METHOD void* DeletingDtor(unsigned int flag);           // sub_1408e3890
     SKD_METHOD void BuildDetailedPath();                // sub_1408e18b0
     SKD_METHOD bool ValidateStart();                    // sub_1408e17c0
 };

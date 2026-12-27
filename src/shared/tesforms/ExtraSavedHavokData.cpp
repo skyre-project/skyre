@@ -12,7 +12,7 @@ extern "C" MemoryManager DAT_14369a810;
 extern "C" volatile int DAT_14369ac98;
 
 // sub_14017da70  name: ExtraSavedHavokData::~ExtraSavedHavokData  // src: COMMONLIB (vtable slot 0x0: virtual ~ExtraSavedHavokData())
-void* ExtraSavedHavokData::DeletingDtor(char flags /* src: GUESS (medium) */) {
+void* ExtraSavedHavokData::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14017da70);
     ExtraSavedHavokData* self /* src: GUESS (high) */ = this;
     self->Destruct();  // src: GUESS (low)

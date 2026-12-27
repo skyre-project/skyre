@@ -50,7 +50,7 @@ struct BSImagespaceShaderISUpsampleDynamicResolution : public BSImagespaceShader
     // flat union member was: const BSImagespaceShaderISUpsampleDynamicResolution_vtbl* vtbl; // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BSImagespaceShaderISUpsampleDynamicResolution* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_141509210
+    SKD_METHOD BSImagespaceShaderISUpsampleDynamicResolution* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_141509210
 };
 
 static_assert(sizeof(BSImagespaceShaderISUpsampleDynamicResolution) == 0x1A8, "BSImagespaceShaderISUpsampleDynamicResolution layout");

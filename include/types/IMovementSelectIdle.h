@@ -37,7 +37,7 @@ struct IMovementSelectIdle : public IMovementInterface {
     // flat union member was: const IMovementSelectIdle_vtbl* vtbl;         // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD IMovementSelectIdle* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_14079a770
+    SKD_METHOD IMovementSelectIdle* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_14079a770
 };
 
 static_assert(sizeof(IMovementSelectIdle) == 0x8, "IMovementSelectIdle layout");

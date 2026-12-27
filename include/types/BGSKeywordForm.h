@@ -47,7 +47,7 @@ struct BGSKeywordForm : public BaseFormComponent {
     SKD_METHOD void** Destruct();                       // sub_1401d8600
     SKD_METHOD BGSKeywordForm* CopyComponent_1401d86b0(BaseFormComponent* rhs); // sub_1401d86b0
     SKD_METHOD long long ClearKeywords();               // sub_1401d8d90
-    SKD_METHOD BGSKeywordForm* DeletingDtor(char freeFlags /* src: GUESS (medium) */);       // sub_1401d8ea0
+    SKD_METHOD BGSKeywordForm* DeletingDtor(unsigned int freeFlags /* src: GUESS (medium) */);       // sub_1401d8ea0
     SKD_METHOD long long sub_14041e180(void** outs /* src: GUESS (medium) */); // sub_14041e180
     SKD_METHOD unsigned* Load(TESFile* s /* src: GUESS (medium) source file stream */);         // sub_1401d87b0
     SKD_METHOD void AddKeyword(void* item /* src: GUESS (medium) */); // sub_1401d8b70

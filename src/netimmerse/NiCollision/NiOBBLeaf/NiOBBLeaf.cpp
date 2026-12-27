@@ -250,7 +250,7 @@ long long NiOBBLeaf::FindIntersections(float* rayOrigin /* src: GUESS (low) */, 
 
 // sub_140f42d60  name: NiOBBLeaf::`scalar deleting destructor'  // src: FO4_PDB (NiOBBLeaf::`scalar deleting destructor', vtable sim 0.74)
 // sub_140f42d60: calls sub_140f3ebf0((NiOBBNode*)this); if (flags & 1) sub_1415a743c(this, 0xb8); returns this.
-NiOBBLeaf* NiOBBLeaf::DeletingDtor(unsigned char flags /* src: GUESS (medium) */) {
+NiOBBLeaf* NiOBBLeaf::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140f42d60);
     this->Destruct();
     if (flags & 1)

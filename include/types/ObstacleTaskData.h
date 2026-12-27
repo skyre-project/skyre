@@ -49,7 +49,7 @@ struct ObstacleTaskData : public BSWin32TaskletData {
     SKD_METHOD void Destruct_1404d55d0();               // sub_1404d55d0
     SKD_METHOD char AddOperation(Struct_1404cdfb0* key /* src: GUESS (high) */, int kind /* src: GUESS (high) */);     // sub_1404d5680
     SKD_METHOD unsigned int Process_1404d5d20();        // sub_1404d5d20
-    SKD_METHOD ObstacleTaskData* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_1404d6860
+    SKD_METHOD ObstacleTaskData* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1404d6860
     SKD_METHOD char ReplaceNavMesh();                   // sub_1404d6110
     SKD_METHOD char CopyRefFromUnk30(void** dstRef /* src: GUESS (medium) */); // sub_1404d62d0
     SKD_METHOD char AssignRefCountedPtr(void** dst /* src: GUESS (medium) */); // sub_1404d6320

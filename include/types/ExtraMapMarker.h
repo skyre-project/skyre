@@ -36,7 +36,7 @@ struct ExtraMapMarker : public BSExtraData {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void** Destruct();                       // sub_140181150
-    SKD_METHOD BSExtraData* DeletingDtor(char freeSelf /* src: GUESS (medium) */);       // sub_14018f530
+    SKD_METHOD BSExtraData* DeletingDtor(unsigned int freeSelf /* src: GUESS (medium) */);       // sub_14018f530
 };
 
 static_assert(sizeof(ExtraMapMarker) == 0x18, "ExtraMapMarker layout");

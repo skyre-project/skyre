@@ -25,7 +25,7 @@ extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long siz
 
 // sub_140390e30  name: BGSHeadPart::~BGSHeadPart  // src: COMMONLIB (vtable slot 0x0: ~BGSHeadPart() override)
 // sub_140390e30: BGSHeadPart ctor/deleting-dtor; resets vtables, tears down members, frees if flags&1.
-BGSHeadPart* BGSHeadPart::DeletingDtor(char freeFlags /* src: GUESS (medium) */) {
+BGSHeadPart* BGSHeadPart::DeletingDtor(unsigned int freeFlags /* src: GUESS (medium) */) {
     SKD_FN(140390e30);
     char* entry;  // src: GUESS (medium) (stride cursor; its first qword is a vtable)
     char* entryObj;  // src: GUESS (medium) (same stride cursor, passed as 'this' to slot 0x10)

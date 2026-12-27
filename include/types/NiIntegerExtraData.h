@@ -98,7 +98,7 @@ struct NiIntegerExtraData : public NiExtraData {
     uint32_t pad1C;                           // 1C  std::uint32_t
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD void* DeletingDtor(unsigned char flags);       // sub_140f12380
+    SKD_METHOD void* DeletingDtor(unsigned int flags);       // sub_140f12380
     SKD_METHOD unsigned int CopyMembers(BSDecalPlacementVectorExtraData* pDest /* name src: FO4_PDB */, NiCloningProcess* kCloning /* name src: FO4_PDB */); // sub_140f120d0
     static __declspec(noinline) void* Create();                   // sub_140f12200
     static SKD_METHOD void* Create_140f122c0();         // sub_140f122c0

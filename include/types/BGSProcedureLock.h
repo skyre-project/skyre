@@ -73,7 +73,7 @@ struct BGSProcedureLock : public BGSProcedureTyped {
     SKD_METHOD unsigned int InitExecState(void* arContext /* name src: FO4_PDB */); // sub_140476a90
     SKD_METHOD long long Process(Struct_140476b10* arContext /* name src: FO4_PDB */);      // sub_140476b10
     SKD_METHOD unsigned long long CreateExecState_140476b90(); // sub_140476b90
-    SKD_METHOD BGSProcedureLock* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_140477900
+    SKD_METHOD BGSProcedureLock* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140477900
     static SKD_METHOD int InitSDM();                    // sub_140476bd0
 };
 

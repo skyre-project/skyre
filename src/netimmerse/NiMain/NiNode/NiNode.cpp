@@ -1126,7 +1126,7 @@ void NiNode::AttachProperty(NiAlphaProperty* property) {
 // detach every child (parent=0 at +0x30, index=-1 at +0x38), release the child references
 // (lock-free refcount at +8, vfn 8 on last release), clear the count, destroy the child array
 // member at +0x110 and the NiAVObject base (sub_140ee0890), then free when bit 0 of flags is set.
-NiNode* NiNode::DeletingDtor(char flags /* src: GUESS (medium) */) {
+NiNode* NiNode::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140ee3330);
     {
         BaseDtor base = {((char*)this)};  // src: GUESS (medium)

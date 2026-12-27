@@ -7,7 +7,7 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 
 // sub_14017d380  name: ExtraNorthRotation::~ExtraNorthRotation  // src: COMMONLIB (vtable slot 0x0: ~ExtraNorthRotation() override = default)
 // BSExtraData scalar deleting dtor: set vtable, conditionally free (size 0x18), return this.
-ExtraNorthRotation* ExtraNorthRotation::DeletingDtor(char flags /* src: GUESS (high) */) {
+ExtraNorthRotation* ExtraNorthRotation::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(14017d380);
     *((void**)this) = BSExtraData_vftable;
     if ((flags & 1) != 0)

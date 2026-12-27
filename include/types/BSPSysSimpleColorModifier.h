@@ -117,7 +117,7 @@ struct BSPSysSimpleColorModifier : public NiPSysModifier {
     SKD_METHOD BSPSysSimpleColorModifier* Construct_14157d340(const char* lookupName /* src: GUESS (medium) */, void* colorA__p, void* colorB__p, void* colorC__p, float value60 /* src: GUESS (low) */, float value64 /* src: GUESS (low) */, float value68 /* src: GUESS (low) */, float value6C /* src: GUESS (low) */, float value70 /* src: GUESS (low) */, float value74 /* src: GUESS (low) */); // sub_14157d340
     SKD_METHOD void UpdateTargetDataLink(NiParticleSystem* apTarget /* name src: FO4_PDB */); // sub_14157d6e0
     SKD_METHOD BSPSysSimpleColorModifier* Construct_14157d740(); // sub_14157d740
-    SKD_METHOD void** DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_14157dcd0
+    SKD_METHOD void** DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_14157dcd0
     SKD_METHOD unsigned int CopyMembers_14157ce40(BSPSysSimpleColorModifier* dst /* src: GUESS (high) */, NiCloningProcess* cloning /* src: GUESS (medium) */); // sub_14157ce40
     static SKD_METHOD void* CreateObject();             // sub_14157d270
     SKD_METHOD void EnsureUniqueMaterials(unsigned long long dummy_visitor); // sub_14157d790

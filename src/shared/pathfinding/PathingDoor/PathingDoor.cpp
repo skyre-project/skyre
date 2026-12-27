@@ -743,7 +743,7 @@ unsigned* PathingDoor::QDoor(uint32_t* out /* src: GUESS (medium) */) {
 
 // sub_1404e2030  name: PathingDoor::~PathingDoor  // src: EXE (stores the vtables PathingDoor -> BSPathingDoor into its object in this order (RTTI))
 // BSPathingDoor ctor (PathingDoor base, two member inits, optional scalar-deleting dtor on flag bit 0)
-void* PathingDoor::DeletingDtor(char flags /* src: GUESS (medium) */) {
+void* PathingDoor::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1404e2030);
     PathingDoor* base = this;  // byte view for the member offsets below (src: GUESS (low))
     *(void**)base = PathingDoor_vftable;

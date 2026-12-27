@@ -294,7 +294,7 @@ NiBlendPoint3Interpolator* NiBlendPoint3Interpolator::Construct_140f74090() {
 
 // sub_140f744b0  name: NiBlendPoint3Interpolator::`scalar deleting destructor'  // src: LE_MAP (??_GNiBlendPoint3Interpolator@@UAEPAXI@Z, API3 amb_w1 Haiku 5.5 pick c1 (vtinherit, matcher candidates, single-name LE address; class precision on held-out truth 588/588 with truth among candidates, 625/625 counting CommonLib-vs-LE naming differences); was: NiBlendPoint3Interpolator::~NiBlendPoint3Interpolator (src: FNV_XBOX_PDB))
 // Scalar deleting destructor: run base dtor, optionally free 0x58-byte block, return this.
-NiBlendPoint3Interpolator* NiBlendPoint3Interpolator::DeletingDtor(char a2) {
+NiBlendPoint3Interpolator* NiBlendPoint3Interpolator::DeletingDtor(unsigned int a2) {
     SKD_FN(140f744b0);
     ((NiBlendInterpolator*)this)->Destruct();
     if ((a2 & 1) != 0)

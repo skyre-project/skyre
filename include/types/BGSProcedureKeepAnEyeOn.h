@@ -69,7 +69,7 @@ struct BGSProcedureKeepAnEyeOn : public BGSProcedureTyped {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void* Process(Struct_140475d80* arContext /* name src: FO4_PDB */);  // sub_140475d80
     SKD_METHOD bool ConsiderPursuingActor(Actor* apTarget /* name src: FO4_PDB */, char* arContext /* name src: FO4_PDB */); // sub_140476100
-    SKD_METHOD BGSProcedureKeepAnEyeOn* DeletingDtor(char flags /* src: GUESS (high) */);       // sub_140476870
+    SKD_METHOD BGSProcedureKeepAnEyeOn* DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_140476870
     static SKD_METHOD long long InitSDM();              // sub_140475e30
     SKD_METHOD void ProcessHigh(Struct_14045c070* ctx /* src: GUESS (medium) */);           // sub_140475f10
 };

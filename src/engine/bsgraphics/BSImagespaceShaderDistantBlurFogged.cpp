@@ -40,7 +40,7 @@ BSImagespaceShaderDistantBlurFogged* BSImagespaceShaderDistantBlurFogged::BSImag
 
 // sub_1415082c0  name: BSImagespaceShaderDistantBlurFogged::`scalar deleting destructor'  // src: FO4_PDB (BSImagespaceShaderDistantBlurFogged::`scalar deleting destructor', vtinherit sim 0.74)
 // sub_1415082c0: init/base call on this, then conditional free-style call (size 0x1a8) when bit0 of flag set; returns this
-BSImagespaceShaderDistantBlurFogged* BSImagespaceShaderDistantBlurFogged::DeletingDtor(char flags /* src: GUESS (medium) */) {
+BSImagespaceShaderDistantBlurFogged* BSImagespaceShaderDistantBlurFogged::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1415082c0);
     // base init on the object; flags bit0 selects the sized release below
     this->Destruct_1415647f0();

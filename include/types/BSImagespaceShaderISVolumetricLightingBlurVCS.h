@@ -51,7 +51,7 @@ struct BSImagespaceShaderISVolumetricLightingBlurVCS : public BSImagespaceShader
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BSImagespaceShaderISVolumetricLightingBlurVCS* Construct(); // sub_1415024b0
-    SKD_METHOD BSImagespaceShaderISVolumetricLightingBlurVCS* DeletingDtor(char flags /* src: GUESS (high) */);       // sub_141509290
+    SKD_METHOD BSImagespaceShaderISVolumetricLightingBlurVCS* DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_141509290
 };
 
 static_assert(sizeof(BSImagespaceShaderISVolumetricLightingBlurVCS) == 0x1A8, "BSImagespaceShaderISVolumetricLightingBlurVCS layout");

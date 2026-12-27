@@ -262,7 +262,7 @@ void BGSDefaultObjectManager::InitItemImpl(Opaque_14031bad0_arg2* arg2 /* src: G
 }
 
 // sub_14031bd50  name: BGSDefaultObjectManager::~BGSDefaultObjectManager  // src: COMMONLIB (vtable slot 0x0: ~BGSDefaultObjectManager() override)
-BGSDefaultObjectManager* BGSDefaultObjectManager::DeletingDtor(char flags /* src: GUESS (high) (deleting-dtor flag bit 0) */) {
+BGSDefaultObjectManager* BGSDefaultObjectManager::DeletingDtor(unsigned int flags /* src: GUESS (high) (deleting-dtor flag bit 0) */) {
     SKD_FN(14031bd50);
     *((void**)this) = BGSDefaultObjectManager_vftable;
     this->Destruct();

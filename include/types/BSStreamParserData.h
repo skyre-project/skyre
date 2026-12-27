@@ -30,7 +30,7 @@ struct BSStreamParserData {
     // flat union member was: const BSStreamParserData_vtbl* vtbl;          // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BSStreamParserData* DeletingDtor(char flags /* src: GUESS (low) */); // sub_141172420
+    SKD_METHOD BSStreamParserData* DeletingDtor(unsigned int flags /* src: GUESS (low) */); // sub_141172420
 };
 
 static_assert(sizeof(BSStreamParserData) == 0x8, "BSStreamParserData layout");

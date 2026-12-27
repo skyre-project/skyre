@@ -43,7 +43,7 @@ struct BSParticleShaderRayEmitter : public BSParticleShaderObjectEmitter {
     unsigned char _pad_EEC[0x4];
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BSParticleShaderRayEmitter* DeletingDtor(char freeMemory /* src: GUESS (high) */);       // sub_1405e2070
+    SKD_METHOD BSParticleShaderRayEmitter* DeletingDtor(unsigned int freeMemory /* src: GUESS (high) */);       // sub_1405e2070
     SKD_METHOD void* GetObjectAt_1415362a0();           // sub_1415362a0
     SKD_METHOD bool Generate_1415362b0(bool worldSpace /* src: GUESS (high) */, clib::NiPoint3* position /* src: GUESS (high) */, clib::NiPoint3* direction /* src: GUESS (high) */); // sub_1415362b0
 };

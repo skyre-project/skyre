@@ -48,7 +48,7 @@ struct ImageSpaceEffectWorldMap : public ImageSpaceEffect {
     SKD_METHOD __int64 Destruct();                      // sub_14156a0d0
     SKD_METHOD long long Setup(char* srcObj__p /* src: GUESS (low) */);            // sub_14156a140
     SKD_METHOD char UpdateParams();                     // sub_14156a510
-    SKD_METHOD ImageSpaceEffectWorldMap* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_14156a660
+    SKD_METHOD ImageSpaceEffectWorldMap* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_14156a660
 };
 
 static_assert(sizeof(ImageSpaceEffectWorldMap) == 0x90, "ImageSpaceEffectWorldMap layout");

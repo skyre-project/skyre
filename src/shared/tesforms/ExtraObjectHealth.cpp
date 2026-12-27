@@ -7,7 +7,7 @@ extern "C" char DAT_1417e5f20[];
 
 // sub_14017d3b0  name: ExtraObjectHealth::~ExtraObjectHealth  // src: COMMONLIB (vtable slot 0x0: virtual ~ExtraObjectHealth())
 // BSExtraData scalar deleting dtor (vtable store, conditional sized free, return this)
-ExtraObjectHealth* ExtraObjectHealth::DeletingDtor(char flags /* src: GUESS (high) */) {
+ExtraObjectHealth* ExtraObjectHealth::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(14017d3b0);
     *((void**)this) = BSExtraData_vftable;
     // bit 0 of flags requests freeing the object (sized delete, 0x18 bytes)

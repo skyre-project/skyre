@@ -49,7 +49,7 @@ struct TESEnchantableForm : public BaseFormComponent {
     SKD_METHOD TESEnchantableForm* Construct();           // sub_1401e1e30
     SKD_METHOD int64_t InitializeDataComponent_1401e1e60(); // sub_1401e1e60
     SKD_METHOD char InitComponent(TESForm* form /* src: GUESS (medium) */);        // sub_1401e1e90
-    SKD_METHOD TESEnchantableForm* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_1401e20a0
+    SKD_METHOD TESEnchantableForm* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1401e20a0
     static SKD_METHOD TESForm* GetFormEnchanting(TESBoundObject* self, BaseExtraList* fallback /* src: GUESS (high) */); // sub_1401e1fd0
     static SKD_METHOD unsigned GetFormBaseCharge(TESObjectWEAP* apForm /* name src: FO4_PDB */, BaseExtraList* apExtra /* name src: FO4_PDB */); // sub_1401e2040
     SKD_METHOD unsigned short GetCastingType_1401e20d0(); // sub_1401e20d0

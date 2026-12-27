@@ -8,7 +8,7 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 
 // sub_14082f1a0  name: CombatInventoryItem::~CombatInventoryItem  // src: COMMONLIB (vtable slot 0x0: ~CombatInventoryItem() override)
 // sub_14082f1a0: deleting-dtor wrapper for CII; runs base dtor, frees 0x30 bytes if flags&1, returns this.
-CombatInventoryItem* CombatInventoryItem::DeletingDtor(char a2) {
+CombatInventoryItem* CombatInventoryItem::DeletingDtor(unsigned int a2) {
     SKD_FN(14082f1a0);
     CombatInventoryItem_dtor_2cd30(this);
     if (a2 & 1)

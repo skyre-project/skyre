@@ -96,7 +96,7 @@ struct TESImageSpace : public TESForm {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD TESImageSpace* Construct();              // sub_1402a61c0
     SKD_METHOD void** Destruct();                       // sub_1402a6270
-    SKD_METHOD TESImageSpace* DeletingDtor(char deleteFlags /* src: GUESS (high) */);       // sub_1402a67e0
+    SKD_METHOD TESImageSpace* DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */);       // sub_1402a67e0
     SKD_METHOD unsigned long long InitDefaultTuningValues(); // sub_1402a66c0
     SKD_METHOD unsigned long long InitDefaultTuningValues_1402a6730(); // sub_1402a6730
 };

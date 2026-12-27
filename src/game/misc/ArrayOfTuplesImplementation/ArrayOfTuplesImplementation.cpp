@@ -22,7 +22,7 @@ extern "C" char DAT_141a17b68[];
 
 // sub_140c5dee0  name: ArrayOfTuplesImplementation::`scalar deleting destructor'  // src: LE_MAP (??_GArrayOfTuplesImplementation@@UAEPAXI@Z, matched by vtable slot 0x0 of ArrayOfTuplesImplementation)
 // sub_140c5dee0: ArrayOfTuplesImplementation teardown (release refs at +0x10/+0x20, then free/TLS-dealloc per a2 flags)
-ArrayOfTuplesImplementation* ArrayOfTuplesImplementation::DeletingDtor(char flags /* src: GUESS (medium) */) {
+ArrayOfTuplesImplementation* ArrayOfTuplesImplementation::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140c5dee0);
     (*(void**)this) = ArrayOfTuplesImplementation_vftable;
     ArrayOfTuplesImplementation* refObj = (ArrayOfTuplesImplementation*)this->impl;  // src: GUESS (medium) -- refcounted object at +0x10

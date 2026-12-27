@@ -39,7 +39,7 @@ struct BSMap : public BSMapBase {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void Destruct();                         // sub_141521980
-    SKD_METHOD BSMap* sub_141521ce0(char flags /* src: GUESS (medium) */); // sub_141521ce0
+    SKD_METHOD BSMap* sub_141521ce0(unsigned int flags /* src: GUESS (medium) */); // sub_141521ce0
     SKD_METHOD void* NewItem_BSFadeNode();              // sub_141521e50
 };
 

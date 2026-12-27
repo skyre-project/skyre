@@ -38,7 +38,7 @@ struct LoadGameUnrecognizedContentCallBack : public IMessageBoxCallback {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void** Destruct();                       // sub_14062c330
     SKD_METHOD void Run(bool confirmed /* src: GUESS (medium) */);            // sub_14062d810
-    SKD_METHOD LoadGameUnrecognizedContentCallBack* DeletingDtor(char flags /* src: GUESS (low) */);       // sub_14062e180
+    SKD_METHOD LoadGameUnrecognizedContentCallBack* DeletingDtor(unsigned int flags /* src: GUESS (low) */);       // sub_14062e180
 };
 
 static_assert(sizeof(LoadGameUnrecognizedContentCallBack) == 0x68, "LoadGameUnrecognizedContentCallBack layout");

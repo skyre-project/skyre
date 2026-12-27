@@ -25,7 +25,7 @@ struct IPathBuilderFactoryBase {
     // flat union member was: const IPathBuilderFactoryBase_vtbl* vtbl;     // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD IPathBuilderFactoryBase* DeletingDtor(unsigned char flags /* src: GUESS (medium) */);         // sub_1404f25d0
+    SKD_METHOD IPathBuilderFactoryBase* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);         // sub_1404f25d0
 };
 
 static_assert(sizeof(IPathBuilderFactoryBase) == 0x8, "IPathBuilderFactoryBase layout");

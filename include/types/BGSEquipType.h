@@ -46,7 +46,7 @@ struct BGSEquipType : public BaseFormComponent {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD TESForm* InitComponent(SpellItem* form /* src: GUESS (medium) */);        // sub_1401d7240
     SKD_METHOD BGSEquipType* InitEquipSlotFromEquipType(BaseFormComponent* apCopyFC /* name src: FO4_PDB */); // sub_1401d72b0
-    SKD_METHOD BGSEquipType* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_1401d75c0
+    SKD_METHOD BGSEquipType* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1401d75c0
     static SKD_METHOD void* GetEquipSlotForForm(TESForm* self /* src: GUESS (low) */); // sub_1401d7470
     static SKD_METHOD int GetEquipTypeID(TESBoundObject* self); // sub_1401d74a0
     SKD_METHOD void SetEquipSlot_140146a50(unsigned long long b); // sub_140146a50

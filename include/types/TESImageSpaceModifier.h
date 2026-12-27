@@ -117,7 +117,7 @@ struct TESImageSpaceModifier : public TESForm {
     SKD_METHOD void Destruct();                         // sub_1402a6d30
     SKD_METHOD void* InitializeData_1402a8120();        // sub_1402a8120
     SKD_METHOD void MakeDefaultGetHit();                // sub_1402a8440
-    SKD_METHOD TESImageSpaceModifier* DeletingDtor(char flags);       // sub_1402a8df0
+    SKD_METHOD TESImageSpaceModifier* DeletingDtor(unsigned int flags);       // sub_1402a8df0
     static SKD_METHOD __int64 InitGlobalTables();       // sub_1402a6f30
     SKD_METHOD char RemoveKeyAtStep(void* ownerHolder__p); // sub_1402a78a0
     SKD_METHOD char* SetupDefaultInterpolators();       // sub_1402a83e0

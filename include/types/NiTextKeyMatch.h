@@ -33,7 +33,7 @@ struct NiTextKeyMatch : public NiRefObject {
     clib::BSFixedString matchKey;             // 18  BSFixedString  // src: FO4_PDB +0x18 (old: unk18)
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD NiTextKeyMatch* DeletingDtor(char freeMemory /* src: GUESS (medium) */);       // sub_140f5b560
+    SKD_METHOD NiTextKeyMatch* DeletingDtor(unsigned int freeMemory /* src: GUESS (medium) */);       // sub_140f5b560
     SKD_METHOD void** Destruct();                       // sub_140f5b190
 };
 

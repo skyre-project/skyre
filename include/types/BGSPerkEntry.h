@@ -50,7 +50,7 @@ struct BGSPerkEntry {
     clib::BGSPerkEntry__Header header;        // 08  Header
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BGSPerkEntry* DeletingDtor(char deleteFlags /* src: GUESS (medium) */);       // sub_140398350
+    SKD_METHOD BGSPerkEntry* DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */);       // sub_140398350
 };
 
 static_assert(sizeof(BGSPerkEntry) == 0x10, "BGSPerkEntry layout");

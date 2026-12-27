@@ -156,7 +156,7 @@ static_assert(sizeof(Struct_140fecdc0_self) == 0x18, "Struct_140fecdc0_self layo
 
 // sub_1401d0b60  name: NiTPointerMap::~NiTPointerMap  // src: GUESS (confidence: high) (scalar deleting dtor: resets vtables, frees self[2] buffer, optionally frees 0x20-byte object)
 // sub_1401d0b60: scalar deleting dtor for NiTPointerMap<unsigned int,TESFile*>
-NiTPointerMap* NiTPointerMap::DeletingDtor_UInt_TESFile(char deleteFlags /* src: GUESS (medium) */) {
+NiTPointerMap* NiTPointerMap::DeletingDtor_UInt_TESFile(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(1401d0b60);
     void** self /* src: GUESS (high) */ = (void**)this;
     try {
@@ -175,7 +175,7 @@ NiTPointerMap* NiTPointerMap::DeletingDtor_UInt_TESFile(char deleteFlags /* src:
 
 // sub_1403148c0  name: NiTPointerMap::~NiTPointerMap  // src: GUESS (confidence: high) (resets vtable twice, tears down member at +0x10, conditionally frees 0x20-byte object scalar deletin)
 // NiTPointerMap<unsigned,BSSimpleList<TESObjectREFR*>*> scalar teardown (optionally frees the object, size 0x20).
-NiTPointerMap* NiTPointerMap::DeletingDtor_UInt_TESObjectREFR(unsigned char freeObject /* src: GUESS (medium) */) {
+NiTPointerMap* NiTPointerMap::DeletingDtor_UInt_TESObjectREFR(unsigned int freeObject /* src: GUESS (medium) */) {
     SKD_FN(1403148c0);
     Struct_1403148c0_self* self /* src: GUESS (high) */ = (Struct_1403148c0_self*)this;
     try {
@@ -210,7 +210,7 @@ void* NiTPointerMap::NewItem_UInt_TESObjectREFR() {
 
 // sub_14052eeb0  name: NiTPointerMap::~NiTPointerMap  // src: GUESS (confidence: medium) (resets vtables, tears down base, frees 0x20-byte object when flag bit 0 set)
 // NiTPointerMap<BSPointerHandle<Actor,...>,WadingWaterData*> scalar deleting dtor: resets vtables, tears down base, optionally frees (size 0x20).
-NiTPointerMap* NiTPointerMap::DeletingDtor_Actor(char freeSelf /* src: GUESS (medium) */) {
+NiTPointerMap* NiTPointerMap::DeletingDtor_Actor(unsigned int freeSelf /* src: GUESS (medium) */) {
     SKD_FN(14052eeb0);
     Struct_14052eeb0_self* self /* src: GUESS (high) */ = (Struct_14052eeb0_self*)this;
     try {
@@ -248,7 +248,7 @@ unsigned long long* NiTPointerMap::NewItem_BSPointerHandle() {
 
 // sub_140ee9270  name: NiTPointerMap<char const*,unsigned short>::`scalar deleting destructor'  // src: FO4_PDB (order: NiTPointerMap<char const * __ptr64,unsigned short>::`scalar deleting destructor'; position, same number of functions between, no other candidate close, 2 direct neighbours paired; FO4 size 122, here 103)
 // NiTPointerMap<char const*,unsigned short> teardown: rebase vptrs, dtor base, release member, optional free.
-NiTPointerMap* NiTPointerMap::DeletingDtor_Char_UShort(char freeMemory /* src: GUESS (medium) */) {
+NiTPointerMap* NiTPointerMap::DeletingDtor_Char_UShort(unsigned int freeMemory /* src: GUESS (medium) */) {
     SKD_FN(140ee9270);
     Struct_140ee9270_self* self /* src: GUESS (high) */ = (Struct_140ee9270_self*)this;
     self->unk00 = NiTPointerMap_char_Ptr_short_vftable;
@@ -264,7 +264,7 @@ NiTPointerMap* NiTPointerMap::DeletingDtor_Char_UShort(char freeMemory /* src: G
 
 // sub_140ee92e0  name: NiTPointerMap<char const*,NiObject * (__cdecl*)(void)>::`scalar deleting destructor'  // src: FO4_PDB (order: NiTPointerMap<char const * __ptr64,NiObject * __ptr64 __cdecl*void>::`scalar deleting destructor'; position, same number of functions between, no other candidate close, 2 direct neighbours paired; FO4 size 122, here 103)
 // sub_140ee92e0: NiTPointerMap<char const*, NiObject*(*)(void)> deleting-style dtor (vtable chain, release a1[2], optional free).
-NiTPointerMap* NiTPointerMap::DeletingDtor_Char_NiObject__cdeclvoid(unsigned char flags /* src: GUESS (medium) */) {
+NiTPointerMap* NiTPointerMap::DeletingDtor_Char_NiObject__cdeclvoid(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140ee92e0);
     Struct_140ee92e0_self* self /* src: GUESS (high) */ = (Struct_140ee92e0_self*)this;
     // Reset vtable to the base layout, then the derived one, tearing down in between.
@@ -326,7 +326,7 @@ unsigned long long* NiTPointerMap::NewItem_NiObject() {
 
 // sub_140f7deb0  name: NiTPointerMap<char const*,NiPointer<NiSequence>>::`scalar deleting destructor'  // src: FO4_PDB (order: NiTPointerMap<char const * __ptr64,NiPointer<NiSequence> >::`scalar deleting destructor'; position, same number of functions between, no other candidate close, 2 direct neighbours paired; FO4 size 122, here 103)
 // sub_140f7deb0: scalar deleting dtor for NiTPointerMap<char const*, NiPointer<NiSequence>>
-NiTPointerMap* NiTPointerMap::DeletingDtor_Char_NiSequence(char flags /* src: GUESS (high) */) {
+NiTPointerMap* NiTPointerMap::DeletingDtor_Char_NiSequence(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(140f7deb0);
     Struct_140f7deb0_self* self /* src: GUESS (high) */ = (Struct_140f7deb0_self*)this;
     self->unk00 = NiTPointerMap_char_Ptr_NiPointer_NiSequence_vftable;
@@ -369,7 +369,7 @@ unsigned long long* NiTPointerMap::NewItem_Char_NiSequence() {
 
 // sub_140fecf90  name: NiTPointerMap<unsigned int,bool>::`scalar deleting destructor'  // src: LE_MAP (??_G?$NiTPointerMap@I_N@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$NiTPointerMap@I_N)
 // NiTPointerMap<unsigned int,bool> scalar deleting dtor: reset vtables, base dtor, release member, optional free(0x20).
-NiTPointerMap* NiTPointerMap::DeletingDtor_UInt(char deleteFlags /* src: GUESS (medium) */) {
+NiTPointerMap* NiTPointerMap::DeletingDtor_UInt(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(140fecf90);
     Struct_140fecf90_self* self /* src: GUESS (high) */ = (Struct_140fecf90_self*)this;
     try {
@@ -389,7 +389,7 @@ NiTPointerMap* NiTPointerMap::DeletingDtor_UInt(char deleteFlags /* src: GUESS (
 
 // sub_140fed000  name: NiTPointerMap::~NiTPointerMap  // src: GUESS (confidence: high) (resets vtables, releases member at +0x10, conditionally frees self when flags bit 0 is set)
 // NiTPointerMap<NiNode*,unsigned int> scalar deleting dtor: reset vtables, release member, optional delete.
-NiTPointerMap* NiTPointerMap::DeletingDtor_NiNode(char flags /* src: GUESS (medium) */) {
+NiTPointerMap* NiTPointerMap::DeletingDtor_NiNode(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140fed000);
     Struct_140fed000_self* self /* src: GUESS (high) */ = (Struct_140fed000_self*)this;
     try {

@@ -33,7 +33,7 @@ struct ExtraSavedHavokData : public BSExtraData {
     clib::BGSLoadGameSubBuffer havokBuffer;   // 10  BGSLoadGameSubBuffer
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD void* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_14017da70
+    SKD_METHOD void* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_14017da70
     SKD_METHOD void** Destruct();                       // sub_140185080
     SKD_METHOD void sub_140185100();                    // sub_140185100
 };

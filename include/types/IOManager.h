@@ -82,7 +82,7 @@ struct IOManager : public BSTaskManager {
     SKD_METHOD long long DoOnPreRunTask(BSTaskManagerThread* userData /* src: GUESS (low) */);       // sub_140fc71a0
     SKD_METHOD bool DoOnPaused();                       // sub_140fc7220
     SKD_METHOD long long InitFlagWrapper();             // sub_140fc7250
-    SKD_METHOD IOManager* DeletingDtor(char freeMemory /* src: GUESS (medium) (bit 0 gates the delete call) */);       // sub_140fc73e0
+    SKD_METHOD IOManager* DeletingDtor(unsigned int freeMemory /* src: GUESS (medium) (bit 0 gates the delete call) */);       // sub_140fc73e0
     SKD_METHOD char UpdateQueue();                      // sub_140fc68c0
     SKD_METHOD void RequeuePrioritiesToNewPriority(int priority /* src: GUESS (low) */, unsigned int slot /* src: GUESS (low) */); // sub_140fc6ea0
     SKD_METHOD void Resume();                           // sub_140fc70d0

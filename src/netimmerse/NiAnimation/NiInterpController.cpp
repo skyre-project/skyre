@@ -80,7 +80,7 @@ NiInterpController* NiInterpController::Construct() {
 
 // sub_140f5fa30  name: NiInterpController::~NiInterpController  // src: COMMONLIB (vtable slot 0x0: ~NiInterpController() override)
 // sub_140f5fa30: scalar deleting dtor (base dtor, then sized delete(0x48) if flag bit 0)
-NiInterpController* NiInterpController::DeletingDtor(char flags /* src: GUESS (high) */) {
+NiInterpController* NiInterpController::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(140f5fa30);
     this->dtor();
     // bit 0 of flags = free the object after the base dtor (0x48 bytes)

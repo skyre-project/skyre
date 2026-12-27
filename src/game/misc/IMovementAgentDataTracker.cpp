@@ -11,7 +11,7 @@ extern "C" char DAT_141ac9998[];
 
 // sub_141224080  name: IMovementAgentDataTracker<IMovementHandlerAgent,MovementHandlerOutputDataSmallDelta>::`scalar deleting destructor'  // src: FO4_PDB (IMovementAgentDataTracker<IMovementHandlerAgent,MovementHandlerOutputDataSmallDelta>::`scalar deleting destructor', vtable sim 0.73)
 // Scalar deleting dtor for IMovementAgentDataTracker<...SmallDelta>: sets vtable, conditionally frees (size 8), returns this.
-IMovementAgentDataTracker* IMovementAgentDataTracker::DeletingDtor_IMovementHandlerAgent_MovementHandlerOutputDataSmallDelta(char flags) {
+IMovementAgentDataTracker* IMovementAgentDataTracker::DeletingDtor_IMovementHandlerAgent_MovementHandlerOutputDataSmallDelta(unsigned int flags) {
     SKD_FN(141224080);
     *((void**)this) = IMovementAgentDataTracker_IMovementAgentDataTracker_IMovementHandlerAgent_MovementHandlerOut_vftable;
     if ((flags & 1) != 0)
@@ -21,7 +21,7 @@ IMovementAgentDataTracker* IMovementAgentDataTracker::DeletingDtor_IMovementHand
 
 // sub_1412240b0  name: IMovementAgentDataTracker<IMovementHandlerAgent,MovementHandlerUpdateDataSmallDelta>::`scalar deleting destructor'  // src: FO4_PDB (IMovementAgentDataTracker<IMovementHandlerAgent,MovementHandlerUpdateDataSmallDelta>::`scalar deleting destructor', vtable sim 0.73)
 // Scalar deleting destructor for IMovementAgentDataTracker<IMovementHandlerAgent,MovementHandlerUpdateDataSmallDelta>: set vptr, optionally sized-free.
-IMovementAgentDataTracker* IMovementAgentDataTracker::DeletingDtor_IMovementHandlerAgent_MovementHandlerUpdateDataSmallDelta(char flags /* src: GUESS (medium) */) {
+IMovementAgentDataTracker* IMovementAgentDataTracker::DeletingDtor_IMovementHandlerAgent_MovementHandlerUpdateDataSmallDelta(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1412240b0);
     // Reset the vtable pointer to this tracker's vtable.
     *(void**)this = IMovementAgentDataTracker_IMovementAgentDataTracker_IMovementHandlerAgent_MovementHandlerUpd_vftable;
@@ -33,7 +33,7 @@ IMovementAgentDataTracker* IMovementAgentDataTracker::DeletingDtor_IMovementHand
 
 // sub_141226af0  name: IMovementAgentDataTracker<IMovementPlannerAgent,MovementPlannerAgentReturnDataSmallDelta>::`scalar deleting destructor'  // src: FO4_PDB (IMovementAgentDataTracker<IMovementPlannerAgent,MovementPlannerAgentReturnDataSmallDelta>::`scalar deleting destructor', vtable sim 0.73)
 // Scalar deleting dtor for IMovementAgentDataTracker<IMovementPlannerAgent,...SmallDelta>: sets vptr, sized-frees if flags&1, returns this.
-IMovementAgentDataTracker* IMovementAgentDataTracker::DeletingDtor_IMovementPlannerAgent(char flags /* src: GUESS (high) */) {
+IMovementAgentDataTracker* IMovementAgentDataTracker::DeletingDtor_IMovementPlannerAgent(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(141226af0);
     *(char**)this = IMovementAgentDataTracker_IMovementAgentDataTracker_IMovementPlannerAgent_MovementPlannerAge_vftable;
     if ((flags & 1) != 0)
@@ -42,7 +42,7 @@ IMovementAgentDataTracker* IMovementAgentDataTracker::DeletingDtor_IMovementPlan
 }
 
 // sub_141232d10  name: IMovementAgentDataTracker<IMovementTweenerAgent,MovementTweenerAgentOutputData>::`scalar deleting destructor'  // src: FO4_PDB (IMovementAgentDataTracker<IMovementTweenerAgent,MovementTweenerAgentOutputData>::`scalar deleting destructor', vtable sim 0.73)
-IMovementAgentDataTracker* IMovementAgentDataTracker::DeletingDtor_IMovementTweenerAgent(char flags /* src: GUESS (medium) */) {
+IMovementAgentDataTracker* IMovementAgentDataTracker::DeletingDtor_IMovementTweenerAgent(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(141232d10);
     *((void**)this) = IMovementAgentDataTracker_IMovementTweenerAgent_MovementTweenerAgentOutputData_vftable;
     if ((flags & 1) != 0)

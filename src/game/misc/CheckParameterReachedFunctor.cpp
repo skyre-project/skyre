@@ -72,7 +72,7 @@ bool CheckParameterReachedFunctor::IsEndReached(Struct_1411cc740* ctx /* src: GU
 
 // sub_1411d2b10  name: CheckParameterReachedFunctor::`scalar deleting destructor'  // src: FO4_PDB (CheckParameterReachedFunctor::`scalar deleting destructor', vtable sim 0.71)
 // sub_1411d2b10: CheckParameterReachedFunctor ctor/scalar-deleting dtor (vtable store, base dtor, optional free(this,0x10))
-CheckParameterReachedFunctor* CheckParameterReachedFunctor::DeletingDtor(char deleteFlags /* src: GUESS (medium) */) {
+CheckParameterReachedFunctor* CheckParameterReachedFunctor::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(1411d2b10);
     *(char**)this = CheckParameterReachedFunctor_vftable;
     ICheckEndReachedFunctor_dtor(this);  // src: GUESS (low)

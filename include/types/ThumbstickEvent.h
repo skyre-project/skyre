@@ -33,7 +33,7 @@ struct ThumbstickEvent : public IDEvent {
     float yValue;                             // 2C
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD ThumbstickEvent* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_140973150
+    SKD_METHOD ThumbstickEvent* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140973150
     SKD_METHOD ThumbstickEvent* Construct_140972660();  // sub_140972660
 };
 

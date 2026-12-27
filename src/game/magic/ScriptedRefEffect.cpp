@@ -109,7 +109,7 @@ struct TagScope {
 }
 
 // sub_1405dd710  name: ScriptedRefEffect::~ScriptedRefEffect  // src: COMMONLIB (vtable slot 0x13: virtual ~ScriptedRefEffect())
-ScriptedRefEffect* ScriptedRefEffect::DeletingDtor(char freeMemory /* src: GUESS (medium) */) {
+ScriptedRefEffect* ScriptedRefEffect::DeletingDtor(unsigned int freeMemory /* src: GUESS (medium) */) {
     SKD_FN(1405dd710);
     *(void**)this = ScriptEffect_vftable;
     this->ClearTarget();

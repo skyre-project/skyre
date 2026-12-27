@@ -40,7 +40,7 @@ struct QueuedPromoteLocationReferencesTask : public QueuedPromoteReferencesTask 
     BGSLocation* location;                    // 50  (retail code: BGSLocation)  // src: FO4_PDB (confidence: medium) QueuedPromoteLocationReferencesTask::pLocation
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD QueuedPromoteLocationReferencesTask* DeletingDtor(unsigned char flags);       // sub_14029cd40
+    SKD_METHOD QueuedPromoteLocationReferencesTask* DeletingDtor(unsigned int flags);       // sub_14029cd40
     SKD_METHOD void Reset();                            // sub_14029cf70
 };
 

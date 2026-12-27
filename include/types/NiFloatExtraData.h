@@ -97,7 +97,7 @@ struct NiFloatExtraData : public NiExtraData {
     unsigned char _pad_1C[0x4];
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD void* DeletingDtor(unsigned char flags /* src: GUESS (medium) */);       // sub_140f11120
+    SKD_METHOD void* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140f11120
     SKD_METHOD unsigned int CopyMembers_140f10e80(void* pDest__p, NiCloningProcess* kCloning /* name src: FO4_PDB */); // sub_140f10e80
     static SKD_METHOD void* RTTI_ctor_init();           // sub_1400e5650
     static __declspec(noinline) void* Create();                   // sub_140f10fb0

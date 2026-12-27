@@ -40,7 +40,7 @@ struct MovementMessagePathEvent : public MovementMessage {
     PathingRequest* request;                  // 10  (run time: PathingRequest)  // src: FO4_PDB +0x10 (old: pathingRequest)
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD MovementMessagePathEvent* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_141237730
+    SKD_METHOD MovementMessagePathEvent* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_141237730
     SKD_METHOD void* Destruct_141236d90();              // sub_141236d90
     SKD_METHOD long long Write_141236de0(PathingStreamSaveGame* a2); // sub_141236de0
     SKD_METHOD uint64_t Read_141236e00(PathingStreamLoadGame* a2); // sub_141236e00

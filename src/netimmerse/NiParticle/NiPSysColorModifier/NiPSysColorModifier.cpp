@@ -194,7 +194,7 @@ NiPSysColorModifier* NiPSysColorModifier::Construct_140faa6b0() {
 }
 
 // sub_140faa7a0  name: NiPSysColorModifier::`scalar deleting destructor'  // src: LE_MAP (??_GNiPSysColorModifier@@UAEPAXI@Z, API3 amb_w1 Haiku 5.5 pick c1 (vtinherit, matcher candidates, single-name LE address; class precision on held-out truth 588/588 with truth among candidates, 625/625 counting CommonLib-vs-LE naming differences); was: NiPSysColorModifier::~NiPSysColorModifier (src: FNV_XBOX_PDB))
-NiPSysColorModifier* NiPSysColorModifier::DeletingDtor(char flags /* src: GUESS (medium) */) {
+NiPSysColorModifier* NiPSysColorModifier::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140faa7a0);
     NiColorData* obj = this->colorData;  // src: GUESS (low) (refcounted object at +0x30, released here)
     if (obj && _InterlockedExchangeAdd((volatile long*)&obj->_refCount, -1) == 1)

@@ -36,7 +36,7 @@ struct BGSPreloadable : public BaseFormComponent {
     // flat union member was: const BGSPreloadable_vtbl* vtbl;              // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BGSPreloadable* DeletingDtor(char flag);       // sub_1402601a0
+    SKD_METHOD BGSPreloadable* DeletingDtor(unsigned int flag);       // sub_1402601a0
 };
 
 static_assert(sizeof(BGSPreloadable) == 0x8, "BGSPreloadable layout");

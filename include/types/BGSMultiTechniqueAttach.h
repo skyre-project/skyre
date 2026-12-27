@@ -39,7 +39,7 @@ struct BGSMultiTechniqueAttach : public BSAttachTechniques__BSAttachTechnique {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD unsigned int Attach(char* attachSrc /* src: GUESS (low) */);         // sub_1401f6ed0
     SKD_METHOD unsigned int Detach(Struct_1401f6f50* req /* src: GUESS (low) (request block, key at +0x10) */);      // sub_1401f6f50
-    SKD_METHOD BGSMultiTechniqueAttach* DeletingDtor(unsigned char freeMemory /* src: GUESS (medium) */);       // sub_1401f7d20
+    SKD_METHOD BGSMultiTechniqueAttach* DeletingDtor(unsigned int freeMemory /* src: GUESS (medium) */);       // sub_1401f7d20
     static SKD_METHOD long long PerformMultiAttach(Struct_1401f8090* listPtr /* src: GUESS (low) */, BSAttachTechniques__AttachTechniqueInput* input /* src: GUESS (high) */); // sub_1401f8090
 };
 

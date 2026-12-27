@@ -89,7 +89,7 @@ ExtraPlayerCrimeList* ExtraPlayerCrimeList::Construct_140181c40(Crime* entry /* 
 
 // sub_14018f6a0  name: ExtraPlayerCrimeList::~ExtraPlayerCrimeList  // src: COMMONLIB (vtable slot 0x0: virtual ~ExtraPlayerCrimeList())
 // ExtraPlayerCrimeList scalar deleting dtor: drain crime-node list, free list head, reset vptr, free self if flags&1.
-ExtraPlayerCrimeList* ExtraPlayerCrimeList::DeletingDtor(char flags /* src: GUESS (medium) */) {
+ExtraPlayerCrimeList* ExtraPlayerCrimeList::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14018f6a0);
     *(void**)this = ExtraPlayerCrimeList_vftable;
     Struct_140181b00* nodeList = (Struct_140181b00*)this->crimes;  // src: GUESS (medium)

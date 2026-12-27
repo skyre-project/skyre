@@ -690,7 +690,7 @@ long long BGSProjectile::QueueModelsImpl(void* a2 /* src: GUESS (low) */, unsign
 
 // sub_140266780  name: BGSProjectile::~BGSProjectile  // src: COMMONLIB (vtable slot 0x0: ~BGSProjectile() override)
 // BGSProjectile ctor-style init: set vtables, tear down subobjects, optional sized free via sub_1415a743c.
-BGSProjectile* BGSProjectile::DeletingDtor(char a2) {
+BGSProjectile* BGSProjectile::DeletingDtor(unsigned int a2) {
     SKD_FN(140266780);
     ((void**)this)[0] = BGSProjectile_vftable;
     *(void**)&static_cast<TESFullName&>(*this) = BGSProjectile_vftable_TESFullName;

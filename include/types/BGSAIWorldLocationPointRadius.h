@@ -88,7 +88,7 @@ struct BGSAIWorldLocationPointRadius : public BGSTypedItem {
     SKD_METHOD bool IsRefAt(float* apThatRef /* name src: FO4_PDB */);         // sub_140448d90
     SKD_METHOD void SaveGame(BGSSaveGameBuffer* apSaveGameBuffer /* name src: FO4_PDB */); // sub_140449070
     SKD_METHOD void LoadGame(BGSLoadGameBuffer* apLoadGameBuffer /* name src: FO4_PDB */); // sub_140449140
-    SKD_METHOD BGSAIWorldLocationPointRadius* DeletingDtor(char flags /* src: GUESS (medium) */);  // sub_140449720
+    SKD_METHOD BGSAIWorldLocationPointRadius* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);  // sub_140449720
     SKD_METHOD char* Construct();                       // sub_140448bc0
     SKD_METHOD TESObjectCELL* GetParentCell();          // sub_140448e30
     SKD_METHOD TESWorldSpace* GetWorldSpace_140448e40(); // sub_140448e40

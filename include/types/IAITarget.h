@@ -50,7 +50,7 @@ struct IAITarget : public IPackageDataAIWorldLocationHandle {
     // flat union member was: const IAITarget_vtbl* vtbl;                   // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD IAITarget* DeletingDtor(char deleteFlags /* src: GUESS (medium) */);       // sub_14044d580
+    SKD_METHOD IAITarget* DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */);       // sub_14044d580
 };
 
 static_assert(sizeof(IAITarget) == 0x10, "IAITarget layout");

@@ -47,7 +47,7 @@ struct NavMeshSearchSLPoint : public BSNavmeshSearch {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD NavMeshSearchSLPoint* Construct_1404f1170(float* arRequest /* name src: FO4_PDB */, void* arHighLevelSolution /* name src: FO4_PDB */, void* arBadNodeArray /* name src: FO4_PDB */);           // sub_1404f1170
     SKD_METHOD bool IsGoalNode(char* apNode /* name src: FO4_PDB */);   // sub_1404f1ba0
-    SKD_METHOD NavMeshSearchSLPoint* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_1404f2060
+    SKD_METHOD NavMeshSearchSLPoint* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1404f2060
     SKD_METHOD unsigned char FindStraightLinePath(Struct_1404f1250* pathArg2 /* src: GUESS (low) */, Struct_1404f13f0* pathArg3 /* src: GUESS (low) */); // sub_1404f1250
     SKD_METHOD unsigned char BuildPathToSafeStraightLine(Struct_1404f1250* a2, Struct_1404f13f0* a3, NavmeshPathResult* navmeshPathResult, long long a5); // sub_1404f13f0
     SKD_METHOD bool CheckPointOnGoalCircle(const float* a2, const float* a3, BSNavmesh* a4, float* a5); // sub_1404f14a0

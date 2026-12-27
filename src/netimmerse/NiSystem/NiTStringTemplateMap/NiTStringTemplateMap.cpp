@@ -139,7 +139,7 @@ void NiTStringTemplateMap::Destruct_140ee8ce0() {
 
 // sub_140ee9490  name: NiTStringTemplateMap<NiTPointerMap<char const * __ptr64,unsigned short>,unsigned short>::`scalar deleting destructor'  // src: FO4_PDB (NiTStringTemplateMap<NiTPointerMap<char const * __ptr64,unsigned short>,unsigned short>::`scalar deleting destructor', vtable sim 0.74)
 // Scalar deleting destructor: base dtor, then sized delete (0x28) if flags&1; returns this.
-NiTStringTemplateMap* NiTStringTemplateMap::DeletingDtor_Char_UShort(char flags) {
+NiTStringTemplateMap* NiTStringTemplateMap::DeletingDtor_Char_UShort(unsigned int flags) {
     SKD_FN(140ee9490);
     this->Destruct_140ee8c40();
     if ((flags & 1) != 0)
@@ -198,7 +198,7 @@ void NiTStringTemplateMap::Destruct_140f7ddb0() {
 
 // sub_140f7df60  name: NiTStringTemplateMap<NiTPointerMap<char const * __ptr64,NiPointer<NiSequence> >,NiPointer<NiSequence> >::`scalar deleting destructor'  // src: FO4_PDB (NiTStringTemplateMap<NiTPointerMap<char const * __ptr64,NiPointer<NiSequence> >,NiPointer<NiSequence> >::`scalar deleting destructor', vtable sim 0.74)
 // sub_140f7df60: deleting-dtor style wrapper; runs base teardown, conditionally frees (size 0x28), returns this.
-NiTStringTemplateMap* NiTStringTemplateMap::DeletingDtor_Char_NiSequence(char flag) {
+NiTStringTemplateMap* NiTStringTemplateMap::DeletingDtor_Char_NiSequence(unsigned int flag) {
     SKD_FN(140f7df60);
     this->Destruct_140f7ddb0();
     if (flag & 1)

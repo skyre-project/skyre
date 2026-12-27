@@ -43,7 +43,7 @@ struct NiOBBRoot {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD NiOBBRoot* Construct(unsigned short count /* src: GUESS (high) */, const unsigned short* indices /* src: GUESS (medium) */, const void* vertices /* src: GUESS (medium) */, const void* wvertices /* src: GUESS (medium) */, int bsp /* src: GUESS (medium) */);           // sub_140f25f90
     SKD_METHOD long long FindCollisions(NiOBBRoot* other /* src: GUESS (high) */, void* arg3 /* src: GUESS (low) */, void* arg4 /* src: GUESS (low) */, void* arg5 /* src: GUESS (low) */, void* arg6 /* src: GUESS (low) */, unsigned arg7 /* src: GUESS (low) */, unsigned arg8 /* src: GUESS (low) */, unsigned long long arg9 /* src: GUESS (low) */);          // sub_140f26210
-    SKD_METHOD NiOBBRoot* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_140f262a0
+    SKD_METHOD NiOBBRoot* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140f262a0
     SKD_METHOD void Transform(NiTransform* src__p /* src: FO4_PDB */);    // sub_140f26150
     SKD_METHOD long long FindIntersections_140f26290(); // sub_140f26290
 };

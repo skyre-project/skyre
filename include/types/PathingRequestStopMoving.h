@@ -41,7 +41,7 @@ struct PathingRequestStopMoving : public PathingRequest {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD PathingRequestStopMoving* Construct();           // sub_1404f9620
     SKD_METHOD int GetType_1404f9670();                 // sub_1404f9670
-    SKD_METHOD PathingRequestStopMoving* DeletingDtor(char flags /* src: GUESS (high) */); // sub_1404f96f0
+    SKD_METHOD PathingRequestStopMoving* DeletingDtor(unsigned int flags /* src: GUESS (high) */); // sub_1404f96f0
     static SKD_METHOD int GetClassType_1404f96b0();     // sub_1404f96b0
 };
 

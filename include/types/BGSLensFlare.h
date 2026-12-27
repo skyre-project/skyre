@@ -100,7 +100,7 @@ struct BGSLensFlare : public TESForm {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BGSLensFlare* Construct();               // sub_1402629c0
     SKD_METHOD void Destruct();                         // sub_140262a70
-    SKD_METHOD void* DeletingDtor(unsigned char flags /* src: GUESS (medium) */);       // sub_140263000
+    SKD_METHOD void* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140263000
 };
 
 static_assert(sizeof(BGSLensFlare) == 0x40, "BGSLensFlare layout");

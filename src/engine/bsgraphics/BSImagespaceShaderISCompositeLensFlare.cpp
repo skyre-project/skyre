@@ -91,7 +91,7 @@ BSImagespaceShaderISCompositeLensFlare* BSImagespaceShaderISCompositeLensFlare::
 
 // sub_141508750  name: BSImagespaceShaderISCompositeLensFlare::~BSImagespaceShaderISCompositeLensFlare  // src: GUESS (confidence: high) (Runs a dtor body, then a sized free of 0x1a8 when flags&1 is set, returns this)
 // sub_141508750: deleting-dtor shape; runs dtor body, then sized free (0x1a8) if a2&1; returns this.
-BSImagespaceShaderISCompositeLensFlare* BSImagespaceShaderISCompositeLensFlare::DeletingDtor(char flags /* src: GUESS (high) (bit 0 gates the sized free) */) {
+BSImagespaceShaderISCompositeLensFlare* BSImagespaceShaderISCompositeLensFlare::DeletingDtor(unsigned int flags /* src: GUESS (high) (bit 0 gates the sized free) */) {
     SKD_FN(141508750);
     this->Destruct_1415647f0();
     if (flags & 1)

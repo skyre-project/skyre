@@ -27,11 +27,11 @@ struct IMovementAgentDataTracker {
     // flat union member was: const IMovementAgentDataTracker_vtbl* vtbl;   // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD IMovementAgentDataTracker* DeletingDtor_IMovementHandlerAgent_MovementHandlerOutputDataSmallDelta(char flags); // sub_141224080
-    SKD_METHOD IMovementAgentDataTracker* DeletingDtor_IMovementHandlerAgent_MovementHandlerUpdateDataSmallDelta(char flags /* src: GUESS (medium) */); // sub_1412240b0
-    SKD_METHOD IMovementAgentDataTracker* DeletingDtor_IMovementPlannerAgent(char flags /* src: GUESS (high) */); // sub_141226af0
-    SKD_METHOD IMovementAgentDataTracker* DeletingDtor_IMovementTweenerAgent(char flags /* src: GUESS (medium) */); // sub_141232d10
-    SKD_METHOD IMovementAgentDataTracker* DeletingDtor_IMovementPathManagerAgent(char flags /* src: GUESS (medium) */); // sub_1411d59a0
+    SKD_METHOD IMovementAgentDataTracker* DeletingDtor_IMovementHandlerAgent_MovementHandlerOutputDataSmallDelta(unsigned int flags); // sub_141224080
+    SKD_METHOD IMovementAgentDataTracker* DeletingDtor_IMovementHandlerAgent_MovementHandlerUpdateDataSmallDelta(unsigned int flags /* src: GUESS (medium) */); // sub_1412240b0
+    SKD_METHOD IMovementAgentDataTracker* DeletingDtor_IMovementPlannerAgent(unsigned int flags /* src: GUESS (high) */); // sub_141226af0
+    SKD_METHOD IMovementAgentDataTracker* DeletingDtor_IMovementTweenerAgent(unsigned int flags /* src: GUESS (medium) */); // sub_141232d10
+    SKD_METHOD IMovementAgentDataTracker* DeletingDtor_IMovementPathManagerAgent(unsigned int flags /* src: GUESS (medium) */); // sub_1411d59a0
 };
 
 static_assert(sizeof(IMovementAgentDataTracker) == 0x8, "IMovementAgentDataTracker layout");

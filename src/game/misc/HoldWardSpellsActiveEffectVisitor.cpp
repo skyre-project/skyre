@@ -24,7 +24,7 @@ int HoldWardSpellsActiveEffectVisitor::Accept(Struct_1406c7320* obj /* src: GUES
 }
 
 // sub_1406c7360  name: HoldWardSpellsActiveEffectVisitor::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of MagicTarget::ForEachActiveEffectVisitor; the LE vtable of the class has the same number of slots and this function there; 7 of 7 other sourced functions in this slot have the name)
-HoldWardSpellsActiveEffectVisitor* HoldWardSpellsActiveEffectVisitor::DeletingDtor(char flags /* src: GUESS (medium) */) {
+HoldWardSpellsActiveEffectVisitor* HoldWardSpellsActiveEffectVisitor::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1406c7360);
     // Store the vtable pointer first; bit 0 of flags requests the extra call below.
     *(char**)this = MagicTarget_ForEachActiveEffectVisitor_vftable;

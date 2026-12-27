@@ -133,7 +133,7 @@ Actor* BGSSaveFormBuffer::GetActor() {
 }
 
 // sub_1406398b0  name: BGSSaveFormBuffer::`scalar deleting destructor'  // src: LE_MAP (??_GBGSSaveFormBuffer@@UAEPAXI@Z, matched by vtable slot 0x0 of BGSSaveFormBuffer)
-BGSSaveFormBuffer* BGSSaveFormBuffer::DeletingDtor(char flags /* src: GUESS (medium) */) {
+BGSSaveFormBuffer* BGSSaveFormBuffer::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1406398b0);
     BGSSaveFormBuffer* self /* src: GUESS (high) */ = this;
     self->Destruct();

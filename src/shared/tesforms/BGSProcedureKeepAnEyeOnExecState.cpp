@@ -55,7 +55,7 @@ extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
 
 // sub_140458e30  name: BGSProcedureKeepAnEyeOnExecState::`scalar deleting destructor'  // src: LE_MAP (??_GBGSProcedureKeepAnEyeOnExecState@@UAEPAXI@Z, matched by vtable slot 0x0 of BGSProcedureKeepAnEyeOnExecState)
 // sub_140458e30: calls sub_140476270((BGSProcedureKeepAnEyeOnExecState*)a1); if (a2 & 1) sub_1415a743c(a1, 0x18); returns a1.
-BGSProcedureKeepAnEyeOnExecState* BGSProcedureKeepAnEyeOnExecState::DeletingDtor(char flags /* src: GUESS (low) */) {
+BGSProcedureKeepAnEyeOnExecState* BGSProcedureKeepAnEyeOnExecState::DeletingDtor(unsigned int flags /* src: GUESS (low) */) {
     SKD_FN(140458e30);
     this->Destruct();
     if ((flags & 1) != 0)

@@ -377,7 +377,7 @@ uint64_t BGSCollisionLayer::GenerateBitField() {
 
 // sub_14031ae40  name: BGSCollisionLayer::~BGSCollisionLayer  // src: COMMONLIB (vtable slot 0x0: ~BGSCollisionLayer() override)
 // BGSCollisionLayer scalar deleting dtor (sub_14031ae40): reset vtables, tear down members, optional free(0x60).
-BGSCollisionLayer* BGSCollisionLayer::DeletingDtor(char a2) {
+BGSCollisionLayer* BGSCollisionLayer::DeletingDtor(unsigned int a2) {
     SKD_FN(14031ae40);
     BGSCollisionLayer* a1 = this;
     *(void**)a1 = BGSCollisionLayer_vftable;

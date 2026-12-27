@@ -29,7 +29,7 @@ struct StaggeredStopHandler : public IHandlerFunctor {
     // flat union member was: const StaggeredStopHandler_vtbl* vtbl;        // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD StaggeredStopHandler* DeletingDtor(char deleteFlags /* src: GUESS (high) */);       // sub_1407d46c0
+    SKD_METHOD StaggeredStopHandler* DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */);       // sub_1407d46c0
 };
 
 static_assert(sizeof(StaggeredStopHandler) == 0x10, "StaggeredStopHandler layout");

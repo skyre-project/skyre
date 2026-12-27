@@ -47,7 +47,7 @@ struct BSBloodSplatterShader : public BSShader {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BSBloodSplatterShader* Construct();           // sub_14152db90
     SKD_METHOD unsigned int SetupTechnique(int eventId /* src: GUESS (medium) */);           // sub_14152dcd0
-    SKD_METHOD BSBloodSplatterShader* DeletingDtor(char freeSelf /* src: GUESS (high) */);       // sub_14152e550
+    SKD_METHOD BSBloodSplatterShader* DeletingDtor(unsigned int freeSelf /* src: GUESS (high) */);       // sub_14152e550
     SKD_METHOD void RestoreTechnique_14152dc30();       // sub_14152dc30
     static SKD_METHOD int GetTechniqueName_14152e1c0(int useFlare /* src: GUESS (medium) */, char* dst /* src: GUESS (medium) */, unsigned int cap /* src: GUESS (medium) */); // sub_14152e1c0
 };

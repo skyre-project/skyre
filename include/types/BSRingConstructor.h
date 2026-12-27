@@ -34,7 +34,7 @@ struct BSRingConstructor : public BSShapeConstructor {
     unsigned char _pad_14[0x4];
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BSRingConstructor* DeletingDtor(char flags /* src: GUESS (low) */);       // sub_141574010
+    SKD_METHOD BSRingConstructor* DeletingDtor(unsigned int flags /* src: GUESS (low) */);       // sub_141574010
 };
 
 static_assert(sizeof(BSRingConstructor) == 0x18, "BSRingConstructor layout");

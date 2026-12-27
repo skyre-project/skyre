@@ -44,7 +44,7 @@ struct MovementHandlerAgentAngleGain : public MovementHandlerAgent {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD MovementHandlerAgentAngleGain* Construct(); // sub_14122b590
     SKD_METHOD void UpdateSmallDelta(Struct_14122b6a0* io /* src: GUESS (high) */); // sub_14122b6a0
-    SKD_METHOD MovementHandlerAgentAngleGain* DeletingDtor(char deleteFlags /* src: GUESS (high) */);       // sub_14122bce0
+    SKD_METHOD MovementHandlerAgentAngleGain* DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */);       // sub_14122bce0
 };
 
 static_assert(sizeof(MovementHandlerAgentAngleGain) == 0x20, "MovementHandlerAgentAngleGain layout");

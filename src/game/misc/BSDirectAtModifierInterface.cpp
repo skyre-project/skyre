@@ -228,7 +228,7 @@ void BSDirectAtModifierInterface::GetTargetInfoImpl(void** actorRef /* src: GUES
 
 // sub_1407db9f0  name: BSDirectAtModifierInterface::`scalar deleting destructor'  // src: LE_MAP (??_GBSDirectAtModifierInterface@@UAEPAXI@Z, matched by vtable slot 0x0 of BSDirectAtModifierInterface)
 // sub_1407db9f0: sets vtable, clears global DAT_143252690, calls base dtor, conditionally frees (size 0x10) via sub_1415a743c.
-BSDirectAtModifierInterface* BSDirectAtModifierInterface::DeletingDtor(char freeMemory /* src: GUESS (medium) */) {
+BSDirectAtModifierInterface* BSDirectAtModifierInterface::DeletingDtor(unsigned int freeMemory /* src: GUESS (medium) */) {
     SKD_FN(1407db9f0);
     *((void**)this) = BSDirectAtModifierInterface_vftable;
     BSDirectAtModifierInterface_pInstance = nullptr;

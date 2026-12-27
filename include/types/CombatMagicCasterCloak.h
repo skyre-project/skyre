@@ -51,7 +51,7 @@ struct CombatMagicCasterCloak : public CombatMagicCaster {
     // flat union member was: const CombatMagicCasterCloak_vtbl* vtbl;      // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD CombatMagicCasterCloak* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_14083f2f0
+    SKD_METHOD CombatMagicCasterCloak* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_14083f2f0
     static SKD_METHOD bool CheckShouldEquip(CombatController* apCombatController /* name src: FO4_PDB */, CombatInventoryItemMagicT* apMagicItem /* name src: FO4_PDB */); // sub_1408362c0
     SKD_METHOD unsigned int CheckStopCast_1408366c0(CombatController* a2); // sub_1408366c0
     SKD_METHOD unsigned GetObjectType_1408508f0();      // sub_1408508f0

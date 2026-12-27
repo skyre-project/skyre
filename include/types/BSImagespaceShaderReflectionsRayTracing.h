@@ -51,7 +51,7 @@ struct BSImagespaceShaderReflectionsRayTracing : public BSImagespaceShader {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BSImagespaceShaderReflectionsRayTracing* ctor(); // sub_141505100
-    SKD_METHOD BSImagespaceShaderReflectionsRayTracing* DeletingDtor(char freeMemory /* src: GUESS (medium) */);       // sub_141509750
+    SKD_METHOD BSImagespaceShaderReflectionsRayTracing* DeletingDtor(unsigned int freeMemory /* src: GUESS (medium) */);       // sub_141509750
 };
 
 static_assert(sizeof(BSImagespaceShaderReflectionsRayTracing) == 0x1A8, "BSImagespaceShaderReflectionsRayTracing layout");

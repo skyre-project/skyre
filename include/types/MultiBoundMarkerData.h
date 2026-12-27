@@ -37,7 +37,7 @@ struct MultiBoundMarkerData : public BSExtraData {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD char Load(TESFile* apFile /* name src: FO4_PDB */);     // sub_140190c30
-    SKD_METHOD MultiBoundMarkerData* DeletingDtor(char flags /* src: GUESS (high) */);       // sub_140191750
+    SKD_METHOD MultiBoundMarkerData* DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_140191750
     static SKD_METHOD unsigned long long MultiBoundIntersectsCell(long long handle /* src: GUESS (medium) */, int cellX /* src: GUESS (medium) */, int cellY /* src: GUESS (medium) */); // sub_1401912a0
     SKD_METHOD MultiBoundMarkerData* Construct_140190be0(); // sub_140190be0
 };

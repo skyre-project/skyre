@@ -85,7 +85,7 @@ void AudioLoadToCacheTask::Cancel(uint32_t previousState, void* unk) {
 
 // sub_140cd2ac0  name: AudioLoadToCacheTask::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of BSTask; the LE vtable of the class has the same number of slots and this function there; 29 of 29 other sourced functions in this slot have the name)
 // sub_140cd2ac0 -- second copy of the AudioLoadTask (deleting) destructor (identical body to sub_140cd2a70).
-AudioLoadToCacheTask* AudioLoadToCacheTask::DeletingDtor(char flags /* src: GUESS (high) */) {
+AudioLoadToCacheTask* AudioLoadToCacheTask::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(140cd2ac0);
     *((void**)this) = vtbl_141a20348;
     _InterlockedDecrement(&AudioLoadTask_uiTaskCount);

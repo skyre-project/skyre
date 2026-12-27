@@ -45,7 +45,7 @@ struct CombatBehaviorTreeWrapperNode : public CombatBehaviorTreeNode {
     // flat union member was: const CombatBehaviorTreeWrapperNode_vtbl* vtbl; // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD CombatBehaviorTreeWrapperNode* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_14087c5f0
+    SKD_METHOD CombatBehaviorTreeWrapperNode* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_14087c5f0
     SKD_METHOD void Enter_1408755e0(void* b);           // sub_1408755e0
 };
 

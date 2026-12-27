@@ -34,7 +34,7 @@ struct ExtraAshPileRef : public BSExtraData {
     uint32_t pad14;                           // 14  std::uint32_t
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD ExtraAshPileRef* DeletingDtor(char flags /* src: GUESS (high) */);       // sub_14017c280
+    SKD_METHOD ExtraAshPileRef* DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_14017c280
 };
 
 static_assert(sizeof(ExtraAshPileRef) == 0x18, "ExtraAshPileRef layout");

@@ -8,7 +8,7 @@ extern "C" char DAT_141ac6520[];
 
 // sub_141221be0  name: IMovementSetTranslationControllerType::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IMovementInterface; the LE vtable of the class has the same number of slots and this function there; 42 of 42 other sourced functions in this slot have the name)
 // sub_141221be0: sets IMovementSetTranslationController vtable, runs base init, conditionally frees (size 8).
-IMovementSetTranslationControllerType* IMovementSetTranslationControllerType::DeletingDtor(char freeFlag /* src: GUESS (medium) */) {
+IMovementSetTranslationControllerType* IMovementSetTranslationControllerType::DeletingDtor(unsigned int freeFlag /* src: GUESS (medium) */) {
     SKD_FN(141221be0);
     *((void**)this) = IMovementSetTranslationControllerType_vftable;
     IMovementInterface_dtor_15fa0(this);  // src: GUESS (low)

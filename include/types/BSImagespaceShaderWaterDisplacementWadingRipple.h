@@ -51,7 +51,7 @@ struct BSImagespaceShaderWaterDisplacementWadingRipple : public BSImagespaceShad
     // flat union member was: const BSImagespaceShaderWaterDisplacementWadingRipple_vtbl* vtbl; // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BSImagespaceShaderWaterDisplacementWadingRipple* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_141509990
+    SKD_METHOD BSImagespaceShaderWaterDisplacementWadingRipple* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_141509990
     SKD_METHOD BSImagespaceShaderWaterFlow* Construct();           // sub_141506170
 };
 

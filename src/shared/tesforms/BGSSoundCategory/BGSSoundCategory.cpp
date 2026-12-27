@@ -498,7 +498,7 @@ bool BGSSoundCategory::CategoryMute_140329a30() {
 
 // sub_140329d50  name: BGSSoundCategory::~BGSSoundCategory  // src: COMMONLIB (vtable slot 0x0: ~BGSSoundCategory() override)
 // sub_140329d50: BGSSoundCategory-style scalar deleting dtor (vptr writes, base teardown, sized delete when a2&1).
-BGSSoundCategory* BGSSoundCategory::DeletingDtor(char deleteFlags /* src: GUESS (medium) */) {
+BGSSoundCategory* BGSSoundCategory::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(140329d50);
     (*(void**)this) = BGSSoundCategory_vftable;
     (*(void**)&static_cast<BSISoundCategory&>(*this)) = BSISoundCategory_vftable;

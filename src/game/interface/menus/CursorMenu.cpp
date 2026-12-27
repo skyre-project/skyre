@@ -198,7 +198,7 @@ char CursorMenu::ProcessThumbstick(ButtonEvent* event) {
 
 // sub_14092a280  name: CursorMenu::~CursorMenu  // src: COMMONLIB (vtable slot 0x0: ~CursorMenu() override)
 // MenuEventHandler::~MenuEventHandler-style teardown: set vptr, base dtor, optional free/delete path; returns this.
-CursorMenu* CursorMenu::DeletingDtor(char flags /* src: GUESS (medium) */) {
+CursorMenu* CursorMenu::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14092a280);
     CursorMenu* self /* src: GUESS (high) */ = this;
     try {

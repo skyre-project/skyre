@@ -43,7 +43,7 @@ struct MapMoveHandler : public MapInputHandler {
     unsigned char unk18[0x8];                         // 18  BSTPoint2<float>
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD MapMoveHandler* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_14099f9c0
+    SKD_METHOD MapMoveHandler* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_14099f9c0
 };
 
 static_assert(sizeof(MapMoveHandler) == 0x20, "MapMoveHandler layout");

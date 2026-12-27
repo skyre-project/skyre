@@ -54,7 +54,7 @@ struct BGSAcousticSpaceListener : public bhkEntityListener {
     SKD_METHOD char ContactPointRemovedCallback(Struct_1403f5fe0* point /* src: GUESS (medium) */);           // sub_1403f5fe0
     SKD_METHOD long long Update();                      // sub_1403f60f0
     SKD_METHOD void ClearAcousticSpaceHandles();        // sub_1403f6530
-    SKD_METHOD BGSAcousticSpaceListener* DeletingDtor(char deleteFlags /* src: GUESS (medium) */);       // sub_1403f6970
+    SKD_METHOD BGSAcousticSpaceListener* DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */);       // sub_1403f6970
     static SKD_METHOD BGSAcousticSpaceListener* GetSingleton(); // sub_1403f62d0
     SKD_METHOD bool DequeueRemoval(void** keyRef /* src: GUESS (low) */, bool notify /* src: GUESS (medium) */);  // sub_1403f6400
     SKD_METHOD void QueueRemoval(s64* handleSlot /* src: GUESS (medium) */);            // sub_1403f63b0

@@ -45,7 +45,7 @@ struct ScreenshotHandler : public MenuEventHandler {
     uint32_t pad14;                           // 14  std::uint32_t
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD ScreenshotHandler* DeletingDtor(char flags /* src: GUESS (high) */);       // sub_140960c80
+    SKD_METHOD ScreenshotHandler* DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_140960c80
     SKD_METHOD char ProcessButton(float* ref /* src: GUESS (low) */);      // sub_140961ea0
 };
 

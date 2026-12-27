@@ -192,7 +192,7 @@ struct ButtonEvent_1407b20d0 {
 
 // sub_1407b19c0  name: AttackBlockHandler::~AttackBlockHandler  // src: COMMONLIB (vtable slot 0x0: virtual ~AttackBlockHandler())
 // Constructs PlayerInputHandler-like object: 10 sub-object ctors, vtable store, optional sized delete (0xC0).
-void* AttackBlockHandler::DeletingDtor(char freeFlag /* src: GUESS (medium) */) {
+void* AttackBlockHandler::DeletingDtor(unsigned int freeFlag /* src: GUESS (medium) */) {
     SKD_FN(1407b19c0);
     Struct_1407b19c0_p* p = (Struct_1407b19c0_p*)this;  // src: GUESS (high) raw byte view of this for sub-object offsets
     callCtor(&p->unk88);

@@ -53,7 +53,7 @@ struct BSImagespaceShaderNoiseScrollAndBlend : public BSImagespaceShader {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BSImagespaceShaderNoiseScrollAndBlend* Construct();           // sub_141502ba0
-    SKD_METHOD BSImagespaceShaderNoiseScrollAndBlend* DeletingDtor(char flags /* src: GUESS (high) */);       // sub_1415093d0
+    SKD_METHOD BSImagespaceShaderNoiseScrollAndBlend* DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_1415093d0
 };
 
 static_assert(sizeof(BSImagespaceShaderNoiseScrollAndBlend) == 0x1A8, "BSImagespaceShaderNoiseScrollAndBlend layout");

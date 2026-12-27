@@ -137,7 +137,7 @@ struct ActorValueInfo : public TESForm, public TESFullName, public TESDescriptio
     SKD_METHOD void* Destruct();                        // sub_1404459a0
     SKD_METHOD long long ClearData_140445b30();         // sub_140445b30
     SKD_METHOD unsigned int InitItemImpl_140445ca0();   // sub_140445ca0
-    SKD_METHOD ActorValueInfo* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_140446cb0
+    SKD_METHOD ActorValueInfo* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140446cb0
     SKD_METHOD void GetOrCreateSkillPerkTreeNode();     // sub_1404463e0
     SKD_METHOD bool HasImplicitBaseValue(float* outValue /* src: GUESS (medium) */); // sub_1404434d0
     SKD_METHOD void SetEnumerated(int n /* src: GUESS (medium) */, ...); // sub_140445c30

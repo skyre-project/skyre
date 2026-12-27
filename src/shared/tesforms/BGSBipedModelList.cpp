@@ -36,7 +36,7 @@ long long BGSBipedModelList::CopyFrom(void* src /* src: GUESS (medium) */) {
 
 // sub_1401d2070  name: BGSBipedModelList::`scalar deleting destructor'  // src: GUESS (confidence: high) (by vtable slot: slot 0x0 of BaseFormComponent; 458 of 458 other sourced functions in this slot have the name)
 // sub_1401d2070: BaseFormComponent scalar deleting dtor (sets vtable, conditionally frees with size 16)
-BGSBipedModelList* BGSBipedModelList::DeletingDtor(char flags /* src: GUESS (medium) */) {
+BGSBipedModelList* BGSBipedModelList::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1401d2070);
     *((void**)this) = BaseFormComponent_vftable;
     if ((flags & 1) != 0)

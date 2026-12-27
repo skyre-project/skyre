@@ -101,7 +101,7 @@ struct BSInvMarker : public NiExtraData {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BSInvMarker* Construct();                // sub_140fff090
-    SKD_METHOD void* DeletingDtor(unsigned char flags /* src: GUESS (medium) */);       // sub_140fff1d0
+    SKD_METHOD void* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140fff1d0
     SKD_METHOD __int64 CopyMembers(void* pDest__p, NiCloningProcess* arCloneData /* name src: FO4_PDB */); // sub_140ffed40
     static SKD_METHOD BSInvMarker* CreateObject();      // sub_140ffefe0
     static SKD_METHOD void* Create();                   // sub_140fff130

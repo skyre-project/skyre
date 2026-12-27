@@ -49,7 +49,7 @@ struct MovementHandlerAgentPlayerControlsActionTrigger : public MovementHandlerA
     SKD_METHOD MovementHandlerAgentPlayerControlsActionTrigger* Construct_1407a5680();           // sub_1407a5680
     SKD_METHOD void ResolveTargetActor();               // sub_1407a57b0
     SKD_METHOD unsigned long long RefreshStamp();       // sub_1407a5810
-    SKD_METHOD MovementHandlerAgentPlayerControlsActionTrigger* DeletingDtor(char flags /* src: GUESS (medium) */); // sub_1407a58a0
+    SKD_METHOD MovementHandlerAgentPlayerControlsActionTrigger* DeletingDtor(unsigned int flags /* src: GUESS (medium) */); // sub_1407a58a0
     SKD_METHOD void* GetAgentType_1407a56f0();          // sub_1407a56f0
 };
 

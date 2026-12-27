@@ -503,7 +503,7 @@ __int64 NiPSysMeshUpdateModifier::PostLinkObject() {
 
 // sub_140fa2290  name: NiPSysMeshUpdateModifier::`scalar deleting destructor'  // src: LE_MAP (??_GNiPSysMeshUpdateModifier@@UAEPAXI@Z, matched by vtable slot 0x0 of NiPSysMeshUpdateModifier; was: NiPSysMeshUpdateModifier::~NiPSysMeshUpdateModifier (src: FNV_XBOX_PDB))
 // NiTArray<NiPointer<NiAVObject>> scalar deleting destructor (sub_140fa2290)
-NiPSysMeshUpdateModifier* NiPSysMeshUpdateModifier::DeletingDtor(char flags /* src: GUESS (high) */) {
+NiPSysMeshUpdateModifier* NiPSysMeshUpdateModifier::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(140fa2290);
     *(void**)&this->meshes = NiTArray_NiPointer_NiAVObject_NiTNewInterface_NiPointer_NiAVObject_vftable;
     void** items = (void**)(this->meshes.data);  // src: GUESS (medium)

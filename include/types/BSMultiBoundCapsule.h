@@ -119,7 +119,7 @@ struct BSMultiBoundCapsule : public BSMultiBoundShape {
     SKD_METHOD void* CreateClone(NiCloningProcess* extra /* src: GUESS (low) */); // sub_1410023a0
     SKD_METHOD BSMultiBoundCapsule* Construct();           // sub_141002700
     SKD_METHOD long long ProcessChildBound(BSMultiBound* aTargetBound /* name src: FO4_PDB */); // sub_141002760
-    SKD_METHOD BSMultiBoundCapsule* DeletingDtor(char deleteFlags /* src: GUESS (high) */);       // sub_141002830
+    SKD_METHOD BSMultiBoundCapsule* DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */);       // sub_141002830
     SKD_METHOD unsigned int CopyMembers(BSMultiBoundCapsule* pDest /* name src: FO4_PDB */, NiCloningProcess* r8); // sub_141002480
     static SKD_METHOD BSMultiBoundCapsule* CreateObject(); // sub_141002670
 };

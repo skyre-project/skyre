@@ -62,7 +62,7 @@ __forceinline void put(char* buf, const void* src, unsigned n) {
 
 // sub_14017d8f0  name: ExtraRefrPath::~ExtraRefrPath  // src: COMMONLIB (vtable slot 0x0: ~ExtraRefrPath() override)
 // BSExtraData scalar deleting dtor: set vtable; if (flags & 1) free(this, 0x68); return this.
-void* ExtraRefrPath::DeletingDtor(char flags) {
+void* ExtraRefrPath::DeletingDtor(unsigned int flags) {
     SKD_FN(14017d8f0);
     ExtraRefrPath* self = this;
     *(void**)self = BSExtraData_vftable;

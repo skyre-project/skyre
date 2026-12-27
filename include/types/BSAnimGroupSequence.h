@@ -103,7 +103,7 @@ struct BSAnimGroupSequence : public NiControllerSequence {
     SKD_METHOD BSAnimGroupSequence* Construct_14021ff10(); // sub_14021ff10
     SKD_METHOD BSAnimGroupSequence* Construct_14021ff50(long long sharedRef /* src: GUESS (low) */, NiControllerSequence* src__p /* src: GUESS (medium) */); // sub_14021ff50
     SKD_METHOD void Destruct();                         // sub_1402200c0
-    SKD_METHOD BSAnimGroupSequence* DeletingDtor(char deleteFlags /* src: GUESS (high) */);       // sub_140220e90
+    SKD_METHOD BSAnimGroupSequence* DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */);       // sub_140220e90
     static SKD_METHOD bool PlaySounds(NiControllerSequence* self, TESObjectREFR* refr /* src: GUESS (medium) */); // sub_1402205f0
     SKD_METHOD void SaveGame(BGSSaveGameBuffer* buffer /* src: GUESS (medium) */, float timeDelta /* src: GUESS (low) */); // sub_140220c80
     SKD_METHOD void LoadBinary_140220d40(BGSLoadGameBuffer* stream /* src: GUESS (medium) */, float base /* src: GUESS (low) */); // sub_140220d40

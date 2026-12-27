@@ -8,7 +8,7 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 
 // sub_14017c4a0  name: ExtraCellAcousticSpace::~ExtraCellAcousticSpace  // src: COMMONLIB (vtable slot 0x0: virtual ~ExtraCellAcousticSpace())
 // BSExtraData scalar deleting destructor (sets vtable, optionally frees 0x18-byte object)
-void** ExtraCellAcousticSpace::DeletingDtor(char deleteFlags /* src: GUESS (medium) */) {
+void** ExtraCellAcousticSpace::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(14017c4a0);
     ExtraCellAcousticSpace* self /* src: GUESS (high) */ = this;
     *((void**)self) = BSExtraData_vftable;

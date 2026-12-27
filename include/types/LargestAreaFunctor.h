@@ -31,7 +31,7 @@ struct LargestAreaFunctor : public MagicItemTraversalFunctor {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD int operator()(Opaque_1401522e0_arg* arg); // sub_1401522e0
-    SKD_METHOD LargestAreaFunctor* DeletingDtor(char freeFlags /* src: GUESS (medium) */);         // sub_140152600
+    SKD_METHOD LargestAreaFunctor* DeletingDtor(unsigned int freeFlags /* src: GUESS (medium) */);         // sub_140152600
 };
 
 static_assert(sizeof(LargestAreaFunctor) == 0x10, "LargestAreaFunctor layout");

@@ -139,7 +139,7 @@ int PathFollowerStateTurnToAngle::Update(Struct_141246930* input /* src: GUESS (
 
 // sub_141246ab0  name: PathFollowerStateTurnToAngle::`scalar deleting destructor'  // src: FO4_PDB (PathFollowerStateTurnToAngle::`scalar deleting destructor', vtable sim 0.71)
 // sub_141246ab0: scalar deleting dtor for PathFollowerStateTurnToAngle (vtable store, base dtor, optional delete of 0x20 bytes)
-PathFollowerStateTurnToAngle* PathFollowerStateTurnToAngle::DeletingDtor(char flags /* src: GUESS (medium) */) {
+PathFollowerStateTurnToAngle* PathFollowerStateTurnToAngle::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(141246ab0);
     *((void**)this) = PathFollowerStateTurnToAngle_vftable;
     IPathFollowerState_dtor((void**)this);  // src: GUESS (low)

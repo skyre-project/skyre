@@ -14,7 +14,7 @@ extern "C" MemoryManager DAT_14369a810;
 extern "C" long long SynchronizedQueue_Reset_9ec00(void* self, bool flag);  // 14059ec00
 
 // sub_14019bf60  name: InterfacedClass::`scalar deleting destructor'  // src: LE_MAP (??_GInterfacedClass@@UAEPAXI@Z, matched by vtable slot 0x0 of InterfacedClass)
-InterfacedClass* InterfacedClass::DeletingDtor(char flags /* src: GUESS (medium) */) {
+InterfacedClass* InterfacedClass::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14019bf60);
     *((void**)this) = InterfacedClass_vftable;
     if (flags & 1)

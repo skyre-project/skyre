@@ -40,7 +40,7 @@ struct MovementMessageSetStaticPath : public MovementMessage {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD unsigned int GetType_14121b050();        // sub_14121b050
-    SKD_METHOD MovementMessageSetStaticPath* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_14121b120
+    SKD_METHOD MovementMessageSetStaticPath* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_14121b120
     static SKD_METHOD unsigned GetClassType();          // sub_14121b090
     SKD_METHOD uint64_t Write_14121b0d0(PathingStreamSaveGame* a2); // sub_14121b0d0
     SKD_METHOD void* Read_14121b0f0(PathingStreamLoadGame* target); // sub_14121b0f0

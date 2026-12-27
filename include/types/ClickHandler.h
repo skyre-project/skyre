@@ -40,7 +40,7 @@ struct ClickHandler : public MenuEventHandler {
     // flat union member was: const ClickHandler_vtbl* vtbl;                // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD ClickHandler* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_140960b20
+    SKD_METHOD ClickHandler* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140960b20
     SKD_METHOD bool ProcessButton_140960d30(ButtonEvent* stick__p /* src: GUESS (medium) */); // sub_140960d30
 };
 

@@ -39,15 +39,15 @@ struct CombatBehaviorTreeCreateContextNode1 : public CombatBehaviorTreeCreateCon
     // flat union member was: const CombatBehaviorTreeCreateContextNode1_vtbl* vtbl; // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD CombatBehaviorTreeCreateContextNode1* DeletingDtor_CombatBehaviorContextRanged(char flags /* src: GUESS (low) */); // sub_14055edd0
+    SKD_METHOD CombatBehaviorTreeCreateContextNode1* DeletingDtor_CombatBehaviorContextRanged(unsigned int flags /* src: GUESS (low) */); // sub_14055edd0
     SKD_METHOD void ResolveAndSwapSlot(char* self /* src: GUESS (medium) */); // sub_14055f2f0
-    SKD_METHOD CombatBehaviorTreeCreateContextNode1* DeletingDtor_CombatBehaviorEquipContext(char flags /* src: GUESS (medium) */); // sub_14087bff0
+    SKD_METHOD CombatBehaviorTreeCreateContextNode1* DeletingDtor_CombatBehaviorEquipContext(unsigned int flags /* src: GUESS (medium) */); // sub_14087bff0
     SKD_METHOD void Enter_CombatBehaviorEquipContext(char* self /* src: GUESS (medium) */); // sub_14087c870
     SKD_METHOD CombatBehaviorTreeCreateContextNode1* DeletingDtor_CombatBehaviorContextMagic(unsigned int flags); // sub_1408b67f0
     SKD_METHOD void Enter_CombatBehaviorContextMagic(char* self /* src: GUESS (medium) */); // sub_1408b6c10
-    SKD_METHOD CombatBehaviorTreeCreateContextNode1* DeletingDtor_CombatBehaviorContextShout(char flags /* src: GUESS (high) */); // sub_1408d1cc0
+    SKD_METHOD CombatBehaviorTreeCreateContextNode1* DeletingDtor_CombatBehaviorContextShout(unsigned int flags /* src: GUESS (high) */); // sub_1408d1cc0
     SKD_METHOD void InitializeContextSlot(char* ctx /* src: GUESS (medium) */); // sub_1408d1e80
-    SKD_METHOD CombatBehaviorTreeCreateContextNode1* DeletingDtor_CombatBehaviorContextUsePotion(char flag); // sub_1408d84f0
+    SKD_METHOD CombatBehaviorTreeCreateContextNode1* DeletingDtor_CombatBehaviorContextUsePotion(unsigned int flag); // sub_1408d84f0
     SKD_METHOD void Enter_CombatBehaviorContextUsePotion(char* owner /* src: GUESS (low) */); // sub_1408d8620
 };
 

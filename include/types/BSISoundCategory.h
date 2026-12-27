@@ -45,7 +45,7 @@ struct BSISoundCategory {
     // flat union member was: const BSISoundCategory_vtbl* vtbl;            // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BSISoundCategory* DeletingDtor(char flags);       // sub_140329dc0
+    SKD_METHOD BSISoundCategory* DeletingDtor(unsigned int flags);       // sub_140329dc0
 };
 
 static_assert(sizeof(BSISoundCategory) == 0x8, "BSISoundCategory layout");

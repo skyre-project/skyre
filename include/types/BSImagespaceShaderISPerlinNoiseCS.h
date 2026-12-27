@@ -50,7 +50,7 @@ struct BSImagespaceShaderISPerlinNoiseCS : public BSImagespaceShader {
     // flat union member was: const BSImagespaceShaderISPerlinNoiseCS_vtbl* vtbl; // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BSImagespaceShaderISPerlinNoiseCS* DeletingDtor(char flags /* src: GUESS (high) (tested with & 1 to decide the free) */);       // sub_141508cd0
+    SKD_METHOD BSImagespaceShaderISPerlinNoiseCS* DeletingDtor(unsigned int flags /* src: GUESS (high) (tested with & 1 to decide the free) */);       // sub_141508cd0
 };
 
 static_assert(sizeof(BSImagespaceShaderISPerlinNoiseCS) == 0x1A8, "BSImagespaceShaderISPerlinNoiseCS layout");

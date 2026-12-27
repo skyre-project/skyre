@@ -108,7 +108,7 @@ struct NiPSysColorModifier : public NiPSysModifier {
     SKD_METHOD char RegisterStreamables_140faa340(NiStream* stream /* src: GUESS (medium) */); // sub_140faa340
     SKD_METHOD NiPSysColorModifier* Construct_140faa4e0(const char* name /* src: GUESS (high) */, void* extra /* src: GUESS (low) */); // sub_140faa4e0
     SKD_METHOD NiPSysColorModifier* Construct_140faa6b0(); // sub_140faa6b0
-    SKD_METHOD NiPSysColorModifier* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_140faa7a0
+    SKD_METHOD NiPSysColorModifier* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140faa7a0
     SKD_METHOD long long CopyMembers(NiPSysColorModifier* dst /* src: GUESS (medium) */, char* cloneCtx /* src: GUESS (low) */); // sub_140faa290
     SKD_METHOD __int64 SetColorData(volatile long* newRef /* src: GUESS (medium) */); // sub_140faa820
     static SKD_METHOD void* CreateObject();             // sub_140faa420

@@ -30,7 +30,7 @@ struct bhkCharacterRigidBodyCinfo {
     unsigned char _pad_A[0x6];
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD long long DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_14109c360
+    SKD_METHOD long long DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_14109c360
 };
 
 static_assert(sizeof(bhkCharacterRigidBodyCinfo) == 0x10, "bhkCharacterRigidBodyCinfo layout");

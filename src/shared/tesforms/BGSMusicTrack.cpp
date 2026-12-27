@@ -83,7 +83,7 @@ long long BGSMusicTrack::LoadConditions(TESFile* apFile /* name src: FO4_PDB */)
 }
 
 // sub_140326ea0  name: BGSMusicTrack::~BGSMusicTrack  // src: COMMONLIB (vtable slot 0x0: ~BGSMusicTrack() override)
-BGSMusicTrack* BGSMusicTrack::DeletingDtor(char freeSelf /* src: GUESS (medium) */) {
+BGSMusicTrack* BGSMusicTrack::DeletingDtor(unsigned int freeSelf /* src: GUESS (medium) */) {
     SKD_FN(140326ea0);
     TESConditionItem* conditionHead = this->conditions.head;  // src: GUESS (medium)
     (*(void**)this) = BGSMusicTrack_vftable;

@@ -83,7 +83,7 @@ struct NativeLatentFunction9 {
     clib::BSFixedString _docString;           // 48  BSFixedString
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD NativeLatentFunction9* DeletingDtor(char flags /* src: GUESS (high) */);       // sub_140a1a5c0
+    SKD_METHOD NativeLatentFunction9* DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_140a1a5c0
 };
 
 static_assert(sizeof(NativeLatentFunction9) == 0x50, "NativeLatentFunction9 layout");

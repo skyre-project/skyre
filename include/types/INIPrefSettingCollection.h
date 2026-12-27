@@ -40,7 +40,7 @@ struct INIPrefSettingCollection : public INISettingCollection {
     // flat union member was: const INIPrefSettingCollection_vtbl* vtbl;    // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD INIPrefSettingCollection* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_14019ed70
+    SKD_METHOD INIPrefSettingCollection* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_14019ed70
     SKD_METHOD bool WriteAllSettings_140ceddf0();       // sub_140ceddf0
 };
 

@@ -7,7 +7,7 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 
 // sub_14017dee0  name: ExtraWeaponIdleSound::~ExtraWeaponIdleSound  // src: COMMONLIB (vtable slot 0x0: ~ExtraWeaponIdleSound() override)
 // BSExtraData scalar deleting destructor: set vtable, optionally free (size 0x20), return this.
-ExtraWeaponIdleSound* ExtraWeaponIdleSound::DeletingDtor(char deleteFlags /* src: GUESS (high) */) {
+ExtraWeaponIdleSound* ExtraWeaponIdleSound::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(14017dee0);
     // Install this class's vtable before any optional free.
     *(void**)this = BSExtraData_vftable;

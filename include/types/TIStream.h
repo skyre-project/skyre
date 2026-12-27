@@ -24,7 +24,7 @@ struct TIStream {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD TIStream* Construct(char* src /* src: GUESS (medium) */);           // sub_140fe4b50
     SKD_METHOD long long Destruct();                    // sub_140fe4c50
-    SKD_METHOD TIStream* DeletingDtor(char deleteFlags /* src: GUESS (high) */); // sub_140fe4d90
+    SKD_METHOD TIStream* DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */); // sub_140fe4d90
 };
 
 static_assert(sizeof(TIStream) == 0x20, "TIStream layout");

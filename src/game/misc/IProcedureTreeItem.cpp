@@ -7,7 +7,7 @@ extern "C" char DAT_1418c6960[];
 
 // sub_1404593f0  name: IProcedureTreeItem::~IProcedureTreeItem  // src: COMMONLIB (vtable slot 0x0: virtual ~IProcedureTreeItem())
 // sub_1404593f0: IProcedureTreeItem scalar deleting dtor (sets vtable, frees if flags&1 with size 8)
-IProcedureTreeItem* IProcedureTreeItem::DeletingDtor(char flags /* src: GUESS (high) */) {
+IProcedureTreeItem* IProcedureTreeItem::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(1404593f0);
     // reset the vtable pointer to the IProcedureTreeItem vtable
     *(void**)this = IProcedureTreeItem_vftable;

@@ -46,7 +46,7 @@ struct BSXAudio2AudioListener : public BSAudioListener {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BSXAudio2AudioListener* Construct();           // sub_140cd8b90
-    SKD_METHOD BSXAudio2AudioListener* DeletingDtor(unsigned char flags /* src: GUESS (high) */);       // sub_140cd8dd0
+    SKD_METHOD BSXAudio2AudioListener* DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_140cd8dd0
 };
 
 static_assert(sizeof(BSXAudio2AudioListener) == 0x78, "BSXAudio2AudioListener layout");

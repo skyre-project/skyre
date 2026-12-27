@@ -31,7 +31,7 @@ struct KillActorHandler : public IHandlerFunctor {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD char executeHandler(Actor* key /* src: GUESS (low) */);    // sub_1407cd430
-    SKD_METHOD KillActorHandler* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_1407d4240
+    SKD_METHOD KillActorHandler* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1407d4240
 };
 
 static_assert(sizeof(KillActorHandler) == 0x10, "KillActorHandler layout");

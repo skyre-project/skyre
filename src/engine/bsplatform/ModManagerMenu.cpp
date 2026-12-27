@@ -823,7 +823,7 @@ char ModManagerMenu::ProcessThumbstick(ButtonEvent* event /* src: GUESS (high) *
 
 // sub_1405b7c80  name: ModManagerMenu::~ModManagerMenu  // src: COMMONLIB (vtable slot 0x0: ~ModManagerMenu() override)
 // Constructor-style init of ModManagerMenu (vtables, GFx handlers, optional delete/release by flags).
-ModManagerMenu* ModManagerMenu::DeletingDtor(char flags /* src: GUESS (medium) */) {
+ModManagerMenu* ModManagerMenu::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1405b7c80);
     ModManagerMenu* self /* src: GUESS (high) */ = this;
     ((void**)self)[0] = ModManagerMenu_vftable;

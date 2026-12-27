@@ -205,7 +205,7 @@ struct TagScope_1410deca0 {
 
 // sub_141099550  name: bhkCharacterProxy::~bhkCharacterProxy  // src: COMMONLIB (vtable slot 0x0: ~bhkCharacterProxy() override)
 // Deleting dtor: run base dtor sub_1410de5d0, then if (flag & 1) free this with size 0x260 via sub_1415a743c; returns this.
-bhkCharacterProxy* bhkCharacterProxy::DeletingDtor(char flag) {
+bhkCharacterProxy* bhkCharacterProxy::DeletingDtor(unsigned int flag) {
     SKD_FN(141099550);
     this->Destruct();
     if ((flag & 1) != 0)

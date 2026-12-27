@@ -27,7 +27,7 @@ int MagicItemFindFunctor::operator()(Effect* effect /* src: GUESS (high) */) {
 }
 
 // sub_140152760  name: MagicItemFindFunctor::~MagicItemFindFunctor  // src: COMMONLIB (vtable slot 0x0: ~MagicItemFindFunctor() override)
-MagicItemFindFunctor* MagicItemFindFunctor::DeletingDtor(char deleteFlags /* src: GUESS (medium) */) {
+MagicItemFindFunctor* MagicItemFindFunctor::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(140152760);
     *((void**)this) = MagicItemTraversalFunctor_vftable;
     // bit 0 requests freeing the object (0x18 bytes) after the vtable is reset

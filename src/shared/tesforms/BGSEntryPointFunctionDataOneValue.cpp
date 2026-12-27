@@ -22,7 +22,7 @@ bool BGSEntryPointFunctionDataOneValue::LoadImpl(TESFile* mod) {
 
 // sub_14038ecb0  name: BGSEntryPointFunctionDataOneValue::~BGSEntryPointFunctionDataOneValue  // src: COMMONLIB (vtable slot 0x0: ~BGSEntryPointFunctionDataOneValue() override)
 // BGSEntryPointFunctionData scalar deleting destructor: set vtable, delete(0x10) if flags&1, return this.
-BGSEntryPointFunctionDataOneValue* BGSEntryPointFunctionDataOneValue::DeletingDtor(char flags) {
+BGSEntryPointFunctionDataOneValue* BGSEntryPointFunctionDataOneValue::DeletingDtor(unsigned int flags) {
     SKD_FN(14038ecb0);
     *(void**)this = BGSEntryPointFunctionData_vftable;
     if ((flags & 1) != 0)

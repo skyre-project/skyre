@@ -67,7 +67,7 @@ struct NullMovementState : public IMovementState, public BSTSingletonImplicit {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void *** DoGetDefaultMovementParameters_1411d6fd0(); // sub_1411d6fd0
-    SKD_METHOD NullMovementState* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_141216d20
+    SKD_METHOD NullMovementState* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_141216d20
 };
 
 static_assert(sizeof(NullMovementState) == 0x8, "NullMovementState layout");

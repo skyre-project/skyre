@@ -7,7 +7,7 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 
 // sub_14017c650  name: ExtraCombatStyle::~ExtraCombatStyle  // src: COMMONLIB (vtable slot 0x0: ~ExtraCombatStyle() override)
 // BSExtraData scalar deleting dtor: set vtable, optionally free 0x18-byte object.
-ExtraCombatStyle* ExtraCombatStyle::DeletingDtor(char flags /* src: GUESS (medium) */) {
+ExtraCombatStyle* ExtraCombatStyle::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14017c650);
     *((void**)this) = BSExtraData_vftable;
     // bit 0 set: free the object (size 0x18) after destruction

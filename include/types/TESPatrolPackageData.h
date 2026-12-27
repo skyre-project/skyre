@@ -49,7 +49,7 @@ struct TESPatrolPackageData : public TESPackageData {
     SKD_METHOD bool Compare_1404a1120(TESPackageData* other /* src: FO4_PDB */ /* src: GUESS (medium) */); // sub_1404a1120
     SKD_METHOD long long SaveGame(char* apSaveGameBuffer /* name src: FO4_PDB */); // sub_1404a1190
     SKD_METHOD void LoadGame(BGSLoadGameBuffer* apLoadGameBuffer /* name src: FO4_PDB */); // sub_1404a11f0
-    SKD_METHOD TESPatrolPackageData* DeletingDtor(char deleteFlags /* src: GUESS (high) */);       // sub_1404a1350
+    SKD_METHOD TESPatrolPackageData* DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */);       // sub_1404a1350
     SKD_METHOD TESPatrolPackageData* Construct_1404a1070(); // sub_1404a1070
 };
 

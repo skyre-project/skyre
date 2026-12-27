@@ -6,7 +6,7 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 
 // sub_140baf130  name: BSILimbIKModifierSingleton::`scalar deleting destructor'  // src: LE_MAP (??_GBSILimbIKModifierSingleton@@MAEPAXI@Z, matched by vtable slot 0x0 of BSILimbIKModifierSingleton)
 // sub_140baf130: scalar-deleting-style wrapper: sub_140baf120(this); if (flags & 1) free(this, 8); return this.
-BSILimbIKModifierSingleton* BSILimbIKModifierSingleton::DeletingDtor(char flags /* src: GUESS (medium) */) {
+BSILimbIKModifierSingleton* BSILimbIKModifierSingleton::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140baf130);
     BSILimbIKModifierSingleton_dtor(this);  // src: GUESS (low)
     // bit 0 of flags requests freeing the object (deleting variant)

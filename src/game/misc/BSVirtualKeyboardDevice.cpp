@@ -19,7 +19,7 @@ BSVirtualKeyboardDevice* BSVirtualKeyboardDevice::Construct_140e7c460() {
 
 // sub_140e7c4d0  name: BSVirtualKeyboardDevice::~BSVirtualKeyboardDevice  // src: COMMONLIB (vtable slot 0x0: ~BSVirtualKeyboardDevice() override)
 // BSVirtualKeyboardDevice scalar deleting destructor (size 0x70 free when a2&1)
-BSVirtualKeyboardDevice* BSVirtualKeyboardDevice::DeletingDtor(char flags /* src: GUESS (medium) */) {
+BSVirtualKeyboardDevice* BSVirtualKeyboardDevice::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140e7c4d0);
     *(void**)this = BSVirtualKeyboardDevice_vftable;
     BSInputDevice_dtor_12630(this);  // base destructor: BSKeyboardDevice::~BSKeyboardDevice

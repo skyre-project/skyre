@@ -329,7 +329,7 @@ unsigned int NiMeshParticleSystem::UpdateWorldBound() {
 
 // sub_140f9eb30  name: NiMeshParticleSystem::~NiMeshParticleSystem  // src: COMMONLIB (vtable slot 0x0: ~NiMeshParticleSystem() override)
 // sub_140f9eb30: calls sub_140f9ea90((NiMeshParticleSystem*)p); if (flags & 1) sub_1415a743c(p, 0x1a0); returns p.
-NiMeshParticleSystem* NiMeshParticleSystem::DeletingDtor(char a2) {
+NiMeshParticleSystem* NiMeshParticleSystem::DeletingDtor(unsigned int a2) {
     SKD_FN(140f9eb30);
     NiMeshParticleSystem_ClearParticleList(this);
     if ((a2 & 1) != 0)

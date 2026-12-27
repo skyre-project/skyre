@@ -133,7 +133,7 @@ struct NiFloatsExtraDataController : public NiExtraDataController {
     SKD_METHOD long long Construct_140f7c7f0(long long baseArg /* src: GUESS (low) */, int value60 /* src: GUESS (low) */); // sub_140f7c7f0
     SKD_METHOD void Destruct();                         // sub_140f7c850
     SKD_METHOD NiFloatsExtraDataController* Construct_140f7cbd0(); // sub_140f7cbd0
-    SKD_METHOD NiFloatsExtraDataController* DeletingDtor(char deleteFlags /* src: GUESS (medium) */);       // sub_140f7cd00
+    SKD_METHOD NiFloatsExtraDataController* DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */);       // sub_140f7cd00
     SKD_METHOD unsigned int CopyMembers(NiFloatsExtraDataController* pkDest /* name src: FO4_PDB */, void* kCloning /* name src: FO4_PDB */); // sub_140f7c5c0
     static SKD_METHOD NiFloatsExtraDataController* CreateObject(); // sub_140f7c720
     static SKD_METHOD NiFloatsExtraDataController* Create(); // sub_140f7cc40

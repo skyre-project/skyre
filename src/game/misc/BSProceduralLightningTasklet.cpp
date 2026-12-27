@@ -36,7 +36,7 @@ extern "C" void BSProceduralGeometry_Lightning_Process(void*, void*);  // 141006
 extern "C" long long sub_141005640(void*);
 
 // sub_140ffe470  name: BSProceduralLightningTasklet::~BSProceduralLightningTasklet  // src: COMMONLIB (vtable slot 0x0: ~BSProceduralLightningTasklet() override)
-BSProceduralLightningTasklet* BSProceduralLightningTasklet::DeletingDtor(char flags /* src: GUESS (medium) */) {
+BSProceduralLightningTasklet* BSProceduralLightningTasklet::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140ffe470);
     EhGuard g;
     // +0x80 holds a refcounted object; drop one reference and release it at zero

@@ -35,7 +35,7 @@ struct ExtraLock : public BSExtraData {
     REFR_LOCK* lock;                          // 10
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD __int64 DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_14017d140
+    SKD_METHOD __int64 DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_14017d140
     SKD_METHOD void** Destruct();                       // sub_140180eb0
     SKD_METHOD unsigned int IsNotEqual_140180ef0(BSExtraData* rhs); // sub_140180ef0
 };

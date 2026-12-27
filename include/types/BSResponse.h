@@ -35,7 +35,7 @@ struct BSResponse : public BSIntrusiveRefCounted {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void** Destruct();                       // sub_1407c8040
-    SKD_METHOD BSResponse* DeletingDtor(char freeFlag /* src: GUESS (medium) */);       // sub_1407c8250
+    SKD_METHOD BSResponse* DeletingDtor(unsigned int freeFlag /* src: GUESS (medium) */);       // sub_1407c8250
 };
 
 static_assert(sizeof(BSResponse) == 0x48, "BSResponse layout");

@@ -49,7 +49,7 @@ int TargetValueModifierEffect::Start_1405e5660() {
 
 // sub_1405e5b70  name: TargetValueModifierEffect::~TargetValueModifierEffect  // src: COMMONLIB (vtable slot 0x13: ~TargetValueModifierEffect() override)
 // sub_1405e5b70: scalar deleting dtor - base dtor, then optional sized free (0x98) when flags&1
-TargetValueModifierEffect* TargetValueModifierEffect::DeletingDtor(char flags /* src: GUESS (medium) */) {
+TargetValueModifierEffect* TargetValueModifierEffect::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1405e5b70);
     this->Destruct_1405bccd0();
     // bit 0 of flags requests delete: free the 0x98-byte object

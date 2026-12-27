@@ -57,7 +57,7 @@ struct PathingLockData : public BSPathingLockData {
     SKD_METHOD unsigned int EvaluateTargetWeight(void* refIn__p, float* outWeight /* src: GUESS (medium) */); // sub_1404e26d0
     SKD_METHOD long long Visit(PathingStreamSaveGame* sink /* src: GUESS (low) */); // sub_1404e28f0
     SKD_METHOD long long Read(PathingStreamLoadGame* reader /* src: GUESS (low) */); // sub_1404e29a0
-    SKD_METHOD void* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_1404e2d10
+    SKD_METHOD void* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1404e2d10
     SKD_METHOD void Destruct();                         // sub_1404e2550
     static SKD_METHOD unsigned int GetClassType();      // sub_1404e25c0
     SKD_METHOD void* Construct_140268210(Actor* src);   // sub_140268210

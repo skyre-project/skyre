@@ -61,7 +61,7 @@ struct LoadWaitSpinner : public IMenu, public BSTEventSinkT<BSSystemEvent>, publ
     virtual SKD_METHOD BSEventNotifyControl ProcessEvent(const BSSystemEvent* event_ /* src: GUESS (medium) */, BSTEventSourceT<BSSystemEvent>* a_eventSource) override; // base BSTEventSink<BSSystemEvent> at 30, slot 001  sub_1405b9020
     SKD_METHOD BSEventNotifyControl sub_1405b9090(Opaque_1405b9090_form* form /* src: GUESS (medium) */); // sub_1405b9090
     SKD_METHOD BSEventNotifyControl sub_1405b9100(Struct_1405b9100* info /* src: GUESS (medium) */); // sub_1405b9100
-    SKD_METHOD LoadWaitSpinner* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_1405b9290
+    SKD_METHOD LoadWaitSpinner* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1405b9290
     SKD_METHOD void Destruct_1405b8d40();               // sub_1405b8d40
     SKD_METHOD void AddRef();                           // sub_1405b9170
     SKD_METHOD void DecRefCount();                      // sub_1405b91b0

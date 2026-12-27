@@ -34,7 +34,7 @@ struct bhkContactListener : public hkpContactListener {
     // flat union member was: const bhkContactListener_vtbl* vtbl;          // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD bhkContactListener* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_1403fc8a0
+    SKD_METHOD bhkContactListener* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1403fc8a0
 };
 
 static_assert(sizeof(bhkContactListener) == 0x8, "bhkContactListener layout");

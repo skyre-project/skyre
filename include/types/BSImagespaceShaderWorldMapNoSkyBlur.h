@@ -51,7 +51,7 @@ struct BSImagespaceShaderWorldMapNoSkyBlur : public BSImagespaceShader {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BSImagespaceShaderWorldMapNoSkyBlur* ISWorldMapNoSkyBlur(); // sub_141506e30
-    SKD_METHOD BSImagespaceShaderWorldMapNoSkyBlur* DeletingDtor(char flags /* src: GUESS (high) */);       // sub_141509b10
+    SKD_METHOD BSImagespaceShaderWorldMapNoSkyBlur* DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_141509b10
     SKD_METHOD void** GetShaderMacros_14150b440(void** out /* src: GUESS (medium) */); // sub_14150b440
 };
 

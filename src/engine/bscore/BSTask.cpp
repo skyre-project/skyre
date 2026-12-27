@@ -51,7 +51,7 @@ extern "C" volatile long DAT_14331f568;
 
 // sub_14019be50  name: BSTask::~BSTask  // src: COMMONLIB (vtable slot 0x0: virtual ~BSTask())
 // sub_14019be50: call sub_140fc26b0((BSTask*)p); if (flag & 1) sub_1415a743c(p, 0x18); return p.
-BSTask* BSTask::DeletingDtor(char a2) {
+BSTask* BSTask::DeletingDtor(unsigned int a2) {
     SKD_FN(14019be50);
     BSTask_dtor_c26b0(this);
     if ((a2 & 1) != 0)

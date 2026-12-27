@@ -15,7 +15,7 @@ extern "C" void NiObjectNET_CopyMembers(void*, void*, void*);  // 140eea3e0
 
 // sub_14020b410  name: NiProperty::~NiProperty  // src: COMMONLIB (vtable slot 0x0: ~NiProperty() override)
 // sub_14020b410: run sub_140eeabc0(self); if (flag & 1) free self (size 0x30); return self.
-NiProperty* NiProperty::DeletingDtor(char flag) {
+NiProperty* NiProperty::DeletingDtor(unsigned int flag) {
     SKD_FN(14020b410);
     Node* self = (Node*)this;
     NiObjectNET_dtor_eabc0(self);

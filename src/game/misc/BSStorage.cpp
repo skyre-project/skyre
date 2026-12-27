@@ -50,7 +50,7 @@ struct Stream {
 
 // sub_1401e7740  name: BSStorage::`scalar deleting destructor'  // src: FO4_PDB (order: between 1401e7700 and 1401e7780; bytes partly alike, no other candidate close, 2 direct neighbours paired; FO4 size 85, here 52)
 // sub_1401e7740: deleting-dtor shape; calls dtor sub_140ec1680, frees (size 0x20) if flag bit0 set, returns this.
-BSStorage* BSStorage::DeletingDtor(char flags /* src: GUESS (medium) */) {
+BSStorage* BSStorage::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1401e7740);
     BSStorage* self /* src: GUESS (high) */ = this;  // src: GUESS (confidence: low) (read off the code: self -> BSStorage)
     self->Destruct();

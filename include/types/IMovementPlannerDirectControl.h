@@ -37,7 +37,7 @@ struct IMovementPlannerDirectControl : public IMovementInterface {
     // flat union member was: const IMovementPlannerDirectControl_vtbl* vtbl; // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD IMovementPlannerDirectControl* DeletingDtor(char deleteFlags /* src: GUESS (medium) */);       // sub_14079a730
+    SKD_METHOD IMovementPlannerDirectControl* DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */);       // sub_14079a730
 };
 
 static_assert(sizeof(IMovementPlannerDirectControl) == 0x8, "IMovementPlannerDirectControl layout");

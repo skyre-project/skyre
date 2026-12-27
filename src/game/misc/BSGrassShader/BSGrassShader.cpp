@@ -516,7 +516,7 @@ void BSGrassShader::SetupGeometry(BSRenderPass* renderState__p /* src: GUESS (lo
 
 // sub_141523590  name: BSGrassShader::~BSGrassShader  // src: GUESS (confidence: high) (resets vtables, calls base dtor sub_141578a30, then frees 0x90-byte object when flag bit 0 set)
 // BSGrassShader ctor: set 3 vtable slots, clear global, call base init, optional delete (size 0x90) if a2&1.
-BSGrassShader* BSGrassShader::DeletingDtor(char deleteFlag /* src: GUESS (medium) */) {
+BSGrassShader* BSGrassShader::DeletingDtor(unsigned int deleteFlag /* src: GUESS (medium) */) {
     SKD_FN(141523590);
     (*(void**)this) = BSGrassShader_vftable;
     (*(void**)&static_cast<NiBoneMatrixSetterI&>(*this)) = BSGrassShader_vftable_NiBoneMatrixSetterI;

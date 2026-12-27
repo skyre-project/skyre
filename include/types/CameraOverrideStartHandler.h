@@ -31,7 +31,7 @@ struct CameraOverrideStartHandler : public IHandlerFunctor {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD char executeHandler(TESObjectREFR* obj /* src: GUESS (medium) */); // sub_1407ccc40
-    SKD_METHOD CameraOverrideStartHandler* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_1407d3b50
+    SKD_METHOD CameraOverrideStartHandler* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1407d3b50
 };
 
 static_assert(sizeof(CameraOverrideStartHandler) == 0x10, "CameraOverrideStartHandler layout");

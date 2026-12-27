@@ -120,7 +120,7 @@ struct bhkCharacterRigidBody : public bhkSerializable {
     unsigned char ignoredCollisionStartCollector[0x8]; // 30  bhkCharacterPointCollector
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD bhkCharacterRigidBody* DeletingDtor(char a2);       // sub_14109c320
+    SKD_METHOD bhkCharacterRigidBody* DeletingDtor(unsigned int a2);       // sub_14109c320
     SKD_METHOD void** Destruct();                       // sub_1410df090
     static SKD_METHOD bhkCharacterRigidBody* Create_1410defd0(); // sub_1410defd0
 };

@@ -247,7 +247,7 @@ void BSTempEffectSPG::FinishLoadGame() {
 
 // sub_1404b56a0  name: BSTempEffectSPG::~BSTempEffectSPG  // src: COMMONLIB (vtable slot 0x0: ~BSTempEffectSPG() override)
 // BSTempEffectSPG scalar deleting dtor body: unlink from table, release refcount, base dtor, optional free (flags&1).
-BSTempEffectSPG* BSTempEffectSPG::DeletingDtor(char flags) {
+BSTempEffectSPG* BSTempEffectSPG::DeletingDtor(unsigned int flags) {
     SKD_FN(1404b56a0);
     BSTempEffectSPG* self = this;
     BSTempEffectSPG* obj = self;  // src: GUESS (high) alias of self used throughout

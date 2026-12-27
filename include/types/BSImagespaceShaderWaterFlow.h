@@ -52,7 +52,7 @@ struct BSImagespaceShaderWaterFlow : public BSImagespaceShader {
     // flat union member was: const BSImagespaceShaderWaterFlow_vtbl* vtbl; // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BSImagespaceShaderWaterFlow* DeletingDtor(char flags /* src: GUESS (high) */);       // sub_1415099d0
+    SKD_METHOD BSImagespaceShaderWaterFlow* DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_1415099d0
     SKD_METHOD long long InitShaderConstants();         // sub_1415866b0
     SKD_METHOD int Shutdown();                          // sub_141586860
 };

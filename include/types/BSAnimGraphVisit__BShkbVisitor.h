@@ -27,7 +27,7 @@ struct BSAnimGraphVisit__BShkbVisitor {
     void* character;                          // 08  // src: FO4_PDB +0x8 (old: unk08)
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BSAnimGraphVisit__BShkbVisitor* Destruct_14036d7a0(char flags /* src: GUESS (medium) */); // sub_14036d7a0
+    SKD_METHOD BSAnimGraphVisit__BShkbVisitor* Destruct_14036d7a0(unsigned int flags /* src: GUESS (medium) */); // sub_14036d7a0
     SKD_METHOD void Destruct_140bdc810();               // sub_140bdc810
 };
 

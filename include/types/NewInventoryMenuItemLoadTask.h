@@ -73,7 +73,7 @@ struct NewInventoryMenuItemLoadTask {
     void* unk88;                              // 88
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD NewInventoryMenuItemLoadTask* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_14093f810
+    SKD_METHOD NewInventoryMenuItemLoadTask* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_14093f810
     SKD_METHOD void DoRequestHandles();                 // sub_14093f990
     SKD_METHOD void DoOnCollectionFinished();           // sub_14093f980
 };

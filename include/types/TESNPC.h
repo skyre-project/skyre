@@ -262,7 +262,7 @@ struct TESNPC : public TESActorBase, public TESRaceForm, public BGSOverridePackC
     SKD_METHOD bool HasOverlays();                      // sub_1403c8c00
     SKD_METHOD long long GetBaseOverlays();             // sub_1403c8d00
     SKD_METHOD unsigned GetNumBaseOverlays();           // sub_1403c8d90
-    SKD_METHOD TESNPC* DeletingDtor(char deleteFlags /* src: GUESS (medium) */);       // sub_1403cbca0
+    SKD_METHOD TESNPC* DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */);       // sub_1403cbca0
     SKD_METHOD void sub_1403cc200(int points /* src: GUESS (medium) */, Opaque_1403cc200_list__p* list__p, int numSlots /* src: GUESS (medium) */, int totalWeight /* src: GUESS (medium) */, int scale /* src: GUESS (low) */); // sub_1403cc200
     SKD_METHOD char Load_1403bc130(TESFile* mod);       // sub_1403bc130
     SKD_METHOD void PrepareHeadGeometry(NiObject* object /* src: GUESS (medium) */, BGSHeadPart* owner /* src: GUESS (low) */, char flag /* src: GUESS (low) */);    // sub_1403c36c0

@@ -38,7 +38,7 @@ struct LoadGameMissingContentDownloadCallBack : public IMessageBoxCallback {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void* Destruct();                        // sub_14062c2d0
     SKD_METHOD void Run(char mode /* src: GUESS (medium) */);     // sub_14062cf00
-    SKD_METHOD LoadGameMissingContentDownloadCallBack* DeletingDtor(char deleteFlags /* src: GUESS (medium) */);       // sub_14062e100
+    SKD_METHOD LoadGameMissingContentDownloadCallBack* DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */);       // sub_14062e100
 };
 
 static_assert(sizeof(LoadGameMissingContentDownloadCallBack) == 0x68, "LoadGameMissingContentDownloadCallBack layout");

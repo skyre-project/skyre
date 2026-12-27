@@ -109,7 +109,7 @@ struct NiRollController : public NiFloatController {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void Update(float* timeIn /* src: GUESS (high) */);           // sub_140f86180
-    SKD_METHOD NiRollController* DeletingDtor(char a2);       // sub_140f86510
+    SKD_METHOD NiRollController* DeletingDtor(unsigned int a2);       // sub_140f86510
     SKD_METHOD void* CreateClone_140f85f80(NiCloningProcess* cloningProcess); // sub_140f85f80
     static SKD_METHOD NiRollController* CreateObject(); // sub_140f860c0
     static SKD_METHOD NiRollController* Create();       // sub_140f86410

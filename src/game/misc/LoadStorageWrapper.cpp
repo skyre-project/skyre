@@ -42,7 +42,7 @@ uint32_t LoadStorageWrapper::Read(unsigned auiNumBytes /* name src: FO4_PDB */, 
 
 // sub_14063a6c0  name: LoadStorageWrapper::~LoadStorageWrapper  // src: COMMONLIB (vtable slot 0x0: ~LoadStorageWrapper() override)
 // sub_14063a6c0: deleting-dtor wrapper; base cleanup, optional sized free (0x30) when flags&1, returns this.
-LoadStorageWrapper* LoadStorageWrapper::DeletingDtor(unsigned char flags) {
+LoadStorageWrapper* LoadStorageWrapper::DeletingDtor(unsigned int flags) {
     SKD_FN(14063a6c0);
     this->Destruct();
     if ((flags & 1) != 0)

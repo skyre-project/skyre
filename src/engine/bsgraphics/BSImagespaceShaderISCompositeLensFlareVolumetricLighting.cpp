@@ -77,7 +77,7 @@ BSImagespaceShaderISCompositeLensFlareVolumetricLighting* BSImagespaceShaderISCo
 
 // sub_141508790  name: BSImagespaceShaderISCompositeLensFlareVolumetricLighting::~BSImagespaceShaderISCompositeLensFlareVolumetricLighting  // src: GUESS (confidence: high) (vtable slot 0 of the class; runs base cleanup then frees 0x1a8-byte object when flags&1)
 // sub_141508790: run base cleanup on *this; if (flags & 1), sized release (0x1a8); return this.
-BSImagespaceShaderISCompositeLensFlareVolumetricLighting* BSImagespaceShaderISCompositeLensFlareVolumetricLighting::DeletingDtor(char flags /* src: GUESS (medium) */) {
+BSImagespaceShaderISCompositeLensFlareVolumetricLighting* BSImagespaceShaderISCompositeLensFlareVolumetricLighting::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(141508790);
   this->Destruct_1415647f0();
   // bit 0 requests freeing the object; 0x1a8 is its size

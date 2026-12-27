@@ -54,7 +54,7 @@ TESWeightForm* TESWeightForm::CopyComponent_1401f3760(BaseFormComponent* rhs /* 
 }
 
 // sub_1401f38d0  name: TESWeightForm::~TESWeightForm  // src: COMMONLIB (vtable slot 0x0: ~TESWeightForm() override)
-TESWeightForm* TESWeightForm::DeletingDtor(char flags /* src: GUESS (high) */) {
+TESWeightForm* TESWeightForm::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(1401f38d0);
     *(char**)this = BaseFormComponent_vftable;
     // bit 0 of flags: free the object after the base destructor runs (scalar deleting dtor)

@@ -165,7 +165,7 @@ int QueuedTree::ProcessLeafAndFinish() {
 
 // sub_14019c360  name: QueuedTree::~QueuedTree  // src: FNV_XBOX_PDB (vtable slot 0x0 of QueuedTree, by order between named slots)
 // Scalar deleting destructor: base dtor, optional sized free (size 0x2e0) when flags&1, returns this.
-QueuedTree* QueuedTree::DeletingDtor(char flags /* src: GUESS (high) */) {
+QueuedTree* QueuedTree::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(14019c360);
     this->Destruct();
     if ((flags & 1) != 0)

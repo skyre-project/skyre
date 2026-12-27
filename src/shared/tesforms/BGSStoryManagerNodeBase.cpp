@@ -117,7 +117,7 @@ void BGSStoryManagerNodeBase::Destruct() {
 
 // sub_1401c7260  name: BGSStoryManagerNodeBase::~BGSStoryManagerNodeBase  // src: COMMONLIB (vtable slot 0x0: ~BGSStoryManagerNodeBase() override)
 // BGSStoryManagerNodeBase::~BGSStoryManagerNodeBase (deleting when bit0 set)
-BGSStoryManagerNodeBase* BGSStoryManagerNodeBase::DeletingDtor(char flags /* src: GUESS (medium) */) {
+BGSStoryManagerNodeBase* BGSStoryManagerNodeBase::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1401c7260);
     try {
         // install the base-class vtable before tearing down members

@@ -44,7 +44,7 @@ struct CombatTargetLocationSearchResult : public CombatObject {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void** Destruct();                       // sub_14085a7c0
     SKD_METHOD long long LoadBinary(BGSLoadGameBuffer* stream /* src: FO4_PDB */ /* src: GUESS (medium) */); // sub_14085a9d0
-    SKD_METHOD CombatTargetLocationSearchResult* DeletingDtor(char deleteFlag /* src: GUESS (high) */);       // sub_14085d380
+    SKD_METHOD CombatTargetLocationSearchResult* DeletingDtor(unsigned int deleteFlag /* src: GUESS (high) */);       // sub_14085d380
     SKD_METHOD char GetResult(void** outRef /* src: GUESS (medium) */);           // sub_14085a890
     SKD_METHOD CombatTargetLocationSearchResult* Construct_14085a770(CombatTargetLocationSearch* search); // sub_14085a770
     SKD_METHOD unsigned GetObjectType_1408612c0();      // sub_1408612c0

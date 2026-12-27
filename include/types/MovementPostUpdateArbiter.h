@@ -83,7 +83,7 @@ struct MovementPostUpdateArbiter : public MovementArbiter, public IMovementQuery
     SKD_METHOD __int64 SaveGame(PathingStreamSaveGame* arStream /* name src: FO4_PDB */); // sub_14121bc10
     SKD_METHOD void LoadGame(PathingStreamLoadGame* arStream /* name src: FO4_PDB */);  // sub_14121bd00
     SKD_METHOD void GetPredictedLocation(float* dst /* src: GUESS (low) */); // sub_14121be20
-    SKD_METHOD MovementPostUpdateArbiter* DeletingDtor(char freeSelf /* src: GUESS (medium) */);       // sub_14121c1c0
+    SKD_METHOD MovementPostUpdateArbiter* DeletingDtor(unsigned int freeSelf /* src: GUESS (medium) */);       // sub_14121c1c0
     SKD_METHOD void Destruct();                         // sub_14121b8d0
     static SKD_METHOD void* GetArbiterType_14121b970(); // sub_14121b970
 };

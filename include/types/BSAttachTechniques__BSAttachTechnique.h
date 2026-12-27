@@ -29,7 +29,7 @@ struct BSAttachTechniques__BSAttachTechnique {
     // flat union member was: const BSAttachTechniques__BSAttachTechnique_vtbl* vtbl; // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BSAttachTechniques__BSAttachTechnique* Destruct_1401f7e20(char flags /* src: GUESS (medium) */); // sub_1401f7e20
+    SKD_METHOD BSAttachTechniques__BSAttachTechnique* Destruct_1401f7e20(unsigned int flags /* src: GUESS (medium) */); // sub_1401f7e20
 };
 
 static_assert(sizeof(BSAttachTechniques__BSAttachTechnique) == 0x8, "BSAttachTechniques__BSAttachTechnique layout");

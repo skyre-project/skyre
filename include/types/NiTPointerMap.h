@@ -19,21 +19,21 @@ struct NiTPointerMap : public NiTMapBase {
     virtual ~NiTPointerMap();                    // slot 000 (no vtable struct)
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD NiTPointerMap* DeletingDtor_UInt_TESFile(char deleteFlags /* src: GUESS (medium) */); // sub_1401d0b60
-    SKD_METHOD NiTPointerMap* DeletingDtor_UInt_TESObjectREFR(unsigned char freeObject /* src: GUESS (medium) */); // sub_1403148c0
+    SKD_METHOD NiTPointerMap* DeletingDtor_UInt_TESFile(unsigned int deleteFlags /* src: GUESS (medium) */); // sub_1401d0b60
+    SKD_METHOD NiTPointerMap* DeletingDtor_UInt_TESObjectREFR(unsigned int freeObject /* src: GUESS (medium) */); // sub_1403148c0
     SKD_METHOD void* NewItem_UInt_TESObjectREFR();      // sub_1403149c0
-    SKD_METHOD NiTPointerMap* DeletingDtor_Actor(char freeSelf /* src: GUESS (medium) */); // sub_14052eeb0
+    SKD_METHOD NiTPointerMap* DeletingDtor_Actor(unsigned int freeSelf /* src: GUESS (medium) */); // sub_14052eeb0
     SKD_METHOD unsigned long long* NewItem_BSPointerHandle(); // sub_14052f870
-    SKD_METHOD NiTPointerMap* DeletingDtor_Char_UShort(char freeMemory /* src: GUESS (medium) */); // sub_140ee9270
-    SKD_METHOD NiTPointerMap* DeletingDtor_Char_NiObject__cdeclvoid(unsigned char flags /* src: GUESS (medium) */); // sub_140ee92e0
+    SKD_METHOD NiTPointerMap* DeletingDtor_Char_UShort(unsigned int freeMemory /* src: GUESS (medium) */); // sub_140ee9270
+    SKD_METHOD NiTPointerMap* DeletingDtor_Char_NiObject__cdeclvoid(unsigned int flags /* src: GUESS (medium) */); // sub_140ee92e0
     SKD_METHOD NiTPointerMap* DeletingDtor_NiObject(int flags /* src: GUESS (medium) (bit 1 = free storage after destruction) */); // sub_140ee9350
     SKD_METHOD void* NewItem_Char_UShort();             // sub_140ee9af0
     SKD_METHOD unsigned long long* NewItem_NiObject();  // sub_140ee9bb0
-    SKD_METHOD NiTPointerMap* DeletingDtor_Char_NiSequence(char flags /* src: GUESS (high) */); // sub_140f7deb0
+    SKD_METHOD NiTPointerMap* DeletingDtor_Char_NiSequence(unsigned int flags /* src: GUESS (high) */); // sub_140f7deb0
     SKD_METHOD long long DeleteItem(char* self /* src: GUESS (medium) */);         // sub_140f7e000
     SKD_METHOD unsigned long long* NewItem_Char_NiSequence(); // sub_140f7e0d0
-    SKD_METHOD NiTPointerMap* DeletingDtor_UInt(char deleteFlags /* src: GUESS (medium) */);      // sub_140fecf90
-    SKD_METHOD NiTPointerMap* DeletingDtor_NiNode(char flags /* src: GUESS (medium) */); // sub_140fed000
+    SKD_METHOD NiTPointerMap* DeletingDtor_UInt(unsigned int deleteFlags /* src: GUESS (medium) */);      // sub_140fecf90
+    SKD_METHOD NiTPointerMap* DeletingDtor_NiNode(unsigned int flags /* src: GUESS (medium) */); // sub_140fed000
     SKD_METHOD void* NewItem_UInt_Bool();               // sub_140fed2a0
     SKD_METHOD void* NewItem_NiNode();                  // sub_140fed300
     SKD_METHOD void* NewItem_UInt_TESFile();            // sub_1401d0f50

@@ -152,7 +152,7 @@ void BGSQuestPerkEntry::ApplyPerkEntry() {
 
 // sub_140398380  name: BGSQuestPerkEntry::~BGSQuestPerkEntry  // src: FNV_XBOX_PDB (vtable slot 0x3 of BGSQuestPerkEntry, by order between named slots)
 // BGSPerkEntry scalar deleting dtor: set vptr; if (flags & 1) sized-delete(this, 0x20); return this.
-BGSQuestPerkEntry* BGSQuestPerkEntry::DeletingDtor(char flags /* src: GUESS (medium) */) {
+BGSQuestPerkEntry* BGSQuestPerkEntry::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140398380);
     *(void**)this = BGSPerkEntry_vftable;
     if ((flags & 1) != 0)

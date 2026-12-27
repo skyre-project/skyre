@@ -10,7 +10,7 @@ extern "C" char* DAT_143230530;
 
 // sub_140582340  name: ConfirmResetCallback::`scalar deleting destructor'  // src: GUESS (confidence: high) (by vtable slot: slot 0x0 of IMessageBoxCallback; 17 of 17 other sourced functions in this slot have the name)
 // IMessageBoxCallback scalar deleting dtor: set vftable, optionally free 0x10-byte object, return this.
-ConfirmResetCallback* ConfirmResetCallback::DeletingDtor(char deleteFlags /* src: GUESS (high) */) {
+ConfirmResetCallback* ConfirmResetCallback::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(140582340);
     *((void**)this) = IMessageBoxCallback_vftable;
     if ((deleteFlags & 1) != 0)

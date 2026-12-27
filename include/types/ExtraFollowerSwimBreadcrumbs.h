@@ -39,7 +39,7 @@ struct ExtraFollowerSwimBreadcrumbs : public BSExtraData {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void** Destruct();                       // sub_140187020
-    SKD_METHOD ExtraFollowerSwimBreadcrumbs* DeletingDtor(char freeSelf /* src: GUESS (medium) */);       // sub_14018f250
+    SKD_METHOD ExtraFollowerSwimBreadcrumbs* DeletingDtor(unsigned int freeSelf /* src: GUESS (medium) */);       // sub_14018f250
     SKD_METHOD ExtraFollowerSwimBreadcrumbs* Construct_140186fd0(); // sub_140186fd0
     SKD_METHOD unsigned long long UpdateLeaderInfo(int newState /* src: GUESS (medium) */, unsigned* newVals /* src: GUESS (low) */, unsigned long long newExtra /* src: GUESS (low) */); // sub_1401870f0
     SKD_METHOD void RemoveFirstCrumb();                 // sub_1401872d0

@@ -65,7 +65,7 @@ struct TagScope_1410932b0 {
 }
 
 // sub_1403f9250  name: bhkAction::~bhkAction  // src: COMMONLIB (vtable slot 0x0: ~bhkAction() override)
-bhkAction* bhkAction::DeletingDtor_1403f9250(char flags /* src: GUESS (medium) */) {
+bhkAction* bhkAction::DeletingDtor_1403f9250(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1403f9250);
     bhkAction_dtor_93160(this);  // src: GUESS (low)
     if ((flags & 1) != 0)

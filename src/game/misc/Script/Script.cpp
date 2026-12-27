@@ -595,7 +595,7 @@ bool Script::ParseParameters(char* data, unsigned* off, TESObjectREFR* a4, TESOb
 
 // sub_140346a60  name: Script::~Script  // src: COMMONLIB (vtable slot 0x0: ~Script() override)
 // sub_140346a60: scalar deleting destructor thunk (base dtor, optional free of 0x80-byte object, return this)
-Script* Script::DeletingDtor(char a2) {
+Script* Script::DeletingDtor(unsigned int a2) {
     SKD_FN(140346a60);
     this->Destruct();
     if ((a2 & 1) != 0)

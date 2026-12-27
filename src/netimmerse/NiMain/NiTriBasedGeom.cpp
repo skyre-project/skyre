@@ -36,7 +36,7 @@ NiTriBasedGeom* NiTriBasedGeom::Construct_140f1f450() {
 
 // sub_140f1f480  name: NiTriBasedGeom::`scalar deleting destructor'  // src: LE_MAP (??_GNiTriBasedGeom@@UAEPAXI@Z, matched by vtable slot 0x0 of NiTriBasedGeom; was: NiTriBasedGeom::~NiTriBasedGeom (src: FNV_XBOX_PDB))
 // sub_140f1f480: NiTriBasedGeom scalar deleting destructor (vtable store, base dtor, optional sized free).
-NiTriBasedGeom* NiTriBasedGeom::DeletingDtor(char deleteFlags /* src: GUESS (medium) */) {
+NiTriBasedGeom* NiTriBasedGeom::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(140f1f480);
     *(void**)this = NiTriBasedGeom_vftable;
     this->NiGeometry::Destruct();

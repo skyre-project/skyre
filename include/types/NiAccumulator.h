@@ -104,7 +104,7 @@ struct NiAccumulator : public NiObject {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD NiAccumulator* Construct();              // sub_140f1eda0
-    SKD_METHOD NiAccumulator* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_140f1ee00
+    SKD_METHOD NiAccumulator* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140f1ee00
     SKD_METHOD void StartAccumulating_140f1edd0(unsigned long long b); // sub_140f1edd0
     SKD_METHOD void StartAccumulating_14151e2e0(unsigned long long b); // sub_14151e2e0
     SKD_METHOD long long CopyMembers(void* b, void* c); // sub_140f1ed40

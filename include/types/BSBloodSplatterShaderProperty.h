@@ -132,7 +132,7 @@ struct BSBloodSplatterShaderProperty : public BSShaderProperty {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BSBloodSplatterShaderProperty* Construct_14152d790();           // sub_14152d790
     SKD_METHOD void* Destruct();                        // sub_14152d800
-    SKD_METHOD BSBloodSplatterShaderProperty* DeletingDtor(char deleteFlags /* src: GUESS (medium) */);       // sub_14152dab0
+    SKD_METHOD BSBloodSplatterShaderProperty* DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */);       // sub_14152dab0
     SKD_METHOD void CopyMembers_14152d6f0(BSBloodSplatterShaderProperty* dst /* src: GUESS (high) */, NiCloningProcess* ctx /* src: GUESS (low) */); // sub_14152d6f0
     static SKD_METHOD void SetFadeSourceRecurse(void* apObject__p, long long apfAlphaSource /* name src: FO4_PDB */); // sub_14152d9e0
 };

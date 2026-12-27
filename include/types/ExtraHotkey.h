@@ -37,7 +37,7 @@ struct ExtraHotkey : public BSExtraData {
     uint32_t unk14;                           // 14  std::uint32_t
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD ExtraHotkey* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_14017cd60
+    SKD_METHOD ExtraHotkey* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_14017cd60
 };
 
 static_assert(sizeof(ExtraHotkey) == 0x18, "ExtraHotkey layout");

@@ -4,7 +4,7 @@
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 
 // sub_1415091d0  name: BSImagespaceShaderISUnderwaterMask::~BSImagespaceShaderISUnderwaterMask  // src: GUESS (confidence: high) (scalar deleting destructor: runs base cleanup, then frees self with size 0x1a8 when bit 0 is set)
-BSImagespaceShaderISUnderwaterMask* BSImagespaceShaderISUnderwaterMask::DeletingDtor(char freeFlag /* src: GUESS (low) */) {
+BSImagespaceShaderISUnderwaterMask* BSImagespaceShaderISUnderwaterMask::DeletingDtor(unsigned int freeFlag /* src: GUESS (low) */) {
     SKD_FN(1415091d0);
     this->Destruct_1415647f0();
     // bit 0 selects the second cleanup call, which takes size 0x1a8

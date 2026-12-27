@@ -198,7 +198,7 @@ int NiPSysBoxEmitter::ComputeVolumeInitialPositionAndVelocity_140fa96e0(float* k
 
 // sub_140fa9970  name: NiPSysBoxEmitter::~NiPSysBoxEmitter  // src: FNV_XBOX_PDB (vtable slot 0x0 of NiPSysBoxEmitter, by order between named slots)
 // Calls sub_140fa1360((NiPSysModifier*)self); if (flags & 1) releases self via sub_1415a743c(self, 0x88); returns self.
-NiPSysBoxEmitter* NiPSysBoxEmitter::Destruct_140fa9970(char flags) {
+NiPSysBoxEmitter* NiPSysBoxEmitter::Destruct_140fa9970(unsigned int flags) {
     SKD_FN(140fa9970);
     this->Destruct();
     if ((flags & 1) != 0)

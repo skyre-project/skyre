@@ -49,7 +49,7 @@ struct MovementMessagePlayIdle : public MovementMessage {
     SKD_METHOD unsigned GetType_14121a980();            // sub_14121a980
     SKD_METHOD long long Write(PathingStreamSaveGame* target /* src: GUESS (low) */);    // sub_14121aa00
     SKD_METHOD __int64 Read(PathingStreamLoadGame* a2 /* src: GUESS (low) */); // sub_14121aa70
-    SKD_METHOD void* DeletingDtor(unsigned char flag /* src: GUESS (medium) (bit 0 selects delete) */);       // sub_14121ab30
+    SKD_METHOD void* DeletingDtor(unsigned int flag /* src: GUESS (medium) (bit 0 selects delete) */);       // sub_14121ab30
     static SKD_METHOD unsigned GetClassType();          // sub_14121a9c0
 };
 

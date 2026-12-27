@@ -64,7 +64,7 @@ struct BSPathingDoor : public BSIntrusiveRefCounted {
     unsigned char _pad_C[0x4];
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BSPathingDoor* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_1404e2000
+    SKD_METHOD BSPathingDoor* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1404e2000
 };
 
 static_assert(sizeof(BSPathingDoor) == 0x10, "BSPathingDoor layout");

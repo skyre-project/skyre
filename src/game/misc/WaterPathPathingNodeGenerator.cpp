@@ -228,7 +228,7 @@ unsigned int WaterPathPathingNodeGenerator::GenerateNodesForArc(char* candidate 
 
 // sub_141243c30  name: WaterPathPathingNodeGenerator::`scalar deleting destructor'  // src: FO4_PDB (WaterPathPathingNodeGenerator::`scalar deleting destructor', vtable sim 0.73)
 // sub_141243c30: IPathingNodeGenerator scalar deleting dtor (vtable store; if (flag&1) free(this, 0x38)); returns this.
-WaterPathPathingNodeGenerator* WaterPathPathingNodeGenerator::DeletingDtor(char flag /* src: GUESS (high) */) {
+WaterPathPathingNodeGenerator* WaterPathPathingNodeGenerator::DeletingDtor(unsigned int flag /* src: GUESS (high) */) {
     SKD_FN(141243c30);
     void** self = (void**)this;
     *self = IPathingNodeGenerator_vftable;

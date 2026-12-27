@@ -31,7 +31,7 @@ struct InterruptCastHandler : public IHandlerFunctor {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD char executeHandler(Actor* self);        // sub_1407ce0e0
-    SKD_METHOD InterruptCastHandler* DeletingDtor(char flags /* src: GUESS (low) */);  // sub_1407d41e0
+    SKD_METHOD InterruptCastHandler* DeletingDtor(unsigned int flags /* src: GUESS (low) */);  // sub_1407d41e0
 };
 
 static_assert(sizeof(InterruptCastHandler) == 0x10, "InterruptCastHandler layout");

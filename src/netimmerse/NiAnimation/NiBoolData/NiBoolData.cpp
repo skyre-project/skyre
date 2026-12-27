@@ -140,7 +140,7 @@ bool NiBoolData::IsEqual(NiObject* pkObject /* name src: FO4_PDB */) {
 
 // sub_140f75590  name: NiBoolData::`scalar deleting destructor'  // src: LE_MAP (??_GNiBoolData@@UAEPAXI@Z, matched by vtable slot 0x0 of NiBoolData; was: NiBoolData::~NiBoolData (src: FNV_XBOX_PDB))
 // NiBoolData scalar/vector deleting destructor (sub_140f75590).
-NiBoolData* NiBoolData::DeletingDtor(unsigned char deleteFlags /* src: GUESS (medium) */) {
+NiBoolData* NiBoolData::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(140f75590);
     (*(void**)this) = NiBoolData_vftable;
     char* keys = (char*)this->pkKeys;  // src: GUESS (medium) (pkKeys array, element dtor loop)

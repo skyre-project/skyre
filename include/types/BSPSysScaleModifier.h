@@ -109,7 +109,7 @@ struct BSPSysScaleModifier : public NiPSysModifier {
     SKD_METHOD void Destruct_141003b50();                         // sub_141003b50
     SKD_METHOD char FillSizesFromCurve(Opaque_141003bd0_unusedArg* unusedArg /* src: GUESS (low) */, NiPSysData* a3);             // sub_141003bd0
     SKD_METHOD BSPSysScaleModifier* Construct_141003c80(); // sub_141003c80
-    SKD_METHOD BSPSysScaleModifier* DeletingDtor_141003d70(char shouldFree /* src: GUESS (high) */);       // sub_141003d70
+    SKD_METHOD BSPSysScaleModifier* DeletingDtor_141003d70(unsigned int shouldFree /* src: GUESS (high) */);       // sub_141003d70
     SKD_METHOD long long CopyMembers_141003860(void* pkDest__p, NiCloningProcess* kCloning /* name src: FO4_PDB */); // sub_141003860
     static SKD_METHOD BSPSysScaleModifier* CreateObject(); // sub_141003a20
     static SKD_METHOD BSPSysScaleModifier* Create();    // sub_141003cb0

@@ -601,7 +601,7 @@ void BGSProcedureDialogueActivateExecState::LoadGame(BGSLoadGameBuffer* stream /
 }
 
 // sub_140464410  name: BGSProcedureDialogueActivateExecState::`scalar deleting destructor'  // src: LE_MAP (??_GBGSProcedureDialogueActivateExecState@@UAEPAXI@Z, matched by vtable slot 0x0 of BGSProcedureDialogueActivateExecState)
-BGSProcedureDialogueActivateExecState* BGSProcedureDialogueActivateExecState::DeletingDtor(char deleteFlag /* src: GUESS (high) */) {
+BGSProcedureDialogueActivateExecState* BGSProcedureDialogueActivateExecState::DeletingDtor(unsigned int deleteFlag /* src: GUESS (high) */) {
     SKD_FN(140464410);
     (*(void**)this) = BGSProcedureDialogueActivateExecState_vftable;
     this->RecycleChildren();

@@ -169,7 +169,7 @@ bool NiBinaryExtraData::IsEqual(NiObject* other__p /* src: GUESS (medium) */) {
 
 // sub_140f0fcf0  name: NiBinaryExtraData::`scalar deleting destructor'  // src: LE_MAP (??_GNiBinaryExtraData@@UAEPAXI@Z, matched by vtable slot 0x0 of NiBinaryExtraData; was: NiBinaryExtraData::~NiBinaryExtraData (src: FNV_XBOX_PDB))
 // Scalar deleting dtor of NiBinaryExtraData (sub_140f0fcf0): release +0x18, base dtor, optional free(0x28).
-NiBinaryExtraData* NiBinaryExtraData::DeletingDtor(char flags) {
+NiBinaryExtraData* NiBinaryExtraData::DeletingDtor(unsigned int flags) {
     SKD_FN(140f0fcf0);
     (*(void**)this) = NiBinaryExtraData_vftable;
     crt_NiFree((char*)this->pcBinaryData);

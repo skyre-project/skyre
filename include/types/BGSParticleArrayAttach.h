@@ -38,7 +38,7 @@ struct BGSParticleArrayAttach : public BSAttachTechniques__BSAttachTechnique {
     SKD_METHOD char Attach(Struct_1401f6840* ctx /* src: GUESS (low) */);          // sub_1401f6840
     SKD_METHOD char Detach(Struct_1401f6930* ctx /* src: GUESS (low) context whose +0x10 holds the visited object */); // sub_1401f6930
     SKD_METHOD long long ParseDelimitedNameList();      // sub_1401f6980
-    SKD_METHOD long long DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_1401f7de0
+    SKD_METHOD long long DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1401f7de0
     static SKD_METHOD char Instantiate();               // sub_1401f6b50
     SKD_METHOD bool IsExcluded();                       // sub_1401f6af0
 };

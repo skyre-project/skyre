@@ -31,7 +31,7 @@ struct ArrowAttachHandler : public IHandlerFunctor {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD char executeHandler(Actor* actor /* src: GUESS (medium) */); // sub_1407cdbb0
-    SKD_METHOD ArrowAttachHandler* DeletingDtor(char flags /* src: GUESS (low) */);  // sub_1407d3910
+    SKD_METHOD ArrowAttachHandler* DeletingDtor(unsigned int flags /* src: GUESS (low) */);  // sub_1407d3910
 };
 
 static_assert(sizeof(ArrowAttachHandler) == 0x10, "ArrowAttachHandler layout");

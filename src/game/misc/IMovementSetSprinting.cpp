@@ -16,7 +16,7 @@ extern "C" void crt_Init_thread_header(int* guard);
 
 // sub_1407a63f0  name: IMovementSetSprinting::`scalar deleting destructor'  // src: LE_MAP (??_GIMovementSetSprinting@@UAEPAXI@Z, matched by vtable slot 0x0 of IMovementSetSprinting)
 // IMovementSetSprinting ctor: set vptr, call base ctor, optional sized delete when (flags & 1).
-IMovementSetSprinting* IMovementSetSprinting::DeletingDtor(char flags /* src: GUESS (medium) */) {
+IMovementSetSprinting* IMovementSetSprinting::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1407a63f0);
     *((void**)this) = IMovementSetSprinting_vftable;
     IMovementInterface_dtor_15fa0(this);  // src: GUESS (low)

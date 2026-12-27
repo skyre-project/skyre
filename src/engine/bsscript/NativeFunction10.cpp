@@ -49,7 +49,7 @@ __forceinline float UnpackFloat(unsigned long long* frame, unsigned int idx, uns
 
 // sub_140a2a4b0  name: BSScript::NativeFunction10<BSScript::StaticFunctionTag,bool,TESObjectREFR *,BSFixedString const &,TESObjectREFR *,BSFixedString const &,float,float,float,float,float,float>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of BSScript::IFunction; 295 of 295 other sourced functions in this slot have the name)
 // sub_140a2a4b0: scalar deleting destructor (base dtor, then sized free if flags&1), returns this
-NativeFunction10* NativeFunction10::DeletingDtor(char flags) {
+NativeFunction10* NativeFunction10::DeletingDtor(unsigned int flags) {
     SKD_FN(140a2a4b0);
     BSScript_NF_util_NativeFunctionBase_dtor(this);
     if (flags & 1)

@@ -75,7 +75,7 @@ struct MoviePlayer {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD int Destruct_1411b2490();                // sub_1411b2490
-    SKD_METHOD MoviePlayer* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_1411b3700
+    SKD_METHOD MoviePlayer* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1411b3700
     SKD_METHOD MoviePlayer* Construct();                // sub_1411b39f0
     SKD_METHOD int SetSequenceThreadPriority(int level); // sub_1411b2690
     SKD_METHOD unsigned long ThreadLoadMovie(Opaque_1411b27f0_threadParam* threadParam /* src: GUESS (medium) */, Opaque_1411b27f0_ctx* ctx /* src: GUESS (high) */);         // sub_1411b27f0

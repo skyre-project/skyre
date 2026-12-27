@@ -130,7 +130,7 @@ struct NiPSysFieldMagnitudeCtlr : public NiPSysModifierFloatCtlr {
     SKD_METHOD NiPSysFieldMagnitudeCtlr* Construct_140fafdc0(const char* name /* src: GUESS (low) */); // sub_140fafdc0
     SKD_METHOD NiPSysFieldMagnitudeCtlr* NiParticle();  // sub_140fafdf0
     SKD_METHOD bool InterpTargetIsCorrectType(NiObjectNET* ctx /* src: FO4_PDB */ /* src: GUESS (low) */);           // sub_140fafe20
-    SKD_METHOD NiPSysFieldMagnitudeCtlr* DeletingDtor(unsigned char a2);       // sub_140faff90
+    SKD_METHOD NiPSysFieldMagnitudeCtlr* DeletingDtor(unsigned int a2);       // sub_140faff90
     static SKD_METHOD void** CreateObject();            // sub_140fafd10
     static SKD_METHOD NiPSysFieldMagnitudeCtlr* CreateInstance(); // sub_140fafee0
 };

@@ -6,7 +6,7 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 
 // sub_1403fb670  name: BSTaskletData::~BSTaskletData  // src: COMMONLIB (vtable slot 0x0: virtual ~BSTaskletData() = default)
 // sub_1403fb670: call sub_140ec3d00(this); if (flag & 1) sub_1415a743c(this, 0x10); return this.
-BSTaskletData* BSTaskletData::DeletingDtor(char a2) {
+BSTaskletData* BSTaskletData::DeletingDtor(unsigned int a2) {
     SKD_FN(1403fb670);
     BSTaskletData_dtor_c3d00(this);
     if ((a2 & 1) != 0)

@@ -166,7 +166,7 @@ __int64 NiPSysSphereEmitter::ComputeVolumeInitialPositionAndVelocity(float* kEmi
 
 // sub_140fba0f0  name: NiPSysSphereEmitter::~NiPSysSphereEmitter  // src: FNV_XBOX_PDB (vtable slot 0x0 of NiPSysSphereEmitter, by order between named slots)
 // sub_140fba0f0: base dtor, then conditional free (flag bit 0) of 0x80-byte object; returns this
-NiPSysSphereEmitter* NiPSysSphereEmitter::DeletingDtor(char a2) {
+NiPSysSphereEmitter* NiPSysSphereEmitter::DeletingDtor(unsigned int a2) {
     SKD_FN(140fba0f0);
     this->Destruct();
     if ((a2 & 1) != 0)

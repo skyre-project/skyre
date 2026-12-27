@@ -35,7 +35,7 @@ struct ExtraOwnership : public BSExtraData {
     TESForm* owner;                           // 10
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD void* DeletingDtor(char flags);          // sub_14017d4b0
+    SKD_METHOD void* DeletingDtor(unsigned int flags);          // sub_14017d4b0
 };
 
 static_assert(sizeof(ExtraOwnership) == 0x18, "ExtraOwnership layout");

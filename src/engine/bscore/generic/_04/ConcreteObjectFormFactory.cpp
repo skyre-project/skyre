@@ -52,7 +52,7 @@ ConcreteObjectFormFactory* ConcreteObjectFormFactory::ConcreteFormFactory(unsign
 
 // sub_14038fed0  name: ConcreteObjectFormFactory<BGSHeadPart,12,52,5>::`scalar deleting destructor'  // src: LE_MAP (??_G?$ConcreteObjectFormFactory@VBGSHeadPart@@$0M@$0DE@$04@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$ConcreteObjectFormFactory@VBGSHeadPart@@$0M@$0DE@$04)
 // ConcreteFormFactory<BGSHeadPart,12> ctor; if (flags&1) sized-free(this,16); returns this.
-ConcreteObjectFormFactory* ConcreteObjectFormFactory::DeletingDtor_BGSHeadPart(unsigned char flags /* src: GUESS (medium) */) {
+ConcreteObjectFormFactory* ConcreteObjectFormFactory::DeletingDtor_BGSHeadPart(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14038fed0);
     try {
         // first word of the object is the vtable pointer; it is set again after the base call
@@ -80,7 +80,7 @@ ConcreteObjectFormFactory* ConcreteObjectFormFactory::Destruct_1403931f0(char fl
 
 // sub_1403a4520  name: ConcreteObjectFormFactory<BGSRelationship,121,80,5>::`scalar deleting destructor'  // src: GUESS (confidence: high) (by vtable slot: slot 0x0 of IFormFactory; 67 of 67 other sourced functions in this slot have the name)
 // sub_1403a4520: ConcreteFormFactory<BGSRelationship,121> ctor/deleting-dtor body; optional free of size 0x10
-ConcreteObjectFormFactory* ConcreteObjectFormFactory::DeletingDtor_BGSRelationship(unsigned char freeFlag /* src: GUESS (medium) */) {
+ConcreteObjectFormFactory* ConcreteObjectFormFactory::DeletingDtor_BGSRelationship(unsigned int freeFlag /* src: GUESS (medium) */) {
     SKD_FN(1403a4520);
     try {
         // vtable is set to the base type, then the base init runs, then the derived vtable is set
@@ -182,7 +182,7 @@ ConcreteObjectFormFactory* ConcreteObjectFormFactory::Destruct_1403e2f90(char fl
 
 // sub_140535f80  name: ConcreteObjectFormFactory<BGSStoryManagerEventNode,114,93,5>::`scalar deleting destructor'  // src: GUESS (confidence: high) (by vtable slot: slot 0x0 of IFormFactory; 67 of 67 other sourced functions in this slot have the name)
 // Ctor for ConcreteFormFactory<BGSStoryManagerEventNode,114>: register type 0x72, optional sized delete (flag bit 0).
-ConcreteObjectFormFactory* ConcreteObjectFormFactory::DeletingDtor_BGSStoryManagerEventNode(char flag /* src: GUESS (high) */) {
+ConcreteObjectFormFactory* ConcreteObjectFormFactory::DeletingDtor_BGSStoryManagerEventNode(unsigned int flag /* src: GUESS (high) */) {
     SKD_FN(140535f80);
     try {
         *(void**)this = ConcreteFormFactory_BGSStoryManagerEventNode_114_vftable;

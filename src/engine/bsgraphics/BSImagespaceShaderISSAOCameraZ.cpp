@@ -78,7 +78,7 @@ BSImagespaceShaderISSAOCameraZ* BSImagespaceShaderISSAOCameraZ::Construct() {
 
 // sub_141508e10  name: BSImagespaceShaderISSAOCameraZ::~BSImagespaceShaderISSAOCameraZ  // src: GUESS (confidence: high) (calls base teardown, then sized delete of 0x1a8 bytes when flag bit 0 set, returns this)
 // sub_141508e10: conditional teardown (base release + optional sized delete of 0x1a8 bytes), returns this.
-BSImagespaceShaderISSAOCameraZ* BSImagespaceShaderISSAOCameraZ::DeletingDtor(char deleteFlags /* src: GUESS (medium) bit 0 selects sized delete */) {
+BSImagespaceShaderISSAOCameraZ* BSImagespaceShaderISSAOCameraZ::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) bit 0 selects sized delete */) {
     SKD_FN(141508e10);
     this->Destruct_1415647f0();
     if ((deleteFlags & 1) != 0)

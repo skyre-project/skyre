@@ -88,7 +88,7 @@ __int64 BGSPackageDataLocationWrapper::GetDescription(Opaque_14044e370_out* out 
 
 // sub_1404507e0  name: BGSPackageDataLocationWrapper::~BGSPackageDataLocationWrapper  // src: GUESS (confidence: high) (resets vtable pointers in teardown order, then frees the 0x18-byte object when flags bit 0 is set)
 // sub_1404507e0: scalar deleting dtor for BGSPackageDataLocationWrapper (0x18 bytes); frees if a2&1.
-BGSPackageDataLocationWrapper* BGSPackageDataLocationWrapper::DeletingDtor(char flags /* src: GUESS (medium) */) {
+BGSPackageDataLocationWrapper* BGSPackageDataLocationWrapper::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1404507e0);
     // vtable pointers are reset to the base class at each step of teardown
     (*(void**)(this)) = BGSPackageDataLocationWrapper_vftable;

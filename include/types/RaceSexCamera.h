@@ -41,7 +41,7 @@ struct RaceSexCamera : public TESCamera {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD unsigned int SetCameraRoot(volatile long* newRoot /* src: GUESS (medium) */);           // sub_1409677d0
-    SKD_METHOD RaceSexCamera* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_140972ee0
+    SKD_METHOD RaceSexCamera* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140972ee0
 };
 
 static_assert(sizeof(RaceSexCamera) == 0x58, "RaceSexCamera layout");

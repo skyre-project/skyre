@@ -84,17 +84,17 @@ struct NativeFunction5 {
     uint64_t stub;                            // 50  std::uint64_t  // src: FO4_PDB +0x50 (old: unk50)
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD NativeFunction5* DeletingDtor_BGSKeyword_BGSLocationTESObjectREFRTESObjectREFRUIntUInt(char freeAfter /* src: GUESS (medium) (bit 0 gates the free call) */); // sub_140a16420
-    SKD_METHOD NativeFunction5* DeletingDtor_BGSKeyword_BGSLocationTESObjectREFRTESObjectREFRUIntUInt_ToBool(char flags /* src: GUESS (medium) */); // sub_140a16460
+    SKD_METHOD NativeFunction5* DeletingDtor_BGSKeyword_BGSLocationTESObjectREFRTESObjectREFRUIntUInt(unsigned int freeAfter /* src: GUESS (medium) (bit 0 gates the free call) */); // sub_140a16420
+    SKD_METHOD NativeFunction5* DeletingDtor_BGSKeyword_BGSLocationTESObjectREFRTESObjectREFRUIntUInt_ToBool(unsigned int flags /* src: GUESS (medium) */); // sub_140a16460
     SKD_METHOD unsigned int MarshallAndDispatch_140a166e0(int* objectHandle /* src: GUESS (low) */, long long baseValue /* src: GUESS (low) */, unsigned int stackID /* src: GUESS (low) */, unsigned long long* resultValue /* src: GUESS (medium) */, unsigned long long* frame__p /* src: GUESS (medium) */);           // sub_140a166e0
     SKD_METHOD bool CallNativeFunction_Bool_3Obj_2Int(int* objHandle /* src: GUESS (low) */, void* vmCtx /* src: GUESS (medium) */, unsigned int funcId /* src: GUESS (low) */, unsigned long long* result /* src: GUESS (medium) */, unsigned long long* args__p /* src: GUESS (medium) */);                         // sub_140a16960
-    SKD_METHOD NativeFunction5* DeletingDtor_Global_BGSListFormFloatFloatFloatFloat_ToTESObjectREFR(char deleteFlags /* src: GUESS (medium) */); // sub_140a2aaf0
-    SKD_METHOD NativeFunction5* DeletingDtor_Global_TESFormFloatFloatFloatFloat_ToTESObjectREFR(char flags); // sub_140a2ab30
-    SKD_METHOD NativeFunction5* DeletingDtor_Global_StringBoolBoolBoolBool(char flags /* src: GUESS (medium) */); // sub_140a2ab70
+    SKD_METHOD NativeFunction5* DeletingDtor_Global_BGSListFormFloatFloatFloatFloat_ToTESObjectREFR(unsigned int deleteFlags /* src: GUESS (medium) */); // sub_140a2aaf0
+    SKD_METHOD NativeFunction5* DeletingDtor_Global_TESFormFloatFloatFloatFloat_ToTESObjectREFR(unsigned int flags); // sub_140a2ab30
+    SKD_METHOD NativeFunction5* DeletingDtor_Global_StringBoolBoolBoolBool(unsigned int flags /* src: GUESS (medium) */); // sub_140a2ab70
     SKD_METHOD bool MarshallAndDispatch_StaticFunctionTag(void* ctx /* src: GUESS (low) */, void* vm, unsigned stackID, unsigned long long* retVal, char** frame); // sub_140a2dba0
-    SKD_METHOD NativeFunction5* DeletingDtor_TESObjectREFR_TESObjectREFRStringFloatFloatFloat(char freeMemory /* src: GUESS (low) */); // sub_140a55c50
-    SKD_METHOD NativeFunction5* DeletingDtor_TESObjectREFR_StringStringTESObjectREFRStringString_ToBool(unsigned char flags /* src: GUESS (medium) */); // sub_140a55c90
-    SKD_METHOD NativeFunction5* DeletingDtor_TESObjectREFR_TESObjectREFRFloatFloatFloatBool_ToBool(char flags); // sub_140a55cd0
+    SKD_METHOD NativeFunction5* DeletingDtor_TESObjectREFR_TESObjectREFRStringFloatFloatFloat(unsigned int freeMemory /* src: GUESS (low) */); // sub_140a55c50
+    SKD_METHOD NativeFunction5* DeletingDtor_TESObjectREFR_StringStringTESObjectREFRStringString_ToBool(unsigned int flags /* src: GUESS (medium) */); // sub_140a55c90
+    SKD_METHOD NativeFunction5* DeletingDtor_TESObjectREFR_TESObjectREFRFloatFloatFloatBool_ToBool(unsigned int flags); // sub_140a55cd0
     SKD_METHOD bool InvokeStringBool4(void* target /* src: GUESS (low) */, void* a3, unsigned int flags /* src: GUESS (low) */, unsigned long long* outVar /* src: GUESS (medium) */, char** frame /* src: GUESS (medium) */);           // sub_140a2e1f0
     SKD_METHOD NativeFunction5* Construct_140a29db0(const char* name /* src: GUESS (high) */, const char* cls /* src: GUESS (high) */, void* target /* src: GUESS (medium) */, void** objRef /* src: GUESS (low) */); // sub_140a29db0
     SKD_METHOD NativeFunction5* Construct_140a29f30(long long name /* src: GUESS (medium) */, long long cls /* src: GUESS (medium) */, long long a4, long long* paramArgs /* src: GUESS (low) */); // sub_140a29f30

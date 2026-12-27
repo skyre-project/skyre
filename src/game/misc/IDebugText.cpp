@@ -7,7 +7,7 @@ extern "C" char DAT_141a9bd88[];
 
 // sub_14117a0a0  name: IDebugText::`scalar deleting destructor'  // src: LE_MAP (??_GIDebugText@@UAEPAXI@Z, matched by vtable slot 0x0 of IDebugText)
 // IDebugText scalar deleting dtor: set vptr, conditionally free (size 8), return this
-IDebugText* IDebugText::DeletingDtor(char flags) {
+IDebugText* IDebugText::DeletingDtor(unsigned int flags) {
     SKD_FN(14117a0a0);
     *(void**)this = IDebugText_vftable;
     if ((flags & 1) != 0)

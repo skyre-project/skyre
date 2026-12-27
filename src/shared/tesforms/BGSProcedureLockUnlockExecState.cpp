@@ -178,7 +178,7 @@ void BGSProcedureLockUnlockExecState::LoadGame(BGSLoadGameBuffer* stream /* src:
 
 // sub_140477940  name: BGSProcedureLockUnlockExecState::`scalar deleting destructor'  // src: LE_MAP (??_GBGSProcedureLockUnlockExecState@@UAEPAXI@Z, matched by vtable slot 0x0 of BGSProcedureLockUnlockExecState)
 // sub_140477940: BGSProcedureLockUnlockExecState dtor (vtable reset, optional sized free when a2&1)
-unsigned long long* BGSProcedureLockUnlockExecState::DeletingDtor(char flags /* src: GUESS (medium) */) {
+unsigned long long* BGSProcedureLockUnlockExecState::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140477940);
     *(char**)this = BGSProcedureLockUnlockExecState_vftable;
     IAIWorldLocation* held = (IAIWorldLocation*)(unsigned long long)this->location;  // src: GUESS (medium) pointer at +8, released below

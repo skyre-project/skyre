@@ -179,7 +179,7 @@ void TESSoulGem::InitImpl() {
 
 // sub_14028f1e0  name: TESSoulGem::~TESSoulGem  // src: COMMONLIB (vtable slot 0x0: ~TESSoulGem() override)
 // TESSoulGem ctor: installs vtables at multiple base offsets, base init, optional sized free (a2&1).
-TESSoulGem* TESSoulGem::DeletingDtor(char flags /* src: GUESS (medium) */) {
+TESSoulGem* TESSoulGem::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14028f1e0);
     try {
         // Each secondary vtable pointer lives at its base-class offset inside TESSoulGem.

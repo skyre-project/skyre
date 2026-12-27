@@ -48,7 +48,7 @@ struct RefrInteraction;
 extern "C" long long RefrInteraction_SaveGame(RefrInteraction*, void*);
 
 // sub_14018f3e0  name: ExtraInteraction::~ExtraInteraction  // src: COMMONLIB (vtable slot 0x0: ~ExtraInteraction() override)
-ExtraInteraction* ExtraInteraction::DeletingDtor(char freeSelf /* src: GUESS (high) */) {
+ExtraInteraction* ExtraInteraction::DeletingDtor(unsigned int freeSelf /* src: GUESS (high) */) {
     SKD_FN(14018f3e0);
     RefrInteraction* refObj = this->interaction;  // src: GUESS (medium)
     // Drop one reference; the last holder destroys the object.

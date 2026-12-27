@@ -30,7 +30,7 @@ struct HighActorCuller : public MobIterOperator {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD long long Construct();                   // sub_14073c160
     SKD_METHOD long long Operate(Actor* apMob /* name src: FO4_PDB */); // sub_14073c5c0
-    SKD_METHOD HighActorCuller* DeletingDtor(char f);       // sub_14073c770
+    SKD_METHOD HighActorCuller* DeletingDtor(unsigned int f);       // sub_14073c770
     SKD_METHOD void Init(NiCamera* apCamera /* name src: FO4_PDB */); // sub_14073c350
     SKD_METHOD long long Run(NiCamera* src /* src: GUESS (medium) */);          // sub_14073c720
     SKD_METHOD void Destruct_14073c1e0();               // sub_14073c1e0

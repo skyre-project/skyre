@@ -35,7 +35,7 @@ struct CombatBlackboardKeyBase {
     // flat union member was: const CombatBlackboardKeyBase_vtbl* vtbl;     // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD CombatBlackboardKeyBase* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_140810f60
+    SKD_METHOD CombatBlackboardKeyBase* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140810f60
 };
 
 static_assert(sizeof(CombatBlackboardKeyBase) == 0x8, "CombatBlackboardKeyBase layout");

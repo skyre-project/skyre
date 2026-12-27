@@ -56,7 +56,7 @@ struct BGSMusicSilenceTrack : public BGSMusicTrack {
     SKD_METHOD char Load_1403259f0(TESFile* mod);       // sub_1403259f0
     SKD_METHOD __int64 DoUpdate_140325a90();            // sub_140325a90
     SKD_METHOD long long DoPlay_140325af0();            // sub_140325af0
-    SKD_METHOD BGSMusicSilenceTrack* DeletingDtor(char a2);       // sub_140325bd0
+    SKD_METHOD BGSMusicSilenceTrack* DeletingDtor(unsigned int a2);       // sub_140325bd0
     static SKD_METHOD unsigned int GetTrackTypeS();     // sub_1403259b0
     SKD_METHOD void DoFinish_140325b80();               // sub_140325b80
 };

@@ -66,7 +66,7 @@ struct ImageSpaceEffect {
     SKD_METHOD long long SetTableCapacity(unsigned n);  // sub_141553df0
     SKD_METHOD __int64 SetEffect(unsigned int slot /* src: GUESS (medium) */, __int64 effect /* src: GUESS (low) */, ImageSpaceShaderParam* effectParam /* src: GUESS (low) */, unsigned int value /* src: GUESS (low) */);     // sub_141554150
     SKD_METHOD void SetEffectTexture(unsigned int index /* src: GUESS (medium) */, char* entry /* src: GUESS (medium) */, unsigned int arg /* src: GUESS (low) */); // sub_141554640
-    SKD_METHOD ImageSpaceEffect* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_141554d20
+    SKD_METHOD ImageSpaceEffect* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_141554d20
     SKD_METHOD void Destruct();                         // sub_141553a30
     SKD_METHOD void* SetEffectInputs(unsigned index /* src: GUESS (medium) */, int valueA /* src: GUESS (low) */, int valueB /* src: GUESS (low) */); // sub_141554270
     SKD_METHOD void* SetEffectInputs(unsigned int index /* src: GUESS (medium) */, int word0 /* src: GUESS (low) */, int word2 /* src: GUESS (low) */, int word1 /* src: GUESS (low) */, int word3 /* src: GUESS (low) */);          // sub_141554310

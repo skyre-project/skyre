@@ -29,7 +29,7 @@ struct bgs__saveload__LoadEntryRequest : public bgs__saveload__Request {
     unsigned char _pad_18[0x8];
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD bgs__saveload__LoadEntryRequest* Destruct_14062df80(unsigned char flag /* src: GUESS (medium) */); // sub_14062df80
+    SKD_METHOD bgs__saveload__LoadEntryRequest* Destruct_14062df80(unsigned int flag /* src: GUESS (medium) */); // sub_14062df80
 };
 
 static_assert(sizeof(bgs__saveload__LoadEntryRequest) == 0x20, "bgs__saveload__LoadEntryRequest layout");

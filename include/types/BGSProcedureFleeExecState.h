@@ -69,7 +69,7 @@ struct BGSProcedureFleeExecState : public BGSTypedItem {
     SKD_METHOD void RecycleChildren();                  // sub_14046a870
     SKD_METHOD void CleanUp(long long* arContext /* name src: FO4_PDB */);   // sub_14046a940
     SKD_METHOD void LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (high) */, Opaque_14046acf0_ctx* ctx /* src: GUESS (low) */); // sub_14046acf0
-    SKD_METHOD BGSProcedureFleeExecState* DeletingDtor(char freeMemory /* src: GUESS (medium) */);       // sub_14046d190
+    SKD_METHOD BGSProcedureFleeExecState* DeletingDtor(unsigned int freeMemory /* src: GUESS (medium) */);       // sub_14046d190
     SKD_METHOD void** Teardown();                       // sub_140469fe0
     SKD_METHOD void SaveGame(BGSSaveGameBuffer* buf, CustomActorPackageData* a3); // sub_14046a980
     static SKD_METHOD char EvaluateReferenceforTeleportDoor(TESObjectREFR* self, Actor* targetRef /* src: GUESS (medium) */); // sub_14046c110

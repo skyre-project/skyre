@@ -34,7 +34,7 @@ struct ExtraRoom : public BSExtraData {
     BSMultiBoundRoom* room;                   // 10  NiPointer<BSMultiBoundRoom>
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD ExtraRoom* DeletingDtor(char freeMemory /* src: GUESS (medium) */);       // sub_14017d980
+    SKD_METHOD ExtraRoom* DeletingDtor(unsigned int freeMemory /* src: GUESS (medium) */);       // sub_14017d980
 };
 
 static_assert(sizeof(ExtraRoom) == 0x18, "ExtraRoom layout");

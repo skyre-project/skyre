@@ -313,7 +313,7 @@ void BGSProcedureShoutExecState::LoadGame(BGSLoadGameBuffer* stream /* src: GUES
 
 // sub_140485330  name: BGSProcedureShoutExecState::`scalar deleting destructor'  // src: LE_MAP (??_GBGSProcedureShoutExecState@@UAEPAXI@Z, matched by vtable slot 0x0 of BGSProcedureShoutExecState)
 // BGSProcedureShoutExecState ctor: vtable setup, release of two held objects, optional delete path.
-unsigned long long* BGSProcedureShoutExecState::DeletingDtor(char deleteFlags /* src: GUESS (medium) */) {
+unsigned long long* BGSProcedureShoutExecState::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(140485330);
     u64* mem /* src: GUESS (medium) */ = (u64*)this;
     BGSProcedureShoutExecState* self = (BGSProcedureShoutExecState*)mem;  // src: GUESS (low)

@@ -31,7 +31,7 @@ struct BSCoreMessage {
     // flat union member was: const BSCoreMessage_vtbl* vtbl;               // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BSCoreMessage* DeletingDtor(unsigned char flags);       // sub_140ce1ce0
+    SKD_METHOD BSCoreMessage* DeletingDtor(unsigned int flags);       // sub_140ce1ce0
     static SKD_METHOD void*** QInstance();              // sub_140ce1760
 };
 

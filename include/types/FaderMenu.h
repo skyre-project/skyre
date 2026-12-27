@@ -52,7 +52,7 @@ struct FaderMenu : public IMenu {
     SKD_METHOD void AdvanceMovie(double interval /* src: GUESS (medium) */, unsigned currentTime /* src: GUESS (medium) */);           // sub_14092bf20
     SKD_METHOD long long Accept_14092bfb0(FxDelegateHandler__CallbackProcessor* processor /* src: GUESS (high) */); // sub_14092bfb0
     SKD_METHOD void Destruct();                         // sub_14092c4a0
-    SKD_METHOD FaderMenu* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_14092c4f0
+    SKD_METHOD FaderMenu* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_14092c4f0
     SKD_METHOD void InitFade(FaderData* arFaderData /* name src: FO4_PDB */, bool abOnCreate /* name src: FO4_PDB */);    // sub_14092c240
     SKD_METHOD FaderMenu* Construct_14092c590();        // sub_14092c590
     SKD_METHOD void FadeDone();                         // sub_14092c020

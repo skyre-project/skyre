@@ -86,7 +86,7 @@ struct OwnedController : public ReferenceEffectController {
     void* attachRootOverride;                 // 28  // src: FO4_PDB +0x28 (old: unk28)
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD OwnedController* DeletingDtor(char flags /* src: GUESS (medium) (bit 0 = delete after destruction) */);       // sub_1402f9030
+    SKD_METHOD OwnedController* DeletingDtor(unsigned int flags /* src: GUESS (medium) (bit 0 = delete after destruction) */);       // sub_1402f9030
     SKD_METHOD __int64 GetHandleTarget();               // sub_1405dc0c0
     SKD_METHOD __int64 GetFacingTarget_1405dc170();     // sub_1405dc170
     SKD_METHOD void* GetTargetObject();                 // sub_1405dc1f0

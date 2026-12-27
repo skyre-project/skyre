@@ -91,7 +91,7 @@ void RagdollFurnitureListener::contactPointCallback(Struct_140403a50* ctx /* src
 
 // sub_140403e10  name: RagdollFurnitureListener::`scalar deleting destructor'  // src: LE_MAP (??_GRagdollFurnitureListener@@UAEPAXI@Z, matched by vtable slot 0x3 of RagdollFurnitureListener)
 // sub_140403e10: hkpContactListener/hkpEntityListener ctor; sets vptrs, optionally frees (size 0x10) when bit0 of a2 is set.
-RagdollFurnitureListener* RagdollFurnitureListener::DeletingDtor(char flags /* src: GUESS (low) */) {
+RagdollFurnitureListener* RagdollFurnitureListener::DeletingDtor(unsigned int flags /* src: GUESS (low) */) {
     SKD_FN(140403e10);
     g_pRagdollFurnitureListener = 0;
     (*(void**)&static_cast<hkpEntityListener&>(*this)) = hkpEntityListener_vftable;

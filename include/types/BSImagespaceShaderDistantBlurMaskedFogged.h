@@ -51,7 +51,7 @@ struct BSImagespaceShaderDistantBlurMaskedFogged : public BSImagespaceShader {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BSImagespaceShaderDistantBlurMaskedFogged* Construct();           // sub_1414f8e90
-    SKD_METHOD BSImagespaceShaderDistantBlurMaskedFogged* DeletingDtor(char flag /* src: GUESS (medium) */);       // sub_141508300
+    SKD_METHOD BSImagespaceShaderDistantBlurMaskedFogged* DeletingDtor(unsigned int flag /* src: GUESS (medium) */);       // sub_141508300
     SKD_METHOD void* GetShaderMacros_14150a150(void* macros__p); // sub_14150a150
 };
 

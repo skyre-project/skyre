@@ -144,7 +144,7 @@ extern "C" void SpectatorPackage_AddThreatFromActorToCombatTarget(char* self, Ac
 
 // sub_1401c7090  name: NiTPrimitiveArray<BGSAddonNode * __ptr64>::`scalar deleting destructor'  // src: FO4_PDB (NiTPrimitiveArray<BGSAddonNode * __ptr64>::`scalar deleting destructor', vtable sim 0.68)
 // scalar deleting dtor for NiTArray<BGSAddonNode*>: vtbl store, member teardown, conditional free(0x18)
-NiTPrimitiveArray* NiTPrimitiveArray::DeletingDtor_BGSAddonNode(char flags /* src: GUESS (medium) */) {
+NiTPrimitiveArray* NiTPrimitiveArray::DeletingDtor_BGSAddonNode(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1401c7090);
     NiTPrimitiveArray* self /* src: GUESS (high) */ = this;
     *(void**)self = NiTArray_BGSAddonNode_Ptr_NiTMallocInterface_BGSAddonNode_Ptr_vftable;
@@ -156,7 +156,7 @@ NiTPrimitiveArray* NiTPrimitiveArray::DeletingDtor_BGSAddonNode(char flags /* sr
 
 // sub_1401c70e0  name: NiTPrimitiveArray<TESObjectCELL * __ptr64>::`scalar deleting destructor'  // src: FO4_PDB (NiTPrimitiveArray<TESObjectCELL * __ptr64>::`scalar deleting destructor', vtable sim 0.68)
 // scalar deleting destructor of NiTArray<TESObjectCELL*> (vtable store, member dtor, optional free of 0x18 bytes)
-NiTPrimitiveArray* NiTPrimitiveArray::DeletingDtor_TESObjectCELL(char freeFlag /* src: GUESS (medium) */) {
+NiTPrimitiveArray* NiTPrimitiveArray::DeletingDtor_TESObjectCELL(unsigned int freeFlag /* src: GUESS (medium) */) {
     SKD_FN(1401c70e0);
     void** self /* src: GUESS (medium) */ = (void**)this;
     self[0] = NiTArray_TESObjectCELL_Ptr_NiTMallocInterface_TESObjectCELL_Ptr_vftable;  // vtable slot
@@ -168,7 +168,7 @@ NiTPrimitiveArray* NiTPrimitiveArray::DeletingDtor_TESObjectCELL(char freeFlag /
 
 // sub_1402f8de0  name: NiTPrimitiveArray::~NiTPrimitiveArray  // src: GUESS (confidence: medium) (scalar deleting dtor: resets vtable, frees buffer at +0x8, conditionally frees 0x18-byte object)
 // scalar deleting destructor for NiTArray<BSAnimNoteReceiverType*> (size 0x18)
-void* NiTPrimitiveArray::DeletingDtor_BSAnimNoteReceiverType(char flags /* src: GUESS (medium) */) {
+void* NiTPrimitiveArray::DeletingDtor_BSAnimNoteReceiverType(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1402f8de0);
     Struct_1402f8de0_obj* obj = (Struct_1402f8de0_obj*)this;  // src: GUESS (medium)
     obj->unk00 = NiTArray_BSAnimNoteReceiver_BSAnimNoteReceiverType_Ptr_vftable;
@@ -182,7 +182,7 @@ void* NiTPrimitiveArray::DeletingDtor_BSAnimNoteReceiverType(char flags /* src: 
 
 // sub_1403184f0  name: NiTPrimitiveArray<BGSCameraPath * __ptr64>::`scalar deleting destructor'  // src: FO4_PDB (NiTPrimitiveArray<BGSCameraPath * __ptr64>::`scalar deleting destructor', vtable sim 0.68)
 // sub_1403184f0: scalar deleting destructor (vftable store, member cleanup, optional free of 0x18-byte object)
-void* NiTPrimitiveArray::DeletingDtor_BGSCameraPath(char freeFlag /* src: GUESS (medium) */) {
+void* NiTPrimitiveArray::DeletingDtor_BGSCameraPath(unsigned int freeFlag /* src: GUESS (medium) */) {
     SKD_FN(1403184f0);
     NiTPrimitiveArray* obj /* src: GUESS (medium) */ = this;
     void** self = (void**)obj;  // src: GUESS (low)
@@ -199,7 +199,7 @@ void* NiTPrimitiveArray::DeletingDtor_BGSCameraPath(char freeFlag /* src: GUESS 
 
 // sub_1404b02e0  name: NiTPrimitiveArray<NiAVObject * __ptr64>::`scalar deleting destructor'  // src: FO4_PDB (NiTPrimitiveArray<NiAVObject * __ptr64>::`scalar deleting destructor', vtable sim 0.68)
 // sub_1404b02e0: scalar deleting destructor for NiTArray<NiAVObject*>; clears vtable, destroys member at +8, frees if a2&1.
-NiTPrimitiveArray* NiTPrimitiveArray::DeletingDtor_NiAVObject(char freeMemory /* src: GUESS (high) */) {
+NiTPrimitiveArray* NiTPrimitiveArray::DeletingDtor_NiAVObject(unsigned int freeMemory /* src: GUESS (high) */) {
     SKD_FN(1404b02e0);
     Struct_1404b02e0_self* self = (Struct_1404b02e0_self*)this;  // src: GUESS (medium)
     self->unk00 = NiTArray_NiAVObject_Ptr_NiTMallocInterface_NiAVObject_Ptr_vftable;
@@ -212,7 +212,7 @@ NiTPrimitiveArray* NiTPrimitiveArray::DeletingDtor_NiAVObject(char freeMemory /*
 
 // sub_140854a10  name: NiTPrimitiveArray<CombatGroup * __ptr64>::`scalar deleting destructor'  // src: FO4_PDB (NiTPrimitiveArray<CombatGroup * __ptr64>::`scalar deleting destructor', vtable sim 0.68)
 // NiTArray<CombatGroup*> scalar deleting destructor: reset vtable, tear down +8 member, free if flag bit 0.
-NiTPrimitiveArray* NiTPrimitiveArray::DeletingDtor_CombatGroup(char flags /* src: GUESS (medium) */) {
+NiTPrimitiveArray* NiTPrimitiveArray::DeletingDtor_CombatGroup(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140854a10);
     void** self /* src: GUESS (high) */ = (void**)this;
     // Reset the vtable first, then destroy the +8 member before the optional free.
@@ -225,7 +225,7 @@ NiTPrimitiveArray* NiTPrimitiveArray::DeletingDtor_CombatGroup(char flags /* src
 
 // sub_140eebb50  name: NiTPrimitiveArray<unsigned short>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of NiTArray<unsigned short,NiTMallocInterface<unsigned short> >; the LE vtable of the class has the same number of slots and this function there)
 // sub_140eebb50: scalar deleting destructor for NiTArray<unsigned short> (size 0x18 delete when flags&1)
-NiTPrimitiveArray* NiTPrimitiveArray::DeletingDtor_UShort(char flags /* src: GUESS (medium) (bit 0 selects delete-this) */) {
+NiTPrimitiveArray* NiTPrimitiveArray::DeletingDtor_UShort(unsigned int flags /* src: GUESS (medium) (bit 0 selects delete-this) */) {
     SKD_FN(140eebb50);
     Struct_140eebb50_self* self = (Struct_140eebb50_self*)this;  // src: GUESS (medium) (object being destroyed)
     try {
@@ -241,7 +241,7 @@ NiTPrimitiveArray* NiTPrimitiveArray::DeletingDtor_UShort(char flags /* src: GUE
 
 // sub_140eee2c0  name: NiTPrimitiveArray<unsigned int>::`scalar deleting destructor'  // src: LE_MAP (??_G?$NiTPrimitiveArray@I@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$NiTPrimitiveArray@I)
 // NiTArray<unsigned int,...> scalar deleting destructor (sub_140eee2c0)
-NiTPrimitiveArray* NiTPrimitiveArray::DeletingDtor_UInt(unsigned char flags /* src: GUESS (medium) */) {
+NiTPrimitiveArray* NiTPrimitiveArray::DeletingDtor_UInt(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140eee2c0);
     Struct_140eee2c0_self* self /* src: GUESS (high) */ = (Struct_140eee2c0_self*)this;
     try {
@@ -258,7 +258,7 @@ NiTPrimitiveArray* NiTPrimitiveArray::DeletingDtor_UInt(unsigned char flags /* s
 
 // sub_140f1af80  name: NiTPrimitiveArray<char * __ptr64>::`scalar deleting destructor'  // src: FO4_PDB (NiTPrimitiveArray<char * __ptr64>::`scalar deleting destructor', vtable sim 0.68)
 // scalar deleting destructor: sets vtable, destroys data buffer at +8, frees 0x18-byte object if flag bit0 set; returns this
-NiTPrimitiveArray* NiTPrimitiveArray::DeletingDtor_Char(char flag /* src: GUESS (medium) (bit0 selects whether to free the object) */) {
+NiTPrimitiveArray* NiTPrimitiveArray::DeletingDtor_Char(unsigned int flag /* src: GUESS (medium) (bit0 selects whether to free the object) */) {
     SKD_FN(140f1af80);
     NiTPrimitiveArray* self = this;
     ArrHdr* hdr = (ArrHdr*)self;  // src: GUESS (medium) (header view of self: vtable at +0, buffer at +8)
@@ -275,7 +275,7 @@ NiTPrimitiveArray* NiTPrimitiveArray::DeletingDtor_Char(char flag /* src: GUESS 
 
 // sub_140f3e2a0  name: NiTPrimitiveArray<NiBoundingVolume * __ptr64>::`scalar deleting destructor'  // src: FO4_PDB (NiTPrimitiveArray<NiBoundingVolume * __ptr64>::`scalar deleting destructor', vtable sim 0.68)
 // scalar deleting destructor for NiTArray<NiBoundingVolume*>: reset vtable, tear down storage, optionally free (size 0x18)
-void* NiTPrimitiveArray::DeletingDtor_NiBoundingVolume(char flags /* src: GUESS (medium) */) {
+void* NiTPrimitiveArray::DeletingDtor_NiBoundingVolume(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140f3e2a0);
     Struct_140f3e2a0_obj* obj = (Struct_140f3e2a0_obj*)this;  // src: GUESS (medium)
     try {
@@ -292,7 +292,7 @@ void* NiTPrimitiveArray::DeletingDtor_NiBoundingVolume(char flags /* src: GUESS 
 
 // sub_140f6a740  name: NiTPrimitiveArray<BSAnimNoteListener::BSAnimReceiverType * __ptr64>::`scalar deleting destructor'  // src: FO4_PDB (NiTPrimitiveArray<BSAnimNoteListener::BSAnimReceiverType * __ptr64>::`scalar deleting destructor', vtable sim 0.68)
 // Scalar deleting destructor for NiTArray<BSAnimReceiverType*>: resets vtable, destroys member at +8, frees if a2&1.
-NiTPrimitiveArray* NiTPrimitiveArray::DeletingDtor_BSAnimReceiverType(char freeFlag /* src: GUESS (medium) */) {
+NiTPrimitiveArray* NiTPrimitiveArray::DeletingDtor_BSAnimReceiverType(unsigned int freeFlag /* src: GUESS (medium) */) {
     SKD_FN(140f6a740);
     NiTPrimitiveArray* self /* src: GUESS (medium) */ = this;
     try {
@@ -308,7 +308,7 @@ NiTPrimitiveArray* NiTPrimitiveArray::DeletingDtor_BSAnimReceiverType(char freeF
 
 // sub_140fa3cd0  name: NiTPrimitiveArray<NiTObjectArray<NiPointer<NiAVObject> > * __ptr64>::`scalar deleting destructor'  // src: FO4_PDB (NiTPrimitiveArray<NiTObjectArray<NiPointer<NiAVObject> > * __ptr64>::`scalar deleting destructor', vtable sim 0.68)
 // scalar deleting destructor for NiTArray<NiTObjectArray<NiPointer<NiAVObject>>*> (size 0x18 free)
-NiTPrimitiveArray* NiTPrimitiveArray::DeletingDtor_NiTObjectArray(char flags /* src: GUESS (high) */) {
+NiTPrimitiveArray* NiTPrimitiveArray::DeletingDtor_NiTObjectArray(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(140fa3cd0);
     Struct_140fa3cd0_self* self /* src: GUESS (high) */ = (Struct_140fa3cd0_self*)this;
     try {
@@ -325,7 +325,7 @@ NiTPrimitiveArray* NiTPrimitiveArray::DeletingDtor_NiTObjectArray(char flags /* 
 
 // sub_140fe1b90  name: NiTPrimitiveArray<NiPointer<NiAVObject> >::`scalar deleting destructor'  // src: LE_MAP (??_G?$NiTPrimitiveArray@V?$NiPointer@VNiAVObject@@@@@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$NiTPrimitiveArray@V?$NiPointer@VNiAVObject@@@@)
 // scalar deleting destructor for NiTArray<NiPointer<NiAVObject>> (vtbl 0x141a6cc98): destroy data, optional free
-NiTPrimitiveArray* NiTPrimitiveArray::DeletingDtor_NiPointer(char deleteFlags /* src: GUESS (medium) */) {
+NiTPrimitiveArray* NiTPrimitiveArray::DeletingDtor_NiPointer(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(140fe1b90);
     NiTPrimitiveArray* self /* src: GUESS (high) */ = this;
     // reset vtable pointer before tearing down the data buffer
@@ -354,7 +354,7 @@ NiTPrimitiveArray* NiTPrimitiveArray::Destruct_140fed070(char freeSelf /* src: G
 
 // sub_141507c70  name: NiTPrimitiveArray<ImageSpaceEffect * __ptr64>::`scalar deleting destructor'  // src: FO4_PDB (NiTPrimitiveArray<ImageSpaceEffect * __ptr64>::`scalar deleting destructor', vtable sim 0.68)
 // sub_141507c70: scalar deleting destructor (NiTArray<ImageSpaceEffect*>): vtbl store, member dtor at +8, optional sized delete(0x18).
-NiTPrimitiveArray* NiTPrimitiveArray::DeletingDtor_ImageSpaceEffect(char freeMemory /* src: GUESS (medium) */) {
+NiTPrimitiveArray* NiTPrimitiveArray::DeletingDtor_ImageSpaceEffect(unsigned int freeMemory /* src: GUESS (medium) */) {
     SKD_FN(141507c70);
     NiTPrimitiveArray* self /* src: GUESS (high) */ = this;
     void** object = (void**)self;  // src: GUESS (medium) (same object viewed as slot array)
@@ -367,7 +367,7 @@ NiTPrimitiveArray* NiTPrimitiveArray::DeletingDtor_ImageSpaceEffect(char freeMem
 
 // sub_14152b510  name: NiTPrimitiveArray<BSGraphics::TextureFilterMode>::`scalar deleting destructor'  // src: FO4_PDB (NiTPrimitiveArray<BSGraphics::TextureFilterMode>::`scalar deleting destructor', vtable sim 0.68)
 // Scalar deleting destructor for NiTArray<TextureFilterMode>: reset vtable, release buffer, optionally free 0x18-byte object.
-NiTPrimitiveArray* NiTPrimitiveArray::DeletingDtor_TextureFilterMode(char freeFlags /* src: GUESS (medium) */) {
+NiTPrimitiveArray* NiTPrimitiveArray::DeletingDtor_TextureFilterMode(unsigned int freeFlags /* src: GUESS (medium) */) {
     SKD_FN(14152b510);
     Struct_14152b510_self* self /* src: GUESS (high) */ = (Struct_14152b510_self*)this;
     // Reset vtable to the NiTArray base before releasing the buffer at +0x8.
@@ -381,7 +381,7 @@ NiTPrimitiveArray* NiTPrimitiveArray::DeletingDtor_TextureFilterMode(char freeFl
 
 // sub_141551ec0  name: NiTPrimitiveArray<bool>::`scalar deleting destructor'  // src: FO4_PDB (NiTPrimitiveArray<bool>::`scalar deleting destructor', vtable sim 0.68)
 // NiTArray<bool> scalar deleting destructor (size 0x18 when freed).
-NiTPrimitiveArray* NiTPrimitiveArray::DeletingDtor_bool(char freeFlag /* src: GUESS (medium) */) {
+NiTPrimitiveArray* NiTPrimitiveArray::DeletingDtor_bool(unsigned int freeFlag /* src: GUESS (medium) */) {
     SKD_FN(141551ec0);
     Struct_141551ec0_self* self /* src: GUESS (high) */ = (Struct_141551ec0_self*)this;
     // Store the vtable pointer first, then release the owned array at +8.
@@ -395,7 +395,7 @@ NiTPrimitiveArray* NiTPrimitiveArray::DeletingDtor_bool(char freeFlag /* src: GU
 
 // sub_141554be0  name: NiTPrimitiveArray<int * __ptr64>::`scalar deleting destructor'  // src: FO4_PDB (NiTPrimitiveArray<int * __ptr64>::`scalar deleting destructor', tufill sim 0.68)
 // Scalar deleting destructor for NiTArray<int>: sets vtable, releases buffer at +8, optionally frees (size 0x18).
-NiTPrimitiveArray* NiTPrimitiveArray::DeletingDtor_Int(char freeSelf /* src: GUESS (medium) */) {
+NiTPrimitiveArray* NiTPrimitiveArray::DeletingDtor_Int(unsigned int freeSelf /* src: GUESS (medium) */) {
     SKD_FN(141554be0);
     NiTPrimitiveArray* self /* src: GUESS (high) */ = this;
     try {
@@ -428,7 +428,7 @@ NiTPrimitiveArray* NiTPrimitiveArray::DeletingDtor_EffectInput(unsigned int flag
 
 // sub_141554c80  name: NiTPrimitiveArray<ImageSpaceEffectParam * __ptr64>::`scalar deleting destructor'  // src: FO4_PDB (NiTPrimitiveArray<ImageSpaceEffectParam * __ptr64>::`scalar deleting destructor', vtable sim 0.68)
 // NiTArray<ImageSpaceEffectParam*> scalar deleting destructor: reset vtable, destroy storage, optionally free (size 0x18).
-NiTPrimitiveArray* NiTPrimitiveArray::DeletingDtor_ImageSpaceEffectParam(char freeSelf /* src: GUESS (medium) */) {
+NiTPrimitiveArray* NiTPrimitiveArray::DeletingDtor_ImageSpaceEffectParam(unsigned int freeSelf /* src: GUESS (medium) */) {
     SKD_FN(141554c80);
     NiTPrimitiveArray* self /* src: GUESS (high) */ = this;
     try {
@@ -444,7 +444,7 @@ NiTPrimitiveArray* NiTPrimitiveArray::DeletingDtor_ImageSpaceEffectParam(char fr
 
 // sub_141554cd0  name: NiTPrimitiveArray<ImageSpaceTexture * __ptr64>::`scalar deleting destructor'  // src: FO4_PDB (NiTPrimitiveArray<ImageSpaceTexture * __ptr64>::`scalar deleting destructor', vtable sim 0.68)
 // sub_141554cd0: scalar deleting destructor for NiTArray<ImageSpaceTexture*>; frees 0x18 bytes when a2&1.
-NiTPrimitiveArray* NiTPrimitiveArray::DeletingDtor_ImageSpaceTexture(char deleteFlag /* src: GUESS (high) */) {
+NiTPrimitiveArray* NiTPrimitiveArray::DeletingDtor_ImageSpaceTexture(unsigned int deleteFlag /* src: GUESS (high) */) {
     SKD_FN(141554cd0);
     NiTPrimitiveArray* self /* src: GUESS (high) */ = this;
     Struct_141554cd0_base* base = (Struct_141554cd0_base*)self;  // src: GUESS (medium) (same object viewed as bytes for offset writes)

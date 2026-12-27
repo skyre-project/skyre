@@ -114,7 +114,7 @@ __int64 PathingRequestClosestGoal::Read(__int64 arStream /* name src: FO4_PDB */
 
 // sub_1404f38c0  name: PathingRequestClosestGoal::`scalar deleting destructor'  // src: LE_MAP (??_GPathingRequestClosestGoal@@UAEPAXI@Z, matched by vtable slot 0x0 of PathingRequestClosestGoal)
 // sub_1404f38c0: conditional-free(this, size 0x120) epilogue; calls sub_1404f3660(this+0x100) and sub_1404e3290(this); returns this
-PathingRequestClosestGoal* PathingRequestClosestGoal::DeletingDtor(char flags /* src: GUESS (medium) */) {
+PathingRequestClosestGoal* PathingRequestClosestGoal::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1404f38c0);
     // unk100 sits at +0x100; the callee receives its address
     PathingRequestClosestGoal_dtor(&this->goals);

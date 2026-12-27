@@ -7,7 +7,7 @@ extern "C" char DAT_1417e5f20[];
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 
 // sub_14017d950  name: ExtraRegionList::~ExtraRegionList  // src: COMMONLIB (vtable slot 0x0: ~ExtraRegionList() override)
-void** ExtraRegionList::DeletingDtor(char flags /* src: GUESS (high) */) {
+void** ExtraRegionList::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(14017d950);
     ExtraRegionList* self /* src: GUESS (high) */ = this;
     *((void**)self) = BSExtraData_vftable;

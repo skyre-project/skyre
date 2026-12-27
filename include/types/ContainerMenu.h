@@ -70,7 +70,7 @@ struct ContainerMenu : public IMenu {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD long long PostDisplay_140910e50();       // sub_140910e50
     SKD_METHOD void UpdateDroppedItems();               // sub_1409132f0
-    SKD_METHOD ContainerMenu* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_140914e50
+    SKD_METHOD ContainerMenu* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140914e50
     SKD_METHOD void Destruct();                         // sub_14090fdd0
     SKD_METHOD long long OpenContainerMenu(int forceFlag /* src: GUESS (low) */); // sub_140911fb0
     SKD_METHOD void UpdatePlayerInfo();                 // sub_1409129b0

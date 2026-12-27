@@ -358,7 +358,7 @@ void BSPSysHavokUpdateModifier::ProcessClone(long long extra__p /* src: GUESS (l
 
 // sub_140f9e330  name: BSPSysHavokUpdateModifier::`scalar deleting destructor'  // src: LE_MAP (??_GBSPSysHavokUpdateModifier@@UAEPAXI@Z, matched by vtable slot 0x0 of BSPSysHavokUpdateModifier)
 // sub_140f9e330: BSPSysHavokUpdateModifier deleting destructor (clears vptr, releases +0x48 and +0x50, optional free of 0x58 bytes).
-BSPSysHavokUpdateModifier* BSPSysHavokUpdateModifier::DeletingDtor(char freeMemory /* src: GUESS (medium) */) {
+BSPSysHavokUpdateModifier* BSPSysHavokUpdateModifier::DeletingDtor(unsigned int freeMemory /* src: GUESS (medium) */) {
     SKD_FN(140f9e330);
     (*(const BSPSysHavokUpdateModifier_vtbl**)this) = (const BSPSysHavokUpdateModifier_vtbl*)BSPSysHavokUpdateModifier_vftable;
     char* owned48 = (char*)this->collisionObjectHandler;  // src: GUESS (low)

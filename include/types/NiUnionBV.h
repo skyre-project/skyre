@@ -60,7 +60,7 @@ struct NiUnionBV : public NiBoundingVolume {
     SKD_METHOD long long Copy(NiUnionBV* kABV /* name src: FO4_PDB */);     // sub_140f3d9d0
     SKD_METHOD char operator==(NiUnionBV* other /* src: GUESS (medium) */); // sub_140f3dc00
     SKD_METHOD bool operator!=(void* other /* src: GUESS (low) (second volume passed through in rdx) */);        // sub_140f3dca0
-    SKD_METHOD NiUnionBV* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_140f3e2f0
+    SKD_METHOD NiUnionBV* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140f3e2f0
     SKD_METHOD void** Destruct();                       // sub_140f3d600
     SKD_METHOD void RemoveAllBoundingVolumes();         // sub_140f3d7b0
     SKD_METHOD void LoadBinary(NiStream* stream /* src: GUESS (high) */); // sub_140f3d390

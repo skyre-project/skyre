@@ -35,7 +35,7 @@ struct Node_140cede70 {
 
 // sub_14019ed70  name: INIPrefSettingCollection::~INIPrefSettingCollection  // src: COMMONLIB (vtable slot 0x0: ~INIPrefSettingCollection() override)
 // sub_14019ed70: calls sub_14019afb0(this); if (flag & 1) sub_1415a743c(this, 0x128); returns this.
-INIPrefSettingCollection* INIPrefSettingCollection::DeletingDtor(char flags /* src: GUESS (medium) */) {
+INIPrefSettingCollection* INIPrefSettingCollection::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14019ed70);
     SettingCollectionList_Setting_dtor(this);  // src: GUESS (low)
     // bit 0 of flags requests the deleting path (size 0x128)

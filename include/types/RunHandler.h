@@ -41,7 +41,7 @@ struct RunHandler : public HeldStateHandler {
     // flat union member was: const RunHandler_vtbl* vtbl;                  // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD RunHandler* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_1407b1cb0
+    SKD_METHOD RunHandler* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1407b1cb0
     SKD_METHOD void ProcessButton(ButtonEvent* buttonEvent /* src: GUESS (medium) */, Struct_1407b3930* controlsData /* src: GUESS (medium) */);           // sub_1407b3930
 };
 

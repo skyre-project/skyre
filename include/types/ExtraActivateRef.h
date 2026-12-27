@@ -40,7 +40,7 @@ struct ExtraActivateRef : public BSExtraData {
     uint32_t pad24;                           // 24  std::uint32_t
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD void* DeletingDtor(char freeFlag /* src: GUESS (high) */);       // sub_14017c100
+    SKD_METHOD void* DeletingDtor(unsigned int freeFlag /* src: GUESS (high) */);       // sub_14017c100
     SKD_METHOD void* Destruct();                        // sub_140182dc0
     SKD_METHOD int* GetData(TESObjectREFR* apRef /* name src: FO4_PDB */); // sub_140182fb0
     SKD_METHOD unsigned long long IsNotEqual_140183090(BSExtraData* rhs); // sub_140183090

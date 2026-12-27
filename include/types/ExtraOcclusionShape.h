@@ -35,7 +35,7 @@ struct ExtraOcclusionShape : public BSExtraData {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD ExtraOcclusionShape* Construct();           // sub_140184e80
-    SKD_METHOD ExtraOcclusionShape* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_14018f5a0
+    SKD_METHOD ExtraOcclusionShape* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_14018f5a0
 };
 
 static_assert(sizeof(ExtraOcclusionShape) == 0x18, "ExtraOcclusionShape layout");

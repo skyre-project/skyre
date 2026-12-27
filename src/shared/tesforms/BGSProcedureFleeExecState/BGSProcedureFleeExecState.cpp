@@ -797,7 +797,7 @@ after_resize:
 }
 
 // sub_14046d190  name: BGSProcedureFleeExecState::`scalar deleting destructor'  // src: LE_MAP (??_GBGSProcedureFleeExecState@@UAEPAXI@Z, matched by vtable slot 0x0 of BGSProcedureFleeExecState)
-BGSProcedureFleeExecState* BGSProcedureFleeExecState::DeletingDtor(char freeMemory /* src: GUESS (medium) */) {
+BGSProcedureFleeExecState* BGSProcedureFleeExecState::DeletingDtor(unsigned int freeMemory /* src: GUESS (medium) */) {
     SKD_FN(14046d190);
     *(void**)this = BGSProcedureFleeExecState_vftable;
     char* primaryProc = (char*)this->location;  // src: GUESS (low)

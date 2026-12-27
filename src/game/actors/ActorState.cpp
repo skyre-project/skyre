@@ -125,7 +125,7 @@ ActorState* ActorState::Construct() {
 
 // sub_1406e1ad0  name: ActorState::~ActorState  // src: COMMONLIB (vtable slot 0x0: ~ActorState() override)
 // Scalar deleting destructor for IMovementState: set vptr, base dtor, optional delete(this, 0x10).
-ActorState* ActorState::DeletingDtor(char flags /* src: GUESS (medium) */) {
+ActorState* ActorState::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1406e1ad0);
     *((void**)this) = IMovementState_vftable;
     IMovementInterface_dtor_15fa0(this);  // src: GUESS (low)

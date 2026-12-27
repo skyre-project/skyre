@@ -43,7 +43,7 @@ extern "C" void* DAT_1431e7940;
 
 // sub_140449780  name: IAIWorldLocation::`scalar deleting destructor'  // src: LE_MAP (??_GIAIWorldLocation@@UAEPAXI@Z, matched by vtable slot 0x0 of IAIWorldLocation)
 // IAIWorldLocation scalar deleting dtor: set vtable, optional sized delete (flags&1), return this.
-IAIWorldLocation* IAIWorldLocation::DeletingDtor(char flags /* src: GUESS (high) */) {
+IAIWorldLocation* IAIWorldLocation::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(140449780);
     *(void**)this = IAIWorldLocation_vftable;
     if ((flags & 1) != 0)

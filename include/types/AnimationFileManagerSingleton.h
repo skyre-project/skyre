@@ -65,7 +65,7 @@ struct AnimationFileManagerSingleton : public IAnimationClipLoaderSingleton, pub
     SKD_METHOD unsigned Shutdown();                     // sub_140be8460
     SKD_METHOD unsigned int Load(Opaque_140be87d0_hkbContext* hkbContext /* src: GUESS (high) (vtable Load signature) */, hkbClipGenerator* clipGenerator, BSSynchronizedClipGenerator* synchronizedClipGenerator);           // sub_140be87d0
     SKD_METHOD void Unload(char** a2, hkbClipGenerator* a3, BSSynchronizedClipGenerator* synchronizedClipGenerator);           // sub_140be8940
-    SKD_METHOD AnimationFileManagerSingleton* DeletingDtor(char deleteFlag /* src: GUESS (medium) */);       // sub_140beb220
+    SKD_METHOD AnimationFileManagerSingleton* DeletingDtor(unsigned int deleteFlag /* src: GUESS (medium) */);       // sub_140beb220
     SKD_METHOD void* CollectAndProcessScrapList(int mode /* src: GUESS (low) */, IAnimationSetCallbackFunctor* out1 /* src: GUESS (low) */, Opaque_1407dac80_extra* out2 /* src: GUESS (low) */, Opaque_140be81b0_owner* owner /* src: GUESS (medium) */); // sub_140be81b0
     SKD_METHOD void ReleaseAnimationFile(char* obj /* src: GUESS (medium) */); // sub_140be8c20
     SKD_METHOD bool ResolveAndLoadEntry(Struct_140be8cc0** objRef /* src: GUESS (low) */, short resourceHandle /* src: GUESS (medium) */, BSSynchronizedClipGenerator* entryName /* src: GUESS (low) */, unsigned int* key /* src: GUESS (medium) */, int* status /* src: GUESS (high) */); // sub_140be8cc0

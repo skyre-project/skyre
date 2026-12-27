@@ -29,9 +29,9 @@ struct WeightedModifierVisitor {
     // flat union member was: const WeightedModifierVisitor_vtbl* vtbl;     // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD WeightedModifierVisitor* DeletingDtor_BSTSmartPointer(char flags /* src: GUESS (medium) */); // sub_141226be0
-    SKD_METHOD WeightedModifierVisitor* DeletingDtor_MovementVector(char flags /* src: GUESS (low) */); // sub_141226c10
-    SKD_METHOD WeightedModifierVisitor* DeletingDtor_NiPoint3(char flags /* src: GUESS (high) */); // sub_141226c40
+    SKD_METHOD WeightedModifierVisitor* DeletingDtor_BSTSmartPointer(unsigned int flags /* src: GUESS (medium) */); // sub_141226be0
+    SKD_METHOD WeightedModifierVisitor* DeletingDtor_MovementVector(unsigned int flags /* src: GUESS (low) */); // sub_141226c10
+    SKD_METHOD WeightedModifierVisitor* DeletingDtor_NiPoint3(unsigned int flags /* src: GUESS (high) */); // sub_141226c40
 };
 
 static_assert(sizeof(WeightedModifierVisitor) == 0x8, "WeightedModifierVisitor layout");

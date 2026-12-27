@@ -59,7 +59,7 @@ struct MovementTweenerAgentNodeFollower : public MovementTweenerAgent, public IT
     SKD_METHOD __int64 ResolveFormReference();          // sub_1407ab530
     SKD_METHOD long long ReleaseHandler();              // sub_1407ab5f0
     SKD_METHOD __int64 SetFollowNode(__int64* aspNodeToFollow /* name src: FO4_PDB */);           // sub_1407ab8c0
-    SKD_METHOD MovementTweenerAgentNodeFollower* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_1407aba10
+    SKD_METHOD MovementTweenerAgentNodeFollower* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1407aba10
     SKD_METHOD void Destruct();                         // sub_1407ab480
     SKD_METHOD int64_t RegisterWithController_1407ab5c0(MovementControllerAI* a2); // sub_1407ab5c0
     SKD_METHOD char** GetAgentType_1407ab640();         // sub_1407ab640

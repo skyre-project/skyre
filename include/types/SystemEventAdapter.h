@@ -34,7 +34,7 @@ struct SystemEventAdapter : public BSTEventSinkT<BSSystemEvent> {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BSEventNotifyControl ProcessPlatformEvent(BSSystemEvent* eventData /* src: GUESS (low) */); // sub_140651110
-    SKD_METHOD SystemEventAdapter* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_1406511a0
+    SKD_METHOD SystemEventAdapter* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1406511a0
 };
 
 static_assert(sizeof(SystemEventAdapter) == 0x10, "SystemEventAdapter layout");

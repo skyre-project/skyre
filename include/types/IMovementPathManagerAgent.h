@@ -39,7 +39,7 @@ struct IMovementPathManagerAgent : public IPipelineStageInterface {
     // flat union member was: const IMovementPathManagerAgent_vtbl* vtbl;   // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD IMovementPathManagerAgent* DeletingDtor(char flags /* src: GUESS (low) (bit 0 gates a follow-up call) */);       // sub_1411d2c10
+    SKD_METHOD IMovementPathManagerAgent* DeletingDtor(unsigned int flags /* src: GUESS (low) (bit 0 gates a follow-up call) */);       // sub_1411d2c10
 };
 
 static_assert(sizeof(IMovementPathManagerAgent) == 0x8, "IMovementPathManagerAgent layout");

@@ -755,7 +755,7 @@ long long MovementPathManagerAgentStaticAvoider::LoadGame(PathingStreamLoadGame*
 }
 
 // sub_14121d370  name: MovementPathManagerAgentStaticAvoider::~MovementPathManagerAgentStaticAvoider  // src: GUESS (confidence: medium) (dtor body: resets vptrs, releases members, frees if flags&1)
-MovementPathManagerAgentStaticAvoider* MovementPathManagerAgentStaticAvoider::DeletingDtor(char flags /* src: GUESS (medium) */) {
+MovementPathManagerAgentStaticAvoider* MovementPathManagerAgentStaticAvoider::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14121d370);
     (*(void**)this) = MovementPathManagerAgentStaticAvoider_vftable;
     this->__vftable_IMovementPathManagerAgent_ = MovementPathManagerAgentStaticAvoider_vftable_IMovementPathManagerAgent;

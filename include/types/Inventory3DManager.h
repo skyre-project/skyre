@@ -78,7 +78,7 @@ struct Inventory3DManager : public BSTSingletonSDM, public MenuEventHandler {
     SKD_METHOD bool IsObjectDisplayable(int* obj /* src: GUESS (low) */); // sub_14093e530
     SKD_METHOD char ProcessThumbstick(Struct_14093e5a0* src /* src: GUESS (medium) */);             // sub_14093e5a0
     SKD_METHOD char ProcessMouseMove(Struct_14093e620* mouseDelta /* src: GUESS (low) */); // sub_14093e620
-    SKD_METHOD Inventory3DManager* DeletingDtor(char deleteFlag /* src: GUESS (high) */);       // sub_14093f730
+    SKD_METHOD Inventory3DManager* DeletingDtor(unsigned int deleteFlag /* src: GUESS (high) */);       // sub_14093f730
     SKD_METHOD void AddLoadedModel(TESForm* src /* src: GUESS (low) */, TESForm* param3 /* src: GUESS (low) */, void** nodeSlot /* src: GUESS (medium) */); // sub_14093e720
     SKD_METHOD void FinishItemLoadTask();               // sub_14093ed30
     SKD_METHOD void UpdateZoom();                       // sub_14093efe0

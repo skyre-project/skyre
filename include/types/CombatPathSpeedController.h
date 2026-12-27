@@ -35,7 +35,7 @@ struct CombatPathSpeedController : public CombatObject {
     // flat union member was: const CombatPathSpeedController_vtbl* vtbl;   // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD CombatPathSpeedController* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_140888790
+    SKD_METHOD CombatPathSpeedController* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140888790
 };
 
 static_assert(sizeof(CombatPathSpeedController) == 0x10, "CombatPathSpeedController layout");

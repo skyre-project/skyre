@@ -46,7 +46,7 @@ struct CombatTargetSelectorStandard : public CombatTargetSelector {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD CombatTargetSelectorStandard* Construct(void* apCombatController /* name src: FO4_PDB */, unsigned int aePriority /* name src: FO4_PDB */);           // sub_140861fc0
     SKD_METHOD unsigned* GetTarget(uint32_t* out /* src: GUESS (medium) */); // sub_140862040
-    SKD_METHOD CombatTargetSelectorStandard* DeletingDtor(unsigned char flags /* src: GUESS (medium) */);       // sub_140862bd0
+    SKD_METHOD CombatTargetSelectorStandard* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140862bd0
     SKD_METHOD bool IsValidTarget(Actor* actor /* src: GUESS (medium) */, Character* obj /* src: GUESS (medium) */, BGSEncounterZone* ctx /* src: GUESS (low) */); // sub_1408629a0
     SKD_METHOD unsigned GetObjectType_140863330();      // sub_140863330
 };

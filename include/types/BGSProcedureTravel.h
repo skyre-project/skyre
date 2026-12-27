@@ -74,7 +74,7 @@ struct BGSProcedureTravel : public BGSProcedureTyped {
     SKD_METHOD char InitExecState(void* arContext /* name src: FO4_PDB */);         // sub_1404880c0
     SKD_METHOD void InitActorLocation(Struct_140488150* arContext /* name src: FO4_PDB */, BGSVisitProceduresInitActorLocation* arVisitor /* name src: FO4_PDB */); // sub_140488150
     SKD_METHOD char InitActorAnimPose(Struct_140488210* arContext /* name src: FO4_PDB */); // sub_140488210
-    SKD_METHOD BGSProcedureTravel* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_140489fa0
+    SKD_METHOD BGSProcedureTravel* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140489fa0
     static SKD_METHOD long long InitSDM();              // sub_1404882b0
 };
 

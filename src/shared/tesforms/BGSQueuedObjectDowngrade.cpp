@@ -101,7 +101,7 @@ void BGSQueuedObjectDowngrade::Cancel_14051b3b0() {
 }
 
 // sub_14051c1a0  name: BGSQueuedObjectDowngrade::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of BGSQueuedTerrainUpdate; 3 of 3 other functions with a known name in this slot have it; the LE vtable of the class too)
-BGSQueuedObjectDowngrade* BGSQueuedObjectDowngrade::DeletingDtor(char flags /* src: GUESS (medium) */) {
+BGSQueuedObjectDowngrade* BGSQueuedObjectDowngrade::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14051c1a0);
     Struct_14051b2f0* refObj = this->newBlock;  // src: GUESS (medium)
     if (refObj) {

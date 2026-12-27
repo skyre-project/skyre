@@ -49,7 +49,7 @@ struct BSPortalGraphEntry : public NiRefObject {
     SKD_METHOD void ClearVisibility();                  // sub_140fd96a0
     SKD_METHOD void AddVisibilityToMap(BSMultiBoundRoom* a, void* b); // sub_140fd98a0
     SKD_METHOD long long GetVisibilityFromMap(NiNode* key /* src: GUESS (medium) */);     // sub_140fd9900
-    SKD_METHOD BSPortalGraphEntry* DeletingDtor(char a2);       // sub_140fdb1f0
+    SKD_METHOD BSPortalGraphEntry* DeletingDtor(unsigned int a2);       // sub_140fdb1f0
     SKD_METHOD char GetHasSharedVisibleRoom(BSPortalGraphEntry* other /* src: GUESS (medium) */); // sub_140fd97a0
     SKD_METHOD unsigned long long SetRoomRoot(volatile long* newRoot /* src: GUESS (medium) */); // sub_140fd9500
     SKD_METHOD void AddRoomToAccumList(BSMultiBoundRoom* obj /* src: GUESS (medium) object being added */); // sub_140fd95c0

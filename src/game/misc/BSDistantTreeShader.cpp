@@ -238,7 +238,7 @@ long long BSDistantTreeShader::SetupGeometry(Struct_141559470* treeData /* src: 
 
 // sub_1415596b0  name: BSDistantTreeShader::~BSDistantTreeShader  // src: FNV_XBOX_PDB (vtable slot 0x0 of BSDistantTreeShader, by order between named slots)
 // BSDistantTreeShader ctor (vptrs at +0/+0x10/+0x18, clears DAT_143486710); optional delete(0x90) if flag&1
-BSDistantTreeShader* BSDistantTreeShader::DeletingDtor(char flags /* src: GUESS (medium) */) {
+BSDistantTreeShader* BSDistantTreeShader::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1415596b0);
     (*(void**)this) = BSDistantTreeShader_vftable;
     (*(void**)&static_cast<NiBoneMatrixSetterI&>(*this)) = BSDistantTreeShader_vftable_NiBoneMatrixSetterI;

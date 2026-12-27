@@ -83,7 +83,7 @@ BSImagespaceShaderBlur7* BSImagespaceShaderBlur7::Construct() {
 
 // sub_141507e80  name: BSImagespaceShaderBlur7::`scalar deleting destructor'  // src: FO4_PDB (BSImagespaceShaderBlur7::`scalar deleting destructor', vtinherit sim 0.74)
 // sub_141507e80: call sub_1415647f0(this); if (flag & 1) sub_1415a743c(this, 0x1a8); return this.
-BSImagespaceShaderBlur7* BSImagespaceShaderBlur7::DeletingDtor(char flag /* src: GUESS (high) */) {
+BSImagespaceShaderBlur7* BSImagespaceShaderBlur7::DeletingDtor(unsigned int flag /* src: GUESS (high) */) {
     SKD_FN(141507e80);
   // base-class teardown runs first, then the optional sized free
   this->Destruct_1415647f0();

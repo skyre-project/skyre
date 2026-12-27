@@ -195,7 +195,7 @@ bool NiCapsuleBV::operator!=(NiCapsuleBV* other /* src: GUESS (medium) */) {
 
 // sub_140f39b10  name: NiCapsuleBV::`scalar deleting destructor'  // src: FO4_PDB (NiCapsuleBV::`scalar deleting destructor', vtable sim 0.73)
 // NiBoundingVolume scalar deleting destructor (vtable store, optional sized free, return this)
-NiCapsuleBV* NiCapsuleBV::DeletingDtor(char freeMemory /* src: GUESS (medium) */) {
+NiCapsuleBV* NiCapsuleBV::DeletingDtor(unsigned int freeMemory /* src: GUESS (medium) */) {
     SKD_FN(140f39b10);
     (*(const NiCapsuleBV_vtbl**)this) = (const NiCapsuleBV_vtbl*)NiBoundingVolume_vftable;
     // bit 0 requests freeing the object; 0x40 is sizeof(NiCapsuleBV)

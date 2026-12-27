@@ -165,7 +165,7 @@ struct NiStream {
     SKD_METHOD unsigned ReadMultipleLinkIDs();          // sub_140ee51a0
     static SKD_METHOD void UnregisterPostProcessFunction(void* a1__p); // sub_140ee57a0
     SKD_METHOD void LoadObjectGroups();                 // sub_140ee7e50
-    SKD_METHOD NiStream* Destruct_140ee9550(char flags); // sub_140ee9550
+    SKD_METHOD NiStream* Destruct_140ee9550(unsigned int flags); // sub_140ee9550
     SKD_METHOD bool LoadStream_140ee6190();             // sub_140ee6190
     SKD_METHOD void FreeLoadData();                     // sub_140ee7040
     SKD_METHOD void SaveRTTI();                         // sub_140ee7560

@@ -233,7 +233,7 @@ void BGSDecalNode::OnVisible(NiCullingProcess* process, int32_t alphaGroupIndex)
 
 // sub_1402039d0  name: BGSDecalNode::~BGSDecalNode  // src: COMMONLIB (vtable slot 0x0: ~BGSDecalNode() override)
 // BGSDecalNode-style destructor: reset vptr, release child array entries, base cleanup, optional sized free.
-BGSDecalNode* BGSDecalNode::DeletingDtor(char freeSelf /* src: GUESS (medium) */) {
+BGSDecalNode* BGSDecalNode::DeletingDtor(unsigned int freeSelf /* src: GUESS (medium) */) {
     SKD_FN(1402039d0);
     (*(void**)this) = BGSDecalNode_vftable;
     unsigned count = this->decals.size;  // src: GUESS (high)

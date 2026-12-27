@@ -19,7 +19,7 @@ extern "C" float DAT_141b5be28;
 
 // sub_140257170  name: TESRegionNoiseFunction::`scalar deleting destructor'  // src: FO4_PDB (TESRegionNoiseFunction::`scalar deleting destructor', vtable sim 0.73)
 // TESRegionNoiseFunction scalar deleting dtor: set vptr; if (flags & 1) delete(this, 16); return this.
-TESRegionNoiseFunction* TESRegionNoiseFunction::DeletingDtor(char flags /* src: GUESS (medium) */) {
+TESRegionNoiseFunction* TESRegionNoiseFunction::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140257170);
     *(void**)this = TESRegionNoiseFunction_vftable;
     // bit 0 set: free the object (scalar deleting dtor)

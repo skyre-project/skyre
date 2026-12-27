@@ -35,7 +35,7 @@ struct ExtraCellAcousticSpace : public BSExtraData {
     BGSAcousticSpace* space;                  // 10
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD void** DeletingDtor(char deleteFlags /* src: GUESS (medium) */);       // sub_14017c4a0
+    SKD_METHOD void** DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */);       // sub_14017c4a0
 };
 
 static_assert(sizeof(ExtraCellAcousticSpace) == 0x18, "ExtraCellAcousticSpace layout");

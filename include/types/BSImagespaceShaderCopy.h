@@ -50,7 +50,7 @@ struct BSImagespaceShaderCopy : public BSImagespaceShader {
     // flat union member was: const BSImagespaceShaderCopy_vtbl* vtbl;      // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BSImagespaceShaderCopy* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_1415080c0
+    SKD_METHOD BSImagespaceShaderCopy* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1415080c0
 };
 
 static_assert(sizeof(BSImagespaceShaderCopy) == 0x1A8, "BSImagespaceShaderCopy layout");

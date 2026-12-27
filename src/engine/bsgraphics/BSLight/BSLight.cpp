@@ -655,7 +655,7 @@ char BSLight::SetLight(NiLight* light /* src: GUESS (high) */) {
 
 // sub_141578840  name: BSLight::~BSLight  // src: COMMONLIB (vtable slot 0x0: ~BSLight() override)
 // sub_141578840: calls sub_141575af0(a1); if (a2 & 1) sub_1415a743c(a1, 0x140); returns a1.
-BSLight* BSLight::DeletingDtor(char a2) {
+BSLight* BSLight::DeletingDtor(unsigned int a2) {
     SKD_FN(141578840);
   this->Destruct();
   if ((a2 & 1) != 0)

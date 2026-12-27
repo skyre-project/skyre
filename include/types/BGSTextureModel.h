@@ -36,7 +36,7 @@ struct BGSTextureModel : public TESModel {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BGSTextureModel* Construct();            // sub_1403eafb0
-    SKD_METHOD BGSTextureModel* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_1403eb800
+    SKD_METHOD BGSTextureModel* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1403eb800
 };
 
 static_assert(sizeof(BGSTextureModel) == 0x28, "BGSTextureModel layout");

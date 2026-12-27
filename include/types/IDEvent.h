@@ -36,7 +36,7 @@ struct IDEvent : public InputEvent {
     uint32_t pad24;                           // 24  std::uint32_t
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD IDEvent* DeletingDtor(char deleteFlags /* src: GUESS (medium) */);       // sub_1407b1b10
+    SKD_METHOD IDEvent* DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */);       // sub_1407b1b10
 };
 
 static_assert(sizeof(IDEvent) == 0x28, "IDEvent layout");

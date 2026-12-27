@@ -71,7 +71,7 @@ struct TurnUndeadEffect : public DemoralizeEffect {
     // flat union member was: const TurnUndeadEffect_vtbl* vtbl;            // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD TurnUndeadEffect* DeletingDtor(char flags /* src: GUESS (medium) delete flag bit 0 */);       // sub_1405e5bb0
+    SKD_METHOD TurnUndeadEffect* DeletingDtor(unsigned int flags /* src: GUESS (medium) delete flag bit 0 */);       // sub_1405e5bb0
     static SKD_METHOD bool CheckTarget_1405e5720(MagicTargetRefHandle* arArgs /* name src: FO4_PDB */); // sub_1405e5720
 };
 

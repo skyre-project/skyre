@@ -106,7 +106,7 @@ unsigned int ActorValueMeter::ProcessMessage_140937e70(UIMessage* message /* src
 
 // sub_14093bc00  name: ActorValueMeter::~ActorValueMeter  // src: COMMONLIB (vtable slot 0x0: ~ActorValueMeter() override)
 // sub_14093bc00: tears down sub-objects at +0x38/+0x30/+0x28, calls sub_14093ba60, optional free if flag bit0 set; returns this.
-ActorValueMeter* ActorValueMeter::DeletingDtor(char a2) {
+ActorValueMeter* ActorValueMeter::DeletingDtor(unsigned int a2) {
     SKD_FN(14093bc00);
     BSFixedString_Release(&this->fadeOutName);
     BSFixedString_Release(&this->setBlinkingName);

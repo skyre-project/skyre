@@ -50,7 +50,7 @@ struct BSIMusicType {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void Destruct();                         // sub_1403285e0
-    SKD_METHOD BSIMusicType* DeletingDtor(unsigned char flags /* src: GUESS (medium) */);       // sub_140328770
+    SKD_METHOD BSIMusicType* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140328770
     SKD_METHOD void DoPlay_1411b4580();                 // sub_1411b4580
     SKD_METHOD void DoPause_1411b4590();                // sub_1411b4590
     SKD_METHOD void DoFinish_1411b45a0();               // sub_1411b45a0

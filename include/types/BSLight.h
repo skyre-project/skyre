@@ -83,7 +83,7 @@ struct BSLight : public NiRefObject {
     SKD_METHOD void AddObjectCullVis(long long* node /* src: GUESS (low) */, long long* visitor /* src: GUESS (low) */, char recurse /* src: GUESS (low) */);        // sub_141576490
     SKD_METHOD void RemoveAllGeometry();                // sub_141576870
     SKD_METHOD bool BoundWithinLightRadius(float* point /* src: GUESS (medium) */, long long* obj__p /* src: GUESS (medium) */, float t /* src: GUESS (low) */);   // sub_1415768e0
-    SKD_METHOD BSLight* DeletingDtor(char a2);          // sub_141578840
+    SKD_METHOD BSLight* DeletingDtor(unsigned int a2);          // sub_141578840
     SKD_METHOD BSLight* Construct();                    // sub_141575930
     SKD_METHOD float CalculateLuminance(float* worldPos /* src: GUESS (medium) */, char* other /* src: GUESS (low) */); // sub_141576ca0
     SKD_METHOD void ClearGeometryList();                // sub_141577170

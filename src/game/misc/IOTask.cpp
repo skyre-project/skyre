@@ -11,7 +11,7 @@ extern "C" volatile long DAT_14331f57c;
 
 // sub_14019bf20  name: IOTask::~IOTask  // src: COMMONLIB (vtable slot 0x0: ~IOTask() override)
 // Scalar deleting destructor: runs base dtor, frees with size 0x18 if bit 0 of flag set, returns this.
-IOTask* IOTask::DeletingDtor(char deleteFlags /* src: GUESS (medium) */) {
+IOTask* IOTask::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(14019bf20);
     BSTask_dtor_c26b0(this);  // src: GUESS (low)
     if ((deleteFlags & 1) != 0)  // bit 0 requests freeing the object itself

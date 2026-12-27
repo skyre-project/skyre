@@ -160,7 +160,7 @@ struct BSWaterShaderProperty : public BSShaderProperty {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BSWaterShaderProperty* Construct_14152c530();           // sub_14152c530
     SKD_METHOD void** Destruct();                       // sub_14152c600
-    SKD_METHOD BSWaterShaderProperty* DeletingDtor(char deleteFlags /* src: GUESS (high) */);       // sub_14152d450
+    SKD_METHOD BSWaterShaderProperty* DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */);       // sub_14152d450
     SKD_METHOD BSRenderPass* GetOrCreateRenderPass(BSTriShape* ctx /* src: GUESS (low) */); // sub_14152cec0
     SKD_METHOD BSRenderPass* GetOrCreateRenderPass_14152cfb0(BSTriShape* shaderInput /* src: GUESS (low) */); // sub_14152cfb0
     SKD_METHOD void* GetSimpleRenderPassArray(BSGeometry* obj);   // sub_14152d0a0

@@ -15,7 +15,7 @@ struct BSScript___A0xd7688862__LinkerConvertTypeFunctor {
     virtual ~BSScript___A0xd7688862__LinkerConvertTypeFunctor(); // slot 000 (no vtable struct)
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BSScript___A0xd7688862__LinkerConvertTypeFunctor* sub_1414e3e00(unsigned char flags /* src: GUESS (medium) */); // sub_1414e3e00
+    SKD_METHOD BSScript___A0xd7688862__LinkerConvertTypeFunctor* sub_1414e3e00(unsigned int flags /* src: GUESS (medium) */); // sub_1414e3e00
 };
 
 static_assert(sizeof(BSScript___A0xd7688862__LinkerConvertTypeFunctor) == 0x8, "BSScript___A0xd7688862__LinkerConvertTypeFunctor layout");

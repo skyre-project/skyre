@@ -229,7 +229,7 @@ void BGSProcedureFlightGrabExecState::LoadGame(BGSLoadGameBuffer* src /* src: GU
 }
 
 // sub_14046e780  name: BGSProcedureFlightGrabExecState::`scalar deleting destructor'  // src: LE_MAP (??_GBGSProcedureFlightGrabExecState@@UAEPAXI@Z, matched by vtable slot 0x0 of BGSProcedureFlightGrabExecState)
-BGSProcedureFlightGrabExecState* BGSProcedureFlightGrabExecState::DeletingDtor(char flags /* src: GUESS (high) */) {
+BGSProcedureFlightGrabExecState* BGSProcedureFlightGrabExecState::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(14046e780);
     (*(void**)this) = BGSProcedureFlightGrabExecState_vftable;
     Struct_14046e780_holder* holder = (Struct_14046e780_holder*)this->pathRequest;  // src: GUESS (medium) (refcounted holder released below)

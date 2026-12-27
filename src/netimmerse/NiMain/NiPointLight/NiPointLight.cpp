@@ -253,7 +253,7 @@ NiPointLight* NiPointLight::Construct_140efe4e0() {
 
 // sub_140efe5f0  name: NiPointLight::~NiPointLight  // src: COMMONLIB (vtable slot 0x0: ~NiPointLight() override)
 // sub_140efe5f0: scalar deleting destructor for a 0x150-byte object (runs base dtor, frees if flags&1), returns this.
-NiPointLight* NiPointLight::DeletingDtor(char a2) {
+NiPointLight* NiPointLight::DeletingDtor(unsigned int a2) {
     SKD_FN(140efe5f0);
     NiLight_dtor_ed1f0((void**)this);
     if ((a2 & 1) != 0)

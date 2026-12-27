@@ -172,7 +172,7 @@ struct BSLightingShaderProperty : public BSShaderProperty {
     SKD_METHOD unsigned int LinkObject_141518970(NiStream* kStream /* name src: FO4_PDB */); // sub_141518970
     SKD_METHOD BSLightingShaderProperty* Construct();           // sub_141518dd0
     SKD_METHOD void** Destruct();                       // sub_141518fc0
-    SKD_METHOD void* DeletingDtor(char freeFlag /* src: GUESS (medium) */);       // sub_14151d350
+    SKD_METHOD void* DeletingDtor(unsigned int freeFlag /* src: GUESS (medium) */);       // sub_14151d350
     SKD_METHOD void FlushPendingFlags();                // sub_141519380
     SKD_METHOD __int64 RegisterFlagVariants(unsigned int flags /* src: GUESS (medium) */); // sub_14151d0d0
     static SKD_METHOD void* FindPerPixelLighting(NiNode* self); // sub_1415199b0

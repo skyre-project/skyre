@@ -136,7 +136,7 @@ void MovementHandlerAgentStairsHelper::UpdateSmallDelta(void** arUpdateData /* n
 
 // sub_1407a68e0  name: MovementHandlerAgentStairsHelper::`scalar deleting destructor'  // src: LE_MAP (??_GMovementHandlerAgentStairsHelper@@UAEPAXI@Z, matched by vtable slot 0x0 of MovementHandlerAgentStairsHelper)
 // sub_1407a68e0: MovementHandlerAgentStairsHelper ctor (vptrs at +0 and +0x18), optional sized free (size 0x30) when bit0 of flag is set.
-MovementHandlerAgentStairsHelper* MovementHandlerAgentStairsHelper::DeletingDtor(char flags /* src: GUESS (medium) */) {
+MovementHandlerAgentStairsHelper* MovementHandlerAgentStairsHelper::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1407a68e0);
     (*(void**)(this)) = MovementHandlerAgentStairsHelper_vftable;
     this->__vftable_IMovementHandlerAgent_ = MovementHandlerAgentStairsHelper_vftable_IMovementHandlerAgent;

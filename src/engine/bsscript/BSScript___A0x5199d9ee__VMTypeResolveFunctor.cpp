@@ -149,7 +149,7 @@ unsigned int BSScript___A0x5199d9ee__VMTypeResolveFunctor::ResolveTypeName(const
 
 // sub_1414a1560  name: BSScript::`anonymous namespace'::VMTypeResolveFunctor::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of BSScript::UnlinkedTypes::Function::ConvertTypeFunctor; the LE vtable of the class has the same number of slots and this function there)
 // sub_1414a1560: call sub_1414d9810(a1); if (a2 & 1) call sub_1415a743c(a1, 0x10); return a1
-void* BSScript___A0x5199d9ee__VMTypeResolveFunctor::ScalarDeletingDestructor(char flags /* src: GUESS (low) */) {
+void* BSScript___A0x5199d9ee__VMTypeResolveFunctor::ScalarDeletingDestructor(unsigned int flags /* src: GUESS (low) */) {
     SKD_FN(1414a1560);
     BSScript___A0x5199d9ee__MTypeResolveFunctor* self /* src: GUESS (low) */ = (BSScript___A0x5199d9ee__MTypeResolveFunctor*)this;
     BSScript_UnlinkedTypes_Function_ConvertTypeFunctor_dtor_d9810(self);  // src: GUESS (low)

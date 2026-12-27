@@ -104,7 +104,7 @@ BSImagespaceShaderDoubleVision* BSImagespaceShaderDoubleVision::Construct() {
 
 // sub_141508340  name: BSImagespaceShaderDoubleVision::`scalar deleting destructor'  // src: FO4_PDB (BSImagespaceShaderDoubleVision::`scalar deleting destructor', vtinherit sim 0.74)
 // sub_141508340: call init helper; if (flag&1) call sub_1415a743c(this, 0x1a8); return this
-BSImagespaceShaderDoubleVision* BSImagespaceShaderDoubleVision::DeletingDtor(char flags /* src: GUESS (medium) */) {
+BSImagespaceShaderDoubleVision* BSImagespaceShaderDoubleVision::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(141508340);
     this->Destruct_1415647f0();
     if ((flags & 1) != 0)

@@ -106,7 +106,7 @@ struct ImageSpaceModifierInstanceForm : public ImageSpaceModifierInstance {
     SKD_METHOD ImageSpaceModifierInstanceForm* Construct_1402a3560(); // sub_1402a3560
     SKD_METHOD long long * Trigger(float strength /* src: GUESS (low) */, BSFadeNode* extraData /* src: GUESS (low) */); // sub_1402a3940
     SKD_METHOD void** Destruct();                       // sub_1402a5350
-    SKD_METHOD ImageSpaceModifierInstanceForm* DeletingDtor(char freeFlag /* src: GUESS (medium) */);       // sub_1402a55a0
+    SKD_METHOD ImageSpaceModifierInstanceForm* DeletingDtor(unsigned int freeFlag /* src: GUESS (medium) */);       // sub_1402a55a0
     SKD_METHOD void Stop();                             // sub_1402a3dd0
     SKD_METHOD ImageSpaceModifierInstanceForm* Construct_1402a35b0(TESImageSpaceModifier* imod /* src: GUESS (high) */, float age /* src: GUESS (high) */, float strength /* src: GUESS (high) */, NiAVObject* target /* src: GUESS (high) */); // sub_1402a35b0
     SKD_METHOD char StartTransition(TESImageSpaceModifier* apMod /* name src: FO4_PDB */, float afTransitionTime /* name src: FO4_PDB */, float afStrength /* name src: FO4_PDB */, volatile long* apTarget /* name src: FO4_PDB */); // sub_1402a36d0

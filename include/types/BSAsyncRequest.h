@@ -24,20 +24,20 @@ struct BSAsyncRequest {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BSAsyncRequest* DeletingDtor_BNetResult_UInt64_ContentIdResolution(int flags /* src: GUESS (medium) */); // sub_141282840
-    SKD_METHOD BSAsyncRequest* DeletingDtor_BNetResult_UInt64_BSUserContent_BSTArrayHeapAllocator(char freeFlag /* src: GUESS (medium) */); // sub_1412828b0
+    SKD_METHOD BSAsyncRequest* DeletingDtor_BNetResult_UInt64_BSUserContent_BSTArrayHeapAllocator(unsigned int freeFlag /* src: GUESS (medium) */); // sub_1412828b0
     SKD_METHOD BSAsyncRequest* DeletingDtor_BNetResult_UInt64_char(int flags /* src: GUESS (medium) */); // sub_141282920
-    SKD_METHOD BSAsyncRequest* DeletingDtor_BNetResult_UInt64_BSContentId(char flags /* src: GUESS (low) */); // sub_141282990
+    SKD_METHOD BSAsyncRequest* DeletingDtor_BNetResult_UInt64_BSContentId(unsigned int flags /* src: GUESS (low) */); // sub_141282990
     SKD_METHOD long long Destruct_141283590();          // sub_141283590
     SKD_METHOD long long sub_1412835d0();               // sub_1412835d0
     SKD_METHOD long long ReleaseOwnedHandler();         // sub_141283610
     SKD_METHOD void sub_141283650();                    // sub_141283650
-    SKD_METHOD BSAsyncRequest* DeletingDtor_BNetResult_UInt64_BNetStreamStatus(char flags /* src: GUESS (low) */); // sub_141294350
+    SKD_METHOD BSAsyncRequest* DeletingDtor_BNetResult_UInt64_BNetStreamStatus(unsigned int flags /* src: GUESS (low) */); // sub_141294350
     SKD_METHOD long long sub_1412947c0();               // sub_1412947c0
-    SKD_METHOD BSAsyncRequest* DeletingDtor_BNetResult_unsigned__int64(char flags /* src: GUESS (low) */); // sub_14129a140
+    SKD_METHOD BSAsyncRequest* DeletingDtor_BNetResult_unsigned__int64(unsigned int flags /* src: GUESS (low) */); // sub_14129a140
     SKD_METHOD __int64 sub_14129a820();                 // sub_14129a820
-    SKD_METHOD BSAsyncRequest* DeletingDtor_BNetResult_UInt64_BSEntitlement(char flags /* src: GUESS (low) */); // sub_1412acea0
-    SKD_METHOD BSAsyncRequest* DeletingDtor_BNetResult_UInt64_BSLegalDocument(char flag /* src: GUESS (medium) (tested with &1 to decide the optional free) */); // sub_1412acf10
-    SKD_METHOD BSAsyncRequest* DeletingDtor_BNetResult_UInt64_int(char flags /* src: GUESS (medium) */); // sub_1412acf80
+    SKD_METHOD BSAsyncRequest* DeletingDtor_BNetResult_UInt64_BSEntitlement(unsigned int flags /* src: GUESS (low) */); // sub_1412acea0
+    SKD_METHOD BSAsyncRequest* DeletingDtor_BNetResult_UInt64_BSLegalDocument(unsigned int flag /* src: GUESS (medium) (tested with &1 to decide the optional free) */); // sub_1412acf10
+    SKD_METHOD BSAsyncRequest* DeletingDtor_BNetResult_UInt64_int(unsigned int flags /* src: GUESS (medium) */); // sub_1412acf80
     SKD_METHOD BSAsyncRequest* DeletingDtor_BNetResult_UInt64_Char(unsigned int flags /* src: GUESS (medium) */); // sub_1412acff0
     SKD_METHOD long long sub_1412ae420();               // sub_1412ae420
     SKD_METHOD long long sub_1412ae460();               // sub_1412ae460

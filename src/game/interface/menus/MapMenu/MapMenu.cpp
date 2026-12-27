@@ -2082,7 +2082,7 @@ long long MapMenu::OnWorldStateEnter() {
 
 // sub_14099f950  name: MapMenu::~MapMenu  // src: COMMONLIB (vtable slot 0x0: ~MapMenu() override)
 // sub_14099f950: conditional dispatch on flag bits (bit0 gates, bit2 selects vtable +0x60 vs sub_141177a80), returns arg.
-MapMenu* MapMenu::DeletingDtor(char flags /* src: GUESS (medium) */) {
+MapMenu* MapMenu::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14099f950);
     try {
         this->Destruct();

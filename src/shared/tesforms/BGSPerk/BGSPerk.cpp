@@ -451,7 +451,7 @@ int BGSPerk::BuildDescriptionString(char* dst /* src: GUESS (medium) */, unsigne
 
 // sub_1403981e0  name: BGSPerk::~BGSPerk  // src: COMMONLIB (vtable slot 0x0: ~BGSPerk() override)
 // BGSPerk-style object teardown: reset vtables, release array at +0x60, sub-objects, optional delete (a2&1).
-void* BGSPerk::DeletingDtor(char flags /* src: GUESS (medium) */) {
+void* BGSPerk::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1403981e0);
     BGSPerk* base = this;  // src: GUESS (medium) object base for field offsets
     (*(void**)this) = BGSPerk_vftable;

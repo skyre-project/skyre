@@ -36,7 +36,7 @@ struct ExtraLeveledCreature : public BSExtraData {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD ExtraLeveledCreature* Construct();           // sub_140180fe0
-    SKD_METHOD void* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_14018f440
+    SKD_METHOD void* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_14018f440
 };
 
 static_assert(sizeof(ExtraLeveledCreature) == 0x20, "ExtraLeveledCreature layout");

@@ -48,7 +48,7 @@ struct BSResource__CacheDrive__Op : public BSIntrusiveRefCounted {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void Destruct_14063cab0();               // sub_14063cab0
-    SKD_METHOD BSResource__CacheDrive__Op* Destruct_14063ce50(char flags /* src: GUESS (high) */); // sub_14063ce50
+    SKD_METHOD BSResource__CacheDrive__Op* Destruct_14063ce50(unsigned int flags /* src: GUESS (high) */); // sub_14063ce50
 };
 
 static_assert(sizeof(BSResource__CacheDrive__Op) == 0x48, "BSResource__CacheDrive__Op layout");

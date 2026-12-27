@@ -56,7 +56,7 @@ struct PathingRequestFlyAction : public PathingRequestFly {
     SKD_METHOD PathingRequestFlyAction* Construct_1404f58b0(); // sub_1404f58b0
     SKD_METHOD PathingRequestFlyAction* Construct_1404f5940(PathingRequestFlyAction* other /* src: GUESS (high) */); // sub_1404f5940
     SKD_METHOD unsigned GetStaticTypeID();              // sub_1404f5ac0
-    SKD_METHOD PathingRequestFlyAction* DeletingDtor(char flags /* src: GUESS (medium) */);           // sub_1404f5ec0
+    SKD_METHOD PathingRequestFlyAction* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);           // sub_1404f5ec0
     SKD_METHOD void* sub_1404f5a00(PathingRequestFlyAction* handler /* src: FO4_PDB */ /* src: GUESS (low) */); // sub_1404f5a00
     static SKD_METHOD int GetClassType_1404f5b00();     // sub_1404f5b00
     SKD_METHOD void Write_1404f5b40(void* object__p);   // sub_1404f5b40

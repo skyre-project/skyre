@@ -2427,7 +2427,7 @@ long long Explosion::Release3DRelatedData() {
 
 // sub_1407e9ca0  name: Explosion::~Explosion  // src: COMMONLIB (vtable slot 0x0: ~Explosion() override)
 // Deleting-dtor style wrapper: base teardown via sub_1407e4090, then optional free(this, 0x148) when flag bit0 is set; returns this.
-Explosion* Explosion::DeletingDtor(char a2) {
+Explosion* Explosion::DeletingDtor(unsigned int a2) {
     SKD_FN(1407e9ca0);
     this->ReleaseMembers();
     if ((a2 & 1) != 0)

@@ -40,7 +40,7 @@ struct RagdollFurnitureListener : public hkpContactListener, public hkpEntityLis
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void contactPointCallback(Struct_140403a50* ctx /* src: GUESS (medium) */); // sub_140403a50
-    SKD_METHOD RagdollFurnitureListener* DeletingDtor(char flags /* src: GUESS (low) */);       // sub_140403e10
+    SKD_METHOD RagdollFurnitureListener* DeletingDtor(unsigned int flags /* src: GUESS (low) */);       // sub_140403e10
     SKD_METHOD void AddListenerToScene(BSFadeNode* target /* src: GUESS (low) */); // sub_140403db0
     SKD_METHOD void sub_140403de0(BSFadeNode* node /* src: GUESS (low) */); // sub_140403de0
 };

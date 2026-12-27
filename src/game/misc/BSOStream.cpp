@@ -209,7 +209,7 @@ long long BSOStream::Destruct() {
 }
 
 // sub_140fe4e90  name: BSOStream::`scalar deleting destructor'  // src: LE_MAP (??_GBSOStream@@UAEPAXI@Z, matched by vtable slot 0x0 of BSOStream)
-BSOStream* BSOStream::DeletingDtor(char flags /* src: GUESS (medium) */) {
+BSOStream* BSOStream::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140fe4e90);
     (*(void**)this) = BSOStream_vftable;
     Struct_140fe4e90_refObj* refObj = (Struct_140fe4e90_refObj*)this->stream;  // src: GUESS (medium) refcounted member at +0x8

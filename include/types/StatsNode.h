@@ -69,7 +69,7 @@ struct StatsNode : public SimpleAnimationGraphManagerHolder {
     SKD_METHOD StatsNode* Construct(int unk44 /* src: GUESS (low) */, int flags40 /* src: GUESS (medium) */, int unk48 /* src: GUESS (low) */, char* ref50 /* src: GUESS (medium) */, char* ref58 /* src: GUESS (medium) */);           // sub_1409804a0
     SKD_METHOD void Unk_0C();                           // sub_140980950
     SKD_METHOD BSEventNotifyControl ProcessEvent(BSAnimationGraphEvent* event /* src: GUESS (medium) */); // sub_1409809b0
-    SKD_METHOD StatsNode* DeletingDtor(char freeFlags /* src: GUESS (low) */);       // sub_140983870
+    SKD_METHOD StatsNode* DeletingDtor(unsigned int freeFlags /* src: GUESS (low) */);       // sub_140983870
     SKD_METHOD unsigned int GetPerkNodeStatus(unsigned int childIndex /* src: GUESS (medium) */); // sub_140983ba0
     SKD_METHOD void Destruct();                         // sub_140980610
     SKD_METHOD bool IsValidated();                      // sub_140980760

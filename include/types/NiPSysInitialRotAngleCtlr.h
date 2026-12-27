@@ -130,7 +130,7 @@ struct NiPSysInitialRotAngleCtlr : public NiPSysModifierFloatCtlr {
     SKD_METHOD NiPSysInitialRotAngleCtlr* Construct_140fb1dc0(const char* name /* src: GUESS (low) */); // sub_140fb1dc0
     SKD_METHOD NiPSysInitialRotAngleCtlr* Construct_140fb1df0(); // sub_140fb1df0
     SKD_METHOD bool InterpTargetIsCorrectType(NiObjectNET* ctx__p /* src: FO4_PDB */ /* src: GUESS (low) */);           // sub_140fb1e20
-    SKD_METHOD NiPSysInitialRotAngleCtlr* DeletingDtor(char flags);       // sub_140fb1f90
+    SKD_METHOD NiPSysInitialRotAngleCtlr* DeletingDtor(unsigned int flags);       // sub_140fb1f90
     static SKD_METHOD NiPSysInitialRotAngleCtlr* CreateObject(); // sub_140fb1d10
 };
 

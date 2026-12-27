@@ -125,7 +125,7 @@ struct SpectatorPackage : public TESPackage {
     SKD_METHOD void** Destruct_1407c0990();             // sub_1407c0990
     SKD_METHOD void RemoveActorAsThreatSourceOrTarget(char* target /* src: GUESS (medium) */); // sub_1407c1890
     SKD_METHOD long long LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (medium) */);           // sub_1407c2210
-    SKD_METHOD SpectatorPackage* DeletingDtor(char deleteFlag /* src: GUESS (medium) */);       // sub_1407c2a50
+    SKD_METHOD SpectatorPackage* DeletingDtor(unsigned int deleteFlag /* src: GUESS (medium) */);       // sub_1407c2a50
     SKD_METHOD void Update(Actor* runner /* src: GUESS (medium) */);              // sub_1407c0c70
     SKD_METHOD void MakeCombatComment(Actor* actor /* src: GUESS (medium) */, char active /* src: GUESS (low) */); // sub_1407c1200
     SKD_METHOD void LookAtCombatants(Actor* other /* src: GUESS (medium) */, char flag /* src: GUESS (low) */); // sub_1407c1430

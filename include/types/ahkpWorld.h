@@ -73,7 +73,7 @@ struct ahkpWorld : public hkpWorld {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD bhkSerializable* GetUserData();          // sub_140403540
-    SKD_METHOD ahkpWorld* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_141051470
+    SKD_METHOD ahkpWorld* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_141051470
     SKD_METHOD void sub_140b58e40(long long value /* src: GUESS (low) */); // sub_140b58e40
 };
 

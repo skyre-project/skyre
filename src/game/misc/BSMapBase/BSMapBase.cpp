@@ -49,7 +49,7 @@ void BSMapBase::Destruct_1401edc50() {
 
 // sub_1401ede20  name: BSMapBase::~BSMapBase  // src: GUESS (confidence: medium) (resets vptr, frees held pointer at +0x10 via MemoryManager::Deallocate, flag bit 1 frees self 0x20 b)
 // BSMapBase<int,TEX_SWAP*> dtor-like: set vptr, release held ptr via MM, optional sized free.
-BSMapBase* BSMapBase::DeletingDtor_Int(char flags /* src: GUESS (medium) */) {
+BSMapBase* BSMapBase::DeletingDtor_Int(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1401ede20);
     *(char**)this = BSMapBase_int_TEX_SWAP_Ptr_vftable;
     void* heldPtr = this->buckets;  // src: GUESS (medium) (pointer released below)
@@ -87,7 +87,7 @@ void** BSMapBase::Destruct_1402d0c00() {
 
 // sub_1402d3420  name: BSMapBase::~BSMapBase  // src: GUESS (confidence: medium) (resets vtable, frees buffer at +0x10 via MemoryManager::Deallocate, then conditionally frees self fl)
 // sub_1402d3420: BSMapBase<BSPointerHandle<TESObjectREFR,...>,bool> scalar deleting dtor
-BSMapBase* BSMapBase::DeletingDtor_TESObjectREFR_Bool(char deleteFlags /* src: GUESS (low) */) {
+BSMapBase* BSMapBase::DeletingDtor_TESObjectREFR_Bool(unsigned int deleteFlags /* src: GUESS (low) */) {
     SKD_FN(1402d3420);
     *(char**)this = BSMapBase_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_20_6_bool_vftable;  // reset vtable before freeing storage
     char* buffer = (char*)this->buckets;  // src: GUESS (medium)
@@ -146,7 +146,7 @@ void** BSMapBase::sub_140303ff0() {
 
 // sub_140304230  name: BSMapBase::~BSMapBase  // src: GUESS (confidence: high) (resets vtable, frees bucket array via MemoryManager::Deallocate, conditionally frees self when flags)
 // BSMapBase<unsigned int,bool> scalar deleting destructor: free buckets via MM, optionally delete self.
-BSMapBase* BSMapBase::DeletingDtor_UInt_Bool(char flags /* src: GUESS (medium) */) {
+BSMapBase* BSMapBase::DeletingDtor_UInt_Bool(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140304230);
     // reset vtable to BSMapBase<unsigned int,bool>
     (*(void**)this) = BSMapBase_int_bool_vftable;
@@ -165,7 +165,7 @@ BSMapBase* BSMapBase::DeletingDtor_UInt_Bool(char flags /* src: GUESS (medium) *
 
 // sub_1403042c0  name: BSMapBase<TESObjectREFR*,bool>::~BSMapBase  // src: GUESS (confidence: medium) (scalar deleting dtor: resets vtbl, frees buffer, optional delete)
 // BSMapBase<TESObjectREFR*,bool> scalar deleting dtor: reset vtbl, free buffer at +0x10, optional delete(this,0x20).
-BSMapBase* BSMapBase::DeletingDtor_TESObjectREFR(char flags /* src: GUESS (high) */) {
+BSMapBase* BSMapBase::DeletingDtor_TESObjectREFR(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(1403042c0);
     try {
         // reset vtable to this family's vtbl before freeing the buffer
@@ -225,7 +225,7 @@ void BSMapBase::Destruct_14031f190() {
 
 // sub_14031f480  name: BSMapBase<BGSImpactData*,bool>::~BSMapBase  // src: GUESS (confidence: medium) (scalar deleting dtor: frees buffer at +0x10, optional delete with flag bit 0)
 // BSMapBase<BGSImpactData*,bool> scalar deleting dtor: reset vtable, free buffer at +0x10, optional delete(this,0x20).
-BSMapBase* BSMapBase::DeletingDtor_BGSImpactData(char flag /* src: GUESS (medium) (bit 0 selects delete) */) {
+BSMapBase* BSMapBase::DeletingDtor_BGSImpactData(unsigned int flag /* src: GUESS (medium) (bit 0 selects delete) */) {
     SKD_FN(14031f480);
     try {
         (*(void**)this) = BSMapBase_BGSImpactData_Ptr_bool_vftable;
@@ -245,7 +245,7 @@ BSMapBase* BSMapBase::DeletingDtor_BGSImpactData(char flag /* src: GUESS (medium
 
 // sub_14031f510  name: BSMapBase::~BSMapBase  // src: GUESS (confidence: high) (stores vtable, frees buffer at +0x10 via MemoryManager::Deallocate, conditionally deletes self with )
 // BSMapBase<BGSTextureSet*,bool> scalar deleting dtor: vptr store, free buffer at +0x10, optional sized delete.
-BSMapBase* BSMapBase::DeletingDtor_BGSTextureSet(char shouldFree /* src: GUESS (medium) */) {
+BSMapBase* BSMapBase::DeletingDtor_BGSTextureSet(unsigned int shouldFree /* src: GUESS (medium) */) {
     SKD_FN(14031f510);
     (*(void**)this) = vtbl_141831be0;
     void* buffer = this->buckets;  // src: GUESS (high)
@@ -280,7 +280,7 @@ void** BSMapBase::Destruct_TESGlobal() {
 
 // sub_14061e890  name: BSMapBase<TESGlobal*,bool>::~BSMapBase  // src: GUESS (confidence: high) (scalar deleting destructor, frees 0x20 bytes)
 // BSMapBase<TESGlobal*,bool> scalar deleting destructor: free buckets via MM, optionally free this (0x20)
-BSMapBase* BSMapBase::DeletingDtor_TESGlobal(char freeSelf /* src: GUESS (high) */) {
+BSMapBase* BSMapBase::DeletingDtor_TESGlobal(unsigned int freeSelf /* src: GUESS (high) */) {
     SKD_FN(14061e890);
     *(void**)this = BSMapBase_TESGlobal_Ptr_bool_vftable;
     void* buckets = this->buckets;  // src: GUESS (medium) (bucket storage handed to MemoryManager::Deallocate)
@@ -314,7 +314,7 @@ void BSMapBase::Destruct_14086f000() {
 
 // sub_14086f250  name: BSMapBase::~BSMapBase  // src: GUESS (confidence: high) (resets vtable, frees bucket array at +0x10 via MemoryManager::Deallocate, conditionally frees self w)
 // sub_14086f250: BSMapBase<uint, CombatBehaviorThread*> dtor (optional delete of 0x20-byte object)
-BSMapBase* BSMapBase::DeletingDtor_UInt_CombatBehaviorThread(char shouldFree /* src: GUESS (medium) */) {
+BSMapBase* BSMapBase::DeletingDtor_UInt_CombatBehaviorThread(unsigned int shouldFree /* src: GUESS (medium) */) {
     SKD_FN(14086f250);
     try {
         (*(void**)this) = BSMapBase_int_CombatBehaviorThread_Ptr_vftable;
@@ -354,7 +354,7 @@ void** BSMapBase::Destruct_1409959e0() {
 }
 
 // sub_140995dd0  name: BSMapBase<unsigned int,unsigned int>::`scalar deleting destructor'  // src: LE_MAP (??_G?$BSMapBase@II@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$BSMapBase@II)
-BSMapBase* BSMapBase::DeletingDtor(char freeSelf /* src: GUESS (medium) */) {
+BSMapBase* BSMapBase::DeletingDtor(unsigned int freeSelf /* src: GUESS (medium) */) {
     SKD_FN(140995dd0);
     try {
         (*(void**)this) = BSMapBase_int_int_vftable;
@@ -393,7 +393,7 @@ void BSMapBase::Destruct_141521a70() {
 
 // sub_141521d20  name: BSMapBase::~BSMapBase  // src: GUESS (confidence: high) (scalar deleting dtor: resets vtable, frees held buffer via MemoryManager::Deallocate, frees self whe)
 // sub_141521d20: scalar deleting dtor for BSMapBase<BSFadeNode const*,unsigned>; releases held ptr, frees this if a2&1.
-BSMapBase* BSMapBase::DeletingDtor_BSFadeNode(char deleteFlags /* src: GUESS (high) (a2 & 1 gates the free) */) {
+BSMapBase* BSMapBase::DeletingDtor_BSFadeNode(unsigned int deleteFlags /* src: GUESS (high) (a2 & 1 gates the free) */) {
     SKD_FN(141521d20);
     try {
         // reset vtable to the base class before releasing the held buffer

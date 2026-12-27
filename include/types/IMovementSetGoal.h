@@ -35,7 +35,7 @@ struct IMovementSetGoal : public IMovementInterface {
     // flat union member was: const IMovementSetGoal_vtbl* vtbl;            // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD IMovementSetGoal* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_1411d5a40
+    SKD_METHOD IMovementSetGoal* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1411d5a40
 };
 
 static_assert(sizeof(IMovementSetGoal) == 0x8, "IMovementSetGoal layout");

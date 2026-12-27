@@ -3041,7 +3041,7 @@ unsigned TESNPC::GetNumBaseOverlays() {
 
 // sub_1403cbca0  name: TESNPC::~TESNPC  // src: COMMONLIB (vtable slot 0x0: ~TESNPC() override)
 // TESNPC destructor (sub_1403cbca0): reinstall vtables, clear base data, unlink from global list, tear down members.
-TESNPC* TESNPC::DeletingDtor(char deleteFlags /* src: GUESS (medium) */) {
+TESNPC* TESNPC::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(1403cbca0);
     NPCItemListNode* lastNode;  // src: GUESS (low)
     Struct_1403cbca0_node* node;  // src: GUESS (medium)

@@ -130,7 +130,7 @@ BSRagdollContactListenerModifierInterface* BSRagdollContactListenerModifierInter
 }
 
 // sub_1407dcf90  name: BSRagdollContactListenerModifierInterface::`scalar deleting destructor'  // src: LE_MAP (??_GBSRagdollContactListenerModifierInterface@@UAEPAXI@Z, matched by vtable slot 0x0 of BSRagdollContactListenerModifierInterface)
-BSRagdollContactListenerModifierInterface* BSRagdollContactListenerModifierInterface::DeletingDtor(char flags /* src: GUESS (medium) */) {
+BSRagdollContactListenerModifierInterface* BSRagdollContactListenerModifierInterface::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1407dcf90);
     *((void**)this) = BSRagdollContactListenerModifierInterface_vftable;
     (*(void**)&BSRagdollContactListenerModifier_pInstance) = 0;

@@ -213,7 +213,7 @@ void BSFrustumFOVController::GetTargetFloatValue(float* fValue /* name src: FO4_
 }
 
 // sub_140f8d970  name: BSFrustumFOVController::~BSFrustumFOVController  // src: FNV_XBOX_PDB (vtable slot 0x0 of BSFrustumFOVController, by order between named slots)
-BSFrustumFOVController* BSFrustumFOVController::DeletingDtor(char flags /* src: GUESS (medium) */) {
+BSFrustumFOVController* BSFrustumFOVController::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140f8d970);
     NiFloatInterpolator* rc = (NiFloatInterpolator*)(this->interpolator);  // src: GUESS (medium) (refcounted object at +0x48, released first)
     if (rc && _InterlockedExchangeAdd((volatile long*)&rc->_refCount, -1) == 1)

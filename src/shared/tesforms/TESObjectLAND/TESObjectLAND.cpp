@@ -2353,7 +2353,7 @@ void TESObjectLAND::GetVertex(int blockIndex /* src: GUESS (medium) */, int cell
 
 // sub_1402b62c0  name: TESObjectLAND::~TESObjectLAND  // src: COMMONLIB (vtable slot 0x0: ~TESObjectLAND() override)
 // sub_1402b62c0: TESObjectLAND-style teardown with TLS tag scope, refcount release at +0x38, optional sized free (0x48).
-TESObjectLAND* TESObjectLAND::DeletingDtor(char freeMem /* src: GUESS (medium) */) {
+TESObjectLAND* TESObjectLAND::DeletingDtor(unsigned int freeMem /* src: GUESS (medium) */) {
     SKD_FN(1402b62c0);
     {
         ModuleTlsBlock* base = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (low)

@@ -21,7 +21,7 @@ static_assert(sizeof(Struct_140181930_a1) == 0x28, "Struct_140181930_a1 layout")
 }
 
 // sub_14017d520  name: ExtraPackageStartLocation::~ExtraPackageStartLocation  // src: COMMONLIB (vtable slot 0x0: virtual ~ExtraPackageStartLocation())
-void* ExtraPackageStartLocation::DeletingDtor(char freeFlags /* src: GUESS (medium) */) {
+void* ExtraPackageStartLocation::DeletingDtor(unsigned int freeFlags /* src: GUESS (medium) */) {
     SKD_FN(14017d520);
     ExtraPackageStartLocation* self /* src: GUESS (high) */ = this;
     *((void**)self) = BSExtraData_vftable;

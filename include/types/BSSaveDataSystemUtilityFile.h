@@ -59,7 +59,7 @@ struct BSSaveDataSystemUtilityFile : public BSFile {
     // flat union member was: const BSSaveDataSystemUtilityFile_vtbl* vtbl; // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BSSaveDataSystemUtilityFile* DeletingDtor(char flag /* src: GUESS (medium) */);       // sub_14159d3a0
+    SKD_METHOD BSSaveDataSystemUtilityFile* DeletingDtor(unsigned int flag /* src: GUESS (medium) */);       // sub_14159d3a0
     SKD_METHOD NiFile* Destruct_14159d290();            // sub_14159d290
 };
 

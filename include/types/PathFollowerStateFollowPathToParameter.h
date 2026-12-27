@@ -49,7 +49,7 @@ struct PathFollowerStateFollowPathToParameter : public IPathFollowerState {
     SKD_METHOD int Update(PathFollowSteeringState* a2__p /* src: GUESS (medium) agent */, Struct_141245e80* a3 /* src: GUESS (medium) result record */);                 // sub_141245e80
     SKD_METHOD long long SaveGame(PathingStreamSaveGame* arStream /* name src: FO4_PDB */, void** arFunctorMapper /* name src: FO4_PDB */); // sub_1412460e0
     SKD_METHOD long long LoadGame(PathingStreamLoadGame* stream /* src: GUESS (low) */, void* lookup /* src: GUESS (low) */); // sub_141246150
-    SKD_METHOD PathFollowerStateFollowPathToParameter* DeletingDtor(char freeMemory /* src: GUESS (medium) */);       // sub_141246840
+    SKD_METHOD PathFollowerStateFollowPathToParameter* DeletingDtor(unsigned int freeMemory /* src: GUESS (medium) */);       // sub_141246840
     static SKD_METHOD bool ComputeCurrentPathDirection(MovementAgentPathFollowerStandard* self, float* heading /* src: GUESS (medium) */, float a3 /* src: GUESS (low) */, float* position /* src: GUESS (medium) */, float* outDir /* src: GUESS (medium) */); // sub_141246250
     static SKD_METHOD char ComputeCurrentMovementDirection(PathFollowSteeringState* self /* src: GUESS (high) */, void* dir__p); // sub_141246500
     static SKD_METHOD bool ComputeCurrentPathDirection_1412461d0(void* self__p, void* extra__p, int unusedArg /* src: GUESS (low) */); // sub_1412461d0

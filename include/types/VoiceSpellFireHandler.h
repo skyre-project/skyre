@@ -31,7 +31,7 @@ struct VoiceSpellFireHandler : public IHandlerFunctor {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD char executeHandler(Actor* self /* src: GUESS (high) */); // sub_1407cc750
-    SKD_METHOD VoiceSpellFireHandler* DeletingDtor(char flags);       // sub_1407d4780
+    SKD_METHOD VoiceSpellFireHandler* DeletingDtor(unsigned int flags);       // sub_1407d4780
 };
 
 static_assert(sizeof(VoiceSpellFireHandler) == 0x10, "VoiceSpellFireHandler layout");

@@ -90,7 +90,7 @@ unsigned int NiThread::RunProcedure() {
 }
 
 // sub_140eb0010  name: NiThread::~NiThread  // src: GUESS (confidence: medium) (resets vtable, closes thread handle, frees name, optional delete)
-NiThread* NiThread::DeletingDtor(char deleteFlags /* src: GUESS (low) */) {
+NiThread* NiThread::DeletingDtor(unsigned int deleteFlags /* src: GUESS (low) */) {
     SKD_FN(140eb0010);
     (*(void**)this) = NiThread_vftable;
     this->Join();

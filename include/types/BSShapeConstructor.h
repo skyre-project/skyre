@@ -27,7 +27,7 @@ struct BSShapeConstructor {
     // flat union member was: const BSShapeConstructor_vtbl* vtbl;          // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD long long DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_141574050
+    SKD_METHOD long long DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_141574050
 };
 
 static_assert(sizeof(BSShapeConstructor) == 0x8, "BSShapeConstructor layout");

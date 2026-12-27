@@ -34,7 +34,7 @@ struct ExtraActivateLoopSound : public BSExtraData {
     uint32_t pad1C;                           // 1C  std::uint32_t
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD ExtraActivateLoopSound* DeletingDtor(char deleteFlags /* src: GUESS (medium) */);       // sub_14017c0d0
+    SKD_METHOD ExtraActivateLoopSound* DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */);       // sub_14017c0d0
 };
 
 static_assert(sizeof(ExtraActivateLoopSound) == 0x20, "ExtraActivateLoopSound layout");

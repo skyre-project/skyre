@@ -41,7 +41,7 @@ struct PackageCreator : public IFormFactory {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD TESForm* CreateImpl_140496940();         // sub_140496940
-    SKD_METHOD PackageCreator* DeletingDtor(char flags /* src: GUESS (medium) */);        // sub_1404969f0
+    SKD_METHOD PackageCreator* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);        // sub_1404969f0
     SKD_METHOD void** Destruct();                       // sub_14049e810
 };
 

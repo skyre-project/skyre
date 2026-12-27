@@ -148,7 +148,7 @@ struct NiBSplinePoint3Interpolator : public NiBSplineInterpolator {
     SKD_METHOD NiBSplinePoint3Interpolator* Construct_140f7ae20(unsigned int* src /* src: GUESS (medium) */); // sub_140f7ae20
     SKD_METHOD unsigned int Update(float keyTime /* src: GUESS (medium) */, void* unusedArg /* src: GUESS (low) */, unsigned* outVec /* src: GUESS (medium) */); // sub_140f7ae70
     SKD_METHOD bool GetChannelPosed(short a2);           // sub_140f7b000
-    SKD_METHOD NiBSplinePoint3Interpolator* DeletingDtor(char a2);       // sub_140f7b120
+    SKD_METHOD NiBSplinePoint3Interpolator* DeletingDtor(unsigned int a2);       // sub_140f7b120
     SKD_METHOD unsigned int CopyMembers(NiBSplinePoint3Interpolator* dst /* src: GUESS (medium) */, void* kCloning /* name src: FO4_PDB */ /* src: GUESS (low) */); // sub_140f7ab50
     static SKD_METHOD NiBSplinePoint3Interpolator* CreateObject(); // sub_140f7ad10
     SKD_METHOD unsigned int GetDimension_140f7afc0(unsigned short channel); // sub_140f7afc0

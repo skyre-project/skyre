@@ -41,9 +41,9 @@ struct CombatBehaviorTreeValueNode : public CombatBehaviorTreeWrapperNode {
     // flat union member was: const CombatBehaviorTreeValueNode_vtbl* vtbl; // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD CombatBehaviorTreeValueNode* DeletingDtor_UInt(char deleteFlag /* src: GUESS (medium) */);      // sub_14087c4f0
+    SKD_METHOD CombatBehaviorTreeValueNode* DeletingDtor_UInt(unsigned int deleteFlag /* src: GUESS (medium) */);      // sub_14087c4f0
     SKD_METHOD char* GetType_UInt();                    // sub_14087d3b0
-    SKD_METHOD CombatBehaviorTreeValueNode* DeletingDtor_float(char flag); // sub_140888460
+    SKD_METHOD CombatBehaviorTreeValueNode* DeletingDtor_float(unsigned int flag); // sub_140888460
     static SKD_METHOD long long* GetNodeTypeName();     // sub_140871420
 };
 

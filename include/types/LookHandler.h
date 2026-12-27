@@ -49,7 +49,7 @@ struct LookHandler : public PlayerInputHandler {
     uint32_t sixaxisSampleCount;              // B4  std::uint32_t  // src: GUESS (confidence: medium) (reset to 0, incremented per applied sample and checked against a minimum)
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD LookHandler* DeletingDtor(unsigned char flags);       // sub_1407b1bc0
+    SKD_METHOD LookHandler* DeletingDtor(unsigned int flags);       // sub_1407b1bc0
     SKD_METHOD void ProcessSixaxis(MouseMoveEvent* ev /* src: GUESS (medium) */, PlayerControlsData* data /* src: GUESS (medium) */);           // sub_1407b32a0
     SKD_METHOD void ProcessMouseMove_1407b3270(const MouseMoveEvent* mouseMoveEvent, float* out /* src: GUESS (medium) */); // sub_1407b3270
     SKD_METHOD bool Actor_CanCastCurrentSpell(int handle /* src: GUESS (low) */); // sub_1407b4490

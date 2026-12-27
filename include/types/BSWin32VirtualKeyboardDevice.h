@@ -48,7 +48,7 @@ struct BSWin32VirtualKeyboardDevice : public BSVirtualKeyboardDevice {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD long long Start(char* request /* src: GUESS (medium) */);           // sub_140e12ea0
-    SKD_METHOD BSWin32VirtualKeyboardDevice* DeletingDtor(char flags /* src: GUESS (high) */);       // sub_140e12f50
+    SKD_METHOD BSWin32VirtualKeyboardDevice* DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_140e12f50
 };
 
 static_assert(sizeof(BSWin32VirtualKeyboardDevice) == 0x70, "BSWin32VirtualKeyboardDevice layout");

@@ -43,9 +43,9 @@ struct BGSPackageDataSaveableTemplate : public BGSPackageDataBasicTemplate {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD unsigned InternalLoad_IPackageData_Float(TESFile* stream /* src: GUESS (medium) */); // sub_14044e850
-    SKD_METHOD BGSPackageDataSaveableTemplate* DeletingDtor_IPackageData_Float(char flags /* src: GUESS (medium) */); // sub_14044e8c0
+    SKD_METHOD BGSPackageDataSaveableTemplate* DeletingDtor_IPackageData_Float(unsigned int flags /* src: GUESS (medium) */); // sub_14044e8c0
     SKD_METHOD unsigned InternalLoad_IPackageData_Int(TESFile* file /* src: GUESS (medium) */); // sub_14044eb40
-    SKD_METHOD BGSPackageDataSaveableTemplate* DeletingDtor_IPackageData_Int(char flags /* src: GUESS (medium) */); // sub_14044ebb0
+    SKD_METHOD BGSPackageDataSaveableTemplate* DeletingDtor_IPackageData_Int(unsigned int flags /* src: GUESS (medium) */); // sub_14044ebb0
 };
 
 static_assert(sizeof(BGSPackageDataSaveableTemplate) == 0x10, "BGSPackageDataSaveableTemplate layout");

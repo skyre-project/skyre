@@ -144,7 +144,7 @@ bhkBlendController* bhkBlendController::Construct() {
 
 // sub_1410c18d0  name: bhkBlendController::~bhkBlendController  // src: FNV_XBOX_PDB (vtable slot 0x0 of bhkBlendController, by order between named slots)
 // Scalar deleting destructor: runs base dtor sub_140ef82c0, frees 0x48-byte block if flags&1, returns this.
-bhkBlendController* bhkBlendController::DeletingDtor(char deleteFlags /* src: GUESS (medium) */) {
+bhkBlendController* bhkBlendController::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(1410c18d0);
     // base dtor first, then optional free of the object block
     this->dtor();

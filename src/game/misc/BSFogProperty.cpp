@@ -88,7 +88,7 @@ NiObject* BSFogProperty::CreateClone(NiCloningProcess* cloning /* src: GUESS (me
 
 // sub_14155c460  name: BSFogProperty::~BSFogProperty  // src: COMMONLIB (vtable slot 0x0: ~NiProperty() override)
 // sub_14155c460: BSFogProperty scalar deleting dtor (vtable store, base dtor, optional free of 0x90 bytes)
-BSFogProperty* BSFogProperty::DeletingDtor(char a2) {
+BSFogProperty* BSFogProperty::DeletingDtor(unsigned int a2) {
     SKD_FN(14155c460);
     Node* self = (Node*)this;
     *(void**)self = BSFogProperty_vftable;

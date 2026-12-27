@@ -148,7 +148,7 @@ struct bhkCharProxyController {
     SKD_METHOD void CheckSupportImpl();                 // sub_141098e90
     __declspec(noinline) char GetCurrentCollisionsImpl(char* out__p /* src: GUESS (low) */); // sub_141098fa0
     SKD_METHOD unsigned int CheckPenetrationImpl();     // sub_141099080
-    SKD_METHOD bhkCharProxyController* DeletingDtor(char a2);       // sub_141099420
+    SKD_METHOD bhkCharProxyController* DeletingDtor(unsigned int a2);       // sub_141099420
     SKD_METHOD void Destruct();                         // sub_141097430
     SKD_METHOD void contactPointRemovedCallback_141098140(hkpCharacterProxy* proxy, void* a3__p); // sub_141098140
     SKD_METHOD hkReferencedObject* GetBodyImpl();       // sub_141098710

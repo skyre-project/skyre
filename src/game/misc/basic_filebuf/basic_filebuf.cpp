@@ -83,7 +83,7 @@ extern "C" __declspec(dllimport) long long sub_1417c86b0_xsgetn(void*, void*, lo
 
 // sub_140a74970  name: basic_filebuf::~basic_filebuf  // src: GUESS (confidence: medium) (calls a destructor helper, then frees 0x98 bytes when flags bit 0 is set)
 // Calls sub_140a74560(this); if (flags & 1) sub_1415a743c(this, 0x98); returns this.
-basic_filebuf* basic_filebuf::DeletingDtor(char flags /* src: GUESS (medium) */) {
+basic_filebuf* basic_filebuf::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140a74970);
     std_basic_filebuf_char_dtor(this);  // src: GUESS (low)
     // bit 0 requests the 0x98-byte delete path

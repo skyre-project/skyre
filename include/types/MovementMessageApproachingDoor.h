@@ -34,7 +34,7 @@ struct MovementMessageApproachingDoor : public MovementMessageDoor {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD int GetType_1412173c0();                 // sub_1412173c0
-    SKD_METHOD MovementMessageApproachingDoor* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_141217930
+    SKD_METHOD MovementMessageApproachingDoor* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_141217930
     SKD_METHOD void Destruct();                         // sub_141217370
     static SKD_METHOD unsigned GetClassType();          // sub_141217400
 };

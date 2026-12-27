@@ -102,7 +102,7 @@ struct NiVectorExtraData : public NiExtraData {
     SKD_METHOD NiVectorExtraData* Construct_140f1a2d0(unsigned int* pfVector4 /* name src: FO4_PDB */); // sub_140f1a2d0
     SKD_METHOD NiVectorExtraData* Construct_140f1a320(void* v__p); // sub_140f1a320
     SKD_METHOD NiVectorExtraData* Construct_140f1a3c0(); // sub_140f1a3c0
-    SKD_METHOD NiVectorExtraData* DeletingDtor(char flags);       // sub_140f1a4b0
+    SKD_METHOD NiVectorExtraData* DeletingDtor(unsigned int flags);       // sub_140f1a4b0
     SKD_METHOD unsigned int CopyMembers_140f19f90(NiVectorExtraData* pDest /* name src: FO4_PDB */, NiCloningProcess* kCloning /* name src: FO4_PDB */); // sub_140f19f90
     SKD_METHOD bool IsEqual_140f1a1d0(const float* a2); // sub_140f1a1d0
     static SKD_METHOD NiVectorExtraData* Create_140f1a210(); // sub_140f1a210

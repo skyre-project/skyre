@@ -33,7 +33,7 @@ unsigned int QueuedNamedFile::GetName(char* dst /* src: GUESS (medium) */, unsig
 }
 
 // sub_140fc8100  name: QueuedNamedFile::`scalar deleting destructor'  // src: LE_MAP (??_GQueuedNamedFile@@UAEPAXI@Z, matched by vtable slot 0x0 of QueuedNamedFile)
-QueuedNamedFile* QueuedNamedFile::DeletingDtor(char freeFlag /* src: GUESS (high) */) {
+QueuedNamedFile* QueuedNamedFile::DeletingDtor(unsigned int freeFlag /* src: GUESS (high) */) {
     SKD_FN(140fc8100);
     (*(void**)(this)) = QueuedNamedFile_vftable;
     BSFixedString_Release(&this->fileName);  // releases the member string at 0x38

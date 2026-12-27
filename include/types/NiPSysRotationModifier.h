@@ -116,7 +116,7 @@ struct NiPSysRotationModifier : public NiPSysModifier {
     SKD_METHOD void Initialize(void** buffers /* src: GUESS (low) */, unsigned short index /* src: GUESS (medium) */);           // sub_140fb8d60
     SKD_METHOD void ApplyLegacyRotationSpeedToTarget(NiStream* kStream /* name src: FO4_PDB */); // sub_140fb8f20
     SKD_METHOD NiPSysRotationModifier* Construct_140fb8f90(); // sub_140fb8f90
-    SKD_METHOD NiPSysRotationModifier* DeletingDtor(char flags);       // sub_140fb9080
+    SKD_METHOD NiPSysRotationModifier* DeletingDtor(unsigned int flags);       // sub_140fb9080
     SKD_METHOD unsigned long long CopyMembers_140fb8710(NiPSysRotationModifier* pkDest /* name src: FO4_PDB */, NiCloningProcess* kCloning /* name src: FO4_PDB */); // sub_140fb8710
     static SKD_METHOD NiPSysRotationModifier* CreateObject(); // sub_140fb8b10
     static SKD_METHOD NiPSysRotationModifier* Create(); // sub_140fb8ff0

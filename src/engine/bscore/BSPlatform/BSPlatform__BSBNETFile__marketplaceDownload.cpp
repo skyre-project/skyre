@@ -290,7 +290,7 @@ typedef void* (*Fmt3)(void*, void*, void*);
 
 // sub_1412945b0  name: BSPlatform::BSBNETFile::marketplaceDownload::download  // src: GUESS (confidence: medium) (by vtable slot: slot 0x0 of BSPlatform::BSBNETFile::download; 1 of 1 other sourced functions in this slot have the name)
 // sub_1412945b0: scalar deleting-dtor shape: run dtor body, free 0xb0 bytes if flag bit0 set, return this
-BSPlatform__BSBNETFile__marketplaceDownload* BSPlatform__BSBNETFile__marketplaceDownload::Destruct_1412945b0(char flags /* src: GUESS (medium) */) {
+BSPlatform__BSBNETFile__marketplaceDownload* BSPlatform__BSBNETFile__marketplaceDownload::Destruct_1412945b0(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1412945b0);
     BSPlatform__BSBNETFile__marketplaceDownload* self /* src: GUESS (high) */ = this;
     BSPlatform_BSBNETFile_marketplaceDownload_dtor(self);

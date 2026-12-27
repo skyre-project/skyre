@@ -26,7 +26,7 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 extern "C" void hkLifoAllocator_slowBlockFree(void* ecx, void* rdx, long long r8);  // 140aa3430
 
 // sub_140804d10  name: ProjectilePickCache::~ProjectilePickCache  // src: FNV_XBOX_PDB (vtable slot 0x0 of ProjectilePickCache, by order between named slots)
-ProjectilePickCache* ProjectilePickCache::DeletingDtor(char flags /* src: GUESS (medium) */) {
+ProjectilePickCache* ProjectilePickCache::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140804d10);
     (*(void**)this) = ProjectilePickCache_vftable;
     char* block = (char*)this->unk10;  // src: GUESS (medium)

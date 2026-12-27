@@ -32,7 +32,7 @@ void BShkVisibilityController::Sync(void** updateData /* src: GUESS (low) */) {
 }
 
 // sub_140bde4d0  name: BShkVisibilityController::`scalar deleting destructor'  // src: FO4_PDB (BShkVisibilityController::`scalar deleting destructor', vtable sim 0.68)
-BShkVisibilityController* BShkVisibilityController::DeletingDtor(char freeSelf /* src: GUESS (medium) */) {
+BShkVisibilityController* BShkVisibilityController::DeletingDtor(unsigned int freeSelf /* src: GUESS (medium) */) {
     SKD_FN(140bde4d0);
     try {
         // reset vtable to this class's before releasing members

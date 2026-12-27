@@ -44,7 +44,7 @@ void CombatMagicCasterParalyze::NotifyStopCast(CombatController* combatControlle
 }
 
 // sub_140840cd0  name: CombatMagicCasterParalyze::~CombatMagicCasterParalyze  // src: COMMONLIB (vtable slot 0x0: ~CombatMagicCasterParalyze() override)
-CombatMagicCasterParalyze* CombatMagicCasterParalyze::DeletingDtor(char freeFlag /* src: GUESS (medium) */) {
+CombatMagicCasterParalyze* CombatMagicCasterParalyze::DeletingDtor(unsigned int freeFlag /* src: GUESS (medium) */) {
     SKD_FN(140840cd0);
     *(void**)this = CombatMagicCaster_vftable;
     // member at +0x10 is a refcounted object, released below

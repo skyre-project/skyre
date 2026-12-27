@@ -194,7 +194,7 @@ after_lookup:
 
 // sub_140607290  name: noCreationsDownloadedCallback::`scalar deleting destructor'  // src: GUESS (confidence: high) (by vtable slot: slot 0x0 of IMessageBoxCallback; 17 of 17 other sourced functions in this slot have the name)
 // IMessageBoxCallback scalar deleting destructor: set vptr, optionally sized-free, return this.
-noCreationsDownloadedCallback* noCreationsDownloadedCallback::DeletingDtor(char flags /* src: GUESS (medium) */) {
+noCreationsDownloadedCallback* noCreationsDownloadedCallback::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140607290);
     *(char**)this = IMessageBoxCallback_vftable;
     // bit 0 requests freeing the object (0x10 bytes) after the vptr is set

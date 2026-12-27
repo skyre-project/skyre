@@ -41,7 +41,7 @@ char WeaponRightSwingHandler::executeHandler(unsigned int* self /* src: GUESS (m
 
 // sub_1407d4840  name: WeaponRightSwingHandler::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IHandlerFunctor<Actor,BSFixedStringCI>; the LE vtable of the class has the same number of slots and this function there; 21 of 21 other sourced functions in this slot have the name)
 // IHandlerFunctor<Actor,BSFixedStringCI> scalar deleting dtor: set vtable, optionally free 16-byte block, return this.
-void* WeaponRightSwingHandler::DeletingDtor(char flags /* src: GUESS (medium) */) {
+void* WeaponRightSwingHandler::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1407d4840);
     WeaponRightSwingHandler* self /* src: GUESS (high) */ = this;
     // Vtable pointer is written first, so the object reads as the base type during teardown.

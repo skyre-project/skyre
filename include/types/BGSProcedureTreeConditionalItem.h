@@ -52,7 +52,7 @@ struct BGSProcedureTreeConditionalItem : public IProcedureTreeItem {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void* Destruct();                        // sub_140456f60
-    SKD_METHOD BGSProcedureTreeConditionalItem* DeletingDtor(char flags /* src: GUESS (medium) (bit 0 = free memory after destruction) */);       // sub_140458ef0
+    SKD_METHOD BGSProcedureTreeConditionalItem* DeletingDtor(unsigned int flags /* src: GUESS (medium) (bit 0 = free memory after destruction) */);       // sub_140458ef0
 };
 
 static_assert(sizeof(BGSProcedureTreeConditionalItem) == 0x10, "BGSProcedureTreeConditionalItem layout");

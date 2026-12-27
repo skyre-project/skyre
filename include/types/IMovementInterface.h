@@ -23,7 +23,7 @@ struct IMovementInterface {
     // flat union member was: const IMovementInterface_vtbl* vtbl;          // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD IMovementInterface* DeletingDtor(char flags /* src: GUESS (medium) */);  // sub_1406e1b10
+    SKD_METHOD IMovementInterface* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);  // sub_1406e1b10
 };
 
 static_assert(sizeof(IMovementInterface) == 0x8, "IMovementInterface layout");

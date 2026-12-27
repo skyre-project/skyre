@@ -34,7 +34,7 @@ struct ExtraResourcesPreload : public BSExtraData {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void** Destruct();                       // sub_140184d90
-    SKD_METHOD ExtraResourcesPreload* DeletingDtor(char deleteFlag /* src: GUESS (high) */);       // sub_14018f850
+    SKD_METHOD ExtraResourcesPreload* DeletingDtor(unsigned int deleteFlag /* src: GUESS (high) */);       // sub_14018f850
     SKD_METHOD ExtraResourcesPreload* Construct_140184d70(); // sub_140184d70
 };
 

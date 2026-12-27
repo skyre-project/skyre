@@ -34,7 +34,7 @@ struct ExtraLeveledItem : public BSExtraData {
     uint32_t pad14;                           // 14  std::uint32_t
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD void* DeletingDtor(char flags /* src: GUESS (high) */);       // sub_14017cef0
+    SKD_METHOD void* DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_14017cef0
 };
 
 static_assert(sizeof(ExtraLeveledItem) == 0x18, "ExtraLeveledItem layout");

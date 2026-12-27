@@ -279,7 +279,7 @@ NiSwitchStringExtraData* NiSwitchStringExtraData::Construct(unsigned int count /
 
 // sub_140f16fb0  name: NiSwitchStringExtraData::`scalar deleting destructor'  // src: LE_MAP (??_GNiSwitchStringExtraData@@UAEPAXI@Z, matched by vtable slot 0x0 of NiSwitchStringExtraData; was: NiSwitchStringExtraData::~NiSwitchStringExtraData (src: FNV_XBOX_PDB))
 // NiSwitchStringExtraData-style dtor: release array elements, base dtor, optional free.
-NiSwitchStringExtraData* NiSwitchStringExtraData::DeletingDtor(char deleteFlag /* src: GUESS (medium) */) {
+NiSwitchStringExtraData* NiSwitchStringExtraData::DeletingDtor(unsigned int deleteFlag /* src: GUESS (medium) */) {
     SKD_FN(140f16fb0);
     (*(void**)this) = NiSwitchStringExtraData_vftable;
     unsigned i = 0;  // src: GUESS (high)

@@ -39,7 +39,7 @@ struct CombatBehaviorResource : public NiRefObject {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD bool AcquireResource(char* node /* src: GUESS (medium) */, unsigned prio /* src: GUESS (medium) */, bool suspend /* src: GUESS (medium) */); // sub_1408717c0
     SKD_METHOD void ClearOwner(char* expectedKey /* src: GUESS (medium) */);    // sub_140871ab0
-    SKD_METHOD CombatBehaviorResource* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_140872810
+    SKD_METHOD CombatBehaviorResource* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140872810
     SKD_METHOD void** Destruct();                       // sub_140871700
     SKD_METHOD void* Construct_140871650(char* a2, void* const* a3); // sub_140871650
     SKD_METHOD void ReleaseResource(char* target /* src: GUESS (high) */); // sub_140871950

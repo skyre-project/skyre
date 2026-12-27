@@ -36,7 +36,7 @@ struct BGSBehaviorGraphModel : public TESModel {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BGSBehaviorGraphModel* Construct();                     // sub_1403eaf80
-    SKD_METHOD BGSBehaviorGraphModel* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_1403eb7c0
+    SKD_METHOD BGSBehaviorGraphModel* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1403eb7c0
 };
 
 static_assert(sizeof(BGSBehaviorGraphModel) == 0x28, "BGSBehaviorGraphModel layout");

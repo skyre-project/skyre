@@ -101,7 +101,7 @@ struct BGSAssociationType : public TESForm {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BGSAssociationType* Construct();           // sub_140389310
     SKD_METHOD void sub_1403893e0();                    // sub_1403893e0
-    SKD_METHOD BGSAssociationType* DeletingDtor(char deleteFlags /* src: GUESS (high) (bit 0 gates free) */);       // sub_140389800
+    SKD_METHOD BGSAssociationType* DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) (bit 0 gates free) */);       // sub_140389800
 };
 
 static_assert(sizeof(BGSAssociationType) == 0x48, "BGSAssociationType layout");

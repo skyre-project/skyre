@@ -2191,7 +2191,7 @@ done:
 
 // sub_140314930  name: TESWorldSpace::~TESWorldSpace  // src: COMMONLIB (vtable slot 0x0: ~TESWorldSpace() override)
 // sub_140314930: calls sub_14030afe0(this); if (flag & 1) sub_1415a743c(this, 0x358); returns this.
-TESWorldSpace* TESWorldSpace::DeletingDtor(char a2) {
+TESWorldSpace* TESWorldSpace::DeletingDtor(unsigned int a2) {
     SKD_FN(140314930);
     TESWorldSpace_dtor_0afe0(this);
     if (a2 & 1)

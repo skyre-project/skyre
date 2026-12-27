@@ -4571,7 +4571,7 @@ void BSScript__Internal__VirtualMachine::ProcessPendingEvents(void* ctx /* src: 
 
 // sub_1414c8ab0  name: BSScript::Internal::VirtualMachine::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x0 of BSScript::IVirtualMachine; 1 of 1 other sourced functions in this slot have the name)
 // sub_1414c8ab0: calls sub_1414afeb0(this); if (flags & 1) thunk(this, 0x9518); returns this.
-BSScript__Internal__VirtualMachine* BSScript__Internal__VirtualMachine::Destruct_1414c8ab0(char flags /* src: GUESS (medium) */) {
+BSScript__Internal__VirtualMachine* BSScript__Internal__VirtualMachine::Destruct_1414c8ab0(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1414c8ab0);
     BSScript_Internal_VirtualMachine_dtor(this);  // src: GUESS (low)
     if (flags & 1)

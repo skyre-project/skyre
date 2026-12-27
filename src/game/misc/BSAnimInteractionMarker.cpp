@@ -97,7 +97,7 @@ BSAnimInteractionMarker* BSAnimInteractionMarker::Construct_140ff44e0() {
 }
 
 // sub_140ff4660  name: BSAnimInteractionMarker::`scalar deleting destructor'  // src: LE_MAP (??_GBSAnimInteractionMarker@@UAEPAXI@Z, matched by vtable slot 0x0 of BSAnimInteractionMarker)
-BSAnimInteractionMarker* BSAnimInteractionMarker::DeletingDtor(char flags /* src: GUESS (medium) */) {
+BSAnimInteractionMarker* BSAnimInteractionMarker::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140ff4660);
     *((void**)this) = BSAnimInteractionMarker_vftable;
     this->Destruct_140ef9b00();

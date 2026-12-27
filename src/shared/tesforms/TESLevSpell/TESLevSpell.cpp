@@ -456,7 +456,7 @@ void TESLevSpell::CalculateCurrentForm(int school /* src: GUESS (medium) */, uns
 
 // sub_140273310  name: TESLevSpell::~TESLevSpell  // src: COMMONLIB (vtable slot 0x0: ~TESLevSpell() override)
 // TESLevSpell deleting destructor: reset vptrs, tear down bases/members, optionally free (size 0x58).
-TESLevSpell* TESLevSpell::DeletingDtor(char flags /* src: GUESS (medium) */) {
+TESLevSpell* TESLevSpell::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140273310);
     (*(void**)this) = TESLevSpell_vftable;
     (*(void**)&static_cast<TESLeveledList&>(*this)) = TESLevSpell_vftable_TESLeveledList;

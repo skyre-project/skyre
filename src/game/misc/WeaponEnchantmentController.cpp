@@ -324,7 +324,7 @@ long long WeaponEnchantmentController::SetAttachRoot() {
 }
 
 // sub_1405dd250  name: WeaponEnchantmentController::~WeaponEnchantmentController  // src: COMMONLIB (vtable slot 0x0: virtual ~WeaponEnchantmentController() = default)
-WeaponEnchantmentController* WeaponEnchantmentController::DeletingDtor(char flags /* src: GUESS (high) */) {
+WeaponEnchantmentController* WeaponEnchantmentController::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(1405dd250);
     try {
         *((void**)this) = WeaponEnchantmentController_vftable;

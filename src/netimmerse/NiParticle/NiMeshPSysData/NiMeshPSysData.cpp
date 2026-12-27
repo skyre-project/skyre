@@ -737,7 +737,7 @@ NiMeshPSysData* NiMeshPSysData::Construct() {
 }
 
 // sub_140fa3d20  name: NiMeshPSysData::`scalar deleting destructor'  // src: LE_MAP (??_GNiMeshPSysData@@UAEPAXI@Z, matched by vtable slot 0x0 of NiMeshPSysData; was: NiMeshPSysData::~NiMeshPSysData (src: FNV_XBOX_PDB))
-NiMeshPSysData* NiMeshPSysData::DeletingDtor(char deleteFlags /* src: GUESS (high) */) {
+NiMeshPSysData* NiMeshPSysData::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(140fa3d20);
     (*(void**)this) = NiMeshPSysData_vftable;
     unsigned short remaining = this->pools.freeIdx;  // src: GUESS (medium) count of queued entries

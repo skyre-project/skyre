@@ -31,7 +31,7 @@ struct BGSPrimitive {
     // flat union member was: const BGSPrimitive_vtbl* vtbl;                // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BGSPrimitive* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_1402139c0
+    SKD_METHOD BGSPrimitive* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1402139c0
     static SKD_METHOD unsigned long long Copy(void* self__p); // sub_1402126b0
 };
 

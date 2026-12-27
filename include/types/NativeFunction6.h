@@ -84,7 +84,7 @@ struct NativeFunction6 {
     uint64_t stub;                            // 50  std::uint64_t  // src: FO4_PDB +0x50 (old: unk50)
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD NativeFunction6* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_140a3ff20
+    SKD_METHOD NativeFunction6* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140a3ff20
 };
 
 static_assert(sizeof(NativeFunction6) == 0x58, "NativeFunction6 layout");

@@ -109,7 +109,7 @@ struct NiDefaultAVObjectPalette : public NiAVObjectPalette {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD long long SaveBinary(long long* stream__p /* src: GUESS (medium) */);           // sub_140effcf0
     SKD_METHOD char IsEqual_140effe40(NiObject* object); // sub_140effe40
-    SKD_METHOD void* DeletingDtor(char flags /* src: GUESS (medium) bit 0 = free the object */);       // sub_140f00a10
+    SKD_METHOD void* DeletingDtor(unsigned int flags /* src: GUESS (medium) bit 0 = free the object */);       // sub_140f00a10
     SKD_METHOD unsigned int SetAVObject(unsigned long long* name /* src: GUESS (medium) */, NiAVObject* object);           // sub_140f01190
     SKD_METHOD void LinkObject();                       // sub_140eff980
     SKD_METHOD long long ProcessClone(NiCloningProcess* hashMap /* src: GUESS (medium) */);           // sub_140f000d0

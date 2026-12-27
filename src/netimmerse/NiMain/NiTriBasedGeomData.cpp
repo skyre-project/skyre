@@ -68,7 +68,7 @@ NiTriBasedGeomData* NiTriBasedGeomData::Construct_140f1f020() {
 
 // sub_140f1f050  name: NiTriBasedGeomData::`scalar deleting destructor'  // src: LE_MAP (??_GNiTriBasedGeomData@@UAEPAXI@Z, matched by vtable slot 0x0 of NiTriBasedGeomData; was: NiTriBasedGeomData::~NiTriBasedGeomData (src: FNV_XBOX_PDB))
 // Scalar deleting dtor for NiTriBasedGeomData: vtbl set, base dtor, optional free(this, 0x70); returns this.
-NiTriBasedGeomData* NiTriBasedGeomData::DeletingDtor(char deleteFlags /* src: GUESS (medium) */) {
+NiTriBasedGeomData* NiTriBasedGeomData::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(140f1f050);
     // Install this class's vtable before the base dtor runs.
     *(void**)this = NiTriBasedGeomData_vftable;

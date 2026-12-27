@@ -162,7 +162,7 @@ struct BSFadeNode : public NiNode {
     SKD_METHOD bool ShouldUpdate(NiCamera* other /* src: GUESS (medium) */, float scale /* src: GUESS (medium) */);         // sub_1414e68f0
     SKD_METHOD void SetRange(float fadeIn /* src: GUESS (low) */, float fadeOut /* src: GUESS (low) */);     // sub_1414e69c0
     SKD_METHOD float ComputeFadeAmount(const float* target /* src: GUESS (low) */, float* outDist /* src: GUESS (medium) */);  // sub_1414e7120
-    SKD_METHOD BSFadeNode* DeletingDtor(unsigned char flags /* src: GUESS (high) */);       // sub_1414e7240
+    SKD_METHOD BSFadeNode* DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_1414e7240
     SKD_METHOD void UpdateSelectedDownwardPass(NiUpdateData* data /* src: GUESS (medium) */, unsigned arg2 /* src: GUESS (medium) */);           // sub_1414e6850
     SKD_METHOD bool UpdateFadeAmount(float targetFade /* src: GUESS (medium) */, Opaque_1414e6170_ctx* ctx /* src: GUESS (low) */); // sub_1414e6170
     SKD_METHOD void DetermineMeshLODLevel(float lodDistance /* src: GUESS (low) */); // sub_1414e6440

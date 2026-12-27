@@ -112,7 +112,7 @@ void NiDirectionalLight::UpdateWorldData(NiUpdateData* updateData /* src: GUESS 
 
 // sub_140f046d0  name: NiDirectionalLight::~NiDirectionalLight  // src: COMMONLIB (vtable slot 0x0: ~NiDirectionalLight() override)
 // sub_140f046d0: calls sub_140eed1f0(obj); if (flags & 1) sub_1415a743c(obj, 0x158); returns obj.
-NiDirectionalLight* NiDirectionalLight::DeletingDtor(char flags /* src: GUESS (medium) */) {
+NiDirectionalLight* NiDirectionalLight::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140f046d0);
     NiLight_dtor_ed1f0(this);  // src: GUESS (low)
     // bit 0 is the "delete this" flag; 0x158 is the object size passed to the free routine

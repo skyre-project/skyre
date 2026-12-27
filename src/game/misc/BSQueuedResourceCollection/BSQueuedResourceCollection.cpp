@@ -344,7 +344,7 @@ void BSQueuedResourceCollection::Run() {
 
 // sub_14019bb30  name: BSQueuedResourceCollection<BSResource::EntryDB<BSModelDB::DBTraits>,42>::`scalar deleting destructor'  // src: GUESS (confidence: high) (by vtable slot: slot 0x0 of BSTask; 29 of 29 other sourced functions in this slot have the name)
 // sub_14019bb30: teardown of object at +0x58/+0x38 subobjects, conditional free (size 0x308) on flag bit 0; returns this.
-BSQueuedResourceCollection* BSQueuedResourceCollection::DeletingDtor_14019bb30(char flags /* src: GUESS (medium) */) {
+BSQueuedResourceCollection* BSQueuedResourceCollection::DeletingDtor_14019bb30(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14019bb30);
     sub_14019aa30(&this->entryCapacity);  // src: GUESS (low)
     BSResource_IEntryDB_PostFlushNotify_dtor(&this->__vftable_BSResource__IEntryDB__PostFlushNotify_);  // src: GUESS (low)
@@ -384,7 +384,7 @@ void BSQueuedResourceCollection::Clear() {
 
 // sub_14025d6b0  name: BSQueuedResourceCollection<BSResource::EntryDB<BSModelDB::DBTraits>,1>::`scalar deleting destructor'  // src: LE_MAP (??_G?$BSQueuedResourceCollection@V?$EntryDB@UDBTraits@BSModelDB@@@BSResource@@$00@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$BSQueuedResourceCollection@V?$EntryDB@UDBTraits@BSModelDB@@@BSResource@@$00)
 // sub_14025d6b0: runs sub_14025d580/sub_140ecd3f0/sub_140fc79a0 on this, conditionally sub_1415a743c(this,0x78), returns this.
-BSQueuedResourceCollection* BSQueuedResourceCollection::ScalarDeletingDestructor(char flags /* src: GUESS (low) */) {
+BSQueuedResourceCollection* BSQueuedResourceCollection::ScalarDeletingDestructor(unsigned int flags /* src: GUESS (low) */) {
     SKD_FN(14025d6b0);
     BSTArray_BSQueuedResourceCollection_HandleEntry_BSTSmallArrayHeapAllocator_Clear(&this->entryCapacity);  // src: GUESS (low)
     BSResource_IEntryDB_PostFlushNotify_dtor(&this->__vftable_BSResource__IEntryDB__PostFlushNotify_);  // src: GUESS (low)
@@ -662,7 +662,7 @@ long long BSQueuedResourceCollection::Run_140547590() {
 
 // sub_140bc6af0  name: BSQueuedResourceCollection<BSResource::EntryDB<BShkbHkxDB::DBTraits>,2>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of BSTask; the LE vtable of the class has the same number of slots and this function there; 29 of 29 other sourced functions in this slot have the name)
 // sub_140bc6af0: init sub-objects at +0x58/+0x38, conditional release of a1 (size 0x88) when bit0 of a2 set; returns a1
-BSQueuedResourceCollection* BSQueuedResourceCollection::DeletingDtor_140bc6af0(char flags /* src: GUESS (medium) */) {
+BSQueuedResourceCollection* BSQueuedResourceCollection::DeletingDtor_140bc6af0(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140bc6af0);
     BShkbHkxDB_QueuedHandles_Clear(&this->entryCapacity);  // src: GUESS (low)
     BSResource_IEntryDB_PostFlushNotify_dtor(&this->__vftable_BSResource__IEntryDB__PostFlushNotify_);  // src: GUESS (low)
@@ -675,7 +675,7 @@ BSQueuedResourceCollection* BSQueuedResourceCollection::DeletingDtor_140bc6af0(c
 
 // sub_140fd7600  name: BSQueuedResourceCollection<BSResource::EntryDB<BSTextureDB::DBTraits>,2>::`scalar deleting destructor'  // src: LE_MAP (??_G?$BSQueuedResourceCollection@V?$EntryDB@UDBTraits@BSTextureDB@@@BSResource@@$01@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$BSQueuedResourceCollection@V?$EntryDB@UDBTraits@BSTextureDB@@@BSResource@@$01)
 // sub_140fd7600: tear down sub-objects at +0x58, +0x38, base; optionally free self (size 0x88); returns self.
-BSQueuedResourceCollection* BSQueuedResourceCollection::DeletingDtor_140fd7600(char flags /* src: GUESS (low) */) {
+BSQueuedResourceCollection* BSQueuedResourceCollection::DeletingDtor_140fd7600(unsigned int flags /* src: GUESS (low) */) {
     SKD_FN(140fd7600);
     sub_140fd6f30(&this->entryCapacity);  // src: GUESS (low)
     BSResource_IEntryDB_PostFlushNotify_dtor(&this->__vftable_BSResource__IEntryDB__PostFlushNotify_);  // sub-object at +0x38

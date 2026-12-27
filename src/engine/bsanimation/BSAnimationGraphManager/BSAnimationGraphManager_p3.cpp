@@ -160,7 +160,7 @@ BSAnimationGraphManager* BSAnimationGraphManager::Construct_140bc00b0(void* ctx 
 
 // sub_140bc3c30  name: BSAnimationGraphManager::~BSAnimationGraphManager  // src: COMMONLIB (vtable slot 0x0: ~BSAnimationGraphManager() override)
 // sub_140bc3c30: call sub_140bc0280(this); if (flags & 1) sub_1415a743c(this, 0xb8); return this.
-void* BSAnimationGraphManager::DeletingDtor(char a2) {
+void* BSAnimationGraphManager::DeletingDtor(unsigned int a2) {
     SKD_FN(140bc3c30);
     Mgr* a1 = (Mgr*)this;
     BSAnimationGraphManager_dtor_c0280(a1);

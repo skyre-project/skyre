@@ -78,7 +78,7 @@ void** BSTCommonScrapHeapMessageQueue::Destruct() {
 
 // sub_140661ad0  name: BSTCommonScrapHeapMessageQueue<BSPackedTask>::`scalar deleting destructor'  // src: LE_MAP (??_G?$BSTCommonScrapHeapMessageQueue@UBSPackedTask@@@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$BSTCommonScrapHeapMessageQueue@UBSPackedTask@@)
 // sub_140660360 is ProcessWithReentrancyGuard; sub_1415a743c is the free path used for the 0x28-byte block.
-volatile signed __int32* BSTCommonScrapHeapMessageQueue::DeletingDtor(char flags /* src: GUESS (medium) */) {
+volatile signed __int32* BSTCommonScrapHeapMessageQueue::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140661ad0);
     volatile signed __int32* obj /* src: GUESS (low) */ = (volatile signed __int32*)this;
     ::sub_140660360((BSTCommonScrapHeapMessageQueue*)obj);  // src: GUESS (low)

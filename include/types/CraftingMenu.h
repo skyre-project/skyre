@@ -44,7 +44,7 @@ struct CraftingMenu : public IMenu {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD CraftingMenu* Construct();               // sub_140916040
     SKD_METHOD void Destruct();                         // sub_140916140
-    SKD_METHOD CraftingMenu* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_14091d350
+    SKD_METHOD CraftingMenu* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_14091d350
     static SKD_METHOD void QuitMenu();                  // sub_14091f930
     static SKD_METHOD void* Create();                   // sub_140921c80
 };

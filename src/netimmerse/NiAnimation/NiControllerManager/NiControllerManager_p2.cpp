@@ -30,7 +30,7 @@ extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long siz
 extern "C" void operator_delete_array_sized(void* block, unsigned long long size);  // 1415a7f50
 
 // sub_140f53380  name: NiControllerManager::~NiControllerManager  // src: COMMONLIB (vtable slot 0x0: ~NiControllerManager() override)
-NiControllerManager* NiControllerManager::DeletingDtor(char deleteFlags /* src: GUESS (medium) */) {
+NiControllerManager* NiControllerManager::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(140f53380);
     *(void**)this = NiControllerManager_vftable;
     NiControllerManager_ClearSequences(&this->sequenceArray);

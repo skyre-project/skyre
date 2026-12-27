@@ -56,7 +56,7 @@ struct BGSProcedureEscortExecState : public BGSTypedItem {
     SKD_METHOD void LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (medium) */); // sub_140467540
     SKD_METHOD char InitLoadGame(char* apLoadGameBuffer /* name src: FO4_PDB */);       // sub_140467860
     SKD_METHOD int CleanUp(void** owner /* src: GUESS (low) */);            // sub_1404678e0
-    SKD_METHOD BGSProcedureEscortExecState* DeletingDtor(char flags /* src: GUESS (high) */);       // sub_140467d70
+    SKD_METHOD BGSProcedureEscortExecState* DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_140467d70
     SKD_METHOD void** Destruct();                       // sub_1404671b0
     SKD_METHOD void* Construct_140467130();             // sub_140467130
     SKD_METHOD void SaveGame(BGSSaveGameBuffer* buf);   // sub_140467310

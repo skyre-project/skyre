@@ -32,15 +32,15 @@ struct BSTMessageQueue {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void Destruct();                         // sub_14062c390
-    SKD_METHOD BSTMessageQueue* DeletingDtor_Request(char flags /* src: GUESS (medium) */);   // sub_14062dd60
-    SKD_METHOD BSTMessageQueue* DeletingDtor_BSPackedTask(char flags /* src: GUESS (high) */); // sub_140661ba0
-    SKD_METHOD BSTMessageQueue* DeletingDtor_DelayFunctor(char freeFlags /* src: GUESS (medium) */); // sub_1409f02c0
-    SKD_METHOD BSTMessageQueue* DeletingDtor_BSAnimationGraphManager(char flags /* src: GUESS (low) */); // sub_140bc3c00
-    SKD_METHOD BSTMessageQueue* DeletingDtor_UIMessage(char flags /* src: GUESS (medium) */); // sub_14116cb60
+    SKD_METHOD BSTMessageQueue* DeletingDtor_Request(unsigned int flags /* src: GUESS (medium) */);   // sub_14062dd60
+    SKD_METHOD BSTMessageQueue* DeletingDtor_BSPackedTask(unsigned int flags /* src: GUESS (high) */); // sub_140661ba0
+    SKD_METHOD BSTMessageQueue* DeletingDtor_DelayFunctor(unsigned int freeFlags /* src: GUESS (medium) */); // sub_1409f02c0
+    SKD_METHOD BSTMessageQueue* DeletingDtor_BSAnimationGraphManager(unsigned int flags /* src: GUESS (low) */); // sub_140bc3c00
+    SKD_METHOD BSTMessageQueue* DeletingDtor_UIMessage(unsigned int flags /* src: GUESS (medium) */); // sub_14116cb60
     SKD_METHOD void Construct_1411f5490();              // sub_1411f5490
-    SKD_METHOD BSTMessageQueue* DeletingDtor_NiPointer(char flags /* src: GUESS (medium) */); // sub_1411f7920
-    SKD_METHOD BSTMessageQueue* DeletingDtor_FunctionMessage(char deleteFlags /* src: GUESS (medium) */); // sub_1414c8890
-    SKD_METHOD BSTMessageQueue* DeletingDtor_SuspendedStack(char flags /* src: GUESS (high) */); // sub_1414c88c0
+    SKD_METHOD BSTMessageQueue* DeletingDtor_NiPointer(unsigned int flags /* src: GUESS (medium) */); // sub_1411f7920
+    SKD_METHOD BSTMessageQueue* DeletingDtor_FunctionMessage(unsigned int deleteFlags /* src: GUESS (medium) */); // sub_1414c8890
+    SKD_METHOD BSTMessageQueue* DeletingDtor_SuspendedStack(unsigned int flags /* src: GUESS (high) */); // sub_1414c88c0
 };
 
 static_assert(sizeof(BSTMessageQueue) == 0x8, "BSTMessageQueue layout");

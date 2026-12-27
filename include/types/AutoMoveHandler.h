@@ -38,7 +38,7 @@ struct AutoMoveHandler : public PlayerInputHandler {
     // flat union member was: const AutoMoveHandler_vtbl* vtbl;             // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD AutoMoveHandler* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_1407b1a60
+    SKD_METHOD AutoMoveHandler* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1407b1a60
     SKD_METHOD void ProcessButton_1407b3130(void* buttonEvent__p, void* a3__p); // sub_1407b3130
 };
 

@@ -119,7 +119,7 @@ struct TESEffectShader : public TESForm {
     SKD_METHOD unsigned int StartEffectShader(void* root /* src: GUESS (medium) */, Struct_14026c600* filterObj /* src: GUESS (medium) */, unsigned char onlyFlagged /* src: GUESS (medium) */);        // sub_14026c600
     SKD_METHOD void AnimateEffectShader(Struct_14026c830* dst /* src: GUESS (medium) */, float arg3 /* src: GUESS (low) */, float arg4 /* src: GUESS (low) */, float time /* src: GUESS (medium) */, bool flag /* src: GUESS (low) */); // sub_14026c830
     SKD_METHOD float AnimateEdgeEffectAlpha(float x /* src: GUESS (low) */, float y /* src: GUESS (low) */, float z /* src: GUESS (low) */, char flag /* src: GUESS (low) */); // sub_14026cef0
-    SKD_METHOD TESEffectShader* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_14026d350
+    SKD_METHOD TESEffectShader* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_14026d350
     SKD_METHOD void StopParticleEmitter(BSParticleShaderCollisionEmitter* emitter /* src: GUESS (medium) */); // sub_14026c030
     SKD_METHOD void ResetEffectShaderData(void* state__p, NiAVObject* root /* src: GUESS (medium) */, void* primaryTex__p, void* auxTex__p, void* fallbackTex__p); // sub_14026c270
     SKD_METHOD void StopEffectShader(void* node__p, void* filter__p); // sub_14026c750

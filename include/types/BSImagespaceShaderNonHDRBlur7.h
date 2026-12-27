@@ -51,7 +51,7 @@ struct BSImagespaceShaderNonHDRBlur7 : public BSImagespaceShader {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BSImagespaceShaderNonHDRBlur7* Construct();           // sub_141503f50
-    SKD_METHOD BSImagespaceShaderNonHDRBlur7* DeletingDtor(char flags /* src: GUESS (high) */);       // sub_141509550
+    SKD_METHOD BSImagespaceShaderNonHDRBlur7* DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_141509550
 };
 
 static_assert(sizeof(BSImagespaceShaderNonHDRBlur7) == 0x1A8, "BSImagespaceShaderNonHDRBlur7 layout");

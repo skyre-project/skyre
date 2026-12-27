@@ -8,7 +8,7 @@ extern "C" char DAT_141a68bd0[];
 
 // sub_140fc4810  name: SynchronizedMapIterator::~SynchronizedMapIterator  // src: GUESS (confidence: high) (sets vtable pointer, conditionally frees 0x20-byte object when flags bit 0 set, returns this)
 // SynchronizedMapIterator scalar deleting dtor: set vptr, conditionally free (size 0x20), return this.
-void* SynchronizedMapIterator::DeletingDtor(char flags /* src: GUESS (medium) */) {
+void* SynchronizedMapIterator::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140fc4810);
     SynchronizedMap* self /* src: GUESS (high) */ = (SynchronizedMap*)this;
     *((void**)self) = SynchronizedMap_int64_NiPointer_BSTask_SynchronizedMapIterator_vftable;

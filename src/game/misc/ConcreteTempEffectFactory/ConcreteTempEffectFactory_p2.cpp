@@ -25,7 +25,7 @@ extern "C" MemoryManager DAT_14369a810;
 
 // sub_1404a9190  name: ConcreteTempEffectFactory<BSTempEffect,7>::`scalar deleting destructor'  // src: LE_MAP (??_G?$ConcreteTempEffectFactory@VBSTempEffect@@$06@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$ConcreteTempEffectFactory@VBSTempEffect@@$06)
 // sub_1404a9190: ITempEffectFactory ctor (one-time static table init, vtable store, optional sized free)
-ConcreteTempEffectFactory* ConcreteTempEffectFactory::DeletingDtor_1404a9190(char flags /* src: GUESS (medium) */) {
+ConcreteTempEffectFactory* ConcreteTempEffectFactory::DeletingDtor_1404a9190(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1404a9190);
     // first construction zeroes the shared 0x60-byte table once
     if (!bTempEffectFactoriesInitialized) {
@@ -42,7 +42,7 @@ ConcreteTempEffectFactory* ConcreteTempEffectFactory::DeletingDtor_1404a9190(cha
 }
 
 // sub_1404a9290  name: ConcreteTempEffectFactory<BSTempEffect,1>::`scalar deleting destructor'  // src: LE_MAP (??_G?$ConcreteTempEffectFactory@VBSTempEffect@@$00@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$ConcreteTempEffectFactory@VBSTempEffect@@$00)
-ConcreteTempEffectFactory* ConcreteTempEffectFactory::DeletingDtor_1404a9290(char flags /* src: GUESS (medium) */) {
+ConcreteTempEffectFactory* ConcreteTempEffectFactory::DeletingDtor_1404a9290(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1404a9290);
     // one-time zeroing of the static table
     if (!bTempEffectFactoriesInitialized) {
@@ -60,7 +60,7 @@ ConcreteTempEffectFactory* ConcreteTempEffectFactory::DeletingDtor_1404a9290(cha
 
 // sub_1404a9390  name: ConcreteTempEffectFactory<BSTempEffect,2>::`scalar deleting destructor'  // src: LE_MAP (??_G?$ConcreteTempEffectFactory@VBSTempEffect@@$01@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$ConcreteTempEffectFactory@VBSTempEffect@@$01)
 // sub_1404a9390: ITempEffectFactory-style ctor; lazy-inits static table, sets vptr, optionally calls sub_1415a743c(this, 8).
-ConcreteTempEffectFactory* ConcreteTempEffectFactory::DeletingDtor_1404a9390(char flags /* src: GUESS (medium) */) {
+ConcreteTempEffectFactory* ConcreteTempEffectFactory::DeletingDtor_1404a9390(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1404a9390);
     // one-time init of the static table
     if (!bTempEffectFactoriesInitialized) {
@@ -76,7 +76,7 @@ ConcreteTempEffectFactory* ConcreteTempEffectFactory::DeletingDtor_1404a9390(cha
 }
 
 // sub_1404a9590  name: ConcreteTempEffectFactory<BSTempEffect,4>::`scalar deleting destructor'  // src: LE_MAP (??_G?$ConcreteTempEffectFactory@VBSTempEffect@@$03@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$ConcreteTempEffectFactory@VBSTempEffect@@$03)
-ConcreteTempEffectFactory* ConcreteTempEffectFactory::DeletingDtor_1404a9590(char flags /* src: GUESS (medium) */) {
+ConcreteTempEffectFactory* ConcreteTempEffectFactory::DeletingDtor_1404a9590(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1404a9590);
     if (!bTempEffectFactoriesInitialized) {
         memset(&pTempEffectFactoriesA, 0, 0x60);
@@ -91,7 +91,7 @@ ConcreteTempEffectFactory* ConcreteTempEffectFactory::DeletingDtor_1404a9590(cha
 
 // sub_1404a9690  name: ConcreteTempEffectFactory<BSTempEffect,5>::`scalar deleting destructor'  // src: LE_MAP (??_G?$ConcreteTempEffectFactory@VBSTempEffect@@$04@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$ConcreteTempEffectFactory@VBSTempEffect@@$04)
 // ITempEffectFactory ctor: lazy-init static table, set vtable, optional scalar-deleting dtor (size 8).
-ConcreteTempEffectFactory* ConcreteTempEffectFactory::DeletingDtor_1404a9690(char deleteFlag /* src: GUESS (medium) */) {
+ConcreteTempEffectFactory* ConcreteTempEffectFactory::DeletingDtor_1404a9690(unsigned int deleteFlag /* src: GUESS (medium) */) {
     SKD_FN(1404a9690);
     // One-time zeroing of the static table.
     if (!bTempEffectFactoriesInitialized) {

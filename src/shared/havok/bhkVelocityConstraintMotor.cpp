@@ -12,7 +12,7 @@ extern "C" char vtbl_141a934b0[];
 
 // sub_1410d0300  name: bhkVelocityConstraintMotor::~bhkVelocityConstraintMotor  // src: FNV_XBOX_PDB (vtable slot 0x0 of bhkVelocityConstraintMotor, by order between named slots)
 // hkBaseObject scalar deleting dtor: reset vtable, release via TLS allocator when flag bit0 set
-bhkVelocityConstraintMotor* bhkVelocityConstraintMotor::DeletingDtor(unsigned char flags /* src: GUESS (medium) */) {
+bhkVelocityConstraintMotor* bhkVelocityConstraintMotor::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1410d0300);
     try {
         (*(void**)this) = hkBaseObject_vftable;

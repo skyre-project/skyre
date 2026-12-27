@@ -41,7 +41,7 @@ struct TESRegionData {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD TESRegionData* Construct();              // sub_14024fe70
-    SKD_METHOD TESRegionData* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_14024ff20
+    SKD_METHOD TESRegionData* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_14024ff20
     SKD_METHOD bool SetPriority(uint8_t val);           // sub_14024ff10
 };
 

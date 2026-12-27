@@ -50,7 +50,7 @@ struct bhkEntityListener : public hkpEntityListener {
     HavokListenerListNode* trackedObjects;    // 10  (retail code: HavokListenerListNode)  // src: GUESS (confidence: medium) (circular list of ref-counted objects added and removed per entity)
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD bhkEntityListener* DeletingDtor(char deleteFlags /* src: GUESS (medium) */);       // sub_1403f69d0
+    SKD_METHOD bhkEntityListener* DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */);       // sub_1403f69d0
     SKD_METHOD long long entityRemovedCallback_141081a20(hkpEntity* a_entity /* src: GUESS (high) */); // sub_141081a20
 };
 

@@ -35,7 +35,7 @@ struct ExtraContainerChanges : public BSExtraData {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void** Destruct();                       // sub_140181340
-    SKD_METHOD ExtraContainerChanges* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_14018ef60
+    SKD_METHOD ExtraContainerChanges* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_14018ef60
 };
 
 static_assert(sizeof(ExtraContainerChanges) == 0x18, "ExtraContainerChanges layout");

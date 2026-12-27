@@ -28,7 +28,7 @@ struct MovementArbitrationMaxWeightPoint : public MovementArbitrationMaxWeight {
     // flat union member was: const MovementArbitrationMaxWeightPoint_vtbl* vtbl; // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD MovementArbitrationMaxWeightPoint* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_1411fdbe0
+    SKD_METHOD MovementArbitrationMaxWeightPoint* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1411fdbe0
 };
 
 static_assert(sizeof(MovementArbitrationMaxWeightPoint) == 0x10, "MovementArbitrationMaxWeightPoint layout");

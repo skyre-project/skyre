@@ -36,7 +36,7 @@ void TESAttackDamageForm::CopyComponent(BaseFormComponent* apCopyFC /* name src:
 
 // sub_1401df1a0  name: TESAttackDamageForm::~TESAttackDamageForm  // src: COMMONLIB (vtable slot 0x0: ~TESAttackDamageForm() override)
 // sub_1401df1a0: BaseFormComponent scalar deleting dtor (vftable store, optional free of 0x10 bytes, return this)
-TESAttackDamageForm* TESAttackDamageForm::DeletingDtor(char deleteFlags /* src: GUESS (medium) */) {
+TESAttackDamageForm* TESAttackDamageForm::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(1401df1a0);
     *(void**)this = BaseFormComponent_vftable;
     // bit 0 set: the deleting variant also frees the 0x10-byte object

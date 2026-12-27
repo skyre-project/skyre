@@ -107,7 +107,7 @@ void* DarknessEffect::Finish_1405c57b0() {
 
 // sub_1405c5850  name: DarknessEffect::~DarknessEffect  // src: COMMONLIB (vtable slot 0x13: virtual ~DarknessEffect())
 // Scalar deleting destructor: base dtor, then sized free (0x98) when flags & 1.
-DarknessEffect* DarknessEffect::DeletingDtor(char a2) {
+DarknessEffect* DarknessEffect::DeletingDtor(unsigned int a2) {
     SKD_FN(1405c5850);
     this->Destruct_1405bccd0();
     if ((a2 & 1) != 0)

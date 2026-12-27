@@ -143,7 +143,7 @@ struct NiAlphaAccumulator {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD NiAlphaAccumulator* Construct();           // sub_140f0f370
-    SKD_METHOD NiAlphaAccumulator* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_140f0f4a0
+    SKD_METHOD NiAlphaAccumulator* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140f0f4a0
     SKD_METHOD __int64 CopyMembers(void* pkDest__p, void* kCloning__p); // sub_140f0f210
     static SKD_METHOD NiAlphaAccumulator* CreateObject(); // sub_140f0f2b0
     static SKD_METHOD NiAlphaAccumulator* CreateInstance(); // sub_140f0f3e0

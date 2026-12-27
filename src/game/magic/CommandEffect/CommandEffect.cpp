@@ -356,7 +356,7 @@ char CommandEffect::Finish_1405c4d80() {
 
 // sub_1405c4e40  name: CommandEffect::~CommandEffect  // src: COMMONLIB (vtable slot 0x13: ~CommandEffect() override)
 // sub_1405c4e40: CommandEffect scalar deleting destructor (vtable store, base/member dtors, sized free if flags&1)
-CommandEffect* CommandEffect::DeletingDtor(char deleteFlags /* src: GUESS (high) */) {
+CommandEffect* CommandEffect::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(1405c4e40);
     *(void**)this = CommandEffect_vftable;
     this->ClearTarget();

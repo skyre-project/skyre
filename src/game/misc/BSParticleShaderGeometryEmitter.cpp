@@ -363,7 +363,7 @@ BSParticleShaderGeometryEmitter* BSParticleShaderGeometryEmitter::Construct() {
 }
 
 // sub_1405e1f80  name: BSParticleShaderGeometryEmitter::`scalar deleting destructor'  // src: LE_MAP (??_GBSParticleShaderGeometryEmitter@@UAEPAXI@Z, matched by vtable slot 0x0 of BSParticleShaderGeometryEmitter)
-BSParticleShaderGeometryEmitter* BSParticleShaderGeometryEmitter::DeletingDtor(unsigned char flags /* src: GUESS (medium) */) {
+BSParticleShaderGeometryEmitter* BSParticleShaderGeometryEmitter::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1405e1f80);
     sub_1405e1a20(&this->objects);
     NiAVObject* root = this->targetRoot;  // src: GUESS (medium)

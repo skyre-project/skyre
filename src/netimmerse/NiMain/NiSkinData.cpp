@@ -466,7 +466,7 @@ bool NiSkinData::IsEqual(NiObject* object) {
 
 // sub_140f0ebc0  name: NiSkinData::~NiSkinData  // src: COMMONLIB (vtable slot 0x0: ~NiSkinData() override)
 // NiSkinData destructor: clears per-bone refs, releases the root ref, restores base vtable, optional delete.
-NiSkinData* NiSkinData::DeletingDtor(char flags /* src: GUESS (medium) */) {
+NiSkinData* NiSkinData::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140f0ebc0);
     (*(void**)this) = NiSkinData_vftable;
     if (this->boneData) {

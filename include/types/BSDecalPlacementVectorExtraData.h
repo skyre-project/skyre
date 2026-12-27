@@ -113,7 +113,7 @@ struct BSDecalPlacementVectorExtraData : public NiIntegerExtraData {
     SKD_METHOD void* CreateClone(NiCloningProcess* ctx /* src: GUESS (low) */); // sub_1410008d0
     SKD_METHOD bool IsNotEqual(NiStream* other /* src: GUESS (low) */); // sub_141000e40
     SKD_METHOD BSDecalPlacementVectorExtraData* Construct(int value /* src: GUESS (medium) */);           // sub_141001070
-    SKD_METHOD void* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_1410016e0
+    SKD_METHOD void* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1410016e0
     SKD_METHOD unsigned short* CopyMembers(BSDecalPlacementVectorExtraData* dest /* src: GUESS (medium) */, NiCloningProcess* ctx /* src: GUESS (low) */); // sub_1410009b0
     SKD_METHOD void Destruct();                         // sub_1410010e0
     static SKD_METHOD BSDecalPlacementVectorExtraData* CreateClone_141000fb0(); // sub_141000fb0

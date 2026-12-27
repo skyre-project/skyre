@@ -207,7 +207,7 @@ void BSTimerModifier::Update(void** ctx /* src: GUESS (low) */, float dt /* src:
 
 // sub_140bbbf00  name: BSTimerModifier::~BSTimerModifier  // src: GUESS (confidence: medium) (releases +0x60 member, runs member and base teardown, then flag bit 0 frees memory via TLS allocator)
 // sub_140bbbf00: release a1+0x60 object, reset slot, run sub_140ad1a70, then flag-driven dispose / TLS vtable dispatch
-BSTimerModifier* BSTimerModifier::DeletingDtor(unsigned char flags /* src: GUESS (medium) */) {
+BSTimerModifier* BSTimerModifier::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140bbbf00);
     Opaque_140bbbf00_held* held = (Opaque_140bbbf00_held*)this->alarmEventPayload;  // src: GUESS (medium) object owned at +0x60
     if (held)

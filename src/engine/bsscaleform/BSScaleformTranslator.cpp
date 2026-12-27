@@ -244,7 +244,7 @@ void BSScaleformTranslator::GetCachedString(const wchar_t* str) {
 
 // sub_1411723b0  name: BSScaleformTranslator::~BSScaleformTranslator  // src: COMMONLIB (vtable slot 0x0: ~BSScaleformTranslator() override)
 // sub_1411723b0: calls sub_14117e540(a1); if (a2&1) { if !(a2&4) vcall DAT_143275ae0 slot 0x60(a1) else sub_141177a80(a1,0x50) }; returns a1
-long long BSScaleformTranslator::DeletingDtor(char flags /* src: GUESS (medium) */) {
+long long BSScaleformTranslator::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1411723b0);
     try {
         this->Shutdown();  // src: GUESS (low)

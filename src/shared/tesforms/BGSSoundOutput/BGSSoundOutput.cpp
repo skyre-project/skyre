@@ -389,7 +389,7 @@ bool BGSSoundOutput::DoGetSupportsMonitor_14032b8d0(unsigned int a_arg1 /* src: 
 
 // sub_14032b9e0  name: BGSSoundOutput::~BGSSoundOutput  // src: COMMONLIB (vtable slot 0x0: ~BGSSoundOutput() override)
 // BGSSoundOutput / BSISoundOutputModel ctor with optional deleting-free of this (a2&1).
-BGSSoundOutput* BGSSoundOutput::DeletingDtor_14032b9e0(char freeFlags /* src: GUESS (medium) */) {
+BGSSoundOutput* BGSSoundOutput::DeletingDtor_14032b9e0(unsigned int freeFlags /* src: GUESS (medium) */) {
     SKD_FN(14032b9e0);
     (*(void**)this) = BGSSoundOutput_vftable;
     (*(void**)&static_cast<BSISoundOutputModel&>(*this)) = BGSSoundOutput_vftable_BSISoundOutputModel;

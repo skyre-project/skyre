@@ -20,7 +20,7 @@ struct UnitTestMemoryHeap : public MemoryHeap {
     virtual ~UnitTestMemoryHeap();               // slot 000 (no vtable struct)
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD UnitTestMemoryHeap* DeletingDtor(unsigned char flags /* src: GUESS (medium) */);       // sub_140ce8af0
+    SKD_METHOD UnitTestMemoryHeap* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140ce8af0
     SKD_METHOD void Destruct();                         // sub_140ce8830
     SKD_METHOD bool TestMergeFreeBlocks(unsigned long long payloadA /* src: GUESS (medium) */, unsigned long long payloadB /* src: GUESS (medium) */); // sub_140ce8870
     SKD_METHOD void DeallocateWithoutDefragment(char* apPointer /* name src: FO4_PDB */); // sub_140ce8960

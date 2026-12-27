@@ -32,7 +32,7 @@ struct AnimationObjectDrawHandler : public IHandlerFunctor {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD char executeHandler(Actor* arActor /* name src: FO4_PDB */, Opaque_1407cf0f0_lookupKey* arPayload /* name src: FO4_PDB */);          // sub_1407cf0f0
-    SKD_METHOD AnimationObjectDrawHandler* DeletingDtor(char flags /* src: GUESS (medium) */);  // sub_1407d3880
+    SKD_METHOD AnimationObjectDrawHandler* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);  // sub_1407d3880
 };
 
 static_assert(sizeof(AnimationObjectDrawHandler) == 0x10, "AnimationObjectDrawHandler layout");

@@ -127,7 +127,7 @@ struct BSBlastNode : public BSRangeNode {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BSBlastNode* CreateClone(NiCloningProcess* arCloneData /* name src: FO4_PDB */ /* src: GUESS (low) */);     // sub_140fdf9f0
-    SKD_METHOD BSBlastNode* DeletingDtor(char a2);       // sub_140fdfc00
+    SKD_METHOD BSBlastNode* DeletingDtor(unsigned int a2);       // sub_140fdfc00
     static SKD_METHOD BSBlastNode* Create();            // sub_140fdfb00
     static SKD_METHOD BSBlastNode* Create_140fdfb80();  // sub_140fdfb80
 };

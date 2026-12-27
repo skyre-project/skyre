@@ -128,7 +128,7 @@ struct BSClearZNode : public NiNode {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD long long CreateClone(NiCloningProcess* ctx /* src: GUESS (low) */); // sub_141563ac0
     SKD_METHOD BSClearZNode* Construct();               // sub_141563b90
-    SKD_METHOD BSClearZNode* DeletingDtor(char freeFlags /* src: GUESS (medium) */);       // sub_141563c30
+    SKD_METHOD BSClearZNode* DeletingDtor(unsigned int freeFlags /* src: GUESS (medium) */);       // sub_141563c30
 };
 
 static_assert(sizeof(BSClearZNode) == 0x138, "BSClearZNode layout");

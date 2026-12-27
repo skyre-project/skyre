@@ -294,7 +294,7 @@ BSTempEffect* ConcreteTempEffectFactory::Create_1404a9400() {
 }
 
 // sub_1404a9490  name: ConcreteTempEffectFactory<BSTempEffect,3>::`scalar deleting destructor'  // src: LE_MAP (??_G?$ConcreteTempEffectFactory@VBSTempEffect@@$02@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$ConcreteTempEffectFactory@VBSTempEffect@@$02)
-ConcreteTempEffectFactory* ConcreteTempEffectFactory::DeletingDtor_1404a9490(char flags /* src: GUESS (medium) */) {
+ConcreteTempEffectFactory* ConcreteTempEffectFactory::DeletingDtor_1404a9490(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1404a9490);
     if (!bTempEffectFactoriesInitialized[0]) {
         memset(pTempEffectFactoriesA, 0, 0x60);
@@ -379,7 +379,7 @@ BSTempEffect* ConcreteTempEffectFactory::Create_BSTempEffectSPG() {
 
 // sub_1404b4b70  name: ConcreteTempEffectFactory<BSTempEffectSPG,6>::`scalar deleting destructor'  // src: LE_MAP (??_G?$ConcreteTempEffectFactory@VBSTempEffectSPG@@$05@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$ConcreteTempEffectFactory@VBSTempEffectSPG@@$05)
 // sub_1404b4b70: ConcreteTempEffectFactory<BSTempEffectSPG,6> ctor with optional scalar-delete (size 8).
-ConcreteTempEffectFactory* ConcreteTempEffectFactory::DeletingDtor_BSTempEffectSPG(char deleteFlag /* src: GUESS (high) */) {
+ConcreteTempEffectFactory* ConcreteTempEffectFactory::DeletingDtor_BSTempEffectSPG(unsigned int deleteFlag /* src: GUESS (high) */) {
     SKD_FN(1404b4b70);
     try {
         // first vtable is the base factory's, replaced below by the derived one
@@ -430,7 +430,7 @@ BSTerrainEffect* ConcreteTempEffectFactory::Create_BSTerrainEffect() {
 
 // sub_1404b6a90  name: ConcreteTempEffectFactory<BSTerrainEffect,0>::~ConcreteTempEffectFactory  // src: EXE (stores the vtables ConcreteTempEffectFactory<BSTerrainEffect,0> -> ITempEffectFactory into its object in this order (RTTI))
 // ConcreteTempEffectFactory<BSTerrainEffect,0> ctor: set vtables, call base init, optional delete(this,8).
-ConcreteTempEffectFactory* ConcreteTempEffectFactory::DeletingDtor_BSTerrainEffect(char freeFlag /* src: GUESS (medium) */) {
+ConcreteTempEffectFactory* ConcreteTempEffectFactory::DeletingDtor_BSTerrainEffect(unsigned int freeFlag /* src: GUESS (medium) */) {
     SKD_FN(1404b6a90);
     try {
         *(void**)this = ConcreteTempEffectFactory_BSTerrainEffect_0_vftable;
@@ -479,7 +479,7 @@ ReferenceEffect* ConcreteTempEffectFactory::Create_ModelReferenceEffect() {
 
 // sub_1405d6770  name: ConcreteTempEffectFactory<ModelReferenceEffect,9>::`scalar deleting destructor'  // src: LE_MAP (??_G?$ConcreteTempEffectFactory@VModelReferenceEffect@@$08@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$ConcreteTempEffectFactory@VModelReferenceEffect@@$08)
 // sub_1405d6770: ConcreteTempEffectFactory<ModelReferenceEffect,9> scalar deleting dtor (flag bit0 = delete)
-ConcreteTempEffectFactory* ConcreteTempEffectFactory::DeletingDtor_ModelReferenceEffect(unsigned char flags /* src: GUESS (medium) */) {
+ConcreteTempEffectFactory* ConcreteTempEffectFactory::DeletingDtor_ModelReferenceEffect(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1405d6770);
     *(void**)this = ConcreteTempEffectFactory_ModelReferenceEffect_9_vftable;
     ITempEffectFactory_UnregisterFactory(9);
@@ -540,7 +540,7 @@ void* ConcreteTempEffectFactory::Create_ShaderReferenceEffect() {
 }
 
 // sub_1405de0b0  name: ConcreteTempEffectFactory<ShaderReferenceEffect,10>::`scalar deleting destructor'  // src: LE_MAP (??_G?$ConcreteTempEffectFactory@VShaderReferenceEffect@@$09@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$ConcreteTempEffectFactory@VShaderReferenceEffect@@$09)
-ConcreteTempEffectFactory* ConcreteTempEffectFactory::DeletingDtor_ShaderReferenceEffect(char deleteFlags /* src: GUESS (medium) */) {
+ConcreteTempEffectFactory* ConcreteTempEffectFactory::DeletingDtor_ShaderReferenceEffect(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(1405de0b0);
     try {
         *(void**)this = ConcreteTempEffectFactory_ShaderReferenceEffect_10_vftable;
@@ -571,7 +571,7 @@ void* ConcreteTempEffectFactory::Destruct_ShaderReferenceEffect() {
 
 // sub_1405e2e80  name: ConcreteTempEffectFactory<SummonPlacementEffect,11>::`scalar deleting destructor'  // src: LE_MAP (??_G?$ConcreteTempEffectFactory@VSummonPlacementEffect@@$0L@@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$ConcreteTempEffectFactory@VSummonPlacementEffect@@$0L@)
 // sub_1405e2e80: ConcreteTempEffectFactory<SummonPlacementEffect,11> scalar deleting dtor (vtable swap, base call, optional free)
-ConcreteTempEffectFactory* ConcreteTempEffectFactory::DeletingDtor_SummonPlacementEffect(char flags /* src: GUESS (medium) */) {
+ConcreteTempEffectFactory* ConcreteTempEffectFactory::DeletingDtor_SummonPlacementEffect(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1405e2e80);
     *(void**)this = ConcreteTempEffectFactory_SummonPlacementEffect_11_vftable;
     ITempEffectFactory_UnregisterFactory(0xB);

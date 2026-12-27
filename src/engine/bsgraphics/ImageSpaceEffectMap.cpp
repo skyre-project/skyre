@@ -182,7 +182,7 @@ char ImageSpaceEffectMap::UpdateParams() {
 
 // sub_141585150  name: ImageSpaceEffectMap::~ImageSpaceEffectMap  // src: FNV_XBOX_PDB (vtable slot 0x0 of ImageSpaceEffectMap, by order between named slots)
 // ImageSpaceEffectMap teardown: reset vptr, release owned object, optional delete (size 0x90) when a2&1.
-ImageSpaceEffectMap* ImageSpaceEffectMap::DeletingDtor(char flags /* src: GUESS (medium) */) {
+ImageSpaceEffectMap* ImageSpaceEffectMap::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(141585150);
     ImageSpaceEffectMap* base = this;  // src: GUESS (high) byte-offset view of the object
     *(void**)base = ImageSpaceEffectMap_vftable;  // reset vptr to this class's vtable

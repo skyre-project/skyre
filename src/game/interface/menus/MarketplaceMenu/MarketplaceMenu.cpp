@@ -209,7 +209,7 @@ long long MarketplaceMenu::InitMovieDisplayInfo() {
 
 // sub_140582410  name: MarketplaceMenu::~MarketplaceMenu  // src: GUESS (confidence: medium) (calls a cleanup routine, then frees self size 0x58 when flag bit 0 is set; scalar deleting destructo)
 // sub_140582410: conditional release helper; calls sub_14057f050, then either a vtable slot 0x60 on the global or sub_141177a80(p,0x58); returns p.
-MarketplaceMenu* MarketplaceMenu::DeletingDtor(char flags /* src: GUESS (medium) */) {
+MarketplaceMenu* MarketplaceMenu::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140582410);
     this->Destruct();
     if ((flags & 1) != 0) {

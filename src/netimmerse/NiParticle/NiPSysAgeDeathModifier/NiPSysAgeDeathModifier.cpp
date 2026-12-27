@@ -290,7 +290,7 @@ NiPSysAgeDeathModifier* NiPSysAgeDeathModifier::Construct_140fa6a30() {
 }
 
 // sub_140fa6b30  name: NiPSysAgeDeathModifier::`scalar deleting destructor'  // src: LE_MAP (??_GNiPSysAgeDeathModifier@@UAEPAXI@Z, API3 amb_w1 Haiku 5.5 pick c1 (vtinherit, matcher candidates, single-name LE address; class precision on held-out truth 588/588 with truth among candidates, 625/625 counting CommonLib-vs-LE naming differences); was: NiPSysAgeDeathModifier::~NiPSysAgeDeathModifier (src: FNV_XBOX_PDB))
-NiPSysAgeDeathModifier* NiPSysAgeDeathModifier::DeletingDtor(char flags /* src: GUESS (medium) */) {
+NiPSysAgeDeathModifier* NiPSysAgeDeathModifier::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140fa6b30);
     this->Destruct();
     if ((flags & 1) != 0)  // bit 0 requests the sized free (delete-operator path)

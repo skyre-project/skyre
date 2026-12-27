@@ -28,7 +28,7 @@ struct BSHandleRefObject : public NiRefObject {
     // flat union member was: const BSHandleRefObject_vtbl* vtbl;           // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BSHandleRefObject* DeletingDtor(char freeFlags /* src: GUESS (medium) */);       // sub_1402f8ea0
+    SKD_METHOD BSHandleRefObject* DeletingDtor(unsigned int freeFlags /* src: GUESS (medium) */);       // sub_1402f8ea0
 };
 
 static_assert(sizeof(BSHandleRefObject) == 0x10, "BSHandleRefObject layout");

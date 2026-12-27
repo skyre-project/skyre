@@ -48,7 +48,7 @@ struct BSPathingLOSGridMap {
     SKD_METHOD __int64 Read(char* stream /* src: GUESS (medium) */); // sub_141200e20
     SKD_METHOD long long Write(PathingStreamSaveGame* visitor /* src: GUESS (low) */); // sub_141200fc0
     SKD_METHOD char Setup(Struct_1412010e0* refs /* src: GUESS (medium) */);      // sub_1412010e0
-    SKD_METHOD BSPathingLOSGridMap* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_1412027a0
+    SKD_METHOD BSPathingLOSGridMap* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1412027a0
     SKD_METHOD void Clear();                            // sub_141200410
     SKD_METHOD char SetLOSMapFromSeenTriangles(void** a2); // sub_141200650
     SKD_METHOD char SetSeenTrianglesFromLOSMap(Struct_141203070** a2); // sub_141200960

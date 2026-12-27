@@ -34,7 +34,7 @@ void JournalTab::Destruct_1409a30c0() {
 
 // sub_1409a3180  name: JournalTab::~JournalTab  // src: COMMONLIB (vtable slot 0x0: ~JournalTab() override)
 // JournalTab scalar deleting dtor: releases member, runs base dtor, frees if flag&1.
-JournalTab* JournalTab::DeletingDtor(char deleteFlags /* src: GUESS (medium) */) {
+JournalTab* JournalTab::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(1409a3180);
     ((void**)this)[0] = JournalTab_vftable;
     char* member = (char*)this->view;  // src: GUESS (medium) held object at +0x10

@@ -52,7 +52,7 @@ struct BSFaceGenKeyframe {
     float timer;                              // 0C
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BSFaceGenKeyframe* DeletingDtor(char deleteFlags /* src: GUESS (high) */);       // sub_140432340
+    SKD_METHOD BSFaceGenKeyframe* DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */);       // sub_140432340
 };
 
 static_assert(sizeof(BSFaceGenKeyframe) == 0x10, "BSFaceGenKeyframe layout");

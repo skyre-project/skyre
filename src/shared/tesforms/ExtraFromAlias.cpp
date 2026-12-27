@@ -8,7 +8,7 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 
 // sub_14017cb00  name: ExtraFromAlias::~ExtraFromAlias  // src: COMMONLIB (vtable slot 0x0: virtual ~ExtraFromAlias())
 // BSExtraData scalar deleting dtor: set vtable, conditionally free (size 0x20), return this.
-void* ExtraFromAlias::DeletingDtor(char flags /* src: GUESS (medium) */) {
+void* ExtraFromAlias::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14017cb00);
     ExtraFromAlias* self /* src: GUESS (high) */ = this;
     *((void**)self) = BSExtraData_vftable;

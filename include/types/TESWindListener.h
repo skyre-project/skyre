@@ -39,7 +39,7 @@ struct TESWindListener : public bhkWindListener {
     // flat union member was: const TESWindListener_vtbl* vtbl;             // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD TESWindListener* DeletingDtor(char a2);       // sub_1402d3a00
+    SKD_METHOD TESWindListener* DeletingDtor(unsigned int a2);       // sub_1402d3a00
     SKD_METHOD float GetRandom(float a2);               // sub_140409b80
 };
 

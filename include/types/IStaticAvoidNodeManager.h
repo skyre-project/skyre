@@ -31,7 +31,7 @@ struct IStaticAvoidNodeManager : public BSTSingletonExplicit {
     // flat union member was: const IStaticAvoidNodeManager_vtbl* vtbl;     // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD IStaticAvoidNodeManager* DeletingDtor(char flags /* src: GUESS (low) */);       // sub_1407b67b0
+    SKD_METHOD IStaticAvoidNodeManager* DeletingDtor(unsigned int flags /* src: GUESS (low) */);       // sub_1407b67b0
 };
 
 static_assert(sizeof(IStaticAvoidNodeManager) == 0x8, "IStaticAvoidNodeManager layout");

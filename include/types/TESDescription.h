@@ -46,7 +46,7 @@ struct TESDescription : public BaseFormComponent {
     SKD_METHOD unsigned long long CopyComponent_1401e1260(BaseFormComponent* rhs); // sub_1401e1260
     __declspec(noinline) void LoadDescriptionData(TESFile* other /* src: GUESS (medium) */); // sub_1401e12f0
     SKD_METHOD void GetDescriptionFormatted(Opaque_1401e1530_owner* owner /* src: GUESS (low) */, Opaque_1401e1530_dataA* dataA /* src: GUESS (low) */, Opaque_1401e1530_dataB* dataB /* src: GUESS (low) */, Opaque_1401e1380_form* ctx /* src: GUESS (low) */, int flags /* src: GUESS (low) */); // sub_1401e1530
-    SKD_METHOD TESDescription* DeletingDtor(char freeFlags /* src: GUESS (medium) */);       // sub_1401e1e00
+    SKD_METHOD TESDescription* DeletingDtor(unsigned int freeFlags /* src: GUESS (medium) */);       // sub_1401e1e00
     SKD_METHOD void LoadDescriptionFromFile(void* outStr__p, char* reader /* src: GUESS (medium) */, unsigned subRecordType /* src: GUESS (medium) */); // sub_1401e1590
 };
 

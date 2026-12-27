@@ -521,7 +521,7 @@ NiPSysGravityModifier* NiPSysGravityModifier::Construct_140f9d550() {
 
 // sub_140f9d760  name: NiPSysGravityModifier::~NiPSysGravityModifier  // src: COMMONLIB (vtable slot 0x0: ~NiPSysGravityModifier() override)
 // Deleting destructor: run dtor body sub_140fa1360, free this (size 0x60) if flag bit0 set, return this.
-NiPSysGravityModifier* NiPSysGravityModifier::DeletingDtor(char a2) {
+NiPSysGravityModifier* NiPSysGravityModifier::DeletingDtor(unsigned int a2) {
     SKD_FN(140f9d760);
     this->Destruct();
     if ((a2 & 1) != 0)

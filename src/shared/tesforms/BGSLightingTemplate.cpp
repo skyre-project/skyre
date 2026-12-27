@@ -170,7 +170,7 @@ void BGSLightingTemplate::InitItemImpl() {
 }
 
 // sub_140295bf0  name: BGSLightingTemplate::~BGSLightingTemplate  // src: COMMONLIB (vtable slot 0x0: ~BGSLightingTemplate() override)
-BGSLightingTemplate* BGSLightingTemplate::DeletingDtor(char freeSelf /* src: GUESS (high) */) {
+BGSLightingTemplate* BGSLightingTemplate::DeletingDtor(unsigned int freeSelf /* src: GUESS (high) */) {
     SKD_FN(140295bf0);
     // Vtable pointer is set to the BGSLightingTemplate vtable before the base dtor runs.
     *((void**)this) = BGSLightingTemplate_vftable;

@@ -131,7 +131,7 @@ struct NiInterpController : public NiTimeController {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD NiInterpController* Construct();                  // sub_140f5fa00
-    SKD_METHOD NiInterpController* DeletingDtor(char flags /* src: GUESS (high) */);       // sub_140f5fa30
+    SKD_METHOD NiInterpController* DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_140f5fa30
     static SKD_METHOD __int64 GuaranteeTimeRange_140f5f870(void* self__p, float timeStep /* src: GUESS (low) */, float scale /* src: GUESS (low) */); // sub_140f5f870
     SKD_METHOD long long CopyMembers_140f5f7e0(void* b, void* c); // sub_140f5f7e0
 };

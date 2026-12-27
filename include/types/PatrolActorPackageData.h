@@ -65,7 +65,7 @@ struct PatrolActorPackageData : public ActorPackageData {
     SKD_METHOD void InitLoadGame(void** actorSlot /* src: GUESS (low) */);             // sub_1407bc860
     SKD_METHOD bool SetCurrentReference(int index /* src: GUESS (medium) */, bool updateRef /* src: GUESS (medium) */); // sub_1407bce20
     SKD_METHOD void StartAtNearestPoint(float* pos /* src: GUESS (medium) */, bool pingPong /* src: GUESS (low) */, bool force /* src: GUESS (low) */);    // sub_1407bcf70
-    SKD_METHOD PatrolActorPackageData* DeletingDtor(char deleteFlags /* src: GUESS (medium) bit 0 requests free of 0x40 bytes */);        // sub_1407bd2b0
+    SKD_METHOD PatrolActorPackageData* DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) bit 0 requests free of 0x40 bytes */);        // sub_1407bd2b0
     SKD_METHOD bool BuildReferenceArray(unsigned* handle /* src: GUESS (medium) */, bool recordIndex /* src: GUESS (low) */); // sub_1407bcbc0
     SKD_METHOD int ClearReservedPatrolRef();            // sub_1407bcda0
     SKD_METHOD bool QHasPatrolPoints();                 // sub_1407bc510

@@ -88,7 +88,7 @@ struct BaseExtraList {
     SKD_METHOD unsigned int GetCharge();                // sub_1401732e0
     SKD_METHOD void* GetExtraRefTarget();               // sub_140173d00
     SKD_METHOD unsigned long long sub_140173ee0();      // sub_140173ee0
-    SKD_METHOD BaseExtraList* Destruct_14017c090(unsigned char flags /* src: GUESS (high) */); // sub_14017c090
+    SKD_METHOD BaseExtraList* Destruct_14017c090(unsigned int flags /* src: GUESS (high) */); // sub_14017c090
     SKD_METHOD void SetRagDollData(Character* src /* src: GUESS (medium) (payload block to copy into the kRagDollData extra; null means remove) */); // sub_140161fb0
     SKD_METHOD void GetDroppedItemRef(void* out__p);    // sub_1401665f0
     SKD_METHOD void GetFirstValidDroppedItem(void* out__p); // sub_1401667d0

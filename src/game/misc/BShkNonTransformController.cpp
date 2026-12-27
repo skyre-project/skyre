@@ -55,7 +55,7 @@ char BShkNonTransformController::Init(Struct_140422250* arCInfo /* name src: FO4
 }
 
 // sub_140422720  name: BShkNonTransformController::`scalar deleting destructor'  // src: LE_MAP (??_GBShkNonTransformController@@UAEPAXI@Z, matched by vtable slot 0x0 of BShkNonTransformController)
-BShkNonTransformController* BShkNonTransformController::DeletingDtor(char freeSelf /* src: GUESS (medium) */) {
+BShkNonTransformController* BShkNonTransformController::DeletingDtor(unsigned int freeSelf /* src: GUESS (medium) */) {
     SKD_FN(140422720);
     try {
         (*(void**)this) = BShkNonTransformController_vftable;

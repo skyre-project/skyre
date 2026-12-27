@@ -755,7 +755,7 @@ void BarrierProjectile::Revert(BGSLoadFormBuffer* buf__p /* src: GUESS (medium) 
 
 // sub_1407dfc10  name: BarrierProjectile::~BarrierProjectile  // src: COMMONLIB (vtable slot 0x0: ~BarrierProjectile() override)
 // sub_1407dfc10: BarrierProjectile dtor body (vtable stores, member teardown, optional free via flags&1)
-BarrierProjectile* BarrierProjectile::DeletingDtor(char flags /* src: GUESS (medium) */) {
+BarrierProjectile* BarrierProjectile::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1407dfc10);
     // Install this class's vtable and the base-class vtables at each subobject.
     (*(void**)this) = BarrierProjectile_vftable;

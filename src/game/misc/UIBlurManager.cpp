@@ -52,7 +52,7 @@ BSEventNotifyControl UIBlurManager::ProcessEvent() {
 
 // sub_14098cb10  name: UIBlurManager::~UIBlurManager  // src: COMMONLIB (vtable slot 0x0: ~UIBlurManager() override)
 // sub_14098cb10: ~BSTEventSink<DefaultObjectsReadyEvent::Event> (scalar deleting dtor, size 0x20 free when a2&1)
-UIBlurManager* UIBlurManager::DeletingDtor(char freeFlags /* src: GUESS (medium) */) {
+UIBlurManager* UIBlurManager::DeletingDtor(unsigned int freeFlags /* src: GUESS (medium) */) {
     SKD_FN(14098cb10);
     try {
         *(void**)this = UIBlurManager_vftable;

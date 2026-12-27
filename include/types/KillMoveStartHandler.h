@@ -29,7 +29,7 @@ struct KillMoveStartHandler : public IHandlerFunctor {
     // flat union member was: const KillMoveStartHandler_vtbl* vtbl;        // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD KillMoveStartHandler* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_1407d42a0
+    SKD_METHOD KillMoveStartHandler* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1407d42a0
 };
 
 static_assert(sizeof(KillMoveStartHandler) == 0x10, "KillMoveStartHandler layout");

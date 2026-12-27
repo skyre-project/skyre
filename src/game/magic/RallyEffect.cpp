@@ -5,7 +5,7 @@ extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a
 
 // sub_1405e5b30  name: RallyEffect::~RallyEffect  // src: COMMONLIB (vtable slot 0x13: virtual ~RallyEffect())
 // sub_1405e5b30: call sub_1405bccd0(self); if (flags & 1) sized-free(self, 0x98); return self
-RallyEffect* RallyEffect::DeletingDtor(char flags) {
+RallyEffect* RallyEffect::DeletingDtor(unsigned int flags) {
     SKD_FN(1405e5b30);
     this->Destruct_1405bccd0();
     if ((flags & 1) != 0)

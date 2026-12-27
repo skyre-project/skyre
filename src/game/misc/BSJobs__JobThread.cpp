@@ -109,7 +109,7 @@ uint32_t BSJobs__JobThread::ThreadProc() {
 
 // sub_140ebabb0  name: BSJobs::JobThread::~JobThread  // src: GUESS (confidence: high) (calls base teardown, then frees 0xa78-byte object when flags&1 is set; scalar deleting destructor)
 // sub_140ebabb0: conditional-free wrapper; cleanup this, if (flags&1) free-sized(this, 0xa78); return this.
-BSJobs__JobThread* BSJobs__JobThread::Destruct_140ebabb0(char flags) {
+BSJobs__JobThread* BSJobs__JobThread::Destruct_140ebabb0(unsigned int flags) {
     SKD_FN(140ebabb0);
     this->Destruct_140ce3fe0();
     if ((flags & 1) != 0)

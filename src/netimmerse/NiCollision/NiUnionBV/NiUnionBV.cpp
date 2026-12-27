@@ -433,7 +433,7 @@ bool NiUnionBV::operator!=(void* other /* src: GUESS (low) (second volume passed
 
 // sub_140f3e2f0  name: NiUnionBV::`scalar deleting destructor'  // src: FO4_PDB (NiUnionBV::`scalar deleting destructor', vtable sim 0.62)
 // sub_140f3e2f0: NiUnionBV scalar-deleting-style ctor/dtor body; optional free(this, 0x28) when bit0 of flags set.
-NiUnionBV* NiUnionBV::DeletingDtor(char flags /* src: GUESS (medium) */) {
+NiUnionBV* NiUnionBV::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140f3e2f0);
     try {
         (*(void**)this) = NiUnionBV_vftable;

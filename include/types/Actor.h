@@ -868,7 +868,7 @@ struct Actor : public TESObjectREFR, public MagicTarget, public ActorValueOwner,
     SKD_METHOD bool GetGraphVariableImpl3_1406b61c0(void* variableName /* src: GUESS (medium) */, void* outValue /* src: GUESS (low) */); // sub_1406b61c0
     SKD_METHOD bool GetGraphVariableImpl2(void* variableName /* src: GUESS (medium) */, Opaque_1406b6220_outValue* outValue /* src: GUESS (medium) */);           // sub_1406b6220
     SKD_METHOD bool GetGraphVariableImpl1(void* variableName /* src: GUESS (high) */, void* outValue /* src: GUESS (high) */);           // sub_1406b6280
-    SKD_METHOD Actor* DeletingDtor(char flags /* src: GUESS (low) */);       // sub_1406bc4e0
+    SKD_METHOD Actor* DeletingDtor(unsigned int flags /* src: GUESS (low) */);       // sub_1406bc4e0
     SKD_METHOD void* BuildCharacterControllerInfo(char* outData__p /* src: GUESS (low) */); // sub_1406bdb10
     SKD_METHOD float GetEquippedWeight();               // sub_1406bdda0
     SKD_METHOD void UpdateProcessDependentState(float delta /* src: GUESS (low) */); // sub_1406c45b0

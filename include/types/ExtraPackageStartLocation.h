@@ -36,7 +36,7 @@ struct ExtraPackageStartLocation : public BSExtraData {
     clib::WORLD_LOCATION worldLoc;            // 10  WORLD_LOCATION
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD void* DeletingDtor(char freeFlags /* src: GUESS (medium) */);       // sub_14017d520
+    SKD_METHOD void* DeletingDtor(unsigned int freeFlags /* src: GUESS (medium) */);       // sub_14017d520
     SKD_METHOD ExtraPackageStartLocation* Construct_1401818e0(TESWorldSpace* location /* src: GUESS (medium) */, TESObjectCELL* fallback /* src: GUESS (medium) */, const int* pos /* src: GUESS (medium) */, float rot /* src: GUESS (medium) */); // sub_1401818e0
     SKD_METHOD unsigned int IsNotEqual_140181930(BSExtraData* rhs); // sub_140181930
 };

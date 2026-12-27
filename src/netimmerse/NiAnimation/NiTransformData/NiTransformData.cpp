@@ -182,7 +182,7 @@ NiTransformData* NiTransformData::Construct() {
 
 // sub_140f713e0  name: NiTransformData::`scalar deleting destructor'  // src: LE_MAP (??_GNiTransformData@@UAEPAXI@Z, matched by vtable slot 0x0 of NiTransformData; was: NiTransformData::~NiTransformData (src: FNV_XBOX_PDB))
 // NiTransformData scalar deleting dtor: release owned members, refcount dec, optional free.
-NiTransformData* NiTransformData::DeletingDtor(char flags /* src: GUESS (high) */) {
+NiTransformData* NiTransformData::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(140f713e0);
     // install the NiTransformData vtable while the members are torn down
     (*(void**)this) = NiTransformData_vftable;

@@ -35,7 +35,7 @@ struct BSSearchPath : public NiSearchPath {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD char GetNextSearchPath(char* dstBuf /* src: GUESS (medium) */); // sub_140ec3e60
-    SKD_METHOD BSSearchPath* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_140ec3f30
+    SKD_METHOD BSSearchPath* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140ec3f30
     static SKD_METHOD BSSearchPath* GetBSSearchPath();  // sub_140ec3eb0
 };
 

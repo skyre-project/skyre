@@ -90,7 +90,7 @@ struct BSSaveDataSystemUtility : public BSTEventSource {
     SKD_METHOD void Construct_14159aa30();              // sub_14159aa30
     SKD_METHOD unsigned int Unk_0A(void* data /* src: GUESS (low) */); // sub_14159ab30
     SKD_METHOD void* Construct();                       // sub_14159b0c0
-    SKD_METHOD BSSaveDataSystemUtility* DeletingDtor(char deleteFlag /* src: GUESS (medium) */);       // sub_14159b320
+    SKD_METHOD BSSaveDataSystemUtility* DeletingDtor(unsigned int deleteFlag /* src: GUESS (medium) */);       // sub_14159b320
     SKD_METHOD void ReleaseHandles();                   // sub_14159b260
 };
 

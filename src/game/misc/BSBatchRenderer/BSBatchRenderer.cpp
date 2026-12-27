@@ -1481,7 +1481,7 @@ void BSBatchRenderer::RenderAlphaGroup(const float* viewDir /* src: GUESS (mediu
 
 // sub_141561e40  name: BSBatchRenderer::~BSBatchRenderer  // src: COMMONLIB (vtable slot 0x0: virtual ~BSBatchRenderer())
 // BSBatchRenderer-style destructor: releases member arrays, list nodes and base, optionally frees this (flags&1).
-BSBatchRenderer* BSBatchRenderer::DeletingDtor(char flags /* src: GUESS (high) */) {
+BSBatchRenderer* BSBatchRenderer::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(141561e40);
     *(void**)this = BSBatchRenderer_vftable;
     unsigned long long tlsIndex = (g_tls_index);  // src: GUESS (medium)

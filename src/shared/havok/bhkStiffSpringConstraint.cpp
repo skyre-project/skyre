@@ -89,7 +89,7 @@ struct TagScope_1410bb030 {
 }
 
 // sub_141055130  name: bhkStiffSpringConstraint::~bhkStiffSpringConstraint  // src: FNV_XBOX_PDB (vtable slot 0x0 of bhkStiffSpringConstraint, by order between named slots)
-bhkStiffSpringConstraint* bhkStiffSpringConstraint::DeletingDtor(char a2) {
+bhkStiffSpringConstraint* bhkStiffSpringConstraint::DeletingDtor(unsigned int a2) {
     SKD_FN(141055130);
     this->Destruct();
     if ((a2 & 1) != 0)

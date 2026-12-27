@@ -72,7 +72,7 @@ struct Main : public BSTEventSinkT<PositionPlayerEvent>, public BSTEventSinkT<BS
     SKD_METHOD void UpdateNonRenderSafeAITasks();       // sub_14065b1f0
     SKD_METHOD long long SetActive(unsigned char activeFlag /* src: GUESS (medium) */); // sub_14065c310
     SKD_METHOD char IsRoomVisible(char* apRoom /* name src: FO4_PDB */); // sub_14065c910
-    SKD_METHOD Main* DeletingDtor(char a2);             // sub_140661e20
+    SKD_METHOD Main* DeletingDtor(unsigned int a2);             // sub_140661e20
     SKD_METHOD long long OnIdle_UpdateProcessLists(void* unused__p); // sub_140659e50
     SKD_METHOD Sun* DrawWorld_Init();                   // sub_140657c90
     SKD_METHOD int Swap();                              // sub_1406565b0

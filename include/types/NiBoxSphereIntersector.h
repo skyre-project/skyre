@@ -48,7 +48,7 @@ struct NiBoxSphereIntersector : public NiIntersector {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD NiBoxSphereIntersector* Construct(void* target /* src: GUESS (low) */, void* geometry /* src: GUESS (low) */, float originX /* src: GUESS (low) */, float originY /* src: GUESS (low) */, float originZ /* src: GUESS (low) */, int flags /* src: GUESS (low) */);           // sub_140f439b0
     SKD_METHOD float Pseudodistance(float* boxDelta /* src: GUESS (medium) */, float* sphereDelta /* src: GUESS (medium) */, float scale /* src: GUESS (medium) */); // sub_140f43a40
-    SKD_METHOD NiBoxSphereIntersector* DeletingDtor(char flags /* src: GUESS (medium) */); // sub_140f44300
+    SKD_METHOD NiBoxSphereIntersector* DeletingDtor(unsigned int flags /* src: GUESS (medium) */); // sub_140f44300
     SKD_METHOD void ComputeContactInformation_140f43ba0(void* boxVelocity__p, void* sphereVelocity__p); // sub_140f43ba0
 };
 

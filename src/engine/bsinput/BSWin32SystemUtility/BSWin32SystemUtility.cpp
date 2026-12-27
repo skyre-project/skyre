@@ -313,7 +313,7 @@ char BSWin32SystemUtility::EnumerateActiveControllers() {
 
 // sub_14159ec40  name: BSWin32SystemUtility::~BSWin32SystemUtility  // src: COMMONLIB (vtable slot 0x0: virtual ~BSWin32SystemUtility())
 // sub_14159ec40: Steam callback-holder teardown; re-arms vtables, unregisters live callbacks, base cleanup, optional free(0x210) when a2&1.
-BSWin32SystemUtility* BSWin32SystemUtility::DeletingDtor(char flags /* src: GUESS (medium) */) {
+BSWin32SystemUtility* BSWin32SystemUtility::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14159ec40);
     Opaque_14159ec40_callHandle* callHandle = (Opaque_14159ec40_callHandle*)(this->steamcallresult_EncryptedAppTicketResponse.unk10);  // src: GUESS (medium) pending call-result handle
     *(void**)&this->steamcallresult_EncryptedAppTicketResponse = CCallResult_BSWin32SystemUtility_EncryptedAppTicketResponse_t_vftable;

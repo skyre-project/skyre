@@ -93,7 +93,7 @@ __int64 BGSProcedureHoldPosition::Process(void** arContext /* name src: FO4_PDB 
 
 // sub_140474690  name: BGSProcedureHoldPosition::`scalar deleting destructor'  // src: LE_MAP (??_GBGSProcedureHoldPosition@@UAEPAXI@Z, matched by vtable slot 0x0 of BGSProcedureHoldPosition)
 // BGSProcedureHoldPosition scalar deleting dtor: set vtable, base dtor, delete if flags&1 (size 0x38).
-BGSProcedureHoldPosition* BGSProcedureHoldPosition::DeletingDtor(char flags /* src: GUESS (medium) */) {
+BGSProcedureHoldPosition* BGSProcedureHoldPosition::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140474690);
     *((void**)this) = BGSProcedureHoldPosition_vftable;
     this->Destruct();

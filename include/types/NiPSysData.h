@@ -115,7 +115,7 @@ struct NiPSysData : public NiParticlesData {
     SKD_METHOD void** Destruct();                       // sub_140fab280
     SKD_METHOD __int64 RemoveParticle_140fab3c0(unsigned short usParticle /* name src: FO4_PDB */);           // sub_140fab3c0
     SKD_METHOD NiPSysData* Construct();                 // sub_140fab530
-    SKD_METHOD NiPSysData* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_140fab640
+    SKD_METHOD NiPSysData* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140fab640
     SKD_METHOD long long CopyMembers(NiPSysData* pkDest /* name src: FO4_PDB */, NiCloningProcess* kCloning /* name src: FO4_PDB */); // sub_140faa990
     SKD_METHOD void Replace(NiParticleInfo* newInfo /* src: GUESS (medium) */);         // sub_140fab300
     SKD_METHOD void ReplaceRotationSpeeds(void* pfRotationSpeeds /* name src: FO4_PDB */); // sub_140fab380

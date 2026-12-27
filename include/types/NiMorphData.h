@@ -100,7 +100,7 @@ struct NiMorphData : public NiObject {
     SKD_METHOD NiMorphData* Construct();                // sub_140f81850
     SKD_METHOD void** Destruct();                       // sub_140f81890
     SKD_METHOD void ReplaceMorphTargets(void* keys /* src: GUESS (medium) */, unsigned int numKeys /* src: GUESS (medium) */, unsigned int keyType /* src: GUESS (medium) */); // sub_140f81c90
-    SKD_METHOD NiMorphData* DeletingDtor(char flags /* src: GUESS (high) */);       // sub_140f81fb0
+    SKD_METHOD NiMorphData* DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_140f81fb0
     static SKD_METHOD void* CreateObject();             // sub_140f81790
     static SKD_METHOD void* Create();                   // sub_140f81e50
 };

@@ -29,7 +29,7 @@ struct CheckLineOfSightFilterMisc : public BSPathing__CheckLineOfSightFilter {
     // flat union member was: const CheckLineOfSightFilterMisc_vtbl* vtbl;  // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD CheckLineOfSightFilterMisc* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_1405e5250
+    SKD_METHOD CheckLineOfSightFilterMisc* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1405e5250
     SKD_METHOD unsigned int CanCrossEdge_1412043c0(void* edge__p, void* object__p); // sub_1412043c0
 };
 

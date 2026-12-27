@@ -325,7 +325,7 @@ void BGSLensFlare::ClearData() {
 
 // sub_140263000  name: BGSLensFlare::~BGSLensFlare  // src: COMMONLIB (vtable slot 0x0: ~BGSLensFlare() override)
 // locals: src: GUESS (confidence: medium) (named from their use)
-void* BGSLensFlare::DeletingDtor(unsigned char flags) {
+void* BGSLensFlare::DeletingDtor(unsigned int flags) {
     SKD_FN(140263000);
     TESForm* self = this;
     *(void**)self = BGSLensFlare_vftable;

@@ -34,7 +34,7 @@ struct ExtraRefractionProperty : public BSExtraData {
     uint32_t unk14;                           // 14  std::uint32_t
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD ExtraRefractionProperty* DeletingDtor(char flags /* src: GUESS (high) */);       // sub_14017d920
+    SKD_METHOD ExtraRefractionProperty* DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_14017d920
 };
 
 static_assert(sizeof(ExtraRefractionProperty) == 0x18, "ExtraRefractionProperty layout");

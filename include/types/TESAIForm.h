@@ -44,7 +44,7 @@ struct TESAIForm : public BaseFormComponent {
     SKD_METHOD void SetAIData(unsigned char* pAIData /* name src: FO4_PDB */);  // sub_1401dec00
     SKD_METHOD __int64 SaveGame(char* apSaveGameBuffer /* name src: FO4_PDB */); // sub_1401def00
     SKD_METHOD void LoadGame(char* apLoadGameBuffer /* name src: FO4_PDB */);             // sub_1401defb0
-    SKD_METHOD TESAIForm* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_1401df010
+    SKD_METHOD TESAIForm* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1401df010
     SKD_METHOD void CopyAIData(char* src /* src: GUESS (medium) */);   // sub_1401de8f0
     static SKD_METHOD float GetConfidenceLevel(float a); // sub_1401dea40
     SKD_METHOD unsigned int SetAggression(char* b, char* c); // sub_1401de970

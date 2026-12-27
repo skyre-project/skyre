@@ -142,7 +142,7 @@ BSPSysStripUpdateModifier* BSPSysStripUpdateModifier::Construct_141002ca0() {
 
 // sub_141002d80  name: BSPSysStripUpdateModifier::`scalar deleting destructor'  // src: LE_MAP (??_GBSPSysStripUpdateModifier@@UAEPAXI@Z, matched by vtable slot 0x0 of BSPSysStripUpdateModifier; was: BSPSysStripUpdateModifier::~BSPSysStripUpdateModifier (src: FNV_XBOX_PDB))
 // BSPSysStripUpdateModifier scalar deleting destructor (vtable set, base dtor, optional sized free 0x38).
-BSPSysStripUpdateModifier* BSPSysStripUpdateModifier::DeletingDtor(char flags /* src: GUESS (medium) */) {
+BSPSysStripUpdateModifier* BSPSysStripUpdateModifier::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(141002d80);
     // reset vtable to this class before running the base destructor
     (*(void**)this) = BSPSysStripUpdateModifier_vftable;

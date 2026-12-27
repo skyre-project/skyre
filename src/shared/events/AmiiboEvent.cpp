@@ -7,7 +7,7 @@ extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 extern "C" char DAT_1419350d0[];
 
 // sub_140cfa4b0  name: AmiiboEvent::~AmiiboEvent  // src: COMMONLIB (vtable slot 0x0: ~AmiiboEvent() override)
-AmiiboEvent* AmiiboEvent::DeletingDtor(char flags /* src: GUESS (medium) */) {
+AmiiboEvent* AmiiboEvent::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140cfa4b0);
     // tear down the base sub-object at +0x18
     BSFixedString_Release((char*)this + 0x18);

@@ -34,7 +34,7 @@ struct ExtraProcessMiddleLow : public BSExtraData {
     uint32_t pad14;                           // 14  std::uint32_t
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD void* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_1402d3960
+    SKD_METHOD void* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1402d3960
 };
 
 static_assert(sizeof(ExtraProcessMiddleLow) == 0x18, "ExtraProcessMiddleLow layout");

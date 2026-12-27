@@ -34,7 +34,7 @@ struct ExtraWeaponAttackSound : public BSExtraData {
     uint32_t pad1C;                           // 1C  std::uint32_t
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD ExtraWeaponAttackSound* DeletingDtor(char deleteFlags /* src: GUESS (medium) */);       // sub_14017deb0
+    SKD_METHOD ExtraWeaponAttackSound* DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */);       // sub_14017deb0
 };
 
 static_assert(sizeof(ExtraWeaponAttackSound) == 0x20, "ExtraWeaponAttackSound layout");

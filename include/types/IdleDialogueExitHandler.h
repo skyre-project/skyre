@@ -31,7 +31,7 @@ struct IdleDialogueExitHandler : public IHandlerFunctor {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD char executeHandler(Actor* ctx /* src: GUESS (low) */); // sub_1407cf2a0
-    SKD_METHOD IdleDialogueExitHandler* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_1407d41b0
+    SKD_METHOD IdleDialogueExitHandler* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1407d41b0
 };
 
 static_assert(sizeof(IdleDialogueExitHandler) == 0x10, "IdleDialogueExitHandler layout");

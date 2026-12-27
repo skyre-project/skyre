@@ -174,7 +174,7 @@ BSMultiBound* BSMultiBound::Construct() {
 }
 
 // sub_140fcda50  name: BSMultiBound::~BSMultiBound  // src: COMMONLIB (vtable slot 0x0: virtual ~BSMultiBound())
-BSMultiBound* BSMultiBound::DeletingDtor(char flags /* src: GUESS (high) */) {
+BSMultiBound* BSMultiBound::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(140fcda50);
     // Vtable pointer is rewritten at entry and again before the free.
     void** vftable = (void**)this;  // src: GUESS (low)

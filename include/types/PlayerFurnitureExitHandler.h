@@ -31,7 +31,7 @@ struct PlayerFurnitureExitHandler : public IHandlerFunctor {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD char executeHandler(Actor* actor /* src: GUESS (medium) */);   // sub_1407cd390
-    SKD_METHOD PlayerFurnitureExitHandler* DeletingDtor(char freeMemory /* src: GUESS (high) */);       // sub_1407d4540
+    SKD_METHOD PlayerFurnitureExitHandler* DeletingDtor(unsigned int freeMemory /* src: GUESS (high) */);       // sub_1407d4540
 };
 
 static_assert(sizeof(PlayerFurnitureExitHandler) == 0x10, "PlayerFurnitureExitHandler layout");

@@ -22,7 +22,7 @@ unsigned MovementMessageBlocked::GetType_141218730() {
 }
 
 // sub_1412187f0  name: MovementMessageBlocked::`vector deleting destructor'  // src: LE_MAP (??_EMovementMessageBlocked@@UAEPAXI@Z, Diaphora SE-LE pick (sharded run), its LE name = the FO4 name (exact key); FO4 side agrees: FO4 candidate rank 1)
-MovementMessageBlocked* MovementMessageBlocked::DeletingDtor(char flags /* src: GUESS (medium) */) {
+MovementMessageBlocked* MovementMessageBlocked::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1412187f0);
     *((void**)this) = MovementMessageBlocked_vftable;
     MovementMessage_dtor(this);  // src: GUESS (low)

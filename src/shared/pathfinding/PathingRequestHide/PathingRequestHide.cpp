@@ -112,7 +112,7 @@ long long PathingRequestHide::Read(PathingStreamLoadGame* target /* src: GUESS (
 
 // sub_1404f7e10  name: PathingRequestHide::~PathingRequestHide  // src: GUESS (confidence: high) (tears down +0x100 subobject, calls base dtor, conditionally sized-frees 0x138 on flag bit0)
 // sub_1404f7e10: init-at-+0x100 + base init, optional sized release (0x138) when flag bit0 set; returns this
-PathingRequestHide* PathingRequestHide::DeletingDtor(char flags /* src: GUESS (medium) */) {
+PathingRequestHide* PathingRequestHide::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1404f7e10);
     // embedded sub-object at +0x100 is initialised first
     BSPathingLocation_dtor_b6ab0((char*)this + 0x100);

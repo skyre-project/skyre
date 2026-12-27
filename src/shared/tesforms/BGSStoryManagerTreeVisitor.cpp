@@ -39,7 +39,7 @@ void BGSStoryManagerTreeVisitor::Destruct() {
 
 // sub_140535330  name: BGSStoryManagerTreeVisitor::~BGSStoryManagerTreeVisitor  // src: COMMONLIB (vtable slot 0x0: virtual ~BGSStoryManagerTreeVisitor())
 // BGSStoryManagerTreeVisitor teardown: sets vptr, releases +0x20 holder, optionally frees (size 0x40).
-BGSStoryManagerTreeVisitor* BGSStoryManagerTreeVisitor::DeletingDtor(char freeSelf /* src: GUESS (medium) */) {
+BGSStoryManagerTreeVisitor* BGSStoryManagerTreeVisitor::DeletingDtor(unsigned int freeSelf /* src: GUESS (medium) */) {
     SKD_FN(140535330);
     try {
         // vptr is set first so the holder release below runs under this type's vtable

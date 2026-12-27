@@ -115,7 +115,7 @@ BSBoneSwitchGeneratorBoneData* BSBoneSwitchGeneratorBoneData::Construct(BSBoneSw
 
 // sub_140bb3990  name: BSBoneSwitchGeneratorBoneData::~BSBoneSwitchGeneratorBoneData  // src: GUESS (confidence: high) (releases ref at +0x38, runs base dtor, then conditionally frees self via TLS allocator scalar deleti)
 // sub_140bb3990: release/clear helper; optionally forwards this to a TLS-resolved vtable slot (size from word at +8, 0xFFFF -> 0x40)
-BSBoneSwitchGeneratorBoneData* BSBoneSwitchGeneratorBoneData::DeletingDtor(char flags /* src: GUESS (medium) */) {
+BSBoneSwitchGeneratorBoneData* BSBoneSwitchGeneratorBoneData::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140bb3990);
     RefObj* refObj = (RefObj*)this->boneWeight;  // src: GUESS (medium) -- ref held in unk38, released first
     if (refObj)

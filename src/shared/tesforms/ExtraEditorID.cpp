@@ -32,7 +32,7 @@ ExtraEditorID* ExtraEditorID::Construct(const char* apEditorID /* name src: FO4_
 }
 
 // sub_140156430  name: ExtraEditorID::~ExtraEditorID  // src: COMMONLIB (vtable slot 0x0: ~ExtraEditorID() override)
-BSExtraData* ExtraEditorID::DeletingDtor(char freeFlags /* src: GUESS (medium) */) {
+BSExtraData* ExtraEditorID::DeletingDtor(unsigned int freeFlags /* src: GUESS (medium) */) {
     SKD_FN(140156430);
     ExtraEditorID* self /* src: GUESS (high) */ = this;  // src: GUESS (confidence: low) (read off the code: self -> ExtraEditorID)
     BSFixedString_Release(&self->editorID);  // src: GUESS (low)

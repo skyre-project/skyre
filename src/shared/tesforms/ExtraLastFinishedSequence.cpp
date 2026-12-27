@@ -9,7 +9,7 @@ extern "C" char DAT_1417e5f20[];
 
 // sub_14017ce70  name: ExtraLastFinishedSequence::~ExtraLastFinishedSequence  // src: COMMONLIB (vtable slot 0x0: virtual ~ExtraLastFinishedSequence())
 // BSExtraData scalar deleting destructor (sub_14017ce70): base dtor on +0x10, vtable store, optional free(0x18).
-void* ExtraLastFinishedSequence::DeletingDtor(char flags /* src: GUESS (medium) */) {
+void* ExtraLastFinishedSequence::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14017ce70);
     ExtraLastFinishedSequence* self /* src: GUESS (high) */ = this;
     ExtraLastFinishedSequence* base = self;  // src: GUESS (medium) — same object viewed as bytes for the +0x10 base subobject [retyped base -> ExtraLastFinishedSequence: GUESS (confidence: low), read off the code]

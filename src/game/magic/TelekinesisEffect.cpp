@@ -95,7 +95,7 @@ void TelekinesisEffect::Finish() {
 }
 
 // sub_1405e6050  name: TelekinesisEffect::~TelekinesisEffect  // src: COMMONLIB (vtable slot 0x13: ~TelekinesisEffect() override)
-TelekinesisEffect* TelekinesisEffect::DeletingDtor(char deleteFlags /* src: GUESS (medium) */) {
+TelekinesisEffect* TelekinesisEffect::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(1405e6050);
     NiRefObject* refCount = (NiRefObject*)this->unk90;  // src: GUESS (medium) refcounted object in unk90
     if (refCount && _InterlockedExchangeAdd((volatile long*)&refCount->_refCount, -1) == 1)

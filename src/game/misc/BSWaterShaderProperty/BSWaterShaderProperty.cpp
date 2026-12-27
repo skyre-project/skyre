@@ -522,7 +522,7 @@ void BSWaterShaderProperty::DoClearRenderPasses() {
 }
 
 // sub_14152d450  name: BSWaterShaderProperty::~BSWaterShaderProperty  // src: COMMONLIB (vtable slot 0x0: ~BSWaterShaderProperty() override)
-BSWaterShaderProperty* BSWaterShaderProperty::DeletingDtor(char deleteFlags /* src: GUESS (high) */) {
+BSWaterShaderProperty* BSWaterShaderProperty::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(14152d450);
     (*(const BSWaterShaderProperty_vtbl**)this) = (const BSWaterShaderProperty_vtbl*)BSWaterShaderProperty_vftable;  // reset vtable to BSWaterShaderProperty during teardown
     BSShaderProperty_RenderPassArray_Clear((s64*)&this->simpleRenderPassList);

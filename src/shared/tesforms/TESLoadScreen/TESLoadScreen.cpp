@@ -186,7 +186,7 @@ char* TESLoadScreen::GetLoadNIF() {
 
 // sub_1403417e0  name: TESLoadScreen::~TESLoadScreen  // src: COMMONLIB (vtable slot 0x0: ~TESLoadScreen() override)
 // TESLoadScreen scalar deleting teardown (vtable set, member cleanup, optional sized delete 0x38).
-TESLoadScreen* TESLoadScreen::DeletingDtor(char destroyFlags /* src: GUESS (medium) */) {
+TESLoadScreen* TESLoadScreen::DeletingDtor(unsigned int destroyFlags /* src: GUESS (medium) */) {
     SKD_FN(1403417e0);
     TESLoadScreen* base = this;  // src: GUESS (high) byte view of this for raw member offsets
     *(void**)base = TESLoadScreen_vftable;

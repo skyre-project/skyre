@@ -232,7 +232,7 @@ BSEventNotifyControl EnhanceWeaponEffect::ProcessEvent(const ActorInventoryEvent
 
 // sub_14064d410  name: EnhanceWeaponEffect::~EnhanceWeaponEffect  // src: COMMONLIB (vtable slot 0x13: virtual ~EnhanceWeaponEffect())
 // BSTEventSink<ActorInventoryEvent> scalar deleting dtor: set vptr, base dtor, optional free(size 0xb0).
-EnhanceWeaponEffect* EnhanceWeaponEffect::DeletingDtor(char a2) {
+EnhanceWeaponEffect* EnhanceWeaponEffect::DeletingDtor(unsigned int a2) {
     SKD_FN(14064d410);
     *(void**)((char*)this + 0xa0) = BSTEventSink_ActorInventoryEvent_vftable;
     this->Destruct_1405bccd0();

@@ -36,7 +36,7 @@ struct CombatObject : public NiRefObject {
     // flat union member was: const CombatObject_vtbl* vtbl;                // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD CombatObject* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_14080d9c0
+    SKD_METHOD CombatObject* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_14080d9c0
     static SKD_METHOD void Save(BGSSaveGameBuffer* self /* src: GUESS (medium) */, void* obj__p); // sub_140854fa0
 };
 

@@ -32,7 +32,7 @@ struct IMovementPathManagerDataTracker : public IMovementAgentDataTracker {
     // flat union member was: const IMovementPathManagerDataTracker_vtbl* vtbl; // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD IMovementPathManagerDataTracker* DeletingDtor(char flags /* src: GUESS (high) */);       // sub_1411d59d0
+    SKD_METHOD IMovementPathManagerDataTracker* DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_1411d59d0
 };
 
 static_assert(sizeof(IMovementPathManagerDataTracker) == 0x8, "IMovementPathManagerDataTracker layout");

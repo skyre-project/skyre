@@ -16,7 +16,7 @@ uint32_t BSSystemMonitor__MemOpsThread::ThreadProc() {
 
 // sub_141596770  name: BSSystemMonitor::MemOpsThread::`scalar deleting destructor'  // src: GUESS (confidence: high) (by vtable slot: slot 0x0 of BSThread; 4 of 4 other sourced functions in this slot have the name)
 // sub_141596770: call sub_140ce3fe0(self); if (flags & 1) sized-delete(self, 0x58); return self.
-BSSystemMonitor__MemOpsThread* BSSystemMonitor__MemOpsThread::Destruct_141596770(char flags /* src: GUESS (high) */) {
+BSSystemMonitor__MemOpsThread* BSSystemMonitor__MemOpsThread::Destruct_141596770(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(141596770);
     this->Destruct_140ce3fe0();
     // bit 0 requests the sized delete of the 0x58-byte object

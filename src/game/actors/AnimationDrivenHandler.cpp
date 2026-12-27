@@ -40,7 +40,7 @@ char AnimationDrivenHandler::executeHandler(Actor* target /* src: GUESS (low) */
 
 // sub_1407d3850  name: AnimationDrivenHandler::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IHandlerFunctor<Actor,BSFixedStringCI>; the LE vtable of the class has the same number of slots and this function there; 21 of 21 other sourced functions in this slot have the name)
 // sub_1407d3850: IHandlerFunctor<Actor,BSFixedStringCI> scalar deleting dtor (vtable store, optional free of 16-byte object).
-AnimationDrivenHandler* AnimationDrivenHandler::DeletingDtor(char flags /* src: GUESS (medium) */) {
+AnimationDrivenHandler* AnimationDrivenHandler::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1407d3850);
     *(void**)this = IHandlerFunctor_Actor_BSFixedStringCI_vftable;
     if (flags & 1) operator_delete_sized(this, 16);

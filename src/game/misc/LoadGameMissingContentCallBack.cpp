@@ -124,7 +124,7 @@ void LoadGameMissingContentCallBack::Run(char mode /* src: GUESS (medium) */) {
 
 // sub_14062e0a0  name: LoadGameMissingContentCallBack::~LoadGameMissingContentCallBack  // src: GUESS (confidence: medium) (scalar deleting dtor per header comment)
 // Scalar deleting dtor: LoadGameMissingContentCallBack -> IMessageBoxCallback; releases +0x10 member; optional sized delete(0x20).
-LoadGameMissingContentCallBack* LoadGameMissingContentCallBack::DeletingDtor(char flags /* src: GUESS (high) */) {
+LoadGameMissingContentCallBack* LoadGameMissingContentCallBack::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(14062e0a0);
     *(void**)this = LoadGameMissingContentCallBack_vftable;
     void** releasable = (void**)this->unk10;  // src: GUESS (medium) (member at +0x10, released first)

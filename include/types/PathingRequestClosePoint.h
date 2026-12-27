@@ -60,7 +60,7 @@ struct PathingRequestClosePoint : public PathingRequest {
     SKD_METHOD unsigned GetTypeID();                    // sub_1404f23e0
     SKD_METHOD long long Write(PathingStreamSaveGame* stream /* src: GUESS (low) */); // sub_1404f2460
     SKD_METHOD long long Read(PathingStreamLoadGame* arStream /* name src: FO4_PDB */ /* src: GUESS (low) */);      // sub_1404f24f0
-    SKD_METHOD PathingRequestClosePoint* DeletingDtor(unsigned char flags /* src: GUESS (high) */);       // sub_1404f2580
+    SKD_METHOD PathingRequestClosePoint* DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_1404f2580
     static SKD_METHOD unsigned int GetClassType_1404f2420(); // sub_1404f2420
 };
 

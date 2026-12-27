@@ -29,7 +29,7 @@ struct BGSVisitProceduresInitActorAnimPose : public IVisitProcedures {
     // flat union member was: const BGSVisitProceduresInitActorAnimPose_vtbl* vtbl; // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BGSVisitProceduresInitActorAnimPose* DeletingDtor(char flags /* src: GUESS (medium) */);  // sub_1406efc10
+    SKD_METHOD BGSVisitProceduresInitActorAnimPose* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);  // sub_1406efc10
 };
 
 static_assert(sizeof(BGSVisitProceduresInitActorAnimPose) == 0x8, "BGSVisitProceduresInitActorAnimPose layout");

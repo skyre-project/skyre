@@ -51,7 +51,7 @@ extern "C" void SmallArray16_AllocateBuffer(void* hdr);  // 14018feb0
 
 // sub_14017d1c0  name: ExtraMissingLinkedRefIDs::~ExtraMissingLinkedRefIDs  // src: COMMONLIB (vtable slot 0x0: virtual ~ExtraMissingLinkedRefIDs())
 // sub_14017d1c0: BSExtraData-style dtor; frees owned buffer if count>1, resets fields, sets vtable, optional sized delete.
-BSExtraData* ExtraMissingLinkedRefIDs::DeletingDtor(char deleteFlag /* src: GUESS (medium) */) {
+BSExtraData* ExtraMissingLinkedRefIDs::DeletingDtor(unsigned int deleteFlag /* src: GUESS (medium) */) {
     SKD_FN(14017d1c0);
     BSExtraData* self /* src: GUESS (high) */ = this;
     Struct_14017d1c0_data* data = (Struct_14017d1c0_data*)self;  // src: GUESS (medium)

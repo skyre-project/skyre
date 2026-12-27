@@ -56,7 +56,7 @@ struct MonitorAPO {
     float amplitude;                          // 34
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD MonitorAPO* DeletingDtor(unsigned char flags /* src: GUESS (medium) */);       // sub_140cd85e0
+    SKD_METHOD MonitorAPO* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140cd85e0
 };
 
 static_assert(sizeof(MonitorAPO) == 0x38, "MonitorAPO layout");

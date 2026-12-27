@@ -47,7 +47,7 @@ BSImagespaceShaderHDRDownSample4* BSImagespaceShaderHDRDownSample4::Construct() 
 
 // sub_141508510  name: BSImagespaceShaderHDRDownSample4::`scalar deleting destructor'  // src: FO4_PDB (BSImagespaceShaderHDRDownSample4::`scalar deleting destructor', vtinherit sim 0.74)
 // sub_141508510: init helper on this; if (flags & 1) call deleting-dtor thunk (size 0x1a8); return this
-BSImagespaceShaderHDRDownSample4* BSImagespaceShaderHDRDownSample4::DeletingDtor(char flags /* src: GUESS (high) */) {
+BSImagespaceShaderHDRDownSample4* BSImagespaceShaderHDRDownSample4::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(141508510);
     this->Destruct_1415647f0();
     if (flags & 1)

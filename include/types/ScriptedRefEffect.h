@@ -63,7 +63,7 @@ struct ScriptedRefEffect : public ScriptEffect {
     // flat union member was: const ScriptedRefEffect_vtbl* vtbl;           // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD ScriptedRefEffect* DeletingDtor(char freeMemory /* src: GUESS (medium) */);       // sub_1405dd710
+    SKD_METHOD ScriptedRefEffect* DeletingDtor(unsigned int freeMemory /* src: GUESS (medium) */);       // sub_1405dd710
     static SKD_METHOD bool CheckTarget(void* self__p);  // sub_1405ddae0
     static SKD_METHOD ScriptedRefEffect* Instantiate_1405dddc0(TESObjectREFR* initArg /* src: GUESS (low) */, MagicItem* owner /* src: GUESS (low) */, Effect* extra /* src: GUESS (low) */); // sub_1405dddc0
 };

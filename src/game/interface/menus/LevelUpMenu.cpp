@@ -96,7 +96,7 @@ void LevelUpMenu::RefreshPlatform() {
 
 // sub_14094aeb0  name: LevelUpMenu::~LevelUpMenu  // src: COMMONLIB (vtable slot 0x0: ~LevelUpMenu() override)
 // sub_14094aeb0: flag-dispatch helper; calls sub_14116ed80(self), then vtbl+0x60 on global or sub_141177a80(self,0x38); returns self.
-LevelUpMenu* LevelUpMenu::DeletingDtor(char flags /* src: GUESS (medium) */) {
+LevelUpMenu* LevelUpMenu::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14094aeb0);
     this->Destruct();
     if ((flags & 1) != 0) {

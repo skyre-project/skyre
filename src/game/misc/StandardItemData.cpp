@@ -218,7 +218,7 @@ void** StandardItemData::Destruct() {
 
 // sub_140904d50  name: StandardItemData::~StandardItemData  // src: COMMONLIB (vtable slot 0x0: virtual ~StandardItemData())
 // sub_140904d50: StandardItemData scalar deleting dtor (vptr store, optional free with size 0x18)
-StandardItemData* StandardItemData::DeletingDtor(char flags /* src: GUESS (medium) */) {
+StandardItemData* StandardItemData::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140904d50);
     StandardItemData* self /* src: GUESS (high) */ = this;
     // reset the vptr to the StandardItemData vtable

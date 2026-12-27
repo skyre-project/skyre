@@ -185,7 +185,7 @@ void BGSAIWorldLocationPointRadius::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer
 }
 
 // sub_140449720  name: BGSAIWorldLocationPointRadius::`scalar deleting destructor'  // src: GUESS (confidence: medium) (sets vtable, optional free of 0x38-byte block)
-BGSAIWorldLocationPointRadius* BGSAIWorldLocationPointRadius::DeletingDtor(char flags /* src: GUESS (medium) */) {
+BGSAIWorldLocationPointRadius* BGSAIWorldLocationPointRadius::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140449720);
     // install this class's vtable
     (*(void**)this) = IAIWorldLocation_vftable;

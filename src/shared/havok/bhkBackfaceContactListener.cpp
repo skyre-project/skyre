@@ -79,7 +79,7 @@ extern "C" __m128 sub_1410941a0(void* a1, void* a2, __m128* a3);
 
 // sub_1403fc870  name: bhkBackfaceContactListener::`scalar deleting destructor'  // src: LE_MAP (??_GbhkBackfaceContactListener@@UAEPAXI@Z, matched by vtable slot 0x3 of bhkBackfaceContactListener)
 // hkpContactListener scalar deleting destructor: set vptr, optionally free (size 8), return this
-bhkBackfaceContactListener* bhkBackfaceContactListener::DeletingDtor(char flags /* src: GUESS (medium) */) {
+bhkBackfaceContactListener* bhkBackfaceContactListener::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1403fc870);
     // install the class vtable pointer
     *(void**)this = hkpContactListener_vftable;

@@ -176,7 +176,7 @@ long long HighActorCuller::Operate(Actor* apMob /* name src: FO4_PDB */) {
 
 // sub_14073c770  name: HighActorCuller::~HighActorCuller  // src: COMMONLIB (vtable slot 0x0: ~HighActorCuller() override)
 // sub_14073c770: scalar deleting destructor (base dtor, then sized free if flags&1), returns this
-HighActorCuller* HighActorCuller::DeletingDtor(char f) {
+HighActorCuller* HighActorCuller::DeletingDtor(unsigned int f) {
     SKD_FN(14073c770);
     HighActorCuller_dtor_3c1e0(this);
     if (f & 1)

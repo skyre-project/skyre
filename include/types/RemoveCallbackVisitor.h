@@ -32,7 +32,7 @@ struct RemoveCallbackVisitor : public FxDelegateHandler__CallbackProcessor {
     void* hash;                               // 08  FxDelegate::CallbackHash*
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD RemoveCallbackVisitor* DeletingDtor(char flags /* src: GUESS (high) */);       // sub_14117b360
+    SKD_METHOD RemoveCallbackVisitor* DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_14117b360
     SKD_METHOD void Process(GString* nameHandle /* src: GUESS (low) (handle deref'd as string pointer + 0xc) */);      // sub_14117b510
 };
 

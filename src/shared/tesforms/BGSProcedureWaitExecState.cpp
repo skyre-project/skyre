@@ -10,7 +10,7 @@ extern "C" void BGSSaveGameBuffer_SaveDataEndian(BGSSaveGameBuffer*, const void*
 
 // sub_140459380  name: BGSProcedureWaitExecState::`scalar deleting destructor'  // src: LE_MAP (??_GBGSProcedureWaitExecState@@UAEPAXI@Z, matched by vtable slot 0x0 of BGSProcedureWaitExecState)
 // sub_140459380: calls sub_140494700(this); if (a2 & 1) sub_1415a743c(this, 0x10); returns this.
-BGSProcedureWaitExecState* BGSProcedureWaitExecState::DeletingDtor(char flags /* src: GUESS (low) */) {
+BGSProcedureWaitExecState* BGSProcedureWaitExecState::DeletingDtor(unsigned int flags /* src: GUESS (low) */) {
     SKD_FN(140459380);
     IProcedureTreeExecState_dtor_94700(this);
     if ((flags & 1) != 0)

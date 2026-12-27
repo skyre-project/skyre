@@ -122,7 +122,7 @@ struct Obj18 {
 
 // sub_140458d30  name: BGSProcedureEatExecState::`scalar deleting destructor'  // src: LE_MAP (??_GBGSProcedureEatExecState@@UAEPAXI@Z, matched by vtable slot 0x0 of BGSProcedureEatExecState)
 // sub_140458d30: calls sub_1404649b0(a1); if (a2 & 1) calls sub_1415a743c(a1, 0x18); returns a1.
-BGSProcedureEatExecState* BGSProcedureEatExecState::DeletingDtor(char a2) {
+BGSProcedureEatExecState* BGSProcedureEatExecState::DeletingDtor(unsigned int a2) {
     SKD_FN(140458d30);
     IProcedureTreeExecState_dtor_649b0((char*)this);
     if (a2 & 1)

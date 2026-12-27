@@ -106,7 +106,7 @@ void** PointerArrayImplementation::Destruct() {
 }
 
 // sub_140c5e160  name: PointerArrayImplementation::`scalar deleting destructor'  // src: LE_MAP (??_GPointerArrayImplementation@@UAEPAXI@Z, matched by vtable slot 0x0 of PointerArrayImplementation)
-PointerArrayImplementation* PointerArrayImplementation::DeletingDtor(char flags /* src: GUESS (medium) */) {
+PointerArrayImplementation* PointerArrayImplementation::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140c5e160);
     this->Destruct();
     if ((flags & 1) == 0)

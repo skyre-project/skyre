@@ -115,7 +115,7 @@ struct BSTempEffectWeaponBlood : public BSTempEffect {
     SKD_METHOD BSTempEffectWeaponBlood* Construct(float lifetime /* src: GUESS (medium) */, NiAVObject* weapon3D /* src: GUESS (medium) */);           // sub_1404b5aa0
     SKD_METHOD void ClearEffectForWeapon();             // sub_1404b5d00
     SKD_METHOD void** Destruct();                       // sub_1404b6010
-    SKD_METHOD BSTempEffectWeaponBlood* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_1404b64c0
+    SKD_METHOD BSTempEffectWeaponBlood* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1404b64c0
     static SKD_METHOD void ClearAllEffects();           // sub_1404b5de0
     SKD_METHOD void SetBlood(float alpha /* src: GUESS (medium) */, char forceStore /* src: GUESS (low) */); // sub_1404b5f30
     SKD_METHOD void AddBlood(float dt);                 // sub_1404b5fb0

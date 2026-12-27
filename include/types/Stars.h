@@ -42,7 +42,7 @@ struct Stars : public SkyObject {
     SKD_METHOD void* Destruct();                        // sub_14041a400
     SKD_METHOD long long LoadGeometry(char* name /* src: GUESS (medium) */);         // sub_14041aa00
     SKD_METHOD long long UnloadGeometry();              // sub_14041aab0
-    SKD_METHOD Stars* DeletingDtor(char deleteFlag /* src: GUESS (medium) */);       // sub_14041ab10
+    SKD_METHOD Stars* DeletingDtor(unsigned int deleteFlag /* src: GUESS (medium) */);       // sub_14041ab10
 };
 
 static_assert(sizeof(Stars) == 0x20, "Stars layout");

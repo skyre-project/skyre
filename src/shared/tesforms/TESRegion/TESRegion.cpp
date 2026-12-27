@@ -477,7 +477,7 @@ char TESRegion::Validate() {
 
 // sub_14024fc50  name: TESRegion::~TESRegion  // src: COMMONLIB (vtable slot 0x0: ~TESRegion() override)
 // TESRegion deleting dtor: clears vtable, frees child objects and node lists, optionally frees this (size 0x50).
-TESRegion* TESRegion::DeletingDtor(char freeSelf /* src: GUESS (high) */) {
+TESRegion* TESRegion::DeletingDtor(unsigned int freeSelf /* src: GUESS (high) */) {
     SKD_FN(14024fc50);
     (*(void**)this) = TESRegion_vftable;  // reset vtable before teardown
     TESRegionDataList* dataList = this->dataList;  // src: GUESS (high)

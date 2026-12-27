@@ -33,7 +33,7 @@ char StopMountCameraHandler::executeHandler(Actor* obj /* src: GUESS (high) */) 
 
 // sub_1407d46f0  name: StopMountCameraHandler::`scalar deleting destructor'  // src: FO4_PDB (StopMountCameraHandler::`scalar deleting destructor', vtable sim 0.73)
 // IHandlerFunctor<Actor,BSFixedStringCI> scalar deleting dtor: set vptr, optionally free(this,0x10), return this.
-StopMountCameraHandler* StopMountCameraHandler::DeletingDtor(char freeMemory /* src: GUESS (high) */) {
+StopMountCameraHandler* StopMountCameraHandler::DeletingDtor(unsigned int freeMemory /* src: GUESS (high) */) {
     SKD_FN(1407d46f0);
     // Reset the vtable pointer to this functor's vtable before any free.
     *((void**)this) = IHandlerFunctor_Actor_BSFixedStringCI_vftable;

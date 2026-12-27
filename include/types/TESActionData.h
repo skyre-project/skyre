@@ -45,7 +45,7 @@ struct TESActionData : public BGSActionData {
     // flat union member was: const TESActionData_vtbl* vtbl;               // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD TESActionData* DeletingDtor(unsigned char flags /* src: GUESS (medium) */);       // sub_140240770
+    SKD_METHOD TESActionData* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140240770
     SKD_METHOD void* Ctor0(Actor* arg /* src: GUESS (low) */, int index /* src: GUESS (medium) */); // sub_14080df60
     SKD_METHOD void* Ctor1(void* ctorArg2 /* src: GUESS (low) */, Opaque_14080e020_ctorArg3* ctorArg3 /* src: GUESS (low) */, int actionIndex /* src: GUESS (medium) */); // sub_14080e020
     SKD_METHOD void* Ctor2(void* arg2 /* src: GUESS (low) */, Opaque_14080e0f0_arg3* arg3 /* src: GUESS (low) */); // sub_14080e0f0

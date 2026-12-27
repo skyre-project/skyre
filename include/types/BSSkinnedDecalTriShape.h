@@ -116,7 +116,7 @@ struct BSSkinnedDecalTriShape : public BSTriShape {
     BSGeometry* eometry;                      // 160  (retail code: BSGeometry)  // src: GUESS (confidence: medium) +0x160 (old: unk160)
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BSSkinnedDecalTriShape* DeletingDtor(char freeMemory /* src: GUESS (medium) */);       // sub_140ef2520
+    SKD_METHOD BSSkinnedDecalTriShape* DeletingDtor(unsigned int freeMemory /* src: GUESS (medium) */);       // sub_140ef2520
     SKD_METHOD BSSkinnedDecalTriShape* Construct_140ef22f0_140ef22f0(__int64 baseArg2 /* src: GUESS (low) */, __int64 baseArg3 /* src: GUESS (low) */, short value15a /* src: GUESS (low) */, short value158 /* src: GUESS (low) */, void* owner /* src: GUESS (low) */); // sub_140ef22f0
     SKD_METHOD BSSkinnedDecalTriShape* Construct_140ef2350_140ef2350(); // sub_140ef2350
 };

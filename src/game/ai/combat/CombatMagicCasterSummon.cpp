@@ -195,7 +195,7 @@ void CombatMagicCasterSummon::NotifyStopCast(CombatController* apCombatControlle
 }
 
 // sub_14083e9f0  name: CombatMagicCasterSummon::~CombatMagicCasterSummon  // src: COMMONLIB (vtable slot 0x0: ~CombatMagicCasterSummon() override)
-CombatMagicCasterSummon* CombatMagicCasterSummon::DeletingDtor(char flags /* src: GUESS (medium) */) {
+CombatMagicCasterSummon* CombatMagicCasterSummon::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14083e9f0);
     (*(void**)(this)) = CombatMagicCaster_vftable;
     CombatInventoryItemMagic* inventoryRefCount = this->inventoryItem;  // src: GUESS (medium) refcounted member at +0x10

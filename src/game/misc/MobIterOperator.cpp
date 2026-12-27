@@ -19,7 +19,7 @@ MobIterOperator* MobIterOperator::Destruct_140384b10(unsigned char deleteFlags /
 
 // sub_140384b40  name: MobIterOperator::~MobIterOperator  // src: COMMONLIB (vtable slot 0x0: virtual ~MobIterOperator())
 // sub_140384b40: MobIterOperator scalar deleting destructor (sets vptr, optional free, returns this)
-MobIterOperator* MobIterOperator::DeletingDtor(char flags /* src: GUESS (medium) */) {
+MobIterOperator* MobIterOperator::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140384b40);
     *((void**)this) = MobIterOperator_vftable;
     // bit 0 of flags requests the object be freed after the destructor body

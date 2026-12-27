@@ -143,7 +143,7 @@ void ScrollItem::LoadMagicItemChunk(TESFile* mod, unsigned int tag__p) {
 
 // sub_140154c60  name: ScrollItem::~ScrollItem  // src: COMMONLIB (vtable slot 0x0: ~ScrollItem() override)
 // sub_140154c60: tear down sub-objects at +0x158/+0x148/+0x130/+0x120/+0xE8, base teardown, conditional sized free (0x168) if flag bit0; returns this.
-ScrollItem* ScrollItem::DeletingDtor(char a2) {
+ScrollItem* ScrollItem::DeletingDtor(unsigned int a2) {
     SKD_FN(140154c60);
     BaseFormComponent_dtor_f34a0((void**)&static_cast<TESValueForm&>(*this));
     BaseFormComponent_dtor_f3720((void**)&static_cast<TESWeightForm&>(*this));

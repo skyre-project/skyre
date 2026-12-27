@@ -8,7 +8,7 @@ extern "C" char DAT_1417e5f20[];
 
 // sub_14017d7c0  name: ExtraReferenceHandle::~ExtraReferenceHandle  // src: COMMONLIB (vtable slot 0x0: virtual ~ExtraReferenceHandle() = default)
 // BSExtraData scalar deleting destructor: set vtable, conditionally free (size 0x18), return this.
-void* ExtraReferenceHandle::DeletingDtor(char deleteFlags /* src: GUESS (medium) */) {
+void* ExtraReferenceHandle::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(14017d7c0);
     ExtraReferenceHandle* self /* src: GUESS (high) */ = this;
     // Bit 0 of deleteFlags requests freeing the object (scalar deleting destructor).

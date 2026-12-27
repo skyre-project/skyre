@@ -51,7 +51,7 @@ struct BSImagespaceShaderISLightingCompositeNoDirectionalLight : public BSImages
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BSImagespaceShaderISLightingCompositeNoDirectionalLight* BSImagespaceShader_1414fe5f0(); // sub_1414fe5f0
-    SKD_METHOD BSImagespaceShaderISLightingCompositeNoDirectionalLight* DeletingDtor(char flags /* src: GUESS (high) */); // sub_141508b50
+    SKD_METHOD BSImagespaceShaderISLightingCompositeNoDirectionalLight* DeletingDtor(unsigned int flags /* src: GUESS (high) */); // sub_141508b50
 };
 
 static_assert(sizeof(BSImagespaceShaderISLightingCompositeNoDirectionalLight) == 0x1A8, "BSImagespaceShaderISLightingCompositeNoDirectionalLight layout");

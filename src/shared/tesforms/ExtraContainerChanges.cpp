@@ -26,7 +26,7 @@ void** ExtraContainerChanges::Destruct() {
 
 // sub_14018ef60  name: ExtraContainerChanges::~ExtraContainerChanges  // src: COMMONLIB (vtable slot 0x0: ~ExtraContainerChanges() override)
 // sub_14018ef60: ExtraContainerChanges dtor (vtable reset, release owned ptr, optional free of this); returns this
-ExtraContainerChanges* ExtraContainerChanges::DeletingDtor(char flags /* src: GUESS (medium) */) {
+ExtraContainerChanges* ExtraContainerChanges::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14018ef60);
     InventoryChanges* inventoryChanges = this->changes;  // src: GUESS (medium) (field at +0x10 released in dtor)
     *(void**)this = ExtraContainerChanges_vftable;

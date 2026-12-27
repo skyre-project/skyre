@@ -286,7 +286,7 @@ char NiPSysModifierCtlr::InterpTargetIsCorrectType(char* list /* src: GUESS (low
 
 // sub_140fa0df0  name: NiPSysModifierCtlr::`scalar deleting destructor'  // src: LE_MAP (??_GNiPSysModifierCtlr@@UAEPAXI@Z, matched by vtable slot 0x0 of NiPSysModifierCtlr; was: NiPSysModifierCtlr::~NiPSysModifierCtlr (src: FNV_XBOX_PDB))
 // NiPSysModifierCtlr scalar deleting dtor: release members, base dtor, optional sized delete.
-NiPSysModifierCtlr* NiPSysModifierCtlr::DeletingDtor(char deleteFlags /* src: GUESS (high) */) {
+NiPSysModifierCtlr* NiPSysModifierCtlr::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(140fa0df0);
     try {
         (*(void**)this) = NiPSysModifierCtlr_vftable;

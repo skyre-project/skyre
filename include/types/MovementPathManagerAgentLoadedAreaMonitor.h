@@ -58,7 +58,7 @@ struct MovementPathManagerAgentLoadedAreaMonitor : public MovementPathManagerAge
     SKD_METHOD long long AddRestrictionsForRepath(void** outPtr /* src: GUESS (low) */); // sub_141227770
     SKD_METHOD void PathManagerUpdate(Opaque_1412277d0_a2* a2, int* outClass /* src: GUESS (medium) */); // sub_1412277d0
     SKD_METHOD long long ClearPath();                   // sub_1412279b0
-    SKD_METHOD MovementPathManagerAgentLoadedAreaMonitor* DeletingDtor(char freeSelf /* src: GUESS (medium) */);       // sub_141227a70
+    SKD_METHOD MovementPathManagerAgentLoadedAreaMonitor* DeletingDtor(unsigned int freeSelf /* src: GUESS (medium) */);       // sub_141227a70
     SKD_METHOD int64_t SaveGame_141227a00(PathingStreamSaveGame* a2); // sub_141227a00
     SKD_METHOD int64_t LoadGame_141227a20(PathingStreamLoadGame* a2); // sub_141227a20
     static SKD_METHOD void* GetLoadedAreaName();        // sub_141227650

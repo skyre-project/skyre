@@ -135,7 +135,7 @@ struct BSRotAccumTransfInterpolator : public NiTransformInterpolator {
     SKD_METHOD BSRotAccumTransfInterpolator* Construct_140f8c2c0(BSRotAccumTransfInterpolator* other /* src: GUESS (medium) */); // sub_140f8c2c0
     SKD_METHOD void Destruct();                         // sub_140f8c310
     SKD_METHOD unsigned int Update1(float lastTime, char* target /* src: GUESS (medium) */, Struct_140f8c360* transformOut /* src: GUESS (medium) */); // sub_140f8c360
-    SKD_METHOD BSRotAccumTransfInterpolator* DeletingDtor(char freeMemory /* src: GUESS (low) */);       // sub_140f8c750
+    SKD_METHOD BSRotAccumTransfInterpolator* DeletingDtor(unsigned int freeMemory /* src: GUESS (low) */);       // sub_140f8c750
     SKD_METHOD long long CopyMembers(BSRotAccumTransfInterpolator* dst /* src: GUESS (low) */, long long arg3 /* src: GUESS (low) */);   // sub_140f8c250
     static SKD_METHOD BSRotAccumTransfInterpolator* CreateObject_140f8c0b0(); // sub_140f8c0b0
     SKD_METHOD void* CreateClone_140f8c170(long long a2); // sub_140f8c170

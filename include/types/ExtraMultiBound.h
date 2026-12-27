@@ -34,7 +34,7 @@ struct ExtraMultiBound : public BSExtraData {
     BSMultiBound* bound;                      // 10  NiPointer<BSMultiBound>
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD ExtraMultiBound* DeletingDtor(char freeMemory /* src: GUESS (medium) */);       // sub_14017d2b0
+    SKD_METHOD ExtraMultiBound* DeletingDtor(unsigned int freeMemory /* src: GUESS (medium) */);       // sub_14017d2b0
 };
 
 static_assert(sizeof(ExtraMultiBound) == 0x18, "ExtraMultiBound layout");

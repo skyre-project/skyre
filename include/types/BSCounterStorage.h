@@ -37,7 +37,7 @@ struct BSCounterStorage : public BSStorage {
     // flat union member was: const BSCounterStorage_vtbl* vtbl;            // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BSCounterStorage* DeletingDtor(unsigned char flags); // sub_1409f0550
+    SKD_METHOD BSCounterStorage* DeletingDtor(unsigned int flags); // sub_1409f0550
 };
 
 static_assert(sizeof(BSCounterStorage) == 0x20, "BSCounterStorage layout");

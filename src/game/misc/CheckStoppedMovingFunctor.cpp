@@ -29,7 +29,7 @@ bool CheckStoppedMovingFunctor::IsEndReached(Struct_1411cc9d0* owner /* src: GUE
 }
 
 // sub_1411d2b50  name: CheckStoppedMovingFunctor::`scalar deleting destructor'  // src: FO4_PDB (CheckStoppedMovingFunctor::`scalar deleting destructor', vtable sim 0.71)
-CheckStoppedMovingFunctor* CheckStoppedMovingFunctor::DeletingDtor(char flags /* src: GUESS (medium) */) {
+CheckStoppedMovingFunctor* CheckStoppedMovingFunctor::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1411d2b50);
     *((void**)this) = CheckStoppedMovingFunctor_vftable;
     ICheckEndReachedFunctor_dtor(this);  // src: GUESS (low)

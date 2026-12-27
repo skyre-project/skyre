@@ -57,7 +57,7 @@ struct MovementHandlerAgentLargeDeltaIdle : public MovementHandlerAgent {
     SKD_METHOD void Exit();                             // sub_14122cef0
     SKD_METHOD void UpdateSmallDelta(void** srcRef /* src: GUESS (low) */);   // sub_14122d010
     SKD_METHOD unsigned int LoadGame(PathingStreamLoadGame* obj);           // sub_14122d160
-    SKD_METHOD MovementHandlerAgentLargeDeltaIdle* DeletingDtor(char freeFlags /* src: GUESS (medium) */);       // sub_14122d1c0
+    SKD_METHOD MovementHandlerAgentLargeDeltaIdle* DeletingDtor(unsigned int freeFlags /* src: GUESS (medium) */);       // sub_14122d1c0
     SKD_METHOD void RegisterWithController_14122ced0(unsigned long long b); // sub_14122ced0
     SKD_METHOD uint64_t SaveGame_14122d140(PathingStreamSaveGame* a2); // sub_14122d140
 };

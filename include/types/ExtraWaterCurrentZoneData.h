@@ -39,7 +39,7 @@ struct ExtraWaterCurrentZoneData : public BSExtraData {
     clib::NiPoint3 linearVelocity;            // 5C  NiPoint3
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD ExtraWaterCurrentZoneData* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_14017dde0
+    SKD_METHOD ExtraWaterCurrentZoneData* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_14017dde0
     SKD_METHOD ExtraWaterCurrentZoneData* Construct_14017b500(); // sub_14017b500
 };
 

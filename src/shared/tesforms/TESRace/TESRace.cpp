@@ -1976,7 +1976,7 @@ long long TESRace::LookupSlotHashValue(int slot /* src: GUESS (medium) */, unsig
 
 // sub_1403eb840  name: TESRace::~TESRace  // src: COMMONLIB (vtable slot 0x0: ~TESRace() override)
 // Scalar deleting destructor: base dtor, then sized free (0x4b8) if flag bit 0 set.
-TESRace* TESRace::DeletingDtor(char a2) {
+TESRace* TESRace::DeletingDtor(unsigned int a2) {
     SKD_FN(1403eb840);
     TESRace_dtor_e3350(this);
     if ((a2 & 1) != 0)

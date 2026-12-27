@@ -753,7 +753,7 @@ BSGeometry* NiTransformInterpolator::GetSequenceInterpolator(float startTime /* 
 }
 
 // sub_140f64470  name: NiTransformInterpolator::`scalar deleting destructor'  // src: LE_MAP (??_GNiTransformInterpolator@@UAEPAXI@Z, matched by vtable slot 0x0 of NiTransformInterpolator; was: NiTransformInterpolator::~NiTransformInterpolator (src: FNV_XBOX_PDB))
-NiTransformInterpolator* NiTransformInterpolator::DeletingDtor(char flags) {
+NiTransformInterpolator* NiTransformInterpolator::DeletingDtor(unsigned int flags) {
     SKD_FN(140f64470);
     NiTransformData* transformData = this->data;  // src: GUESS (medium) (refcounted data held at +0x38)
     if (transformData && _InterlockedExchangeAdd((volatile long*)&transformData->_refCount, -1) == 1)

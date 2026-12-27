@@ -32,7 +32,7 @@ struct BSAudioDataSrc : public BSIntrusiveRefCounted {
     BSResource__AsyncStream* stream;          // 10  BSResource::StreamBase*  (run time: BSResource::AsyncStream)
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BSAudio* DeletingDtor(char freeFlag /* src: GUESS (medium) */);       // sub_140cdc860
+    SKD_METHOD BSAudio* DeletingDtor(unsigned int freeFlag /* src: GUESS (medium) */);       // sub_140cdc860
 };
 
 static_assert(sizeof(BSAudioDataSrc) == 0x18, "BSAudioDataSrc layout");

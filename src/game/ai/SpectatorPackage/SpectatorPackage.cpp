@@ -395,7 +395,7 @@ long long SpectatorPackage::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (me
 }
 
 // sub_1407c2a50  name: SpectatorPackage::`scalar deleting destructor'  // src: LE_MAP (??_GSpectatorPackage@@UAEPAXI@Z, matched by vtable slot 0x0 of SpectatorPackage)
-SpectatorPackage* SpectatorPackage::DeletingDtor(char deleteFlag /* src: GUESS (medium) */) {
+SpectatorPackage* SpectatorPackage::DeletingDtor(unsigned int deleteFlag /* src: GUESS (medium) */) {
     SKD_FN(1407c2a50);
     (*(void**)this) = SpectatorPackage_vftable;
     Struct_1407c0990* holder = this->debugGeometry;  // src: GUESS (medium)

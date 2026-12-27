@@ -7,7 +7,7 @@ extern "C" char DAT_1417e5f20[];
 
 // sub_14017cd30  name: ExtraHorse::~ExtraHorse  // src: COMMONLIB (vtable slot 0x0: ~ExtraHorse() override)
 // BSExtraData scalar deleting dtor (vtable store, conditional sized free, returns this)
-ExtraHorse* ExtraHorse::DeletingDtor(char deleteFlags /* src: GUESS (medium) */) {
+ExtraHorse* ExtraHorse::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(14017cd30);
     // install the ExtraHorse vtable before any free
     *((void**)this) = BSExtraData_vftable;

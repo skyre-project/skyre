@@ -117,7 +117,7 @@ struct bhkTriSampledHeightFieldBvTreeShape : public bhkBvTreeShape {
     // flat union member was: const bhkTriSampledHeightFieldBvTreeShape_vtbl* vtbl; // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD bhkTriSampledHeightFieldBvTreeShape* DeletingDtor_1403fb7d0(char a2); // sub_1403fb7d0
+    SKD_METHOD bhkTriSampledHeightFieldBvTreeShape* DeletingDtor_1403fb7d0(unsigned int a2); // sub_1403fb7d0
     SKD_METHOD void** DeletingDtor_141093430(long long unusedArg /* src: GUESS (low) */); // sub_141093430
     SKD_METHOD long long CopyMembers(bhkMoppBvTreeShape* ctx /* src: GUESS (low) */, void* extra /* src: GUESS (low) */);          // sub_141093580
     SKD_METHOD bhkSerializable* GetOrCreateSerializable(bool* isNew /* src: GUESS (medium) */); // sub_1410935d0

@@ -47,7 +47,7 @@ long long BSWin32VirtualKeyboardDevice::Start(char* request /* src: GUESS (mediu
 
 // sub_140e12f50  name: BSWin32VirtualKeyboardDevice::~BSWin32VirtualKeyboardDevice  // src: COMMONLIB (vtable slot 0x0: ~BSWin32VirtualKeyboardDevice() override)
 // sub_140e12f50: scalar deleting dtor for BSWin32VirtualKeyboardDevice (sized delete 0x70 when flags&1)
-BSWin32VirtualKeyboardDevice* BSWin32VirtualKeyboardDevice::DeletingDtor(char flags /* src: GUESS (high) */) {
+BSWin32VirtualKeyboardDevice* BSWin32VirtualKeyboardDevice::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(140e12f50);
     *(void**)this = BSWin32VirtualKeyboardDevice_vftable;  // reset vtable to this class's before base teardown
     BSVirtualKeyboardDevice_dtor_7c490(this);  // src: GUESS (low)

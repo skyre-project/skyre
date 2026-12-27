@@ -35,7 +35,7 @@ struct ExtraAttachRef : public BSExtraData {
     uint32_t pad14;                           // 14  std::uint32_t
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD ExtraAttachRef* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_14017c2b0
+    SKD_METHOD ExtraAttachRef* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_14017c2b0
 };
 
 static_assert(sizeof(ExtraAttachRef) == 0x18, "ExtraAttachRef layout");

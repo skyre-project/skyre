@@ -125,7 +125,7 @@ struct bhkNiCollisionObject : public NiCollisionObject {
     SKD_METHOD bhkNiCollisionObject* Construct_14106add0(); // sub_14106add0
     SKD_METHOD bhkNiCollisionObject* Construct_14106ae10(NiNode* ctorArg /* src: GUESS (low) */); // sub_14106ae10
     SKD_METHOD long long Destruct();                    // sub_14106ae50
-    SKD_METHOD bhkNiCollisionObject* DeletingDtor(char flags);       // sub_14106ba20
+    SKD_METHOD bhkNiCollisionObject* DeletingDtor(unsigned int flags);       // sub_14106ba20
     SKD_METHOD void SetBody(bhkSimpleShapePhantom* newTarget /* src: GUESS (high) */); // sub_14106af20
     SKD_METHOD void Deactivate();                       // sub_14104d9a0
     SKD_METHOD void SaveGame(Struct_1402e2230* saveCtx /* src: GUESS (low) */); // sub_1402e2230

@@ -42,7 +42,7 @@ struct DetectionState : public NiRefObject {
     clib::NiPoint3 detectedEventLocationX;    // 3C  NiPoint3  // src: FO4_PDB (confidence: high) DetectionState::DetectedEventLocation.x (last location vector in save and load order, used as a detected event position)
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD DetectionState* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_1407c69b0
+    SKD_METHOD DetectionState* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1407c69b0
     SKD_METHOD void* SaveGame(BGSSaveGameBuffer* stream /* src: GUESS (medium) */); // sub_1407c67d0
     SKD_METHOD void LoadGame(BGSLoadGameBuffer* buffer /* src: GUESS (medium) */); // sub_1407c68d0
     SKD_METHOD DetectionState* Construct_1407c6510();   // sub_1407c6510

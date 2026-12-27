@@ -15,7 +15,7 @@ char HeadTrackingOffHandler::executeHandler(Actor* payload /* src: GUESS (low) *
 }
 
 // sub_1407d40f0  name: HeadTrackingOffHandler::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IHandlerFunctor<Actor,BSFixedStringCI>; 19 of 19 other functions with a known name in this slot have it; the LE vtable of the class too)
-HeadTrackingOffHandler* HeadTrackingOffHandler::DeletingDtor(char flags /* src: GUESS (medium) */) {
+HeadTrackingOffHandler* HeadTrackingOffHandler::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1407d40f0);
     *((void**)this) = IHandlerFunctor_Actor_BSFixedStringCI_vftable;
     if (flags & 1)

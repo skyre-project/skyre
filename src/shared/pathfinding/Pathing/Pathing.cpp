@@ -768,7 +768,7 @@ BSEventNotifyControl Pathing::ProcessEvent(void* evt__p) {
 
 // sub_1404df070  name: Pathing::~Pathing  // src: COMMONLIB (vtable slot 0x0: virtual ~BSPathing())
 // BSPathingCellManager ctor (scalar-deleting variant when a2 & 1), FUN_1404df070
-Pathing* Pathing::DeletingDtor(char flags /* src: GUESS (medium) */) {
+Pathing* Pathing::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1404df070);
     (*(void**)(this)) = Pathing_vftable;
     this->__vftable_BSPathingCellManager_ = Pathing_vftable_BSPathingCellManager;

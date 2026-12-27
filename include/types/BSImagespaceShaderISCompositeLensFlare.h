@@ -51,7 +51,7 @@ struct BSImagespaceShaderISCompositeLensFlare : public BSImagespaceShader {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BSImagespaceShaderISCompositeLensFlare* Construct();           // sub_1414fc270
-    SKD_METHOD BSImagespaceShaderISCompositeLensFlare* DeletingDtor(char flags /* src: GUESS (high) (bit 0 gates the sized free) */);       // sub_141508750
+    SKD_METHOD BSImagespaceShaderISCompositeLensFlare* DeletingDtor(unsigned int flags /* src: GUESS (high) (bit 0 gates the sized free) */);       // sub_141508750
 };
 
 static_assert(sizeof(BSImagespaceShaderISCompositeLensFlare) == 0x1A8, "BSImagespaceShaderISCompositeLensFlare layout");

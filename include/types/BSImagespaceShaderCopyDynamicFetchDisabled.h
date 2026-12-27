@@ -50,7 +50,7 @@ struct BSImagespaceShaderCopyDynamicFetchDisabled : public BSImagespaceShader {
     // flat union member was: const BSImagespaceShaderCopyDynamicFetchDisabled_vtbl* vtbl; // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BSImagespaceShaderCopyDynamicFetchDisabled* DeletingDtor(char flags /* src: GUESS (high) */);       // sub_141508140
+    SKD_METHOD BSImagespaceShaderCopyDynamicFetchDisabled* DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_141508140
 };
 
 static_assert(sizeof(BSImagespaceShaderCopyDynamicFetchDisabled) == 0x1A8, "BSImagespaceShaderCopyDynamicFetchDisabled layout");

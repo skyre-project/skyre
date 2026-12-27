@@ -31,7 +31,7 @@ struct IMovementSetState : public IMovementInterface {
     // flat union member was: const IMovementSetState_vtbl* vtbl;           // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD IMovementSetState* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_1411caf90
+    SKD_METHOD IMovementSetState* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1411caf90
 };
 
 static_assert(sizeof(IMovementSetState) == 0x8, "IMovementSetState layout");

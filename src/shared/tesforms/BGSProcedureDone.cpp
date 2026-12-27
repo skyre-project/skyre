@@ -53,7 +53,7 @@ void* BGSProcedureDone::Process(void** arContext /* name src: FO4_PDB */) {
 }
 
 // sub_14045cea0  name: BGSProcedureDone::`scalar deleting destructor'  // src: LE_MAP (??_GBGSProcedureDone@@UAEPAXI@Z, matched by vtable slot 0x0 of BGSProcedureDone)
-BGSProcedureDone* BGSProcedureDone::DeletingDtor(char deleteFlag /* src: GUESS (medium) */) {
+BGSProcedureDone* BGSProcedureDone::DeletingDtor(unsigned int deleteFlag /* src: GUESS (medium) */) {
     SKD_FN(14045cea0);
     *((void**)this) = BGSProcedureDone_vftable;
     this->Destruct();

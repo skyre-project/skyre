@@ -9,7 +9,7 @@ extern "C" void crt_global_delete(void* block, int size);  // 141177a80
 
 // sub_1410d0660  name: bhkSpringDamperConstraintMotor::~bhkSpringDamperConstraintMotor  // src: FNV_XBOX_PDB (vtable slot 0x0 of bhkSpringDamperConstraintMotor, by order between named slots)
 // sub_1410d0660: hkBaseObject scalar deleting dtor (vtable reset, TLS allocator free or sub_141177a80 fallback)
-bhkSpringDamperConstraintMotor* bhkSpringDamperConstraintMotor::DeletingDtor(char flags /* src: GUESS (medium) */) {
+bhkSpringDamperConstraintMotor* bhkSpringDamperConstraintMotor::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1410d0660);
     try {
         // reset vtable to the base hkBaseObject before any free

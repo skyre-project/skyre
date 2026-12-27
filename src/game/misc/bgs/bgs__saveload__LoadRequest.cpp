@@ -26,7 +26,7 @@ bgs__saveload__LoadRequest* bgs__saveload__LoadRequest::BGSObjectTaker(void** sr
 
 // sub_14062e200  name: bgs::saveload::LoadRequest::~LoadRequest  // src: GUESS (confidence: medium) (calls a teardown helper, then frees 0x28-byte object when bit 0 set; scalar deleting destructor patt)
 // sub_14062e200: call sub_140632b80; if (a2 & 1) sub_1415a743c(a1, 0x28); return a1
-bgs__saveload__LoadRequest* bgs__saveload__LoadRequest::Destruct_14062e200(char freeMemory /* src: GUESS (medium) */) {
+bgs__saveload__LoadRequest* bgs__saveload__LoadRequest::Destruct_14062e200(unsigned int freeMemory /* src: GUESS (medium) */) {
     SKD_FN(14062e200);
     this->SaveOperationRequest();
     if ((freeMemory & 1) != 0)

@@ -47,7 +47,7 @@ void** BGSLOSData::Destruct() {
 
 // sub_14053e630  name: BGSLOSData::~BGSLOSData  // src: GUESS (confidence: high) (scalar deleting dtor, comment above)
 // BGSLOSData scalar deleting dtor: release two MM-owned members, reset to NiRefObject vtbl, optional free(0x28).
-BGSLOSData* BGSLOSData::DeletingDtor(unsigned char flags) {
+BGSLOSData* BGSLOSData::DeletingDtor(unsigned int flags) {
     SKD_FN(14053e630);
     // set vtbl to the BGSLOSData vtable while releasing members
     (*(void**)this) = BGSLOSData_vftable;

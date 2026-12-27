@@ -791,7 +791,7 @@ unsigned ChainExplosion::SetCurrentTarget(TESObjectREFR* ref /* src: GUESS (medi
 
 // sub_14064c740  name: ChainExplosion::~ChainExplosion  // src: COMMONLIB (vtable slot 0x0: ~ChainExplosion() override)
 // ChainExplosion ctor: sets vtables, takes a ref-counted handle, tears down two members, optional delete.
-ChainExplosion* ChainExplosion::DeletingDtor(char deleteFlag /* src: GUESS (medium) */) {
+ChainExplosion* ChainExplosion::DeletingDtor(unsigned int deleteFlag /* src: GUESS (medium) */) {
     SKD_FN(14064c740);
     (*(void**)this) = ChainExplosion_vftable;
     (*(void**)&static_cast<BSHandleRefObject&>(*this)) = ChainExplosion_vftable_BSHandleRefObject;

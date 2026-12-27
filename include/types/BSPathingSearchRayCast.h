@@ -52,7 +52,7 @@ struct BSPathingSearchRayCast {
     SKD_METHOD unsigned BuildPath(Struct_14123fe30* request /* src: GUESS (medium) */, char* result /* src: GUESS (medium) */); // sub_14123fe30
     SKD_METHOD bool RayCastRecurse(const float* startPt /* src: GUESS (medium) */, const float* endPt /* src: GUESS (medium) */);     // sub_141240830
     SKD_METHOD __int64 ComputeBounds(Opaque_141240f30_elems__p* elems__p /* src: GUESS (medium) */); // sub_141240f30
-    SKD_METHOD BSPathingSearchRayCast* DeletingDtor(char freeMemory /* src: GUESS (medium) */);       // sub_141241310
+    SKD_METHOD BSPathingSearchRayCast* DeletingDtor(unsigned int freeMemory /* src: GUESS (medium) */);       // sub_141241310
     SKD_METHOD void PerformRayCast();                   // sub_141240310
     SKD_METHOD char Init();                             // sub_141240560
     SKD_METHOD void ReleaseBuffers();                   // sub_141240710

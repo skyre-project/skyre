@@ -165,7 +165,7 @@ BSImagespaceShaderLensFlare* BSImagespaceShaderLensFlare::Construct() {
 
 // sub_1415307b0  name: BSImagespaceShaderLensFlare::`scalar deleting destructor'  // src: FO4_PDB (BSImagespaceShaderLensFlare::`scalar deleting destructor', vtinherit sim 0.79)
 // sub_1415307b0: tears down sub-objects at +0x268/+0x248/+0x228/+0x1a8, then optionally sub_1415a743c; returns this.
-BSImagespaceShaderLensFlare* BSImagespaceShaderLensFlare::DeletingDtor(char freeAfter /* src: GUESS (medium) */) {
+BSImagespaceShaderLensFlare* BSImagespaceShaderLensFlare::DeletingDtor(unsigned int freeAfter /* src: GUESS (medium) */) {
     SKD_FN(1415307b0);
     // Sub-objects at +0x268/+0x248/+0x228 are released by ReleaseRefCountedSlot.
     ReleaseRefCountedSlot_54ed0(&this->depthSampler.texture);

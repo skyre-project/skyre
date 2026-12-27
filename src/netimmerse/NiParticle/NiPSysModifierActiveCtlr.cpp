@@ -147,7 +147,7 @@ char NiPSysModifierActiveCtlr::InterpTargetIsCorrectType(char* owner /* src: GUE
 
 // sub_140fb58a0  name: NiPSysModifierActiveCtlr::~NiPSysModifierActiveCtlr  // src: FNV_XBOX_PDB (vtable slot 0x0 of NiPSysModifierActiveCtlr, by order between named slots)
 // sub_140fb58a0: call sub_140fa0ab0(obj); if (flags & 1) sub_1415a743c(obj, 0x60); return obj.
-NiPSysModifierActiveCtlr* NiPSysModifierActiveCtlr::DeletingDtor(char a2) {
+NiPSysModifierActiveCtlr* NiPSysModifierActiveCtlr::DeletingDtor(unsigned int a2) {
     SKD_FN(140fb58a0);
     this->Destruct();
     if ((a2 & 1) != 0)

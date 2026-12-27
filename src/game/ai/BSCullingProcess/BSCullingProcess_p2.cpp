@@ -367,7 +367,7 @@ long long BSCullingProcess::ClearSharedMap() {
 
 // sub_140feee10  name: BSCullingProcess::~BSCullingProcess  // src: COMMONLIB (vtable slot 0x15: ~BSCullingProcess() override)
 // sub_140feee10: calls sub_140fed8e0(self); if (flags & 1) calls sub_1415a743c(self, 0x301f8); returns self.
-BSCullingProcess* BSCullingProcess::DeletingDtor(char flags) {
+BSCullingProcess* BSCullingProcess::DeletingDtor(unsigned int flags) {
     SKD_FN(140feee10);
     Proc* self = (Proc*)this;
     BSCullingProcess_dtor_ed8e0(self);

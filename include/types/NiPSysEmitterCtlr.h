@@ -209,7 +209,7 @@ struct NiPSysEmitterCtlr {
     SKD_METHOD char IsEqual(NiPSysEmitterCtlr* other /* src: GUESS (low) */);       // sub_140f9a910
     SKD_METHOD NiPSysEmitterCtlr* Construct_140f9aa50(const char* str /* src: GUESS (medium) */); // sub_140f9aa50
     SKD_METHOD NiPSysEmitterCtlr* Construct_140f9ba70(); // sub_140f9ba70
-    SKD_METHOD NiPSysEmitterCtlr* DeletingDtor(char freeMemory /* src: GUESS (medium) */);       // sub_140f9c0a0
+    SKD_METHOD NiPSysEmitterCtlr* DeletingDtor(unsigned int freeMemory /* src: GUESS (medium) */);       // sub_140f9c0a0
     SKD_METHOD void LinkObject(NiStream* stream);           // sub_140f9a4d0
     SKD_METHOD int CopyMembers(NiPSysEmitterCtlr* ctlr /* src: GUESS (medium) */, NiCloningProcess* context /* src: FO4_PDB */ /* src: GUESS (low) */); // sub_140f9a3f0
     SKD_METHOD void EmitParticles(float time /* src: GUESS (medium) */, float intervalEnd /* src: GUESS (low) */, float intervalStart /* src: GUESS (low) */, float windowStart /* src: GUESS (low) */, float windowEnd /* src: GUESS (low) */, float rateScale /* src: GUESS (low) */);            // sub_140f9bcf0

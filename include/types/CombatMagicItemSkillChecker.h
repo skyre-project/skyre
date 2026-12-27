@@ -38,7 +38,7 @@ struct CombatMagicItemSkillChecker : public MagicItemTraversalFunctor {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD unsigned int operator()(Effect* apEffect /* name src: FO4_PDB */);          // sub_140833370
-    SKD_METHOD CombatMagicItemSkillChecker* DeletingDtor(char flags /* src: GUESS (high) */);       // sub_14084dae0
+    SKD_METHOD CombatMagicItemSkillChecker* DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_14084dae0
     SKD_METHOD CombatMagicItemSkillChecker* Construct_140833340(Character* character, SpellItem* spellItem); // sub_140833340
     SKD_METHOD unsigned char CheckValid();              // sub_1408333e0
 };

@@ -1062,7 +1062,7 @@ bool CombatPathBuilder::ConstructVirtualPath(Opaque_1408dfd20_input__p* input__p
 
 // sub_1408e3850  name: CombatPathBuilder::`scalar deleting destructor'  // src: LE_MAP (??_GCombatPathBuilder@@UAEPAXI@Z, matched by vtable slot 0x0 of CombatPathBuilder)
 // sub_1408e3850: deleting-dtor shape. Calls sub_1408decc0(this); if (flags & 1) sub_1415a743c(this, 0x50); returns this.
-CombatPathBuilder* CombatPathBuilder::DeletingDtor(char flags /* src: GUESS (medium) */) {
+CombatPathBuilder* CombatPathBuilder::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1408e3850);
     this->Destruct();
     // bit 0 of flags requests the free of the object's storage

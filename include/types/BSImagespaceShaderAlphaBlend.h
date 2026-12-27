@@ -53,7 +53,7 @@ struct BSImagespaceShaderAlphaBlend : public BSImagespaceShader {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BSImagespaceShaderAlphaBlend* Construct();           // sub_1414f43e0
-    SKD_METHOD BSImagespaceShaderAlphaBlend* DeletingDtor(char freeFlag /* src: GUESS (high) */);       // sub_141507cc0
+    SKD_METHOD BSImagespaceShaderAlphaBlend* DeletingDtor(unsigned int freeFlag /* src: GUESS (high) */);       // sub_141507cc0
 };
 
 static_assert(sizeof(BSImagespaceShaderAlphaBlend) == 0x1A8, "BSImagespaceShaderAlphaBlend layout");

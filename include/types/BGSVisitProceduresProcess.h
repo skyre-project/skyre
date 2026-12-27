@@ -30,7 +30,7 @@ struct BGSVisitProceduresProcess : public IVisitProcedures {
     // flat union member was: const BGSVisitProceduresProcess_vtbl* vtbl;   // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BGSVisitProceduresProcess* DeletingDtor(char flags /* src: GUESS (high) */);       // sub_1406efc40
+    SKD_METHOD BGSVisitProceduresProcess* DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_1406efc40
     SKD_METHOD long long Visit_1404963e0(BGSProcedureTyped* visitor /* src: GUESS (low) */, void* refData__p); // sub_1404963e0
 };
 

@@ -23,7 +23,7 @@ char FlightLandingHandler::executeHandler(Actor* queueArg /* src: GUESS (low) */
 }
 
 // sub_1407d4000  name: FlightLandingHandler::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IHandlerFunctor<Actor,BSFixedStringCI>; the LE vtable of the class has the same number of slots and this function there; 21 of 21 other sourced functions in this slot have the name)
-FlightLandingHandler* FlightLandingHandler::DeletingDtor(char flags /* src: GUESS (high) */) {
+FlightLandingHandler* FlightLandingHandler::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(1407d4000);
     *(void**)this = IHandlerFunctor_Actor_BSFixedStringCI_vftable;
     if (flags & 1)

@@ -35,7 +35,7 @@ struct SkyObject {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD SkyObject* Construct();                  // sub_14041a150
     SKD_METHOD void Destruct();                         // sub_14041a180
-    SKD_METHOD SkyObject* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_14041a320
+    SKD_METHOD SkyObject* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_14041a320
 };
 
 static_assert(sizeof(SkyObject) == 0x10, "SkyObject layout");

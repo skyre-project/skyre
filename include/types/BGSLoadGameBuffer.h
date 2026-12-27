@@ -44,7 +44,7 @@ struct BGSLoadGameBuffer {
     SKD_METHOD void Destruct();                         // sub_140637850
     SKD_METHOD unsigned ReadVarCount();                 // sub_140637e10
     SKD_METHOD void LoadDataEndian(void* dst, unsigned n); // sub_140637e70
-    SKD_METHOD BGSLoadGameBuffer* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_140638010
+    SKD_METHOD BGSLoadGameBuffer* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140638010
     SKD_METHOD void sub_1406e4030(unsigned long long* outTable /* src: GUESS (medium) */, Opaque_1406e3d00_self* outStr /* src: GUESS (medium) */); // sub_1406e4030
     SKD_METHOD void sub_1406e4460(unsigned long long* outArray /* src: GUESS (medium) */, Opaque_1406e4460_strOut* strOut /* src: GUESS (medium) */); // sub_1406e4460
     SKD_METHOD unsigned char TryStartAnimationRequest(int flags /* src: GUESS (low) */, IAnimationSetCallbackFunctor* data /* src: GUESS (low) */, Opaque_1407dac80_extra* extra /* src: GUESS (low) */, void** outSlot /* src: GUESS (medium) */, bool forceSync /* src: GUESS (low) */); // sub_1407dac80

@@ -8,7 +8,7 @@ extern "C" char DAT_1418dda28[];
 
 // sub_1404e3a50  name: BSPathingSpace::`scalar deleting destructor'  // src: LE_MAP (??_GBSPathingSpace@@UAEPAXI@Z, matched by vtable slot 0x3 of BSPathingSpace)
 // BSPathingSpace scalar deleting dtor: set vftable, free 0x10-byte object if (flags & 1).
-BSPathingSpace* BSPathingSpace::DeletingDtor(char flags) {
+BSPathingSpace* BSPathingSpace::DeletingDtor(unsigned int flags) {
     SKD_FN(1404e3a50);
     *(void**)this = BSPathingSpace_vftable;
     if ((flags & 1) != 0)

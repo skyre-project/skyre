@@ -78,7 +78,7 @@ struct BGSProcedureFollowTo : public BGSProcedureTyped {
     SKD_METHOD void InitExecState(long long** args /* src: GUESS (low) */);       // sub_14046f1f0
     SKD_METHOD int Process(void** args /* src: GUESS (low) */);                     // sub_14046f500
     SKD_METHOD unsigned int* GetFollowTarget(unsigned int* out /* src: GUESS (medium) */, Struct_14046f670* ctx /* src: GUESS (low) */);        // sub_14046f670
-    SKD_METHOD BGSProcedureFollowTo* DeletingDtor(char deleteFlags /* src: GUESS (medium) */);  // sub_140472660
+    SKD_METHOD BGSProcedureFollowTo* DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */);  // sub_140472660
     static SKD_METHOD void InitSDM();                   // sub_14046f710
 };
 

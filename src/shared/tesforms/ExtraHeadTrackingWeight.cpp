@@ -7,7 +7,7 @@ extern "C" char DAT_1417e5f20[];
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 
 // sub_14017cc70  name: ExtraHeadTrackingWeight::~ExtraHeadTrackingWeight  // src: COMMONLIB (vtable slot 0x0: ~ExtraHeadTrackingWeight() override)
-void** ExtraHeadTrackingWeight::DeletingDtor(char deleteFlags /* src: GUESS (medium) */) {
+void** ExtraHeadTrackingWeight::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(14017cc70);
     ExtraHeadTrackingWeight* self /* src: GUESS (high) */ = this;
     *((void**)self) = BSExtraData_vftable;

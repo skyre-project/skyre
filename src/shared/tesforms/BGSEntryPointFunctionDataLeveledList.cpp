@@ -57,7 +57,7 @@ TESLevItem* BGSEntryPointFunctionDataLeveledList::ResolveLeveledList(TESForm* ct
 }
 
 // sub_14038ec80  name: BGSEntryPointFunctionDataLeveledList::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of BGSEntryPointFunctionData; the LE vtable of the class has the same number of slots and this function there; 6 of 6 other sourced functions in this slot have the name)
-BGSEntryPointFunctionDataLeveledList* BGSEntryPointFunctionDataLeveledList::DeletingDtor(char flags /* src: GUESS (medium) */) {
+BGSEntryPointFunctionDataLeveledList* BGSEntryPointFunctionDataLeveledList::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14038ec80);
     *((void**)this) = BGSEntryPointFunctionData_vftable;
     if ((flags & 1) != 0)

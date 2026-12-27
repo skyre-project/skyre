@@ -288,7 +288,7 @@ long long BGSProcedureOrbitExecState::CleanUp(void** arCleanUpContext /* name sr
 }
 
 // sub_1404790a0  name: BGSProcedureOrbitExecState::`scalar deleting destructor'  // src: LE_MAP (??_GBGSProcedureOrbitExecState@@UAEPAXI@Z, matched by vtable slot 0x0 of BGSProcedureOrbitExecState)
-unsigned long long* BGSProcedureOrbitExecState::DeletingDtor(char freeFlags /* src: GUESS (low) */) {
+unsigned long long* BGSProcedureOrbitExecState::DeletingDtor(unsigned int freeFlags /* src: GUESS (low) */) {
     SKD_FN(1404790a0);
     unsigned long long* object /* src: GUESS (low) */ = (unsigned long long*)this;
     BGSProcedureOrbitExecState* self = (BGSProcedureOrbitExecState*)object;  // src: GUESS (low)

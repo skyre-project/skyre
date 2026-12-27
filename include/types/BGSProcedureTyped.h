@@ -64,39 +64,39 @@ struct BGSProcedureTyped : public BGSProcedureBase {
     // flat union member was: const BGSProcedureTyped_vtbl* vtbl;           // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BGSProcedureTyped* DeletingDtor_BGSProcedureBase_kProcedureDoneParamTypes(char flags); // sub_14045cdc0
-    SKD_METHOD BGSProcedureTyped* DeletingDtor_BGSProcedureBase_kProcedureAcquireParamTypes(char flags /* src: GUESS (medium) */); // sub_14045ebb0
+    SKD_METHOD BGSProcedureTyped* DeletingDtor_BGSProcedureBase_kProcedureDoneParamTypes(unsigned int flags); // sub_14045cdc0
+    SKD_METHOD BGSProcedureTyped* DeletingDtor_BGSProcedureBase_kProcedureAcquireParamTypes(unsigned int flags /* src: GUESS (medium) */); // sub_14045ebb0
     SKD_METHOD BGSProcedureTyped* DeletingDtor_BGSProcedureBase_kProcedureActivateParamTypes(unsigned int flags /* src: GUESS (medium) */); // sub_140461810
-    SKD_METHOD BGSProcedureTyped* DeletingDtor_BGSProcedureBase_kProcedureDialogueParamTypes(char flags /* src: GUESS (high) */); // sub_140462540
-    SKD_METHOD BGSProcedureTyped* DeletingDtor_BGSProcedureBase_kProcedureDialogueActivateParamTypes(char flags /* src: GUESS (medium) */); // sub_140464330
+    SKD_METHOD BGSProcedureTyped* DeletingDtor_BGSProcedureBase_kProcedureDialogueParamTypes(unsigned int flags /* src: GUESS (high) */); // sub_140462540
+    SKD_METHOD BGSProcedureTyped* DeletingDtor_BGSProcedureBase_kProcedureDialogueActivateParamTypes(unsigned int flags /* src: GUESS (medium) */); // sub_140464330
     SKD_METHOD BGSProcedureTyped* DeletingDtor_BGSProcedureBase_kProcedureEatParamTypes(int flags); // sub_1404651b0
-    SKD_METHOD BGSProcedureTyped* DeletingDtor_BGSProcedureBase_kProcedureEscortParamTypes(char flags /* src: GUESS (medium) */); // sub_140467c90
-    SKD_METHOD BGSProcedureTyped* DeletingDtor_BGSProcedureBase_kProcedureFindParamTypes(char flags /* src: GUESS (high) */); // sub_1404694e0
-    SKD_METHOD BGSProcedureTyped* DeletingDtor_BGSProcedureBase_kProcedureFleeParamTypes(char flags); // sub_14046d0b0
-    SKD_METHOD BGSProcedureTyped* DeletingDtor_BGSProcedureBase_kProcedureFlightGrabParamTypes(char flags); // sub_14046e6a0
-    SKD_METHOD BGSProcedureTyped* DeletingDtor_BGSProcedureBase_kProcedureFollowParamTypes(char freeFlags /* src: GUESS (medium) */); // sub_1404723b0
-    SKD_METHOD BGSProcedureTyped* DeletingDtor_BGSProcedureBase_kProcedureFollowToParamTypes(char flags /* src: GUESS (medium) */); // sub_1404723f0
+    SKD_METHOD BGSProcedureTyped* DeletingDtor_BGSProcedureBase_kProcedureEscortParamTypes(unsigned int flags /* src: GUESS (medium) */); // sub_140467c90
+    SKD_METHOD BGSProcedureTyped* DeletingDtor_BGSProcedureBase_kProcedureFindParamTypes(unsigned int flags /* src: GUESS (high) */); // sub_1404694e0
+    SKD_METHOD BGSProcedureTyped* DeletingDtor_BGSProcedureBase_kProcedureFleeParamTypes(unsigned int flags); // sub_14046d0b0
+    SKD_METHOD BGSProcedureTyped* DeletingDtor_BGSProcedureBase_kProcedureFlightGrabParamTypes(unsigned int flags); // sub_14046e6a0
+    SKD_METHOD BGSProcedureTyped* DeletingDtor_BGSProcedureBase_kProcedureFollowParamTypes(unsigned int freeFlags /* src: GUESS (medium) */); // sub_1404723b0
+    SKD_METHOD BGSProcedureTyped* DeletingDtor_BGSProcedureBase_kProcedureFollowToParamTypes(unsigned int flags /* src: GUESS (medium) */); // sub_1404723f0
     SKD_METHOD BGSProcedureTyped* DeletingDtor_BGSProcedureBase_kProcedureForceGreetParamTypes(bool flag); // sub_1404730f0
-    SKD_METHOD BGSProcedureTyped* DeletingDtor_BGSProcedureBase_kProcedureGuardParamTypes(char flags); // sub_140473eb0
-    SKD_METHOD BGSProcedureTyped* DeletingDtor_BGSProcedureBase_kProcedureHoldPositionParamTypes(unsigned char flags); // sub_140474620
-    SKD_METHOD BGSProcedureTyped* DeletingDtor_BGSProcedureBase_kProcedureHoverParamTypes(char flags /* src: GUESS (medium) */); // sub_140475a80
-    SKD_METHOD BGSProcedureTyped* DeletingDtor_BGSProcedureBase_kProcedureKeepAnEyeOnParamTypes(char flags); // sub_140476800
-    SKD_METHOD BGSProcedureTyped* DeletingDtor_BGSProcedureBase_kProcedureLockParamTypes(char flags); // sub_1404777f0
-    SKD_METHOD BGSProcedureTyped* DeletingDtor_BGSProcedureBase_kProcedureUnlockParamTypes(char flags); // sub_140477830
-    SKD_METHOD BGSProcedureTyped* DeletingDtor_BGSProcedureBase_kProcedureOrbitParamTypes(unsigned char flags); // sub_140478fc0
-    SKD_METHOD BGSProcedureTyped* DeletingDtor_BGSProcedureBase_kProcedurePatrolParamTypes(char flags); // sub_14047c8d0
-    SKD_METHOD BGSProcedureTyped* DeletingDtor_BGSProcedureBase_kProcedurePursueParamTypes(unsigned char flags); // sub_14047d2c0
-    SKD_METHOD BGSProcedureTyped* DeletingDtor_BGSProcedureBase_kProcedureSandboxParamTypes(char flags /* src: GUESS (medium) */); // sub_140482ae0
-    SKD_METHOD BGSProcedureTyped* DeletingDtor_BGSProcedureBase_kProcedureSayParamTypes(char flags); // sub_140483600
-    SKD_METHOD BGSProcedureTyped* DeletingDtor_BGSProcedureBase_kProcedureShoutParamTypes(char flags /* src: GUESS (high) */); // sub_140485220
-    SKD_METHOD BGSProcedureTyped* DeletingDtor_BGSProcedureBase_kProcedureSitParamTypes(char deleteFlags /* src: GUESS (medium) */); // sub_140487ac0
-    SKD_METHOD BGSProcedureTyped* DeletingDtor_BGSProcedureBase_kProcedureSleepParamTypes(char deleteFlags /* src: GUESS (medium) */); // sub_140487b00
-    SKD_METHOD BGSProcedureTyped* DeletingDtor_BGSProcedureBase_kProcedureTravelParamTypes(char flags); // sub_140489f00
-    SKD_METHOD BGSProcedureTyped* DeletingDtor_BGSProcedureBase_kProcedureUseIdleMarkerParamTypes(char flags); // sub_14048eb50
-    SKD_METHOD BGSProcedureTyped* DeletingDtor_BGSProcedureBase_kProcedureUseMagicParamTypes(char deleteFlags /* src: GUESS (medium) */); // sub_140490f40
-    SKD_METHOD BGSProcedureTyped* DeletingDtor_BGSProcedureBase_kProcedureUseWeaponParamTypes(char flags); // sub_140494150
-    SKD_METHOD BGSProcedureTyped* DeletingDtor_BGSProcedureBase_kProcedureWaitParamTypes(char flags); // sub_1404948a0
-    SKD_METHOD BGSProcedureTyped* DeletingDtor_BGSProcedureBase_kProcedureWanderParamTypes(char flags); // sub_1404960d0
+    SKD_METHOD BGSProcedureTyped* DeletingDtor_BGSProcedureBase_kProcedureGuardParamTypes(unsigned int flags); // sub_140473eb0
+    SKD_METHOD BGSProcedureTyped* DeletingDtor_BGSProcedureBase_kProcedureHoldPositionParamTypes(unsigned int flags); // sub_140474620
+    SKD_METHOD BGSProcedureTyped* DeletingDtor_BGSProcedureBase_kProcedureHoverParamTypes(unsigned int flags /* src: GUESS (medium) */); // sub_140475a80
+    SKD_METHOD BGSProcedureTyped* DeletingDtor_BGSProcedureBase_kProcedureKeepAnEyeOnParamTypes(unsigned int flags); // sub_140476800
+    SKD_METHOD BGSProcedureTyped* DeletingDtor_BGSProcedureBase_kProcedureLockParamTypes(unsigned int flags); // sub_1404777f0
+    SKD_METHOD BGSProcedureTyped* DeletingDtor_BGSProcedureBase_kProcedureUnlockParamTypes(unsigned int flags); // sub_140477830
+    SKD_METHOD BGSProcedureTyped* DeletingDtor_BGSProcedureBase_kProcedureOrbitParamTypes(unsigned int flags); // sub_140478fc0
+    SKD_METHOD BGSProcedureTyped* DeletingDtor_BGSProcedureBase_kProcedurePatrolParamTypes(unsigned int flags); // sub_14047c8d0
+    SKD_METHOD BGSProcedureTyped* DeletingDtor_BGSProcedureBase_kProcedurePursueParamTypes(unsigned int flags); // sub_14047d2c0
+    SKD_METHOD BGSProcedureTyped* DeletingDtor_BGSProcedureBase_kProcedureSandboxParamTypes(unsigned int flags /* src: GUESS (medium) */); // sub_140482ae0
+    SKD_METHOD BGSProcedureTyped* DeletingDtor_BGSProcedureBase_kProcedureSayParamTypes(unsigned int flags); // sub_140483600
+    SKD_METHOD BGSProcedureTyped* DeletingDtor_BGSProcedureBase_kProcedureShoutParamTypes(unsigned int flags /* src: GUESS (high) */); // sub_140485220
+    SKD_METHOD BGSProcedureTyped* DeletingDtor_BGSProcedureBase_kProcedureSitParamTypes(unsigned int deleteFlags /* src: GUESS (medium) */); // sub_140487ac0
+    SKD_METHOD BGSProcedureTyped* DeletingDtor_BGSProcedureBase_kProcedureSleepParamTypes(unsigned int deleteFlags /* src: GUESS (medium) */); // sub_140487b00
+    SKD_METHOD BGSProcedureTyped* DeletingDtor_BGSProcedureBase_kProcedureTravelParamTypes(unsigned int flags); // sub_140489f00
+    SKD_METHOD BGSProcedureTyped* DeletingDtor_BGSProcedureBase_kProcedureUseIdleMarkerParamTypes(unsigned int flags); // sub_14048eb50
+    SKD_METHOD BGSProcedureTyped* DeletingDtor_BGSProcedureBase_kProcedureUseMagicParamTypes(unsigned int deleteFlags /* src: GUESS (medium) */); // sub_140490f40
+    SKD_METHOD BGSProcedureTyped* DeletingDtor_BGSProcedureBase_kProcedureUseWeaponParamTypes(unsigned int flags); // sub_140494150
+    SKD_METHOD BGSProcedureTyped* DeletingDtor_BGSProcedureBase_kProcedureWaitParamTypes(unsigned int flags); // sub_1404948a0
+    SKD_METHOD BGSProcedureTyped* DeletingDtor_BGSProcedureBase_kProcedureWanderParamTypes(unsigned int flags); // sub_1404960d0
 };
 
 static_assert(sizeof(BGSProcedureTyped) == 0x38, "BGSProcedureTyped layout");

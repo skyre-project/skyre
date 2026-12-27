@@ -39,7 +39,7 @@ struct ExtraAction : public BSExtraData {
     TESObjectREFR* actionRef;                 // 18
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD void** DeletingDtor(char flags /* src: GUESS (high) */);       // sub_14018ece0
+    SKD_METHOD void** DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_14018ece0
     SKD_METHOD ExtraAction* Construct_1401811f0();      // sub_1401811f0
 };
 

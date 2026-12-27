@@ -464,7 +464,7 @@ bool Hazard::IsPermanent() {
 }
 
 // sub_1407ef6e0  name: Hazard::~Hazard  // src: COMMONLIB (vtable slot 0x0: ~Hazard() override)
-void* Hazard::DeletingDtor(char flags /* src: GUESS (medium) */) {
+void* Hazard::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1407ef6e0);
     Hazard* hazard /* src: GUESS (high) */ = this;
     Hazard* self = hazard;  // src: GUESS (medium)

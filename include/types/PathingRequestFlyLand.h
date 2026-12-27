@@ -54,7 +54,7 @@ struct PathingRequestFlyLand : public PathingRequestFly {
     SKD_METHOD unsigned int GetRuntimeTypeID();         // sub_1404f6e90
     SKD_METHOD __int64 Visit(BSPathingStreamWrite* visitor /* src: FO4_PDB */ /* src: GUESS (medium) */); // sub_1404f6f10
     SKD_METHOD int Load(BSPathingStreamRead* visitor /* src: FO4_PDB */ /* src: GUESS (medium) */); // sub_1404f7010
-    SKD_METHOD PathingRequestFlyLand* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_1404f7130
+    SKD_METHOD PathingRequestFlyLand* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1404f7130
     SKD_METHOD void* sub_1404f6e00(PathingRequestFlyLand* handler /* src: FO4_PDB */ /* src: GUESS (low) */); // sub_1404f6e00
     static SKD_METHOD int GetClassType_1404f6ed0();     // sub_1404f6ed0
 };

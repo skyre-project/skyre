@@ -142,7 +142,7 @@ struct NiBSplineInterpolator : public NiInterpolator {
     SKD_METHOD char Update(NiStream* kStream /* name src: FO4_PDB */); // sub_140f97620
     SKD_METHOD void** Destruct();                       // sub_140f977d0
     SKD_METHOD NiBSplineInterpolator* Construct_140f97aa0(NiObject* target /* src: GUESS (low) */, NiObject* source /* src: GUESS (low) */);           // sub_140f97aa0
-    SKD_METHOD NiBSplineInterpolator* DeletingDtor(char deleteFlags /* src: GUESS (medium) */);       // sub_140f97b10
+    SKD_METHOD NiBSplineInterpolator* DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */);       // sub_140f97b10
     SKD_METHOD long long SetData(volatile long* newFirst /* src: GUESS (medium) */, volatile long* newSecond /* src: GUESS (medium) */);       // sub_140f97980
     SKD_METHOD void GetActiveTimeRange_140f97a40(float* outMin, float* outMax); // sub_140f97a40
     SKD_METHOD void* CopyMembers(void* pkDest__p, NiCloningProcess* kCloning /* name src: FO4_PDB */); // sub_140f97450

@@ -210,7 +210,7 @@ void MagicItemData::Destruct() {
 
 // sub_1409565b0  name: MagicItemData::~MagicItemData  // src: COMMONLIB (vtable slot 0x0: virtual ~MagicItemData())
 // sub_1409565b0: MagicItemData scalar deleting-style ctor/dtor; optional free(size 0x20) when flags&1.
-MagicItemData* MagicItemData::DeletingDtor(char flags /* src: GUESS (medium) */) {
+MagicItemData* MagicItemData::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1409565b0);
     MagicItemData* self /* src: GUESS (high) */ = this;
     *(void**)self = MagicItemData_vftable;

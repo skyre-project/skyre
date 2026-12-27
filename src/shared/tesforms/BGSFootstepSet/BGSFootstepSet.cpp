@@ -316,7 +316,7 @@ long long BGSFootstepSet::InitItemImpl_14031d180() {
 
 // sub_14031d370  name: BGSFootstepSet::~BGSFootstepSet  // src: COMMONLIB (vtable slot 0x0: ~BGSFootstepSet() override)
 // Scalar deleting dtor: destroy 5-element array at +0x20, base dtor, conditional free(0x98).
-BGSFootstepSet* BGSFootstepSet::DeletingDtor(char flags /* src: GUESS (medium) */) {
+BGSFootstepSet* BGSFootstepSet::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14031d370);
     try {
         // Destroy the embedded array of 5 entries (0x18 bytes each) at +0x20.

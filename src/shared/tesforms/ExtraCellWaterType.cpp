@@ -9,7 +9,7 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 
 // sub_14017c5b0  name: ExtraCellWaterType::~ExtraCellWaterType  // src: COMMONLIB (vtable slot 0x0: ~ExtraCellWaterType() override)
 // BSExtraData scalar deleting dtor: set vtable, conditionally free (size 0x18), return this.
-void** ExtraCellWaterType::DeletingDtor(char freeFlags /* src: GUESS (medium) */) {
+void** ExtraCellWaterType::DeletingDtor(unsigned int freeFlags /* src: GUESS (medium) */) {
     SKD_FN(14017c5b0);
     ExtraCellWaterType* self /* src: GUESS (high) */ = this;
     *((void**)self) = BSExtraData_vftable;

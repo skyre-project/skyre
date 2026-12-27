@@ -54,7 +54,7 @@ extern "C" void* BSFixedString_ctor_b1040(void* dst, void* src);  // 140eb1040
 
 // sub_140317d20  name: NiFormArray::`scalar deleting destructor'  // src: LE_MAP (??_GNiFormArray@@UAEPAXI@Z, matched by vtable slot 0x0 of NiFormArray)
 // scalar deleting destructor of NiTLargeArray<TESForm*> (sub_140317d20)
-NiFormArray* NiFormArray::DeletingDtor(char flags /* src: GUESS (medium) */) {
+NiFormArray* NiFormArray::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140317d20);
     try {
         // reset the vtable to the base class before tearing down the members

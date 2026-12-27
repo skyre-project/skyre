@@ -29,7 +29,7 @@ struct RecoilStopHandler : public IHandlerFunctor {
     // flat union member was: const RecoilStopHandler_vtbl* vtbl;           // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD RecoilStopHandler* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_1407d45a0
+    SKD_METHOD RecoilStopHandler* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1407d45a0
 };
 
 static_assert(sizeof(RecoilStopHandler) == 0x10, "RecoilStopHandler layout");

@@ -323,7 +323,7 @@ void* NonActorMagicCaster::FinishCastImpl_1405d9790() {
 }
 
 // sub_1405d9820  name: NonActorMagicCaster::~NonActorMagicCaster  // src: COMMONLIB (vtable slot 0x0: ~NonActorMagicCaster() override)
-NonActorMagicCaster* NonActorMagicCaster::DeletingDtor(char deleteFlag /* src: GUESS (high) bit 0 selects sized delete */) {
+NonActorMagicCaster* NonActorMagicCaster::DeletingDtor(unsigned int deleteFlag /* src: GUESS (high) bit 0 selects sized delete */) {
     SKD_FN(1405d9820);
     NonActorMagicCaster* self /* src: GUESS (high) */ = this;
     void** slots = (void**)self;  // src: GUESS (medium) vtable-pointer slots of the object

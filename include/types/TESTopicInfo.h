@@ -124,7 +124,7 @@ struct TESTopicInfo : public TESForm {
     SKD_METHOD TESTopicInfo* Construct();               // sub_1403f11f0
     SKD_METHOD void** Destruct();                       // sub_1403f1340
     SKD_METHOD unsigned int BelongsInGroup(int* a2, bool a3);           // sub_1403f24f0
-    SKD_METHOD TESTopicInfo* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_1403f45f0
+    SKD_METHOD TESTopicInfo* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1403f45f0
     SKD_METHOD char** GetResponseList(char** apList /* name src: FO4_PDB */); // sub_1403f3300
     SKD_METHOD void GetInfoDisplayText(Opaque_1403f2630_outStr__p* outStr__p, bool abFirstOnly /* name src: FO4_PDB */); // sub_1403f2630
     SKD_METHOD long long GetFavorSkillBonus();          // sub_1403f28a0

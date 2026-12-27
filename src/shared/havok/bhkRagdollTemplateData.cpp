@@ -378,7 +378,7 @@ bhkRagdollTemplateData* bhkRagdollTemplateData::Construct_14109e070() {
 
 // sub_14109e720  name: bhkRagdollTemplateData::~bhkRagdollTemplateData  // src: FNV_XBOX_PDB (vtable slot 0x0 of bhkRagdollTemplateData, by order between named slots)
 // sub_14109e720: bhkRagdollTemplateData dtor body (holder cleanup under TLS tag scope, NiRefObject release, optional free)
-bhkRagdollTemplateData* bhkRagdollTemplateData::DeletingDtor(char freeFlag /* src: GUESS (medium) */) {
+bhkRagdollTemplateData* bhkRagdollTemplateData::DeletingDtor(unsigned int freeFlag /* src: GUESS (medium) */) {
     SKD_FN(14109e720);
     (*(void**)this) = bhkRagdollTemplateData_vftable;
     {

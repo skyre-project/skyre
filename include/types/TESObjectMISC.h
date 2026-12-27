@@ -160,7 +160,7 @@ struct TESObjectMISC : public TESBoundObject, public TESFullName, public TESMode
     SKD_METHOD TESObjectMISC* Construct();              // sub_1402866c0
     SKD_METHOD void** Destruct();                       // sub_140286830
     SKD_METHOD long long GetDefaultKeyword_140286e20(); // sub_140286e20
-    SKD_METHOD TESObjectMISC* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_140286fc0
+    SKD_METHOD TESObjectMISC* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140286fc0
     SKD_METHOD bool IsLockpick();                       // sub_140286da0
 };
 

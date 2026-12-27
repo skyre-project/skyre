@@ -18,7 +18,7 @@ static_assert(sizeof(Struct_1411b8f70_fromPoint) == 0x10, "Struct_1411b8f70_from
 
 // sub_14040b430  name: FindTriangleForLocationFilterCheckDeltaZ::~FindTriangleForLocationFilterCheckDeltaZ  // src: COMMONLIB (vtable slot 0x0: ~FindTriangleForLocationFilterCheckDeltaZ() override = default)
 // sub_14040b430: FindTriangleForLocationFilter scalar deleting dtor (vptr set; free if flags&1)
-FindTriangleForLocationFilterCheckDeltaZ* FindTriangleForLocationFilterCheckDeltaZ::DeletingDtor(char flags /* src: GUESS (high) */) {
+FindTriangleForLocationFilterCheckDeltaZ* FindTriangleForLocationFilterCheckDeltaZ::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(14040b430);
     // Reset the vptr to this class's vtable before anything else runs.
     *((void**)this) = FindTriangleForLocationFilter_vftable;

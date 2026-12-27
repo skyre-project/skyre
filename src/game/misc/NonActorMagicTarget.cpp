@@ -25,7 +25,7 @@ extern "C" void MagicTarget_UpdateTarget(MagicTarget* a1, float f);  // 1405d208
 extern "C" float DAT_141b5be28;
 
 // sub_14017dfb0  name: NonActorMagicTarget::~NonActorMagicTarget  // src: COMMONLIB (vtable slot 0x0: ~NonActorMagicTarget() override)
-void* NonActorMagicTarget::DeletingDtor(char flags /* src: GUESS (high) */) {
+void* NonActorMagicTarget::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(14017dfb0);
     Struct_14017dfb0_base* base = (Struct_14017dfb0_base*)this;  // src: GUESS (medium) (byte view of this for member offsets)
     DestroyLinkedNodeChain(&base->unk30);  // src: GUESS (low) (DestroyLinkedNodeChain on the member at +0x30)

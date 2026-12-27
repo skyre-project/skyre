@@ -42,7 +42,7 @@ struct MapZoomHandler : public MapInputHandler {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD char ProcessButton_140998ff0(ButtonEvent* src__p /* src: GUESS (medium) */); // sub_140998ff0
-    SKD_METHOD MapZoomHandler* DeletingDtor(char flags /* src: GUESS (high) */);       // sub_14099f9f0
+    SKD_METHOD MapZoomHandler* DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_14099f9f0
 };
 
 static_assert(sizeof(MapZoomHandler) == 0x18, "MapZoomHandler layout");

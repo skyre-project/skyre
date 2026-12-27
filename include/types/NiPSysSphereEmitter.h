@@ -111,7 +111,7 @@ struct NiPSysSphereEmitter : public NiPSysVolumeEmitter {
     SKD_METHOD NiPSysSphereEmitter* Construct_140fb9d00(const char* name /* src: GUESS (medium) */, NiNode* baseArg3 /* src: GUESS (low) */, float unk78Value /* src: GUESS (medium) */, float baseArg5 /* src: GUESS (low) */, float baseArg6 /* src: GUESS (low) */, float baseArg7 /* src: GUESS (low) */, float baseArg8 /* src: GUESS (low) */, float baseArg9 /* src: GUESS (low) */, float baseArg10 /* src: GUESS (low) */, void* vecSource /* src: GUESS (medium) */, float baseArg12 /* src: GUESS (low) */, float baseArg13 /* src: GUESS (low) */, float baseArg14 /* src: GUESS (low) */, float baseArg15 /* src: GUESS (low) */); // sub_140fb9d00
     SKD_METHOD NiPSysSphereEmitter* Construct_140fb9e00(); // sub_140fb9e00
     SKD_METHOD __int64 ComputeVolumeInitialPositionAndVelocity(float* kEmitterToPSys /* name src: FO4_PDB */, float* kPosition /* name src: FO4_PDB */, float* kVelocity /* name src: FO4_PDB */); // sub_140fb9e30
-    SKD_METHOD NiPSysSphereEmitter* DeletingDtor(char a2);       // sub_140fba0f0
+    SKD_METHOD NiPSysSphereEmitter* DeletingDtor(unsigned int a2);       // sub_140fba0f0
     SKD_METHOD unsigned int CopyMembers(NiPSysSphereEmitter* pkDest /* name src: FO4_PDB */, void* kCloning /* name src: FO4_PDB */); // sub_140fb9ae0
     static SKD_METHOD NiPSysSphereEmitter* CreateObject(); // sub_140fb9c40
     static SKD_METHOD NiPSysSphereEmitter* Create();    // sub_140fba040

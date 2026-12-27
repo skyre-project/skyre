@@ -7,7 +7,7 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 
 // sub_14152b560  name: ImageSpaceEffectParam::~ImageSpaceEffectParam  // src: COMMONLIB (vtable slot 0x0: virtual ~ImageSpaceEffectParam())
 // ImageSpaceEffectParam scalar deleting destructor: set vtable, optionally free (size 8), return this.
-ImageSpaceEffectParam* ImageSpaceEffectParam::DeletingDtor(char flags) {
+ImageSpaceEffectParam* ImageSpaceEffectParam::DeletingDtor(unsigned int flags) {
     SKD_FN(14152b560);
     *((void**)this) = ImageSpaceEffectParam_vftable;
     if ((flags & 1) != 0)

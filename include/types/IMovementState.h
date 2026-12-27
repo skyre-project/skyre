@@ -69,7 +69,7 @@ struct IMovementState : public IMovementInterface {
     // flat union member was: const IMovementState_vtbl* vtbl;              // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD IMovementState* DeletingDtor(unsigned char flags /* src: GUESS (medium) */);       // sub_1406bc780
+    SKD_METHOD IMovementState* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1406bc780
     SKD_METHOD void GetDirectionAngles(float* outAngles /* src: GUESS (medium) */); // sub_1411d6040
     SKD_METHOD float GetMinSpeed();                     // sub_1411d6760
     SKD_METHOD char GetCurrentWalkRunPercent(float* weightA /* src: GUESS (medium) */, float* weightB /* src: GUESS (medium) */); // sub_1411d6800

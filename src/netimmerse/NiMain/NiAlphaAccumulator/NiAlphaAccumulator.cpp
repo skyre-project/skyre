@@ -123,7 +123,7 @@ NiAlphaAccumulator* NiAlphaAccumulator::Construct() {
 
 // sub_140f0f4a0  name: NiAlphaAccumulator::~NiAlphaAccumulator  // src: COMMONLIB (vtable slot 0x0: ~NiAlphaAccumulator() override = default)
 // sub_140f0f4a0: NiAlphaAccumulator scalar deleting destructor (vptr set, base dtor, optional free of 0x58 bytes).
-NiAlphaAccumulator* NiAlphaAccumulator::DeletingDtor(char flags /* src: GUESS (medium) */) {
+NiAlphaAccumulator* NiAlphaAccumulator::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140f0f4a0);
     NiAlphaAccumulator* self /* src: GUESS (high) */ = this;
     // Reset vptr to NiAlphaAccumulator's vtable before running the base destructor.

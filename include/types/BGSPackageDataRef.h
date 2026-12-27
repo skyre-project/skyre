@@ -67,7 +67,7 @@ struct BGSPackageDataRef : public BGSPackageDataPointerTemplate {
     SKD_METHOD unsigned int RemapInterruptData(unsigned int expected /* src: GUESS (medium) */, Opaque_140453d40_unused* unused /* src: GUESS (low) */, int* valuePtr /* src: GUESS (medium) */); // sub_140453d40
     SKD_METHOD unsigned int IsRefAtLocation(Struct_140453db0* args /* src: GUESS (low) */, TESObjectREFR* outPtr /* src: GUESS (low) */);       // sub_140453db0
     SKD_METHOD long long InternalLoad(TESFile* tesFile /* src: GUESS (medium) */); // sub_140453f60
-    SKD_METHOD BGSPackageDataRef* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_140454170
+    SKD_METHOD BGSPackageDataRef* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140454170
     static SKD_METHOD void AddTagEntry();               // sub_140454090
 };
 

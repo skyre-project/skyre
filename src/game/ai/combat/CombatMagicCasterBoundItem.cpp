@@ -133,7 +133,7 @@ unsigned int CombatMagicCasterBoundItem::CheckStartCast_140836e00(CombatControll
 }
 
 // sub_14083fd30  name: CombatMagicCasterBoundItem::~CombatMagicCasterBoundItem  // src: COMMONLIB (vtable slot 0x0: ~CombatMagicCasterBoundItem() override)
-CombatMagicCasterBoundItem* CombatMagicCasterBoundItem::DeletingDtor(char deleteFlags /* src: GUESS (high) */) {
+CombatMagicCasterBoundItem* CombatMagicCasterBoundItem::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(14083fd30);
     (*(void**)(this)) = CombatMagicCaster_vftable;
     CombatInventoryItemMagic* refObj = this->inventoryItem;  // src: GUESS (medium) refcounted member at +0x10

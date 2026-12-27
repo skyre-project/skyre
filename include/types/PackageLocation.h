@@ -55,7 +55,7 @@ struct PackageLocation : public IAIWorldLocationHandle {
     SKD_METHOD bool IsAtLocation(TESObjectREFR* targetRef /* src: GUESS (medium) */, int radius /* src: GUESS (low) */);   // sub_1404a4fc0
     SKD_METHOD void SaveGame(BGSSaveGameBuffer* apSaveGameBuffer /* name src: FO4_PDB */); // sub_1404a5300
     SKD_METHOD void LoadGame(BGSLoadGameBuffer* buf /* src: GUESS (medium) */); // sub_1404a5460
-    SKD_METHOD PackageLocation* DeletingDtor(char freeMem /* src: GUESS (high) */);       // sub_1404a5600
+    SKD_METHOD PackageLocation* DeletingDtor(unsigned int freeMem /* src: GUESS (high) */);       // sub_1404a5600
     SKD_METHOD PackageLocation* Construct(const char* src /* src: GUESS (medium) */);           // sub_1404a33a0
     SKD_METHOD void InitItem(TESFaction* target /* src: GUESS (low) */);             // sub_1404a3b50
     SKD_METHOD bool IsObjectLocation();                 // sub_1404a3d40

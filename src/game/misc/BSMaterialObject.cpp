@@ -39,7 +39,7 @@ struct EhGuard {
 
 // sub_140321da0  name: BSMaterialObject::~BSMaterialObject  // src: COMMONLIB (vtable slot 0x0: virtual ~BSMaterialObject())
 // sub_140321da0: calls sub_141534110(this); if (flag & 1) sub_1415a743c(this, 0x58); returns this.
-BSMaterialObject* BSMaterialObject::DeletingDtor(char flags /* src: GUESS (medium) */) {
+BSMaterialObject* BSMaterialObject::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140321da0);
     this->Destruct();  // BSMaterialObject::Destruct; src: GUESS (low)
     // bit 0 requests freeing the object's memory after the destructor body

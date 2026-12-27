@@ -31,7 +31,7 @@ struct BSRagdollContactListenerModifierInterface : public BSIRagdollContactListe
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BSRagdollContactListenerModifierInterface* Construct();     // sub_1407dc930
-    SKD_METHOD BSRagdollContactListenerModifierInterface* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_1407dcf90
+    SKD_METHOD BSRagdollContactListenerModifierInterface* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1407dcf90
     SKD_METHOD void ProcessQueue();                     // sub_1407dc990
     SKD_METHOD void ModifyListenerAttachmentImpl_1407dcc30(char* a2, BSRagdollContactListenerModifier* a3, bool a4); // sub_1407dcc30
 };

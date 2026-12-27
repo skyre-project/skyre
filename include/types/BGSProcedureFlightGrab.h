@@ -70,7 +70,7 @@ struct BGSProcedureFlightGrab : public BGSProcedureTyped {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD char InitActorLocation(void** ctx /* src: GUESS (low) */, Struct_14046d520* state /* src: GUESS (medium) */); // sub_14046d520
     SKD_METHOD long long InitActorAnimPose(Struct_14046d6b0* entry /* src: GUESS (low) */); // sub_14046d6b0
-    SKD_METHOD BGSProcedureFlightGrab* DeletingDtor(char deleteFlag /* src: GUESS (medium) */);       // sub_14046e740
+    SKD_METHOD BGSProcedureFlightGrab* DeletingDtor(unsigned int deleteFlag /* src: GUESS (medium) */);       // sub_14046e740
     static SKD_METHOD void InitSDM();                   // sub_14046d710
     SKD_METHOD long long UpdateExecState(Struct_14045c070* args /* src: GUESS (low) */);        // sub_14046d870
     SKD_METHOD void Process_14046d6e0(Struct_14045c070* a2); // sub_14046d6e0

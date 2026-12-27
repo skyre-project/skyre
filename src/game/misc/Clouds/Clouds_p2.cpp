@@ -14,7 +14,7 @@ extern "C" long long NiPointer_Release_b29d0(void* p);  // 1401b29d0
 extern "C" void sub_14040d230(void* p);
 
 // sub_14040d270  name: Clouds::~Clouds  // src: COMMONLIB (vtable slot 0x0: ~Clouds() override)
-Clouds* Clouds::DeletingDtor(char freeMemory /* src: GUESS (medium) */) {
+Clouds* Clouds::DeletingDtor(unsigned int freeMemory /* src: GUESS (medium) */) {
     SKD_FN(14040d270);
     (*(void**)this) = Clouds_vftable;
     volatile long** slot = (volatile long**)this->clouds;  // src: GUESS (medium) walks the clouds[] NiPointer array

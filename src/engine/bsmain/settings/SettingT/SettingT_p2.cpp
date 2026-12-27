@@ -16,7 +16,7 @@ extern "C" void operator_delete_sized(void* self, unsigned long long size);  // 
 
 // sub_1406508a0  name: SettingT<RegSettingCollection>::`scalar deleting destructor'  // src: LE_MAP (??_G?$SettingT@VRegSettingCollection@@@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$SettingT@VRegSettingCollection@@)
 // SettingT<RegSettingCollection> scalar deleting dtor (size 0x18 free when flag bit0 set).
-Setting* SettingT::DeletingDtor_RegSettingCollection(char flags) {
+Setting* SettingT::DeletingDtor_RegSettingCollection(unsigned int flags) {
     SKD_FN(1406508a0);
     Setting* self = (Setting*)this;
     try {

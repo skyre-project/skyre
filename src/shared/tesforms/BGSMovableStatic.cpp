@@ -218,7 +218,7 @@ void BGSMovableStatic::InitItemImpl_140264370() {
 
 // sub_140264470  name: BGSMovableStatic::~BGSMovableStatic  // src: COMMONLIB (vtable slot 0x0: ~BGSMovableStatic() override)
 // sub_140264470: BGSMovableStatic/TESFullName/BaseFormComponent ctor chain; optional delete flag 0x1 runs sub_1415a743c(this,0xB0).
-BGSMovableStatic* BGSMovableStatic::DeletingDtor(char flags /* src: GUESS (medium) */) {
+BGSMovableStatic* BGSMovableStatic::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140264470);
     // Each base ctor stage rewrites the vtable pointer at slot 0 before running its sub-init.
     *((void**)this) = BGSMovableStatic_vftable;

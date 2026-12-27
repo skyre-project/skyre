@@ -61,15 +61,15 @@ struct BGSPackageDataBasicTemplate : public BGSNamedPackageData {
     SKD_METHOD long long Assign(BGSPackageDataFloat* src /* src: GUESS (medium) */);        // sub_14044e6c0
     SKD_METHOD bool IsNotEqual(BGSPackageDataFloat* other /* src: GUESS (medium) */);  // sub_14044e700
     SKD_METHOD long long LoadPackage_IPackageData_Float(TESFile* data /* src: GUESS (low) */); // sub_14044e790
-    SKD_METHOD BGSPackageDataBasicTemplate* DeletingDtor_IPackageData_Float(char deleteFlag /* src: GUESS (medium) */); // sub_14044e7f0
+    SKD_METHOD BGSPackageDataBasicTemplate* DeletingDtor_IPackageData_Float(unsigned int deleteFlag /* src: GUESS (medium) */); // sub_14044e7f0
     SKD_METHOD long long Assign(BGSPackageDataInt* src /* src: GUESS (medium) */);        // sub_14044e990
     SKD_METHOD bool IsNotEqual(BGSPackageDataInt* obj /* src: GUESS (low) */);    // sub_14044e9e0
     SKD_METHOD long long LoadPackage_IPackageData_Int(TESFile* stream /* src: GUESS (low) */); // sub_14044ea70
-    SKD_METHOD BGSPackageDataBasicTemplate* DeletingDtor_IPackageData_Int(char flag); // sub_14044eae0
+    SKD_METHOD BGSPackageDataBasicTemplate* DeletingDtor_IPackageData_Int(unsigned int flag); // sub_14044eae0
     SKD_METHOD long long Assign(void* src /* src: GUESS (medium) */);        // sub_14044ee50
     SKD_METHOD bool IsNotEqual(char* obj /* src: GUESS (low) */);            // sub_14044ee90
     SKD_METHOD long long LoadPackage_IAITarget(TESFile* file /* src: GUESS (medium) */); // sub_14044ef20
-    SKD_METHOD BGSPackageDataBasicTemplate* DeletingDtor_IAITarget(char freeMemory /* src: GUESS (medium) */); // sub_14044f040
+    SKD_METHOD BGSPackageDataBasicTemplate* DeletingDtor_IAITarget(unsigned int freeMemory /* src: GUESS (medium) */); // sub_14044f040
 };
 
 static_assert(sizeof(BGSPackageDataBasicTemplate) == 0x10, "BGSPackageDataBasicTemplate layout");

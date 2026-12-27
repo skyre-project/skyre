@@ -2203,7 +2203,7 @@ void BGSProcedureSandboxExecState::ScanWorld(Actor* userData /* src: GUESS (low)
 
 // sub_140482bc0  name: BGSProcedureSandboxExecState::`scalar deleting destructor'  // src: LE_MAP (??_GBGSProcedureSandboxExecState@@UAEPAXI@Z, matched by vtable slot 0x0 of BGSProcedureSandboxExecState)
 // BGSProcedureSandboxExecState dtor (deleting when a2&1), derived from IProcedureTreeExecState.
-BGSProcedureSandboxExecState* BGSProcedureSandboxExecState::DeletingDtor(char deleting /* src: GUESS (medium) */) {
+BGSProcedureSandboxExecState* BGSProcedureSandboxExecState::DeletingDtor(unsigned int deleting /* src: GUESS (medium) */) {
     SKD_FN(140482bc0);
     (*(void**)this) = BGSProcedureSandboxExecState_vftable;
     this->ReleaseReservations();  // ReleaseTargetHandle

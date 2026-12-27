@@ -606,7 +606,7 @@ done:
 
 // sub_14040e9f0  name: Moon::~Moon  // src: COMMONLIB (vtable slot 0x0: ~Moon() override)
 // Scalar deleting destructor: runs base dtor, frees object (size 0xd8) when flag bit 0 set, returns this.
-Moon* Moon::DeletingDtor_14040e9f0(char a2) {
+Moon* Moon::DeletingDtor_14040e9f0(unsigned int a2) {
     SKD_FN(14040e9f0);
     this->Destruct_14040d7a0();
     if ((a2 & 1) != 0)

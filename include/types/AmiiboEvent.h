@@ -32,7 +32,7 @@ struct AmiiboEvent : public IDEvent {
     uint8_t data[24];                         // 28  std::uint8_t [0x18]
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD AmiiboEvent* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_140cfa4b0
+    SKD_METHOD AmiiboEvent* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140cfa4b0
 };
 
 static_assert(sizeof(AmiiboEvent) == 0x40, "AmiiboEvent layout");

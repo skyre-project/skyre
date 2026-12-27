@@ -56,7 +56,7 @@ struct CombatInventoryItemScroll : public CombatInventoryItemMagic {
     // flat union member was: const CombatInventoryItemScroll_vtbl* vtbl;   // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD CombatInventoryItemScroll* DeletingDtor(char flags);       // sub_14083be00
+    SKD_METHOD CombatInventoryItemScroll* DeletingDtor(unsigned int flags);       // sub_14083be00
     static SKD_METHOD unsigned GetClassType_140850670(); // sub_140850670
 };
 

@@ -49,7 +49,7 @@ struct RunActionAnimationLoadedCallback : public IAnimationSetCallbackFunctor {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD RunActionAnimationLoadedCallback* TESActionData_14071bdf0(Opaque_14071bdf0_owner* owner /* src: GUESS (low) */, uint32_t* index /* src: GUESS (low) */, TESActionData* data /* src: GUESS (medium) */, Opaque_14071bdf0_sequence* sequence /* src: GUESS (low) */, Opaque_14071bdf0_extra* extra /* src: GUESS (low) */); // sub_14071bdf0
     SKD_METHOD void** Destruct();                       // sub_14071ca10
-    SKD_METHOD RunActionAnimationLoadedCallback* DeletingDtor(char freeMemory /* src: GUESS (medium) */);       // sub_14071d220
+    SKD_METHOD RunActionAnimationLoadedCallback* DeletingDtor(unsigned int freeMemory /* src: GUESS (medium) */);       // sub_14071d220
     SKD_METHOD void DoAnimationSetLoadedCallback(unsigned int idx /* src: GUESS (medium) */, clib::BSTArray<void>* pending /* src: GUESS (low) */); // sub_14071dec0
 };
 

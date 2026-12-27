@@ -222,7 +222,7 @@ char BSEffectShaderPropertyFloatController::InterpTargetIsCorrectType(void* sour
 }
 
 // sub_14157c1d0  name: BSEffectShaderPropertyFloatController::`scalar deleting destructor'  // src: FO4_PDB (BSEffectShaderPropertyFloatController::`scalar deleting destructor', vtinherit sim 0.67)
-BSEffectShaderPropertyFloatController* BSEffectShaderPropertyFloatController::DeletingDtor(char freeMemory /* src: GUESS (medium) */) {
+BSEffectShaderPropertyFloatController* BSEffectShaderPropertyFloatController::DeletingDtor(unsigned int freeMemory /* src: GUESS (medium) */) {
     SKD_FN(14157c1d0);
     NiBlendFloatInterpolator* interp = (NiBlendFloatInterpolator*)(this->interpolator);  // src: GUESS (medium)
     if (interp && _InterlockedExchangeAdd((volatile long*)interp + 2, -1) == 1)

@@ -85,8 +85,8 @@ struct NativeFunction8 {
     uint64_t stub;                            // 50  std::uint64_t  // src: FO4_PDB +0x50 (old: unk50)
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD NativeFunction8* DeletingDtor_TESObjectREFR_FloatFloatFloatFloatFloatFloatFloatFloat(char flags /* src: GUESS (high) */); // sub_140a55d10
-    SKD_METHOD NativeFunction8* DeletingDtor_TESObjectREFR_BGSImpactDataSetStringFloatFloatFloatFloatBoolBool_ToBool(char flags); // sub_140a55d50
+    SKD_METHOD NativeFunction8* DeletingDtor_TESObjectREFR_FloatFloatFloatFloatFloatFloatFloatFloat(unsigned int flags /* src: GUESS (high) */); // sub_140a55d10
+    SKD_METHOD NativeFunction8* DeletingDtor_TESObjectREFR_BGSImpactDataSetStringFloatFloatFloatFloatBoolBool_ToBool(unsigned int flags); // sub_140a55d50
     SKD_METHOD unsigned int MarshallAndDispatch(unsigned int* arSelf /* name src: FO4_PDB */, uintptr_t arVM /* name src: FO4_PDB */, unsigned int auiStackID /* name src: FO4_PDB */, unsigned long long* arRetVal /* name src: FO4_PDB */, void* frame__p); // sub_140a5c5e0
     SKD_METHOD Struct_140a544e0* Construct_140a544e0(long long name /* src: GUESS (medium) */, long long cls /* src: GUESS (medium) */, long long userData /* src: GUESS (low) */, volatile int** outRef /* src: GUESS (medium) */); // sub_140a544e0
 };

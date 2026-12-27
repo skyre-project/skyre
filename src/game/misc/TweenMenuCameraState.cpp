@@ -231,7 +231,7 @@ void TweenMenuCameraState::SetCameraPosition(int mode /* src: GUESS (high) */) {
 
 // sub_1408ff9f0  name: TweenMenuCameraState::~TweenMenuCameraState  // src: COMMONLIB (vtable slot 0x0: ~TweenMenuCameraState() override)
 // sub_1408ff9f0: TESCameraState scalar deleting destructor (set vtable; if (flags&1) free(this, 0x50); return this)
-TweenMenuCameraState* TweenMenuCameraState::DeletingDtor(char flags /* src: GUESS (high) */) {
+TweenMenuCameraState* TweenMenuCameraState::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(1408ff9f0);
     // Reset the vtable to the base camera state before optional free.
     *(void**)this = TESCameraState_vftable;

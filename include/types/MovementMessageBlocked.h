@@ -37,7 +37,7 @@ struct MovementMessageBlocked : public MovementMessage {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD unsigned GetType_141218730();            // sub_141218730
-    SKD_METHOD MovementMessageBlocked* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_1412187f0
+    SKD_METHOD MovementMessageBlocked* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1412187f0
     static SKD_METHOD unsigned int GetClassType();      // sub_141218770
 };
 

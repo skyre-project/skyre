@@ -107,7 +107,7 @@ void BGSEntryPointFunctionDataActivateChoice::InitItem(TESForm* form /* src: GUE
 
 // sub_14038ebe0  name: BGSEntryPointFunctionDataActivateChoice::~BGSEntryPointFunctionDataActivateChoice  // src: COMMONLIB (vtable slot 0x0: ~BGSEntryPointFunctionDataActivateChoice() override)
 // sub_14038ebe0: scalar deleting destructor for BGSEntryPointFunctionDataActivateChoice (size 0x28)
-BGSEntryPointFunctionDataActivateChoice* BGSEntryPointFunctionDataActivateChoice::DeletingDtor(char freeMemory /* src: GUESS (medium) */) {
+BGSEntryPointFunctionDataActivateChoice* BGSEntryPointFunctionDataActivateChoice::DeletingDtor(unsigned int freeMemory /* src: GUESS (medium) */) {
     SKD_FN(14038ebe0);
     // Vtable is reset to the base class before the label is destroyed, then the block is freed if requested.
     (*(void**)(this)) = BGSEntryPointFunctionDataActivateChoice_vftable;

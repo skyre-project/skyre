@@ -38,7 +38,7 @@ struct SneakHandler : public PlayerInputHandler {
     // flat union member was: const SneakHandler_vtbl* vtbl;                // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD SneakHandler* DeletingDtor(char freeMemory /* src: GUESS (high) */);       // sub_1407b1d80
+    SKD_METHOD SneakHandler* DeletingDtor(unsigned int freeMemory /* src: GUESS (high) */);       // sub_1407b1d80
     SKD_METHOD long long ProcessButton(ButtonEvent* event /* src: GUESS (medium) */);          // sub_1407b3a80
 };
 

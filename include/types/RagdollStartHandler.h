@@ -31,7 +31,7 @@ struct RagdollStartHandler : public IHandlerFunctor {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD char executeHandler(Actor* actor /* src: GUESS (high) */); // sub_1407ce940
-    SKD_METHOD RagdollStartHandler* DeletingDtor(char deleteFlags /* src: GUESS (high) */);       // sub_1407d4570
+    SKD_METHOD RagdollStartHandler* DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */);       // sub_1407d4570
 };
 
 static_assert(sizeof(RagdollStartHandler) == 0x10, "RagdollStartHandler layout");

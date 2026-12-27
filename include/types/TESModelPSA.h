@@ -35,7 +35,7 @@ struct TESModelPSA : public TESModel {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD TESModelPSA* BodyPartModels();           // sub_140389c40
-    SKD_METHOD TESModelPSA* DeletingDtor(char freeSelf /* src: GUESS (medium) */);       // sub_14038af60
+    SKD_METHOD TESModelPSA* DeletingDtor(unsigned int freeSelf /* src: GUESS (medium) */);       // sub_14038af60
 };
 
 static_assert(sizeof(TESModelPSA) == 0x28, "TESModelPSA layout");

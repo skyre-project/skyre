@@ -44,7 +44,7 @@ struct MemoryManagerFile : public IMemoryManagerFile {
     SKD_METHOD unsigned int Write(const void* buf /* src: GUESS (medium) */, unsigned long count /* src: GUESS (medium) */);           // sub_140665330
     SKD_METHOD unsigned int GetPosition();              // sub_140665360
     SKD_METHOD int Seek(int offset /* src: GUESS (medium) */);           // sub_140665390
-    SKD_METHOD MemoryManagerFile* DeletingDtor(char freeFlag /* src: GUESS (high) */);       // sub_140665410
+    SKD_METHOD MemoryManagerFile* DeletingDtor(unsigned int freeFlag /* src: GUESS (high) */);       // sub_140665410
 };
 
 static_assert(sizeof(MemoryManagerFile) == 0x18, "MemoryManagerFile layout");

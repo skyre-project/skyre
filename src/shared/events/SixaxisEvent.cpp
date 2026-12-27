@@ -84,7 +84,7 @@ SixaxisEvent* SixaxisEvent::Construct_1407b1380() {
 
 // sub_1407b1d30  name: SixaxisEvent::~SixaxisEvent  // src: COMMONLIB (vtable slot 0x0: ~SixaxisEvent() override)
 // sub_1407b1d30: InputEvent-style scalar deleting dtor (member dtor at +0x18, vptr reset, sized delete 0x90 if flag bit0).
-SixaxisEvent* SixaxisEvent::DeletingDtor(char flags /* src: GUESS (high) */) {
+SixaxisEvent* SixaxisEvent::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(1407b1d30);
     // release userEvent (BSFixedString at +0x18) before the vptr is reset
     BSFixedString_Release(&this->userEvent);

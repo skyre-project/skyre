@@ -21,7 +21,7 @@ struct WeaponBeginSheatheRightHandler : public IHandlerFunctor {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD char executeHandler(TESObjectREFR* refr /* src: GUESS (medium) */); // sub_1407cca50
-    SKD_METHOD void* DeletingDtor(char deleteFlags /* src: GUESS (medium) */);       // sub_1407d47e0
+    SKD_METHOD void* DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */);       // sub_1407d47e0
 };
 
 static_assert(sizeof(WeaponBeginSheatheRightHandler) == 0x10, "WeaponBeginSheatheRightHandler layout");

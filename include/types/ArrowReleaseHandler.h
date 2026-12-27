@@ -31,7 +31,7 @@ struct ArrowReleaseHandler : public IHandlerFunctor {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD char executeHandler(Actor* actor /* src: GUESS (medium) */); // sub_1407cdd40
-    SKD_METHOD ArrowReleaseHandler* DeletingDtor(char flags /* src: GUESS (medium) */); // sub_1407d3970
+    SKD_METHOD ArrowReleaseHandler* DeletingDtor(unsigned int flags /* src: GUESS (medium) */); // sub_1407d3970
 };
 
 static_assert(sizeof(ArrowReleaseHandler) == 0x10, "ArrowReleaseHandler layout");

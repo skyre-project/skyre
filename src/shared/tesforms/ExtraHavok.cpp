@@ -25,7 +25,7 @@ char* ExtraHavok::Construct(bhkWorld* refObj /* src: GUESS (medium) */) {
 }
 
 // sub_140156480  name: ExtraHavok::~ExtraHavok  // src: COMMONLIB (vtable slot 0x0: ~ExtraHavok() override)
-void* ExtraHavok::DeletingDtor(char freeMemory /* src: GUESS (high) */) {
+void* ExtraHavok::DeletingDtor(unsigned int freeMemory /* src: GUESS (high) */) {
     SKD_FN(140156480);
     ExtraHavok* self = this;  // src: GUESS (medium) object the dtor works on
     CellMopp* refAt18 = this->cellMopp;  // src: GUESS (medium) refcounted member at +0x18

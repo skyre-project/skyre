@@ -104,7 +104,7 @@ struct BSLookIKNote : public BSAnimNote {
     SKD_METHOD BSLookIKNote* Construct_140f8bc50(float time /* src: GUESS (medium) */); // sub_140f8bc50
     SKD_METHOD BSLookIKNote* Construct_140f8bca0();     // sub_140f8bca0
     SKD_METHOD char ParseTextKey(Struct_140f8bce0* ctx /* src: GUESS (low) */); // sub_140f8bce0
-    SKD_METHOD BSLookIKNote* DeletingDtor(char a2);       // sub_140f8bfe0
+    SKD_METHOD BSLookIKNote* DeletingDtor(unsigned int a2);       // sub_140f8bfe0
     static SKD_METHOD void* CreateObject();             // sub_140f8ba20
     SKD_METHOD unsigned int CopyMembers_140f8bba0(BSLookIKNote* pDest /* name src: FO4_PDB */, NiCloningProcess* arCloneData /* name src: FO4_PDB */ /* src: GUESS (low) */); // sub_140f8bba0
     static SKD_METHOD void* Create();                   // sub_140f8be20

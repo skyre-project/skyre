@@ -7,7 +7,7 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 extern "C" char DAT_14192f028[];
 
 // sub_14079a730  name: IMovementPlannerDirectControl::~IMovementPlannerDirectControl  // src: COMMONLIB (vtable slot 0x0: ~IMovementPlannerDirectControl() override)
-IMovementPlannerDirectControl* IMovementPlannerDirectControl::DeletingDtor(char deleteFlags /* src: GUESS (medium) */) {
+IMovementPlannerDirectControl* IMovementPlannerDirectControl::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(14079a730);
     *((void**)this) = IMovementPlannerDirectControl_vftable;
     IMovementInterface_dtor_15fa0(this);  // src: GUESS (low)

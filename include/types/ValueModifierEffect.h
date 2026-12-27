@@ -93,7 +93,7 @@ struct ValueModifierEffect : public ActiveEffect {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD ValueModifierEffect* Construct(Actor* apCaster /* name src: FO4_PDB */, MagicItem* apSpell /* name src: FO4_PDB */, long long apEffect /* name src: FO4_PDB */);           // sub_1405e6dd0
     SKD_METHOD bool Start_1405e72b0();                  // sub_1405e72b0
-    SKD_METHOD ValueModifierEffect* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_1405e7b40
+    SKD_METHOD ValueModifierEffect* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1405e7b40
     SKD_METHOD float CheckAdjustNoNegativeMagnitude(float delta /* src: GUESS (medium) */, Actor* actor /* src: GUESS (medium) */); // sub_1405e7ab0
     SKD_METHOD void SetActorValue_1405ba090(unsigned int b); // sub_1405ba090
     static SKD_METHOD ValueModifierEffect* Instantiate(Actor* apCaster /* name src: FO4_PDB */, SpellItem* apSpell /* name src: FO4_PDB */, Effect* apEffect /* name src: FO4_PDB */); // sub_1405e6ea0

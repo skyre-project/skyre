@@ -57,7 +57,7 @@ struct FreeCameraState : public TESCameraState {
     SKD_METHOD void Update();                           // sub_1408f5f50
     SKD_METHOD unsigned int CanProcess(void* event /* src: COMMONLIB (CanProcess a_event) */); // sub_1408f6100
     SKD_METHOD char ProcessButton(char* sourceObj /* src: GUESS (low) */);     // sub_1408f6170
-    SKD_METHOD FreeCameraState* DeletingDtor(char a2);       // sub_1408fc5b0
+    SKD_METHOD FreeCameraState* DeletingDtor(unsigned int a2);       // sub_1408fc5b0
     SKD_METHOD bool SetRotation(Opaque_1408f60c0_inMatrix* inMatrix /* src: GUESS (medium) */);           // sub_1408f60c0
     SKD_METHOD void UpdateMovement();                   // sub_1408f62c0
 };

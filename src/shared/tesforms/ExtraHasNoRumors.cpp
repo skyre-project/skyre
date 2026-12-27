@@ -7,7 +7,7 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 
 // sub_14017cc40  name: ExtraHasNoRumors::~ExtraHasNoRumors  // src: COMMONLIB (vtable slot 0x0: ~ExtraHasNoRumors() override)
 // BSExtraData scalar deleting dtor: set vtable, conditionally free(this, 0x18), return this.
-ExtraHasNoRumors* ExtraHasNoRumors::DeletingDtor(char flags /* src: GUESS (high) */) {
+ExtraHasNoRumors* ExtraHasNoRumors::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(14017cc40);
     // Store the ExtraHasNoRumors vtable pointer into the object's first slot.
     *(void**)this = BSExtraData_vftable;

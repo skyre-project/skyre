@@ -45,7 +45,7 @@ struct BSVMLoadTask : public IOTask {
     void* objHandle;                          // 30  // src: FO4_PDB +0x30 (old: unk30)
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BSVMLoadTask* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_1401e7780
+    SKD_METHOD BSVMLoadTask* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1401e7780
     SKD_METHOD __int64 Finish_1401e7ab0();              // sub_1401e7ab0
     SKD_METHOD void FreeUnk18();                        // sub_1401e7ce0
     SKD_METHOD void Run_1401e80c0();                    // sub_1401e80c0

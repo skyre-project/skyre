@@ -36,7 +36,7 @@ struct UnitTest_BSStreamParserData : public BSStreamParserData {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD UnitTest_BSStreamParserData* Construct();           // sub_141572090
-    SKD_METHOD UnitTest_BSStreamParserData* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_141572180
+    SKD_METHOD UnitTest_BSStreamParserData* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_141572180
     SKD_METHOD void* GetStream_141572240();             // sub_141572240
     SKD_METHOD void** Destruct_141572130();             // sub_141572130
 };

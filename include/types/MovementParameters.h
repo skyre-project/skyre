@@ -52,7 +52,7 @@ struct MovementParameters : public IMovementParameters {
     unsigned char _pad_24[0x4];
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD MovementParameters* DeletingDtor(char deleteFlags /* src: GUESS (high) */);  // sub_1404726d0
+    SKD_METHOD MovementParameters* DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */);  // sub_1404726d0
     SKD_METHOD unsigned GetType_1404729e0();            // sub_1404729e0
     SKD_METHOD long long Read(PathingStreamLoadGame* visitor /* src: GUESS (medium) */);  // sub_140472b80
     SKD_METHOD long long Write(PathingStreamSaveGame* arStream /* name src: FO4_PDB */);         // sub_140472be0

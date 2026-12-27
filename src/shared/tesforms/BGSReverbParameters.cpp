@@ -155,7 +155,7 @@ unsigned int BGSReverbParameters::Load_140328c10(TESFile* mod) {
 
 // sub_140329020  name: BGSReverbParameters::~BGSReverbParameters  // src: COMMONLIB (vtable slot 0x0: ~BGSReverbParameters() override)
 // BGSReverbParameters scalar deleting dtor (vtables at +0 and +0x20; base dtor; conditional free 0x38).
-BGSReverbParameters* BGSReverbParameters::DeletingDtor(char deleteFlag /* src: GUESS (high) */) {
+BGSReverbParameters* BGSReverbParameters::DeletingDtor(unsigned int deleteFlag /* src: GUESS (high) */) {
     SKD_FN(140329020);
     // primary vtable at +0, secondary (BSIReverbType) vtable at +0x20
     (*(void**)(this)) = BGSReverbParameters_vftable;

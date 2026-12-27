@@ -7,7 +7,7 @@ extern "C" char DAT_1417e5f20[];
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 
 // sub_14017c250  name: ExtraAmmo::~ExtraAmmo  // src: COMMONLIB (vtable slot 0x0: ~ExtraAmmo() override)
-ExtraAmmo* ExtraAmmo::DeletingDtor(char flags /* src: GUESS (medium) */) {
+ExtraAmmo* ExtraAmmo::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14017c250);
     *((void**)this) = BSExtraData_vftable;
     if ((flags & 1) != 0)

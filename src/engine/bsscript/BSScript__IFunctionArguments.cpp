@@ -6,7 +6,7 @@ extern "C" void operator_delete_sized(void* p, unsigned long long n);  // 1415a7
 
 // sub_140384ad0  name: BSScript::IFunctionArguments::`scalar deleting destructor'  // src: LE_MAP (??_GIFunctionArguments@BSScript@@UAEPAXI@Z, matched by vtable slot 0x0 of BSScript::IFunctionArguments)
 // sub_140384ad0: calls sub_141496cd0(this); if (flags & 1) sub_1415a743c(this, 8); returns this.
-BSScript__IFunctionArguments* BSScript__IFunctionArguments::sub_140384ad0(char flags /* src: GUESS (medium) */) {
+BSScript__IFunctionArguments* BSScript__IFunctionArguments::sub_140384ad0(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140384ad0);
     // Bit 0 of flags requests freeing the 8-byte object after cleanup.
     BSScript_IFunctionArguments_dtor(this);  // src: GUESS (low)

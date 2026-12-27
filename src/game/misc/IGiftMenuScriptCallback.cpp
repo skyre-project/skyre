@@ -7,7 +7,7 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 
 // sub_140a0d410  name: IGiftMenuScriptCallback::~IGiftMenuScriptCallback  // src: COMMONLIB (vtable slot 0x0: virtual ~IGiftMenuScriptCallback() = default)
 // sub_140a0d410: IGiftMenuScriptCallback scalar deleting dtor (set vptr; if (flags&1) free(this,0x10); return this)
-IGiftMenuScriptCallback* IGiftMenuScriptCallback::DeletingDtor(char flags /* src: GUESS (high) */) {
+IGiftMenuScriptCallback* IGiftMenuScriptCallback::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(140a0d410);
     *(char**)this = IGiftMenuScriptCallback_vftable;
     if ((flags & 1) != 0)

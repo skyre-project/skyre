@@ -35,7 +35,7 @@ struct IPackageDataAIWorldLocationHandle : public IAIWorldLocationHandle, public
     // flat union member was: const IPackageDataAIWorldLocationHandle_vtbl* vtbl; // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD IPackageDataAIWorldLocationHandle* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_1404508b0
+    SKD_METHOD IPackageDataAIWorldLocationHandle* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1404508b0
 };
 
 static_assert(sizeof(IPackageDataAIWorldLocationHandle) == 0x10, "IPackageDataAIWorldLocationHandle layout");

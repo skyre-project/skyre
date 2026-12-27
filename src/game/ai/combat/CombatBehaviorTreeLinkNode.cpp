@@ -33,7 +33,7 @@ extern "C" void BSFixedString_Release_On_a1e30();
 
 // sub_140874480  name: CombatBehaviorTreeLinkNode::~CombatBehaviorTreeLinkNode  // src: COMMONLIB (vtable slot 0x0: virtual ~CombatBehaviorTreeNode() = default)
 // Calls sub_140eb1100(this+0x28), sub_140875320(this), optionally sub_1415a743c(this,0x30) when flag bit0 set; returns this.
-CombatBehaviorTreeLinkNode* CombatBehaviorTreeLinkNode::DeletingDtor(char flag /* src: GUESS (low) (bit0 selects free-with-size path) */) {
+CombatBehaviorTreeLinkNode* CombatBehaviorTreeLinkNode::DeletingDtor(unsigned int flag /* src: GUESS (low) (bit0 selects free-with-size path) */) {
     SKD_FN(140874480);
     BSFixedString_Release(&this->linkName);
     this->Destruct();

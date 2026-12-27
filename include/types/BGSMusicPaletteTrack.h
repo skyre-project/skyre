@@ -62,7 +62,7 @@ struct BGSMusicPaletteTrack : public BGSMusicTrack {
     SKD_METHOD char Load_1403249b0(TESFile* mod);       // sub_1403249b0
     SKD_METHOD int DoUpdate_140324d80();                // sub_140324d80
     SKD_METHOD __int64 DoFinish(unsigned char immediate /* src: GUESS (medium) */, float fadeTime /* src: GUESS (medium) */);           // sub_140325080
-    SKD_METHOD BGSMusicPaletteTrack* DeletingDtor(char a2);       // sub_140325490
+    SKD_METHOD BGSMusicPaletteTrack* DeletingDtor(unsigned int a2);       // sub_140325490
     SKD_METHOD BGSMusicPaletteTrack* Init();            // sub_1403252b0
     static SKD_METHOD unsigned int GetTrackTypeS();     // sub_1403248f0
     SKD_METHOD void Destruct_140325320();               // sub_140325320

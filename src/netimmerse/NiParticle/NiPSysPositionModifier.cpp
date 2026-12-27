@@ -141,7 +141,7 @@ NiPSysPositionModifier* NiPSysPositionModifier::Construct_140fb7580() {
 
 // sub_140fb7660  name: NiPSysPositionModifier::`scalar deleting destructor'  // src: LE_MAP (??_GNiPSysPositionModifier@@UAEPAXI@Z, API3 amb_w1 Haiku 5.5 pick c1 (vtinherit, matcher candidates, single-name LE address; class precision on held-out truth 588/588 with truth among candidates, 625/625 counting CommonLib-vs-LE naming differences); was: NiPSysPositionModifier::~NiPSysPositionModifier (src: FNV_XBOX_PDB))
 // sub_140fb7660: base dtor call, then conditional sized free (size 0x30) when flag bit 0 is set; returns this.
-NiPSysPositionModifier* NiPSysPositionModifier::DeletingDtor(char freeFlag /* src: GUESS (medium) */) {
+NiPSysPositionModifier* NiPSysPositionModifier::DeletingDtor(unsigned int freeFlag /* src: GUESS (medium) */) {
     SKD_FN(140fb7660);
     this->Destruct();
     if ((freeFlag & 1) != 0)

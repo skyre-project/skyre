@@ -60,7 +60,7 @@ struct BSWin32SaveDataSystemUtility : public BSSaveDataSystemUtility {
 
     // ---- class methods (classhdr.py) ----
     static SKD_METHOD BSWin32SaveDataSystemUtility* GetSingleton(); // sub_14159a8d0
-    SKD_METHOD BSWin32SaveDataSystemUtility* DeletingDtor(char a2);       // sub_14159a970
+    SKD_METHOD BSWin32SaveDataSystemUtility* DeletingDtor(unsigned int a2);       // sub_14159a970
     SKD_METHOD void WriteSaveFileAndNotify(long long* objRef /* src: GUESS (medium) */, void* source /* src: GUESS (low) */); // sub_14159c460
     SKD_METHOD int CreateSaveDirectory_14159ca60(char* pathBuf /* src: GUESS (medium) */, bool ignoreINI /* src: GUESS (high) */);                     // sub_14159ca60
     SKD_METHOD void LoadSaveDataFile(void* key /* src: GUESS (low) */, void* extra /* src: GUESS (low) */); // sub_14159cb90

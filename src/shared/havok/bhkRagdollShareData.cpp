@@ -100,7 +100,7 @@ void** bhkRagdollShareData::Destruct() {
 
 // sub_14107b1a0  name: bhkRagdollShareData::~bhkRagdollShareData  // src: FNV_XBOX_PDB (vtable slot 0x0 of bhkRagdollShareData, by order between named slots)
 // bhkRagdollShareData dtor: vptr reset, release refs at +0x10..+0x28, tagged teardown of +0x38, optional free.
-bhkRagdollShareData* bhkRagdollShareData::DeletingDtor(char freeSelf /* src: GUESS (medium) */) {
+bhkRagdollShareData* bhkRagdollShareData::DeletingDtor(unsigned int freeSelf /* src: GUESS (medium) */) {
     SKD_FN(14107b1a0);
     (*(void**)(this)) = bhkRagdollShareData_vftable;
     {

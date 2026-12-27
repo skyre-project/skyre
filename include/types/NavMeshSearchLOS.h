@@ -58,7 +58,7 @@ struct NavMeshSearchLOS : public AStarSearch {
     SKD_METHOD NavMeshSearchLOS* Construct();           // sub_1404eea10
     SKD_METHOD long long Destruct();                    // sub_1404eeb30
     SKD_METHOD unsigned int IsGoalNode(char* apNode /* name src: FO4_PDB */);       // sub_1404efae0
-    SKD_METHOD NavMeshSearchLOS* DeletingDtor(char freeFlags /* src: GUESS (medium) */);       // sub_1404f0050
+    SKD_METHOD NavMeshSearchLOS* DeletingDtor(unsigned int freeFlags /* src: GUESS (medium) */);       // sub_1404f0050
     SKD_METHOD char BuildNodePath(void** requestPtr /* src: GUESS (medium) */, void* a3__p, void* a4__p, void* a5__p); // sub_1404eebc0
     SKD_METHOD bool GetNodeConnections_1404ef300(void* node__p, void* connections__p); // sub_1404ef300
     SKD_METHOD void GetPathToNode(NavMeshSearchNode* node /* src: GUESS (medium) first node of the chain */, clib::BSTArray<void>* out20 /* src: GUESS (medium) 0x20-byte records */, clib::BSTArray<void>* out18 /* src: GUESS (medium) 0x18-byte records */); // sub_1404efcf0

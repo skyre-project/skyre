@@ -230,7 +230,7 @@ ExtraFactionChanges* ExtraFactionChanges::Construct_14017b1f0() {
 
 // sub_14017c8c0  name: ExtraFactionChanges::~ExtraFactionChanges  // src: COMMONLIB (vtable slot 0x0: virtual ~ExtraFactionChanges())
 // sub_14017c8c0: BSExtraData-style dtor (vtable reset, holder release, optional free when a2&1).
-void* ExtraFactionChanges::DeletingDtor(char freeFlag /* src: GUESS (medium) */) {
+void* ExtraFactionChanges::DeletingDtor(unsigned int freeFlag /* src: GUESS (medium) */) {
     SKD_FN(14017c8c0);
     ExtraFactionChanges* self /* src: GUESS (high) */ = this;
     Struct_14017c8c0_base* base = (Struct_14017c8c0_base*)self;  // src: GUESS (medium)

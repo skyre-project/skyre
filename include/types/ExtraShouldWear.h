@@ -33,7 +33,7 @@ struct ExtraShouldWear : public BSExtraData {
     uint64_t unk10;                           // 10  std::uint64_t
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD ExtraShouldWear* DeletingDtor(char deleteFlags /* src: GUESS (medium) */);       // sub_14018fbf0
+    SKD_METHOD ExtraShouldWear* DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */);       // sub_14018fbf0
 };
 
 static_assert(sizeof(ExtraShouldWear) == 0x18, "ExtraShouldWear layout");

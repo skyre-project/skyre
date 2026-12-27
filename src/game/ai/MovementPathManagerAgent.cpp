@@ -55,7 +55,7 @@ void* MovementPathManagerAgent::GetPipelineStageInterface(void** type) {
 
 // sub_1411d5ac0  name: MovementPathManagerAgent::~MovementPathManagerAgent  // src: GUESS (confidence: high) (scalar deleting dtor, vtables at +0 and +0x18)
 // MovementPathManagerAgent scalar deleting dtor (vtables at +0 and +0x18, optional sized delete 0x20).
-MovementPathManagerAgent* MovementPathManagerAgent::DeletingDtor(char flags /* src: GUESS (medium) */) {
+MovementPathManagerAgent* MovementPathManagerAgent::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1411d5ac0);
     (*(void**)this) = MovementPathManagerAgent_vftable;
     this->__vftable_IMovementPathManagerAgent_ = MovementPathManagerAgent_vftable_IMovementPathManagerAgent;

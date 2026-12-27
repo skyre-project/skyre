@@ -221,7 +221,7 @@ struct TagScope_141088200 {
 }
 
 // sub_1402f95e0  name: bhkSimpleShapePhantom::~bhkSimpleShapePhantom  // src: FNV_XBOX_PDB (vtable slot 0x0 of bhkSimpleShapePhantom, by order between named slots)
-bhkSimpleShapePhantom* bhkSimpleShapePhantom::DeletingDtor(char flag) {
+bhkSimpleShapePhantom* bhkSimpleShapePhantom::DeletingDtor(unsigned int flag) {
     SKD_FN(1402f95e0);
     this->Destruct();
     if ((flag & 1) != 0)

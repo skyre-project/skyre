@@ -9,7 +9,7 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 
 // sub_1404a22b0  name: UseWeaponActorPackageData::`scalar deleting destructor'  // src: LE_MAP (??_GUseWeaponActorPackageData@@UAEPAXI@Z, matched by vtable slot 0x0 of UseWeaponActorPackageData)
 // UseWeaponActorPackageData ctor: set vtable, call base init, optionally free (size 0x10).
-UseWeaponActorPackageData* UseWeaponActorPackageData::DeletingDtor(char freeFlag /* src: GUESS (low) */) {
+UseWeaponActorPackageData* UseWeaponActorPackageData::DeletingDtor(unsigned int freeFlag /* src: GUESS (low) */) {
     SKD_FN(1404a22b0);
     void** self /* src: GUESS (high) */ = (void**)this;
     *self = UseWeaponActorPackageData_vftable;

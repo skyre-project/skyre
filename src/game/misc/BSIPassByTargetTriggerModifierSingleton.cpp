@@ -6,7 +6,7 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 
 // sub_140bb1c10  name: BSIPassByTargetTriggerModifierSingleton::`scalar deleting destructor'  // src: FO4_PDB (BSIPassByTargetTriggerModifierSingleton::`scalar deleting destructor', vtable sim 0.97)
 // sub_140bb1c10: call sub_140bb1c00(this); if (flags & 1) sub_1415a743c(this, 8); return this.
-BSIPassByTargetTriggerModifierSingleton* BSIPassByTargetTriggerModifierSingleton::DeletingDtor(char flags /* src: GUESS (medium) */) {
+BSIPassByTargetTriggerModifierSingleton* BSIPassByTargetTriggerModifierSingleton::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140bb1c10);
     BSIPassByTargetTriggerModifierSingleton_dtor(this);  // src: GUESS (low)
     if ((flags & 1) != 0)

@@ -46,7 +46,7 @@ struct ActivateHandler : public HeldStateHandler {
     uint32_t unk1C;                           // 1C  std::uint32_t
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD void* DeletingDtor(char deleteFlags /* src: GUESS (medium) */);       // sub_1407b1990
+    SKD_METHOD void* DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */);       // sub_1407b1990
     SKD_METHOD void ProcessButton(ButtonEvent* buttonEvent /* src: GUESS (medium) */);                // sub_1407b2660
 };
 

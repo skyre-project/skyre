@@ -30,7 +30,7 @@ struct BSList : public BSPointerListBase {
     // flat union member was: const BSList_vtbl* vtbl;                      // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BSList* DeletingDtor_TriggerEvent(char flags /* src: GUESS (medium) */); // sub_140408890
+    SKD_METHOD BSList* DeletingDtor_TriggerEvent(unsigned int flags /* src: GUESS (medium) */); // sub_140408890
     SKD_METHOD BSList* DeletingDtor_BSTempEffectDebris(unsigned char flag /* src: GUESS (high) */); // sub_1404aa200
 };
 

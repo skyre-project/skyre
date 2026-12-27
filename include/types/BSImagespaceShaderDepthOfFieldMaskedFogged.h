@@ -50,7 +50,7 @@ struct BSImagespaceShaderDepthOfFieldMaskedFogged : public BSImagespaceShader {
     // flat union member was: const BSImagespaceShaderDepthOfFieldMaskedFogged_vtbl* vtbl; // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BSImagespaceShaderDepthOfFieldMaskedFogged* Destruct_141508240(char flags /* src: GUESS (medium) */); // sub_141508240
+    SKD_METHOD BSImagespaceShaderDepthOfFieldMaskedFogged* Destruct_141508240(unsigned int flags /* src: GUESS (medium) */); // sub_141508240
     SKD_METHOD void** GetShaderMacros_14150a0a0(void** a2); // sub_14150a0a0
 };
 

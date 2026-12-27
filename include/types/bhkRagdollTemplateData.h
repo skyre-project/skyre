@@ -101,7 +101,7 @@ struct bhkRagdollTemplateData : public NiObject {
     SKD_METHOD long long SaveBinary_14109ca40(NiStream* stream /* src: GUESS (high) */); // sub_14109ca40
     SKD_METHOD void* Construct_14109ccd0(char** src /* src: GUESS (low) */); // sub_14109ccd0
     SKD_METHOD bhkRagdollTemplateData* Construct_14109e070(); // sub_14109e070
-    SKD_METHOD bhkRagdollTemplateData* DeletingDtor(char freeFlag /* src: GUESS (medium) */);       // sub_14109e720
+    SKD_METHOD bhkRagdollTemplateData* DeletingDtor(unsigned int freeFlag /* src: GUESS (medium) */);       // sub_14109e720
 };
 
 static_assert(sizeof(bhkRagdollTemplateData) == 0x60, "bhkRagdollTemplateData layout");

@@ -54,7 +54,7 @@ struct BGSStandardSoundDef : public BGSSoundDescriptor {
     SKD_METHOD BGSStandardSoundDef* Construct();           // sub_14032bcc0
     SKD_METHOD void** Destruct();                       // sub_14032bd50
     SKD_METHOD bool Load(TESFile* mod);                 // sub_14032be90
-    SKD_METHOD BGSStandardSoundDef* DeletingDtor(char flags /* src: GUESS (high) */);       // sub_14032c8d0
+    SKD_METHOD BGSStandardSoundDef* DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_14032c8d0
     static SKD_METHOD unsigned int GetTypeS();          // sub_14032c1d0
 };
 

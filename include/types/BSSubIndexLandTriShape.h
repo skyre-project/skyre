@@ -122,7 +122,7 @@ struct BSSubIndexLandTriShape : public BSSubIndexTriShape {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BSSubIndexLandTriShape* MiscObject();    // sub_14158df90
     SKD_METHOD void* Destruct();                        // sub_14158dfd0
-    SKD_METHOD BSSubIndexLandTriShape* DeletingDtor(char freeFlags /* src: GUESS (medium) */);       // sub_14158e0b0
+    SKD_METHOD BSSubIndexLandTriShape* DeletingDtor(unsigned int freeFlags /* src: GUESS (medium) */);       // sub_14158e0b0
     SKD_METHOD void CopyTo(BSSubIndexLandTriShape* other /* src: GUESS (low) */, NiCloningProcess* cloneArgs /* src: GUESS (low) */); // sub_140ff5f20
     __declspec(noinline) void* CreateClone_14158dd30(NiCloningProcess* a2); // sub_14158dd30
 };

@@ -60,7 +60,7 @@ struct TESDialoguePackageData : public TESPackageData {
     SKD_METHOD long long Copy(char* srcObj /* src: GUESS (medium) */);     // sub_1404a00c0
     SKD_METHOD TESTopic* ResolveTopicFormID(TESForm* sourceBuf /* src: GUESS (low) */); // sub_1404a0290
     SKD_METHOD void LoadGame(BGSLoadGameBuffer* loadBuf /* src: GUESS (medium) */);           // sub_1404a0430
-    SKD_METHOD TESDialoguePackageData* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_1404a05b0
+    SKD_METHOD TESDialoguePackageData* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1404a05b0
     SKD_METHOD void SaveGame_1404a0300(BGSSaveGameBuffer* buf); // sub_1404a0300
     SKD_METHOD TESDialoguePackageData* Construct_1404a0030(void* src__p); // sub_1404a0030
 };

@@ -39,43 +39,43 @@ struct CombatBehaviorTreeNodeObject1 : public CombatBehaviorTreeNodeObjectBase {
     // flat union member was: const CombatBehaviorTreeNodeObject1_vtbl* vtbl; // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD CombatBehaviorTreeNodeObject1* DeletingDtor_CombatBehaviorIdle_Float(char deleteFlags /* src: GUESS (medium) */); // sub_14055ee50
+    SKD_METHOD CombatBehaviorTreeNodeObject1* DeletingDtor_CombatBehaviorIdle_Float(unsigned int deleteFlags /* src: GUESS (medium) */); // sub_14055ee50
     SKD_METHOD long long Enter_CombatBehaviorIdle_Float(unsigned long long* apThread /* name src: FO4_PDB */); // sub_14055f3e0
-    SKD_METHOD CombatBehaviorTreeNodeObject1* DeletingDtor_CombatBehaviorAcquireItem(char flag); // sub_140878a00
-    SKD_METHOD CombatBehaviorTreeNodeObject1* DeletingDtor_CombatBehaviorFollowPath(char flags); // sub_140878a80
-    SKD_METHOD CombatBehaviorTreeNodeObject1* DeletingDtor_CombatBehaviorRepeat_Float(char flag); // sub_140878ac0
+    SKD_METHOD CombatBehaviorTreeNodeObject1* DeletingDtor_CombatBehaviorAcquireItem(unsigned int flag); // sub_140878a00
+    SKD_METHOD CombatBehaviorTreeNodeObject1* DeletingDtor_CombatBehaviorFollowPath(unsigned int flags); // sub_140878a80
+    SKD_METHOD CombatBehaviorTreeNodeObject1* DeletingDtor_CombatBehaviorRepeat_Float(unsigned int flag); // sub_140878ac0
     SKD_METHOD __int64 FillCombatTargetRecord(char* src /* src: GUESS (medium) */); // sub_140879080
     SKD_METHOD void ProcessNode(char* ctx /* src: GUESS (low) */); // sub_140879180
     SKD_METHOD void Enter_CombatBehaviorRepeat(void** apThread /* name src: FO4_PDB */); // sub_1408791b0
-    SKD_METHOD CombatBehaviorTreeNodeObject1* DeletingDtor_CombatBehaviorWatchTarget(char flags /* src: GUESS (medium) */); // sub_14089cb10
+    SKD_METHOD CombatBehaviorTreeNodeObject1* DeletingDtor_CombatBehaviorWatchTarget(unsigned int flags /* src: GUESS (medium) */); // sub_14089cb10
     SKD_METHOD char* Enter_CombatBehaviorWatchTarget(void** apThread /* name src: FO4_PDB */); // sub_14089cf90
-    SKD_METHOD CombatBehaviorTreeNodeObject1* DeletingDtor_CombatBehaviorEnableBlackboardFlag(char flag); // sub_1408a6970
-    SKD_METHOD CombatBehaviorTreeNodeObject1* DeletingDtor_CombatBehaviorFlee(char flag /* src: GUESS (medium) */); // sub_1408a69b0
+    SKD_METHOD CombatBehaviorTreeNodeObject1* DeletingDtor_CombatBehaviorEnableBlackboardFlag(unsigned int flag); // sub_1408a6970
+    SKD_METHOD CombatBehaviorTreeNodeObject1* DeletingDtor_CombatBehaviorFlee(unsigned int flag /* src: GUESS (medium) */); // sub_1408a69b0
     SKD_METHOD char* Enter_CombatBehaviorEnableBlackboardFlag(char* apThread /* name src: FO4_PDB */); // sub_1408a71d0
     SKD_METHOD long long Enter_CombatBehaviorFlee(void** apThread /* name src: FO4_PDB */); // sub_1408a7220
-    SKD_METHOD CombatBehaviorTreeNodeObject1* DeletingDtor_CombatBehaviorDynamicSelector(char flags); // sub_1408af4c0
-    SKD_METHOD CombatBehaviorTreeNodeObject1* DeletingDtor_CombatBehaviorLand(char flags); // sub_1408af500
-    SKD_METHOD CombatBehaviorTreeNodeObject1* DeletingDtor_CombatBehaviorLandNearby(char flag /* src: GUESS (medium) bit 0 gates the second call */); // sub_1408af540
+    SKD_METHOD CombatBehaviorTreeNodeObject1* DeletingDtor_CombatBehaviorDynamicSelector(unsigned int flags); // sub_1408af4c0
+    SKD_METHOD CombatBehaviorTreeNodeObject1* DeletingDtor_CombatBehaviorLand(unsigned int flags); // sub_1408af500
+    SKD_METHOD CombatBehaviorTreeNodeObject1* DeletingDtor_CombatBehaviorLandNearby(unsigned int flag /* src: GUESS (medium) bit 0 gates the second call */); // sub_1408af540
     SKD_METHOD void Enter_CombatBehaviorDynamicSelector(char* apThread /* name src: FO4_PDB */); // sub_1408b0230
     SKD_METHOD long long Enter_CombatBehaviorLand(char* apThread /* name src: FO4_PDB */); // sub_1408b0320
     SKD_METHOD void* Enter_CombatBehaviorLandNearby(void* apThread /* name src: FO4_PDB */); // sub_1408b0380
-    SKD_METHOD CombatBehaviorTreeNodeObject1* DeletingDtor_CombatBehaviorCastConcentrationSpell(char flags /* src: GUESS (medium) */); // sub_1408b6870
-    SKD_METHOD CombatBehaviorTreeNodeObject1* DeletingDtor_CombatBehaviorCastImmediateSpell(char flags /* src: GUESS (medium) */); // sub_1408b68b0
+    SKD_METHOD CombatBehaviorTreeNodeObject1* DeletingDtor_CombatBehaviorCastConcentrationSpell(unsigned int flags /* src: GUESS (medium) */); // sub_1408b6870
+    SKD_METHOD CombatBehaviorTreeNodeObject1* DeletingDtor_CombatBehaviorCastImmediateSpell(unsigned int flags /* src: GUESS (medium) */); // sub_1408b68b0
     SKD_METHOD char Enter_CombatBehaviorCastConcentrationSpell(void** apThread /* name src: FO4_PDB */); // sub_1408b6d00
     SKD_METHOD char Enter_CombatBehaviorCastImmediateSpell(void** apThread /* name src: FO4_PDB */); // sub_1408b6d50
-    SKD_METHOD CombatBehaviorTreeNodeObject1* DeletingDtor_CombatBehaviorIdle_GameSettingCollection(char flags /* src: GUESS (medium) */); // sub_1408ceae0
-    SKD_METHOD CombatBehaviorTreeNodeObject1* DeletingDtor_CombatBehaviorSearch(char flag); // sub_1408ceb20
-    SKD_METHOD CombatBehaviorTreeNodeObject1* DeletingDtor_CombatBehaviorSearchCenter(char flag); // sub_1408ceb60
-    SKD_METHOD CombatBehaviorTreeNodeObject1* DeletingDtor_CombatBehaviorSearchLocation(char flags /* src: GUESS (medium) */); // sub_1408ceba0
-    SKD_METHOD CombatBehaviorTreeNodeObject1* DeletingDtor_CombatBehaviorSearchWander(char flags); // sub_1408cebe0
+    SKD_METHOD CombatBehaviorTreeNodeObject1* DeletingDtor_CombatBehaviorIdle_GameSettingCollection(unsigned int flags /* src: GUESS (medium) */); // sub_1408ceae0
+    SKD_METHOD CombatBehaviorTreeNodeObject1* DeletingDtor_CombatBehaviorSearch(unsigned int flag); // sub_1408ceb20
+    SKD_METHOD CombatBehaviorTreeNodeObject1* DeletingDtor_CombatBehaviorSearchCenter(unsigned int flag); // sub_1408ceb60
+    SKD_METHOD CombatBehaviorTreeNodeObject1* DeletingDtor_CombatBehaviorSearchLocation(unsigned int flags /* src: GUESS (medium) */); // sub_1408ceba0
+    SKD_METHOD CombatBehaviorTreeNodeObject1* DeletingDtor_CombatBehaviorSearchWander(unsigned int flags); // sub_1408cebe0
     SKD_METHOD __int64 Enter_CombatBehaviorIdle_GameSettingCollection(void** apThread /* name src: FO4_PDB */); // sub_1408cf160
     SKD_METHOD void Enter_CombatBehaviorSearch(char* owner /* src: GUESS (medium) */); // sub_1408cf1b0
     SKD_METHOD __int64 Enter_CombatBehaviorSearchCenter(void* pair /* src: GUESS (medium) */); // sub_1408cf200
     SKD_METHOD __int64 Enter_CombatBehaviorSearchLocation(void* owner /* src: GUESS (low) */); // sub_1408cf290
     SKD_METHOD __int64 Enter_CombatBehaviorSearchWander(char* handle /* src: GUESS (low) */); // sub_1408cf2e0
-    SKD_METHOD CombatBehaviorTreeNodeObject1* DeletingDtor_CombatBehaviorDisableAim(char flag); // sub_140878a40
+    SKD_METHOD CombatBehaviorTreeNodeObject1* DeletingDtor_CombatBehaviorDisableAim(unsigned int flag); // sub_140878a40
     SKD_METHOD long long Enter_CombatBehaviorDisableAim(unsigned long long* base /* src: GUESS (medium) */); // sub_140879140
-    SKD_METHOD CombatBehaviorTreeNodeObject1* DeletingDtor_CombatBehaviorRepeat_FLAGS(char flags /* src: GUESS (high) */); // sub_1408af580
+    SKD_METHOD CombatBehaviorTreeNodeObject1* DeletingDtor_CombatBehaviorRepeat_FLAGS(unsigned int flags /* src: GUESS (high) */); // sub_1408af580
     SKD_METHOD void Enter(char** apThread /* name src: FO4_PDB */);         // sub_1408b03e0
 };
 

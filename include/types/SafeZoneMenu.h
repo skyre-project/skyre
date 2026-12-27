@@ -36,7 +36,7 @@ struct SafeZoneMenu : public IMenu {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD SafeZoneMenu* Construct();               // sub_140974a80
-    SKD_METHOD SafeZoneMenu* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_140974af0
+    SKD_METHOD SafeZoneMenu* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140974af0
     static SKD_METHOD SafeZoneMenu* Create();           // sub_140974b60
 };
 

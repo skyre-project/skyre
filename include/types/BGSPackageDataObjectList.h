@@ -80,7 +80,7 @@ struct BGSPackageDataObjectList : public BGSNamedPackageData {
     SKD_METHOD void RemoveFirstEntry();                 // sub_140451f20
     SKD_METHOD __int64 SaveGame(BGSSaveGameBuffer* saveBuffer /* src: GUESS (high) */, void* arg3 /* src: GUESS (low) */, void* arg4 /* src: GUESS (low) */); // sub_1404523e0
     SKD_METHOD long long LoadGame(BGSLoadGameBuffer* apLoadGameBuffer /* name src: FO4_PDB */); // sub_140452460
-    SKD_METHOD BGSPackageDataObjectList* DeletingDtor(char flags /* src: GUESS (low) */);        // sub_140452610
+    SKD_METHOD BGSPackageDataObjectList* DeletingDtor(unsigned int flags /* src: GUESS (low) */);        // sub_140452610
     SKD_METHOD void** Construct_1404531c0();            // sub_1404531c0
     SKD_METHOD void InsertSorted(Struct_140451ff0* entry /* src: GUESS (medium) (new element being inserted) */); // sub_140451ff0
     SKD_METHOD void Clear();                            // sub_140452140

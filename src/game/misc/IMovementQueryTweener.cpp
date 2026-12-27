@@ -8,7 +8,7 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 
 // sub_141232d70  name: IMovementQueryTweener::`scalar deleting destructor'  // src: FO4_PDB (IMovementQueryTweener::`scalar deleting destructor', vtinherit sim 0.71)
 // sub_141232d70: deleting-dtor style thunk for IMovementQueryTweener (vptr store, base dtor, optional sized free)
-IMovementQueryTweener* IMovementQueryTweener::DeletingDtor(char deleteFlags /* src: GUESS (high) */) {
+IMovementQueryTweener* IMovementQueryTweener::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(141232d70);
     *((void**)this) = IMovementQueryTweener_vftable;
     IMovementInterface_dtor_15fa0(this);  // src: GUESS (low)

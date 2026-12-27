@@ -63,7 +63,7 @@ struct CombatMagicCasterRestore : public CombatMagicCaster {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD CombatMagicCasterRestore* Construct(CombatInventoryItemMagicT* apMagicItem /* name src: FO4_PDB */);           // sub_140834c00
     SKD_METHOD char CheckStartCast_140834e70(CombatController* apCombatController /* name src: FO4_PDB */); // sub_140834e70
-    SKD_METHOD CombatMagicCasterRestore* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_14083e710
+    SKD_METHOD CombatMagicCasterRestore* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_14083e710
     SKD_METHOD unsigned int CheckStopCast_140834fe0(CombatController* apCombatController /* name src: FO4_PDB */); // sub_140834fe0
     SKD_METHOD long long Unequip(Struct_140835370* combatController /* src: GUESS (low) */);             // sub_140835370
     static SKD_METHOD bool CheckRestoreTarget(CombatController* owner /* src: GUESS (low) */, Actor* target /* src: GUESS (medium) */, unsigned kind /* src: GUESS (medium) */, char useBonus /* src: GUESS (medium) */); // sub_140835240

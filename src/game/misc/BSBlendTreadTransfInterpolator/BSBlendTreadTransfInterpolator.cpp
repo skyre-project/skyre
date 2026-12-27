@@ -279,7 +279,7 @@ bool BSBlendTreadTransfInterpolator::Update1(float time /* src: GUESS (medium) *
 
 // sub_140f6d700  name: BSBlendTreadTransfInterpolator::~BSBlendTreadTransfInterpolator  // src: GUESS (confidence: high) (scalar deleting destructor; resets vtable, calls base NiBlendInterpolator dtor, frees 0x50 bytes whe)
 // sub_140f6d700: BSBlendTreadTransfInterpolator scalar deleting destructor (size 0x50)
-BSBlendTreadTransfInterpolator* BSBlendTreadTransfInterpolator::DeletingDtor_140f6d700(char flags /* src: GUESS (medium) */) {
+BSBlendTreadTransfInterpolator* BSBlendTreadTransfInterpolator::DeletingDtor_140f6d700(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140f6d700);
     // reset the vftable to this class before running the base destructor
     (*(void**)this) = BSBlendTreadTransfInterpolator_vftable;

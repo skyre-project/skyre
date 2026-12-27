@@ -36,7 +36,7 @@ struct ExtraCount : public BSExtraData {
     int32_t pad14;                            // 14  std::int32_t
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD void* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_14017c680
+    SKD_METHOD void* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_14017c680
 };
 
 static_assert(sizeof(ExtraCount) == 0x18, "ExtraCount layout");

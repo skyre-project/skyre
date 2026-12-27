@@ -39,7 +39,7 @@ struct ExtraEnchantment : public BSExtraData {
     uint32_t pad1C;                           // 1C  std::uint32_t
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD ExtraEnchantment* DeletingDtor(char deleteFlags /* src: GUESS (medium) */);       // sub_14017c860
+    SKD_METHOD ExtraEnchantment* DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */);       // sub_14017c860
 };
 
 static_assert(sizeof(ExtraEnchantment) == 0x20, "ExtraEnchantment layout");

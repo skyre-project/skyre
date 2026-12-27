@@ -9,7 +9,7 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 
 // sub_14017d4b0  name: ExtraOwnership::~ExtraOwnership  // src: COMMONLIB (vtable slot 0x0: virtual ~ExtraOwnership() = default)
 // BSExtraData scalar deleting dtor: set vtable; if (flags & 1) free(this, 0x18); return this
-void* ExtraOwnership::DeletingDtor(char flags) {
+void* ExtraOwnership::DeletingDtor(unsigned int flags) {
     SKD_FN(14017d4b0);
     ExtraOwnership* self = this;
     *((void**)self) = BSExtraData_vftable;

@@ -33,7 +33,7 @@ struct IPathingNodeGenerator {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD char AddPathingNode(Struct_1412418c0* arLocation /* name src: FO4_PDB */, float* arTangent /* name src: FO4_PDB */);    // sub_1412418c0
-    SKD_METHOD IPathingNodeGenerator* DeletingDtor(char flags /* src: GUESS (medium) */);  // sub_141243bd0
+    SKD_METHOD IPathingNodeGenerator* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);  // sub_141243bd0
 };
 
 static_assert(sizeof(IPathingNodeGenerator) == 0x10, "IPathingNodeGenerator layout");

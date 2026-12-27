@@ -102,7 +102,7 @@ struct TESClimate : public TESForm {
     SKD_METHOD long long Construct();                   // sub_1402a5900
     SKD_METHOD void Destruct();                         // sub_1402a5980
     SKD_METHOD TESWeather* MakeDefault();               // sub_1402a5c30
-    SKD_METHOD TESClimate* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_1402a5e70
+    SKD_METHOD TESClimate* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1402a5e70
 };
 
 static_assert(sizeof(TESClimate) == 0x80, "TESClimate layout");

@@ -58,7 +58,7 @@ struct NiSphereBV : public NiBoundingVolume {
     SKD_METHOD NiSphereBV* Clone_140f3c1c0();           // sub_140f3c1c0
     SKD_METHOD bool operator==(NiBoundingVolume* kABV /* src: FO4_PDB */ /* name src: FO4_PDB */);    // sub_140f3c270
     SKD_METHOD bool operator!=(void* other /* src: GUESS (medium) */); // sub_140f3c2c0
-    SKD_METHOD NiSphereBV* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_140f3d210
+    SKD_METHOD NiSphereBV* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140f3d210
     SKD_METHOD NiSphereBV* Create_140f3d240();          // sub_140f3d240
     static SKD_METHOD NiSphereBV* CreateFromStream(void* kStream__p); // sub_140f3bd60
     static SKD_METHOD NiSphereBV* ConvertLozengeToSphereBoundingVolume(NiStream* self); // sub_140f3bf20

@@ -402,7 +402,7 @@ bool BSMultiTargetTreadTransfController::TargetIsRequiredType() {
 
 // sub_140f5f6f0  name: BSMultiTargetTreadTransfController::`scalar deleting destructor'  // src: LE_MAP (??_GBSMultiTargetTreadTransfController@@UAEPAXI@Z, matched by vtable slot 0x0 of BSMultiTargetTreadTransfController; was: BSMultiTargetTreadTransfController::~BSMultiTargetTreadTransfController (src: FNV_XBOX_PDB))
 // BSMultiTargetTreadTransfController teardown: reset vtable, release +0x48 and +0x58 arrays, optional free(this).
-BSMultiTargetTreadTransfController* BSMultiTargetTreadTransfController::DeletingDtor(char freeMemory /* src: GUESS (medium) */) {
+BSMultiTargetTreadTransfController* BSMultiTargetTreadTransfController::DeletingDtor(unsigned int freeMemory /* src: GUESS (medium) */) {
     SKD_FN(140f5f6f0);
     (*(void**)this) = BSMultiTargetTreadTransfController_vftable;
     BSBlendTreadTransfInterpolator* blendArr = this->blendInterpsA;  // array with element count stored one slot before (src: GUESS (low))

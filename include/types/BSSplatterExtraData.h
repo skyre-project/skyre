@@ -89,7 +89,7 @@ struct BSSplatterExtraData : public NiExtraData {
     unsigned char _pad_18[0x10];
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BSSplatterExtraData* DeletingDtor(char flag);       // sub_14024dac0
+    SKD_METHOD BSSplatterExtraData* DeletingDtor(unsigned int flag);       // sub_14024dac0
 };
 
 static_assert(sizeof(BSSplatterExtraData) == 0x28, "BSSplatterExtraData layout");

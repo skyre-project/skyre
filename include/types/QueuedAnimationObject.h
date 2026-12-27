@@ -58,7 +58,7 @@ struct QueuedAnimationObject : public QueuedModel {
     SKD_METHOD QueuedAnimationObject* Construct(void* apModel /* name src: FO4_PDB */, unsigned int aePriority /* name src: FO4_PDB */);           // sub_140194a20
     SKD_METHOD char FormatDescription(char* buffer /* src: GUESS (high) */, unsigned int bufferSize /* src: GUESS (high) */);    // sub_140194a70
     SKD_METHOD void UpdateTimestamp();                  // sub_140194ac0
-    SKD_METHOD QueuedAnimationObject* DeletingDtor(unsigned char flags /* src: GUESS (medium) */);  // sub_14019bfd0
+    SKD_METHOD QueuedAnimationObject* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);  // sub_14019bfd0
 };
 
 static_assert(sizeof(QueuedAnimationObject) == 0x98, "QueuedAnimationObject layout");

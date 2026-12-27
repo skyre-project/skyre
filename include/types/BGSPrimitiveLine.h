@@ -34,7 +34,7 @@ struct BGSPrimitiveLine : public BGSPrimitiveBox {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void SetRadii(float* extents /* src: GUESS (medium) */);   // sub_140213710
-    SKD_METHOD BGSPrimitiveLine* DeletingDtor(char flags);       // sub_140213a20
+    SKD_METHOD BGSPrimitiveLine* DeletingDtor(unsigned int flags);       // sub_140213a20
 };
 
 static_assert(sizeof(BGSPrimitiveLine) == 0x18, "BGSPrimitiveLine layout");

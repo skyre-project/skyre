@@ -65,7 +65,7 @@ struct CombatMagicCaster : public CombatObject {
     SKD_METHOD __int64 Destruct();                      // sub_140833480
     SKD_METHOD bool CheckTargetValid(Actor* refSrc /* src: GUESS (low) */, long long* target__p /* src: GUESS (medium) */); // sub_140833780
     SKD_METHOD bool CheckTargetValid(void* combatController /* src: GUESS (medium) */);           // sub_140833b00
-    SKD_METHOD CombatMagicCaster* DeletingDtor(char freeFlag /* src: GUESS (medium) */);       // sub_14084d930
+    SKD_METHOD CombatMagicCaster* DeletingDtor(unsigned int freeFlag /* src: GUESS (medium) */);       // sub_14084d930
     SKD_METHOD CombatMagicCaster* Construct(volatile long* apMagicItem /* name src: FO4_PDB */);           // sub_140833410
     static SKD_METHOD char CheckCost(CombatController* self, CombatInventoryItemMagicT* item /* src: GUESS (medium) */); // sub_140833660
     static SKD_METHOD char CheckAlreadyCast(Actor* self, MagicItem* target /* src: GUESS (high) */); // sub_1408338f0

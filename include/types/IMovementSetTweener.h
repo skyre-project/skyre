@@ -33,7 +33,7 @@ struct IMovementSetTweener : public IMovementInterface {
     // flat union member was: const IMovementSetTweener_vtbl* vtbl;         // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD IMovementSetTweener* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_141232db0
+    SKD_METHOD IMovementSetTweener* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_141232db0
 };
 
 static_assert(sizeof(IMovementSetTweener) == 0x8, "IMovementSetTweener layout");

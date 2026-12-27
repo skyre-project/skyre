@@ -2131,7 +2131,7 @@ void BSLightingShader::RestoreGeometry(BSRenderPass* currentPass__p /* src: COMM
 
 // sub_14154cf20  name: BSLightingShader::~BSLightingShader  // src: COMMONLIB (vtable slot 0x0: ~BSShader() override)
 // sub_14154cf20: BSLightingShader-style ctor; sets 3 vtables, 14 flag inits, global/member setup, optional tail dtor on bit0 of a2.
-BSLightingShader* BSLightingShader::DeletingDtor(char freeOnDelete /* src: GUESS (medium) */) {
+BSLightingShader* BSLightingShader::DeletingDtor(unsigned int freeOnDelete /* src: GUESS (medium) */) {
     SKD_FN(14154cf20);
     // primary vtable, then the two secondary interface vtables
     (*(void**)this) = BSLightingShader_vftable;

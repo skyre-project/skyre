@@ -52,7 +52,7 @@ struct NavMeshSearchFlee : public AStarSearch {
     SKD_METHOD __int64 SetNodeData(char* record /* src: GUESS (medium) */, char* mesh__p /* src: GUESS (medium) */, unsigned short triIndex /* src: GUESS (medium) */);   // sub_1404ed3f0
     SKD_METHOD char GetNodeConnections(char* cursor /* src: GUESS (low) */, unsigned int* out_list /* src: GUESS (low) */);      // sub_1404ed500
     SKD_METHOD bool IsGoalNode(char* node /* src: GUESS (medium) */);         // sub_1404edbb0
-    SKD_METHOD NavMeshSearchFlee* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_1404eddb0
+    SKD_METHOD NavMeshSearchFlee* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1404eddb0
     SKD_METHOD bool BuildNodePath(long long* goalRef /* src: GUESS (medium) */, void* query__p, NavmeshPathResult* outResult /* src: GUESS (low) */, Struct_1404f01e0* outExtra /* src: GUESS (low) */); // sub_1404ecf40
 };
 

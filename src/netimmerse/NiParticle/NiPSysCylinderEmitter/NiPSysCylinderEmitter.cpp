@@ -197,7 +197,7 @@ int NiPSysCylinderEmitter::ComputeVolumeInitialPositionAndVelocity(float* kEmitt
 }
 
 // sub_140f9fa10  name: NiPSysCylinderEmitter::~NiPSysCylinderEmitter  // src: FNV_XBOX_PDB (vtable slot 0x0 of NiPSysCylinderEmitter, by order between named slots)
-NiPSysCylinderEmitter* NiPSysCylinderEmitter::DeletingDtor(char flags) {
+NiPSysCylinderEmitter* NiPSysCylinderEmitter::DeletingDtor(unsigned int flags) {
     SKD_FN(140f9fa10);
     this->Destruct();
     if ((flags & 1) != 0)

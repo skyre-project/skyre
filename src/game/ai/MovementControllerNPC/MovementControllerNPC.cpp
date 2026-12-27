@@ -2318,7 +2318,7 @@ unsigned int MovementControllerNPC::MessageDelivered(MovementMessageMovementType
 
 // sub_14079a7b0  name: MovementControllerNPC::~MovementControllerNPC  // src: COMMONLIB (vtable slot 0x0: ~MovementControllerNPC() override)
 // sub_14079a7b0: calls sub_140794e70(this); if (flags & 1) releases this with size 0x1d0; returns this.
-MovementControllerNPC* MovementControllerNPC::DeletingDtor(char a2) {
+MovementControllerNPC* MovementControllerNPC::DeletingDtor(unsigned int a2) {
     SKD_FN(14079a7b0);
     this->Shutdown();
     if ((a2 & 1) != 0)

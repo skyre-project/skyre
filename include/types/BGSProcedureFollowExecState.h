@@ -70,7 +70,7 @@ struct BGSProcedureFollowExecState : public BGSTypedItem {
     SKD_METHOD void LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (medium) */); // sub_14046ff60
     SKD_METHOD unsigned int InitLoadGame(Struct_140470370* apLoadGameBuffer /* name src: FO4_PDB */);           // sub_140470370
     SKD_METHOD void ProcessLow(char** context /* src: GUESS (medium) */, char a3);           // sub_140471dd0
-    SKD_METHOD BGSProcedureFollowExecState* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_140472500
+    SKD_METHOD BGSProcedureFollowExecState* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140472500
     SKD_METHOD void Process(Struct_14045c070* actorHolder /* src: GUESS (low) */, unsigned char mode /* src: GUESS (low) */); // sub_14046fbc0
     SKD_METHOD void ProcessHigh(Struct_1404797c0* ctx, char forceFlag /* src: GUESS (low) */); // sub_1404703c0
     SKD_METHOD Struct_14046f7f0* Construct_14046f7f0(); // sub_14046f7f0

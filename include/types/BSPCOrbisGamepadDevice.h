@@ -65,7 +65,7 @@ struct BSPCOrbisGamepadDevice : public BSPCGamepadDeviceDelegate {
     float currentRY;                          // 1F4
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BSPCOrbisGamepadDevice* DeletingDtor(char a2);       // sub_140e123f0
+    SKD_METHOD BSPCOrbisGamepadDevice* DeletingDtor(unsigned int a2);       // sub_140e123f0
     SKD_METHOD float* ApplyThumbstickDeadzone(long long thumbX /* src: GUESS (medium) */, long long thumbY /* src: GUESS (medium) */, float rampMin /* src: GUESS (medium) */, float rampMax /* src: GUESS (medium) */, float* outX /* src: GUESS (medium) */, float* outY /* src: GUESS (medium) */); // sub_140cfbbf0
 };
 

@@ -35,7 +35,7 @@ struct ExtraRadius : public BSExtraData {
     uint32_t pad14;                           // 14  std::uint32_t
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD void** DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_14017d6f0
+    SKD_METHOD void** DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_14017d6f0
 };
 
 static_assert(sizeof(ExtraRadius) == 0x18, "ExtraRadius layout");

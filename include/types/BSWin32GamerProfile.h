@@ -35,7 +35,7 @@ struct BSWin32GamerProfile : public BSGamerProfile {
     // flat union member was: const BSWin32GamerProfile_vtbl* vtbl;         // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BSWin32GamerProfile* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_140cfad30
+    SKD_METHOD BSWin32GamerProfile* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140cfad30
     static SKD_METHOD long long* GetSingleton();        // sub_140cfac80
 };
 

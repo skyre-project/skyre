@@ -37,7 +37,7 @@ struct ExtraSoul : public BSExtraData {
     uint32_t pad14;                           // 14  std::uint32_t
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD ExtraSoul* DeletingDtor(char flag);       // sub_14018fc20
+    SKD_METHOD ExtraSoul* DeletingDtor(unsigned int flag);       // sub_14018fc20
 };
 
 static_assert(sizeof(ExtraSoul) == 0x18, "ExtraSoul layout");

@@ -45,7 +45,7 @@ struct IAnimationStreamWrite {
     // flat union member was: const IAnimationStreamWrite_vtbl* vtbl;       // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD IAnimationStreamWrite* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_1402fe320
+    SKD_METHOD IAnimationStreamWrite* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1402fe320
 };
 
 static_assert(sizeof(IAnimationStreamWrite) == 0x8, "IAnimationStreamWrite layout");

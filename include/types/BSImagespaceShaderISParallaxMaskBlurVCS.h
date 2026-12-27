@@ -51,7 +51,7 @@ struct BSImagespaceShaderISParallaxMaskBlurVCS : public BSImagespaceShader {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BSImagespaceShaderISParallaxMaskBlurVCS* BSImagespaceShader_1414ff030(); // sub_1414ff030
-    SKD_METHOD BSImagespaceShaderISParallaxMaskBlurVCS* DeletingDtor(char flags /* src: GUESS (high) (tested as flags&1 in comment) */);       // sub_141508c50
+    SKD_METHOD BSImagespaceShaderISParallaxMaskBlurVCS* DeletingDtor(unsigned int flags /* src: GUESS (high) (tested as flags&1 in comment) */);       // sub_141508c50
 };
 
 static_assert(sizeof(BSImagespaceShaderISParallaxMaskBlurVCS) == 0x1A8, "BSImagespaceShaderISParallaxMaskBlurVCS layout");

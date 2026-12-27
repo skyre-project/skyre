@@ -15,7 +15,7 @@ bool DeathStopHandler::executeHandler(void* obj /* src: GUESS (medium) */) {
 }
 
 // sub_1407d3c70  name: DeathStopHandler::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IHandlerFunctor<Actor,BSFixedStringCI>; the LE vtable of the class has the same number of slots and this function there; 21 of 21 other sourced functions in this slot have the name)
-DeathStopHandler* DeathStopHandler::DeletingDtor(char flags /* src: GUESS (low) */) {
+DeathStopHandler* DeathStopHandler::DeletingDtor(unsigned int flags /* src: GUESS (low) */) {
     SKD_FN(1407d3c70);
     *((void**)this) = IHandlerFunctor_Actor_BSFixedStringCI_vftable;
     // flag bit 0 requests a follow-up call with size/tag 0x10

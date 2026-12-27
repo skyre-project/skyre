@@ -61,7 +61,7 @@ char NPCAttachHandler::executeHandler(Struct_1407cee40* refr /* src: GUESS (medi
 
 // sub_1407d43c0  name: NPCAttachHandler::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IHandlerFunctor<Actor,BSFixedStringCI>; the LE vtable of the class has the same number of slots and this function there; 21 of 21 other sourced functions in this slot have the name)
 // Scalar deleting destructor for IHandlerFunctor<Actor,BSFixedStringCI>: sets vptr, optionally frees (16 bytes), returns this.
-NPCAttachHandler* NPCAttachHandler::DeletingDtor(char flags /* src: GUESS (medium) */) {
+NPCAttachHandler* NPCAttachHandler::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1407d43c0);
     *(void**)this = IHandlerFunctor_Actor_BSFixedStringCI_vftable;
     // bit 0 of flags selects whether the object storage is freed

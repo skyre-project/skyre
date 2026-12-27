@@ -33,7 +33,7 @@ bool TESRegionData::LoadDataHeader(const uint8_t* src /* src: GUESS (medium) */)
 
 // sub_14024ff20  name: TESRegionData::~TESRegionData  // src: COMMONLIB (vtable slot 0x0: virtual ~TESRegionData())
 // TESRegionData scalar deleting destructor: set vtable, optionally free (size 0x10), return this.
-TESRegionData* TESRegionData::DeletingDtor(char flags /* src: GUESS (medium) */) {
+TESRegionData* TESRegionData::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14024ff20);
     *(void**)this = TESRegionData_vftable;
     // bit 0 requests freeing the object (sized 0x10)

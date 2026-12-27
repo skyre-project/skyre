@@ -308,7 +308,7 @@ void* TESRegionDataObjects::CreateAndInit(TESRegionData* apRegionData /* src: FO
 
 // sub_140252b10  name: TESRegionDataObjects::`scalar deleting destructor'  // src: FO4_PDB (TESRegionDataObjects::`scalar deleting destructor', vtable sim 0.82)
 // sub_140252b10: TESRegionDataObjects-style dtor: set vtable, release child at +0x10, base dtor, optional free (0x20 bytes).
-TESRegionDataObjects* TESRegionDataObjects::DeletingDtor(char freeFlag /* src: GUESS (medium) */) {
+TESRegionDataObjects* TESRegionDataObjects::DeletingDtor(unsigned int freeFlag /* src: GUESS (medium) */) {
     SKD_FN(140252b10);
     (*(void**)this) = TESRegionDataObjects_vftable;
     TESRegionObjectList* objectList = this->objects;  // src: GUESS (medium) child released below

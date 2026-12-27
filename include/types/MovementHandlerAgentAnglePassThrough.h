@@ -44,7 +44,7 @@ struct MovementHandlerAgentAnglePassThrough : public MovementHandlerAgent {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD MovementHandlerAgentAnglePassThrough* Construct(); // sub_14122c190
     SKD_METHOD void* UpdateSmallDelta(Struct_14122c2a0* dst /* src: GUESS (medium) */); // sub_14122c2a0
-    SKD_METHOD MovementHandlerAgentAnglePassThrough* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_14122c360
+    SKD_METHOD MovementHandlerAgentAnglePassThrough* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_14122c360
 };
 
 static_assert(sizeof(MovementHandlerAgentAnglePassThrough) == 0x20, "MovementHandlerAgentAnglePassThrough layout");

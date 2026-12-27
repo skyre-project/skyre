@@ -16,7 +16,7 @@ extern "C" long DAT_14331c620;
 extern "C" void BSFixedString_Release(void* str);
 
 // sub_140ef3ea0  name: NiTexture::~NiTexture  // src: COMMONLIB (vtable slot 0x0: ~NiObject() override = default)
-NiTexture* NiTexture::DeletingDtor(unsigned char a2) {
+NiTexture* NiTexture::DeletingDtor(unsigned int a2) {
     SKD_FN(140ef3ea0);
     NiTexture_dtor_f3d50(this);
     if (a2 & 1)

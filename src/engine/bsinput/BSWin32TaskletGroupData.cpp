@@ -98,7 +98,7 @@ void BSWin32TaskletGroupData::ForceProcess(float seconds /* src: GUESS (high) */
 // sub_140ec5c30 -- BSWin32TaskletGroupData scalar-deleting destructor: same body as sub_140ec5ad0
 // (drain if not idle, delete CS, close semaphore, base dtor sub_140ec3cb0) then free the 0x50-byte
 // object when bit 0 of the flags is set.
-BSWin32TaskletGroupData* BSWin32TaskletGroupData::DeletingDtor(unsigned char flags /* src: GUESS (medium) */) {
+BSWin32TaskletGroupData* BSWin32TaskletGroupData::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140ec5c30);
     Group* self /* src: GUESS (high) */ = (Group*)this;
     self->Group::~Group();

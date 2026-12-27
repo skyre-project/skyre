@@ -357,7 +357,7 @@ NiPSysBoundUpdateModifier* NiPSysBoundUpdateModifier::Construct_140fa8550() {
 
 // sub_140fa8e80  name: NiPSysBoundUpdateModifier::`scalar deleting destructor'  // src: LE_MAP (??_GNiPSysBoundUpdateModifier@@UAEPAXI@Z, matched by vtable slot 0x0 of NiPSysBoundUpdateModifier; was: NiPSysBoundUpdateModifier::~NiPSysBoundUpdateModifier (src: FNV_XBOX_PDB))
 // sub_140fa8e80: NiPSysBoundUpdateModifier ctor-style body; optional free when a2&1.
-NiPSysBoundUpdateModifier* NiPSysBoundUpdateModifier::DeletingDtor(char deleteFlags /* src: GUESS (medium) */) {
+NiPSysBoundUpdateModifier* NiPSysBoundUpdateModifier::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(140fa8e80);
     (*(void**)this) = NiPSysBoundUpdateModifier_vftable;
     Opaque_140fa8060_heap* block = (Opaque_140fa8060_heap*)this->skipBounds;  // src: GUESS (low)

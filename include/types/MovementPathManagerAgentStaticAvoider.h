@@ -83,7 +83,7 @@ struct MovementPathManagerAgentStaticAvoider : public MovementPathManagerAgent, 
     SKD_METHOD char SetTriggerPathFailure(unsigned char newState /* src: GUESS (low) */); // sub_14121d0f0
     SKD_METHOD long long SaveGame(PathingStreamSaveGame* archive /* src: GUESS (medium) */); // sub_14121d140
     SKD_METHOD long long LoadGame(PathingStreamLoadGame* pathingStreamLoadGame /* src: GUESS (medium) */); // sub_14121d210
-    SKD_METHOD MovementPathManagerAgentStaticAvoider* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_14121d370
+    SKD_METHOD MovementPathManagerAgentStaticAvoider* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_14121d370
     SKD_METHOD long long Destruct_14121c510();          // sub_14121c510
     SKD_METHOD void ClearPath();                        // sub_14121cff0
     SKD_METHOD bool GetHadTimeToFindErrors_14121d070(); // sub_14121d070

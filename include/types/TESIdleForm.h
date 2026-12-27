@@ -118,7 +118,7 @@ struct TESIdleForm : public TESForm {
     SKD_METHOD long long CreateDuplicateForm(long long createEditorID /* src: GUESS (high) */, Opaque_1403b6ce0_copyMap* copyMap /* src: GUESS (high) */);           // sub_1403b6ce0
     SKD_METHOD long long InitItemImpl_1403b7240();      // sub_1403b7240
     SKD_METHOD char* GetIdleToPlay(void* arg, int* skip);       // sub_1403b78d0
-    SKD_METHOD TESIdleForm* DeletingDtor(char a2);       // sub_1403b8200
+    SKD_METHOD TESIdleForm* DeletingDtor(unsigned int a2);       // sub_1403b8200
     SKD_METHOD NiFormArray* CreateChildArray();         // sub_1403b8240
     SKD_METHOD long long Destruct();                    // sub_1403b8400
     SKD_METHOD void VisitIdleTree(char* ctx /* src: GUESS (low) */); // sub_1403ba220

@@ -131,7 +131,7 @@ struct BSTempEffectParticle : public BSTempEffect {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BSTempEffectParticle* Construct();           // sub_1404ae570
     SKD_METHOD bool CheckAttachParticleObject();        // sub_1404af5c0
-    SKD_METHOD BSTempEffectParticle* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_1404b03b0
+    SKD_METHOD BSTempEffectParticle* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1404b03b0
     SKD_METHOD bool StopSounds();                       // sub_1404afa60
     SKD_METHOD void** Destruct_1404ae770();             // sub_1404ae770
     SKD_METHOD void Init();                             // sub_1404aee40

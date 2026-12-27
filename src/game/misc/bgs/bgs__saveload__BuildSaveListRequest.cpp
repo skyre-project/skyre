@@ -6,7 +6,7 @@ extern "C" void operator_delete_sized(void*);  // 1415a743c
 
 // sub_140991560  name: bgs::saveload::BuildSaveListRequest::~BuildSaveListRequest  // src: GUESS (confidence: medium) (calls a destructor-like routine on self, then conditionally frees memory on flag bit 0 scalar deleti)
 // Calls sub_140632b80(this); if (flag & 1) calls sub_1415a743c(); returns this.
-bgs__saveload__BuildSaveListRequest* bgs__saveload__BuildSaveListRequest::Destruct_140991560(char flags /* src: GUESS (medium) */) {
+bgs__saveload__BuildSaveListRequest* bgs__saveload__BuildSaveListRequest::Destruct_140991560(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140991560);
     this->SaveOperationRequest();
     if (flags & 1)

@@ -164,7 +164,7 @@ __int64 BGSSceneAction::EndAction() {
 
 // sub_1403ab190  name: BGSSceneAction::~BGSSceneAction  // src: COMMONLIB (vtable slot 0x0: virtual ~BGSSceneAction())
 // sub_1403ab190: scalar deleting dtor for BGSSceneAction (sets vptr, frees if flag bit 0 set)
-BGSSceneAction* BGSSceneAction::DeletingDtor(char flags /* src: GUESS (high) */) {
+BGSSceneAction* BGSSceneAction::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(1403ab190);
     // Reset the vptr to the BGSSceneAction vtable before any free.
     *((void**)this) = BGSSceneAction_vftable;

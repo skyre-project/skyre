@@ -35,7 +35,7 @@ struct ExtraCollisionData : public BSExtraData {
     CollisionData* collisionData;             // 10
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD void* DeletingDtor(char freeFlags /* src: GUESS (medium) */);       // sub_14017c610
+    SKD_METHOD void* DeletingDtor(unsigned int freeFlags /* src: GUESS (medium) */);       // sub_14017c610
     SKD_METHOD void** Destruct();                       // sub_140186630
     SKD_METHOD unsigned int IsNotEqual_140186670(BSExtraData* rhs); // sub_140186670
 };

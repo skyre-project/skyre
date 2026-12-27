@@ -130,7 +130,7 @@ struct BGSArtObject : public TESBoundObject, public TESModelTextureSwap {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BGSArtObject* Construct();               // sub_14025cd90
     SKD_METHOD void Destruct();                         // sub_14025cdf0
-    SKD_METHOD BGSArtObject* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_14025d700
+    SKD_METHOD BGSArtObject* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_14025d700
 };
 
 static_assert(sizeof(BGSArtObject) == 0x70, "BGSArtObject layout");

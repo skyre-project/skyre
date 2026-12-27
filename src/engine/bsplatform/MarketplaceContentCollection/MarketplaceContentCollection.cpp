@@ -481,7 +481,7 @@ void MarketplaceContentCollection::DispatchContentEvent(char flag /* src: GUESS 
 }
 
 // sub_140590c60  name: MarketplaceContentCollection::~MarketplaceContentCollection  // src: GUESS (confidence: high) (resets vtable, releases refcounted entry array, calls base dtor sub_140586790, frees self when flag )
-MarketplaceContentCollection* MarketplaceContentCollection::DeletingDtor(char freeMemory /* src: GUESS (medium) */) {
+MarketplaceContentCollection* MarketplaceContentCollection::DeletingDtor(unsigned int freeMemory /* src: GUESS (medium) */) {
     SKD_FN(140590c60);
     (*(void**)this) = MarketplaceContentCollection_vftable;
     Struct_140590c60_entries* entries = (Struct_140590c60_entries*)(*(uint64_t*)this->unkC8);  // src: GUESS (low)

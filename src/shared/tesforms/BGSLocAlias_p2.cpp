@@ -24,7 +24,7 @@ extern "C" __declspec(dllimport) void __cdecl _invalid_parameter_noinfo(void);
 
 // sub_140392cb0  name: BGSLocAlias::~BGSLocAlias  // src: COMMONLIB (vtable slot 0x0: ~BGSLocAlias() override)
 // BGSLocAlias scalar deleting dtor: unlink from global alias hash table, base dtor, optional free.
-BGSLocAlias* BGSLocAlias::DeletingDtor(char releaseMemory /* src: GUESS (medium) */) {
+BGSLocAlias* BGSLocAlias::DeletingDtor(unsigned int releaseMemory /* src: GUESS (medium) */) {
     SKD_FN(140392cb0);
     TESCondition* aliasList;  // src: GUESS (medium)
     Struct_140392450* bucketNode;  // src: GUESS (medium)

@@ -15,7 +15,7 @@ extern "C" unsigned DAT_1431ec808;
 extern "C" int BSCRC32_GenerateCRC_e2240(void* out, const char* s, int mode);  // 140ce2240
 
 // sub_1404726d0  name: MovementParameters::`scalar deleting destructor'  // src: LE_MAP (??_GMovementParameters@@UAEPAXI@Z, matched by vtable slot 0x0 of MovementParameters)
-MovementParameters* MovementParameters::DeletingDtor(char deleteFlags /* src: GUESS (high) */) {
+MovementParameters* MovementParameters::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(1404726d0);
     // Install this class's vtable before any teardown runs.
     *(char**)this = IMovementParameters_vftable;

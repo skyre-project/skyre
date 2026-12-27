@@ -176,7 +176,7 @@ struct ShaderReferenceEffect : public ReferenceEffect {
     SKD_METHOD bool DetachImpl_1405e0000();             // sub_1405e0000
     SKD_METHOD void StartParticleShaders();             // sub_1405e07b0
     SKD_METHOD BSParticleShaderObjectEmitter* CreateEmitter(BSShaderProperty* dest /* src: GUESS (low) */); // sub_1405e1440
-    SKD_METHOD ShaderReferenceEffect* DeletingDtor(char a2);       // sub_1405e2100
+    SKD_METHOD ShaderReferenceEffect* DeletingDtor(unsigned int a2);       // sub_1405e2100
     SKD_METHOD void ClearTextureRequests();             // sub_1405e0350
     SKD_METHOD void RequestTexture(TESTexture* request /* src: GUESS (low) */, void* target /* src: GUESS (low) */);      // sub_1405e03e0
     SKD_METHOD bool CheckTextures();                    // sub_1405e05e0

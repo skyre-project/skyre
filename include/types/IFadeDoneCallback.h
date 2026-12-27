@@ -31,7 +31,7 @@ struct IFadeDoneCallback : public BSIntrusiveRefCounted {
     unsigned char _pad_C[0x4];
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD IFadeDoneCallback* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_1402857c0
+    SKD_METHOD IFadeDoneCallback* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1402857c0
 };
 
 static_assert(sizeof(IFadeDoneCallback) == 0x10, "IFadeDoneCallback layout");

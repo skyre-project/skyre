@@ -7,7 +7,7 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 
 // sub_140eae960  name: NiAllocator::~NiAllocator  // src: COMMONLIB (vtable slot 0x0: virtual ~NiAllocator())
 // NiAllocator scalar deleting dtor: set vtable, optionally free (sized 8), return this.
-NiAllocator* NiAllocator::DeletingDtor(char flags /* src: GUESS (medium) */) {
+NiAllocator* NiAllocator::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140eae960);
     *((void**)this) = NiAllocator_vftable;
     if ((flags & 1) != 0)

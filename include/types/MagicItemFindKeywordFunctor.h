@@ -34,7 +34,7 @@ struct MagicItemFindKeywordFunctor : public MagicItemFindFunctor {
     BGSKeyword* keyword;                      // 18
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD MagicItemFindKeywordFunctor* DeletingDtor(unsigned char flags);       // sub_140152790
+    SKD_METHOD MagicItemFindKeywordFunctor* DeletingDtor(unsigned int flags);       // sub_140152790
 };
 
 static_assert(sizeof(MagicItemFindKeywordFunctor) == 0x20, "MagicItemFindKeywordFunctor layout");

@@ -135,7 +135,7 @@ struct BSBlendTreadTransfInterpolator : public NiBlendInterpolator {
     SKD_METHOD long long DeletingDtor_140f5f650(int a2); // sub_140f5f650
     SKD_METHOD BSBlendTreadTransfInterpolator* Construct();           // sub_140f6d010
     SKD_METHOD bool Update1(float time /* src: GUESS (medium) */, Opaque_140f6d060_interpTarget* interpTarget /* src: GUESS (low) */, Struct_140f6d060* outTransform /* src: GUESS (medium) */); // sub_140f6d060
-    SKD_METHOD BSBlendTreadTransfInterpolator* DeletingDtor_140f6d700(char flags /* src: GUESS (medium) */); // sub_140f6d700
+    SKD_METHOD BSBlendTreadTransfInterpolator* DeletingDtor_140f6d700(unsigned int flags /* src: GUESS (medium) */); // sub_140f6d700
     SKD_METHOD char Update_140f6d4c0(float time /* src: GUESS (medium) */, NiObjectNET* interpTarget /* src: GUESS (medium) */, unsigned* outSentinels /* src: GUESS (low) */); // sub_140f6d4c0
     SKD_METHOD void* CreateClone_140f6cf00(NiCloningProcess* cloningProcess); // sub_140f6cf00
     SKD_METHOD unsigned int CopyMembers_140f6cfe0(BSBlendTreadTransfInterpolator* pkDest /* name src: FO4_PDB */, void* kCloning__p); // sub_140f6cfe0

@@ -116,7 +116,7 @@ void BGSQueuedTerrainInitialLoad::Complete() {
 
 // sub_14051c3e0  name: BGSQueuedTerrainInitialLoad::~BGSQueuedTerrainInitialLoad  // src: GUESS (confidence: medium) (sets vtable at entry, optional sized delete via freeSelf flag, releases refcounted member at +0x18)
 // BGSQueuedTerrainUpdate release: CAS-decrement refcount at +0xC, free on last ref, set vtable, optional delete.
-BGSQueuedTerrainInitialLoad* BGSQueuedTerrainInitialLoad::DeletingDtor(char freeSelf /* src: GUESS (medium) */) {
+BGSQueuedTerrainInitialLoad* BGSQueuedTerrainInitialLoad::DeletingDtor(unsigned int freeSelf /* src: GUESS (medium) */) {
     SKD_FN(14051c3e0);
     Struct_14051ad70* refObj = this->newChunk;  // src: GUESS (medium)
     long refCount;  // src: GUESS (medium)

@@ -358,7 +358,7 @@ long long bhkCylinderShape::SaveBinary_1410afda0(NiStream* stream /* src: GUESS 
 
 // sub_1410b05a0  name: bhkCylinderShape::~bhkCylinderShape  // src: FNV_XBOX_PDB (vtable slot 0x0 of bhkCylinderShape, by order between named slots)
 // bhkCylinderShape scalar deleting destructor: vtable set, base dtor, counter--, optional free(0x28).
-bhkCylinderShape* bhkCylinderShape::DeletingDtor_1410b05a0(unsigned char flags) {
+bhkCylinderShape* bhkCylinderShape::DeletingDtor_1410b05a0(unsigned int flags) {
     SKD_FN(1410b05a0);
     try {
         (*(void**)this) = bhkCylinderShape_vftable;  // reset vtable to this class before base dtor

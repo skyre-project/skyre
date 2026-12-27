@@ -8,7 +8,7 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 extern "C" bool BSTAlignedHeapArrayAllocatorBase_Reallocate(void* p, unsigned char k, unsigned int a, int b, int c, int d, int e);  // 140ce12e0
 
 // sub_1410ddf00  name: BSTAlignedHeapArrayAllocator<16>::AllocatorFunctor::`scalar deleting destructor'  // src: FO4_PDB (BSTAlignedHeapArrayAllocator<16>::AllocatorFunctor::`scalar deleting destructor', vtable sim 0.73)
-void* AllocatorFunctor::DeletingDtor(char flags /* src: GUESS (medium) */) {
+void* AllocatorFunctor::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1410ddf00);
     BSTArrayBase__IAllocatorFunctor* self /* src: GUESS (high) */ = (BSTArrayBase__IAllocatorFunctor*)this;
     // Store the vtable pointer first; bit 0 of flags requests freeing the object.

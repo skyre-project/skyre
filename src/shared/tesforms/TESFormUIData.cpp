@@ -7,7 +7,7 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 extern "C" char DAT_1418eec18[];
 
 // sub_14098d900  name: TESFormUIData::~TESFormUIData  // src: COMMONLIB (vtable slot 0x0: virtual ~IUIMessageData() = default)
-void** TESFormUIData::DeletingDtor(char flags /* src: GUESS (medium) */) {
+void** TESFormUIData::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14098d900);
     TESFormUIData* self /* src: GUESS (high) */ = this;
     // reset the vtable pointer to the base class vtable

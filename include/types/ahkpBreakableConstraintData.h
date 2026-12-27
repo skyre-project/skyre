@@ -46,7 +46,7 @@ struct ahkpBreakableConstraintData : public hkpBreakableConstraintData {
     // flat union member was: const ahkpBreakableConstraintData_vtbl* vtbl; // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD ahkpBreakableConstraintData* DeletingDtor(unsigned char flags /* src: GUESS (medium) */);       // sub_1410bc700
+    SKD_METHOD ahkpBreakableConstraintData* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1410bc700
 };
 
 static_assert(sizeof(ahkpBreakableConstraintData) == 0x48, "ahkpBreakableConstraintData layout");

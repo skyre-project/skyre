@@ -113,7 +113,7 @@ struct bhkPrismaticConstraint : public bhkConstraint {
     // flat union member was: const bhkPrismaticConstraint_vtbl* vtbl;      // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD bhkPrismaticConstraint* DeletingDtor(char a2);       // sub_1403f9390
+    SKD_METHOD bhkPrismaticConstraint* DeletingDtor(unsigned int a2);       // sub_1403f9390
     SKD_METHOD void* Destruct();                        // sub_141092c20
     SKD_METHOD bhkPrismaticConstraint* CreateClone(long long resolveArg /* src: GUESS (low) */); // sub_141092d30
     SKD_METHOD bhkSerializable* GetOrCreateCinfo(bool* outIsNull /* src: GUESS (medium) */); // sub_141092e30

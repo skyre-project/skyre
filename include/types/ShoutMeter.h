@@ -38,7 +38,7 @@ struct ShoutMeter : public HUDMeter {
     uint32_t unk4C;                           // 4C  std::uint32_t
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD ShoutMeter* DeletingDtor(char flags /* src: GUESS (high) */);       // sub_14093c1c0
+    SKD_METHOD ShoutMeter* DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_14093c1c0
 };
 
 static_assert(sizeof(ShoutMeter) == 0x50, "ShoutMeter layout");

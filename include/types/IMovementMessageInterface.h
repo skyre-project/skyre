@@ -33,7 +33,7 @@ struct IMovementMessageInterface : public IMovementInterface {
     // flat union member was: const IMovementMessageInterface_vtbl* vtbl;   // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD IMovementMessageInterface* DeletingDtor(char deleteFlags /* src: GUESS (medium) */);       // sub_14079a6b0
+    SKD_METHOD IMovementMessageInterface* DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */);       // sub_14079a6b0
 };
 
 static_assert(sizeof(IMovementMessageInterface) == 0x8, "IMovementMessageInterface layout");

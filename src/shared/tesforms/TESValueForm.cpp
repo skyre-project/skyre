@@ -76,7 +76,7 @@ TESForm* TESValueForm::SetFormValue(int value /* src: GUESS (medium) */) {
 
 // sub_1401f36d0  name: TESValueForm::~TESValueForm  // src: COMMONLIB (vtable slot 0x0: ~TESValueForm() override)
 // sub_1401f36d0: BaseFormComponent scalar deleting dtor (set vptr; if (flags&1) free(this, 16); return this)
-TESValueForm* TESValueForm::DeletingDtor(char flags /* src: GUESS (high) */) {
+TESValueForm* TESValueForm::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(1401f36d0);
     *(void**)this = BaseFormComponent_vftable;
     // bit 0 set: the deleting variant owns the allocation, so release it (size 16)

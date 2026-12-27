@@ -67,7 +67,7 @@ struct ExtraDecalGroup_14018c0c0 : BaseExtra {
 
 // sub_14017c710  name: ExtraDecalGroup::~ExtraDecalGroup  // src: COMMONLIB (vtable slot 0x0: ~ExtraDecalGroup() override)
 // sub_14017c710: calls sub_14018c0c0(a1); if (a2 & 1) sub_1415a743c(a1, 0x18); returns a1.
-void* ExtraDecalGroup::DeletingDtor(char flags /* src: GUESS (medium) */) {
+void* ExtraDecalGroup::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14017c710);
     ExtraDecalGroup* self /* src: GUESS (high) */ = this;
     self->Destruct();

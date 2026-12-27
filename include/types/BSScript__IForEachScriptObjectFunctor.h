@@ -25,7 +25,7 @@ struct BSScript__IForEachScriptObjectFunctor {
     // flat union member was: const BSScript__IForEachScriptObjectFunctor_vtbl* vtbl; // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BSScript__IForEachScriptObjectFunctor* Destruct_1403405b0(char shouldFree /* src: GUESS (high) */); // sub_1403405b0
+    SKD_METHOD BSScript__IForEachScriptObjectFunctor* Destruct_1403405b0(unsigned int shouldFree /* src: GUESS (high) */); // sub_1403405b0
 };
 
 static_assert(sizeof(BSScript__IForEachScriptObjectFunctor) == 0x8, "BSScript__IForEachScriptObjectFunctor layout");

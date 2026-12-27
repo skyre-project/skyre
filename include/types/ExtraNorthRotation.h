@@ -34,7 +34,7 @@ struct ExtraNorthRotation : public BSExtraData {
     uint32_t pad14;                           // 14  std::uint32_t
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD ExtraNorthRotation* DeletingDtor(char flags /* src: GUESS (high) */);       // sub_14017d380
+    SKD_METHOD ExtraNorthRotation* DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_14017d380
 };
 
 static_assert(sizeof(ExtraNorthRotation) == 0x18, "ExtraNorthRotation layout");

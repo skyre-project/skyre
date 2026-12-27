@@ -34,7 +34,7 @@ struct BSCylinderConstructor : public BSShapeConstructor {
     uint32_t sliceCount;                      // 14  std::uint32_t  // src: GUESS (confidence: high) (loop bound for the slices around the generated cylinder)
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BSCylinderConstructor* DeletingDtor(char flags /* src: GUESS (high) */);       // sub_141573f10
+    SKD_METHOD BSCylinderConstructor* DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_141573f10
 };
 
 static_assert(sizeof(BSCylinderConstructor) == 0x18, "BSCylinderConstructor layout");

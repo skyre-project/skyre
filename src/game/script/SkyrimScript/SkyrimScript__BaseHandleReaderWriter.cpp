@@ -11,7 +11,7 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 extern "C" int Stream_WriteU16(void* p, unsigned long long x);  // 1409bb300
 
 // sub_1401e77c0  name: SkyrimScript::BaseHandleReaderWriter::`scalar deleting destructor'  // src: LE_MAP (??_GBaseHandleReaderWriter@SkyrimScript@@UAEPAXI@Z, matched by vtable slot 0x0 of SkyrimScript::BaseHandleReaderWriter)
-SkyrimScript__BaseHandleReaderWriter* SkyrimScript__BaseHandleReaderWriter::Destruct_1401e77c0(char flags /* src: GUESS (low) */) {
+SkyrimScript__BaseHandleReaderWriter* SkyrimScript__BaseHandleReaderWriter::Destruct_1401e77c0(unsigned int flags /* src: GUESS (low) */) {
     SKD_FN(1401e77c0);
     BSScript_IHandleReaderWriter_dtor(this);  // src: GUESS (low)
     if ((flags & 1) != 0)

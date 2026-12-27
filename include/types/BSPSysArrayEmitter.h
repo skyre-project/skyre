@@ -122,7 +122,7 @@ struct BSPSysArrayEmitter : public NiPSysVolumeEmitter {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD char* CreateClone(Opaque_140fe0960_srcRecord* srcRecord /* src: GUESS (low) */);    // sub_140fe0960
     SKD_METHOD void ProcessClone(NiCloningProcess* arCloneData /* name src: FO4_PDB */);    // sub_140fe0f10
-    SKD_METHOD BSPSysArrayEmitter* DeletingDtor(char a2);       // sub_140fe1be0
+    SKD_METHOD BSPSysArrayEmitter* DeletingDtor(unsigned int a2);       // sub_140fe1be0
     SKD_METHOD void CopyMembers(Struct_140fe0b60* dst__p, __int64 ctx /* src: GUESS (low) */); // sub_140fe0b60
     SKD_METHOD __int64 Add(volatile long* apObject /* name src: FO4_PDB */);              // sub_140fe1270
     SKD_METHOD void* SetupArray();                      // sub_140fe11c0

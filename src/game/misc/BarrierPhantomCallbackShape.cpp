@@ -172,7 +172,7 @@ long long BarrierPhantomCallbackShape::phantomLeaveEvent(void* collidable /* src
 
 // sub_1407dfb80  name: BarrierPhantomCallbackShape::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of hkBaseObject; the LE vtable of the class has the same number of slots and this function there; 605 of 608 other sourced functions in this slot have the name)
 // hkBaseObject scalar deleting dtor: set vptr, free/release via TLS manager when flag bit 0 set.
-BarrierPhantomCallbackShape* BarrierPhantomCallbackShape::DeletingDtor(char flags) {
+BarrierPhantomCallbackShape* BarrierPhantomCallbackShape::DeletingDtor(unsigned int flags) {
     SKD_FN(1407dfb80);
     try {
         (*(void**)(this)) = hkBaseObject_vftable;

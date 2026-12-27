@@ -57,7 +57,7 @@ struct BSBatchRenderer {
     SKD_METHOD void RegisterPassCommon(unsigned int* outFlags /* src: GUESS (medium) */, int* outIdx /* src: GUESS (medium) */, char* ctx /* src: GUESS (low) */, unsigned int key /* src: GUESS (medium) */); // sub_141560d10
     SKD_METHOD char* sub_141561650(float* plane /* src: GUESS (medium) */, float* basis /* src: GUESS (low) */, bool subtractPlaneW /* src: GUESS (low) */); // sub_141561650
     SKD_METHOD void RenderAlphaGroup(const float* viewDir /* src: GUESS (medium) */, float scale /* src: GUESS (low) */, float baseThreshold /* src: GUESS (low) */, unsigned int renderFlags /* src: GUESS (low) */); // sub_1415618b0
-    SKD_METHOD BSBatchRenderer* DeletingDtor(char flags /* src: GUESS (high) */);       // sub_141561e40
+    SKD_METHOD BSBatchRenderer* DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_141561e40
     SKD_METHOD void ClearGroupEntries();                // sub_14155ee00
     static SKD_METHOD void Draw(BSRenderPass* pass);    // sub_14155f050
     static SKD_METHOD long long EndPass();              // sub_1415608d0

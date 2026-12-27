@@ -44,7 +44,7 @@ struct BGSOverridePackCollection : public BaseFormComponent {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD unsigned __int64 LoadOverridePack(TESFile* file__p /* src: FO4_PDB */ /* src: GUESS (medium) */);      // sub_1401dab60
-    SKD_METHOD BGSOverridePackCollection* DeletingDtor(unsigned char flags /* src: GUESS (medium) */);       // sub_1401db070
+    SKD_METHOD BGSOverridePackCollection* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1401db070
     SKD_METHOD long long InitItem(TESNPC* npc /* src: GUESS (low) */);             // sub_1401dacd0
     SKD_METHOD void ValidateDataForQuest(TESQuest* filter /* src: GUESS (low) */);    // sub_1401dafd0
 };

@@ -44,7 +44,7 @@ struct LevelUpMenu : public IMenu {
     uint32_t pad34;                           // 34  std::uint32_t
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD LevelUpMenu* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_14094aeb0
+    SKD_METHOD LevelUpMenu* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_14094aeb0
     SKD_METHOD void ShowConfirmAttributeMessageBox(unsigned int actorValue /* src: GUESS (medium) */); // sub_14094b0d0
     SKD_METHOD IMenu* Construct_14094af20();            // sub_14094af20
 };

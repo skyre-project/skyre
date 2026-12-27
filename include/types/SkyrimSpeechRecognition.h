@@ -47,7 +47,7 @@ struct SkyrimSpeechRecognition : public BSTSingletonSDM, public BSTEventSinkT<Sp
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BSEventNotifyControl ProcessEvent(unsigned int* kind /* src: GUESS (medium) */);  // sub_140a66ad0
     SKD_METHOD BSEventNotifyControl ProcessEvent(Opaque_140a66b80_events__p* events__p);              // sub_140a66b80
-    SKD_METHOD SkyrimSpeechRecognition* DeletingDtor(char freeFlags /* src: GUESS (low) */); // sub_140a67e80
+    SKD_METHOD SkyrimSpeechRecognition* DeletingDtor(unsigned int freeFlags /* src: GUESS (low) */); // sub_140a67e80
 };
 
 static_assert(sizeof(SkyrimSpeechRecognition) == 0x28, "SkyrimSpeechRecognition layout");

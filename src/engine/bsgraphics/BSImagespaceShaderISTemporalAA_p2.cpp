@@ -5,7 +5,7 @@
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 
 // sub_141509110  name: BSImagespaceShaderISTemporalAA::~BSImagespaceShaderISTemporalAA  // src: COMMONLIB (vtable slot 0x0: ~BSImagespaceShaderISTemporalAA() override)
-BSImagespaceShaderISTemporalAA* BSImagespaceShaderISTemporalAA::DeletingDtor(char flags /* src: GUESS (medium) */) {
+BSImagespaceShaderISTemporalAA* BSImagespaceShaderISTemporalAA::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(141509110);
     this->Destruct_1415647f0();  // src: GUESS (low)
     if ((flags & 1) != 0)

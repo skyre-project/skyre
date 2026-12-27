@@ -148,7 +148,7 @@ void BGSMaterialType::sub_140322a60() noexcept {
 
 // sub_140322b60  name: BGSMaterialType::~BGSMaterialType  // src: COMMONLIB (vtable slot 0x0: ~BGSMaterialType() override)
 // Takes the material out of the map from material numbers to materials, and destroys the form.
-BGSMaterialType* BGSMaterialType::DeletingDtor(char freeMemory) {
+BGSMaterialType* BGSMaterialType::DeletingDtor(unsigned int freeMemory) {
     SKD_FN(140322b60);
     *(char**)this = BGSMaterialType_vftable;
     const unsigned int material = this->materialID;

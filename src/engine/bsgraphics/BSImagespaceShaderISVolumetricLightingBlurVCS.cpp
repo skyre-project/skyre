@@ -32,7 +32,7 @@ BSImagespaceShaderISVolumetricLightingBlurVCS* BSImagespaceShaderISVolumetricLig
 
 // sub_141509290  name: BSImagespaceShaderISVolumetricLightingBlurVCS::~BSImagespaceShaderISVolumetricLightingBlurVCS  // src: GUESS (confidence: medium) (scalar deleting dtor, frees 0x1a8 bytes when bit 0 set)
 // sub_141509290: calls sub_1415647f0(this); if (flag & 1) sub_1415a743c(this, 0x1a8); returns this
-BSImagespaceShaderISVolumetricLightingBlurVCS* BSImagespaceShaderISVolumetricLightingBlurVCS::DeletingDtor(char flags /* src: GUESS (high) */) {
+BSImagespaceShaderISVolumetricLightingBlurVCS* BSImagespaceShaderISVolumetricLightingBlurVCS::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(141509290);
     // bit 0 of flags selects the free path (0x1a8 = sizeof)
     this->Destruct_1415647f0();

@@ -79,7 +79,7 @@ extern "C" unsigned int DAT_14369a278;
 
 // sub_14017de70  name: ExtraWaterLightRefs::~ExtraWaterLightRefs  // src: COMMONLIB (vtable slot 0x0: virtual ~ExtraWaterLightRefs())
 // sub_14017de70: calls sub_140183bd0(this); if (flag & 1) sub_1415a743c(this, 0x20); returns this.
-ExtraWaterLightRefs* ExtraWaterLightRefs::DeletingDtor(char flags /* src: GUESS (medium) */) {
+ExtraWaterLightRefs* ExtraWaterLightRefs::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14017de70);
     this->Destruct();  // src: GUESS (low)
     // bit 0 requests delete of the object (size 0x20)

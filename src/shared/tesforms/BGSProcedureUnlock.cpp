@@ -102,7 +102,7 @@ unsigned long long BGSProcedureUnlock::GetDefaultObjectValue() {
 
 // sub_1404779f0  name: BGSProcedureUnlock::`scalar deleting destructor'  // src: LE_MAP (??_GBGSProcedureUnlock@@UAEPAXI@Z, matched by vtable slot 0x0 of BGSProcedureUnlock)
 // BGSProcedureUnlock scalar deleting destructor: reset vtable, base dtor, optional sized free.
-BGSProcedureUnlock* BGSProcedureUnlock::DeletingDtor(char shouldFree /* src: GUESS (medium) */) {
+BGSProcedureUnlock* BGSProcedureUnlock::DeletingDtor(unsigned int shouldFree /* src: GUESS (medium) */) {
     SKD_FN(1404779f0);
     *((void**)this) = BGSProcedureUnlock_vftable;
     this->Destruct();

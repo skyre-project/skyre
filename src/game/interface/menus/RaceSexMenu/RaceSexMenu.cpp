@@ -2071,7 +2071,7 @@ void RaceSexMenu::ChangeName(const char* name /* src: GUESS (high) */) {
 
 // sub_140972f20  name: RaceSexMenu::~RaceSexMenu  // src: COMMONLIB (vtable slot 0x0: ~RaceSexMenu() override)
 // RaceSexMenu::RaceSexMenu-style ctor: vtables, subsystem init, handler registration, optional free.
-RaceSexMenu* RaceSexMenu::DeletingDtor(char flags /* src: GUESS (medium) */) {
+RaceSexMenu* RaceSexMenu::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140972f20);
     RaceSexMenu* self /* src: GUESS (high) */ = this;
     try {

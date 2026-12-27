@@ -138,7 +138,7 @@ void TrespassPackage::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer /* name src: 
 
 // sub_1407c3260  name: TrespassPackage::`scalar deleting destructor'  // src: LE_MAP (??_GTrespassPackage@@UAEPAXI@Z, matched by vtable slot 0x0 of TrespassPackage)
 // TrespassPackage deleting dtor (sub_1407c3260): vptr set, unregister, base dtor, optional sized free.
-TrespassPackage* TrespassPackage::DeletingDtor(char freeFlags /* src: GUESS (medium) */) {
+TrespassPackage* TrespassPackage::DeletingDtor(unsigned int freeFlags /* src: GUESS (medium) */) {
     SKD_FN(1407c3260);
     (*(void**)this) = TrespassPackage_vftable;
     if (g_pPlayer)

@@ -44,7 +44,7 @@ static_assert(sizeof(Struct_140c61120_self) == 0x2C, "Struct_140c61120_self layo
 
 // sub_140c5e3b0  name: VecArrayImplementation::`scalar deleting destructor'  // src: LE_MAP (??_GVecArrayImplementation@@UAEPAXI@Z, matched by vtable slot 0x0 of VecArrayImplementation)
 // sub_140c5e3b0: hkArray-style dtor; frees buffer via allocator, then optionally frees self (flags a2&1/&4).
-void* VecArrayImplementation::DeletingDtor(char flags /* src: GUESS (medium) */) {
+void* VecArrayImplementation::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140c5e3b0);
     VecArrayImplementation* obj /* src: GUESS (high) */ = this;
     VecArrayImplementation* self = obj;  // src: GUESS (medium) object being destroyed

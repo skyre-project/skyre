@@ -207,7 +207,7 @@ struct NiBSplineCompTransformInterpolator {
     SKD_METHOD NiBSplineCompTransformInterpolator* Construct_140f79cc0(NiObject* arg2 /* src: GUESS (low) */, int arg3 /* src: GUESS (low) */, int arg4 /* src: GUESS (low) */, int arg5 /* src: GUESS (low) */, long long arg6 /* src: GUESS (low) */); // sub_140f79cc0
     SKD_METHOD NiBSplineCompTransformInterpolator* Construct_140f79d30(void* src /* src: GUESS (medium) */); // sub_140f79d30
     SKD_METHOD unsigned int Update(float keyTime /* src: GUESS (medium) */, void* unusedArg /* src: GUESS (low) */, char* out /* src: GUESS (medium) */); // sub_140f79dc0
-    SKD_METHOD long long DeletingDtor(char a2);         // sub_140f7a290
+    SKD_METHOD long long DeletingDtor(unsigned int a2);         // sub_140f7a290
     SKD_METHOD long long CopyMembers(NiBSplineCompTransformInterpolator* pkDest /* name src: FO4_PDB */, long long kCloning /* name src: FO4_PDB */);        // sub_140f79a30
     static SKD_METHOD NiBSplineCompTransformInterpolator* CreateObject(); // sub_140f79bd0
     static SKD_METHOD NiBSplineCompTransformInterpolator* Create(); // sub_140f7a1a0

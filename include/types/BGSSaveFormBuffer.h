@@ -45,7 +45,7 @@ struct BGSSaveFormBuffer : public BGSSaveGameBuffer {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BGSSaveFormBuffer* Construct();           // sub_140639590
-    SKD_METHOD BGSSaveFormBuffer* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_1406398b0
+    SKD_METHOD BGSSaveFormBuffer* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1406398b0
     SKD_METHOD void SetHeader(void* unused__p, unsigned formId /* src: GUESS (low) */, unsigned value /* src: GUESS (low) */, unsigned char flag /* src: GUESS (low) */); // sub_1406397e0
     SKD_METHOD void Save_1406395d0(void* stream__p);    // sub_1406395d0
     SKD_METHOD unsigned int GetOverhead();              // sub_140639890

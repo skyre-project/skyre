@@ -31,7 +31,7 @@ struct ArrowDetachHandler : public IHandlerFunctor {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD char executeHandler(Actor* actor /* src: GUESS (high) */);      // sub_1407cdc70
-    SKD_METHOD ArrowDetachHandler* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_1407d3940
+    SKD_METHOD ArrowDetachHandler* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1407d3940
 };
 
 static_assert(sizeof(ArrowDetachHandler) == 0x10, "ArrowDetachHandler layout");

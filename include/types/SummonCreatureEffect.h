@@ -92,7 +92,7 @@ struct SummonCreatureEffect : public ActiveEffect {
     SKD_METHOD long long SaveGame_1405e41d0(BGSSaveGameBuffer* buf /* src: GUESS (high) */); // sub_1405e41d0
     SKD_METHOD unsigned LoadGame_1405e4330(BGSLoadGameBuffer* buf /* src: GUESS (high) */); // sub_1405e4330
     SKD_METHOD int FinishLoadGame_1405e4540(BGSLoadGameBuffer* buf /* src: GUESS (high) */); // sub_1405e4540
-    SKD_METHOD SummonCreatureEffect* DeletingDtor(char deleteSelf /* src: GUESS (medium) */);       // sub_1405e5280
+    SKD_METHOD SummonCreatureEffect* DeletingDtor(unsigned int deleteSelf /* src: GUESS (medium) */);       // sub_1405e5280
     SKD_METHOD void Update();                           // sub_1405e3740
     SKD_METHOD unsigned char GetBestSummonLocation(Actor* caster, float* out); // sub_1405e3c70
     static SKD_METHOD SummonCreatureEffect* Instantiate(TESObjectREFR* apCaster /* name src: FO4_PDB */, MagicItem* apSpell /* name src: FO4_PDB */, Struct_1405baa30* apEffect /* name src: FO4_PDB */); // sub_1405e3050

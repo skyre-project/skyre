@@ -181,7 +181,7 @@ struct BSParticleShaderProperty : public BSShaderProperty {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void* Construct();                       // sub_141532910
     SKD_METHOD void** Destruct();                       // sub_141532b80
-    SKD_METHOD void* DeletingDtor(char deleteFlag /* src: GUESS (high) */);       // sub_141533a60
+    SKD_METHOD void* DeletingDtor(unsigned int deleteFlag /* src: GUESS (high) */);       // sub_141533a60
     SKD_METHOD void UpdateGeometryBounds();             // sub_141533780
     SKD_METHOD void RemoveRefItemFromArray(void* item__p); // sub_1415335a0
     SKD_METHOD void FillParticleVertexBuffer(void* a2__p, unsigned int a3); // sub_141533870

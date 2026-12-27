@@ -36,7 +36,7 @@ struct BSNullImplAudioListener : public BSAudioListener {
     // flat union member was: const BSNullImplAudioListener_vtbl* vtbl;     // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BSNullImplAudioListener* DeletingDtor(char deleteFlag /* src: GUESS (medium) */);  // sub_140cd69b0
+    SKD_METHOD BSNullImplAudioListener* DeletingDtor(unsigned int deleteFlag /* src: GUESS (medium) */);  // sub_140cd69b0
     SKD_METHOD void* Construct_140cd6850();             // sub_140cd6850
 };
 

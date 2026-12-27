@@ -151,7 +151,7 @@ struct BSGrassShaderProperty : public BSLightingShaderProperty {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BSGrassShaderProperty* Construct();           // sub_14151d790
     SKD_METHOD void Destruct();                         // sub_14151d8c0
-    SKD_METHOD BSGrassShaderProperty* DeletingDtor(char freeFlags /* src: GUESS (medium) */);       // sub_14151dd60
+    SKD_METHOD BSGrassShaderProperty* DeletingDtor(unsigned int freeFlags /* src: GUESS (medium) */);       // sub_14151dd60
     SKD_METHOD long long CopyMembers(BSGrassShaderProperty* dst /* src: GUESS (medium) */, Opaque_14151d650_a3* a3); // sub_14151d650
     SKD_METHOD void GrowFadeAlphas(int count /* src: GUESS (high) */); // sub_14151dbf0
     static SKD_METHOD BSGrassShaderProperty* CreateObject_14151d6e0(); // sub_14151d6e0

@@ -137,7 +137,7 @@ struct NiBlendFloatInterpolator : public NiBlendInterpolator {
     SKD_METHOD NiBlendFloatInterpolator* Construct_140f689d0(char flag /* src: GUESS (low) */, float value /* src: GUESS (low) */, unsigned char flags /* src: GUESS (low) */); // sub_140f689d0
     SKD_METHOD char Update(float time /* src: GUESS (medium) */, NiObjectNET* interpTarget /* src: GUESS (low) */, float* out /* src: GUESS (medium) output value */); // sub_140f68a10
     SKD_METHOD NiBlendFloatInterpolator* Construct_140f68be0(); // sub_140f68be0
-    SKD_METHOD NiBlendFloatInterpolator* DeletingDtor(char a2);       // sub_140f68ef0
+    SKD_METHOD NiBlendFloatInterpolator* DeletingDtor(unsigned int a2);       // sub_140f68ef0
     SKD_METHOD unsigned int CopyMembers(NiBlendFloatInterpolator* pkDest /* name src: FO4_PDB */, void* kCloning /* name src: FO4_PDB */); // sub_140f687b0
     SKD_METHOD char StoreSingleValue(float time, NiObjectNET* target /* src: GUESS (low) */, unsigned int* out /* src: GUESS (medium) */); // sub_140f68c40
     SKD_METHOD char BlendValues(float time /* src: GUESS (medium) */, void* context /* src: GUESS (low) */, float* result /* src: GUESS (high) */);      // sub_140f68cd0

@@ -101,7 +101,7 @@ struct BSBoneMap : public NiExtraData {
     SKD_METHOD BSBoneMap* Construct_140ff39b0();        // sub_140ff39b0
     SKD_METHOD BSBoneMap* Construct_140ff3a00(BSBoneMap* a2); // sub_140ff3a00
     SKD_METHOD void** Destruct();                       // sub_140ff3a80
-    SKD_METHOD BSBoneMap* DeletingDtor(char flags /* src: GUESS (high) */);       // sub_140ff3f80
+    SKD_METHOD BSBoneMap* DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_140ff3f80
     SKD_METHOD long long RefreshMap(void* tree);        // sub_140ff3c70
     static SKD_METHOD void Create_140ff3d10(BSFadeNode* self /* src: GUESS (medium) */); // sub_140ff3d10
     SKD_METHOD long long CreateBoneMap(BSBoneMap* target /* src: GUESS (low) */); // sub_140ff3e70

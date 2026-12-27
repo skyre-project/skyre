@@ -48,7 +48,7 @@ struct Stream;
 extern "C" int BSStorage_PrepareStreamBuffer(void* s, unsigned long long n);
 
 // sub_1401e7700  name: BSMemStorage::`scalar deleting destructor'  // src: FO4_PDB (order: between 1401e6d00 and 1401e7780; bytes partly alike, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 85, here 52)
-BSMemStorage* BSMemStorage::DeletingDtor(char flag) {
+BSMemStorage* BSMemStorage::DeletingDtor(unsigned int flag) {
     SKD_FN(1401e7700);
     ((BSMemStorage*)this)->Destruct();
     if ((flag & 1) != 0)

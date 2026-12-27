@@ -83,16 +83,16 @@ struct NativeLatentFunction1 {
     clib::BSFixedString _docString;           // 48  BSFixedString
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD NativeLatentFunction1* DeletingDtor_Global_String_ToFloat(char flags /* src: GUESS (medium) */); // sub_140a217f0
-    SKD_METHOD NativeLatentFunction1* DeletingDtor_TESObjectREFR_Float(char flags /* src: GUESS (medium) */); // sub_140a55e10
-    SKD_METHOD NativeLatentFunction1* DeletingDtor_TESObjectREFR_TESObjectREFR(unsigned char flags /* src: GUESS (medium) */); // sub_140a55e50
-    SKD_METHOD NativeLatentFunction1* DeletingDtor_TESObjectREFR_Bool(char flags /* src: GUESS (high) (bit 0 selects the free) */); // sub_140a55e90
-    SKD_METHOD NativeLatentFunction1* DeletingDtor_TESObjectREFR_String_ToBool(char flags /* src: GUESS (medium) */); // sub_140a55ed0
-    SKD_METHOD NativeLatentFunction1* DeletingDtor_TESQuest(char flags /* src: GUESS (low) */); // sub_140a616d0
-    SKD_METHOD NativeLatentFunction1* DeletingDtor_TESSound(char flags /* src: GUESS (medium) */); // sub_140a62ef0
-    SKD_METHOD NativeLatentFunction1* DeletingDtor_Global_Float(char flags); // sub_140a662f0
-    SKD_METHOD NativeLatentFunction1* DeletingDtor_Global_String_ToString(char flags /* src: GUESS (medium) */); // sub_140a2ac30
-    SKD_METHOD NativeLatentFunction1* DeletingDtor_Global_Float_ToString(char flags /* src: GUESS (medium) */); // sub_140a662b0
+    SKD_METHOD NativeLatentFunction1* DeletingDtor_Global_String_ToFloat(unsigned int flags /* src: GUESS (medium) */); // sub_140a217f0
+    SKD_METHOD NativeLatentFunction1* DeletingDtor_TESObjectREFR_Float(unsigned int flags /* src: GUESS (medium) */); // sub_140a55e10
+    SKD_METHOD NativeLatentFunction1* DeletingDtor_TESObjectREFR_TESObjectREFR(unsigned int flags /* src: GUESS (medium) */); // sub_140a55e50
+    SKD_METHOD NativeLatentFunction1* DeletingDtor_TESObjectREFR_Bool(unsigned int flags /* src: GUESS (high) (bit 0 selects the free) */); // sub_140a55e90
+    SKD_METHOD NativeLatentFunction1* DeletingDtor_TESObjectREFR_String_ToBool(unsigned int flags /* src: GUESS (medium) */); // sub_140a55ed0
+    SKD_METHOD NativeLatentFunction1* DeletingDtor_TESQuest(unsigned int flags /* src: GUESS (low) */); // sub_140a616d0
+    SKD_METHOD NativeLatentFunction1* DeletingDtor_TESSound(unsigned int flags /* src: GUESS (medium) */); // sub_140a62ef0
+    SKD_METHOD NativeLatentFunction1* DeletingDtor_Global_Float(unsigned int flags); // sub_140a662f0
+    SKD_METHOD NativeLatentFunction1* DeletingDtor_Global_String_ToString(unsigned int flags /* src: GUESS (medium) */); // sub_140a2ac30
+    SKD_METHOD NativeLatentFunction1* DeletingDtor_Global_Float_ToString(unsigned int flags /* src: GUESS (medium) */); // sub_140a662b0
 };
 
 static_assert(sizeof(NativeLatentFunction1) == 0x50, "NativeLatentFunction1 layout");

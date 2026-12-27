@@ -51,7 +51,7 @@ struct BSImagespaceShaderISLightingComposite : public BSImagespaceShader {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BSImagespaceShaderISLightingComposite* Construct();           // sub_1414fdfb0
-    SKD_METHOD BSImagespaceShaderISLightingComposite* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_141508ad0
+    SKD_METHOD BSImagespaceShaderISLightingComposite* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_141508ad0
 };
 
 static_assert(sizeof(BSImagespaceShaderISLightingComposite) == 0x1A8, "BSImagespaceShaderISLightingComposite layout");

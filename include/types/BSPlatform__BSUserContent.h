@@ -96,7 +96,7 @@ struct BSPlatform__BSUserContent {
     uint64_t unk2A0;                          // 2A0  std::uint64_t
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BSPlatform__BSUserContent* Destruct_140585a10(char flags); // sub_140585a10
+    SKD_METHOD BSPlatform__BSUserContent* Destruct_140585a10(unsigned int flags); // sub_140585a10
     SKD_METHOD BSPlatform__BSUserContent* BSUserContent(); // sub_14125cd20
     SKD_METHOD BSPlatform__BSUserContent* BSUserContentCollection(long long a2); // sub_14125cf40
     SKD_METHOD BSPlatform__BSUserContent* BSUserContent_14125cf90(char* src /* src: GUESS (medium) */); // sub_14125cf90

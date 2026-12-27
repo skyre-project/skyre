@@ -97,7 +97,7 @@ struct BSTextureSet : public NiObject {
     // flat union member was: const BSTextureSet_vtbl* vtbl;                // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BSTextureSet* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_14032df90
+    SKD_METHOD BSTextureSet* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_14032df90
 };
 
 static_assert(sizeof(BSTextureSet) == 0x10, "BSTextureSet layout");

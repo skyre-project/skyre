@@ -53,7 +53,7 @@ struct CombatMagicCasterArmor : public CombatMagicCaster {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD unsigned int CheckStartCast(long long combatController /* src: GUESS (medium) */);       // sub_140837140
-    SKD_METHOD CombatMagicCasterArmor* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_1408400c0
+    SKD_METHOD CombatMagicCasterArmor* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1408400c0
     SKD_METHOD CombatMagicCasterArmor* Construct(volatile long* refObj /* src: GUESS (medium) refcounted object held by the armor */);           // sub_14084c7d0
     static SKD_METHOD float CalculatePhysicalAttackRange(Actor* self, Actor* other /* src: GUESS (low) */); // sub_140837350
     static SKD_METHOD bool CheckShouldEquip(CombatController* apCombatController /* name src: FO4_PDB */, CombatInventoryItemMagicT* apMagicItem /* name src: FO4_PDB */); // sub_140836f60

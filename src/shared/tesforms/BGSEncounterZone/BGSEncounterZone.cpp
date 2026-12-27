@@ -225,7 +225,7 @@ void BGSEncounterZone::Revert(BGSLoadFormBuffer* loadBuf__p /* src: GUESS (mediu
 
 // sub_14028fe70  name: BGSEncounterZone::~BGSEncounterZone  // src: COMMONLIB (vtable slot 0x0: ~BGSEncounterZone() override)
 // BGSEncounterZone scalar deleting destructor: set vptr, base dtor, optional sized delete(0x48).
-BGSEncounterZone* BGSEncounterZone::DeletingDtor(char deleteFlags /* src: GUESS (medium) */) {
+BGSEncounterZone* BGSEncounterZone::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(14028fe70);
     (*(void**)this) = BGSEncounterZone_vftable;
     this->Destruct();

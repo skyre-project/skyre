@@ -113,7 +113,7 @@ struct BSParentVelocityModifier : public NiPSysModifier {
     SKD_METHOD BSParentVelocityModifier* CreateClone(NiCloningProcess* cloning /* src: GUESS (low) */); // sub_1410017c0
     SKD_METHOD BSParentVelocityModifier* Construct_141001a30(); // sub_141001a30
     SKD_METHOD BSParentVelocityModifier* Construct_141001ac0(const char* pcName /* name src: FO4_PDB */); // sub_141001ac0
-    SKD_METHOD BSParentVelocityModifier* DeletingDtor(char deleteFlags /* src: GUESS (medium) */);       // sub_141001f40
+    SKD_METHOD BSParentVelocityModifier* DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */);       // sub_141001f40
     SKD_METHOD unsigned int CopyMembers_141001860(BSParentVelocityModifier* apDest /* name src: FO4_PDB */, NiCloningProcess* arCloneData /* name src: FO4_PDB */); // sub_141001860
     static SKD_METHOD BSParentVelocityModifier* CreateObject(); // sub_1410019c0
 };

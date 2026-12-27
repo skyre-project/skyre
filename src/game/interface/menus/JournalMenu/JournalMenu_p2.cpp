@@ -318,7 +318,7 @@ struct TagScope {
 
 // sub_1409ad350  name: JournalMenu::~JournalMenu  // src: COMMONLIB (vtable slot 0x0: ~JournalMenu() override)
 // JournalMenu ctor (sub_1409ad350): installs vtables, inits sub-objects, optional free on a2&1.
-void* JournalMenu::DeletingDtor(char flags /* src: GUESS (medium) */) {
+void* JournalMenu::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1409ad350);
     JournalMenu* menu /* src: GUESS (medium) */ = this;
     JournalMenu* self = menu;  // src: GUESS (low)

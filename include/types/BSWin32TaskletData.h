@@ -36,7 +36,7 @@ struct BSWin32TaskletData : public BSTaskletData {
     BSWin32TaskletData* link;                 // 20  // src: FO4_PDB +0x20 (old: win32TaskletData)
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BSWin32TaskletData* DeletingDtor(char flags);       // sub_1403fb6b0
+    SKD_METHOD BSWin32TaskletData* DeletingDtor(unsigned int flags);       // sub_1403fb6b0
     SKD_METHOD void Destruct();                         // sub_140ec3e00
 };
 

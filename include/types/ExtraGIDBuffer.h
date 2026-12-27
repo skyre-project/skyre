@@ -34,7 +34,7 @@ struct ExtraGIDBuffer : public BSExtraData {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void** Destruct();                       // sub_14017bd10
-    SKD_METHOD ExtraGIDBuffer* DeletingDtor(char deleteFlag /* src: GUESS (medium) */);       // sub_14017cb30
+    SKD_METHOD ExtraGIDBuffer* DeletingDtor(unsigned int deleteFlag /* src: GUESS (medium) */);       // sub_14017cb30
 };
 
 static_assert(sizeof(ExtraGIDBuffer) == 0x18, "ExtraGIDBuffer layout");

@@ -31,7 +31,7 @@ struct SyncQueueObj : public BSIntrusiveRefCounted {
     uint32_t unk0C;                           // 0C  std::uint32_t
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD SyncQueueObj* DeletingDtor(char flags /* src: GUESS (high) */);       // sub_14078da10
+    SKD_METHOD SyncQueueObj* DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_14078da10
 };
 
 static_assert(sizeof(SyncQueueObj) == 0x10, "SyncQueueObj layout");

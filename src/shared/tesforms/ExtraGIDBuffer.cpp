@@ -19,7 +19,7 @@ void** ExtraGIDBuffer::Destruct() {
 
 // sub_14017cb30  name: ExtraGIDBuffer::~ExtraGIDBuffer  // src: COMMONLIB (vtable slot 0x0: virtual ~ExtraGIDBuffer())
 // ExtraGIDBuffer scalar deleting dtor: reset vptrs, free buffer at +0x10, conditionally free self (size 0x20).
-ExtraGIDBuffer* ExtraGIDBuffer::DeletingDtor(char deleteFlag /* src: GUESS (medium) */) {
+ExtraGIDBuffer* ExtraGIDBuffer::DeletingDtor(unsigned int deleteFlag /* src: GUESS (medium) */) {
     SKD_FN(14017cb30);
     ((void**)this)[0] = ExtraGIDBuffer_vftable;
     ((free_fn_t)&operator_delete_sized)(this->buffer, 1);  // free buffer at +0x10

@@ -66,7 +66,7 @@ struct MovementHandlerAgentTranslationController : public MovementHandlerAgent, 
     SKD_METHOD char* UpdateSmallDelta(Struct_141221370* paramsOut /* src: GUESS (high) */); // sub_141221370
     SKD_METHOD long long SaveGame(PathingStreamSaveGame* obj /* src: GUESS (medium) */);           // sub_141221a00
     SKD_METHOD unsigned int LoadGame(PathingStreamLoadGame* obj);      // sub_141221a40
-    SKD_METHOD MovementHandlerAgentTranslationController* DeletingDtor(char flags /* src: GUESS (medium) */);        // sub_141221c20
+    SKD_METHOD MovementHandlerAgentTranslationController* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);        // sub_141221c20
     static SKD_METHOD void* GetControllerName();        // sub_141221240
     SKD_METHOD void BSScript_DispatchKeyedCall(IMovementMessageInterface* obj /* src: GUESS (medium) */, unsigned int key /* src: GUESS (medium) */); // sub_141221b60
 };

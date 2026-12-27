@@ -22,7 +22,7 @@ struct NiTScrapArray {
     uint16_t _growthSize;                     // 16  std::uint16_t
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD NiTScrapArray* DeletingDtor(char flag);       // sub_140f1ff60
+    SKD_METHOD NiTScrapArray* DeletingDtor(unsigned int flag);       // sub_140f1ff60
 };
 
 static_assert(sizeof(NiTScrapArray) == 0x18, "NiTScrapArray layout");

@@ -37,7 +37,7 @@ BSImagespaceShaderISLightingCompositeNoDirectionalLight* BSImagespaceShaderISLig
 
 // sub_141508b50  name: BSImagespaceShaderISLightingCompositeNoDirectionalLight::~BSImagespaceShaderISLightingCompositeNoDirectionalLight  // src: GUESS (confidence: high) (slot 0 of vtable; calls base destruct then conditional sized free with flags&1)
 // sub_141508b50: scalar deleting dtor - base dtor, conditional sized free (0x1a8), returns this.
-BSImagespaceShaderISLightingCompositeNoDirectionalLight* BSImagespaceShaderISLightingCompositeNoDirectionalLight::DeletingDtor(char flags /* src: GUESS (high) */) {
+BSImagespaceShaderISLightingCompositeNoDirectionalLight* BSImagespaceShaderISLightingCompositeNoDirectionalLight::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(141508b50);
     this->Destruct_1415647f0();
     // bit 0 of the deleting flags requests the sized free

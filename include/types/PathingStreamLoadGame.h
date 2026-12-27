@@ -88,7 +88,7 @@ struct PathingStreamLoadGame : public BSPathingStreamRead {
     SKD_METHOD unsigned int DoReadPathingRequest(void** outObj /* src: GUESS (medium) */); // sub_1407abe20
     SKD_METHOD unsigned int DoReadPathingSolution(void** outRef /* src: GUESS (medium) */); // sub_1407abfa0
     SKD_METHOD char DoReadPlayIdleResult(long long* outRef /* src: GUESS (low) */); // sub_1407ac130
-    SKD_METHOD PathingStreamLoadGame* DeletingDtor(char flags /* src: GUESS (high) */);       // sub_1407acac0
+    SKD_METHOD PathingStreamLoadGame* DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_1407acac0
     SKD_METHOD char sub_14079adb0(void** cachedRef /* src: GUESS (medium) */); // sub_14079adb0
     SKD_METHOD char sub_14121fcb0(Struct_14121fc10* list /* src: GUESS (medium) */); // sub_14121fcb0
     SKD_METHOD bool sub_1407acda0(volatile long** outRef /* src: GUESS (medium) */); // sub_1407acda0

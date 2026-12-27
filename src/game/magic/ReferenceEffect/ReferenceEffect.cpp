@@ -476,7 +476,7 @@ __int64 ReferenceEffect::GetAttachRoot() {
 
 // sub_1405dbd90  name: ReferenceEffect::~ReferenceEffect  // src: COMMONLIB (vtable slot 0x0: ~ReferenceEffect() override)
 // sub_1405dbd90: ReferenceEffect ctor-dtor body (vtable set, child release at +0x30, base cleanup, optional free)
-ReferenceEffect* ReferenceEffect::DeletingDtor(char flags /* src: GUESS (medium) */) {
+ReferenceEffect* ReferenceEffect::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1405dbd90);
     (*(void**)this) = ReferenceEffect_vftable;
     this->target = (BSUntypedPointerHandle_16_10_hNull);

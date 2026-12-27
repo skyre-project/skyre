@@ -140,7 +140,7 @@ struct RefGuard_1403ac630 {
 
 // sub_1403ab1f0  name: BGSSceneActionPackage::~BGSSceneActionPackage  // src: COMMONLIB (vtable slot 0x0: ~BGSSceneActionPackage() override)
 // sub_1403ab1f0: BGSSceneAction-style ctor/teardown; sets vtable, optional free(0x40) when flag bit0 set.
-void* BGSSceneActionPackage::DeletingDtor(char flags /* src: GUESS (medium) */) {
+void* BGSSceneActionPackage::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1403ab1f0);
     Struct_1403ab1f0_base* base = (Struct_1403ab1f0_base*)this;  // byte view; offsets 0x28 (packages) and 0x38 lie past the header (src: GUESS (low))
     try {

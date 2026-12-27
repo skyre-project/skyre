@@ -30,7 +30,7 @@ struct KinectStateChangeData : public IUIMessageData {
     clib::BSFixedString unk18;                // 18  BSFixedString
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD KinectStateChangeData* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_14098d960
+    SKD_METHOD KinectStateChangeData* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_14098d960
     SKD_METHOD void** Destruct();                       // sub_14098eac0
 };
 

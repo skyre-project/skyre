@@ -85,7 +85,7 @@ char MovementArbitrationVectorAdd::Arbitrate(VisitReturnData* arVisitor /* name 
 }
 
 // sub_141250bc0  name: MovementArbitrationVectorAdd::`scalar deleting destructor'  // src: FO4_PDB (MovementArbitrationVectorAdd::`scalar deleting destructor', vtable sim 0.73)
-MovementArbitrationVectorAdd* MovementArbitrationVectorAdd::DeletingDtor(char deleteFlags /* src: GUESS (high) */) {
+MovementArbitrationVectorAdd* MovementArbitrationVectorAdd::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(141250bc0);
     *(void**)this = MovementArbitrationScheme_MovementVector_vftable;
     if (deleteFlags & 1)

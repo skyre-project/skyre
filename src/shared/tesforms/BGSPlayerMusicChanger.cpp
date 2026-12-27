@@ -115,7 +115,7 @@ extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
 extern "C" void sub_141792620(void);
 
 // sub_1405eaf20  name: BGSPlayerMusicChanger::`scalar deleting destructor'  // src: LE_MAP (??_GBGSPlayerMusicChanger@@UAEPAXI@Z, matched by vtable slot 0x0 of BGSPlayerMusicChanger)
-BGSPlayerMusicChanger* BGSPlayerMusicChanger::DeletingDtor(char flags /* src: GUESS (medium) */) {
+BGSPlayerMusicChanger* BGSPlayerMusicChanger::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1405eaf20);
     ((void**)this)[1] = BSTEventSink_BGSActorDeathEvent_vftable;
     *((void**)this) = BSTEventSink_BGSActorCellEvent_vftable;

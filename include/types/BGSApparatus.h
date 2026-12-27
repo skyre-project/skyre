@@ -146,7 +146,7 @@ struct BGSApparatus : public TESObjectMISC, public TESQualityForm, public TESDes
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BGSApparatus* Construct();               // sub_14025c440
-    SKD_METHOD BGSApparatus* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_14025caa0
+    SKD_METHOD BGSApparatus* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_14025caa0
     SKD_METHOD void* Destruct();                        // sub_14025c550
 };
 

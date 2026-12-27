@@ -25,7 +25,7 @@ struct IMovementControllerNPCFunctor {
     // flat union member was: const IMovementControllerNPCFunctor_vtbl* vtbl; // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD IMovementControllerNPCFunctor* DeletingDtor(char flags /* src: GUESS (low) */);  // sub_1406512c0
+    SKD_METHOD IMovementControllerNPCFunctor* DeletingDtor(unsigned int flags /* src: GUESS (low) */);  // sub_1406512c0
 };
 
 static_assert(sizeof(IMovementControllerNPCFunctor) == 0x8, "IMovementControllerNPCFunctor layout");

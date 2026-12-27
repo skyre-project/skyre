@@ -106,7 +106,7 @@ BSImagespaceShaderISParallaxMaskBlurHCS* BSImagespaceShaderISParallaxMaskBlurHCS
 
 // sub_141508c10  name: BSImagespaceShaderISParallaxMaskBlurHCS::`scalar deleting destructor'  // src: GUESS (confidence: high) (by vtable slot: slot 0x0 of NiRefObject; 480 of 480 other sourced functions in this slot have the name)
 // sub_141508c10: calls sub_1415647f0(this); if (flags & 1) sub_1415a743c(this, 0x1a8); returns this.
-BSImagespaceShaderISParallaxMaskBlurHCS* BSImagespaceShaderISParallaxMaskBlurHCS::DeletingDtor(char flags /* src: GUESS (high) (tested with & 1) */) {
+BSImagespaceShaderISParallaxMaskBlurHCS* BSImagespaceShaderISParallaxMaskBlurHCS::DeletingDtor(unsigned int flags /* src: GUESS (high) (tested with & 1) */) {
     SKD_FN(141508c10);
     // Destroy the object; bit 0 of flags requests freeing its 0x1a8-byte storage.
     this->Destruct_1415647f0();

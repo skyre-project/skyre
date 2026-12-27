@@ -63,7 +63,7 @@ struct BGSPackageDataRefOLD : public BGSPackageDataBasicTemplate {
     SKD_METHOD unsigned int IsValidTarget(Opaque_14044dcf0_unused* unused /* src: GUESS (low) */, char* expected /* src: GUESS (medium) */);   // sub_14044dcf0
     SKD_METHOD void GetDescription(Opaque_14044dd90_out__p* out__p); // sub_14044dd90
     SKD_METHOD unsigned InternalLoad(TESFile* file /* src: GUESS (medium) */);  // sub_14044dea0
-    SKD_METHOD BGSPackageDataRefOLD* DeletingDtor(char flag /* src: GUESS (medium) */);       // sub_14044f0c0
+    SKD_METHOD BGSPackageDataRefOLD* DeletingDtor(unsigned int flag /* src: GUESS (medium) */);       // sub_14044f0c0
 };
 
 static_assert(sizeof(BGSPackageDataRefOLD) == 0x20, "BGSPackageDataRefOLD layout");

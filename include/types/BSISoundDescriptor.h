@@ -27,7 +27,7 @@ struct BSISoundDescriptor {
     // flat union member was: const BSISoundDescriptor_vtbl* vtbl;          // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BSISoundDescriptor* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_14032ac50
+    SKD_METHOD BSISoundDescriptor* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_14032ac50
 };
 
 static_assert(sizeof(BSISoundDescriptor) == 0x8, "BSISoundDescriptor layout");

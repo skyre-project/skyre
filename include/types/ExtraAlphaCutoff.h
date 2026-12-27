@@ -37,7 +37,7 @@ struct ExtraAlphaCutoff : public BSExtraData {
     uint32_t pad14;                           // 14  std::uint32_t
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD void* DeletingDtor(char deleteFlags /* src: GUESS (medium) */);       // sub_14017c220
+    SKD_METHOD void* DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */);       // sub_14017c220
 };
 
 static_assert(sizeof(ExtraAlphaCutoff) == 0x18, "ExtraAlphaCutoff layout");

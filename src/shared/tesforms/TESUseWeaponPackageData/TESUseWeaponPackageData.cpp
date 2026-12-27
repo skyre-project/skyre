@@ -289,7 +289,7 @@ void TESUseWeaponPackageData::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (
 
 // sub_1404a2220  name: TESUseWeaponPackageData::`scalar deleting destructor'  // src: LE_MAP (??_GTESUseWeaponPackageData@@UAEPAXI@Z, matched by vtable slot 0x0 of TESUseWeaponPackageData)
 // TESUseWeaponPackageData deleting dtor chain (sub_1404a2220): releases members, rebases to TESPackageData vtable, optional sized delete.
-TESUseWeaponPackageData* TESUseWeaponPackageData::DeletingDtor(char flags /* src: GUESS (medium) */) {
+TESUseWeaponPackageData* TESUseWeaponPackageData::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1404a2220);
     PackageTarget* attackTarget = this->attackTarget;
     (*(void**)this) = TESUseWeaponPackageData_vftable;

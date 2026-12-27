@@ -7,7 +7,7 @@ extern "C" char DAT_141b52f50[];
 
 // sub_14159f440  name: BSMsgDialogSystemUtility::`scalar deleting destructor'  // src: FO4_PDB (BSMsgDialogSystemUtility::`scalar deleting destructor', vtable sim 0.73)
 // sub_14159f440: BSMsgDialogSystemUtility scalar deleting dtor (sets vtable; if (flags&1) free(this, 0x18)).
-BSMsgDialogSystemUtility* BSMsgDialogSystemUtility::DeletingDtor(char flags /* src: GUESS (medium) */) {
+BSMsgDialogSystemUtility* BSMsgDialogSystemUtility::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14159f440);
     *(void**)this = BSMsgDialogSystemUtility_vftable;
     if ((flags & 1) != 0)

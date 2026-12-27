@@ -175,7 +175,7 @@ int PathingRequestFlyLand::Load(BSPathingStreamRead* visitor /* src: FO4_PDB */ 
 
 // sub_1404f7130  name: PathingRequestFlyLand::~PathingRequestFlyLand  // src: GUESS (confidence: medium) (sized free of 0x148 when flags&1, deleting-dtor shape)
 // sub_1404f7130: conditional cleanup (base teardown, optional sized free if flags&1), returns this.
-PathingRequestFlyLand* PathingRequestFlyLand::DeletingDtor(char flags /* src: GUESS (medium) */) {
+PathingRequestFlyLand* PathingRequestFlyLand::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1404f7130);
     PathingRequest_dtor((void**)this);
     // bit 0 requests freeing the object itself after base teardown

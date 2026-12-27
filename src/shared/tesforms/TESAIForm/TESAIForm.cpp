@@ -249,7 +249,7 @@ void TESAIForm::LoadGame(char* apLoadGameBuffer /* name src: FO4_PDB */) {
 
 // sub_1401df010  name: TESAIForm::~TESAIForm  // src: COMMONLIB (vtable slot 0x0: ~TESAIForm() override)
 // sub_1401df010: TESAIForm ctor -> BaseFormComponent vtbl, member +0x18 ctor/dtor, optional delete (size 0x28).
-TESAIForm* TESAIForm::DeletingDtor(char flags /* src: GUESS (medium) */) {
+TESAIForm* TESAIForm::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1401df010);
     *(void**)this = TESAIForm_vftable;
     PackageList_FreePackageList(&this->aiPackages);  // src: GUESS (low)

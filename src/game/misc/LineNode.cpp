@@ -25,7 +25,7 @@ int LineNode::ProcessMatchedEntry() {
 
 // sub_140983760  name: LineNode::`scalar deleting destructor'  // src: LE_MAP (??_GLineNode@@UAEPAXI@Z, matched by vtable slot 0x0 of LineNode)
 // sub_140983760: refcounted-member release, base cleanup, conditional deleting dtor (size 0x38); returns this.
-LineNode* LineNode::DeletingDtor(char deleteSelf /* src: GUESS (medium) */) {
+LineNode* LineNode::DeletingDtor(unsigned int deleteSelf /* src: GUESS (medium) */) {
     SKD_FN(140983760);
     NiAVObject* refObj = this->unk20;  // src: GUESS (low) refcounted member at +0x20, refcount at +8
     if (refObj && _InterlockedExchangeAdd((volatile long*)&refObj->_refCount, -1) == 1)

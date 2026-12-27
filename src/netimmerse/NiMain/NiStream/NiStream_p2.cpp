@@ -395,7 +395,7 @@ void NiStream::LoadObjectGroups() {
 
 // sub_140ee9550  name: NiStream::~NiStream  // src: COMMONLIB (vtable slot 0x0: virtual ~NiStream())
 // sub_140ee9550 -- NiStream scalar deleting destructor (object size 0x620).
-NiStream* NiStream::Destruct_140ee9550(char flags) {
+NiStream* NiStream::Destruct_140ee9550(unsigned int flags) {
     SKD_FN(140ee9550);
     this->Destruct();
     if (flags & 1) operator_delete_sized(this, 0x620);

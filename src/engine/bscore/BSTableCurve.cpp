@@ -262,7 +262,7 @@ int BSTableCurve::LoadBinary(NiStream* niStream /* src: GUESS (medium) */) {
 }
 
 // sub_141007970  name: BSTableCurve::`scalar deleting destructor'  // src: LE_MAP (??_GBSTableCurve@@UAEPAXI@Z, matched by vtable slot 0x0 of BSTableCurve)
-BSTableCurve* BSTableCurve::DeletingDtor(char flags /* src: GUESS (medium) */) {
+BSTableCurve* BSTableCurve::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(141007970);
     (*(void**)this) = BSTableCurve_vftable;
     Opaque_141007670_entry* entry = (Opaque_141007670_entry*)this->pfTableA;  // src: GUESS (medium)

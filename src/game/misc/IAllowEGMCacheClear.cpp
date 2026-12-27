@@ -8,7 +8,7 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 
 // sub_1407694c0  name: IAllowEGMCacheClear::`scalar deleting destructor'  // src: LE_MAP (??_GIAllowEGMCacheClear@@UAEPAXI@Z, matched by vtable slot 0x0 of IAllowEGMCacheClear)
 // Sets IAllowEGMCacheClear vptr, clears global, conditionally calls sub_1415a743c(this, 8); returns this.
-IAllowEGMCacheClear* IAllowEGMCacheClear::DeletingDtor(char flags /* src: GUESS (medium) */) {
+IAllowEGMCacheClear* IAllowEGMCacheClear::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1407694c0);
     *((void**)this) = IAllowEGMCacheClear_vftable;
     TESObjectREFR_GetOrCreateActorSingleton_static_ptr = 0;

@@ -36,7 +36,7 @@ struct BGSLensFlareSprite : public BSLensFlareSpriteRenderData {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BGSLensFlareSprite* Construct();           // sub_140263330
     SKD_METHOD void RefreshRenderData();                // sub_1402633c0
-    SKD_METHOD BGSLensFlareSprite* DeletingDtor(char flags /* src: GUESS (high) */);       // sub_1402635c0
+    SKD_METHOD BGSLensFlareSprite* DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_1402635c0
     SKD_METHOD char Load(TESFile* self /* src: GUESS (high) */); // sub_1402633f0
 };
 

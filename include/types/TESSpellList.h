@@ -46,7 +46,7 @@ struct TESSpellList : public BaseFormComponent {
     SKD_METHOD bool AddSpell(TESShout* item /* src: GUESS (high) */);      // sub_1401f18e0
     SKD_METHOD char AddSpellOrShoutForm(void* form /* src: GUESS (medium) */); // sub_1401f1ab0
     SKD_METHOD void SaveGame(char* saveBuffer /* src: GUESS (medium) save buffer the writers append to */);            // sub_1401f2140
-    SKD_METHOD TESSpellList* DeletingDtor(char deleteFlags /* src: GUESS (medium) */);       // sub_1401f2830
+    SKD_METHOD TESSpellList* DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */);       // sub_1401f2830
     SKD_METHOD void RemoveSpell(TESForm* form /* src: GUESS (high) */, bool preserveOrder /* src: GUESS (medium) */); // sub_1401f1dc0
     SKD_METHOD bool AddSpell_1401f1740(void* item__p);  // sub_1401f1740
     SKD_METHOD void RemoveSpell_1401f1bb0(void* val__p, bool keepOrder /* src: GUESS (medium) */); // sub_1401f1bb0

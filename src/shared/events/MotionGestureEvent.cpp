@@ -26,7 +26,7 @@ extern "C" void* BSFixedString_assign_b11e0(void* self, void* other);  // 140eb1
 extern "C" char DAT_141a23c40[];
 
 // sub_140cfa5b0  name: MotionGestureEvent::~MotionGestureEvent  // src: COMMONLIB (vtable slot 0x0: ~MotionGestureEvent() override)
-MotionGestureEvent* MotionGestureEvent::DeletingDtor(char deleteFlags /* src: GUESS (medium) */) {
+MotionGestureEvent* MotionGestureEvent::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(140cfa5b0);
     BSFixedString_Release(&this->userEvent);
     (*(void**)this) = InputEvent_vftable;

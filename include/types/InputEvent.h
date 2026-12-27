@@ -34,7 +34,7 @@ struct InputEvent {
     SKD_METHOD void* Construct_1407b16d0();             // sub_1407b16d0
     SKD_METHOD void* Construct_1407b1710();             // sub_1407b1710
     SKD_METHOD void** Construct_1407b1740();            // sub_1407b1740
-    SKD_METHOD InputEvent* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_1407b1b60
+    SKD_METHOD InputEvent* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1407b1b60
     SKD_METHOD void** Construct_140972970();            // sub_140972970
     SKD_METHOD void** Construct_140cfa350();            // sub_140cfa350
     SKD_METHOD void** Destruct_140cfa3b0();             // sub_140cfa3b0

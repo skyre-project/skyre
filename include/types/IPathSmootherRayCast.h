@@ -25,7 +25,7 @@ struct IPathSmootherRayCast {
     // flat union member was: const IPathSmootherRayCast_vtbl* vtbl;        // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD IPathSmootherRayCast* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_1411c53f0
+    SKD_METHOD IPathSmootherRayCast* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1411c53f0
 };
 
 static_assert(sizeof(IPathSmootherRayCast) == 0x8, "IPathSmootherRayCast layout");

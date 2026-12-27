@@ -83,7 +83,7 @@ bool MovementMessageJump::Prepare(Struct_14121b450* arUpdateData /* name src: FO
 }
 
 // sub_14121b4e0  name: MovementMessageJump::~MovementMessageJump  // src: GUESS (confidence: high) (resets two vptrs, calls base-subobject cleanup, frees 0x20-byte object when flags&1 set)
-MovementMessageJump* MovementMessageJump::DeletingDtor(char flags) {
+MovementMessageJump* MovementMessageJump::DeletingDtor(unsigned int flags) {
     SKD_FN(14121b4e0);
     (*(void**)(this)) = MovementMessageJump_vftable;
     (*(void**)&static_cast<IPathFollowerAction&>(*this)) = MovementMessageJump_vftable_IPathFollowerAction;

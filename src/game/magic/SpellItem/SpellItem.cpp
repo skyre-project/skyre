@@ -445,7 +445,7 @@ void SpellItem::LoadMagicItemChunk(TESFile* mod /* src: GUESS (high) */, unsigne
 
 // sub_140155c20  name: SpellItem::~SpellItem  // src: COMMONLIB (vtable slot 0x0: ~SpellItem() override)
 // SpellItem ctor (sub_140155c20): vtable setup, base/member init, optional deleting dtor (size 0xe8).
-SpellItem* SpellItem::DeletingDtor(unsigned char flag /* src: GUESS (medium) */) {
+SpellItem* SpellItem::DeletingDtor(unsigned int flag /* src: GUESS (medium) */) {
     SKD_FN(140155c20);
     try {
         // vtables of each embedded base are set in sequence

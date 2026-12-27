@@ -57,7 +57,7 @@ struct CombatInventoryItemPotion : public CombatInventoryItemMagic {
     // flat union member was: const CombatInventoryItemPotion_vtbl* vtbl;   // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD void* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_14083bd60
+    SKD_METHOD void* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_14083bd60
     static SKD_METHOD unsigned GetClassType_1408505f0(); // sub_1408505f0
 };
 

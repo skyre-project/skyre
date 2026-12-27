@@ -62,7 +62,7 @@ struct BSPathing : public BSTSingletonExplicit {
     unsigned char _pad_10[0x8];
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BSPathing* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_1411c52e0
+    SKD_METHOD BSPathing* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1411c52e0
     SKD_METHOD bool BuildPath(Struct_1408dc9d0* movie /* src: GUESS (medium) */, long** req /* src: GUESS (medium) */); // sub_1411b90f0
     SKD_METHOD bool CheckLineOfSightRadius(float* ptA /* src: GUESS (medium) */, float* ptB /* src: GUESS (medium) */, float offsetScale /* src: GUESS (medium) */, void* filter0 /* src: GUESS (low) */, void* filter1__p, void* filter2__p); // sub_1411bb220
     SKD_METHOD bool ComputeLineOfSightMapForLocation(Struct_1411bb8d0* target__p, Struct_141203070** areaRef /* src: GUESS (medium) */, bool clearFirst /* src: GUESS (low) */, float range /* src: GUESS (medium) */, float heading /* src: GUESS (medium) */); // sub_1411bb8d0

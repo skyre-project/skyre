@@ -342,7 +342,7 @@ long long NiLightColorController::GetTargetPoint3Value(float* kValue /* name src
 }
 
 // sub_140f7ec20  name: NiLightColorController::`scalar deleting destructor'  // src: LE_MAP (??_GNiLightColorController@@UAEPAXI@Z, matched by vtable slot 0x0 of NiLightColorController; was: NiLightColorController::~NiLightColorController (src: FNV_XBOX_PDB))
-NiLightColorController* NiLightColorController::DeletingDtor(char flags) {
+NiLightColorController* NiLightColorController::DeletingDtor(unsigned int flags) {
     SKD_FN(140f7ec20);
     (*(void**)this) = NiLightColorController_vftable;
     volatile NiInterpolator* refCount = this->interpolator;  // src: GUESS (medium)

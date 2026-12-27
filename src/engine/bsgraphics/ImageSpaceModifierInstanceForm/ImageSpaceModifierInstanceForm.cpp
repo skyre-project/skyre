@@ -363,7 +363,7 @@ void** ImageSpaceModifierInstanceForm::Destruct() {
 }
 
 // sub_1402a55a0  name: ImageSpaceModifierInstanceForm::~ImageSpaceModifierInstanceForm  // src: COMMONLIB (vtable slot 0x0: ~ImageSpaceModifierInstanceForm() override)
-ImageSpaceModifierInstanceForm* ImageSpaceModifierInstanceForm::DeletingDtor(char freeFlag /* src: GUESS (medium) */) {
+ImageSpaceModifierInstanceForm* ImageSpaceModifierInstanceForm::DeletingDtor(unsigned int freeFlag /* src: GUESS (medium) */) {
     SKD_FN(1402a55a0);
     (*(void**)this) = ImageSpaceModifierInstanceForm_vftable;
     NiRefObject* refHolder = (NiRefObject*)*(void**)&this->lastTarget;  // src: GUESS (medium)

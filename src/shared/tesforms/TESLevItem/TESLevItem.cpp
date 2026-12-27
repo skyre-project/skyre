@@ -266,7 +266,7 @@ void TESLevItem::Revert(BGSLoadFormBuffer* apLoadGameBuffer /* name src: FO4_PDB
 
 // sub_140272220  name: TESLevItem::~TESLevItem  // src: COMMONLIB (vtable slot 0x0: ~TESLevItem() override)
 // TESLevItem ctor / deleting dtor (size 0x58), sub_140272220
-void** TESLevItem::DeletingDtor(char deleteFlags /* src: GUESS (medium) */) {
+void** TESLevItem::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(140272220);
     // vtable pointer is at offset 0x00
     (*(void**)this) = TESLevItem_vftable;

@@ -38,7 +38,7 @@ struct ToggleRunHandler : public PlayerInputHandler {
     // flat union member was: const ToggleRunHandler_vtbl* vtbl;            // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD ToggleRunHandler* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_1407b1e10
+    SKD_METHOD ToggleRunHandler* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1407b1e10
     SKD_METHOD void ProcessButton_1407b3c60(ButtonEvent* buttonEvent, void* object__p); // sub_1407b3c60
 };
 

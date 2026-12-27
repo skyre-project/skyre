@@ -525,7 +525,7 @@ void ActorKnowledge::SetFloatAtF44IfUnsetAndNotifyProcess(unsigned newValue /* s
 
 // sub_1407c49d0  name: ActorKnowledge::~ActorKnowledge  // src: COMMONLIB (vtable slot 0x0: ~ActorKnowledge() override)
 // sub_1407c49d0: NiRefObject-style dtor (release member at +0x28, drop ref at +0x20, reset vtable, optional sized delete 0x48), returns this
-ActorKnowledge* ActorKnowledge::DeletingDtor(char freeMemory /* src: GUESS (medium) */) {
+ActorKnowledge* ActorKnowledge::DeletingDtor(unsigned int freeMemory /* src: GUESS (medium) */) {
     SKD_FN(1407c49d0);
     ActorKnowledge_ReleaseEntries(&this->listeners);
     DetectionState* refObj = this->detectionState;  // src: GUESS (medium)

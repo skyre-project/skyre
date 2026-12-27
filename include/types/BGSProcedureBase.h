@@ -102,7 +102,7 @@ struct BGSProcedureBase : public IProcedure {
     SKD_METHOD uint64_t GetRegisteredInstance();        // sub_14045c020
     SKD_METHOD void SetFlagOverrides(Opaque_14045c240_newValue* newValue /* src: GUESS (low) */); // sub_14045c240
     SKD_METHOD void Destruct();                         // sub_14045cc90
-    SKD_METHOD BGSProcedureBase* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_14045ce60
+    SKD_METHOD BGSProcedureBase* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_14045ce60
     SKD_METHOD BGSProcedureBase* Construct_14045eaa0() noexcept; // sub_14045eaa0
     SKD_METHOD long long* AllocateLocation(Struct_1404696e0* arContext /* name src: FO4_PDB */, unsigned int aiParamIndex /* name src: FO4_PDB */, long long* arpLocation /* name src: FO4_PDB */); // sub_14045c070
     SKD_METHOD char MountOrDismountHorse(char abMount /* name src: FO4_PDB */); // sub_14045c650

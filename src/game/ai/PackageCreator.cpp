@@ -41,7 +41,7 @@ TESForm* PackageCreator::CreateImpl_140496940() {
 
 // sub_1404969f0  name: PackageCreator::~PackageCreator  // src: EXE (stores the vtables PackageCreator -> IFormFactory into its object in this order (RTTI))
 // PackageCreator ctor: set vptr, call sub_1401e2e40(0x4f), set IFormFactory vptr, optional sub_1415a743c(this, 8).
-PackageCreator* PackageCreator::DeletingDtor(char flags /* src: GUESS (medium) */) {
+PackageCreator* PackageCreator::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1404969f0);
     // first vptr is set before the base call so the base sees the PackageCreator vtable
     *(void**)this = PackageCreator_vftable;

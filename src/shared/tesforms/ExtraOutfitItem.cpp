@@ -7,7 +7,7 @@ extern "C" char DAT_1417e5f20[];
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 
 // sub_14017d480  name: ExtraOutfitItem::~ExtraOutfitItem  // src: COMMONLIB (vtable slot 0x0: ~ExtraOutfitItem() override)
-void** ExtraOutfitItem::DeletingDtor(char freeFlags /* src: GUESS (medium) */) {
+void** ExtraOutfitItem::DeletingDtor(unsigned int freeFlags /* src: GUESS (medium) */) {
     SKD_FN(14017d480);
     ExtraOutfitItem* self /* src: GUESS (high) */ = this;
     // Reset the vtable pointer to ExtraOutfitItem's before any deleting work.

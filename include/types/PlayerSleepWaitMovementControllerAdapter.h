@@ -48,7 +48,7 @@ struct PlayerSleepWaitMovementControllerAdapter : public BSTEventSinkT<TESSleepS
     SKD_METHOD BSEventNotifyControl ProcessEvent_140650f00(); // sub_140650f00
     SKD_METHOD BSEventNotifyControl ProcessEvent_140650f50(); // sub_140650f50
     SKD_METHOD BSEventNotifyControl ProcessEvent(PositionPlayerEvent* eventCode /* src: GUESS (medium) */);           // sub_140650f70
-    SKD_METHOD PlayerSleepWaitMovementControllerAdapter* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_140650fe0
+    SKD_METHOD PlayerSleepWaitMovementControllerAdapter* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140650fe0
     static SKD_METHOD void** SwitchToLoadedSet();       // sub_140664190
 };
 

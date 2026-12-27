@@ -68,7 +68,7 @@ struct CombatPathingRequestMultiGoal : public CombatPathingRequest {
     SKD_METHOD long long CopyTo(long long apRequest /* name src: FO4_PDB */);        // sub_1408e5a10
     SKD_METHOD void SaveGame(BGSSaveGameBuffer* apSaveGameBuffer /* name src: FO4_PDB */); // sub_1408e5ad0
     SKD_METHOD void LoadGame(BGSLoadGameBuffer* apLoadGameBuffer /* name src: FO4_PDB */); // sub_1408e5be0
-    SKD_METHOD CombatPathingRequestMultiGoal* DeletingDtor(char deleteFlags /* src: GUESS (medium) (bit 0 gates the sized delete) */);       // sub_1408e69d0
+    SKD_METHOD CombatPathingRequestMultiGoal* DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) (bit 0 gates the sized delete) */);       // sub_1408e69d0
     SKD_METHOD CombatPathingRequestMultiGoal* CopyFrom(char* src /* src: GUESS (high) */); // sub_1408ef250
     SKD_METHOD CombatPathBuilderT* CreateBuilder(void* arspSolution__p);           // sub_1408e6c60
     static SKD_METHOD int GetType_1408e7c60();          // sub_1408e7c60

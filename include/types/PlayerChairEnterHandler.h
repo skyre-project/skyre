@@ -31,7 +31,7 @@ struct PlayerChairEnterHandler : public ChairEnterHandler {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD unsigned int executeHandler(Actor* self /* src: GUESS (high) */);           // sub_1407ccea0
-    SKD_METHOD PlayerChairEnterHandler* DeletingDtor(char flags);       // sub_1407d4510
+    SKD_METHOD PlayerChairEnterHandler* DeletingDtor(unsigned int flags);       // sub_1407d4510
 };
 
 static_assert(sizeof(PlayerChairEnterHandler) == 0x10, "PlayerChairEnterHandler layout");

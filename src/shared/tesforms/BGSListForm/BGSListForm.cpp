@@ -529,7 +529,7 @@ struct ListFormView : FormView {
 }
 
 // sub_140320b50  name: BGSListForm::~BGSListForm  // src: COMMONLIB (vtable slot 0x0: ~BGSListForm() override; the scalar deleting destructor)
-BGSListForm* BGSListForm::DeletingDtor(char flags) {
+BGSListForm* BGSListForm::DeletingDtor(unsigned int flags) {
     SKD_FN(140320b50);
     ((ListFormView*)this)->ListFormView::~ListFormView();
     if (flags & 1) {

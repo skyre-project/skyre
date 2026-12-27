@@ -35,7 +35,7 @@ struct ExtraLocation : public BSExtraData {
     BGSLocation* location;                    // 10
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD void* DeletingDtor(char deleteFlags /* src: GUESS (medium) */);       // sub_14017d0e0
+    SKD_METHOD void* DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */);       // sub_14017d0e0
 };
 
 static_assert(sizeof(ExtraLocation) == 0x18, "ExtraLocation layout");

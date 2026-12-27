@@ -50,7 +50,7 @@ struct BGSPackageDataTargetSelector : public BGSPackageDataPointerTemplate {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void InternalLoad(TESFile* apFile /* name src: FO4_PDB */); // sub_14044e470
-    SKD_METHOD BGSPackageDataTargetSelector* DeletingDtor(char flags /* src: GUESS (low) */);       // sub_14044f850
+    SKD_METHOD BGSPackageDataTargetSelector* DeletingDtor(unsigned int flags /* src: GUESS (low) */);       // sub_14044f850
 };
 
 static_assert(sizeof(BGSPackageDataTargetSelector) == 0x18, "BGSPackageDataTargetSelector layout");

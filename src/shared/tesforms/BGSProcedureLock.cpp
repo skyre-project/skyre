@@ -149,7 +149,7 @@ unsigned long long BGSProcedureLock::CreateExecState_140476b90() {
 }
 
 // sub_140477900  name: BGSProcedureLock::`scalar deleting destructor'  // src: LE_MAP (??_GBGSProcedureLock@@UAEPAXI@Z, matched by vtable slot 0x0 of BGSProcedureLock)
-BGSProcedureLock* BGSProcedureLock::DeletingDtor(char flags /* src: GUESS (medium) */) {
+BGSProcedureLock* BGSProcedureLock::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140477900);
     *((void**)this) = BGSProcedureLock_vftable;
     this->Destruct();

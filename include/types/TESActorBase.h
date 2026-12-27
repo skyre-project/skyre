@@ -178,7 +178,7 @@ struct TESActorBase : public TESBoundAnimObject, public TESActorBaseData, public
     SKD_METHOD __int64 ModBaseActorValue(unsigned int actorValue /* src: GUESS (medium) */, float delta /* src: GUESS (high) */);           // sub_1403b0350
     SKD_METHOD char AddChange_1403b0460(uint32_t changeFlags /* src: GUESS (high) */);           // sub_1403b0460
     SKD_METHOD long long LoadGame(char* apLoadGameBuffer /* name src: FO4_PDB */);           // sub_1403b05d0
-    SKD_METHOD TESActorBase* DeletingDtor(char dl);       // sub_1403cbc60
+    SKD_METHOD TESActorBase* DeletingDtor(unsigned int dl);       // sub_1403cbc60
     SKD_METHOD bool ShouldRunInitDefaultWorn(TESObjectREFR* obj /* src: GUESS (medium) */); // sub_1403b03c0
     SKD_METHOD PlayerCharacter* Reset3DForLoadedActors(unsigned char flag /* src: GUESS (low) */); // sub_1403b06b0
     SKD_METHOD void** Destruct();                       // sub_1403cb6e0

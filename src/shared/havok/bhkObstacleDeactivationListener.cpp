@@ -74,7 +74,7 @@ void bhkObstacleDeactivationListener::entityDeactivatedCallback(hkpWorldObject* 
 
 // sub_1404d3940  name: bhkObstacleDeactivationListener::`scalar deleting destructor'  // src: LE_MAP (??_GbhkObstacleDeactivationListener@@UAEPAXI@Z, matched by vtable slot 0x0 of bhkObstacleDeactivationListener)
 // sub_1404d3940: hkpEntityActivationListener scalar deleting dtor (vptr set, optional sized free of 8 bytes).
-bhkObstacleDeactivationListener* bhkObstacleDeactivationListener::DeletingDtor(char flags) {
+bhkObstacleDeactivationListener* bhkObstacleDeactivationListener::DeletingDtor(unsigned int flags) {
     SKD_FN(1404d3940);
     *((void**)this) = hkpEntityActivationListener_vftable;
     if ((flags & 1) != 0)

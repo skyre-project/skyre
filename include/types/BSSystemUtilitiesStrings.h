@@ -28,7 +28,7 @@ struct BSSystemUtilitiesStrings {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void ReleaseEntries();                   // sub_14159dc30
-    SKD_METHOD BSSystemUtilitiesStrings* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_14159de20
+    SKD_METHOD BSSystemUtilitiesStrings* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_14159de20
     SKD_METHOD void SetString(int slotIndex /* src: GUESS (medium) */, const char* src /* src: GUESS (medium) */);     // sub_14159dcc0
 };
 

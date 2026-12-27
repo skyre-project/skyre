@@ -49,7 +49,7 @@ BSImagespaceShaderBlur15* BSImagespaceShaderBlur15::Construct() {
 
 // sub_141507dc0  name: BSImagespaceShaderBlur15::`scalar deleting destructor'  // src: FO4_PDB (BSImagespaceShaderBlur15::`scalar deleting destructor', vtinherit sim 0.74)
 // sub_141507dc0: call sub_1415647f0(this); if (flags & 1) sub_1415a743c(this, 0x1a8); return this.
-BSImagespaceShaderBlur15* BSImagespaceShaderBlur15::DeletingDtor(char flags /* src: GUESS (high) */) {
+BSImagespaceShaderBlur15* BSImagespaceShaderBlur15::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(141507dc0);
     this->Destruct_1415647f0();
     // bit 0 of flags requests the deleting path, which passes size 0x1a8

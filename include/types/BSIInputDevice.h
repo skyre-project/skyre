@@ -39,7 +39,7 @@ struct BSIInputDevice {
     // flat union member was: const BSIInputDevice_vtbl* vtbl;              // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BSIInputDevice* DeletingDtor(char deleteFlags /* src: GUESS (medium) */);       // sub_140cfc0b0
+    SKD_METHOD BSIInputDevice* DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */);       // sub_140cfc0b0
 };
 
 static_assert(sizeof(BSIInputDevice) == 0x8, "BSIInputDevice layout");

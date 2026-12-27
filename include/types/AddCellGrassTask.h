@@ -51,7 +51,7 @@ struct AddCellGrassTask : public QueuedFile {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void CreateGrassLoadTaskForCell();       // sub_14019edb0
-    SKD_METHOD void* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_1401b4530
+    SKD_METHOD void* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1401b4530
 };
 
 static_assert(sizeof(AddCellGrassTask) == 0x50, "AddCellGrassTask layout");

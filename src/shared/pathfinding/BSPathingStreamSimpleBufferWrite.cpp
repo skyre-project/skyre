@@ -96,7 +96,7 @@ static_assert(sizeof(Struct_1411ebac0_stream) == 0x20, "Struct_1411ebac0_stream 
 
 // sub_1407a1fb0  name: BSPathingStreamSimpleBufferWrite::`scalar deleting destructor'  // src: FO4_PDB (BSPathingStreamSimpleBufferWrite::`scalar deleting destructor', vtable sim 0.73)
 // BSPathingStreamWrite scalar deleting dtor: set vptr, optionally free (size 0x20).
-BSPathingStreamSimpleBufferWrite* BSPathingStreamSimpleBufferWrite::DeletingDtor(char flags /* src: GUESS (medium) */) {
+BSPathingStreamSimpleBufferWrite* BSPathingStreamSimpleBufferWrite::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1407a1fb0);
     // Reset the vtable pointer first, as in the destructor body.
     *(char**)this = BSPathingStreamWrite_vftable;

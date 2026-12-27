@@ -484,7 +484,7 @@ void TESImageSpaceModifier::MakeDefaultGetHit() {
 
 // sub_1402a8df0  name: TESImageSpaceModifier::`scalar deleting destructor'  // src: FO4_PDB (order: between 1402a8db0 and 1402a8e70; bytes partly alike, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 85, here 52)
 // sub_1402a8df0: init base object at this, if (flags & 1) sized-free(this, 0x2e0); return this
-TESImageSpaceModifier* TESImageSpaceModifier::DeletingDtor(char flags) {
+TESImageSpaceModifier* TESImageSpaceModifier::DeletingDtor(unsigned int flags) {
     SKD_FN(1402a8df0);
     this->Destruct();
     if ((flags & 1) != 0)

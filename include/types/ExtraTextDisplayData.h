@@ -44,7 +44,7 @@ struct ExtraTextDisplayData {
     uint32_t pad34;                           // 34  std::uint32_t
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD ExtraTextDisplayData* DeletingDtor(char flags /* src: GUESS (low) */);       // sub_14017dcf0
+    SKD_METHOD ExtraTextDisplayData* DeletingDtor(unsigned int flags /* src: GUESS (low) */);       // sub_14017dcf0
     SKD_METHOD char* GetDisplayName(TESForm* ctx /* src: GUESS (low) */, float time /* src: GUESS (medium) */); // sub_140189740
     SKD_METHOD void SetCustomName(ExtraTextDisplayData* other /* src: GUESS (medium) */); // sub_1401898d0
     SKD_METHOD long long SaveGame(BGSSaveGameBuffer* buf); // sub_140189aa0

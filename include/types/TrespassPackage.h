@@ -117,7 +117,7 @@ struct TrespassPackage : public TESPackage {
     SKD_METHOD long long* Construct_1407c2e10();        // sub_1407c2e10
     SKD_METHOD TrespassPackage* Construct_1407c2e60(TESObjectREFR* owner /* src: GUESS (medium) */, char* ownerRef /* src: GUESS (low) */, int value /* src: GUESS (low) */); // sub_1407c2e60
     SKD_METHOD void** Destruct();                       // sub_1407c2f90
-    SKD_METHOD TrespassPackage* DeletingDtor(char freeFlags /* src: GUESS (medium) */);       // sub_1407c3260
+    SKD_METHOD TrespassPackage* DeletingDtor(unsigned int freeFlags /* src: GUESS (medium) */);       // sub_1407c3260
 };
 
 static_assert(sizeof(TrespassPackage) == 0x100, "TrespassPackage layout");

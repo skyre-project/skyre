@@ -46,7 +46,7 @@ struct IMovementParameters : public BSIntrusiveRefCounted {
     unsigned char _pad_C[0x4];
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD IMovementParameters* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_1404726a0
+    SKD_METHOD IMovementParameters* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1404726a0
 };
 
 static_assert(sizeof(IMovementParameters) == 0x10, "IMovementParameters layout");

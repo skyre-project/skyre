@@ -79,7 +79,7 @@ ConcreteObjectFormFactory* ConcreteObjectFormFactory::Init(char flags /* src: GU
 
 // sub_140395840  name: ConcreteObjectFormFactory<BGSPerk,92,39,0>::`scalar deleting destructor'  // src: GUESS (confidence: high) (by vtable slot: slot 0x0 of IFormFactory; 67 of 67 other sourced functions in this slot have the name)
 // sub_140395840: ConcreteFormFactory<BGSPerk,92> ctor; sets vptrs, calls ctor helper, optional delete (bit0).
-ConcreteObjectFormFactory* ConcreteObjectFormFactory::DeletingDtor_BGSPerk(char flags /* src: GUESS (medium) */) {
+ConcreteObjectFormFactory* ConcreteObjectFormFactory::DeletingDtor_BGSPerk(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140395840);
     try {
         // first vptr is set before the helper call, second one after

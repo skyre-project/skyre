@@ -128,7 +128,7 @@ static_assert(sizeof(Struct_140fcf0a0_aPlanes) == 0x64, "Struct_140fcf0a0_aPlane
 }
 
 // sub_140213ab0  name: BSMultiBoundAABB::~BSMultiBoundAABB  // src: COMMONLIB (vtable slot 0x0: ~BSMultiBoundAABB() override)
-BSMultiBoundAABB* BSMultiBoundAABB::DeletingDtor(char flags /* src: GUESS (high) (deleting-dtor flag bit 0 = free) */) {
+BSMultiBoundAABB* BSMultiBoundAABB::DeletingDtor(unsigned int flags /* src: GUESS (high) (deleting-dtor flag bit 0 = free) */) {
     SKD_FN(140213ab0);
     (*(void**)this) = vtbl_1417fffb8;
     _InterlockedDecrement(&NiRefObject_ms_uiObjects);

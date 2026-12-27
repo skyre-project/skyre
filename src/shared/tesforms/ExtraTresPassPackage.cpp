@@ -11,7 +11,7 @@ extern "C" char DAT_1417e5f20[];
 
 // sub_14017dd70  name: ExtraTresPassPackage::~ExtraTresPassPackage  // src: COMMONLIB (vtable slot 0x0: virtual ~ExtraTresPassPackage())
 // sub_14017dd70: calls sub_140181a90; if (a2 & 1) calls sub_1415a743c(a1, 0x18); returns a1.
-ExtraTresPassPackage* ExtraTresPassPackage::DeletingDtor(char flags /* src: GUESS (medium) */) {
+ExtraTresPassPackage* ExtraTresPassPackage::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14017dd70);
     this->Destruct();  // base destructor body (ExtraTresPassPackage::~ExtraTresPassPackage per known names)
     if ((flags & 1) != 0)

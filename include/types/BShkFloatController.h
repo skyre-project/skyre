@@ -31,7 +31,7 @@ struct BShkFloatController : public BShkNonTransformController {
     // flat union member was: const BShkFloatController_vtbl* vtbl;         // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD void* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_140422800
+    SKD_METHOD void* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140422800
 };
 
 static_assert(sizeof(BShkFloatController) == 0x18, "BShkFloatController layout");

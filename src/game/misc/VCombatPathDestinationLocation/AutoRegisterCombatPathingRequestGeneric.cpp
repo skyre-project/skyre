@@ -9,7 +9,7 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 
 // sub_140893e30  name: AutoRegisterCombatPathingRequestGeneric<CombatPathingGoalPolicyFlankDistant,CombatPathingSearchPolicyStandard,CombatPathDestinationLocation>::`scalar deleting destructor'  // src: FO4_PDB (AutoRegisterCombatPathingRequestGeneric<CombatPathingGoalPolicyFlankDistant,CombatPathingSearchPolicyStandard,CombatPathDestinationLocation>::`scalar deleting destructor', vtable sim 0.73)
 // sub_140893e30: init three vptrs (CombatObject/PathBuilderFactory/BSPathingRequest); if (dl&1) free(this,0x18); return this
-unsigned long long* AutoRegisterCombatPathingRequestGeneric::DeletingDtor_CombatPathingGoalPolicyFlankDistant(char flags /* src: GUESS (low) */) {
+unsigned long long* AutoRegisterCombatPathingRequestGeneric::DeletingDtor_CombatPathingGoalPolicyFlankDistant(unsigned int flags /* src: GUESS (low) */) {
     SKD_FN(140893e30);
     ((unsigned long long*)this)[2] = (unsigned long long)IBSTCreator_CombatObject_vftable;
     ((unsigned long long*)this)[1] = (unsigned long long)IPathBuilderFactoryBase_vftable;
@@ -21,7 +21,7 @@ unsigned long long* AutoRegisterCombatPathingRequestGeneric::DeletingDtor_Combat
 
 // sub_1408bdaf0  name: AutoRegisterCombatPathingRequestGeneric<CombatPathingGoalPolicyReturnToCombatArea,CombatPathingSearchPolicyStandard,CombatPathDestinationLocation>::`scalar deleting destructor'  // src: FO4_PDB (AutoRegisterCombatPathingRequestGeneric<CombatPathingGoalPolicyReturnToCombatArea,CombatPathingSearchPolicyStandard,CombatPathDestinationLocation>::`scalar deleting destructor', vtable sim 0.73)
 // Scalar deleting destructor for IBSTCreator<BSPathingRequest> with IPathBuilderFactoryBase and IBSTCreator<CombatObject> bases; frees when flags & 1.
-AutoRegisterCombatPathingRequestGeneric* AutoRegisterCombatPathingRequestGeneric::DeletingDtor_CombatPathingGoalPolicyReturnToCombatArea(char flags /* src: GUESS (medium) */) {
+AutoRegisterCombatPathingRequestGeneric* AutoRegisterCombatPathingRequestGeneric::DeletingDtor_CombatPathingGoalPolicyReturnToCombatArea(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1408bdaf0);
     *(void**)&static_cast<AutoRegisterCombatObject&>(*this) = IBSTCreator_CombatObject_vftable;
     *(void**)&static_cast<AutoRegisterPathBuilderFactory&>(*this) = IPathBuilderFactoryBase_vftable;

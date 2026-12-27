@@ -43,7 +43,7 @@ static_assert(sizeof(Struct_1404963e0_typeRecord) == 0x28, "Struct_1404963e0_typ
 
 // sub_1406efc40  name: BGSVisitProceduresProcess::`scalar deleting destructor'  // src: LE_MAP (??_GBGSVisitProceduresProcess@@UAEPAXI@Z, API3 amb_w1 Haiku 5.5 pick c1 (vtable, matcher candidates, single-name LE address; class precision on held-out truth 588/588 with truth among candidates, 625/625 counting CommonLib-vs-LE naming differences))
 // Scalar deleting dtor for IVisitProcedures: set vtable, optionally free, return this.
-BGSVisitProceduresProcess* BGSVisitProceduresProcess::DeletingDtor(char flags /* src: GUESS (high) */) {
+BGSVisitProceduresProcess* BGSVisitProceduresProcess::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(1406efc40);
     *(void**)this = IVisitProcedures_vftable;
     if (flags & 1)

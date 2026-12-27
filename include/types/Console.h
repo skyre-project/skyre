@@ -54,7 +54,7 @@ struct Console : public IMenu {
     SKD_METHOD long long Accept_140909ad0(FxDelegateHandler__CallbackProcessor* processor /* src: GUESS (medium) */); // sub_140909ad0
     SKD_METHOD long long ExecuteCommand();              // sub_140909e00
     SKD_METHOD long long SetSelectedRef_Impl(int* a2 /* src: GUESS (low) */); // sub_14090b9d0
-    SKD_METHOD void* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_14090cf00
+    SKD_METHOD void* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_14090cf00
     SKD_METHOD void CalculateConsolePickRefs();         // sub_14090a930
     SKD_METHOD __int64 ProcessConsoleLog();             // sub_14090bb40
     static SKD_METHOD void ExecuteCommand_140909f90(const char* line /* src: GUESS (high) */, void* a2__p, void* a3__p, unsigned long long a4); // sub_140909f90

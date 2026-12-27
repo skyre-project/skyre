@@ -26,7 +26,7 @@ extern "C" void NiCullingProcess_dtor_04720(void** base /* src: GUESS (low) */);
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 
 // sub_1404411f0  name: BSFadeNodeCuller::~BSFadeNodeCuller  // src: COMMONLIB (vtable slot 0x15: ~BSFadeNodeCuller() override)
-BSFadeNodeCuller* BSFadeNodeCuller::DeletingDtor(char freeFlag /* src: GUESS (medium) */) {
+BSFadeNodeCuller* BSFadeNodeCuller::DeletingDtor(unsigned int freeFlag /* src: GUESS (medium) */) {
     SKD_FN(1404411f0);
     NiCullingProcess_dtor_04720((void**)this);  // src: GUESS (low)
     if ((freeFlag & 1) != 0)

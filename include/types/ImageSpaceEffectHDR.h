@@ -50,7 +50,7 @@ struct ImageSpaceEffectHDR : public ImageSpaceEffect {
     SKD_METHOD ImageSpaceEffectHDR* Construct();           // sub_14153c9b0
     SKD_METHOD void Destruct();                         // sub_14153ca00
     SKD_METHOD bool UpdateParams();                     // sub_14153d860
-    SKD_METHOD void* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_14153dc30
+    SKD_METHOD void* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_14153dc30
     SKD_METHOD long long Shutdown();                    // sub_14153dd00
     static SKD_METHOD long long ClearAdaptedLight();    // sub_14153d830
 };

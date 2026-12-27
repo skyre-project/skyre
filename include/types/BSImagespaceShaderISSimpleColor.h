@@ -51,7 +51,7 @@ struct BSImagespaceShaderISSimpleColor : public BSImagespaceShader {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BSImagespaceShaderISSimpleColor* Construct();           // sub_141501380
-    SKD_METHOD BSImagespaceShaderISSimpleColor* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_141509090
+    SKD_METHOD BSImagespaceShaderISSimpleColor* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_141509090
     SKD_METHOD void sub_14158c3a0(void* src /* src: GUESS (medium) */); // sub_14158c3a0
 };
 

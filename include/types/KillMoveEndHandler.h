@@ -31,7 +31,7 @@ struct KillMoveEndHandler : public IHandlerFunctor {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD char executeHandler(Actor* target /* src: GUESS (low) */); // sub_1407ce420
-    SKD_METHOD KillMoveEndHandler* DeletingDtor(char freeFlag /* src: GUESS (medium) */);       // sub_1407d4270
+    SKD_METHOD KillMoveEndHandler* DeletingDtor(unsigned int freeFlag /* src: GUESS (medium) */);       // sub_1407d4270
 };
 
 static_assert(sizeof(KillMoveEndHandler) == 0x10, "KillMoveEndHandler layout");

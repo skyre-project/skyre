@@ -83,14 +83,14 @@ struct NativeLatentFunction2 {
     clib::BSFixedString _docString;           // 48  BSFixedString
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD NativeLatentFunction2* DeletingDtor_Actor(char flag); // sub_140a0d330
-    SKD_METHOD NativeLatentFunction2* DeletingDtor_ScrollItem(char flags); // sub_140a32390
+    SKD_METHOD NativeLatentFunction2* DeletingDtor_Actor(unsigned int flag); // sub_140a0d330
+    SKD_METHOD NativeLatentFunction2* DeletingDtor_ScrollItem(unsigned int flags); // sub_140a32390
     SKD_METHOD NativeLatentFunction2* DeletingDtor_SpellItem(unsigned int flags); // sub_140a33920
-    SKD_METHOD NativeLatentFunction2* DeletingDtor_TESFaction(char flags /* src: GUESS (medium) */); // sub_140a36590
-    SKD_METHOD NativeLatentFunction2* DeletingDtor_TESObjectREFR_TESFormUInt_ToTESObjectREFR(char deleteFlags /* src: GUESS (high) */); // sub_140a55f10
-    SKD_METHOD NativeLatentFunction2* DeletingDtor_TESObjectREFR_UIntBool(char flags /* src: GUESS (medium) */); // sub_140a55f50
-    SKD_METHOD NativeLatentFunction2* DeletingDtor_TESObjectREFR_TESObjectREFRString(char flags /* src: GUESS (medium) */); // sub_140a55f90
-    SKD_METHOD NativeLatentFunction2* DeletingDtor_TESObjectREFR_StringString_ToBool(char deleteFlag /* src: GUESS (medium) */); // sub_140a55fd0
+    SKD_METHOD NativeLatentFunction2* DeletingDtor_TESFaction(unsigned int flags /* src: GUESS (medium) */); // sub_140a36590
+    SKD_METHOD NativeLatentFunction2* DeletingDtor_TESObjectREFR_TESFormUInt_ToTESObjectREFR(unsigned int deleteFlags /* src: GUESS (high) */); // sub_140a55f10
+    SKD_METHOD NativeLatentFunction2* DeletingDtor_TESObjectREFR_UIntBool(unsigned int flags /* src: GUESS (medium) */); // sub_140a55f50
+    SKD_METHOD NativeLatentFunction2* DeletingDtor_TESObjectREFR_TESObjectREFRString(unsigned int flags /* src: GUESS (medium) */); // sub_140a55f90
+    SKD_METHOD NativeLatentFunction2* DeletingDtor_TESObjectREFR_StringString_ToBool(unsigned int deleteFlag /* src: GUESS (medium) */); // sub_140a55fd0
 };
 
 static_assert(sizeof(NativeLatentFunction2) == 0x50, "NativeLatentFunction2 layout");

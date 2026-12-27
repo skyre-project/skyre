@@ -57,7 +57,7 @@ struct HNode {
 
 // sub_140458d70  name: BGSProcedureFindExecState::`scalar deleting destructor'  // src: LE_MAP (??_GBGSProcedureFindExecState@@UAEPAXI@Z, matched by vtable slot 0x0 of BGSProcedureFindExecState)
 // sub_140458d70: calls sub_1404690f0(this); if (flag & 1) sub_1415a743c(this, 0x18); returns this.
-BGSProcedureFindExecState* BGSProcedureFindExecState::DeletingDtor(char flags /* src: GUESS (medium) */) {
+BGSProcedureFindExecState* BGSProcedureFindExecState::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140458d70);
     this->Destruct();
     // bit 0 of flags selects the extra call with size 0x18

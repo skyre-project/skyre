@@ -104,7 +104,7 @@ struct BGSVolumetricLighting : public TESForm {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD long long* TESFormBase();                // sub_140263850
     SKD_METHOD unsigned int InitItemImpl_140263c80();   // sub_140263c80
-    SKD_METHOD BGSVolumetricLighting* DeletingDtor(char flags /* src: GUESS (high) */);       // sub_140263d40
+    SKD_METHOD BGSVolumetricLighting* DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_140263d40
 };
 
 static_assert(sizeof(BGSVolumetricLighting) == 0x50, "BGSVolumetricLighting layout");

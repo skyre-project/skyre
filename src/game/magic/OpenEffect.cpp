@@ -75,7 +75,7 @@ long long OpenEffect::Start_1405d9a20() {
 
 // sub_1405d9b10  name: OpenEffect::~OpenEffect  // src: COMMONLIB (vtable slot 0x13: virtual ~OpenEffect())
 // sub_1405d9b10: init-or-free-with-size-0x90 helper; runs sub_1405bccd0(self), frees self (size 0x90) if flags&1, returns self.
-OpenEffect* OpenEffect::DeletingDtor(char flags /* src: GUESS (medium) */) {
+OpenEffect* OpenEffect::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1405d9b10);
     this->Destruct_1405bccd0();
     if ((flags & 1) != 0)

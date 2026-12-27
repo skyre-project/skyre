@@ -64,7 +64,7 @@ struct BGSProcedureDone : public BGSProcedureTyped {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void* Process(void** arContext /* name src: FO4_PDB */);               // sub_14045c6b0
-    SKD_METHOD BGSProcedureDone* DeletingDtor(char deleteFlag /* src: GUESS (medium) */);            // sub_14045cea0
+    SKD_METHOD BGSProcedureDone* DeletingDtor(unsigned int deleteFlag /* src: GUESS (medium) */);            // sub_14045cea0
     static SKD_METHOD long long InitSDM();              // sub_14045c6e0
 };
 

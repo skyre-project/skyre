@@ -35,7 +35,7 @@ struct IsSpellTargetFunctor : public MagicTarget__ForEachActiveEffectVisitor {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD unsigned int Accept_1405d44d0(ActiveEffect* activeEffect /* src: GUESS (medium) */); // sub_1405d44d0
-    SKD_METHOD IsSpellTargetFunctor* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_1405d4920
+    SKD_METHOD IsSpellTargetFunctor* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1405d4920
 };
 
 static_assert(sizeof(IsSpellTargetFunctor) == 0x18, "IsSpellTargetFunctor layout");
