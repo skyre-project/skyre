@@ -33,7 +33,7 @@ struct ScriptLocals {
     SKD_METHOD void* InitializeData(Script* apScript /* name src: FO4_PDB */); // sub_1403422f0
     SKD_METHOD double GetVariable(int key /* src: GUESS (medium) */); // sub_1403423d0
     SKD_METHOD void SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (medium) */); // sub_1403424e0
-    SKD_METHOD long long Destruct();                    // sub_140341a10
+    SKD_METHOD void Destruct() noexcept;                // sub_140341a10
     SKD_METHOD void ClearActionList();                  // sub_140341ed0
     SKD_METHOD void ClearVariableList();                // sub_140341fd0
     SKD_METHOD void SetVariable(uint32_t a2, double a3); // sub_140342340

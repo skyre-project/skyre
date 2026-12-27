@@ -42,7 +42,7 @@ struct Node {
     static void operator delete(void* p, size_t s) noexcept;
 };
 }
-extern "C" long long ScriptLocals_dtor(void* a1);  // 140341a10
+extern "C" void ScriptLocals_dtor(void* a1);  // 140341a10
 extern "C" void operator_delete_sized(void* p, unsigned long long s) noexcept;  // 1415a743c
 extern "C" int DAT_1431e0154;
 namespace {

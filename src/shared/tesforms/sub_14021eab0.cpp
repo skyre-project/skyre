@@ -5,87 +5,56 @@
 #include "types/Struct_14021eab0.h"
 #include "types/Struct_140218000.h"
 
-namespace {
-// Struct_14021eab0_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14021eab0_cur {
-    unsigned char _pad_0[0x80];
-    unsigned char unk80[0x8];  // 80  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_14021eab0_cur) == 0x88, "Struct_14021eab0_cur layout");
-}
-
-namespace {
-// Struct_14021eab0_header: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14021eab0_header {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
-    unsigned long long unk18;           // 18
-    unsigned long long unk20;           // 20
-    void* unk28;                        // 28
-    unsigned int unk30;                 // 30
-    unsigned char _pad_34[0x4];
-};
-static_assert(sizeof(Struct_14021eab0_header) == 0x38, "Struct_14021eab0_header layout");
-}
 extern "C" void sub_14020c650(void* p);
-extern "C" void Free_e3eb0(void* self, void* blk);  // 140ce3eb0
+extern "C" void Free_e3eb0(void* self, void* blk) throw(...);  // 140ce3eb0
 
-extern "C" void sub_14021eab0(Struct_14021eab0* self) {
-    Struct_14021eab0* header = self;  // src: GUESS (medium) (header words of the container)
-    Struct_140218000* block;  // src: GUESS (medium) (block currently being released) [retyped block -> Struct_140218000: GUESS (confidence: low), read off the code]
-    if (self->unk30) {
+// body: MUDCRAB (unmapped/support/Owner21eab0_21eab0.cpp)
+extern "C" void sub_14021eab0(Struct_14021eab0* self) noexcept {
+    if (self->unk30 != 0) {
         do {
             sub_14020c650(*(void**)self->unk28);
-            *(unsigned long long*)&header->unk28 += 8;
-            Struct_14021eab0_cur* cur = (Struct_14021eab0_cur*)header->unk00;  // src: GUESS (medium) (front block)
-            char* next = (char*)&cur->unk80;
-            if ((unsigned long long)header->unk28 < (unsigned long long)next) {
-                block = (Struct_140218000*)cur;
-            } else {
-                block = *(Struct_140218000**)next;
-                if ((char*)cur == (char*)header->unk10) {
-                    header->unk20 = 0;
-                    header->unk28 = 0;
-                    header->unk08 = self;
-                    header->unk10 = 0;
+            // the cursor moves on to the next element pointer
+            self->unk28 = (Struct_140218000*)((char*)self->unk28 + 8);
+            Struct_140218000* page = self->unk00;  // src: GUESS (medium) (front block) [retyped block -> Struct_140218000: GUESS (confidence: low), read off the code]
+            if ((char*)self->unk28 >= (char*)&page->unk80) {
+                Struct_140218000* next = page->unk80;  // src: GUESS (high) (next pointer at +0x80)
+                if (page == (Struct_140218000*)self->unk10) {
+                    self->unk20 = 0;
+                    self->unk28 = nullptr;
+                    self->unk08 = self;
+                    self->unk10 = nullptr;
                 } else {
-                    *(unsigned long long*)&header->unk28 = (unsigned long long)block;
+                    self->unk28 = next;
                 }
-                Free_e3eb0(self, cur);
-                header->unk00 = block;
+                Free_e3eb0(self, page);
+                self->unk00 = next;
             }
-        } while ((*(unsigned int*)&self->unk30)-- != 1);
-    } else {
-        block = header->unk00;
+            --self->unk30;
+        } while (self->unk30 != 0);
     }
-    if (block) {
-        do {
-            Struct_140218000* nextBlock = block->unk80;  // src: GUESS (high) (next pointer at +0x80)
-            if (block == (Struct_140218000*)header->unk10) {
-                header->unk20 = 0;
-                header->unk28 = 0;
-                header->unk08 = self;
-                header->unk10 = 0;
-            } else {
-                *(unsigned long long*)&header->unk28 = (unsigned long long)nextBlock;
-            }
-            Free_e3eb0(self, block);
-            header->unk00 = nextBlock;
-            block = nextBlock;
-        } while (block);
+    Struct_140218000* page = self->unk00;
+    while (page) {
+        Struct_140218000* next = page->unk80;  // src: GUESS (high) (next pointer at +0x80)
+        if (page == (Struct_140218000*)self->unk10) {
+            self->unk20 = 0;
+            self->unk28 = nullptr;
+            self->unk08 = self;
+            self->unk10 = nullptr;
+        } else {
+            self->unk28 = next;
+        }
+        Free_e3eb0(self, page);
+        self->unk00 = next;
+        page = next;
     }
-    header->unk08 = self;
-    header->unk10 = 0;
-    header->unk20 = 0;
-    header->unk28 = 0;
-    if (header->unk18) {
-        Struct_140218000* freeNext;  // src: GUESS (medium) (next node on the free list)
-        do {
-            Struct_140218000* freeBlock = header->unk18;  // src: GUESS (medium) (free-list head being drained)
-            freeNext = freeBlock->unk80;
-            Free_e3eb0(self, freeBlock);
-            header->unk18 = freeNext;
-        } while (freeNext);
+    self->unk08 = self;
+    self->unk10 = nullptr;
+    self->unk20 = 0;
+    self->unk28 = nullptr;
+    while (self->unk18) {
+        Struct_140218000* spent = self->unk18;  // src: GUESS (medium) (free-list head being drained)
+        Struct_140218000* next = spent->unk80;  // src: GUESS (medium) (next node on the free list)
+        Free_e3eb0(self, spent);
+        self->unk18 = next;
     }
 }

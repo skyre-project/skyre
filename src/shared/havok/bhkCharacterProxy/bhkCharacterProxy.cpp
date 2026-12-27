@@ -129,11 +129,11 @@ extern "C" void bhkCharacterPointCollector_dtor_dd460(char* a);  // 1410dd460
 extern "C" unsigned int DAT_14369a278;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
-extern "C" void SpinLock_Acquire(void);  // 141082bf0
-extern "C" void SpinLock_Release(void);  // 141082ca0
-extern "C" bhkCharacterPointCollector* sub_1410dd3d0(char* a1, char* a2);
-extern "C" void bhkSerializable_CopyMembers(bhkSerializable* a, void* b, void* c);  // 141082860
+extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned) throw(...);  // 140cde250
+extern "C" void SpinLock_Acquire(void) throw(...);  // 141082bf0
+extern "C" void SpinLock_Release(void) throw(...);  // 141082ca0
+extern "C" bhkCharacterPointCollector* sub_1410dd3d0(char* a1, char* a2) throw(...);
+extern "C" void bhkSerializable_CopyMembers(bhkSerializable* a, void* b, void* c) throw(...);  // 141082860
 namespace {
 struct TagScope {
     unsigned int* slot;
@@ -306,30 +306,43 @@ void** bhkCharacterProxy::Destruct() {
     return this->bhkSerializable::Destruct();
 }
 
-// sub_1410de660  name: bhkCharacterProxy::CreateClone  // src: COMMONLIB (vtable slot 0x17: NiObject* CreateClone(NiCloningProcess& a_cloning) override)
-// Allocates and initializes a bhkCharacterProxy (0x260 bytes) under a TLS tag scope, then registers it with sub_141082860.
-NiObject* bhkCharacterProxy::CreateClone(void* cloning /* src: GUESS (high) */) {
-    SKD_FN(1410de660);
-    unsigned int* slot = (unsigned int*)(((char**)__readgsqword(0x58))[g_tls_index] + 0x768);  // src: GUESS (medium)
-    TagScope guard(slot, 0x36);  // src: GUESS (medium)
-    bhkCharacterProxy* result;  // src: GUESS (medium)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    bhkCharacterProxy* clone = (bhkCharacterProxy*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x260, 0, 0);  // src: GUESS (high)
-    if (clone) {
+extern "C" __declspec(thread) unsigned core1_tlsAllocTag;  // +0x768
+namespace {
+// the clone's block as `new` takes it, and what the constructor sets
+struct CloneNode_1410de660 {
+    static void* operator new(size_t) {
+        if (MemoryManager_Instance_uiinitFence != 2)
+            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
+        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x260, 0, 0);
+    }
+    static void operator delete(void* block) { MemoryManager_Instance_cbuffer.Deallocate(block, false); }
+    CloneNode_1410de660() {
+        bhkCharacterProxy* clone = (bhkCharacterProxy*)this;
         clone->Construct();
         clone->serializable = 0;
         (*(const bhkCharacterProxy_vtbl**)(clone)) = (const bhkCharacterProxy_vtbl*)bhkCharacterProxy_vftable;
         sub_1410dd3d0((char*)clone->ignoredCollisionStartCollector, 0);
         ++bhkCharacterProxy_iCount;
-        result = clone;
-    } else {
-        result = nullptr;
     }
+};
+struct CloneTag_1410de660 {
+    unsigned old;
+    CloneTag_1410de660(unsigned tag) : old(core1_tlsAllocTag) { core1_tlsAllocTag = tag; }
+    ~CloneTag_1410de660() { core1_tlsAllocTag = old; }
+};
+}
+
+// sub_1410de660  name: bhkCharacterProxy::CreateClone  // src: COMMONLIB (vtable slot 0x17: NiObject* CreateClone(NiCloningProcess& a_cloning) override)
+// body: MUDCRAB (bshavok/bhkCharacterProxy_10de660.cpp)
+// Allocates and initializes a bhkCharacterProxy (0x260 bytes) under a TLS tag scope, then registers it with sub_141082860.
+NiObject* bhkCharacterProxy::CreateClone(void* cloning /* src: GUESS (high) */) {
+    SKD_FN(1410de660);
+    CloneTag_1410de660 guard(0x36);  // the memory tag held while the clone is made
+    bhkCharacterProxy* clone = (bhkCharacterProxy*)new CloneNode_1410de660();  // src: GUESS (high)
     SpinLock_Acquire();
-    bhkSerializable_CopyMembers(this, result, cloning);
+    bhkSerializable_CopyMembers(this, clone, cloning);
     SpinLock_Release();
-    return result;
+    return clone;
 }
 
 // sub_1410de750  name: bhkCharacterProxy::CreateCinfo  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x2f of bhkSerializable; the LE vtable of the class has another number of slots; between two known ones equally many are open, and this is the function there)

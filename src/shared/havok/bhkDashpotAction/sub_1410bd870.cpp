@@ -28,7 +28,7 @@ struct Struct_1410bd870_out {
 };
 static_assert(sizeof(Struct_1410bd870_out) == 0x48, "Struct_1410bd870_out layout");
 }
-extern "C" long long sub_1410ede20(bhkRefObject* a, void* b);
+extern "C" void sub_1410ede20(bhkRefObject* a, void* b);
 
 // Copies transform-like float fields from *(a1+0x10) into a2; returns *(a1+0x10).
 extern "C" __int64 sub_1410bd870(bhkRefObject* self, Struct_1410bd870_out* out /* src: GUESS (medium) */) {

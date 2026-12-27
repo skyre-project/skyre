@@ -15,6 +15,7 @@
 #include "skd_ints.h"
 #include "global_names.h"  // global names
 
+extern "C" __declspec(thread) unsigned core1_tlsAllocTag;  // +0x768
 namespace {
 // Struct_140f5ed30_interpVtbl: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140f5ed30_interpVtbl {
@@ -68,8 +69,8 @@ struct Struct_140f5ed30_linkNode {
 };
 static_assert(sizeof(Struct_140f5ed30_linkNode) == 0xF8, "Struct_140f5ed30_linkNode layout");
 }
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
-extern "C" void NiInterpController_CopyMembers();  // 140f5f7e0
+extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned) throw(...);  // 140cde250
+extern "C" void NiInterpController_CopyMembers(BSMultiTargetTreadTransfController* self, BSMultiTargetTreadTransfController* clone, void* attachData) throw(...);  // 140f5f7e0
 extern "C" unsigned int DAT_14369a278;
 extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
@@ -202,26 +203,46 @@ static_assert(sizeof(Struct_140f5ec40_self) == 0x68, "Struct_140f5ec40_self layo
 }
 
 // sub_140f5e900  name: BSMultiTargetTreadTransfController::CreateClone  // src: FO4_PDB (BSMultiTargetTreadTransfController::CreateClone, vttail_end sim 0.70)
-// sub_140f5e900: TLS-tagged allocation of BSMultiTargetTreadTransfController (0x68 bytes) + init + attach to a1.
-BSMultiTargetTreadTransfController* BSMultiTargetTreadTransfController::CreateClone(Opaque_140f5e900_attachData* attachData /* src: GUESS (low) */) {
-    SKD_FN(140f5e900);
-    ModuleTlsBlock** tlsArr = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium)
-    int* tagSlot = (int*)&tlsArr[g_tls_index]->allocTag;  // src: GUESS (medium)
-    TagScope tag(tagSlot);  // src: GUESS (medium)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    BSMultiTargetTreadTransfController* ctrl = (BSMultiTargetTreadTransfController*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x68, 0, 0);  // src: GUESS (medium)
-    if (ctrl) {
-        ctrl->Construct();  // src: GUESS (low)
-        (*(void**)(ctrl)) = BSMultiTargetTreadTransfController_vftable;
-        ctrl->blendInterpsA = 0;
-        ctrl->numInterps = 0;
-        ctrl->linksA = 0;
-        ctrl->numLinks = 0;
-    } else {
-        ctrl = 0;
+namespace {
+// the memory tag held while the clone is made
+struct CloneTag_140f5e900 {
+    unsigned old;
+    CloneTag_140f5e900(unsigned tag) : old(core1_tlsAllocTag) { core1_tlsAllocTag = tag; }
+    ~CloneTag_140f5e900() { core1_tlsAllocTag = old; }
+};
+// the clone as it is made: its memory block, then the base and the tables
+struct CloneNode_140f5e900 {
+    void* vtbl;           // 00
+    char unk08[0x40];
+    void* blendInterps;   // 48
+    unsigned short numInterps;  // 50
+    void* links;          // 58
+    unsigned short numLinks;    // 60
+    static void* operator new(size_t) {
+        if (MemoryManager_Instance_uiinitFence != 2)
+            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
+        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x68, 0, 0);
     }
-    ((void (*)(BSMultiTargetTreadTransfController*, BSMultiTargetTreadTransfController*, void*))NiInterpController_CopyMembers)(this, ctrl, attachData);
+    static void operator delete(void* block) { MemoryManager_Instance_cbuffer.Deallocate(block, false); }
+    CloneNode_140f5e900() {
+        ((BSMultiTargetTreadTransfController*)this)->Construct();
+        vtbl = BSMultiTargetTreadTransfController_vftable;
+        blendInterps = nullptr;
+        numInterps = 0;
+        links = nullptr;
+        numLinks = 0;
+    }
+};
+}
+
+// sub_140f5e900: TLS-tagged allocation of BSMultiTargetTreadTransfController (0x68 bytes) + init + attach to a1.
+// body: MUDCRAB (unmapped/support/BSMultiTargetTreadTransfController_f5e900.cpp)
+BSMultiTargetTreadTransfController* BSMultiTargetTreadTransfController::CreateClone(Opaque_140f5e900_attachData* attachData /* src: GUESS (low) */) throw(...) {
+    SKD_FN(140f5e900);
+    // the clone's memory tag is held for the whole call and restored after the copy
+    CloneTag_140f5e900 tag(0x3F);
+    BSMultiTargetTreadTransfController* ctrl = (BSMultiTargetTreadTransfController*)new CloneNode_140f5e900();  // src: GUESS (medium)
+    NiInterpController_CopyMembers(this, ctrl, attachData);
     return ctrl;  // src: GUESS (low)
 }
 

@@ -41,8 +41,8 @@ static_assert(sizeof(Struct_1408eb590_this) == 0x50, "Struct_1408eb590_this layo
 extern "C" void* CombatPathDestinationLocation_SaveGame(CombatPathT* self, BGSSaveGameBuffer* buffer);  // 1408db8f0
 extern "C" void CombatPath_Queue(void* self);  // 1408d8fd0
 extern "C" void CombatPathDestinationLocation_LoadGame(CombatPathT* self, BGSLoadGameBuffer* r);  // 1408db940
-extern "C" void CombatPath_dtor_d8c20(CombatPath* p1, void* p2, void* p3, void* p4);  // 1408d8c20
-extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
+extern "C" void CombatPath_dtor_d8c20(CombatPath* self) throw(...);  // 1408d8c20
+extern "C" void operator_delete_sized(void* block, unsigned long long size) throw(...);  // 1415a743c
 extern "C" void sub_1408f0eb0(void* objRef, BGSSaveGameBuffer* owner);
 extern "C" void sub_1408f0c90(void* slot, BGSLoadGameBuffer* src);
 extern "C" char DAT_141969dd8[];
@@ -58,7 +58,8 @@ void* CombatPathT_StraightPath_Location::SaveGame_1408eb590(BGSSaveGameBuffer* w
 }
 // sub_1408eb5d0  name: CombatPathT<CombatPathRequestStraightPath,CombatPathDestinationLocation>::LoadGame  // src: LE_MAP (by vtable slot, confidence: high: slot 0x4 of CombatObject; the LE vtable of the class has the same number of slots and this function there; 48 of 48 other sourced functions in this slot have the name)
 // sub_1408eb5d0: dispatches init on sub-objects at +0x38/+0x48, then calls sub_1408d8fd0 when field +0x14 == 6.
-void* CombatPathT_StraightPath_Location::LoadGame_1408eb5d0(BGSLoadGameBuffer* loadBuf /* src: GUESS (low) */) {
+// body: MUDCRAB (unmapped/support/Function_8eb5d0.cpp)
+void CombatPathT_StraightPath_Location::LoadGame_1408eb5d0(BGSLoadGameBuffer* loadBuf /* src: GUESS (low) */) {
     SKD_FN(1408eb5d0);
     // Base class load first, then the two embedded sub-objects.
     ((CombatPath*)this)->CombatPath::LoadGame(loadBuf);
@@ -68,27 +69,33 @@ void* CombatPathT_StraightPath_Location::LoadGame_1408eb5d0(BGSLoadGameBuffer* l
     if ((int)this->state == 6) {
         CombatPath_Queue(this);
     }
-    return nullptr;
+}
+namespace {
+// releases the reference held at +0x38 when the member goes out of scope; the last reference deletes the held object
+struct Guard_1408eb6a0 {
+    Struct_CombatPathT_StraightPath_Location_request* held;
+    ~Guard_1408eb6a0() {
+        if (held && _InterlockedExchangeAdd((volatile long*)held->unk08, -1) == 1)
+            ((PolymorphicObject*)held)->DeletingDtor(1);
+    }
+};
 }
 // sub_1408eb6a0  name: CombatPathT<CombatPathRequestStraightPath,CombatPathDestinationLocation>::`scalar deleting destructor'  // src: LE_MAP (??_G?$CombatPathT@VCombatPathRequestStraightPath@@VCombatPathDestinationLocation@@@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$CombatPathT@VCombatPathRequestStraightPath@@VCombatPathDestinationLocation@@)
 // Scalar deleting dtor for CombatPathT<CombatPathRequestStraightPath,CombatPathDestinationLocation>; sub_1408eb6a0
-CombatPathT* CombatPathT_StraightPath_Location::Destruct_1408eb6a0(char flags /* src: GUESS (medium) */) {
+// body: MUDCRAB (leaves/RefPathDeletingDtor.cpp)
+CombatPathT* CombatPathT_StraightPath_Location::Destruct_1408eb6a0(unsigned int flags /* src: GUESS (medium) */) noexcept {
     SKD_FN(1408eb6a0);
-    try {
-        // install this class's vtable before the base-class teardown
-        (*(void**)this) = CombatPathT_CombatPathRequestStraightPath_CombatPathDestinationLocation_vftable;
-        ((CombatPath*)this)->Stop();
-        // refcounted member at +0x38; drop our reference first
-        char* refHolder = (char*)this->request;  // src: GUESS (medium)
-        if (refHolder && _InterlockedExchangeAdd((volatile long*)&((Struct_CombatPathT_StraightPath_Location_request*)refHolder)->unk08[0], -1) == 1)
-            ((PolymorphicObject*)refHolder)->DeletingDtor(1);
-        // CombatPath base destructor
-        ((void (*)(void*))CombatPath_dtor_d8c20)(this);
-        // bit 0 set: free the storage (size 0x68)
-        if (flags & 1)
-            operator_delete_sized(this, 0x68);
-        return this;
-    } catch (...) {
-        throw;
+    // install this class's vtable before the base-class teardown
+    (*(void**)this) = CombatPathT_CombatPathRequestStraightPath_CombatPathDestinationLocation_vftable;
+    ((CombatPath*)this)->Stop();
+    {
+        // refcounted member at +0x38: its release ends with the member's scope
+        Guard_1408eb6a0 ref = { (Struct_CombatPathT_StraightPath_Location_request*)this->request };
     }
+    // CombatPath base destructor
+    CombatPath_dtor_d8c20((CombatPath*)this);
+    // bit 0 set: free the storage (size 0x68)
+    if (flags & 1)
+        operator_delete_sized(this, 0x68);
+    return this;
 }

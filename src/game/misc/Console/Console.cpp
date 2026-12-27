@@ -381,7 +381,7 @@ struct Node {
     char pad[0x28];
 };
 extern "C" unsigned long long GridCellArray_Get(char* a, unsigned int b, unsigned int c);  // 140227120
-extern "C" long long ScriptLocals_dtor(void* a1);  // 140341a10
+extern "C" void ScriptLocals_dtor(void* a1);  // 140341a10
 extern "C" void Script_dtor_42ac0(void** self);  // 140342ac0
 extern "C" Node* Script_CloneLocals(char* a1);  // 1403436e0
 extern "C" char Script_CompileAndRun(char* a1, char* a2, unsigned a3, char* a4);  // 140343d00

@@ -60,7 +60,7 @@ struct bhkCharRigidBodyControllerCinfo : public bhkCharacterControllerCinfo {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD bhkCharRigidBodyControllerCinfo* Construct();           // sub_1410998c0
-    SKD_METHOD bhkCharRigidBodyControllerCinfo* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_14109c280
+    SKD_METHOD bhkCharRigidBodyControllerCinfo* DeletingDtor(unsigned int flags /* src: GUESS (medium) */) noexcept;       // sub_14109c280
 };
 
 static_assert(sizeof(bhkCharRigidBodyControllerCinfo) == 0x130, "bhkCharRigidBodyControllerCinfo layout");

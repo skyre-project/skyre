@@ -32,7 +32,7 @@ struct Struct_14091c4f0_base {
 static_assert(sizeof(Struct_14091c4f0_base) == 0x18, "Struct_14091c4f0_base layout");
 }
 
-extern "C" long long ReleaseRefCountedArray_1ba70(void* p);  // 14091ba70
+extern "C" void ReleaseRefCountedArray_1ba70(void* p);  // 14091ba70
 
 extern "C" void sub_14091c4f0(Struct_14091c4f0_base* self) {
     Struct_14091c4f0_base* base = self;  // src: GUESS (medium) object base, fields at +0x0, +0x8, +0x10

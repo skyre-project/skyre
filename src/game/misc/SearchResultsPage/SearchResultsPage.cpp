@@ -159,7 +159,7 @@ extern "C" void BSStringUtil_ToUpperUTF8(unsigned long long* src, unsigned long 
 extern "C" u64* StringInternMap_GetOrInsert(const char* s);  // 1415c0f90
 extern "C" int sub_1415d3220();
 extern "C" unsigned long long sub_1415d3280(char* a1);
-extern "C" long long GFxDrawTextManager_SetDisplayState();  // 1415d3370
+extern "C" void GFxDrawTextManager_SetDisplayState();  // 1415d3370
 extern "C" void* UI_Text_assign(char* self, char* other);  // 1415f44e0
 extern "C" void sub_1415f4760(void* p);
 extern "C" void UI_Text_dtor_f4d50(char* self) noexcept;  // 1415f4d50

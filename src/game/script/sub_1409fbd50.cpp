@@ -18,16 +18,14 @@ extern "C" char SkyrimScript_CheckRegisterLOSValid(Actor* a, TESObjectREFR* b, B
 extern "C" unsigned int sub_1409d9b80(SkyrimVM* g, long long v, int x, int y);
 extern "C" SkyrimVM* DAT_1421a36e0;
 
-extern "C" char sub_1409fbd50(BSScript__Internal__VirtualMachine* self /* src: GUESS (low) */, unsigned int flags /* src: GUESS (low) */, ActiveEffect* arg3 /* src: GUESS (low) */, Actor* refA /* src: GUESS (low) */, TESObjectREFR* refB /* src: GUESS (low) */) {
-    char ok;  // src: GUESS (medium) (return value of sub_1409d1a40, checked as success flag)
+// body: MUDCRAB (unmapped/support/Function_9fbd50.cpp)
+extern "C" void sub_1409fbd50(BSScript__Internal__VirtualMachine* self /* src: GUESS (low) */, unsigned int flags /* src: GUESS (low) */, ActiveEffect* arg3 /* src: GUESS (low) */, Actor* refA /* src: GUESS (low) */, TESObjectREFR* refB /* src: GUESS (low) */) {
     void* obj;  // src: GUESS (medium) (object returned by vfunc 0x168 on owner)
     long long id;  // src: GUESS (medium) (result of vfunc 0x20 on obj, passed on)
-    ok = SkyrimScript_CheckRegisterLOSValid(refA, refB, self, flags);  // src: GUESS (low)
-    if (ok) {
+    if (SkyrimScript_CheckRegisterLOSValid(refA, refB, self, flags)) {
         // vfunc 0x168 yields the sub-object that vfunc 0x20 is called on
         obj = self->GetObjectHandlePolicy1();
         id = (*(long long (**)(void*, unsigned int, void*))(*(char**)obj + 0x20))(obj, 0x8E, arg3);
-        return sub_1409d9b80(GameVM_pInstance, id, refA->formID, refB->formID);
+        sub_1409d9b80(GameVM_pInstance, id, refA->formID, refB->formID);
     }
-    return ok;  // src: GUESS (low)
 }

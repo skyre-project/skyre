@@ -421,7 +421,7 @@ extern "C" char DAT_14324a590[];
 extern "C" unsigned int DAT_14219e55c;
 extern "C" bool sub_14018ff80(unsigned* handle, char** out);
 extern "C" char* Actor_QMovementControllerNPC(char* a);  // 1406a51b0
-extern "C" unsigned long long BSTLocklessQueue_PtrMultiProdCons_BSPointerHandle_2048_0_Add(char* q, void* item);  // 14078bc10
+extern "C" void BSTLocklessQueue_PtrMultiProdCons_BSPointerHandle_2048_0_Add(char* q, void* item);  // 14078bc10
 extern "C" void MovementControllerNPC_ProcessMessages(char* self);  // 1407977b0
 extern "C" void* BSTLocklessQueue_PtrMultiProdCons_BSPointerHandle_2048_0_Next(char* q);  // 14078c090
 namespace {

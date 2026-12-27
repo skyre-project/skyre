@@ -2,65 +2,55 @@
 // sub_14059b070: allocate a 0x30-byte node, init it from src, and append it to the list at *head (or set *head if empty).
 #include "types/MemoryManager.h"
 
-namespace {
-struct Struct_14059b070_allocated;
-}
-
-namespace {
-// Struct_14059b070_allocated: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14059b070_allocated {
-    unsigned char _pad_0[0x28];
-    Struct_14059b070_allocated* unk28;  // 28
-};
-static_assert(sizeof(Struct_14059b070_allocated) == 0x30, "Struct_14059b070_allocated layout");
-}
-
-namespace {
-// Struct_14059b070_tail: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14059b070_tail {
-    unsigned char _pad_0[0x28];
-    void* unk28;  // 28
-};
-static_assert(sizeof(Struct_14059b070_tail) == 0x30, "Struct_14059b070_tail layout");
-}
 struct Rec;
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct MemoryManager;
-extern "C" void* BSPlatform_ContentId_ContentId_Copy(void* dst, const void* src);  // 140584b00
+extern "C" void* BSPlatform_ContentId_ContentId_Copy(void* dst, const void* src) throw(...);  // 140584b00
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
 
-extern "C" Rec* sub_14059b070(Rec* src /* src: GUESS (medium) */, Rec** head /* src: GUESS (high) */) {
-    try {
-        Struct_14059b070_tail* tail = (Struct_14059b070_tail*)*head;  // src: GUESS (medium) current list tail
+namespace {
+// Struct_14059b070_node: a 0x30-byte list node; the record copy fills the first 0x28 bytes, unk28 is the link to the next node
+struct Struct_14059b070_node {
+    // what `new` does with a node: copy the record into the block, then clear the link
+    explicit Struct_14059b070_node(Rec* src) {
+        BSPlatform_ContentId_ContentId_Copy(this, src);
+        unk28 = 0;
+    }
+    // the block comes from the process allocator; a failed allocation gives no node
+    static void* operator new(unsigned long long) {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        Struct_14059b070_allocated* allocated = (Struct_14059b070_allocated*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x30, 0, 0);  // src: GUESS (medium) 0x30-byte node
-        Struct_14059b070_allocated* node = allocated;  // src: GUESS (medium) new node
-        Rec* ret;  // src: GUESS (medium) value returned to caller
-        if (allocated) {
-            ret = (Rec*)BSPlatform_ContentId_ContentId_Copy(allocated, src);  // src: GUESS (low) init node from src
-            node->unk28 = 0;  // new node has no successor yet
-        } else {
-            node = 0;
-            ret = (Rec*)allocated;
-        }
-        if (tail) {
-            // walk to the end of the list, then link the new node after it
-            for (;;) {
-                ret = (Rec*)tail->unk28;
-                if (!ret)
-                    break;
-                tail = (Struct_14059b070_tail*)tail->unk28;
+        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x30, 0, 0);
+    }
+    static void operator delete(void* block) {
+        MemoryManager_Instance_cbuffer.Deallocate(block, 0);
+    }
+
+    unsigned char _pad_0[0x28];
+    Struct_14059b070_node* unk28;  // 28
+};
+static_assert(sizeof(Struct_14059b070_node) == 0x30, "Struct_14059b070_node layout");
+}
+
+// body: MUDCRAB (unmapped/support/RecordNode59b070_59b070.cpp)
+extern "C" void sub_14059b070(Rec* src /* src: GUESS (medium) */, Rec** head /* src: GUESS (high) */) throw(...) {
+    Struct_14059b070_node* last = (Struct_14059b070_node*)*head;  // src: GUESS (medium) current list tail
+    Struct_14059b070_node* node = new Struct_14059b070_node(src);  // src: GUESS (medium) new node, null if the allocation failed
+    if (!last) {
+        *head = (Rec*)node;  // list was empty: new node becomes head
+    } else {
+        // walk to the end of the list, then link the new node after it
+        bool added = false;
+        while (!added) {
+            if (last->unk28) {
+                last = last->unk28;
+            } else {
+                last->unk28 = node;
+                added = true;
             }
-            tail->unk28 = node;
-        } else {
-            *head = (Rec*)node;  // list was empty: new node becomes head
         }
-        return ret;  // src: GUESS (low)
-    } catch (...) {
-        throw;
     }
 }

@@ -251,16 +251,35 @@ static_assert(sizeof(Struct_140cdc280_a1) == 0x28, "Struct_140cdc280_a1 layout")
 }
 extern "C" unsigned int DAT_14369a278;
 namespace {
-struct TagScope_140cdc3d0 {
-    int* slot;
-    int old;
-    __forceinline TagScope_140cdc3d0(unsigned idx) {
-        slot = (int*)(*((char**)__readgsqword(0x58) + idx) + 0x768);
-        old = *slot;
-        *slot = 0x2D;
+namespace {
+// sets the thread's allocation context for the length of a scope
+// the thread's allocation context, at TLS offset 0x768 (our name for it: cellaudit_tls768)
+extern "C" __declspec(thread) unsigned cellaudit_tls768;
+struct AllocContextScope_140cdc3d0 {
+    unsigned int saved;
+    explicit AllocContextScope_140cdc3d0(unsigned int context) : saved(cellaudit_tls768) {
+        cellaudit_tls768 = context;
     }
-    ~TagScope_140cdc3d0() { *slot = old; }
+    ~AllocContextScope_140cdc3d0() { cellaudit_tls768 = saved; }
 };
+
+// the stream object at this+0x10 as this function sees it; only slot 0A is called here, the slots before it are placeholders
+class StreamStandIn_140cdc3d0 {
+public:
+    virtual void Unk_00();  // 00
+    virtual void Unk_01();  // 01
+    virtual void Unk_02();  // 02
+    virtual void Unk_03();  // 03
+    virtual void Unk_04();  // 04
+    virtual void Unk_05();  // 05
+    virtual void Unk_06();  // 06
+    virtual void Unk_07();  // 07
+    virtual void Unk_08();  // 08
+    virtual void Unk_09();  // 09
+    // guess: writes a 64-bit value through the first argument and returns zero on success
+    virtual unsigned int Query0A(uint64_t* outValue, int mode) throw(...);  // 0A
+};
+}
 }
 
 // sub_140cdb780  name: BSXAudio2DataSrc::DoQueuedSyncOpen  // src: FO4_PDB (order: between 140cdb520 and 140cdbb60; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 1133, here 984)
@@ -606,14 +625,16 @@ uint32_t BSXAudio2DataSrc::MillisecondsToSamples(uint32_t a2) {
 }
 
 // sub_140cdc3d0  name: BSXAudio2DataSrc::TestReadFromStream  // src: LE_MAP (?TestReadFromStream@BSXAudio2DataSrc@@QAE_NXZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
+// body: MUDCRAB (unmapped/support/Ownercdc3d0_cdc3d0.cpp)
 bool BSXAudio2DataSrc::TestReadFromStream() {
     SKD_FN(140cdc3d0);
-    TagScope_140cdc3d0 ts(g_tls_index);
-    char outByte;  // src: GUESS (low)
-    // this+0x10 is an embedded object pointer; its class is not in the shown headers.
-    unsigned int result = (*(unsigned int (**)(void*, char*, int))(*(char**)this->stream + 0x50))(
-        this->stream, &outByte, 0);
-    return result == 0;
+    // the query runs under allocation context 0x2D; the scope restores the previous one on return
+    AllocContextScope_140cdc3d0 scope(0x2D);
+    // this+0x10 is the embedded stream object; its class is not in the shown headers.
+    StreamStandIn_140cdc3d0* stream = (StreamStandIn_140cdc3d0*)this->stream;
+    uint64_t result;  // src: GUESS (low)
+    // the value is never read; only the status of the query matters
+    return stream->Query0A(&result, 0) == 0;
 }
 
 // sub_140cdc2b0  name: BSXAudio2DataSrc::AlignXMA2SeekSample  // src: GUESS (confidence: medium) (checks format tag 0x166 XMA2 at self+0x20, then masks seek position to 128-sample frame boundary; ca)

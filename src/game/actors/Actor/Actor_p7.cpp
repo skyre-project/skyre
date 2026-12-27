@@ -5053,27 +5053,35 @@ void Actor::ClearCachedFactionFightReaction(char updateActors /* src: GUESS (med
 
 // sub_14069dab0  name: Actor::CalculateCrimeGold  // src: FO4_PDB (Actor::CalculateCrimeGold, Diaphora partial match (Local affinity, ratio 0.810), agrees with candidate rank 1)
 // sub_14069dab0 -- stat selector: 0 = scaled by float (min 1 if nonzero scale), 1..6 = ushort fields of the stats block
+// body: MUDCRAB (unmapped/support/Actor_69dab0.cpp)
 unsigned Actor::CalculateCrimeGold(int sel /* src: GUESS (medium) */, TESFaction* statsBlock /* src: GUESS (medium) */, unsigned baseValue /* src: GUESS (medium) */) {
     SKD_FN(14069dab0);
-    // Fall back to the object's default stats block when none was passed in.
-    if (statsBlock == 0) statsBlock = Actor_GetCrimeTrackingFaction(this);
-    unsigned result = 0;  // src: GUESS (medium)
-    if (statsBlock != 0) {
+    // Take the object's own crime faction when no stats block is passed in.
+    TESFaction* pCrimeFaction = statsBlock;
+    if (!pCrimeFaction) pCrimeFaction = Actor_GetCrimeTrackingFaction(this);
+    unsigned usGold = 0;  // src: GUESS (medium)
+    if (pCrimeFaction) {
+        const auto& values = pCrimeFaction->crimeData.crimevalues;
         switch (sel) {
         case 0: {
-            float scaled = (float)baseValue * statsBlock->crimeData.crimevalues.stealCrimeGoldMult;  // src: GUESS (medium)
-            if (scaled < kFloat_1_copy10 && statsBlock->crimeData.crimevalues.stealCrimeGoldMult != 0.0f) return 1;
-            return (unsigned)(int)scaled;
+            const float fMult = values.stealCrimeGoldMult;
+            const float fGold = (float)baseValue * fMult;  // src: GUESS (medium)
+            if (fGold < kFloat_1_copy10 && fMult != 0.0f) {
+                usGold = 1;
+            } else {
+                usGold = (int)fGold;
+            }
+            break;
         }
-        case 1: return statsBlock->crimeData.crimevalues.pickpocketCrimeGold;
-        case 2: return statsBlock->crimeData.crimevalues.trespassCrimeGold;
-        case 3: return statsBlock->crimeData.crimevalues.assaultCrimeGold;
-        case 4: return statsBlock->crimeData.crimevalues.murderCrimeGold;
-        case 5: return statsBlock->crimeData.crimevalues.escapeCrimeGold;
-        case 6: result = statsBlock->crimeData.crimevalues.werewolfCrimeGold;
+        case 1: usGold = values.pickpocketCrimeGold; break;
+        case 3: usGold = values.assaultCrimeGold; break;
+        case 4: usGold = values.murderCrimeGold; break;
+        case 2: usGold = values.trespassCrimeGold; break;
+        case 5: usGold = values.escapeCrimeGold; break;
+        case 6: usGold = values.werewolfCrimeGold; break;
         }
     }
-    return result;
+    return usGold;
 }
 
 // sub_14069dc40  name: Actor::HasFactionThatCaresAboutCrime  // src: LE_MAP (?HasFactionThatCaresAboutCrime@Actor@@QAE_NPAVTESFaction@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
@@ -6755,19 +6763,22 @@ long long Actor::OnPathFailed(MovementMessagePathEvent* evt /* src: GUESS (mediu
     return 1;
 }
 
+namespace {
+// one 0x50-byte element of the warp list; Actor::OnWarpActor takes its address
+struct WarpEntry_1406a97e0 {
+    unsigned char data[0x50];
+};
+}
+
 // sub_1406a97e0  name: Actor::OnWarpActorMultiple  // src: FO4_PDB (Actor::OnWarpActorMultiple, exact hash of the masked bytes, unique on both sides)
 // Iterates a 0x50-byte-element array (count at +0x20, data at +0x10), calling sub_1406a7fb0 (Actor::OnWarpActor) until its result != 1.
+// body: MUDCRAB (skyrim_shared/actors/Actor_6a97e0.cpp)
 long long Actor::OnWarpActorMultiple(Struct_1406a97e0* list /* src: GUESS (low) */) {
     SKD_FN(1406a97e0);
-    unsigned int index = 0;  // src: GUESS (medium)
-    long long status = 1;  // src: GUESS (medium)
-    while (index < list->unk20) {
-        if ((int)status != 1)
-            break;
-        status = Actor_OnWarpActor(this, (char*)list->unk10 + 0x50 * index);  // src: GUESS (low)
-        index++;
-    }
-    return status;  // src: GUESS (low)
+    long long result = 1;  // src: GUESS (medium)
+    for (uint32_t i = 0; i < list->unk20 && (uint32_t)result == 1; ++i)
+        result = Actor_OnWarpActor(this, &((WarpEntry_1406a97e0*)list->unk10)[i]);  // src: GUESS (low)
+    return result;  // src: GUESS (low)
 }
 
 // sub_1406a9840  name: Actor::OnPathCleared  // src: FO4_PDB (Actor::OnPathCleared, Diaphora partial match (Same rare KOKA hash, ratio 0.841), agrees with candidate rank 1)
@@ -7808,13 +7819,22 @@ __int64 Actor::Destruct_1406badd0() {
 // sub_1406c48b0  name: Actor::UpdateActorValueRegen  // src: GUESS (confidence: medium) (calls GetRegenRate, scales it, then notifies the ActorValueOwner sub-object via vtbl slot 6)
 // sub_1406c48b0 -- v = sub_1406c4960(self, idx); if v > 0: v *= f; when v > 0 and sub_1406c5440(self, 2, idx) < 0, or (the form's flag bit 9 is set and v < 0):
 // notify self+0xb8 via vtbl[6](2, idx, v).
+namespace {
+// bit 9 of the actor value's flags: the value may decrease
+__forceinline bool AllowsDecrease_1406c48b0(Struct_1406c48b0_avIndex* info) {
+    return (info->unk60 >> 9) & 1;
+}
+}
+
+// body: MUDCRAB (unmapped/support/FreeFunction_6c48b0.cpp)
 void Actor::UpdateActorValueRegen(int avIndex /* src: GUESS (medium) */, float scale /* src: GUESS (low) */) {
     SKD_FN(1406c48b0);
     float value = this->GetRestoreActorValueRate(avIndex);  // src: GUESS (medium)
     if (value <= 0.0f) return;
     value = value * scale;
     if (value <= 0.0f || (this->GetActorValueModifier(2, avIndex) >= 0.0f)) {
-        if (((((Struct_1406c48b0_avIndex*)(((long long*)((Struct_1406c48b0_g_ActorValueList_ctor_pTable_h*)g_ActorValueList_ctor_pTable)->unk08)[(long long)avIndex]))->unk60 >> 9) & 1) == 0) return;
+        Struct_1406c48b0_avIndex* info = (Struct_1406c48b0_avIndex*)(((long long*)((Struct_1406c48b0_g_ActorValueList_ctor_pTable_h*)g_ActorValueList_ctor_pTable)->unk08)[(long long)avIndex]);
+        if (!AllowsDecrease_1406c48b0(info)) return;
         if (0.0f <= value) return;
     }
     // this+0xb8 is the ActorValueOwner sub-object; slot 6 is the change notification

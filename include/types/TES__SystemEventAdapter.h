@@ -34,7 +34,7 @@ struct TES__SystemEventAdapter : public BSTEventSinkT<BSSystemEvent> {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD TES__SystemEventAdapter* SystemEventAdapter_1401abb50(); // sub_1401abb50
-    SKD_METHOD TES__SystemEventAdapter* Destruct_1401b45f0(char flag /* src: GUESS (medium) */); // sub_1401b45f0
+    SKD_METHOD TES__SystemEventAdapter* Destruct_1401b45f0(unsigned int flag /* src: GUESS (medium) */) noexcept; // sub_1401b45f0
     SKD_METHOD void** Destruct_1401abba0();             // sub_1401abba0
     SKD_METHOD int ProcessEvent_1401abbf0(const BSSystemEvent* event, void* source); // sub_1401abbf0
 };

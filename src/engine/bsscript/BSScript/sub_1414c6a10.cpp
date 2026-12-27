@@ -19,7 +19,7 @@ struct ScrapArray;
 
 extern "C" void BSTArrayBase_dtor_e0ca0(void*);  // 140ce0ca0
 extern "C" void BSScrapArrayAllocator_Deallocate(void* arr);  // 140ce11f0
-extern "C" long long sub_1414c7a60(void* self);
+extern "C" void sub_1414c7a60(void* self);
 
 extern "C" void* sub_1414c6a10(Struct_1414c6a10_self* self /* src: GUESS (high) */) {
     char* data = self->unk08;  // src: GUESS (high) (scrap array element base at +0x8)

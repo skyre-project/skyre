@@ -99,7 +99,7 @@ struct bhkAttachmentCollisionObject : public bhkBlendCollisionObject {
     virtual void* GetRTTI() override;                   // slot 002  retail: sub_14107f9d0
     virtual bhkAttachmentCollisionObject* AsBhkAttachmentCollisionObject() override; // slot 014  retail: sub_14107f9e0
     virtual NiObject* CreateClone(void* cloning__p /* src: GUESS (high) */) override; // slot 017  retail: sub_14107f810
-    virtual void QIncludedInSkeleton() override;        // slot 030  retail: sub_14107fa00
+    virtual unsigned char QIncludedInSkeleton() override; // slot 030  retail: sub_14107fa00
 
     // flat union member was: const bhkAttachmentCollisionObject_vtbl* vtbl; // classhdr: vtable access
 

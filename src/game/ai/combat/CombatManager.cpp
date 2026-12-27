@@ -81,22 +81,23 @@ struct Struct_140851910_self {
 };
 static_assert(sizeof(Struct_140851910_self) == 0x30, "Struct_140851910_self layout");
 }
-extern "C" bool sub_1408197f0(void* item /* src: GUESS (medium) */);
-extern "C" void CombatGroup_Update(CombatGroup* item /* src: GUESS (medium) */);  // 140818570
-extern "C" float VATS_GetPlayerUpdateMult(void* self /* src: GUESS (medium) */);  // 1408082d0
-extern "C" char PlayerCharacter_UpdatePlayerCombat(PlayerCharacter* target /* src: GUESS (low) */, float val /* src: GUESS (low) */);  // 140776910
-extern "C" void CombatThreatMap_UpdateThreats(void* tracker /* src: GUESS (low) */);  // 140864270
+extern "C" bool sub_1408197f0(void* item /* src: GUESS (medium) */) throw(...);
+extern "C" void CombatGroup_Update(CombatGroup* item /* src: GUESS (medium) */) throw(...);  // 140818570
+extern "C" float VATS_GetPlayerUpdateMult(void* self /* src: GUESS (medium) */) throw(...);  // 1408082d0
+extern "C" char PlayerCharacter_UpdatePlayerCombat(PlayerCharacter* target /* src: GUESS (low) */, float val /* src: GUESS (low) */) throw(...);  // 140776910
+extern "C" void CombatThreatMap_UpdateThreats(void* tracker /* src: GUESS (low) */) throw(...);  // 140864270
 extern "C" float DAT_143275608;
 extern "C" PlayerCharacter* DAT_143230778;
 extern "C" char* DAT_1431a5720;
 namespace {
+extern "C" __declspec(thread) unsigned cellaudit_tls768;
 struct TagScope_140851910 {
-    unsigned old;
-    __forceinline TagScope_140851910(unsigned tag) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    unsigned int saved;
+    explicit TagScope_140851910(unsigned int tag) : saved(cellaudit_tls768) {
+        cellaudit_tls768 = tag;
     }
-    __forceinline ~TagScope_140851910() {
-        core1_tlsAllocTag = old;
+    ~TagScope_140851910() {
+        cellaudit_tls768 = saved;
     }
 };
 }
@@ -924,25 +925,22 @@ NiTPrimitiveArray* CombatManager::Construct_140851200() {
 
 // sub_140851910  name: CombatManager::Update  // src: LE_MAP (?Update@CombatManager@@QAEX_N@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // Updates array entries at [a1+8] and invokes global callbacks under TLS alloc tag 0x74 when !a2.
-void CombatManager::Update(bool skipCallbacks /* src: GUESS (low) */) {
+// body: MUDCRAB (unmapped/support/CombatManager_851910.cpp)
+void CombatManager::Update(bool skipCallbacks /* src: GUESS (low) */) throw(...) {
     SKD_FN(140851910);
     Struct_140851910_self* self /* src: GUESS (medium) */ = (Struct_140851910_self*)this;
     // Tag 0x74 is active for every call made below.
     TagScope_140851910 scope(0x74);  // src: GUESS (medium)
-    if (!skipCallbacks)
-    {
+    if (!skipCallbacks) {
         // Count is a 16-bit field at +0x12; entries live in the array at +0x08.
-        for (unsigned int i = 0; i < self->unk12; ++i)  // src: GUESS (medium)
-        {
-            char** arr = (char**)self->unk08;  // src: GUESS (medium)
-            CombatGroup* item = (CombatGroup*)arr[i];  // src: GUESS (medium)
+        for (unsigned int i = 0; i < self->unk12; ++i) {  // src: GUESS (medium)
+            CombatGroup* item = ((CombatGroup**)self->unk08)[i];  // src: GUESS (medium)
             if (item && !sub_1408197f0(item))
                 CombatGroup_Update(item);
         }
-        float scale = appTimer_2;  // src: GUESS (low)
-        PlayerCharacter* target = g_pPlayer;  // src: GUESS (low)
-        float val = VATS_GetPlayerUpdateMult(VATS_pInstance) * scale;  // src: GUESS (low)
-        PlayerCharacter_UpdatePlayerCombat(target, val);
+        const float delta = appTimer_2;  // src: GUESS (low)
+        PlayerCharacter* const target = g_pPlayer;  // src: GUESS (low)
+        PlayerCharacter_UpdatePlayerCombat(target, VATS_GetPlayerUpdateMult(VATS_pInstance) * delta);
         CombatThreatMap_UpdateThreats(self->unk28);
     }
 }

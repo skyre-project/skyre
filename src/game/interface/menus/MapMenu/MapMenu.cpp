@@ -749,7 +749,7 @@ extern "C" void BSPortalGraphEntry_SetRoomRoot(BSPortalGraphEntry* self, unsigne
 extern "C" bool UI_GetMenuOpen_69530(char* self, void* p2);  // 141169530
 extern "C" void IMenu_AdvanceMovie(IMenu* self, double t, unsigned a3);  // 14116ee30
 extern "C" void BSShaderManager_SetInterior(char flag);  // 1414ebf00
-extern "C" long long ImageSpaceEffectHDR_ClearAdaptedLight();  // 14153d830
+extern "C" void ImageSpaceEffectHDR_ClearAdaptedLight();  // 14153d830
 extern "C" float DAT_141a70458;
 extern "C" float DAT_1420bc4a0;
 extern "C" char DAT_1420d663c;

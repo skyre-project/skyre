@@ -45,12 +45,13 @@ struct Nd {
 
 // sub_14024f7c0  name: TESRegion::GetWeatherOfType  // src: FO4_PDB (TESRegion::GetWeatherOfType, Diaphora partial match (Local affinity, ratio 0.896), agrees with candidate rank 1)
 // sub_14024f7c0: if (this->+0x20) cast sub_140251400(obj,3) to TESRegionData; tail-call sub_14030a500(p+0x10,a2) or return 0
+// body: MUDCRAB (unmapped/support/Obj24f7c0.cpp)
 long long TESRegion::GetWeatherOfType(unsigned int auiFlagNum /* name src: FO4_PDB */) {
     SKD_FN(14024f7c0);
     TESRegionDataList* dataList = this->dataList;
     if (dataList) {
-        TESRegionData* dataEntry = TESRegionDataList_Find((TESRegionDataList*)dataList, 3);  // src: GUESS (medium) first entry of the list
-        TESRegionDataWeather* regionData = (TESRegionDataWeather*)RTDynamicCast_a97da(dataEntry, 0, TESRegionData_TypeDescriptor, TESRegionDataWeather_TypeDescriptor, 0);  // src: GUESS (medium) RTTI cast to TESRegionData
+        // the first entry of the list is passed straight on to the RTTI cast
+        TESRegionDataWeather* regionData = (TESRegionDataWeather*)RTDynamicCast_a97da(TESRegionDataList_Find((TESRegionDataList*)dataList, 3), 0, TESRegionData_TypeDescriptor, TESRegionDataWeather_TypeDescriptor, 0);  // src: GUESS (medium) RTTI cast to TESRegionData
         if (regionData)
             return TESWeatherList_GetWeatherOfType(&regionData->weatherTypes, auiFlagNum);
     }

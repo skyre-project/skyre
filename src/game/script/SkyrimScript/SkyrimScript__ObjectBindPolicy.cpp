@@ -176,7 +176,7 @@ static_assert(sizeof(Struct_1409bcba0_list) == 0x70, "Struct_1409bcba0_list layo
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 struct ScrapArray;
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
-extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
+extern "C" void BSTArrayBase_dtor_e0ca0(void* self) throw(...);  // 140ce0ca0
 extern "C" void sub_140630200(int* self);
 extern "C" void BSScrapArrayAllocator_Deallocate(ScrapArray* arr);  // 140ce11f0
 extern "C" void SkyrimScript_ObjectBindPolicy_InitScriptsImpl(SkyrimScript__ObjectBindPolicy* a1, unsigned long long a2, char* a3);  // 1409bd960
@@ -559,8 +559,8 @@ struct Str {
 };
 }
 extern "C" void BSTHashMap_Clear_4fa20(void* p);  // 14014fa20
-extern "C" void BSTArrayHeapAllocator_dtor(void* self);  // 140ce0f30
-extern "C" void sub_1409ecbc0(void* p);
+extern "C" void BSTArrayHeapAllocator_dtor(void* self) throw(...);  // 140ce0f30
+extern "C" void sub_1409ecbc0(void* p) throw(...);
 struct Opaque_1409bfad0_value;
 namespace {
 struct Rec;
@@ -1570,23 +1570,53 @@ void SkyrimScript__ObjectBindPolicy::sub_1409beea0(int registerArg /* src: GUESS
     }
 }
 
+namespace {
+// the members as the destructor destroys them: the object bind policy of the script machine at +0x00,
+// the waiting scripts at +0x68, the array of unfilled alias handles at +0x90, the map of bound handles at +0xB0
+struct PolicyBase_1409ed2c0 {
+    char unk00[0x68];
+    ~PolicyBase_1409ed2c0() { ((BSScript__ObjectBindPolicy*)this)->Teardown(); }
+};
+struct WaitingScripts_1409ed2c0 {
+    char unk00[0x28];
+    ~WaitingScripts_1409ed2c0() { sub_1409ecbc0(this); }
+};
+struct AliasAllocator_1409ed2c0 {
+    void* data;                   // 00
+    unsigned long long capacity;  // 08
+    void Deallocate() { BSTArrayHeapAllocator_Deallocate(&data); }
+    ~AliasAllocator_1409ed2c0() { BSTArrayHeapAllocator_dtor(this); }
+};
+struct AliasSize_1409ed2c0 {
+    unsigned int size;  // 00
+    ~AliasSize_1409ed2c0() { BSTArrayBase_dtor_e0ca0(this); }
+};
+struct AliasHandles_1409ed2c0 : AliasAllocator_1409ed2c0, AliasSize_1409ed2c0 {
+    ~AliasHandles_1409ed2c0() {
+        if (data) {
+            Deallocate();
+            size = 0;
+        }
+    }
+};
+struct BoundHandles_1409ed2c0 {
+    char unk00[0x28];
+    ~BoundHandles_1409ed2c0() { BSTHashMap_Clear_4fa20(this); }
+};
+struct PolicyMembers_1409ed2c0 : PolicyBase_1409ed2c0 {
+    WaitingScripts_1409ed2c0 waitingScripts;    // 68
+    AliasHandles_1409ed2c0 unfilledAliasHandles;  // 90
+    char unkA8[8];                               // a8
+    BoundHandles_1409ed2c0 boundHandles;          // b0: the body of the map
+};
+}
+
+// body: MUDCRAB (bsscript/ObjectBindPolicy_9ed2c0.cpp)
 // sub_1409ed2c0  name: SkyrimScript__ObjectBindPolicy::ReleaseMembers  // src: GUESS (confidence: medium) (sole caller is the scalar deleting destructor sub_1409f0aa0; body releases members then calls Teardown)
 // Conditionally releases the +0x90 holder, then runs the member teardown chain and tail-calls sub_141488250.
-void SkyrimScript__ObjectBindPolicy::ReleaseMembers() {
+void SkyrimScript__ObjectBindPolicy::ReleaseMembers() noexcept {
     SKD_FN(1409ed2c0);
-    try {
-        BSTHashMap_Clear_4fa20((char*)SCATTER_BODY(&this->boundHandles));
-        if (*(void**)&this->unfilledAliasHandles) {
-            BSTArrayHeapAllocator_Deallocate((void**)&this->unfilledAliasHandles);
-            this->unfilledAliasHandles.size = 0;
-        }
-        BSTArrayBase_dtor_e0ca0(&this->unfilledAliasHandles.size);
-        BSTArrayHeapAllocator_dtor(&this->unfilledAliasHandles);
-        sub_1409ecbc0((char*)SCATTER_BODY(&this->waitingScripts));
-        this->Teardown();  // ObjectBindPolicy::Teardown (tail call)
-    } catch (...) {
-        throw;
-    }
+    ((PolicyMembers_1409ed2c0*)this)->~PolicyMembers_1409ed2c0();
 }
 
 // sub_1409f0aa0  name: SkyrimScript::ObjectBindPolicy::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x0 of BSScript::ObjectBindPolicy; the LE vtable of the class has another number of slots; between two known ones equally many are open, and this is the function there)

@@ -2664,32 +2664,30 @@ void BSPathing::AdjustPathStartTangent(BSPathingRequest* request /* src: GUESS (
 
 // sub_1411be5f0  name: BSPathing::AdjustPathEndTangent  // src: LE_MAP (?AdjustPathEndTangent@BSPathing@@QAEXABVBSPathingRequest@@AAVBSPathingSolution@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // sub_1411be5f0: conditional update of the last-segment vector at +0x38 when the segment length squared exceeds 4096.
+// body: MUDCRAB (unmapped/support/Pathing_11be5f0.cpp)
 void BSPathing::AdjustPathEndTangent(BSPathingRequest* request /* src: GUESS (medium) */, Struct_1411be520* path /* src: GUESS (low) */) {
     SKD_FN(1411be5f0);
-    Pathing* self /* src: GUESS (low) */ = (Pathing*)this;
-    float scratch[6];  // src: GUESS (low) output buffer for sub_1411bda50 (PathingPosition::ProbeClearanceVector)
     // Only act when the goal carries flags 0xC and the path's last index is the final segment.
-    if ((request->goal.location.clientData & 0xC) != 0 &&
-        path->unk8C == path->unk80 - 1) {
-        unsigned int segmentCount = path->unkA0;  // src: GUESS (medium)
-        if (segmentCount >= 2) {
-            char* segments = (char*)path->unk90;  // src: GUESS (medium)
-            Struct_1411be5f0_lastSeg* lastSeg = (Struct_1411be5f0_lastSeg*)&((Struct_1411be520_unk90_el*)segments)[(unsigned long long)(segmentCount - 1)];  // src: GUESS (medium)
-            float* prevSeg = (float*)&((Struct_1411be520_unk90_el*)segments)[(unsigned long long)(segmentCount - 2)];  // src: GUESS (medium)
-            if (lastSeg) {
-                if (prevSeg) {
-                    float distance = BSPathingGoal_GetZAngle(&request->goal, lastSeg);  // src: GUESS (low)
-                    // Only update when the segment is longer than 64 units (squared length > 4096).
-                    if ((((((clib::NiPoint3*)lastSeg)->y - prevSeg[1]) * (((clib::NiPoint3*)lastSeg)->y - prevSeg[1])) + ((((float*)lastSeg)[0] - prevSeg[0]) * (((float*)lastSeg)[0] - prevSeg[0]))) +
-                            ((((clib::NiPoint3*)lastSeg)->z - prevSeg[2]) * (((clib::NiPoint3*)lastSeg)->z - prevSeg[2])) >
-                        4096.0f) {
-                        Struct_1411be5f0_result* result = (Struct_1411be5f0_result*)BSPathing_ComputeFinalTangentForActor((*(void**)&BSPathing_pInstance), scratch, distance, lastSeg, request->actorAttributes.radius);  // src: GUESS (low)
-                        lastSeg->unk38 = *(int*)result;
-                        lastSeg->unk3C = result->unk04;
-                        lastSeg->unk40 = result->unk08;
-                    }
-                }
-            }
+    clib::BSPathingGoal* settings = &request->goal;
+    if ((settings->location.clientData & 0xC) == 0 || path->unk8C != path->unk80 - 1 || path->unkA0 < 2) {
+        return;
+    }
+    Struct_1411be520_unk90_el* steps = (Struct_1411be520_unk90_el*)path->unk90;  // src: GUESS (medium)
+    float* last = (float*)&steps[path->unkA0 - 1];  // src: GUESS (medium)
+    float* previous = (float*)&steps[path->unkA0 - 2];  // src: GUESS (medium)
+    if (last && previous) {
+        float measure = BSPathingGoal_GetZAngle(settings, last);  // src: GUESS (low)
+        float dx = last[0] - previous[0];
+        float dy = last[1] - previous[1];
+        float dz = last[2] - previous[2];
+        // Only update when the segment is longer than 64 units (squared length > 4096).
+        if (dx * dx + dy * dy + dz * dz > 4096.0f) {
+            float tangent[3];  // src: GUESS (medium) output buffer for BSPathing_ComputeFinalTangentForActor
+            Struct_1411be5f0_result* result = (Struct_1411be5f0_result*)BSPathing_ComputeFinalTangentForActor(*(void**)&BSPathing_pInstance, tangent, measure, last, request->actorAttributes.radius);  // src: GUESS (low)
+            Struct_1411be5f0_lastSeg* lastSeg = (Struct_1411be5f0_lastSeg*)last;
+            lastSeg->unk38 = *(int*)result;
+            lastSeg->unk3C = result->unk04;
+            lastSeg->unk40 = result->unk08;
         }
     }
 }

@@ -20,6 +20,7 @@ struct Struct_14059f130_item {
 static_assert(sizeof(Struct_14059f130_item) == 0x48, "Struct_14059f130_item layout");
 }
 extern "C" void SynchronizedQueue_TextureCreator_createTask_dtor(void* p, unsigned int f);  // 14059dbc0
+// same address as the call above; the original passes only `this` here, so the one-argument view of the symbol is used
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" MemoryManager DAT_14369a810;
@@ -216,10 +217,11 @@ __forceinline void PushItem(char* self /* src: GUESS (high) (owner object, same 
 }
 
 // sub_14059dee0  name: ImageCreationThread::`scalar deleting destructor'  // src: GUESS (confidence: high) (by vtable slot: slot 0x0 of BSThread; 4 of 4 other sourced functions in this slot have the name)
+// body: MUDCRAB (skyrim/interface/ImageCreationThread_59dee0.cpp)
 ImageCreationThread* ImageCreationThread::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(14059dee0);
     SynchronizedQueue_TextureCreator_createTask_dtor((char*)this + 0xa8, flags);
-    SynchronizedQueue_TextureCreator_createTask_dtor((char*)this + 0x68, flags);
+    ((void (*)(void*))&SynchronizedQueue_TextureCreator_createTask_dtor)((char*)this + 0x68);
     this->Destruct();
     if (flags & 1)
         operator_delete_sized(this, 0xe8);

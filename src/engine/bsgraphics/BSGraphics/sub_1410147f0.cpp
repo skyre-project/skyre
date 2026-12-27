@@ -35,39 +35,34 @@ static_assert(sizeof(Struct_1410147f0_self) == 0x28, "Struct_1410147f0_self layo
 }
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
-extern "C" void BSFixedString_Release(void* str);  // 140eb1100
-extern "C" void EmptyFunction_14be0(void*, void*);  // 141014be0
+extern "C" void BSFixedString_Release(void* str) throw(...);  // 140eb1100
+extern "C" void EmptyFunction_14be0(void*, void*) throw(...);  // 141014be0
 
-extern "C" void sub_1410147f0(Struct_1410147f0_self* self) {
-    try {
-        Struct_1410147f0_element* element = (Struct_1410147f0_element*)self->unk20;  // src: GUESS (medium) first element of the 0x18-byte array
-        if (element) {
-            unsigned remaining = self->unk04;  // src: GUESS (medium) element count
-            if (remaining) {
-                do {
-                    --remaining;
-                    // Release each element's owned object before moving on.
-                    if (element->unk10) {
-                        EmptyFunction_14be0(element, ((Struct_1410147f0_element_2*)element)->unk08);
-                        element->unk10 = 0;
-                        BSFixedString_Release(element);
-                    }
-                    ++element;
-                } while (remaining);
-                element = (Struct_1410147f0_element*)self->unk20;
+// body: MUDCRAB (unmapped/support/ScatterTable_10147f0.cpp)
+extern "C" void sub_1410147f0(Struct_1410147f0_self* self) noexcept {
+    Struct_1410147f0_element* element = (Struct_1410147f0_element*)self->unk20;  // src: GUESS (medium) first element of the 0x18-byte array
+    if (element) {
+        unsigned remaining = self->unk04;  // src: GUESS (medium) element count
+        while (remaining) {
+            --remaining;
+            // Release each element's owned object before moving on.
+            if (element->unk10) {
+                EmptyFunction_14be0(element, ((Struct_1410147f0_element_2*)element)->unk08);
+                element->unk10 = 0;
+                BSFixedString_Release(element);
             }
-            // Lazily initialise the global manager once before freeing the array.
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(element, false);
-            *(unsigned long long*)&self->unk04 = 0;
-            self->unk20 = 0;
-            self->unk0C = 0;
-        } else {
-            *(unsigned long long*)&self->unk04 = 0;
-            self->unk0C = 0;
+            ++element;
         }
-    } catch (...) {
-        throw;
+        element = (Struct_1410147f0_element*)self->unk20;
+        // Lazily initialise the global manager once before freeing the array.
+        if (MemoryManager_Instance_uiinitFence != 2)
+            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
+        MemoryManager_Instance_cbuffer.Deallocate(element, false);
+        *(unsigned long long*)&self->unk04 = 0;
+        self->unk20 = 0;
+        self->unk0C = 0;
+    } else {
+        *(unsigned long long*)&self->unk04 = 0;
+        self->unk0C = 0;
     }
 }

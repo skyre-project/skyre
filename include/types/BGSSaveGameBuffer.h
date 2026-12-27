@@ -51,7 +51,7 @@ struct BGSSaveGameBuffer {
     SKD_METHOD long long Save(void* handler__p, int count /* src: GUESS (medium) */);          // sub_140639a20
     SKD_METHOD long long Load(NiBinaryStream* apFile /* name src: FO4_PDB */); // sub_140639990
     SKD_METHOD long long WriteNumericID(ptrdiff_t numericId /* src: GUESS (low) */);     // sub_140639a80
-    SKD_METHOD void SaveString(const char* text /* src: GUESS (medium) */);  // sub_140639b90
+    SKD_METHOD void SaveString(const char* text /* src: GUESS (medium) */, unsigned int flags = 0 /* src: GUESS (low) */);  // sub_140639b90
     SKD_METHOD unsigned StartVariableSizedValue();      // sub_140639c70
     SKD_METHOD void SaveVariableSizedValue(unsigned value /* src: GUESS (high) */, void* logCtx1 /* src: GUESS (low) */, void* logCtx2 /* src: GUESS (low) */); // sub_140639cd0
     SKD_METHOD void WriteVariableSizedInt(unsigned value /* src: GUESS (medium) */, unsigned offset /* src: GUESS (medium) */); // sub_140639de0

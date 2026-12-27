@@ -47,14 +47,6 @@ struct Struct_14048d620_tableIdx {
 }
 
 namespace {
-// Struct_14048d620_tableIdx2: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_14048d620_tableIdx2 {
-    unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
-};
-}
-
-namespace {
 // Struct_14048d500_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14048d500_unk00 {
     unsigned char _pad_0[0x8];
@@ -158,41 +150,54 @@ char* BGSProcedureUseIdleMarker::InitActorLocation(void** arContext /* name src:
     return lookupResult;  // src: GUESS (low)
 }
 
+namespace {
+// True when the handle still names a live object: its entry is in use, the age bits agree with the handle,
+// and the object's count carries the entry's index.
+inline bool IsHandleValid_14048d620(unsigned int handle) {
+    const unsigned int index = handle & 0xfffff;
+    const Struct_14048d620_BSPointerHandleManager_5_HandleEntries_el* entry = &((Struct_14048d620_BSPointerHandleManager_5_HandleEntries_el*)BSPointerHandleManager_5_HandleEntries)[index];
+    if ((entry->unk00 & 0x4000000) == 0 || ((handle ^ entry->unk00) & 0x3f00000) != 0)
+        return false;
+    return (((Struct_14048d620_tableIdx*)entry->unk08)->unk08 >> 11) == index;
+}
+
+// Goes on with the marker for the actor the procedure runs for, by the actor's process level.
+inline void ProcessState_14048d620(BGSProcedureUseIdleMarkerExecState* state, void** arContext) {
+    Actor* actor = (Actor*)(*(char**)arContext[0]);  // src: GUESS (medium)
+    if (actor->currentProcess) {
+        const int processLevel = actor->GetProcessLevel();
+        switch (processLevel) {
+        case 0:  // kHigh
+        case 1:  // kMiddleHigh
+            BGSProcedureUseIdleMarkerExecState_ProcessHigh((char*)state, arContext);
+            break;
+        case 2:  // kMiddleLow
+        case 3:  // kLow
+            BGSProcedureUseIdleMarkerExecState_ProcessLow((char*)state, arContext);
+            break;
+        }
+    }
+}
+}
+
 // sub_14048d620  name: BGSProcedureUseIdleMarker::Process  // src: LE_MAP (?Process@BGSProcedureUseIdleMarker@@UBEXAAVBGSProcessContext@@@Z, matched by vtable slot 0xc of BGSProcedureUseIdleMarker)
 // sub_14048d620: table-validated dispatch on (a1 vtable slot 0x48) with tail calls to sub_14048dcf0 / dfa0 / d930 / 496600.
-long long BGSProcedureUseIdleMarker::Process(void** arContext /* name src: FO4_PDB */) {
+// body: MUDCRAB (skyrim/ai/BGSProcedureUseIdleMarker_48d620.cpp)
+void BGSProcedureUseIdleMarker::Process(void** arContext /* name src: FO4_PDB */) {
     SKD_FN(14048d620);
     BGSProcedureUseIdleMarkerExecState* data = (BGSProcedureUseIdleMarkerExecState*)(*(void**)&((Struct_140486000_a1*)arContext)->execState);  // src: GUESS (medium) record payload taken from ctx[1]
-    unsigned recordFlags = data->targetHandle;  // src: GUESS (medium) flags at +0xc
-    unsigned tableIdx = recordFlags & 0xfffff;  // src: GUESS (medium) index into DAT table
-    unsigned entryFlags = *(unsigned*)&ARRAY_ELEMENT(Struct_14048d620_BSPointerHandleManager_5_HandleEntries_el, BSPointerHandleManager_5_HandleEntries, tableIdx)->unk00;  // src: GUESS (medium)
-    long long retval;  // src: GUESS (high)
-    if ((entryFlags & 0x4000000) != 0 && ((recordFlags ^ entryFlags) & 0x3F00000) == 0 && ((unsigned)((Struct_14048d620_tableIdx*)(ARRAY_ELEMENT(Struct_BSPointerHandleManager_5_HandleEntries_el, BSPointerHandleManager_5_HandleEntries, tableIdx)->unk08))->unk08 >> 11) == tableIdx) {
-        retval = (long long)arContext[0];
-        Actor* actor = (Actor*)(*(char**)arContext[0]);  // src: GUESS (medium)
-        if (actor->currentProcess) {
-            retval = actor->GetProcessLevel();  // src: GUESS (low)
-            if ((int)retval >= 0) {
-                if ((int)retval <= 1) {
-                    return BGSProcedureUseIdleMarkerExecState_ProcessHigh((char*)data, arContext);
-                } else if ((int)retval <= 3) {
-                    return BGSProcedureUseIdleMarkerExecState_ProcessLow((char*)data, arContext);
-                }
-            }
-        }
+    if (IsHandleValid_14048d620(data->targetHandle)) {
+        ProcessState_14048d620(data, arContext);
     } else {
-        // virtual slot 0xF8 on this runs first, then the table is re-validated
+        // virtual slot 0x48 (InitExecState) on this runs first, then the handle is checked again
         ((void (*)(char*, void**))(*(const BGSProcedureUseIdleMarker_vtbl**)this)->InitExecState)((char*)this, arContext);
-        unsigned recordFlags2 = data->targetHandle;  // src: GUESS (medium)
-        unsigned tableIdx2 = recordFlags2 & 0xfffff;  // src: GUESS (medium)
-        unsigned entryFlags2 = *(unsigned*)&ARRAY_ELEMENT(Struct_14048d620_BSPointerHandleManager_5_HandleEntries_el, BSPointerHandleManager_5_HandleEntries, tableIdx2)->unk00;  // src: GUESS (medium)
-        if ((entryFlags2 & 0x4000000) != 0 && ((recordFlags2 ^ entryFlags2) & 0x3F00000) == 0 && ((unsigned)((Struct_14048d620_tableIdx2*)(ARRAY_ELEMENT(Struct_BSPointerHandleManager_5_HandleEntries_el, BSPointerHandleManager_5_HandleEntries, tableIdx2)->unk08))->unk08 >> 11) == tableIdx2) {
-            return BGSProcedureUseIdleMarkerExecState_Process(data, arContext);
+        if (IsHandleValid_14048d620(data->targetHandle)) {
+            // the walk towards the marker, sub_14048d930
+            BGSProcedureUseIdleMarkerExecState_Process(data, arContext);
         } else {
             BGSProcessContext_SetNodeFailed((char*)arContext);
         }
     }
-    return retval;  // src: GUESS (low)
 }
 
 // sub_14048ebf0  name: BGSProcedureUseIdleMarker::`scalar deleting destructor'  // src: LE_MAP (??_GBGSProcedureUseIdleMarker@@UAEPAXI@Z, matched by vtable slot 0x0 of BGSProcedureUseIdleMarker)

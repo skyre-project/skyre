@@ -9,7 +9,7 @@
 #include <stdint.h>
 #include "scatter_body.h"  // SCATTER_BODY: the BSTScatterTableBody (+8) of a BSTScatterTable member
 #include "global_names.h"  // global names
-extern "C" void bhkCharacterController_dtor_63c10(bhkCharacterController* controller);
+extern "C" void bhkCharacterController_dtor_63c10(bhkCharacterController* controller) throw(...);
 extern "C" void crt_global_delete(void* block, unsigned int size);
 // 141177a80: operator delete with a size
 namespace {
@@ -66,16 +66,36 @@ struct Value {
 }
 extern "C" bool BSScatterTable_Insert_688d0(void* a1, const void* a2, const void* a3);
 
+namespace {
+// the class destructor, run from a local object so that its call is covered by the unwind state
+struct DtorBody_141069680 {
+    bhkCharacterController* self;
+    ~DtorBody_141069680() throw(...) { bhkCharacterController_dtor_63c10(self); }
+};
+
+// releases a block through the memory manager, running its one-time init first if needed
+void ReleaseBlock_141069680(void* block) {
+    if (*(int*)&MemoryManager_Instance_uiinitFence != 2)
+        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
+    MemoryManager_Instance_cbuffer.Deallocate(block, true);
+}
+}
+
 // sub_141069680  name: bhkCharacterController::~bhkCharacterController  // src: COMMONLIB (vtable slot 0x0; FO4_PDB: its scalar deleting destructor)
 // sub_141069680: destroys a character controller; the flags say whether to release its memory too, and how.
-bhkCharacterController* bhkCharacterController::Destruct_141069680(unsigned int flags /* src: GUESS (high) */) {
+// body: MUDCRAB (unmapped/support/Obj1069680.cpp)
+bhkCharacterController* bhkCharacterController::Destruct_141069680(unsigned int flags /* src: GUESS (high) */) noexcept {
     SKD_FN(141069680);
-    bhkCharacterController_dtor_63c10(this);
+    {
+        // the class destructor runs as this scope ends, before any memory is released
+        DtorBody_141069680 chain{this};
+    }
     if (flags & kDelete_Free) {
-        if (flags & kDelete_Global)
-            crt_global_delete(this, sizeof(bhkCharacterController));
-        else
-            game::Memory()->Deallocate(this, true);
+        if (!(flags & kDelete_Global)) {
+            ReleaseBlock_141069680(this);
+            return this;
+        }
+        crt_global_delete(this, sizeof(bhkCharacterController));
     }
     return this;
 }

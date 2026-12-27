@@ -41,7 +41,7 @@ extern "C" char DAT_141b58020[];
 struct Struct_140446550;
 struct TESTexture;
 extern "C" void TESForm_ctor(void* self);  // 1401e3020
-extern "C" void* TESForm_dtor_e3350(TESForm* self);  // 1401e3350
+extern "C" void* TESForm_dtor_e3350(TESForm* self) throw(...);  // 1401e3350
 extern "C" void sub_14020d030(void* self);
 extern "C" void TESFullName_ctor_4c680(void* self);  // 14014c680
 extern "C" void BaseFormComponent_dtor_46400(void* self);  // 140146400
@@ -53,7 +53,7 @@ extern "C" void TESTexture_dtor_46420(void* self);  // 140146420
 #include "global_names.h"  // global names
 struct BSStringPool__Entry;
 extern "C" void BSFixedString_ctor_b0f90(void* self, const char* s);  // 140eb0f90
-extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
+extern "C" void BSFixedString_Release(clib::BSFixedString* str) throw(...);  // 140eb1100
 extern "C" void TESForm_SetFormID(void* form, unsigned formID, bool flag);  // 1401e6bd0
 extern "C" int crt_sprintf_s_18990(char* buf, unsigned long long size, const char* fmt, ...);  // 140118990
 // sprintf_s
@@ -160,15 +160,15 @@ struct ActorValueInfo_140445700 : VBases {
     }
 };
 }
-extern "C" unsigned sub_140446550(BGSSkillPerkTreeNode* self, Struct_140446550* walker);
-extern "C" char* sub_1404469c0(clib::BSTScatterTable* table);
-extern "C" long long ActorValueInfo_FreeEntryArray(void* self);  // 140446b20
-extern "C" char* BSTArrayBase_ctor(char* self);  // 140ce0970
-extern "C" void BSTArrayBase_dtor_e0ca0();  // 140ce0ca0
-extern "C" char* BSTArrayHeapAllocator_ctor(char* self);  // 140ce0cb0
-extern "C" void BSTArrayHeapAllocator_Deallocate(clib::BSTArray<void>* arrayHolder);  // 140ce0ed0
-extern "C" void BSTArrayHeapAllocator_dtor();  // 140ce0f30
-extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
+extern "C" unsigned sub_140446550(BGSSkillPerkTreeNode* self, Struct_140446550* walker) throw(...);
+extern "C" char* sub_1404469c0(clib::BSTScatterTable* table) throw(...);
+extern "C" long long ActorValueInfo_FreeEntryArray(void* self) throw(...);  // 140446b20
+extern "C" char* BSTArrayBase_ctor(char* self) throw(...);  // 140ce0970
+extern "C" void BSTArrayBase_dtor_e0ca0() throw(...);  // 140ce0ca0
+extern "C" char* BSTArrayHeapAllocator_ctor(char* self) throw(...);  // 140ce0cb0
+extern "C" void BSTArrayHeapAllocator_Deallocate(clib::BSTArray<void>* arrayHolder) throw(...);  // 140ce0ed0
+extern "C" void BSTArrayHeapAllocator_dtor() throw(...);  // 140ce0f30
+extern "C" void operator_delete_sized(void* block, unsigned int size) throw(...);  // 1415a743c
 extern "C" char vtbl_1417df548[];
 extern "C" char vtbl_1417e1430[];
 extern "C" char vtbl_1418c2708[];
@@ -544,68 +544,71 @@ bool ActorValueInfo::Load(TESFile* mod) {
     return 1;
 }
 
+namespace {
+// ActorValueInfo as its destructor sees it: the members that have destructors of their own
+struct FormDtor_140446cb0 {
+    void* vtbl;
+    char unk08[0x18];
+    ~FormDtor_140446cb0() { TESForm_dtor_e3350((TESForm*)this); }
+};
+struct ComponentDtor_140446cb0 {
+    void* vtbl;
+    ~ComponentDtor_140446cb0() { vtbl = BaseFormComponent_vftable; }
+};
+struct StringDtor_140446cb0 {
+    void* p;
+    ~StringDtor_140446cb0() { BSFixedString_Release((clib::BSFixedString*)this); }
+};
+struct FullNameDtor_140446cb0 : ComponentDtor_140446cb0 {
+    StringDtor_140446cb0 name;
+    ~FullNameDtor_140446cb0() { vtbl = TESFullName_vftable; }
+};
+struct DescriptionDtor_140446cb0 : ComponentDtor_140446cb0 {
+    void* unk08;
+};
+struct IconDtor_140446cb0 {
+    char unk00[0x10];
+    ~IconDtor_140446cb0() { ((TESTexture*)this)->Destruct(); }
+};
+struct ActorValueInfoDtor_140446cb0 {
+    FormDtor_140446cb0 form;          // 00
+    FullNameDtor_140446cb0 fullName;  // 20
+    DescriptionDtor_140446cb0 desc;   // 30
+    IconDtor_140446cb0 icon;          // 40
+    char unk50[8];                    // 50
+    StringDtor_140446cb0 abbreviation;  // 58
+
+    __forceinline ~ActorValueInfoDtor_140446cb0() {
+        ActorValueInfo* info = (ActorValueInfo*)this;
+        form.vtbl = ActorValueInfo_vftable;
+        fullName.vtbl = ActorValueInfo_vftable_TESFullName;
+        desc.vtbl = ActorValueInfo_vftable_TESDescription;
+        *(void**)&icon = ActorValueInfo_vftable_TESIcon;
+
+        if (info->skill) {
+            operator_delete_sized(info->skill, 0x10);
+            info->skill = 0;
+        }
+        if (info->perkTree) {
+            CollectorVisitor visitor;
+            sub_140446550(info->perkTree, (Struct_140446550*)&visitor);  // ActorValueInfo::WalkDependencyGraph
+            for (unsigned int i = 0; i < visitor.size; ++i) {
+                PolymorphicObject* entry = (PolymorphicObject*)visitor.data[i];
+                if (entry)
+                    entry->DeletingDtor(1);
+            }
+            info->perkTree = 0;
+        }
+    }
+};
+}
+
 // sub_140446cb0  name: ActorValueInfo::~ActorValueInfo  // src: COMMONLIB (vtable slot 0x0: ~ActorValueInfo() override)
 // sub_140446cb0: deleting destructor for an ActorValueInfo-derived object (frees member arrays, optionally frees self size 0x128)
-ActorValueInfo* ActorValueInfo::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
+// body: MUDCRAB (unmapped/support/ActorValueInfo_446cb0.cpp)
+ActorValueInfo* ActorValueInfo::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) noexcept {
     SKD_FN(140446cb0);
-    // ONE 0x50 object at retail rsp0-0x58: ctorBuf (+0x0), innerBuf (+0x8, sub_1404469c0 inits it), the BSTArray {data, cap}
-    // at +0x30 and its size at +0x40; sub_140446550 reads/grows it all through rdx
-    struct {
-        char ctorBuf[8];
-        char innerBuf[40];
-        void* entries[2];
-        unsigned int entryCount[4];
-    } obj;  // src: GUESS (medium)
-    static_assert(sizeof(obj) == 0x50, "retail size");
-    char(&ctorBuf)[8] = obj.ctorBuf;  // src: GUESS (low)
-    char(&innerBuf)[40] = obj.innerBuf;  // src: GUESS (low)
-    void*(&entries)[2] = obj.entries;  // src: GUESS (medium)
-    unsigned int(&entryCount)[4] = obj.entryCount;  // src: GUESS (medium)
-
-    // vtable and sub-object vftable pointers (0x00, 0x20, 0x30, 0x40)
-    ((void**)this)[0] = ActorValueInfo_vftable;
-    *(void**)&static_cast<TESFullName&>(*this) = ActorValueInfo_vftable_TESFullName;
-    *(void**)&static_cast<TESDescription&>(*this) = ActorValueInfo_vftable_TESDescription;
-    *(void**)&static_cast<TESIcon&>(*this) = ActorValueInfo_vftable_TESIcon;
-
-    Struct_140446cb0_skill* skill = (Struct_140446cb0_skill*)this->skill;
-    if (skill) {
-        operator_delete_sized(skill, 0x10);
-        this->skill = nullptr;
-    }
-    if (this->perkTree) {
-        sub_1404469c0((clib::BSTScatterTable*)&obj);  // BSTScatterTable::Init
-        BSTArrayHeapAllocator_ctor((char*)entries);
-        BSTArrayBase_ctor((char*)entryCount);
-        sub_140446550(this->perkTree, (Struct_140446550*)&obj);  // ActorValueInfo::WalkDependencyGraph
-        unsigned int idx = 0;  // src: GUESS (low)
-        unsigned int count = entryCount[0];  // src: GUESS (medium)
-        if (count) {
-            do {
-                void** entry = (void**)((void**)entries[0])[idx];  // src: GUESS (medium)
-                if (entry) {
-                    ((PolymorphicObject*)entry)->DeletingDtor(1);
-                }
-                idx++;
-                count = entryCount[0];
-            } while (idx < count);
-        }
-        this->perkTree = nullptr;
-        if (entries[0]) {
-            BSTArrayHeapAllocator_Deallocate((clib::BSTArray<void>*)entries);  // BSTArrayBase::FreeBuffer
-            entryCount[0] = 0;
-        }
-        ((void (*)(void* a))BSTArrayBase_dtor_e0ca0)(entryCount);
-        ((void (*)(void* a))BSTArrayHeapAllocator_dtor)(entries);
-        ActorValueInfo_FreeEntryArray(innerBuf);  // ActorValueInfo::FreeEntryArray
-    }
-    BSFixedString_Release(&this->abbreviation);  // BSFixedString::Release
-    ((TESTexture*)(&static_cast<TESIcon&>(*this)))->Destruct();  // TESTexture::~TESTexture
-    *(void**)&static_cast<TESDescription&>(*this) = BaseFormComponent_vftable;
-    *(void**)&static_cast<TESFullName&>(*this) = ActorValueInfo_vftable_TESFullName;
-    BSFixedString_Release(&this->fullName);  // BSFixedString::Release
-    *(void**)&static_cast<TESFullName&>(*this) = BaseFormComponent_vftable;
-    this->TESForm::Destruct();  // TESForm::~TESForm
+    ((ActorValueInfoDtor_140446cb0*)this)->~ActorValueInfoDtor_140446cb0();
     if (flags & 1) {
         operator_delete_sized(this, 0x128);
     }

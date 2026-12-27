@@ -68,7 +68,7 @@ struct BGSProcedurePatrolExecState : public BGSTypedItem {
     SKD_METHOD void SaveGame(BGSSaveGameBuffer* stream /* src: GUESS (medium) */, CustomActorPackageData* ctx /* src: GUESS (low) */); // sub_14047bfa0
     SKD_METHOD void InitLoadGame();                     // sub_14047c390
     SKD_METHOD float GetPatrolPointRadius();            // sub_14047c4a0
-    SKD_METHOD BGSProcedurePatrolExecState* DeletingDtor(unsigned int deleteFlag /* src: GUESS (medium) */);       // sub_14047c9b0
+    SKD_METHOD BGSProcedurePatrolExecState* DeletingDtor(unsigned int deleteFlag /* src: GUESS (medium) */) noexcept;       // sub_14047c9b0
     SKD_METHOD void LoadGame(BGSLoadGameBuffer* buf /* src: GUESS (medium) */, CustomActorPackageData* ctx /* src: GUESS (low) */); // sub_14047c120
     SKD_METHOD void** Destruct();                       // sub_14047bd20
 };

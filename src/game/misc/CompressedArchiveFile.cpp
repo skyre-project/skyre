@@ -24,14 +24,14 @@ struct Opaque_140eba680_buf;
 struct Opaque_140eba680_zs;
 extern "C" char DAT_141a42548[];
 struct MemoryManager;
-extern "C" int inflateEnd(Struct_140a95710* self);  // 140a96fb0
+extern "C" int inflateEnd(Struct_140a95710* self) throw(...);  // 140a96fb0
 extern "C" void* MemoryManager_Allocate_0ba30(unsigned long long size);  // 14010ba30
 extern "C" unsigned ArchiveFile_ReadFromBuffer(void*, void*, unsigned);  // 140ec4d20
 extern "C" char vtbl_141a42548[];
 extern "C" unsigned sub_140eb9f30(void* self, void* buf, unsigned long long n, Opaque_140eb9f30_sizes* sizes);
 extern "C" unsigned long long BSFile_WriteUnswapped(NiBinaryStream* self, Opaque_140ebf7f0_buf* buf, unsigned long long n, Opaque_140ebf7f0_sizes* sizes);
 extern "C" unsigned DAT_1433017d4;
-extern "C" void operator_delete_sized(void* p /* src: GUESS (high) */, unsigned long long n /* src: GUESS (high) */);  // 1415a743c
+extern "C" void operator_delete_sized(void* p /* src: GUESS (high) */, unsigned long long n /* src: GUESS (high) */) throw(...);  // 1415a743c
 // sized operator delete
 namespace {
 static __forceinline void MMFree(void* mem /* src: GUESS (high) */) {
@@ -157,7 +157,8 @@ CompressedArchiveFile* CompressedArchiveFile::Construct(void* a2, Archive* a3, v
 // sub_140eba680 -- CompressedArchiveFile scalar deleting destructor (flags bit0 = free the
 // 0x1b0-byte object). Releases the z_stream (+0x190: inflateEnd then MemoryManager free) and the
 // inflated-data buffer (+0x198), then runs the base stream destructor (sub_140eb95f0).
-CompressedArchiveFile* CompressedArchiveFile::DeletingDtor(unsigned flags /* src: GUESS (high) */) {
+// body: MUDCRAB (unmapped/support/CompressedArchiveFile_eba680.cpp)
+CompressedArchiveFile* CompressedArchiveFile::DeletingDtor(unsigned flags /* src: GUESS (high) */) noexcept {
     SKD_FN(140eba680);
     *(void**)this = vtbl_141a42548;
     {

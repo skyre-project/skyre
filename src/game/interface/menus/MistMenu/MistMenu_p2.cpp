@@ -63,7 +63,7 @@ extern "C" void IMenu_dtor_6ed80(void** self);  // 14116ed80
 extern "C" void ImageSpaceManager_SetOverrideBaseData(char* a, unsigned long long b);  // 1414eeb00
 extern "C" void ImageSpaceManager_ResetToBaseData_eec10(char* a1);  // 1414eec10
 extern "C" void ImageSpaceManager_FinishApplyModifiers(char* a);  // 1414eed00
-extern "C" long long ImageSpaceEffectHDR_ClearAdaptedLight();  // 14153d830
+extern "C" void ImageSpaceEffectHDR_ClearAdaptedLight();  // 14153d830
 extern "C" char vtbl_1418f02e0[];
 extern "C" char vtbl_14197dda0[];
 extern "C" char vtbl_14197ddf0[];

@@ -1,44 +1,55 @@
 // name: MovementAgentPathFollowerFlight::ReleaseTwoSlots  // src: GUESS (confidence: low) (Called from the flight follower destructor; tears down two pointer-holder slots via ed0/ca0 and f30 )
 
+extern "C" void BSTArrayBase_dtor_e0ca0(void*) throw(...);  // 140ce0ca0
+extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder) throw(...);  // 140ce0ed0
+extern "C" void BSTArrayHeapAllocator_dtor(void*) throw(...);  // 140ce0f30
+
 namespace {
-// Struct_1412295d0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1412295d0_self {
-    void* unk00;  // 00
+// releases the array held by a list slot when the scope ends
+struct ArrayRelease1412295d0 {
+    void* slot;
+    explicit ArrayRelease1412295d0(void* s) : slot(s) {}
+    ~ArrayRelease1412295d0() noexcept { BSTArrayHeapAllocator_Deallocate(slot); }
+};
+
+// the heap allocator base of a list slot, at offset 0; its destructor runs after the members
+struct HeapAllocatorBase1412295d0 {
+    ~HeapAllocatorBase1412295d0() noexcept { BSTArrayHeapAllocator_dtor(this); }
+};
+
+// the counter at +0x10 is a BSTArray base; its destructor runs after the slot is emptied
+struct Counter1412295d0 {
+    unsigned int value;  // 00
+    ~Counter1412295d0() noexcept { BSTArrayBase_dtor_e0ca0(this); }
+};
+
+// one list slot: head pointer at +0x00, counter at +0x10; the body empties the slot, then members and base are destroyed
+struct ListSlot1412295d0 : HeapAllocatorBase1412295d0 {
+    void* head;                 // 00
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    Counter1412295d0 counter;   // 10
     unsigned char _pad_14[0x4];
-    void* unk18;  // 18
-    unsigned char _pad_20[0x8];
-    unsigned int unk28;  // 28
-    unsigned char _pad_2C[0x4];
+    ~ListSlot1412295d0() noexcept {
+        if (head) {
+            {
+                ArrayRelease1412295d0 release(this);
+            }
+            counter.value = 0;
+        }
+    }
+};
+static_assert(sizeof(ListSlot1412295d0) == 0x18, "ListSlot1412295d0 layout");
+
+// the object: two list slots, the one at +0x18 is released first
+struct Struct_1412295d0_self {
+    ListSlot1412295d0 first;   // 00
+    ListSlot1412295d0 second;  // 18
+    ~Struct_1412295d0_self() {}
 };
 static_assert(sizeof(Struct_1412295d0_self) == 0x30, "Struct_1412295d0_self layout");
 }
-extern "C" void BSTArrayBase_dtor_e0ca0(void*);  // 140ce0ca0
-extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0
-extern "C" void BSTArrayHeapAllocator_dtor(void*);  // 140ce0f30
-
-// sub_1412295d0: two-slot teardown (ed0/ca0 per slot, then f30 on each).
-extern "C" void sub_1412295d0(Struct_1412295d0_self* self /* src: GUESS (medium) */) {
-    typedef void (*Fn1)(void*);
-    try {
-        // Slot at +0x18: free the held buffer if present, otherwise run the init path.
-        if (self->unk18) {
-            BSTArrayHeapAllocator_Deallocate(&self->unk18);
-            self->unk28 = 0;
-        } else {
-            BSTArrayBase_dtor_e0ca0(&self->unk28);
-        }
-        BSTArrayHeapAllocator_dtor(&self->unk18);
-        // Slot at +0x00: same pattern, with the count at +0x10.
-        if (self->unk00) {
-            BSTArrayHeapAllocator_Deallocate(self);
-            self->unk10 = 0;
-        } else {
-            BSTArrayBase_dtor_e0ca0(&self->unk10);
-        }
-        BSTArrayHeapAllocator_dtor(self);
-    } catch (...) {
-        throw;
-    }
+// body: MUDCRAB (unmapped/support/Obj12295d0.cpp)
+// sub_1412295d0: two-slot teardown; the implicit member destructors run the slot at +0x18 first, then the slot at +0x00.
+extern "C" void sub_1412295d0(Struct_1412295d0_self* self /* src: GUESS (medium) */) throw(...) {
+    self->~Struct_1412295d0_self();
 }

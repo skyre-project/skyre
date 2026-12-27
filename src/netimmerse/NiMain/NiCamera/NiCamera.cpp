@@ -652,26 +652,24 @@ NiCamera* NiCamera::CreateObject() {
 // sub_140eefae0  name: NiCamera::SetViewFrustum  // src: LE_MAP (matched by hand, confidence: medium: object order, body, callers; NiCamera::SetViewFrustum: copies an NiFrustum into the camera and limits the near plane by the far plane and the smallest distance; callers build a frustum)
 // sub_140eefae0: copy a 0x19-byte settings block (a2) into this+0x150..+0x168; the float at
 // +0x160 is a2+0x10 clamped below by a2+0x14 / this[+0x170] and then by this[+0x16c].
+// body: MUDCRAB (gamebryo/nimain/NiCamera_eefae0.cpp)
 void NiCamera::SetViewFrustum(void* src__p) {
     SKD_FN(140eefae0);
-    Struct_140eefae0_self* self = (Struct_140eefae0_self*)this;
     const NiFrustum* src = (const NiFrustum*)src__p;
-    float value = src->fNear;  // src: GUESS (medium) (raw setting, clamped below)
-    self->unk160 = value;
-    float minFromRatio = src->fFar / self->unk170;  // src: GUESS (low) (ratio of two floats)
-    if (!(value >= minFromRatio)) {
-        self->unk160 = minFromRatio;
-        value = minFromRatio;
+    viewFrustum.fNear = src->fNear;
+    const float ratioNear = src->fFar / maxFarNearRatio;  // src: GUESS (low) (ratio of two floats)
+    if (viewFrustum.fNear < ratioNear) {
+        viewFrustum.fNear = ratioNear;
     }
-    float floorLimit = self->unk16C;  // src: GUESS (low) (second lower bound on the stored value)
-    if (!(value >= floorLimit))
-        self->unk160 = floorLimit;
-    self->unk150 = (*(int*)&src->fLeft);
-    self->unk154 = (*(int*)&src->fRight);
-    self->unk158 = (*(int*)&src->fTop);
-    self->unk15C = (*(int*)&src->fBottom);
-    self->unk164 = *(const int*)&src->fFar;
-    self->unk168 = (*(unsigned char*)&src->bOrtho);
+    if (viewFrustum.fNear < minNearPlaneDist) {  // src: GUESS (low) (second lower bound on the stored value)
+        viewFrustum.fNear = minNearPlaneDist;
+    }
+    viewFrustum.fLeft = src->fLeft;
+    viewFrustum.fRight = src->fRight;
+    viewFrustum.fTop = src->fTop;
+    viewFrustum.fBottom = src->fBottom;
+    viewFrustum.fFar = src->fFar;
+    viewFrustum.bOrtho = src->bOrtho;
 }
 
 // sub_140ef0300  name: NiCamera::ViewPointToRay  // src: FO4_PDB (order: between 140ef0050 and 140ef04b0; bytes alike, no other candidate close, 1 direct neighbour paired; FO4 size 417, here 426)

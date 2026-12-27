@@ -2162,20 +2162,27 @@ bool Actor::IsValidCombatTarget_14071d9d0(Actor* target /* src: GUESS (medium) *
 // false; take A's package/ref at +0x60 with flag bit 0 and bit 9 of the u16 at +0x40; sub_1402be800(ref, (TESObjectREFR*)A) true;
 // B->vtbl[0x4c8](0) false, B+0xc8 mode bits (0x1e00000) not 0x200000 nor 0x600000, sub_140687a20(B) false, B+0xe8
 // sign bit clear, sub_1402bb630(ref, (TESObjectREFR*)B) false -> result of sub_14068c110((Actor*)A, B, 1).
+// body: MUDCRAB (unmapped/support/FreeFunction_71db80.cpp)
 char Actor::CanTargetActor(Actor* B /* src: GUESS (low) */) {
     SKD_FN(14071db80);
     char result = 0;  // src: GUESS (low)
-    TESObjectCELL* ref = (TESObjectCELL*)0;  // src: GUESS (low)
-    if (this->currentProcess != nullptr)
-        ref = (TESObjectCELL*)((char* (*)(void*))AIProcess_GetRunOncePackage)(this->currentProcess);
-    char hasNoVirtualFlag = this->IsInCombat();  // src: GUESS (low)
-    if (hasNoVirtualFlag == 0 && (char*)ref == 0 && (ref = (TESObjectCELL*)((char*)this->parentCell)) != 0 && (*(unsigned char*)&ref->cellFlags & 1) != 0 &&
-        ((ref->cellFlags >> 9) & 1) != 0) {
-        if (sub_1402be800(ref, this) != 0) {
-            if (B->IsDead(false) == 0 && (B->actorState1.lifeState & 0x1e00000) != 0x200000) {
-                if (Actor_IsKnockedDown(B) == 0 && -1 < (*(int*)&B->boolBits) && (B->actorState1.lifeState & 0x1e00000) != 0x600000) {
-                    if (TESObjectCELL_IsActorCellOwner(ref, B) == 0)
-                        result = this->IsHostileToActorWithThreshold(B, 1);
+    // the run-once package of the process (only its presence matters), else the parent cell
+    TESObjectCELL* cell = this->currentProcess != nullptr ? (TESObjectCELL*)AIProcess_GetRunOncePackage((long long)this->currentProcess) : nullptr;
+    if (this->IsInCombat() == 0 && cell == nullptr) {
+        cell = (TESObjectCELL*)((char*)this->parentCell);
+        unsigned char interior = cell != nullptr ? static_cast<unsigned char>(cell->cellFlags & 1) : 0;
+        if (interior != 0) {
+            if ((static_cast<unsigned char>(cell->cellFlags >> 9) & 1) != 0) {
+                if (sub_1402be800(cell, this) != 0) {
+                    if (B->IsDead(false) == 0 && (B->actorState1.lifeState & 0x1e00000) != 0x200000) {
+                        if (Actor_IsKnockedDown(B) == 0) {
+                            unsigned int bitsE8 = *(unsigned int*)&B->boolBits;
+                            if (static_cast<unsigned char>(bitsE8 >> 31) == 0 && (B->actorState1.lifeState & 0x1e00000) != 0x600000) {
+                                if (TESObjectCELL_IsActorCellOwner(cell, B) == 0)
+                                    result = this->IsHostileToActorWithThreshold(B, 1);
+                            }
+                        }
+                    }
                 }
             }
         }

@@ -250,9 +250,9 @@ __forceinline unsigned FindPtr(void* arr /* src: GUESS (medium) */,
     return f;
 }
 }
-extern "C" void BSTArrayBase_dtor_e0ca0(void* p);  // 140ce0ca0
-extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0
-extern "C" void BSTArrayHeapAllocator_dtor(void* holder);  // 140ce0f30
+extern "C" void BSTArrayBase_dtor_e0ca0(void* p) throw(...);  // 140ce0ca0
+extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder) throw(...);  // 140ce0ed0
+extern "C" void BSTArrayHeapAllocator_dtor(void* holder) throw(...);  // 140ce0f30
 namespace {
 // Struct_1405eb300_guard: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405eb300_guard {
@@ -1372,31 +1372,62 @@ int BSTEventSource::FlushPendingAndDispatch(void* context__p) {
     return result;
 }
 
+namespace {
+// heap block part of a BSTArray member: block pointer at 00, capacity at 08, unknown at 0C.
+// Its destructor is the allocator's destructor.
+struct ArrayHeapAlloc_1405eab40 {
+    void* data;             // 00
+    unsigned int capacity;  // 08
+    unsigned int unk0C;     // 0C
+    ~ArrayHeapAlloc_1405eab40() {
+        BSTArrayHeapAllocator_dtor(this);
+    }
+};
+// count part of a BSTArray member at 10; its destructor is the base destructor
+struct ArrayBase_1405eab40 {
+    unsigned int size;  // 10
+    ~ArrayBase_1405eab40() {
+        BSTArrayBase_dtor_e0ca0(this);
+    }
+};
+// releases the block of one array when the guard leaves scope: the allocator's Deallocate
+struct ArrayBlockRelease_1405eab40 {
+    ArrayHeapAlloc_1405eab40* alloc;
+    explicit ArrayBlockRelease_1405eab40(ArrayHeapAlloc_1405eab40* a) : alloc(a) {}
+    ~ArrayBlockRelease_1405eab40() {
+        BSTArrayHeapAllocator_Deallocate(alloc);
+    }
+};
+// one BSTArray member (0x18 bytes): release the block if set and clear the count;
+// then the members are destroyed in reverse order: the base, then the allocator
+struct TrivialArray_1405eab40 {
+    ArrayHeapAlloc_1405eab40 alloc;
+    ArrayBase_1405eab40 base;
+    ~TrivialArray_1405eab40() {
+        if (alloc.data) {
+            {
+                // the block is released when the guard's scope ends, before the count is cleared
+                ArrayBlockRelease_1405eab40 release(&alloc);
+            }
+            base.size = 0;
+        }
+    }
+};
+// the three arrays of BSTEventSource, back to back at 00, 18 and 30; the members are destroyed in reverse order
+struct ThreeArrayHolders_1405eab40 {
+    TrivialArray_1405eab40 sinks;
+    TrivialArray_1405eab40 pendingRegisters;
+    TrivialArray_1405eab40 pendingUnregisters;
+    ~ThreeArrayHolders_1405eab40() {}
+};
+}
+
 // sub_1405eab40  name: BSTEventSource::ReleaseThreeArrayHolders  // src: GUESS (confidence: low) (three ptr+count holders freed in sequence; called from BGSMoviePlayer destructor)
 // sub_1405eab40: teardown of three {ptr, ..., dword count} holders at self+{0x30,0x18,0x0}
+// body: MUDCRAB (leaves/EhBSTMultiArrayDtor.cpp)
 void BSTEventSource::ReleaseThreeArrayHolders() {
     SKD_FN(1405eab40);
-    try {
-        // Each holder: release its pointer if set, clear its count, then run the common cleanup.
-        if (this->pendingUnregisters.data) {
-            BSTArrayHeapAllocator_Deallocate(&this->pendingUnregisters);
-            this->pendingUnregisters.size = 0;
-        }
-        BSTArrayBase_dtor_e0ca0(&this->pendingUnregisters.size);
-        BSTArrayHeapAllocator_dtor(&this->pendingUnregisters);
-        if (this->pendingRegisters.data) {
-            BSTArrayHeapAllocator_Deallocate(&this->pendingRegisters);
-            this->pendingRegisters.size = 0;
-        }
-        BSTArrayBase_dtor_e0ca0(&this->pendingRegisters.size);
-        BSTArrayHeapAllocator_dtor(&this->pendingRegisters);
-        if (this->sinks.data) {
-            BSTArrayHeapAllocator_Deallocate(this);
-            this->sinks.size = 0;
-        }
-        BSTArrayBase_dtor_e0ca0(&this->sinks.size);
-        BSTArrayHeapAllocator_dtor(this);
-    } catch (...) { throw; }
+    ((ThreeArrayHolders_1405eab40*)this)->~ThreeArrayHolders_1405eab40();
 }
 
 // sub_1405eb300  name: BSTEventSource<BGSActorCellEvent>::RegisterSink  // src: FO4_PDB (BSTEventSource<BGSActorCellEvent>::RegisterSink, confidence: medium; stands at the same place in 1 paired function; 0 neighbours of the same source file paired; size 0.9; callees same 1, other 1)

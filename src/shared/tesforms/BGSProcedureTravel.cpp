@@ -176,6 +176,7 @@ long long BGSProcedureTravel::Process(void** arContext /* name src: FO4_PDB */) 
 
 // sub_1404880c0  name: BGSProcedureTravel::InitExecState  // src: LE_MAP (?InitExecState@BGSProcedureTravel@@UBEXAAVBGSProcessContext@@@Z, matched by vtable slot 0x9 of BGSProcedureTravel)
 // sub_1404880c0: vtable-0x90 probe, then resolve via sub_14045c070/sub_14045c380 and store flag byte at +0x22
+// body: MUDCRAB (skyrim/ai/BGSProcedureTravel_4880c0.cpp)
 char BGSProcedureTravel::InitExecState(void* arContext /* name src: FO4_PDB */) {
     SKD_FN(1404880c0);
     Struct_140469c20* refData = ((Struct_1404696e0*)arContext)->execState;  // src: GUESS (low) [retyped travelCtx -> Struct_1404696e0: GUESS (confidence: low), read off the code]
@@ -184,7 +185,8 @@ char BGSProcedureTravel::InitExecState(void* arContext /* name src: FO4_PDB */) 
     // if no child, or its vtbl+0x90 probe reports false, re-resolve and store the flag
     if (!child || (flag = child->IsValid()) == 0) {
         refData->unk10 = this->AllocateLocation((Struct_1404696e0*)arContext, 0, (s64*)&refData->unk08);
-        char* found = (char*)BGSProcedureBase_ParameterArray_GetParam(&this->parameters, 2, (Struct_14044bcd0*)((Struct_1404880c0_arContext*)(*(char**)arContext))->unk10);  // src: GUESS (medium)
+        void* ownerUnk10 = ((Struct_1404880c0_arContext*)(*(char**)arContext))->unk10;
+        unsigned char* found = (unsigned char*)BGSProcedureBase_ParameterArray_GetParam(&this->parameters, 2, (Struct_14044bcd0*)ownerUnk10);  // src: GUESS (medium)
         if (found)
             flag = (found[8] & 2) != 0;
         else

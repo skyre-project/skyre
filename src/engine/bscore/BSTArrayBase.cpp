@@ -151,22 +151,37 @@ unsigned char BSTArrayBase::SetAllocSize(void*** arFunctor /* name src: FO4_PDB 
     return 1;
 }
 
+namespace {
+// the destructor's frame: the class vtable is set on entry, the buffer is released in the body, then the buffer
+// fields are cleared and the base vtable is set on exit
+struct Guard_1404086e0 {
+    hkpAllCdBodyPairTempCollector* self;
+    explicit Guard_1404086e0(hkpAllCdBodyPairTempCollector* p) : self(p) {
+        *(void**)self = hkpAllCdBodyPairTempCollector_vftable;
+        // the array is empty while the destructor's body runs
+        ((Struct_1404086e0_mem*)self)->unk18 = 0;
+    }
+    ~Guard_1404086e0() {
+        ((Struct_1404086e0_mem*)self)->unk10 = 0;
+        // Capacity 0x80000000 marks the buffer as not owned, so it is not freed again.
+        ((Struct_1404086e0_mem*)self)->unk1C = 0x80000000u;
+        *(void**)self = hkpCdBodyPairCollector_vftable;
+    }
+};
+}
+
 // sub_1404086e0  name: BSTArrayBase::~BSTArrayBase  // src: GUESS (confidence: medium) (resets vtable twice, frees buffer via allocator vtable +0x20, sets capacity to 0x80000000 not owned)
-void** BSTArrayBase::Destruct_1404086e0() {
+// body: MUDCRAB (unmapped/support/ArrayOwner4086e0_4086e0.cpp)
+void BSTArrayBase::Destruct_1404086e0() noexcept {
     SKD_FN(1404086e0);
     hkpAllCdBodyPairTempCollector* mem /* src: GUESS (medium) */ = (hkpAllCdBodyPairTempCollector*)this;
-    *(void**)mem = hkpAllCdBodyPairTempCollector_vftable;
-    ((Struct_1404086e0_mem*)mem)->unk18 = 0;
-    int capFlags = ((Struct_1404086e0_mem*)mem)->unk1C;  // src: GUESS (medium) high bit set means not owned; low 30 bits are the element count
+    Guard_1404086e0 guard(mem);
+    Struct_1404086e0_mem* fields = (Struct_1404086e0_mem*)mem;
+    int capFlags = fields->unk1C;  // src: GUESS (medium) high bit set means not owned; low 30 bits are the element count
     if (capFlags >= 0) {
-        unsigned elementCount = (unsigned)capFlags & 0x3fffffffu;  // src: GUESS (medium) count of 32-byte elements
-        ((hkMemoryAllocator*)hkContainerTempAllocator_s_alloc)->bufFree(((Struct_1404086e0_mem*)mem)->unk10, elementCount << 5);
+        int elementCount = capFlags & 0x3fffffff;  // src: GUESS (medium) count of 32-byte elements
+        ((hkMemoryAllocator*)hkContainerTempAllocator_s_alloc)->bufFree(fields->unk10, elementCount * 0x20);
     }
-    ((Struct_1404086e0_mem*)mem)->unk10 = 0;
-    // Capacity 0x80000000 marks the buffer as not owned, so it is not freed again.
-    ((Struct_1404086e0_mem*)mem)->unk1C = 0x80000000u;
-    *(void**)mem = hkpCdBodyPairCollector_vftable;
-    return (void**)hkpCdBodyPairCollector_vftable;
 }
 
 // sub_140ce09f0  name: BSTArrayBase::InitialReserve  // src: FO4_PDB (order: between 140ce0040 and 140ce0a20; same size, bytes alike, no other candidate close, 1 direct neighbour paired; FO4 size 29, here 29)

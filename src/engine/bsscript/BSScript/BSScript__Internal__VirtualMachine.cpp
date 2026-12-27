@@ -909,7 +909,7 @@ __forceinline void releaseObj(volatile long* p) {
 }
 extern "C" char* BSScript_Stack_CopyAssign(char* out, char* elem);  // 1414c7f60
 extern "C" void BSTArray_RemoveRange_ccb40(char* list, unsigned a, unsigned b);  // 1414ccb40
-extern "C" long long sub_1414c7a60(char* elem);
+extern "C" void sub_1414c7a60(char* elem);
 extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
 namespace {
 struct TagScope_1414bc9d0 {

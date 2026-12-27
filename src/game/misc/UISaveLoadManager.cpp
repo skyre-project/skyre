@@ -55,11 +55,11 @@ extern "C" char DAT_143258b58[];
 extern "C" UISaveLoadManager* DAT_1431e0140;  // class: UISaveLoadManager (te: heap scan)
 extern "C" UIMessageQueue* DAT_1421a05c0;
 extern "C" void PostUIMessage(void* p, int edx, int r8);  // 14116ec00
-extern "C" void sub_1406309a0(void* self, void* a2);
-extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, char* t, int* p);  // 140cf6890
-extern "C" void BSFixedString_Release(char** str);  // 140eb1100
-extern "C" long long BSScaleformExternalTexture_ReleaseRefs(void** a1);  // 14116f430
-extern "C" void operator_delete_sized(__int64 aw1, unsigned long long);  // 1415a743c
+extern "C" void sub_1406309a0(void* self, void* a2) throw(...);
+extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, char* t, int* p) throw(...);  // 140cf6890
+extern "C" void BSFixedString_Release(char** str) throw(...);  // 140eb1100
+extern "C" long long BSScaleformExternalTexture_ReleaseRefs(void** a1) throw(...);  // 14116f430
+extern "C" void operator_delete_sized(__int64 aw1, unsigned long long) throw(...);  // 1415a743c
 extern "C" void* vtbl_1418f5128[];
 extern "C" void* vtbl_14190ac28[];
 extern "C" void* DAT_141985120[];
@@ -192,7 +192,8 @@ BSEventNotifyControl UISaveLoadManager::ProcessEvent(Struct_14098f110* event /* 
 // sub_1409915a0  name: UISaveLoadManager::~UISaveLoadManager  // src: COMMONLIB (vtable slot 0x0: ~UISaveLoadManager() override)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // Scalar deleting destructor for 0x68-byte event sink singleton
-void* UISaveLoadManager::DeletingDtor(unsigned int flags) {
+// body: MUDCRAB (unmapped/support/UISaveLoadManager_9915a0.cpp)
+void* UISaveLoadManager::DeletingDtor(unsigned int flags) noexcept {
     SKD_FN(1409915a0);
     SinkObj* sinkObj = (SinkObj*)this;
     sinkObj->SinkObj::~SinkObj();

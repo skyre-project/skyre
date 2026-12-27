@@ -188,9 +188,9 @@ struct Request : RcHead {
 inline void* operator new(size_t, Request* where /* src: GUESS (high) placement target */) { return where; }
 static_assert(__builtin_offsetof(Request, search) == 0xc0, "layout");
 extern "C" char DAT_141abd278[];
-extern "C" void MovementActorAvoidanceParameters_dtor(void* p);  // 141244d20
-extern "C" void sub_1404ee980(void* unused, long long* o);
-extern "C" long long BSPathingLocation_dtor_b6ab0(void* p);  // 1411b6ab0
+extern "C" void MovementActorAvoidanceParameters_dtor(void* p) throw(...);  // 141244d20
+extern "C" void sub_1404ee980(void* unused, long long* o) throw(...);
+extern "C" long long BSPathingLocation_dtor_b6ab0(void* p) throw(...);  // 1411b6ab0
 extern "C" unsigned int DAT_143350930;
 extern "C" int BSCRC32_GenerateCRC_e2240(unsigned* out, const char* s, int mode);  // 140ce2240
 extern "C" void BSPathingLocation_assign(void* dst, void* src);  // 1411b6ae0
@@ -246,19 +246,65 @@ void* BSPathingRequest::Construct() {
     return new (self) Request;
 }
 
+namespace {
+// each member release is its own scope in the original, so each one gets a small guard whose destructor does the release
+struct DefaultParamsRelease_1411cb9c0 {
+    BSPathingRequest* request;
+    ~DefaultParamsRelease_1411cb9c0() {
+        IMovementParameters* defaultParams = request->defaultParameters;  // src: GUESS (low)
+        if (defaultParams && _InterlockedExchangeAdd((volatile long*)&defaultParams->_refCount, -1) == 1)
+            ((void (*)(void*, int))(*(IMovementParameters_vtbl**)(defaultParams))->vf0)(defaultParams, 1);
+    }
+};
+struct MovementAvoidanceRelease_1411cb9c0 {
+    BSPathingRequest* request;
+    ~MovementAvoidanceRelease_1411cb9c0() {
+        MovementActorAvoidanceParameters_dtor(&request->movementActorAvoidanceParameters);
+    }
+};
+struct AttributeDataRelease_1411cb9c0 {
+    BSPathingRequest* request;
+    ~AttributeDataRelease_1411cb9c0() {
+        BSPathingLockData* attributeRef = request->actorAttributes.lockData;  // src: GUESS (low) ref-counted object inside actorAttributes
+        if (attributeRef && _InterlockedExchangeAdd((volatile long*)&attributeRef->_refCount, -1) == 1)
+            ((PolymorphicObject*)attributeRef)->DeletingDtor(1);
+    }
+};
+// the goal's location is released in its own scope, like the other members
+struct LocationRelease_1411cb9c0 {
+    void* location;
+    ~LocationRelease_1411cb9c0() {
+        BSPathingLocation_dtor_b6ab0(location);
+    }
+};
+struct RestrictionsRelease_1411cb9c0 {
+    BSPathingRequest* request;
+    ~RestrictionsRelease_1411cb9c0() {
+        ::sub_1404ee980(&request->restrictions, (long long*)(request->restrictions).avoidNodeArray);
+    }
+};
+}
+
 // sub_1411cb9c0  name: BSPathingRequest::~BSPathingRequest  // src: FO4_PDB (??1BSPathingRequest@@UEAA@XZ, matched within its source file (tools: small pool), confidence: medium: score 13.5, gap 8.9)
+// body: MUDCRAB (unmapped/support/BSPathingRequest_11cb9c0.cpp)
 long long BSPathingRequest::Destruct() {
     SKD_FN(1411cb9c0);
     *(char**)this = BSPathingRequest_vftable;
-    IMovementParameters* defaultParams = this->defaultParameters;  // src: GUESS (low)
-    if (defaultParams && _InterlockedExchangeAdd((volatile long*)&defaultParams->_refCount, -1) == 1)
-        ((void (*)(void*, int))(*(IMovementParameters_vtbl**)(defaultParams))->vf0)(defaultParams, 1);
-    MovementActorAvoidanceParameters_dtor(&this->movementActorAvoidanceParameters);
-    BSPathingLockData* attributeRef = this->actorAttributes.lockData;  // src: GUESS (low) ref-counted object inside actorAttributes
-    if (attributeRef && _InterlockedExchangeAdd((volatile long*)&attributeRef->_refCount, -1) == 1)
-        ((PolymorphicObject*)attributeRef)->DeletingDtor(1);
-    ::sub_1404ee980(&this->restrictions, (long long*)(this->restrictions).avoidNodeArray);
-    BSPathingLocation_dtor_b6ab0(&this->goal.location);
+    {
+        DefaultParamsRelease_1411cb9c0 defaults{this};
+    }
+    {
+        MovementAvoidanceRelease_1411cb9c0 movement{this};
+    }
+    {
+        AttributeDataRelease_1411cb9c0 attributes{this};
+    }
+    {
+        RestrictionsRelease_1411cb9c0 restrictions{this};
+    }
+    {
+        LocationRelease_1411cb9c0 goalLocation{&this->goal.location};
+    }
     return BSPathingLocation_dtor_b6ab0(&this->start);
 }
 
@@ -408,9 +454,10 @@ void BSPathingRequest::SetActorLockData(Struct_1411cbe20* src /* src: GUESS (hig
 
 // sub_1411cbf30  name: BSPathingRequest::PrintDebugText  // src: COMMONLIB (vtable slot 0x6: virtual void PrintDebugText(IDebugText* a_debugText))
 // sub_1411cbf30: formats "Origin: %s" and "Destination: %s" from two embedded strings via vtable+0x30 on a2
+// body: MUDCRAB (skyrim_shared/pathfinding/BSPathingRequest_11cbf30.cpp)
 long long BSPathingRequest::PrintDebugText(IDebugText* debugText) {
     SKD_FN(1411cbf30);
-    char buf[0x118];
+    char buf[0x104];  // text buffer shared by both labels
     BSPathingLocation_PrintDebugText(&this->start, buf, 0x104);
     ((long long (*)(void*, int, int, const char*, ...))(*(IDebugText_vtbl**)(debugText))->PrintLine)(debugText, 0, 1, "Origin: %s", buf);
     BSPathingLocation_PrintDebugText((char*)this + 0x58, buf, 0x104);
@@ -430,21 +477,61 @@ unsigned BSPathingRequest::FillPathingRecord(Struct_1411cbfd0* outRecord /* src:
     return searchWord;  // src: GUESS (low)
 }
 
+namespace {
+// the members of BSPathingRequest from +0x10 on, as the destructor tears them down; the stand-ins have the sizes of the originals
+
+// a location member (0x40 bytes), released by BSPathingLocation_dtor_b6ab0
+struct PathingLocation_1411cc160 {
+    unsigned char raw[0x40];
+    ~PathingLocation_1411cc160() { BSPathingLocation_dtor_b6ab0(this); }
+};
+
+// the avoid-node list at +0x98 (0x30 bytes), released by sub_1404ee980 with the list head
+struct PathingNodeList_1411cc160 {
+    void* head;
+    unsigned char rest[0x28];
+    ~PathingNodeList_1411cc160() { sub_1404ee980(this, (long long*)head); }
+};
+
+// an intrusive counted pointer (8 bytes): the last release runs the target's deleting destructor with flags 1
+template <class T>
+struct CountedPtr_1411cc160 {
+    T* target;
+    ~CountedPtr_1411cc160() {
+        T* obj = target;
+        if (obj && _InterlockedExchangeAdd((volatile long*)&obj->_refCount, -1) == 1)
+            ((PolymorphicObject*)obj)->DeletingDtor(1);
+    }
+};
+
+// movementActorAvoidanceParameters at +0xD8 (0x20 bytes), released by MovementActorAvoidanceParameters_dtor
+struct AvoidanceParameters_1411cc160 {
+    unsigned char raw[0x20];
+    ~AvoidanceParameters_1411cc160() { MovementActorAvoidanceParameters_dtor(this); }
+};
+
+// BSPathingRequest from +0x10 to +0x100; this struct's destructor releases the members from the highest offset down
+struct RequestMembers_1411cc160 {
+    unsigned char vtableAndRefCount[0x10];                    // vtable pointer and refcount, written by the class
+    PathingLocation_1411cc160 start;                          // +0x10
+    unsigned char unk50[0x08];
+    PathingLocation_1411cc160 goal;                           // +0x58
+    PathingNodeList_1411cc160 avoidNodes;                     // +0x98  restrictions
+    CountedPtr_1411cc160<BSPathingLockData> lockData;         // +0xC8  actorAttributes.lockData
+    unsigned char unkD0[0x08];
+    AvoidanceParameters_1411cc160 avoidance;                  // +0xD8
+    CountedPtr_1411cc160<IMovementParameters> defaultParams;  // +0xF8  src: GUESS (medium) refcounted defaultParameters
+};
+static_assert(sizeof(RequestMembers_1411cc160) == 0x100, "BSPathingRequest members");
+}
+
 // sub_1411cc160  name: BSPathingRequest::~BSPathingRequest  // src: COMMONLIB (vtable slot 0x0: virtual ~BSPathingRequest())
-BSPathingRequest* BSPathingRequest::DeletingDtor(unsigned int flags /* src: GUESS (low) */) {
+// body: MUDCRAB (unmapped/support/BSPathingRequest_11cc160.cpp)
+BSPathingRequest* BSPathingRequest::DeletingDtor(unsigned int flags /* src: GUESS (low) */) noexcept {
     SKD_FN(1411cc160);
     // Stores the vtable pointer at offset 0, then tears down members from highest offset down.
     *((void**)this) = BSPathingRequest_vftable;
-    IMovementParameters* defaultParams = (IMovementParameters*)this->defaultParameters;  // src: GUESS (medium) offset 0xF8 defaultParameters, refcounted
-    if (defaultParams && _InterlockedExchangeAdd((volatile long*)&defaultParams->_refCount, -1) == 1)
-        ((PolymorphicObject*)defaultParams)->DeletingDtor(1);
-    MovementActorAvoidanceParameters_dtor((void**)this + 0x1B);  // movementActorAvoidanceParameters at 0xD8
-    BSPathingLockData* refCounted = (BSPathingLockData*)this->actorAttributes.lockData;  // src: GUESS (low) refcounted pointer at 0xC8, inside actorAttributes
-    if (refCounted && _InterlockedExchangeAdd((volatile long*)&refCounted->_refCount, -1) == 1)
-        ((PolymorphicObject*)refCounted)->DeletingDtor(1);
-    ::sub_1404ee980((void**)this + 0x13, (long long*)this->restrictions.avoidNodeArray);  // restrictions at 0x98
-    BSPathingLocation_dtor_b6ab0((void**)this + 0xB);  // searchParameters/goal region at 0x58
-    BSPathingLocation_dtor_b6ab0((void**)this + 2);  // start at 0x10
+    ((RequestMembers_1411cc160*)this)->~RequestMembers_1411cc160();
     if ((flags & 1) != 0)
         ((void (*)(void*, unsigned long long))operator_delete_sized)(this, 0x100);  // delete flag: free the object
     return this;

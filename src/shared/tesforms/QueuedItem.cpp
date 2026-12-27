@@ -140,7 +140,7 @@ extern "C" void* ExtraDataList_GetSeedIndex(void* self);
 extern "C" unsigned long long BGSSaveGameBuffer_SaveFormID_39b00(BGSSaveGameBuffer*, const TESForm*, int);
 extern "C" void BGSSaveGameBuffer_SaveDataEndian(BGSSaveGameBuffer*, const void*, unsigned int, int, int);
 extern "C" unsigned int sub_14023e490(void* self, void* a, void* b);
-extern "C" void* ObjectEquipParams_SaveGame(void* a1, BGSSaveGameBuffer* a2);
+extern "C" void ObjectEquipParams_SaveGame(void* a1, BGSSaveGameBuffer* a2);
 struct BGSLoadGameBuffer;
 namespace {
 // Struct_140734790_loadBuffer: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -266,7 +266,7 @@ char QueuedItem::InitLoadGame(void* owner__p) {
 
 // sub_1407346c0  name: QueuedItem::SaveGame  // src: LE_MAP (?SaveGame@QueuedItem@@QAEXPAVBGSSaveFormBuffer@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // sub_1407346c0: vtable query on a2, sub_14023e490 lookup into a1, emit 4-byte and 1-byte records, then sub_1406dbfe0.
-void* QueuedItem::SaveGame(BGSSaveGameBuffer* archive /* src: GUESS (medium) */) {
+void QueuedItem::SaveGame(BGSSaveGameBuffer* archive /* src: GUESS (medium) */) {
     SKD_FN(1407346c0);
     Struct_1407346c0_self* self /* src: GUESS (medium) */ = (Struct_1407346c0_self*)this;
     Struct_1407346c0_archiveOwner* archiveOwner = (Struct_1407346c0_archiveOwner*)archive->GetActor();  // src: GUESS (low)
@@ -281,7 +281,7 @@ void* QueuedItem::SaveGame(BGSSaveGameBuffer* archive /* src: GUESS (medium) */)
     }
     ((void (*)(char*, const void*, unsigned, unsigned, unsigned))BGSSaveGameBuffer_SaveDataEndian)((char*)archive, &recordIndex, 4u, 4u, 0u);
     ((void (*)(char*, const void*, unsigned, unsigned, unsigned))BGSSaveGameBuffer_SaveDataEndian)((char*)archive, &self->unk40, 1u, 1u, 0u);
-    return ObjectEquipParams_SaveGame(&self->unk10, archive);
+    ObjectEquipParams_SaveGame(&self->unk10, archive);
 }
 
 // sub_140734790  name: QueuedItem::LoadGame  // src: LE_MAP (?LoadGame@QueuedItem@@QAEXPAVBGSLoadFormBuffer@@@Z, best candidate within its source file (tools: small pool), confidence: medium: score 9.8, 3.8 above the next one)

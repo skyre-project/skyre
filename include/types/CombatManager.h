@@ -16,7 +16,7 @@ struct BGSSaveGameBuffer;  // classhdr: method type
 struct CombatManager {
     SKD_METHOD void AddSpectatorForCombatGroup(Actor* actor /* src: GUESS (medium) */, Actor* target /* src: GUESS (medium) */); // sub_1408524d0
     SKD_METHOD NiTPrimitiveArray* Construct_140851200(); // sub_140851200
-    SKD_METHOD void Update(bool skipCallbacks /* src: GUESS (low) */); // sub_140851910
+    __declspec(noinline) void Update(bool skipCallbacks /* src: GUESS (low) */) throw(...); // sub_140851910
     SKD_METHOD void UpdateMainThread(char skipExtra /* src: GUESS (low) */); // sub_140851a00
     SKD_METHOD void UpdateLowMovement();                // sub_140851c70
     SKD_METHOD void* AddCombatant(Actor* actor /* src: GUESS (high) */, Actor* checkParam /* src: GUESS (low) */); // sub_140852060

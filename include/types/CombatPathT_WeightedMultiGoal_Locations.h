@@ -51,7 +51,7 @@ struct CombatPathT_WeightedMultiGoal_Locations : public CombatPathT {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void* SaveGame_1408eb120(BGSSaveGameBuffer* w); // sub_1408eb120
-    SKD_METHOD void* LoadGame_1408eb160(BGSLoadGameBuffer* buf /* src: GUESS (medium) */); // sub_1408eb160
+    SKD_METHOD void LoadGame_1408eb160(BGSLoadGameBuffer* buf /* src: GUESS (medium) */); // sub_1408eb160
     SKD_METHOD unsigned int TryResolveTarget();         // sub_1408eb1f0
     SKD_METHOD long long Destruct_1408eb280(char flags /* src: GUESS (medium) */); // sub_1408eb280
 };

@@ -466,7 +466,7 @@ struct Struct_140562620_recursiveLock {
 };
 static_assert(sizeof(Struct_140562620_recursiveLock) == 0x8, "Struct_140562620_recursiveLock layout");
 }
-extern "C" void CombatController_UpdateCurrentCombatStyle(CombatController* self);  // 140561a40
+extern "C" void CombatController_UpdateCurrentCombatStyle(CombatController* self) throw(...);  // 140561a40
 namespace {
 // Struct_140562800_array: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140562800_array {
@@ -1792,39 +1792,45 @@ void CombatController::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (medium)
     CombatBehaviorController_LoadGame((char*)this->behaviorController, stream);
 }
 
-// sub_140562620  name: CombatController::FinishLoadGame  // src: LE_MAP (?FinishLoadGame@CombatController@@QAEXPAVBGSLoadFormBuffer@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// Recursive-lock guarded dispatch over the object's sub-array (sub_140562620).
-unsigned long CombatController::FinishLoadGame(BGSLoadFormBuffer* visitor /* src: GUESS (low) */) {
-    SKD_FN(140562620);
-    Struct_140562620_recursiveLock* guard;  // src: GUESS (medium) BSAutoLock guard, filled by sub_140199fa0
-    CombatController_UpdateCurrentCombatStyle(this);
-    BSAutoLock_BSSpinLock_ctor((void**)&guard, (volatile unsigned long*)&this->aimControllerLock);
-    DWORD result = this->aimControllers.size;  // src: GUESS (medium) element count, reused as the return value
-    if (result) {
-        unsigned long long offset = 0;  // src: GUESS (medium) byte offset into the element array
-        DWORD remaining = result;  // src: GUESS (high) loop counter
-        do {
-            void* obj = *(void**)((char*)this->aimControllers.data + offset);  // src: GUESS (medium) element
-            result = (*(unsigned long long (**)(void*, void*))(*(char**)obj + 0x50))(obj, visitor);
-            offset += 8;
-            remaining--;
-        } while (remaining);
+namespace {
+// the recursive lock taken by BSAutoLock; the destructor releases it on every exit
+struct Guard_140562620 {
+    Struct_140562620_recursiveLock* lock;  // src: GUESS (medium) lock state: owner thread id at +0, depth at +4
+
+    Guard_140562620(clib::BSSpinLock* mutex) {
+        BSAutoLock_BSSpinLock_ctor((void**)this, (volatile unsigned long*)mutex);
     }
-    Struct_140562620_recursiveLock* recursiveLock = guard;  // src: GUESS (medium) lock state: owner thread id at +0, depth at +4
-    if (recursiveLock) {
+
+    ~Guard_140562620() {
+        Struct_140562620_recursiveLock* held = lock;
+        if (!held)
+            return;
+        // order the owner read after the lock check
         _mm_lfence();
-        result = GetCurrentThreadId();
-        if ((DWORD)recursiveLock->unk00 == result) {
-            if ((DWORD)recursiveLock->unk04 == 1) {
-                recursiveLock->unk00 = 0;
-                _mm_mfence();
-                return _InterlockedCompareExchange((volatile long*)&recursiveLock->unk04, 0, 1);
-            } else {
-                _InterlockedDecrement((volatile long*)&recursiveLock->unk04);
-            }
+        if (held->unk00 != GetCurrentThreadId())
+            return;
+        if (held->unk04 == 1) {
+            held->unk00 = 0;
+            _mm_mfence();
+            _InterlockedCompareExchange((volatile long*)&held->unk04, 0, 1);
+        } else {
+            _InterlockedDecrement((volatile long*)&held->unk04);
         }
     }
-    return result;
+};
+}
+
+// sub_140562620  name: CombatController::FinishLoadGame  // src: LE_MAP (?FinishLoadGame@CombatController@@QAEXPAVBGSLoadFormBuffer@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
+// Recursive-lock guarded dispatch over the object's sub-array (sub_140562620).
+// body: MUDCRAB (unmapped/support/FreeFunction_562620.cpp)
+void CombatController::FinishLoadGame(BGSLoadFormBuffer* visitor /* src: GUESS (low) */) {
+    SKD_FN(140562620);
+    CombatController_UpdateCurrentCombatStyle(this);
+    Guard_140562620 guard(&this->aimControllerLock);
+    for (unsigned i = 0, count = this->aimControllers.size; i < count; ++i) {
+        void* obj = ((void**)this->aimControllers.data)[i];  // src: GUESS (medium) element
+        (*(void (**)(void*, void*))(*(char**)obj + 0x50))(obj, visitor);
+    }
 }
 
 // sub_140562800  name: CombatController::AddAimController  // src: FO4_PDB (CombatController::AddAimController, grow rv6 G1)

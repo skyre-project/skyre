@@ -481,24 +481,36 @@ char CombatPathingRequestMultiGoal::RefreshCachedGoal(CombatNavmeshSearch* apSea
     return 1;
 }
 
+namespace {
+// the shared path of the request: assignment reads the source's reference first, then releases the old one
+struct SharedPathRef1408e5a10 {
+    volatile long* ptr;
+    SharedPathRef1408e5a10& operator=(const SharedPathRef1408e5a10& other) {
+        volatile long* incoming = other.ptr;
+        volatile long* old = ptr;
+        if (incoming != old) {
+            if (incoming)
+                _InterlockedIncrement(incoming);
+            ptr = incoming;
+            if (old && _InterlockedExchangeAdd(old, -1) == 1) {
+                BSPathingSolution_dtor((char*)old);  // PathingTaskData::Clear
+                operator_delete_sized((void*)old, 0xb0);
+            }
+        }
+        return *this;
+    }
+};
+}
+
 // sub_1408e5a10  name: CombatPathingRequestMultiGoal::CopyTo  // src: LE_MAP (?CopyTo@CombatPathingRequestMultiGoal@@UBEXPAVBSPathingRequest@@@Z, matched by vtable slot 0x2 of CombatPathingRequestMultiGoal)
+// body: MUDCRAB (skyrim/ai/combat/CombatPathingRequestMultiGoal_8e5a10.cpp)
 long long CombatPathingRequestMultiGoal::CopyTo(long long apRequest /* name src: FO4_PDB */) {
     SKD_FN(1408e5a10);
     this->BSPathingRequest::CopyTo((BSPathingRequest*)apRequest);
     ((Struct_1408e5a10_apRequest*)apRequest)->unk100 = this->actorHandle;
     ((Struct_1408e5a10_apRequest*)apRequest)->unk104 = this->flags;
     ((Struct_1408e5a10_apRequest*)apRequest)->unk108 = this->searchRadius;
-    volatile long* newRef = (volatile long*)this->updatingPath;  // src: GUESS (medium)
-    volatile long* oldRef = *(volatile long**)&((Struct_1408e5a10_apRequest*)apRequest)->unk110;  // src: GUESS (medium)
-    if (newRef != oldRef) {
-        if (newRef)
-            _InterlockedIncrement(newRef);
-        *(volatile long**)&((Struct_1408e5a10_apRequest*)apRequest)->unk110 = newRef;
-        if (oldRef && _InterlockedExchangeAdd(oldRef, -1) == 1) {
-            BSPathingSolution_dtor((char*)oldRef);  // PathingTaskData::Clear
-            operator_delete_sized((void*)oldRef, 0xb0);
-        }
-    }
+    *(SharedPathRef1408e5a10*)&((Struct_1408e5a10_apRequest*)apRequest)->unk110 = *(const SharedPathRef1408e5a10*)&this->updatingPath;
     return CopyRecordArray((long long)this + 0x118, apRequest + 0x118);  // CopyRecordArray
 }
 

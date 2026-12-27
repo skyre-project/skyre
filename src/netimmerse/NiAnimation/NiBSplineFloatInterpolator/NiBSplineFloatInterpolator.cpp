@@ -178,18 +178,20 @@ NiBSplineFloatInterpolator* NiBSplineFloatInterpolator::Construct_140f7a700(floa
 // sub_140f7a750  name: NiBSplineFloatInterpolator::Update  // src: LE_MAP (?Update@NiBSplineFloatInterpolator@@UAE_NMPAVNiObjectNET@@AAM@Z, matched within its source file (tools: small pool), confidence: high: second source: both programs; CommonLib: NiBSplineFloatInterpolator::Update5)
 // sub_140f7a750: float-keyed slot lookup/update; conditionally calls sub_140f77110 then writes out-param.
 // 2nd parameter is the normalised time in xmm1: (x - start) / (end - start), start/end at +0x18/+0x1c
-unsigned int NiBSplineFloatInterpolator::Update(float x /* src: GUESS (medium) */, void* a3, unsigned* a4 /* src: GUESS (medium) */) {
+// body: MUDCRAB (gamebryo/nianimation/NiBSplineFloatInterpolator_f7a750.cpp)
+bool NiBSplineFloatInterpolator::Update(float x /* src: GUESS (medium) */, void* a3, unsigned* a4 /* src: GUESS (medium) */) {
     SKD_FN(140f7a750);
     if (x == this->lastTime) {
         *a4 = *(unsigned*)&this->floatValue;
-        return 1;
+        return true;
     }
-    unsigned cpHandle = this->floatCPHandle;  // src: GUESS (medium)
-    if (cpHandle != 0xFFFF)
-        NiBSplineData_GetValueDegree3(this->splineData, (x - this->startTime) / (this->endTime - this->startTime), &this->floatValue, 1u, (void*)this->basisData, cpHandle);
+    if (this->floatCPHandle != 0xFFFF) {
+        float normalised = (x - this->startTime) / (this->endTime - this->startTime);
+        NiBSplineData_GetValueDegree3(this->splineData, normalised, &this->floatValue, 1u, (void*)this->basisData, this->floatCPHandle);
+    }
     *a4 = *(unsigned*)&this->floatValue;
     this->lastTime = x;
-    return 1;
+    return true;
 }
 
 // sub_140f7a890  name: NiBSplineFloatInterpolator::GetChannelPosed  // src: FNV_XBOX_PDB (vtable slot 0x3d of NiBSplineFloatInterpolator, by order between named slots)

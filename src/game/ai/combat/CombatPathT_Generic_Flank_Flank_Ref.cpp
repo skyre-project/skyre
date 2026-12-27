@@ -168,8 +168,8 @@ extern "C" CombatPathingRequest* CombatPathingRequest_ctor_e4d90(void** self);  
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
-extern "C" void CombatPath_dtor_d8c20(CombatPath* p1, void* p2, void* p3, void* p4);  // 1408d8c20
-extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
+extern "C" void CombatPath_dtor_d8c20(CombatPath* p1, void* p2, void* p3, void* p4) throw(...);  // 1408d8c20
+extern "C" void operator_delete_sized(void* block, unsigned int size) throw(...);  // 1415a743c
 // sub_140894ac0: init/update sequence on self with refcounted sub-object at +0x38, tail-calls sub_1408dbf70.
 struct VObj_140894ac0;
 extern "C" void CombatPathingGoalPolicyFindTargetLocation_SaveGame(char* a, char* b);  // 14085d1f0
@@ -190,7 +190,7 @@ struct EhGuard {
 };
 }
 extern "C" char DAT_14195c8d8[];
-extern "C" void sub_14089c800(void* p);
+extern "C" void sub_14089c800(void* p) throw(...);
 
 // sub_140894ac0  name: CombatPathT<CombatPathRequestGeneric<CombatPathingGoalPolicyFlank,CombatPathingSearchPolicyFlank>,CombatPathDestinationRef>::SaveGame  // src: LE_MAP (?SaveGame@?$CombatPathT@V?$CombatPathRequestGeneric@VCombatPathingGoalPolicyFlank@@VCombatPathingSearchPolicyFlank@@@@VCombatPathDestinationRef@@@@UBEXPAVBGSSaveGameBuffer@@@Z, matched by vtable slot 0x3 of ?$CombatPathT@V?$CombatPathRequestGeneric@VCombatPathingGoalPolicyFlank@@VCombatPathingSearchPolicyFlank@@@@VCombatPathDestinationRef@@)
 void CombatPathT_Generic_Flank_Flank_Ref::SaveGame_140894ac0(BGSSaveGameBuffer* stream /* src: GUESS (medium) */) {
@@ -230,14 +230,19 @@ long long CombatPathT_Generic_Flank_Flank_Ref::LoadGame_140894bb0(BGSLoadGameBuf
 }
 // sub_140894c00  name: CombatPathT<CombatPathRequestGeneric<CombatPathingGoalPolicyFlank,CombatPathingSearchPolicyFlank>,CombatPathDestinationRef>::UpdateDestination  // src: LE_MAP (?UpdateDestination@?$CombatPathT@V?$CombatPathRequestGeneric@VCombatPathingGoalPolicyFlank@@VCombatPathingSearchPolicyFlank@@@@VCombatPathDestinationRef@@@@MAEXXZ, matched by vtable slot 0x6 of ?$CombatPathT@V?$CombatPathRequestGeneric@VCombatPathingGoalPolicyFlank@@VCombatPathingSearchPolicyFlank@@@@VCombatPathDestinationRef@@)
 // Dispatches on sub_1408dbeb0's status: 0 -> set state 5; 1 -> cleanup then tail-call sub_1408d9000.
+// body: MUDCRAB (skyrim/ai/combat/TargetedPath_85e850.cpp)
 void CombatPathT_Generic_Flank_Flank_Ref::UpdateState_140894c00() {
     SKD_FN(140894c00);
-    int status = CombatPathDestinationRef_Update(&this->destination, this) - 1;  // src: GUESS (medium)
-    if (status == 0) {
-        this->state = 5;  // state field at 0x14 (written as a 32-bit int)
-    } else if (status == 1) {
+    switch (CombatPathDestinationRef_Update(&this->destination, this)) {  // src: GUESS (medium)
+    case 1:
+        this->state = 5;  // kUnreachable: the target is gone (state field at 0x14)
+        break;
+    case 2:
         sub_1408da4d0(this);
         ((CombatPath*)this)->Start();  // CombatPath::Start
+        break;
+    default:
+        break;
     }
 }
 // sub_140894c70  name: CombatPathT<CombatPathRequestGeneric<CombatPathingGoalPolicyFlank,CombatPathingSearchPolicyFlank>,CombatPathDestinationRef>::StartRequest  // src: LE_MAP (by vtable slot, confidence: high: slot 0x9 of CombatPath; the LE vtable of the same class and base has the same number of slots (13) and this function there)
@@ -391,21 +396,34 @@ void* CombatPathT_Generic_Flank_Flank_Ref::CloneRequest_140894f20() {
         ((PolymorphicObject*)oldRequest)->DeletingDtor(1);
     return this->request;
 }
+namespace {
+// the request member, released when the object's members are destroyed
+struct RequestMember1408950c0 {
+    void** request;
+    ~RequestMember1408950c0() { sub_14089c800(request); }
+};
+
+// CombatPath's destructor, run last
+struct CombatPathBase1408950c0 {
+    CombatPath* self;
+    ~CombatPathBase1408950c0() { ((void (*)(void*))CombatPath_dtor_d8c20)(self); }
+};
+}
+
 // sub_1408950c0  name: CombatPathT<CombatPathRequestGeneric<CombatPathingGoalPolicyFlank,CombatPathingSearchPolicyFlank>,CombatPathDestinationRef>::`scalar deleting destructor'  // src: LE_MAP (??_G?$CombatPathT@V?$CombatPathRequestGeneric@VCombatPathingGoalPolicyFlank@@VCombatPathingSearchPolicyFlank@@@@VCombatPathDestinationRef@@@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$CombatPathT@V?$CombatPathRequestGeneric@VCombatPathingGoalPolicyFlank@@VCombatPathingSearchPolicyFlank@@@@VCombatPathDestinationRef@@)
 // sub_1408950c0: CombatPathT dtor (vtable store, member/base dtors, conditional delete of 0x108 bytes)
-void* CombatPathT_Generic_Flank_Flank_Ref::Destruct_1408950c0(unsigned char deleteFlags /* src: GUESS (medium) */) {
+// body: MUDCRAB (unmapped/support/Obj8950c0.cpp)
+void* CombatPathT_Generic_Flank_Flank_Ref::Destruct_1408950c0(unsigned int deleteFlags /* src: GUESS (medium) */) noexcept {
     SKD_FN(1408950c0);
-    try {
-        // Vtable store; bit 0 of deleteFlags requests freeing the 0x108-byte object.
-        *(char**)this = CombatPathT_CombatPathingGoalPolicyFlank_CombatPathingSearchPolicyFlank_Combat_vftable;
-        ((CombatPath*)this)->Stop();
-        sub_14089c800(&this->request);
-        // Base class CombatPath::~CombatPath, called with this as its this pointer.
-        ((void (*)(void*))CombatPath_dtor_d8c20)(this);
-        if (deleteFlags & 1)
-            operator_delete_sized(this, 0x108);
-    } catch (...) {
-        throw;
+    // vtable store, then the body's own work
+    *(char**)this = CombatPathT_CombatPathingGoalPolicyFlank_CombatPathingSearchPolicyFlank_Combat_vftable;
+    ((CombatPath*)this)->Stop();
+    {
+        // declared base first, so it is destroyed last: the member, then CombatPath's destructor
+        CombatPathBase1408950c0 base{(CombatPath*)this};
+        RequestMember1408950c0 request{&this->request};
     }
+    if (deleteFlags & 1)
+        operator_delete_sized(this, 0x108);
     return this;
 }

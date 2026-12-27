@@ -128,7 +128,7 @@ struct NiParticlesData : public NiObject {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD unsigned int RemoveParticle_140f14e40(unsigned short particleIndex /* src: GUESS (high) */);           // sub_140f14e40
     SKD_METHOD NiParticlesData* Construct();            // sub_140f145f0
-    SKD_METHOD NiParticlesData* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140f150a0
+    SKD_METHOD NiParticlesData* DeletingDtor(unsigned int flags /* src: GUESS (medium) */) noexcept;       // sub_140f150a0
     SKD_METHOD void** Destruct();                       // sub_140f146a0
     SKD_METHOD void SetRadii(void* radii /* src: GUESS (medium) */); // sub_140f14c40
     SKD_METHOD void SetSizes(float* newSizes /* src: GUESS (high) */); // sub_140f14c70
@@ -136,7 +136,7 @@ struct NiParticlesData : public NiObject {
     SKD_METHOD void ReplaceSizes(void* newAngles /* src: GUESS (medium) */);      // sub_140f14d10
     SKD_METHOD void SetRotationAxes(NiPoint3* newValue /* src: GUESS (medium) */); // sub_140f14d40
     SKD_METHOD void SetTextureIndices(void* newTextureIndices /* src: GUESS (medium) */); // sub_140f14db0
-    SKD_METHOD unsigned int ReplaceSubTextureOffsets(NiColorA* subtextureOffsets /* src: GUESS (medium) */, unsigned int count /* src: GUESS (medium) */); // sub_140f14df0
+    SKD_METHOD void ReplaceSubTextureOffsets(NiColorA* subtextureOffsets /* src: GUESS (medium) */, unsigned int count /* src: GUESS (medium) */); // sub_140f14df0
     static SKD_METHOD NiParticlesData* CreateObject();  // sub_140f14550
     static SKD_METHOD NiParticlesData* CreateOldRotatingParticlesObject(); // sub_140f14f80
     static SKD_METHOD NiParticlesData* Create();        // sub_140f15010

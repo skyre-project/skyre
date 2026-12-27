@@ -59,16 +59,25 @@ int TESModelDB::Request(TESModel* self, Struct_14020ca20* ctxA /* src: GUESS (lo
 }
 
 // sub_1401d1610  name: TESModelDB::ExistsIn  // src: FO4_PDB (TESModelDB::ExistsIn, grow rv6 G1+G3)
+namespace {
+// the path buffer: 260 characters, then the text pointer the formatter returns
+struct PathBuffer_1401d1610 {
+    char chars[0x108];  // 00
+    const char* text;  // 108
+};
+}
+
 // sub_1401d1610 -- build "meshes\<name>" into a 260-byte stack buffer and hand the resulting
 // path object (sub_140ed3e80) to the resource manager DAT_14219dee8 via sub_140ecd760.
 // static
+// body: MUDCRAB (unmapped/support/FreeFunction_1d1610.cpp)
 bool TESModelDB::ExistsIn(const char* apNameText /* name src: FO4_PDB */) {
     SKD_FN(1401d1610);
-    char pathBuf[0x104];  // src: GUESS (medium) 260-byte path buffer
+    PathBuffer_1401d1610 buffer;
     char pathObj[16];  // src: GUESS (medium) path object passed to the manager
-    const char* fullPath = BSResource_PrepareName(pathBuf, 0x104, apNameText, str_Meshes);  // src: GUESS (medium)
+    buffer.text = BSResource_PrepareName(buffer.chars, 0x104, apNameText, str_Meshes);  // src: GUESS (medium)
     Struct_140152970* resMgr = (Struct_140152970*)BSResource_EntryDB_BSModelDB_D_pInstance;  // src: GUESS (medium) resource manager global
-    return BSResource_IEntryDB_ExistsIn(resMgr, (Struct_140ec9c20*)BSResource_ID_ctor(pathObj, fullPath));
+    return BSResource_IEntryDB_ExistsIn(resMgr, (Struct_140ec9c20*)BSResource_ID_ctor(pathObj, buffer.text));
 }
 
 // sub_1401d1670  name: TESModelDB::InitSDM  // src: FO4_PDB (TESModelDB::InitSDM, Diaphora partial match (Same rare constant, ratio 0.558) below 0.7, agrees with candidate rank 1+Haiku, and the LE name triangle closes (SE -> LE -> FO4 by Bethesda name))

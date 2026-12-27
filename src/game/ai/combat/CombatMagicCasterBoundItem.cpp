@@ -43,8 +43,8 @@ struct Handle {
 };
 }
 extern "C" char DAT_141953718[];
-extern "C" void NiRefObject_dtor_54f30(NiRefObject* self);  // 140854f30
-extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
+extern "C" void NiRefObject_dtor_54f30(NiRefObject* self) throw(...);  // 140854f30
+extern "C" void operator_delete_sized(void* block, unsigned long long size) throw(...);  // 1415a743c
 struct CombatInventoryItemMagicT;
 struct TESAmmo;
 struct TESForm;
@@ -132,14 +132,29 @@ unsigned int CombatMagicCasterBoundItem::CheckStartCast_140836e00(CombatControll
     return (unsigned int)(bool)(canStart);
 }
 
+namespace {
+// the magic item reference of the caster: Release() drops it before the base part is destroyed; the destructor does nothing once released
+struct ItemRef14083fd30 {
+    CombatInventoryItemMagic* item;
+    void Release() {
+        CombatInventoryItemMagic* old = item;
+        item = 0;
+        if (old && _InterlockedExchangeAdd((volatile long*)&old->_refCount, -1) == 1)
+            ((NiRefObject*)old)->DeleteThis();
+    }
+    ~ItemRef14083fd30() {
+        Release();
+    }
+};
+}
+
 // sub_14083fd30  name: CombatMagicCasterBoundItem::~CombatMagicCasterBoundItem  // src: COMMONLIB (vtable slot 0x0: ~CombatMagicCasterBoundItem() override)
-CombatMagicCasterBoundItem* CombatMagicCasterBoundItem::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
+// body: MUDCRAB (skyrim/ai/combat/CombatMagicCasterBoundItem_83fd30.cpp)
+CombatMagicCasterBoundItem* CombatMagicCasterBoundItem::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) noexcept {
     SKD_FN(14083fd30);
     (*(void**)(this)) = CombatMagicCaster_vftable;
-    CombatInventoryItemMagic* refObj = this->inventoryItem;  // src: GUESS (medium) refcounted member at +0x10
-    if (refObj && _InterlockedExchangeAdd((volatile long*)&refObj->_refCount, -1) == 1) {
-        ((NiRefObject*)refObj)->DeleteThis();
-    }
+    ItemRef14083fd30 item = {this->inventoryItem};  // src: GUESS (medium) refcounted member at +0x10
+    item.Release();
     NiRefObject_dtor_54f30(this);
     if ((deleteFlags & 1) != 0) {
         operator_delete_sized(this, 0x20);

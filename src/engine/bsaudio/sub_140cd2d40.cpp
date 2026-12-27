@@ -26,30 +26,39 @@ struct MemoryManager;
 extern "C" int DAT_14369ac98;
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 
-extern "C" char sub_140cd2d40(void*** listHead /* src: GUESS (medium) */, Struct_140cd2d40_data* data /* src: GUESS (medium) */) {
-    if (!*listHead) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        void** newHead = (void**)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, 0);  // src: GUESS (medium)
-        *listHead = newHead;
-        if (!newHead)
-            return 0;
-        // empty list: head points to itself (next = prev = head)
-        *newHead = newHead;
-        (*listHead)[1] = *listHead;
-        if (!*listHead)
-            return 0;
-    }
+namespace {
+// takes storage for one 0x18-byte link; the one-time MM init guard runs first
+Struct_140cd2d40_node* NewNode_140cd2d40() {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Struct_140cd2d40_node* node = (Struct_140cd2d40_node*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, 0);  // src: GUESS (medium)
-    if (!node)
-        return 0;
-    // node layout: [0] next, [1] prev, [2] payload
-    node->unk10 = data->unk00;
-    node->unk08 = *listHead;
-    node->unk00 = (*listHead)[0];
-    ((void**)((*listHead)[0]))[1] = node;
-    (*listHead)[0] = node;
-    return 1;
+    return (Struct_140cd2d40_node*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, 0);  // src: GUESS (medium)
+}
+
+// makes the head of an empty ring: the head is linked to itself on both sides
+bool MakeSentinel_140cd2d40(void*** listHead) {
+    *listHead = (void**)NewNode_140cd2d40();
+    if (*listHead) {
+        ((Struct_140cd2d40_node*)*listHead)->unk00 = *listHead;
+        ((Struct_140cd2d40_node*)*listHead)->unk08 = *listHead;
+    }
+    return *listHead != nullptr;
+}
+}
+
+// body: MUDCRAB (unmapped/support/SoundList_cd2d40.cpp)
+extern "C" bool sub_140cd2d40(void*** listHead /* src: GUESS (medium) */, Struct_140cd2d40_data* data /* src: GUESS (medium) */) {
+    bool inserted = false;
+    if (*listHead || MakeSentinel_140cd2d40(listHead)) {
+        Struct_140cd2d40_node* node = NewNode_140cd2d40();
+        if (node) {
+            // node layout: [0] next, [1] prev, [2] payload
+            node->unk10 = data->unk00;
+            node->unk08 = *listHead;
+            node->unk00 = (*listHead)[0];
+            ((void**)((*listHead)[0]))[1] = node;
+            (*listHead)[0] = node;
+            inserted = true;
+        }
+    }
+    return inserted;
 }

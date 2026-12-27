@@ -31167,6 +31167,7 @@
 #pragma comment(linker, "/alternatename:BSShaderAccumulator_RenderGeometryGroups=sub_141520830")  // BSShaderAccumulator::RenderGeometryGroups  // src: GUESS (confidence: medium) (guards on camera, renders two batch geometry groups offsets 0x70/0x78 via per-group dis
 #pragma comment(linker, "/alternatename:EmptyFunction_20980=sub_141520980")  // EmptyFunction  // src: GUESS (confidence: high) (empty body)
 #pragma comment(linker, "/alternatename:NiBackToFrontAccumulator_ClearItemsList=sub_141520990")  // NiBackToFrontAccumulator::ClearItemsList  // src: COMMONLIB (CommonLibSSE-po3)
+#pragma comment(linker, "/alternatename:BSShaderAccumulator_RenderBatches=sub_141520a10")  // BSShaderAccumulator::RenderBatches  // src: GUESS (confidence: medium) (self is BSShaderAccumulator; draws batchRenderer +0xa0 and +0x98 lists, sets accumulato
 #pragma comment(linker, "/alternatename:BSShaderAccumulator_ResetAccumulator=sub_141520cb0")  // BSShaderAccumulator::ResetAccumulator  // src: GUESS (confidence: medium) (takes accumulator, clears batchRenderer node list and count, tail-calls BSBatchRenderer
 #pragma comment(linker, "/alternatename:BSShaderAccumulator_SetupDepth=sub_141520db0")  // BSShaderAccumulator::SetupDepth  // src: LE_MAP (?SetupDepth@BSShaderAccumulator@@QAEXPBVNiCamera@@0PAVBSRenderTargetGroup@@@Z, matched within its source fi
 #pragma comment(linker, "/alternatename:BSShaderAccumulator_RenderFirstPersonView_End=sub_1415212d0")  // BSShaderAccumulator::RenderFirstPersonView_End  // src: COMMONLIB (CommonLibSSE-po3)

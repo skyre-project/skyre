@@ -139,7 +139,10 @@ CombatInventoryItemMagicT* CombatInventoryItemMagicT::Construct_14084c8b0(volati
     }
 }
 
+
+
 // sub_14084ca00  name: CombatInventoryItemMagicT::CombatInventoryItemMagicT  // src: GUESS (confidence: medium) (writes vtables in sequence, addrefs a shared object, stores it, calls virtual slot 0xB0 into self+0x)
+// body: MUDCRAB (leaves/RefCasterCtor.cpp)
 CombatInventoryItemMagicT* CombatInventoryItemMagicT::Construct_14084ca00(volatile long* sharedRef /* src: GUESS (medium) */) {
     SKD_FN(14084ca00);
     try {
@@ -149,16 +152,21 @@ CombatInventoryItemMagicT* CombatInventoryItemMagicT::Construct_14084ca00(volati
         (*(void**)this) = CombatMagicCaster_vftable;
         *(volatile long**)&this->item = sharedRef;
         if (sharedRef) {
-            // take a reference on the shared object before the virtual call
+            // take a reference on the shared object while it is stored
             _InterlockedIncrement(sharedRef + 2);
-            sharedRef = *(volatile long**)&this->item;
         }
-        *(void**)&this->itemScore = (*(void* (**)(volatile long*))(*(char**)sharedRef + 0xB0))(sharedRef);
+        // reload the stored pointer; the virtual call uses the stored object
+        volatile long* stored = *(volatile long**)&this->item;
+        *(void**)&this->itemScore = (*(void* (**)(volatile long*))(*(char**)stored + 0xB0))(stored);
         (*(void**)this) = CombatMagicCasterLight_vftable;
+        return this;
     } catch (...) {
+        // the object holds a reference on the stored object; drop it again, then let the exception continue
+        volatile long* held = *(volatile long**)&this->item;
+        if (held)
+            _InterlockedDecrement(held + 2);
         throw;
     }
-    return this;  // src: GUESS (low)
 }
 
 // sub_14084cc40  name: CombatInventoryItemMagicT::CombatInventoryItemMagicT  // src: GUESS (confidence: medium) (Sets vtable stages, refcounts the stored holder, caches a vfunc+0xB0 result; a constructor in the fo)

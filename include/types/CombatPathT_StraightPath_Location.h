@@ -43,8 +43,8 @@ struct CombatPathT_StraightPath_Location : public CombatPathT {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void* SaveGame_1408eb590(BGSSaveGameBuffer* writer /* src: GUESS (low) */); // sub_1408eb590
-    SKD_METHOD void* LoadGame_1408eb5d0(BGSLoadGameBuffer* loadBuf /* src: GUESS (low) */); // sub_1408eb5d0
-    SKD_METHOD CombatPathT* Destruct_1408eb6a0(char flags /* src: GUESS (medium) */); // sub_1408eb6a0
+    SKD_METHOD void LoadGame_1408eb5d0(BGSLoadGameBuffer* loadBuf /* src: GUESS (low) */); // sub_1408eb5d0
+    SKD_METHOD CombatPathT* Destruct_1408eb6a0(unsigned int flags /* src: GUESS (medium) */) noexcept; // sub_1408eb6a0
 };
 
 static_assert(sizeof(CombatPathT_StraightPath_Location) == 0x48, "CombatPathT_StraightPath_Location layout");

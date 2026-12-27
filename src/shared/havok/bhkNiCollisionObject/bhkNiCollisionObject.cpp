@@ -809,17 +809,19 @@ void bhkNiCollisionObject::ResetSim(BSFadeNode* self /* src: GUESS (low) */, uns
 
 // sub_14106b580  name: bhkNiCollisionObject::ForceNoSync  // src: LE_MAP (?ForceNoSync@bhkNiCollisionObject@@QAEXXZ, matched within its source file (tools: small pool), confidence: medium: score 10.0, gap 6.2)
 // sub_14106b580 -- update state bits in the u16 at +0x18: set 0xc0; vtbl[0x2c](); clear 0x40; if vtbl[0x30](self) == 0 set 0x80 else clear it.
+// body: MUDCRAB (unmapped/support/Obj106b580.cpp)
 void bhkNiCollisionObject::ForceNoSync() {
     SKD_FN(14106b580);
     // flags is declared uint32_t in the header; this function treats the low u16 as its state word
-    unsigned short* stateBits = (unsigned short*)&this->flags;  // src: GUESS (medium)
-    *stateBits = *stateBits | 0xc0;
+    unsigned short& stateBits = *(unsigned short*)&this->flags;  // src: GUESS (medium)
+    stateBits |= 0xc0;
     this->NitohkTransform();
-    *stateBits = *stateBits & 0xffbf;
-    char checkResult = ((char (*)(void*))(*(const bhkNiCollisionObject_vtbl**)(this))->QIncludedInSkeleton)(this);  // src: GUESS (low); class: GUESS (confidence: medium) (read, not recorded)
-    unsigned short newBits = *stateBits & 0xff7f;  // src: GUESS (medium)
-    if (checkResult == 0) newBits = *stateBits | 0x80;
-    *stateBits = newBits;
+    stateBits &= 0xffbf;
+    const unsigned char result = this->QIncludedInSkeleton();  // src: GUESS (low); class: GUESS (confidence: medium) (read, not recorded)
+    // both candidates are formed from the word, then one is picked by the result (cmov, no branch)
+    const unsigned short withBit = (unsigned short)(stateBits | 0x80);
+    const unsigned short withoutBit = (unsigned short)(stateBits & 0xff7f);
+    stateBits = result == 0 ? withBit : withoutBit;
 }
 
 // sub_14106ac60  name: bhkNiCollisionObject::LinkObject  // src: COMMONLIB (vtable slot 0x19: void LinkObject(NiStream& a_stream) override)

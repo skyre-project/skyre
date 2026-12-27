@@ -24,7 +24,7 @@ struct BSResource__LocationTraverser {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void ** LocationTraverser();             // sub_140ed07f0
-    SKD_METHOD BSResource__LocationTraverser* Destruct_140ed0d70(char flags /* src: GUESS (medium) (delete flag, bit 0 frees) */); // sub_140ed0d70
+    SKD_METHOD BSResource__LocationTraverser* Destruct_140ed0d70(unsigned int flags /* src: GUESS (medium) (delete flag, bit 0 frees) */); // sub_140ed0d70
 };
 
 static_assert(sizeof(BSResource__LocationTraverser) == 0x8, "BSResource__LocationTraverser layout");

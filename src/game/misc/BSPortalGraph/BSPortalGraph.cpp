@@ -391,38 +391,56 @@ void** BSPortalGraph::Destruct() {
     return (void**)NiRefObject_vftable;
 }
 
+namespace {
+// the item of the current node, by reference; then the cursor steps to the next node
+void*& NextOccluderItem_140fd9eb0(BSSimpleDListNode*& position) {
+    void*& value = position->item;
+    position = position->next;
+    return value;
+}
+// walks the list from `position`; returns the node holding `shape`, or null
+BSSimpleDListNode* FindOccluderNode_140fd9eb0(BSSimpleDListNode* position, BSOcclusionShape* shape) {
+    while (position) {
+        BSSimpleDListNode* item = position;
+        if ((void*)shape == NextOccluderItem_140fd9eb0(position)) return item;
+    }
+    return nullptr;
+}
+}  // namespace
+
+namespace {
+// the list node as `new` makes it: the block, then the back link cleared
+struct OccluderItem_140fd9eb0 {
+    OccluderItem_140fd9eb0* next;  // 00
+    OccluderItem_140fd9eb0* prev;  // 08
+    void* item;                    // 10
+    OccluderItem_140fd9eb0() : prev(nullptr) {}
+    static void* operator new(size_t) throw() {
+        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
+        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, 0);
+    }
+};
+}
+
 // sub_140fd9eb0  name: BSPortalGraph::AddOccluder  // src: LE_MAP (?AddOccluder@BSPortalGraph@@QAEXPAVBSOcclusionShape@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // sub_140fd9eb0 -- doubly-linked list (head +0x10, tail +0x18, count +0x20): append node{next,prev,data} if data not already present
+// body: MUDCRAB (gamebryo/nimain/BSPortalGraph_fd9eb0.cpp)
 void BSPortalGraph::AddOccluder(BSOcclusionShape* data /* src: GUESS (medium) item to append if not already listed */) {
     SKD_FN(140fd9eb0);
-  if (!data) return;
-  Struct_140fd9eb0_cursor* node = (Struct_140fd9eb0_cursor*)this->occlusionShapes.head;  // src: GUESS (medium) list head walk cursor
-  Struct_140fd9eb0_cursor* cursor;  // src: GUESS (medium) node currently being compared
-  do {
-    cursor = node;
-    if (cursor == 0) goto add;
-    node = (Struct_140fd9eb0_cursor*)cursor->unk00;
-  } while (((void*)data) != cursor->unk10);
-  // data already in the list: nothing to append
-  if (cursor != 0) return;
-add:
-  if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-  BSSimpleDListNode* newNode = (BSSimpleDListNode*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, 0);  // src: GUESS (medium) new list node, 0x18 bytes
-  if (newNode) newNode->prev = 0;
-  newNode->item = data;
-  newNode->next = 0;
-  *(void**)&newNode->prev = this->occlusionShapes.tail;
-  if (this->occlusionShapes.tail != nullptr) {
-    // non-empty: link after current tail
-    *(void**)this->occlusionShapes.tail = newNode;
-    *(int*)&this->occlusionShapes.numItems += 1;
-    this->occlusionShapes.tail = newNode;
-    return;
-  }
-  // empty list: new node becomes both head and tail
-  *(int*)&this->occlusionShapes.numItems += 1;
-  this->occlusionShapes.head = newNode;
-  this->occlusionShapes.tail = newNode;
+    SKD_FN(140fd9eb0);
+    if (data && !FindOccluderNode_140fd9eb0((BSSimpleDListNode*)this->occlusionShapes.head, data)) {
+        OccluderItem_140fd9eb0* item = new OccluderItem_140fd9eb0;  // src: GUESS (medium) new list node, 0x18 bytes
+        item->item = data;
+        item->next = nullptr;
+        item->prev = (OccluderItem_140fd9eb0*)this->occlusionShapes.tail;
+        if (this->occlusionShapes.tail) {
+            ((OccluderItem_140fd9eb0*)this->occlusionShapes.tail)->next = item;
+        } else {
+            this->occlusionShapes.head = (BSSimpleDListNode*)item;
+        }
+        *(int*)&this->occlusionShapes.numItems += 1;
+        this->occlusionShapes.tail = item;
+    }
 }
 
 // sub_140fd9fa0  name: RemoveNodeByKey  // src: GUESS (confidence: low) (walks doubly linked list matching key, unlinks head/tail/middle, frees 0x18 node, decrements count a)

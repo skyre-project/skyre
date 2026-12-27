@@ -52,7 +52,7 @@ __forceinline bool test_bit(uint8_t v, int b) {
 }
 }
 extern "C" char DAT_14331c6d0[];
-extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
+extern "C" void operator_delete_sized(void* block, unsigned int size) throw(...);  // 1415a743c
 struct MemoryManager;
 // 140cde250
 namespace {
@@ -148,12 +148,26 @@ char BSNiAlphaPropertyTestRefController::InterpTargetIsCorrectType(void* source 
     return 1;
 }
 
+namespace {
+// the interpolator reference this object holds; its destructor releases it and deletes the interpolator on the last reference
+struct InterpRef_14157cc90 {
+    NiInterpolator* ptr;
+    explicit InterpRef_14157cc90(NiInterpolator* p) : ptr(p) {}
+    ~InterpRef_14157cc90() {
+        if (ptr && _InterlockedExchangeAdd((volatile long*)(&ptr->_refCount), -1) == 1)
+            ptr->DeleteThis();  // last reference released
+    }
+};
+}
+
 // sub_14157cc90  name: BSNiAlphaPropertyTestRefController::`scalar deleting destructor'  // src: FO4_PDB (BSNiAlphaPropertyTestRefController::`scalar deleting destructor', vtinherit sim 0.67)
-BSNiAlphaPropertyTestRefController* BSNiAlphaPropertyTestRefController::DeletingDtor(unsigned int deleteThis /* src: GUESS (medium) */) {
+// body: MUDCRAB (leaves/BaseRefPtrDeletingDtor.cpp)
+BSNiAlphaPropertyTestRefController* BSNiAlphaPropertyTestRefController::DeletingDtor(unsigned int deleteThis /* src: GUESS (medium) */) noexcept {
     SKD_FN(14157cc90);
-    NiInterpolator* refObj = this->interpolator;  // src: GUESS (medium) refcounted object held at +0x48
-    if (refObj && _InterlockedExchangeAdd((volatile long*)(&refObj->_refCount), -1) == 1)
-        refObj->DeleteThis();  // last reference released
+    {
+        // the reference is released when this scope ends, before the base-class destructor runs
+        InterpRef_14157cc90 ref(this->interpolator);  // src: GUESS (medium) refcounted object held at +0x48
+    }
     this->dtor();  // base-class dtor chain
     if (deleteThis & 1)
         operator_delete_sized(this, 0x50);  // scalar-deleting free, size 0x50

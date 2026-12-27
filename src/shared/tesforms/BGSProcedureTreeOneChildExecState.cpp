@@ -53,7 +53,9 @@ struct ChildRelease {
     ~ChildRelease() { BGSProcedureTreeExecStateFactory_DestroySafe(s[1]); }
 };
 }
-extern "C" void operator_delete_sized();  // 1415a743c
+extern "C" void operator_delete_sized(void* block, unsigned int size) throw(...);  // 1415a743c
+// BGSSaveGameBuffer::SaveString at 140639b90: (buffer, text, flags)
+extern "C" void sub_140639b90(BGSSaveGameBuffer* self, const char* text, unsigned int flags);  // 140639b90
 // Sets this->+8 to a new value, first releasing the old object via vtable calls and a lookup (sub_14045d070).
 typedef unsigned long long u64;
 extern "C" void* sub_14045adc0(void) throw(...);  // 14045adc0
@@ -101,16 +103,20 @@ void** BGSProcedureTreeOneChildExecState::Destruct_140456f90() {
 }
 
 // sub_140458f40  name: BGSProcedureTreeOneChildExecState::`scalar deleting destructor'  // src: LE_MAP (??_GBGSProcedureTreeOneChildExecState@@UAEPAXI@Z, matched by vtable slot 0x0 of BGSProcedureTreeOneChildExecState)
-BGSProcedureTreeOneChildExecState* BGSProcedureTreeOneChildExecState::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
+// body: MUDCRAB (unmapped/support/Obj458f40.cpp)
+BGSProcedureTreeOneChildExecState* BGSProcedureTreeOneChildExecState::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) noexcept {
     SKD_FN(140458f40);
     // vtable is swapped to the base class around the child release
     *(void**)this = BGSProcedureTreeOneChildExecState_vftable;
-    BGSProcedureTreeExecStateFactory_DestroySafe(this->childState);
+    {
+        // the child is released by the scope object when this block ends
+        ChildRelease r{(void**)this};
+    }
     this->childState = 0;
     *(void**)this = IProcedureTreeExecState_vftable;
     // bit 0 set: the object was heap-allocated, so free it
     if (flags & 1)
-        ((void (*)(void*, unsigned))operator_delete_sized)(this, 0x10);
+        operator_delete_sized(this, 0x10);
     return this;
 }
 
@@ -152,18 +158,19 @@ void BGSProcedureTreeOneChildExecState::SetChildState(unsigned long long apChild
 
 // sub_14048b1e0  name: BGSProcedureTreeOneChildExecState::SaveGame  // src: LE_MAP (?SaveGame@BGSProcedureTreeOneChildExecState@@UAEXPAVBGSSaveFormBuffer@@PAVCustomActorPackageData@@@Z, matched by vtable slot 0x6 of BGSProcedureTreeOneChildExecState +3 more)
 // Null-checked member dispatch: forwards to sub_140639b90 then tail-calls vfunc +0x30 on this->[8].
+// body: MUDCRAB (unmapped/support/Obj48b1e0.cpp)
 void BGSProcedureTreeOneChildExecState::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer /* name src: FO4_PDB */, CustomActorPackageData* apCustomData /* name src: FO4_PDB */) {
     SKD_FN(14048b1e0);
     IProcedureTreeExecState* child = this->childState;  // src: GUESS (medium)
-    if (!child) {
-        apSaveGameBuffer->SaveString(str_Empty_19);
+    if (child) {
+        // slot 5 returns a pointer to the child's name string slot
+        Struct_14048b1e0_childNameRef* childNameRef = (Struct_14048b1e0_childNameRef*)((char* (*)(void*))(*(IProcedureTreeExecState_vtbl**)child)->QType)(child);  // src: GUESS (low)
+        sub_140639b90(apSaveGameBuffer, (char*)childNameRef->unk00, 0);
+        IProcedureTreeExecState* child2 = this->childState;  // src: GUESS (medium)
+        ((void (*)(void*, char*, char*))(*(IProcedureTreeExecState_vtbl**)child2)->SaveGame)(child2, (char*)apSaveGameBuffer, (char*)apCustomData);
         return;
     }
-    // slot 5 returns a pointer to the child's name string slot
-    Struct_14048b1e0_childNameRef* childNameRef = (Struct_14048b1e0_childNameRef*)((char* (*)(void*))(*(IProcedureTreeExecState_vtbl**)child)->QType)(child);  // src: GUESS (low)
-    apSaveGameBuffer->SaveString((char*)childNameRef->unk00);
-    IProcedureTreeExecState* child2 = this->childState;  // src: GUESS (medium)
-    ((void (*)(void*, char*, char*))(*(IProcedureTreeExecState_vtbl**)child2)->SaveGame)(child2, (char*)apSaveGameBuffer, (char*)apCustomData);
+    sub_140639b90(apSaveGameBuffer, str_Empty_19, 0);
 }
 
 // sub_14048b260  name: BGSProcedureTreeOneChildExecState::LoadGame  // src: LE_MAP (?LoadGame@BGSProcedureTreeOneChildExecState@@UAEXPAVBGSLoadFormBuffer@@PAVCustomActorPackageData@@@Z, matched by vtable slot 0x7 of BGSProcedureTreeOneChildExecState +3 more)

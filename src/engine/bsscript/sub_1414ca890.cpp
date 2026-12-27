@@ -3,19 +3,19 @@
 #include "types/BSScriptBTreeNode.h"
 #include "types/Struct_1414ca890.h"
 #include "types/BTreeNode.h"
-extern "C" void AllocateFromScrapHeap(void* a, void* b);  // 140ce3f70
+extern "C" void* AllocateFromScrapHeap(void* a, void* b);  // 140ce3f70
 
+// body: MUDCRAB (unmapped/support/Obj14ca890.cpp)
 extern "C" BTreeNode* sub_1414ca890(Struct_1414ca890* pool /* src: GUESS (low) */) {
-    BTreeNode* node = (BTreeNode*)pool->unk18;  // src: GUESS (medium) free-list head
+    BSScriptBTreeNode* node = pool->unk18;  // src: GUESS (medium) free-list head
     if (node) {
-        *(char**)&pool->unk18 = (char*)node->unk30;
-        node->unk30 = 0;
-        node->unk68 = 0;
-        return node;  // src: GUESS (low)
+        pool->unk18 = node->next;
+    } else {
+        // 0x80 is the size the function asks for
+        node = (BSScriptBTreeNode*)AllocateFromScrapHeap(pool, (void*)0x80);  // src: GUESS (medium) allocated node
+        pool->unk0C += 6;
     }
-    BSScriptBTreeNode* newNode = (BSScriptBTreeNode*)((char* (*)(char*, char*))AllocateFromScrapHeap)((char*)pool, (char*)0x80);  // src: GUESS (medium) allocated node
-    *(unsigned int*)&pool->unk0C += 6;
-    newNode->next = 0;
-    newNode->entryCount = 0;
-    return (BTreeNode*)newNode;  // src: GUESS (low)
+    node->next = 0;
+    node->entryCount = 0;
+    return (BTreeNode*)node;  // src: GUESS (low)
 }

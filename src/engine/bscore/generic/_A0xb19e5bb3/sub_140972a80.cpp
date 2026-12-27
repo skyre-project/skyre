@@ -1,5 +1,6 @@
 // name: `anonymous namespace'::ConfirmCloseRaceSexMenuCallback::Run  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IMessageBoxCallback; the name our header has for it from CommonLib; LE: operator())
-// sub_140972a80: if sub_141169530(DAT_14219e5c0, DAT_1421a05c8+0x160) is true and a2 is 0, return sub_14096b7d0(a1->+0x10); else return the bool result.
+// sub_140972a80: if sub_141169530(DAT_14219e5c0, DAT_1421a05c8+0x160) is true and a2 is 0, call sub_14096b7d0(a1->+0x10). Returns nothing.
+// body: MUDCRAB (unmapped/support/Obj972a80.cpp)
 #include "types/RaceSexMenu.h"
 #include "types/ConfirmCloseRaceSexMenuCallback.h"
 #include <windows.h>
@@ -11,12 +12,8 @@ extern "C" long long RaceSexMenu_StartClose(RaceSexMenu* p);  // 14096b7d0
 extern "C" char* DAT_14219e5c0;
 extern "C" InterfaceStrings* DAT_1421a05c8;  // class: InterfaceStrings (src: COMMONLIB InterfaceStrings::Singleton; layout checked against the original constructor)
 
-extern "C" long long sub_140972a80(ConfirmCloseRaceSexMenuCallback* self /* src: GUESS (medium) */, char flag /* src: GUESS (low) */) {
-    bool ok = UI_GetMenuOpen_69530(UI_pInstance, &g_pInterfaceStrings->raceSexMenu);  // src: GUESS (low)
-    // Resolve the child only when the global check passes and flag is clear.
-    if (ok) {
-        if (!flag)
-            return RaceSexMenu_StartClose(self->menu);
+extern "C" void sub_140972a80(ConfirmCloseRaceSexMenuCallback* self /* src: GUESS (medium) */, bool flag /* src: GUESS (low) */) {
+    if (UI_GetMenuOpen_69530(UI_pInstance, &g_pInterfaceStrings->raceSexMenu) && !flag) {  // src: GUESS (low)
+        RaceSexMenu_StartClose(self->menu);
     }
-    return ok;  // src: GUESS (low)
 }

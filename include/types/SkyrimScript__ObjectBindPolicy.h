@@ -77,7 +77,7 @@ struct SkyrimScript__ObjectBindPolicy : public BSScript__ObjectBindPolicy {
     SKD_METHOD unsigned long long sub_1409be660(unsigned int sourceId /* src: GUESS (low) */, BSMemStorage* stream /* src: GUESS (medium) */); // sub_1409be660
     SKD_METHOD void sub_1409beb10(unsigned int slot /* src: GUESS (low) */, BSMemStorage* stream /* src: GUESS (high) */); // sub_1409beb10
     SKD_METHOD void sub_1409beea0(int registerArg /* src: GUESS (low) */, BSMemStorage* stream /* src: GUESS (medium) */); // sub_1409beea0
-    SKD_METHOD void ReleaseMembers();                   // sub_1409ed2c0
+    __declspec(noinline) void ReleaseMembers() noexcept;                   // sub_1409ed2c0
     SKD_METHOD SkyrimScript__ObjectBindPolicy* Destruct_1409f0aa0(unsigned int flags /* src: GUESS (medium) */); // sub_1409f0aa0
     SKD_METHOD unsigned ClearAllCallbacks();            // sub_1409bc0c0
     SKD_METHOD unsigned long sub_1409bc370();           // sub_1409bc370

@@ -28,7 +28,7 @@ struct BGSDistantObjectBlock {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BGSDistantObjectBlock* Ctor(Opaque_140505220_terrainNode* terrainNode /* src: GUESS (high) */, NiStream* arLoadedStream /* name src: FO4_PDB */); // sub_140505220
-    SKD_METHOD void Detach();                           // sub_1405055f0
+    __declspec(noinline) void Detach();                 // sub_1405055f0
     SKD_METHOD void Attach();                           // sub_140505710
     SKD_METHOD void Prepare();                          // sub_140505970
     SKD_METHOD void ReleaseNode();                      // sub_140505580

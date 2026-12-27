@@ -42,7 +42,7 @@ struct ConsoleNativeUIMenu : public IMenu {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD ConsoleNativeUIMenu* Construct();           // sub_14090f5d0
-    SKD_METHOD ConsoleNativeUIMenu* DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_14090f650
+    SKD_METHOD ConsoleNativeUIMenu* DeletingDtor(unsigned int flags /* src: GUESS (high) */) noexcept;       // sub_14090f650
     static SKD_METHOD ConsoleNativeUIMenu* Create();    // sub_14090f6c0
 };
 

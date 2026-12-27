@@ -92,7 +92,7 @@ struct TagScope_1410bc430 {
 struct NiStream;
 extern "C" void* NiStream_GetObjectFromLinkID(NiStream* s);  // 140ee5390
 extern "C" unsigned NiStream_GetNumberOfLinkIDs(NiStream* self);  // 140ee53f0
-extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
+extern "C" void operator_delete_sized(void* block, unsigned int size) throw(...);  // 1415a743c
 struct MemoryManager;
 extern "C" __declspec(thread) unsigned g_tlsTag768;
 namespace {
@@ -212,20 +212,30 @@ void* bhkBreakableConstraint::LinkObject(BSStream* stream /* src: GUESS (low) */
     return NiStream_GetObjectFromLinkID(stream);
 }
 
+namespace {
+// the destructor of the class and its base, inlined into the deleting destructor
+struct DtorBase1410bc790 {
+    ~DtorBase1410bc790() noexcept {
+        bhkConstraint_dtor_91830((bhkConstraint*)this);
+    }
+};
+struct DtorBody1410bc790 : DtorBase1410bc790 {
+    ~DtorBody1410bc790() noexcept {
+        *(void**)this = bhkBreakableConstraint_vftable;
+        ((bhkSerializable*)this)->bhkSerializable::Kill();
+        --g_bhkBreakableConstraint_count;  // live instance count
+    }
+};
+}
+
 // sub_1410bc790  name: bhkBreakableConstraint::~bhkBreakableConstraint  // src: FNV_XBOX_PDB (vtable slot 0x0 of bhkBreakableConstraint, by order between named slots)
 // sub_1410bc790: bhkBreakableConstraint scalar deleting dtor (set vtbl, base dtors, global--, optional free).
-bhkBreakableConstraint* bhkBreakableConstraint::DeletingDtor(int flags /* src: GUESS (medium) */) {
+// body: MUDCRAB (unmapped/support/BhkBreakableConstraint_10bc790.cpp)
+bhkBreakableConstraint* bhkBreakableConstraint::DeletingDtor(int flags /* src: GUESS (medium) */) noexcept {
     SKD_FN(1410bc790);
-    try {
-        *((void**)this) = bhkBreakableConstraint_vftable;
-        this->bhkSerializable::Kill();
-        --g_bhkBreakableConstraint_count;  // live instance count
-        bhkConstraint_dtor_91830(this);
-        if (flags & 1)  // deleting variant: free the object
-            operator_delete_sized(this, 0x20);
-    } catch (...) {
-        throw;
-    }
+    ((DtorBody1410bc790*)this)->~DtorBody1410bc790();
+    if (flags & 1)  // deleting variant: free the object
+        operator_delete_sized(this, 0x20);
     return this;
 }
 

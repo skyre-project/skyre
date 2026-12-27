@@ -75,7 +75,7 @@ namespace {
 // Struct_141282990_subobj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141282990_subobj {
     unsigned char _pad_0[0x38];
-    long long unk38;  // 38
+    char* unk38;  // 38
 };
 static_assert(sizeof(Struct_141282990_subobj) == 0x40, "Struct_141282990_subobj layout");
 }
@@ -293,10 +293,11 @@ extern "C" long long bnet_AsyncOperationProxy_Cancel(void* p);  // 1412ed610
 
 // sub_141282840  name: BSPlatform::BSAsyncRequest<std::function<void __cdecl(BSPlatform::BNetResult,unsigned __int64,BSTArray<BSPlatform::ContentIdResolution,BSTArrayHeapAllocator> const &)> >::`scalar deleting destructor'  // src: GUESS (confidence: high) (by vtable slot: slot 0x0 of BSPlatform::BSAsyncRequestBase; 2 of 2 other sourced functions in this slot have the name)
 // Releases the object at this+0x80 via vtable slot 0x20, clears the slot, runs sub_1412b2090, and conditionally calls sub_1415a743c(this, 0x88) when flag bit 0 is set.
+// body: MUDCRAB (unmapped/support/Function_1282840.cpp)
 BSAsyncRequest* BSAsyncRequest::DeletingDtor_BNetResult_UInt64_ContentIdResolution(int flags /* src: GUESS (medium) */) {
     SKD_FN(141282840);
     Struct_141282840_subobj* subobj = (Struct_141282840_subobj*)((Struct_141282840_this*)this)->unk48;  // src: GUESS (medium) (base for the +0x80 slot's this-comparison)
-    char* held = (char*)this->callbackImpl;  // src: GUESS (medium) (object released via vtable)
+    char* held = (char*)subobj->unk38;  // src: GUESS (medium) (object released via vtable; unk38 is the callbackImpl slot at +0x80)
     if (held) {
         (*(void (**)(void*, bool))(*(char**)held + 0x20))(held, held != (char*)subobj);
         subobj->unk38 = 0;
@@ -309,10 +310,11 @@ BSAsyncRequest* BSAsyncRequest::DeletingDtor_BNetResult_UInt64_ContentIdResoluti
 
 // sub_1412828b0  name: BSPlatform::BSAsyncRequest<std::function<void __cdecl(BSPlatform::BNetResult,unsigned __int64,BSTArray<BSPlatform::BSUserContent,BSTArrayHeapAllocator> const &)> >::`scalar deleting destructor'  // src: GUESS (confidence: high) (by vtable slot: slot 0x0 of BSPlatform::BSAsyncRequestBase; 2 of 2 other sourced functions in this slot have the name)
 // sub_1412828b0: release this+0x80 via vtable, clear slot, run sub_1412b2090, optionally free(this, 0x88)
+// body: MUDCRAB (unmapped/support/Function_12828b0.cpp)
 BSAsyncRequest* BSAsyncRequest::DeletingDtor_BNetResult_UInt64_BSUserContent_BSTArrayHeapAllocator(unsigned int freeFlag /* src: GUESS (medium) */) {
     SKD_FN(1412828b0);
     Struct_1412828b0_embedded* embedded = (Struct_1412828b0_embedded*)((Struct_141282840_this*)this)->unk48;  // src: GUESS (low) embedded subobject at +0x48
-    void* held = this->callbackImpl;  // src: GUESS (medium) object at +0x80
+    void* held = embedded->unk38;  // src: GUESS (medium) object at +0x80
     if (held) {
         bool notEmbedded = held != (void*)embedded;  // src: GUESS (medium) true when not the inline member
         (*(void (**)(void*, bool))(*(char**)held + 0x20))(held, notEmbedded);
@@ -343,18 +345,18 @@ BSAsyncRequest* BSAsyncRequest::DeletingDtor_BNetResult_UInt64_char(int flags /*
 }
 
 // sub_141282990  name: BSPlatform::BSAsyncRequest<std::function<void __cdecl(BSPlatform::BNetResult,unsigned __int64,BSPlatform::BSContentId)> >::`scalar deleting destructor'  // src: GUESS (confidence: high) (by vtable slot: slot 0x0 of BSPlatform::BSAsyncRequestBase; 2 of 2 other sourced functions in this slot have the name)
+// body: MUDCRAB (unmapped/support/Function_1282990.cpp)
 BSAsyncRequest* BSAsyncRequest::DeletingDtor_BNetResult_UInt64_BSContentId(unsigned int flags /* src: GUESS (low) */) {
     SKD_FN(141282990);
-    BSAsyncRequest* self = this;
-    Struct_141282990_subobj* subobj = (Struct_141282990_subobj*)&(*(unsigned char(*)[56])(&self->unk48));  // src: GUESS (low) embedded subobject at +0x48
-    char* child = (char*)self->callbackImpl;  // src: GUESS (medium) pointer at +0x80, called through vtable
+    Struct_141282990_subobj* subobj = (Struct_141282990_subobj*)((Struct_141282840_this*)this)->unk48;  // src: GUESS (low) embedded subobject at +0x48
+    char* child = subobj->unk38;  // src: GUESS (medium) pointer at +0x80, called through vtable
     if (child) {
         ((void (*)(void*, bool))(*(StdFunctionImpl_vtbl**)child)->DeleteThis)(child, child != (char*)subobj);
         subobj->unk38 = 0;
     }
-    BSPlatform_BSAsyncRequestBase_dtor_b2090((BSPlatform__BSAsyncRequestBase*)self);
+    BSPlatform_BSAsyncRequestBase_dtor_b2090((BSPlatform__BSAsyncRequestBase*)this);
     if (flags & 1)  // low bit requests the 0x88-byte release path
-        operator_delete_sized(self, 0x88);
+        operator_delete_sized(this, 0x88);
     return this;
 }
 
@@ -387,15 +389,17 @@ long long BSAsyncRequest::sub_1412835d0() {
 }
 
 // sub_141283610  name: BSPlatform::ReleaseOwnedHandler  // src: GUESS (confidence: low) (calls base cleanup at self+8, then deletes owned handler at fields+0x38 via vtable slot 0x20 and nul)
+// body: MUDCRAB (unmapped/support/Function_1283610.cpp)
 long long BSAsyncRequest::ReleaseOwnedHandler() {
     SKD_FN(141283610);
-    Struct_141283610_fields* fields = (Struct_141283610_fields*)((Struct_141282840_this*)this)->unk48;  // src: GUESS (low)
     long long status = bnet_AsyncOperationProxy_Cancel(&this->operationProxy[0]);  // src: GUESS (low)
-    void* handler = fields->unk38;  // src: GUESS (medium)
+    // the owned block is addressed after the base teardown returns
+    Struct_141283610_fields& fields = *(Struct_141283610_fields*)&((Struct_141282840_this*)this)->unk48;  // src: GUESS (low)
+    void* handler = fields.unk38;  // src: GUESS (medium)
     if (handler) {
         // virtual slot 0x20 of handler; the flag is whether handler is not the embedded field block
-        status = (*(long long (**)(void*, bool))(*(char**)handler + 0x20))(handler, handler != (void*)fields);
-        fields->unk38 = 0;
+        status = (*(long long (**)(void*, bool))(*(char**)handler + 0x20))(handler, handler != (void*)&fields);
+        fields.unk38 = 0;
     }
     return status;  // src: GUESS (low)
 }
@@ -416,10 +420,11 @@ void BSAsyncRequest::sub_141283650() {
 
 // sub_141294350  name: BSPlatform::BSAsyncRequest<std::function<void __cdecl(BSPlatform::BNetResult,unsigned __int64,BSPlatform::BNetStreamStatus,unsigned char *,unsigned __int64)> >::`scalar deleting destructor'  // src: GUESS (confidence: high) (by vtable slot: slot 0x0 of BSPlatform::BSAsyncRequestBase; 2 of 2 other sourced functions in this slot have the name)
 // sub_141294350: release member at +0x80 via vfunc+0x20, clear it, call sub_1412b2090, conditionally sub_1415a743c(this,0x88).
+// body: MUDCRAB (unmapped/support/Function_1294350.cpp)
 BSAsyncRequest* BSAsyncRequest::DeletingDtor_BNetResult_UInt64_BNetStreamStatus(unsigned int flags /* src: GUESS (low) */) {
     SKD_FN(141294350);
     Struct_141294350_subobj* subobj = (Struct_141294350_subobj*)((Struct_141282840_this*)this)->unk48;  // src: GUESS (low)
-    void* member = this->callbackImpl;  // src: GUESS (medium)
+    void* member = subobj->unk38;  // src: GUESS (medium)
     if (member) {
         bool isNotSubobj = member != (void*)subobj;  // src: GUESS (medium)
         (*(void (**)(void*, bool))(*(char**)member + 0x20))(member, isNotSubobj);
@@ -448,16 +453,17 @@ long long BSAsyncRequest::sub_1412947c0() {
 
 // sub_14129a140  name: BSPlatform::BSAsyncRequest<std::function<void __cdecl(BSPlatform::BNetResult,unsigned __int64)> >::`scalar deleting destructor'  // src: GUESS (confidence: high) (by vtable slot: slot 0x0 of BSPlatform::BSAsyncRequestBase; 2 of 2 other sourced functions in this slot have the name)
 // sub_14129a140: release owned sub-object at +0x80, run base cleanup, optional sized free; returns this
+// body: MUDCRAB (unmapped/support/Function_129a140.cpp)
 BSAsyncRequest* BSAsyncRequest::DeletingDtor_BNetResult_unsigned__int64(unsigned int flags /* src: GUESS (low) */) {
     SKD_FN(14129a140);
-    // Address of the object's inline slot at +0x48; the owned pointer is compared against it.
-    const char* inlineSlot = (char*)((Struct_141282840_this*)this)->unk48;  // src: GUESS (medium)
-    char* owned = (char*)this->callbackImpl;  // src: GUESS (medium)
+    // Address of the object's inline slot at +0x48; the owned pointer is read through it and compared against it.
+    Struct_141294350_subobj* inlineSlot = (Struct_141294350_subobj*)((Struct_141282840_this*)this)->unk48;  // src: GUESS (medium)
+    void* owned = inlineSlot->unk38;  // src: GUESS (medium)
     if (owned) {
         // Tells the owned object whether it lives in the inline slot (not heap-owned).
-        bool isNotInline = owned != inlineSlot;  // src: GUESS (low)
-        ((void (*)(void*, bool))(*(StdFunctionImpl_vtbl**)owned)->DeleteThis)(owned, isNotInline);
-        this->callbackImpl = 0;
+        bool isNotInline = owned != (void*)inlineSlot;  // src: GUESS (low)
+        (*(void (**)(void*, bool))(*(char**)owned + 0x20))(owned, isNotInline);
+        inlineSlot->unk38 = 0;
     }
     ((BSPlatform__BSAsyncRequestBase*)this)->Destruct_1412b2090();
     // Bit 0 requests a sized free of the object (size 0x88).
@@ -484,10 +490,11 @@ __int64 BSAsyncRequest::sub_14129a820() {
 
 // sub_1412acea0  name: BSPlatform::BSAsyncRequest<std::function<void __cdecl(BSPlatform::BNetResult,unsigned __int64,BSTArray<BSPlatform::BSEntitlement,BSTArrayHeapAllocator> const &)> >::`scalar deleting destructor'  // src: GUESS (confidence: high) (by vtable slot: slot 0x0 of BSPlatform::BSAsyncRequestBase; 2 of 2 other sourced functions in this slot have the name)
 // sub_1412acea0: release member at +0x80 via vtbl+0x20, clear it, call sub_1412b2090, optional sub_1415a743c(this,0x88); returns this.
+// body: MUDCRAB (unmapped/support/Function_12acea0.cpp)
 BSAsyncRequest* BSAsyncRequest::DeletingDtor_BNetResult_UInt64_BSEntitlement(unsigned int flags /* src: GUESS (low) */) {
     SKD_FN(1412acea0);
     Struct_1412acea0_subObj* subObj = (Struct_1412acea0_subObj*)((Struct_141282840_this*)this)->unk48;  // src: GUESS (medium)
-    char* owned = (char*)this->callbackImpl;  // src: GUESS (medium)
+    char* owned = (char*)subObj->unk38;
     if (owned) {
         // Release the owned member; the flag tells it whether it is embedded at subObj.
         (*(void (**)(void*, char))(*(char**)owned + 0x20))(owned, owned != (char*)subObj);
@@ -501,10 +508,11 @@ BSAsyncRequest* BSAsyncRequest::DeletingDtor_BNetResult_UInt64_BSEntitlement(uns
 }
 
 // sub_1412acf10  name: BSPlatform::BSAsyncRequest<std::function<void __cdecl(BSPlatform::BNetResult,unsigned __int64,BSTArray<BSPlatform::BSLegalDocument,BSTArrayHeapAllocator> const &)> >::`scalar deleting destructor'  // src: GUESS (confidence: high) (by vtable slot: slot 0x0 of BSPlatform::BSAsyncRequestBase; 2 of 2 other sourced functions in this slot have the name)
+// body: MUDCRAB (unmapped/support/Function_12acf10.cpp)
 BSAsyncRequest* BSAsyncRequest::DeletingDtor_BNetResult_UInt64_BSLegalDocument(unsigned int flag /* src: GUESS (medium) (tested with &1 to decide the optional free) */) {
     SKD_FN(1412acf10);
     Struct_1412acf10_subobj* subobj = (Struct_1412acf10_subobj*)((Struct_141282840_this*)this)->unk48;  // src: GUESS (medium) (this+0x48 base used for comparison and store)
-    char* held = (char*)this->callbackImpl;  // src: GUESS (medium) (object at +0x80 with vtable)
+    char* held = (char*)subobj->unk38;  // src: GUESS (medium) (object at +0x80 with vtable)
     if (held) {
         char differs = (held != (char*)subobj);  // src: GUESS (low) (flag passed to release slot)
         (*(void (**)(void*, char))(*(char**)held + 0x20))(held, differs);
@@ -517,13 +525,15 @@ BSAsyncRequest* BSAsyncRequest::DeletingDtor_BNetResult_UInt64_BSLegalDocument(u
 }
 
 // sub_1412acf80  name: BSPlatform::BSAsyncRequest<std::function<void __cdecl(BSPlatform::BNetResult,unsigned __int64,int)> >::`scalar deleting destructor'  // src: GUESS (confidence: high) (by vtable slot: slot 0x0 of BSPlatform::BSAsyncRequestBase; 2 of 2 other sourced functions in this slot have the name)
+// body: MUDCRAB (unmapped/support/Function_12acf80.cpp)
 BSAsyncRequest* BSAsyncRequest::DeletingDtor_BNetResult_UInt64_int(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1412acf80);
-    char* child = (char*)this->callbackImpl;  // src: GUESS (medium) owned sub-object at +0x80
+    Struct_1412acf10_subobj* subobj = (Struct_1412acf10_subobj*)((Struct_141282840_this*)this)->unk48;  // src: GUESS (medium) (this+0x48 base kept for comparison and store)
+    char* child = (char*)subobj->unk38;  // src: GUESS (medium) owned sub-object at +0x80
     if (child) {
-        bool isNotEmbedded = child != ((char*)((Struct_141282840_this*)this)->unk48);  // src: GUESS (low) compares against inline member at +0x48
+        bool isNotEmbedded = child != (char*)subobj;  // src: GUESS (low) compares against inline member at +0x48
         (*(void (**)(void*, bool))(*(char**)child + 0x20))(child, isNotEmbedded);
-        this->callbackImpl = 0;
+        subobj->unk38 = 0;
     }
     // Base-class destructor (BSPlatform::BSAsyncRequestBase) runs before the optional delete.
     ((BSPlatform__BSAsyncRequestBase*)this)->Destruct_1412b2090();
@@ -534,10 +544,11 @@ BSAsyncRequest* BSAsyncRequest::DeletingDtor_BNetResult_UInt64_int(unsigned int 
 
 // sub_1412acff0  name: BSPlatform::BSAsyncRequest<std::function<void __cdecl(BSPlatform::BNetResult,unsigned __int64,char const *,char const *)> >::`scalar deleting destructor'  // src: GUESS (confidence: high) (by vtable slot: slot 0x0 of BSPlatform::BSAsyncRequestBase; 2 of 2 other sourced functions in this slot have the name)
 // sub_1412acff0: clears the pointer at +0x80 (virtual release if set), runs base dtor sub_1412b2090, then optionally calls sub_1415a743c(this, 0x88) when flag bit 0 is set.
+// body: MUDCRAB (unmapped/support/Function_12acff0.cpp)
 BSAsyncRequest* BSAsyncRequest::DeletingDtor_BNetResult_UInt64_Char(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1412acff0);
     Struct_1412acff0_embedded* embedded = (Struct_1412acff0_embedded*)(((char*)this) + 0x48);  // src: GUESS (medium) inline subobject at +0x48, compared against the +0x80 pointer
-    char* owned = (char*)this->callbackImpl;  // src: GUESS (medium) pointer slot at +0x80
+    char* owned = embedded->unk38;  // src: GUESS (medium) pointer slot at +0x80, read through the subobject
     if (owned) {
         bool notEmbedded = owned != (char*)embedded;  // src: GUESS (medium) tells the release call whether ptr is the embedded object
         (*(void (**)(void*, bool))(*(char**)owned + 0x20))(owned, notEmbedded);
@@ -643,10 +654,11 @@ long long BSAsyncRequest::Shutdown() {
 }
 
 // sub_1412ebd80  name: BSPlatform::BSAsyncRequest<std::function<void __cdecl(BSPlatform::BNetResult,unsigned __int64,std::shared_ptr<void>,unsigned __int64)> >::`scalar deleting destructor'  // src: GUESS (confidence: high) (by vtable slot: slot 0x0 of BSPlatform::BSAsyncRequestBase; 2 of 2 other sourced functions in this slot have the name)
+// body: MUDCRAB (unmapped/support/Function_12ebd80.cpp)
 BSAsyncRequest* BSAsyncRequest::DeletingDtor_BNetResult_UInt64_Void(int flags /* src: GUESS (low) */) {
     SKD_FN(1412ebd80);
     Struct_1412ebd80_subobj* subobj = (Struct_1412ebd80_subobj*)((Struct_141282840_this*)this)->unk48;  // src: GUESS (medium)
-    void* handler = this->callbackImpl;  // src: GUESS (medium)
+    void* handler = subobj->unk38;  // src: GUESS (medium)
     unsigned char flag = flags;  // src: GUESS (medium)
     if (handler) {
         // Virtual slot 0x20: the bool says whether handler is not the embedded subobject.
@@ -693,10 +705,11 @@ BSAsyncRequest* BSAsyncRequest::DeletingDtor_BNetResult_UInt64_BSUserContentColl
 
 // sub_141337c70  name: BSPlatform::BSAsyncRequest<std::function<void __cdecl(BSPlatform::BNetResult,unsigned __int64,BSTArray<unsigned __int64,BSTArrayHeapAllocator> const &)> >::`scalar deleting destructor'  // src: GUESS (confidence: high) (by vtable slot: slot 0x0 of BSPlatform::BSAsyncRequestBase; 2 of 2 other sourced functions in this slot have the name)
 // sub_141337c70: release member at +0x80 via vfunc+0x20, clear slot, call sub_1415a743c(this,0x88) if flag bit0.
+// body: MUDCRAB (unmapped/support/Function_1337c70.cpp)
 BSAsyncRequest* BSAsyncRequest::DeletingDtor_BNetResult_UInt64_UInt64(int flags /* src: GUESS (medium) */) {
     SKD_FN(141337c70);
     Struct_141337c70_subobj* subobj = (Struct_141337c70_subobj*)((Struct_141282840_this*)this)->unk48;  // src: GUESS (low) address of embedded member block
-    void* owned = this->callbackImpl;  // src: GUESS (medium) member released below
+    void* owned = subobj->unk38;  // src: GUESS (medium) member at +0x80 released below
     if (owned) {
         (*(void (**)(void*, bool))(*(char**)owned + 0x20))(owned, (char*)owned != (char*)subobj);
         subobj->unk38 = 0;  // clear slot after release

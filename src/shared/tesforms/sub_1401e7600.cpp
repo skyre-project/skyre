@@ -35,29 +35,37 @@ struct Struct_1401e7600_self {
 static_assert(sizeof(Struct_1401e7600_self) == 0x28, "Struct_1401e7600_self layout");
 }
 
-extern "C" void BSTScatterTableKernel_NoOpFunctor_e7cd0(void*, void*);  // 1401e7cd0
-extern "C" void BSFixedString_Release(void* str);  // 140eb1100
+extern "C" void BSTScatterTableKernel_NoOpFunctor_e7cd0(void*, void*) throw(...);  // 1401e7cd0
+extern "C" void BSFixedString_Release(void* str) throw(...);  // 140eb1100
 
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 
-extern "C" void sub_1401e7600(Struct_1401e7600_self* self) {
+namespace {
+// releases the entry's fixed string when the scope of a live entry ends
+struct EntryGuard_1401e7600 {
+    Struct_1401e7600_entries* entry;
+    explicit EntryGuard_1401e7600(Struct_1401e7600_entries* e) : entry(e) {}
+    ~EntryGuard_1401e7600() throw(...) { BSFixedString_Release(entry); }
+};
+}
+
+// body: MUDCRAB (unmapped/support/ScatterTable_1e7600.cpp)
+extern "C" void sub_1401e7600(Struct_1401e7600_self* self) noexcept {
     Struct_1401e7600_entries* entries = (Struct_1401e7600_entries*)self->unk20;  // src: GUESS (medium)
     if (entries) {
         int count = self->unk04;  // src: GUESS (medium)
-        if (count) {
-            do {
-                --count;
-                if (entries->unk10) {
-                    // release the live entry before clearing its slot
-                    BSTScatterTableKernel_NoOpFunctor_e7cd0(entries, ((Struct_1401e7600_entries_2*)entries)->unk08);
-                    entries->unk10 = 0;
-                    BSFixedString_Release(entries);
-                }
-                ++entries;
-            } while (count);
-            entries = (Struct_1401e7600_entries*)self->unk20;
+        while (count) {
+            --count;
+            if (entries->unk10) {
+                // the guard releases the string when this scope ends, after the slot is cleared
+                EntryGuard_1401e7600 release(entries);
+                BSTScatterTableKernel_NoOpFunctor_e7cd0(entries, ((Struct_1401e7600_entries_2*)entries)->unk08);
+                entries->unk10 = 0;
+            }
+            ++entries;
         }
+        entries = (Struct_1401e7600_entries*)self->unk20;
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         MemoryManager_Instance_cbuffer.Deallocate(entries, false);

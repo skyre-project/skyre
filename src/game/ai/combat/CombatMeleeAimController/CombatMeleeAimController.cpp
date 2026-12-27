@@ -112,8 +112,8 @@ extern "C" int DAT_14369ac98;
 extern "C" long DAT_14331c620;
 extern "C" void BGSSaveGameBuffer_SaveDataEndian(char* buf, const void* src, unsigned n);  // 140639f00
 typedef void (*Fn5)(char*, const void*, unsigned, int, int);
-extern "C" void NiRefObject_dtor_54f30(NiRefObject* obj);  // 140854f30
-extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
+extern "C" void NiRefObject_dtor_54f30(NiRefObject* obj) throw(...);  // 140854f30
+extern "C" void operator_delete_sized(void* block, unsigned int size) throw(...);  // 1415a743c
 extern "C" char DAT_141944600[];
 
 // sub_14080b000  name: CombatMeleeAimController::CombatMeleeAimController  // src: GUESS (confidence: high) (calls base CombatAimController ctor, sets vtable, initializes float fields and flags, returns self)
@@ -360,18 +360,31 @@ void CombatMeleeAimController::Load(BGSLoadGameBuffer* apLoadGameBuffer /* name 
     apLoadGameBuffer->LoadDataEndian(&this->minDistance, 4u);
 }
 
+namespace {
+// the base class destructor, inlined: its vtable, then the CombatObject destructor
+struct DtorBase_14080d570 {
+    ~DtorBase_14080d570() noexcept {
+        (*(void**)this) = CombatAimControllerBase_vftable;
+        NiRefObject_dtor_54f30((NiRefObject*)this);  // src: GUESS (low)
+    }
+};
+// the class destructor, inlined: vtable, release of the owner's aim entry, then the base destructor
+struct DtorBody_14080d570 : DtorBase_14080d570 {
+    ~DtorBody_14080d570() noexcept {
+        (*(void**)this) = CombatAimController_vftable;
+        CombatController* owned = ((CombatAimController*)this)->combatController;  // src: GUESS (medium)
+        if (owned)
+            owned->RemoveAimController((CombatAimController*)this);  // src: GUESS (low)
+    }
+};
+}
+
 // sub_14080d570  name: CombatAimController::~CombatAimController  // src: EXE (stores the vtables CombatAimController -> CombatAimControllerBase into its object in this order (RTTI))
 // CombatAimController dtor: vtable swaps, member release, base dtor, optional sized delete.
-CombatMeleeAimController* CombatMeleeAimController::Destruct_14080d570(char flags /* src: GUESS (medium) */) {
+// body: MUDCRAB (skyrim/ai/combat/CombatMeleeAimController_80d570.cpp)
+CombatMeleeAimController* CombatMeleeAimController::Destruct_14080d570(unsigned int flags /* src: GUESS (medium) */) noexcept {
     SKD_FN(14080d570);
-    // vtable is swapped to the derived-level table before releasing members
-    (*(void**)this) = CombatAimController_vftable;
-    CombatController* owned = this->combatController;  // src: GUESS (medium)
-    if (owned)
-        owned->RemoveAimController(this);  // src: GUESS (low)
-    // base-class vtable restored before the base dtor runs
-    (*(void**)this) = CombatAimControllerBase_vftable;
-    NiRefObject_dtor_54f30(this);  // src: GUESS (low)
+    ((DtorBody_14080d570*)this)->~DtorBody_14080d570();
     if (flags & 1)
         operator_delete_sized(this, 0x58);
     return this;

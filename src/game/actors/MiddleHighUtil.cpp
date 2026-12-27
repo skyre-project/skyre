@@ -54,7 +54,7 @@ static_assert(sizeof(Struct_140733ff0_cur) == 0x48, "Struct_140733ff0_cur layout
 }
 extern "C" void* ExtraDataList_GetSeedIndex(void* self);  // 140164c20
 extern "C" unsigned int sub_14023e490(void* a, void* b, void* c);
-extern "C" void* ObjectEquipParams_SaveGame(void* a, BGSSaveGameBuffer* b);  // 1406dbfe0
+extern "C" void ObjectEquipParams_SaveGame(void* a, BGSSaveGameBuffer* b);  // 1406dbfe0
 namespace {
 struct Struct_1407340e0_newNode;
 }

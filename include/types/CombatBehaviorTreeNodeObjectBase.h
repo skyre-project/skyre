@@ -215,7 +215,7 @@ struct CombatBehaviorTreeNodeObjectBase : public CombatBehaviorTreeNode {
     SKD_METHOD long long Exit_CombatBehaviorEnableBlackboardFlag(CombatBehaviorThread* apThread /* name src: FO4_PDB */); // sub_1408a76f0
     SKD_METHOD void Exit_CombatBehaviorFaceAngle(CombatBehaviorThread* apThread /* name src: FO4_PDB */ /* src: GUESS (low) buffer-like struct */); // sub_1408a7720
     SKD_METHOD long long Exit_CombatBehaviorFlee(CombatBehaviorThread* array /* src: GUESS (medium) */); // sub_1408a7750
-    SKD_METHOD __int64 Exit_CombatBehaviorFleeThroughDoor(CombatBehaviorThread* strHolder /* src: GUESS (medium) */); // sub_1408a77a0
+    SKD_METHOD void Exit_CombatBehaviorFleeThroughDoor(CombatBehaviorThread* strHolder /* src: GUESS (medium) */); // sub_1408a77a0
     SKD_METHOD void Exit_CombatBehaviorFleeToAlly(CombatBehaviorThread* arrayObj /* src: GUESS (medium) */); // sub_1408a77f0
     SKD_METHOD __int64 Exit_CombatBehaviorFleeToCover(CombatBehaviorThread* array /* src: GUESS (medium) */); // sub_1408a7840
     SKD_METHOD void Exit_CombatBehaviorHide(CombatBehaviorThread* state /* src: GUESS (medium) */); // sub_1408a78e0

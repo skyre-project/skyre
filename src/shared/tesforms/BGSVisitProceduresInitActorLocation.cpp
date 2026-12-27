@@ -28,11 +28,11 @@ static_assert(sizeof(Struct_140496510_obj) == 0x10, "Struct_140496510_obj layout
 extern "C" char vtbl_1418d2e80[];
 struct IAIWorldLocation;
 extern "C" char vtbl_141836cc8[];
-extern "C" void IAIWorldLocation_Destroy(void* self);  // 140450980
+extern "C" void IAIWorldLocation_Destroy(void* self) throw(...);  // 140450980
 extern "C" char DAT_1421a4280[];
 extern "C" char DAT_1418d2e80[];
 extern "C" char DAT_141836cc8[];
-extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
+extern "C" void operator_delete_sized(void* block, unsigned int size) throw(...);  // 1415a743c
 
 // sub_140496410  name: BGSVisitProceduresInitActorLocation::~BGSVisitProceduresInitActorLocation  // src: LE_MAP (??1BGSVisitProceduresInitActorLocation@@UAE@XZ, matched within its source file (tools: small pool), confidence: medium: score 14.5, gap 13.3)
 // sub_140496410 -- BGSVisitProceduresInitActorLocation dtor: set derived vtable, free the owned object via sub_140450980, null it, reset to the IVisitProcedures base vtable.
@@ -94,19 +94,31 @@ void BGSVisitProceduresInitActorLocation::SetInitialRef(unsigned* handlePtr /* s
     }
 }
 
-// sub_140496680  name: BGSVisitProceduresInitActorLocation::`scalar deleting destructor'  // src: LE_MAP (??_GBGSVisitProceduresInitActorLocation@@UAEPAXI@Z, matched by vtable slot 0x0 of BGSVisitProceduresInitActorLocation)
-BGSVisitProceduresInitActorLocation* BGSVisitProceduresInitActorLocation::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
-    SKD_FN(140496680);
-    try {
-        *((void**)this) = BGSVisitProceduresInitActorLocation_vftable;
-        IAIWorldLocation_Destroy(((void**)this)[1]);  // src: GUESS (low)
-        ((void**)this)[1] = 0;
-        *((void**)this) = IVisitProcedures_vftable;
-        // bit 0 of the flags requests freeing the object (0x28 = object size)
-        if ((deleteFlags & 1) != 0)
-            operator_delete_sized(this, 0x28);
-    } catch (...) {
-        throw;
+namespace {
+// the derived vtable is set on entry; the owned location is released when the scope ends
+struct DtorScope140496680 {
+    BGSVisitProceduresInitActorLocation* self;
+    explicit DtorScope140496680(BGSVisitProceduresInitActorLocation* obj) : self(obj) {
+        *(void**)self = BGSVisitProceduresInitActorLocation_vftable;
     }
+    ~DtorScope140496680() {
+        IAIWorldLocation_Destroy(self->initialLocation);
+    }
+};
+}
+
+// sub_140496680  name: BGSVisitProceduresInitActorLocation::`scalar deleting destructor'  // src: LE_MAP (??_GBGSVisitProceduresInitActorLocation@@UAEPAXI@Z, matched by vtable slot 0x0 of BGSVisitProceduresInitActorLocation)
+// body: MUDCRAB (unmapped/support/Obj496680.cpp)
+BGSVisitProceduresInitActorLocation* BGSVisitProceduresInitActorLocation::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) noexcept {
+    SKD_FN(140496680);
+    {
+        // the location is released when this scope ends, after the vtable has been set to the derived one
+        DtorScope140496680 scope(this);
+    }
+    this->initialLocation = 0;
+    *(void**)this = IVisitProcedures_vftable;
+    // bit 0 of the flags requests freeing the object (0x28 = object size)
+    if ((deleteFlags & 1) != 0)
+        operator_delete_sized(this, 0x28);
     return this;  // src: GUESS (low)
 }

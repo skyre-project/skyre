@@ -34,7 +34,7 @@ extern "C" char DAT_1418e3088[];
 extern "C" void BGSTerrainChunk_Attach(void* p /* src: GUESS (medium) */);  // 1405111e0
 extern "C" void BSResource_ReleaseEntryRef_14e00(QueuedTerrainDowngradeLink* entry);  // 140514e00
 extern "C" void sub_140514ca0(void* base, void* val, unsigned int param3);
-extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
+extern "C" void operator_delete_sized(void*, unsigned int);  // 1415a743c
 extern "C" char* DAT_1431fd0e8;
 extern "C" char DAT_1418e3018[];
 
@@ -103,32 +103,58 @@ void BGSQueuedTerrainDowngrade::Reset() {
     this->cancelled = 1;
 }
 
+namespace {
+// the manager's release queue as seen from the holder: its count orders the next released entry
+struct ReleaseQueue_14051c340 {
+    unsigned char unk00[0x30];
+    int count;  // 30
+    // queues an entry behind everything already counted
+    void Enqueue_14051c340(void* entry) {
+        sub_140514ca0(this, entry, (unsigned int)(count + 1));
+    }
+};
+// Holds one reference to the chunk at +0x18: the destructor releases it, and the last holder hands the link to the manager's release queue.
+struct ChunkHolder_14051c340 {
+    QueuedTerrainDowngradeLink* held;
+    ~ChunkHolder_14051c340() {
+        if (!held)
+            return;
+        BGSTerrainQueueManager* mgr = (BGSTerrainQueueManager*)BSResource_EntryDB_BGSBtrDB_DB_pInstance;  // src: GUESS (medium) (manager singleton global, as in sub_140511680)
+        long current = held->state;  // src: GUESS (medium)
+        bool done;
+        do {
+            const long expected = current;
+            if (expected == 0x30000001) {
+                // the last holder moves the state to 0x40000000 (released)
+                current = _InterlockedCompareExchange((volatile long*)&held->state, 0x40000000, expected);
+                if (current == expected) {
+                    ReleaseQueue_14051c340* queue = (ReleaseQueue_14051c340*)&mgr->releasedEntryQueue;
+                    queue->Enqueue_14051c340(held);
+                    return;
+                }
+                done = false;
+            } else {
+                // another holder lets go: the count goes down by one
+                current = _InterlockedCompareExchange((volatile long*)&held->state, expected - 1, expected);
+                done = current == expected;
+            }
+        } while (!done);
+    }
+};
+}
+
 // sub_14051c340  name: BGSQueuedTerrainDowngrade::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of BGSQueuedTerrainUpdate; the LE vtable of the class has the same number of slots and this function there; 5 of 5 other sourced functions in this slot have the name)
 // Refcount release for BGSQueuedTerrainUpdate-like object at +0x18; sets vtable, optionally frees (size 0x20).
+// body: MUDCRAB (skyrim_shared/world/BGSQueuedTerrainDowngrade_51c340.cpp)
 BGSQueuedTerrainDowngrade* BGSQueuedTerrainDowngrade::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14051c340);
-    QueuedTerrainDowngradeLink* refObj = this->newChunk;  // src: GUESS (medium)
-    if (refObj) {
-        BGSTerrainQueueManager* mgr = (BGSTerrainQueueManager*)BSResource_EntryDB_BGSBtrDB_DB_pInstance;  // src: GUESS (medium) (manager singleton global, as in sub_140511680)
-        long refCount = refObj->state;  // src: GUESS (medium)
-        long prev;  // src: GUESS (low)
-        do {
-            for (;;) {
-                prev = refCount;
-                if (refCount == 0x30000001)
-                    break;
-                refCount = _InterlockedCompareExchange((volatile long*)&refObj->state, refCount - 1, refCount);
-                if (refCount == prev)
-                    goto LABEL_6;
-            }
-            refCount = _InterlockedCompareExchange((volatile long*)&refObj->state, 0x40000000, 0x30000001);
-        } while (refCount != 0x30000001);
-        sub_140514ca0(mgr->releasedEntryQueue, refObj, (long)mgr->activeQueueIndex + 1);
+    {
+        // the chunk reference is released before the object is cleared
+        ChunkHolder_14051c340 holder = { this->newChunk };
     }
-LABEL_6:
     *(void**)this = BGSQueuedTerrainUpdate_vftable;
     if (flags & 1)  // bit 0: free the object after release
-        ((void (*)(char*, unsigned int))operator_delete_sized)((char*)this, 0x20);
+        operator_delete_sized(this, 0x20);
     return this;  // src: GUESS (low)
 }
 

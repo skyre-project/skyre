@@ -42,7 +42,7 @@ struct LoginMenu__loginMenu : public IMenu {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void HandleGFxFunction(Opaque_14057b4a0_params__p* params__p); // sub_14057b4a0
-    SKD_METHOD LoginMenu__loginMenu* Destruct_14057b830(char flags /* src: GUESS (medium) */); // sub_14057b830
+    SKD_METHOD LoginMenu__loginMenu* Destruct_14057b830(unsigned int flags /* src: GUESS (medium) */) noexcept; // sub_14057b830
     SKD_METHOD void Destruct_14057def0();               // sub_14057def0
     SKD_METHOD LoginMenu__loginMenu* Destruct_14057b484(char a2); // sub_14057b484
 };

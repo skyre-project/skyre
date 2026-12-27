@@ -74,19 +74,27 @@ struct RefGuard {
 
 // sub_1402fb870  name: LookupStringHashEntry  // src: GUESS (confidence: low) (CRC32 hashes a char* key, then walks a 24-byte chained bucket table and returns the value)
 // sub_1402fb870 -- lookup in a global chained hash table (24-byte buckets: key, value, next)
+// body: MUDCRAB (skyrim_shared/forms/BGSRefAlias_2fb870.cpp)
 long long BGSBaseAlias::sub_1402fb870() {
     SKD_FN(1402fb870);
     long long result = 0;  // src: GUESS (medium)
+    void* key = this;
     unsigned keyHash;  // src: GUESS (medium) CRC32 of the key string
-    BSCRC32_CRC_8Bytes(&keyHash, this);
-    if (g_BGSRefAlias_ptr_6 && *(long long*)(g_BGSRefAlias_ptr_6 + 0x10 + (unsigned long long)((g_BGSRefAlias_int_6 - 1u) & keyHash) * 0x18) != 0) {
+    BSCRC32_CRC_8Bytes(&keyHash, key);
+    if (g_BGSRefAlias_ptr_6) {
         Struct_1402fb870_entry* entry = (Struct_1402fb870_entry*)(g_BGSRefAlias_ptr_6 + (unsigned long long)((g_BGSRefAlias_int_6 - 1u) & keyHash) * 0x18);  // src: GUESS (medium)
-        char* endOfChain = PTR_DAT_14209a4b0;  // src: GUESS (low) end-of-chain marker
-        while ((char*)entry->unk00 != (char*)this) {
-            entry = (Struct_1402fb870_entry*)entry->unk10;
-            if ((char*)entry == endOfChain) return 0;
+        if (entry->unk10) {
+            char* endOfChain = PTR_DAT_14209a4b0;  // src: GUESS (low) end-of-chain marker
+            bool found = false;
+            do {
+                if ((char*)entry->unk00 == (char*)this) {
+                    result = entry->unk08;
+                    found = true;
+                } else {
+                    entry = (Struct_1402fb870_entry*)entry->unk10;
+                }
+            } while (!found && (char*)entry != endOfChain);
         }
-        result = entry->unk08;
     }
     return result;
 }

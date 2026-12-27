@@ -39,7 +39,7 @@ extern "C" unsigned long long std_vector_BSString_EmplaceReallocate(unsigned lon
 extern "C" bool MarketplaceDataProducer_HandleCommand(void* self, unsigned int cmd, PtrVec* args);  // 140591080
 extern "C" unsigned int GetSetting_bCheckForMissingContentOnStartup_Gameplay();  // 140623d80
 extern "C" void SetSetting_bCheckForMissingContentOnStartup_Gameplay(unsigned char a);  // 140623d90
-extern "C" bool sub_14095b0d0(char a1);
+extern "C" void sub_14095b0d0(char a1);
 extern "C" void MemoryManager_Deallocate_de6a0(MemoryManager* self, void* p, bool aligned);  // 140cde6a0
 extern "C" void MemoryManager_OneTimeInit(MemoryManager* self, volatile int* once);  // 140cde810
 extern "C" void ControlMap_SetTextEntryMode(char* self, bool a2);  // 140cefd60

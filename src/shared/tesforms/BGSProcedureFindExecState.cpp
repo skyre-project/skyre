@@ -41,8 +41,8 @@ struct Struct_1404692a0_owner {
 static_assert(sizeof(Struct_1404692a0_owner) == 0x1A8, "Struct_1404692a0_owner layout");
 }
 extern "C" void operator_delete_sized();  // 1415a743c
-extern "C" void* sub_140449860(void);
-extern "C" unsigned long long sub_140461a70(char* self, unsigned long long* pkey);
+extern "C" void* sub_140449860(void) throw(...);
+extern "C" unsigned long long sub_140461a70(void* self, unsigned long long key) throw(...);
 extern "C" char DAT_1418c7510[];
 extern "C" char DAT_1418c6910[];
 extern "C" void BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
@@ -53,6 +53,11 @@ struct HNode {
     void* val;
     HNode* next;
 };
+
+// releases the child state through its creator; the item is taken by reference, as in the original
+inline void Release_1404690f0(BSTDerivedCreator* creator, BGSAIWorldLocationRefRadius*& item) {
+    creator->Destroy(item);
+}
 }
 
 // sub_140458d70  name: BGSProcedureFindExecState::`scalar deleting destructor'  // src: LE_MAP (??_GBGSProcedureFindExecState@@UAEPAXI@Z, matched by vtable slot 0x0 of BGSProcedureFindExecState)
@@ -68,16 +73,16 @@ BGSProcedureFindExecState* BGSProcedureFindExecState::DeletingDtor(unsigned int 
 
 // sub_1404690f0  name: BGSProcedureFindExecState::~BGSProcedureFindExecState  // src: LE_MAP (??1BGSProcedureFindExecState@@UAE@XZ, LE matcher callgraph_seq candidate, its LE name = the FO4 name (exact key); FO4 side agrees: FO4 candidate rank 1)
 // sub_1404690f0: BGSProcedureFindExecState teardown; releases child exec state and rebinds vtable to IProcedureTreeExecState.
-void** BGSProcedureFindExecState::Destruct() {
+// body: MUDCRAB (skyrim/ai/BGSProcedureFindExecState.cpp)
+void** BGSProcedureFindExecState::Destruct() noexcept {
     SKD_FN(1404690f0);
     *((void**)this) = BGSProcedureFindExecState_vftable;
     BGSAIWorldLocationRefRadius* childState = (BGSAIWorldLocationRefRadius*)this->location;  // src: GUESS (medium)
     if (childState) {
         Opaque_1404690f0_key* key = (Opaque_1404690f0_key*)((void* (*)(void*))(*(BGSAIWorldLocationRefRadius_vtbl**)childState)->QType)(childState);  // src: GUESS (low)
-        Opaque_1404690f0_lookupRoot* lookupRoot = (Opaque_1404690f0_lookupRoot*)sub_140449860();  // src: GUESS (low)
-        BSTDerivedCreator* execState = (BSTDerivedCreator*)sub_140461a70((char*)lookupRoot, (unsigned long long*)key);  // src: GUESS (medium)
+        BSTDerivedCreator* execState = (BSTDerivedCreator*)sub_140461a70(sub_140449860(), (unsigned long long)key);  // src: GUESS (medium)
         if (execState)
-            execState->Destroy(childState);
+            Release_1404690f0(execState, childState);
     }
     this->location = nullptr;
     *((void**)this) = IProcedureTreeExecState_vftable;
@@ -92,7 +97,7 @@ void BGSProcedureFindExecState::RecycleChildren() {
     if (radius) {
         Opaque_140469180_key* key = (Opaque_140469180_key*)((void* (*)(void*))(*(BGSAIWorldLocationRefRadius_vtbl**)(radius))->QType)(radius);  // src: GUESS (medium) // vfunc 0x98 yields the lookup key
         Opaque_140469180_table* table = (Opaque_140469180_table*)sub_140449860();  // src: GUESS (low)
-        unsigned long long hit = sub_140461a70((char*)table, (unsigned long long*)key);  // src: GUESS (medium)
+        unsigned long long hit = sub_140461a70(table, (unsigned long long)key);  // src: GUESS (medium)
         if (hit)
             (*(void (**)(void*, void*))(*(char**)hit + 0x10))((void*)hit, radius);
         this->location = nullptr;

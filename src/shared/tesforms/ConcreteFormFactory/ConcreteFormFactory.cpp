@@ -348,7 +348,7 @@ extern "C" char DAT_141809318[];
 extern "C" long long* TESForm_ctor(TESForm* self);  // 1401e3020
 extern "C" char* TESRegionDataList_ctor(char* a, char* b);  // 140250e60
 extern "C" char DAT_1418090c8[];
-extern "C" void* BGSModelMaterialSwap_ctor(TESModelTextureSwap* self);  // 1401ecce0
+extern "C" void* BGSModelMaterialSwap_ctor(TESModelTextureSwap* self) throw(...);  // 1401ecce0
 extern "C" TESBoundObject* TESBoundObject_ctor(TESBoundObject* self) throw(...);  // 140276920
 extern "C" char DAT_14180a8d8[];
 extern "C" char DAT_14180ab78[];
@@ -1648,25 +1648,38 @@ ConcreteFormFactory* ConcreteFormFactory::DeletingDtor_TESRegion(unsigned int fl
     return this;  // src: GUESS (low)
 }
 
+namespace {
+// the new addon node: its memory block, then the two bases and the fields
+struct AddonBound_14025b540 {
+    AddonBound_14025b540() { ((TESBoundObject*)this)->TESBoundObject::Construct(); }
+    ~AddonBound_14025b540() { TESBoundObject_dtor_79110(this); }
+};
+struct AddonNode_14025b540 : AddonBound_14025b540 {
+    static void* operator new(size_t) {
+        if (MemoryManager_Instance_uiinitFence != 2)
+            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
+        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x80, 0, 0);
+    }
+    static void operator delete(void* block) { MemoryManager_Instance_cbuffer.Deallocate(block, false); }
+    AddonNode_14025b540() {
+        Struct_14025b540_node* node = (Struct_14025b540_node*)this;
+        BGSModelMaterialSwap_ctor((TESModelTextureSwap*)&node->unk30);  // src: GUESS (low)
+        node->unk00 = BGSAddonNode_vftable;
+        node->unk30 = BGSAddonNode_vftable_TESModelTextureSwap;
+        node->unk68 = -1;
+        node->unk78 = 0;
+        node->unk1A = 0x5e;
+        node->unk70 = 0;
+    }
+};
+}
+
 // sub_14025b540  name: ConcreteFormFactory<BGSAddonNode,94>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IFormFactory; the name our header has for it from CommonLib; LE: Create)
 // Allocates and constructs a 0x80-byte BGSAddonNode-style object; returns it or null.
-TESForm* ConcreteFormFactory::CreateImpl_BGSAddonNode() {
+// body: MUDCRAB (unmapped/support/BGSAddonNode_25b540.cpp)
+TESForm* ConcreteFormFactory::CreateImpl_BGSAddonNode() throw(...) {
     SKD_FN(14025b540);
-    EhFrame guard;
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    Struct_14025b540_node* node = (Struct_14025b540_node*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x80, 0, 0);  // src: GUESS (medium)
-    if (!node)
-        return 0;
-    ((TESBoundObject*)node)->TESBoundObject::Construct();  // src: GUESS (low)
-    BGSModelMaterialSwap_ctor((TESModelTextureSwap*)&node->unk30);  // src: GUESS (low)
-    node->unk00 = BGSAddonNode_vftable;
-    node->unk30 = BGSAddonNode_vftable_TESModelTextureSwap;
-    node->unk68 = -1;
-    node->unk78 = 0;
-    node->unk1A = 0x5e;
-    node->unk70 = 0;
-    return (TESForm*)(node);  // src: GUESS (low)
+    return (TESForm*)new AddonNode_14025b540();
 }
 
 // sub_14025b620  name: ConcreteFormFactory<BGSAddonNode,94>::`scalar deleting destructor'  // src: GUESS (confidence: high) (by vtable slot: slot 0x0 of IFormFactory; 67 of 67 other sourced functions in this slot have the name)

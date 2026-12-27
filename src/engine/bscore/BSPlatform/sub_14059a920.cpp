@@ -55,7 +55,7 @@ extern "C" long long sub_140586cf0(MarketplaceContentRecord* self);
 extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int reserve);  // 14010d710
 extern "C" MarketplaceContent* sub_1405869a0(void* obj);
 extern "C" void BSPlatform_ContentId_dtor(void* self);  // 14125ad10
-extern "C" void* AppendNewNodeToList(void* self, void* slot);  // 14059b070
+extern "C" void AppendNewNodeToList(void* self, void* slot);  // 14059b070
 extern "C" void sub_140598330();
 extern "C" unsigned long long sub_140598e00();
 extern "C" void MarketplaceMenu_ShowError(void* self, unsigned int v);  // 14057f5d0

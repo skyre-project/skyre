@@ -1797,8 +1797,27 @@ char TESNPC::InitWornObject(Actor* actor /* src: GUESS (low) */, void** mgrSlot 
     }
 }
 
+namespace {
+// the node list: the item array at +0, the item count at +0x10
+struct NodeList_1403c5400 {
+    TESObjectARMO** items;
+    unsigned char _pad_08[0x8];
+    unsigned count;
+};
+// the record NiAVObject_Update takes: {elapsed, flags}, one 8-byte object
+struct UpdateRec_1403c5400 {
+    float elapsed;
+    unsigned flags;
+};
+// the form type byte at +0x1A, read as unsigned for the switch
+inline unsigned Kind_1403c5400(TESObjectARMO* item) {
+    return item->formType;
+}
+}
+
 // sub_1403c5400  name: TESNPC::LoadObjectArray  // src: LE_MAP (?LoadObjectArray@TESNPC@@QAEXPAVTESObjectREFR@@ABV?$BSTSmartPointer@VBipedAnim@@UBSTSmartPointerIntrusiveRefCount@@@@PAV?$BSTArray@PAVTESBoundObject@@VBSTArrayHeapAllocator@@@@@Z, matched within its source file (tools: small pool), confidence: medium: score 11.4, gap 4.2)
 // sub_1403c5400: resolve/bind a form's node list (type-dispatch over child entries, then finalize via vcall)
+// body: MUDCRAB (unmapped/support/TESNPC_3c5400.cpp)
 void TESNPC::LoadObjectArray(TESObjectREFR* obj /* src: GUESS (medium) */, void** mgrSlot /* src: GUESS (low) */, TESForm* nodeList /* src: GUESS (low) */) {
     SKD_FN(1403c5400);
     TESObjectARMO* skin = this->skin;  // src: GUESS (medium)
@@ -1810,27 +1829,30 @@ void TESNPC::LoadObjectArray(TESObjectREFR* obj /* src: GUESS (medium) */, void*
     BipedAnim_InitNaked((char*)*mgrSlot, this->race, (char*)skin, (int)this->actorData.actorBaseFlags & 1);
 
     TESObjectREFR* ownerRef = 0;  // src: GUESS (low)
-    if (obj) {
-        if (((char*)obj)[0x1a] == 0x3e)
-            ownerRef = obj;
-        if (ownerRef) {
-            char* ext = ((Struct_1403c5400_ownerRef*)ownerRef)->unkF8;  // src: GUESS (low)
-            if (ext)
-                AIProcess_Set3DUpdateFlag(ext, (char*)1);
-        }
+    if (obj)
+        ownerRef = ((char*)obj)[0x1a] == 0x3e ? obj : 0;
+    if (ownerRef) {
+        char* ext = ((Struct_1403c5400_ownerRef*)ownerRef)->unkF8;  // src: GUESS (low)
+        if (ext)
+            AIProcess_Set3DUpdateFlag(ext, (char*)1);
     }
 
-    unsigned idx = 0;  // src: GUESS (high)
-    for (; idx < nodeList->formFlags; ++idx) {
-        TESObjectARMO* entry = (TESObjectARMO*)(*(char***)nodeList)[idx];  // src: GUESS (medium)
-        if ((char)entry->formType == 0x1a) {
-            entry->AddToBiped(this->race, mgrSlot, (int)this->actorData.actorBaseFlags & 1);
-        } else if ((char)entry->formType == 0x1f) {
-            ((BipedAnim*)*mgrSlot)->SetBipedTorch(entry, 1);
-        } else if ((char)entry->formType == 0x29) {
-            ((BipedAnim*)*mgrSlot)->SetBipedWeapon((TESObjectWEAP*)entry, false);
-        } else if ((char)entry->formType == 0x2a) {
-            sub_14021ad20((BipedAnim*)*mgrSlot, (TESAmmo*)entry);
+    NodeList_1403c5400& equipment = *(NodeList_1403c5400*)nodeList;
+    for (unsigned i = 0; i < equipment.count; ++i) {
+        TESObjectARMO* item = equipment.items[i];  // src: GUESS (medium)
+        switch (Kind_1403c5400(item)) {
+        case 0x1A:
+            item->AddToBiped(this->race, mgrSlot, (int)this->actorData.actorBaseFlags & 1);
+            break;
+        case 0x1F:
+            ((BipedAnim*)*mgrSlot)->SetBipedTorch(item, 1);
+            break;
+        case 0x29:
+            ((BipedAnim*)*mgrSlot)->SetBipedWeapon((TESObjectWEAP*)item, false);
+            break;
+        case 0x2A:
+            sub_14021ad20((BipedAnim*)*mgrSlot, (TESAmmo*)item);
+            break;
         }
     }
 
@@ -1845,17 +1867,8 @@ void TESNPC::LoadObjectArray(TESObjectREFR* obj /* src: GUESS (medium) */, void*
     NiAVObject* root3D = obj->Get3D2();  // src: GUESS (medium)
     if (root3D) {
         root3D->UpdateWorldBound();
-        // splitlocal_fix: retail stack record rsp+0x40..0x48 {v18 +0x0, v19 +0x4} as ONE object (were separate locals)
-        alignas(16) unsigned char slf_v18[0x0 + 0x10];
-        using slf_v18_t0 = float;
-        slf_v18_t0& v18 = *reinterpret_cast<slf_v18_t0*>(slf_v18 + 0x0 + 0x0);
-        static_assert(sizeof(slf_v18_t0) <= 0x4, "splitlocal_fix: v18 overruns its retail slot");
-        using slf_v18_t1 = int;
-        slf_v18_t1& v19 = *reinterpret_cast<slf_v18_t1*>(slf_v18 + 0x0 + 0x4);
-        static_assert(sizeof(slf_v18_t1) <= 0x4, "splitlocal_fix: v19 overruns its retail slot");
-        v19 = 0;
-        v18 = 0.0f;
-        NiAVObject_Update(root3D, (NiUpdateData*)&v18);
+        UpdateRec_1403c5400 update = { 0.0f, 0 };
+        NiAVObject_Update(root3D, (NiUpdateData*)&update);
     }
 }
 

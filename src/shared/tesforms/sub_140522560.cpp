@@ -3,21 +3,27 @@
 #include "types/_nested.h"
 #include <intrin.h>
 #include "global_names.h"  // global names
-extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);  // 140ce0a20
+extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg) throw(...);  // 140ce0a20
 extern "C" char DAT_1417e16e8[];
 struct IAllocatorFunctor;
 namespace {
-struct AllocFn {
-    void* vt;
-    void* self;
-    ~AllocFn() {}
+// the allocator functor passed by address to the append call; its virtual destructor keeps the unwind state of that call
+struct AllocFunctor_140522560 {
+    AllocFunctor_140522560(void* arr) {
+        *(void**)this = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
+        self = arr;
+    }
+    virtual ~AllocFunctor_140522560() {}
+    void* self;  // 08
 };
 }
-extern "C" unsigned sub_140522560(clib::BSTArray<void>* self /* src: GUESS (medium) */, BSMultiBoundAABB* refObj /* src: GUESS (medium) */) {
-    AllocFn allocFn;  // src: GUESS (high) allocator functor passed by address
-    allocFn.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-    allocFn.self = self;
-    unsigned slotIndex = BSTArrayBase_AddUninitialized(&self->size, &allocFn, self->capacity, 8);  // src: GUESS (high) returned index, 0xFFFFFFFF = failure
+// body: MUDCRAB (leaves/EhBSTArrayPushRef.cpp)
+extern "C" unsigned sub_140522560(clib::BSTArray<void>* self /* src: GUESS (medium) */, BSMultiBoundAABB* refObj /* src: GUESS (medium) */) throw(...) {
+    unsigned slotIndex;
+    {
+        AllocFunctor_140522560 allocFn(self);  // src: GUESS (high) allocator functor passed by address
+        slotIndex = BSTArrayBase_AddUninitialized(&self->size, &allocFn, self->capacity, 8);  // src: GUESS (high) returned index, 0xFFFFFFFF = failure
+    }
     if (slotIndex != 0xFFFFFFFFu) {
         ((void**)*(char**)&self->data)[slotIndex] = refObj;
         if (refObj)

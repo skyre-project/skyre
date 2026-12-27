@@ -225,18 +225,33 @@ unsigned long BSParabolicCullingProcess::AppendNonAccum(NiAVObject* object, int 
     return ret;  // src: GUESS (low)
 }
 
+namespace {
+// the sphere handed to TestBaseVisibility3: centre from translation, radius from the larger size extent
+struct BoundSphere_141587090 {
+    float x;
+    float y;
+    float z;
+    float radius;
+};
+
+// Returns the larger of the two size extents (size.x at 0x48, size.y at 0x4c).
+inline float largerSize_141587090(clib::NiPoint2 e) {
+    return e.x > e.y ? e.x : e.y;
+}
+}
+
 // sub_141587090  name: BSParabolicCullingProcess::TestBaseVisibility2  // src: COMMONLIB (vtable slot 0x1b: virtual bool TestBaseVisibility2(BSOcclusionPlane& a_bound) override)
-// sub_141587090: pack 4 floats from a2 (0x10,0x14,0x18,max(0x48,0x4c)) and dispatch vfunc+0xE0 on a1.
+// sub_141587090: sphere from translation (0x10,0x14,0x18) and radius max(0x48,0x4c), dispatch vfunc+0xE0 on a1.
+// body: MUDCRAB (unmapped/support/BSParabolicCullingProcess_1587090.cpp)
 long long BSParabolicCullingProcess::TestBaseVisibility2_141587090(BSOcclusionPlane* bound) {
     SKD_FN(141587090);
-    float packed[4];  // src: GUESS (medium) (four floats handed to TestBaseVisibility3)
-    packed[0] = bound->translation.x;
-    float sizeX = bound->size.x;  // src: GUESS (medium) (size.x at 0x48)
-    float sizeY = bound->size.y;  // src: GUESS (medium) (size.y at 0x4c)
-    packed[3] = sizeX > sizeY ? sizeX : sizeY;
-    packed[1] = bound->translation.y;
-    packed[2] = bound->translation.z;
-    return ((long long (*)(void*, void*))(*(const BSParabolicCullingProcess_vtbl**)this)->TestBaseVisibility3)(this, packed);
+    float radius = largerSize_141587090(bound->size);  // src: GUESS (medium) (larger of size.x and size.y)
+    BoundSphere_141587090 sphere;  // src: GUESS (medium) (centre and radius handed to TestBaseVisibility3)
+    sphere.x = bound->translation.x;
+    sphere.y = bound->translation.y;
+    sphere.z = bound->translation.z;
+    sphere.radius = radius;
+    return ((long long (*)(void*, void*))(*(const BSParabolicCullingProcess_vtbl**)this)->TestBaseVisibility3)(this, &sphere);
 }
 
 // sub_1415870e0  name: BSParabolicCullingProcess::TestBaseVisibility1  // src: COMMONLIB (vtable slot 0x1a: virtual bool TestBaseVisibility1(BSMultiBound& a_bound) override)

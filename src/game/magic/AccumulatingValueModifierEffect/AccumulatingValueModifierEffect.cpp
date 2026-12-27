@@ -165,30 +165,30 @@ bool AccumulatingValueModifierEffect::ShouldModifyOnUpdate() {
 
 // sub_1405ba610  name: AccumulatingValueModifierEffect::ModifyOnUpdate  // src: COMMONLIB (vtable slot 0x1d: virtual void ModifyOnUpdate(float a_delta) override)
 // sub_1405ba610: per-frame float decay/accumulate on object at +0xA0 with a2 step (size 272).
+// body: MUDCRAB (unmapped/support/AccumulatingValueModifierEffect_5ba610.cpp)
 void AccumulatingValueModifierEffect::ModifyOnUpdate_1405ba610(float delta /* src: GUESS (medium) */) {
     SKD_FN(1405ba610);
-    float holdTimer = this->holdTimer;
-    if (holdTimer <= 0.0f) {
-        MagicTarget* target = this->target;
-        if (target) {
-            Actor* actor = MagicTarget_GetTargetAsActor(target);  // src: GUESS (medium)
-            if (actor) {
-                float step = this->GetMagnitude() * delta;  // src: GUESS (medium)
-                float amount = step;  // src: GUESS (medium)
-                float maxValue = this->maximumMagnitude;  // src: GUESS (medium)
-                if (this->actorValue == 0x3F && Actor_GetMaxWardPower(actor) > 0.0f)
-                    maxValue = Actor_GetMaxWardPower(actor);
-                // ActorValueOwner subobject at Actor+0xB8; slot 1 of its vtable reads the current value
-                float currentValue = static_cast<ActorValueOwner&>(*actor).GetActorValue(this->actorValue);  // src: GUESS (low)
-                if (currentValue + amount > maxValue)
-                    amount = maxValue - currentValue;
-                this->ModifyActorValue(actor, amount, -1);
-                this->accumulatedMagnitude = this->accumulatedMagnitude + amount;
-            }
-        }
-    } else {
-        this->holdTimer = holdTimer - delta;
+    // the delay counts down first; the actor value is only touched once it has run out
+    if (this->holdTimer > 0.0f) {
+        this->holdTimer -= delta;
+        return;
     }
+    MagicTarget* target = this->target;
+    if (!target)
+        return;
+    Actor* actor = MagicTarget_GetTargetAsActor(target);  // src: GUESS (medium)
+    if (!actor)
+        return;
+    float amount = this->GetMagnitude() * delta;  // src: GUESS (medium)
+    float maxValue = this->maximumMagnitude;  // src: GUESS (medium)
+    if (this->actorValue == 0x3F && Actor_GetMaxWardPower(actor) > 0.0f)
+        maxValue = Actor_GetMaxWardPower(actor);
+    // ActorValueOwner subobject at Actor+0xB8; slot 1 of its vtable reads the current value
+    float currentValue = static_cast<ActorValueOwner&>(*actor).GetActorValue(this->actorValue);  // src: GUESS (low)
+    if (currentValue + amount > maxValue)
+        amount = maxValue - currentValue;
+    this->ModifyActorValue(actor, amount, -1);
+    this->accumulatedMagnitude = this->accumulatedMagnitude + amount;
 }
 
 // sub_1405ba730  name: AccumulatingValueModifierEffect::ModifyOnFinish  // src: COMMONLIB (vtable slot 0x1f: virtual void ModifyOnFinish(Actor* a_caster, Actor* a_target, float a_value) override)

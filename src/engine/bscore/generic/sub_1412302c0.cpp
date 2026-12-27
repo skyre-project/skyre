@@ -14,9 +14,15 @@ extern "C" bool BSPathingNode_IsTeleportDoorNode(void* p);  // 141204080
 
 // Returns 1 if the validity check on `other` fails; otherwise stores a match flag into self+0x10.
 // The flag records whether other's linked field equals the value reached through self+8.
+// body: MUDCRAB (unmapped/support/Owner12302c0_12302c0.cpp)
 extern "C" long long sub_1412302c0(_A0x9d0d3146__IsTeleportDoorOnPath* self /* src: GUESS (medium) */, Struct_141204080* other /* src: GUESS (medium) */) {
-    if (!BSPathingNode_IsTeleportDoorNode(other))
-        return 1;
-    self->isDoorOnPath = (char)(((Struct_1412302c0_unk30*)other->actionAtNode)->unk10 == *(long long*)self->unk08);
-    return 0;
+    long long result = 0;
+    if (BSPathingNode_IsTeleportDoorNode(other)) {
+        void* linked = self->unk08;
+        Struct_1412302c0_unk30* view = (Struct_1412302c0_unk30*)other->actionAtNode;
+        self->isDoorOnPath = (char)(view->unk10 == *(long long*)linked);
+    } else {
+        result = 1;
+    }
+    return result;
 }

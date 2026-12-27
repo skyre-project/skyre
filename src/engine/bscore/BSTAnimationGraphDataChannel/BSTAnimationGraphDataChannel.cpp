@@ -25,9 +25,9 @@ struct BSStringPool__Entry;
 extern "C" char DAT_141802f70[];
 extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
-extern "C" void sub_1407c70d0(char* ctxA /* src: GUESS (low) */, char* ctxB /* src: GUESS (low) */, char* flagValue /* src: GUESS (low) */, char* innerPtr /* src: GUESS (low) */, unsigned long long outPtr /* src: GUESS (low) */);
+extern "C" void sub_1407c70d0(void* ctxA /* src: GUESS (low) */, void* ctxB /* src: GUESS (low) */, bool flagValue /* src: GUESS (low) */, void* innerPtr /* src: GUESS (low) */, float* outPtr /* src: GUESS (low) */);
 extern "C" void ActorWardHealthChannel_Actor_float_call(void* a, void* b, bool c, void* d, float* e);  // 1407c7060
-extern "C" unsigned long long sub_1407c6fd0(char* a, char* b, char* c, char* d, unsigned long long e);
+extern "C" unsigned long long sub_1407c6fd0(char* a, char* b, unsigned char c, char* d, unsigned int* e);
 extern "C" void ActorDirectionChannel_Actor_float_call(void* p1, void* p2, unsigned char flag, void* p3, void* out);  // 1407c6d60
 extern "C" void ActorLeftWeaponSpeedChannel_Actor_float_call(void* a, void* b, unsigned char c, long long d, float* out);  // 1407c6f80
 extern "C" void ActorPitchChannel_Actor_float_call(void* a, void* b, unsigned char c, void* d, unsigned int* out);  // 1407c6b70
@@ -55,15 +55,22 @@ BSTAnimationGraphDataChannel* BSTAnimationGraphDataChannel::DeletingDtor_Actor_F
     return this;  // src: GUESS (low)
 }
 
+namespace {
+// Reads the float the poll callee writes through its out pointer.
+inline float ReadVal_14021fca0(void* ctxA, void* ctxB, bool flag, void* innerPtr) {
+    float out;
+    sub_1407c70d0(ctxA, ctxB, flag, innerPtr, &out);
+    return out;
+}
+}
+
 // sub_14021fca0  name: BSTAnimationGraphDataChannel<Actor,float,ActorCopyGraphVariableChannel>::PollChannelUpdateImpl  // src: LE_MAP (?PollChannelUpdateImpl@?$BSTAnimationGraphDataChannel@VActor@@MVActorCopyGraphVariableChannel@@@@EAEXXZ, matched by vtable slot 0x1 of ?$BSTAnimationGraphDataChannel@VActor@@MVActorCopyGraphVariableChannel@@)
 // Calls sub_1407c70d0 with this+0x20/+0x10 and a byte flag, stores out-result at this+0x18.
-unsigned int BSTAnimationGraphDataChannel::PollChannelUpdateImpl_Actor_Float_ActorCopyGraphVariableChannel(unsigned char flag /* src: GUESS (medium) */) {
+// body: MUDCRAB (unmapped/support/Function_21fca0.cpp)
+void BSTAnimationGraphDataChannel::PollChannelUpdateImpl_Actor_Float_ActorCopyGraphVariableChannel(bool flag /* src: GUESS (medium) */) {
     SKD_FN(14021fca0);
-    unsigned int result;  // src: GUESS (high)
-    sub_1407c70d0((char*)&this->sourceActor, (char*)&this->channelName, (char*)(unsigned long long)flag,
-                  (char*)this->sourceActor, (unsigned long long)&result);
-    this->value = result;
-    return result;
+    float v = ReadVal_14021fca0(&this->sourceActor, &this->channelName, flag, this->sourceActor);
+    memcpy(&this->value, &v, sizeof(this->value));
 }
 
 // sub_1405c2890  name: BSTAnimationGraphDataChannel<Actor,float,ActorWardHealthChannel>::`scalar deleting destructor'  // src: FO4_PDB (BSTAnimationGraphDataChannel<Actor,float,ActorWardHealthChannel>::`scalar deleting destructor', vtable sim 0.73)
@@ -234,16 +241,14 @@ BSTAnimationGraphDataChannel* BSTAnimationGraphDataChannel::DeletingDtor_Actor_B
 }
 
 // sub_1406c06c0  name: BSTAnimationGraphDataChannel<Actor,int,ActorWantBlockChannel>::PollChannelUpdateImpl  // src: LE_MAP (?PollChannelUpdateImpl@?$BSTAnimationGraphDataChannel@VActor@@HVActorWantBlockChannel@@@@EAEXXZ, matched by vtable slot 0x1 of ?$BSTAnimationGraphDataChannel@VActor@@HVActorWantBlockChannel@@)
-// sub_1406c06c0: calls sub_1407c6fd0(a1+0x20, a1+0x10, a2, *(a1+0x20), &v4), then stores v4 to a1+0x18 and returns it.
-unsigned long long BSTAnimationGraphDataChannel::PollChannelUpdateImpl_Actor_Int_ActorWantBlockChannel(unsigned char arg /* src: GUESS (low) */) {
+// sub_1406c06c0: calls sub_1407c6fd0(a1+0x20, a1+0x10, a2, *(a1+0x20), &v4), then stores v4 to a1+0x18.
+// body: MUDCRAB (unmapped/support/BSTAnimationGraphDataChannel_6c06c0.cpp)
+void BSTAnimationGraphDataChannel::PollChannelUpdateImpl_Actor_Int_ActorWantBlockChannel(bool flag /* src: GUESS (low) */) {
     SKD_FN(1406c06c0);
-    unsigned int outValue;  // src: GUESS (medium) out-param filled by sub_1407c6fd0
-    sub_1407c6fd0((char*)&this->sourceActor, (char*)&this->channelName, (char*)(unsigned long long)arg,
-                  (char*)this->sourceActor, (unsigned long long)&outValue);
-    // Callee writes the result through outValue; cache it in the object at +0x18.
-    u64 retValue = outValue;  // src: GUESS (medium)
-    this->value = outValue;
-    return retValue;  // src: GUESS (low)
+    // the channel polls its source; the polled value is kept in the local and then stored
+    unsigned int polled;  // src: GUESS (medium) out-param filled by sub_1407c6fd0
+    sub_1407c6fd0((char*)&this->sourceActor, (char*)&this->channelName, flag, (char*)this->sourceActor, &polled);
+    this->value = polled;
 }
 
 // sub_1406c0700  name: BSTAnimationGraphDataChannel<Actor,float,ActorDirectionChannel>::PollChannelUpdateImpl  // src: LE_MAP (?PollChannelUpdateImpl@?$BSTAnimationGraphDataChannel@VActor@@MVActorDirectionChannel@@@@EAEXXZ, matched by vtable slot 0x1 of ?$BSTAnimationGraphDataChannel@VActor@@MVActorDirectionChannel@@)
@@ -259,33 +264,63 @@ unsigned int BSTAnimationGraphDataChannel::PollChannelUpdateImpl_Actor_Float_Act
     return bits;  // src: GUESS (low)
 }
 
+namespace {
+// the left-weapon-speed poll: the float comes back by value, the caller keeps it in a local
+inline float ReadLeftWeaponSpeed_1406c0750(BSTAnimationGraphDataChannel* self, unsigned char flag) {
+    float out;
+    ActorLeftWeaponSpeedChannel_Actor_float_call(&self->sourceActor, &self->channelName, flag, (long long)self->sourceActor, &out);
+    return out;
+}
+}
+
 // sub_1406c0750  name: BSTAnimationGraphDataChannel<Actor,float,ActorLeftWeaponSpeedChannel>::PollChannelUpdateImpl  // src: LE_MAP (?PollChannelUpdateImpl@?$BSTAnimationGraphDataChannel@VActor@@MVActorLeftWeaponSpeedChannel@@@@EAEXXZ, matched by vtable slot 0x1 of ?$BSTAnimationGraphDataChannel@VActor@@MVActorLeftWeaponSpeedChannel@@)
 // sub_1406c0750: forwards to sub_1407c6f80 with an out-float, stores the result bits at +0x18 and returns them.
+// body: MUDCRAB (unmapped/support/Function_6c0750.cpp)
 unsigned int BSTAnimationGraphDataChannel::PollChannelUpdateImpl_Actor_Float_ActorLeftWeaponSpeedChannel(unsigned char flag /* src: GUESS (low) */) {
     SKD_FN(1406c0750);
-    float outFloat;  // src: GUESS (medium)
-    ActorLeftWeaponSpeedChannel_Actor_float_call(&this->sourceActor, &this->channelName, flag, (long long)this->sourceActor, &outFloat);
-    unsigned int resultBits = *(unsigned int*)&outFloat;  // src: GUESS (medium)
+    float v = ReadLeftWeaponSpeed_1406c0750(this, flag);
+    unsigned int resultBits = *(unsigned int*)&v;  // src: GUESS (medium)
     this->value = resultBits;
     return resultBits;  // src: GUESS (low)
 }
 
+namespace {
+// the pitch poll writes its value through an out-pointer; it is read back as a float
+inline float PollPitch_1406c07a0(BSTAnimationGraphDataChannel* channel, unsigned char flag) {
+    float out;  // src: GUESS (medium) out-param of sub_1407c6b70
+    ActorPitchChannel_Actor_float_call(&channel->sourceActor, &channel->channelName, flag, channel->sourceActor, (unsigned int*)&out);
+    return out;
+}
+}
+
 // sub_1406c07a0  name: BSTAnimationGraphDataChannel<Actor,float,ActorPitchChannel>::PollChannelUpdateImpl  // src: LE_MAP (?PollChannelUpdateImpl@?$BSTAnimationGraphDataChannel@VActor@@MVActorPitchChannel@@@@EAEXXZ, matched by vtable slot 0x1 of ?$BSTAnimationGraphDataChannel@VActor@@MVActorPitchChannel@@)
 // sub_1406c07a0: calls sub_1407c6b70 with an out-param, stores the result to +0x18 and returns it.
+// body: MUDCRAB (unmapped/support/Function_6c07a0.cpp)
 unsigned long long BSTAnimationGraphDataChannel::PollChannelUpdateImpl_Actor_Float_ActorPitchChannel(unsigned char flag /* src: GUESS (low) */) {
     SKD_FN(1406c07a0);
-    unsigned int result;  // src: GUESS (medium) out-param of sub_1407c6b70
-    ActorPitchChannel_Actor_float_call(&this->sourceActor, &this->channelName, flag, this->sourceActor, &result);
+    float v = PollPitch_1406c07a0(this, flag);
+    unsigned int result = *(unsigned int*)&v;  // src: GUESS (medium)
     this->value = result;
     return result;
 }
 
+namespace {
+// the callee writes a float through its out pointer; the helper hands that float back by value
+inline float ReadPitchDelta_1406c07f0(BSTAnimationGraphDataChannel* self, unsigned char mode) {
+    float out;
+    ActorPitchDeltaChannel_Actor_float_call(&self->sourceActor, &self->channelName, mode, self->sourceActor, (unsigned int*)&out);
+    return out;
+}
+}
+
 // sub_1406c07f0  name: BSTAnimationGraphDataChannel<Actor,float,ActorPitchDeltaChannel>::PollChannelUpdateImpl  // src: LE_MAP (?PollChannelUpdateImpl@?$BSTAnimationGraphDataChannel@VActor@@MVActorPitchDeltaChannel@@@@EAEXXZ, matched by vtable slot 0x1 of ?$BSTAnimationGraphDataChannel@VActor@@MVActorPitchDeltaChannel@@)
 // sub_1406c07f0: calls sub_1407c6d20 with this+0x20/+0x10 and a2, copies out-dword to this+0x18, returns it.
+// body: MUDCRAB (unmapped/support/Function_6c07f0.cpp)
 unsigned int BSTAnimationGraphDataChannel::PollChannelUpdateImpl_Actor_Float_ActorPitchDeltaChannel(unsigned char mode /* src: GUESS (low) */) {
     SKD_FN(1406c07f0);
+    float outFloat = ReadPitchDelta_1406c07f0(this, mode);
     unsigned int outDword;  // src: GUESS (medium) (holds the out-param of sub_1407c6d20)
-    ActorPitchDeltaChannel_Actor_float_call(&this->sourceActor, &this->channelName, mode, this->sourceActor, &outDword);  // src: GUESS (low)
+    memcpy(&outDword, &outFloat, sizeof(outDword));
     this->value = outDword;
     return outDword;  // src: GUESS (low)
 }
@@ -321,13 +356,23 @@ unsigned int BSTAnimationGraphDataChannel::PollChannelUpdateImpl_Actor_Float_Act
     return bits;  // src: GUESS (low)
 }
 
+namespace {
+// Target-speed poll: the callee writes the float through its last argument, which is returned by value.
+inline float ReadTargetSpeed_1406c08e0(void* source, void* name, unsigned char flag, void* actor) {
+    float out;  // src: GUESS (low)
+    ActorTargetSpeedChannel_Actor_float_call(source, name, flag, (unsigned long long)actor, &out);
+    return out;
+}
+}
+
 // sub_1406c08e0  name: BSTAnimationGraphDataChannel<Actor,float,ActorTargetSpeedChannel>::PollChannelUpdateImpl  // src: LE_MAP (?PollChannelUpdateImpl@?$BSTAnimationGraphDataChannel@VActor@@MVActorTargetSpeedChannel@@@@EAEXXZ, matched by vtable slot 0x1 of ?$BSTAnimationGraphDataChannel@VActor@@MVActorTargetSpeedChannel@@)
 // Forwards self+0x20 / self+0x10 / flag to sub_1407c6b50, stores the float out-value bits to self->value and returns them
+// body: MUDCRAB (unmapped/support/Function_6c08e0.cpp)
 unsigned int BSTAnimationGraphDataChannel::PollChannelUpdateImpl_Actor_Float_ActorTargetSpeedChannel(unsigned char flag /* src: GUESS (low) */) {
     SKD_FN(1406c08e0);
-    float outValue;  // src: GUESS (low)
-    ActorTargetSpeedChannel_Actor_float_call(&this->sourceActor, &this->channelName, flag, (unsigned long long)this->sourceActor, &outValue);
-    unsigned int bits = *(unsigned int*)&outValue;  // src: GUESS (medium)
+    const float polled = ReadTargetSpeed_1406c08e0(&this->sourceActor, &this->channelName, flag, this->sourceActor);
+    unsigned int bits;  // src: GUESS (medium)
+    memcpy(&bits, &polled, sizeof(bits));
     this->value = bits;
     return bits;  // src: GUESS (low)
 }

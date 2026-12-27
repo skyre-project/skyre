@@ -1370,7 +1370,7 @@ struct Struct_14051f510_drained {
 static_assert(sizeof(Struct_14051f510_drained) == 0x20, "Struct_14051f510_drained layout");
 }
 extern "C" void BSTScatterTable_RemoveConcurrent(void*, void*, int);  // 14051ffe0
-extern "C" char BSResource_ProcessStripedQueue(void*);  // 14051f400
+extern "C" void BSResource_ProcessStripedQueue(void*);  // 14051f400
 namespace {
 // Struct_14063c720_entries_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14063c720_entries_2 {
@@ -3456,6 +3456,7 @@ void BSResource::ReleaseArchiveReaderRef(int** refSlot /* src: GUESS (medium) */
 // sub_140bc8780  name: BSResource::DecRefAndRelease  // src: GUESS (confidence: medium) (CAS-decrements refcount at +0xC; on last ref moves to 0x40000000 and hands off to teardown)
 // sub_140bc8780: atomic refcount/state release with handoff to sub_140bc8620 on 0x30000001 -> 0x40000000
 // static
+// body: MUDCRAB (unmapped/support/FreeFunction_bc8780.cpp)
 void BSResource::DecRefAndRelease(Struct_140bc6940* object /* src: GUESS (medium) */) {
     SKD_FN(140bc8780);
     if (!object)
@@ -3463,26 +3464,25 @@ void BSResource::DecRefAndRelease(Struct_140bc6940* object /* src: GUESS (medium
 
     Struct_140bc8780_manager* manager = (Struct_140bc8780_manager*)BSResource_EntryDB_BShkbHkxDB_pInstance;  // src: GUESS (medium) global manager block
     volatile long* refCount = (volatile long*)&object->unk0C;  // src: GUESS (high) refcount at +0xC
-    long observed = *refCount;  // src: GUESS (medium) last value seen by CAS
-    for (;;) {
-        long snapshot = observed;  // src: GUESS (medium) value before this attempt
-        if (observed == 0x30000001) {
+    long current = *refCount;  // src: GUESS (medium) last value seen by CAS
+    bool done;
+    do {
+        const long expected = current;
+        if (expected == 0x30000001) {
             // Last reference: move state to 0x40000000 and hand off for teardown.
-            observed = _InterlockedCompareExchange(refCount, 0x40000000, 0x30000001);
-            if (observed == 0x30000001) {
+            current = _InterlockedCompareExchange(refCount, 0x40000000, expected);
+            if (current == expected) {
                 Struct_140bc8780_subsystem* subsystem = (Struct_140bc8780_subsystem*)&manager->unk1F8;  // src: GUESS (low) subsystem inside manager
                 // Teardown handoff; sub_140bc8620 is AnimationFileManagerSingleton::QueueEntry.
                 sub_140bc8620(subsystem, object, subsystem->unk30 + 1);
                 return;
             }
+            done = false;
         } else {
-            observed = _InterlockedCompareExchange(refCount, observed - 1, observed);
-            bool swapped = (observed == snapshot);  // src: GUESS (medium) CAS succeeded
-            _ReadWriteBarrier();
-            if (swapped)
-                return;
+            current = _InterlockedCompareExchange(refCount, expected - 1, expected);
+            done = current == expected;
         }
-    }
+    } while (!done);
 }
 
 // sub_140eb62b0  name: BSResource::GetRandomFileInDirectory  // src: GUESS (confidence: medium) (searches cached and registered archives for a directory key, picks a random file index via RNG, and )
@@ -4269,6 +4269,7 @@ void BSResource::FlushDeferredQueue(void* base__p, char resetOnly /* src: GUESS 
 // sub_141177370  name: BSResource::ReleaseNodeRef  // src: GUESS (confidence: medium) (CAS-decrements refcount at +0xC; on last ref 0x30000001 pushes node to a free list)
 // sub_141177370: decrement lock-free node reference count and release on last ref
 // static
+// body: MUDCRAB (unmapped/support/FreeFunction_1177370.cpp)
 void BSResource::ReleaseNodeRef(Struct_1411760b0* node /* src: GUESS (medium) */) {
     SKD_FN(141177370);
     if (!node)
@@ -4276,26 +4277,23 @@ void BSResource::ReleaseNodeRef(Struct_1411760b0* node /* src: GUESS (medium) */
 
     Struct_141177370_resMgr* resMgr = (Struct_141177370_resMgr*)BSResource_EntryDB_ScaleformFil_pInstance;  // src: GUESS (medium) global manager object
     volatile long* refCount = (volatile long*)&node->unk0C;  // src: GUESS (high) refcount at +0xC
-    long cur = *refCount;  // src: GUESS (medium) last observed refcount
-
-    for (;;) {
-        // 0x30000001 is the "one ref, releasing" state; claim it for release
-        if (cur == 0x30000001) {
-            long prev = _InterlockedCompareExchange(refCount, 0x40000000, 0x30000001);  // src: GUESS (medium) value seen by CAS
-            if (prev == 0x30000001) {
+    long current = *refCount;  // src: GUESS (medium) last observed refcount
+    bool done;
+    do {
+        const long expected = current;
+        if (expected == 0x30000001) {
+            // one ref, releasing: claim it, then hand the node to the free list
+            current = _InterlockedCompareExchange(refCount, 0x40000000, expected);
+            if (current == expected) {
                 Struct_141177370_freeList* freeList = (Struct_141177370_freeList*)&resMgr->unk1F8;  // src: GUESS (medium) free-list sub-object
                 unsigned int idx = freeList->unk30 + 1;  // src: GUESS (low) next slot index
                 sub_141177120(freeList, node, idx);
                 return;
             }
-            cur = prev;
+            done = false;
         } else {
-            long prev;  // src: GUESS (medium) value seen by CAS
-            bool ok = TryCas(refCount, cur - 1, cur, &prev);  // src: GUESS (high) decrement succeeded
-            _ReadWriteBarrier();
-            if (ok)
-                return;
-            cur = prev;
+            current = _InterlockedCompareExchange(refCount, expected - 1, expected);
+            done = current == expected;
         }
-    }
+    } while (!done);
 }

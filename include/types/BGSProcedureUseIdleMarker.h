@@ -69,7 +69,7 @@ struct BGSProcedureUseIdleMarker : public BGSProcedureTyped {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void* InitExecState(Struct_14048d500* arContext /* name src: FO4_PDB */); // sub_14048d500
     SKD_METHOD char* InitActorLocation(void** arContext /* name src: FO4_PDB */, BGSVisitProceduresInitActorLocation* arVisitor /* name src: FO4_PDB */); // sub_14048d5d0
-    SKD_METHOD long long Process(void** arContext /* name src: FO4_PDB */);              // sub_14048d620
+    SKD_METHOD void Process(void** arContext /* name src: FO4_PDB */);              // sub_14048d620
     SKD_METHOD BGSProcedureUseIdleMarker* DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */);       // sub_14048ebf0
     static SKD_METHOD void InitSDM();                   // sub_14048d760
 };

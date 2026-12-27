@@ -53,7 +53,7 @@ struct Struct_14117acc0_bucket {
 };
 static_assert(sizeof(Struct_14117acc0_bucket) == 0x38, "Struct_14117acc0_bucket layout");
 }
-extern "C" unsigned long long sub_14117b390(void* self, void* a2);  // grow check; rdx = a2 passes through
+extern "C" void sub_14117b390(void* self, void* a2);  // grow check; rdx = a2 passes through
 extern "C" unsigned long long* GString_ctor_fc640(GString* self, void* src);  // 140cfc640
 extern "C" void GString_assign_fd1f0(void* self, void* src);  // 140cfd1f0
 extern "C" long RefCountImpl_AddRef(void* p);  // 140cf31e0

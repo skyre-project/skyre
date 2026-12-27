@@ -46,10 +46,10 @@ struct Struct_1410c11a0_dest {
 };
 static_assert(sizeof(Struct_1410c11a0_dest) == 0x50, "Struct_1410c11a0_dest layout");
 }
-extern "C" long long sub_1410ede20(bhkRefObject* a1, void* a2);
+extern "C" void sub_1410ede20(bhkRefObject* a1, void* a2);
 
-extern "C" long long sub_1410c11a0(bhkRefObject* self, Struct_141093370* dest /* src: GUESS (low) */) {
-    long long result = sub_1410ede20(self, dest);
+extern "C" void sub_1410c11a0(bhkRefObject* self, Struct_141093370* dest /* src: GUESS (low) */) {
+    sub_1410ede20(self, dest);
     hkReferencedObject* referenced = self->referencedObject;  // src: GUESS (medium) (record stored at +0x10)
     if (referenced) {
         dest->unk40 = ((Struct_1410c11a0_referenced*)referenced)->unk70;
@@ -64,8 +64,6 @@ extern "C" long long sub_1410c11a0(bhkRefObject* self, Struct_141093370* dest /*
         dest->unk38 = ((Struct_1410c11a0_referenced*)referenced)->unk68;
         dest->unk3C = ((Struct_1410c11a0_referenced*)referenced)->unk6C;
         dest->unk4C = ((Struct_1410c11a0_referenced*)referenced)->unk7C;
-        result = ((Struct_1410c11a0_referenced*)referenced)->unk7D;
-        dest->unk4D = result;
+        dest->unk4D = ((Struct_1410c11a0_referenced*)referenced)->unk7D;
     }
-    return result;
 }

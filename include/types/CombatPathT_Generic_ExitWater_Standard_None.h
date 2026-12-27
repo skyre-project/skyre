@@ -53,7 +53,7 @@ struct CombatPathT_Generic_ExitWater_Standard_None : public CombatPathT {
     SKD_METHOD unsigned int Update_1408bfd80();         // sub_1408bfd80
     SKD_METHOD void* CreateCombatPathingRequest();      // sub_1408bfdf0
     SKD_METHOD void* CopyCombatPathingRequest();        // sub_1408bfef0
-    SKD_METHOD CombatPathT* Destruct_1408c0020(char flags /* src: GUESS (medium) */); // sub_1408c0020
+    SKD_METHOD CombatPathT* Destruct_1408c0020(unsigned int flags /* src: GUESS (medium) */); // sub_1408c0020
 };
 
 static_assert(sizeof(CombatPathT_Generic_ExitWater_Standard_None) == 0x58, "CombatPathT_Generic_ExitWater_Standard_None layout");

@@ -30,7 +30,7 @@ struct BSResource___A0xac99f91c__ArchiveRegistrationTaskData {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BSResource___A0xac99f91c__ArchiveRegistrationTaskData* Destruct_140ed09e0(unsigned flags /* src: GUESS (low) */); // sub_140ed09e0
-    SKD_METHOD long long Complete();                    // sub_140ed2d00
+    SKD_METHOD void Complete();                         // sub_140ed2d00
 };
 
 static_assert(sizeof(BSResource___A0xac99f91c__ArchiveRegistrationTaskData) == 0x50, "BSResource___A0xac99f91c__ArchiveRegistrationTaskData layout");

@@ -130,7 +130,7 @@ struct bhkNiTriStripsShape : public bhkShapeCollection {
     SKD_METHOD long long CopyMembers(bhkNiTriStripsShape* param2 /* src: GUESS (low) */, void* context /* src: GUESS (low) */);        // sub_14108ad20
     SKD_METHOD long long Init(void* arg /* src: GUESS (low) */);             // sub_14108aed0
     SKD_METHOD int SaveBinary_14108afc0(NiStream* stream /* src: GUESS (medium) */); // sub_14108afc0
-    SKD_METHOD bhkNiTriStripsShape* DeletingDtor_14108bb50(unsigned int flags /* src: GUESS (high) */); // sub_14108bb50
+    SKD_METHOD bhkNiTriStripsShape* DeletingDtor_14108bb50(unsigned int flags /* src: GUESS (high) */) noexcept; // sub_14108bb50
     SKD_METHOD bhkSerializable* GetOrCreateShapeData(bool* outCreated /* src: GUESS (medium) */); // sub_14108ad80
     SKD_METHOD void FreeSerializableData(char releaseArray /* src: GUESS (low) */); // sub_14108b1e0
     SKD_METHOD bhkNiTriStripsShape* Construct(char* src /* src: GUESS (medium) */);           // sub_141083d50

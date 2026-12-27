@@ -152,7 +152,7 @@ extern "C" void BGSSaveGameBuffer_SaveVariableSizedValue(BGSSaveGameBuffer* buf,
 extern "C" void BGSSaveGameBuffer_SaveDataEndian(BGSSaveGameBuffer* buf, const void* src, unsigned n, unsigned a4, unsigned a5);  // 140639f00
 extern "C" unsigned* CreateRefHandle(unsigned* param_1, long long param_2);  // 14017e640
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned key);  // 1401e5860
-extern "C" long long BSTArray_UInt32_Resize(void* p, unsigned n);  // 1401b5890
+extern "C" bool BSTArray_UInt32_Resize(void* p, unsigned n);  // 1401b5890
 extern "C" void* RTDynamicCast_a97da(void*, long, void*, void*, int);  // 1415a97da
 extern "C" char desc_1420db9f8[];
 extern "C" char desc_1420de278[];

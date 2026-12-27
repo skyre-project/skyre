@@ -9,7 +9,7 @@
 struct BShkFloatController;
 extern "C" float sub_140bdd230(BShkFloatController* a1, void* a2);
 extern "C" char DAT_1418bc758[];
-extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
+extern "C" void operator_delete_sized(void* block, unsigned long long size) throw(...);  // 1415a743c
 
 // sub_140bde460  name: BShkVisibilityController::Sync  // src: FO4_PDB (BShkVisibilityController::Sync, vtable sim 0.76)
 // sub_140bde460: if obj->+0x10 non-null, sync bit0 of its +0xF4 dword with (callee(...) == 0.0f)
@@ -31,19 +31,38 @@ void BShkVisibilityController::Sync(void** updateData /* src: GUESS (low) */) {
     }
 }
 
+namespace {
+// releases the target the way its member destructor does: refcount, then the virtual delete
+struct ReleaseTarget_140bde4d0 {
+    NiNode* ptr;
+    ~ReleaseTarget_140bde4d0() {
+        NiNode* obj = ptr;
+        if (obj && _InterlockedExchangeAdd((volatile long*)&obj->_refCount, -1) == 1)
+            obj->DeleteThis();
+    }
+};
+
+// frees the block at the end of its scope when bit 0 of the flags is set (size 0x18)
+struct FreeSelfBlock_140bde4d0 {
+    BShkVisibilityController* self;
+    unsigned int flags;
+    ~FreeSelfBlock_140bde4d0() {
+        if (flags & 1)
+            operator_delete_sized(self, 0x18);
+    }
+};
+}
+
 // sub_140bde4d0  name: BShkVisibilityController::`scalar deleting destructor'  // src: FO4_PDB (BShkVisibilityController::`scalar deleting destructor', vtable sim 0.68)
+// body: MUDCRAB (gamebryo/nianimation/Ownerbde4d0.cpp)
 BShkVisibilityController* BShkVisibilityController::DeletingDtor(unsigned int freeSelf /* src: GUESS (medium) */) {
     SKD_FN(140bde4d0);
-    try {
-        // reset vtable to this class's before releasing members
-        (*(void**)(this)) = BShkNonTransformController_vftable;
-        NiNode* refCount = this->target;  // src: GUESS (medium)
-        if (refCount && _InterlockedExchangeAdd((volatile long*)&refCount->_refCount, -1) == 1)
-            refCount->DeleteThis();
-        if ((freeSelf & 1) != 0)
-            operator_delete_sized(this, 0x18);
-        return this;
-    } catch (...) {
-        throw;
+    // reset vtable to this class's before releasing members
+    (*(void**)(this)) = BShkNonTransformController_vftable;
+    ((ReleaseTarget_140bde4d0*)&this->target)->~ReleaseTarget_140bde4d0();
+    {
+        // the block is freed when this scope ends, after the members are released
+        FreeSelfBlock_140bde4d0 block{this, freeSelf};
     }
+    return this;
 }

@@ -21,7 +21,7 @@ extern "C" void* DAT_143230a38;
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 extern "C" bool IAnimationGraphManagerHolder_HasAnimationGraphManager(IAnimationGraphManagerHolder*);  // 140552eb0
 extern "C" char ActorStateManager_TestAction(long long, long long*);  // 1406e1ca0
-extern "C" unsigned long long BGSActionData_ValidateAnimEvent(void*, BGSActionData*);  // 14066f700
+extern "C" bool BGSActionData_ValidateAnimEvent(void*, BGSActionData*);  // 14066f700
 extern "C" bool ActorStateManager_TestInterpretedAction(void*, TESActionData*);  // 1406e2110
 extern "C" void BGSSynchronizedAnimationManager_InspectAction(void*, TESActionData*);  // 14054f980
 extern "C" void ActorStateManager_SetStates(long long, long long*, int, unsigned long long);  // 1406e2250

@@ -259,22 +259,22 @@ void* BSDirectAtModifier::Clone() {
 
 // sub_140bb6790  name: BSDirectAtModifier::Update  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x5 of hkbNode; the name our header has for it from CommonLib; LE: update)
 // Copies flag/float into object, calls vtable slot of global, then runs graph lookup (sub_140bf2560) if set.
-long long BSDirectAtModifier::Update(void** context /* name src: FO4_PDB */, float timestep /* name src: FO4_PDB */) {
+// body: MUDCRAB (bshavok/BSDirectAtModifier_bb6790.cpp)
+void BSDirectAtModifier::Update(void** context /* name src: FO4_PDB */, float timestep /* name src: FO4_PDB */) {
     SKD_FN(140bb6790);
     bool ok;  // src: GUESS (low)
     this->hasTarget = this->directAtTarget;
     this->timeStep = timestep;
     if (BSIDirectAtModifierSingleton_pInstanceS)
         ((BSIDirectAtModifierSingleton*)BSIDirectAtModifierSingleton_pInstanceS)->GetTargetInfoImpl((hkbContext*)context, &this->hasTarget, &this->targetLocation[0], this->userInfo);
-    Struct_140bb6790_obj* obj = (Struct_140bb6790_obj*)*context;  // src: GUESS (low)
-    Opaque_140bb6790_graph* graph = (Opaque_140bb6790_graph*)obj->unk50->unk20;  // src: GUESS (medium)
+    Struct_140bb6790_obj* character = (Struct_140bb6790_obj*)*context;  // src: GUESS (low)
+    Opaque_140bb6790_graph* graph = (Opaque_140bb6790_graph*)character->unk50->unk20;  // src: GUESS (medium)
     if (graph) {
         short to = this->startBoneIndex;  // src: GUESS (medium)
         short from = this->endBoneIndex;  // src: GUESS (medium)
         this->boneChainIndicesSize = 0;
-        return (long long)hkaSkeletonUtils_getBoneChain(&ok, (char*)graph, to, from, (ShortArr*)&this->boneChainIndicesData);
+        hkaSkeletonUtils_getBoneChain(&ok, (char*)graph, to, from, (ShortArr*)&this->boneChainIndicesData);
     }
-    return (long long)obj;
 }
 
 // sub_140bb6830  name: BSDirectAtModifier::modify  // src: LE_MAP (?modify@BSDirectAtModifier@@UAEXABVhkbContext@@AAVhkbGeneratorOutput@@@Z, matched by vtable slot 0x17 of BSDirectAtModifier)

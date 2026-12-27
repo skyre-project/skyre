@@ -1486,24 +1486,23 @@ void BGSSaveLoadGame::ClearFormID(unsigned formKey /* src: GUESS (low) */) {
 
 // sub_1406180b0  name: BGSSaveLoadGame::GetChangedFormID  // src: FO4_PDB (?GetChangedFormID@BGSSaveLoadGame@@QEBAII@Z, matched within its source file (tools: small pool), confidence: medium: score 10.7, gap 10.7)
 // Hash-table lookup: hash key via sub_140ce2570, walk bucket chain, return stored dword value or 0.
-unsigned int BGSSaveLoadGame::GetChangedFormID(unsigned long long key /* src: GUESS (medium) */) {
+// body: MUDCRAB (unmapped/support/TableOwner6180b0.cpp)
+unsigned int BGSSaveLoadGame::GetChangedFormID(unsigned int key /* src: GUESS (medium) 32-bit form key */) {
     SKD_FN(1406180b0);
-    unsigned keyLow = key;  // src: GUESS (medium) low 32 bits compared against bucket entry keys
-    unsigned hash;  // src: GUESS (medium) out-param of sub_140ce2570
-    ((void (*)(unsigned* out, unsigned long long key))BSCRC32_CRC_4Bytes)(&hash, key);
-    char* base = (char*)this->changedFormIDs.entries;  // src: GUESS (medium) bucket array
-    if (!base)
+    unsigned int hash;  // src: GUESS (medium) out-param of sub_140ce2570
+    BSCRC32_CRC_4Bytes(&hash, key);
+    Struct_1406180b0_entry* entries = (Struct_1406180b0_entry*)this->changedFormIDs.entries;  // src: GUESS (medium) bucket array
+    if (!entries)
         return 0;
-    unsigned long long idx = (unsigned long long)(this->changedFormIDs.capacity - 1) & (unsigned long long)hash;  // src: GUESS (medium) bucket index, mask = bucketCount - 1
-    Struct_1406180b0_entry* entry = (Struct_1406180b0_entry*)(base + idx * 0x10);  // src: GUESS (medium) 16-byte bucket node
+    Struct_1406180b0_entry* entry = &entries[hash & (this->changedFormIDs.capacity - 1)];  // src: GUESS (medium) mask = bucketCount - 1
     if (!entry->unk08)
         return 0;
-    while (entry->unk00 != keyLow) {
+    do {
+        if (entry->unk00 == key)
+            return entry->unk04;
         entry = entry->unk08;  // src: GUESS (medium) chain link
-        if ((char*)entry == (char*)this->changedFormIDs.sentinel)  // end-of-chain sentinel
-            return 0;
-    }
-    return entry->unk04;
+    } while ((char*)entry != (char*)this->changedFormIDs.sentinel);  // end-of-chain sentinel
+    return 0;
 }
 
 // sub_1406181c0  name: BGSSaveLoadGame::GetConvertedFormID  // src: FO4_PDB (BGSSaveLoadGame::GetConvertedFormID, Diaphora partial match (Same KOKA hash and MD-Index, ratio 0.888), agrees with candidate rank 1)

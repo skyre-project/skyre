@@ -11,13 +11,13 @@ extern "C" void BSTArrayHeapAllocator_dtor(void*);  // 140ce0f30
 
 #define EHCALL(x) try { x; } catch (...) { throw; }
 
+// body: MUDCRAB (unmapped/support/BSTArray_1c6510.cpp)
 extern "C" void sub_1401c6510(clib::BSTArray<void>* self) {
-    char* elements = (char*)self->data;                    // src: GUESS (medium) data pointer at +0x00
-    unsigned* count = &self->size;     // src: GUESS (high) element count at +0x10
+    char* elements = (char*)self->data;  // src: GUESS (medium) data pointer at +0x00
     if (elements) {
-        unsigned n = *count;
-        if (n) {
-            u64 remaining = n;    // src: GUESS (medium) loop counter
+        unsigned uiCount = self->size;  // src: GUESS (high) element count at +0x10
+        if (uiCount) {
+            u64 remaining = uiCount;  // src: GUESS (medium) loop counter
             do {
                 EHCALL(BSFixedString_Release(elements));
                 elements += 8;
@@ -25,8 +25,8 @@ extern "C" void sub_1401c6510(clib::BSTArray<void>* self) {
             } while (remaining);
         }
         EHCALL(BSTArrayHeapAllocator_Deallocate(self));
-        *count = 0;
+        self->size = 0;
     }
-    EHCALL(BSTArrayBase_dtor_e0ca0(count));
+    EHCALL(BSTArrayBase_dtor_e0ca0(&self->size));
     BSTArrayHeapAllocator_dtor(self);
 }

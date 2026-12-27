@@ -13,7 +13,7 @@
 #include "types/ImageSpaceManager.h"
 extern "C" char DAT_141b4a7b0[];
 extern "C" unsigned long long sub_1415550a0(char* a);
-extern "C" __int64 sub_1415550d0(char* handle);
+extern "C" void sub_1415550d0(char* handle);
 extern "C" __int64 ReleaseRefCountedSlot_54ed0(volatile long** refSlot);  // 141554ed0
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" int DAT_14369ac98;

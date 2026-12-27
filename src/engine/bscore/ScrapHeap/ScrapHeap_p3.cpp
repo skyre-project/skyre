@@ -98,43 +98,40 @@ void ScrapHeap::Clean() {
 // sub_140cdff40  name: ScrapHeap::InsertFreeBlock  // src: FO4_PDB (ScrapHeap::InsertFreeBlock, name bridge: our GUESS name, sim 0.95, call graph consistent)
 // sub_140cdff40 -- size-class bucket insert: node size (low bits of *node, 8-byte granules) selects one of 6 circular
 // doubly-linked free lists in the allocator; larger sizes go through the ordered tree (sub_140ce0230).
+// body: MUDCRAB (unmapped/support/BinnedHeap_cdff40.cpp)
 void ScrapHeap::InsertFreeBlock(unsigned long long* node /* src: GUESS (medium) (freed block being inserted) */) {
     SKD_FN(140cdff40);
+    Struct_140cdff40_a1* chunk = (Struct_140cdff40_a1*)node;
     unsigned sizeClass = (unsigned)((*node + 7) >> 3) - 1;  // src: GUESS (medium) (8-byte granule index, minus 1)
-    if (5 < sizeClass) {
+    if (sizeClass < 6) {
+        // a ring per size class; the bucket head is the first node of the ring
+        Struct_140cdff40_a1** head = (Struct_140cdff40_a1**)&this->smallBlocks[sizeClass];  // src: GUESS (medium) (bucket list head)
+        if (*head) {
+            chunk->right = (u64)*head;
+            chunk->left = (*head)->left;
+            ((Struct_140cdff40_a1*)(*head)->left)->right = (u64)node;
+            (*head)->left = (u64)node;
+        } else {
+            chunk->right = (u64)node;
+            chunk->left = (u64)node;
+        }
+        *head = (Struct_140cdff40_a1*)node;
+        this->freeSmallBlocks = this->freeSmallBlocks + 1;
+    } else {
         u64* found = 0;  // src: GUESS (medium) (tree insertion result slot)
         sub_140ce0230(&this->freeList, node, &found);
         if (found == node) {
-            ((Struct_140cdff40_a1*)node)->right = (u64)node;
+            chunk->right = (u64)node;
             *node = *node | 0x4000000000000000ULL;
-            ((Struct_140cdff40_a1*)node)->left = (u64)node;
-            this->totalFreeBlocks = this->totalFreeBlocks + 1;
-            return;
+            chunk->left = (u64)node;
+        } else {
+            Struct_140cdff40_a1* other = (Struct_140cdff40_a1*)found;
+            chunk->right = (u64)found;
+            chunk->left = other->left;
+            ((Struct_140cdff40_a1*)other->left)->right = (u64)node;
+            other->left = (u64)node;
         }
-        ((Struct_140cdff40_a1*)node)->right = (u64)found;
-        ((Struct_140cdff40_a1*)node)->left = ((Struct_140cdff40_found*)found)->unk10;
-        *(u64**)&((Struct_140cdff40_found_b*)((Struct_140cdff40_found*)found)->unk10)->unk18 = node;
-        ((Struct_140cdff40_found*)found)->unk10 = (u64)node;
-        this->totalFreeBlocks = this->totalFreeBlocks + 1;
-        return;
     }
-    // lst addresses the slot before smallBlocks[sizeClass]; lst + 8 is the list sentinel.
-    Struct_140cdff40_lst* lst = (Struct_140cdff40_lst*)&((Struct_140cdff40_this_el*)this)[(u64)sizeClass];  // src: GUESS (medium) (bucket slot address)
-    u64 h = (u64)this->smallBlocks[sizeClass];  // src: GUESS (medium) (bucket list head)
-    if (h != 0) {
-        ((Struct_140cdff40_a1*)node)->right = h;
-        ((Struct_140cdff40_a1*)node)->left = ((Struct_140cdff40_unk08*)lst->unk08)->unk10;
-        *(u64**)&((Struct_140cdff40_unk10*)(((Struct_140cdff40_unk08*)lst->unk08)->unk10))->unk18 = node;
-        *(u64**)&((Struct_140cdff40_unk08*)lst->unk08)->unk10 = node;
-        lst->unk08 = node;
-        this->freeSmallBlocks = this->freeSmallBlocks + 1;
-        this->totalFreeBlocks = this->totalFreeBlocks + 1;
-        return;
-    }
-    ((Struct_140cdff40_a1*)node)->right = (u64)node;
-    ((Struct_140cdff40_a1*)node)->left = (u64)node;
-    lst->unk08 = node;
-    this->freeSmallBlocks = this->freeSmallBlocks + 1;
     this->totalFreeBlocks = this->totalFreeBlocks + 1;
 }
 

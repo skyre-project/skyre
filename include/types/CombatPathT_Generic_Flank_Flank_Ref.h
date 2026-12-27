@@ -70,7 +70,7 @@ struct CombatPathT_Generic_Flank_Flank_Ref : public CombatPathT {
     SKD_METHOD unsigned int ResolveDestinationRef();    // sub_140894d50
     SKD_METHOD long long CreateCombatPathingRequest_140894dc0(); // sub_140894dc0
     SKD_METHOD void* CloneRequest_140894f20();          // sub_140894f20
-    SKD_METHOD void* Destruct_1408950c0(unsigned char deleteFlags /* src: GUESS (medium) */); // sub_1408950c0
+    SKD_METHOD void* Destruct_1408950c0(unsigned int deleteFlags /* src: GUESS (medium) */) noexcept; // sub_1408950c0
 };
 
 static_assert(sizeof(CombatPathT_Generic_Flank_Flank_Ref) == 0x108, "CombatPathT_Generic_Flank_Flank_Ref layout");

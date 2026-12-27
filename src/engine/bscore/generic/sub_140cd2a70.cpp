@@ -11,7 +11,7 @@ extern "C" volatile long DAT_143273920;
 extern "C" void* QueuedFile_dtor_c79a0(QueuedFile* self);  // 140fc79a0
 extern "C" void operator_delete_sized(void* p, unsigned long long size);  // 1415a743c
 
-extern "C" _A0x207ffa87__AudioLoadTask* sub_140cd2a70(_A0x207ffa87__AudioLoadTask* self, char flags) {
+extern "C" _A0x207ffa87__AudioLoadTask* sub_140cd2a70(_A0x207ffa87__AudioLoadTask* self, unsigned int flags) {
     *((void**)self) = vtbl_141a20348;
     _InterlockedDecrement(&AudioLoadTask_uiTaskCount);
     QueuedFile_dtor_c79a0(self);

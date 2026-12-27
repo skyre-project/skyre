@@ -52,27 +52,41 @@ CombatInventoryItemOneHandedBlock* CombatInventoryItemOneHandedBlock::Construct(
 }
 
 // sub_14082e140  name: CombatInventoryItemOneHandedBlock::Clone  // src: LE_MAP (?Clone@CombatInventoryItemOneHandedBlock@@UBEPAV1@XZ, matched by vtable slot 0xd of CombatInventoryItemOneHandedBlock)
-// sub_14082e140: allocate 0x38-byte CombatInventoryItemOneHandedBlock/Shield, copy-construct from src, set vptrs and copy +0x30.
-CombatInventoryItem* CombatInventoryItemOneHandedBlock::Clone() {
-    SKD_FN(14082e140);
-    const CII* src /* src: GUESS (medium) */ = (const CII*)this;
-    try {
-        // one-time MemoryManager init guard (2 = initialised)
+namespace {
+// the clone: a 0x38-byte block from the process memory manager; the constructor runs the base copy,
+// sets the shield vptr, copies +0x30, then sets this class's vptr
+struct OneHandedBlockClone_14082e140 {
+    void* vtable;
+    unsigned char _pad_08[0x28];
+    uint32_t maxRange;  // raw bits of the float at +0x30, copied without conversion
+    unsigned char _pad_34[0x4];
+
+    explicit OneHandedBlockClone_14082e140(const CombatInventoryItemOneHandedBlock* src /* src: GUESS (medium) */) {
+        ((CombatInventoryItem*)this)->Construct_14082cc90((void*)src);
+        vtable = CombatInventoryItemShield_vftable;
+        maxRange = *(const uint32_t*)&src->maxRange;
+        vtable = CombatInventoryItemOneHandedBlock_vftable;
+    }
+    // one-time MemoryManager init guard (2 = initialised), then the raw allocation for the new item
+    static void* operator new(size_t bytes) {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        CombatInventoryItemOneHandedBlock* block = (CombatInventoryItemOneHandedBlock*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x38, 0, false);  // src: GUESS (medium) raw allocation for the new item
-        CombatInventoryItemOneHandedBlock* item = block;  // src: GUESS (medium) same allocation, byte-addressed for offset writes
-        if (!block)
-            return nullptr;
-        block->Construct_14082cc90((void*)src);
-        // set vtable pointers at offset 0 of the new object
-        *(char* volatile*)item = CombatInventoryItemShield_vftable;
-        *(int*)&item->maxRange = *(const int*)((const char*)src + 0x30);
-        *(char**)item = CombatInventoryItemOneHandedBlock_vftable;
-        return item;  // src: GUESS (low)
-    } catch (...) {
-        throw;
+        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, bytes, 0, false);
     }
+    static void operator delete(void* block) {
+        if (MemoryManager_Instance_uiinitFence != 2)
+            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
+        MemoryManager_Instance_cbuffer.Deallocate(block, 0);
+    }
+};
+static_assert(sizeof(OneHandedBlockClone_14082e140) == 0x38, "OneHandedBlockClone_14082e140 layout");
+}
+
+// sub_14082e140: allocate 0x38-byte CombatInventoryItemOneHandedBlock/Shield, copy-construct from src, set vptrs and copy +0x30.
+// body: MUDCRAB (leaves/EhCreateCopyDerived1.cpp)
+CombatInventoryItem* CombatInventoryItemOneHandedBlock::Clone() {
+    SKD_FN(14082e140);
+    return (CombatInventoryItem*)new OneHandedBlockClone_14082e140(this);
 }
 
 // sub_14082e1e0  name: CombatInventoryItemOneHandedBlock::CheckShouldEquip  // src: LE_MAP (?CheckShouldEquip@CombatInventoryItemOneHandedBlock@@UBE_NPAVCombatController@@@Z, matched by vtable slot 0xf of CombatInventoryItemOneHandedBlock)

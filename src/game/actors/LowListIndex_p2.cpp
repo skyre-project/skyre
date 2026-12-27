@@ -20,6 +20,7 @@ extern "C" char DAT_143245518[];
 extern "C" char DAT_1420ccad4[];
 
 // sub_14078b450  name: LowListIndex::LowListIndex  // src: FO4_PDB (??0LowListIndex@@QEAA@MM_NMI@Z, matched within its source file (tools: small pool), confidence: medium: score 16.0, gap 13.7)
+// body: MUDCRAB (skyrim/ai/LowActorUpdate78b450.cpp)
 long long LowListIndex::Construct_14078b450(float elapsed /* src: GUESS (low) */, float valueA /* src: GUESS (low) */, char flag /* src: GUESS (low) */, float valueB /* src: GUESS (low) */, unsigned int maxIndex /* src: GUESS (medium) */) {
     SKD_FN(14078b450);
     long long ctx /* src: GUESS (medium) */ = (long long)this;
@@ -28,8 +29,7 @@ long long LowListIndex::Construct_14078b450(float elapsed /* src: GUESS (low) */
     *(long long*)g_ProcessLists_qword = *(float*)BSPrecisionTimer_fFrequencyMS * elapsed;
     _InterlockedIncrement((volatile long*)BSTAtomicValue_unsigned_int_LowListIndex_Active);
     unsigned int index = *(unsigned int*)g_ProcessLists_qword_2;  // src: GUESS (medium)
-    if (index >= maxIndex)
-        index = 0;  // wrap the index back to start
+    index = index >= maxIndex ? 0 : index;  // wrap the index back to start
     *(unsigned int*)BSTWrappingIndex_unsigned_int_LowListIndex_Wrapper = 0;
     *(char*)LowListIndex_bTimeout = 0;
     *(unsigned int*)g_ProcessLists_qword_2 = index;

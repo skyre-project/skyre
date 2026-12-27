@@ -48,27 +48,45 @@ bhkCharRigidBodyControllerCinfo* bhkCharRigidBodyControllerCinfo::Construct() {
 }
 
 // sub_14109c280  name: bhkCharRigidBodyControllerCinfo::`scalar deleting destructor'  // src: FO4_PDB (bhkCharRigidBodyControllerCinfo::`scalar deleting destructor', vtref sim 0.69)
-// bhkCharRigidBodyControllerCinfo ctor (flag-driven free / release), EH-framed
-bhkCharRigidBodyControllerCinfo* bhkCharRigidBodyControllerCinfo::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
-    SKD_FN(14109c280);
-    try {
-        // primary vtable pointer at offset 0
-        (*(void**)(this)) = bhkCharRigidBodyControllerCinfo_vftable;
-        this->rbInfo = hkBaseObject_vftable;
-        // base class destructor (~bhkCharacterControllerCinfo)
-        this->Destruct();  // src: GUESS (low)
-        if ((flags & 1) == 0)
-            return this;  // src: GUESS (low)
-        if ((flags & 4) != 0) {
-            crt_global_delete(this, 0x130);
-            return this;  // src: GUESS (low)
-        }
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        // MemoryManager::Deallocate(mm, this, aligned=true)
-        MemoryManager_Instance_cbuffer.Deallocate(this, true);  // src: GUESS (low)
-        return this;  // src: GUESS (low)
-    } catch (...) {
-        throw;
+namespace {
+// the base destructor, run after the class's own destructor body
+struct DtorBase_14109c280 {
+    ~DtorBase_14109c280() {
+        ((bhkCharacterControllerCinfo*)this)->Destruct();  // src: GUESS (low)
     }
+};
+// the class's own destructor body: its vtable pointer, then the rigid body member's vtable pointer
+struct DtorBody_14109c280 : DtorBase_14109c280 {
+    ~DtorBody_14109c280() {
+        *(void**)this = bhkCharRigidBodyControllerCinfo_vftable;
+        ((bhkCharRigidBodyControllerCinfo*)this)->rbInfo = hkBaseObject_vftable;
+    }
+};
+}
+
+namespace {
+// what `delete` does with the block: the one-time memory manager init, then Deallocate(block, aligned)
+struct DeleteBlock_14109c280 {
+    static void operator delete(void* block) {
+        if (*(int*)&MemoryManager_Instance_uiinitFence != 2)
+            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
+        MemoryManager_Instance_cbuffer.Deallocate(block, true);  // src: GUESS (low)
+    }
+};
+}
+
+// bhkCharRigidBodyControllerCinfo deleting destructor: class and base destructor chain, then optional free
+// body: MUDCRAB (unmapped/support/bhkCharRigidBodyControllerCinfo_109c280.cpp)
+bhkCharRigidBodyControllerCinfo* bhkCharRigidBodyControllerCinfo::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) noexcept {
+    SKD_FN(14109c280);
+    ((DtorBody_14109c280*)this)->~DtorBody_14109c280();
+    if ((flags & 1) == 0)
+        return this;  // src: GUESS (low)
+    if ((flags & 4) == 0) {
+        // the block goes back through the class's delete (fence check, then Deallocate with aligned = true)
+        delete (DeleteBlock_14109c280*)this;
+        return this;  // src: GUESS (low)
+    }
+    crt_global_delete(this, 0x130);
+    return this;  // src: GUESS (low)
 }

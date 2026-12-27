@@ -187,7 +187,7 @@ struct bhkCharacterController : public NiRefObject {
     static SKD_METHOD bool IsShapeConsideredPenetrating(hkpShape* obj /* src: GUESS (medium) */, bool flag /* src: GUESS (low) */, bool allowIfUnset /* src: GUESS (low) */, unsigned int index /* src: GUESS (medium) */); // sub_141068740
     SKD_METHOD bool CheckGoodPos(void* arg__p, const Struct_141063e80* flags, bool doSecond); // sub_141063e80
     SKD_METHOD void Jump(float a2);                     // sub_1410645e0
-    SKD_METHOD bhkCharacterController* Destruct_141069680(unsigned int flags /* src: GUESS (high) */); // sub_141069680
+    SKD_METHOD bhkCharacterController* Destruct_141069680(unsigned int flags /* src: GUESS (high) */) noexcept; // sub_141069680
     SKD_METHOD float GetRadius();                       // sub_141064690
     SKD_METHOD void UpdateDistanceToTarget(float* pos /* src: GUESS (medium) */, float* obj /* src: GUESS (medium) */); // sub_141064c90
     SKD_METHOD void AdjustLinkedBlockZOffset(float delta /* src: GUESS (low) */); // sub_1410646d0

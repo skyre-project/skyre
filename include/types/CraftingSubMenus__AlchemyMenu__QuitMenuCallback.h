@@ -31,7 +31,7 @@ struct CraftingSubMenus__AlchemyMenu__QuitMenuCallback : public IMessageBoxCallb
     void* subMenu;                            // 10  AlchemyMenu*
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD CraftingSubMenus__AlchemyMenu__QuitMenuCallback* Destruct_14091d9e0(char deleteFlags /* src: GUESS (high) */); // sub_14091d9e0
+    SKD_METHOD CraftingSubMenus__AlchemyMenu__QuitMenuCallback* Destruct_14091d9e0(unsigned int deleteFlags /* src: GUESS (high) */); // sub_14091d9e0
 };
 
 static_assert(sizeof(CraftingSubMenus__AlchemyMenu__QuitMenuCallback) == 0x18, "CraftingSubMenus__AlchemyMenu__QuitMenuCallback layout");

@@ -138,7 +138,7 @@ struct NiNode : public NiAVObject {
     virtual void AttachChild(NiAVObject* child, bool firstAvail); // slot 035
     virtual SKD_METHOD void InsertChildAt(unsigned idx, NiAVObject* child); // slot 036  sub_140ee1c70
     virtual SKD_METHOD long long DetachChild1(NiAVObject* child, void* childOut__p); // slot 037  sub_140ee1d60
-    virtual SKD_METHOD void DetachChild2(NiAVObject* child); // slot 038  sub_140ee1d10
+    virtual __declspec(noinline) void DetachChild2(NiAVObject* child); // slot 038  sub_140ee1d10
     virtual SKD_METHOD void DetachChildAt1(unsigned idx, void* out__p); // slot 039  sub_140ee1f20
     virtual SKD_METHOD void DetachChildAt2(void* idx /* src: GUESS (low) */); // slot 03A  sub_140ee1ed0
     virtual void SetAt1(uint32_t idx, NiAVObject* child, void* childOut); // slot 03B

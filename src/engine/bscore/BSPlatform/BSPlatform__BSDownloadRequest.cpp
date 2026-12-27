@@ -19,9 +19,9 @@ struct Opaque_1412b27b0_block;
 extern "C" char DAT_141ad9298[];
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
-extern "C" void FreeBlockAndNull(void* pp);  // 14010d6a0
+extern "C" void FreeBlockAndNull(void* pp) throw(...);  // 14010d6a0
 extern "C" __int64 BSPlatform_BSAsyncRequestBase_dtor_b35d0(void* self);  // 1412b35d0
-extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
+extern "C" void operator_delete_sized(void* block, unsigned int size) throw(...);  // 1415a743c
 
 // sub_1412b27b0  name: BSPlatformObject::~BSPlatformObject  // src: GUESS (confidence: low) (resets vtable, releases members, frees +0x88 via MemoryManager, then calls base dtor sub_1412b35d0)
 __int64 BSPlatform__BSDownloadRequest::Destruct_1412b27b0() {
@@ -46,32 +46,70 @@ __int64 BSPlatform__BSDownloadRequest::Destruct_1412b27b0() {
     return BSPlatform_BSAsyncRequestBase_dtor_b35d0(this);
 }
 
+namespace {
+// 0x10-byte member at +0xA8 and +0xB8: released by FreeBlockAndNull on its own address
+struct Member16_1412b38c0 {
+    unsigned char unk00[0x10];
+    ~Member16_1412b38c0() { FreeBlockAndNull(this); }
+};
+
+// pointer member at +0xA0 owning a polymorphic object: Reset() clears the field and deletes the object; the destructor deletes it if it is still set
+struct Child_1412b38c0 {
+    PolymorphicObject* ptr00;
+
+    void Reset() {
+        PolymorphicObject* pending = ptr00;
+        if (pending) {
+            ptr00 = nullptr;
+            pending->DeletingDtor(1);
+        }
+    }
+
+    ~Child_1412b38c0() {
+        PolymorphicObject* pending = ptr00;
+        if (pending)
+            pending->DeletingDtor(1);
+    }
+};
+
+// heap block at +0x88: released through the memory manager once it is initialised
+struct Buffer_1412b38c0 {
+    Opaque_1412b27b0_block* ptr00;
+    unsigned char unk08[0x10];
+
+    ~Buffer_1412b38c0() {
+        Opaque_1412b27b0_block* const block = ptr00;
+        if (block) {
+            if (*(int*)&MemoryManager_Instance_uiinitFence != 2)
+                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
+            MemoryManager_Instance_cbuffer.Deallocate(block, false);
+        }
+    }
+};
+
+// the members behind the base part, in declaration order; the destructor releases them in reverse
+struct Tail_1412b38c0 {
+    unsigned char unk00[0x88];  // the base part, released by the base destructor
+    Buffer_1412b38c0 buffer88;
+    Child_1412b38c0 childA0;
+    Member16_1412b38c0 firstA8;
+    Member16_1412b38c0 secondB8;
+
+    ~Tail_1412b38c0() { childA0.Reset(); }
+};
+static_assert(sizeof(Tail_1412b38c0) == 0xC8, "Tail_1412b38c0 layout");
+}
+
 // sub_1412b38c0  name: BSPlatform::BSDownloadRequest::~BSDownloadRequest  // src: EXE (RTTI BSPlatform::BSDownloadRequest; scalar deleting destructor slot 0 of vtbl_141ad9298)
 // BSPlatform::BSDownloadRequest scalar deleting dtor (sub_1412b38c0)
-BSPlatform__BSDownloadRequest* BSPlatform__BSDownloadRequest::Destruct_1412b38c0(char flags /* src: GUESS (medium) */) {
+// body: MUDCRAB (unmapped/support/FreeFunction_12b38c0.cpp)
+BSPlatform__BSDownloadRequest* BSPlatform__BSDownloadRequest::Destruct_1412b38c0(unsigned int flags /* src: GUESS (medium) */) noexcept {
     SKD_FN(1412b38c0);
-    BSPlatform__BSDownloadRequest* self /* src: GUESS (high) */ = this;
-    *(void**)self = BSPlatform_BSDownloadRequest_vftable;
-    char* pendingObj = (char*)self->unkA0;  // src: GUESS (medium)
-    if (pendingObj) {
-        self->unkA0 = 0;
-        ((PolymorphicObject*)pendingObj)->DeletingDtor(1);
-    }
-    FreeBlockAndNull(&((Struct_1412b27b0_this*)self)->unkB8);
-    FreeBlockAndNull(&self->unkA8);
-    char* pendingObj2 = (char*)self->unkA0;  // src: GUESS (medium)
-    if (pendingObj2)
-        ((PolymorphicObject*)pendingObj2)->DeletingDtor(1);
-    Opaque_1412b27b0_block* buffer = (Opaque_1412b27b0_block*)self->unk88;  // src: GUESS (medium)
-    if (buffer) {
-        // lazily initialise the memory manager once before freeing
-        if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-        MemoryManager_Instance_cbuffer.Deallocate(buffer, false);
-    }
-    BSPlatform_BSAsyncRequestBase_dtor_b35d0(self);
+    *(void**)this = BSPlatform_BSDownloadRequest_vftable;
+    ((Tail_1412b38c0*)this)->~Tail_1412b38c0();
+    BSPlatform_BSAsyncRequestBase_dtor_b35d0(this);
     // bit 0 set: scalar deleting destructor frees the object (size 0xc8)
     if (flags & 1)
-        operator_delete_sized(self, 0xc8);
-    return self;
+        operator_delete_sized(this, 0xc8);
+    return this;
 }

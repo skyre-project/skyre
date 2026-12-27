@@ -386,19 +386,28 @@ __int64 bhkSpringAction::ByteSwapStreamData(NiStream* stream /* src: GUESS (medi
 }
 
 // sub_1410c1380  name: bhkSpringAction::~bhkSpringAction  // src: FNV_XBOX_PDB (vtable slot 0x0 of bhkSpringAction, by order between named slots)
-// bhkSpringAction scalar-deleting-style dtor thunk: set vptr, base dtor, counter--, cleanup, optional sized free.
-bhkSpringAction* bhkSpringAction::DeletingDtor_1410c1380(int flag /* src: GUESS (medium) */) {
-    SKD_FN(1410c1380);
-    try {
-        (*(void**)this) = bhkSpringAction_vftable;
-        this->bhkSerializable::Kill();
+namespace {
+// the base (bhkBinaryAction) and the class's own destructor body
+struct ActionBase_1410c1380 {
+    void* vtbl;
+    ~ActionBase_1410c1380() { bhkBinaryAction_dtor_eda80((bhkBinaryAction*)this); }
+};
+struct SpringAction_1410c1380 : ActionBase_1410c1380 {
+    __forceinline ~SpringAction_1410c1380() {
+        vtbl = bhkSpringAction_vftable;
+        ((bhkSpringAction*)this)->bhkSerializable::Kill();
         --g_bhkSpringAction_count;
-        bhkBinaryAction_dtor_eda80(this);
-        if (flag & 1)
-            operator_delete_sized(this, 0x20);
-    } catch (...) {
-        throw;
     }
+};
+}
+
+// bhkSpringAction scalar-deleting-style dtor thunk: set vptr, base dtor, counter--, cleanup, optional sized free.
+// body: MUDCRAB (unmapped/support/BhkSpringAction_10c1380.cpp)
+bhkSpringAction* bhkSpringAction::DeletingDtor_1410c1380(int flag /* src: GUESS (medium) */) noexcept {
+    SKD_FN(1410c1380);
+    ((SpringAction_1410c1380*)this)->~SpringAction_1410c1380();
+    if (flag & 1)
+        operator_delete_sized(this, 0x20);
     return this;
 }
 

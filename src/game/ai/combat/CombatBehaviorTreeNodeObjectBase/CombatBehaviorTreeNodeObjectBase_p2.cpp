@@ -26,24 +26,25 @@ static_assert(sizeof(Struct_1408d0970_entry) == 0x8, "Struct_1408d0970_entry lay
 // Opaque_1408d0970_threadSlot: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1408d0970_threadSlot;
 extern "C" void CombatBehaviorThread_Ascend(void* thread /* src: GUESS (medium) */);  // 140872fa0
-extern "C" void CombatBehaviorThread_SetStatus(void* thread /* src: GUESS (medium) */, void* flag /* src: GUESS (low) */);  // 1408732d0
+extern "C" void CombatBehaviorThread_SetStatus(void* thread /* src: GUESS (medium) */, bool flag /* src: GUESS (low) */);  // 1408732d0
 extern "C" void CombatPath_Update(void* obj /* src: GUESS (medium) */);  // 1408d8da0
 extern "C" char DAT_14369a278[];
+extern "C" __declspec(thread) Opaque_1408d0970_threadSlot* combat_tls6a0;  // TLS slot holding the thread object
 
 // sub_1408d0970  name: CombatBehaviorTreeNodeObjectBase<CombatBehaviorSearchWander>::Update  // src: LE_MAP (by vtable slot, confidence: high: slot 0x4 of CombatBehaviorTreeNode; 40 of 40 other functions with a known name in this slot have it; the LE vtable of the class too)
+// body: MUDCRAB (unmapped/support/Function_8d0970.cpp)
 void CombatBehaviorTreeNodeObjectBase::Update_CombatBehaviorSearchWander(CombatBehaviorThread* owner /* src: GUESS (medium) */) {
     SKD_FN(1408d0970);
     Struct_1408d0970_entry* entry = (Struct_1408d0970_entry*)(*(char**)owner + owner->stackPos);  // src: GUESS (medium)
     CombatPath_Update(entry->unk00);
     unsigned int typeId = entry->unk00->unk14;  // src: GUESS (high)
     if (typeId == 5) {
-        // TLS slot for this thread; 0x6a0 holds the thread object
-        Opaque_1408d0970_threadSlot* threadSlot = (Opaque_1408d0970_threadSlot*)*(char**)(*(char**)((char*)__readgsqword(0x58) + (unsigned long long)*(unsigned int*)g_tls_index * 8) + 0x6A0);  // src: GUESS (medium)
-        CombatBehaviorThread_SetStatus(threadSlot, (char*)1);
+        Opaque_1408d0970_threadSlot* threadSlot = combat_tls6a0;
+        CombatBehaviorThread_SetStatus(threadSlot, true);
         CombatBehaviorThread_Ascend(threadSlot);
         return;
     }
     if ((unsigned int)(typeId - 1) > 2) {
-        CombatBehaviorThread_Ascend(*(char**)(*(char**)((char*)__readgsqword(0x58) + (unsigned long long)*(unsigned int*)g_tls_index * 8) + 0x6A0));
+        CombatBehaviorThread_Ascend(combat_tls6a0);
     }
 }

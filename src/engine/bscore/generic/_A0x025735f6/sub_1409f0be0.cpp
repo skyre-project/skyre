@@ -8,7 +8,8 @@ extern "C" char DAT_141990d38[];
 extern "C" void BShkbHkxDB_ProjectDBData_ReleaseEntryArray(void* p);  // 140383a40
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 
-extern "C" _A0x025735f6__ScriptFoundCallback* sub_1409f0be0(_A0x025735f6__ScriptFoundCallback* self /* src: GUESS (high) */, char flags /* src: GUESS (medium) */) {
+// body: MUDCRAB (unmapped/support/Obj9f0be0.cpp)
+extern "C" _A0x025735f6__ScriptFoundCallback* sub_1409f0be0(_A0x025735f6__ScriptFoundCallback* self /* src: GUESS (high) */, unsigned int flags /* src: GUESS (medium) */) {
     // Vtable is set to the derived class first, then to the base class before the deferred delete.
     *(void**)self = ScriptFoundCallback_vftable;
     BShkbHkxDB_ProjectDBData_ReleaseEntryArray((char*)SCATTER_BODY(&self->scriptNames));  // src: GUESS (low)

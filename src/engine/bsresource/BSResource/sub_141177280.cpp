@@ -1,5 +1,5 @@
-// name: BSResource::InsertKeyLocked  // src: GUESS (confidence: low) (spin-locks owner+0x110 table, inserts key if absent, releases lock, rehash check)
-// sub_141177280: init 192-byte scope object, spin-lock table at a1+0x110, insert key if absent, release scope object.
+// name: BSResource::EntryDB::RemoveEntry  // src: GUESS (confidence: medium) (removes the key's entry under the table's spin-lock; the record path is renewed first)
+// sub_141177280: init the 192-byte record path, renew the key's record, take the spin-lock of the table at a1+0x110, replace the key's entry by the removed mark, rehash check, release the lock, release the record path.
 #include "types/Struct_1411758a0.h"
 #include "types/Struct_140ec9c20.h"
 #include <windows.h>
@@ -20,38 +20,51 @@ struct Opaque_141177280_a3;
 
 extern "C" char* sub_140ec7e70(void* self);  // BSResource::ScopedTableAccess::ScopedTableAccess
 extern "C" void sub_140ec7ee0(void*);
-extern "C" void BSResource_Table_FindOrCreateRecord(void* a1, void* a2, void* a3);  // 140ec83d0: BSResource::Table::FindOrCreateRecord
+extern "C" void BSResource_Table_FindOrCreateRecord(void* a1, void* a2, void* a3) throw(...);  // 140ec83d0: BSResource::Table::FindOrCreateRecord
 extern "C" void** BSResource_EntryDB_FindSlot(Struct_1411758a0* self, void* a2, void* a3);  // 141177850: BSResource::EntryDB::FindSlot
 extern "C" void BSTScatterTable_Rehash_77540(void* self);  // 141177540: BSTScatterTable::Rehash
 extern "C" char DAT_1420d3070[];
 
 namespace {
-struct ScopeGuard {
-    char* o;
-    ~ScopeGuard() { sub_140ec7ee0(o); }
+// the 192-byte record path of a lookup: the constructor and the destructor are the callees at 0xEC7E70 and 0xEC7EE0
+struct RecordPath_141177280 {
+    unsigned char _pad_0[0xC0];
+    RecordPath_141177280() { sub_140ec7e70(this); }
+    ~RecordPath_141177280() { sub_140ec7ee0(this); }
 };
+static_assert(sizeof(RecordPath_141177280) == 0xC0, "RecordPath_141177280 layout");
 }
 
-extern "C" long long sub_141177280(Struct_141177280_owner* owner /* src: GUESS (low) */, Struct_140ec9c20* key /* src: GUESS (low) */, Opaque_141177280_a3* a3) {
-    char scope[192];  // src: GUESS (medium) 192-byte scope object
-    sub_140ec7e70(scope);
-    BSResource_Table_FindOrCreateRecord(scope, key, a3);
-    ScopeGuard guard{scope};  // src: GUESS (low)
-    Struct_1411758a0* lockTable = (Struct_1411758a0*)&owner->unk110;  // src: GUESS (medium) spin-lock table
-    unsigned int spinCount = 0;  // src: GUESS (medium) backoff counter
-    // spin-lock: CAS the flag at +0x1C from 0 to 0x80000000, back off after 10000 tries
-    while (_InterlockedCompareExchange((volatile long*)&lockTable->unk1C, 0x80000000, 0)) {
-        if (spinCount >= 0x2710) {
-            Sleep(1u);
-        } else {
-            ++spinCount;
+namespace {
+// takes the spin-lock word at +0x1C of a table: no pause at first, then a millisecond at a time once 10000 tries have failed
+void AcquireTableLock_141177280(Struct_1411758a0* table) {
+    unsigned int attempts = 0;  // src: GUESS (medium) backoff counter
+    bool acquired = false;
+    while (!acquired) {
+        // the lock word is shared between threads
+        if (_InterlockedCompareExchange((volatile long*)&table->unk1C, 0x80000000, 0) == 0) {
+            acquired = true;
+        } else if (attempts < 0x2710) {
+            ++attempts;
             Sleep(0);
+        } else {
+            Sleep(1u);
         }
     }
+}
+}
+
+// body: MUDCRAB (bssystem/DBTraits_246ef0.cpp)
+extern "C" int sub_141177280(Struct_141177280_owner* owner /* src: GUESS (low) */, Struct_140ec9c20* key /* src: GUESS (low) */, Opaque_141177280_a3* a3) throw(...) {
+    RecordPath_141177280 path;  // src: GUESS (medium) 192-byte scope object
+    BSResource_Table_FindOrCreateRecord(&path, key, a3);
+    Struct_1411758a0* lockTable = (Struct_1411758a0*)&owner->unk110;  // src: GUESS (medium) spin-lock table
+    AcquireTableLock_141177280(lockTable);
     void** slot = BSResource_EntryDB_FindSlot(lockTable, key, g_BSResource_QTombstone_deadbeef);  // src: GUESS (medium) table slot for key
     if (slot && g_BSResource_QTombstone_deadbeef != (char*)*slot) {
         *slot = g_BSResource_QTombstone_deadbeef;
-        unsigned int count = lockTable->unk0C + 1;  // src: GUESS (low) element count
+        unsigned int count = lockTable->unk0C;  // src: GUESS (low) element count
+        ++count;
         lockTable->unk0C = count;
         --lockTable->unk10;
         unsigned int capacity = lockTable->unk08;  // src: GUESS (low) table capacity

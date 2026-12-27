@@ -53,7 +53,7 @@ struct CombatPathT_Generic_FindAttackLocation_Standard_None : public CombatPathT
     SKD_METHOD unsigned int ValidateTarget();           // sub_140890920
     SKD_METHOD void* UpdatePathingRequest();            // sub_140890990
     SKD_METHOD void* CloneRequest();                    // sub_140890ac0
-    SKD_METHOD unsigned long long* Destruct_140890c50(char flags /* src: GUESS (medium) */); // sub_140890c50
+    __declspec(noinline) unsigned long long* Destruct_140890c50(unsigned int flags /* src: GUESS (medium) */) noexcept; // sub_140890c50
 };
 
 static_assert(sizeof(CombatPathT_Generic_FindAttackLocation_Standard_None) == 0x88, "CombatPathT_Generic_FindAttackLocation_Standard_None layout");

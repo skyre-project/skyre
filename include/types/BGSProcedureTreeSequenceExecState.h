@@ -46,7 +46,7 @@ struct BGSProcedureTreeSequenceExecState : public BGSTypedItem {
     uint8_t nodeIndex[8];                     // 10  std::uint8_t [0x8]  // src: FO4_PDB (confidence: medium) BGSProcedureTreeSequenceExecState::iNodeIndex (old: unk10)
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BGSProcedureTreeSequenceExecState* DeletingDtor(unsigned int freeFlags /* src: GUESS (medium) */);       // sub_1404590c0
+    SKD_METHOD BGSProcedureTreeSequenceExecState* DeletingDtor(unsigned int freeFlags /* src: GUESS (medium) */) noexcept;  // sub_1404590c0
     SKD_METHOD long long SaveGame(BGSSaveGameBuffer* apSaveGameBuffer /* name src: FO4_PDB */, CustomActorPackageData* apCustomData /* name src: FO4_PDB */ /* src: GUESS (low) */); // sub_14048b5f0
     SKD_METHOD void LoadGame(BGSLoadGameBuffer* apLoadGameBuffer /* name src: FO4_PDB */, CustomActorPackageData* apCustomData /* name src: FO4_PDB */); // sub_14048b640
 };

@@ -2,7 +2,7 @@
 // Releases a 16-byte element array at owner[0] (count at +0x10), then runs the holder finalizers.
 #include "types/_nested.h"
 #include "skd_ints.h"
-extern "C" long long sub_1414c7a60(void* elem);  // BSScript::Internal::CallFrame::ReleaseOwnedRefs
+extern "C" void sub_1414c7a60(void* elem);  // BSScript::Internal::CallFrame::ReleaseOwnedRefs
 extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
 extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0: BSTArrayBase::FreeBuffer
 extern "C" void BSTArrayHeapAllocator_dtor(void* self);  // 140ce0f30

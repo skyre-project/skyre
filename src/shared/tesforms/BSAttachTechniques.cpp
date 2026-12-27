@@ -67,22 +67,27 @@ void BSAttachTechniques::KillAll() {
 // sub_140fe0410  name: BSAttachTechniques::GetTechnique  // src: FO4_PDB (?GetTechnique@BSAttachTechniques@@YAPEAVBSAttachTechnique@1@AEAVBSFixedString@@@Z, best candidate within its source file (tools: small pool), confidence: medium: score 9.3, 6.4 above the next one)
 // sub_140fe0410 -- lookup in the global scatter table (entries 24 bytes {key, val, next}): return value for *pkey or 0.
 // static
+// body: MUDCRAB (unmapped/support/ScatterTable_fe0410.cpp)
 void* BSAttachTechniques::GetTechnique(unsigned long long* keyPtr /* src: GUESS (high) */) {
     SKD_FN(140fe0410);
     Opaque_140fe0410_result* result = 0;  // src: GUESS (high)
     unsigned hash;  // src: GUESS (medium)
     // hash of the key selects the bucket (sub_140ce25f0 is CRC32 SizeOf64 per known names)
     BSCRC32_CRC_8Bytes(&hash, *keyPtr);
-    if ((*(Ent**)&g_BSAttachTechniques_ptr_2) != 0) {
-        Ent* entry = &(*(Ent**)&g_BSAttachTechniques_ptr_2)[((*(unsigned*)&g_BSAttachTechniques_qword) - 1) & hash];  // src: GUESS (high)
-        if (entry->next != 0) {
-            Ent* sentinel = g_BSAttachTechniques_ptr;  // src: GUESS (medium)
-            // walk the chain until the key matches or we hit the sentinel
-            while (entry->key != *keyPtr) {
-                entry = entry->next;
-                if (entry == sentinel) return 0;
-            }
-            result = (Opaque_140fe0410_result*)entry->val;
+    Ent* table = *(Ent**)&g_BSAttachTechniques_ptr_2;
+    if (table) {
+        Ent* entry = &table[((*(unsigned*)&g_BSAttachTechniques_qword) - 1) & hash];  // src: GUESS (high)
+        if (entry->next) {
+            // follow the chain until the key matches or the sentinel ends it
+            bool found = false;
+            do {
+                if (entry->key == *keyPtr) {
+                    result = (Opaque_140fe0410_result*)entry->val;
+                    found = true;
+                } else {
+                    entry = entry->next;
+                }
+            } while (!found && entry != g_BSAttachTechniques_ptr);
         }
     }
     return result;

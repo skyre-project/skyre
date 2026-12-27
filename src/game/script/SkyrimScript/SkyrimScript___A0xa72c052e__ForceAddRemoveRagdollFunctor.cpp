@@ -266,7 +266,7 @@ __int64 SkyrimScript___A0xa72c052e__ForceAddRemoveRagdollFunctor::sub_140a43bf0(
 }
 
 // sub_140a50fc0  name: SkyrimScript::`anonymous namespace'::ForceAddRemoveRagdollFunctor::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of SkyrimScript::DelayFunctor; the LE vtable of the class has the same number of slots and this function there; 8 of 8 other sourced functions in this slot have the name)
-SkyrimScript___A0xa72c052e__ForceAddRemoveRagdollFunctor* SkyrimScript___A0xa72c052e__ForceAddRemoveRagdollFunctor::Reset(char flags /* src: GUESS (low) */) {
+SkyrimScript___A0xa72c052e__ForceAddRemoveRagdollFunctor* SkyrimScript___A0xa72c052e__ForceAddRemoveRagdollFunctor::Reset(unsigned int flags /* src: GUESS (low) */) {
     SKD_FN(140a50fc0);
     // Release the refcounted object in slot 3; destroy it when the count drops to zero.
     BSScript__IVirtualMachine* refObj = (BSScript__IVirtualMachine*)this->vm;  // src: GUESS (medium)

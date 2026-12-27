@@ -296,9 +296,9 @@ struct TagScope_1402b79e0 {
 };
 }
 struct ExtraDataList;
-extern "C" char* sub_140ebb430(char* a);
-extern "C" void sub_140ebb440(void* self);
-extern "C" void sub_1402b9b90(void* self, void* obj);
+extern "C" char* sub_140ebb430(void* self, void* data) throw(...);
+extern "C" void sub_140ebb440(void* self) throw(...);
+extern "C" void sub_1402b9b90(void* self, void* obj) throw(...);
 namespace {
 struct Guard {
     char buf[8];
@@ -690,21 +690,26 @@ void TESObjectCELL::UpdateReferences() {
     }
 }
 
+namespace {
+// scope for the pending object: sub_140ebb430 on entry, sub_140ebb440 (its destructor) on exit
+struct Guard_1402b7bc0 {
+    char buf[8];
+    explicit Guard_1402b7bc0(void* data) { sub_140ebb430(this, data); }
+    ~Guard_1402b7bc0() throw(...) { sub_140ebb440(this); }
+};
+}
+
 // sub_1402b7bc0  name: TESForm::ProcessPendingObject  // src: GUESS (confidence: low) (reads and clears a pointer at +0x140, runs a guarded callee on it, no named callers)
 // sub_1402b7bc0: if this->+0x140 is set, run sub_140ebb430/sub_1402b9b90 under a guard, then clear this->+0x140.
+// body: MUDCRAB (unmapped/support/FreeFunction_2b7bc0.cpp)
 void TESObjectCELL::ProcessPendingObject() {
     SKD_FN(1402b7bc0);
     if (this) {
         Opaque_1402b7bc0_pending* pending = (Opaque_1402b7bc0_pending*)this->visibilityDataHandle;  // src: GUESS (medium) pointer stored at +0x140
         if (pending) {
-            {
-                // Guard scopes the sub_140ebb430 call so its destructor runs before the clear below
-                Guard guard;  // src: GUESS (medium)
-                ((char* (*)(void*, void*))sub_140ebb430)(&guard, pending);
-                sub_1402b9b90(this, pending);
-            }
-            this->visibilityDataHandle = 0;
-            return;
+            // the guard runs sub_140ebb430 now and sub_140ebb440 when this block ends, so the clear below comes after it
+            Guard_1402b7bc0 guard(pending);  // src: GUESS (medium)
+            sub_1402b9b90(this, pending);
         }
     }
     this->visibilityDataHandle = 0;

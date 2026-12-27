@@ -14,7 +14,7 @@
 extern "C" void sub_1408ddef0(void* self, BGSSaveGameBuffer*);
 extern "C" void BGSSaveGameBuffer_WriteRefHandle(BGSSaveGameBuffer* stream, void* src, int flags);  // 14017ad80
 extern "C" void BGSWorldLocation_SaveGame(void* a, BGSSaveGameBuffer* b);  // 1402a1070
-extern "C" void BGSSaveGameBuffer_SaveDataEndian(char* buf, const void* src, unsigned n);  // 140639f00
+extern "C" void BGSSaveGameBuffer_SaveDataEndian(BGSSaveGameBuffer* buf, const void* src, unsigned n, unsigned elemSize, unsigned flags);  // 140639f00
 extern "C" void BGSWorldLocation_LoadGame(CombatPath* a, BGSLoadGameBuffer* b);  // 1402a10c0
 extern "C" char* PathingStreamSaveGame_ctor(char* a, char* b);  // 1407ac290
 extern "C" void PathingStreamSaveGame_dtor(void** a);  // 1407ac2b0
@@ -136,14 +136,15 @@ void* CombatPathT::GetRequest_CombatPathingGoalPolicyFindCover() {
 
 // sub_1408db1a0  name: CombatPathRequestLanding::SaveGame  // src: LE_MAP (order: between 1408db0f0 and 1408db240, callees or strings agree)
 // sub_1408db1a0: call sub_1408ddef0(this), push this->[+8] via sub_14017ad80, then copy three 4-byte fields via sub_140639f00.
+// body: MUDCRAB (unmapped/support/Obj8db1a0.cpp)
 void CombatPathT::Save(BGSSaveGameBuffer* stream /* src: GUESS (medium) */) {
     SKD_FN(1408db1a0);
     sub_1408ddef0(this, stream);
     int savedValue = this->_refCount;  // src: GUESS (medium) field at +8 is written first
     BGSSaveGameBuffer_WriteRefHandle(stream, &savedValue, 0);
-    stream->SaveDataEndian(&this->unk0C, 4u);
-    stream->SaveDataEndian(&this->actor, 4u);
-    stream->SaveDataEndian(&this->state, 4u);
+    BGSSaveGameBuffer_SaveDataEndian(stream, &this->unk0C, 4u, 4u, 0u);
+    BGSSaveGameBuffer_SaveDataEndian(stream, &this->actor, 4u, 4u, 0u);
+    BGSSaveGameBuffer_SaveDataEndian(stream, &this->state, 4u, 4u, 0u);
 }
 
 // sub_1408db7a0  name: CombatPathT::CopyFieldTo  // src: GUESS (confidence: low) (calls a helper on self, then passes self+8 by address to a helper on ctx; the purpose is inferred fr)

@@ -281,34 +281,43 @@ void BGSProcedureBase::SetParameterListToPointerMode(char* aPackageDataList /* n
     }
 }
 
+namespace {
+// the 0x10-byte validator that sub_14044d790 builds from the two context pointers
+struct Validator_14045bf20 {
+    unsigned char unk00[0x10];  // 00
+    Validator_14045bf20(Struct_14045bf20_records* ctx) {
+        sub_14044d790((char*)this, (char*)ctx->unk00, (char*)ctx->unk08);
+    }
+};
+static_assert(sizeof(Validator_14045bf20) == 0x10, "Validator_14045bf20 size");
+}
+
 // sub_14045bf20  name: BGSProcedureBase::Validate  // src: LE_MAP (?Validate@BGSProcedureBase@@UBE_NAAVBGSProcessContext@@@Z, matched by vtable slot 0x6 of BGSProcedureBase +66 more)
 // sub_14045bf20: iterate a1's entries, calling a vfunc on each and a 0x28 vfunc on the resolved object; returns the final success flag.
-unsigned int BGSProcedureBase::Validate(void** arContext /* name src: FO4_PDB */ /* src: GUESS (low) */) {
+// body: MUDCRAB (unmapped/support/BGSProcedureBase_45bf20.cpp)
+bool BGSProcedureBase::Validate(void** arContext /* name src: FO4_PDB */ /* src: GUESS (low) */) {
     SKD_FN(14045bf20);
     Struct_14045bf20_records* records = (Struct_14045bf20_records*)*arContext;  // src: GUESS (low) -- record pointer read from *a2
-    unsigned entryCount = this->parameters.size;  // src: GUESS (medium) -- loop bound from unk18
-    bool allOk = true;  // src: GUESS (medium) -- final success flag
+    const unsigned count = this->parameters.size;  // src: GUESS (medium) -- loop bound from unk18
+    bool valid = true;  // src: GUESS (medium) -- final success flag
     Struct_14044bcd0* resolver = (Struct_14044bcd0*)records->unk10;  // src: GUESS (low) -- passed as the first arg of sub_14044bcd0
-    char* local[3];  // src: GUESS (low) -- 3-slot scratch passed to sub_14044d790
-    sub_14044d790((char*)local, (char*)records->unk00, (char*)records->unk08);
-    unsigned i = 0;  // src: GUESS (high) -- loop index over entryCount
-    for (i = 0; i < entryCount; i = i + 1) {
+    Validator_14045bf20 local(records);  // src: GUESS (low) -- 0x10-byte validator, built by sub_14044d790
+    for (unsigned i = 0; i < count; ++i) {
         if (((bool (*)(void*, unsigned))(*(const BGSProcedureBase_vtbl**)this)->GetParamRequired)(this, i)) {
             char* entry = (char*)&((Struct_14045bf20_parameters_el*)(*(void**)&this->parameters))[(size_t)i];  // src: GUESS (medium) -- 8-byte entry at index i
-            void* resolved;  // src: GUESS (medium) -- object to test with the 0x28 vfunc
-            if (this->parametersPointerMode)
-                resolved = *(void**)entry;
-            else
-                resolved = (void*)BGSPackageDataList_GetByUID(resolver, *(unsigned char*)entry);
-            if (resolved && ((bool (*)(void *, void *))(*(const IPackageData_vtbl**)resolved)->Validate)(resolved, local)) {
-                allOk = true;
+            // src: GUESS (medium) -- object to test with the 0x28 vfunc
+            void* resolved = this->parametersPointerMode
+                ? *(void**)entry
+                : (void*)BGSPackageDataList_GetByUID(resolver, *(unsigned char*)entry);
+            if (resolved && ((bool (*)(void *, void *))(*(const IPackageData_vtbl**)resolved)->Validate)(resolved, &local)) {
+                valid = true;
             } else {
-                allOk = false;
-                i = entryCount;  // stops the loop early on failure
+                valid = false;
+                i = count;  // stops the loop early on failure
             }
         }
     }
-    return (unsigned int)(bool)(allOk);
+    return valid;
 }
 
 // sub_14045bfe0  name: BGSProcedureBase::ValidateExecState  // src: LE_MAP (?ValidateExecState@BGSProcedureBase@@UBE_NABVIProcedureTreeExecState@@@Z, matched by vtable slot 0x7 of BGSProcedureBase +61 more)

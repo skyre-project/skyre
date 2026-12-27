@@ -91,37 +91,47 @@ NiObject* NiPSysCylinderEmitter::CreateClone(void* cloningProcess /* src: GUESS 
     return (NiObject*)(clone);
 }
 
+namespace {
+// one stream transfer of a value: the byte count is a local set here, and the transferred count moves the stream position
+template <class T>
+__forceinline void ReadValue_140f9f3e0(NiBinaryStream* binary, T& value) {
+    unsigned int componentSize = sizeof(T);
+    binary->_absoluteCurrentPos += ((unsigned int (*)(void*, void*, unsigned int, unsigned int*, unsigned int))binary->_readFn)(binary, &value, sizeof(T), &componentSize, 1);
+}
+}
+
 // sub_140f9f3e0  name: NiPSysCylinderEmitter::LoadBinary  // src: FO4_PDB (NiPSysCylinderEmitter::LoadBinary, vttail_end sim 0.71)
 // sub_140f9f3e0: calls sub_140fc0310, then two stream write-fn calls accumulating into the stream's current position for a1+0x78 and a1+0x7c.
-int NiPSysCylinderEmitter::SaveBinary_140f9f3e0(NiStream* stream /* src: GUESS (medium) */) {
+// body: MUDCRAB (gamebryo/niparticle/NiPSysCylinderEmitter_f9f3e0.cpp)
+void NiPSysCylinderEmitter::SaveBinary_140f9f3e0(NiStream* stream /* src: GUESS (medium) */) {
     SKD_FN(140f9f3e0);
     this->NiPSysVolumeEmitter::LoadBinary(stream);
-    NiBinaryStream* binStream = stream->iStr;
-    int len = 4;  // src: GUESS (low)
-    int written = ((int (*)(void*, void*, int, int*, int))binStream->_readFn)(binStream, &this->emitterRadius, 4, &len, 1);  // src: GUESS (low)
-    len = 4;
-    *(int*)&binStream->_absoluteCurrentPos += written;
-    NiBinaryStream* binStream2 = stream->iStr;
-    int written2 = ((int (*)(void*, void*, int, int*, int))binStream2->_readFn)(binStream2, &this->emitterHeight, 4, &len, 1);  // src: GUESS (low)
-    *(int*)&binStream2->_absoluteCurrentPos += written2;
-    return written2;  // src: GUESS (low)
+    ReadValue_140f9f3e0(stream->iStr, this->emitterRadius);
+    ReadValue_140f9f3e0(stream->iStr, this->emitterHeight);
+}
+
+namespace {
+// writes one field to the output stream with its own byte count and advances the stream position by the bytes written
+template <class T>
+int WriteValue_140f9f490(NiBinaryStream* oStream, const T& value) {
+    int byteCount = sizeof(T);
+    int written = (((int (*)(void*, const void*, int, int*, int))oStream->_writeFn))(oStream, &value, sizeof(T), &byteCount, 1);  // src: GUESS (medium)
+    *(int*)&oStream->_absoluteCurrentPos += written;
+    return written;
+}
 }
 
 // sub_140f9f490  name: NiPSysCylinderEmitter::SaveBinary  // src: LE_MAP (?SaveBinary@NiPSysCylinderEmitter@@UAEXAAVNiStream@@@Z, LE matcher vttail_end candidate, its LE name = the FO4 name (exact key); FO4 side agrees: FO4 candidate rank 1)
 // Two vtable-dispatched reads of 4 bytes at this+0x78 / this+0x7C, each accumulated into the source object's +8 counter; returns the second result.
+// body: MUDCRAB (gamebryo/niparticle/NiPSysCylinderEmitter_f9f490.cpp)
 int NiPSysCylinderEmitter::LoadBinary_140f9f490(NiStream* kStream /* name src: FO4_PDB */) {
     SKD_FN(140f9f490);
     this->NiPSysVolumeEmitter::SaveBinary(kStream);
     // oStr is NiBinaryStream (incomplete here); accessed as raw bytes
     NiBinaryStream* oStream = kStream->oStr;  // src: GUESS (medium)
-    int byteCount = 4;  // src: GUESS (medium)
-    int result = (((int (*)(void*, void*, int, int*, int))oStream->_writeFn))(oStream, &this->emitterRadius, 4, &byteCount, 1);  // src: GUESS (medium)
-    byteCount = 4;
-    *(int*)&oStream->_absoluteCurrentPos += result;
+    WriteValue_140f9f490(oStream, this->emitterRadius);
     oStream = kStream->oStr;
-    int result2 = (((int (*)(void*, void*, int, int*, int))oStream->_writeFn))(oStream, &this->emitterHeight, 4, &byteCount, 1);  // src: GUESS (medium)
-    *(int*)&oStream->_absoluteCurrentPos += result2;
-    return result2;  // src: GUESS (low)
+    return WriteValue_140f9f490(oStream, this->emitterHeight);  // src: GUESS (low)
 }
 
 // sub_140f9f520  name: NiPSysCylinderEmitter::IsEqual  // src: FO4_PDB (NiPSysCylinderEmitter::IsEqual, vttail_end sim 0.96)

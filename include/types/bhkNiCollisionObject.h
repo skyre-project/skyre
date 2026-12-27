@@ -111,7 +111,7 @@ struct bhkNiCollisionObject : public NiCollisionObject {
     virtual void ClearVelocities();                     // slot 02D  signature unknown
     virtual char SetMotionType(int state, NiObject* object, bool update); // slot 02E  signature: slot_sigs.csv (sigunify)
     virtual SKD_METHOD bool QKeyframe();                // slot 02F  sub_14106b110
-    virtual void QIncludedInSkeleton();                 // slot 030  signature unknown
+    virtual unsigned char QIncludedInSkeleton();        // slot 030  retail: result in al, tested by ForceNoSync
 
     // flat union member was: const bhkNiCollisionObject_vtbl* vtbl;        // classhdr: vtable access
 

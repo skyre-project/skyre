@@ -31,7 +31,7 @@ struct CraftingSubMenus__SmithingMenu__SmithingConfirmCallback : public IMessage
     void* subMenu;                            // 10  SmithingMenu*
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD CraftingSubMenus__SmithingMenu__SmithingConfirmCallback* Destruct_14091da40(char freeFlags /* src: GUESS (medium) */); // sub_14091da40
+    SKD_METHOD CraftingSubMenus__SmithingMenu__SmithingConfirmCallback* Destruct_14091da40(unsigned int freeFlags /* src: GUESS (medium) */) noexcept; // sub_14091da40
 };
 
 static_assert(sizeof(CraftingSubMenus__SmithingMenu__SmithingConfirmCallback) == 0x18, "CraftingSubMenus__SmithingMenu__SmithingConfirmCallback layout");

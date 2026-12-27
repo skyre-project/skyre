@@ -37,7 +37,7 @@ struct BSTAnimationGraphDataChannel {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BSTAnimationGraphDataChannel* DeletingDtor_Actor_Float_ActorCopyGraphVariableChannel(unsigned int deleteFlags /* src: GUESS (medium) */); // sub_14021f070
-    SKD_METHOD unsigned int PollChannelUpdateImpl_Actor_Float_ActorCopyGraphVariableChannel(unsigned char flag /* src: GUESS (medium) */); // sub_14021fca0
+    SKD_METHOD void PollChannelUpdateImpl_Actor_Float_ActorCopyGraphVariableChannel(bool flag /* src: GUESS (medium) */); // sub_14021fca0
     SKD_METHOD BSTAnimationGraphDataChannel* DeletingDtor_Actor_Float_ActorWardHealthChannel(unsigned int deleteFlags /* src: GUESS (medium) */); // sub_1405c2890
     SKD_METHOD unsigned int PollChannelUpdateImpl_Actor_Float_ActorWardHealthChannel(bool flag /* src: GUESS (low) */); // sub_1405c2f50
     SKD_METHOD BSTAnimationGraphDataChannel* DeletingDtor_Actor_Int_ActorWantBlockChannel(unsigned int deleteFlags /* src: GUESS (high) */); // sub_1406bbd50
@@ -52,7 +52,7 @@ struct BSTAnimationGraphDataChannel {
     SKD_METHOD BSTAnimationGraphDataChannel* DeletingDtor_Actor_Float_ActorTurnDeltaChannel(unsigned int deleteFlags /* src: GUESS (medium) */); // sub_1406bc020
     SKD_METHOD BSTAnimationGraphDataChannel* DeletingDtor_Actor_Float_ActorWeaponSpeedChannel(unsigned int flags /* src: GUESS (medium) */); // sub_1406bc070
     SKD_METHOD BSTAnimationGraphDataChannel* DeletingDtor_Actor_Bool(unsigned int deleteFlags /* src: GUESS (medium) */); // sub_1406bc0c0
-    SKD_METHOD unsigned long long PollChannelUpdateImpl_Actor_Int_ActorWantBlockChannel(unsigned char arg /* src: GUESS (low) */); // sub_1406c06c0
+    SKD_METHOD void PollChannelUpdateImpl_Actor_Int_ActorWantBlockChannel(bool flag /* src: GUESS (low) */); // sub_1406c06c0
     SKD_METHOD unsigned int PollChannelUpdateImpl_Actor_Float_ActorDirectionChannel(unsigned char flag /* src: GUESS (medium) */); // sub_1406c0700
     SKD_METHOD unsigned int PollChannelUpdateImpl_Actor_Float_ActorLeftWeaponSpeedChannel(unsigned char flag /* src: GUESS (low) */); // sub_1406c0750
     SKD_METHOD unsigned long long PollChannelUpdateImpl_Actor_Float_ActorPitchChannel(unsigned char flag /* src: GUESS (low) */); // sub_1406c07a0

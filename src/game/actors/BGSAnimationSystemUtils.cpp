@@ -88,7 +88,7 @@ struct TagScope {
 }
 // Opaque_1407d7ac0_self: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1407d7ac0_self;
-extern "C" void sub_1407d7aa0();
+extern "C" void sub_1407d7aa0(char* a);
 extern "C" void sub_1407dbdc0(char* a1);
 struct AIProcess;
 struct BSAnimationGraphManager;
@@ -213,16 +213,16 @@ void BGSAnimationSystemUtils::InitSDM() {
 // sub_1407d9aa0  name: BGSAnimationSystemUtils::KillSDM  // src: FO4_PDB (?KillSDM@BGSAnimationSystemUtils@@YAXXZ, matched within its source file (tools: small pool), confidence: medium: score 13.0, gap 11.3)
 // sub_1407d9aa0: save TLS tag word (+0x768) as 0x3a, release guarded globals via vtable/callees, restore tag, return.
 // static
+// body: MUDCRAB (unmapped/support/FreeFunction_7d9aa0.cpp)
 void BGSAnimationSystemUtils::KillSDM() {
     SKD_FN(1407d9aa0);
-    // Save the TLS tag and set it to 0x3a for the duration of the releases.
-    unsigned* tagPtr = &core1_tlsAllocTag;  // src: GUESS (medium)
-    Opaque_1407d7ac0_self* guardA = (Opaque_1407d7ac0_self*)(*(void**)&g_BGSAnimationSystemUtils_InitSDM_ptr_2);  // src: GUESS (medium)
-    unsigned savedTag = *tagPtr;  // src: GUESS (high)
-    *tagPtr = 0x3a;
-    // Pattern: call the release (vtable slot 0, arg 0) if set, then clear the global.
-    if (guardA) {
-        sub_1407d7aa0();
+    // Allocation tag 0x3a is active for the releases below; restored on exit.
+    TagScope guard(0x3a);
+
+    // Pattern: call the release with the global's value if set, then clear the global.
+    char* release = g_BGSAnimationSystemUtils_InitSDM_ptr_2;
+    if (release) {
+        sub_1407d7aa0(release);
         (*(void**)&g_BGSAnimationSystemUtils_InitSDM_ptr_2) = 0;
     }
     if ((*(void**)&g_pBSTObjectDictionary_2)) {
@@ -263,7 +263,6 @@ void BGSAnimationSystemUtils::KillSDM() {
             (*(void**)&g_pAnimationFileManagerSingleton) = 0;
         }
     }
-    *tagPtr = savedTag;
 }
 
 // sub_1407da500  name: BGSAnimationSystemUtils::RequestAnimationSet  // src: LE_MAP (?RequestAnimationSet@BGSAnimationSystemUtils@@YAIABVBSFixedStringCI@@ABVBSAnimationGraphManager@@IW4AnimationSetRequestPriority@1@P6AXIAAV?$BSTArray@V?$BSTSmartPointer@V?$Entry@PAVDBData@BShkbHkxDB@@UCArgs@?$EntryDBTraits@UDBTraits@BShkbHkxDB@@V?$EntryDB@UDBTraits@BShkbHkxDB@@@BSResource@@@BSResource@@@BSResource@@UHandleOPol@?$EntryDBTraits@UDBTraits@BShkbHkxDB@@V?$EntryDB@UDBTraits@BShkbHkxDB@@@BSResource@@@2@@@VBSTArrayHeapAllocator@@@@PAX@Z4AAVBSSpinLock@@_N@Z, best candidate within its source file (tools: small pool), confidence: medium: score 8.8, 6.5 above the next one)

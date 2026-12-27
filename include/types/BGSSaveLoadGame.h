@@ -54,7 +54,7 @@ struct BGSSaveLoadGame {
     SKD_METHOD bool HasReferenceChangedCells(unsigned id); // sub_140616910
     SKD_METHOD void ClearForm(TESForm* apForm /* name src: FO4_PDB */); // sub_140617df0
     SKD_METHOD void ClearFormID(unsigned formKey /* src: GUESS (low) */); // sub_140617f20
-    SKD_METHOD unsigned int GetChangedFormID(unsigned long long key /* src: GUESS (medium) */); // sub_1406180b0
+    SKD_METHOD unsigned int GetChangedFormID(unsigned int key /* src: GUESS (medium) 32-bit form key */); // sub_1406180b0
     SKD_METHOD unsigned GetConvertedFormID(unsigned handle /* src: GUESS (medium) */); // sub_1406181c0
     SKD_METHOD char LoadForm(TESForm* form /* src: GUESS (medium) */, BGSLoadFormBuffer* loadCtx /* src: GUESS (low) */); // sub_140616160
     SKD_METHOD void CleanupExpiredData();               // sub_1406170c0

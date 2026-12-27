@@ -33,74 +33,77 @@ struct Table {
     Entry* entries;
 };
 
-__forceinline void Insert(Table* t, const Entry* src) {
-    unsigned h;
-    BSCRC32_CRC_8Bytes(&h, src->key);
-    Entry* entries = t->entries;
-    if (!entries)
-        return;
-    unsigned mask = t->capacity - 1;
-    Entry* bucket = &entries[h & (unsigned long long)mask];
-    if (!bucket->next) {
-        *bucket = *src;
-        bucket->next = t->sentinel;
-        --t->freeCount;
-        return;
-    }
-    Entry* fe = 0;
+// the free-slot search (their GetNewEntry): walks the free cursor down and returns the first empty slot
+__forceinline Entry* GetNewEntry_14044b180(Table* t, Entry* entries) {
+    Entry* found = 0;
     unsigned freeCount = t->freeCount;
     if (freeCount) {
-        unsigned last = t->lastFree;
+        unsigned mask = t->capacity - 1;
         do {
-            last = (last - 1) & mask;
-            t->lastFree = last;
-            Entry* c = &entries[last];
-            fe = c->next ? 0 : c;
-        } while (!fe);
+            t->lastFree = (t->lastFree - 1) & mask;
+            Entry* candidate = &entries[t->lastFree];
+            if (!candidate->next)
+                found = candidate;
+        } while (!found);
         t->freeCount = freeCount - 1;
     }
-    unsigned hb;
-    BSCRC32_CRC_8Bytes(&hb, bucket->key);
-    Entry* home = &entries[hb & (unsigned long long)(t->capacity - 1)];
-    if (bucket == home) {
-        memcpy_s(fe, sizeof(Entry), src, sizeof(Entry));
-        fe->next = bucket->next;
-        bucket->next = fe;
-    } else {
-        Entry* prev = home;
-        while (prev->next != bucket)
-            prev = prev->next;
-        memcpy_s(fe, sizeof(Entry), bucket, sizeof(Entry));
-        prev->next = fe;
-        *bucket = *src;
-        bucket->next = t->sentinel;
-    }
+    return found;
 }
 }
 
+// body: MUDCRAB (unmapped/support/FreeFunction_44b180.cpp)
 extern "C" void sub_14044b180(Table* t) {
     unsigned oldCap = t->capacity;
     Entry* old = t->entries;
-    unsigned newCap = oldCap * 2;
-    if (!oldCap)
-        newCap = 8;
+    unsigned newCap = oldCap ? oldCap * 2 : 8;
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Entry* entries = (Entry*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, (unsigned long long)newCap * sizeof(Entry), 0, 0);
+    Entry* entries = (Entry*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sizeof(Entry) * newCap, 0, 0);
     t->entries = entries;
     t->capacity = newCap;
     t->freeCount = newCap;
     t->lastFree = newCap;
     if (entries) {
-        for (unsigned n = newCap; n; --n, ++entries)
-            entries->next = 0;
+        Entry* init = entries;
+        for (unsigned i = newCap; i != 0; --i) {
+            init->next = 0;
+            ++init;
+        }
     }
     if (old) {
         Entry* src = old;
-        while (oldCap) {
-            --oldCap;
-            if (src->next)
-                Insert(t, src);
+        while (oldCap--) {
+            if (src->next) {
+                unsigned h;
+                BSCRC32_CRC_8Bytes(&h, src->key);
+                Entry* table = t->entries;
+                if (table) {
+                    Entry* bucket = &table[h & (t->capacity - 1)];
+                    if (!bucket->next) {
+                        memcpy_s(bucket, sizeof(Entry), src, sizeof(Entry));
+                        bucket->next = t->sentinel;
+                        --t->freeCount;
+                    } else {
+                        Entry* spare = GetNewEntry_14044b180(t, table);
+                        unsigned hb;
+                        BSCRC32_CRC_8Bytes(&hb, bucket->key);
+                        Entry* home = &table[hb & (t->capacity - 1)];
+                        if (bucket == home) {
+                            memcpy_s(spare, sizeof(Entry), src, sizeof(Entry));
+                            spare->next = bucket->next;
+                            bucket->next = spare;
+                        } else {
+                            Entry* prev = home;
+                            while (prev->next != bucket)
+                                prev = prev->next;
+                            memcpy_s(spare, sizeof(Entry), bucket, sizeof(Entry));
+                            prev->next = spare;
+                            memcpy_s(bucket, sizeof(Entry), src, sizeof(Entry));
+                            bucket->next = t->sentinel;
+                        }
+                    }
+                }
+            }
             ++src;
         }
         if (MemoryManager_Instance_uiinitFence != 2)

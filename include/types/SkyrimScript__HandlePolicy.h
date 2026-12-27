@@ -62,7 +62,7 @@ struct SkyrimScript__HandlePolicy : public BSScript__IObjectHandlePolicy {
     SKD_METHOD long long RegisterHandleRef(unsigned long long handle /* src: GUESS (medium) */); // sub_1409b9b00
     SKD_METHOD void HandleToDebugString(unsigned long long handle /* src: GUESS (medium) */, char* outStr /* src: GUESS (low) */); // sub_1409b9ff0
     SKD_METHOD void** HandlePolicy();                   // sub_1409ed220
-    SKD_METHOD SkyrimScript__HandlePolicy* Destruct_1409f0760(char flags /* src: GUESS (medium) */); // sub_1409f0760
+    SKD_METHOD SkyrimScript__HandlePolicy* Destruct_1409f0760(unsigned int flags /* src: GUESS (medium) */); // sub_1409f0760
     SKD_METHOD unsigned DrainPendingTable();            // sub_1409ba4a0
     SKD_METHOD void HasParent_1409b9740(char* b);       // sub_1409b9740
     SKD_METHOD void ResetScatterTables();               // sub_1409ba710

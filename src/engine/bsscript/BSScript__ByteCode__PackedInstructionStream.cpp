@@ -44,18 +44,6 @@ struct Cursor {
 }
 extern "C" long long BSScript_ByteCode_Argument_SkipBitStream(void*, unsigned int, unsigned int);  // 1414a28c0
 namespace {
-struct Rd {
-    uint64_t* ptr;
-    uint64_t bit;
-};
-
-struct BitStream {
-    uint32_t totalBits;
-    uint32_t pad;
-    uint64_t* base;
-};
-}
-namespace {
 // Struct_1414a3410_stream: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1414a3410_stream {
     unsigned int unk00;                      // 00
@@ -157,66 +145,76 @@ void BSScript__ByteCode__PackedInstructionStream::RemoveInstructions() {
     *(long long*)self = 0;
 }
 
+namespace {
+// bit position of a cursor counted from the start of the stream (byte distance times 8, plus the bit count)
+uint32_t BitPosition_1414a31d0(const Cursor* cursor, const uint64_t* start) {
+    return (uint32_t)cursor->bit + 8 * (uint32_t)((uintptr_t)cursor->p - (uintptr_t)start);
+}
+}
+
 // sub_1414a31d0  name: BSScript::ByteCode::PackedInstructionStream::CountBytecodeInstructions  // src: GUESS (confidence: medium) (walks a bit-packed cursor step by step until bit length a1[0], returns step count or -1)
-// sub_1414a31d0: count the instructions in a packed bytecode stream: walk the {word ptr, bit offset} cursor with
-// sub_1414a37d0 (per-arg callback sub_1414a28c0) until the bit position reaches the stream's bit length a1[0];
-// returns the step count, or -1 when a step fails or the walk overshoots.
-// The cursor is ONE 16-byte stack object {u64* p; u64 bit} (retail rsp+0x20/+0x28) that sub_1414a37d0 writes
-// in full. The earlier version declared two scalars and passed &ptr only: MSVC put ptr in the rcx home slot and
-// dropped the bit field, so the callee's +8 store landed on the caller's saved RBX (pure build: VEH in
-// sub_1414a3410 called from sub_1414d9f40 with rcx = 0xe).
+// sub_1414a31d0: count the instructions in a packed bytecode stream: step the {word ptr, bit offset} cursor with
+// sub_1414a37d0 (per-arg callback sub_1414a28c0) until the bit position reaches the stream's bit length;
+// returns the step count when the position is exactly the length, -1 when it passes it or a step fails.
+// The cursor is ONE 16-byte stack object {u64* p; u64 bit} that the callee writes in full.
+// body: MUDCRAB (unmapped/support/Owner14a31d0_14a31d0.cpp)
 unsigned int BSScript__ByteCode__PackedInstructionStream::BSScript_ByteCode_PackedInstructionStream_CountBytecodeInstructions() {
     SKD_FN(1414a31d0);
-    BSScript__ByteCode__PackedInstructionStream* stream /* src: GUESS (medium) */ = this;
-    uint64_t* base = (uint64_t*)stream->instructions;
+    uint64_t* start = (uint64_t*)instructions;
+    unsigned int total = numInstructionBits;
     unsigned int steps = 0;  // src: GUESS (high) instruction count returned to caller
-    unsigned int bitLength = stream->numInstructionBits;  // src: GUESS (medium) stream bit length in a1[0]
     Cursor cur;  // src: GUESS (high) single 16-byte cursor object passed by address
-    cur.p = base;
+    cur.p = start;
     cur.bit = 0;
-    unsigned char ok = 1;  // src: GUESS (medium) last step result
-    while ((unsigned int)((int)cur.bit + 8 * ((int)(uintptr_t)cur.p - (int)(uintptr_t)base)) < bitLength) {
+    bool stepped = true;  // false once a step reports failure
+    do {
+        if (BitPosition_1414a31d0(&cur, start) >= total) {
+            if (stepped && BitPosition_1414a31d0(&cur, start) == total)
+                return steps;
+            break;
+        }
         ++steps;
-        ok = ((unsigned char (*)(BSScript__ByteCode__PackedInstructionStream* stream /* src: GUESS (medium) */, Cursor* cur /* src: GUESS (medium) */, void (*cb)()))BSScript_ByteCode_PackedInstructionStream_ScanInstruction)(stream, &cur, (void (*)())&BSScript_ByteCode_Argument_SkipBitStream);
-        if (!ok)
-            return 0xFFFFFFFFu;
+        stepped = BSScript_ByteCode_PackedInstructionStream_ScanInstruction(this, (long long*)&cur, (void*)&BSScript_ByteCode_Argument_SkipBitStream);
+    } while (stepped);
+    return 0xFFFFFFFFu;
+}
+
+namespace {
+// Cursor_1414a3270: a read position in the packed stream, same 16-byte layout as the cursor the callee writes.
+struct Cursor_1414a3270 {
+    Cursor_1414a3270(const void* a_data, uint32_t a_offset) :
+        current((const uint64_t*)a_data + (a_offset >> 6)), bit(a_offset & 63) {}
+    // bit offset of the cursor, counted from the start of the stream
+    uint32_t BitOffset(const void* a_start) const {
+        return (uint32_t)(((const char*)current - (const char*)a_start) * 8 + bit);
     }
-    if (!ok)
-        return 0xFFFFFFFFu;
-    if ((unsigned int)((int)cur.bit + 8 * ((int)(uintptr_t)cur.p - (int)(uintptr_t)base)) != bitLength)
-        return 0xFFFFFFFFu;
-    return steps;
+    const uint64_t* current;  // 00
+    uint64_t bit;             // 08
+};
+
+// Scan_1414a3270: one instruction step of the walk, sub_1414a37d0 with the skip callback sub_1414a28c0.
+bool Scan_1414a3270(BSScript__ByteCode__PackedInstructionStream* self, Cursor_1414a3270& cursor) {
+    return BSScript_ByteCode_PackedInstructionStream_ScanInstruction(self, (long long*)&cursor, (void*)BSScript_ByteCode_Argument_SkipBitStream);
+}
 }
 
 // sub_1414a3270  name: BSScript::ByteCode::PackedInstructionStream::GetOffsetForInstructionNumber  // src: FO4_PDB (order: between 1414a29f0 and 1414a3350; bytes alike, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 198, here 209)
 // sub_1414a3270: advances bit-stream cursor up to a2 steps via sub_1414a37d0 and returns the bit offset.
+// body: MUDCRAB (unmapped/support/CodeStream_14a3270.cpp)
 uint32_t BSScript__ByteCode__PackedInstructionStream::GetOffsetForInstructionNumber(uint32_t maxSteps /* src: GUESS (medium) */) {
     SKD_FN(1414a3270);
-    BitStream* stream /* src: GUESS (medium) */ = (BitStream*)this;
-    uint64_t* base = stream->base;
-    uint32_t count = 0;
-    Rd cursor;  // src: GUESS (medium) bit-stream read position
-    cursor.ptr = base;
-    cursor.bit = 0;
-    bool ok = true;  // src: GUESS (medium) false once a read step fails
-
-    while ((uint32_t)((uint32_t)cursor.bit + ((cursor.ptr - base) << 6)) < stream->totalBits && count < maxSteps) {
-        ++count;
-        ok = ((unsigned char (*)(char* a1, Rd* a2, void (*a3)(void*, unsigned int, unsigned int)))BSScript_ByteCode_PackedInstructionStream_ScanInstruction)((char*)stream, &cursor, (void (*)(void*, unsigned int, unsigned int))BSScript_ByteCode_Argument_SkipBitStream) != 0;
-        if (!ok)
-            break;
+    // past the last instruction, or on a bad one, the length of the stream is returned
+    const void* const start = instructions;
+    uint32_t index = 0;
+    Cursor_1414a3270 cursor(start, 0);
+    bool valid = true;  // src: GUESS (medium) false once a read step fails
+    while (valid && cursor.BitOffset(start) < numInstructionBits && index < maxSteps) {
+        ++index;
+        valid = Scan_1414a3270(this, cursor);
     }
-
-    uint32_t limit = stream->totalBits;  // src: GUESS (medium) total bit count
-    if (!ok || (uint32_t)((uint32_t)cursor.bit + ((cursor.ptr - base) << 6)) >= limit) {
-        // clamp cursor to the end of the stream
-        Rd endPos;  // src: GUESS (medium) clamped end position
-        endPos.ptr = base + ((uint64_t)limit >> 6);
-        endPos.bit = limit & 0x3F;
-        cursor = endPos;
-    }
-
-    return (uint32_t)cursor.bit + (uint32_t)((cursor.ptr - base) << 6);
+    if (!valid || cursor.BitOffset(start) >= numInstructionBits)
+        cursor = Cursor_1414a3270(start, numInstructionBits);
+    return cursor.BitOffset(start);
 }
 
 // sub_1414a3410  name: BSScript::ByteCode::PackedInstructionStream::ForEachInstruction  // src: FO4_PDB (BSScript::ByteCode::PackedInstructionStream::ForEachInstruction, tufill sim 0.71)

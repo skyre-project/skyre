@@ -248,8 +248,29 @@ NiBoolInterpolator* NiBoolInterpolator::Construct_140f75ae0(bool flag /* src: GU
     return this;
 }
 
+namespace {
+// Takes a new value from the key list when there is one, and returns the value the interpolator holds then.
+unsigned char TakeValue_140f75b20(NiBoolInterpolator* self, float time) {
+    NiBoolData* boolData = self->boolData;
+    if (boolData) {
+        unsigned int numKeys = boolData->numKeys;  // src: GUESS (medium)
+        int type = boolData->type;  // src: GUESS (medium)
+        unsigned char keySize = boolData->keySize;  // src: GUESS (medium)
+        void* keys = boolData->pkKeys;  // src: GUESS (medium)
+        if (numKeys != 0) {
+            // evaluate the key sequence at 'time'; lastIdx is the cached key index
+            const unsigned char taken = NiBoolKey_GenInterp(time, (long long)keys, type, numKeys, &self->lastIdx, keySize) != 0 ? 1 : 0;
+            self->boolValue = taken;
+            return taken;
+        }
+    }
+    return self->boolValue;
+}
+}
+
 // sub_140f75b20  name: NiBoolInterpolator::Update6  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x2a of NiInterpolator; the name our header has for it from CommonLib)
 // sub_140f75b20: cached float compare + state-byte update with bool out-param
+// body: MUDCRAB (gamebryo/nianimation/NiBoolInterpolator_f75b20.cpp)
 char NiBoolInterpolator::Update6(float fTime /* name src: FO4_PDB */, NiAVObject* pkInterpTarget /* name src: FO4_PDB */, bool* bValue /* name src: FO4_PDB */) {
     SKD_FN(140f75b20);
     unsigned char state;  // src: GUESS (medium)
@@ -262,16 +283,7 @@ char NiBoolInterpolator::Update6(float fTime /* name src: FO4_PDB */, NiAVObject
         *bValue = 0;
         return 0;
     }
-    NiBoolData* boolData = this->boolData;
-    if (boolData && boolData->numKeys != 0) {
-        int numKeys = boolData->numKeys;  // src: GUESS (medium)
-        // evaluate the key sequence at 'time'; lastIdx is the cached key index
-        state = NiBoolKey_GenInterp(fTime, (long long)boolData->pkKeys, boolData->type, numKeys,
-                                    &this->lastIdx, boolData->keySize) != 0;
-        this->boolValue = state;
-    } else {
-        state = this->boolValue;
-    }
+    state = TakeValue_140f75b20(this, fTime);
     if (state == (unsigned char)(*(char*)&kInt8_2_copy2)) {
         *bValue = 0;
         return 0;

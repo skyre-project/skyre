@@ -17,7 +17,7 @@ struct Struct_14021eab0 {
     Struct_140218000* unk18;                  // 18
     void* unk20;                              // 20
     Struct_140218000* unk28;                  // 28
-    int32_t unk30;                            // 30  std::int32_t
+    uint32_t unk30;                           // 30  std::uint32_t
     unsigned char _pad_34[0x4];
 };
 

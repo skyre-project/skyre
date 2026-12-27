@@ -96,7 +96,7 @@ static_assert(sizeof(Struct_1410b0bf0_buf) == 0x18, "Struct_1410b0bf0_buf layout
 }
 extern "C" char DAT_141a8cdb8[];
 extern "C" int DAT_1433388c0;
-extern "C" void** bhkSphereRepShape_dtor_83b90(bhkSphereRepShape* self);  // 141083b90
+extern "C" void** bhkSphereRepShape_dtor_83b90(bhkSphereRepShape* self) throw(...);  // 141083b90
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void SpinLock_Acquire(void);  // 141082bf0
 extern "C" void SpinLock_Release(void);  // 141082ca0
@@ -194,7 +194,7 @@ struct Buf {
     }
 };
 }
-extern "C" void operator_delete_sized(void**, unsigned long long);  // 1415a743c
+extern "C" void operator_delete_sized(void**, unsigned long long) throw(...);  // 1415a743c
 struct MemoryManager;
 namespace {
 // Struct_1410b0660_shape: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -463,15 +463,29 @@ bool bhkMultiSphereShape::IsEqual(NiObject* other /* src: GUESS (low) */) {
     return isEqual;  // src: GUESS (low)
 }
 
+namespace {
+// the destructor of the class and its base, inlined into the deleting destructor
+struct DtorBase1410b10e0 {
+    ~DtorBase1410b10e0() {
+        bhkSphereRepShape_dtor_83b90((bhkSphereRepShape*)this);
+    }
+};
+struct DtorBody1410b10e0 : DtorBase1410b10e0 {
+    ~DtorBody1410b10e0() {
+        *(void**)this = bhkMultiSphereShape_vftable;
+        ((bhkSerializable*)this)->bhkSerializable::Kill();
+        --g_bhkMultiSphereShape_count;
+    }
+};
+}
+
 // sub_1410b10e0  name: bhkMultiSphereShape::~bhkMultiSphereShape  // src: FNV_XBOX_PDB (vtable slot 0x0 of bhkMultiSphereShape, by order between named slots)
 // bhkMultiSphereShape scalar deleting destructor (sub_1410b10e0)
-bhkMultiSphereShape* bhkMultiSphereShape::DeletingDtor_1410b10e0(int flags /* src: GUESS (high) */) {
+// body: MUDCRAB (unmapped/support/BhkMultiSphereShape_10b10e0.cpp)
+bhkMultiSphereShape* bhkMultiSphereShape::DeletingDtor_1410b10e0(int flags /* src: GUESS (high) */) noexcept {
     SKD_FN(1410b10e0);
     unsigned char deleteFlag = flags;  // src: GUESS (medium) bit 0 = free memory
-    (*(void**)this) = bhkMultiSphereShape_vftable;
-    this->bhkSerializable::Kill();
-    --g_bhkMultiSphereShape_count;
-    bhkSphereRepShape_dtor_83b90(this);
+    ((DtorBody1410b10e0*)this)->~DtorBody1410b10e0();
     if ((deleteFlag & 1) != 0)
         operator_delete_sized((void**)this, 0x28);
     return this;

@@ -268,21 +268,27 @@ BGSDistantObjectBlock* BGSDistantObjectBlock::Ctor(Opaque_140505220_terrainNode*
     return this;
 }
 
+namespace {
+// restores the TLS allocation tag of the scope when the call in it has returned or thrown
+struct TagScope_1405055f0 {
+    unsigned old;
+    explicit TagScope_1405055f0(unsigned tag) : old(core1_tlsAllocTag) { core1_tlsAllocTag = tag; }
+    ~TagScope_1405055f0() { core1_tlsAllocTag = old; }
+};
+}
+
 // sub_1405055f0  name: BGSDistantObjectBlock::Detach  // src: COMMONLIB (CommonLibSSE-po3)
 // sub_1405055f0: release resource at +0x8 under TLS tag 0x58 and clear byte +0x11
+// body: MUDCRAB (unmapped/support/Owner5055f0_5055f0.cpp)
 void BGSDistantObjectBlock::Detach() {
     SKD_FN(1405055f0);
     if (this->node) {
-        TagScope scope(0x58);  // src: GUESS (medium) RAII restore of the TLS tag
+        TagScope_1405055f0 scope(0x58);  // src: GUESS (medium) RAII restore of the TLS tag
         NiNode* mgr = (NiNode*)BGSTerrainManager_spLODObjectRoot;  // src: GUESS (low) resource manager global
-        if (mgr) {
-            // release the node through the manager's vtable slot 0x1C0
-            mgr->DetachChild2(this->node);
-        }
-        this->attached = false;
-    } else {
-        this->attached = false;
+        // release the node through the manager's vtable slot 0x1C0
+        if (mgr) mgr->DetachChild2(this->node);
     }
+    this->attached = false;
 }
 
 // sub_140505710  name: BGSDistantObjectBlock::Attach  // src: COMMONLIB (CommonLibSSE-po3)

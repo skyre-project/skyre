@@ -371,6 +371,7 @@ void* NiDefaultAVObjectPalette::DeletingDtor(unsigned int flags /* src: GUESS (m
 
 // sub_140f00a70  name: NiDefaultAVObjectPalette::GetAVObject  // src: COMMONLIB (vtable slot 0x25: NiAVObject* GetAVObject(BSFixedString& a_name) override)
 // sub_140f00a70: hash-table lookup keyed by *key; returns the node value or 0 if absent.
+// body: MUDCRAB (gamebryo/nimain/NiDefaultAVObjectPalette_f00a70.cpp)
 NiAVObject* NiDefaultAVObjectPalette::GetAVObject(void* key__p /* src: GUESS (high) */) {
     SKD_FN(140f00a70);
     u64* key = (u64*)key__p;
@@ -386,13 +387,15 @@ NiAVObject* NiDefaultAVObjectPalette::GetAVObject(void* key__p /* src: GUESS (hi
                                            (unsigned long long)(this->paletteMap.capacity - 1);  // src: GUESS (medium) power-of-two mask
             Node140f00a70* node = &buckets[bucketIdx];  // src: GUESS (medium)
             if (node->next) {
-                while (node->key != *key) {
-                    node = node->next;
-                    // stop at the table end sentinel
-                    if (node == (Node140f00a70*)this->paletteMap.sentinel)
-                        return nullptr;
-                }
-                return (NiAVObject*)(node->val);
+                bool found = false;
+                do {
+                    if (node->key == *key) {
+                        ret = (NiAVObject*)(node->val);
+                        found = true;
+                    } else {
+                        node = node->next;
+                    }
+                } while (!found && node != (Node140f00a70*)this->paletteMap.sentinel);
             }
         }
     }

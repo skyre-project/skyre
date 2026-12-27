@@ -32,7 +32,7 @@ struct BGSLOSData : public NiRefObject {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void** Destruct();                       // sub_14053e250
-    SKD_METHOD BGSLOSData* DeletingDtor(unsigned int flags);       // sub_14053e630
+    SKD_METHOD BGSLOSData* DeletingDtor(unsigned int flags) noexcept;       // sub_14053e630
 };
 
 static_assert(sizeof(BGSLOSData) == 0x20, "BGSLOSData layout");

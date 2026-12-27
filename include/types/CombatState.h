@@ -61,7 +61,7 @@ struct CombatState {
 
     SKD_METHOD char BoostConfidence();                  // sub_140856a80
     SKD_METHOD void* Construct_140855990(void* parent__p); // sub_140855990
-    SKD_METHOD void Destruct_140855b10();               // sub_140855b10
+    SKD_METHOD void Destruct_140855b10() noexcept;      // sub_140855b10
     SKD_METHOD __int64 DoInitialUpdate();               // sub_140855b90
     SKD_METHOD void Update();                           // sub_140855c70
     SKD_METHOD void TargetChanged();                    // sub_1408564d0

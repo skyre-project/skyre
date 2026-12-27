@@ -74,7 +74,7 @@ struct Struct_1410bfbb0_tlsBlock {
 };
 static_assert(sizeof(Struct_1410bfbb0_tlsBlock) == 0x60, "Struct_1410bfbb0_tlsBlock layout");
 }
-extern "C" long long bhkUnaryAction_dtor_90bb0(bhkUnaryAction* self, long long flags);  // 141090bb0
+extern "C" void bhkUnaryAction_dtor_90bb0(bhkUnaryAction* self) throw(...);  // 141090bb0
 extern "C" char DAT_141a90f28[];
 extern "C" int DAT_143338a90;
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
@@ -156,7 +156,7 @@ struct TagScope_1410bfbb0 {
 }
 extern "C" char* bhkUnaryAction_LoadBinary(bhkUnaryAction* self, NiStream* stream /* src: GUESS (medium) */);  // 141090a30
 extern "C" long long bhkUnaryAction_SaveBinary(bhkUnaryAction* a1, NiStream* stream /* src: GUESS (medium) */);  // 141090af0
-extern "C" void operator_delete_sized(void**, unsigned long long);  // 1415a743c
+extern "C" void operator_delete_sized(void**, unsigned long long) throw(...);  // 1415a743c
 struct MemoryManager;
 extern "C" bhkRefObject* bhkRefObject_ctor(bhkRefObject* self);
 // module TLS +0x768
@@ -315,9 +315,10 @@ uint64_t bhkMotorAction::InitFromBlock(char* src /* src: GUESS (low) */) {
 }
 
 // sub_1410bfcb0  name: bhkMotorAction::LoadBinary  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x18 of NiObject; 196 of 201 other sourced functions in this slot have the name)
-__int64 bhkMotorAction::LoadBinary_1410bfcb0(NiStream* stream /* src: GUESS (medium) */) {
+// body: MUDCRAB (unmapped/support/Obj10bfcb0.cpp)
+unsigned int bhkMotorAction::LoadBinary_1410bfcb0(NiStream* stream /* src: GUESS (medium) */) {
     SKD_FN(1410bfcb0);
-    __int64 loadResult = (__int64)bhkUnaryAction_LoadBinary(this, stream);  // src: GUESS (low)
+    unsigned int loadResult = (unsigned int)(__int64)bhkUnaryAction_LoadBinary(this, stream);  // src: GUESS (low)
     // Byte-swap the trailing fields only when the stream flag at +0x20d is not 1.
     if (stream->sourceIsLittleEndian != 1) {
         char buf[8];  // src: GUESS (low)
@@ -327,8 +328,9 @@ __int64 bhkMotorAction::LoadBinary_1410bfcb0(NiStream* stream /* src: GUESS (med
         dwords[6] = _byteswap_ulong(dwords[6]);
         dwords[7] = _byteswap_ulong(dwords[7]);
         dwords[8] = _byteswap_ulong(dwords[8]);
-        loadResult = _byteswap_ulong(dwords[9]);
-        dwords[9] = loadResult;
+        unsigned int swapped = _byteswap_ulong(dwords[9]);
+        dwords[9] = swapped;
+        loadResult = swapped;
     }
     return loadResult;  // src: GUESS (low)
 }
@@ -364,23 +366,32 @@ long long bhkMotorAction::SaveBinary_1410bfd30(NiStream* stream /* src: GUESS (m
     return saveResult;  // src: GUESS (low)
 }
 
+namespace {
+// the base part of the destructor: bhkUnaryAction's destructor, which only needs the object
+struct DtorBase1410bffe0 {
+    ~DtorBase1410bffe0() {
+        bhkUnaryAction_dtor_90bb0((bhkUnaryAction*)this);
+    }
+};
+// the class part of the destructor: vtable, Kill, live-object count; the base part runs after it
+struct DtorBody1410bffe0 : DtorBase1410bffe0 {
+    ~DtorBody1410bffe0() {
+        *(void**)this = bhkMotorAction_vftable;
+        ((bhkSerializable*)this)->bhkSerializable::Kill();
+        --g_bhkMotorAction_count;
+    }
+};
+}
+
 // sub_1410bffe0  name: bhkMotorAction::~bhkMotorAction  // src: FNV_XBOX_PDB (vtable slot 0x0 of bhkMotorAction, by order between named slots)
 // sub_1410bffe0: bhkMotorAction scalar deleting destructor (vtable set, base dtors, conditional free)
-bhkMotorAction* bhkMotorAction::DeletingDtor_1410bffe0(int deleteFlags /* src: GUESS (medium) */) {
+// body: MUDCRAB (unmapped/support/BhkMotorAction_10bffe0.cpp)
+bhkMotorAction* bhkMotorAction::DeletingDtor_1410bffe0(int deleteFlags /* src: GUESS (medium) */) noexcept {
     SKD_FN(1410bffe0);
-    try {
-        // install this class's vtable before running base destructors
-        (*(void**)this) = bhkMotorAction_vftable;
-        this->bhkSerializable::Kill();
-        // global live-object count
-        --g_bhkMotorAction_count;
-        ((void (*)(bhkUnaryAction* self))bhkUnaryAction_dtor_90bb0)(this);
-        // bit 0 set: free the object memory
-        if ((deleteFlags & 1) != 0)
-            operator_delete_sized((void**)this, 0x20);
-    } catch (...) {
-        throw;
-    }
+    ((DtorBody1410bffe0*)this)->~DtorBody1410bffe0();
+    // bit 0 set: free the object memory
+    if ((deleteFlags & 1) != 0)
+        operator_delete_sized((void**)this, 0x20);
     return this;
 }
 

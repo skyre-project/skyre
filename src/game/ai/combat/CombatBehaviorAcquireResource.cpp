@@ -205,7 +205,17 @@ struct Struct_140872390_self {
 };
 static_assert(sizeof(Struct_140872390_self) == 0x18, "Struct_140872390_self layout");
 }
-extern "C" __int64 CombatBehaviorThread_Save(BGSSaveGameBuffer* buf, void* p);
+extern "C" __int64 CombatBehaviorThread_Save(BGSSaveGameBuffer* buf, void* p) throw(...);
+// the original saves through a three-argument and a five-argument callee (their addresses are not known here);
+// both write through the buffer's own save methods. Every call in SaveGame passes flags 0 and size = count = 4.
+namespace {
+__declspec(noinline) void SaveString3_140872390(BGSSaveGameBuffer* buf, const char* text, unsigned flags) {
+    buf->SaveString(text);
+}
+__declspec(noinline) void SaveDataEndian5_140872390(BGSSaveGameBuffer* buf, const void* src, unsigned size, unsigned count, unsigned flags) {
+    buf->SaveDataEndian(src, size);
+}
+}
 
 // sub_140871f40  name: CombatBehaviorAcquireResource::CombatBehaviorAcquireResource  // src: FO4_PDB (order: between 1408712e0 and 140871fb0; bytes partly alike, no other candidate close, 2 direct neighbours paired; FO4 size 79, here 99)
 // Zero-initialises a 0x18-byte record {ptr,int,int,ptr}, then calls sub_14086e370 with the TLS-held object's +0x158 field; returns the record.
@@ -371,14 +381,15 @@ void CombatBehaviorAcquireResource::LoadGame(BGSLoadGameBuffer* loadBuf /* src: 
 
 // sub_140872390  name: CombatBehaviorAcquireResource::SaveGame  // src: FO4_PDB (order: between 140872310 and 140872810; position, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 143, here 135)
 // Serializes object fields into buf; if the field at +0xC is negative, delegates to sub_1408732f0.
+// body: MUDCRAB (unmapped/support/FreeFunction_872390.cpp)
 __int64 CombatBehaviorAcquireResource::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (high) */) {
     SKD_FN(140872390);
     Struct_140872390_self* self = (Struct_140872390_self*)this;
-    buf->SaveString(self->unk00->unk18);
-    buf->SaveDataEndian(&self->unk08, 4u);
-    buf->SaveDataEndian(&self->unk0C, 4u);
+    SaveString3_140872390(buf, self->unk00->unk18, 0);
+    SaveDataEndian5_140872390(buf, &self->unk08, 4, 4, 0);
+    SaveDataEndian5_140872390(buf, &self->unk0C, 4, 4, 0);
     unsigned int negativeFlag = self->unk0C >> 0x1f;  // src: GUESS (medium)
-    if ((int)self->unk0C < 0)
-        return CombatBehaviorThread_Save(buf, self->childThread);
-    return negativeFlag;  // src: GUESS (low)
+    if (!(unsigned char)negativeFlag)
+        return negativeFlag;
+    return CombatBehaviorThread_Save(buf, self->childThread);
 }

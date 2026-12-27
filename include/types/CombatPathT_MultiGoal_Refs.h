@@ -57,7 +57,7 @@ struct CombatPathT_MultiGoal_Refs : public CombatPathT {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void SaveGame_1408eaeb0(BGSSaveGameBuffer* buf /* src: GUESS (high) (SaveGame buffer param per CombatPath_vtbl slot 003) */); // sub_1408eaeb0
     SKD_METHOD __int64 Init(BGSLoadGameBuffer* ctx /* src: GUESS (low) */); // sub_1408eaef0
-    SKD_METHOD char Update_1408eaf40();                 // sub_1408eaf40
+    SKD_METHOD void Update_1408eaf40();                 // sub_1408eaf40
     SKD_METHOD unsigned int TryGetCombatTarget();       // sub_1408eafc0
     SKD_METHOD long long Destruct_1408eb050(char freeFlags /* src: GUESS (high) */); // sub_1408eb050
 };

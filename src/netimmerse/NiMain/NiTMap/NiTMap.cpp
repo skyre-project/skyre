@@ -138,8 +138,8 @@ static_assert(sizeof(Struct_1402fa450_block) == 0x10, "Struct_1402fa450_block la
 extern "C" char DAT_1417f7cb8[];
 extern "C" char DAT_1417f7c78[];
 extern "C" void sub_1401d6f00(void** self);  // 1401d6f00
-extern "C" void crt_NiFree(char* str);  // 140eaca30
-extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
+extern "C" void crt_NiFree(char* str) throw(...);  // 140eaca30
+extern "C" void operator_delete_sized(void* block, unsigned int size) throw(...);  // 1415a743c
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
@@ -183,7 +183,7 @@ extern "C" char DAT_141929680[];
 extern "C" char DAT_141929640[];
 extern "C" char DAT_141a4ade8[];
 extern "C" char DAT_141a4ada8[];
-extern "C" void sub_140f02af0(char* a);
+extern "C" void sub_140f02af0(char* a) throw(...);
 struct BGSSaveLoadStatsMap;
 extern "C" char DAT_141a6ebb0[];
 extern "C" long long BSTHashMap_Clear_ed410(void* a);  // 140fed410
@@ -564,24 +564,40 @@ void* NiTMap::NewItem_UInt() {
     return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, false);
 }
 
+namespace {
+// layout of the map as the destructor sees it
+struct DtorBody140f02990 {
+    void* vptr;  // 00
+    unsigned char _pad_8[0x8];
+    char* unk10;  // 10
+};
+// base part of the map: when its scope ends, the base vtable is installed and the entries are removed
+struct DtorBase140f02990 {
+    DtorBody140f02990* obj;
+    explicit DtorBase140f02990(DtorBody140f02990* o) : obj(o) {}
+    ~DtorBase140f02990() throw(...) {
+        obj->vptr = NiTMapBase_long_BSNiUpdateTracker_Ptr_vftable;
+        sub_140f02af0((char*)obj);
+    }
+};
+}
+
 // sub_140f02990  name: NiTMap::~NiTMap  // src: GUESS (confidence: high) (vtable reset, base dtor chain, bucket free at +0x10, and flags&1 delete form a scalar deleting dtor )
 // Scalar-deleting dtor for NiTMap<unsigned long, BSNiUpdateTracker*>: vtable fixups, base dtors, bucket free, optional delete.
-NiTMap* NiTMap::DeletingDtor_unsignedlong(unsigned int flags /* src: GUESS (medium) */) {
+// body: MUDCRAB (gamebryo/nimain/NiTMapf02990.cpp)
+NiTMap* NiTMap::DeletingDtor_unsignedlong(unsigned int flags /* src: GUESS (medium) */) noexcept {
     SKD_FN(140f02990);
-    Struct_140f02990_self* self /* src: GUESS (high) */ = (Struct_140f02990_self*)this;
-    try {
-        // Reset vtable to this class, run base dtor, then install the base vtable and run it again.
-        self->unk00 = NiTMap_long_BSNiUpdateTracker_Ptr_vftable;
-        sub_140f02af0((char*)self);  // src: GUESS (low)
-        self->unk00 = NiTMapBase_long_BSNiUpdateTracker_Ptr_vftable;
-        sub_140f02af0((char*)self);  // src: GUESS (low)
-        crt_NiFree(self->unk10);  // src: GUESS (low)
-        // Bit 0 of flags requests delete of the object itself.
-        if (flags & 1)
-            operator_delete_sized(self, 0x20);
-    } catch (...) {
-        throw;
+    DtorBody140f02990* self /* src: GUESS (high) */ = (DtorBody140f02990*)this;
+    {
+        // derived part: class vtable, entries removed; the base part runs when this scope ends
+        DtorBase140f02990 base(self);
+        self->vptr = NiTMap_long_BSNiUpdateTracker_Ptr_vftable;
+        sub_140f02af0((char*)self);
     }
+    crt_NiFree(self->unk10);  // src: GUESS (low)
+    // Bit 0 of flags requests delete of the object itself.
+    if (flags & 1)
+        operator_delete_sized(self, 0x20);
     return (NiTMap*)self;  // src: GUESS (low)
 }
 

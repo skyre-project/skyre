@@ -118,9 +118,9 @@ struct QuickAccountObj {
     }
 };
 }
-extern "C" void crt_global_delete(void* block, unsigned int size);  // 141177a80
-extern "C" void GRefCountImplCore_dtor_f3100(void** a);  // 140cf3100
-extern "C" void sub_14057c860();
+extern "C" void crt_global_delete(void* block, unsigned int size) throw(...);  // 141177a80
+extern "C" void GRefCountImplCore_dtor_f3100(void** a) throw(...);  // 140cf3100
+extern "C" void sub_14057c860() throw(...);
 extern "C" char DAT_1418ef3c0[];
 extern "C" char DAT_1418ef410[];
 extern "C" char DAT_1418ef260[];
@@ -260,30 +260,43 @@ void LoginMenu__loginMenu::HandleGFxFunction(Opaque_14057b4a0_params__p* params_
     }
 }
 
+namespace {
+// the teardown scope: when it ends, the GFx sub-object is released and the menu base is destructed
+struct DtorScope_14057b830 {
+    LoginMenu__loginMenu* self;
+    ~DtorScope_14057b830() {
+        GRefCountImplCore_dtor_f3100(&self->__vftable_GFxFunctionHandler_);
+        self->Destruct();
+    }
+};
+}
+
 // sub_14057b830  name: LoginMenu::loginMenu::~loginMenu  // src: EXE (RTTI LoginMenu::loginMenu; stores vtbl_1418ef3c0 as its own vptr)
 // LoginMenu::loginMenu scaleform-object dtor (deleting-flag variant), sub_14057b830
-LoginMenu__loginMenu* LoginMenu__loginMenu::Destruct_14057b830(char flags /* src: GUESS (medium) */) {
+// body: MUDCRAB (unmapped/support/FurnitureCameraState_57b830.cpp)
+LoginMenu__loginMenu* LoginMenu__loginMenu::Destruct_14057b830(unsigned int flags /* src: GUESS (medium) */) noexcept {
     SKD_FN(14057b830);
-    (*(void**)this) = LoginMenu_loginMenu_vftable;
-    this->__vftable_GFxFunctionHandler_ = LoginMenu_loginMenu_vftable_GFxFunctionHandler;
-    void* movie = this->uiMovie;  // src: GUESS (medium)
-    if (movie && (*(unsigned char (**)(void*, const char*))(*(char**)movie + 0x50))(movie, str_RootCodeObj)) {
-        (*(void (**)(void*, const char*, void*, void*, int))(*(char**)this->uiMovie + 0xB8))(
-            this->uiMovie, str_RootReleaseCodeObject, 0, 0, 0);
+    {
+        DtorScope_14057b830 scope = {this};
+        (*(void**)this) = LoginMenu_loginMenu_vftable;
+        this->__vftable_GFxFunctionHandler_ = LoginMenu_loginMenu_vftable_GFxFunctionHandler;
+        void* movie = this->uiMovie;  // src: GUESS (medium)
+        if (movie && (*(unsigned char (**)(void*, const char*))(*(char**)movie + 0x50))(movie, str_RootCodeObj)) {
+            (*(void (**)(void*, const char*, void*, void*, int))(*(char**)this->uiMovie + 0xB8))(
+                this->uiMovie, str_RootReleaseCodeObject, 0, 0, 0);
+        }
+        if (g_LoginMenu_loginMenu_dtor_7b830_ptr) {
+            (*(void (**)(void*))(*(char**)g_LoginMenu_loginMenu_dtor_7b830_ptr + 0x228))(g_LoginMenu_loginMenu_dtor_7b830_ptr);
+        }
+        g_LoginMenu_loginMenu_dtor_7b830_ptr = 0;
+        sub_14057c860();
+        this->__vftable_GFxFunctionHandler_ = GFxFunctionHandler_vftable;
     }
-    if (g_LoginMenu_loginMenu_dtor_7b830_ptr) {
-        (*(void (**)(void*))(*(char**)g_LoginMenu_loginMenu_dtor_7b830_ptr + 0x228))(g_LoginMenu_loginMenu_dtor_7b830_ptr);
-    }
-    g_LoginMenu_loginMenu_dtor_7b830_ptr = 0;
-    sub_14057c860();
-    this->__vftable_GFxFunctionHandler_ = GFxFunctionHandler_vftable;
-    GRefCountImplCore_dtor_f3100(&this->__vftable_GFxFunctionHandler_);
-    this->Destruct();
     if (flags & 1) {
-        if (flags & 4) {
-            crt_global_delete(this, 0x48);
-        } else {
+        if (!(flags & 4)) {
             GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, this);
+        } else {
+            crt_global_delete(this, 0x48);
         }
     }
     return this;

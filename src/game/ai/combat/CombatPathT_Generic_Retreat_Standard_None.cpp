@@ -96,7 +96,7 @@ struct Struct_14088c950_src {
 static_assert(sizeof(Struct_14088c950_src) == 0x12C, "Struct_14088c950_src layout");
 }
 extern "C" char DAT_14195b450[];
-extern "C" void CombatPath_dtor_d8c20(unsigned long long* p1, void* p2, void* p3, void* p4);  // 1408d8c20
+extern "C" void CombatPath_dtor_d8c20(unsigned long long* self);  // 1408d8c20
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
@@ -174,23 +174,41 @@ struct ReleaseGuard {
 };
 }
 extern "C" void CombatPathingRequest_ctor_87c50(void* self, void* src);  // 140887c50
-
-// sub_140888690  name: CombatPathT<CombatPathRequestGeneric<CombatPathingGoalPolicyRetreat,CombatPathingSearchPolicyStandard>,CombatPathDestinationNone>::`scalar deleting destructor'  // src: LE_MAP (??_G?$CombatPathT@V?$CombatPathRequestGeneric@VCombatPathingGoalPolicyRetreat@@VCombatPathingSearchPolicyStandard@@@@VCombatPathDestinationNone@@@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$CombatPathT@V?$CombatPathRequestGeneric@VCombatPathingGoalPolicyRetreat@@VCombatPathingSearchPolicyStandard@@@@VCombatPathDestinationNone@@)
-unsigned long long* CombatPathT_Generic_Retreat_Standard_None::Destruct_140888690(char freeMemory /* src: GUESS (high) */) {
-    SKD_FN(140888690);
-    try {
+namespace {
+// the 0x38 bytes of the path in front of its request; the CombatPath part is destroyed last
+struct PathBase_140888690 {
+    unsigned char unk00[0x38];
+    ~PathBase_140888690() {
+        CombatPath_dtor_d8c20((unsigned long long*)this);
+    }
+};
+// the request the path holds at +0x38: its last reference destroys the object
+struct RequestRef_140888690 {
+    char* p;
+    ~RequestRef_140888690() {
+        char* held = p;  // read once; the object is not reloaded after the interlocked release
+        if (held && _InterlockedExchangeAdd((volatile long*)(held + 8), -1) == 1)
+            ((PolymorphicObject*)held)->DeletingDtor(1);
+    }
+};
+// the path's own part: the vtable is set, the path is stopped, then the request and the base are released
+struct PathBody_140888690 : PathBase_140888690 {
+    RequestRef_140888690 request;
+    ~PathBody_140888690() {
         (*(void**)this) = CombatPathT_CombatPathingGoalPolicyRetreat_CombatPathingSearchPolicyStandard_C_vftable;
         ((CombatPath*)this)->Stop();
-        char* owner = (char*)(unsigned long long)((CombatPathT*)this)->request;  // src: GUESS (low) refcounted member at +0x38
-        if (owner && _InterlockedExchangeAdd((volatile long*)&((Struct_CombatPathT_request*)owner)->unk08, -1) == 1)
-            ((PolymorphicObject*)owner)->DeletingDtor(1);
-        ((void (*)(unsigned long long*))CombatPath_dtor_d8c20)((unsigned long long*)this);
-        if ((freeMemory & 1) != 0)
-            operator_delete_sized(this, 0x68);
-        return ((unsigned long long*)this);
-    } catch (...) {
-        throw;
     }
+};
+}
+
+// sub_140888690  name: CombatPathT<CombatPathRequestGeneric<CombatPathingGoalPolicyRetreat,CombatPathingSearchPolicyStandard>,CombatPathDestinationNone>::`scalar deleting destructor'  // src: LE_MAP (??_G?$CombatPathT@V?$CombatPathRequestGeneric@VCombatPathingGoalPolicyRetreat@@VCombatPathingSearchPolicyStandard@@@@VCombatPathDestinationNone@@@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$CombatPathT@V?$CombatPathRequestGeneric@VCombatPathingGoalPolicyRetreat@@VCombatPathingSearchPolicyStandard@@@@VCombatPathDestinationNone@@)
+// body: MUDCRAB (leaves/RefPathDeletingDtor.cpp)
+unsigned long long* CombatPathT_Generic_Retreat_Standard_None::Destruct_140888690(unsigned int freeMemory /* src: GUESS (high) */) noexcept {
+    SKD_FN(140888690);
+    ((PathBody_140888690*)this)->~PathBody_140888690();
+    if ((freeMemory & 1) != 0)
+        operator_delete_sized(this, 0x68);
+    return ((unsigned long long*)this);
 }
 // sub_140888d30  name: CombatPathT<CombatPathRequestGeneric<CombatPathingGoalPolicyRetreat,CombatPathingSearchPolicyStandard>,CombatPathDestinationNone>::CreateRequest  // src: LE_MAP (?CreateRequest@?$CombatPathT@V?$CombatPathRequestGeneric@VCombatPathingGoalPolicyRetreat@@VCombatPathingSearchPolicyStandard@@@@VCombatPathDestinationNone@@@@MAEPAVCombatPathingRequest@@XZ, matched by vtable slot 0xb of ?$CombatPathT@V?$CombatPathRequestGeneric@VCombatPathingGoalPolicyRetreat@@VCombatPathingSearchPolicyStandard@@@@VCombatPathDestinationNone@@)
 // sub_140888d30: allocates a CombatPathingRequestGeneric (0x138 bytes), copies request fields from a1, and swaps it into a1+0x38 with refcounting.

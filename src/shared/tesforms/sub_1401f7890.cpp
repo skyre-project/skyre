@@ -33,34 +33,39 @@ struct Struct_1401f7890_self {
 static_assert(sizeof(Struct_1401f7890_self) == 0x8, "Struct_1401f7890_self layout");
 }
 
-extern "C" void EmptyFunction_f8080(void* elem, void* sub);  // 1401f8080
-extern "C" void BSFixedString_Release(void* elem);  // 140eb1100
+extern "C" void EmptyFunction_f8080(void* elem, void* sub) throw(...);  // 1401f8080
+extern "C" void BSFixedString_Release(void* elem) throw(...);  // 140eb1100
 extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
 
-extern "C" void sub_1401f7890(clib::BSTScatterTableBody* self /* src: GUESS (medium) */) {
+namespace {
+// MemoryManager::Instance() as the original inlines it: the one-time setup runs first while the fence is not yet 2.
+inline auto& MemoryManager_Instance_1401f7890() {
+    if (MemoryManager_Instance_uiinitFence != 2)
+        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
+    return MemoryManager_Instance_cbuffer;
+}
+}
+
+// body: MUDCRAB (unmapped/support/ScatterTable_1f7890.cpp)
+extern "C" void sub_1401f7890(clib::BSTScatterTableBody* self /* src: GUESS (medium) */) noexcept {
     Struct_1401f7890_elems* elems = (Struct_1401f7890_elems*)self->entries;  // src: GUESS (medium) array base
     if (elems) {
         int count = self->capacity;  // src: GUESS (medium) element count
         if (count) {
-            try {
-                do {
-                    --count;
-                    // destroy only elements that still hold a live object
-                    if (elems->unk10) {
-                        EmptyFunction_f8080(elems, ((Struct_1401f7890_elems_2*)elems)->unk08);
-                        elems->unk10 = 0;
-                        BSFixedString_Release(elems);
-                    }
-                    ++elems;
-                } while (count);
-            } catch (...) { throw; }
+            do {
+                --count;
+                // destroy only elements that still hold a live object
+                if (elems->unk10) {
+                    EmptyFunction_f8080(elems, ((Struct_1401f7890_elems_2*)elems)->unk08);
+                    elems->unk10 = 0;
+                    BSFixedString_Release(elems);
+                }
+                ++elems;
+            } while (count);
             elems = (Struct_1401f7890_elems*)self->entries;
         }
-        // one-time init guard for the MemoryManager before freeing
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(elems, false);
+        MemoryManager_Instance_1401f7890().Deallocate(elems, false);
         *(uint64_t*)((Struct_1401f7890_self*)self)->unk04 = 0;
         self->entries = 0;
         self->good = 0;

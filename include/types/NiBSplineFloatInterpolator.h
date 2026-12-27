@@ -145,7 +145,7 @@ struct NiBSplineFloatInterpolator : public NiBSplineInterpolator {
     SKD_METHOD bool RegisterStreamables_140f7a500(NiStream* context /* src: GUESS (low) */); // sub_140f7a500
     SKD_METHOD NiBSplineFloatInterpolator* Construct_140f7a6c0(NiObject* pkData /* name src: FO4_PDB */, int kFloatCPHandle /* name src: FO4_PDB */, NiObject* pkBasisData /* name src: FO4_PDB */); // sub_140f7a6c0
     SKD_METHOD NiBSplineFloatInterpolator* Construct_140f7a700(float kPoseValue /* name src: FO4_PDB */); // sub_140f7a700
-    SKD_METHOD unsigned int Update(float x /* src: GUESS (medium) */, void* a3, unsigned* a4 /* src: GUESS (medium) */);           // sub_140f7a750
+    SKD_METHOD bool Update(float x /* src: GUESS (medium) */, void* a3, unsigned* a4 /* src: GUESS (medium) */);           // sub_140f7a750
     SKD_METHOD bool GetChannelPosed(short a2);           // sub_140f7a890
     SKD_METHOD NiBSplineFloatInterpolator* DeletingDtor(unsigned int a2);       // sub_140f7a9b0
     SKD_METHOD unsigned int CopyMembers(NiBSplineFloatInterpolator* pkDest /* name src: FO4_PDB */, void* kCloning /* name src: FO4_PDB */); // sub_140f7a420

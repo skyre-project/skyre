@@ -7,37 +7,32 @@ struct Opaque_1401b5890_arr;
 extern "C" bool BSTArrayHeapAllocator_Allocate(void* arr, unsigned int want, int elemSize);  // 140ce0cd0
 extern "C" bool BSTArrayHeapAllocator_Reallocate(void* arr, unsigned int want, unsigned int front, unsigned int gap, unsigned int tail, unsigned int elemSz);  // 140ce0d50
 
-extern "C" unsigned int sub_1401b5890(Opaque_1401b5890_arr* arr /* src: GUESS (medium) */, unsigned want /* src: GUESS (high) */) {
-    clib::BSTArray<void>* hdr = (clib::BSTArray<void>*)arr;  // src: GUESS (medium) raw view of the array header
-    bool ok = true;  // src: GUESS (medium) success flag returned to caller
-    unsigned curCount, capacity, numNew;  // src: GUESS (medium) element counts
-    unsigned* dst;  // src: GUESS (medium) write cursor into data buffer
-    if (want == 0) goto store;
-    curCount = hdr->size;
-    if (want == curCount) goto store;
-    capacity = hdr->capacity;
-    if (want <= capacity) goto fill;
-    // grow the buffer first; the two helpers differ by whether existing storage is present
-    if (capacity)
-        ok = BSTArrayHeapAllocator_Reallocate(arr, want, curCount, 0, 0, 4);  // BSTArray::GrowWithGap  // src: GUESS (low)
-    else
-        ok = BSTArrayHeapAllocator_Allocate(arr, want, 4);  // BSTArray::AllocateData  // src: GUESS (low)
-    if (!ok) return (bool)(false);
-    curCount = hdr->size;
-    numNew = want - curCount;
-    dst = ((unsigned*)hdr->data + (size_t)curCount);
-    if (numNew) {
-        for (unsigned i = numNew; i; --i) *dst++ = 0;  // zero the newly added elements
+namespace {
+// clears count dwords of the array's data, starting at index first
+inline void ClearElements_1401b5890(clib::BSTArray<void>* array, unsigned int first, unsigned int count) {
+    unsigned int* element = (unsigned int*)array->data + first;
+    for (unsigned int i = 0; i != count; ++i)
+        *element++ = 0;
+}
+}
+
+// body: MUDCRAB (unmapped/support/FreeFunction_1b5890.cpp)
+extern "C" bool sub_1401b5890(Opaque_1401b5890_arr* arr /* src: GUESS (medium) */, unsigned want /* src: GUESS (high) */) {
+    clib::BSTArray<void>* array = (clib::BSTArray<void>*)arr;  // src: GUESS (medium) raw view of the array header
+    bool ok = true;
+    if (want != 0 && want != array->size) {
+        if (want > array->capacity) {
+            if (array->capacity == 0)
+                ok = BSTArrayHeapAllocator_Allocate(arr, want, 4);  // BSTArray::AllocateData  // src: GUESS (low)
+            else
+                ok = BSTArrayHeapAllocator_Reallocate(arr, want, array->size, 0, 0, 4);  // BSTArray::GrowWithGap  // src: GUESS (low)
+            if (ok)
+                ClearElements_1401b5890(array, array->size, want - array->size);
+        } else if (want >= array->size) {
+            ClearElements_1401b5890(array, array->size, want - array->size);
+        }
     }
-    goto store;
-fill:
-    if (want < curCount) goto store;  // shrinking only updates the count
-    numNew = want - curCount;
-    dst = ((unsigned*)hdr->data + (size_t)curCount);
-    if (numNew) {
-        for (unsigned i = numNew; i; --i) *dst++ = 0;  // zero the newly exposed elements
-    }
-store:
-    hdr->size = want;  // commit the new count
-    return (bool)(ok);
+    if (ok)
+        array->size = want;
+    return ok;
 }

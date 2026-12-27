@@ -3,7 +3,7 @@
 #include "types/_nested.h"
 #include <stdint.h>
 #include "skd_ints.h"
-extern "C" long long sub_1414c7a60(void* a1);
+extern "C" void sub_1414c7a60(void* a1);
 extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 
 extern "C" void sub_1414ccb40(clib::BSTArray<void>* self /* src: GUESS (high) */, unsigned int index /* src: GUESS (medium) */, unsigned int removeCount /* src: GUESS (medium) */) {

@@ -60,7 +60,7 @@ static_assert(sizeof(Struct_14153b680_DAT_1433363c4) == 0x8, "Struct_14153b680_D
 extern "C" long long BSGraphics_CreateRenderTarget(void* tbl, int idx, const void* desc);  // 141015420: render target (0x1C-byte desc)
 extern "C" long long BSGraphics_RenderTargetManager_CreateDepthStencilTarget(void* tbl, int idx, const void* desc);  // 141015470: depth/stencil target (16-byte desc)
 extern "C" long long BSGraphics_RenderTargetManager_CreateCubeMapRenderTarget(void* tbl, int idx, const void* desc);  // 1410154a0: cubemap target (12-byte desc)
-extern "C" long long sub_1415550d0(void* p);
+extern "C" void sub_1415550d0(void* p);
 extern "C" extern char DAT_1420d7608[];
 extern "C" extern char DAT_143335600[];
 extern "C" extern char DAT_1433363c4[];  // {unsigned w, h}

@@ -212,22 +212,30 @@ BGSTypedItem* BGSTypedItem::DeletingDtor_BGSProcedureTreeSequence(unsigned int f
 }
 
 // sub_140458310  name: BGSTypedItem<BGSProcedureTreeSequenceExecState,BGSProcedureTreeOneChildExecState>::`scalar deleting destructor'  // src: FO4_PDB (order: between 1404582d0 and 140458370; position, same number of functions between, no other candidate close, 2 direct neighbours paired; FO4 size 85, here 96)
-// sub_140458310: scalar deleting dtor for BGSProcedureTreeOneChildExecState (child dtor, rebase vptr, optional delete)
-BGSTypedItem* BGSTypedItem::DeletingDtor_BGSProcedureTreeSequenceExecState(unsigned int deleteFlag /* src: GUESS (medium) */) {
-    SKD_FN(140458310);
-    try {
-        // Set the vtable to this class's table while the child is destroyed.
-        *(void**)this = BGSProcedureTreeOneChildExecState_vftable;
-        BGSProcedureTreeExecStateFactory_DestroySafe(((void**)this)[1]);  // src: GUESS (low)
-        ((void**)this)[1] = 0;
-        // Restore the final vtable before the optional free.
-        *(void**)this = IProcedureTreeExecState_vftable;
-        if ((deleteFlag & 1) != 0)
-            ((void (*)(void*, unsigned long long))operator_delete_sized)(this, 0x10);  // src: GUESS (low)
-    } catch (...) {
-        throw;
+namespace {
+// the interface base, and the one-child state that destroys its child
+struct StateBase_140458310 {
+    void* vtbl;
+    ~StateBase_140458310() { vtbl = IProcedureTreeExecState_vftable; }
+};
+struct OneChildState_140458310 : StateBase_140458310 {
+    void* child;  // 08
+    __forceinline ~OneChildState_140458310() {
+        vtbl = BGSProcedureTreeOneChildExecState_vftable;
+        BGSProcedureTreeExecStateFactory_DestroySafe(child);
+        child = 0;
     }
-    return this;  // src: GUESS (low)
+};
+}
+
+// sub_140458310: scalar deleting dtor for BGSProcedureTreeOneChildExecState (child dtor, rebase vptr, optional delete)
+// body: MUDCRAB (unmapped/support/Obj458310.cpp)
+BGSTypedItem* BGSTypedItem::DeletingDtor_BGSProcedureTreeSequenceExecState(unsigned int deleteFlag /* src: GUESS (medium) */) noexcept {
+    SKD_FN(140458310);
+    ((OneChildState_140458310*)this)->~OneChildState_140458310();
+    if (deleteFlag & 1)
+        operator_delete_sized(this, 0x10);
+    return this;
 }
 
 // sub_140458370  name: BGSTypedItem<BGSProcedureTreeSimultaneous,BGSProcedureTreeBranch>::`scalar deleting destructor'  // src: FO4_PDB (BGSTypedItem<BGSProcedureTreeSimultaneous,BGSProcedureTreeBranch>::`scalar deleting destructor', tufill sim 0.74)

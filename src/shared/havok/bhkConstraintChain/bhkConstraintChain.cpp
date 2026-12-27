@@ -368,24 +368,27 @@ void** bhkConstraintChain::Destruct() {
     return (void**)bhkConstraint_dtor_91830(this);
 }
 
+namespace {
+// holds the thread's allocation tag for the length of a scope; restores the previous tag on return
+struct AllocTagScope1410eceb0 {
+    unsigned int previous;
+    explicit AllocTagScope1410eceb0(unsigned int tag) : previous(core1_tlsAllocTag) { core1_tlsAllocTag = tag; }
+    ~AllocTagScope1410eceb0() { core1_tlsAllocTag = previous; }
+};
+}
+
 // sub_1410eceb0  name: bhkConstraintChain::KillCinfo  // src: LE_MAP (by vtable slot, confidence: high: slot 0x2b of bhkSerializable; 4 of 4 other sourced functions in this slot have the name)
-char* bhkConstraintChain::ReleaseSerializable(char releaseSerializable /* src: GUESS (medium) */) {
+// body: MUDCRAB (bshavok/bhkConstraintChain_10eceb0.cpp)
+void bhkConstraintChain::ReleaseSerializable(char releaseSerializable /* src: GUESS (medium) */) {
     SKD_FN(1410eceb0);
-    unsigned tlsIndex = g_tls_index;  // src: GUESS (medium) TLS slot index
-    char* tls = (char*)__readgsqword(0x58);  // src: GUESS (medium) current thread's TLS block
-    int* tagSlot = (int*)(*(char**)(tls + (unsigned long long)tlsIndex * 8) + 0x768);  // src: GUESS (medium) tag word
-    int savedTag = *tagSlot;  // src: GUESS (medium) previous tag, restored on exit
-    *tagSlot = 0x32;
-    char* result = tls;  // src: GUESS (medium) return value, defaults to the TLS block pointer
+    AllocTagScope1410eceb0 tag(0x32);
     if (releaseSerializable) {
-        result = (char*)this->serializable;
-        char* objBase = result ? result - 8 : (char*)0;  // src: GUESS (medium) object base behind the serializable interface
+        // the chain's Cinfo starts 8 bytes before the object that the serializable pointer names
+        char* objBase = this->serializable ? (char*)this->serializable - 8 : (char*)0;
         if (objBase)
-            result = (*(char* (**)(void*, int))(*(char**)objBase))(objBase, 1);
+            (*(void (**)(void*, unsigned int))(*(char**)objBase))(objBase, 1);
         this->serializable = 0;
     }
-    *tagSlot = savedTag;
-    return result;
 }
 
 // sub_1410ecf30  name: bhkConstraintChain::Init  // src: LE_MAP (?Init@bhkConstraintChain@@UAEXABVhkSerializableCinfo@@@Z, grow rv6 G1)

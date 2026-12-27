@@ -11,20 +11,27 @@ extern "C" char DAT_141953718[];
 extern "C" char DAT_14194be88[];
 extern "C" volatile long DAT_14331c620;
 
-extern "C" CombatMagicCaster* sub_14084ccb0(CombatMagicCaster* self /* src: GUESS (high) */, volatile long* target /* src: GUESS (medium) */) {
-    // Vtable is set to the base class first, then overwritten with the derived one.
+
+
+// body: MUDCRAB (leaves/RefCasterCtor.cpp)
+extern "C" CombatMagicCaster* sub_14084ccb0(CombatMagicCaster* self /* src: GUESS (high) */, volatile long* target /* src: GUESS (medium) */) throw(...) {
+    // The vtable is set to the base class first, then overwritten with the derived one.
     *(void**)self = NiRefObject_vftable;
     self->_refCount = 0;
     _InterlockedIncrement(&NiRefObject_ms_uiObjects);
     *(void**)self = CombatMagicCaster_vftable;
     *(volatile long**)&self->inventoryItem = target;
-    if (target) {
-        // Hold a reference on the target while this object keeps it.
+    if (target)
         _InterlockedIncrement(target + 2);
-        target = *(volatile long**)&self->inventoryItem;
+    try {
+        // Cache the target's vfunc+0xB0 result at +0x18.
+        self->magicItem = self->inventoryItem->GetMagic();
+    } catch (...) {
+        // the caster did not keep the reference: drop it again, then pass the exception on
+        if (self->inventoryItem)
+            _InterlockedDecrement((volatile long*)self->inventoryItem + 2);
+        throw;
     }
-    // Cache the target's vfunc+0xB0 result at +0x18.
-    self->magicItem = ((CombatInventoryItemMagic*)target)->GetMagic();
     *(void**)self = CombatMagicCasterTargetEffect_vftable;
     return self;  // src: GUESS (low)
 }

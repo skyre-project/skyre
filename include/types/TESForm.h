@@ -320,7 +320,7 @@ struct TESForm : public BaseFormComponent {
     static SKD_METHOD void InitGlobalFormTable();       // sub_1402a17c0
     SKD_METHOD void BuildMapTexturePath(void* outPath__p); // sub_1402c40c0
     SKD_METHOD long long AddChangeRecord(int slot /* src: GUESS (low) */, long long value /* src: GUESS (low) */, int a4 /* src: GUESS (low) */, int fallback /* src: GUESS (low) */, char flag /* src: GUESS (low) */); // sub_1402ef690
-    SKD_METHOD long long MarkMatchingEntryFlag();       // sub_1403aca50
+    SKD_METHOD void MarkMatchingEntryFlag();       // sub_1403aca50
     SKD_METHOD void* MarkFormSlotDirty();               // sub_1403ad770
     SKD_METHOD float GetIndexedFloatValue();            // sub_1403c6570
     SKD_METHOD unsigned AddSourceFile(void** value /* src: GUESS (medium) */); // sub_1403cbfd0

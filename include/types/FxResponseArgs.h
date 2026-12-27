@@ -21,13 +21,13 @@ struct FxResponseArgs : public FxResponseArgsBase {
     // ---- class methods (classhdr.py) ----
     __declspec(noinline) FxResponseArgs* DeletingDtor_140904a30(unsigned int deleteFlag /* src: GUESS (medium) */); // sub_140904a30
     __declspec(noinline) void* DeletingDtor_140904a90(unsigned int freeSelf /* src: GUESS (medium) */); // sub_140904a90
-    SKD_METHOD void* DeletingDtor_140904af0(unsigned int deleteFlags /* src: GUESS (medium) */); // sub_140904af0
+    __declspec(noinline) void* DeletingDtor_140904af0(unsigned int deleteFlags /* src: GUESS (medium) */) noexcept; // sub_140904af0
     __declspec(noinline) void* DeletingDtor_140904b50(unsigned int flags /* src: GUESS (medium) */); // sub_140904b50
-    SKD_METHOD void* DeletingDtor_14094ca60(unsigned int flags /* src: GUESS (medium) */); // sub_14094ca60
+    __declspec(noinline) void* DeletingDtor_14094ca60(unsigned int flags /* src: GUESS (medium) */) noexcept; // sub_14094ca60
     __declspec(noinline) void* DeletingDtor_1409506e0(int flags /* src: GUESS (low) */); // sub_1409506e0
-    SKD_METHOD void* DeletingDtor_14095e370(unsigned int flags /* src: GUESS (medium) */); // sub_14095e370
-    SKD_METHOD FxResponseArgs* DeletingDtor_140983670(unsigned int freeFlag /* src: GUESS (medium) */); // sub_140983670
-    SKD_METHOD void* DeletingDtor_1409836d0(unsigned int deleteFlags /* src: GUESS (medium) */); // sub_1409836d0
+    __declspec(noinline) void* DeletingDtor_14095e370(unsigned int flags /* src: GUESS (medium) */) noexcept; // sub_14095e370
+    __declspec(noinline) FxResponseArgs* DeletingDtor_140983670(unsigned int freeFlag /* src: GUESS (medium) */) noexcept; // sub_140983670
+    __declspec(noinline) void* DeletingDtor_1409836d0(unsigned int deleteFlags /* src: GUESS (medium) */) noexcept; // sub_1409836d0
     __declspec(noinline) void* DeletingDtor_1409a3120(unsigned int flags /* src: GUESS (medium) */); // sub_1409a3120
 };
 

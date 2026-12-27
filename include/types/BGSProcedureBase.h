@@ -97,7 +97,7 @@ struct BGSProcedureBase : public IProcedure {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void Load(TESFile* apFile /* name src: FO4_PDB */);     // sub_14045ba80
     SKD_METHOD void SetParameterListToPointerMode(char* aPackageDataList /* name src: FO4_PDB */, bool bmode /* name src: FO4_PDB */); // sub_14045be70
-    SKD_METHOD unsigned int Validate(void** arContext /* name src: FO4_PDB */ /* src: GUESS (low) */);        // sub_14045bf20
+    SKD_METHOD bool Validate(void** arContext /* name src: FO4_PDB */ /* src: GUESS (low) */);        // sub_14045bf20
     SKD_METHOD bool ValidateExecState(BGSProcedureBase* arState /* name src: FO4_PDB */); // sub_14045bfe0
     SKD_METHOD uint64_t GetRegisteredInstance();        // sub_14045c020
     SKD_METHOD void SetFlagOverrides(Opaque_14045c240_newValue* newValue /* src: GUESS (low) */); // sub_14045c240

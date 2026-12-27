@@ -84,7 +84,7 @@ struct GrabActorEffect : public ValueModifierEffect {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD long long Start_1405c6f60();             // sub_1405c6f60
-    SKD_METHOD GrabActorEffect* DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_1405c74a0
+    SKD_METHOD GrabActorEffect* DeletingDtor(unsigned int flags /* src: GUESS (high) */) noexcept;  // sub_1405c74a0
     SKD_METHOD unsigned char TryStartGrab();            // sub_1405c7790
 };
 

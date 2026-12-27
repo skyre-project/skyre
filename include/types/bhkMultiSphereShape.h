@@ -123,7 +123,7 @@ struct bhkMultiSphereShape : public bhkSphereRepShape {
     SKD_METHOD bhkSerializable* GetOrCreateSerializable(bool* out /* src: GUESS (medium) (receives whether the record was just created) */); // sub_1410b08c0
     SKD_METHOD void ReleaseSerializedData(char doRelease /* src: GUESS (medium) */); // sub_1410b09a0
     SKD_METHOD void Init_1410b0aa0(char* initInfo /* src: GUESS (low) (+0x8 data ptr, +0x10 count) */); // sub_1410b0aa0
-    SKD_METHOD bhkMultiSphereShape* DeletingDtor_1410b10e0(int flags /* src: GUESS (high) */); // sub_1410b10e0
+    SKD_METHOD bhkMultiSphereShape* DeletingDtor_1410b10e0(int flags /* src: GUESS (high) */) noexcept; // sub_1410b10e0
     static SKD_METHOD bhkMultiSphereShape* CreateClone_1410b0660(); // sub_1410b0660
     SKD_METHOD void CopySphereArray(void* owner__p);    // sub_1410b0e40
     static SKD_METHOD bhkMultiSphereShape* CreateClone_1410b0f40(); // sub_1410b0f40

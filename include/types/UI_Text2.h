@@ -69,7 +69,7 @@ struct UI_Text2 : public UI_element2 {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD char* Init();                            // sub_141608cd0
-    SKD_METHOD long long sub_1416080f0();               // sub_1416080f0
+    SKD_METHOD void sub_1416080f0();               // sub_1416080f0
     SKD_METHOD unsigned int sub_141608410(float* vec /* src: GUESS (medium) */); // sub_141608410
     SKD_METHOD UI_Text2* Construct(unsigned long long* str /* src: GUESS (medium) */);           // sub_141608a00
     SKD_METHOD void MoveCenterTo_1416084a0(float x /* src: GUESS (high) */, float y /* src: GUESS (high) */); // sub_1416084a0

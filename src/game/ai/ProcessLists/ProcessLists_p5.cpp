@@ -43,7 +43,7 @@ extern "C" float Calendar_GetHour(void* a);  // 140645fe0
 extern "C" char* Actor_QMovementControllerNPC(char* a);  // 1406a51b0
 extern "C" void sub_1406e56f0();
 extern "C" void ProcessLists_DoUpdateLowList(void* self, unsigned int idx);  // 14077be80
-extern "C" unsigned long long BSTLocklessQueue_PtrMultiProdCons_BSPointerHandle_2048_0_Add(char* q, void* item);  // 14078bc10
+extern "C" void BSTLocklessQueue_PtrMultiProdCons_BSPointerHandle_2048_0_Add(char* q, void* item);  // 14078bc10
 extern "C" unsigned* BSTLocklessQueue_PtrMultiProdCons_BSPointerHandle_2048_0_Next(char* q);  // 14078c090
 extern "C" void MovementControllerNPC_ProcessMessages(char* self);  // 1407977b0
 extern "C" long long BSPrecisionTimer_GetTimer();  // 140ce43d0

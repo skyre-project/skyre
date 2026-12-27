@@ -128,7 +128,7 @@ long long BGSSaveGameBuffer::WriteNumericID(ptrdiff_t numericId /* src: GUESS (l
 
 // sub_140639b90  name: BGSSaveGameBuffer::SaveString  // src: FO4_PDB (BGSSaveGameBuffer::SaveString, obj order: same position between paired neighbours, sim 0.87)
 // sub_140639b90 -- write a u16-length-prefixed C string into a growable buffer.
-void BGSSaveGameBuffer::SaveString(const char* text /* src: GUESS (medium) */) {
+void BGSSaveGameBuffer::SaveString(const char* text /* src: GUESS (medium) */, unsigned int flags /* src: GUESS (low) (not used here) */) {
     SKD_FN(140639b90);
     unsigned short len;  // src: GUESS (medium)
     if (text) {

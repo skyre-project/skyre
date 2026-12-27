@@ -885,23 +885,33 @@ unsigned long BSSystemMonitor::SendMemoryCapture() {
     return ret;  // src: GUESS (low)
 }
 
+namespace {
+// one timer of the monitor, 0x18 bytes each
+struct MonitorTimer_141594850 {
+    long long p0;  // 00 start ticks
+    long long p8;  // 08 whole ticks
+    int d10;       // 10 accumulated
+    int d14;       // 14 previous
+};
+// whole ticks of a value, truncated toward zero
+inline long long WholeTicks_141594850(float value) {
+    return static_cast<long long>(value);
+}
+}
+
 // sub_141594850  name: BSSystemMonitor::StartTimer  // src: FO4_PDB (BSSystemMonitor::StartTimer, Diaphora partial match (Local affinity, ratio 0.739), agrees with candidate rank 1)
 // static
+// body: MUDCRAB (unmapped/support/BSSystemMonitor_1594970.cpp)
 long long BSSystemMonitor::StartTimer(int aeTimerC /* name src: FO4_PDB */) {
     SKD_FN(141594850);
-    struct Rec {
-        long long p0;
-        long long p8;
-        int d10;
-        int d14;
-    };
-    Rec* table = (Rec*)TimerAS;  // src: GUESS (medium)
-    Rec* rec = &table[aeTimerC];  // src: GUESS (medium)
-    rec->d14 = rec->d10;
-    rec->d10 = 0;
-    rec->p0 = BSPrecisionTimer_GetTimer();
-    s64 zero = _mm_cvttss_si64(_mm_setzero_ps());  // src: GUESS (low)
-    rec->p8 = zero;
+    // timers are indexed directly on the array each time, as the original does
+    MonitorTimer_141594850* timers = (MonitorTimer_141594850*)TimerAS;  // src: GUESS (medium)
+    // the time measured so far is kept in d14 and the timer starts again
+    timers[aeTimerC].d14 = timers[aeTimerC].d10;
+    timers[aeTimerC].d10 = 0;
+    timers[aeTimerC].p0 = BSPrecisionTimer_GetTimer();
+    long long zero = WholeTicks_141594850(0.0f);  // src: GUESS (low)
+    timers[aeTimerC].p8 = zero;
     return zero;  // src: GUESS (low)
 }
 

@@ -266,17 +266,20 @@ TESAIForm* TESAIForm::DeletingDtor(unsigned int flags /* src: GUESS (medium) */)
 // by sub_1401dea10): x clamped to [0, 4], lerp between entries floor(x) and ceil(x).
 // Written 2026-11-12 from the retail binary (was a PHASE1 stub returning 0).
 // static
+// body: MUDCRAB (skyrim_shared/forms/TESAIForm.cpp)
 float TESAIForm::GetConfidenceLevel(float a) {
     SKD_FN(1401dea40);
-    float x = _mm_cvtss_f32(_mm_min_ss(_mm_max_ss(_mm_set_ss(a), _mm_setzero_ps()), _mm_set_ss(4.0f)));
-    float f = (float)(int)x;
-    float lo = f;
-    if (x - f < 0.0f) lo = f - 1.0f;
-    unsigned i = (unsigned)(long long)lo;
-    if (f - x < 0.0f) f = f + 1.0f;
-    float a0 = g_pSettingT_2[i][2];
-    float a1 = g_pSettingT_2[(unsigned)(long long)f][2];
-    return (a1 - a0) * (x - (float)(unsigned long long)i) + a0;
+    float value = a > 0.0f ? a : 0.0f;
+    if (!(value < 4.0f)) value = 4.0f;
+    const float truncated = (float)(int)value;
+    float lower = truncated;
+    if (!(value - truncated >= 0.0f)) lower = truncated - 1.0f;
+    const unsigned lowerIndex = (unsigned)(long long)lower;
+    float upper = (float)(int)value;
+    if (!(upper - value >= 0.0f)) upper += 1.0f;
+    const unsigned upperIndex = (unsigned)(long long)upper;
+    const float base = g_pSettingT_2[lowerIndex][2];
+    return (g_pSettingT_2[upperIndex][2] - base) * (value - (float)(unsigned long long)lowerIndex) + base;
 }
 
 // sub_1401de970  name: TESAIForm::SetAggression  // src: FO4_PDB (TESAIForm::SetAggression; confidence: medium; stands at the same place in 1 paired function; size 1.0)

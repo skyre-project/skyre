@@ -21,21 +21,24 @@ namespace {
 }
 extern "C" __int64 BSScript_Internal_IFuncCallQuery_ReadQuery(void* a, void* b, BSScript__IVirtualMachine* c, bool* d, void* e);
 namespace {
-// Struct_1414c7a60_secondary: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1414c7a60_secondary {
-    char* unk00;                        // 00
-    int unk08;                          // 08
-    unsigned char _pad_C[0x4];
+// Object1414c7a60: the object at +8 of the pair; vtable at 00, count at 08; src: SHAPE (class not known)
+struct Object1414c7a60 {
+    void* vftable;                      // 00
+    volatile long references;           // 08
 };
-static_assert(sizeof(Struct_1414c7a60_secondary) == 0x10, "Struct_1414c7a60_secondary layout");
-}
-namespace {
-// Struct_1414c7a60_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1414c7a60_self {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+static_assert(sizeof(Object1414c7a60) == 0x10, "Object1414c7a60 layout");
+// Block1414c7a60: the block at +0 of the pair; count at 00, then 156 bytes of payload (0xa0 in all)
+struct Block1414c7a60 {
+    volatile long references;           // 00
+    unsigned char payload[156];         // 04
 };
-static_assert(sizeof(Struct_1414c7a60_self) == 0x10, "Struct_1414c7a60_self layout");
+static_assert(sizeof(Block1414c7a60) == 0xa0, "Block1414c7a60 layout");
+// Pair1414c7a60: the two owned pointers of the object this method is called on
+struct Pair1414c7a60 {
+    Block1414c7a60* block;              // 00
+    Object1414c7a60* object;            // 08
+};
+static_assert(sizeof(Pair1414c7a60) == 0x10, "Pair1414c7a60 layout");
 }
 extern "C" void operator_delete_sized(void* block, unsigned long long size);
 
@@ -89,23 +92,16 @@ __int64 BSScript__Internal__SuspendedStack::ReadStack(SkyrimScript__Store* reade
 }
 
 // sub_1414c7a60  name: BSScript::Internal::SuspendedStack::~SuspendedStack  // src: LE_MAP (matched by hand, confidence: medium: body, callers; BSScript::Internal::SuspendedStack::~SuspendedStack: releases the stack and the function at 0 and 8; called for the items of the suspended stacks' arrays)
-long long BSScript__Internal__SuspendedStack::Destruct_1414c7a60() {
+// body: MUDCRAB (unmapped/support/FreeFunction_14c7a60.cpp)
+void BSScript__Internal__SuspendedStack::Destruct_1414c7a60() {
     SKD_FN(1414c7a60);
-    Struct_1414c7a60_self* self /* src: GUESS (high) */ = (Struct_1414c7a60_self*)this;
-    Struct_1414c7a60_secondary* secondary = (Struct_1414c7a60_secondary*)self->unk08;  // src: GUESS (medium) object at +8
-    long long status;  // src: GUESS (low) value carried from the secondary release
-    if (secondary) {
-        status = (unsigned int)_InterlockedExchangeAdd((volatile long*)&secondary->unk08, -1);
-        if ((int)status == 1)
-            status = (long long)((PolymorphicObject*)secondary)->DeletingDtor(1);
+    Pair1414c7a60* pair = (Pair1414c7a60*)this;
+    Object1414c7a60* object = pair->object;
+    if (object && _InterlockedExchangeAdd(&object->references, -1) == 1)
+        ((PolymorphicObject*)object)->DeletingDtor(1);
+    Block1414c7a60* block = pair->block;
+    if (block && _InterlockedExchangeAdd(&block->references, -1) == 1) {
+        ((BSScript__Stack*)block)->Dtor();
+        delete block;
     }
-    BSScript__Stack* primary = (BSScript__Stack*)self->unk00;  // src: GUESS (medium) object at +0
-    if (primary) {
-        if (_InterlockedExchangeAdd((volatile long*)primary, -1) == 1) {
-            primary->Dtor();
-            operator_delete_sized(primary, 0xa0);
-            return status;  // src: GUESS (low)
-        }
-    }
-    return status;  // src: GUESS (low)
 }

@@ -682,29 +682,24 @@ BGSSoundOutput* TESTopicInfo::sub_1403f2930() {
 }
 
 // sub_1403f29c0  name: TESTopicInfo::SetFlag0x2000Bit  // src: GUESS (confidence: medium) (sets or clears data.flags 0x2000 by a2)
-short TESTopicInfo::SetFlag0x2000Bit(BGSSoundOutput* set /* src: GUESS (medium) */) {
+// body: MUDCRAB (skyrim_shared/dialogue/TESTopicInfo_3f29c0.cpp)
+void TESTopicInfo::SetFlag0x2000Bit(BGSSoundOutput* set /* src: GUESS (medium) */) {
     SKD_FN(1403f29c0);
     bool setBit = set != 0;  // src: GUESS (medium)
-    TESTopicInfo* selfRef;  // src: GUESS (medium)
-    short oldFlags;  // src: GUESS (medium)
-    short clearedFlags;  // src: GUESS (medium)
-    short newFlags;  // src: GUESS (medium)
     if (set) {
-        TESTopicInfo* selfPtr = this;  // src: GUESS (medium)
         char unusedOut;  // src: GUESS (low)
+        TESTopicInfo* selfPtr = this;  // src: GUESS (medium)
         BSTScatterTable_u64_u64_InsertOrAssign_f3a60(g_TESTopicInfo_SetFlag0x2000Bit_data, &selfPtr, &set, &unusedOut);
     } else {
-        selfRef = this;
-        TESTopicInfo_Erase(g_TESTopicInfo_data, &selfRef);
+        // the parameter slot is reused as the erase key, as in the original
+        set = reinterpret_cast<BGSSoundOutput*>(this);
+        TESTopicInfo_Erase(g_TESTopicInfo_data, &set);
     }
-    oldFlags = this->data.flags;
-    clearedFlags = oldFlags & 0xDFFF;
-    newFlags = oldFlags | 0x2000;
-    // When clearing, store the masked value instead of the set value.
-    if (!setBit)
-        newFlags = clearedFlags;
-    this->data.flags = newFlags;
-    return clearedFlags;  // src: GUESS (low)
+    if (setBit) {
+        this->data.flags |= 0x2000;
+    } else {
+        this->data.flags &= ~0x2000;
+    }
 }
 
 // sub_1403f2a70  name: TESTopicInfo::CheckConditions  // src: GUESS (confidence: medium) (builds ConditionCheckParams from parentTopic, evaluates condition list at +0x30 after deleted/flag g)

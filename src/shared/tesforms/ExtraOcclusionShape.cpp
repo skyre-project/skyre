@@ -18,20 +18,30 @@ ExtraOcclusionShape* ExtraOcclusionShape::Construct() {
     return this;  // src: GUESS (low)
 }
 
-// sub_14018f5a0  name: ExtraOcclusionShape::~ExtraOcclusionShape  // src: COMMONLIB (vtable slot 0x0: virtual ~ExtraOcclusionShape())
-ExtraOcclusionShape* ExtraOcclusionShape::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
-    SKD_FN(14018f5a0);
-    try {
-        // release the refcounted object held at +0x10; destroy it on last reference
-        BSOcclusionShape* refObj = this->shape;  // src: GUESS (medium)
-        if (refObj && _InterlockedExchangeAdd((volatile long*)&refObj->_refCount, -1) == 1)
-            refObj->DeleteThis();
-        *(void**)this = BSExtraData_vftable;
-        // bit 0 set: also free the object's memory
-        if ((flags & 1) != 0)
-            ((void (*)(void*, unsigned long long))operator_delete_sized)(this, 0x18);
-        return this;  // src: GUESS (low)
-    } catch (...) {
-        throw;
+namespace {
+// holds the shape reference at +0x10 for one scope: its destructor drops the reference and destroys the shape on the last one
+struct ShapeRelease14018f5a0 {
+    BSOcclusionShape* obj;
+    explicit ShapeRelease14018f5a0(BSOcclusionShape* p) : obj(p) {}
+    ~ShapeRelease14018f5a0() {
+        if (obj && _InterlockedExchangeAdd((volatile long*)&obj->_refCount, -1) == 1)
+            obj->DeleteThis();
     }
+};
+}
+
+// sub_14018f5a0  name: ExtraOcclusionShape::~ExtraOcclusionShape  // src: COMMONLIB (vtable slot 0x0: virtual ~ExtraOcclusionShape())
+// sub_14018f5a0: release the shape, reset the vptr to BSExtraData, free the block when bit 0 is set.
+// body: MUDCRAB (skyrim_shared/extradata/ExtraOcclusionShape_18f5a0.cpp)
+ExtraOcclusionShape* ExtraOcclusionShape::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) noexcept {
+    SKD_FN(14018f5a0);
+    {
+        // the reference is dropped when this scope ends
+        ShapeRelease14018f5a0 shapeRef(this->shape);  // src: GUESS (medium)
+    }
+    *(void**)this = BSExtraData_vftable;
+    // bit 0 set: also free the object's memory
+    if ((flags & 1) != 0)
+        operator_delete_sized(this, 0x18);
+    return this;  // src: GUESS (low)
 }

@@ -51,8 +51,8 @@ static_assert(sizeof(Struct_14084c7d0_refObj) == 0x10, "Struct_14084c7d0_refObj 
 extern "C" bool CombatMagicCaster_CheckStartCast_339f0(CombatMagicCaster* a1, const CombatController* a2);  // 1408339f0
 extern "C" unsigned char CombatMagicCaster_CheckAlreadyCast_33bb0(CombatMagicCaster* a1, const CombatController* a2);  // 140833bb0
 extern "C" char DAT_141953718[];
-extern "C" void NiRefObject_dtor_54f30(NiRefObject*);  // 140854f30
-extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
+extern "C" void NiRefObject_dtor_54f30(NiRefObject*) throw(...);  // 140854f30
+extern "C" void operator_delete_sized(void* block, unsigned long long size) throw(...);  // 1415a743c
 extern "C" char DAT_1417fffb8[];
 extern "C" char DAT_14194bcf0[];
 extern "C" volatile long DAT_14331c620;
@@ -163,16 +163,30 @@ unsigned int CombatMagicCasterArmor::CheckStartCast(long long combatController /
     return (unsigned int)(bool)(CombatMagicCaster_CheckStartCast_339f0(this, (const CombatController*)combatController) && !CombatMagicCaster_CheckAlreadyCast_33bb0(this, (const CombatController*)combatController));
 }
 
-// sub_1408400c0  name: CombatMagicCasterArmor::`scalar deleting destructor'  // src: LE_MAP (??_GCombatMagicCasterArmor@@UAEPAXI@Z, API3 amb_w1 Haiku 5.5 pick c1 (vtable, matcher candidates, single-name LE address; class precision on held-out truth 588/588 with truth among candidates, 625/625 counting CommonLib-vs-LE naming differences))
-CombatMagicCasterArmor* CombatMagicCasterArmor::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
-    SKD_FN(1408400c0);
-    (*(void**)this) = CombatMagicCaster_vftable;
-    // inventoryItem is a refcounted NiPointer; drop our reference
-    CombatInventoryItemMagic* item = this->inventoryItem;  // src: GUESS (medium)
-    if (item && _InterlockedExchangeAdd((volatile long*)&item->_refCount, -1) == 1) {
-        ((NiRefObject*)item)->DeleteThis();
+namespace {
+// the base destructor chain: NiRefObject's destructor runs last
+struct DtorBase_1408400c0 {
+    ~DtorBase_1408400c0() {
+        NiRefObject_dtor_54f30((NiRefObject*)this);
     }
-    NiRefObject_dtor_54f30(this);
+};
+// CombatMagicCaster's destructor: vptr first, then the inventory item reference is dropped, then the base
+struct DtorBody_1408400c0 : DtorBase_1408400c0 {
+    ~DtorBody_1408400c0() {
+        *(void**)this = CombatMagicCaster_vftable;
+        CombatInventoryItemMagic* item = ((CombatMagicCasterArmor*)this)->inventoryItem;  // src: GUESS (medium)
+        if (item && _InterlockedExchangeAdd((volatile long*)&item->_refCount, -1) == 1) {
+            ((NiRefObject*)item)->DeleteThis();
+        }
+    }
+};
+}
+
+// sub_1408400c0  name: CombatMagicCasterArmor::`scalar deleting destructor'  // src: LE_MAP (??_GCombatMagicCasterArmor@@UAEPAXI@Z, API3 amb_w1 Haiku 5.5 pick c1 (vtable, matcher candidates, single-name LE address; class precision on held-out truth 588/588 with truth among candidates, 625/625 counting CommonLib-vs-LE naming differences))
+// body: MUDCRAB (skyrim/ai/combat/Owner8400c0.cpp)
+CombatMagicCasterArmor* CombatMagicCasterArmor::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) noexcept {
+    SKD_FN(1408400c0);
+    ((DtorBody_1408400c0*)this)->~DtorBody_1408400c0();
     if ((flags & 1) != 0)
         operator_delete_sized(this, 0x20);
     return this;

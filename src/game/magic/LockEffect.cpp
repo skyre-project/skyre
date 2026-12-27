@@ -41,34 +41,29 @@ LockEffect* LockEffect::Construct(TESObjectREFR* apCaster /* name src: FO4_PDB *
 
 // sub_1405c9e10  name: LockEffect::Start  // src: COMMONLIB (vtable slot 0x14: virtual void Start() override)
 // Guarded virtual-check dispatch: create/initialise a record via sub_140301160 or forward to sub_1405bb3b0.
-long long LockEffect::Start_1405c9e10() {
+// body: MUDCRAB (unmapped/support/Obj5c9e10.cpp)
+void LockEffect::Start_1405c9e10() {
     SKD_FN(1405c9e10);
-    LockEffect* self /* src: GUESS (high) */ = this;
-    MagicTarget* target = self->target;
-    long long targetRef = (long long)target->GetTargetStatsObject();  // src: GUESS (low)
-    TESObjectREFR* lockRef = (TESObjectREFR*)targetRef;  // src: GUESS (medium)
-    if (targetRef) {
-        // Only proceed when the target's second virtual check reports no lock state.
-        target = self->target;
-        targetRef = ((long long (*)(void*))(*(const MagicTarget_vtbl**)(target))->MagicTargetIsActor)(target);
-        if (!(char)targetRef) {
-            REFR_LOCK* lock = (REFR_LOCK*)lockRef->GetLock();  // src: GUESS (medium)
-            if (!lock || (lock->flags & 3) == 2) {
-                REFR_LOCK* newLock = (REFR_LOCK*)lockRef->AddLock();  // src: GUESS (medium)
-                float magnitude = ((ActiveEffect*)self)->GetMagnitude();  // src: GUESS (medium)
-                newLock->key = nullptr;
-                ((char*)newLock)[0x10] = 2;
-                ((char*)newLock)[0] = (char)(int)magnitude;
-                REFR_LOCK_SetLocked((char*)newLock, 1);
-                lockRef->AddLockChange();
-                return 0;
-            } else {
-                ((ActiveEffect*)self)->Dispel(0);
-                return 0;
-            }
-        }
+    MagicTarget* target = this->target;
+    TESObjectREFR* lockRef = (TESObjectREFR*)target->GetTargetStatsObject();  // src: GUESS (medium)
+    if (!lockRef)
+        return;
+    // Only proceed when the target's second virtual check reports no lock state.
+    target = this->target;
+    if (((char (*)(void*))(*(const MagicTarget_vtbl**)(target))->MagicTargetIsActor)(target))
+        return;
+    REFR_LOCK* lock = (REFR_LOCK*)lockRef->GetLock();  // src: GUESS (medium)
+    if (lock && (lock->flags & 3) != 2) {
+        ((ActiveEffect*)this)->Dispel(0);
+        return;
     }
-    return targetRef;  // src: GUESS (low)
+    REFR_LOCK* newLock = (REFR_LOCK*)lockRef->AddLock();  // src: GUESS (medium)
+    float magnitude = ((ActiveEffect*)this)->GetMagnitude();  // src: GUESS (medium)
+    newLock->key = nullptr;
+    newLock->flags = 2;
+    newLock->baseLevel = (int8_t)magnitude;
+    REFR_LOCK_SetLocked((char*)newLock, 1);
+    lockRef->AddLockChange();
 }
 
 // sub_1405c9f10  name: LockEffect::~LockEffect  // src: COMMONLIB (vtable slot 0x13: virtual ~LockEffect())

@@ -81,7 +81,7 @@ namespace {
 struct Provider_140967d40;
 }
 extern "C" void FxValue_AssignAndInvokeCall(void* ctx, void* val, Provider_140967d40* prov, void* unused);  // 14117a9d0
-extern "C" long long ImageSpaceEffectHDR_ClearAdaptedLight();  // 14153d830
+extern "C" void ImageSpaceEffectHDR_ClearAdaptedLight();  // 14153d830
 namespace {
 
 struct TagScope {

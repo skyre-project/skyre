@@ -59,16 +59,30 @@ Struct_1404a7390* TESConditionItem::Construct() {
     return (Struct_1404a7390*)this;
 }
 
+namespace {
+// Tests one bit of the flag byte (a sign-extended byte read at the call).
+inline bool Bit_1404a7590(unsigned int a_flags, int a_bit) {
+    return (a_flags >> a_bit) & 1;
+}
+}
+
+namespace {
+// a 4-byte handle value, copied as a whole into the condition item
+struct RefHandle_1404a7590 {
+    unsigned int native;
+};
+}
+
 // sub_1404a7590  name: TESConditionItem::InitItem  // src: FO4_PDB (TESConditionItem::InitItem, grow rv6 G1)
 // sub_1404a7590: resolve form IDs and reference handles in condition item
+// body: MUDCRAB (unmapped/support/FreeFunction_4a7590.cpp)
 void TESConditionItem::InitItem(TESForm* dataCtx /* src: GUESS (low) */) {
     SKD_FN(1404a7590);
-    int flags = (signed char)this->data.flags;  // src: GUESS (medium)
-    unsigned int mode;  // src: GUESS (medium)
-    if ((flags >> 1) & 1)
+    unsigned int mode = 0;  // src: GUESS (medium)
+    if (Bit_1404a7590((signed char)this->data.flags, 1))
         mode = 1;
-    else
-        mode = ((flags >> 3) & 1) ? 2 : 0;
+    else if (Bit_1404a7590((signed char)this->data.flags, 3))
+        mode = 2;
 
     TESParameters_InitItem(dataCtx, &this->data.functionData, mode);
 
@@ -77,19 +91,19 @@ void TESConditionItem::InitItem(TESForm* dataCtx /* src: GUESS (low) */) {
         TESFile* ctx = TESForm_GetFile(dataCtx, -1);  // src: GUESS (low)
         TESForm_AddCompileIndex((TESForm*)&refId, ctx);
         TESForm* form = TESForm_GetFormByNumericID(refId);  // src: GUESS (high)
-        unsigned int handle;  // src: GUESS (medium)
+        unsigned int found;  // src: GUESS (low)
+        RefHandle_1404a7590 handle;  // src: GUESS (medium)
         TESObjectREFR* refObj;  // src: GUESS (medium)
         // AsReference2 is the slot at 0x160; returns the reference behind the form
         if (form && (refObj = form->AsReference2()) != nullptr) {
-            unsigned int tmp;  // src: GUESS (low)
-            handle = *refObj->GetHandle(&tmp);
+            handle.native = *refObj->GetHandle(&found);
         } else {
-            handle = BSUntypedPointerHandle_16_10_hNull;
+            handle.native = BSUntypedPointerHandle_16_10_hNull;
         }
-        this->data.runOnRef = handle;
+        this->data.runOnRef = handle.native;
     }
 
-    if (((signed char)this->data.flags >> 2) & 1) {
+    if (Bit_1404a7590((signed char)this->data.flags, 2)) {
         unsigned long long rawGlobal = (unsigned long long)(*(void**)&this->data);  // src: GUESS (medium)
         if (rawGlobal) {
             unsigned int globalId = rawGlobal;  // src: GUESS (medium)

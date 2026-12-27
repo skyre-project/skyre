@@ -2,13 +2,13 @@
 // Layout: types/UI_Text2.h
 #include "types/UI_Text2.h"
 #include "types/DebugText.h"
-extern "C" long long GFxDrawTextManager_SetDisplayState();  // 1415d3370
+extern "C" void GFxDrawTextManager_SetDisplayState();  // 1415d3370
 extern "C" long long sub_141608200(void* self);
 extern "C" void GRefCountNTSImpl_Release(void* handle /* src: GUESS (medium) */);  // 140cf3270
 
 // sub_1416080f0  name: Shutdown  // src: GUESS (confidence: low) (flag-gated release of element array at +0x38/+0x40, then conditional init and tail dispatch)
 // sub_1416080f0: flag-gated array teardown at +0x38/+0x40, then conditional init and tail-dispatch via vtbl+0x110.
-long long UI_Text2::sub_1416080f0() {
+void UI_Text2::sub_1416080f0() {
     SKD_FN(1416080f0);
     if (((char*)this)[8]) {
         // Element array is [+0x38, +0x40); release each element through its vtbl slot 2.
@@ -18,15 +18,14 @@ long long UI_Text2::sub_1416080f0() {
             (*(void (**)(long long))(*(long long*)element + 0x10))(element);
         }
     }
-    long long displayResult = GFxDrawTextManager_SetDisplayState();  // src: GUESS (medium)
+    GFxDrawTextManager_SetDisplayState();
     if (this->unk68 && !this->debugText)
-        displayResult = sub_141608200(this);  // src: GUESS (low)
+        sub_141608200(this);
     long long tail = (long long)this->debugText;  // src: GUESS (medium)
     if (tail) {
         if (((char*)this)[8])
-            return (*(long long (**)(long long))(*(long long*)tail + 0x110))(tail);
+            (*(long long (**)(long long))(*(long long*)tail + 0x110))(tail);
     }
-    return displayResult;  // src: GUESS (low)
 }
 
 // sub_141608410  name: UpdateCachedVector4  // src: GUESS (confidence: low) (compares float4 to cache at +0xC, releases handle at +0xD8 on change, recaches)

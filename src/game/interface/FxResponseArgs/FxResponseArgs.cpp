@@ -113,18 +113,33 @@ void* FxResponseArgs::DeletingDtor_140904a90(unsigned int freeSelf /* src: GUESS
     return this;
 }
 
+namespace {
+// the array of 0x18-byte values of FxResponseArgs, destroyed by the vector destructor iterator
+template <int COUNT, void (*DTOR)(void*)> struct ResponseValues_FxResponseArgs {
+    unsigned char bytes[COUNT * 0x18];
+    ~ResponseValues_FxResponseArgs() { CRT_EHVectorDestructorIterator(bytes, 0x18, COUNT, DTOR); }
+};
+// the base: its destructor puts its vtable back
+struct ResponseBase_FxResponseArgs {
+    void* vtbl;
+    ~ResponseBase_FxResponseArgs() { vtbl = FxResponseArgsBase_vftable; }
+};
+template <int COUNT, void (*DTOR)(void*)> struct ResponseArgs_FxResponseArgs : ResponseBase_FxResponseArgs {
+    ResponseValues_FxResponseArgs<COUNT, DTOR> values;  // 08
+};
+}
+
 // sub_140904af0  name: FxResponseArgs<4>::`scalar deleting destructor'  // src: LE_MAP (??_G?$FxResponseArgs@$03@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$FxResponseArgs@$03)
 // FxResponseArgsBase scalar deleting dtor: array ctor at +8, vptr set, optional free (size 0x88).
-void* FxResponseArgs::DeletingDtor_140904af0(unsigned int deleteFlags /* src: GUESS (medium) */) {
+// body: MUDCRAB (leaves/MemberArrayDeletingDtor.cpp)
+void* FxResponseArgs::DeletingDtor_140904af0(unsigned int deleteFlags /* src: GUESS (medium) */) noexcept {
     SKD_FN(140904af0);
-    FxResponseArgs* self = this;
-    // destroy the 5 GFxValue elements (0x18 bytes each) at +8 via GFxValue::Release
-    CRT_EHVectorDestructorIterator(((Struct_140904a90_self*)self)->unk08, 0x18, 5, GFxValue_Release);
-    *(void**)self = FxResponseArgsBase_vftable;
-    // bit 0 set: free the object after destruction
+    typedef ResponseArgs_FxResponseArgs<5, GFxValue_Release> Args;
+    ((Args*)this)->~Args();
+    // bit 0 frees the 0x88-byte object
     if (deleteFlags & 1)
-        operator_delete_sized(self, 0x88);
-    return self;
+        operator_delete_sized(this, 0x88);
+    return this;
 }
 
 namespace {
@@ -157,19 +172,15 @@ void* FxResponseArgs::DeletingDtor_140904b50(unsigned int flags /* src: GUESS (m
 
 // sub_14094ca60  name: FxResponseArgs<3>::`scalar deleting destructor'  // src: LE_MAP (??_G?$FxResponseArgs@$02@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$FxResponseArgs@$02)
 // sub_14094ca60: FxResponseArgsBase-style scalar deleting ctor/dtor; array at +8, vftable at +0, optional sized delete (0x70).
-void* FxResponseArgs::DeletingDtor_14094ca60(unsigned int flags /* src: GUESS (medium) */) {
+// body: MUDCRAB (leaves/MemberArrayDeletingDtor.cpp)
+void* FxResponseArgs::DeletingDtor_14094ca60(unsigned int flags /* src: GUESS (medium) */) noexcept {
     SKD_FN(14094ca60);
-    FxResponseArgs* self /* src: GUESS (medium) */ = this;
-    try {
-        CRT_EHVectorDestructorIterator(((Struct_140904a90_self*)self)->unk08, 0x18, 4, GFxValue_Release);  // src: GUESS (low)
-        *(void**)self = FxResponseArgsBase_vftable;
-        // bit 0 of flags requests the sized operator delete path (0x70 bytes)
-        if (flags & 1)
-            operator_delete_sized(self, 0x70);
-        return self;  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    typedef ResponseArgs_FxResponseArgs<4, GFxValue_Release> Args;
+    ((Args*)this)->~Args();
+    // bit 0 frees the 0x70-byte object
+    if (flags & 1)
+        operator_delete_sized(this, 0x70);
+    return this;
 }
 
 namespace {
@@ -201,48 +212,41 @@ void* FxResponseArgs::DeletingDtor_1409506e0(int flags /* src: GUESS (low) */) {
 }
 
 // sub_14095e370  name: FxResponseArgs<15>::`scalar deleting destructor'  // src: GUESS (confidence: high) (by vtable slot: slot 0x0 of FxResponseArgsBase; 10 of 10 other sourced functions in this slot have the name)
-void* FxResponseArgs::DeletingDtor_14095e370(unsigned int flags /* src: GUESS (medium) */) {
+// body: MUDCRAB (leaves/MemberArrayDeletingDtor.cpp)
+void* FxResponseArgs::DeletingDtor_14095e370(unsigned int flags /* src: GUESS (medium) */) noexcept {
     SKD_FN(14095e370);
-    FxResponseArgs* self /* src: GUESS (high) */ = this;
-    try {
-        CRT_EHVectorDestructorIterator(((Struct_140904a90_self*)self)->unk08, 0x18, 0x10, dtor_140575960);  // src: GUESS (low)
-        *(void**)self = FxResponseArgsBase_vftable;
-        if ((flags & 1) != 0)
-            operator_delete_sized(self, 0x190);
-    } catch (...) {
-        throw;
-    }
-    return self;  // src: GUESS (low)
+    typedef ResponseArgs_FxResponseArgs<16, dtor_140575960> Args;
+    ((Args*)this)->~Args();
+    // bit 0 frees the 0x190-byte object
+    if (flags & 1)
+        operator_delete_sized(this, 0x190);
+    return this;
 }
 
 // sub_140983670  name: FxResponseArgs<8>::`scalar deleting destructor'  // src: GUESS (confidence: high) (by vtable slot: slot 0x0 of FxResponseArgsBase; 10 of 10 other sourced functions in this slot have the name)
 // Scalar deleting destructor: clears the array at +8, resets the vtable, and frees the object when bit 0 of freeFlag is set.
-FxResponseArgs* FxResponseArgs::DeletingDtor_140983670(unsigned int freeFlag /* src: GUESS (medium) */) {
+// body: MUDCRAB (leaves/MemberArrayDeletingDtor.cpp)
+FxResponseArgs* FxResponseArgs::DeletingDtor_140983670(unsigned int freeFlag /* src: GUESS (medium) */) noexcept {
     SKD_FN(140983670);
-    Struct_140983670_self* self /* src: GUESS (high) */ = (Struct_140983670_self*)this;
-    CRT_EHVectorDestructorIterator(&self->unk08, 0x18, 9, GFxValue_Release);  // src: GUESS (low)
-    self->unk00 = FxResponseArgsBase_vftable;
-    if ((freeFlag & 1) != 0)
-        operator_delete_sized(self, 0xe8);
-    return (FxResponseArgs*)self;  // src: GUESS (low)
+    typedef ResponseArgs_FxResponseArgs<9, GFxValue_Release> Args;
+    ((Args*)this)->~Args();
+    // bit 0 frees the 0xe8-byte object
+    if (freeFlag & 1)
+        operator_delete_sized(this, 0xe8);
+    return this;
 }
 
 // sub_1409836d0  name: FxResponseArgs<13>::`scalar deleting destructor'  // src: LE_MAP (??_G?$FxResponseArgs@$0N@@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$FxResponseArgs@$0N@)
 // FxResponseArgsBase scalar deleting dtor: vector-dtor array at +8, vtable, optional sized delete(0x160)
-void* FxResponseArgs::DeletingDtor_1409836d0(unsigned int deleteFlags /* src: GUESS (medium) */) {
+// body: MUDCRAB (leaves/MemberArrayDeletingDtor.cpp)
+void* FxResponseArgs::DeletingDtor_1409836d0(unsigned int deleteFlags /* src: GUESS (medium) */) noexcept {
     SKD_FN(1409836d0);
-    Struct_1409836d0_base* base = (Struct_1409836d0_base*)this;  // src: GUESS (medium)
-    try {
-        // destroys the 0x18-byte array of 0xE elements at +8 (CRT_EHVectorDestructorIterator)
-        CRT_EHVectorDestructorIterator(&base->unk08, 0x18, 0xE, GFxValue_Release);  // src: GUESS (low)
-        base->unk00 = FxResponseArgsBase_vftable;
-        // bit 0 requests the sized delete of the 0x160-byte object
-        if ((deleteFlags & 1) != 0)
-            operator_delete_sized(base, 0x160);
-    } catch (...) {
-        throw;
-    }
-    return base;  // src: GUESS (low)
+    typedef ResponseArgs_FxResponseArgs<14, GFxValue_Release> Args;
+    ((Args*)this)->~Args();
+    // bit 0 frees the 0x160-byte object
+    if (deleteFlags & 1)
+        operator_delete_sized(this, 0x160);
+    return this;
 }
 
 namespace {

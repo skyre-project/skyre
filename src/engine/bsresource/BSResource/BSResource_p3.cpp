@@ -490,52 +490,95 @@ long long BSResource::ReleaseQueueEntryRef(void* queue__p, Struct_140514060* ent
     }
 }
 
+namespace {
+// One stripe of the queue (0x18 bytes at self + 0x128 + idx * 0x18): lock word, list head, tail link.
+struct StripeBucket_14051f400 {
+    // Waits until the stripe is free and takes it; a waiter gives up its time slice.
+    void Lock() {
+        // atomic test and set of the lock word
+        while (_InterlockedCompareExchange(&lock, 1, 0) != 0) {
+            Sleep(0);
+        }
+        _mm_mfence();  // take the lock before touching the list
+    }
+
+    void Unlock() {
+        lock = 0;
+        _mm_mfence();  // publish the release after clearing the lock word
+    }
+
+    // Unlinks the first node of the stripe; false when there is none.
+    bool TakeHead(Struct_14051f400_h*& a_node) {
+        Struct_14051f400_h* const first = head;
+        if (first) {
+            a_node = first;
+            head = (Struct_14051f400_h*)first->unk18;
+            first->unk18 = 0;
+            return true;
+        }
+        return false;
+    }
+
+    // Takes the first node under the stripe lock; false when the stripe is empty.
+    bool Take(Struct_14051f400_h*& a_node) {
+        Lock();
+        const bool found = TakeHead(a_node);
+        if (found && !head) {
+            tail = &head;  // the list is empty: the tail is the head slot again
+        }
+        Unlock();
+        return found;
+    }
+
+    volatile long        lock;   // 00
+    unsigned int         unk04;  // 04
+    Struct_14051f400_h*  head;   // 08
+    Struct_14051f400_h** tail;   // 10
+};
+static_assert(sizeof(StripeBucket_14051f400) == 0x18, "StripeBucket_14051f400 size");
+}  // namespace
+
 // sub_14051f400  name: BSResource::ProcessStripedQueue  // src: GUESS (confidence: medium) (rotating mod-16 stripe index via CAS, per-stripe spinlock, pops nodes until the stripe empties)
 // sub_14051f400 - drain one stripe of a striped, spin-locked work queue.
 // Atomically advances the rotating stripe index at +0x2a8 (CAS loop), then
 // repeatedly takes the stripe's lock word (+0x128 + 0x18*idx, Sleep(0) while
 // contended), pops the head node (next link at node+0x18, fixing the tail
 // pointer at +0x138 when the list empties), drops the lock and hands the node
-// to sub_14051ffe0(this, node, idx) until the stripe is empty. Returns 0.
+// to sub_14051ffe0(this, node, idx) until the stripe is empty.
 // static
-char BSResource::ProcessStripedQueue(char* self /* src: GUESS (medium) queue object */) {
-    SKD_FN(14051f400);
-    volatile unsigned* pidx = (volatile unsigned*)(self + 0x2a8);  // src: GUESS (high) stripe index slot
-    unsigned idx;  // src: GUESS (high) stripe index claimed by this call
-    _m_prefetchw(pidx);
-    // CAS loop: claim the next stripe by advancing the rotating index mod 16.
-    do {
-        idx = *pidx;
-    } while (idx != (unsigned)_InterlockedCompareExchange((volatile long*)pidx, (idx + 1) & 0xf, idx));
-
-    Struct_14051f400_h* node = 0;  // src: GUESS (high) popped list node
-    s64* head = (s64*)&((Struct_14051f400_self_el*)((Struct_14051f400_self_h*)self)->unk128)[idx].unk08[0];  // src: GUESS (high) stripe list head
-    char result;  // src: GUESS (medium) 1 if a node was popped
-    for (;;) {
-        // Spin on the stripe lock word, yielding while it is held.
-        while (_InterlockedCompareExchange((volatile long*)&((Struct_14051f400_self_el*)((Struct_14051f400_self_h*)self)->unk128)[idx], 1, 0))
-            Sleep(0);
-        _mm_mfence();
-        Struct_14051f400_h* h = (Struct_14051f400_h*)(*head);  // src: GUESS (high) current head node
-        if (h) {
-            node = h;
-            *head = h->unk18;
-            result = 1;
-            h->unk18 = 0;
-            // List is now empty: reset the stripe's tail pointer to the head slot.
-            if (!*head)
-                *(long long**)&((Struct_14051f400_self_el*)((Struct_14051f400_self_h*)self)->unk128)[idx].unk10[0] = head;
-        } else {
-            result = 0;
-        }
-        // Release the stripe lock.
-        *(volatile long*)&((Struct_14051f400_self_el*)((Struct_14051f400_self_h*)self)->unk128)[idx].unk00 = 0;
-        _mm_mfence();
-        if (!result)
-            break;
-        BSTScatterTable_RemoveConcurrent(self, node, idx);
+namespace {
+// The striped queue at +0x128: 16 stripes and the rotating index behind them.
+struct StripedQueue_14051f400 {
+    // Moves the cursor on and gives the place it left.
+    unsigned int NextBucket() {
+        long index;
+        do {
+            index = cursor;
+        } while (_InterlockedCompareExchange(&cursor, (index + 1) & 0xf, index) != index);
+        return index;
     }
-    return result;
+
+    // Takes the next stripe and hands its nodes out one by one.
+    template <class Function>
+    void DrainNextBucket(const Function& function) {
+        const unsigned int idx = NextBucket();
+        StripeBucket_14051f400& bucket = buckets[idx];
+        Struct_14051f400_h* node = 0;
+        while (bucket.Take(node))
+            function(node, idx);
+    }
+
+    StripeBucket_14051f400 buckets[16];  // 00
+    volatile long cursor;                // 180
+};
+}
+
+// body: MUDCRAB (bssystem/EntryBucketQueue_51f400.cpp)
+void BSResource::ProcessStripedQueue(char* self /* src: GUESS (medium) queue object */) {
+    SKD_FN(14051f400);
+    // Pop nodes from the next stripe until it is empty; each one goes to the removal call.
+    ((StripedQueue_14051f400*)(self + 0x128))->DrainNextBucket(
+        [self](Struct_14051f400_h* node, unsigned int idx) { BSTScatterTable_RemoveConcurrent(self, node, idx); });
 }
 
 // sub_140ec63e0  name: BSResource::CacheArchiveOp_Create  // src: GUESS (confidence: medium) (what the code does; see the comment below)

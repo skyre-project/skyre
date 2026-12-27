@@ -54,7 +54,7 @@ struct MovementPlannerAgent {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD MovementPlannerAgent* Construct();       // sub_141226620
-    SKD_METHOD void Destruct();                         // sub_141226660
+    __declspec(noinline) void Destruct() throw(...);                         // sub_141226660
     SKD_METHOD void* GetPipelineStageInterface(void** iface /* src: GUESS (medium) */); // sub_1412266a0
     SKD_METHOD MovementPlannerAgent* DeletingDtor(int flags /* src: GUESS (medium) */);  // sub_141226cb0
 };

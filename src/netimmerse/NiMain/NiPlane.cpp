@@ -1,5 +1,6 @@
 // NiPlane: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiPlane.h
+#include <new>
 #include "types/NiPlane.h"
 #include <intrin.h>
 #include "types/NiPoint3.h"
@@ -85,18 +86,31 @@ int NiPlane::SaveBinary(NiStream* ctx /* src: GUESS (medium) */) {
     return transferred;  // src: GUESS (low)
 }
 
+namespace {
+// a vector that starts as zero and is then set member by member
+struct Vec3_140ef7430 {
+    float x, y, z;
+    Vec3_140ef7430() : x(0.0f), y(0.0f), z(0.0f) {}
+    void Set(const Vec3_140ef7430& other) {
+        x = other.x;
+        y = other.y;
+        z = other.z;
+    }
+};
+struct Plane_140ef7430 {
+    Vec3_140ef7430 normal;
+    int constant;
+    Plane_140ef7430() {
+        normal.Set(*(const Vec3_140ef7430*)NiPoint3_ZERO);
+        constant = 0;
+    }
+};
+}
+
 // sub_140ef7430  name: NiPlane::NiPlane  // src: GUESS (confidence: high) (the default constructor: normal NiPoint3::ZERO, constant 0; constructors and clones call it for their planes)
 // sub_140ef7430 -- 4-float vector initialised from the global default (x, y, z at DAT_14331c458..460), w = 0.
+// body: MUDCRAB (unmapped/support/Objectef7430.cpp)
 void* NiPlane::Construct_140ef7430() {
     SKD_FN(140ef7430);
-    V4* out /* src: GUESS (medium) */ = (V4*)this;
-    // Zero the whole vector first, then overwrite x/y/z from the defaults.
-    *(unsigned long long*)out = 0;
-    *(unsigned*)&out->z = 0;
-    const float* defaults = (const float*)NiPoint3_ZERO;  // src: GUESS (high)
-    out->x = defaults[0];
-    out->y = defaults[1];
-    out->z = defaults[2];
-    out->w = 0;
-    return out;  // src: GUESS (low)
+    return new (this) Plane_140ef7430();
 }

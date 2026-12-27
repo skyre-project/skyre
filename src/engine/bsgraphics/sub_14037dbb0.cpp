@@ -9,12 +9,21 @@ extern "C" char DAT_1418431c8[];
 extern "C" char DAT_14184089c[];
 extern "C" char DAT_141840898[];
 
+namespace {
+// the SnowSSS shader object: the toggle flag sits at offset 8
+struct SnowSSSToggle_14037dbb0 {
+    unsigned char unk00[8];
+    bool flag;
+};
+// reads the shader pointer from the global on every use
+SnowSSSToggle_14037dbb0* SnowSSSShader_14037dbb0() {
+    return (SnowSSSToggle_14037dbb0*)ImageSpaceManager_pInstance->BSImagespaceShaderISSnowSSS;
+}
+}
+
+// body: MUDCRAB (leaves/GlobalToggleHandler.cpp)
 extern "C" char sub_14037dbb0() {
-    const char* statusText = str_OFF;  // src: GUESS (medium) status string, default OFF
-    *(char*)(((char*)ImageSpaceManager_pInstance->BSImagespaceShaderISSnowSSS) + 8) =
-        *(char*)(((char*)ImageSpaceManager_pInstance->BSImagespaceShaderISSnowSSS) + 8) == 0;
-    if (*(char*)(((char*)ImageSpaceManager_pInstance->BSImagespaceShaderISSnowSSS) + 8))
-        statusText = str_ON;
-    ConsoleLog_PrintLine(g_pConsoleLog, str_SnowSSSIsNowS, statusText);
+    SnowSSSShader_14037dbb0()->flag = !SnowSSSShader_14037dbb0()->flag;
+    ConsoleLog_PrintLine(g_pConsoleLog, str_SnowSSSIsNowS, SnowSSSShader_14037dbb0()->flag ? str_ON : str_OFF);
     return 1;
 }

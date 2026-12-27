@@ -10,8 +10,6 @@ struct TESForm;
 extern "C" unsigned long long BGSSaveGameBuffer_SaveFormID_39b00(BGSSaveGameBuffer*, const TESForm*, int);
 extern "C" void BGSSaveGameBuffer_SaveDataEndian(BGSSaveGameBuffer*, const void*, unsigned int, int, int);
 // 140639f00
-typedef void* (*PutN)(char*, const void*, unsigned, unsigned);
-typedef void (*PutQ)(char*, unsigned long long, unsigned);
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned key);
 extern "C" void* RTDynamicCast_a97da(void*, long, void*, void*, int);
 extern "C" char DAT_1420db9f8[];
@@ -19,17 +17,17 @@ extern "C" char DAT_1420e93c8[];
 
 // sub_1406dbfe0  name: ObjectEquipParams::SaveGame  // src: LE_MAP (?SaveGame@ObjectEquipParams@@QAEXPAVBGSSaveFormBuffer@@@Z, matched within its source file (tools: small pool), confidence: medium: score 10.2, gap 6.5)
 // sub_1406dbfe0: serializes a record by calling the two field writers (f00 for scalars at +8/+0x20..+0x24, b00 for pointer fields at +0x10/+0x18).
-void* ObjectEquipParams::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (medium) */) {
+// body: MUDCRAB (unmapped/support/Obj6dbfe0.cpp)
+void ObjectEquipParams::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (medium) */) {
     SKD_FN(1406dbfe0);
-    ObjectEquipParams* record /* src: GUESS (medium) */ = (ObjectEquipParams*)this;
-    ((PutN)BGSSaveGameBuffer_SaveDataEndian)((char*)buf, &record->number, 4u, 0u);
-    ((PutQ)BGSSaveGameBuffer_SaveFormID_39b00)((char*)buf, (*(unsigned long long*)&record->equipSlot), 0u);
-    ((PutQ)BGSSaveGameBuffer_SaveFormID_39b00)((char*)buf, (*(unsigned long long*)&record->slotBeingReplaced), 0u);
-    ((PutN)BGSSaveGameBuffer_SaveDataEndian)((char*)buf, &record->queueEquip, 1u, 0u);
-    ((PutN)BGSSaveGameBuffer_SaveDataEndian)((char*)buf, &record->forceEquip, 1u, 0u);
-    ((PutN)BGSSaveGameBuffer_SaveDataEndian)((char*)buf, &record->playEquipSounds, 1u, 0u);
-    ((PutN)BGSSaveGameBuffer_SaveDataEndian)((char*)buf, &record->applyNow, 1u, 0u);
-    return ((PutN)BGSSaveGameBuffer_SaveDataEndian)((char*)buf, &record->extraWasDeleted, 1u, 0u);
+    BGSSaveGameBuffer_SaveDataEndian(buf, &number, 4u, 4, 0);
+    BGSSaveGameBuffer_SaveFormID_39b00(buf, (const TESForm*)equipSlot, 0);
+    BGSSaveGameBuffer_SaveFormID_39b00(buf, (const TESForm*)slotBeingReplaced, 0);
+    BGSSaveGameBuffer_SaveDataEndian(buf, &queueEquip, 1u, 1, 0);
+    BGSSaveGameBuffer_SaveDataEndian(buf, &forceEquip, 1u, 1, 0);
+    BGSSaveGameBuffer_SaveDataEndian(buf, &playEquipSounds, 1u, 1, 0);
+    BGSSaveGameBuffer_SaveDataEndian(buf, &applyNow, 1u, 1, 0);
+    BGSSaveGameBuffer_SaveDataEndian(buf, &extraWasDeleted, 1u, 1, 0);
 }
 
 // sub_1406dc0d0  name: ObjectEquipParams::LoadGame  // src: FO4_PDB (?LoadGame@ObjectEquipParams@@QEAAXPEAVBGSLoadFormBuffer@@@Z, matched within its source file (tools: small pool), confidence: medium: score 13.1, gap 10.7)

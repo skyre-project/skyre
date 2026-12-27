@@ -367,23 +367,27 @@ float BSPathingSolution::ComputeDistanceToParameter(float t /* src: GUESS (low) 
   return result;
 }
 
+namespace {
+// one point of the trace: x, y, z floats
+struct Point_1411d8ce0 {
+    float x, y, z;
+};
+}
+
 // sub_1411d8ce0  name: BSPathingSolution::FindPointOnPathOnCylinder  // src: FO4_PDB (order: between 1411d8c20 and 1411d9670; same size, no other candidate close, 2 direct neighbours paired; FO4 size 141, here 141)
+// body: MUDCRAB (unmapped/support/FreeFunction_11d8ce0.cpp)
 long long BSPathingSolution::FindPointOnPathOnCylinder(float* pos /* src: GUESS (medium) */, float a3, float halfHeight /* src: GUESS (medium) */, float a5, char a6, void* a7__p, void* a8__p, float a9) {
     SKD_FN(1411d8ce0);
     MovementAgentPathFollowerStandard* self = (MovementAgentPathFollowerStandard*)this;
     Opaque_1411d8ce0_a7* a7 = (Opaque_1411d8ce0_a7*)a7__p;
     Opaque_1411d8ce0_a8* a8 = (Opaque_1411d8ce0_a8*)a8__p;
-    float box[6];  // src: GUESS (high) two corner points, 3 floats each
-    float x = pos[0];  // src: GUESS (high) x component
-    float y = pos[1];  // src: GUESS (high) y component
-    float z = pos[2];  // src: GUESS (high) z component
-    box[0] = x;
-    box[1] = y;
-    box[2] = z + halfHeight;
-    box[3] = x;
-    box[4] = y;
-    box[5] = z - halfHeight;
-    return BSPathingSolution_FindPointOnPathImpl_db230(self, box, a5, a3, a6, a7, a8, a9);
+    // the two endpoints of the trace, equally spaced above and below the center
+    const Point_1411d8ce0& center = *(const Point_1411d8ce0*)pos;
+    Point_1411d8ce0 ends[2] = {
+        {center.x, center.y, center.z + halfHeight},
+        {center.x, center.y, center.z - halfHeight}
+    };
+    return BSPathingSolution_FindPointOnPathImpl_db230(self, (float*)ends, a5, a3, a6, a7, a8, a9);
 }
 
 // sub_1411d8d80  name: BSPathingSolution::FindTangentOnPath  // src: FO4_PDB (order: between 1411d8ce0 and 1411d8ef0; bytes alike, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 358, here 348)
@@ -434,40 +438,50 @@ bool BSPathingSolution::FindTangentOnPath(float param /* src: GUESS (medium) */,
     return segIndex == lastIndex && (param - (float)lastIndex) < kFloat_0p0001;  // src: GUESS (low)
 }
 
+namespace {
+// the spline keys of the segment: five points of three floats each, then the last member set to the largest float
+struct SplineKeys_1411d8ef0 {
+    float pts[5][3];
+    float last;
+    SplineKeys_1411d8ef0() {
+        pts[0][0] = NiPoint3_ZERO;
+        pts[0][1] = g_HighProcessData_ctor_float;
+        pts[0][2] = g_HighProcessData_ctor_float_2;
+        pts[1][0] = NiPoint3_ZERO;
+        pts[1][1] = g_HighProcessData_ctor_float;
+        pts[1][2] = g_HighProcessData_ctor_float_2;
+        pts[2][0] = NiPoint3_ZERO;
+        pts[2][1] = g_HighProcessData_ctor_float;
+        pts[2][2] = g_HighProcessData_ctor_float_2;
+        pts[3][0] = NiPoint3_ZERO;
+        pts[3][1] = g_HighProcessData_ctor_float;
+        pts[3][2] = g_HighProcessData_ctor_float_2;
+        pts[4][0] = NiPoint3_ZERO;
+        pts[4][1] = g_HighProcessData_ctor_float;
+        pts[4][2] = g_HighProcessData_ctor_float_2;
+        last = *(float*)&kFloat_Max;
+    }
+};
+}
+
 // sub_1411d8ef0  name: BSPathingSolution::FindTangentAndAccelerationOnPath  // src: FO4_PDB (order: between 1411d8c20 and 1411d9670; bytes alike, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 298, here 293)
+// body: MUDCRAB (unmapped/support/BSPathingSolution_11d8ef0.cpp)
 char BSPathingSolution::FindTangentAndAccelerationOnPath(float progress /* src: GUESS (medium) */, float* outA /* src: GUESS (low) */, float* outB /* src: GUESS (low) */) {
     SKD_FN(1411d8ef0);
     MovementAgentPathFollowerStandard* self = (MovementAgentPathFollowerStandard*)this;
     // Offsets 0x90 and 0xA0 fall in header padding, so they stay as raw offsets.
     int segment = progress;  // src: GUESS (medium)
-    if (segment >= self->unkA0 - 1)
-        return 0;
-    char* segments = (char*)self->unk90;  // src: GUESS (medium)
-    float loc[16];  // src: GUESS (low)
-    loc[0] = NiPoint3_ZERO;
-    loc[1] = g_HighProcessData_ctor_float;
-    loc[2] = g_HighProcessData_ctor_float_2;
-    loc[3] = NiPoint3_ZERO;
-    loc[4] = g_HighProcessData_ctor_float;
-    loc[5] = g_HighProcessData_ctor_float_2;
-    loc[6] = NiPoint3_ZERO;
-    loc[7] = g_HighProcessData_ctor_float;
-    loc[8] = g_HighProcessData_ctor_float_2;
-    loc[9] = NiPoint3_ZERO;
-    loc[10] = g_HighProcessData_ctor_float;
-    loc[11] = g_HighProcessData_ctor_float_2;
-    loc[12] = NiPoint3_ZERO;
-    loc[13] = g_HighProcessData_ctor_float;
-    loc[14] = g_HighProcessData_ctor_float_2;
-    loc[15] = (*(float*)&kFloat_Max);
-    // Two adjacent 0x48-byte records bracket the progress segment.
-    BSPathingSpline_SetKeys(loc,
-                  (float*)ARRAY_ELEMENT(Struct_MovementAgentPathFollowerStandard_unk90_el, segments, segment),
-                  (float*)&ARRAY_ELEMENT(Struct_MovementAgentPathFollowerStandard_unk90_el, segments, segment)->unk38,
-                  (float*)ARRAY_ELEMENT(Struct_MovementAgentPathFollowerStandard_unk90_el, segments, (segment + 1)),
-                  (float*)&ARRAY_ELEMENT(Struct_MovementAgentPathFollowerStandard_unk90_el, segments, (segment + 1))->unk38);
-    CubicSegment_EvaluateDerivatives(loc, progress - (float)segment, outA, outB);
-    return 1;
+    if (segment < self->unkA0 - 1) {
+        SplineKeys_1411d8ef0 keys;
+        Struct_MovementAgentPathFollowerStandard_unk90_el* nodes = (Struct_MovementAgentPathFollowerStandard_unk90_el*)self->unk90;  // src: GUESS (medium)
+        Struct_MovementAgentPathFollowerStandard_unk90_el* node = &nodes[(uintptr_t)(unsigned)segment];
+        Struct_MovementAgentPathFollowerStandard_unk90_el* nextNode = &nodes[(uintptr_t)(unsigned)(segment + 1)];
+        // Two adjacent 0x48-byte records bracket the progress segment.
+        BSPathingSpline_SetKeys((float*)&keys, (float*)node, (float*)node->unk38, (float*)nextNode, (float*)nextNode->unk38);
+        CubicSegment_EvaluateDerivatives((float*)&keys, progress - (float)segment, outA, outB);
+        return 1;
+    }
+    return 0;
 }
 
 // sub_1411d9020  name: BSPathingSolution::FindClosestPointOnPath  // src: FO4_PDB (matched by hand, confidence: medium: object order, body, callers; BSPathingSolution::FindClosestPointOnPath: stands with the functions of BSPathingSolution; looks for the closest point from a position on a path, with a start value and a call-back; the path followers call it)

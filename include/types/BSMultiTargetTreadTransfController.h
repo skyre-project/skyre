@@ -142,7 +142,7 @@ struct BSMultiTargetTreadTransfController : public NiInterpController {
     unsigned char _pad_62[0x6];
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BSMultiTargetTreadTransfController* CreateClone(Opaque_140f5e900_attachData* attachData /* src: GUESS (low) */); // sub_140f5e900
+    __declspec(noinline) BSMultiTargetTreadTransfController* CreateClone(Opaque_140f5e900_attachData* attachData /* src: GUESS (low) */) throw(...); // sub_140f5e900
     SKD_METHOD BSMultiTargetTreadTransfController* Construct_140f5e9f0(); // sub_140f5e9f0
     SKD_METHOD BSMultiTargetTreadTransfController* Construct_140f5ea30(unsigned short interpCount /* src: GUESS (medium) */, unsigned short linkCount /* src: GUESS (medium) */); // sub_140f5ea30
     SKD_METHOD void Destruct();                         // sub_140f5eab0

@@ -132,7 +132,7 @@ struct bhkConvexTranslateShape : public bhkConvexShape {
     SKD_METHOD long long GetCollisionBounds(bhkShape* arg2 /* src: GUESS (low) */, void* transform /* src: GUESS (low) */); // sub_1410add10
     SKD_METHOD char TestPoint(float* point /* src: GUESS (low) */); // sub_1410addc0
     SKD_METHOD void UpdateChildRefCount(char acquire /* src: GUESS (high) */); // sub_1410adf30
-    SKD_METHOD bhkConvexTranslateShape* DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_1410ae150
+    SKD_METHOD bhkConvexTranslateShape* DeletingDtor(unsigned int flags /* src: GUESS (high) */) noexcept;       // sub_1410ae150
     SKD_METHOD bhkConvexTranslateShape* Construct();           // sub_1410ae090
     static SKD_METHOD bhkConvexTranslateShape* Create_1410ad850(); // sub_1410ad850
     static SKD_METHOD bhkConvexTranslateShape* Allocate(); // sub_1410ae000

@@ -33,42 +33,46 @@ struct Struct_1409eca40_owner {
 };
 static_assert(sizeof(Struct_1409eca40_owner) == 0x28, "Struct_1409eca40_owner layout");
 }
-extern "C" void EmptyFunction_f1900(void*, void*);  // 1409f1900
+extern "C" void EmptyFunction_f1900(void*, void*) throw(...);  // 1409f1900
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
 extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
 
+namespace {
+// the key of an entry is a BSFixedString: its destructor releases the string stored at the entry's address
+struct EntryKeyGuard_1409eca40 {
+    void* key;
+    explicit EntryKeyGuard_1409eca40(void* entry) : key(entry) {}
+    ~EntryKeyGuard_1409eca40() { BSFixedString_Release(key); }
+};
+}
+
 // sub_140cde6a0 is MemoryManager::Deallocate (known from a prior pass)
-extern "C" void sub_1409eca40(Struct_1409eca40_owner* owner /* src: GUESS (low) */) {
-    try {
-        // owner layout: +0x4 entry count, +0xc flag word, +0x20 entry array pointer
-        Struct_1409eca40_entries* entries = (Struct_1409eca40_entries*)owner->unk20;  // src: GUESS (medium)
-        if (entries) {
-            int remaining = owner->unk04;  // src: GUESS (medium)
-            if (remaining) {
-                do {
-                    --remaining;
-                    // free each entry's live payload before the array itself
-                    if (entries->unk10) {
-                        EmptyFunction_f1900(entries, ((Struct_1409eca40_entries_2*)entries)->unk08);
-                        entries->unk10 = 0;
-                        BSFixedString_Release(entries);
-                    }
-                    ++entries;
-                } while (remaining);
-                entries = (Struct_1409eca40_entries*)owner->unk20;
+// body: MUDCRAB (unmapped/support/ScatterTable_9eca40.cpp)
+extern "C" void sub_1409eca40(Struct_1409eca40_owner* owner /* src: GUESS (low) */) noexcept {
+    // owner layout: +0x4 entry count, +0xc flag word, +0x20 entry array pointer
+    Struct_1409eca40_entries* entries = (Struct_1409eca40_entries*)owner->unk20;  // src: GUESS (medium)
+    if (entries) {
+        int remaining = owner->unk04;  // src: GUESS (medium)
+        while (remaining) {
+            --remaining;
+            // free each entry's live payload before the array itself
+            if (entries->unk10) {
+                EntryKeyGuard_1409eca40 key(entries);
+                EmptyFunction_f1900(entries, ((Struct_1409eca40_entries_2*)entries)->unk08);
+                entries->unk10 = 0;
             }
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(entries, false);
-            *(unsigned long long*)&owner->unk04 = 0;
-            owner->unk20 = 0;
-            owner->unk0C = 0;
-        } else {
-            *(unsigned long long*)&owner->unk04 = 0;
-            owner->unk0C = 0;
+            ++entries;
         }
-    } catch (...) {
-        throw;
+        entries = (Struct_1409eca40_entries*)owner->unk20;
+        if (MemoryManager_Instance_uiinitFence != 2)
+            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
+        MemoryManager_Instance_cbuffer.Deallocate(entries, false);
+        *(unsigned long long*)&owner->unk04 = 0;
+        owner->unk20 = 0;
+        owner->unk0C = 0;
+    } else {
+        *(unsigned long long*)&owner->unk04 = 0;
+        owner->unk0C = 0;
     }
 }

@@ -174,8 +174,8 @@ struct RefGuard {
 }
 extern "C" char DAT_1418ced50[];
 extern "C" char DAT_1418c6910[];
-extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
-extern "C" void BGSPackageDataPointerTemplate_dtor_54360(void* p);  // 140454360
+extern "C" void operator_delete_sized(void* block, unsigned int size) throw(...);  // 1415a743c
+extern "C" void BGSPackageDataPointerTemplate_dtor_54360(void* p) throw(...);  // 140454360
 
 // sub_14047bbc0  name: BGSProcedurePatrolExecState::BGSProcedurePatrolExecState  // src: LE_MAP (??0BGSProcedurePatrolExecState@@QAE@XZ, matched within its source file (tools: small pool), confidence: medium: score 15.4, gap 10.0)
 // sub_14047bbc0: BGSProcedurePatrolExecState constructor
@@ -355,41 +355,49 @@ float BGSProcedurePatrolExecState::GetPatrolPointRadius() {
     return result;
 }
 
+namespace {
+// releases the embedded block at +0x28 of the owner when the owner's deleting destructor leaves its scope
+struct FurnTargetRelease_14047c9b0 {
+    BGSProcedurePatrolExecState* owner;
+    explicit FurnTargetRelease_14047c9b0(BGSProcedurePatrolExecState* o) : owner(o) {}
+    ~FurnTargetRelease_14047c9b0() { BGSPackageDataPointerTemplate_dtor_54360(&owner->furnTarget); }
+};
+
+// releases a procedure state: the creator registered for its key destroys it
+void ReleaseProcedureState_14047c9b0(void* state) {
+    if (state) {
+        void* key = ((void* (*)(void*))(*(const IProcedureTreeExecState_vtbl**)state)->QType)(state);  // src: GUESS (low)
+        char* reg = (char*)BSTScatterTable_Lookup_5d070((char*)sub_14045adc0(), (u64*)key);  // src: GUESS (low)
+        if (reg)
+            ((IBSTCreator*)reg)->Destroy(state);
+    }
+}
+}
+
 // sub_14047c9b0  name: BGSProcedurePatrolExecState::`scalar deleting destructor'  // src: LE_MAP (??_GBGSProcedurePatrolExecState@@UAEPAXI@Z, matched by vtable slot 0x0 of BGSProcedurePatrolExecState)
 // sub_14047c9b0: BGSProcedurePatrolExecState dtor (deleting when a2&1), returns this
-BGSProcedurePatrolExecState* BGSProcedurePatrolExecState::DeletingDtor(unsigned int deleteFlag /* src: GUESS (medium) */) {
+// body: MUDCRAB (unmapped/support/CombatInventoryItemMagicT_CombatInventoryItemPotion_CombatMagicCasterCloak__47c9b0.cpp)
+BGSProcedurePatrolExecState* BGSProcedurePatrolExecState::DeletingDtor(unsigned int deleteFlag /* src: GUESS (medium) */) noexcept {
     SKD_FN(14047c9b0);
-    (*(void**)this) = BGSProcedurePatrolExecState_vftable;
-    PatrolActorPackageData* ownedObj10 = this->patrolData;  // src: GUESS (low)
-    if (ownedObj10)
-        ((void (*)(void*, u64))(*(PatrolActorPackageData_vtbl**)(ownedObj10))->vf0)(ownedObj10, 1);
-    this->patrolData = 0;
+    {
+        // the embedded block at +0x28 is released last, when this scope ends
+        FurnTargetRelease_14047c9b0 furnTarget(this);
+        (*(void**)this) = BGSProcedurePatrolExecState_vftable;
+        PatrolActorPackageData* ownedObj10 = this->patrolData;  // src: GUESS (low)
+        if (ownedObj10)
+            ((void (*)(void*, u64))(*(PatrolActorPackageData_vtbl**)(ownedObj10))->vf0)(ownedObj10, 1);
+        this->patrolData = 0;
 
-    BGSProcedureUseIdleMarkerExecState* obj18 = this->useIdleMarkerExecState;  // src: GUESS (low)
-    if (obj18) {
-        void* key = ((void* (*)(void*))(*(const IProcedureTreeExecState_vtbl**)obj18)->QType)(obj18);  // src: GUESS (low)
-        void* mgr = sub_14045adc0();  // src: GUESS (low)
-        char* reg = (char*)BSTScatterTable_Lookup_5d070((char*)mgr, (u64*)key);  // src: GUESS (low)
-        if (reg)
-            ((IBSTCreator*)reg)->Destroy(obj18);
+        ReleaseProcedureState_14047c9b0(this->useIdleMarkerExecState);
+        this->useIdleMarkerExecState = 0;
+
+        ReleaseProcedureState_14047c9b0(this->sitSleepExecState);
+        this->sitSleepExecState = 0;
+
+        PathingRequest* refCounted = this->pathRequest;  // src: GUESS (low) [retyped refCounted -> PathingRequest: GUESS (confidence: medium), read off the code]
+        if (refCounted && _InterlockedExchangeAdd((volatile long*)&refCounted->_refCount, -1) == 1)
+            ((PolymorphicObject*)refCounted)->DeletingDtor(1);
     }
-    this->useIdleMarkerExecState = 0;
-
-    char* obj20 = (char*)this->sitSleepExecState;  // src: GUESS (low)
-    if (obj20) {
-        void* key = ((void* (*)(void*))(*(const IProcedureTreeExecState_vtbl**)obj20)->QType)(obj20);  // src: GUESS (low)
-        void* mgr = sub_14045adc0();  // src: GUESS (low)
-        char* reg = (char*)BSTScatterTable_Lookup_5d070((char*)mgr, (u64*)key);  // src: GUESS (low)
-        if (reg)
-            ((void (*)(void*, void*))(*(const AutoRegisterCreator_vtbl**)reg)->Destroy)(reg, obj20);
-    }
-    this->sitSleepExecState = 0;
-
-    PathingRequest* refCounted = this->pathRequest;  // src: GUESS (low) [retyped refCounted -> PathingRequest: GUESS (confidence: medium), read off the code]
-    if (refCounted && _InterlockedExchangeAdd((volatile long*)&refCounted->_refCount, -1) == 1)
-        ((PolymorphicObject*)refCounted)->DeletingDtor(1);
-
-    BGSPackageDataPointerTemplate_dtor_54360(&this->furnTarget);
     (*(void**)this) = IProcedureTreeExecState_vftable;
     if (deleteFlag & 1)
         operator_delete_sized(this, 0x58);

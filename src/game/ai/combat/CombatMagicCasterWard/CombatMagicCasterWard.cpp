@@ -429,28 +429,30 @@ CombatMagicCasterWard* CombatMagicCasterWard::DeletingDtor(unsigned int freeMemo
 
 // sub_14084cd20  name: CombatMagicCasterWard::CombatMagicCasterWard  // src: FO4_PDB (CombatMagicCasterWard::CombatMagicCasterWard, vtref sim 0.85)
 // CombatMagicCasterWard ctor (a1=this, a2=wrapped ref-counted object): sub_14084cd20
+// body: MUDCRAB (skyrim/ai/combat/CombatMagicCasterWard_84cd20.cpp)
 CombatMagicCasterWard* CombatMagicCasterWard::Construct(CombatInventoryItemMagic* wrapped__p /* src: FO4_PDB */ /* src: GUESS (medium) */) {
     CombatInventoryItemMagicT* wrapped = (CombatInventoryItemMagicT*)wrapped__p;
     SKD_FN(14084cd20);
-    CombatMagicCasterWard* obj /* src: GUESS (medium) */ = this;
-    Struct_14084cd20* const self_ = (Struct_14084cd20*)obj;  // src: GUESS (medium)
+    Struct_14084cd20* const self_ = (Struct_14084cd20*)this;  // src: GUESS (medium)
     try {
-        CombatMagicCasterWard* self = obj;  // src: GUESS (medium)
-        *(void**)self = NiRefObject_vftable;
+        *(void**)this = NiRefObject_vftable;
         self_->_refCount = 0;
         _InterlockedIncrement(&NiRefObject_ms_uiObjects);
-        *(void**)self = CombatMagicCaster_vftable;
+        *(void**)this = CombatMagicCaster_vftable;
         self_->inventoryItem = wrapped;
-        if (wrapped) {
-            // take a reference on the wrapped object
+        if (wrapped)
             _InterlockedIncrement((volatile long*)&wrapped->_refCount);
-            wrapped = (CombatInventoryItemMagicT*)self_->inventoryItem;
-        }
-        self_->magicItem = ((void* (*)(void*))(*(const CombatInventoryItemMagicT_vtbl**)wrapped)->GetMagic)(wrapped);
-        *(void**)self = CombatMagicCasterWard_vftable;
+        // the caster reads the item back from its own field, as the base constructor does
+        CombatInventoryItemMagicT* stored = (CombatInventoryItemMagicT*)self_->inventoryItem;
+        self_->magicItem = ((void* (*)(void*))(*(const CombatInventoryItemMagicT_vtbl**)stored)->GetMagic)(stored);
+        *(void**)this = CombatMagicCasterWard_vftable;
         self_->cooldownTimer = 0;
-        return obj;  // src: GUESS (low)
+        return this;  // src: GUESS (low)
     } catch (...) {
+        // the lookup failed: the caster drops the reference it took on the wrapped item
+        CombatInventoryItemMagicT* held = (CombatInventoryItemMagicT*)self_->inventoryItem;
+        if (held && _InterlockedExchangeAdd((volatile long*)&held->_refCount, -1) == 1)
+            ((NiRefObject*)held)->DeleteThis();
         throw;
     }
 }

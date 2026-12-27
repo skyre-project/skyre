@@ -85,34 +85,32 @@ bool BGSNamedPackageData::Compare(IPackageData* apCompare /* name src: FO4_PDB *
 
 // sub_14044d640  name: BGSNamedPackageData<IPackageData>::LoadPackage  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x2 of IPackageData; the name our header has for it from CommonLib; LE: Load)
 // Reads BNAM/PNAM chunks from a record stream and updates the flag word at this+8.
-unsigned long long BGSNamedPackageData::LoadPackage_IPackageData(TESFile* reader /* src: GUESS (high) */) {
+// body: MUDCRAB (unmapped/support/Function_44d640.cpp)
+void BGSNamedPackageData::LoadPackage_IPackageData(TESFile* reader /* src: GUESS (high) */) {
     SKD_FN(14044d640);
-    char chunkBuffer[280];  // src: GUESS (medium) (BNAM payload is a name string, read as 0x104 bytes)
     unsigned ipublic /* name src: FO4_PDB */;  // name was: bigEndianFlag (GUESS medium) (PNAM payload is a 4-byte flag, byte-swapped if big endian)
     unsigned long long flagsWord;  // src: GUESS (medium) (flag word at owner+8, low 2 bits kept as state)
-    unsigned long long returnValue;  // src: GUESS (low) (final result of the function)
     if (reader->GetCurrentSubRecordType() == 0x4D414E42) {
+        char chunkBuffer[260];  // src: GUESS (medium) (BNAM payload is a name string, read as 0x104 bytes)
         reader->ReadData(chunkBuffer, 0x104);
         reader->NextChunk();
         flagsWord = ((Struct_14044d5e0_this*)this)->unk08 & 0xFFFFFFFFFFFFFFFCull;
         BSFixedString_write(&flagsWord, chunkBuffer);
         ((Struct_14044d5e0_this*)this)->unk08 = flagsWord | (*(unsigned*)&((Struct_14044d5e0_this*)this)->unk08 & 3);
     }
-    returnValue = reader->GetCurrentSubRecordType();  // src: GUESS (low)
-    if ((unsigned)returnValue == 0x4D414E50) {
+    if (reader->GetCurrentSubRecordType() == 0x4D414E50) {
         ipublic = 0;
         reader->ReadData(&ipublic, 4);
-        if (*(char*)&reader->isBigEndian)
+        if (reader->isBigEndian)
             ipublic = _byteswap_ulong(ipublic);
         reader->NextChunk();
-        unsigned long long savedFlags = ((Struct_14044d5e0_this*)this)->unk08;  // src: GUESS (medium) (flag word snapshot before PNAM update)
+        unsigned long long flags = ((Struct_14044d5e0_this*)this)->unk08;  // src: GUESS (medium) (flag word snapshot before PNAM update)
         if (ipublic)
-            returnValue = savedFlags | 1;
+            flags |= 1ULL;
         else
-            returnValue = savedFlags & 0xFFFFFFFFFFFFFFFEull;
-        ((Struct_14044d5e0_this*)this)->unk08 = returnValue;
+            flags &= ~1ULL;
+        ((Struct_14044d5e0_this*)this)->unk08 = flags;
     }
-    return returnValue;  // src: GUESS (low)
 }
 
 // sub_14044d730  name: BGSNamedPackageData<IPackageData>::`scalar deleting destructor'  // src: LE_MAP (??_G?$BGSNamedPackageData@VIPackageData@@@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$BGSNamedPackageData@VIPackageData@@)
@@ -130,55 +128,43 @@ BGSNamedPackageData* BGSNamedPackageData::DeletingDtor_IPackageData(unsigned int
 }
 
 // sub_14044ec90  name: BGSNamedPackageData<IAITarget>::Compare  // src: LE_MAP (?Compare@?$BGSNamedPackageData@VIAITarget@@@@UBE_NPBVIPackageData@@@Z, pair by vtable; the FO4 pair, by vtable, has the same name; CommonLib: BGSNamedPackageData<IAITarget>::IsNotEqual)
+// sub_14044ec90: RTTI-checked compare; false when the cast succeeds and the masked flag words at +8 and the cast result's +0x10 agree.
+// body: MUDCRAB (unmapped/support/Obj44ec90.cpp)
 bool BGSNamedPackageData::Compare(BGSNamedPackageData* apCompare /* name src: FO4_PDB */) {
     SKD_FN(14044ec90);
-    // `this` is the IPackageData sub-object at +0x8 (retail: BGSNamedPackageData's vtable for IPackageData, slot 0x4); the object is `outer`
-    BGSNamedPackageData* outer = reinterpret_cast<BGSNamedPackageData*>(reinterpret_cast<char*>(this) - 0x8);
-    BGSNamedPackageData* self = this;
     Struct_14044ec90_castResult* castResult = (Struct_14044ec90_castResult*)RTDynamicCast_a97da(apCompare, 0, IPackageData_TypeDescriptor, TypeDescriptor_BGSNamedPackageData_IAITarget, 0);  // src: GUESS (medium) RTDynamicCast result
-    if (!castResult)
-        return true;
-    return ((((Struct_14044ec90_outer*)outer)->unk10) ^ castResult->unk10) & 0xFFFFFFFFFFFFFFFCull;
+    if (castResult != nullptr && ((castResult->unk10 ^ ((Struct_14044d5e0_this*)this)->unk08) & 0xFFFFFFFFFFFFFFFCull) == 0)
+        return false;
+    return true;
 }
 
+// body: MUDCRAB (unmapped/support/Function_44ecf0.cpp)
 // sub_14044ecf0  name: BGSNamedPackageData<IAITarget>::LoadPackage  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x2 of IPackageData; the name our header has for it from CommonLib; LE: Load)
-unsigned long long BGSNamedPackageData::LoadPackage_IAITarget(TESFile* file /* src: GUESS (high) */) {
+void BGSNamedPackageData::LoadPackage_IAITarget(TESFile* file /* src: GUESS (high) */) {
     SKD_FN(14044ecf0);
-    BGSNamedPackageData* data /* src: GUESS (medium) */ = this;
-    unsigned long long result;  // src: GUESS (low) (reused for record type and new flags word)
-    unsigned long long oldFlags;  // src: GUESS (medium) (flags word read from data+8)
-    unsigned long long namePtr;  // src: GUESS (medium) (data+8 pointer with low 2 bits masked off)
     unsigned ipublic /* name src: FO4_PDB */;  // name was: flagValue (GUESS medium) (4-byte flag read from the file)
-    char subrecordBuf[280];  // src: GUESS (medium) (scratch buffer for the subrecord string)
-    // TESFile::GetCurrentSubRecordType; 'BNAM'
-    if (TESFile_GetCurrentSubRecordType(file) == 0x4D414E42) {
-        // TESFile::ReadData into the scratch buffer
-        TESFile_ReadData((char*)file, subrecordBuf, 0x104u);
-        // TESFile::NextChunk
-        TESFile_NextChunk(file);
-        namePtr = ((Struct_14044d5e0_this*)data)->unk08 & 0xFFFFFFFFFFFFFFFCull;
+    unsigned long long namePtr;  // src: GUESS (medium) (data+8 pointer with low 2 bits masked off)
+    if (file->GetCurrentSubRecordType() == 0x4D414E42) {
+        char subrecordBuf[0x104];  // src: GUESS (medium) (scratch buffer for the subrecord string)
+        file->ReadData(subrecordBuf, 0x104);
+        file->NextChunk();
+        namePtr = ((Struct_14044d5e0_this*)this)->unk08 & 0xFFFFFFFFFFFFFFFCull;
         BSFixedString_write(&namePtr, subrecordBuf);
-        ((Struct_14044d5e0_this*)data)->unk08 = namePtr | (*(unsigned*)&((Struct_14044d5e0_this*)data)->unk08 & 3);
+        ((Struct_14044d5e0_this*)this)->unk08 = namePtr | (*(unsigned*)&((Struct_14044d5e0_this*)this)->unk08 & 3);
     }
-    // TESFile::GetCurrentSubRecordType; 'PNAM'
-    result = TESFile_GetCurrentSubRecordType(file);
-    if ((unsigned)result == 0x4D414E50) {
+    if (file->GetCurrentSubRecordType() == 0x4D414E50) {
         ipublic = 0;
-        // TESFile::ReadData of the 4-byte flag
-        TESFile_ReadData((char*)file, &ipublic, 4u);
-        // Big-endian files store the flag byte-swapped.
-        if (*(char*)&file->isBigEndian)
+        file->ReadData(&ipublic, 4);
+        if (file->isBigEndian)
             ipublic = _byteswap_ulong(ipublic);
-        // TESFile::NextChunk
-        TESFile_NextChunk(file);
-        oldFlags = ((Struct_14044d5e0_this*)data)->unk08;
+        file->NextChunk();
+        unsigned long long flags = ((Struct_14044d5e0_this*)this)->unk08;
         if (ipublic)
-            result = oldFlags | 1;
+            flags |= 1;
         else
-            result = oldFlags & 0xFFFFFFFFFFFFFFFEull;
-        ((Struct_14044d5e0_this*)data)->unk08 = result;
+            flags &= 0xFFFFFFFFFFFFFFFEull;
+        ((Struct_14044d5e0_this*)this)->unk08 = flags;
     }
-    return result;
 }
 
 // sub_14044ede0  name: BGSNamedPackageData<IAITarget>::`scalar deleting destructor'  // src: FO4_PDB (BGSNamedPackageData<IAITarget>::`scalar deleting destructor', vtable sim 0.69)
@@ -200,14 +186,14 @@ BGSNamedPackageData* BGSNamedPackageData::DeletingDtor_IAITarget(unsigned int fl
 
 // sub_14044f150  name: BGSNamedPackageData<IPackageDataAIWorldLocationHandle>::Compare  // src: LE_MAP (?Compare@?$BGSNamedPackageData@VIPackageDataAIWorldLocationHandle@@@@UBE_NPBVIPackageData@@@Z, pair by vtable; the FO4 pair, by vtable, has the same name; CommonLib: BGSNamedPackageData<IPackageDataAIWorldLocationHandle>::IsNotEqual)
 // sub_14044f150: RTTI-checked compare of two 64-bit fields (true if cast fails or masked fields differ)
+// body: MUDCRAB (unmapped/support/Obj44f150.cpp)
 bool BGSNamedPackageData::Compare(void* apCompare /* name src: FO4_PDB */) {
     SKD_FN(14044f150);
     Struct_14044ec90_castResult* castResult = (Struct_14044ec90_castResult*)RTDynamicCast_a97da(apCompare, 0, IPackageData_TypeDescriptor, TypeDescriptor_BGSNamedPackageData_IPackageDataAIWorldLocationHandle, 0);  // src: GUESS (medium)
-    if (!castResult)
-        return true;
-    // Compare the 64-bit field at +0x10 of the cast result against self+8, ignoring the low two bits.
-    unsigned long long diff = castResult->unk10 ^ *(unsigned long long*)(((char*)this) + 8);  // src: GUESS (medium)
-    return (diff & 0xFFFFFFFFFFFFFFFCull) != 0;
+    // equal only when the cast succeeds and the fields agree above the two low bits
+    if (castResult != nullptr && ((castResult->unk10 ^ ((Struct_14044d5e0_this*)this)->unk08) & 0xFFFFFFFFFFFFFFFCull) == 0)
+        return false;
+    return true;
 }
 
 // sub_14044f1b0  name: BGSNamedPackageData<IPackageDataAIWorldLocationHandle>::LoadPackage  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x2 of IPackageData; the name our header has for it from CommonLib; LE: Load)

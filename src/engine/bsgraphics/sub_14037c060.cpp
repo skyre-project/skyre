@@ -8,11 +8,10 @@ extern "C" char DAT_141842808[];
 extern "C" char DAT_1418428d0[];
 extern "C" void* DAT_1431dfb70;
 
-extern "C" char sub_14037c060() {
-    bool wasEnabled = bVolumetricLightingEnableTemporalAccumulation_Display != 0;  // src: GUESS (high) (previous flag value selects the log label)
-    bVolumetricLightingEnableTemporalAccumulation_Display = bVolumetricLightingEnableTemporalAccumulation_Display == 0;
-    // Label is for the state being switched to: previously on means the new state is off.
-    const char* newStateLabel = wasEnabled ? str_disabled : str_enabled;  // src: GUESS (medium) (label string for the new flag state)
-    ConsoleLog_PrintLine(g_pConsoleLog, str_VolumetricLightingTemporalAccumulationS, newStateLabel);
-    return 1;
+// body: MUDCRAB (unmapped/support/FreeFunction_37c060.cpp)
+extern "C" bool sub_14037c060() {
+    bool enabled = !bVolumetricLightingEnableTemporalAccumulation_Display;  // src: GUESS (high)
+    bVolumetricLightingEnableTemporalAccumulation_Display = enabled;
+    ConsoleLog_PrintLine(g_pConsoleLog, str_VolumetricLightingTemporalAccumulationS, enabled ? str_enabled : str_disabled);
+    return true;
 }

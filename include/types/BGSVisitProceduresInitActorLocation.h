@@ -45,7 +45,7 @@ struct BGSVisitProceduresInitActorLocation : public IVisitProcedures {
     SKD_METHOD long long Visit(BGSProcedurePatrol* apProcedure /* name src: FO4_PDB */, void** arContext /* name src: FO4_PDB */);           // sub_140496460
     SKD_METHOD void SetInitialLocation(char* source /* src: GUESS (medium) */); // sub_1404964b0
     SKD_METHOD void SetInitialRef(unsigned* handlePtr /* src: GUESS (medium) */); // sub_140496510
-    SKD_METHOD BGSVisitProceduresInitActorLocation* DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */);       // sub_140496680
+    SKD_METHOD BGSVisitProceduresInitActorLocation* DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) noexcept;       // sub_140496680
 };
 
 static_assert(sizeof(BGSVisitProceduresInitActorLocation) == 0x28, "BGSVisitProceduresInitActorLocation layout");
