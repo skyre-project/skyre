@@ -75,7 +75,7 @@ CombatTargetLocation* CombatTargetLocation::DeletingDtor(unsigned int flags /* s
     CombatTargetMap_UnreserveTarget(((Struct_140858a40_pCombatManager*)pCombatManager)->unk38, this);  // src: GUESS (low)
     NiRefObject_dtor_54f30(this);  // src: GUESS (low)
     if ((flags & 1) != 0)
-        ((void (*)(void*))operator_delete_sized)(this);
+        ((void (*)(void*, unsigned long long))operator_delete_sized)(this, 0x38);
     return this;  // src: GUESS (low)
 }
 

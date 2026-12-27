@@ -15,7 +15,7 @@ extern "C" void TESCamera_AddZoomInput(char* a, float b);  // 140558db0
 extern "C" float DAT_1420bc468;
 extern "C" float DAT_14327560c;
 extern "C" char DAT_141b5c730[];
-extern "C" void operator_delete_sized(void**);  // 1415a743c
+extern "C" void operator_delete_sized(void**, unsigned long long);  // 1415a743c
 extern "C" char DAT_1418f02e0[];
 
 // sub_140998f80  name: MapZoomHandler::CanProcess  // src: COMMONLIB (vtable slot 0x1: bool CanProcess(InputEvent* a_event) override)
@@ -71,6 +71,6 @@ MapZoomHandler* MapZoomHandler::DeletingDtor(unsigned int flags /* src: GUESS (h
     SKD_FN(14099f9f0);
     *((void**)this) = MenuEventHandler_vftable;
     if (flags & 1)
-        operator_delete_sized((void**)this);
+        operator_delete_sized((void**)this, 0x18);
     return this;
 }

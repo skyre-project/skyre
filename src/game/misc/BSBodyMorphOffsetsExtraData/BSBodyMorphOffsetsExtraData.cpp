@@ -22,7 +22,7 @@ extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memory
 extern "C" MemoryManager DAT_14369a810;
 extern "C" volatile int DAT_14369ac98;
 extern "C" char DAT_141a6e358[];
-extern "C" void operator_delete_sized(void**);  // 1415a743c
+extern "C" void operator_delete_sized(void**, unsigned long long);  // 1415a743c
 extern "C" unsigned DAT_14369a278;
 // 140cde250
 namespace {
@@ -125,7 +125,7 @@ BSBodyMorphOffsetsExtraData* BSBodyMorphOffsetsExtraData::DeletingDtor(unsigned 
         }
         this->Destruct_140ef9b00();
         if (flags & 1)
-            operator_delete_sized((void**)this);
+            operator_delete_sized((void**)this, 0x28);
         return this;
     } catch (...) {
         throw;

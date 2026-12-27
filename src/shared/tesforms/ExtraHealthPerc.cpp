@@ -3,7 +3,7 @@
 #include "types/ExtraHealthPerc.h"
 #include "types/BSExtraData.h"
 #include "global_names.h"  // global names
-extern "C" void operator_delete_sized(void*);  // 1415a743c
+extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 extern "C" char DAT_1417e5f20[];
 
 // sub_14017cd00  name: ExtraHealthPerc::~ExtraHealthPerc  // src: COMMONLIB (vtable slot 0x0: ~ExtraHealthPerc() override)
@@ -13,7 +13,7 @@ ExtraHealthPerc* ExtraHealthPerc::DeletingDtor(unsigned int flags /* src: GUESS 
     // Reset the vtable pointer to ExtraHealthPerc before optionally freeing the object.
     *(void**)this = BSExtraData_vftable;
     if ((flags & 1) != 0)
-        operator_delete_sized(this);  // src: GUESS (low)
+        operator_delete_sized(this, 0x18);  // src: GUESS (low)
     return this;  // src: GUESS (low)
 }
 

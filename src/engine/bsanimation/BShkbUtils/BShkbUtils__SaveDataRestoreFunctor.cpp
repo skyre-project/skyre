@@ -247,7 +247,7 @@ struct PoseArg {
 };
 }
 extern "C" char DAT_141a08db8[];
-extern "C" void operator_delete_sized(void*);  // 1415a743c
+extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 // 140eb11e0: operator=
 namespace {
 struct NodePath {  // BSStaticStringT<260>
@@ -864,7 +864,7 @@ BShkbUtils__SaveDataRestoreFunctor* BShkbUtils__SaveDataRestoreFunctor::Destruct
     SKD_FN(140c407f0);
     *(void**)this = BShkbUtils_GraphInspectionFunctor_vftable;
     if ((flags & 1) != 0)
-        operator_delete_sized(this);  // src: GUESS (low)
+        operator_delete_sized(this, 0x10);  // src: GUESS (low)
     return this;  // src: GUESS (low)
 }
 

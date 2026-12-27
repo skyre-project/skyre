@@ -5,7 +5,7 @@
 
 extern "C" void* const DAT_1417ff7a0[];  // vtable of the allocation functor for this kind of array
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* functor, unsigned int capacity, unsigned int elementSize);  // 140ce0a20: makes room for one more element and returns its index, or -1
-extern "C" void operator_delete_sized(void* block);  // 1415a743c: operator delete
+extern "C" void operator_delete_sized(void* block, unsigned long long);  // 1415a743c: operator delete
 
 static __forceinline void AddToPool(AudioBlock* block) {
     const BSTArrayAllocatorFunctorImage functor = {(void*)BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_32_vftable, &g_BSXAudio2_data};
@@ -21,6 +21,6 @@ extern "C" void sub_140cdc470(AudioBlock* block) {
     if (g_BSXAudio2_data.size < kMaxPooledBlocks)
         AddToPool(block);
     else
-        operator_delete_sized(block);
+        operator_delete_sized(block, 0x10130);
     spinlock::Unlock(&g_BSXAudio2_data_2);
 }

@@ -223,7 +223,7 @@ extern "C" void PlayerControls_ProcessLookInput(void* rcx, float* rdx);  // 1407
 extern "C" void ExtraDataList_dtor_57470(void*);  // 140157470
 extern "C" void BSTArrayBase_dtor_e0ca0();  // 140ce0ca0
 extern "C" void BSTSmallArrayHeapAllocatorCore_Deallocate(int* rec);  // 140ce2900
-extern "C" void operator_delete_sized(char*);  // 1415a743c
+extern "C" void operator_delete_sized(char*, unsigned long long);  // 1415a743c
 extern "C" void sub_14093f8d0(void* p, int z, unsigned int n);
 extern "C" char DAT_1419778d8[];
 extern "C" char DAT_1418f02e0[];
@@ -752,7 +752,7 @@ Inventory3DManager* Inventory3DManager::DeletingDtor(unsigned int deleteFlag /* 
     *(void**)self = MenuEventHandler_vftable;
     g_pInventory3DManager = 0;
     if ((deleteFlag & 1) != 0)
-        operator_delete_sized((char*)self);  // src: GUESS (low)
+        operator_delete_sized((char*)self, 0x168);  // src: GUESS (low)
     return self;  // src: GUESS (low)
 }
 

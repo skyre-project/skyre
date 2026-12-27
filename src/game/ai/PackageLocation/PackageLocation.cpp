@@ -224,7 +224,7 @@ extern "C" void* RTDynamicCast_a97da(void*, long, void*, void*, int);  // 1415a9
 extern "C" char DAT_1420de278[];
 extern "C" char DAT_1420db9f8[];
 extern "C" char DAT_1418c5588[];
-extern "C" void operator_delete_sized(void*);  // 1415a743c
+extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 namespace {
 // Struct_1404a3630_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404a3630_a1 {
@@ -960,7 +960,7 @@ PackageLocation* PackageLocation::DeletingDtor(unsigned int freeMem /* src: GUES
     *(unsigned long long*)this->data = 0;  // zeroes the 8-byte data block at 0x10
     *(void**)this = IAIWorldLocationHandle_vftable;
     if ((freeMem & 1) != 0)
-        operator_delete_sized(this);  // src: GUESS (low)
+        operator_delete_sized(this, 0x18);  // src: GUESS (low)
     return this;  // src: GUESS (low)
 }
 

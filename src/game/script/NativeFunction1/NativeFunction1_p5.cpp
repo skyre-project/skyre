@@ -1324,7 +1324,7 @@ NativeFunction1* NativeFunction1::DeletingDtor_Actor_TESFaction_ToInt(unsigned i
     SKD_FN(140a0c770);
     BSScript_NF_util_NativeFunctionBase_dtor((BSScript__NF_util__NativeFunctionBase*)this);
     if ((flag & 1) != 0)
-        ((void (*)(void**))operator_delete_sized)((void**)this);
+        ((void (*)(void*, unsigned long long))operator_delete_sized)((void**)this, 0x58);
     return this;
 }
 
@@ -2820,7 +2820,7 @@ NativeFunction1* NativeFunction1::DeletingDtor_BGSReferenceEffect(unsigned int f
     SKD_FN(140a1cca0);
     BSScript_NF_util_NativeFunctionBase_dtor((BSScript__NF_util__NativeFunctionBase*)this);
     if ((flags & 1) != 0)
-        ((void (*)(void*))operator_delete_sized)(this);
+        ((void (*)(void*, unsigned long long))operator_delete_sized)(this, 0x58);
     return this;
 }
 

@@ -17,7 +17,7 @@ static_assert(sizeof(Struct_14126ff30_a1) == 0x68, "Struct_14126ff30_a1 layout")
 }
 extern "C" void* DAT_143356368;
 extern "C" void* DAT_143356370;
-extern "C" void operator_delete_sized(unsigned long long*);  // 1415a743c
+extern "C" void operator_delete_sized(unsigned long long*, unsigned long long);  // 1415a743c
 
 extern "C" unsigned long long* sub_14126ff30(Struct_14126ff30_a1* self, char flags) {
     void* v = self->unk50;
@@ -36,6 +36,6 @@ extern "C" unsigned long long* sub_14126ff30(Struct_14126ff30_a1* self, char fla
         self->unk10 = 0;
     }
     if ((flags & 1) != 0)
-        operator_delete_sized((unsigned long long*)self);
+        operator_delete_sized((unsigned long long*)self, 0xc0);
     return (unsigned long long*)self;
 }

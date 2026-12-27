@@ -470,7 +470,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_1408a22a0(unsigned int freeFl
     *((void**)this) = IBSTCreator_BSPathingRequest_vftable;
     // bit 0 of the flags requests freeing the object memory
     if ((freeFlags & 1) != 0)
-        ((void (*)(void**))operator_delete_sized)((void**)this);  // src: GUESS (low)
+        ((void (*)(void*, unsigned long long))operator_delete_sized)((void**)this, 0x8);  // src: GUESS (low)
     return this;  // src: GUESS (low)
 }
 

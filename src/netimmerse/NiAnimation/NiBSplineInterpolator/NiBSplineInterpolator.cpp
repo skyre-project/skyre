@@ -74,7 +74,7 @@ struct RefRelease2 {
 };
 }
 extern "C" char* NiBSplineBasisData_GetDegree3Basis(char* a);  // 140f76a20
-extern "C" void operator_delete_sized(void**);  // 1415a743c
+extern "C" void operator_delete_sized(void**, unsigned long long);  // 1415a743c
 namespace {
 struct RefObj {
     void** vt;
@@ -284,7 +284,7 @@ NiBSplineInterpolator* NiBSplineInterpolator::DeletingDtor(unsigned int deleteFl
     NiInterpolator_dtor_6cc00(this);  // src: GUESS (low)
     // bit 0 requests the free of the object (scalar deleting dtor)
     if ((deleteFlags & 1) != 0)
-        operator_delete_sized((void**)this);  // src: GUESS (low)
+        operator_delete_sized((void**)this, 0x30);  // src: GUESS (low)
     return this;  // src: GUESS (low)
 }
 

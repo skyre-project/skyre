@@ -5611,6 +5611,6 @@ SkyrimVM* SkyrimVM::DeletingDtor(unsigned int a2) {
     SKD_FN(1409f0d90);
     this->Destruct();
     if ((a2 & 1) != 0)
-        ((void (*)(void*))operator_delete_sized)(this);
+        ((void (*)(void*, unsigned long long))operator_delete_sized)(this, 0x8988);
     return this;
 }

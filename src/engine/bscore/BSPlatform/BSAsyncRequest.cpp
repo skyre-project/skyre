@@ -655,7 +655,7 @@ BSAsyncRequest* BSAsyncRequest::DeletingDtor_BNetResult_UInt64_Void(int flags /*
     }
     ((BSPlatform__BSAsyncRequestBase*)this)->Destruct_1412b2090();  // src: GUESS (low)
     if (flag & 1)
-        ((void (*)(char*))operator_delete_sized)((char*)this);  // src: GUESS (low)
+        ((void (*)(void*, unsigned long long))operator_delete_sized)((char*)this, 0x88);  // src: GUESS (low)
     return this;  // src: GUESS (low)
 }
 

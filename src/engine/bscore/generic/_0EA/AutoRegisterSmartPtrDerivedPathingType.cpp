@@ -25,7 +25,7 @@ AutoRegisterSmartPtrDerivedPathingType* AutoRegisterSmartPtrDerivedPathingType::
     SKD_FN(1404f2210);
     *(void**)this = IBSTCreator_BSPathingRequest_vftable;
     if (flags & 1)
-        ((void (*)(void*))operator_delete_sized)(this);  // src: GUESS (low)
+        ((void (*)(void*, unsigned long long))operator_delete_sized)(this, 0x8);  // src: GUESS (low)
     return this;  // src: GUESS (low)
 }
 
@@ -324,7 +324,7 @@ AutoRegisterSmartPtrDerivedPathingType* AutoRegisterSmartPtrDerivedPathingType::
     // Stores the vtable pointer first; bit 0 of flags requests a follow-up call on the same object.
     *((void**)this) = IBSTCreator_BSPathingRequest_vftable;
     if ((flags & 1) != 0)
-        ((void (*)(void**))operator_delete_sized)((void**)this);  // src: GUESS (low)
+        ((void (*)(void*, unsigned long long))operator_delete_sized)((void**)this, 0x8);  // src: GUESS (low)
     return this;  // src: GUESS (low)
 }
 

@@ -4,7 +4,7 @@
 #include <stdint.h>
 #include "global_names.h"  // global names
 extern "C" char DAT_1418021e0[];
-extern "C" void operator_delete_sized(void**);  // 1415a743c
+extern "C" void operator_delete_sized(void**, unsigned long long);  // 1415a743c
 struct Opaque_140215ec0_a2;
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" long long* sub_1402165f0();
@@ -55,7 +55,7 @@ BGSSceneInfo__TextureUse* BGSSceneInfo__TextureUse::Destruct_140216360(char flag
     SKD_FN(140216360);
     *((void**)this) = BSShaderProperty_ForEachVisitor_vftable;  // reset vptr to the visitor's vtable
     if ((flags & 1) != 0)  // bit 0 requests freeing the object
-        operator_delete_sized((void**)this);  // src: GUESS (low)
+        operator_delete_sized((void**)this, 0x8);  // src: GUESS (low)
     return this;  // src: GUESS (low)
 }
 

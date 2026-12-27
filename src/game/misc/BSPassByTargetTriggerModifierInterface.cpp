@@ -102,7 +102,7 @@ struct Vec3 {
 }
 extern "C" void IMovementState_GetDirectionVector(void*, void*, int);  // 1411d5f80
 extern "C" void BSIPassByTargetTriggerModifierSingleton_dtor(void** a);  // 140bb1c00
-extern "C" void operator_delete_sized(void**);  // 1415a743c
+extern "C" void operator_delete_sized(void**, unsigned long long);  // 1415a743c
 
 // sub_1407dba40  name: BSPassByTargetTriggerModifierInterface::BSPassByTargetTriggerModifierInterface  // src: FO4_PDB (??0BSPassByTargetTriggerModifierInterface@@QEAA@XZ, matched within its source file (tools: small pool), confidence: medium: score 16.2, gap 6.0)
 BSPassByTargetTriggerModifierInterface* BSPassByTargetTriggerModifierInterface::Construct() {
@@ -209,6 +209,6 @@ BSPassByTargetTriggerModifierInterface* BSPassByTargetTriggerModifierInterface::
     BSIPassByTargetTriggerModifierSingleton_dtor((void**)this);  // src: GUESS (low)
     // bit 0 of the flags requests freeing the object itself
     if ((freeFlag & 1) != 0)
-        operator_delete_sized((void**)this);  // src: GUESS (low)
+        operator_delete_sized((void**)this, 0x10);  // src: GUESS (low)
     return this;  // src: GUESS (low)
 }

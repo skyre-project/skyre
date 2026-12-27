@@ -16,7 +16,7 @@ static_assert(sizeof(Struct_140fcaa50_lockObj) == 0x18, "Struct_140fcaa50_lockOb
 }
 namespace {
 }
-extern "C" void operator_delete_sized(char*);
+extern "C" void operator_delete_sized(char*, unsigned long long);
 
 // sub_140fcaa50  name: BSResource::ResourceHandle::~ResourceHandle  // src: GUESS (confidence: medium) (releases refcounted ptr and reader lock, flags&1 conditional free, returns self)
 void* BSResource__ResourceHandle::Destruct_140fcaa50(char flags /* src: GUESS (medium) */) {
@@ -42,6 +42,6 @@ void* BSResource__ResourceHandle::Destruct_140fcaa50(char flags /* src: GUESS (m
             ((PolymorphicObject*)lockObj)->DeletingDtor(1);
     }
     if ((flags & 1) != 0)
-        operator_delete_sized((char*)self);  // src: GUESS (low)
+        operator_delete_sized((char*)self, 0x30);  // src: GUESS (low)
     return self;  // src: GUESS (low)
 }

@@ -2,7 +2,7 @@
 // Layout: types/BSScript__UnlinkedTypes__Function__ConvertTypeFunctor.h
 #include "types/BSScript__UnlinkedTypes__Function__ConvertTypeFunctor.h"
 extern "C" void BSScript_UnlinkedTypes_Function_ConvertTypeFunctor_dtor_d9810(void* a);  // 1414d9810
-extern "C" void operator_delete_sized(void*);  // 1415a743c
+extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 
 // sub_1414a1520  name: BSScript::UnlinkedTypes::Function::ConvertTypeFunctor::~ConvertTypeFunctor  // src: GUESS (confidence: high) (calls a destructor-like routine on self, then frees self when flag bit 0 is set scalar deleting dtor)
 // sub_1414a1520: call sub_1414d9810(a1); if (a2 & 1) sub_1415a743c(); return a1.
@@ -11,6 +11,6 @@ BSScript__UnlinkedTypes__Function__ConvertTypeFunctor* BSScript__UnlinkedTypes__
     BSScript_UnlinkedTypes_Function_ConvertTypeFunctor_dtor_d9810(this);
     // bit 0 of the flag selects an extra cleanup call
     if ((freeFlag & 1) != 0)
-        operator_delete_sized(this);
+        operator_delete_sized(this, 0x8);
     return this;
 }

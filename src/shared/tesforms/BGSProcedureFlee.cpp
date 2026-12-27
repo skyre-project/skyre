@@ -54,7 +54,7 @@ extern "C" void BGSProcessContext_SetNodeSucceeded(char** a2);  // 1404965e0
 extern "C" void BGSProcedureTravelExecState_Process(char* self, char** a2, unsigned char r8);  // 140488530
 extern "C" void BGSProcedureFlee_ProcessHigh(char* self, char** a2);  // 140469c20
 extern "C" char DAT_1418cb608[];
-extern "C" void operator_delete_sized(void**);  // 1415a743c
+extern "C" void operator_delete_sized(void**, unsigned long long);  // 1415a743c
 extern "C" char DAT_1431ec798[];
 extern "C" int DAT_1431ec7a8;
 extern "C" unsigned int DAT_14369a278;
@@ -266,7 +266,7 @@ BGSProcedureFlee* BGSProcedureFlee::DeletingDtor(unsigned int flags) {
     *((void**)this) = BGSProcedureFlee_vftable;
     this->Destruct();
     if (flags & 1)
-        operator_delete_sized((void**)this);
+        operator_delete_sized((void**)this, 0x38);
     return this;
 }
 

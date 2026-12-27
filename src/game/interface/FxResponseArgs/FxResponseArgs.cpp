@@ -67,7 +67,7 @@ FxResponseArgs* FxResponseArgs::DeletingDtor_140904a30(unsigned int deleteFlag /
         CRT_EHVectorDestructorIterator(&selfBytes->unk08, 0x18, 2, GFxValue_Release);  // 2-element array at +8
         selfBytes->unk00 = FxResponseArgsBase_vftable;  // vtable at +0
         if (deleteFlag & 1)
-            ((void (*)(void*))operator_delete_sized)(self);
+            ((void (*)(void*, unsigned long long))operator_delete_sized)(self, 0x40);
     } catch (...) {
         throw;
     }
@@ -212,7 +212,7 @@ void* FxResponseArgs::DeletingDtor_1409a3120(unsigned int flags /* src: GUESS (m
         CRT_EHVectorDestructorIterator(((Struct_140904a90_self*)self)->unk08, 0x18, 6, GFxValue_Release);  // src: GUESS (low)
         *(void**)self = FxResponseArgsBase_vftable;
         if ((flags & 1) != 0)
-            ((void (*)(void*))operator_delete_sized)(self);  // src: GUESS (low)
+            ((void (*)(void*, unsigned long long))operator_delete_sized)(self, 0xa0);  // src: GUESS (low)
         return self;  // src: GUESS (low)
     } catch (...) {
         throw;

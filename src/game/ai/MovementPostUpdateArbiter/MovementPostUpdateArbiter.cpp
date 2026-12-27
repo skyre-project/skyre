@@ -39,7 +39,7 @@ extern "C" char DAT_1420d4398[];
 extern "C" char DAT_141ac5148[];
 extern "C" void IMovementInterface_dtor_15fa0(void** a);  // 141215fa0
 extern "C" void MovementArbiter_dtor(void** a);  // 141220890
-extern "C" void operator_delete_sized(void**);  // 1415a743c
+extern "C" void operator_delete_sized(void**, unsigned long long);  // 1415a743c
 extern "C" char DAT_143350af8[];
 extern "C" int DAT_143350b00;
 extern "C" __declspec(thread) int boot_tls2a08;
@@ -246,7 +246,7 @@ MovementPostUpdateArbiter* MovementPostUpdateArbiter::DeletingDtor(unsigned int 
     IMovementInterface_dtor_15fa0(&(*(void**)&static_cast<IMovementQueryDeltas&>(*this)));  // src: GUESS (low)
     MovementArbiter_dtor((void**)this);  // src: GUESS (low)
     if ((freeSelf & 1) != 0)  // bit 0 of the argument requests delete
-        operator_delete_sized((void**)this);  // src: GUESS (low)
+        operator_delete_sized((void**)this, 0x60);  // src: GUESS (low)
     return this;  // src: GUESS (low)
 }
 

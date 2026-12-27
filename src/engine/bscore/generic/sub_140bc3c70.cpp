@@ -14,6 +14,6 @@ extern "C" _A0x8b4a4c54__DeferredUpdate* sub_140bc3c70(_A0x8b4a4c54__DeferredUpd
     g_pDeferredUpdate = 0;
     *(char**)self = BSTMessageQueue_BSTSmartPointer_BSAnimationGraphManager_BSTSmartPointerIntrusiveRe_vftable;
     if ((freeSelf & 1) != 0)
-        ((void (*)(char*))operator_delete_sized)((char*)self);
+        ((void (*)(void*, unsigned long long))operator_delete_sized)((char*)self, 0x438);
     return self;  // src: GUESS (low)
 }

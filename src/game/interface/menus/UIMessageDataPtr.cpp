@@ -17,7 +17,7 @@ struct Struct_1409925d0_payload {
 static_assert(sizeof(Struct_1409925d0_payload) == 0x2C, "Struct_1409925d0_payload layout");
 }
 extern "C" char DAT_1418eec18[];
-extern "C" void operator_delete_sized(void*);  // 1415a743c
+extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 
 // sub_1409925d0  name: UIMessageDataPtr<Actor>::`scalar deleting destructor'  // src: LE_MAP (??_G?$UIMessageDataPtr@VActor@@@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$UIMessageDataPtr@VActor@@)
 // sub_1409925d0: IUIMessageData dtor body (release payload at +0x10, set vtable, optional free when a2&1)
@@ -37,7 +37,7 @@ void* UIMessageDataPtr::DeletingDtor(unsigned int flags /* src: GUESS (medium) *
         }
         *(void**)self = IUIMessageData_vftable;
         if (flags & 1)
-            operator_delete_sized(this);  // delete-on-dtor flag
+            operator_delete_sized(this, 0x18);  // delete-on-dtor flag
         return self;
     } catch (...) {
         throw;

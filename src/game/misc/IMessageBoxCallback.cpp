@@ -33,6 +33,6 @@ IMessageBoxCallback* IMessageBoxCallback::Destruct_14095e760(char flags /* src: 
     // Reset the vftable to the IMessageBoxCallback vtable before any free.
     *(void**)this = IMessageBoxCallback_vftable;
     if ((flags & 1) != 0)
-        ((void (*)(void*))operator_delete_sized)(this);  // src: GUESS (low)
+        ((void (*)(void*, unsigned long long))operator_delete_sized)(this, 0x10);  // src: GUESS (low)
     return this;  // src: GUESS (low)
 }

@@ -7,7 +7,7 @@
 extern "C" char DAT_141852cf0[];
 extern "C" char DAT_1417df350[];
 extern "C" void IFormFactory_UnregisterFormFactory(unsigned char idx);  // 1401e2e40
-extern "C" void operator_delete_sized(void*);  // 1415a743c
+extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 extern "C" char DAT_141854d28[];
 extern "C" char DAT_141855178[];
 extern "C" char DAT_141856170[];
@@ -28,7 +28,7 @@ ConcreteObjectFormFactory* ConcreteObjectFormFactory::Destruct_1403892b0(char fr
         IFormFactory_UnregisterFormFactory(0x7B);
         *(void**)this = IFormFactory_vftable;
         if (freeFlag & 1)
-            operator_delete_sized(this);  // src: GUESS (low)
+            operator_delete_sized(this, 0x10);  // src: GUESS (low)
     } catch (...) {
         throw;
     }
@@ -105,7 +105,7 @@ ConcreteObjectFormFactory* ConcreteObjectFormFactory::ConcreteFormFactory_1403ae
         *(void**)this = IFormFactory_vftable;
         // bit 0 of flags: release the object after the vtable is set
         if (flags & 1)
-            operator_delete_sized(this);  // src: GUESS (low)
+            operator_delete_sized(this, 0x10);  // src: GUESS (low)
     } catch (...) {
         throw;
     }
@@ -123,7 +123,7 @@ ConcreteObjectFormFactory* ConcreteObjectFormFactory::ConcreteFormFactory_1403b2
         // second vtable: concrete factory
         *((void**)this) = IFormFactory_vftable;
         if (flags & 1)
-            operator_delete_sized(this);  // src: GUESS (low)
+            operator_delete_sized(this, 0x10);  // src: GUESS (low)
     } catch (...) {
         throw;
     }

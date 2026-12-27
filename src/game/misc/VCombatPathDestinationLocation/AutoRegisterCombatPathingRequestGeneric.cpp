@@ -27,6 +27,6 @@ AutoRegisterCombatPathingRequestGeneric* AutoRegisterCombatPathingRequestGeneric
     *(void**)&static_cast<AutoRegisterPathBuilderFactory&>(*this) = IPathBuilderFactoryBase_vftable;
     (*(void**)this) = IBSTCreator_BSPathingRequest_vftable;
     if ((flags & 1) != 0)
-        ((void (*)(void*))operator_delete_sized)(this);  // src: GUESS (low)
+        ((void (*)(void*, unsigned long long))operator_delete_sized)(this, 0x18);  // src: GUESS (low)
     return this;  // src: GUESS (low)
 }

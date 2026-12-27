@@ -176,7 +176,7 @@ struct Node;
 extern "C" char DAT_141a480a8[];
 extern "C" void crt_NiFree(char* a);  // 140eaca30
 extern "C" void NiNode_dtor_e19d0(Node* self);  // 140ee19d0
-extern "C" void operator_delete_sized(char*);  // 1415a743c
+extern "C" void operator_delete_sized(char*, unsigned long long);  // 1415a743c
 namespace {
 // Struct_140eee080_p_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140eee080_p_2 {
@@ -684,7 +684,7 @@ NiSwitchNode* NiSwitchNode::DeletingDtor(unsigned int flag) {
         crt_NiFree((char*)this->childRevID.data);
         NiNode_dtor_e19d0((Node*)this);
         if ((flag & 1) != 0)
-            operator_delete_sized((char*)this);
+            operator_delete_sized((char*)this, 0x150);
     } catch (...) {
         throw;
     }

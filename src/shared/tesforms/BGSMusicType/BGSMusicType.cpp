@@ -131,7 +131,7 @@ extern "C" void BSFixedString_write(void* dst, void* src);  // 140eb1120
 extern "C" void* TESForm_dtor_e3350(void** self);  // 1401e3350
 extern "C" void BSIMusicType_dtor_285e0(void* self);  // 1403285e0
 extern "C" void BSFixedString_Release(char** str);  // 140eb1100
-extern "C" void operator_delete_sized(__int64 aw1);  // 1415a743c
+extern "C" void operator_delete_sized(__int64 aw1, unsigned long long);  // 1415a743c
 extern "C" char vtbl_1418344d8[];
 extern "C" char vtbl_1418346b8[];
 namespace {
@@ -588,7 +588,7 @@ BGSMusicType* BGSMusicType::DeletingDtor(unsigned int flags) {
     BGSMusicTypeDtor* self = (BGSMusicTypeDtor*)this;
     self->BGSMusicTypeDtor::~BGSMusicTypeDtor();
     if (flags & 1) {
-        operator_delete_sized((__int64)self);
+        operator_delete_sized((__int64)self, 0x78);
     }
     return (BGSMusicType*)self;
 }

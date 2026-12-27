@@ -39,7 +39,7 @@ struct RefBlk {
 };
 }
 extern "C" char DAT_141914fb0[];
-extern "C" void operator_delete_sized(void**);  // 1415a743c
+extern "C" void operator_delete_sized(void**, unsigned long long);  // 1415a743c
 namespace {
 // Struct_140666d30_cause: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140666d30_cause {
@@ -124,7 +124,7 @@ SpawnHazardEffect* SpawnHazardEffect::DeletingDtor(unsigned int deleteFlags /* s
             cause->DecRefCount();
         this->Destruct_1405bccd0();
         if (deleteFlags & 1)
-            operator_delete_sized((void**)this);
+            operator_delete_sized((void**)this, 0xa0);
     } catch (...) {
         throw;
     }

@@ -4,7 +4,7 @@
 #include <windows.h>
 #include "global_names.h"  // global names
 extern "C" char DAT_1417e5f20[];
-extern "C" void operator_delete_sized(void*);  // 1415a743c
+extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 // sub_140185530: constructs the editor move data from an optional source record. It clears the fields, sets the vtable,
 // and when a source is given copies its position and rotation values into the fields.
 namespace {
@@ -42,7 +42,7 @@ ExtraEditorRefMoveData* ExtraEditorRefMoveData::DeletingDtor(unsigned int flags 
     *(void**)this = BSExtraData_vftable;
     // bit 0 of the argument requests freeing the object after the vtable reset
     if ((flags & 1) != 0)
-        operator_delete_sized(this);  // src: GUESS (low)
+        operator_delete_sized(this, 0x38);  // src: GUESS (low)
     return this;  // src: GUESS (low)
 }
 

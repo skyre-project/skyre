@@ -776,7 +776,7 @@ struct Struct_1406d4d40_self {
 };
 static_assert(sizeof(Struct_1406d4d40_self) == 0x190, "Struct_1406d4d40_self layout");
 }
-extern "C" void operator_delete_sized(__int64 aw1);  // 1415a743c
+extern "C" void operator_delete_sized(__int64 aw1, unsigned long long);  // 1415a743c
 namespace {
 struct Node {
     uint64_t key;
@@ -1491,7 +1491,7 @@ void Actor::RemoveCastPower(uint64_t key /* src: GUESS (high) */) {
             prev->next = cur->next;
         else
             self->unk188 = cur->next;
-        operator_delete_sized((__int64)cur);
+        operator_delete_sized((__int64)cur, 0x18);
     }
     *slot = old;
 }

@@ -173,7 +173,7 @@ void* NiTLargeArray::Destruct_141084b40(char freeSelf /* src: GUESS (medium) */)
             operator_delete_array_sized(header, 0x10ULL * *header + 8);
         }
         if ((freeSelf & 1) != 0)
-            ((void (*)(void*))operator_delete_sized)(self);
+            ((void (*)(void*, unsigned long long))operator_delete_sized)(self, 0x20);
         return self;  // src: GUESS (low)
     } catch (...) {
         throw;

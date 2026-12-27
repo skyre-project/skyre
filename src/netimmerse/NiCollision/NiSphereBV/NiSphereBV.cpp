@@ -43,7 +43,7 @@ extern "C" char DAT_141a510d0[];
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" unsigned char NiSphere_Vector4_IsEqual(void* a, void* b);  // 140f49c00
 extern "C" char DAT_141a50e10[];
-extern "C" void operator_delete_sized(void*);  // 1415a743c
+extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 // Opaque_140f3bd60_arg: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140f3bd60_arg;
 struct MemoryManager;
@@ -146,7 +146,7 @@ NiSphereBV* NiSphereBV::DeletingDtor(unsigned int flags /* src: GUESS (medium) *
     // Reset the vptr to this class's vtable before any optional free.
     (*(void**)this) = NiBoundingVolume_vftable;
     if ((flags & 1) != 0)
-        operator_delete_sized(this);  // src: GUESS (low)
+        operator_delete_sized(this, 0x18);  // src: GUESS (low)
     return this;  // src: GUESS (low)
 }
 

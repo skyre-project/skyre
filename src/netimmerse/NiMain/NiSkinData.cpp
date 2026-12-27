@@ -189,7 +189,7 @@ extern "C" bool NiTransform_IsDifferent(void* lhs, void* rhs);  // 140ef5bc0
 extern "C" char DAT_141a4c3f0[];
 extern "C" char DAT_1417fffb8[];
 extern "C" long DAT_14331c620;
-extern "C" void operator_delete_sized(char*);  // 1415a743c
+extern "C" void operator_delete_sized(char*, unsigned long long);  // 1415a743c
 namespace {
 // Struct_140f0e240_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140f0e240_self {
@@ -491,7 +491,7 @@ NiSkinData* NiSkinData::DeletingDtor(unsigned int flags /* src: GUESS (medium) *
     (*(void**)this) = NiRefObject_vftable;
     _InterlockedDecrement(&NiRefObject_ms_uiObjects);
     if (flags & 1)
-        operator_delete_sized((char*)this);  // src: GUESS (low)
+        operator_delete_sized((char*)this, 0x60);  // src: GUESS (low)
     return this;  // src: GUESS (low)
 }
 

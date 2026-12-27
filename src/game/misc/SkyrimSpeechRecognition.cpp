@@ -79,7 +79,7 @@ struct RecogEvent {
     uint8_t skip;
 };
 }
-extern "C" void operator_delete_sized(void**);  // 1415a743c
+extern "C" void operator_delete_sized(void**, unsigned long long);  // 1415a743c
 extern "C" char DAT_1419b2e98[];
 extern "C" char DAT_1419b2eb0[];
 extern "C" char DAT_1419b2ec8[];
@@ -253,6 +253,6 @@ SkyrimSpeechRecognition* SkyrimSpeechRecognition::DeletingDtor(unsigned int free
     (*(void**)(this)) = BSTEventSink_SpeechRecognitionEvents_DeviceConnected_vftable;
     g_MainInitializeAfterDataLoad_ptr = 0;
     if ((freeFlags & 1) != 0)
-        operator_delete_sized((void**)this);  // src: GUESS (low)
+        operator_delete_sized((void**)this, 0x40);  // src: GUESS (low)
     return this;  // src: GUESS (low)
 }

@@ -6,7 +6,7 @@
 #include "global_names.h"  // global names
 extern "C" char DAT_1417e32a0[];
 extern "C" char DAT_141840138[];
-extern "C" void operator_delete_sized(void*);  // 1415a743c
+extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 
 // sub_1405d4440  name: FindEffectKeywordOnTargetFunctor::Accept  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of MagicTarget::ForEachActiveEffectVisitor; the name our header has for it from CommonLib; LE: operator())
 // sub_1405d4440: vtable-dispatched predicate on this+8; on success latch counter and value, else bump counter
@@ -32,6 +32,6 @@ FindEffectKeywordOnTargetFunctor* FindEffectKeywordOnTargetFunctor::DeletingDtor
     (*(void**)&static_cast<MagicItemFindKeywordFunctor&>(*this)) = MagicItemTraversalFunctor_vftable;
     (*(void**)(this)) = MagicTarget_ForEachActiveEffectVisitor_vftable;
     if ((freeFlag & 1) != 0)
-        operator_delete_sized(this);  // src: GUESS (low)
+        operator_delete_sized(this, 0x30);  // src: GUESS (low)
     return this;  // src: GUESS (low)
 }

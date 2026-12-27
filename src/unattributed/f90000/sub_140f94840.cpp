@@ -16,7 +16,7 @@ extern "C" void* sub_140f94840(void* self /* src: GUESS (medium) */, char flags 
         return (char*)self - 8;
     } else {
         if ((flags & 1) != 0)
-            ((void (*)(void*))operator_delete_sized)(self);
+            ((void (*)(void*, unsigned long long))operator_delete_sized)(self, 0x1c);
         return self;  // src: GUESS (low)
     }
 }

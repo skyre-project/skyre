@@ -64,7 +64,7 @@ struct Struct_140955ba0_self {
 static_assert(sizeof(Struct_140955ba0_self) == 0x60, "Struct_140955ba0_self layout");
 }
 extern "C" char DAT_141840138[];
-extern "C" void operator_delete_sized(void**);  // 1415a743c
+extern "C" void operator_delete_sized(void**, unsigned long long);  // 1415a743c
 // sub_1405be3a0: MagicTarget::ForEachActiveEffectVisitor cleanup; releases members, sets vftable, returns it.
 struct ScrapArray;
 extern "C" void BSTArrayBase_dtor_e0ca0();  // 140ce0ca0
@@ -96,7 +96,7 @@ void* MagicTarget__ForEachActiveEffectVisitor::Destruct_140384a70(char flags /* 
     void** obj /* src: GUESS (medium) */ = (void**)this;
     *obj = MagicTarget_ForEachActiveEffectVisitor_vftable;
     if ((flags & 1) != 0)
-        operator_delete_sized(obj);  // src: GUESS (low)
+        operator_delete_sized(obj, 0x8);  // src: GUESS (low)
     return obj;  // src: GUESS (low)
 }
 

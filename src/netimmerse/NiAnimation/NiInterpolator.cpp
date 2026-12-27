@@ -10,7 +10,7 @@ extern "C" NiObject* NiObject_ctor(NiObject* self);  // 140edcbc0
 extern "C" char DAT_141a55928[];
 extern "C" char DAT_1417fffb8[];
 extern "C" long DAT_14331c620;
-extern "C" void operator_delete_sized(void**);  // 1415a743c
+extern "C" void operator_delete_sized(void**, unsigned long long);  // 1415a743c
 extern "C" char vtbl_1417fffb8[];
 extern "C" long long sub_140edc750(void*, void*, void*);
 
@@ -40,7 +40,7 @@ NiInterpolator* NiInterpolator::DeletingDtor(unsigned int freeFlag /* src: GUESS
     _InterlockedDecrement(&NiRefObject_ms_uiObjects);
     // bit 0 of the flag selects the deleting-dtor path that frees the object
     if ((freeFlag & 1) != 0)
-        operator_delete_sized((void**)this);  // src: GUESS (low)
+        operator_delete_sized((void**)this, 0x18);  // src: GUESS (low)
     return this;  // src: GUESS (low)
 }
 

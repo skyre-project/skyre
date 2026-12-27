@@ -169,7 +169,7 @@ extern "C" MemoryManager DAT_14369a810;
 extern "C" char DAT_141954a38[];
 extern "C" char DAT_141954488[];
 extern "C" char DAT_1419549c8[];
-extern "C" void operator_delete_sized(long long*);  // 1415a743c
+extern "C" void operator_delete_sized(long long*, unsigned long long);  // 1415a743c
 
 // sub_14085e630  name: CombatPathT<CombatPathRequestGeneric<CombatPathingGoalPolicyFindTargetLocation,CombatPathingSearchPolicyStandard>,CombatPathDestinationRef>::SaveGame  // src: LE_MAP (?SaveGame@?$CombatPathT@V?$CombatPathRequestGeneric@VCombatPathingGoalPolicyFindTargetLocation@@VCombatPathingSearchPolicyStandard@@@@VCombatPathDestinationRef@@@@UBEXPAVBGSSaveGameBuffer@@@Z, matched by vtable slot 0x3 of ?$CombatPathT@V?$CombatPathRequestGeneric@VCombatPathingGoalPolicyFindTargetLocation@@VCombatPathingSearchPolicyStandard@@@@VCombatPathDestinationRef@@)
 // sub_14085e630: refcounted dispatch on self (vtable +0x60 call, release, then tail-call sub_1408dbf70).
@@ -412,6 +412,6 @@ long long* CombatPathT_Generic_FindTargetLocation_Standard_Ref::Destruct_14085ed
         ((PolymorphicObject*)ownedHandle)->DeletingDtor(1);
     ((CombatPath*)this)->Destruct(0, 0, 0);
     if ((deleteFlags & 1) != 0)  // bit 0 requests the heap free
-        operator_delete_sized((long long*)this);
+        operator_delete_sized((long long*)this, 0xb8);
     return ((long long*)this);
 }

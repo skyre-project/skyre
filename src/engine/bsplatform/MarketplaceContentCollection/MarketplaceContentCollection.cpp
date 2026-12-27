@@ -511,7 +511,7 @@ MarketplaceContentCollection* MarketplaceContentCollection::DeletingDtor(unsigne
         relRef_140590c60((char*)refC0);
     ((MarketplaceContent*)this)->Destruct();
     if ((freeMemory & 1) != 0)
-        ((void (*)(void*))operator_delete_sized)(this);
+        ((void (*)(void*, unsigned long long))operator_delete_sized)(this, 0xf8);
     return this;
 }
 

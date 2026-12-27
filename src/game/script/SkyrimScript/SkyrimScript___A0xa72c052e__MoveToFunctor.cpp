@@ -59,7 +59,7 @@ extern "C" int BSStorage_PrepareStreamBuffer(Stream* s, unsigned long long n);  
 extern "C" char SkyrimScript_LoadObjectReferenceHandle(void* a, void* b);  // 1409d1b80
 extern "C" SkyrimVM* DAT_1421a36e0;
 extern "C" void SkyrimScript_DelayFunctor_dtor_b2650(void** a);  // 1409b2650
-extern "C" void operator_delete_sized(void*);  // 1415a743c
+extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 
 // sub_140a41d60  name: SkyrimScript::`anonymous namespace'::MoveToFunctor::operator()  // src: LE_MAP (order: between 140a415c0 and 140a42590, callees or strings agree)
 // sub_140a41d60: papyrus delayed MoveTo -- resolves source (a1+0x10) and target (a1+0x14) handles, computes the
@@ -250,6 +250,6 @@ SkyrimScript___A0xa72c052e__MoveToFunctor* SkyrimScript___A0xa72c052e__MoveToFun
         ((PolymorphicObject*)refObj)->DeletingDtor(1);  // vtable slot 0 (deleting dtor)
     SkyrimScript_DelayFunctor_dtor_b2650((void**)this);  // src: GUESS (low)
     if ((freeSelf & 1) != 0)
-        operator_delete_sized(this);  // src: GUESS (low)
+        operator_delete_sized(this, 0x40);  // src: GUESS (low)
     return this;  // src: GUESS (low)
 }

@@ -7,7 +7,7 @@
 extern "C" char DAT_141943b88[];
 extern "C" char DAT_1418dec28[];
 extern "C" char DAT_1418dd898[];
-extern "C" void operator_delete_sized(void**);  // 1415a743c
+extern "C" void operator_delete_sized(void**, unsigned long long);  // 1415a743c
 
 // sub_14085e5d0  name: AutoRegisterCombatPathingRequestGeneric<CombatPathingGoalPolicyFindTargetLocation,CombatPathingSearchPolicyStandard,CombatPathDestinationRef>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<BSPathingRequest>; the LE vtable of the class has the same number of slots and this function there; 120 of 120 other sourced functions in this slot have the name)
 // sub_14085e5d0: ctor installing three vtables; optional call to sub_1415a743c when (a2&1).
@@ -17,7 +17,7 @@ AutoRegisterCombatPathingRequestGeneric* AutoRegisterCombatPathingRequestGeneric
     ((void**)this)[1] = IPathBuilderFactoryBase_vftable;
     ((void**)this)[0] = IBSTCreator_BSPathingRequest_vftable;
     if ((flags & 1) != 0)
-        operator_delete_sized((void**)this);  // src: GUESS (low)
+        operator_delete_sized((void**)this, 0x18);  // src: GUESS (low)
     return this;  // src: GUESS (low)
 }
 

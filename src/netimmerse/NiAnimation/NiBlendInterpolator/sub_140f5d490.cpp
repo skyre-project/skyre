@@ -23,7 +23,7 @@ extern "C" void* sub_140f5d490(void* object /* src: GUESS (medium) */, char flag
         if (refCounted && _InterlockedExchangeAdd((volatile long*)&refCounted->_refCount, -1) == 1)
             refCounted->DeleteThis();
         if ((flags & 1) != 0)
-            ((void (*)(void*))operator_delete_sized)(object);
+            ((void (*)(void*, unsigned long long))operator_delete_sized)(object, 0x20);
         return object;  // src: GUESS (low)
     }
 }

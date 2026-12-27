@@ -6,7 +6,7 @@
 #include "global_names.h"  // global names
 extern "C" char vtbl_1417ed2b0[];
 extern "C" char DAT_1417e5f20[];
-extern "C" void operator_delete_sized(void**);  // 1415a743c
+extern "C" void operator_delete_sized(void**, unsigned long long);  // 1415a743c
 
 // sub_140180fe0  name: ExtraLeveledCreature::ExtraLeveledCreature  // src: GUESS (confidence: high) (writes vtable pointer then zeroes fields; returns self; source comment names it a default constructo)
 // sub_140180fe0: ExtraLeveledCreature default constructor
@@ -29,6 +29,6 @@ void* ExtraLeveledCreature::DeletingDtor(unsigned int flags /* src: GUESS (mediu
     *((void**)self) = BSExtraData_vftable;
     // bit 0 of flags is the scalar-deleting-destructor "free this" flag
     if ((flags & 1) != 0)
-        operator_delete_sized((void**)self);  // src: GUESS (low)
+        operator_delete_sized((void**)self, 0x20);  // src: GUESS (low)
     return self;  // src: GUESS (low)
 }

@@ -7,7 +7,7 @@
 #include "global_names.h"  // global names
 extern "C" void BSTArrayBase_dtor_e0ca0();  // 140ce0ca0
 extern "C" void BSTSmallArrayHeapAllocatorCore_Deallocate(void* rec);  // 140ce2900
-extern "C" void operator_delete_sized(__int64 aw1);  // 1415a743c
+extern "C" void operator_delete_sized(__int64 aw1, unsigned long long);  // 1415a743c
 extern "C" char off_1418FE0B0[];
 extern "C" void* DAT_1431dfd80;
 namespace {
@@ -69,7 +69,7 @@ TESAudio__ScriptedMusicState* TESAudio__ScriptedMusicState::sub_1405eaf70(unsign
     g_TESAudio_pTESAudio_ScriptedMusicState = nullptr;
     // flags bit 0 requests the free of the object itself
     if (flags & 1) {
-        operator_delete_sized((__int64)self);
+        operator_delete_sized((__int64)self, 0x30);
     }
     return (TESAudio__ScriptedMusicState*)self;
 }

@@ -83,7 +83,7 @@ struct KeyframeExclusive {
 };
 }
 extern "C" char DAT_1418bec10[];
-extern "C" void operator_delete_sized(void*);  // 1415a743c
+extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 // sub_1404324e0: returns true if the float at +0x14 is 0.0f.
 namespace {
 // Struct_1404324e0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -229,7 +229,7 @@ BSFaceGenKeyframeExclusive* BSFaceGenKeyframeExclusive::DeletingDtor(unsigned in
     SKD_FN(140432370);
     *(char**)this = BSFaceGenKeyframe_vftable;
     if ((flags & 1) != 0)
-        operator_delete_sized(this);  // src: GUESS (low)
+        operator_delete_sized(this, 0x18);  // src: GUESS (low)
     return this;  // src: GUESS (low)
 }
 

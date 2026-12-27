@@ -59,7 +59,7 @@ extern "C" void sub_1406309a0(void* self, void* a2);
 extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, char* t, int* p);  // 140cf6890
 extern "C" void BSFixedString_Release(char** str);  // 140eb1100
 extern "C" long long BSScaleformExternalTexture_ReleaseRefs(void** a1);  // 14116f430
-extern "C" void operator_delete_sized(__int64 aw1);  // 1415a743c
+extern "C" void operator_delete_sized(__int64 aw1, unsigned long long);  // 1415a743c
 extern "C" void* vtbl_1418f5128[];
 extern "C" void* vtbl_14190ac28[];
 extern "C" void* DAT_141985120[];
@@ -197,7 +197,7 @@ void* UISaveLoadManager::DeletingDtor(unsigned int flags) {
     SinkObj* sinkObj = (SinkObj*)this;
     sinkObj->SinkObj::~SinkObj();
     if (flags & 1) {
-        operator_delete_sized((__int64)sinkObj);
+        operator_delete_sized((__int64)sinkObj, 0x68);
     }
     return sinkObj;
 }

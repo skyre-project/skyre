@@ -24,7 +24,7 @@ ExtraPortal* ExtraPortal::DeletingDtor(unsigned int flags /* src: GUESS (medium)
         *(char**)this = BSExtraData_vftable;
         // Bit 0 of flags: also free the object itself.
         if (flags & 1)
-            ((void (*)(void*))operator_delete_sized)(this);
+            ((void (*)(void*, unsigned long long))operator_delete_sized)(this, 0x18);
         return this;
     } catch (...) {
         throw;

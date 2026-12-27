@@ -3,10 +3,10 @@
 #include <windows.h>
 #include "types/GVClass_141a2cf50.h"
 extern "C" char DAT_141a2cf50[];
-extern "C" void operator_delete_sized(void**);  // 1415a743c
+extern "C" void operator_delete_sized(void**, unsigned long long);  // 1415a743c
 extern "C" void** sub_140d70890(GVClass_141a2cf50* a1 /* src: EXE (the objects of vtable 141a2cf50 this stores) */, char a2) {
     a1->__vftable = DAT_141a2cf50;
     if ((a2 & 1) != 0)
-        operator_delete_sized((void**)a1);
+        operator_delete_sized((void**)a1, 0x30);
     return (void**)a1;
 }

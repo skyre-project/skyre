@@ -5,13 +5,13 @@
 #include "global_names.h"  // global names
 
 extern "C" char DAT_141834dc8[];
-extern "C" void operator_delete_sized(void**);  // 1415a743c
+extern "C" void operator_delete_sized(void**, unsigned long long);  // 1415a743c
 
 extern "C" _A0x64c0a5c9__NonDialogSubCategory* sub_1405e8510(_A0x64c0a5c9__NonDialogSubCategory* self /* src: GUESS (medium) */, char flags /* src: GUESS (medium) */) {
     // Reset the vtable pointer to the BSISoundCategory vtable before any free.
     *((void**)self) = BSISoundCategory_vftable;
     // Bit 0 of flags requests freeing the object (deleting-destructor behaviour).
     if ((flags & 1) != 0)
-        operator_delete_sized((void**)self);  // src: GUESS (low)
+        operator_delete_sized((void**)self, 0x10);  // src: GUESS (low)
     return self;  // src: GUESS (low)
 }

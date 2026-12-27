@@ -31,6 +31,6 @@ ExtraSeenData* ExtraSeenData::DeletingDtor(unsigned int flags /* src: GUESS (med
         ((void (*)(void*, int))(*(SeenData_vtbl**)heldObject)->vf0)(heldObject, 1);  // virtual slot 0: release call
     *self = BSExtraData_vftable;  // final vtable for this class
     if (flags & 1)  // deleting-dtor bit: free the object
-        ((void (*)(void*))operator_delete_sized)(this);
+        ((void (*)(void*, unsigned long long))operator_delete_sized)(this, 0x18);
     return this;  // src: GUESS (low) returns this pointer as the deleting-dtor convention
 }

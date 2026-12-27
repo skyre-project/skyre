@@ -286,7 +286,7 @@ struct TagScope_1410aa110 {
 extern "C" void* hkpCompressedMeshShape_GetElementFromKey(void* self, int id);  // 1410e60e0
 extern "C" char DAT_141a8b820[];
 extern "C" void bhkShapeCollection_dtor_c9b50(bhkShape* self);  // 1410c9b50
-extern "C" void operator_delete_sized(void**);  // 1415a743c
+extern "C" void operator_delete_sized(void**, unsigned long long);  // 1415a743c
 struct MemoryManager;
 extern "C" char DAT_141826ec8[];
 extern "C" char DAT_141a7faf0[];
@@ -606,7 +606,7 @@ bhkCompressedMeshShape* bhkCompressedMeshShape::DeletingDtor(unsigned int flags 
         dataRef2->DeleteThis();
     bhkShapeCollection_dtor_c9b50(this);
     if ((freeMemory & 1) != 0)
-        operator_delete_sized((void**)this);
+        operator_delete_sized((void**)this, 0x30);
     return this;
 }
 

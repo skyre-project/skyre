@@ -70,7 +70,7 @@ ConcreteObjectFormFactory* ConcreteObjectFormFactory::Init(char flags /* src: GU
         IFormFactory_UnregisterFormFactory(0x5d);
         (*(void**)this) = IFormFactory_vftable;
         if (flags & 1)
-            ((void (*)(void*))operator_delete_sized)(this);  // src: GUESS (low)
+            ((void (*)(void*, unsigned long long))operator_delete_sized)(this, 0x10);  // src: GUESS (low)
     } catch (...) {
         throw;
     }
@@ -88,7 +88,7 @@ ConcreteObjectFormFactory* ConcreteObjectFormFactory::DeletingDtor_BGSPerk(unsig
         *(void**)this = IFormFactory_vftable;
         // bit0 requests destruction of the object
         if (flags & 1)
-            ((void (*)(void*))operator_delete_sized)(this);  // src: GUESS (low)
+            ((void (*)(void*, unsigned long long))operator_delete_sized)(this, 0x10);  // src: GUESS (low)
     } catch (...) {
         throw;
     }

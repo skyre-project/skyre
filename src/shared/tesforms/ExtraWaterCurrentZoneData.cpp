@@ -5,7 +5,7 @@
 #include "types/BSExtraData.h"
 #include "global_names.h"  // global names
 extern "C" void BSScatterTable_Clear_7bae0(void*);  // 14017bae0
-extern "C" void operator_delete_sized(void*);  // 1415a743c
+extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 extern "C" char DAT_1417e5f20[];
 extern "C" char vtbl_1417ea7b8[];
 extern "C" char DAT_1420770a0[];
@@ -20,7 +20,7 @@ ExtraWaterCurrentZoneData* ExtraWaterCurrentZoneData::DeletingDtor(unsigned int 
     BSScatterTable_Clear_7bae0((char*)SCATTER_BODY(&this->referenceToActionMap));  // src: GUESS (low)
     *(void**)this = BSExtraData_vftable;
     if ((flags & 1) != 0)
-        operator_delete_sized(this);  // src: GUESS (low)
+        operator_delete_sized(this, 0x68);  // src: GUESS (low)
     return this;  // src: GUESS (low)
 }
 

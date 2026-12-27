@@ -86,7 +86,7 @@ extern "C" void* ReferenceEffect_dtor_db120(void* a1);  // 1405db120
 extern "C" long long ReferenceEffect_Detach(char* self);  // 1405db5e0
 extern "C" void BSFixedString_Release(char** str);  // 140eb1100
 extern "C" void BSAttachTechniques_AttachTechniqueInput_dtor(void** a1);  // 140fe0170
-extern "C" void operator_delete_sized(__int64 aw1) noexcept;  // 1415a743c
+extern "C" void operator_delete_sized(__int64 aw1, unsigned long long) noexcept;  // 1415a743c
 extern "C" char vtbl_1418277a8[];
 extern "C" char vtbl_1418f95d8[];
 extern "C" char vtbl_1418f97d8[];
@@ -306,7 +306,7 @@ ModelReferenceEffect* ModelReferenceEffect::DeletingDtor(unsigned int flags) {
     ModelReferenceEffect_1405d87d0* self = (ModelReferenceEffect_1405d87d0*)this;
     self->ModelReferenceEffect_1405d87d0::~ModelReferenceEffect_1405d87d0();
     if (flags & 1) {
-        operator_delete_sized((__int64)self);
+        operator_delete_sized((__int64)self, 0xd8);
     }
     return (ModelReferenceEffect*)self;
 }

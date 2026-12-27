@@ -1813,7 +1813,7 @@ CombatBehaviorTreeCreateContextNodeBase* CombatBehaviorTreeCreateContextNodeBase
     SKD_FN(1408d1d00);
     this->Destruct();
     if ((flag & 1) != 0)
-        ((void (*)(void**))operator_delete_sized)((void**)this);
+        ((void (*)(void*, unsigned long long))operator_delete_sized)((void**)this, 0x28);
     return this;
 }
 

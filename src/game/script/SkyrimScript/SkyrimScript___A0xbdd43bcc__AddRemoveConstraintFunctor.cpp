@@ -42,7 +42,7 @@ extern "C" SkyrimVM* DAT_1421a36e0;
 struct BSStringPool__Entry;
 extern "C" void SkyrimScript_DelayFunctor_dtor_b2650(void** a);  // 1409b2650
 extern "C" void BSFixedString_Release(BSStringPool__Entry* str);  // 140eb1100
-extern "C" void operator_delete_sized(void**);  // 1415a743c
+extern "C" void operator_delete_sized(void**, unsigned long long);  // 1415a743c
 
 // sub_140a23420  name: SkyrimScript::`anonymous namespace'::AddRemoveConstraintFunctor::Save  // src: LE_MAP (?Save@AddRemoveConstraintFunctor@?A0xb57ff8e7@SkyrimScript@@UBE_NAAVBSStorage@@@Z, grow rv6 G3)
 // Validates a2 against a1's fields, then emits one flag byte into a2's buffer (or delegates via vtable +0x28).
@@ -155,6 +155,6 @@ SkyrimScript___A0xbdd43bcc__AddRemoveConstraintFunctor* SkyrimScript___A0xbdd43b
     BSFixedString_Release((BSStringPool__Entry*)((char*)this + 0x28));
     SkyrimScript_DelayFunctor_dtor_b2650((void**)this);  // src: GUESS (low)
     if ((flags & 1) != 0)
-        operator_delete_sized((void**)this);  // src: GUESS (low)
+        operator_delete_sized((void**)this, 0x50);  // src: GUESS (low)
     return this;  // src: GUESS (low)
 }

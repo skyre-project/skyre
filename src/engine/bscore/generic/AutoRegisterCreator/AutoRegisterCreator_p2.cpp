@@ -6,7 +6,7 @@
 #include <string.h>
 #include "global_names.h"  // global names
 extern "C" char DAT_141943b88[];
-extern "C" void operator_delete_sized(void**);  // 1415a743c
+extern "C" void operator_delete_sized(void**, unsigned long long);  // 1415a743c
 
 // sub_14082fd50  name: AutoRegisterCreator<CombatInventoryItemMagicT<CombatInventoryItemShout,CombatMagicCasterTargetEffect>,BSTCreateFactoryManager<unsigned int,CombatObject,256> >::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
 // sub_14082fd50: IBSTCreator<CombatObject> scalar deleting dtor (vptr store, conditional free, returns this)
@@ -14,7 +14,7 @@ AutoRegisterCreator* AutoRegisterCreator::DeletingDtor_CombatInventoryItemShout_
     SKD_FN(14082fd50);
     *((void**)this) = IBSTCreator_CombatObject_vftable;
     if ((deleteFlags & 1) != 0)
-        operator_delete_sized((void**)this);  // src: GUESS (low)
+        operator_delete_sized((void**)this, 0x8);  // src: GUESS (low)
     return this;  // src: GUESS (low)
 }
 
@@ -158,7 +158,7 @@ AutoRegisterCreator* AutoRegisterCreator::DeletingDtor_CombatInventoryItemMagic_
     SKD_FN(1408319a0);
     *((void**)this) = IBSTCreator_CombatObject_vftable;
     if ((freeSelf & 1) != 0)
-        operator_delete_sized((void**)this);  // src: GUESS (low)
+        operator_delete_sized((void**)this, 0x8);  // src: GUESS (low)
     return this;  // src: GUESS (low)
 }
 
@@ -222,7 +222,7 @@ AutoRegisterCreator* AutoRegisterCreator::DeletingDtor_CombatInventoryItemPotion
     *((void**)this) = IBSTCreator_CombatObject_vftable;
     // bit 0 of the flags requests freeing the object
     if ((deleteFlags & 1) != 0)
-        operator_delete_sized((void**)this);  // src: GUESS (low)
+        operator_delete_sized((void**)this, 0x8);  // src: GUESS (low)
     return this;  // src: GUESS (low)
 }
 
@@ -255,7 +255,7 @@ AutoRegisterCreator* AutoRegisterCreator::DeletingDtor_CombatInventoryItemScroll
     *(void**)this = IBSTCreator_CombatObject_vftable;
     // bit 0 of the flags requests the delete helper
     if ((releaseFlags & 1) != 0)
-        ((void (*)(void*))operator_delete_sized)(this);  // src: GUESS (low)
+        ((void (*)(void*, unsigned long long))operator_delete_sized)(this, 0x8);  // src: GUESS (low)
     return this;  // src: GUESS (low)
 }
 
@@ -357,7 +357,7 @@ AutoRegisterCreator* AutoRegisterCreator::DeletingDtor_CombatInventoryItemScroll
     SKD_FN(14083bb70);
     *((void**)this) = IBSTCreator_CombatObject_vftable;
     if ((flags & 1) != 0)  // bit 0 set: free the object after resetting the vptr
-        operator_delete_sized((void**)this);  // src: GUESS (low)
+        operator_delete_sized((void**)this, 0x8);  // src: GUESS (low)
     return this;  // src: GUESS (low)
 }
 
@@ -459,7 +459,7 @@ AutoRegisterCreator* AutoRegisterCreator::DeletingDtor_CombatInventoryItemScroll
     SKD_FN(14083e780);
     *(void**)this = IBSTCreator_CombatObject_vftable;
     if ((flags & 1) != 0)
-        ((void (*)(void*))operator_delete_sized)(this);  // src: GUESS (low)
+        ((void (*)(void*, unsigned long long))operator_delete_sized)(this, 0x8);  // src: GUESS (low)
     return this;  // src: GUESS (low)
 }
 
@@ -481,7 +481,7 @@ AutoRegisterCreator* AutoRegisterCreator::DeletingDtor_CombatInventoryItemShout_
     *(void**)this = IBSTCreator_CombatObject_vftable;
     // Bit 0 of the flags requests freeing the object itself.
     if ((deleteFlags & 1) != 0)
-        ((void (*)(void*))operator_delete_sized)(this);  // src: GUESS (low)
+        ((void (*)(void*, unsigned long long))operator_delete_sized)(this, 0x8);  // src: GUESS (low)
     return this;  // src: GUESS (low)
 }
 
@@ -511,7 +511,7 @@ AutoRegisterCreator* AutoRegisterCreator::DeletingDtor_CombatInventoryItemScroll
     SKD_FN(140840f40);
     *((void**)this) = IBSTCreator_CombatObject_vftable;  // first qword is the vtable pointer
     if ((flags & 1) != 0)  // bit 0 requests freeing the object
-        operator_delete_sized((void**)this);  // src: GUESS (low)
+        operator_delete_sized((void**)this, 0x8);  // src: GUESS (low)
     return this;  // src: GUESS (low)
 }
 
@@ -665,7 +665,7 @@ AutoRegisterCreator* AutoRegisterCreator::DeletingDtor_CombatInventoryItemScroll
     *(void**)this = IBSTCreator_CombatObject_vftable;
     // bit 0 requests the memory be freed after the vtable reset
     if ((deleteFlags & 1) != 0)
-        ((void (*)(void*))operator_delete_sized)(this);  // src: GUESS (low)
+        ((void (*)(void*, unsigned long long))operator_delete_sized)(this, 0x8);  // src: GUESS (low)
     return this;  // src: GUESS (low)
 }
 
@@ -769,7 +769,7 @@ AutoRegisterCreator* AutoRegisterCreator::DeletingDtor_CombatInventoryItemScroll
     // vtable store first; bit 0 of flags selects whether the object is freed
     *(void**)this = IBSTCreator_CombatObject_vftable;
     if ((flags & 1) != 0)
-        ((void (*)(void*))operator_delete_sized)(this);  // src: GUESS (low)
+        ((void (*)(void*, unsigned long long))operator_delete_sized)(this, 0x8);  // src: GUESS (low)
     return this;  // src: GUESS (low)
 }
 
@@ -869,7 +869,7 @@ AutoRegisterCreator* AutoRegisterCreator::DeletingDtor_1408cbea0(unsigned int fl
     SKD_FN(1408cbea0);
     *(void**)this = IBSTCreator_CombatObject_vftable;
     if ((flags & 1) != 0)
-        ((void (*)(void*))operator_delete_sized)(this);  // src: GUESS (low)
+        ((void (*)(void*, unsigned long long))operator_delete_sized)(this, 0x8);  // src: GUESS (low)
     return this;  // src: GUESS (low)
 }
 

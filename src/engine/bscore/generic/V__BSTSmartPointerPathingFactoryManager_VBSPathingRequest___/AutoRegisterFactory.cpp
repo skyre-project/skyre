@@ -37,7 +37,7 @@ AutoRegisterFactory* AutoRegisterFactory::DeletingDtor_PathingRequestClosestGoal
     *((void**)this) = IBSTCreator_BSPathingRequest_vftable;
     // Bit 0 of the flags selects whether the object storage is freed.
     if (flags & 1)
-        ((void (*)(void**))operator_delete_sized)((void**)this);  // src: GUESS (low)
+        ((void (*)(void*, unsigned long long))operator_delete_sized)((void**)this, 0x8);  // src: GUESS (low)
     return this;  // src: GUESS (low)
 }
 
@@ -118,7 +118,7 @@ AutoRegisterFactory* AutoRegisterFactory::DeletingDtor_PathingRequestFlyTakeOff(
     SKD_FN(1404f77f0);
     *((void**)this) = IBSTCreator_BSPathingRequest_vftable;
     if ((flags & 1) != 0)
-        ((void (*)(void**))operator_delete_sized)((void**)this);
+        ((void (*)(void*, unsigned long long))operator_delete_sized)((void**)this, 0x8);
     return this;
 }
 

@@ -465,7 +465,7 @@ NativeFunction2* NativeFunction2::DeletingDtor_TESFaction_BoolBool(unsigned int 
     SKD_FN(140a364d0);
     BSScript_NF_util_NativeFunctionBase_dtor((BSScript__NF_util__NativeFunctionBase*)this);
     if ((flags & 1) != 0)
-        ((void (*)(void*))operator_delete_sized)(this);
+        ((void (*)(void*, unsigned long long))operator_delete_sized)(this, 0x58);
     return this;
 }
 
@@ -529,7 +529,7 @@ NativeFunction2* NativeFunction2::DeletingDtor_TESObjectREFR_BoolBool(unsigned i
     SKD_FN(140a55850);
     BSScript_NF_util_NativeFunctionBase_dtor((BSScript__NF_util__NativeFunctionBase*)this);
     if ((flags & 1) != 0)
-        ((void (*)(void*))operator_delete_sized)(this);
+        ((void (*)(void*, unsigned long long))operator_delete_sized)(this, 0x58);
     return this;
 }
 

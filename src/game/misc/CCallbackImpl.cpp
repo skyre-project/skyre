@@ -5,7 +5,7 @@
 #include "global_names.h"  // global names
 extern "C" char DAT_141b517d8[];
 extern "C" __declspec(dllimport) void SteamAPI_UnregisterCallback(void*);
-extern "C" void operator_delete_sized(void*);  // 1415a743c
+extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 extern "C" char DAT_141b51800[];
 
 // sub_141598fc0  name: CCallbackImpl::~CCallbackImpl  // src: GUESS (confidence: medium) (scalar deleting destructor; unregisters from Steam when flag bit 0 set, resets vtable, optionally fr)
@@ -17,7 +17,7 @@ CCallbackImpl* CCallbackImpl::DeletingDtor_141598fc0(unsigned int deleteFlags /*
     (*(void**)this) = CCallbackImpl_1_vftable;
     // bit 0 of deleteFlags requests freeing the object (deleting-destructor behaviour)
     if (deleteFlags & 1)
-        operator_delete_sized(this);  // src: GUESS (low)
+        operator_delete_sized(this, 0x10);  // src: GUESS (low)
     return this;  // src: GUESS (low)
 }
 

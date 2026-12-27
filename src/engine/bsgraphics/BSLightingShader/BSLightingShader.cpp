@@ -636,7 +636,7 @@ __forceinline void WithPrevEye(unsigned long long* vcb /* src: GUESS (medium) */
     g_BSGraphics_UpdateCameraState_float_3 = z;
 }
 }
-extern "C" void operator_delete_sized(char*);  // 1415a743c
+extern "C" void operator_delete_sized(char*, unsigned long long);  // 1415a743c
 extern "C" __declspec(thread) char flag_tls9ec;
 extern "C" uint64_t BSLightingShader_FlushShaderLoads(BSLightingShader* a1);
 extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char* fmt, ...);
@@ -2156,7 +2156,7 @@ BSLightingShader* BSLightingShader::DeletingDtor(unsigned int freeOnDelete /* sr
     BSTHashMap_dtor_93b10(&this->techniqueRefCounts);  // src: GUESS (low)
     this->BSShader::Destruct();  // src: GUESS (low)
     if (freeOnDelete & 1)
-        operator_delete_sized((char*)this);  // src: GUESS (low)
+        operator_delete_sized((char*)this, 0xf8);  // src: GUESS (low)
     return this;  // src: GUESS (low)
 }
 

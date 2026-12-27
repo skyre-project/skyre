@@ -94,7 +94,7 @@ static __forceinline char scanQueues(long long* q, long long** pres) {
     }
     return found;
 }
-extern "C" void operator_delete_sized(void*);  // 1415a743c
+extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 
 // sub_140194d80  name: BackgroundProcessThread::~BackgroundProcessThread  // src: LE_MAP (??1BackgroundProcessThread@@UAE@XZ, best candidate within its source file (tools: small pool), confidence: medium: score 11.2, 2.8 above the next one)
 void BackgroundProcessThread::Destruct() {
@@ -210,6 +210,6 @@ BackgroundProcessThread* BackgroundProcessThread::DeletingDtor(unsigned int dele
     *tag = oldTag;
     ((BSTaskThread*)this)->Destruct();
     if (deleteFlag & 1)
-        operator_delete_sized(this);
+        operator_delete_sized(this, 0x78);
     return this;
 }

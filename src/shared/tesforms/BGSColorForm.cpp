@@ -116,7 +116,7 @@ BGSColorForm* BGSColorForm::DeletingDtor(unsigned int flags /* src: GUESS (mediu
     *(void**)&static_cast<TESFullName&>(*this) = BaseFormComponent_vftable;
     this->Destruct();
     if ((flags & 1) != 0)  // bit 0 requests freeing the object
-        ((void (*)(void*))operator_delete_sized)(this);
+        ((void (*)(void*, unsigned long long))operator_delete_sized)(this, 0x38);
     return this;
 }
 

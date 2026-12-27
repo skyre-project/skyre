@@ -14,7 +14,7 @@ struct Struct_140384bb0_aliasRef {
 static_assert(sizeof(Struct_140384bb0_aliasRef) == 0x10, "Struct_140384bb0_aliasRef layout");
 }
 // Releases refcounted alias at +8, sets IAliasFunctor vptr, optionally frees this (flag bit 0).
-extern "C" void operator_delete_sized(void*);  // 1415a743c
+extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 extern "C" char DAT_141840150[];
 
 extern "C" _A0xf5a7a308__PrintPapyrusObjectsOnAliasToConsole* sub_140384bb0(_A0xf5a7a308__PrintPapyrusObjectsOnAliasToConsole* self, char flag /* src: GUESS (high) */) {
@@ -23,6 +23,6 @@ extern "C" _A0xf5a7a308__PrintPapyrusObjectsOnAliasToConsole* sub_140384bb0(_A0x
         ((PolymorphicObject*)aliasRef)->DeletingDtor(1);
     *(void**)self = TESObjectREFRDef_IAliasFunctor_vftable;
     if ((flag & 1) != 0)
-        operator_delete_sized(self);
+        operator_delete_sized(self, 0x10);
     return self;
 }

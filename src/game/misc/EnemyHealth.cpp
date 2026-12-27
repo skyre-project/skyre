@@ -140,7 +140,7 @@ extern "C" bool Actor_IsActorValueDamaged(void* self, unsigned v);  // 1406c44f0
 extern "C" void sub_1409390e0(void* a1, void* a2);
 extern "C" long long* GFxValue_assign(long long* a, long long* b);  // 1405759c0
 extern "C" long long HUDObject_Teardown(char* a1);  // 14093ba60
-extern "C" void operator_delete_sized(__int64 aw1);  // 1415a743c
+extern "C" void operator_delete_sized(__int64 aw1, unsigned long long);  // 1415a743c
 namespace {
 struct BaseObj {
     char pad[0x38];
@@ -415,7 +415,7 @@ EnemyHealth* EnemyHealth::DeletingDtor(unsigned int deleteFlags /* src: GUESS (m
     // Run member destructors first; bit 0 of the flag requests the memory be freed.
     self->FullObj::~FullObj();
     if (deleteFlags & 1) {
-        operator_delete_sized((__int64)self);  // src: GUESS (low)
+        operator_delete_sized((__int64)self, 0x88);  // src: GUESS (low)
     }
     return (EnemyHealth*)self;  // src: GUESS (low)
 }

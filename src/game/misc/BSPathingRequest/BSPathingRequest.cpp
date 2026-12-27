@@ -446,7 +446,7 @@ BSPathingRequest* BSPathingRequest::DeletingDtor(unsigned int flags /* src: GUES
     BSPathingLocation_dtor_b6ab0((void**)this + 0xB);  // searchParameters/goal region at 0x58
     BSPathingLocation_dtor_b6ab0((void**)this + 2);  // start at 0x10
     if ((flags & 1) != 0)
-        ((void (*)(void*))operator_delete_sized)(this);  // delete flag: free the object
+        ((void (*)(void*, unsigned long long))operator_delete_sized)(this, 0x100);  // delete flag: free the object
     return this;
 }
 

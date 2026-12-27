@@ -169,7 +169,7 @@ extern "C" void BSResource_EntryRelease(void* self);  // 140246fe0
 extern "C" char DAT_1418bdcb8[];
 extern "C" void BSRecursiveLock_Lock(DWORD*, int);  // 1401b4d80
 extern "C" void BSFaceGenAnimationData_SetChannelValues(void* self, const float* vals);  // 1404246c0
-extern "C" void operator_delete_sized(void*);  // 1415a743c
+extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 extern "C" void BSFaceGenAnimationData_ReleaseTransitionTargetKeyFrame(void*);
 extern "C" void BSTArrayBase_MoveItems(void*, void*, unsigned, unsigned, unsigned, unsigned);
 extern "C" void BSFaceGenKeyframeMultiple_SetU32Array(void*, int, int, const float*);
@@ -580,7 +580,7 @@ BSFaceGenAnimationData* BSFaceGenAnimationData::DeletingDtor(unsigned int delete
     this->Destruct_140ef9b00();
     // bit 0 set: free the object after teardown
     if (deleteFlags & 1)
-        operator_delete_sized(this);
+        operator_delete_sized(this, 0x230);
     return this;
 }
 

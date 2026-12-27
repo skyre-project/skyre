@@ -319,7 +319,7 @@ struct RefGuard_14073d930 {
 }
 extern "C" void BSTSmartPointerArray_dtor_57160(long long* self);  // 140557160
 extern "C" void SyncQueueObj_dtor_8c5f0(void** a);  // 14078c5f0
-extern "C" void operator_delete_sized(void*);  // 1415a743c
+extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 namespace {
 struct RefHold {
     char* target;  // src: GUESS (medium) (object whose refcount is released on scope exit)
@@ -817,6 +817,6 @@ MountInteraction* MountInteraction::DeletingDtor(unsigned int flags /* src: GUES
     BSTSmartPointerArray_dtor_57160((long long*)(&this->copyOnMountChannelA));
     SyncQueueObj_dtor_8c5f0((void**)this);
     if (flags & 1)
-        operator_delete_sized(this);
+        operator_delete_sized(this, 0x38);
     return this;
 }

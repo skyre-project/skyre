@@ -4,7 +4,7 @@
 #include <windows.h>
 #include "global_names.h"  // global names
 extern "C" char DAT_1419844b8[];
-extern "C" void operator_delete_sized(void**);  // 1415a743c
+extern "C" void operator_delete_sized(void**, unsigned long long);  // 1415a743c
 
 // sub_14098ccc0  name: AutoRegisterCreator<HUDData,BSTCreateFactoryManager<BSFixedString,IUIMessageData,16> >::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<IUIMessageData>; the LE vtable of the class has the same number of slots and this function there; 1 of 1 other sourced functions in this slot have the name)
 // sub_14098ccc0: IBSTCreator<IUIMessageData> scalar deleting dtor (vtable store, conditional free, returns this)
@@ -12,7 +12,7 @@ AutoRegisterCreator* AutoRegisterCreator::DeletingDtor_HUDData(unsigned int flag
     SKD_FN(14098ccc0);
     *(char**)this = IBSTCreator_IUIMessageData_vftable;
     if ((flags & 1) != 0)
-        operator_delete_sized((void**)this);  // src: GUESS (low)
+        operator_delete_sized((void**)this, 0x8);  // src: GUESS (low)
     return this;  // src: GUESS (low)
 }
 

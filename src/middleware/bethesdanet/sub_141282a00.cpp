@@ -9,7 +9,7 @@ struct Struct_141282a00_self {
 };
 static_assert(sizeof(Struct_141282a00_self) == 0x58, "Struct_141282a00_self layout");
 }
-extern "C" void operator_delete_sized(void*);  // 1415a743c
+extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 
 extern "C" void* sub_141282a00(void* a1, unsigned int flags) {
     Struct_141282a00_self* self = (Struct_141282a00_self*)a1;
@@ -20,6 +20,6 @@ extern "C" void* sub_141282a00(void* a1, unsigned int flags) {
         self->unk50 = 0;
     }
     if (flags & 1)
-        operator_delete_sized(a1);
+        operator_delete_sized(a1, 0x58);
     return a1;
 }

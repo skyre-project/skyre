@@ -202,7 +202,7 @@ AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatMeleeAimC
     *((void**)this) = IBSTCreator_CombatObject_vftable;
     // bit 0 of flags requests freeing the object (scalar deleting dtor)
     if ((flags & 1) != 0)
-        ((void (*)(void**))operator_delete_sized)((void**)this);  // src: GUESS (low)
+        ((void (*)(void*, unsigned long long))operator_delete_sized)((void**)this, 0x8);  // src: GUESS (low)
     return this;  // src: GUESS (low)
 }
 
@@ -333,7 +333,7 @@ AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatInventory
     SKD_FN(14082f750);
   *(void**)this = IBSTCreator_CombatObject_vftable;
   if ((flags & 1) != 0)
-    ((void (*)(void*))operator_delete_sized)(this);  // src: GUESS (low)
+    ((void (*)(void*, unsigned long long))operator_delete_sized)(this, 0x8);  // src: GUESS (low)
   return this;  // src: GUESS (low)
 }
 
@@ -353,7 +353,7 @@ AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatInventory
     SKD_FN(14082fa10);
     *(char**)this = IBSTCreator_CombatObject_vftable;
     if ((flags & 1) != 0)
-        ((void (*)(void*))operator_delete_sized)(this);  // src: GUESS (low)
+        ((void (*)(void*, unsigned long long))operator_delete_sized)(this, 0x8);  // src: GUESS (low)
     return this;  // src: GUESS (low)
 }
 
@@ -697,7 +697,7 @@ AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatInventory
     // Reset the vtable pointer to the IBSTCreator base before optional free.
     *(char**)this = IBSTCreator_CombatObject_vftable;
     if ((flags & 1) != 0)
-        ((void (*)(void*))operator_delete_sized)(this);  // src: GUESS (low)
+        ((void (*)(void*, unsigned long long))operator_delete_sized)(this, 0x8);  // src: GUESS (low)
     return this;  // src: GUESS (low)
 }
 
@@ -1063,7 +1063,7 @@ AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatInventory
     SKD_FN(140844950);
     *((void**)this) = IBSTCreator_CombatObject_vftable;  // store vtable pointer
     if ((flags & 1) != 0)
-        ((void (*)(void**))operator_delete_sized)((void**)this);  // src: GUESS (low)
+        ((void (*)(void*, unsigned long long))operator_delete_sized)((void**)this, 0x8);  // src: GUESS (low)
     return this;  // src: GUESS (low)
 }
 
@@ -1094,7 +1094,7 @@ AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatMagicCast
     SKD_FN(140845d10);
     *((void**)this) = IBSTCreator_CombatObject_vftable;
     if ((flags & 1) != 0)
-        ((void (*)(void**))operator_delete_sized)((void**)this);  // src: GUESS (low)
+        ((void (*)(void*, unsigned long long))operator_delete_sized)((void**)this, 0x8);  // src: GUESS (low)
     return this;  // src: GUESS (low)
 }
 
@@ -1750,7 +1750,7 @@ AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatPathingGo
     // Reset the vtable pointer to this class's vtable before the optional free.
     *((void**)this) = IBSTCreator_CombatObject_vftable;
     if ((flags & 1) != 0)
-        ((void (*)(void**))operator_delete_sized)((void**)this);  // src: GUESS (low)
+        ((void (*)(void*, unsigned long long))operator_delete_sized)((void**)this, 0x8);  // src: GUESS (low)
     return this;  // src: GUESS (low)
 }
 
@@ -1769,7 +1769,7 @@ AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_DiveBombSpeedCo
     SKD_FN(1408aebd0);
     *(void**)this = IBSTCreator_CombatObject_vftable;
     if ((flags & 1) != 0)
-        ((void (*)(void*))operator_delete_sized)(this);
+        ((void (*)(void*, unsigned long long))operator_delete_sized)(this, 0x8);
     return this;
 }
 
@@ -1854,7 +1854,7 @@ AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatPathReque
     *((void**)this) = IBSTCreator_CombatObject_vftable;
     // bit 0 requests the free path (deleting destructor)
     if ((flags & 1) != 0)
-        ((void (*)(void**))operator_delete_sized)((void**)this);  // src: GUESS (low)
+        ((void (*)(void*, unsigned long long))operator_delete_sized)((void**)this, 0x8);  // src: GUESS (low)
     return this;  // src: GUESS (low)
 }
 
@@ -1864,7 +1864,7 @@ AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatPathReque
     SKD_FN(1408e8f10);
   *(void**)this = IBSTCreator_CombatObject_vftable;
   if ((flags & 1) != 0)
-    ((void (*)(void*))operator_delete_sized)(this);
+    ((void (*)(void*, unsigned long long))operator_delete_sized)(this, 0x8);
   return this;
 }
 

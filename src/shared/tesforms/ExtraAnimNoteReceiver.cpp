@@ -6,7 +6,7 @@
 #include "global_names.h"  // global names
 extern "C" char DAT_1417ed510[];
 extern "C" char DAT_1417e5f20[];
-extern "C" void operator_delete_sized(void**);  // 1415a743c
+extern "C" void operator_delete_sized(void**, unsigned long long);  // 1415a743c
 
 // sub_140186070  name: ExtraAnimNoteReceiver::~ExtraAnimNoteReceiver  // src: GUESS (confidence: high) (resets vptr to derived then base, deletes owned +0x10 object via vfunc 0 with flag 1)
 // ~ExtraAnimNoteReceiver: release owned +0x10 object (vfunc 0, flag 1), reset vptr to BSExtraData.
@@ -32,6 +32,6 @@ ExtraAnimNoteReceiver* ExtraAnimNoteReceiver::DeletingDtor(unsigned int freeFlag
     *((void**)this) = BSExtraData_vftable;
     // bit 0 requests the sized free of the object itself
     if ((freeFlags & 1) != 0)
-        operator_delete_sized((void**)this);  // src: GUESS (low)
+        operator_delete_sized((void**)this, 0x18);  // src: GUESS (low)
     return this;  // src: GUESS (low)
 }

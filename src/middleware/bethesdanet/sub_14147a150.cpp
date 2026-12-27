@@ -16,7 +16,7 @@ static_assert(sizeof(Struct_14147a150_self) == 0x58, "Struct_14147a150_self layo
 }
 
 extern "C" void bnet_Subscription_Detach(char* self);  // 14130a840
-extern "C" void operator_delete_sized(char*);  // 1415a743c
+extern "C" void operator_delete_sized(char*, unsigned long long);  // 1415a743c
 extern "C" char DAT_141b1f400[];
 extern "C" char DAT_141b1f438[];
 extern "C" char DAT_141ae8920[];
@@ -34,6 +34,6 @@ extern "C" char* sub_14147a150(Struct_14147a150_self* self, char a2) {
     bnet_Subscription_Detach((char*)&self->unk18);
     *(void**)self = DAT_141afd3e0;
     if (a2 & 1)
-        operator_delete_sized((char*)self);
+        operator_delete_sized((char*)self, 0x80);
     return (char*)self;
 }

@@ -102,7 +102,7 @@ AutoRegisterPathBuilderFactory* AutoRegisterPathBuilderFactory::DeletingDtor_Pat
     SKD_FN(1404fa320);
     *(void**)this = IPathBuilderFactoryBase_vftable;
     if ((flags & 1) != 0)
-        ((void (*)(void*))operator_delete_sized)(this);  // src: GUESS (low)
+        ((void (*)(void*, unsigned long long))operator_delete_sized)(this, 0x8);  // src: GUESS (low)
     return this;  // src: GUESS (low)
 }
 

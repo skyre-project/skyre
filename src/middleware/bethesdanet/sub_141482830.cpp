@@ -16,7 +16,7 @@ struct Struct_141482830_self {
 static_assert(sizeof(Struct_141482830_self) == 0x2158, "Struct_141482830_self layout");
 }
 extern "C" void bnet_Subscription_Detach(char* self);  // 14130a840
-extern "C" void operator_delete_sized(char*);  // 1415a743c
+extern "C" void operator_delete_sized(char*, unsigned long long);  // 1415a743c
 extern "C" void bnet_Buffer_Close_61830(char* self);  // 141461830
 extern "C" char DAT_141b20a88[];
 extern "C" char DAT_141b20ac8[];
@@ -41,6 +41,6 @@ extern "C" char* sub_141482830(Struct_141482830_self* self, char flag) {
     self->unk28 = 0;
     self->unk00 = DAT_141afd3e0;
     if (flag & 1)
-        operator_delete_sized((char*)self);
+        operator_delete_sized((char*)self, 0x2198);
     return (char*)self;
 }

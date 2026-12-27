@@ -29,6 +29,6 @@ extern "C" NiUVData* sub_140f8a060(NiUVData* self, char flags /* src: GUESS (med
     _InterlockedDecrement(&NiRefObject_ms_uiObjects);
     // flag bit 0: also free the object's memory
     if (flags & 1)
-        ((void (*)(void*))operator_delete_sized)(self);
+        ((void (*)(void*, unsigned long long))operator_delete_sized)(self, 0x68);
     return self;
 }

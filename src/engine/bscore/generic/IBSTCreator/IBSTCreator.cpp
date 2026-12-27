@@ -63,7 +63,7 @@ IBSTCreator* IBSTCreator::DeletingDtor_IPackageData(unsigned int flags) {
     SKD_FN(14044f890);
     *(void**)this = IBSTCreator_IPackageData_vftable;
     if ((flags & 1) != 0)
-        ((void (*)(void*))operator_delete_sized)(this);
+        ((void (*)(void*, unsigned long long))operator_delete_sized)(this, 0x8);
     return this;
 }
 

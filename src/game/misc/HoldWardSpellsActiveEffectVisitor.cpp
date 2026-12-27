@@ -11,7 +11,7 @@ struct EffectSetting;
 extern "C" float AccumulatingValueModifierEffect_BeginHold(AccumulatingValueModifierEffect* a);  // 1405ba3d0
 extern "C" EffectSetting* ActiveEffect_QEffectSetting(ActiveEffect* a);  // 1405bb090
 extern "C" char DAT_141840138[];
-extern "C" void operator_delete_sized(void*);  // 1415a743c
+extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 
 // sub_1406c7320  name: HoldWardSpellsActiveEffectVisitor::Accept  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of MagicTarget::ForEachActiveEffectVisitor; the name our header has for it from CommonLib; LE: operator())
 // sub_1406c7320: if a2 is non-null, its sub-object at +0xC0 == 0x20 and +0x90 == 0x3F, call sub_1405ba3d0(a2); always returns 1
@@ -29,6 +29,6 @@ HoldWardSpellsActiveEffectVisitor* HoldWardSpellsActiveEffectVisitor::DeletingDt
     // Store the vtable pointer first; bit 0 of flags requests the extra call below.
     *(char**)this = MagicTarget_ForEachActiveEffectVisitor_vftable;
     if ((flags & 1) != 0)
-        operator_delete_sized(this);  // src: GUESS (low)
+        operator_delete_sized(this, 0x8);  // src: GUESS (low)
     return this;  // src: GUESS (low)
 }

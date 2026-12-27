@@ -21,7 +21,7 @@ static_assert(sizeof(Struct_141463580_p) == 0x8A8, "Struct_141463580_p layout");
 }
 // sub_141463580: object teardown (release callbacks, refcounted member, vtable reset, optional free).
 extern "C" void std_shared_ptr_dtor_84e80(void** self);  // 141284e80
-extern "C" void operator_delete_sized(void**);  // 1415a743c
+extern "C" void operator_delete_sized(void**, unsigned long long);  // 1415a743c
 extern "C" char DAT_141afd3e0[];
 extern "C" void* DAT_143356368;
 extern "C" void* DAT_143356370;
@@ -51,6 +51,6 @@ extern "C" void** sub_141463580(void** self, char flags) {
     }
     *self = DAT_141afd3e0;
     if (flags & 1)
-        operator_delete_sized(self);
+        operator_delete_sized(self, 0x8c0);
     return self;
 }

@@ -15,7 +15,7 @@ extern "C" char DAT_141b50a30[];
 extern "C" volatile int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" void* BSSubIndexTriShape_dtor_f6610(BSSubIndexLandTriShape* p);  // 140ff6610
-extern "C" void operator_delete_sized(char*);  // 1415a743c
+extern "C" void operator_delete_sized(char*, unsigned long long);  // 1415a743c
 struct BSSubIndexTriShape;
 struct MemoryManager;
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
@@ -107,7 +107,7 @@ BSSubIndexLandTriShape* BSSubIndexLandTriShape::DeletingDtor(unsigned int freeFl
     MemoryManager_Instance_cbuffer.Deallocate(buffer, 0);  // MemoryManager::Deallocate (known name)
     this->BSSubIndexTriShape::Destruct();
     if ((freeFlags & 1) != 0)
-        operator_delete_sized((char*)this);  // bit 0 set: free the object itself
+        operator_delete_sized((char*)this, 0x180);  // bit 0 set: free the object itself
     return this;
 }
 

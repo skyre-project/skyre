@@ -40,7 +40,7 @@ extern "C" char DAT_141b47fa0[];
 extern "C" void crt_NiFree(const char* a);  // 140eaca30
 extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));  // 1415a7e5c
 extern "C" long long ReleaseRefCountedSlot_54ed0(void* p);  // 141554ed0
-extern "C" void operator_delete_sized(char*);  // 1415a743c
+extern "C" void operator_delete_sized(char*, unsigned long long);  // 1415a743c
 
 // sub_141550840  name: ImageSpaceEffectDepthOfField::~ImageSpaceEffectDepthOfField  // src: LE_MAP (??1ImageSpaceEffectDepthOfField@@UAE@XZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // Destructor for ImageSpaceEffectDepthOfField: releases owned slots, tears down members, tail-calls base dtor.
@@ -147,6 +147,6 @@ ImageSpaceEffectDepthOfField* ImageSpaceEffectDepthOfField::DeletingDtor(unsigne
     crt_NiFree((char*)this->options.data);  // src: GUESS (low)
     this->ImageSpaceEffect::Destruct();  // src: GUESS (low)
     if ((deleteFlag & 1) != 0)
-        operator_delete_sized((char*)this);  // src: GUESS (low)
+        operator_delete_sized((char*)this, 0x158);  // src: GUESS (low)
     return this;  // src: GUESS (low)
 }

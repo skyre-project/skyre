@@ -524,7 +524,7 @@ ConcreteDelayFunctorFactory* ConcreteDelayFunctorFactory::DeletingDtor_AddRemove
     SkyrimScript_DelayFunctorFactory_UnregisterFactory(0xF);
     SkyrimScript_DelayFunctorFactory_dtor((void**)this);  // src: GUESS (low)
     if ((flags & 1) != 0)
-        ((void (*)(void**))operator_delete_sized)((void**)this);  // src: GUESS (low)
+        ((void (*)(void*, unsigned long long))operator_delete_sized)((void**)this, 0x8);  // src: GUESS (low)
     return this;  // src: GUESS (low)
 }
 
@@ -653,7 +653,7 @@ ConcreteDelayFunctorFactory* ConcreteDelayFunctorFactory::DeletingDtor_SendPlaye
     SkyrimScript_DelayFunctorFactory_UnregisterFactory(0x13);
     SkyrimScript_DelayFunctorFactory_dtor((void**)this);  // src: GUESS (low)
     if ((flags & 1) != 0)
-        ((void (*)(void**))operator_delete_sized)((void**)this);  // src: GUESS (low)
+        ((void (*)(void*, unsigned long long))operator_delete_sized)((void**)this, 0x8);  // src: GUESS (low)
     return this;  // src: GUESS (low)
 }
 
@@ -1325,7 +1325,7 @@ ConcreteDelayFunctorFactory* ConcreteDelayFunctorFactory::DeletingDtor_DropObjec
         SkyrimScript_DelayFunctorFactory_dtor((void**)this);  // src: GUESS (low)
         // Bit 0 requests freeing the storage after teardown.
         if (deleteFlags & 1)
-            ((void (*)(void**))operator_delete_sized)((void**)this);
+            ((void (*)(void*, unsigned long long))operator_delete_sized)((void**)this, 0x8);
     } catch (...) {
         throw;
     }

@@ -366,7 +366,7 @@ BSMapBase* BSMapBase::DeletingDtor(unsigned int freeSelf /* src: GUESS (medium) 
             MemoryManager_Instance_cbuffer.Deallocate(buffer, false);  // MemoryManager::Deallocate
         }
         if ((freeSelf & 1) != 0)
-            ((void (*)(void*))operator_delete_sized)(this);
+            ((void (*)(void*, unsigned long long))operator_delete_sized)(this, 0x20);
         return this;  // src: GUESS (low)
     } catch (...) {
         throw;

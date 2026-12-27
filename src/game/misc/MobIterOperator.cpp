@@ -24,6 +24,6 @@ MobIterOperator* MobIterOperator::DeletingDtor(unsigned int flags /* src: GUESS 
     *((void**)this) = MobIterOperator_vftable;
     // bit 0 of flags requests the object be freed after the destructor body
     if ((flags & 1) != 0)
-        ((void (*)(void**))operator_delete_sized)((void**)this);  // src: GUESS (low)
+        ((void (*)(void*, unsigned long long))operator_delete_sized)((void**)this, 0x10);  // src: GUESS (low)
     return this;  // src: GUESS (low)
 }

@@ -40,7 +40,7 @@ extern "C" void bnet_TaskList_dtor(void** self) noexcept;  // 1413825b0
 extern "C" void* bnet_Buffer_Close_61830(void** a1);  // 141461830
 extern "C" unsigned long long bnet_Subscription_Cancel(void* p);  // 141465bf0
 extern "C" void bnet_SharedStateHolder_Release(void** a1);  // 14146c0b0
-extern "C" void operator_delete_sized(void*);  // 1415a743c
+extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));  // 1415a7e5c
 
 extern "C" void* sub_141463770(void* a1, char flags) {
@@ -79,6 +79,6 @@ extern "C" void* sub_141463770(void* a1, char flags) {
     self->unkE8 = DAT_141ae63e8;
     bnet_TaskList_dtor((void**)self);
     if ((flags & 1) != 0)
-        operator_delete_sized(a1);
+        operator_delete_sized(a1, 0x2290);
     return a1;
 }

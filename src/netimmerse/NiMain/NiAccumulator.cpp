@@ -10,7 +10,7 @@ extern "C" NiObject* NiObject_ctor(NiObject*);  // 140edcbc0
 extern "C" char vtbl_141a50310[];
 extern "C" char DAT_1417fffb8[];
 extern "C" long DAT_14331c620;
-extern "C" void operator_delete_sized(void*);  // 1415a743c
+extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 extern "C" long long sub_140edc750(void*, void*, void*);
 
 // sub_140f1eda0  name: NiAccumulator::NiAccumulator  // src: LE_MAP (??0NiAccumulator@@QAE@XZ, matched by the vtables it references: NiAccumulator)
@@ -30,7 +30,7 @@ NiAccumulator* NiAccumulator::DeletingDtor(unsigned int flags /* src: GUESS (med
     *(char**)this = NiRefObject_vftable;
     _InterlockedDecrement(&NiRefObject_ms_uiObjects);
     if ((flags & 1) != 0)
-        operator_delete_sized(this);  // src: GUESS (low)
+        operator_delete_sized(this, 0x18);  // src: GUESS (low)
     return this;  // src: GUESS (low)
 }
 

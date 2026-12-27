@@ -70,7 +70,7 @@ struct Impl : Base {
     }
 };
 }
-extern "C" void operator_delete_sized(char*);  // 1415a743c
+extern "C" void operator_delete_sized(char*, unsigned long long);  // 1415a743c
 
 // sub_141505ef0  name: BSImagespaceShaderWaterDisplacementTexOffset::BSImagespaceShaderWaterDisplacementTexOffset  // src: LE_MAP (??0BSImagespaceShaderWaterDisplacementTexOffset@@QAE@XZ, LE matcher string_inl candidate, its LE name = the FO4 name (exact key); FO4 side agrees: FO4 candidate rank 1)
 // sub_141505ef0: ISWaterDisplacementTexOffset imagespace shader constructor (base ctor, vtables, shader-parameter name arrays).
@@ -86,6 +86,6 @@ BSImagespaceShaderWaterDisplacementTexOffset* BSImagespaceShaderWaterDisplacemen
     // base teardown always runs; bit 0 of flags requests freeing the object
     this->Destruct_1415647f0();
     if ((flags & 1) != 0)
-        operator_delete_sized((char*)this);
+        operator_delete_sized((char*)this, 0x1a8);
     return this;
 }

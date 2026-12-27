@@ -114,7 +114,7 @@ AutoRegisterFactory* AutoRegisterFactory::DeletingDtor_BGSProcedureFollowExecSta
     SKD_FN(140457ba0);
     *(char**)this = IBSTCreator_IProcedureTreeExecState_vftable;
     if ((flags & 1) != 0)
-        ((void (*)(void**))operator_delete_sized)((void**)this);  // src: GUESS (low)
+        ((void (*)(void*, unsigned long long))operator_delete_sized)((void**)this, 0x8);  // src: GUESS (low)
     return this;  // src: GUESS (low)
 }
 
@@ -144,7 +144,7 @@ AutoRegisterFactory* AutoRegisterFactory::DeletingDtor_BGSProcedureHoverExecStat
     SKD_FN(140457c30);
     *(void**)this = IBSTCreator_IProcedureTreeExecState_vftable;  // reset vtable pointer to base
     if ((deleteFlags & 1) != 0)  // bit 0 set: free the object
-        ((void (*)(void*))operator_delete_sized)(this);  // src: GUESS (low)
+        ((void (*)(void*, unsigned long long))operator_delete_sized)(this, 0x8);  // src: GUESS (low)
     return this;  // src: GUESS (low)
 }
 

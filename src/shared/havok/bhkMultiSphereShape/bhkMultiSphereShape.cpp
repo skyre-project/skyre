@@ -194,7 +194,7 @@ struct Buf {
     }
 };
 }
-extern "C" void operator_delete_sized(void**);  // 1415a743c
+extern "C" void operator_delete_sized(void**, unsigned long long);  // 1415a743c
 struct MemoryManager;
 namespace {
 // Struct_1410b0660_shape: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -473,7 +473,7 @@ bhkMultiSphereShape* bhkMultiSphereShape::DeletingDtor_1410b10e0(int flags /* sr
     --g_bhkMultiSphereShape_count;
     bhkSphereRepShape_dtor_83b90(this);
     if ((deleteFlag & 1) != 0)
-        operator_delete_sized((void**)this);
+        operator_delete_sized((void**)this, 0x28);
     return this;
 }
 

@@ -80,7 +80,7 @@ struct Slot {
 };
 }
 extern "C" long long HUDObject_Teardown(char* a1);  // 14093ba60
-extern "C" void operator_delete_sized(__int64 aw1);  // 1415a743c
+extern "C" void operator_delete_sized(__int64 aw1, unsigned long long);  // 1415a743c
 namespace {
 struct Base93BA60 {
     char pad[0x28];
@@ -221,6 +221,6 @@ void* Compass::DeletingDtor(unsigned int flags) {
     Obj93BC60* result = (Obj93BC60*)this;
     result->Obj93BC60::~Obj93BC60();
     if (flags & 1)
-        operator_delete_sized((__int64)result);
+        operator_delete_sized((__int64)result, 0x40);
     return result;
 }

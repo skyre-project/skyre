@@ -122,7 +122,7 @@ BSTMessageQueue* BSTMessageQueue::DeletingDtor_NiPointer(unsigned int flags /* s
     SKD_FN(1411f7920);
     *(char**)this = BSTMessageQueue_NiPointer_NiAVObject_vftable;
     if ((flags & 1) != 0)
-        ((void (*)(void*))operator_delete_sized)(this);  // src: GUESS (low)
+        ((void (*)(void*, unsigned long long))operator_delete_sized)(this, 0x8);  // src: GUESS (low)
     return this;  // src: GUESS (low)
 }
 

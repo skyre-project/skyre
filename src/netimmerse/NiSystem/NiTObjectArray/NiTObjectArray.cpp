@@ -595,7 +595,7 @@ NiTObjectArray* NiTObjectArray::DeletingDtor_NiMetricsOutputModule(unsigned int 
         operator_delete_array_sized(header, 8 * (*header) + 8);
     }
     if (flags & 1)  // bit 0: free the object storage too
-        ((void (*)(void*))operator_delete_sized)(this);
+        ((void (*)(void*, unsigned long long))operator_delete_sized)(this, 0x18);
     return this;  // src: GUESS (low)
 }
 

@@ -587,7 +587,7 @@ BGSRagdoll* BGSRagdoll::DeletingDtor(int flags /* src: GUESS (medium) */) {
     TESModel_dtor_ea9e0(&(*(void**)&static_cast<TESModel&>(*this)));
     this->TESForm::Destruct();
     if ((flags & 1) != 0)
-        ((void (*)(void*))operator_delete_sized)(this);
+        ((void (*)(void*, unsigned long long))operator_delete_sized)(this, 0x1b8);
     return this;
 }
 

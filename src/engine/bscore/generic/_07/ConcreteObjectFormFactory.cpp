@@ -116,7 +116,7 @@ ConcreteObjectFormFactory* ConcreteObjectFormFactory::DeletingDtor_BGSSoundDescr
         *(void**)this = IFormFactory_vftable;
         // bit 0 of flags requests freeing the object
         if (flags & 1)
-            ((void (*)(void*))operator_delete_sized)(this);  // src: GUESS (low)
+            ((void (*)(void*, unsigned long long))operator_delete_sized)(this, 0x10);  // src: GUESS (low)
     } catch (...) {
         throw;
     }

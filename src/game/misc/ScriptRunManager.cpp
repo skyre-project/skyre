@@ -253,7 +253,7 @@ void ScriptRunManager::Endian(Script* arg /* src: GUESS (medium) */) {
             chained = 0;
         }
         ScriptRunner_Endian(chained, arg);
-        ((void (*)(void*))operator_delete_sized)(chained);
+        ((void (*)(void*, unsigned long long))operator_delete_sized)(chained, 0x60);
     } else {
         ScriptRunner_Endian(rec, arg);
     }

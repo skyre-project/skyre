@@ -41,7 +41,7 @@ AutoRegisterFactory* AutoRegisterFactory::DeletingDtor_FaderData(unsigned int fl
     SKD_FN(14098d070);
     *(void**)this = IBSTCreator_IUIMessageData_vftable;
     if ((flags & 1) != 0)
-        ((void (*)(void*))operator_delete_sized)(this);
+        ((void (*)(void*, unsigned long long))operator_delete_sized)(this, 0x8);
     return this;
 }
 
@@ -51,7 +51,7 @@ AutoRegisterFactory* AutoRegisterFactory::DeletingDtor_InventoryUpdateData(unsig
     // Install the vtable pointer first; the optional call below runs with the object already typed.
     *(void**)this = IBSTCreator_IUIMessageData_vftable;
     if ((flags & 1) != 0)
-        ((void (*)(void*))operator_delete_sized)(this);  // src: GUESS (low)
+        ((void (*)(void*, unsigned long long))operator_delete_sized)(this, 0x8);  // src: GUESS (low)
     return this;  // src: GUESS (low)
 }
 
@@ -90,7 +90,7 @@ AutoRegisterFactory* AutoRegisterFactory::DeletingDtor_KinectStateChangeData(uns
     SKD_FN(14098d6c0);
     *((void**)this) = IBSTCreator_IUIMessageData_vftable;
     if ((flags & 1) != 0)
-        ((void (*)(void**))operator_delete_sized)((void**)this);
+        ((void (*)(void*, unsigned long long))operator_delete_sized)((void**)this, 0x8);
     return this;
 }
 

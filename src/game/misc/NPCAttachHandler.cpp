@@ -33,7 +33,7 @@ struct HandleRef {
     }
 };
 }
-extern "C" void operator_delete_sized(void*);  // 1415a743c
+extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 extern "C" char DAT_141937e30[];
 
 // sub_1407cee40  name: NPCAttachHandler::executeHandler  // src: LE_MAP (?executeHandler@NPCAttachHandler@@MAE_NAAVActor@@ABVBSFixedStringCI@@@Z, matched by vtable slot 0x1 of NPCAttachHandler)
@@ -66,6 +66,6 @@ NPCAttachHandler* NPCAttachHandler::DeletingDtor(unsigned int flags /* src: GUES
     *(void**)this = IHandlerFunctor_Actor_BSFixedStringCI_vftable;
     // bit 0 of flags selects whether the object storage is freed
     if (flags & 1)
-        operator_delete_sized(this);
+        operator_delete_sized(this, 0x10);
     return this;
 }

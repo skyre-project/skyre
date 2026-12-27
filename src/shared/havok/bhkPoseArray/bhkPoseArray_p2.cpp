@@ -46,7 +46,7 @@ extern "C" void BSTArrayBase_dtor_e0ca0();  // 140ce0ca0
 extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
 extern "C" void BSTArrayHeapAllocator_dtor();  // 140ce0f30
 extern "C" void BSFixedString_Release(char** str);  // 140eb1100
-extern "C" void operator_delete_sized(__int64 aw1);  // 1415a743c
+extern "C" void operator_delete_sized(__int64 aw1, unsigned long long);  // 1415a743c
 extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));  // 1415a7e5c
 extern "C" void operator_delete_array_sized(__int64 aw1);  // 1415a7f50
 namespace {
@@ -98,7 +98,7 @@ void bhkPoseArray::Destruct() {
                         BSTArrayBase_dtor_e0ca0();
                     }
                     BSTArrayHeapAllocator_dtor();
-                    operator_delete_sized((__int64)elem);
+                    operator_delete_sized((__int64)elem, 0x18);
                 }
             }
             Opaque_1410c2af0_poseBase* p = (Opaque_1410c2af0_poseBase*)this->poseA;  // src: GUESS (medium)

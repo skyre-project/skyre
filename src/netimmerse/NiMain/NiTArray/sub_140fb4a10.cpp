@@ -17,6 +17,6 @@ extern "C" void* sub_140fb4a10(clib::NiTArray<void>* self /* src: GUESS (high) *
         operator_delete_array_sized(arrayHeader, 8 * *arrayHeader + 8);
     }
     if (freeSelf & 1)
-        ((void (*)(void*))operator_delete_sized)(self);
+        ((void (*)(void*, unsigned long long))operator_delete_sized)(self, 0x18);
     return self;  // src: GUESS (low)
 }

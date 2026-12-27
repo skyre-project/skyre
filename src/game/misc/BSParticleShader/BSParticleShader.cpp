@@ -50,7 +50,7 @@ extern "C" uint32_t DAT_1420d69d8;
 extern "C" uint64_t DAT_1433345d0;
 extern "C" uint64_t DAT_143332bf0;
 extern "C" uint8_t DAT_143331f72;
-extern "C" void operator_delete_sized(void*);  // 1415a743c
+extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 namespace {
 // Struct_14157a5a0_v2_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14157a5a0_v2_2 {
@@ -410,7 +410,7 @@ BSParticleShader* BSParticleShader::DeletingDtor(unsigned int flags /* src: GUES
         this->DeleteShaders();
         this->BSShader::Destruct();
         if (flags & 1)  // bit 0 requests the extra init step
-            operator_delete_sized(this);
+            operator_delete_sized(this, 0x90);
     } catch (...) {
         throw;
     }

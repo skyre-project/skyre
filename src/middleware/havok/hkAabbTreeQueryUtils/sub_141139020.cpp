@@ -19,7 +19,7 @@ static_assert(sizeof(Struct_141139020_self) == 0x18, "Struct_141139020_self layo
 extern "C" char DAT_141a98e78[];
 extern "C" char DAT_141a98e30[];
 extern "C" char DAT_1420bce08[];
-extern "C" void operator_delete_sized(void*);  // 1415a743c
+extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 
 extern "C" void* sub_141139020(Struct_141139020_self* a1, char flags) {
     Struct_141139020_self* self = a1;
@@ -33,6 +33,6 @@ extern "C" void* sub_141139020(Struct_141139020_self* a1, char flags) {
     self->unk14 = 0x80000000;
     self->unk00 = DAT_141a98e30;
     if ((flags & 1) != 0)
-        operator_delete_sized(a1);
+        operator_delete_sized(a1, 0x418);
     return a1;
 }

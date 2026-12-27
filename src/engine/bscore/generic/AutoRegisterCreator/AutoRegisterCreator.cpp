@@ -84,7 +84,7 @@ AutoRegisterCreator* AutoRegisterCreator::DeletingDtor_BGSStandardSoundDef(unsig
     *((void**)this) = IBSTCreator_BGSSoundDescriptor_vftable;
     // bit 0 is the deleting flag: free the object after the vtable store
     if ((flags & 1) != 0)
-        ((void (*)(void**))operator_delete_sized)((void**)this);  // src: GUESS (low)
+        ((void (*)(void*, unsigned long long))operator_delete_sized)((void**)this, 0x8);  // src: GUESS (low)
     return this;  // src: GUESS (low)
 }
 
@@ -189,7 +189,7 @@ AutoRegisterCreator* AutoRegisterCreator::DeletingDtor_BGSProcedureEscortExecSta
     SKD_FN(140457360);
     *((void**)this) = IBSTCreator_IProcedureTreeExecState_vftable;  // reset vptr to this class's vtable
     if ((flags & 1) != 0)
-        ((void (*)(void**))operator_delete_sized)((void**)this);  // bit 0 requests freeing the object (src: GUESS (low))
+        ((void (*)(void*, unsigned long long))operator_delete_sized)((void**)this, 0x8);  // bit 0 requests freeing the object (src: GUESS (low))
     return this;  // src: GUESS (low)
 }
 
@@ -211,7 +211,7 @@ AutoRegisterCreator* AutoRegisterCreator::DeletingDtor_BGSProcedureFleeExecState
     *((void**)this) = IBSTCreator_IProcedureTreeExecState_vftable;
     // Bit 0 of the flags requests freeing the object (scalar deleting dtor).
     if ((flags & 1) != 0)
-        ((void (*)(void**))operator_delete_sized)((void**)this);  // src: GUESS (low)
+        ((void (*)(void*, unsigned long long))operator_delete_sized)((void**)this, 0x8);  // src: GUESS (low)
     return this;  // src: GUESS (low)
 }
 
@@ -536,7 +536,7 @@ AutoRegisterCreator* AutoRegisterCreator::DeletingDtor_PathingRequestFly(unsigne
     // Reset the vtable pointer to the creator's vtable before any free.
     *(char**)this = IBSTCreator_BSPathingRequest_vftable;
     if ((flags & 1) != 0)
-        ((void (*)(void*))operator_delete_sized)(this);  // src: GUESS (low)
+        ((void (*)(void*, unsigned long long))operator_delete_sized)(this, 0x8);  // src: GUESS (low)
     return this;  // src: GUESS (low)
 }
 
@@ -894,7 +894,7 @@ AutoRegisterCreator* AutoRegisterCreator::DeletingDtor_CombatMagicCasterReanimat
     // Reset the vtable to the creator's before any optional free.
     *(void**)this = IBSTCreator_CombatObject_vftable;
     if ((flags & 1) != 0)
-        ((void (*)(void*))operator_delete_sized)(this);  // src: GUESS (low)
+        ((void (*)(void*, unsigned long long))operator_delete_sized)(this, 0x8);  // src: GUESS (low)
     return this;  // src: GUESS (low)
 }
 
@@ -925,7 +925,7 @@ AutoRegisterCreator* AutoRegisterCreator::DeletingDtor_CombatMagicCasterScript(u
     SKD_FN(140831820);
     *((void**)this) = IBSTCreator_CombatObject_vftable;
     if ((flags & 1) != 0)
-        ((void (*)(void**))operator_delete_sized)((void**)this);  // src: GUESS (low)
+        ((void (*)(void*, unsigned long long))operator_delete_sized)((void**)this, 0x8);  // src: GUESS (low)
     return this;  // src: GUESS (low)
 }
 
@@ -995,7 +995,7 @@ AutoRegisterCreator* AutoRegisterCreator::DeletingDtor_CombatMagicCasterLight(un
     *(char**)this = IBSTCreator_CombatObject_vftable;
     // bit 0 is the deleting flag: free the object after the vptr is set
     if ((flags & 1) != 0)
-        ((void (*)(void**))operator_delete_sized)((void**)this);  // src: GUESS (low)
+        ((void (*)(void*, unsigned long long))operator_delete_sized)((void**)this, 0x8);  // src: GUESS (low)
     return this;  // src: GUESS (low)
 }
 
@@ -1015,7 +1015,7 @@ AutoRegisterCreator* AutoRegisterCreator::DeletingDtor_CombatMagicCasterBoundIte
     SKD_FN(140847dd0);
     *(void**)this = IBSTCreator_CombatObject_vftable;
     if ((flag & 1) != 0)
-        ((void (*)(void*))operator_delete_sized)(this);
+        ((void (*)(void*, unsigned long long))operator_delete_sized)(this, 0x8);
     return this;
 }
 
@@ -1305,7 +1305,7 @@ AutoRegisterCreator* AutoRegisterCreator::DeletingDtor_MovementMessageNewPath(un
     SKD_FN(1412372a0);
     *((void**)this) = IBSTCreator_MovementMessage_vftable;
     if ((flags & 1) != 0)
-        ((void (*)(void**))operator_delete_sized)((void**)this);  // src: GUESS (low)
+        ((void (*)(void*, unsigned long long))operator_delete_sized)((void**)this, 0x8);  // src: GUESS (low)
     return this;  // src: GUESS (low)
 }
 

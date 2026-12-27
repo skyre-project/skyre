@@ -871,7 +871,7 @@ CombatInventoryItemMagicT* CombatInventoryItemMagicT::DeletingDtor_CombatInvento
     CombatInventoryItem_dtor_2cd30(self);
     // bit 0 of flags selects the extra call
     if (flags & 1)
-        ((void (*)(void*))operator_delete_sized)(self);
+        ((void (*)(void*, unsigned long long))operator_delete_sized)(self, 0x50);
     return (CombatInventoryItemMagicT*)self;
 }
 

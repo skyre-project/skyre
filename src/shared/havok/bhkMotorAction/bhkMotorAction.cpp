@@ -156,7 +156,7 @@ struct TagScope_1410bfbb0 {
 }
 extern "C" char* bhkUnaryAction_LoadBinary(bhkUnaryAction* self, NiStream* stream /* src: GUESS (medium) */);  // 141090a30
 extern "C" long long bhkUnaryAction_SaveBinary(bhkUnaryAction* a1, NiStream* stream /* src: GUESS (medium) */);  // 141090af0
-extern "C" void operator_delete_sized(void**);  // 1415a743c
+extern "C" void operator_delete_sized(void**, unsigned long long);  // 1415a743c
 struct MemoryManager;
 extern "C" bhkRefObject* bhkRefObject_ctor(bhkRefObject* self);
 // module TLS +0x768
@@ -377,7 +377,7 @@ bhkMotorAction* bhkMotorAction::DeletingDtor_1410bffe0(int deleteFlags /* src: G
         ((void (*)(bhkUnaryAction* self))bhkUnaryAction_dtor_90bb0)(this);
         // bit 0 set: free the object memory
         if ((deleteFlags & 1) != 0)
-            operator_delete_sized((void**)this);
+            operator_delete_sized((void**)this, 0x20);
     } catch (...) {
         throw;
     }

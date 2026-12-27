@@ -60,7 +60,7 @@ extern "C" void sub_140512950(clib::BSTScatterTable* self /* src: GUESS (medium)
                             if ((desired & 0xFFFFF000) == 0)
                                 ((PolymorphicObject*)refHolder)->DeletingDtor(1);
                         }
-                        ((void (*)(char*))operator_delete_sized)((char*)entry);
+                        ((void (*)(void*, unsigned long long))operator_delete_sized)((char*)entry, 0x30);
                     }
                     entries[1] = 0;
                 }

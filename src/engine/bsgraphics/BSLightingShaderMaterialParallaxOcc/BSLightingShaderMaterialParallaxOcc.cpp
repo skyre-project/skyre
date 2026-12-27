@@ -238,7 +238,7 @@ BSLightingShaderMaterialParallaxOcc* BSLightingShaderMaterialParallaxOcc::Deleti
         ((NiRefObject*)refObj)->DeleteThis();
     this->BSLightingShaderMaterialBase::Destruct();
     if (flags & 1)
-        ((void (*)(void*))operator_delete_sized)(this);
+        ((void (*)(void*, unsigned long long))operator_delete_sized)(this, 0xb0);
     return this;
 }
 

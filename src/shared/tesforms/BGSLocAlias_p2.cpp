@@ -38,7 +38,7 @@ BGSLocAlias* BGSLocAlias::DeletingDtor(unsigned int releaseMemory /* src: GUESS 
     if (aliasList) {
         // ClearNodeList empties the list, then the holder is freed
         TESCondition_dtor(aliasList);
-        ((void (*)(void*))operator_delete_sized)(aliasList);
+        ((void (*)(void*, unsigned long long))operator_delete_sized)(aliasList, 0x8);
     }
     // hash the object address to find its bucket in the global alias table
     BSCRC32_CRC_8Bytes(&hash, (unsigned long long)this);  // src: GUESS (low)
@@ -82,6 +82,6 @@ LABEL_18:
     BSFixedString_Release((void**)this + 1);
     // scalar deleting destructor: free only when bit 0 is set
     if ((releaseMemory & 1) != 0)
-        ((void (*)(void*))operator_delete_sized)(this);
+        ((void (*)(void*, unsigned long long))operator_delete_sized)(this, 0x60);
     return this;  // src: GUESS (low)
 }

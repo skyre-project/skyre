@@ -102,7 +102,7 @@ MessageHandlerWrapper* MessageHandlerWrapper::DeletingDtor_1406bc3c0(unsigned in
     MessageHandlerWrapper* self /* src: GUESS (high) */ = this;
     *(char**)self = ActorMovementMessageMap_16_IMessageHandlerWrapper_vftable;  // reset vtable pointer
     if ((flags & 1) != 0)  // bit 0 requests freeing the object
-        ((void (*)(void*))operator_delete_sized)(self);  // delete path: frees storage  // src: GUESS (low)
+        ((void (*)(void*, unsigned long long))operator_delete_sized)(self, 0x18);  // delete path: frees storage  // src: GUESS (low)
     return self;  // src: GUESS (low)
 }
 
