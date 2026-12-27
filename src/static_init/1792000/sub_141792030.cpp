@@ -3,18 +3,15 @@
 #include <windows.h>
 #include "global_names.h"  // global names
 
-extern "C" void ITempEffectFactory_UnregisterFactory(unsigned char);  // 1404a97c0
+extern "C" void ITempEffectFactory_UnregisterFactory(unsigned char) throw(...);  // 1404a97c0
 extern "C" char DAT_1418fbc68[];
 extern "C" char DAT_1418d6780[];
 extern "C" void* DAT_1420b49e0;
 
-extern "C" void** sub_141792030() {
-  try {
-    DAT_1420b49e0 = (void*)ConcreteTempEffectFactory_SummonPlacementEffect_11_vftable;
-    ITempEffectFactory_UnregisterFactory(0xb);
-    DAT_1420b49e0 = (void*)ITempEffectFactory_vftable;
-  } catch (...) {
-    throw;
-  }
-  return (void**)ITempEffectFactory_vftable;
+#include "static_temp_effect_factory.h"
+
+extern "C" void sub_141792030() {
+    StaticTempEffectFactory<0xb>* factory = (StaticTempEffectFactory<0xb>*)&DAT_1420b49e0;
+    factory->vtbl = ConcreteTempEffectFactory_SummonPlacementEffect_11_vftable;
+    factory->~StaticTempEffectFactory();
 }

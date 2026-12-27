@@ -22,9 +22,11 @@ struct Struct_1403cb240_node {
 };
 static_assert(sizeof(Struct_1403cb240_node) == 0x10, "Struct_1403cb240_node layout");
 }
-extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
+extern "C" void operator_delete_sized(void* block, unsigned long long size) throw(...);  // 1415a743c
 
-extern "C" void* sub_1403cb240(Struct_1403cb240_node* node /* src: GUESS (medium) */) {
+#include "call_noexcept.h"
+
+extern "C" void sub_1403cb240(Struct_1403cb240_node* node /* src: GUESS (medium) */) throw(...) {
     void** lastLink = 0;  // src: GUESS (low)
     Struct_1403cb240_node* cur = (Struct_1403cb240_node*)node->unk08;  // src: GUESS (medium)
     if (cur) {
@@ -35,9 +37,9 @@ extern "C" void* sub_1403cb240(Struct_1403cb240_node* node /* src: GUESS (medium
             *lastLink = 0;
             Struct_1403cb240_child* child = (Struct_1403cb240_child*)node->unk08;  // src: GUESS (medium)
             if (child) {
-                sub_1403cb240((Struct_1403cb240_node*)child);
+                CallNoexcept(sub_1403cb240, (Struct_1403cb240_node*)child);
                 // Free the detached child block (size 0x10).
-                lastLink = (void**)((void* (*)(void*, unsigned))operator_delete_sized)(child, 0x10);
+                CallNoexcept(operator_delete_sized, (void*)(child), 0x10);
             }
             node->unk08 = cur;
         } while (cur);
@@ -45,5 +47,4 @@ extern "C" void* sub_1403cb240(Struct_1403cb240_node* node /* src: GUESS (medium
     } else {
         node->unk00 = 0;
     }
-    return lastLink;  // src: GUESS (low)
 }

@@ -12,7 +12,7 @@ extern "C" void operator_delete_sized(void* p /* src: GUESS (high) */, unsigned 
 typedef void (*DelFn)(void* node, void* arg);
 typedef unsigned long long u64;
 
-extern "C" void sub_1401c9200(u64* list /* src: GUESS (high) */, DelFn del /* src: GUESS (high) */, Opaque_1401c9200_arg* arg /* src: GUESS (high) */);
+extern "C" void sub_1401c9200(u64* list /* src: GUESS (high) */, DelFn del /* src: GUESS (high) */, Opaque_1401c9200_arg* arg /* src: GUESS (high) */) throw(...);
 
 namespace {
 struct Node {
@@ -23,7 +23,7 @@ struct Node {
 };
 }
 
-extern "C" void sub_1401c9200(u64* list /* src: GUESS (high) */, DelFn del /* src: GUESS (high) */, Opaque_1401c9200_arg* arg /* src: GUESS (high) */) {
+extern "C" void sub_1401c9200(u64* list /* src: GUESS (high) */, DelFn del /* src: GUESS (high) */, Opaque_1401c9200_arg* arg /* src: GUESS (high) */) throw(...) {
     u64 node = ((Struct_1401cbaf0*)list)->unk08;  // src: GUESS (medium)
     if (node != 0) {
         do {

@@ -7,7 +7,7 @@ extern "C" void GASPrototype_GASTextFieldObject_GASEnvironment_dtor(void*);  // 
 extern "C" void crt_global_delete(void* block, int size);  // 141177a80
 extern "C" GMemoryHeap* DAT_143275ae0;
 
-extern "C" GASPrototype_GASTextFieldObject_GASEnvironment* sub_140d8e550(GASPrototype_GASTextFieldObject_GASEnvironment* self /* src: GUESS (high) */, char flags /* src: GUESS (medium) */) {
+extern "C" GASPrototype_GASTextFieldObject_GASEnvironment* sub_140d8e550(GASPrototype_GASTextFieldObject_GASEnvironment* self /* src: GUESS (high) */, unsigned int flags /* src: GUESS (medium) */) {
     GASPrototype_GASTextFieldObject_GASEnvironment_dtor(self);  // src: GUESS (low)
     if (flags & 1) {
         if (!(flags & 4)) {

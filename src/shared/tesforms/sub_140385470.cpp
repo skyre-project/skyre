@@ -36,12 +36,13 @@ struct Struct_140385470_list {
 static_assert(sizeof(Struct_140385470_list) == 0x10, "Struct_140385470_list layout");
 }
 
-extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
-extern "C" void* sub_140385470(Struct_140385470_list* list /* src: GUESS (medium) */, void* (*callback /* src: GUESS (medium) */)(void*, unsigned long long), unsigned long long arg /* src: GUESS (low) */);
+extern "C" void operator_delete_sized(void* block, unsigned long long size) throw(...);  // 1415a743c
+#include "call_noexcept.h"
 
-extern "C" void* sub_140385470(Struct_140385470_list* list /* src: GUESS (medium) */, void* (*callback /* src: GUESS (medium) */)(void*, unsigned long long), u64 arg /* src: GUESS (low) */) {
+extern "C" void sub_140385470(Struct_140385470_list* list /* src: GUESS (medium) */, void* (*callback /* src: GUESS (medium) */)(void*, unsigned long long), unsigned long long arg /* src: GUESS (low) */) throw(...);
+
+extern "C" void sub_140385470(Struct_140385470_list* list /* src: GUESS (medium) */, void* (*callback /* src: GUESS (medium) */)(void*, unsigned long long), u64 arg /* src: GUESS (low) */) throw(...) {
     Struct_140385470_cur* cur = (Struct_140385470_cur*)list->unk08;  // src: GUESS (medium)
-    Opaque_140385470_result* result = 0;  // src: GUESS (low)
     if (cur) {
         do {
             // unlink the current node from the chain before processing it
@@ -49,12 +50,12 @@ extern "C" void* sub_140385470(Struct_140385470_list* list /* src: GUESS (medium
             cur = (Struct_140385470_cur*)*node;
             *node = 0;
             if (callback) {
-                result = (Opaque_140385470_result*)callback(list->unk08, arg);
+                callback(list->unk08, arg);
             } else {
                 // no callback: recursively clear the child list and free it
                 Struct_140385470_child* child = (Struct_140385470_child*)list->unk08;  // src: GUESS (medium)
                 if (child) {
-                    sub_140385470((Struct_140385470_list*)child, 0, 0);
+                    CallNoexcept(sub_140385470, (Struct_140385470_list*)child, nullptr, 0);
                     operator_delete_sized(child, 0x10);
                 }
             }
@@ -64,5 +65,4 @@ extern "C" void* sub_140385470(Struct_140385470_list* list /* src: GUESS (medium
     } else {
         list->unk00 = 0;
     }
-    return result;
 }

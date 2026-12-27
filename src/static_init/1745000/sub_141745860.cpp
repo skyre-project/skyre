@@ -3,7 +3,7 @@
 #include <windows.h>
 #include "global_names.h"  // global names
 
-extern "C" void IFormFactory_UnregisterFormFactory(unsigned char idx);  // 1401e2e40
+extern "C" void IFormFactory_UnregisterFormFactory(unsigned char idx) throw(...);  // 1401e2e40
 extern "C" void* DAT_14207a818;
 extern "C" char DAT_14180c5f8[];
 extern "C" char DAT_1417df350[];
@@ -14,10 +14,10 @@ struct FactoryScope {
 };
 }
 
-extern "C" void** sub_141745860() {
-    FactoryScope g;
-    DAT_14207a818 = (void*)ConcreteFormFactory_BGSExplosion_87_vftable;
-    IFormFactory_UnregisterFormFactory(0x57);
-    DAT_14207a818 = (void*)IFormFactory_vftable;
-    return (void**)IFormFactory_vftable;
+#include "static_form_factory.h"
+
+extern "C" void sub_141745860() {
+    StaticFormFactory<0x57>* factory = (StaticFormFactory<0x57>*)&DAT_14207a818;
+    factory->vtbl = ConcreteFormFactory_BGSExplosion_87_vftable;
+    factory->~StaticFormFactory();
 }

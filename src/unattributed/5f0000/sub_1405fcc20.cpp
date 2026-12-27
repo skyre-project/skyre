@@ -22,10 +22,10 @@ struct Struct_1405fcc20_obj {
 static_assert(sizeof(Struct_1405fcc20_obj) == 0x48, "Struct_1405fcc20_obj layout");
 }
 // sub_1405fcc20: release refcounted ptr at +0x40, clean members +0x20/+0x8, optional sized free (0x50) if a2&1; returns this
-extern "C" void FreeBlockAndNull(void* pp);  // 14010d6a0
-extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
+extern "C" void FreeBlockAndNull(void* pp) throw(...);  // 14010d6a0
+extern "C" void operator_delete_sized(void* block, unsigned long long size) throw(...);  // 1415a743c
 
-extern "C" void* sub_1405fcc20(Struct_1405fcc20_self* self /* src: GUESS (high) */, char freeFlag /* src: GUESS (medium) */) {
+extern "C" void* sub_1405fcc20(Struct_1405fcc20_self* self /* src: GUESS (high) */, unsigned int freeFlag /* src: GUESS (medium) */) {
     NiRefObject* refObj = (NiRefObject*)self->unk40;  // src: GUESS (medium)
     if (refObj) {
         if (_InterlockedExchangeAdd((volatile long*)&refObj->_refCount, -1) == 1) {

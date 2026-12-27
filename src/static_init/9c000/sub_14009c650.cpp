@@ -16,7 +16,8 @@ struct TagScope {
 };
 }
 
-extern "C" void sub_14009c650(void) {
+#pragma optimize("s", on)  // this source file of the original was built for size
+extern "C" void sub_14009c650() throw(...) {
   {
     TagScope s;
     void** o = GameSettingCollection_GetSingleton();

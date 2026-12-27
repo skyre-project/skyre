@@ -3,18 +3,15 @@
 #include <windows.h>
 #include "global_names.h"  // global names
 
-extern "C" void IFormFactory_UnregisterFormFactory(unsigned char idx);  // 1401e2e40
+extern "C" void IFormFactory_UnregisterFormFactory(unsigned char idx) throw(...);  // 1401e2e40
 extern "C" char DAT_14182c898[];
 extern "C" char DAT_1417df350[];
 extern "C" void* DAT_14207be40;
 
-extern "C" void** sub_1417499b0() {
-    try {
-        DAT_14207be40 = (void*)ConcreteFormFactory_BGSCameraPath_97_vftable;
-        IFormFactory_UnregisterFormFactory(0x61);
-        DAT_14207be40 = (void*)IFormFactory_vftable;
-    } catch (...) {
-        throw;
-    }
-    return (void**)IFormFactory_vftable;
+#include "static_form_factory.h"
+
+extern "C" void sub_1417499b0() {
+    StaticFormFactory<0x61>* factory = (StaticFormFactory<0x61>*)&DAT_14207be40;
+    factory->vtbl = ConcreteFormFactory_BGSCameraPath_97_vftable;
+    factory->~StaticFormFactory();
 }

@@ -842,20 +842,29 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatInventoryItemStaff_Comb
 }
 
 // sub_14082ff50  name: BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion,CombatMagicCasterTargetEffect>,CombatObject>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<CombatObject>; the name our header has for it from CommonLib; LE: Create)
+#include "game_heap_new.h"
+namespace {
+// what CreateImpl_CombatInventoryItemPotion_CombatMagicCasterTargetEffect makes, on the game heap; layout: Struct_14082ff50_item
+struct CombatInventoryItemPotion_CombatMagicCasterTargetEffectObject : GameHeapObject, Struct_14082ff50_item {
+    __forceinline CombatInventoryItemPotion_CombatMagicCasterTargetEffectObject() noexcept(false) {
+        unk00 = NiRefObject_vftable;
+        unk08 = 0;
+        _InterlockedIncrement(&(*(long*)&NiRefObject_ms_uiObjects));
+        unk20 = 0;
+        unk28 = 0;
+        unk00 = CombatInventoryItemMagicT_CombatInventoryItemMagicT_CombatInventoryItemPotion_CombatMagicCas_vftable;
+    }
+    unsigned char rest[0x20];
+};
+static_assert(sizeof(CombatInventoryItemPotion_CombatMagicCasterTargetEffectObject) == 0x50, "CombatInventoryItemPotion_CombatMagicCasterTargetEffectObject size");
+}
+
 CombatObject* BSTDerivedCreator::CreateImpl_CombatInventoryItemPotion_CombatMagicCasterTargetEffect() {
     SKD_FN(14082ff50);
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    Struct_14082ff50_item* item = (Struct_14082ff50_item*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x50, 0, 0);  // src: GUESS (medium) allocated CombatInventoryItemMagicT instance
-    if (!item)
-        return 0;
-    item->unk00 = NiRefObject_vftable;
-    item->unk08 = 0;
-    _InterlockedIncrement(&(*(long*)&NiRefObject_ms_uiObjects));
-    item->unk20 = 0;
-    item->unk28 = 0;
-    item->unk00 = CombatInventoryItemMagicT_CombatInventoryItemMagicT_CombatInventoryItemPotion_CombatMagicCas_vftable;  // final vtable overrides the first one
-    return (CombatObject*)(item);  // src: GUESS (low)
+    // src: GUESS (medium) allocated CombatInventoryItemMagicT instance
+    // final vtable overrides the first one
+    // src: GUESS (low)
+    return (CombatObject*)(Struct_14082ff50_item*)new CombatInventoryItemPotion_CombatMagicCasterTargetEffectObject();
 }
 
 // sub_14082fff0  name: BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion,CombatMagicCasterTargetEffect>,CombatObject>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
@@ -870,21 +879,28 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatInventoryItemPotion_Com
 }
 
 // sub_1408300b0  name: BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll,CombatMagicCasterTargetEffect>,CombatObject>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<CombatObject>; the name our header has for it from CommonLib; LE: Create)
+namespace {
+// what CreateImpl_CombatInventoryItemScroll_CombatMagicCasterTargetEffect makes, on the game heap; layout: Struct_1408300b0_item
+struct CombatInventoryItemScroll_CombatMagicCasterTargetEffectObject : GameHeapObject, Struct_1408300b0_item {
+    __forceinline CombatInventoryItemScroll_CombatMagicCasterTargetEffectObject() noexcept(false) {
+        unk00 = NiRefObject_vftable;
+        unk08 = 0;
+        _InterlockedIncrement(&(*(volatile long*)&NiRefObject_ms_uiObjects));
+        unk20 = 0;
+        unk28 = 0;
+        unk00 = CombatInventoryItemMagicT_CombatInventoryItemMagicT_CombatInventoryItemScroll_CombatMagicCas_vftable;
+    }
+    unsigned char rest[0x20];
+};
+static_assert(sizeof(CombatInventoryItemScroll_CombatMagicCasterTargetEffectObject) == 0x50, "CombatInventoryItemScroll_CombatMagicCasterTargetEffectObject size");
+}
+
 CombatObject* BSTDerivedCreator::CreateImpl_CombatInventoryItemScroll_CombatMagicCasterTargetEffect() {
     SKD_FN(1408300b0);
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    Struct_1408300b0_item* item = (Struct_1408300b0_item*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x50, 0, false);  // src: GUESS (medium) (allocated object, 0x50 bytes)
-    if (!item)
-        return 0;
-    item->unk00 = NiRefObject_vftable;
-    item->unk08 = 0;
+    // src: GUESS (medium) (allocated object, 0x50 bytes)
     // refcount-style bump on a shared counter
-    _InterlockedIncrement(&(*(volatile long*)&NiRefObject_ms_uiObjects));
-    item->unk20 = 0;
-    item->unk28 = 0;
-    item->unk00 = CombatInventoryItemMagicT_CombatInventoryItemMagicT_CombatInventoryItemScroll_CombatMagicCas_vftable;
-    return (CombatObject*)(item);  // src: GUESS (low)
+    // src: GUESS (low)
+    return (CombatObject*)(Struct_1408300b0_item*)new CombatInventoryItemScroll_CombatMagicCasterTargetEffectObject();
 }
 
 // sub_140830180  name: BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll,CombatMagicCasterTargetEffect>,CombatObject>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
@@ -899,20 +915,27 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatInventoryItemScroll_Com
 
 // sub_140830430  name: BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemMagic,CombatMagicCasterReanimate>,CombatObject>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<CombatObject>; the name our header has for it from CommonLib; LE: Create)
 // Allocates and constructs a CombatInventoryItemMagicT (0x50 bytes) via the MM singleton; returns it or 0.
+namespace {
+// what CreateImpl_CombatInventoryItemMagic_CombatMagicCasterReanimate makes, on the game heap; layout: Struct_1408300b0_item
+struct CombatInventoryItemMagic_CombatMagicCasterReanimateObject : GameHeapObject, Struct_1408300b0_item {
+    __forceinline CombatInventoryItemMagic_CombatMagicCasterReanimateObject() noexcept(false) {
+        unk00 = NiRefObject_vftable;
+        unk08 = 0;
+        _InterlockedIncrement(&(*(volatile long*)&NiRefObject_ms_uiObjects));
+        unk20 = 0;
+        unk28 = 0;
+        unk00 = CombatInventoryItemMagicT_CombatInventoryItemMagic_CombatMagicCasterReanimate_vftable;
+    }
+    unsigned char rest[0x20];
+};
+static_assert(sizeof(CombatInventoryItemMagic_CombatMagicCasterReanimateObject) == 0x50, "CombatInventoryItemMagic_CombatMagicCasterReanimateObject size");
+}
+
 CombatObject* BSTDerivedCreator::CreateImpl_CombatInventoryItemMagic_CombatMagicCasterReanimate() {
     SKD_FN(140830430);
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    Struct_1408300b0_item* item = (Struct_1408300b0_item*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x50, 0, false);  // src: GUESS (medium)
-    if (!item)
-        return 0;
-    item->unk00 = NiRefObject_vftable;
-    item->unk08 = 0;
-    _InterlockedIncrement(&(*(volatile long*)&NiRefObject_ms_uiObjects));
-    item->unk20 = 0;
-    item->unk28 = 0;
-    item->unk00 = CombatInventoryItemMagicT_CombatInventoryItemMagic_CombatMagicCasterReanimate_vftable;
-    return (CombatObject*)(item);  // src: GUESS (low)
+    // src: GUESS (medium)
+    // src: GUESS (low)
+    return (CombatObject*)(Struct_1408300b0_item*)new CombatInventoryItemMagic_CombatMagicCasterReanimateObject();
 }
 
 // sub_1408304d0  name: BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemMagic,CombatMagicCasterReanimate>,CombatObject>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
@@ -928,21 +951,28 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatInventoryItemMagic_Comb
 
 // sub_140830590  name: BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemShout,CombatMagicCasterReanimate>,CombatObject>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<CombatObject>; the name our header has for it from CommonLib; LE: Create)
 // Lazy-init MM alloc of 0x50-byte CombatInventoryItemShout magic item; returns object or null.
+namespace {
+// what CreateImpl_CombatInventoryItemShout_CombatMagicCasterReanimate makes, on the game heap; layout: Struct_14082fdf0_obj
+struct CombatInventoryItemShout_CombatMagicCasterReanimateObject : GameHeapObject, Struct_14082fdf0_obj {
+    __forceinline CombatInventoryItemShout_CombatMagicCasterReanimateObject() noexcept(false) {
+        unk00 = NiRefObject_vftable;
+        unk08 = 0;
+        _InterlockedIncrement(&(*(long*)&NiRefObject_ms_uiObjects));
+        unk20 = 0;
+        unk28 = 0;
+        unk00 = CombatInventoryItemMagicT_CombatInventoryItemShout_CombatMagicCasterReanimate_vftable;
+    }
+    unsigned char rest[0x20];
+};
+static_assert(sizeof(CombatInventoryItemShout_CombatMagicCasterReanimateObject) == 0x50, "CombatInventoryItemShout_CombatMagicCasterReanimateObject size");
+}
+
 CombatObject* BSTDerivedCreator::CreateImpl_CombatInventoryItemShout_CombatMagicCasterReanimate() {
     SKD_FN(140830590);
     // Run the one-time MemoryManager init unless the once-flag already reads 2.
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    Struct_14082fdf0_obj* item = (Struct_14082fdf0_obj*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x50, 0, 0);  // src: GUESS (medium)
-    if (!item)
-        return 0;
-    item->unk00 = NiRefObject_vftable;
-    item->unk08 = 0;
-    _InterlockedIncrement(&(*(long*)&NiRefObject_ms_uiObjects));
-    item->unk20 = 0;
-    item->unk28 = 0;
-    item->unk00 = CombatInventoryItemMagicT_CombatInventoryItemShout_CombatMagicCasterReanimate_vftable;
-    return (CombatObject*)(item);  // src: GUESS (low)
+    // src: GUESS (medium)
+    // src: GUESS (low)
+    return (CombatObject*)(Struct_14082fdf0_obj*)new CombatInventoryItemShout_CombatMagicCasterReanimateObject();
 }
 
 // sub_140830630  name: BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemShout,CombatMagicCasterReanimate>,CombatObject>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
@@ -957,21 +987,31 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatInventoryItemShout_Comb
 
 // sub_140830730  name: BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemStaff,CombatMagicCasterReanimate>,CombatObject>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<CombatObject>; the name our header has for it from CommonLib; LE: Create)
 // sub_140830730: lazy MM init, allocate 0x50 bytes, construct CombatInventoryItemMagicT<Staff,Reanimate> (NiRefObject base), return ptr or 0.
+namespace {
+// what CreateImpl_CombatInventoryItemStaff_CombatMagicCasterReanimate makes, on the game heap; layout: Struct_140830730_item
+struct CombatInventoryItemStaff_CombatMagicCasterReanimateObject : GameHeapObject, Struct_140830730_item {
+    __forceinline CombatInventoryItemStaff_CombatMagicCasterReanimateObject() noexcept(false) {
+        unk00 = NiRefObject_vftable;
+        unk08 = 0;
+        _InterlockedIncrement(&(*(long*)&NiRefObject_ms_uiObjects));
+        unk20 = 0;
+        unk28 = 0;
+        unk00 = CombatInventoryItemMagicT_CombatInventoryItemStaff_CombatMagicCasterReanimate_vftable;
+    }
+    unsigned char rest[0x20];
+};
+static_assert(sizeof(CombatInventoryItemStaff_CombatMagicCasterReanimateObject) == 0x50, "CombatInventoryItemStaff_CombatMagicCasterReanimateObject size");
+}
+
 CombatObject* BSTDerivedCreator::CreateImpl_CombatInventoryItemStaff_CombatMagicCasterReanimate() {
     SKD_FN(140830730);
     // one-time init of the memory manager, guarded by a state flag (2 = ready)
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    Struct_140830730_item* item = (Struct_140830730_item*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x50, 0, 0);  // src: GUESS (medium)
-    if (!item)
-        return 0;
-    item->unk00 = NiRefObject_vftable;  // first vtable (base class)
-    item->unk08 = 0;
-    _InterlockedIncrement(&(*(long*)&NiRefObject_ms_uiObjects));  // refcount bump on shared global
-    item->unk20 = 0;
-    item->unk28 = 0;
-    item->unk00 = CombatInventoryItemMagicT_CombatInventoryItemStaff_CombatMagicCasterReanimate_vftable;  // final vtable for the derived class
-    return (CombatObject*)(item);  // src: GUESS (low)
+    // src: GUESS (medium)
+    // first vtable (base class)
+    // refcount bump on shared global
+    // final vtable for the derived class
+    // src: GUESS (low)
+    return (CombatObject*)(Struct_140830730_item*)new CombatInventoryItemStaff_CombatMagicCasterReanimateObject();
 }
 
 // sub_1408307d0  name: BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemStaff,CombatMagicCasterReanimate>,CombatObject>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
@@ -985,21 +1025,28 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatInventoryItemStaff_Comb
 }
 
 // sub_140830890  name: BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion,CombatMagicCasterReanimate>,CombatObject>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<CombatObject>; the name our header has for it from CommonLib; LE: Create)
+namespace {
+// what CreateImpl_CombatInventoryItemPotion_CombatMagicCasterReanimate makes, on the game heap; layout: Struct_14082fdf0_obj
+struct CombatInventoryItemPotion_CombatMagicCasterReanimateObject : GameHeapObject, Struct_14082fdf0_obj {
+    __forceinline CombatInventoryItemPotion_CombatMagicCasterReanimateObject() noexcept(false) {
+        unk00 = NiRefObject_vftable;
+        unk08 = 0;
+        _InterlockedIncrement(&(*(long*)&NiRefObject_ms_uiObjects));
+        unk20 = 0;
+        unk28 = 0;
+        unk00 = CombatInventoryItemMagicT_CombatInventoryItemPotion_CombatMagicCasterReanimate_vftable;
+    }
+    unsigned char rest[0x20];
+};
+static_assert(sizeof(CombatInventoryItemPotion_CombatMagicCasterReanimateObject) == 0x50, "CombatInventoryItemPotion_CombatMagicCasterReanimateObject size");
+}
+
 CombatObject* BSTDerivedCreator::CreateImpl_CombatInventoryItemPotion_CombatMagicCasterReanimate() {
     SKD_FN(140830890);
-    Struct_14082fdf0_obj* obj;  // src: GUESS (medium)
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    obj = (Struct_14082fdf0_obj*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x50, 0, 0);  // src: GUESS (low)
-    if (!obj)
-        return 0;
-    obj->unk00 = NiRefObject_vftable;
-    obj->unk08 = 0;
-    _InterlockedIncrement(&(*(long*)&NiRefObject_ms_uiObjects));
-    obj->unk20 = 0;
-    obj->unk28 = 0;
-    obj->unk00 = CombatInventoryItemMagicT_CombatInventoryItemPotion_CombatMagicCasterReanimate_vftable;
-    return (CombatObject*)(obj);  // src: GUESS (low)
+    // src: GUESS (medium)
+    // src: GUESS (low)
+    // src: GUESS (low)
+    return (CombatObject*)(Struct_14082fdf0_obj*)new CombatInventoryItemPotion_CombatMagicCasterReanimateObject();
 }
 
 // sub_140830930  name: BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion,CombatMagicCasterReanimate>,CombatObject>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
@@ -1014,21 +1061,27 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatInventoryItemPotion_Com
 
 // sub_1408309f0  name: BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll,CombatMagicCasterReanimate>,CombatObject>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<CombatObject>; the name our header has for it from CommonLib; LE: Create)
 // sub_1408309f0: guarded MM alloc of 0x50 bytes; init NiRefObject fields, retag vtable to CombatInventoryItemMagicT<Scroll,Reanimate>
+namespace {
+// what CreateImpl_CombatInventoryItemScroll_CombatMagicCasterReanimate makes, on the game heap; layout: Struct_1408309f0_item
+struct CombatInventoryItemScroll_CombatMagicCasterReanimateObject : GameHeapObject, Struct_1408309f0_item {
+    __forceinline CombatInventoryItemScroll_CombatMagicCasterReanimateObject() noexcept(false) {
+        *(void* volatile*)&unk00 = NiRefObject_vftable;
+        unk08 = 0;
+        _InterlockedIncrement((volatile long*)&(*(int*)&NiRefObject_ms_uiObjects));
+        unk20 = 0;
+        unk28 = 0;
+        *(void* volatile*)&unk00 = CombatInventoryItemMagicT_CombatInventoryItemScroll_CombatMagicCasterReanimate_vftable;
+    }
+    unsigned char rest[0x20];
+};
+static_assert(sizeof(CombatInventoryItemScroll_CombatMagicCasterReanimateObject) == 0x50, "CombatInventoryItemScroll_CombatMagicCasterReanimateObject size");
+}
+
 CombatObject* BSTDerivedCreator::CreateImpl_CombatInventoryItemScroll_CombatMagicCasterReanimate() {
     SKD_FN(1408309f0);
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    Struct_1408309f0_item* item = (Struct_1408309f0_item*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x50, 0, false);  // src: GUESS (medium) allocated object
-    if (!item)
-        return 0;
+    // src: GUESS (medium) allocated object
     // first store writes the vtable pointer; the object is retagged again below
-    *(void* volatile*)&item->unk00 = NiRefObject_vftable;
-    item->unk08 = 0;
-    _InterlockedIncrement((volatile long*)&(*(int*)&NiRefObject_ms_uiObjects));
-    item->unk20 = 0;
-    item->unk28 = 0;
-    *(void* volatile*)&item->unk00 = CombatInventoryItemMagicT_CombatInventoryItemScroll_CombatMagicCasterReanimate_vftable;
-    return (CombatObject*)(item);
+    return (CombatObject*)(Struct_1408309f0_item*)new CombatInventoryItemScroll_CombatMagicCasterReanimateObject();
 }
 
 // sub_140830aa0  name: BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll,CombatMagicCasterReanimate>,CombatObject>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
@@ -1042,20 +1095,27 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatInventoryItemScroll_Com
 }
 
 // sub_140830d70  name: BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemMagic,CombatMagicCasterParalyze>,CombatObject>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<CombatObject>; the name our header has for it from CommonLib; LE: Create)
+namespace {
+// what CreateImpl_CombatInventoryItemMagic_CombatMagicCasterParalyze makes, on the game heap; layout: Struct_140830d70_obj
+struct CombatInventoryItemMagic_CombatMagicCasterParalyzeObject : GameHeapObject, Struct_140830d70_obj {
+    __forceinline CombatInventoryItemMagic_CombatMagicCasterParalyzeObject() noexcept(false) {
+        unk00 = NiRefObject_vftable;
+        unk08 = 0;
+        _InterlockedIncrement((volatile long*)NiRefObject_ms_uiObjects);
+        unk20 = 0;
+        unk28 = 0;
+        unk00 = CombatInventoryItemMagicT_CombatInventoryItemMagic_CombatMagicCasterParalyze_vftable;
+    }
+    unsigned char rest[0x20];
+};
+static_assert(sizeof(CombatInventoryItemMagic_CombatMagicCasterParalyzeObject) == 0x50, "CombatInventoryItemMagic_CombatMagicCasterParalyzeObject size");
+}
+
 CombatObject* BSTDerivedCreator::CreateImpl_CombatInventoryItemMagic_CombatMagicCasterParalyze() {
     SKD_FN(140830d70);
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    Struct_140830d70_obj* obj = (Struct_140830d70_obj*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x50, 0, false);  // src: GUESS (low) (allocated object, 0x50 bytes)
-    if (!obj)
-        return 0;
-    obj->unk00 = NiRefObject_vftable;
-    obj->unk08 = 0;
-    _InterlockedIncrement((volatile long*)NiRefObject_ms_uiObjects);
-    obj->unk20 = 0;
-    obj->unk28 = 0;
-    obj->unk00 = CombatInventoryItemMagicT_CombatInventoryItemMagic_CombatMagicCasterParalyze_vftable;
-    return (CombatObject*)(obj);  // src: GUESS (low)
+    // src: GUESS (low) (allocated object, 0x50 bytes)
+    // src: GUESS (low)
+    return (CombatObject*)(Struct_140830d70_obj*)new CombatInventoryItemMagic_CombatMagicCasterParalyzeObject();
 }
 
 // sub_140830e10  name: BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemMagic,CombatMagicCasterParalyze>,CombatObject>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
@@ -1070,20 +1130,28 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatInventoryItemMagic_Comb
 
 // sub_140830ed0  name: BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemShout,CombatMagicCasterParalyze>,CombatObject>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<CombatObject>; the name our header has for it from CommonLib; LE: Create)
 // sub_140830ed0: lazy MM init, allocate 0x50-byte CombatInventoryItemMagicT object, init fields, return it or null.
+namespace {
+// what CreateImpl_CombatInventoryItemShout_CombatMagicCasterParalyze makes, on the game heap; layout: Struct_140830730_item
+struct CombatInventoryItemShout_CombatMagicCasterParalyzeObject : GameHeapObject, Struct_140830730_item {
+    __forceinline CombatInventoryItemShout_CombatMagicCasterParalyzeObject() noexcept(false) {
+        unk00 = NiRefObject_vftable;
+        unk08 = 0;
+        _InterlockedIncrement(&(*(volatile long*)&NiRefObject_ms_uiObjects));
+        unk20 = 0;
+        unk28 = 0;
+        unk00 = CombatInventoryItemMagicT_CombatInventoryItemShout_CombatMagicCasterParalyze_vftable;
+    }
+    unsigned char rest[0x20];
+};
+static_assert(sizeof(CombatInventoryItemShout_CombatMagicCasterParalyzeObject) == 0x50, "CombatInventoryItemShout_CombatMagicCasterParalyzeObject size");
+}
+
 CombatObject* BSTDerivedCreator::CreateImpl_CombatInventoryItemShout_CombatMagicCasterParalyze() {
     SKD_FN(140830ed0);
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    Struct_140830730_item* item = (Struct_140830730_item*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x50, 0, false);  // src: GUESS (medium)
-    if (!item)
-        return 0;
-    item->unk00 = NiRefObject_vftable;
-    item->unk08 = 0;
-    _InterlockedIncrement(&(*(volatile long*)&NiRefObject_ms_uiObjects));
-    item->unk20 = 0;
-    item->unk28 = 0;
-    item->unk00 = CombatInventoryItemMagicT_CombatInventoryItemShout_CombatMagicCasterParalyze_vftable;  // final vtable overwrites the first one
-    return (CombatObject*)(item);  // src: GUESS (low)
+    // src: GUESS (medium)
+    // final vtable overwrites the first one
+    // src: GUESS (low)
+    return (CombatObject*)(Struct_140830730_item*)new CombatInventoryItemShout_CombatMagicCasterParalyzeObject();
 }
 
 // sub_140830f70  name: BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemShout,CombatMagicCasterParalyze>,CombatObject>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
@@ -1098,22 +1166,29 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatInventoryItemShout_Comb
 
 // sub_140831070  name: BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemStaff,CombatMagicCasterParalyze>,CombatObject>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<CombatObject>; the name our header has for it from CommonLib; LE: Create)
 // sub_140831070: lazily init MM singleton, allocate 0x50-byte object, init NiRefObject header and set CombatInventoryItemMagicT vtable.
+namespace {
+// what CreateImpl_CombatInventoryItemStaff_CombatMagicCasterParalyze makes, on the game heap; layout: Struct_14082fdf0_obj
+struct CombatInventoryItemStaff_CombatMagicCasterParalyzeObject : GameHeapObject, Struct_14082fdf0_obj {
+    __forceinline CombatInventoryItemStaff_CombatMagicCasterParalyzeObject() noexcept(false) {
+        unk00 = NiRefObject_vftable;
+        unk08 = 0;
+        _InterlockedIncrement(&(*(long*)&NiRefObject_ms_uiObjects));
+        unk20 = 0;
+        unk28 = 0;
+        unk00 = CombatInventoryItemMagicT_CombatInventoryItemStaff_CombatMagicCasterParalyze_vftable;
+    }
+    unsigned char rest[0x20];
+};
+static_assert(sizeof(CombatInventoryItemStaff_CombatMagicCasterParalyzeObject) == 0x50, "CombatInventoryItemStaff_CombatMagicCasterParalyzeObject size");
+}
+
 CombatObject* BSTDerivedCreator::CreateImpl_CombatInventoryItemStaff_CombatMagicCasterParalyze() {
     SKD_FN(140831070);
     // one-time init guard: the MemoryManager singleton is set up on first use
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    Struct_14082fdf0_obj* obj = (Struct_14082fdf0_obj*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x50, 0, 0);  // src: GUESS (medium)
-    if (!obj)
-        return 0;
+    // src: GUESS (medium)
     // first qword is the vtable pointer; set to the base vtable, then the final one below
-    obj->unk00 = NiRefObject_vftable;
-    obj->unk08 = 0;
-    _InterlockedIncrement(&(*(long*)&NiRefObject_ms_uiObjects));
-    obj->unk20 = 0;
-    obj->unk28 = 0;
-    obj->unk00 = CombatInventoryItemMagicT_CombatInventoryItemStaff_CombatMagicCasterParalyze_vftable;
-    return (CombatObject*)(obj);  // src: GUESS (low)
+    // src: GUESS (low)
+    return (CombatObject*)(Struct_14082fdf0_obj*)new CombatInventoryItemStaff_CombatMagicCasterParalyzeObject();
 }
 
 // sub_140831110  name: BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemStaff,CombatMagicCasterParalyze>,CombatObject>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
@@ -1128,20 +1203,29 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatInventoryItemStaff_Comb
 }
 
 // sub_1408311d0  name: BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion,CombatMagicCasterParalyze>,CombatObject>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<CombatObject>; the name our header has for it from CommonLib; LE: Create)
+namespace {
+// what CreateImpl_CombatInventoryItemPotion_CombatMagicCasterParalyze makes, on the game heap; layout: Struct_1408300b0_item
+struct CombatInventoryItemPotion_CombatMagicCasterParalyzeObject : GameHeapObject, Struct_1408300b0_item {
+    __forceinline CombatInventoryItemPotion_CombatMagicCasterParalyzeObject() noexcept(false) {
+        unk00 = NiRefObject_vftable;
+        unk08 = 0;
+        _InterlockedIncrement(&(*(volatile long*)&NiRefObject_ms_uiObjects));
+        unk20 = 0;
+        unk28 = 0;
+        unk00 = CombatInventoryItemMagicT_CombatInventoryItemPotion_CombatMagicCasterParalyze_vftable;
+    }
+    unsigned char rest[0x20];
+};
+static_assert(sizeof(CombatInventoryItemPotion_CombatMagicCasterParalyzeObject) == 0x50, "CombatInventoryItemPotion_CombatMagicCasterParalyzeObject size");
+}
+
 CombatObject* BSTDerivedCreator::CreateImpl_CombatInventoryItemPotion_CombatMagicCasterParalyze() {
     SKD_FN(1408311d0);
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    Struct_1408300b0_item* obj = (Struct_1408300b0_item*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x50, 0, 0);  // src: GUESS (medium) allocated object
-    if (!obj)
-        return 0;
-    obj->unk00 = NiRefObject_vftable;
-    obj->unk08 = 0;
-    _InterlockedIncrement(&(*(volatile long*)&NiRefObject_ms_uiObjects));  // global refcount bump
-    obj->unk20 = 0;
-    obj->unk28 = 0;
-    obj->unk00 = CombatInventoryItemMagicT_CombatInventoryItemPotion_CombatMagicCasterParalyze_vftable;  // final vtable overrides the first one
-    return (CombatObject*)(obj);  // src: GUESS (low)
+    // src: GUESS (medium) allocated object
+    // global refcount bump
+    // final vtable overrides the first one
+    // src: GUESS (low)
+    return (CombatObject*)(Struct_1408300b0_item*)new CombatInventoryItemPotion_CombatMagicCasterParalyzeObject();
 }
 
 // sub_140831270  name: BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion,CombatMagicCasterParalyze>,CombatObject>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
@@ -1155,21 +1239,28 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatInventoryItemPotion_Com
 
 // sub_140831330  name: BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll,CombatMagicCasterParalyze>,CombatObject>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<CombatObject>; the name our header has for it from CommonLib; LE: Create)
 // sub_140831330: lazy-init MM singleton, allocate 0x50-byte CombatInventoryItemMagic object, init fields, bump global count.
+namespace {
+// what CreateImpl_CombatInventoryItemScroll_CombatMagicCasterParalyze makes, on the game heap; layout: Struct_14082fdf0_obj
+struct CombatInventoryItemScroll_CombatMagicCasterParalyzeObject : GameHeapObject, Struct_14082fdf0_obj {
+    __forceinline CombatInventoryItemScroll_CombatMagicCasterParalyzeObject() noexcept(false) {
+        unk00 = NiRefObject_vftable;
+        unk08 = 0;
+        _InterlockedIncrement(&(*(long*)&NiRefObject_ms_uiObjects));
+        unk20 = 0;
+        unk28 = 0;
+        unk00 = CombatInventoryItemMagicT_CombatInventoryItemScroll_CombatMagicCasterParalyze_vftable;
+    }
+    unsigned char rest[0x20];
+};
+static_assert(sizeof(CombatInventoryItemScroll_CombatMagicCasterParalyzeObject) == 0x50, "CombatInventoryItemScroll_CombatMagicCasterParalyzeObject size");
+}
+
 CombatObject* BSTDerivedCreator::CreateImpl_CombatInventoryItemScroll_CombatMagicCasterParalyze() {
     SKD_FN(140831330);
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    Struct_14082fdf0_obj* item = (Struct_14082fdf0_obj*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x50, 0, 0);  // src: GUESS (medium)
-    if (!item)
-        return 0;
+    // src: GUESS (medium)
     // first store is the vtable pointer; the second one overwrites it with the final vtable
-    item->unk00 = NiRefObject_vftable;
-    item->unk08 = 0;
-    _InterlockedIncrement(&(*(long*)&NiRefObject_ms_uiObjects));
-    item->unk20 = 0;
-    item->unk28 = 0;
-    item->unk00 = CombatInventoryItemMagicT_CombatInventoryItemScroll_CombatMagicCasterParalyze_vftable;
-    return (CombatObject*)(item);  // src: GUESS (low)
+    // src: GUESS (low)
+    return (CombatObject*)(Struct_14082fdf0_obj*)new CombatInventoryItemScroll_CombatMagicCasterParalyzeObject();
 }
 
 // sub_1408313d0  name: BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll,CombatMagicCasterParalyze>,CombatObject>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
@@ -1183,22 +1274,29 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatInventoryItemScroll_Com
 }
 
 // sub_140831770  name: BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemMagic,CombatMagicCasterOffensive>,CombatObject>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<CombatObject>; the name our header has for it from CommonLib; LE: Create)
+namespace {
+// what CreateImpl_CombatInventoryItemMagic_CombatMagicCasterOffensive makes, on the game heap; layout: Struct_140830d70_obj
+struct CombatInventoryItemMagic_CombatMagicCasterOffensiveObject : GameHeapObject, Struct_140830d70_obj {
+    __forceinline CombatInventoryItemMagic_CombatMagicCasterOffensiveObject() noexcept(false) {
+        unk00 = NiRefObject_vftable;
+        unk08 = 0;
+        _InterlockedIncrement(&(*(volatile long*)&NiRefObject_ms_uiObjects));
+        unk20 = 0;
+        unk28 = 0;
+        unk00 = CombatInventoryItemMagicT_CombatInventoryItemMagic_CombatMagicCasterOffensive_vftable;
+    }
+    unsigned char rest[0x20];
+};
+static_assert(sizeof(CombatInventoryItemMagic_CombatMagicCasterOffensiveObject) == 0x50, "CombatInventoryItemMagic_CombatMagicCasterOffensiveObject size");
+}
+
 CombatObject* BSTDerivedCreator::CreateImpl_CombatInventoryItemMagic_CombatMagicCasterOffensive() {
     SKD_FN(140831770);
-    Struct_140830d70_obj* item;  // src: GUESS (medium) allocated CombatInventoryItemMagic instance
+    // src: GUESS (medium) allocated CombatInventoryItemMagic instance
     // Lazily initialise the memory manager singleton (state 2 means ready).
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    item = (Struct_140830d70_obj*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x50, 0, 0);  // src: GUESS (low)
-    if (!item)
-        return 0;
-    item->unk00 = NiRefObject_vftable;
-    item->unk08 = 0;
-    _InterlockedIncrement(&(*(volatile long*)&NiRefObject_ms_uiObjects));
-    item->unk20 = 0;
-    item->unk28 = 0;
-    item->unk00 = CombatInventoryItemMagicT_CombatInventoryItemMagic_CombatMagicCasterOffensive_vftable;
-    return (CombatObject*)(item);  // src: GUESS (low)
+    // src: GUESS (low)
+    // src: GUESS (low)
+    return (CombatObject*)(Struct_140830d70_obj*)new CombatInventoryItemMagic_CombatMagicCasterOffensiveObject();
 }
 
 // sub_140831870  name: BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemMagic,CombatMagicCasterOffensive>,CombatObject>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
@@ -1213,22 +1311,30 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatInventoryItemMagic_Comb
 }
 
 // sub_140831900  name: BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemMagic,CombatMagicCasterScript>,CombatObject>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<CombatObject>; the name our header has for it from CommonLib; LE: Create)
+namespace {
+// what CreateImpl_CombatInventoryItemMagic_CombatMagicCasterScript makes, on the game heap; layout: Struct_140830d70_obj
+struct CombatInventoryItemMagic_CombatMagicCasterScriptObject : GameHeapObject, Struct_140830d70_obj {
+    __forceinline CombatInventoryItemMagic_CombatMagicCasterScriptObject() noexcept(false) {
+        unk00 = NiRefObject_vftable;
+        unk08 = 0;
+        _InterlockedIncrement(&(*(volatile long*)&NiRefObject_ms_uiObjects));
+        unk20 = 0;
+        unk28 = 0;
+        unk00 = CombatInventoryItemMagicT_CombatInventoryItemMagic_CombatMagicCasterScript_vftable;
+    }
+    unsigned char rest[0x20];
+};
+static_assert(sizeof(CombatInventoryItemMagic_CombatMagicCasterScriptObject) == 0x50, "CombatInventoryItemMagic_CombatMagicCasterScriptObject size");
+}
+
 CombatObject* BSTDerivedCreator::CreateImpl_CombatInventoryItemMagic_CombatMagicCasterScript() {
     SKD_FN(140831900);
     // lazy one-time init of the memory manager (state 2 = done)
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    Struct_140830d70_obj* item = (Struct_140830d70_obj*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x50, 0, 0);  // src: GUESS (medium)
-    if (!item)
-        return 0;
+    // src: GUESS (medium)
     // first vtable write is the placeholder type, overwritten below by the final vtable
-    item->unk00 = NiRefObject_vftable;
-    item->unk08 = 0;
-    _InterlockedIncrement(&(*(volatile long*)&NiRefObject_ms_uiObjects));  // take a reference on the shared counter
-    item->unk20 = 0;
-    item->unk28 = 0;
-    item->unk00 = CombatInventoryItemMagicT_CombatInventoryItemMagic_CombatMagicCasterScript_vftable;
-    return (CombatObject*)(item);  // src: GUESS (low)
+    // take a reference on the shared counter
+    // src: GUESS (low)
+    return (CombatObject*)(Struct_140830d70_obj*)new CombatInventoryItemMagic_CombatMagicCasterScriptObject();
 }
 
 // sub_1408319d0  name: BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemMagic,CombatMagicCasterScript>,CombatObject>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
@@ -1243,21 +1349,29 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatInventoryItemMagic_Comb
 }
 
 // sub_140831a60  name: BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemShout,CombatMagicCasterOffensive>,CombatObject>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<CombatObject>; the name our header has for it from CommonLib; LE: Create)
+namespace {
+// what CreateImpl_CombatInventoryItemShout_CombatMagicCasterOffensive makes, on the game heap; layout: Struct_14082fdf0_obj
+struct CombatInventoryItemShout_CombatMagicCasterOffensiveObject : GameHeapObject, Struct_14082fdf0_obj {
+    __forceinline CombatInventoryItemShout_CombatMagicCasterOffensiveObject() noexcept(false) {
+        unk00 = NiRefObject_vftable;
+        unk08 = 0;
+        _InterlockedIncrement(&(*(volatile long*)&NiRefObject_ms_uiObjects));
+        unk20 = 0;
+        unk28 = 0;
+        unk00 = CombatInventoryItemMagicT_CombatInventoryItemShout_CombatMagicCasterOffensive_vftable;
+    }
+    unsigned char rest[0x20];
+};
+static_assert(sizeof(CombatInventoryItemShout_CombatMagicCasterOffensiveObject) == 0x50, "CombatInventoryItemShout_CombatMagicCasterOffensiveObject size");
+}
+
 CombatObject* BSTDerivedCreator::CreateImpl_CombatInventoryItemShout_CombatMagicCasterOffensive() {
     SKD_FN(140831a60);
     // one-time init of the memory manager before the first allocation
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    Struct_14082fdf0_obj* object = (Struct_14082fdf0_obj*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x50, 0, 0);  // src: GUESS (medium)
-    if (!object)
-        return 0;
-    object->unk00 = NiRefObject_vftable;
-    object->unk08 = 0;
-    _InterlockedIncrement(&(*(volatile long*)&NiRefObject_ms_uiObjects));
-    object->unk20 = 0;
-    object->unk28 = 0;
-    object->unk00 = CombatInventoryItemMagicT_CombatInventoryItemShout_CombatMagicCasterOffensive_vftable;  // final vtable for the constructed object
-    return (CombatObject*)(object);  // src: GUESS (low)
+    // src: GUESS (medium)
+    // final vtable for the constructed object
+    // src: GUESS (low)
+    return (CombatObject*)(Struct_14082fdf0_obj*)new CombatInventoryItemShout_CombatMagicCasterOffensiveObject();
 }
 
 // sub_140831b30  name: BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemShout,CombatMagicCasterOffensive>,CombatObject>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
@@ -1271,20 +1385,28 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatInventoryItemShout_Comb
 }
 
 // sub_140831bc0  name: BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemShout,CombatMagicCasterScript>,CombatObject>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<CombatObject>; the name our header has for it from CommonLib; LE: Create)
+namespace {
+// what CreateImpl_CombatInventoryItemShout_CombatMagicCasterScript makes, on the game heap; layout: Struct_1408300b0_item
+struct CombatInventoryItemShout_CombatMagicCasterScriptObject : GameHeapObject, Struct_1408300b0_item {
+    __forceinline CombatInventoryItemShout_CombatMagicCasterScriptObject() noexcept(false) {
+        unk00 = NiRefObject_vftable;
+        unk08 = 0;
+        _InterlockedIncrement(&(*(long*)&NiRefObject_ms_uiObjects));
+        unk20 = 0;
+        unk28 = 0;
+        unk00 = CombatInventoryItemMagicT_CombatInventoryItemShout_CombatMagicCasterScript_vftable;
+    }
+    unsigned char rest[0x20];
+};
+static_assert(sizeof(CombatInventoryItemShout_CombatMagicCasterScriptObject) == 0x50, "CombatInventoryItemShout_CombatMagicCasterScriptObject size");
+}
+
 CombatObject* BSTDerivedCreator::CreateImpl_CombatInventoryItemShout_CombatMagicCasterScript() {
     SKD_FN(140831bc0);
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    Struct_1408300b0_item* shout = (Struct_1408300b0_item*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x50, 0, 0);  // src: GUESS (medium) new CombatInventoryItemShout block
-    if (!shout)
-        return 0;
-    shout->unk00 = NiRefObject_vftable;
-    shout->unk08 = 0;
-    _InterlockedIncrement(&(*(long*)&NiRefObject_ms_uiObjects));  // refcount bump on the shared global
-    shout->unk20 = 0;
-    shout->unk28 = 0;
-    shout->unk00 = CombatInventoryItemMagicT_CombatInventoryItemShout_CombatMagicCasterScript_vftable;
-    return (CombatObject*)(shout);  // src: GUESS (low)
+    // src: GUESS (medium) new CombatInventoryItemShout block
+    // refcount bump on the shared global
+    // src: GUESS (low)
+    return (CombatObject*)(Struct_1408300b0_item*)new CombatInventoryItemShout_CombatMagicCasterScriptObject();
 }
 
 // sub_140831c90  name: BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemShout,CombatMagicCasterScript>,CombatObject>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
@@ -1299,23 +1421,30 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatInventoryItemShout_Comb
 }
 
 // sub_140831d20  name: BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemStaff,CombatMagicCasterOffensive>,CombatObject>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<CombatObject>; the name our header has for it from CommonLib; LE: Create)
+namespace {
+// what CreateImpl_CombatInventoryItemStaff_CombatMagicCasterOffensive makes, on the game heap; layout: Struct_14082ff50_item
+struct CombatInventoryItemStaff_CombatMagicCasterOffensiveObject : GameHeapObject, Struct_14082ff50_item {
+    __forceinline CombatInventoryItemStaff_CombatMagicCasterOffensiveObject() noexcept(false) {
+        unk00 = NiRefObject_vftable;
+        unk08 = 0;
+        _InterlockedIncrement(&(*(long*)&NiRefObject_ms_uiObjects));
+        unk20 = 0;
+        unk28 = 0;
+        unk00 = CombatInventoryItemMagicT_CombatInventoryItemStaff_CombatMagicCasterOffensive_vftable;
+    }
+    unsigned char rest[0x20];
+};
+static_assert(sizeof(CombatInventoryItemStaff_CombatMagicCasterOffensiveObject) == 0x50, "CombatInventoryItemStaff_CombatMagicCasterOffensiveObject size");
+}
+
 CombatObject* BSTDerivedCreator::CreateImpl_CombatInventoryItemStaff_CombatMagicCasterOffensive() {
     SKD_FN(140831d20);
     // One-time init of the memory manager guard (2 = initialized).
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    Struct_14082ff50_item* item = (Struct_14082ff50_item*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x50, 0, 0);  // src: GUESS (medium) (MemoryManager alloc result)
-    if (!item)
-        return 0;
+    // src: GUESS (medium) (MemoryManager alloc result)
     // Primary vtable pointer is written first, then the fields are zeroed.
-    item->unk00 = NiRefObject_vftable;
-    item->unk08 = 0;
-    _InterlockedIncrement(&(*(long*)&NiRefObject_ms_uiObjects));
-    item->unk20 = 0;
-    item->unk28 = 0;
     // Final vtable pointer for the object's main class.
-    item->unk00 = CombatInventoryItemMagicT_CombatInventoryItemStaff_CombatMagicCasterOffensive_vftable;
-    return (CombatObject*)(item);  // src: GUESS (low)
+    // src: GUESS (low)
+    return (CombatObject*)(Struct_14082ff50_item*)new CombatInventoryItemStaff_CombatMagicCasterOffensiveObject();
 }
 
 // sub_140831df0  name: BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemStaff,CombatMagicCasterOffensive>,CombatObject>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
@@ -1329,24 +1458,31 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatInventoryItemStaff_Comb
 }
 
 // sub_140831ea0  name: BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemStaff,CombatMagicCasterScript>,CombatObject>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<CombatObject>; the name our header has for it from CommonLib; LE: Create)
+namespace {
+// what CreateImpl_CombatInventoryItemStaff_CombatMagicCasterScript makes, on the game heap; layout: Struct_14082fdf0_obj
+struct CombatInventoryItemStaff_CombatMagicCasterScriptObject : GameHeapObject, Struct_14082fdf0_obj {
+    __forceinline CombatInventoryItemStaff_CombatMagicCasterScriptObject() noexcept(false) {
+        unk00 = NiRefObject_vftable;
+        unk08 = 0;
+        _InterlockedIncrement(&(*(volatile long*)&NiRefObject_ms_uiObjects));
+        unk20 = 0;
+        unk28 = 0;
+        unk00 = CombatInventoryItemMagicT_CombatInventoryItemStaff_CombatMagicCasterScript_vftable;
+    }
+    unsigned char rest[0x20];
+};
+static_assert(sizeof(CombatInventoryItemStaff_CombatMagicCasterScriptObject) == 0x50ULL, "CombatInventoryItemStaff_CombatMagicCasterScriptObject size");
+}
+
 CombatObject* BSTDerivedCreator::CreateImpl_CombatInventoryItemStaff_CombatMagicCasterScript() {
     SKD_FN(140831ea0);
-    Struct_14082fdf0_obj* combatObj;  // src: GUESS (medium)
+    // src: GUESS (medium)
     // Lazy one-time init of the memory manager before first allocation.
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    combatObj = (Struct_14082fdf0_obj*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x50ULL, 0u, false);  // src: GUESS (low)
-    if (!combatObj)
-        return 0;
+    // src: GUESS (low)
     // Primary vtable is written first, then overwritten with the final one.
-    combatObj->unk00 = NiRefObject_vftable;
-    combatObj->unk08 = 0;
     // Global object counter, bumped atomically.
-    _InterlockedIncrement(&(*(volatile long*)&NiRefObject_ms_uiObjects));
-    combatObj->unk20 = 0;
-    combatObj->unk28 = 0;
-    combatObj->unk00 = CombatInventoryItemMagicT_CombatInventoryItemStaff_CombatMagicCasterScript_vftable;
-    return (CombatObject*)(combatObj);  // src: GUESS (low)
+    // src: GUESS (low)
+    return (CombatObject*)(Struct_14082fdf0_obj*)new CombatInventoryItemStaff_CombatMagicCasterScriptObject();
 }
 
 // sub_140831f90  name: BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemStaff,CombatMagicCasterScript>,CombatObject>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
@@ -1362,24 +1498,30 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatInventoryItemStaff_Comb
 
 // sub_140832020  name: BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion,CombatMagicCasterOffensive>,CombatObject>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<CombatObject>; the name our header has for it from CommonLib; LE: Create)
 // sub_140832020: lazy-init MM singleton, allocate 0x50-byte NiRefObject-derived item, init fields, return it (or 0).
+namespace {
+// what CreateImpl_CombatInventoryItemPotion_CombatMagicCasterOffensive makes, on the game heap; layout: Struct_14082fdf0_obj
+struct CombatInventoryItemPotion_CombatMagicCasterOffensiveObject : GameHeapObject, Struct_14082fdf0_obj {
+    __forceinline CombatInventoryItemPotion_CombatMagicCasterOffensiveObject() noexcept(false) {
+        unk00 = NiRefObject_vftable;
+        unk08 = 0;
+        _InterlockedIncrement(&(*(long*)&NiRefObject_ms_uiObjects));
+        unk20 = 0;
+        unk28 = 0;
+        unk00 = CombatInventoryItemMagicT_CombatInventoryItemPotion_CombatMagicCasterOffensive_vftable;
+    }
+    unsigned char rest[0x20];
+};
+static_assert(sizeof(CombatInventoryItemPotion_CombatMagicCasterOffensiveObject) == 0x50, "CombatInventoryItemPotion_CombatMagicCasterOffensiveObject size");
+}
+
 CombatObject* BSTDerivedCreator::CreateImpl_CombatInventoryItemPotion_CombatMagicCasterOffensive() {
     SKD_FN(140832020);
     // Lazily initialise the memory manager once (2 = ready).
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    Struct_14082fdf0_obj* item = (Struct_14082fdf0_obj*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x50, 0, false);  // src: GUESS (medium)
-    if (!item)
-        return 0;
+    // src: GUESS (medium)
     // First vtable pointer, later overwritten by the final type vtable.
-    item->unk00 = NiRefObject_vftable;
-    item->unk08 = 0;
     // Bump the shared refcount for the new object.
-    _InterlockedIncrement(&(*(long*)&NiRefObject_ms_uiObjects));
-    item->unk20 = 0;
-    item->unk28 = 0;
     // Final vtable for this class.
-    item->unk00 = CombatInventoryItemMagicT_CombatInventoryItemPotion_CombatMagicCasterOffensive_vftable;
-    return (CombatObject*)(item);
+    return (CombatObject*)(Struct_14082fdf0_obj*)new CombatInventoryItemPotion_CombatMagicCasterOffensiveObject();
 }
 
 // sub_1408320f0  name: BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion,CombatMagicCasterOffensive>,CombatObject>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
@@ -1395,20 +1537,27 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatInventoryItemPotion_Com
 
 // sub_140832180  name: BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion,CombatMagicCasterScript>,CombatObject>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<CombatObject>; the name our header has for it from CommonLib; LE: Create)
 // Lazy-init MemoryManager alloc of 0x50 bytes; construct NiRefObject-derived item (refcount=0), returns ptr or null.
+namespace {
+// what CreateImpl_CombatInventoryItemPotion_CombatMagicCasterScript makes, on the game heap; layout: Struct_1408300b0_item
+struct CombatInventoryItemPotion_CombatMagicCasterScriptObject : GameHeapObject, Struct_1408300b0_item {
+    __forceinline CombatInventoryItemPotion_CombatMagicCasterScriptObject() noexcept(false) {
+        unk00 = NiRefObject_vftable;
+        unk08 = 0;
+        _InterlockedIncrement((volatile long*)&(*(int*)&NiRefObject_ms_uiObjects));
+        unk20 = 0;
+        unk28 = 0;
+        unk00 = CombatInventoryItemMagicT_CombatInventoryItemPotion_CombatMagicCasterScript_vftable;
+    }
+    unsigned char rest[0x20];
+};
+static_assert(sizeof(CombatInventoryItemPotion_CombatMagicCasterScriptObject) == 0x50, "CombatInventoryItemPotion_CombatMagicCasterScriptObject size");
+}
+
 CombatObject* BSTDerivedCreator::CreateImpl_CombatInventoryItemPotion_CombatMagicCasterScript() {
     SKD_FN(140832180);
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    Struct_1408300b0_item* item = (Struct_1408300b0_item*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x50, 0, false);  // src: GUESS (medium)
-    if (!item)
-        return 0;
-    item->unk00 = NiRefObject_vftable;
-    item->unk08 = 0;
-    _InterlockedIncrement((volatile long*)&(*(int*)&NiRefObject_ms_uiObjects));
-    item->unk20 = 0;
-    item->unk28 = 0;
-    item->unk00 = CombatInventoryItemMagicT_CombatInventoryItemPotion_CombatMagicCasterScript_vftable;
-    return (CombatObject*)(item);  // src: GUESS (low)
+    // src: GUESS (medium)
+    // src: GUESS (low)
+    return (CombatObject*)(Struct_1408300b0_item*)new CombatInventoryItemPotion_CombatMagicCasterScriptObject();
 }
 
 // sub_140832250  name: BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion,CombatMagicCasterScript>,CombatObject>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
@@ -1423,21 +1572,28 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatInventoryItemPotion_Com
 
 // sub_1408322e0  name: BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll,CombatMagicCasterOffensive>,CombatObject>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<CombatObject>; the name our header has for it from CommonLib; LE: Create)
 // sub_1408322e0: lazy-init MM singleton, allocate 0x50-byte CombatInventoryItemScroll magic item, init fields, return it (or 0).
+namespace {
+// what CreateImpl_CombatInventoryItemScroll_CombatMagicCasterOffensive makes, on the game heap; layout: Struct_140830730_item
+struct CombatInventoryItemScroll_CombatMagicCasterOffensiveObject : GameHeapObject, Struct_140830730_item {
+    __forceinline CombatInventoryItemScroll_CombatMagicCasterOffensiveObject() noexcept(false) {
+        unk00 = NiRefObject_vftable;
+        unk08 = 0;
+        _InterlockedIncrement(&(*(long*)&NiRefObject_ms_uiObjects));
+        unk20 = 0;
+        unk28 = 0;
+        unk00 = CombatInventoryItemMagicT_CombatInventoryItemScroll_CombatMagicCasterOffensive_vftable;
+    }
+    unsigned char rest[0x20];
+};
+static_assert(sizeof(CombatInventoryItemScroll_CombatMagicCasterOffensiveObject) == 0x50, "CombatInventoryItemScroll_CombatMagicCasterOffensiveObject size");
+}
+
 CombatObject* BSTDerivedCreator::CreateImpl_CombatInventoryItemScroll_CombatMagicCasterOffensive() {
     SKD_FN(1408322e0);
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    Struct_140830730_item* item = (Struct_140830730_item*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x50, 0, false);  // src: GUESS (medium)
-    if (!item)
-        return 0;
+    // src: GUESS (medium)
     // first vtable store; the final vtable is written again below
-    item->unk00 = NiRefObject_vftable;
-    item->unk08 = 0;
-    _InterlockedIncrement(&(*(long*)&NiRefObject_ms_uiObjects));
-    item->unk20 = 0;
-    item->unk28 = 0;
-    item->unk00 = CombatInventoryItemMagicT_CombatInventoryItemScroll_CombatMagicCasterOffensive_vftable;
-    return (CombatObject*)(item);  // src: GUESS (low)
+    // src: GUESS (low)
+    return (CombatObject*)(Struct_140830730_item*)new CombatInventoryItemScroll_CombatMagicCasterOffensiveObject();
 }
 
 // sub_1408323b0  name: BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll,CombatMagicCasterOffensive>,CombatObject>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
@@ -1452,21 +1608,29 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatInventoryItemScroll_Com
 
 // sub_140832440  name: BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll,CombatMagicCasterScript>,CombatObject>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<CombatObject>; the name our header has for it from CommonLib; LE: Create)
 // sub_140832440: lazy-init MM allocate 0x50-byte CombatInventoryItemMagicT object; set vtables, bump global counter; return ptr or 0.
+namespace {
+// what CreateImpl_CombatInventoryItemScroll_CombatMagicCasterScript makes, on the game heap; layout: Struct_1408300b0_item
+struct CombatInventoryItemScroll_CombatMagicCasterScriptObject : GameHeapObject, Struct_1408300b0_item {
+    __forceinline CombatInventoryItemScroll_CombatMagicCasterScriptObject() noexcept(false) {
+        unk00 = NiRefObject_vftable;
+        unk08 = 0;
+        _InterlockedIncrement(&(*(volatile long*)&NiRefObject_ms_uiObjects));
+        unk20 = 0;
+        unk28 = 0;
+        unk00 = CombatInventoryItemMagicT_CombatInventoryItemScroll_CombatMagicCasterScript_vftable;
+    }
+    unsigned char rest[0x20];
+};
+static_assert(sizeof(CombatInventoryItemScroll_CombatMagicCasterScriptObject) == 0x50, "CombatInventoryItemScroll_CombatMagicCasterScriptObject size");
+}
+
 CombatObject* BSTDerivedCreator::CreateImpl_CombatInventoryItemScroll_CombatMagicCasterScript() {
     SKD_FN(140832440);
-    Struct_1408300b0_item* item;  // src: GUESS (medium) allocated 0x50-byte combat magic item
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    item = (Struct_1408300b0_item*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x50, 0, 0);  // src: GUESS (low)
-    if (!item)
-        return 0;
-    item->unk00 = NiRefObject_vftable;  // first vtable write
-    item->unk08 = 0;
-    _InterlockedIncrement(&(*(volatile long*)&NiRefObject_ms_uiObjects));
-    item->unk20 = 0;
-    item->unk28 = 0;
-    item->unk00 = CombatInventoryItemMagicT_CombatInventoryItemScroll_CombatMagicCasterScript_vftable;  // final vtable overwrites the first
-    return (CombatObject*)(item);
+    // src: GUESS (medium) allocated 0x50-byte combat magic item
+    // src: GUESS (low)
+    // first vtable write
+    // final vtable overwrites the first
+    return (CombatObject*)(Struct_1408300b0_item*)new CombatInventoryItemScroll_CombatMagicCasterScriptObject();
 }
 
 // sub_140832510  name: BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll,CombatMagicCasterScript>,CombatObject>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
@@ -1482,23 +1646,30 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatInventoryItemScroll_Com
 }
 
 // sub_140832820  name: BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemMagic,CombatMagicCasterWard>,CombatObject>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<CombatObject>; the name our header has for it from CommonLib; LE: Create)
+namespace {
+// what CreateImpl_CombatInventoryItemMagic_CombatMagicCasterWard makes, on the game heap; layout: Struct_1408300b0_item
+struct CombatInventoryItemMagic_CombatMagicCasterWardObject : GameHeapObject, Struct_1408300b0_item {
+    __forceinline CombatInventoryItemMagic_CombatMagicCasterWardObject() noexcept(false) {
+        unk00 = NiRefObject_vftable;
+        unk08 = 0;
+        _InterlockedIncrement(&(*(long*)&NiRefObject_ms_uiObjects));
+        unk20 = 0;
+        unk28 = 0;
+        unk00 = CombatInventoryItemMagicT_CombatInventoryItemMagic_CombatMagicCasterWard_vftable;
+    }
+    unsigned char rest[0x20];
+};
+static_assert(sizeof(CombatInventoryItemMagic_CombatMagicCasterWardObject) == 0x50, "CombatInventoryItemMagic_CombatMagicCasterWardObject size");
+}
+
 CombatObject* BSTDerivedCreator::CreateImpl_CombatInventoryItemMagic_CombatMagicCasterWard() {
     SKD_FN(140832820);
     // Lazily initialise the memory manager on first use.
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    Struct_1408300b0_item* item = (Struct_1408300b0_item*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x50, 0, 0);  // src: GUESS (medium)
-    if (!item)
-        return 0;
+    // src: GUESS (medium)
     // Initial vtable pointer, then the object's fields.
-    item->unk00 = NiRefObject_vftable;
-    item->unk08 = 0;
-    _InterlockedIncrement(&(*(long*)&NiRefObject_ms_uiObjects));
-    item->unk20 = 0;
-    item->unk28 = 0;
     // Final vtable pointer for the magic item type.
-    item->unk00 = CombatInventoryItemMagicT_CombatInventoryItemMagic_CombatMagicCasterWard_vftable;
-    return (CombatObject*)(item);  // src: GUESS (low)
+    // src: GUESS (low)
+    return (CombatObject*)(Struct_1408300b0_item*)new CombatInventoryItemMagic_CombatMagicCasterWardObject();
 }
 
 // sub_1408328f0  name: BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemMagic,CombatMagicCasterWard>,CombatObject>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
@@ -1514,23 +1685,30 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatInventoryItemMagic_Comb
 }
 
 // sub_1408329c0  name: BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemShout,CombatMagicCasterWard>,CombatObject>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<CombatObject>; the name our header has for it from CommonLib; LE: Create)
+namespace {
+// what CreateImpl_CombatInventoryItemShout_CombatMagicCasterWard makes, on the game heap; layout: Struct_14082fdf0_obj
+struct CombatInventoryItemShout_CombatMagicCasterWardObject : GameHeapObject, Struct_14082fdf0_obj {
+    __forceinline CombatInventoryItemShout_CombatMagicCasterWardObject() noexcept(false) {
+        unk00 = NiRefObject_vftable;
+        unk08 = 0;
+        _InterlockedIncrement((volatile long*)NiRefObject_ms_uiObjects);
+        unk20 = 0;
+        unk28 = 0;
+        unk00 = CombatInventoryItemMagicT_CombatInventoryItemShout_CombatMagicCasterWard_vftable;
+    }
+    unsigned char rest[0x20];
+};
+static_assert(sizeof(CombatInventoryItemShout_CombatMagicCasterWardObject) == 0x50, "CombatInventoryItemShout_CombatMagicCasterWardObject size");
+}
+
 CombatObject* BSTDerivedCreator::CreateImpl_CombatInventoryItemShout_CombatMagicCasterWard() {
     SKD_FN(1408329c0);
     // lazy one-time init of the memory manager (state 2 = ready)
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    Struct_14082fdf0_obj* newItem = (Struct_14082fdf0_obj*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x50, 0, false);  // src: GUESS (high)
-    if (!newItem)
-        return 0;
-    newItem->unk00 = NiRefObject_vftable;
-    newItem->unk08 = 0;
+    // src: GUESS (high)
     // bump the shared refcount held in DAT_14331c620
-    _InterlockedIncrement((volatile long*)NiRefObject_ms_uiObjects);
-    newItem->unk20 = 0;
-    newItem->unk28 = 0;
     // final vtable for the object
-    newItem->unk00 = CombatInventoryItemMagicT_CombatInventoryItemShout_CombatMagicCasterWard_vftable;
-    return (CombatObject*)(newItem);  // src: GUESS (low)
+    // src: GUESS (low)
+    return (CombatObject*)(Struct_14082fdf0_obj*)new CombatInventoryItemShout_CombatMagicCasterWardObject();
 }
 
 // sub_140832a60  name: BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemShout,CombatMagicCasterWard>,CombatObject>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
@@ -1544,22 +1722,30 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatInventoryItemShout_Comb
 }
 
 // sub_140838890  name: BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemStaff,CombatMagicCasterWard>,CombatObject>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<CombatObject>; the name our header has for it from CommonLib; LE: Create)
+namespace {
+// what CreateImpl_CombatInventoryItemStaff_CombatMagicCasterWard makes, on the game heap; layout: Struct_14082fdf0_obj
+struct CombatInventoryItemStaff_CombatMagicCasterWardObject : GameHeapObject, Struct_14082fdf0_obj {
+    __forceinline CombatInventoryItemStaff_CombatMagicCasterWardObject() noexcept(false) {
+        unk00 = NiRefObject_vftable;
+        unk08 = 0;
+        _InterlockedIncrement(&(*(volatile long*)&NiRefObject_ms_uiObjects));
+        unk20 = 0;
+        unk28 = 0;
+        unk00 = CombatInventoryItemMagicT_CombatInventoryItemStaff_CombatMagicCasterWard_vftable;
+    }
+    unsigned char rest[0x20];
+};
+static_assert(sizeof(CombatInventoryItemStaff_CombatMagicCasterWardObject) == 0x50, "CombatInventoryItemStaff_CombatMagicCasterWardObject size");
+}
+
 CombatObject* BSTDerivedCreator::CreateImpl_CombatInventoryItemStaff_CombatMagicCasterWard() {
     SKD_FN(140838890);
     // one-time init of the memory manager; state 2 means already initialised
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    Struct_14082fdf0_obj* obj = (Struct_14082fdf0_obj*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x50, 0, false);  // src: GUESS (medium) (allocated object)
-    if (!obj)
-        return 0;
+    // src: GUESS (medium) (allocated object)
     // first vtable is written, then replaced by the final one
-    obj->unk00 = NiRefObject_vftable;
-    obj->unk08 = 0;
-    _InterlockedIncrement(&(*(volatile long*)&NiRefObject_ms_uiObjects));  // global object counter
-    obj->unk20 = 0;
-    obj->unk28 = 0;
-    obj->unk00 = CombatInventoryItemMagicT_CombatInventoryItemStaff_CombatMagicCasterWard_vftable;
-    return (CombatObject*)(obj);  // src: GUESS (low)
+    // global object counter
+    // src: GUESS (low)
+    return (CombatObject*)(Struct_14082fdf0_obj*)new CombatInventoryItemStaff_CombatMagicCasterWardObject();
 }
 
 // sub_140838930  name: BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemStaff,CombatMagicCasterWard>,CombatObject>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
@@ -1573,20 +1759,28 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatInventoryItemStaff_Comb
 }
 
 // sub_140838f30  name: BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion,CombatMagicCasterWard>,CombatObject>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<CombatObject>; the name our header has for it from CommonLib; LE: Create)
+namespace {
+// what CreateImpl_CombatInventoryItemPotion_CombatMagicCasterWard makes, on the game heap; layout: Struct_1408300b0_item
+struct CombatInventoryItemPotion_CombatMagicCasterWardObject : GameHeapObject, Struct_1408300b0_item {
+    __forceinline CombatInventoryItemPotion_CombatMagicCasterWardObject() noexcept(false) {
+        unk00 = NiRefObject_vftable;
+        unk08 = 0;
+        _InterlockedIncrement(&(*(long*)&NiRefObject_ms_uiObjects));
+        unk20 = 0;
+        unk28 = 0;
+        unk00 = CombatInventoryItemMagicT_CombatInventoryItemPotion_CombatMagicCasterWard_vftable;
+    }
+    unsigned char rest[0x20];
+};
+static_assert(sizeof(CombatInventoryItemPotion_CombatMagicCasterWardObject) == 0x50, "CombatInventoryItemPotion_CombatMagicCasterWardObject size");
+}
+
 CombatObject* BSTDerivedCreator::CreateImpl_CombatInventoryItemPotion_CombatMagicCasterWard() {
     SKD_FN(140838f30);
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    Struct_1408300b0_item* item = (Struct_1408300b0_item*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x50, 0, 0);  // src: GUESS (medium)
-    if (!item)
-        return 0;
-    item->unk00 = NiRefObject_vftable;
-    item->unk08 = 0;
-    _InterlockedIncrement(&(*(long*)&NiRefObject_ms_uiObjects));
-    item->unk20 = 0;
-    item->unk28 = 0;
-    item->unk00 = CombatInventoryItemMagicT_CombatInventoryItemPotion_CombatMagicCasterWard_vftable;  // second vtable store overwrites the first
-    return (CombatObject*)(item);  // src: GUESS (low)
+    // src: GUESS (medium)
+    // second vtable store overwrites the first
+    // src: GUESS (low)
+    return (CombatObject*)(Struct_1408300b0_item*)new CombatInventoryItemPotion_CombatMagicCasterWardObject();
 }
 
 // sub_1408394d0  name: BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion,CombatMagicCasterWard>,CombatObject>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
@@ -1600,20 +1794,27 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatInventoryItemPotion_Com
 }
 
 // sub_14083b110  name: BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll,CombatMagicCasterWard>,CombatObject>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<CombatObject>; the name our header has for it from CommonLib; LE: Create)
+namespace {
+// what CreateImpl_CombatInventoryItemScroll_CombatMagicCasterWard makes, on the game heap; layout: Struct_14082fdf0_obj
+struct CombatInventoryItemScroll_CombatMagicCasterWardObject : GameHeapObject, Struct_14082fdf0_obj {
+    __forceinline CombatInventoryItemScroll_CombatMagicCasterWardObject() noexcept(false) {
+        unk00 = NiRefObject_vftable;
+        unk08 = 0;
+        _InterlockedIncrement(&(*(long*)&NiRefObject_ms_uiObjects));
+        unk20 = 0;
+        unk28 = 0;
+        unk00 = CombatInventoryItemMagicT_CombatInventoryItemScroll_CombatMagicCasterWard_vftable;
+    }
+    unsigned char rest[0x20];
+};
+static_assert(sizeof(CombatInventoryItemScroll_CombatMagicCasterWardObject) == 0x50, "CombatInventoryItemScroll_CombatMagicCasterWardObject size");
+}
+
 CombatObject* BSTDerivedCreator::CreateImpl_CombatInventoryItemScroll_CombatMagicCasterWard() {
     SKD_FN(14083b110);
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    Struct_14082fdf0_obj* item = (Struct_14082fdf0_obj*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x50, 0, false);  // src: GUESS (medium)
-    if (!item)
-        return 0;
-    item->unk00 = NiRefObject_vftable;
-    item->unk08 = 0;
-    _InterlockedIncrement(&(*(long*)&NiRefObject_ms_uiObjects));
-    item->unk20 = 0;
-    item->unk28 = 0;
-    item->unk00 = CombatInventoryItemMagicT_CombatInventoryItemScroll_CombatMagicCasterWard_vftable;
-    return (CombatObject*)(item);  // src: GUESS (low)
+    // src: GUESS (medium)
+    // src: GUESS (low)
+    return (CombatObject*)(Struct_14082fdf0_obj*)new CombatInventoryItemScroll_CombatMagicCasterWardObject();
 }
 
 // sub_14083b1b0  name: BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll,CombatMagicCasterWard>,CombatObject>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
@@ -1626,20 +1827,29 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatInventoryItemScroll_Com
 }
 
 // sub_14083b450  name: BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemMagic,CombatMagicCasterRestore>,CombatObject>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<CombatObject>; the name our header has for it from CommonLib; LE: Create)
+namespace {
+// what CreateImpl_CombatInventoryItemMagic_CombatMagicCasterRestore makes, on the game heap; layout: Struct_1408300b0_item
+struct CombatInventoryItemMagic_CombatMagicCasterRestoreObject : GameHeapObject, Struct_1408300b0_item {
+    __forceinline CombatInventoryItemMagic_CombatMagicCasterRestoreObject() noexcept(false) {
+        unk00 = NiRefObject_vftable;
+        unk08 = 0;
+        _InterlockedIncrement(&(*(volatile long*)&NiRefObject_ms_uiObjects));
+        unk20 = 0;
+        unk28 = 0;
+        unk00 = CombatInventoryItemMagicT_CombatInventoryItemMagic_CombatMagicCasterRestore_vftable;
+    }
+    unsigned char rest[0x20];
+};
+static_assert(sizeof(CombatInventoryItemMagic_CombatMagicCasterRestoreObject) == 0x50, "CombatInventoryItemMagic_CombatMagicCasterRestoreObject size");
+}
+
 CombatObject* BSTDerivedCreator::CreateImpl_CombatInventoryItemMagic_CombatMagicCasterRestore() {
     SKD_FN(14083b450);
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    Struct_1408300b0_item* obj = (Struct_1408300b0_item*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x50, 0, 0);  // src: GUESS (high)
-    if (!obj)
-        return 0;
-    obj->unk00 = NiRefObject_vftable;
-    obj->unk08 = 0;
-    _InterlockedIncrement(&(*(volatile long*)&NiRefObject_ms_uiObjects));  // refcount-style global bump
-    obj->unk20 = 0;
-    obj->unk28 = 0;
-    obj->unk00 = CombatInventoryItemMagicT_CombatInventoryItemMagic_CombatMagicCasterRestore_vftable;  // final vtable pointer overrides the first
-    return (CombatObject*)(obj);  // src: GUESS (low)
+    // src: GUESS (high)
+    // refcount-style global bump
+    // final vtable pointer overrides the first
+    // src: GUESS (low)
+    return (CombatObject*)(Struct_1408300b0_item*)new CombatInventoryItemMagic_CombatMagicCasterRestoreObject();
 }
 
 // sub_14083b4f0  name: BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemMagic,CombatMagicCasterRestore>,CombatObject>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
@@ -1656,22 +1866,29 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatInventoryItemMagic_Comb
 
 // sub_14083b5b0  name: BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemShout,CombatMagicCasterRestore>,CombatObject>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<CombatObject>; the name our header has for it from CommonLib; LE: Create)
 // sub_14083b5b0: lazy-init MM singleton, allocate 0x50-byte CombatInventoryItemMagicT object, init fields, return it (or 0).
+namespace {
+// what CreateImpl_CombatInventoryItemShout_CombatMagicCasterRestore makes, on the game heap; layout: Struct_1408300b0_item
+struct CombatInventoryItemShout_CombatMagicCasterRestoreObject : GameHeapObject, Struct_1408300b0_item {
+    __forceinline CombatInventoryItemShout_CombatMagicCasterRestoreObject() noexcept(false) {
+        unk00 = NiRefObject_vftable;
+        unk08 = 0;
+        _InterlockedIncrement(&(*(volatile long*)&NiRefObject_ms_uiObjects));
+        unk20 = 0;
+        unk28 = 0;
+        unk00 = CombatInventoryItemMagicT_CombatInventoryItemShout_CombatMagicCasterRestore_vftable;
+    }
+    unsigned char rest[0x20];
+};
+static_assert(sizeof(CombatInventoryItemShout_CombatMagicCasterRestoreObject) == 0x50, "CombatInventoryItemShout_CombatMagicCasterRestoreObject size");
+}
+
 CombatObject* BSTDerivedCreator::CreateImpl_CombatInventoryItemShout_CombatMagicCasterRestore() {
     SKD_FN(14083b5b0);
     // one-time init guard: state 2 means the MM singleton is ready
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    Struct_1408300b0_item* item = (Struct_1408300b0_item*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x50, 0, 0);  // src: GUESS (medium)
-    if (!item)
-        return 0;
-    item->unk00 = NiRefObject_vftable;
-    item->unk08 = 0;
-    _InterlockedIncrement(&(*(volatile long*)&NiRefObject_ms_uiObjects));
-    item->unk20 = 0;
-    item->unk28 = 0;
+    // src: GUESS (medium)
     // final vtable pointer for the new object
-    item->unk00 = CombatInventoryItemMagicT_CombatInventoryItemShout_CombatMagicCasterRestore_vftable;
-    return (CombatObject*)(item);  // src: GUESS (low)
+    // src: GUESS (low)
+    return (CombatObject*)(Struct_1408300b0_item*)new CombatInventoryItemShout_CombatMagicCasterRestoreObject();
 }
 
 // sub_14083b650  name: BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemShout,CombatMagicCasterRestore>,CombatObject>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
@@ -1685,21 +1902,28 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatInventoryItemShout_Comb
 }
 
 // sub_14083b710  name: BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemStaff,CombatMagicCasterRestore>,CombatObject>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<CombatObject>; the name our header has for it from CommonLib; LE: Create)
+namespace {
+// what CreateImpl_CombatInventoryItemStaff_CombatMagicCasterRestore makes, on the game heap; layout: Struct_14082fdf0_obj
+struct CombatInventoryItemStaff_CombatMagicCasterRestoreObject : GameHeapObject, Struct_14082fdf0_obj {
+    __forceinline CombatInventoryItemStaff_CombatMagicCasterRestoreObject() noexcept(false) {
+        unk00 = NiRefObject_vftable;
+        unk08 = 0;
+        _InterlockedIncrement(&(*(long*)&NiRefObject_ms_uiObjects));
+        unk20 = 0;
+        unk28 = 0;
+        unk00 = CombatInventoryItemMagicT_CombatInventoryItemStaff_CombatMagicCasterRestore_vftable;
+    }
+    unsigned char rest[0x20];
+};
+static_assert(sizeof(CombatInventoryItemStaff_CombatMagicCasterRestoreObject) == 0x50, "CombatInventoryItemStaff_CombatMagicCasterRestoreObject size");
+}
+
 CombatObject* BSTDerivedCreator::CreateImpl_CombatInventoryItemStaff_CombatMagicCasterRestore() {
     SKD_FN(14083b710);
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    Struct_14082fdf0_obj* item = (Struct_14082fdf0_obj*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x50, 0, false);  // src: GUESS (medium)
-    if (!item)
-        return 0;
+    // src: GUESS (medium)
     // vtable pointer is written first, then the fields are cleared
-    item->unk00 = NiRefObject_vftable;
-    item->unk08 = 0;
-    _InterlockedIncrement(&(*(long*)&NiRefObject_ms_uiObjects));
-    item->unk20 = 0;
-    item->unk28 = 0;
-    item->unk00 = CombatInventoryItemMagicT_CombatInventoryItemStaff_CombatMagicCasterRestore_vftable;
-    return (CombatObject*)(item);  // src: GUESS (low)
+    // src: GUESS (low)
+    return (CombatObject*)(Struct_14082fdf0_obj*)new CombatInventoryItemStaff_CombatMagicCasterRestoreObject();
 }
 
 // sub_14083b7b0  name: BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemStaff,CombatMagicCasterRestore>,CombatObject>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
@@ -1713,20 +1937,27 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatInventoryItemStaff_Comb
 }
 
 // sub_14083b870  name: BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion,CombatMagicCasterRestore>,CombatObject>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<CombatObject>; the name our header has for it from CommonLib; LE: Create)
+namespace {
+// what CreateImpl_CombatInventoryItemPotion_CombatMagicCasterRestore makes, on the game heap; layout: Struct_14082fdf0_obj
+struct CombatInventoryItemPotion_CombatMagicCasterRestoreObject : GameHeapObject, Struct_14082fdf0_obj {
+    __forceinline CombatInventoryItemPotion_CombatMagicCasterRestoreObject() noexcept(false) {
+        unk00 = NiRefObject_vftable;
+        unk08 = 0;
+        _InterlockedIncrement(&(*(volatile long*)&NiRefObject_ms_uiObjects));
+        unk20 = 0;
+        unk28 = 0;
+        unk00 = CombatInventoryItemMagicT_CombatInventoryItemPotion_CombatMagicCasterRestore_vftable;
+    }
+    unsigned char rest[0x20];
+};
+static_assert(sizeof(CombatInventoryItemPotion_CombatMagicCasterRestoreObject) == 0x50, "CombatInventoryItemPotion_CombatMagicCasterRestoreObject size");
+}
+
 CombatObject* BSTDerivedCreator::CreateImpl_CombatInventoryItemPotion_CombatMagicCasterRestore() {
     SKD_FN(14083b870);
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    Struct_14082fdf0_obj* item = (Struct_14082fdf0_obj*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x50, 0, false);  // src: GUESS (medium)
-    if (!item)
-        return 0;
-    item->unk00 = NiRefObject_vftable;
-    item->unk08 = 0;
-    _InterlockedIncrement(&(*(volatile long*)&NiRefObject_ms_uiObjects));
-    item->unk20 = 0;
-    item->unk28 = 0;
-    item->unk00 = CombatInventoryItemMagicT_CombatInventoryItemPotion_CombatMagicCasterRestore_vftable;
-    return (CombatObject*)(item);  // src: GUESS (low)
+    // src: GUESS (medium)
+    // src: GUESS (low)
+    return (CombatObject*)(Struct_14082fdf0_obj*)new CombatInventoryItemPotion_CombatMagicCasterRestoreObject();
 }
 
 // sub_14083b910  name: BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion,CombatMagicCasterRestore>,CombatObject>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
@@ -1741,21 +1972,28 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatInventoryItemPotion_Com
 
 // sub_14083ba70  name: BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll,CombatMagicCasterRestore>,CombatObject>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<CombatObject>; the name our header has for it from CommonLib; LE: Create)
 // sub_14083ba70: lazy-init MM singleton, allocate 0x50-byte NiRefObject-derived item, init fields, bump global refcount
+namespace {
+// what CreateImpl_CombatInventoryItemScroll_CombatMagicCasterRestore makes, on the game heap; layout: Struct_14082ff50_item
+struct CombatInventoryItemScroll_CombatMagicCasterRestoreObject : GameHeapObject, Struct_14082ff50_item {
+    __forceinline CombatInventoryItemScroll_CombatMagicCasterRestoreObject() noexcept(false) {
+        unk00 = NiRefObject_vftable;
+        unk08 = 0;
+        _InterlockedIncrement(&(*(long*)&NiRefObject_ms_uiObjects));
+        unk20 = 0;
+        unk28 = 0;
+        unk00 = CombatInventoryItemMagicT_CombatInventoryItemScroll_CombatMagicCasterRestore_vftable;
+    }
+    unsigned char rest[0x20];
+};
+static_assert(sizeof(CombatInventoryItemScroll_CombatMagicCasterRestoreObject) == 0x50ULL, "CombatInventoryItemScroll_CombatMagicCasterRestoreObject size");
+}
+
 CombatObject* BSTDerivedCreator::CreateImpl_CombatInventoryItemScroll_CombatMagicCasterRestore() {
     SKD_FN(14083ba70);
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    Struct_14082ff50_item* item = (Struct_14082ff50_item*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x50ULL, 0, false);  // src: GUESS (medium)
-    if (!item)
-        return 0;
+    // src: GUESS (medium)
     // first vtable write is the base-class vtable, overwritten below by the final one
-    item->unk00 = NiRefObject_vftable;
-    item->unk08 = 0;
-    _InterlockedIncrement(&(*(long*)&NiRefObject_ms_uiObjects));
-    item->unk20 = 0;
-    item->unk28 = 0;
-    item->unk00 = CombatInventoryItemMagicT_CombatInventoryItemScroll_CombatMagicCasterRestore_vftable;
-    return (CombatObject*)(item);  // src: GUESS (low)
+    // src: GUESS (low)
+    return (CombatObject*)(Struct_14082ff50_item*)new CombatInventoryItemScroll_CombatMagicCasterRestoreObject();
 }
 
 // sub_14083bb10  name: BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll,CombatMagicCasterRestore>,CombatObject>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
@@ -1769,20 +2007,29 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatInventoryItemScroll_Com
 }
 
 // sub_14083be70  name: BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemMagic,CombatMagicCasterSummon>,CombatObject>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<CombatObject>; the name our header has for it from CommonLib; LE: Create)
+namespace {
+// what CreateImpl_CombatInventoryItemMagic_CombatMagicCasterSummon makes, on the game heap; layout: Struct_140830730_item
+struct CombatInventoryItemMagic_CombatMagicCasterSummonObject : GameHeapObject, Struct_140830730_item {
+    __forceinline CombatInventoryItemMagic_CombatMagicCasterSummonObject() noexcept(false) {
+        unk00 = NiRefObject_vftable;
+        unk08 = 0;
+        _InterlockedIncrement(&(*(long*)&NiRefObject_ms_uiObjects));
+        unk20 = 0;
+        unk28 = 0;
+        unk00 = CombatInventoryItemMagicT_CombatInventoryItemMagic_CombatMagicCasterSummon_vftable;
+    }
+    unsigned char rest[0x20];
+};
+static_assert(sizeof(CombatInventoryItemMagic_CombatMagicCasterSummonObject) == 0x50, "CombatInventoryItemMagic_CombatMagicCasterSummonObject size");
+}
+
 CombatObject* BSTDerivedCreator::CreateImpl_CombatInventoryItemMagic_CombatMagicCasterSummon() {
     SKD_FN(14083be70);
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    Struct_140830730_item* item = (Struct_140830730_item*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x50, 0, 0);  // src: GUESS (medium) freshly allocated 0x50-byte object
-    if (!item)
-        return 0;
-    item->unk00 = NiRefObject_vftable;  // first vtable (NiRefObject)
-    item->unk08 = 0;
-    _InterlockedIncrement(&(*(long*)&NiRefObject_ms_uiObjects));
-    item->unk20 = 0;
-    item->unk28 = 0;
-    item->unk00 = CombatInventoryItemMagicT_CombatInventoryItemMagic_CombatMagicCasterSummon_vftable;  // final vtable (CombatInventoryItemMagicT)
-    return (CombatObject*)(item);  // src: GUESS (low)
+    // src: GUESS (medium) freshly allocated 0x50-byte object
+    // first vtable (NiRefObject)
+    // final vtable (CombatInventoryItemMagicT)
+    // src: GUESS (low)
+    return (CombatObject*)(Struct_140830730_item*)new CombatInventoryItemMagic_CombatMagicCasterSummonObject();
 }
 
 // sub_14083bf10  name: BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemMagic,CombatMagicCasterSummon>,CombatObject>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
@@ -1796,21 +2043,28 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatInventoryItemMagic_Comb
 }
 
 // sub_14083bfd0  name: BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemShout,CombatMagicCasterSummon>,CombatObject>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<CombatObject>; the name our header has for it from CommonLib; LE: Create)
+namespace {
+// what CreateImpl_CombatInventoryItemShout_CombatMagicCasterSummon makes, on the game heap; layout: Struct_1408300b0_item
+struct CombatInventoryItemShout_CombatMagicCasterSummonObject : GameHeapObject, Struct_1408300b0_item {
+    __forceinline CombatInventoryItemShout_CombatMagicCasterSummonObject() noexcept(false) {
+        unk00 = NiRefObject_vftable;
+        unk08 = 0;
+        _InterlockedIncrement(&(*(volatile long*)&NiRefObject_ms_uiObjects));
+        unk20 = 0;
+        unk28 = 0;
+        unk00 = CombatInventoryItemMagicT_CombatInventoryItemShout_CombatMagicCasterSummon_vftable;
+    }
+    unsigned char rest[0x20];
+};
+static_assert(sizeof(CombatInventoryItemShout_CombatMagicCasterSummonObject) == 0x50, "CombatInventoryItemShout_CombatMagicCasterSummonObject size");
+}
+
 CombatObject* BSTDerivedCreator::CreateImpl_CombatInventoryItemShout_CombatMagicCasterSummon() {
     SKD_FN(14083bfd0);
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    Struct_1408300b0_item* object = (Struct_1408300b0_item*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x50, 0, 0);  // src: GUESS (medium)
-    if (!object)
-        return 0;
+    // src: GUESS (medium)
     // first vtable pointer, then field init, then final vtable pointer
-    object->unk00 = NiRefObject_vftable;
-    object->unk08 = 0;
-    _InterlockedIncrement(&(*(volatile long*)&NiRefObject_ms_uiObjects));
-    object->unk20 = 0;
-    object->unk28 = 0;
-    object->unk00 = CombatInventoryItemMagicT_CombatInventoryItemShout_CombatMagicCasterSummon_vftable;
-    return (CombatObject*)(object);  // src: GUESS (low)
+    // src: GUESS (low)
+    return (CombatObject*)(Struct_1408300b0_item*)new CombatInventoryItemShout_CombatMagicCasterSummonObject();
 }
 
 // sub_14083c070  name: BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemShout,CombatMagicCasterSummon>,CombatObject>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
@@ -1825,20 +2079,26 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatInventoryItemShout_Comb
 }
 
 // sub_14083c130  name: BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemStaff,CombatMagicCasterSummon>,CombatObject>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<CombatObject>; the name our header has for it from CommonLib; LE: Create)
+namespace {
+// what CreateImpl_CombatInventoryItemStaff_CombatMagicCasterSummon makes, on the game heap; layout: Struct_14082fdf0_obj
+struct CombatInventoryItemStaff_CombatMagicCasterSummonObject : GameHeapObject, Struct_14082fdf0_obj {
+    __forceinline CombatInventoryItemStaff_CombatMagicCasterSummonObject() noexcept(false) {
+        unk00 = NiRefObject_vftable;
+        unk08 = 0;
+        _InterlockedIncrement(&(*(long*)&NiRefObject_ms_uiObjects));
+        unk20 = 0;
+        unk28 = 0;
+        unk00 = CombatInventoryItemMagicT_CombatInventoryItemStaff_CombatMagicCasterSummon_vftable;
+    }
+    unsigned char rest[0x20];
+};
+static_assert(sizeof(CombatInventoryItemStaff_CombatMagicCasterSummonObject) == 0x50, "CombatInventoryItemStaff_CombatMagicCasterSummonObject size");
+}
+
 CombatObject* BSTDerivedCreator::CreateImpl_CombatInventoryItemStaff_CombatMagicCasterSummon() {
     SKD_FN(14083c130);
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    Struct_14082fdf0_obj* item = (Struct_14082fdf0_obj*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x50, 0, 0);  // src: GUESS (medium)
-    if (!item)
-        return 0;
-    item->unk00 = NiRefObject_vftable;
-    item->unk08 = 0;
-    _InterlockedIncrement(&(*(long*)&NiRefObject_ms_uiObjects));
-    item->unk20 = 0;
-    item->unk28 = 0;
-    item->unk00 = CombatInventoryItemMagicT_CombatInventoryItemStaff_CombatMagicCasterSummon_vftable;
-    return (CombatObject*)(item);
+    // src: GUESS (medium)
+    return (CombatObject*)(Struct_14082fdf0_obj*)new CombatInventoryItemStaff_CombatMagicCasterSummonObject();
 }
 
 // sub_14083c1d0  name: BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemStaff,CombatMagicCasterSummon>,CombatObject>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
@@ -1852,21 +2112,28 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatInventoryItemStaff_Comb
 }
 
 // sub_14083c290  name: BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion,CombatMagicCasterSummon>,CombatObject>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<CombatObject>; the name our header has for it from CommonLib; LE: Create)
+namespace {
+// what CreateImpl_CombatInventoryItemPotion_CombatMagicCasterSummon makes, on the game heap; layout: Struct_140830730_item
+struct CombatInventoryItemPotion_CombatMagicCasterSummonObject : GameHeapObject, Struct_140830730_item {
+    __forceinline CombatInventoryItemPotion_CombatMagicCasterSummonObject() noexcept(false) {
+        unk00 = NiRefObject_vftable;
+        unk08 = 0;
+        _InterlockedIncrement(&(*(long*)&NiRefObject_ms_uiObjects));
+        unk20 = 0;
+        unk28 = 0;
+        unk00 = CombatInventoryItemMagicT_CombatInventoryItemPotion_CombatMagicCasterSummon_vftable;
+    }
+    unsigned char rest[0x20];
+};
+static_assert(sizeof(CombatInventoryItemPotion_CombatMagicCasterSummonObject) == 0x50, "CombatInventoryItemPotion_CombatMagicCasterSummonObject size");
+}
+
 CombatObject* BSTDerivedCreator::CreateImpl_CombatInventoryItemPotion_CombatMagicCasterSummon() {
     SKD_FN(14083c290);
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    Struct_140830730_item* item = (Struct_140830730_item*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x50, 0, 0);  // src: GUESS (medium)
-    if (!item)
-        return 0;
+    // src: GUESS (medium)
     // First vtable store is overwritten below; kept to preserve the emitted store sequence.
-    item->unk00 = NiRefObject_vftable;
-    item->unk08 = 0;
-    _InterlockedIncrement(&(*(long*)&NiRefObject_ms_uiObjects));
-    item->unk20 = 0;
-    item->unk28 = 0;
-    item->unk00 = CombatInventoryItemMagicT_CombatInventoryItemPotion_CombatMagicCasterSummon_vftable;
-    return (CombatObject*)(item);  // src: GUESS (low)
+    // src: GUESS (low)
+    return (CombatObject*)(Struct_140830730_item*)new CombatInventoryItemPotion_CombatMagicCasterSummonObject();
 }
 
 // sub_14083c330  name: BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion,CombatMagicCasterSummon>,CombatObject>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
@@ -1882,20 +2149,27 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatInventoryItemPotion_Com
 
 // sub_14083c3f0  name: BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll,CombatMagicCasterSummon>,CombatObject>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<CombatObject>; the name our header has for it from CommonLib; LE: Create)
 // Lazy-init MM, allocate 0x50-byte CombatInventoryItemMagicT object, set vtables, zero fields, return it (or 0).
+namespace {
+// what CreateImpl_CombatInventoryItemScroll_CombatMagicCasterSummon makes, on the game heap; layout: Struct_14082fdf0_obj
+struct CombatInventoryItemScroll_CombatMagicCasterSummonObject : GameHeapObject, Struct_14082fdf0_obj {
+    __forceinline CombatInventoryItemScroll_CombatMagicCasterSummonObject() noexcept(false) {
+        unk00 = NiRefObject_vftable;
+        unk08 = 0;
+        _InterlockedIncrement(&(*(long*)&NiRefObject_ms_uiObjects));
+        unk20 = 0;
+        unk28 = 0;
+        unk00 = CombatInventoryItemMagicT_CombatInventoryItemScroll_CombatMagicCasterSummon_vftable;
+    }
+    unsigned char rest[0x20];
+};
+static_assert(sizeof(CombatInventoryItemScroll_CombatMagicCasterSummonObject) == 0x50, "CombatInventoryItemScroll_CombatMagicCasterSummonObject size");
+}
+
 CombatObject* BSTDerivedCreator::CreateImpl_CombatInventoryItemScroll_CombatMagicCasterSummon() {
     SKD_FN(14083c3f0);
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    Struct_14082fdf0_obj* item = (Struct_14082fdf0_obj*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x50, 0, 0);  // src: GUESS (medium)
-    if (!item)
-        return 0;
-    item->unk00 = NiRefObject_vftable;
-    item->unk08 = 0;
-    _InterlockedIncrement(&(*(long*)&NiRefObject_ms_uiObjects));
-    item->unk20 = 0;
-    item->unk28 = 0;
-    item->unk00 = CombatInventoryItemMagicT_CombatInventoryItemScroll_CombatMagicCasterSummon_vftable;
-    return (CombatObject*)(item);  // src: GUESS (low)
+    // src: GUESS (medium)
+    // src: GUESS (low)
+    return (CombatObject*)(Struct_14082fdf0_obj*)new CombatInventoryItemScroll_CombatMagicCasterSummonObject();
 }
 
 // sub_14083c490  name: BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll,CombatMagicCasterSummon>,CombatObject>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
@@ -1909,20 +2183,27 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatInventoryItemScroll_Com
 }
 
 // sub_14083cf30  name: BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemMagic,CombatMagicCasterStagger>,CombatObject>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<CombatObject>; the name our header has for it from CommonLib; LE: Create)
+namespace {
+// what CreateImpl_CombatInventoryItemMagic_CombatMagicCasterStagger makes, on the game heap; layout: Struct_1408300b0_item
+struct CombatInventoryItemMagic_CombatMagicCasterStaggerObject : GameHeapObject, Struct_1408300b0_item {
+    __forceinline CombatInventoryItemMagic_CombatMagicCasterStaggerObject() noexcept(false) {
+        unk00 = NiRefObject_vftable;
+        unk08 = 0;
+        _InterlockedIncrement(&(*(long*)&NiRefObject_ms_uiObjects));
+        unk20 = 0;
+        unk28 = 0;
+        unk00 = CombatInventoryItemMagicT_CombatInventoryItemMagic_CombatMagicCasterStagger_vftable;
+    }
+    unsigned char rest[0x20];
+};
+static_assert(sizeof(CombatInventoryItemMagic_CombatMagicCasterStaggerObject) == 0x50, "CombatInventoryItemMagic_CombatMagicCasterStaggerObject size");
+}
+
 CombatObject* BSTDerivedCreator::CreateImpl_CombatInventoryItemMagic_CombatMagicCasterStagger() {
     SKD_FN(14083cf30);
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    Struct_1408300b0_item* item = (Struct_1408300b0_item*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x50, 0, 0);  // src: GUESS (medium)
-    if (!item)
-        return 0;
-    item->unk00 = NiRefObject_vftable;
-    item->unk08 = 0;
-    _InterlockedIncrement(&(*(long*)&NiRefObject_ms_uiObjects));
-    item->unk20 = 0;
-    item->unk28 = 0;
-    item->unk00 = CombatInventoryItemMagicT_CombatInventoryItemMagic_CombatMagicCasterStagger_vftable;
-    return (CombatObject*)(item);  // src: GUESS (low)
+    // src: GUESS (medium)
+    // src: GUESS (low)
+    return (CombatObject*)(Struct_1408300b0_item*)new CombatInventoryItemMagic_CombatMagicCasterStaggerObject();
 }
 
 // sub_14083d1a0  name: BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemMagic,CombatMagicCasterStagger>,CombatObject>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
@@ -1938,22 +2219,29 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatInventoryItemMagic_Comb
 
 // sub_14083d470  name: BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemShout,CombatMagicCasterStagger>,CombatObject>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<CombatObject>; the name our header has for it from CommonLib; LE: Create)
 // sub_14083d470: init-guarded 0x50-byte alloc of CombatInventoryItemMagicT; zero fields, bump counter, set vtable.
+namespace {
+// what CreateImpl_CombatInventoryItemShout_CombatMagicCasterStagger makes, on the game heap; layout: Struct_14082fdf0_obj
+struct CombatInventoryItemShout_CombatMagicCasterStaggerObject : GameHeapObject, Struct_14082fdf0_obj {
+    __forceinline CombatInventoryItemShout_CombatMagicCasterStaggerObject() noexcept(false) {
+        unk00 = NiRefObject_vftable;
+        unk08 = 0;
+        _InterlockedIncrement(&(*(volatile long*)&NiRefObject_ms_uiObjects));
+        unk20 = 0;
+        unk28 = 0;
+        unk00 = CombatInventoryItemMagicT_CombatInventoryItemShout_CombatMagicCasterStagger_vftable;
+    }
+    unsigned char rest[0x20];
+};
+static_assert(sizeof(CombatInventoryItemShout_CombatMagicCasterStaggerObject) == 0x50, "CombatInventoryItemShout_CombatMagicCasterStaggerObject size");
+}
+
 CombatObject* BSTDerivedCreator::CreateImpl_CombatInventoryItemShout_CombatMagicCasterStagger() {
     SKD_FN(14083d470);
     // init-guard: run the one-time setup of the memory manager once (2 == done)
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    Struct_14082fdf0_obj* item = (Struct_14082fdf0_obj*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x50, 0, 0);  // src: GUESS (medium)
-    if (!item)
-        return 0;
+    // src: GUESS (medium)
     // first vtable store is overwritten below by the final type's vtable
-    item->unk00 = NiRefObject_vftable;
-    item->unk08 = 0;
-    _InterlockedIncrement(&(*(volatile long*)&NiRefObject_ms_uiObjects));
-    item->unk20 = 0;
-    item->unk28 = 0;
-    item->unk00 = CombatInventoryItemMagicT_CombatInventoryItemShout_CombatMagicCasterStagger_vftable;
-    return (CombatObject*)(item);  // src: GUESS (low)
+    // src: GUESS (low)
+    return (CombatObject*)(Struct_14082fdf0_obj*)new CombatInventoryItemShout_CombatMagicCasterStaggerObject();
 }
 
 // sub_14083d550  name: BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemShout,CombatMagicCasterStagger>,CombatObject>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
@@ -1968,21 +2256,27 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatInventoryItemShout_Comb
 }
 
 // sub_14083d9f0  name: BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemStaff,CombatMagicCasterStagger>,CombatObject>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<CombatObject>; the name our header has for it from CommonLib; LE: Create)
+namespace {
+// what CreateImpl_CombatInventoryItemStaff_CombatMagicCasterStagger makes, on the game heap; layout: Struct_1408300b0_item
+struct CombatInventoryItemStaff_CombatMagicCasterStaggerObject : GameHeapObject, Struct_1408300b0_item {
+    __forceinline CombatInventoryItemStaff_CombatMagicCasterStaggerObject() noexcept(false) {
+        unk00 = NiRefObject_vftable;
+        unk08 = 0;
+        _InterlockedIncrement(&(*(volatile long*)&NiRefObject_ms_uiObjects));
+        unk20 = 0;
+        unk28 = 0;
+        unk00 = CombatInventoryItemMagicT_CombatInventoryItemStaff_CombatMagicCasterStagger_vftable;
+    }
+    unsigned char rest[0x20];
+};
+static_assert(sizeof(CombatInventoryItemStaff_CombatMagicCasterStaggerObject) == 0x50, "CombatInventoryItemStaff_CombatMagicCasterStaggerObject size");
+}
+
 CombatObject* BSTDerivedCreator::CreateImpl_CombatInventoryItemStaff_CombatMagicCasterStagger() {
     SKD_FN(14083d9f0);
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    Struct_1408300b0_item* staffItem = (Struct_1408300b0_item*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x50, 0, 0);  // src: GUESS (medium)
-    if (!staffItem)
-        return 0;
+    // src: GUESS (medium)
     // First vtable write is overwritten below; kept as in the original sequence.
-    staffItem->unk00 = NiRefObject_vftable;
-    staffItem->unk08 = 0;
-    _InterlockedIncrement(&(*(volatile long*)&NiRefObject_ms_uiObjects));
-    staffItem->unk20 = 0;
-    staffItem->unk28 = 0;
-    staffItem->unk00 = CombatInventoryItemMagicT_CombatInventoryItemStaff_CombatMagicCasterStagger_vftable;
-    return (CombatObject*)(staffItem);
+    return (CombatObject*)(Struct_1408300b0_item*)new CombatInventoryItemStaff_CombatMagicCasterStaggerObject();
 }
 
 // sub_14083dad0  name: BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemStaff,CombatMagicCasterStagger>,CombatObject>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
@@ -1996,20 +2290,29 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatInventoryItemStaff_Comb
 
 // sub_14083dfc0  name: BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion,CombatMagicCasterStagger>,CombatObject>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<CombatObject>; the name our header has for it from CommonLib; LE: Create)
 // sub_14083dfc0: init-once guard, allocate 0x50-byte CombatInventoryItemMagicT object from MM singleton, construct fields; returns NULL on failure.
+namespace {
+// what CreateImpl_CombatInventoryItemPotion_CombatMagicCasterStagger makes, on the game heap; layout: Struct_14082fdf0_obj
+struct CombatInventoryItemPotion_CombatMagicCasterStaggerObject : GameHeapObject, Struct_14082fdf0_obj {
+    __forceinline CombatInventoryItemPotion_CombatMagicCasterStaggerObject() noexcept(false) {
+        unk00 = NiRefObject_vftable;
+        unk08 = 0;
+        _InterlockedIncrement(&(*(volatile long*)&NiRefObject_ms_uiObjects));
+        unk20 = 0;
+        unk28 = 0;
+        unk00 = CombatInventoryItemMagicT_CombatInventoryItemPotion_CombatMagicCasterStagger_vftable;
+    }
+    unsigned char rest[0x20];
+};
+static_assert(sizeof(CombatInventoryItemPotion_CombatMagicCasterStaggerObject) == 0x50, "CombatInventoryItemPotion_CombatMagicCasterStaggerObject size");
+}
+
 CombatObject* BSTDerivedCreator::CreateImpl_CombatInventoryItemPotion_CombatMagicCasterStagger() {
     SKD_FN(14083dfc0);
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    Struct_14082fdf0_obj* item = (Struct_14082fdf0_obj*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x50, 0, false);  // src: GUESS (medium) (MemoryManager alloc of 0x50 bytes)
-    if (!item)
-        return 0;
-    item->unk00 = NiRefObject_vftable;
-    item->unk08 = 0;
-    _InterlockedIncrement(&(*(volatile long*)&NiRefObject_ms_uiObjects));  // global object counter
-    item->unk20 = 0;
-    item->unk28 = 0;
-    item->unk00 = CombatInventoryItemMagicT_CombatInventoryItemPotion_CombatMagicCasterStagger_vftable;  // final vtable set after base fields are initialised
-    return (CombatObject*)(item);  // src: GUESS (low)
+    // src: GUESS (medium) (MemoryManager alloc of 0x50 bytes)
+    // global object counter
+    // final vtable set after base fields are initialised
+    // src: GUESS (low)
+    return (CombatObject*)(Struct_14082fdf0_obj*)new CombatInventoryItemPotion_CombatMagicCasterStaggerObject();
 }
 
 // sub_14083e080  name: BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion,CombatMagicCasterStagger>,CombatObject>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
@@ -2024,22 +2327,29 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatInventoryItemPotion_Com
 
 // sub_14083e400  name: BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll,CombatMagicCasterStagger>,CombatObject>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<CombatObject>; the name our header has for it from CommonLib; LE: Create)
 // sub_14083e400: lazy-init MM singleton, allocate 0x50-byte CombatInventoryItemScroll object, construct it (NULL on failure)
+namespace {
+// what CreateImpl_CombatInventoryItemScroll_CombatMagicCasterStagger makes, on the game heap; layout: Struct_140830730_item
+struct CombatInventoryItemScroll_CombatMagicCasterStaggerObject : GameHeapObject, Struct_140830730_item {
+    __forceinline CombatInventoryItemScroll_CombatMagicCasterStaggerObject() noexcept(false) {
+        unk00 = NiRefObject_vftable;
+        unk08 = 0;
+        _InterlockedIncrement(&(*(volatile long*)&NiRefObject_ms_uiObjects));
+        unk20 = 0;
+        unk28 = 0;
+        unk00 = CombatInventoryItemMagicT_CombatInventoryItemScroll_CombatMagicCasterStagger_vftable;
+    }
+    unsigned char rest[0x20];
+};
+static_assert(sizeof(CombatInventoryItemScroll_CombatMagicCasterStaggerObject) == 0x50, "CombatInventoryItemScroll_CombatMagicCasterStaggerObject size");
+}
+
 CombatObject* BSTDerivedCreator::CreateImpl_CombatInventoryItemScroll_CombatMagicCasterStagger() {
     SKD_FN(14083e400);
     // Run the MM one-time init unless the once-flag already reads 2 (done).
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    Struct_140830730_item* item = (Struct_140830730_item*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x50, 0, 0);  // src: GUESS (medium)
-    if (!item)
-        return 0;
+    // src: GUESS (medium)
     // First vtable pointer is set twice: a base-class vtable, then the final one.
-    item->unk00 = NiRefObject_vftable;
-    item->unk08 = 0;
-    _InterlockedIncrement(&(*(volatile long*)&NiRefObject_ms_uiObjects));
-    item->unk20 = 0;
-    item->unk28 = 0;
-    item->unk00 = CombatInventoryItemMagicT_CombatInventoryItemScroll_CombatMagicCasterStagger_vftable;
-    return (CombatObject*)(item);  // src: GUESS (low)
+    // src: GUESS (low)
+    return (CombatObject*)(Struct_140830730_item*)new CombatInventoryItemScroll_CombatMagicCasterStaggerObject();
 }
 
 // sub_14083e640  name: BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll,CombatMagicCasterStagger>,CombatObject>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
@@ -2054,21 +2364,28 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatInventoryItemScroll_Com
 
 // sub_14083f550  name: BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemMagic,CombatMagicCasterDisarm>,CombatObject>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<CombatObject>; the name our header has for it from CommonLib; LE: Create)
 // sub_14083f550: lazily init MM singleton, allocate 0x50-byte object, set NiRefObject then CombatInventoryItemMagicT vtable, refcount=1 (lock inc), zero fields.
+namespace {
+// what CreateImpl_CombatInventoryItemMagic_CombatMagicCasterDisarm makes, on the game heap; layout: Struct_140830d70_obj
+struct CombatInventoryItemMagic_CombatMagicCasterDisarmObject : GameHeapObject, Struct_140830d70_obj {
+    __forceinline CombatInventoryItemMagic_CombatMagicCasterDisarmObject() noexcept(false) {
+        unk00 = NiRefObject_vftable;
+        unk08 = 0;
+        _InterlockedIncrement(&(*(volatile long*)&NiRefObject_ms_uiObjects));
+        unk20 = 0;
+        unk28 = 0;
+        unk00 = CombatInventoryItemMagicT_CombatInventoryItemMagic_CombatMagicCasterDisarm_vftable;
+    }
+    unsigned char rest[0x20];
+};
+static_assert(sizeof(CombatInventoryItemMagic_CombatMagicCasterDisarmObject) == 0x50, "CombatInventoryItemMagic_CombatMagicCasterDisarmObject size");
+}
+
 CombatObject* BSTDerivedCreator::CreateImpl_CombatInventoryItemMagic_CombatMagicCasterDisarm() {
     SKD_FN(14083f550);
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    Struct_140830d70_obj* obj = (Struct_140830d70_obj*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x50, 0, 0);  // src: GUESS (high) allocated object
-    if (!obj)
-        return 0;
+    // src: GUESS (high) allocated object
     // first vtable: base NiRefObject, overwritten below with the derived one
-    obj->unk00 = NiRefObject_vftable;
-    obj->unk08 = 0;
-    _InterlockedIncrement(&(*(volatile long*)&NiRefObject_ms_uiObjects));
-    obj->unk20 = 0;
-    obj->unk28 = 0;
-    obj->unk00 = CombatInventoryItemMagicT_CombatInventoryItemMagic_CombatMagicCasterDisarm_vftable;
-    return (CombatObject*)(obj);  // src: GUESS (low)
+    // src: GUESS (low)
+    return (CombatObject*)(Struct_140830d70_obj*)new CombatInventoryItemMagic_CombatMagicCasterDisarmObject();
 }
 
 // sub_14083f610  name: BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemMagic,CombatMagicCasterDisarm>,CombatObject>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
@@ -2113,22 +2430,28 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatInventoryItemShout_Comb
 }
 
 // sub_140840020  name: BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemStaff,CombatMagicCasterDisarm>,CombatObject>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<CombatObject>; the name our header has for it from CommonLib; LE: Create)
+namespace {
+// what CreateImpl_CombatInventoryItemStaff_CombatMagicCasterDisarm makes, on the game heap; layout: Struct_14082fdf0_obj
+struct CombatInventoryItemStaff_CombatMagicCasterDisarmObject : GameHeapObject, Struct_14082fdf0_obj {
+    __forceinline CombatInventoryItemStaff_CombatMagicCasterDisarmObject() noexcept(false) {
+        unk00 = NiRefObject_vftable;
+        unk08 = 0;
+        _InterlockedIncrement(&(*(volatile long*)&NiRefObject_ms_uiObjects));
+        unk20 = 0;
+        unk28 = 0;
+        unk00 = CombatInventoryItemMagicT_CombatInventoryItemStaff_CombatMagicCasterDisarm_vftable;
+    }
+    unsigned char rest[0x20];
+};
+static_assert(sizeof(CombatInventoryItemStaff_CombatMagicCasterDisarmObject) == 0x50, "CombatInventoryItemStaff_CombatMagicCasterDisarmObject size");
+}
+
 CombatObject* BSTDerivedCreator::CreateImpl_CombatInventoryItemStaff_CombatMagicCasterDisarm() {
     SKD_FN(140840020);
     // one-time init of the memory manager, guarded by (*(volatile int*)&DAT_14369ac98) == 2
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    Struct_14082fdf0_obj* item = (Struct_14082fdf0_obj*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x50, 0, false);  // src: GUESS (medium)
-    if (!item)
-        return 0;
+    // src: GUESS (medium)
     // first vtable store is overwritten below; kept as-is to match the original code
-    item->unk00 = NiRefObject_vftable;
-    item->unk08 = 0;
-    _InterlockedIncrement(&(*(volatile long*)&NiRefObject_ms_uiObjects));
-    item->unk20 = 0;
-    item->unk28 = 0;
-    item->unk00 = CombatInventoryItemMagicT_CombatInventoryItemStaff_CombatMagicCasterDisarm_vftable;
-    return (CombatObject*)(item);
+    return (CombatObject*)(Struct_14082fdf0_obj*)new CombatInventoryItemStaff_CombatMagicCasterDisarmObject();
 }
 
 // sub_140840130  name: BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemStaff,CombatMagicCasterDisarm>,CombatObject>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
@@ -2143,22 +2466,29 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatInventoryItemStaff_Comb
 }
 
 // sub_140840640  name: BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion,CombatMagicCasterDisarm>,CombatObject>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<CombatObject>; the name our header has for it from CommonLib; LE: Create)
+namespace {
+// what CreateImpl_CombatInventoryItemPotion_CombatMagicCasterDisarm makes, on the game heap; layout: Struct_14082fdf0_obj
+struct CombatInventoryItemPotion_CombatMagicCasterDisarmObject : GameHeapObject, Struct_14082fdf0_obj {
+    __forceinline CombatInventoryItemPotion_CombatMagicCasterDisarmObject() noexcept(false) {
+        unk00 = NiRefObject_vftable;
+        unk08 = 0;
+        _InterlockedIncrement(&(*(long*)&NiRefObject_ms_uiObjects));
+        unk20 = 0;
+        unk28 = 0;
+        unk00 = CombatInventoryItemMagicT_CombatInventoryItemPotion_CombatMagicCasterDisarm_vftable;
+    }
+    unsigned char rest[0x20];
+};
+static_assert(sizeof(CombatInventoryItemPotion_CombatMagicCasterDisarmObject) == 0x50, "CombatInventoryItemPotion_CombatMagicCasterDisarmObject size");
+}
+
 CombatObject* BSTDerivedCreator::CreateImpl_CombatInventoryItemPotion_CombatMagicCasterDisarm() {
     SKD_FN(140840640);
     // one-time init of the memory manager, gated by (*(int*)&DAT_14369ac98) == 2
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    Struct_14082fdf0_obj* obj = (Struct_14082fdf0_obj*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x50, 0, 0);  // src: GUESS (medium)
-    if (!obj)
-        return 0;
-    obj->unk00 = NiRefObject_vftable;
-    obj->unk08 = 0;
-    _InterlockedIncrement(&(*(long*)&NiRefObject_ms_uiObjects));  // global object count
-    obj->unk20 = 0;
-    obj->unk28 = 0;
+    // src: GUESS (medium)
+    // global object count
     // vtable pointer is written twice; the second write is the final value
-    obj->unk00 = CombatInventoryItemMagicT_CombatInventoryItemPotion_CombatMagicCasterDisarm_vftable;
-    return (CombatObject*)(obj);
+    return (CombatObject*)(Struct_14082fdf0_obj*)new CombatInventoryItemPotion_CombatMagicCasterDisarmObject();
 }
 
 // sub_140840720  name: BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion,CombatMagicCasterDisarm>,CombatObject>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
@@ -2173,20 +2503,27 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatInventoryItemPotion_Com
 }
 
 // sub_140840bc0  name: BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll,CombatMagicCasterDisarm>,CombatObject>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<CombatObject>; the name our header has for it from CommonLib; LE: Create)
+namespace {
+// what CreateImpl_CombatInventoryItemScroll_CombatMagicCasterDisarm makes, on the game heap; layout: Struct_14082fdf0_obj
+struct CombatInventoryItemScroll_CombatMagicCasterDisarmObject : GameHeapObject, Struct_14082fdf0_obj {
+    __forceinline CombatInventoryItemScroll_CombatMagicCasterDisarmObject() noexcept(false) {
+        unk00 = NiRefObject_vftable;
+        unk08 = 0;
+        _InterlockedIncrement(&(*(long*)&NiRefObject_ms_uiObjects));
+        unk20 = 0;
+        unk28 = 0;
+        unk00 = CombatInventoryItemMagicT_CombatInventoryItemScroll_CombatMagicCasterDisarm_vftable;
+    }
+    unsigned char rest[0x20];
+};
+static_assert(sizeof(CombatInventoryItemScroll_CombatMagicCasterDisarmObject) == 0x50, "CombatInventoryItemScroll_CombatMagicCasterDisarmObject size");
+}
+
 CombatObject* BSTDerivedCreator::CreateImpl_CombatInventoryItemScroll_CombatMagicCasterDisarm() {
     SKD_FN(140840bc0);
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    Struct_14082fdf0_obj* item = (Struct_14082fdf0_obj*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x50, 0, 0);  // src: GUESS (medium)
-    if (!item)
-        return 0;
-    item->unk00 = NiRefObject_vftable;
-    item->unk08 = 0;
-    _InterlockedIncrement(&(*(long*)&NiRefObject_ms_uiObjects));
-    item->unk20 = 0;
-    item->unk28 = 0;
-    item->unk00 = CombatInventoryItemMagicT_CombatInventoryItemScroll_CombatMagicCasterDisarm_vftable;
-    return (CombatObject*)(item);  // src: GUESS (low)
+    // src: GUESS (medium)
+    // src: GUESS (low)
+    return (CombatObject*)(Struct_14082fdf0_obj*)new CombatInventoryItemScroll_CombatMagicCasterDisarmObject();
 }
 
 // sub_140840ca0  name: BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll,CombatMagicCasterDisarm>,CombatObject>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
@@ -2201,21 +2538,28 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatInventoryItemScroll_Com
 }
 
 // sub_140841a30  name: BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemMagic,CombatMagicCasterCloak>,CombatObject>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<CombatObject>; the name our header has for it from CommonLib; LE: Create)
+namespace {
+// what CreateImpl_CombatInventoryItemMagic_CombatMagicCasterCloak makes, on the game heap; layout: Struct_140830d70_obj
+struct CombatInventoryItemMagic_CombatMagicCasterCloakObject : GameHeapObject, Struct_140830d70_obj {
+    __forceinline CombatInventoryItemMagic_CombatMagicCasterCloakObject() noexcept(false) {
+        unk00 = NiRefObject_vftable;
+        unk08 = 0;
+        _InterlockedIncrement(&(*(volatile long*)&NiRefObject_ms_uiObjects));
+        unk20 = 0;
+        unk28 = 0;
+        unk00 = CombatInventoryItemMagicT_CombatInventoryItemMagic_CombatMagicCasterCloak_vftable;
+    }
+    unsigned char rest[0x20];
+};
+static_assert(sizeof(CombatInventoryItemMagic_CombatMagicCasterCloakObject) == 0x50, "CombatInventoryItemMagic_CombatMagicCasterCloakObject size");
+}
+
 CombatObject* BSTDerivedCreator::CreateImpl_CombatInventoryItemMagic_CombatMagicCasterCloak() {
     SKD_FN(140841a30);
-    Struct_140830d70_obj* item;  // src: GUESS (medium) (allocated 0x50-byte object returned to caller)
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    item = (Struct_140830d70_obj*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x50, 0, 0);  // src: GUESS (low)
-    if (!item)
-        return 0;
-    item->unk00 = NiRefObject_vftable;
-    item->unk08 = 0;
-    _InterlockedIncrement(&(*(volatile long*)&NiRefObject_ms_uiObjects));
-    item->unk20 = 0;
-    item->unk28 = 0;
-    item->unk00 = CombatInventoryItemMagicT_CombatInventoryItemMagic_CombatMagicCasterCloak_vftable;
-    return (CombatObject*)(item);  // src: GUESS (low)
+    // src: GUESS (medium) (allocated 0x50-byte object returned to caller)
+    // src: GUESS (low)
+    // src: GUESS (low)
+    return (CombatObject*)(Struct_140830d70_obj*)new CombatInventoryItemMagic_CombatMagicCasterCloakObject();
 }
 
 // sub_140841c20  name: BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemMagic,CombatMagicCasterCloak>,CombatObject>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
@@ -2230,20 +2574,30 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatInventoryItemMagic_Comb
 
 // sub_140841f70  name: BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemShout,CombatMagicCasterCloak>,CombatObject>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<CombatObject>; the name our header has for it from CommonLib; LE: Create)
 // Allocates and initializes a CombatInventoryItemMagicT<Shout,Cloak> object (0x50 bytes); returns null on failure.
+namespace {
+// what CreateImpl_CombatInventoryItemShout_CombatMagicCasterCloak makes, on the game heap; layout: Struct_14082fdf0_obj
+struct CombatInventoryItemShout_CombatMagicCasterCloakObject : GameHeapObject, Struct_14082fdf0_obj {
+    __forceinline CombatInventoryItemShout_CombatMagicCasterCloakObject() noexcept(false) {
+        unk00 = NiRefObject_vftable;
+        unk08 = 0;
+        _InterlockedIncrement(&(*(volatile long*)&NiRefObject_ms_uiObjects));
+        unk20 = 0;
+        unk28 = 0;
+        unk00 = CombatInventoryItemMagicT_CombatInventoryItemShout_CombatMagicCasterCloak_vftable;
+    }
+    unsigned char rest[0x20];
+};
+static_assert(sizeof(CombatInventoryItemShout_CombatMagicCasterCloakObject) == 0x50, "CombatInventoryItemShout_CombatMagicCasterCloakObject size");
+}
+
 CombatObject* BSTDerivedCreator::CreateImpl_CombatInventoryItemShout_CombatMagicCasterCloak() {
     SKD_FN(140841f70);
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    Struct_14082fdf0_obj* item = (Struct_14082fdf0_obj*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x50, 0, false);  // src: GUESS (high) (allocation result, nulls on failure)
-    if (!item)
-        return 0;
-    item->unk00 = NiRefObject_vftable;  // initial vtable
-    item->unk08 = 0;
-    _InterlockedIncrement(&(*(volatile long*)&NiRefObject_ms_uiObjects));  // global object count
-    item->unk20 = 0;
-    item->unk28 = 0;
-    item->unk00 = CombatInventoryItemMagicT_CombatInventoryItemShout_CombatMagicCasterCloak_vftable;  // final vtable
-    return (CombatObject*)(item);  // src: GUESS (low)
+    // src: GUESS (high) (allocation result, nulls on failure)
+    // initial vtable
+    // global object count
+    // final vtable
+    // src: GUESS (low)
+    return (CombatObject*)(Struct_14082fdf0_obj*)new CombatInventoryItemShout_CombatMagicCasterCloakObject();
 }
 
 // sub_140842050  name: BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemShout,CombatMagicCasterCloak>,CombatObject>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
@@ -2259,22 +2613,29 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatInventoryItemShout_Comb
 
 // sub_1408424c0  name: BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemStaff,CombatMagicCasterCloak>,CombatObject>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<CombatObject>; the name our header has for it from CommonLib; LE: Create)
 // sub_1408424c0: lazy-init mm, allocate 0x50-byte CombatInventoryItemMagicT, init fields; returns object or null
+namespace {
+// what CreateImpl_CombatInventoryItemStaff_CombatMagicCasterCloak makes, on the game heap; layout: Struct_14082fdf0_obj
+struct CombatInventoryItemStaff_CombatMagicCasterCloakObject : GameHeapObject, Struct_14082fdf0_obj {
+    __forceinline CombatInventoryItemStaff_CombatMagicCasterCloakObject() noexcept(false) {
+        unk00 = NiRefObject_vftable;
+        unk08 = 0;
+        _InterlockedIncrement(&(*(volatile long*)&NiRefObject_ms_uiObjects));
+        unk20 = 0;
+        unk28 = 0;
+        unk00 = CombatInventoryItemMagicT_CombatInventoryItemStaff_CombatMagicCasterCloak_vftable;
+    }
+    unsigned char rest[0x20];
+};
+static_assert(sizeof(CombatInventoryItemStaff_CombatMagicCasterCloakObject) == 0x50, "CombatInventoryItemStaff_CombatMagicCasterCloakObject size");
+}
+
 CombatObject* BSTDerivedCreator::CreateImpl_CombatInventoryItemStaff_CombatMagicCasterCloak() {
     SKD_FN(1408424c0);
     // one-time init of the memory manager (state 2 = done)
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    Struct_14082fdf0_obj* item = (Struct_14082fdf0_obj*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x50, 0, false);  // src: GUESS (medium)
-    if (!item)
-        return 0;
+    // src: GUESS (medium)
     // first word is the vtable pointer; it is written twice, the second write is the final type
-    item->unk00 = NiRefObject_vftable;
-    item->unk08 = 0;
-    _InterlockedIncrement(&(*(volatile long*)&NiRefObject_ms_uiObjects));
-    item->unk20 = 0;
-    item->unk28 = 0;
-    item->unk00 = CombatInventoryItemMagicT_CombatInventoryItemStaff_CombatMagicCasterCloak_vftable;
-    return (CombatObject*)(item);  // src: GUESS (low)
+    // src: GUESS (low)
+    return (CombatObject*)(Struct_14082fdf0_obj*)new CombatInventoryItemStaff_CombatMagicCasterCloakObject();
 }
 
 // sub_140842590  name: BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemStaff,CombatMagicCasterCloak>,CombatObject>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
@@ -2290,23 +2651,31 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatInventoryItemStaff_Comb
 
 // sub_1408428a0  name: BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion,CombatMagicCasterCloak>,CombatObject>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<CombatObject>; the name our header has for it from CommonLib; LE: Create)
 // sub_1408428a0: lazy MM init, allocate 0x50 bytes, init NiRefObject-derived item (vtbl, rc, counter++), or return null.
+namespace {
+// what CreateImpl_CombatInventoryItemPotion_CombatMagicCasterCloak makes, on the game heap; layout: Struct_14082fdf0_obj
+struct CombatInventoryItemPotion_CombatMagicCasterCloakObject : GameHeapObject, Struct_14082fdf0_obj {
+    __forceinline CombatInventoryItemPotion_CombatMagicCasterCloakObject() noexcept(false) {
+        unk00 = NiRefObject_vftable;
+        unk08 = 0;
+        _InterlockedIncrement(&(*(long*)&NiRefObject_ms_uiObjects));
+        unk20 = nullptr;
+        unk28 = 0;
+        unk00 = CombatInventoryItemMagicT_CombatInventoryItemPotion_CombatMagicCasterCloak_vftable;
+    }
+    unsigned char rest[0x20];
+};
+static_assert(sizeof(CombatInventoryItemPotion_CombatMagicCasterCloakObject) == 0x50, "CombatInventoryItemPotion_CombatMagicCasterCloakObject size");
+}
+
 CombatObject* BSTDerivedCreator::CreateImpl_CombatInventoryItemPotion_CombatMagicCasterCloak() {
     SKD_FN(1408428a0);
     // Lazily initialise the memory manager on first use.
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    Struct_14082fdf0_obj* item = (Struct_14082fdf0_obj*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x50, 0, false);  // src: GUESS (medium) allocated 0x50-byte object
-    if (!item)
-        return nullptr;
+    // src: GUESS (medium) allocated 0x50-byte object
     // Set vtable, zero the counter, bump the global object counter.
-    item->unk00 = NiRefObject_vftable;
-    item->unk08 = 0;  // src: GUESS (low) refcount
-    _InterlockedIncrement(&(*(long*)&NiRefObject_ms_uiObjects));
-    item->unk20 = nullptr;
-    item->unk28 = 0;
+    // src: GUESS (low) refcount
     // Final vtable for the constructed type.
-    item->unk00 = CombatInventoryItemMagicT_CombatInventoryItemPotion_CombatMagicCasterCloak_vftable;
-    return (CombatObject*)(item);  // src: GUESS (low)
+    // src: GUESS (low)
+    return (CombatObject*)(Struct_14082fdf0_obj*)new CombatInventoryItemPotion_CombatMagicCasterCloakObject();
 }
 
 // sub_140842b10  name: BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion,CombatMagicCasterCloak>,CombatObject>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
@@ -2321,22 +2690,29 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatInventoryItemPotion_Com
 }
 
 // sub_140842e10  name: BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll,CombatMagicCasterCloak>,CombatObject>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<CombatObject>; the name our header has for it from CommonLib; LE: Create)
+namespace {
+// what CreateImpl_CombatInventoryItemScroll_CombatMagicCasterCloak makes, on the game heap; layout: Struct_14082fdf0_obj
+struct CombatInventoryItemScroll_CombatMagicCasterCloakObject : GameHeapObject, Struct_14082fdf0_obj {
+    __forceinline CombatInventoryItemScroll_CombatMagicCasterCloakObject() noexcept(false) {
+        unk00 = NiRefObject_vftable;
+        unk08 = 0;
+        _InterlockedIncrement(&(*(volatile long*)&NiRefObject_ms_uiObjects));
+        unk20 = 0;
+        unk28 = 0;
+        unk00 = CombatInventoryItemMagicT_CombatInventoryItemScroll_CombatMagicCasterCloak_vftable;
+    }
+    unsigned char rest[0x20];
+};
+static_assert(sizeof(CombatInventoryItemScroll_CombatMagicCasterCloakObject) == 0x50, "CombatInventoryItemScroll_CombatMagicCasterCloakObject size");
+}
+
 CombatObject* BSTDerivedCreator::CreateImpl_CombatInventoryItemScroll_CombatMagicCasterCloak() {
     SKD_FN(140842e10);
     // Lazily initialise the memory manager once (state 2 means ready).
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    Struct_14082fdf0_obj* item = (Struct_14082fdf0_obj*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x50, 0, false);  // src: GUESS (medium)
-    if (!item)
-        return 0;
+    // src: GUESS (medium)
     // First vtable pointer is set here; the final one overwrites it at the end.
-    item->unk00 = NiRefObject_vftable;
-    item->unk08 = 0;
-    _InterlockedIncrement(&(*(volatile long*)&NiRefObject_ms_uiObjects));
-    item->unk20 = 0;
-    item->unk28 = 0;
-    item->unk00 = CombatInventoryItemMagicT_CombatInventoryItemScroll_CombatMagicCasterCloak_vftable;
-    return (CombatObject*)(item);  // src: GUESS (low)
+    // src: GUESS (low)
+    return (CombatObject*)(Struct_14082fdf0_obj*)new CombatInventoryItemScroll_CombatMagicCasterCloakObject();
 }
 
 // sub_140842eb0  name: BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll,CombatMagicCasterCloak>,CombatObject>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
@@ -2351,24 +2727,31 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatInventoryItemScroll_Com
 }
 
 // sub_140843b20  name: BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemMagic,CombatMagicCasterLight>,CombatObject>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<CombatObject>; the name our header has for it from CommonLib; LE: Create)
+namespace {
+// what CreateImpl_CombatInventoryItemMagic_CombatMagicCasterLight makes, on the game heap; layout: Struct_14082fdf0_obj
+struct CombatInventoryItemMagic_CombatMagicCasterLightObject : GameHeapObject, Struct_14082fdf0_obj {
+    __forceinline CombatInventoryItemMagic_CombatMagicCasterLightObject() noexcept(false) {
+        unk00 = NiRefObject_vftable;
+        unk08 = 0;
+        _InterlockedIncrement(&(*(volatile long*)&NiRefObject_ms_uiObjects));
+        unk20 = 0;
+        unk28 = 0;
+        unk00 = CombatInventoryItemMagicT_CombatInventoryItemMagic_CombatMagicCasterLight_vftable;
+    }
+    unsigned char rest[0x20];
+};
+static_assert(sizeof(CombatInventoryItemMagic_CombatMagicCasterLightObject) == 0x50, "CombatInventoryItemMagic_CombatMagicCasterLightObject size");
+}
+
 CombatObject* BSTDerivedCreator::CreateImpl_CombatInventoryItemMagic_CombatMagicCasterLight() {
     SKD_FN(140843b20);
-    Struct_14082fdf0_obj* item;  // src: GUESS (medium) allocated CombatInventoryItemMagic instance
+    // src: GUESS (medium) allocated CombatInventoryItemMagic instance
     // one-time init of the memory manager singleton (state 2 == ready)
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    item = (Struct_14082fdf0_obj*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x50, 0, 0);  // src: GUESS (low)
-    if (!item)
-        return 0;
+    // src: GUESS (low)
     // first vtable is the NiRefObject base; the derived vtable is installed last
-    item->unk00 = NiRefObject_vftable;
-    item->unk08 = 0;
     // global refcount bump; interlocked so concurrent creators stay consistent
-    _InterlockedIncrement(&(*(volatile long*)&NiRefObject_ms_uiObjects));
-    item->unk20 = 0;
-    item->unk28 = 0;
-    item->unk00 = CombatInventoryItemMagicT_CombatInventoryItemMagic_CombatMagicCasterLight_vftable;
-    return (CombatObject*)(item);  // src: GUESS (low)
+    // src: GUESS (low)
+    return (CombatObject*)(Struct_14082fdf0_obj*)new CombatInventoryItemMagic_CombatMagicCasterLightObject();
 }
 
 // sub_140843d90  name: BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemMagic,CombatMagicCasterLight>,CombatObject>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
@@ -2382,22 +2765,29 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatInventoryItemMagic_Comb
 }
 
 // sub_1408440a0  name: BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemShout,CombatMagicCasterLight>,CombatObject>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<CombatObject>; the name our header has for it from CommonLib; LE: Create)
+namespace {
+// what CreateImpl_CombatInventoryItemShout_CombatMagicCasterLight makes, on the game heap; layout: Struct_14082fdf0_obj
+struct CombatInventoryItemShout_CombatMagicCasterLightObject : GameHeapObject, Struct_14082fdf0_obj {
+    __forceinline CombatInventoryItemShout_CombatMagicCasterLightObject() noexcept(false) {
+        unk00 = NiRefObject_vftable;
+        unk08 = 0;
+        _InterlockedIncrement(&(*(volatile long*)&NiRefObject_ms_uiObjects));
+        unk20 = 0;
+        unk28 = 0;
+        unk00 = CombatInventoryItemMagicT_CombatInventoryItemShout_CombatMagicCasterLight_vftable;
+    }
+    unsigned char rest[0x20];
+};
+static_assert(sizeof(CombatInventoryItemShout_CombatMagicCasterLightObject) == 0x50, "CombatInventoryItemShout_CombatMagicCasterLightObject size");
+}
+
 CombatObject* BSTDerivedCreator::CreateImpl_CombatInventoryItemShout_CombatMagicCasterLight() {
     SKD_FN(1408440a0);
     // lazily initialise the memory manager on first use
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    Struct_14082fdf0_obj* obj = (Struct_14082fdf0_obj*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x50, 0, false);  // src: GUESS (medium)
-    if (!obj)
-        return 0;
-    obj->unk00 = NiRefObject_vftable;
-    obj->unk08 = 0;
-    _InterlockedIncrement(&(*(volatile long*)&NiRefObject_ms_uiObjects));
-    obj->unk20 = 0;
-    obj->unk28 = 0;
+    // src: GUESS (medium)
     // final vtable for the constructed object
-    obj->unk00 = CombatInventoryItemMagicT_CombatInventoryItemShout_CombatMagicCasterLight_vftable;
-    return (CombatObject*)(obj);  // src: GUESS (low)
+    // src: GUESS (low)
+    return (CombatObject*)(Struct_14082fdf0_obj*)new CombatInventoryItemShout_CombatMagicCasterLightObject();
 }
 
 // sub_1408442f0  name: BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemShout,CombatMagicCasterLight>,CombatObject>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
@@ -2411,20 +2801,27 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatInventoryItemShout_Comb
 }
 
 // sub_140844620  name: BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemStaff,CombatMagicCasterLight>,CombatObject>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<CombatObject>; the name our header has for it from CommonLib; LE: Create)
+namespace {
+// what CreateImpl_CombatInventoryItemStaff_CombatMagicCasterLight makes, on the game heap; layout: Struct_140830730_item
+struct CombatInventoryItemStaff_CombatMagicCasterLightObject : GameHeapObject, Struct_140830730_item {
+    __forceinline CombatInventoryItemStaff_CombatMagicCasterLightObject() noexcept(false) {
+        unk00 = NiRefObject_vftable;
+        unk08 = 0;
+        _InterlockedIncrement(&(*(volatile long*)&NiRefObject_ms_uiObjects));
+        unk20 = 0;
+        unk28 = 0;
+        unk00 = CombatInventoryItemMagicT_CombatInventoryItemStaff_CombatMagicCasterLight_vftable;
+    }
+    unsigned char rest[0x20];
+};
+static_assert(sizeof(CombatInventoryItemStaff_CombatMagicCasterLightObject) == 0x50, "CombatInventoryItemStaff_CombatMagicCasterLightObject size");
+}
+
 CombatObject* BSTDerivedCreator::CreateImpl_CombatInventoryItemStaff_CombatMagicCasterLight() {
     SKD_FN(140844620);
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    Struct_140830730_item* item = (Struct_140830730_item*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x50, 0, 0);  // src: GUESS (medium)
-    if (!item)
-        return 0;
-    item->unk00 = NiRefObject_vftable;
-    item->unk08 = 0;
-    _InterlockedIncrement(&(*(volatile long*)&NiRefObject_ms_uiObjects));
-    item->unk20 = 0;
-    item->unk28 = 0;
-    item->unk00 = CombatInventoryItemMagicT_CombatInventoryItemStaff_CombatMagicCasterLight_vftable;
-    return (CombatObject*)(item);  // src: GUESS (low)
+    // src: GUESS (medium)
+    // src: GUESS (low)
+    return (CombatObject*)(Struct_140830730_item*)new CombatInventoryItemStaff_CombatMagicCasterLightObject();
 }
 
 // sub_1408446c0  name: BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemStaff,CombatMagicCasterLight>,CombatObject>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
@@ -2439,22 +2836,29 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatInventoryItemStaff_Comb
 }
 
 // sub_140844b40  name: BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion,CombatMagicCasterLight>,CombatObject>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<CombatObject>; the name our header has for it from CommonLib; LE: Create)
+namespace {
+// what CreateImpl_CombatInventoryItemPotion_CombatMagicCasterLight makes, on the game heap; layout: Struct_1408300b0_item
+struct CombatInventoryItemPotion_CombatMagicCasterLightObject : GameHeapObject, Struct_1408300b0_item {
+    __forceinline CombatInventoryItemPotion_CombatMagicCasterLightObject() noexcept(false) {
+        unk00 = NiRefObject_vftable;
+        unk08 = 0;
+        _InterlockedIncrement(&(*(long*)&NiRefObject_ms_uiObjects));
+        unk20 = 0;
+        unk28 = 0;
+        unk00 = CombatInventoryItemMagicT_CombatInventoryItemPotion_CombatMagicCasterLight_vftable;
+    }
+    unsigned char rest[0x20];
+};
+static_assert(sizeof(CombatInventoryItemPotion_CombatMagicCasterLightObject) == 0x50, "CombatInventoryItemPotion_CombatMagicCasterLightObject size");
+}
+
 CombatObject* BSTDerivedCreator::CreateImpl_CombatInventoryItemPotion_CombatMagicCasterLight() {
     SKD_FN(140844b40);
     // Lazily initialise the memory manager once (2 == initialised).
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    Struct_1408300b0_item* item = (Struct_1408300b0_item*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x50, 0, false);  // src: GUESS (medium)
-    if (!item)
-        return 0;
-    item->unk00 = NiRefObject_vftable;
-    item->unk08 = 0;
+    // src: GUESS (medium)
     // Bump the shared counter for the new item.
-    _InterlockedIncrement(&(*(long*)&NiRefObject_ms_uiObjects));
-    item->unk20 = 0;
-    item->unk28 = 0;
-    item->unk00 = CombatInventoryItemMagicT_CombatInventoryItemPotion_CombatMagicCasterLight_vftable;
-    return (CombatObject*)(item);  // src: GUESS (low)
+    // src: GUESS (low)
+    return (CombatObject*)(Struct_1408300b0_item*)new CombatInventoryItemPotion_CombatMagicCasterLightObject();
 }
 
 // sub_140844c20  name: BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion,CombatMagicCasterLight>,CombatObject>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
@@ -2469,20 +2873,27 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatInventoryItemPotion_Com
 
 // sub_140845020  name: BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll,CombatMagicCasterLight>,CombatObject>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<CombatObject>; the name our header has for it from CommonLib; LE: Create)
 // Allocates and initialises a 0x50-byte CombatInventoryItemMagicT object; returns null on allocation failure.
+namespace {
+// what CreateImpl_CombatInventoryItemScroll_CombatMagicCasterLight makes, on the game heap; layout: Struct_14082fdf0_obj
+struct CombatInventoryItemScroll_CombatMagicCasterLightObject : GameHeapObject, Struct_14082fdf0_obj {
+    __forceinline CombatInventoryItemScroll_CombatMagicCasterLightObject() noexcept(false) {
+        unk00 = NiRefObject_vftable;
+        unk08 = 0;
+        _InterlockedIncrement(&(*(volatile long*)&NiRefObject_ms_uiObjects));
+        unk20 = 0;
+        unk28 = 0;
+        unk00 = CombatInventoryItemMagicT_CombatInventoryItemScroll_CombatMagicCasterLight_vftable;
+    }
+    unsigned char rest[0x20];
+};
+static_assert(sizeof(CombatInventoryItemScroll_CombatMagicCasterLightObject) == 0x50, "CombatInventoryItemScroll_CombatMagicCasterLightObject size");
+}
+
 CombatObject* BSTDerivedCreator::CreateImpl_CombatInventoryItemScroll_CombatMagicCasterLight() {
     SKD_FN(140845020);
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    Struct_14082fdf0_obj* item = (Struct_14082fdf0_obj*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x50, 0, false);  // src: GUESS (medium)
-    if (!item)
-        return 0;
-    item->unk00 = NiRefObject_vftable;
-    item->unk08 = 0;
-    _InterlockedIncrement(&(*(volatile long*)&NiRefObject_ms_uiObjects));
-    item->unk20 = 0;
-    item->unk28 = 0;
-    item->unk00 = CombatInventoryItemMagicT_CombatInventoryItemScroll_CombatMagicCasterLight_vftable;
-    return (CombatObject*)(item);  // src: GUESS (low)
+    // src: GUESS (medium)
+    // src: GUESS (low)
+    return (CombatObject*)(Struct_14082fdf0_obj*)new CombatInventoryItemScroll_CombatMagicCasterLightObject();
 }
 
 // sub_140845140  name: BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll,CombatMagicCasterLight>,CombatObject>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
@@ -2497,20 +2908,28 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatInventoryItemScroll_Com
 }
 
 // sub_140845d60  name: BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemMagic,CombatMagicCasterInvisibility>,CombatObject>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<CombatObject>; the name our header has for it from CommonLib; LE: Create)
+namespace {
+// what CreateImpl_CombatInventoryItemMagic_CombatMagicCasterInvisibility makes, on the game heap; layout: Struct_1408300b0_item
+struct CombatInventoryItemMagic_CombatMagicCasterInvisibilityObject : GameHeapObject, Struct_1408300b0_item {
+    __forceinline CombatInventoryItemMagic_CombatMagicCasterInvisibilityObject() noexcept(false) {
+        unk00 = NiRefObject_vftable;
+        unk08 = 0;
+        _InterlockedIncrement(&(*(long*)&NiRefObject_ms_uiObjects));
+        unk20 = 0;
+        unk28 = 0;
+        unk00 = CombatInventoryItemMagicT_CombatInventoryItemMagic_CombatMagicCasterInvisibility_vftable;
+    }
+    unsigned char rest[0x20];
+};
+static_assert(sizeof(CombatInventoryItemMagic_CombatMagicCasterInvisibilityObject) == 0x50, "CombatInventoryItemMagic_CombatMagicCasterInvisibilityObject size");
+}
+
 CombatObject* BSTDerivedCreator::CreateImpl_CombatInventoryItemMagic_CombatMagicCasterInvisibility() {
     SKD_FN(140845d60);
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    Struct_1408300b0_item* obj = (Struct_1408300b0_item*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x50, 0, false);  // src: GUESS (medium)
-    if (!obj)
-        return 0;
-    obj->unk00 = NiRefObject_vftable;  // initial vtable
-    obj->unk08 = 0;
-    _InterlockedIncrement(&(*(long*)&NiRefObject_ms_uiObjects));
-    obj->unk20 = 0;
-    obj->unk28 = 0;
-    obj->unk00 = CombatInventoryItemMagicT_CombatInventoryItemMagic_CombatMagicCasterInvisibility_vftable;  // final vtable
-    return (CombatObject*)(obj);
+    // src: GUESS (medium)
+    // initial vtable
+    // final vtable
+    return (CombatObject*)(Struct_1408300b0_item*)new CombatInventoryItemMagic_CombatMagicCasterInvisibilityObject();
 }
 
 // sub_140845e40  name: BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemMagic,CombatMagicCasterInvisibility>,CombatObject>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
@@ -2525,20 +2944,27 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatInventoryItemMagic_Comb
 }
 
 // sub_140846240  name: BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemShout,CombatMagicCasterInvisibility>,CombatObject>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<CombatObject>; the name our header has for it from CommonLib; LE: Create)
+namespace {
+// what CreateImpl_CombatInventoryItemShout_CombatMagicCasterInvisibility makes, on the game heap; layout: Struct_14082fdf0_obj
+struct CombatInventoryItemShout_CombatMagicCasterInvisibilityObject : GameHeapObject, Struct_14082fdf0_obj {
+    __forceinline CombatInventoryItemShout_CombatMagicCasterInvisibilityObject() noexcept(false) {
+        unk00 = NiRefObject_vftable;
+        unk08 = 0;
+        _InterlockedIncrement(&(*(long*)&NiRefObject_ms_uiObjects));
+        unk20 = 0;
+        unk28 = 0;
+        unk00 = CombatInventoryItemMagicT_CombatInventoryItemShout_CombatMagicCasterInvisibility_vftable;
+    }
+    unsigned char rest[0x20];
+};
+static_assert(sizeof(CombatInventoryItemShout_CombatMagicCasterInvisibilityObject) == 0x50, "CombatInventoryItemShout_CombatMagicCasterInvisibilityObject size");
+}
+
 CombatObject* BSTDerivedCreator::CreateImpl_CombatInventoryItemShout_CombatMagicCasterInvisibility() {
     SKD_FN(140846240);
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    Struct_14082fdf0_obj* item = (Struct_14082fdf0_obj*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x50, 0, false);  // src: GUESS (medium)
-    if (!item)
-        return 0;
-    item->unk00 = NiRefObject_vftable;
-    item->unk08 = 0;
-    _InterlockedIncrement(&(*(long*)&NiRefObject_ms_uiObjects));
-    item->unk20 = 0;
-    item->unk28 = 0;
-    item->unk00 = CombatInventoryItemMagicT_CombatInventoryItemShout_CombatMagicCasterInvisibility_vftable;
-    return (CombatObject*)(item);  // src: GUESS (low)
+    // src: GUESS (medium)
+    // src: GUESS (low)
+    return (CombatObject*)(Struct_14082fdf0_obj*)new CombatInventoryItemShout_CombatMagicCasterInvisibilityObject();
 }
 
 // sub_140846360  name: BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemShout,CombatMagicCasterInvisibility>,CombatObject>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
@@ -2587,20 +3013,27 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatInventoryItemStaff_Comb
 
 // sub_140846bf0  name: BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion,CombatMagicCasterInvisibility>,CombatObject>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<CombatObject>; the name our header has for it from CommonLib; LE: Create)
 // Allocates and initializes a 0x50-byte CombatInventoryItemMagicT object (NiRefObject base); returns null on alloc failure.
+namespace {
+// what CreateImpl_CombatInventoryItemPotion_CombatMagicCasterInvisibility makes, on the game heap; layout: Struct_1408300b0_item
+struct CombatInventoryItemPotion_CombatMagicCasterInvisibilityObject : GameHeapObject, Struct_1408300b0_item {
+    __forceinline CombatInventoryItemPotion_CombatMagicCasterInvisibilityObject() noexcept(false) {
+        unk00 = NiRefObject_vftable;
+        unk08 = 0;
+        _InterlockedIncrement(&(*(volatile long*)&NiRefObject_ms_uiObjects));
+        unk20 = 0;
+        unk28 = 0;
+        unk00 = CombatInventoryItemMagicT_CombatInventoryItemMagicT_CombatInventoryItemPotion_CombatMagicCas_vftable_2;
+    }
+    unsigned char rest[0x20];
+};
+static_assert(sizeof(CombatInventoryItemPotion_CombatMagicCasterInvisibilityObject) == 0x50, "CombatInventoryItemPotion_CombatMagicCasterInvisibilityObject size");
+}
+
 CombatObject* BSTDerivedCreator::CreateImpl_CombatInventoryItemPotion_CombatMagicCasterInvisibility() {
     SKD_FN(140846bf0);
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    Struct_1408300b0_item* item = (Struct_1408300b0_item*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x50, 0, false);  // src: GUESS (medium)
-    if (!item)
-        return 0;
-    item->unk00 = NiRefObject_vftable;
-    item->unk08 = 0;
-    _InterlockedIncrement(&(*(volatile long*)&NiRefObject_ms_uiObjects));
-    item->unk20 = 0;
-    item->unk28 = 0;
-    item->unk00 = CombatInventoryItemMagicT_CombatInventoryItemMagicT_CombatInventoryItemPotion_CombatMagicCas_vftable_2;
-    return (CombatObject*)(item);  // src: GUESS (low)
+    // src: GUESS (medium)
+    // src: GUESS (low)
+    return (CombatObject*)(Struct_1408300b0_item*)new CombatInventoryItemPotion_CombatMagicCasterInvisibilityObject();
 }
 
 // sub_140846e30  name: BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion,CombatMagicCasterInvisibility>,CombatObject>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
@@ -2614,21 +3047,28 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatInventoryItemPotion_Com
 }
 
 // sub_140847160  name: BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll,CombatMagicCasterInvisibility>,CombatObject>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<CombatObject>; the name our header has for it from CommonLib; LE: Create)
+namespace {
+// what CreateImpl_CombatInventoryItemScroll_CombatMagicCasterInvisibility makes, on the game heap; layout: Struct_14082fdf0_obj
+struct CombatInventoryItemScroll_CombatMagicCasterInvisibilityObject : GameHeapObject, Struct_14082fdf0_obj {
+    __forceinline CombatInventoryItemScroll_CombatMagicCasterInvisibilityObject() noexcept(false) {
+        unk00 = NiRefObject_vftable;
+        unk08 = 0;
+        _InterlockedIncrement(&(*(volatile long*)&NiRefObject_ms_uiObjects));
+        unk20 = 0;
+        unk28 = 0;
+        unk00 = CombatInventoryItemMagicT_CombatInventoryItemMagicT_CombatInventoryItemScroll_CombatMagicCas_vftable_2;
+    }
+    unsigned char rest[0x20];
+};
+static_assert(sizeof(CombatInventoryItemScroll_CombatMagicCasterInvisibilityObject) == 0x50ULL, "CombatInventoryItemScroll_CombatMagicCasterInvisibilityObject size");
+}
+
 CombatObject* BSTDerivedCreator::CreateImpl_CombatInventoryItemScroll_CombatMagicCasterInvisibility() {
     SKD_FN(140847160);
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    Struct_14082fdf0_obj* magicItem = (Struct_14082fdf0_obj*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x50ULL, 0u, false);  // src: GUESS (medium)
-    if (!magicItem)
-        return 0;
+    // src: GUESS (medium)
     // first store is the vtable pointer; the ref count is bumped below and the vtable is set again at the end
-    magicItem->unk00 = NiRefObject_vftable;
-    magicItem->unk08 = 0;
-    _InterlockedIncrement(&(*(volatile long*)&NiRefObject_ms_uiObjects));
-    magicItem->unk20 = 0;
-    magicItem->unk28 = 0;
-    magicItem->unk00 = CombatInventoryItemMagicT_CombatInventoryItemMagicT_CombatInventoryItemScroll_CombatMagicCas_vftable_2;
-    return (CombatObject*)(magicItem);  // src: GUESS (low)
+    // src: GUESS (low)
+    return (CombatObject*)(Struct_14082fdf0_obj*)new CombatInventoryItemScroll_CombatMagicCasterInvisibilityObject();
 }
 
 // sub_140847240  name: BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll,CombatMagicCasterInvisibility>,CombatObject>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
@@ -2644,22 +3084,30 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatInventoryItemScroll_Com
 
 // sub_140847fb0  name: BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemMagic,CombatMagicCasterBoundItem>,CombatObject>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<CombatObject>; the name our header has for it from CommonLib; LE: Create)
 // sub_140847fb0: lazily allocates a 0x50-byte CombatInventoryItemMagic (refcount-bumped), returns it or null.
+namespace {
+// what CreateImpl_CombatInventoryItemMagic_CombatMagicCasterBoundItem makes, on the game heap; layout: Struct_14082fdf0_obj
+struct CombatInventoryItemMagic_CombatMagicCasterBoundItemObject : GameHeapObject, Struct_14082fdf0_obj {
+    __forceinline CombatInventoryItemMagic_CombatMagicCasterBoundItemObject() noexcept(false) {
+        unk00 = NiRefObject_vftable;
+        unk08 = 0;
+        _InterlockedIncrement(&(*(long*)&NiRefObject_ms_uiObjects));
+        unk20 = 0;
+        unk28 = 0;
+        unk00 = CombatInventoryItemMagicT_CombatInventoryItemMagic_CombatMagicCasterBoundItem_vftable;
+    }
+    unsigned char rest[0x20];
+};
+static_assert(sizeof(CombatInventoryItemMagic_CombatMagicCasterBoundItemObject) == 0x50, "CombatInventoryItemMagic_CombatMagicCasterBoundItemObject size");
+}
+
 CombatObject* BSTDerivedCreator::CreateImpl_CombatInventoryItemMagic_CombatMagicCasterBoundItem() {
     SKD_FN(140847fb0);
     // one-time init of the memory manager, guarded by (*(int*)&DAT_14369ac98) == 2
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    Struct_14082fdf0_obj* item = (Struct_14082fdf0_obj*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x50, 0, false);  // src: GUESS (medium)
-    if (!item)
-        return 0;
-    item->unk00 = NiRefObject_vftable;
-    item->unk08 = 0;
+    // src: GUESS (medium)
     // bump the shared refcount for the new item
-    _InterlockedIncrement(&(*(long*)&NiRefObject_ms_uiObjects));
-    item->unk20 = 0;
-    item->unk28 = 0;
-    item->unk00 = CombatInventoryItemMagicT_CombatInventoryItemMagic_CombatMagicCasterBoundItem_vftable;  // final vtable for the item
-    return (CombatObject*)(item);  // src: GUESS (low)
+    // final vtable for the item
+    // src: GUESS (low)
+    return (CombatObject*)(Struct_14082fdf0_obj*)new CombatInventoryItemMagic_CombatMagicCasterBoundItemObject();
 }
 
 // sub_1408481f0  name: BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemMagic,CombatMagicCasterBoundItem>,CombatObject>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
@@ -2674,21 +3122,27 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatInventoryItemMagic_Comb
 }
 
 // sub_140848530  name: BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemShout,CombatMagicCasterBoundItem>,CombatObject>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<CombatObject>; the name our header has for it from CommonLib; LE: Create)
+namespace {
+// what CreateImpl_CombatInventoryItemShout_CombatMagicCasterBoundItem makes, on the game heap; layout: Struct_140830d70_obj
+struct CombatInventoryItemShout_CombatMagicCasterBoundItemObject : GameHeapObject, Struct_140830d70_obj {
+    __forceinline CombatInventoryItemShout_CombatMagicCasterBoundItemObject() noexcept(false) {
+        unk00 = NiRefObject_vftable;
+        unk08 = 0;
+        _InterlockedIncrement(&(*(volatile long*)&NiRefObject_ms_uiObjects));
+        unk20 = 0;
+        unk28 = 0;
+        unk00 = CombatInventoryItemMagicT_CombatInventoryItemShout_CombatMagicCasterBoundItem_vftable;
+    }
+    unsigned char rest[0x20];
+};
+static_assert(sizeof(CombatInventoryItemShout_CombatMagicCasterBoundItemObject) == 0x50, "CombatInventoryItemShout_CombatMagicCasterBoundItemObject size");
+}
+
 CombatObject* BSTDerivedCreator::CreateImpl_CombatInventoryItemShout_CombatMagicCasterBoundItem() {
     SKD_FN(140848530);
     // lazy-init the memory manager once (state 2 = initialised)
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    Struct_140830d70_obj* item = (Struct_140830d70_obj*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x50, 0, 0);  // src: GUESS (medium)
-    if (!item)
-        return 0;
-    item->unk00 = NiRefObject_vftable;
-    item->unk08 = 0;
-    _InterlockedIncrement(&(*(volatile long*)&NiRefObject_ms_uiObjects));
-    item->unk20 = 0;
-    item->unk28 = 0;
-    item->unk00 = CombatInventoryItemMagicT_CombatInventoryItemShout_CombatMagicCasterBoundItem_vftable;
-    return (CombatObject*)(item);
+    // src: GUESS (medium)
+    return (CombatObject*)(Struct_140830d70_obj*)new CombatInventoryItemShout_CombatMagicCasterBoundItemObject();
 }
 
 // sub_1408485d0  name: BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemShout,CombatMagicCasterBoundItem>,CombatObject>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
@@ -2703,20 +3157,28 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatInventoryItemShout_Comb
 
 // sub_140848a70  name: BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemStaff,CombatMagicCasterBoundItem>,CombatObject>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<CombatObject>; the name our header has for it from CommonLib; LE: Create)
 // Allocates and initializes a CombatInventoryItemStaff-style 0x50-byte magic item (NiRefObject base); returns null on alloc failure.
+namespace {
+// what CreateImpl_CombatInventoryItemStaff_CombatMagicCasterBoundItem makes, on the game heap; layout: Struct_1408300b0_item
+struct CombatInventoryItemStaff_CombatMagicCasterBoundItemObject : GameHeapObject, Struct_1408300b0_item {
+    __forceinline CombatInventoryItemStaff_CombatMagicCasterBoundItemObject() noexcept(false) {
+        unk00 = NiRefObject_vftable;
+        unk08 = 0;
+        _InterlockedIncrement(&(*(volatile long*)&NiRefObject_ms_uiObjects));
+        unk20 = 0;
+        unk28 = 0;
+        unk00 = CombatInventoryItemMagicT_CombatInventoryItemStaff_CombatMagicCasterBoundItem_vftable;
+    }
+    unsigned char rest[0x20];
+};
+static_assert(sizeof(CombatInventoryItemStaff_CombatMagicCasterBoundItemObject) == 0x50ULL, "CombatInventoryItemStaff_CombatMagicCasterBoundItemObject size");
+}
+
 CombatObject* BSTDerivedCreator::CreateImpl_CombatInventoryItemStaff_CombatMagicCasterBoundItem() {
     SKD_FN(140848a70);
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    Struct_1408300b0_item* item = (Struct_1408300b0_item*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x50ULL, 0u, false);  // src: GUESS (medium)
-    if (!item)
-        return 0;
-    item->unk00 = NiRefObject_vftable;
-    item->unk08 = 0;
-    _InterlockedIncrement(&(*(volatile long*)&NiRefObject_ms_uiObjects));  // refcount bump on the shared base
-    item->unk20 = 0;
-    item->unk28 = 0;
-    item->unk00 = CombatInventoryItemMagicT_CombatInventoryItemStaff_CombatMagicCasterBoundItem_vftable;
-    return (CombatObject*)(item);  // src: GUESS (low)
+    // src: GUESS (medium)
+    // refcount bump on the shared base
+    // src: GUESS (low)
+    return (CombatObject*)(Struct_1408300b0_item*)new CombatInventoryItemStaff_CombatMagicCasterBoundItemObject();
 }
 
 // sub_140848b50  name: BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemStaff,CombatMagicCasterBoundItem>,CombatObject>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
@@ -2731,20 +3193,28 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatInventoryItemStaff_Comb
 
 // sub_140848e70  name: BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion,CombatMagicCasterBoundItem>,CombatObject>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<CombatObject>; the name our header has for it from CommonLib; LE: Create)
 // sub_140848e70: lazily inits the MM singleton, allocates 0x50 bytes, and builds a refcounted CombatInventoryItemPotion-magic object.
+namespace {
+// what CreateImpl_CombatInventoryItemPotion_CombatMagicCasterBoundItem makes, on the game heap; layout: Struct_14082fdf0_obj
+struct CombatInventoryItemPotion_CombatMagicCasterBoundItemObject : GameHeapObject, Struct_14082fdf0_obj {
+    __forceinline CombatInventoryItemPotion_CombatMagicCasterBoundItemObject() noexcept(false) {
+        unk00 = NiRefObject_vftable;
+        unk08 = 0;
+        _InterlockedIncrement(&(*(long*)&NiRefObject_ms_uiObjects));
+        unk20 = 0;
+        unk28 = 0;
+        unk00 = CombatInventoryItemMagicT_CombatInventoryItemPotion_CombatMagicCasterBoundItem_vftable;
+    }
+    unsigned char rest[0x20];
+};
+static_assert(sizeof(CombatInventoryItemPotion_CombatMagicCasterBoundItemObject) == 0x50, "CombatInventoryItemPotion_CombatMagicCasterBoundItemObject size");
+}
+
 CombatObject* BSTDerivedCreator::CreateImpl_CombatInventoryItemPotion_CombatMagicCasterBoundItem() {
     SKD_FN(140848e70);
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    Struct_14082fdf0_obj* obj = (Struct_14082fdf0_obj*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x50, 0, 0);  // src: GUESS (medium) (allocated 0x50-byte object being built)
-    if (!obj)
-        return 0;
-    obj->unk00 = NiRefObject_vftable;
-    obj->unk08 = 0;
-    _InterlockedIncrement(&(*(long*)&NiRefObject_ms_uiObjects));  // refcount on shared global
-    obj->unk20 = 0;
-    obj->unk28 = 0;
-    obj->unk00 = CombatInventoryItemMagicT_CombatInventoryItemPotion_CombatMagicCasterBoundItem_vftable;
-    return (CombatObject*)(obj);  // src: GUESS (low)
+    // src: GUESS (medium) (allocated 0x50-byte object being built)
+    // refcount on shared global
+    // src: GUESS (low)
+    return (CombatObject*)(Struct_14082fdf0_obj*)new CombatInventoryItemPotion_CombatMagicCasterBoundItemObject();
 }
 
 // sub_140849030  name: BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion,CombatMagicCasterBoundItem>,CombatObject>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
@@ -2759,24 +3229,31 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatInventoryItemPotion_Com
 
 // sub_140849310  name: BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll,CombatMagicCasterBoundItem>,CombatObject>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<CombatObject>; the name our header has for it from CommonLib; LE: Create)
 // sub_140849310: lazy-init MM allocate 0x50 bytes, set vtables, refcount=0, zero fields; returns object or 0.
+namespace {
+// what CreateImpl_CombatInventoryItemScroll_CombatMagicCasterBoundItem makes, on the game heap; layout: Struct_140830730_item
+struct CombatInventoryItemScroll_CombatMagicCasterBoundItemObject : GameHeapObject, Struct_140830730_item {
+    __forceinline CombatInventoryItemScroll_CombatMagicCasterBoundItemObject() noexcept(false) {
+        unk00 = NiRefObject_vftable;
+        unk08 = 0;
+        _InterlockedIncrement(&(*(long*)&NiRefObject_ms_uiObjects));
+        unk20 = 0;
+        unk28 = 0;
+        unk00 = CombatInventoryItemMagicT_CombatInventoryItemScroll_CombatMagicCasterBoundItem_vftable;
+    }
+    unsigned char rest[0x20];
+};
+static_assert(sizeof(CombatInventoryItemScroll_CombatMagicCasterBoundItemObject) == 0x50, "CombatInventoryItemScroll_CombatMagicCasterBoundItemObject size");
+}
+
 CombatObject* BSTDerivedCreator::CreateImpl_CombatInventoryItemScroll_CombatMagicCasterBoundItem() {
     SKD_FN(140849310);
-    Struct_140830730_item* obj;  // src: GUESS (medium) allocated 0x50-byte object
+    // src: GUESS (medium) allocated 0x50-byte object
     // one-time init of the memory manager before first allocation
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    obj = (Struct_140830730_item*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x50, 0, false);  // src: GUESS (low)
-    if (!obj)
-        return 0;
+    // src: GUESS (low)
     // placeholder vtable, replaced below with the final one
-    obj->unk00 = NiRefObject_vftable;
-    obj->unk08 = 0;
-    _InterlockedIncrement(&(*(long*)&NiRefObject_ms_uiObjects));
-    obj->unk20 = 0;
-    obj->unk28 = 0;
     // final vtable pointer
-    obj->unk00 = CombatInventoryItemMagicT_CombatInventoryItemScroll_CombatMagicCasterBoundItem_vftable;
-    return (CombatObject*)(obj);  // src: GUESS (low)
+    // src: GUESS (low)
+    return (CombatObject*)(Struct_140830730_item*)new CombatInventoryItemScroll_CombatMagicCasterBoundItemObject();
 }
 
 // sub_140849550  name: BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll,CombatMagicCasterBoundItem>,CombatObject>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
@@ -2821,20 +3298,27 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatInventoryItemMagic_Comb
 }
 
 // sub_140849b30  name: BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemShout,CombatMagicCasterArmor>,CombatObject>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<CombatObject>; the name our header has for it from CommonLib; LE: Create)
+namespace {
+// what CreateImpl_CombatInventoryItemShout_CombatMagicCasterArmor makes, on the game heap; layout: Struct_1408300b0_item
+struct CombatInventoryItemShout_CombatMagicCasterArmorObject : GameHeapObject, Struct_1408300b0_item {
+    __forceinline CombatInventoryItemShout_CombatMagicCasterArmorObject() noexcept(false) {
+        unk00 = NiRefObject_vftable;
+        unk08 = 0;
+        _InterlockedIncrement(&(*(long*)&NiRefObject_ms_uiObjects));
+        unk20 = 0;
+        unk28 = 0;
+        unk00 = CombatInventoryItemMagicT_CombatInventoryItemShout_CombatMagicCasterArmor_vftable;
+    }
+    unsigned char rest[0x20];
+};
+static_assert(sizeof(CombatInventoryItemShout_CombatMagicCasterArmorObject) == 0x50, "CombatInventoryItemShout_CombatMagicCasterArmorObject size");
+}
+
 CombatObject* BSTDerivedCreator::CreateImpl_CombatInventoryItemShout_CombatMagicCasterArmor() {
     SKD_FN(140849b30);
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    Struct_1408300b0_item* item = (Struct_1408300b0_item*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x50, 0, 0);  // src: GUESS (medium)
-    if (!item)
-        return 0;
-    item->unk00 = NiRefObject_vftable;
-    item->unk08 = 0;
-    _InterlockedIncrement(&(*(long*)&NiRefObject_ms_uiObjects));
-    item->unk20 = 0;
-    item->unk28 = 0;
-    item->unk00 = CombatInventoryItemMagicT_CombatInventoryItemShout_CombatMagicCasterArmor_vftable;
-    return (CombatObject*)(item);  // src: GUESS (low)
+    // src: GUESS (medium)
+    // src: GUESS (low)
+    return (CombatObject*)(Struct_1408300b0_item*)new CombatInventoryItemShout_CombatMagicCasterArmorObject();
 }
 
 // sub_140849bd0  name: BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemShout,CombatMagicCasterArmor>,CombatObject>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
@@ -2847,20 +3331,27 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatInventoryItemShout_Comb
 }
 
 // sub_140849c90  name: BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemStaff,CombatMagicCasterArmor>,CombatObject>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<CombatObject>; the name our header has for it from CommonLib; LE: Create)
+namespace {
+// what CreateImpl_CombatInventoryItemStaff_CombatMagicCasterArmor makes, on the game heap; layout: Struct_140830d70_obj
+struct CombatInventoryItemStaff_CombatMagicCasterArmorObject : GameHeapObject, Struct_140830d70_obj {
+    __forceinline CombatInventoryItemStaff_CombatMagicCasterArmorObject() noexcept(false) {
+        unk00 = NiRefObject_vftable;
+        unk08 = 0;
+        _InterlockedIncrement(&(*(long*)&NiRefObject_ms_uiObjects));
+        unk20 = 0;
+        unk28 = 0;
+        unk00 = CombatInventoryItemMagicT_CombatInventoryItemStaff_CombatMagicCasterArmor_vftable;
+    }
+    unsigned char rest[0x20];
+};
+static_assert(sizeof(CombatInventoryItemStaff_CombatMagicCasterArmorObject) == 0x50, "CombatInventoryItemStaff_CombatMagicCasterArmorObject size");
+}
+
 CombatObject* BSTDerivedCreator::CreateImpl_CombatInventoryItemStaff_CombatMagicCasterArmor() {
     SKD_FN(140849c90);
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    Struct_140830d70_obj* item = (Struct_140830d70_obj*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x50, 0, 0);  // src: GUESS (medium)
-    if (!item)
-        return 0;
-    item->unk00 = NiRefObject_vftable;
-    item->unk08 = 0;
-    _InterlockedIncrement(&(*(long*)&NiRefObject_ms_uiObjects));
-    item->unk20 = 0;
-    item->unk28 = 0;
-    item->unk00 = CombatInventoryItemMagicT_CombatInventoryItemStaff_CombatMagicCasterArmor_vftable;
-    return (CombatObject*)(item);  // src: GUESS (low)
+    // src: GUESS (medium)
+    // src: GUESS (low)
+    return (CombatObject*)(Struct_140830d70_obj*)new CombatInventoryItemStaff_CombatMagicCasterArmorObject();
 }
 
 // sub_140849d30  name: BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemStaff,CombatMagicCasterArmor>,CombatObject>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
@@ -2877,20 +3368,27 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatInventoryItemStaff_Comb
 
 // sub_140849df0  name: BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion,CombatMagicCasterArmor>,CombatObject>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<CombatObject>; the name our header has for it from CommonLib; LE: Create)
 // sub_140849df0: lazy-init MM singleton, allocate 0x50-byte CombatInventoryItemPotion-magic object, init refcount/vtables, return it (or 0).
+namespace {
+// what CreateImpl_CombatInventoryItemPotion_CombatMagicCasterArmor makes, on the game heap; layout: Struct_140830730_item
+struct CombatInventoryItemPotion_CombatMagicCasterArmorObject : GameHeapObject, Struct_140830730_item {
+    __forceinline CombatInventoryItemPotion_CombatMagicCasterArmorObject() noexcept(false) {
+        unk00 = NiRefObject_vftable;
+        unk08 = 0;
+        _InterlockedIncrement((volatile long*)NiRefObject_ms_uiObjects);
+        unk20 = 0;
+        unk28 = 0;
+        unk00 = CombatInventoryItemMagicT_CombatInventoryItemPotion_CombatMagicCasterArmor_vftable;
+    }
+    unsigned char rest[0x20];
+};
+static_assert(sizeof(CombatInventoryItemPotion_CombatMagicCasterArmorObject) == 0x50, "CombatInventoryItemPotion_CombatMagicCasterArmorObject size");
+}
+
 CombatObject* BSTDerivedCreator::CreateImpl_CombatInventoryItemPotion_CombatMagicCasterArmor() {
     SKD_FN(140849df0);
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    Struct_140830730_item* item = (Struct_140830730_item*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x50, 0, false);  // src: GUESS (medium) (0x50-byte object from MemoryManager)
-    if (!item)
-        return 0;
-    item->unk00 = NiRefObject_vftable;
-    item->unk08 = 0;
-    _InterlockedIncrement((volatile long*)NiRefObject_ms_uiObjects);
-    item->unk20 = 0;
-    item->unk28 = 0;
-    item->unk00 = CombatInventoryItemMagicT_CombatInventoryItemPotion_CombatMagicCasterArmor_vftable;
-    return (CombatObject*)(item);  // src: GUESS (low)
+    // src: GUESS (medium) (0x50-byte object from MemoryManager)
+    // src: GUESS (low)
+    return (CombatObject*)(Struct_140830730_item*)new CombatInventoryItemPotion_CombatMagicCasterArmorObject();
 }
 
 // sub_140849e90  name: BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion,CombatMagicCasterArmor>,CombatObject>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
@@ -2905,22 +3403,29 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatInventoryItemPotion_Com
 
 // sub_140849f50  name: BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll,CombatMagicCasterArmor>,CombatObject>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<CombatObject>; the name our header has for it from CommonLib; LE: Create)
 // sub_140849f50: lazily init the MM singleton, allocate 0x50 bytes, and construct a CombatInventoryItemMagicT object (NULL on failure).
+namespace {
+// what CreateImpl_CombatInventoryItemScroll_CombatMagicCasterArmor makes, on the game heap; layout: Struct_1408300b0_item
+struct CombatInventoryItemScroll_CombatMagicCasterArmorObject : GameHeapObject, Struct_1408300b0_item {
+    __forceinline CombatInventoryItemScroll_CombatMagicCasterArmorObject() noexcept(false) {
+        unk00 = NiRefObject_vftable;
+        unk08 = 0;
+        _InterlockedIncrement(&(*(long*)&NiRefObject_ms_uiObjects));
+        unk20 = 0;
+        unk28 = 0;
+        unk00 = CombatInventoryItemMagicT_CombatInventoryItemScroll_CombatMagicCasterArmor_vftable;
+    }
+    unsigned char rest[0x20];
+};
+static_assert(sizeof(CombatInventoryItemScroll_CombatMagicCasterArmorObject) == 0x50, "CombatInventoryItemScroll_CombatMagicCasterArmorObject size");
+}
+
 CombatObject* BSTDerivedCreator::CreateImpl_CombatInventoryItemScroll_CombatMagicCasterArmor() {
     SKD_FN(140849f50);
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    Struct_1408300b0_item* item = (Struct_1408300b0_item*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x50, 0, false);  // src: GUESS (medium) allocated 0x50-byte object
-    if (!item)
-        return 0;
+    // src: GUESS (medium) allocated 0x50-byte object
     // first vtable pointer, then reset fields and bump the global refcount
-    item->unk00 = NiRefObject_vftable;
-    item->unk08 = 0;
-    _InterlockedIncrement(&(*(long*)&NiRefObject_ms_uiObjects));
-    item->unk20 = 0;
-    item->unk28 = 0;
     // final vtable pointer for the constructed type
-    item->unk00 = CombatInventoryItemMagicT_CombatInventoryItemScroll_CombatMagicCasterArmor_vftable;
-    return (CombatObject*)(item);  // src: GUESS (low)
+    // src: GUESS (low)
+    return (CombatObject*)(Struct_1408300b0_item*)new CombatInventoryItemScroll_CombatMagicCasterArmorObject();
 }
 
 // sub_140849ff0  name: BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll,CombatMagicCasterArmor>,CombatObject>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
@@ -2936,24 +3441,31 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatInventoryItemScroll_Com
 }
 
 // sub_14084a290  name: BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemMagic,CombatMagicCasterTargetEffect>,CombatObject>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<CombatObject>; the name our header has for it from CommonLib; LE: Create)
+namespace {
+// what CreateImpl_CombatInventoryItemMagic_CombatMagicCasterTargetEffect makes, on the game heap; layout: Struct_14082fdf0_obj
+struct CombatInventoryItemMagic_CombatMagicCasterTargetEffectObject : GameHeapObject, Struct_14082fdf0_obj {
+    __forceinline CombatInventoryItemMagic_CombatMagicCasterTargetEffectObject() noexcept(false) {
+        unk00 = NiRefObject_vftable;
+        unk08 = 0;
+        _InterlockedIncrement(&(*(volatile long*)&NiRefObject_ms_uiObjects));
+        unk20 = 0;
+        unk28 = 0;
+        unk00 = CombatInventoryItemMagicT_CombatInventoryItemMagic_CombatMagicCasterTargetEffect_vftable;
+    }
+    unsigned char rest[0x20];
+};
+static_assert(sizeof(CombatInventoryItemMagic_CombatMagicCasterTargetEffectObject) == 0x50, "CombatInventoryItemMagic_CombatMagicCasterTargetEffectObject size");
+}
+
 CombatObject* BSTDerivedCreator::CreateImpl_CombatInventoryItemMagic_CombatMagicCasterTargetEffect() {
     SKD_FN(14084a290);
-    Struct_14082fdf0_obj* item;  // src: GUESS (medium)
+    // src: GUESS (medium)
     // lazily initialize the MM allocator once
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    item = (Struct_14082fdf0_obj*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x50, 0, 0);  // src: GUESS (low)
-    if (!item)
-        return 0;
+    // src: GUESS (low)
     // first vtable pointer, then field init
-    item->unk00 = NiRefObject_vftable;
-    item->unk08 = 0;
-    _InterlockedIncrement(&(*(volatile long*)&NiRefObject_ms_uiObjects));
-    item->unk20 = 0;
-    item->unk28 = 0;
     // final vtable pointer for the concrete class
-    item->unk00 = CombatInventoryItemMagicT_CombatInventoryItemMagic_CombatMagicCasterTargetEffect_vftable;
-    return (CombatObject*)(item);  // src: GUESS (low)
+    // src: GUESS (low)
+    return (CombatObject*)(Struct_14082fdf0_obj*)new CombatInventoryItemMagic_CombatMagicCasterTargetEffectObject();
 }
 
 // sub_14084a330  name: BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemMagic,CombatMagicCasterTargetEffect>,CombatObject>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
@@ -2968,20 +3480,28 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatInventoryItemMagic_Comb
 
 // sub_14084a3f0  name: BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemShout,CombatMagicCasterTargetEffect>,CombatObject>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<CombatObject>; the name our header has for it from CommonLib; LE: Create)
 // sub_14084a3f0: allocate and construct a CombatInventoryItemShout-magic item (0x50 bytes); returns null on failure
+namespace {
+// what CreateImpl_CombatInventoryItemShout_CombatMagicCasterTargetEffect makes, on the game heap; layout: Struct_14082fdf0_obj
+struct CombatInventoryItemShout_CombatMagicCasterTargetEffectObject : GameHeapObject, Struct_14082fdf0_obj {
+    __forceinline CombatInventoryItemShout_CombatMagicCasterTargetEffectObject() noexcept(false) {
+        unk00 = NiRefObject_vftable;
+        unk08 = 0;
+        _InterlockedIncrement(&(*(long*)&NiRefObject_ms_uiObjects));
+        unk20 = 0;
+        unk28 = 0;
+        unk00 = CombatInventoryItemMagicT_CombatInventoryItemShout_CombatMagicCasterTargetEffect_vftable;
+    }
+    unsigned char rest[0x20];
+};
+static_assert(sizeof(CombatInventoryItemShout_CombatMagicCasterTargetEffectObject) == 0x50, "CombatInventoryItemShout_CombatMagicCasterTargetEffectObject size");
+}
+
 CombatObject* BSTDerivedCreator::CreateImpl_CombatInventoryItemShout_CombatMagicCasterTargetEffect() {
     SKD_FN(14084a3f0);
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    Struct_14082fdf0_obj* item = (Struct_14082fdf0_obj*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x50, 0, 0);  // src: GUESS (medium) (0x50-byte object from MemoryManager)
-    if (!item)
-        return 0;
-    item->unk00 = NiRefObject_vftable;
-    item->unk08 = 0;
-    _InterlockedIncrement(&(*(long*)&NiRefObject_ms_uiObjects));
-    item->unk20 = 0;
-    item->unk28 = 0;
-    item->unk00 = CombatInventoryItemMagicT_CombatInventoryItemShout_CombatMagicCasterTargetEffect_vftable;  // final vtable for the constructed object
-    return (CombatObject*)(item);  // src: GUESS (low)
+    // src: GUESS (medium) (0x50-byte object from MemoryManager)
+    // final vtable for the constructed object
+    // src: GUESS (low)
+    return (CombatObject*)(Struct_14082fdf0_obj*)new CombatInventoryItemShout_CombatMagicCasterTargetEffectObject();
 }
 
 // sub_14084a490  name: BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemShout,CombatMagicCasterTargetEffect>,CombatObject>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)

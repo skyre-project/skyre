@@ -11,9 +11,11 @@ struct Struct_140346dd0_list {
 };
 static_assert(sizeof(Struct_140346dd0_list) == 0x10, "Struct_140346dd0_list layout");
 }
-extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
+extern "C" void operator_delete_sized(void* block, unsigned long long size) throw(...);  // 1415a743c
 
-extern "C" void* sub_140346dd0(Struct_140346dd0_list* list /* src: GUESS (medium) */, long long (*callback)(void*, long long) /* src: GUESS (medium) */, s64 callbackArg /* src: GUESS (low) */) {
+#include "call_noexcept.h"
+
+extern "C" void sub_140346dd0(Struct_140346dd0_list* list /* src: GUESS (medium) */, long long (*callback)(void*, long long) /* src: GUESS (medium) */, s64 callbackArg /* src: GUESS (low) */) throw(...) {
     Struct_140346dd0_list* node = (Struct_140346dd0_list*)list->unk08;  // src: GUESS (medium)
     Opaque_140346dd0_result* result;  // src: GUESS (low)
     if (node) {
@@ -27,8 +29,8 @@ extern "C" void* sub_140346dd0(Struct_140346dd0_list* list /* src: GUESS (medium
                 Struct_140346dd0_list* head = (Struct_140346dd0_list*)list->unk08;  // src: GUESS (medium)
                 if (head) {
                     // free the owned sub-list before releasing the head node
-                    sub_140346dd0((Struct_140346dd0_list*)list->unk08, 0, 0);
-                    result = (Opaque_140346dd0_result*)(((void* (*)(void*, int))operator_delete_sized)(head, 16));
+                    CallNoexcept(sub_140346dd0, (Struct_140346dd0_list*)list->unk08, nullptr, 0);
+                    operator_delete_sized(head, 16);
                 }
             }
             list->unk08 = node;
@@ -37,5 +39,4 @@ extern "C" void* sub_140346dd0(Struct_140346dd0_list* list /* src: GUESS (medium
     } else {
         list->unk00 = 0;
     }
-    return result;
 }

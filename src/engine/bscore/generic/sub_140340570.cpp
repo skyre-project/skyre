@@ -3,11 +3,11 @@
 #include "types/_A0x865af130__GetVMConditionalVariableValueFunc.h"
 #include <windows.h>
 
-extern "C" void BSFixedString_Release(void* str);  // 140eb1100
-extern "C" void BSScript_IForEachScriptObjectFunctor_dtor(void* a);  // 141496d90
-extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
+extern "C" void BSFixedString_Release(void* str) throw(...);  // 140eb1100
+extern "C" void BSScript_IForEachScriptObjectFunctor_dtor(void* a) throw(...);  // 141496d90
+extern "C" void operator_delete_sized(void*, unsigned long long) throw(...);  // 1415a743c
 
-extern "C" _A0x865af130__GetVMConditionalVariableValueFunc* sub_140340570(_A0x865af130__GetVMConditionalVariableValueFunc* self /* src: GUESS (medium) */, char flags /* src: GUESS (low) */) {
+extern "C" _A0x865af130__GetVMConditionalVariableValueFunc* sub_140340570(_A0x865af130__GetVMConditionalVariableValueFunc* self /* src: GUESS (medium) */, unsigned int flags /* src: GUESS (low) */) {
     // +0x18 sub-object is torn down first via BSFixedString::Release (sub_140eb1100)
     BSFixedString_Release(&self->variableName);
     BSScript_IForEachScriptObjectFunctor_dtor(self);  // src: GUESS (low)

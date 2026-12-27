@@ -468,99 +468,99 @@ struct BSTDerivedCreator : public IBSTCreator {
     SKD_METHOD BSTDerivedCreator* DeletingDtor_WeaponLeftSwingHandler(unsigned int flags /* src: GUESS (medium) */); // sub_1407d3640
     SKD_METHOD BSTDerivedCreator* DeletingDtor_WeaponRightSwingHandler(unsigned int flags /* src: GUESS (medium) */); // sub_1407d3670
     SKD_METHOD BSTDerivedCreator* DeletingDtor_ZeroPitchHandler(unsigned int deleteFlags /* src: GUESS (medium) */); // sub_1407d36a0
-    SKD_METHOD ActionActivateDoneHandler* CreateImpl_ActionActivateDoneHandler(); // sub_1407d48a0
-    SKD_METHOD AddRagdollHandler* CreateImpl_AddRagdollHandler(); // sub_1407d4900
-    SKD_METHOD AllowRotationHandler* CreateImpl_AllowRotationHandler(); // sub_1407d4960
-    SKD_METHOD AnimatedCameraDeltaStartHandler* CreateImpl_AnimatedCameraDeltaStartHandler(); // sub_1407d49c0
-    SKD_METHOD AnimatedCameraEndHandler* CreateImpl_AnimatedCameraEndHandler(); // sub_1407d4a20
-    SKD_METHOD AnimatedCameraStartHandler* CreateImpl_AnimatedCameraStartHandler(); // sub_1407d4a80
-    SKD_METHOD AnimationDrivenHandler* CreateImpl_AnimationDrivenHandler(); // sub_1407d4ae0
-    SKD_METHOD AnimationObjectDrawHandler* CreateImpl_AnimationObjectDrawHandler(); // sub_1407d4b40
-    SKD_METHOD AnimationObjectLoadHandler* CreateImpl_AnimationObjectLoadHandler(); // sub_1407d4ba0
-    SKD_METHOD AnticipateAttackHandler* CreateImpl_AnticipateAttackHandler(); // sub_1407d4c00
-    SKD_METHOD ArrowAttachHandler* CreateImpl_ArrowAttachHandler(); // sub_1407d4c60
-    SKD_METHOD ArrowDetachHandler* CreateImpl_ArrowDetachHandler(); // sub_1407d4cc0
-    SKD_METHOD ArrowReleaseHandler* CreateImpl_ArrowReleaseHandler(); // sub_1407d4d20
-    SKD_METHOD AttackStopHandler* CreateImpl_AttackStopHandler(); // sub_1407d4d80
-    SKD_METHOD AttackWinEndHandler* CreateImpl_AttackWinEndHandler(); // sub_1407d4de0
-    SKD_METHOD AttackWinStartHandler* CreateImpl_AttackWinStartHandler(); // sub_1407d4e40
-    SKD_METHOD BedEnterHandler* CreateImpl_BedEnterHandler(); // sub_1407d4ea0
-    SKD_METHOD BedFurnitureExitHandler* CreateImpl_BedFurnitureExitHandler(); // sub_1407d4f00
-    SKD_METHOD BowDrawnHandler* CreateImpl_BowDrawnHandler(); // sub_1407d4f60
-    SKD_METHOD BowReleaseHandler* CreateImpl_BowReleaseHandler(); // sub_1407d4fc0
-    SKD_METHOD void* CreateImpl_BowZoomStartHandler();  // sub_1407d5020
-    SKD_METHOD void* CreateImpl_BowZoomStopHandler();   // sub_1407d5080
+    __declspec(noinline) ActionActivateDoneHandler* CreateImpl_ActionActivateDoneHandler(); // sub_1407d48a0
+    __declspec(noinline) AddRagdollHandler* CreateImpl_AddRagdollHandler(); // sub_1407d4900
+    __declspec(noinline) AllowRotationHandler* CreateImpl_AllowRotationHandler(); // sub_1407d4960
+    __declspec(noinline) AnimatedCameraDeltaStartHandler* CreateImpl_AnimatedCameraDeltaStartHandler(); // sub_1407d49c0
+    __declspec(noinline) AnimatedCameraEndHandler* CreateImpl_AnimatedCameraEndHandler(); // sub_1407d4a20
+    __declspec(noinline) AnimatedCameraStartHandler* CreateImpl_AnimatedCameraStartHandler(); // sub_1407d4a80
+    __declspec(noinline) AnimationDrivenHandler* CreateImpl_AnimationDrivenHandler(); // sub_1407d4ae0
+    __declspec(noinline) AnimationObjectDrawHandler* CreateImpl_AnimationObjectDrawHandler(); // sub_1407d4b40
+    __declspec(noinline) AnimationObjectLoadHandler* CreateImpl_AnimationObjectLoadHandler(); // sub_1407d4ba0
+    __declspec(noinline) AnticipateAttackHandler* CreateImpl_AnticipateAttackHandler(); // sub_1407d4c00
+    __declspec(noinline) ArrowAttachHandler* CreateImpl_ArrowAttachHandler(); // sub_1407d4c60
+    __declspec(noinline) ArrowDetachHandler* CreateImpl_ArrowDetachHandler(); // sub_1407d4cc0
+    __declspec(noinline) ArrowReleaseHandler* CreateImpl_ArrowReleaseHandler(); // sub_1407d4d20
+    __declspec(noinline) AttackStopHandler* CreateImpl_AttackStopHandler(); // sub_1407d4d80
+    __declspec(noinline) AttackWinEndHandler* CreateImpl_AttackWinEndHandler(); // sub_1407d4de0
+    __declspec(noinline) AttackWinStartHandler* CreateImpl_AttackWinStartHandler(); // sub_1407d4e40
+    __declspec(noinline) BedEnterHandler* CreateImpl_BedEnterHandler(); // sub_1407d4ea0
+    __declspec(noinline) BedFurnitureExitHandler* CreateImpl_BedFurnitureExitHandler(); // sub_1407d4f00
+    __declspec(noinline) BowDrawnHandler* CreateImpl_BowDrawnHandler(); // sub_1407d4f60
+    __declspec(noinline) BowReleaseHandler* CreateImpl_BowReleaseHandler(); // sub_1407d4fc0
+    __declspec(noinline) void* CreateImpl_BowZoomStartHandler();  // sub_1407d5020
+    __declspec(noinline) void* CreateImpl_BowZoomStopHandler();   // sub_1407d5080
     SKD_METHOD CameraOverrideStartHandler* CreateImpl_CameraOverrideStartHandler(); // sub_1407d50e0
     SKD_METHOD void* CreateImpl_CameraOverrideStopHandler(); // sub_1407d5140
     SKD_METHOD void* CreateImpl_CameraShakeHandler();   // sub_1407d51a0
-    SKD_METHOD void* CreateImpl_ChairEnterHandler();    // sub_1407d5200
-    SKD_METHOD ChairFurnitureExitHandler* CreateImpl_ChairFurnitureExitHandler(); // sub_1407d5260
-    SKD_METHOD DeathEmoteHandler* CreateImpl_DeathEmoteHandler(); // sub_1407d52c0
-    SKD_METHOD DeathStopHandler* CreateImpl_DeathStopHandler(); // sub_1407d5320
-    SKD_METHOD DecapitateHandler* CreateImpl_DecapitateHandler(); // sub_1407d5380
-    SKD_METHOD DisableCharacterBumperHandler* CreateImpl_DisableCharacterBumperHandler(); // sub_1407d53e0
+    __declspec(noinline) void* CreateImpl_ChairEnterHandler();    // sub_1407d5200
+    __declspec(noinline) ChairFurnitureExitHandler* CreateImpl_ChairFurnitureExitHandler(); // sub_1407d5260
+    __declspec(noinline) DeathEmoteHandler* CreateImpl_DeathEmoteHandler(); // sub_1407d52c0
+    __declspec(noinline) DeathStopHandler* CreateImpl_DeathStopHandler(); // sub_1407d5320
+    __declspec(noinline) DecapitateHandler* CreateImpl_DecapitateHandler(); // sub_1407d5380
+    __declspec(noinline) DisableCharacterBumperHandler* CreateImpl_DisableCharacterBumperHandler(); // sub_1407d53e0
     SKD_METHOD BSTDerivedCreator* CreateImpl_DisableCharacterPitchHandler(); // sub_1407d5440
-    SKD_METHOD EnableCharacterBumperHandler* CreateImpl_EnableCharacterBumperHandler(); // sub_1407d54a0
-    SKD_METHOD EnableCharacterPitchHandler* CreateImpl_EnableCharacterPitchHandler(); // sub_1407d5500
-    SKD_METHOD EndSummonAnimationHandler* CreateImpl_EndSummonAnimationHandler(); // sub_1407d5560
-    SKD_METHOD ExitCartBeginHandler* CreateImpl_ExitCartBeginHandler(); // sub_1407d55c0
-    SKD_METHOD ExitCartEndHandler* CreateImpl_ExitCartEndHandler(); // sub_1407d5620
-    SKD_METHOD FlightActionEndHandler* CreateImpl_FlightActionEndHandler(); // sub_1407d5680
-    SKD_METHOD FlightActionEntryEndHandler* CreateImpl_FlightActionEntryEndHandler(); // sub_1407d56e0
+    __declspec(noinline) EnableCharacterBumperHandler* CreateImpl_EnableCharacterBumperHandler(); // sub_1407d54a0
+    __declspec(noinline) EnableCharacterPitchHandler* CreateImpl_EnableCharacterPitchHandler(); // sub_1407d5500
+    __declspec(noinline) EndSummonAnimationHandler* CreateImpl_EndSummonAnimationHandler(); // sub_1407d5560
+    __declspec(noinline) ExitCartBeginHandler* CreateImpl_ExitCartBeginHandler(); // sub_1407d55c0
+    __declspec(noinline) ExitCartEndHandler* CreateImpl_ExitCartEndHandler(); // sub_1407d5620
+    __declspec(noinline) FlightActionEndHandler* CreateImpl_FlightActionEndHandler(); // sub_1407d5680
+    __declspec(noinline) FlightActionEntryEndHandler* CreateImpl_FlightActionEntryEndHandler(); // sub_1407d56e0
     SKD_METHOD void* CreateImpl_FlightActionGrabHandler(); // sub_1407d5740
-    SKD_METHOD FlightActionHandler* CreateImpl_FlightActionHandler(); // sub_1407d57a0
-    SKD_METHOD FlightActionReleaseHandler* CreateImpl_FlightActionReleaseHandler(); // sub_1407d5800
+    __declspec(noinline) FlightActionHandler* CreateImpl_FlightActionHandler(); // sub_1407d57a0
+    __declspec(noinline) FlightActionReleaseHandler* CreateImpl_FlightActionReleaseHandler(); // sub_1407d5800
     SKD_METHOD void* CreateImpl_FlightCrashLandStartHandler(); // sub_1407d5860
-    SKD_METHOD FlightCruisingHandler* CreateImpl_FlightCruisingHandler(); // sub_1407d58c0
-    SKD_METHOD FlightHoveringHandler* CreateImpl_FlightHoveringHandler(); // sub_1407d5920
-    SKD_METHOD FlightLandEndHandler* CreateImpl_FlightLandEndHandler(); // sub_1407d5980
-    SKD_METHOD FlightLandHandler* CreateImpl_FlightLandHandler(); // sub_1407d59e0
-    SKD_METHOD FlightLandingHandler* CreateImpl_FlightLandingHandler(); // sub_1407d5a40
-    SKD_METHOD FlightPerchingHandler* CreateImpl_FlightPerchingHandler(); // sub_1407d5aa0
-    SKD_METHOD FlightTakeOffHandler* CreateImpl_FlightTakeOffHandler(); // sub_1407d5b00
-    SKD_METHOD GetUpEndHandler* CreateImpl_GetUpEndHandler(); // sub_1407d5b60
-    SKD_METHOD GetUpStartHandler* CreateImpl_GetUpStartHandler(); // sub_1407d5bc0
-    SKD_METHOD HeadTrackingOffHandler* CreateImpl_HeadTrackingOffHandler(); // sub_1407d5c20
-    SKD_METHOD HeadTrackingOnHandler* CreateImpl_HeadTrackingOnHandler(); // sub_1407d5c80
-    SKD_METHOD HitFrameHandler* CreateImpl_HitFrameHandler(); // sub_1407d5ce0
-    SKD_METHOD IdleDialogueEnterHandler* CreateImpl_IdleDialogueEnterHandler(); // sub_1407d5d40
-    SKD_METHOD IdleDialogueExitHandler* CreateImpl_IdleDialogueExitHandler(); // sub_1407d5da0
-    SKD_METHOD InterruptCastHandler* CreateImpl_InterruptCastHandler(); // sub_1407d5e00
-    SKD_METHOD JumpAnimEventHandler* CreateImpl_JumpAnimEventHandler(); // sub_1407d5e60
-    SKD_METHOD KillActorHandler* CreateImpl_KillActorHandler(); // sub_1407d5ec0
-    SKD_METHOD KillMoveEndHandler* CreateImpl_KillMoveEndHandler(); // sub_1407d5f20
-    SKD_METHOD KillMoveStartHandler* CreateImpl_KillMoveStartHandler(); // sub_1407d5f80
-    SKD_METHOD LeftHandSpellCastHandler* CreateImpl_LeftHandSpellCastHandler(); // sub_1407d5fe0
-    SKD_METHOD LeftHandSpellFireHandler* CreateImpl_LeftHandSpellFireHandler(); // sub_1407d6040
-    SKD_METHOD void* CreateImpl_MTStateHandler();       // sub_1407d60a0
-    SKD_METHOD MotionDrivenHandler* CreateImpl_MotionDrivenHandler(); // sub_1407d6100
-    SKD_METHOD MountDismountEndHandler* CreateImpl_MountDismountEndHandler(); // sub_1407d6160
-    SKD_METHOD NPCAttachHandler* CreateImpl_NPCAttachHandler(); // sub_1407d61c0
-    SKD_METHOD NPCDetachHandler* CreateImpl_NPCDetachHandler(); // sub_1407d6220
-    SKD_METHOD PairedStopHandler* CreateImpl_PairedStopHandler(); // sub_1407d6280
-    SKD_METHOD PickNewIdleHandler* CreateImpl_PickNewIdleHandler(); // sub_1407d62e0
-    SKD_METHOD PitchOverrideEndHandler* CreateImpl_PitchOverrideEndHandler(); // sub_1407d6340
-    SKD_METHOD PitchOverrideStartHandler* CreateImpl_PitchOverrideStartHandler(); // sub_1407d63a0
-    SKD_METHOD PlayerBedEnterHandler* CreateImpl_PlayerBedEnterHandler(); // sub_1407d6400
-    SKD_METHOD PlayerChairEnterHandler* CreateImpl_PlayerChairEnterHandler(); // sub_1407d6460
-    SKD_METHOD PlayerFurnitureExitHandler* CreateImpl_PlayerFurnitureExitHandler(); // sub_1407d64c0
+    __declspec(noinline) FlightCruisingHandler* CreateImpl_FlightCruisingHandler(); // sub_1407d58c0
+    __declspec(noinline) FlightHoveringHandler* CreateImpl_FlightHoveringHandler(); // sub_1407d5920
+    __declspec(noinline) FlightLandEndHandler* CreateImpl_FlightLandEndHandler(); // sub_1407d5980
+    __declspec(noinline) FlightLandHandler* CreateImpl_FlightLandHandler(); // sub_1407d59e0
+    __declspec(noinline) FlightLandingHandler* CreateImpl_FlightLandingHandler(); // sub_1407d5a40
+    __declspec(noinline) FlightPerchingHandler* CreateImpl_FlightPerchingHandler(); // sub_1407d5aa0
+    __declspec(noinline) FlightTakeOffHandler* CreateImpl_FlightTakeOffHandler(); // sub_1407d5b00
+    __declspec(noinline) GetUpEndHandler* CreateImpl_GetUpEndHandler(); // sub_1407d5b60
+    __declspec(noinline) GetUpStartHandler* CreateImpl_GetUpStartHandler(); // sub_1407d5bc0
+    __declspec(noinline) HeadTrackingOffHandler* CreateImpl_HeadTrackingOffHandler(); // sub_1407d5c20
+    __declspec(noinline) HeadTrackingOnHandler* CreateImpl_HeadTrackingOnHandler(); // sub_1407d5c80
+    __declspec(noinline) HitFrameHandler* CreateImpl_HitFrameHandler(); // sub_1407d5ce0
+    __declspec(noinline) IdleDialogueEnterHandler* CreateImpl_IdleDialogueEnterHandler(); // sub_1407d5d40
+    __declspec(noinline) IdleDialogueExitHandler* CreateImpl_IdleDialogueExitHandler(); // sub_1407d5da0
+    __declspec(noinline) InterruptCastHandler* CreateImpl_InterruptCastHandler(); // sub_1407d5e00
+    __declspec(noinline) JumpAnimEventHandler* CreateImpl_JumpAnimEventHandler(); // sub_1407d5e60
+    __declspec(noinline) KillActorHandler* CreateImpl_KillActorHandler(); // sub_1407d5ec0
+    __declspec(noinline) KillMoveEndHandler* CreateImpl_KillMoveEndHandler(); // sub_1407d5f20
+    __declspec(noinline) KillMoveStartHandler* CreateImpl_KillMoveStartHandler(); // sub_1407d5f80
+    __declspec(noinline) LeftHandSpellCastHandler* CreateImpl_LeftHandSpellCastHandler(); // sub_1407d5fe0
+    __declspec(noinline) LeftHandSpellFireHandler* CreateImpl_LeftHandSpellFireHandler(); // sub_1407d6040
+    __declspec(noinline) void* CreateImpl_MTStateHandler();       // sub_1407d60a0
+    __declspec(noinline) MotionDrivenHandler* CreateImpl_MotionDrivenHandler(); // sub_1407d6100
+    __declspec(noinline) MountDismountEndHandler* CreateImpl_MountDismountEndHandler(); // sub_1407d6160
+    __declspec(noinline) NPCAttachHandler* CreateImpl_NPCAttachHandler(); // sub_1407d61c0
+    __declspec(noinline) NPCDetachHandler* CreateImpl_NPCDetachHandler(); // sub_1407d6220
+    __declspec(noinline) PairedStopHandler* CreateImpl_PairedStopHandler(); // sub_1407d6280
+    __declspec(noinline) PickNewIdleHandler* CreateImpl_PickNewIdleHandler(); // sub_1407d62e0
+    __declspec(noinline) PitchOverrideEndHandler* CreateImpl_PitchOverrideEndHandler(); // sub_1407d6340
+    __declspec(noinline) PitchOverrideStartHandler* CreateImpl_PitchOverrideStartHandler(); // sub_1407d63a0
+    __declspec(noinline) PlayerBedEnterHandler* CreateImpl_PlayerBedEnterHandler(); // sub_1407d6400
+    __declspec(noinline) PlayerChairEnterHandler* CreateImpl_PlayerChairEnterHandler(); // sub_1407d6460
+    __declspec(noinline) PlayerFurnitureExitHandler* CreateImpl_PlayerFurnitureExitHandler(); // sub_1407d64c0
     SKD_METHOD void* CreateImpl_RagdollStartHandler();  // sub_1407d6520
-    SKD_METHOD void* CreateImpl_RecoilStopHandler();    // sub_1407d6580
-    SKD_METHOD RemoveRagdollHandler* CreateImpl_RemoveRagdollHandler(); // sub_1407d65e0
-    SKD_METHOD RightHandSpellCastHandler* CreateImpl_RightHandSpellCastHandler(); // sub_1407d6640
-    SKD_METHOD RightHandSpellFireHandler* CreateImpl_RightHandSpellFireHandler(); // sub_1407d66a0
-    SKD_METHOD RightHandWeaponDrawHandler* CreateImpl_RightHandWeaponDrawHandler(); // sub_1407d6700
-    SKD_METHOD RightHandWeaponSheatheHandler* CreateImpl_RightHandWeaponSheatheHandler(); // sub_1407d6760
-    SKD_METHOD StaggeredStopHandler* CreateImpl_StaggeredStopHandler(); // sub_1407d67c0
-    SKD_METHOD StopMountCameraHandler* CreateImpl_StopMountCameraHandler(); // sub_1407d6820
-    SKD_METHOD VampireFeedEndHandler* CreateImpl_UseStimpakHandler(); // sub_1407d6880
-    SKD_METHOD VoiceSpellCastHandler* CreateImpl_VoiceSpellCastHandler(); // sub_1407d68e0
-    SKD_METHOD VoiceSpellFireHandler* CreateImpl_VoiceSpellFireHandler(); // sub_1407d6940
-    SKD_METHOD WeaponBeginDrawRightHandler* CreateImpl_WeaponBeginDrawRightHandler(); // sub_1407d69a0
-    SKD_METHOD WeaponBeginSheatheRightHandler* CreateImpl_WeaponBeginSheatheRightHandler(); // sub_1407d6a00
-    SKD_METHOD WeaponLeftSwingHandler* CreateImpl_WeaponLeftSwingHandler(); // sub_1407d6a60
-    SKD_METHOD WeaponRightSwingHandler* CreateImpl_WeaponRightSwingHandler(); // sub_1407d6ac0
-    SKD_METHOD ZeroPitchHandler* CreateImpl_ZeroPitchHandler(); // sub_1407d6b20
+    __declspec(noinline) void* CreateImpl_RecoilStopHandler();    // sub_1407d6580
+    __declspec(noinline) RemoveRagdollHandler* CreateImpl_RemoveRagdollHandler(); // sub_1407d65e0
+    __declspec(noinline) RightHandSpellCastHandler* CreateImpl_RightHandSpellCastHandler(); // sub_1407d6640
+    __declspec(noinline) RightHandSpellFireHandler* CreateImpl_RightHandSpellFireHandler(); // sub_1407d66a0
+    __declspec(noinline) RightHandWeaponDrawHandler* CreateImpl_RightHandWeaponDrawHandler(); // sub_1407d6700
+    __declspec(noinline) RightHandWeaponSheatheHandler* CreateImpl_RightHandWeaponSheatheHandler(); // sub_1407d6760
+    __declspec(noinline) StaggeredStopHandler* CreateImpl_StaggeredStopHandler(); // sub_1407d67c0
+    __declspec(noinline) StopMountCameraHandler* CreateImpl_StopMountCameraHandler(); // sub_1407d6820
+    __declspec(noinline) VampireFeedEndHandler* CreateImpl_UseStimpakHandler(); // sub_1407d6880
+    __declspec(noinline) VoiceSpellCastHandler* CreateImpl_VoiceSpellCastHandler(); // sub_1407d68e0
+    __declspec(noinline) VoiceSpellFireHandler* CreateImpl_VoiceSpellFireHandler(); // sub_1407d6940
+    __declspec(noinline) WeaponBeginDrawRightHandler* CreateImpl_WeaponBeginDrawRightHandler(); // sub_1407d69a0
+    __declspec(noinline) WeaponBeginSheatheRightHandler* CreateImpl_WeaponBeginSheatheRightHandler(); // sub_1407d6a00
+    __declspec(noinline) WeaponLeftSwingHandler* CreateImpl_WeaponLeftSwingHandler(); // sub_1407d6a60
+    __declspec(noinline) WeaponRightSwingHandler* CreateImpl_WeaponRightSwingHandler(); // sub_1407d6ac0
+    __declspec(noinline) ZeroPitchHandler* CreateImpl_ZeroPitchHandler(); // sub_1407d6b20
     SKD_METHOD BShkNonTransformController* Create_BGShkMatFadeController(); // sub_1407db450
     SKD_METHOD BSTDerivedCreator* DeletingDtor_BGShkMatFadeController(unsigned int deleteFlags /* src: GUESS (medium) */); // sub_1407db4e0
     SKD_METHOD CombatObject* CreateImpl_CombatAimController(); // sub_140809780
@@ -761,153 +761,153 @@ struct BSTDerivedCreator : public IBSTCreator {
     SKD_METHOD BSTDerivedCreator* DeletingDtor_MovementMessagePathFailed(unsigned int flags /* src: GUESS (high) */); // sub_1412374e0
     SKD_METHOD CombatObject* CreateImpl_CombatInventoryItemStaff_CombatMagicCasterTargetEffect(); // sub_14082fdf0
     SKD_METHOD BSTDerivedCreator* DeletingDtor_CombatInventoryItemStaff_CombatMagicCasterTargetEffect(unsigned int flags /* src: GUESS (high) */); // sub_14082fe90
-    SKD_METHOD CombatObject* CreateImpl_CombatInventoryItemPotion_CombatMagicCasterTargetEffect(); // sub_14082ff50
+    __declspec(noinline) CombatObject* CreateImpl_CombatInventoryItemPotion_CombatMagicCasterTargetEffect(); // sub_14082ff50
     SKD_METHOD BSTDerivedCreator* DeletingDtor_CombatInventoryItemPotion_CombatMagicCasterTargetEffect(unsigned int deleteFlags /* src: GUESS (medium) */); // sub_14082fff0
-    SKD_METHOD CombatObject* CreateImpl_CombatInventoryItemScroll_CombatMagicCasterTargetEffect(); // sub_1408300b0
+    __declspec(noinline) CombatObject* CreateImpl_CombatInventoryItemScroll_CombatMagicCasterTargetEffect(); // sub_1408300b0
     SKD_METHOD BSTDerivedCreator* DeletingDtor_CombatInventoryItemScroll_CombatMagicCasterTargetEffect(unsigned int flags /* src: GUESS (medium) */); // sub_140830180
-    SKD_METHOD CombatObject* CreateImpl_CombatInventoryItemMagic_CombatMagicCasterReanimate(); // sub_140830430
+    __declspec(noinline) CombatObject* CreateImpl_CombatInventoryItemMagic_CombatMagicCasterReanimate(); // sub_140830430
     SKD_METHOD BSTDerivedCreator* DeletingDtor_CombatInventoryItemMagic_CombatMagicCasterReanimate(unsigned int flags /* src: GUESS (low) */); // sub_1408304d0
-    SKD_METHOD CombatObject* CreateImpl_CombatInventoryItemShout_CombatMagicCasterReanimate(); // sub_140830590
+    __declspec(noinline) CombatObject* CreateImpl_CombatInventoryItemShout_CombatMagicCasterReanimate(); // sub_140830590
     SKD_METHOD BSTDerivedCreator* DeletingDtor_CombatInventoryItemShout_CombatMagicCasterReanimate(unsigned int flags /* src: GUESS (medium) */); // sub_140830630
-    SKD_METHOD CombatObject* CreateImpl_CombatInventoryItemStaff_CombatMagicCasterReanimate(); // sub_140830730
+    __declspec(noinline) CombatObject* CreateImpl_CombatInventoryItemStaff_CombatMagicCasterReanimate(); // sub_140830730
     SKD_METHOD BSTDerivedCreator* DeletingDtor_CombatInventoryItemStaff_CombatMagicCasterReanimate(unsigned int flags); // sub_1408307d0
-    SKD_METHOD CombatObject* CreateImpl_CombatInventoryItemPotion_CombatMagicCasterReanimate(); // sub_140830890
+    __declspec(noinline) CombatObject* CreateImpl_CombatInventoryItemPotion_CombatMagicCasterReanimate(); // sub_140830890
     SKD_METHOD BSTDerivedCreator* DeletingDtor_CombatInventoryItemPotion_CombatMagicCasterReanimate(unsigned int flags /* src: GUESS (medium) */); // sub_140830930
-    SKD_METHOD CombatObject* CreateImpl_CombatInventoryItemScroll_CombatMagicCasterReanimate(); // sub_1408309f0
+    __declspec(noinline) CombatObject* CreateImpl_CombatInventoryItemScroll_CombatMagicCasterReanimate(); // sub_1408309f0
     SKD_METHOD BSTDerivedCreator* DeletingDtor_CombatInventoryItemScroll_CombatMagicCasterReanimate(unsigned int flags /* src: GUESS (medium) */); // sub_140830aa0
-    SKD_METHOD CombatObject* CreateImpl_CombatInventoryItemMagic_CombatMagicCasterParalyze(); // sub_140830d70
+    __declspec(noinline) CombatObject* CreateImpl_CombatInventoryItemMagic_CombatMagicCasterParalyze(); // sub_140830d70
     SKD_METHOD BSTDerivedCreator* DeletingDtor_CombatInventoryItemMagic_CombatMagicCasterParalyze(unsigned int flags /* src: GUESS (medium) */); // sub_140830e10
-    SKD_METHOD CombatObject* CreateImpl_CombatInventoryItemShout_CombatMagicCasterParalyze(); // sub_140830ed0
+    __declspec(noinline) CombatObject* CreateImpl_CombatInventoryItemShout_CombatMagicCasterParalyze(); // sub_140830ed0
     SKD_METHOD BSTDerivedCreator* DeletingDtor_CombatInventoryItemShout_CombatMagicCasterParalyze(unsigned int flags); // sub_140830f70
-    SKD_METHOD CombatObject* CreateImpl_CombatInventoryItemStaff_CombatMagicCasterParalyze(); // sub_140831070
+    __declspec(noinline) CombatObject* CreateImpl_CombatInventoryItemStaff_CombatMagicCasterParalyze(); // sub_140831070
     SKD_METHOD BSTDerivedCreator* DeletingDtor_CombatInventoryItemStaff_CombatMagicCasterParalyze(unsigned int flags /* src: GUESS (medium) */); // sub_140831110
-    SKD_METHOD CombatObject* CreateImpl_CombatInventoryItemPotion_CombatMagicCasterParalyze(); // sub_1408311d0
+    __declspec(noinline) CombatObject* CreateImpl_CombatInventoryItemPotion_CombatMagicCasterParalyze(); // sub_1408311d0
     SKD_METHOD BSTDerivedCreator* DeletingDtor_CombatInventoryItemPotion_CombatMagicCasterParalyze(unsigned int flags /* src: GUESS (high) */); // sub_140831270
-    SKD_METHOD CombatObject* CreateImpl_CombatInventoryItemScroll_CombatMagicCasterParalyze(); // sub_140831330
+    __declspec(noinline) CombatObject* CreateImpl_CombatInventoryItemScroll_CombatMagicCasterParalyze(); // sub_140831330
     SKD_METHOD BSTDerivedCreator* DeletingDtor_CombatInventoryItemScroll_CombatMagicCasterParalyze(unsigned int flags /* src: GUESS (medium) */); // sub_1408313d0
-    SKD_METHOD CombatObject* CreateImpl_CombatInventoryItemMagic_CombatMagicCasterOffensive(); // sub_140831770
+    __declspec(noinline) CombatObject* CreateImpl_CombatInventoryItemMagic_CombatMagicCasterOffensive(); // sub_140831770
     SKD_METHOD BSTDerivedCreator* DeletingDtor_CombatInventoryItemMagic_CombatMagicCasterOffensive(unsigned int flags /* src: GUESS (high) */); // sub_140831870
-    SKD_METHOD CombatObject* CreateImpl_CombatInventoryItemMagic_CombatMagicCasterScript(); // sub_140831900
+    __declspec(noinline) CombatObject* CreateImpl_CombatInventoryItemMagic_CombatMagicCasterScript(); // sub_140831900
     SKD_METHOD BSTDerivedCreator* DeletingDtor_CombatInventoryItemMagic_CombatMagicCasterScript(unsigned int flags); // sub_1408319d0
-    SKD_METHOD CombatObject* CreateImpl_CombatInventoryItemShout_CombatMagicCasterOffensive(); // sub_140831a60
+    __declspec(noinline) CombatObject* CreateImpl_CombatInventoryItemShout_CombatMagicCasterOffensive(); // sub_140831a60
     SKD_METHOD BSTDerivedCreator* DeletingDtor_CombatInventoryItemShout_CombatMagicCasterOffensive(unsigned int deleteFlags /* src: GUESS (medium) */); // sub_140831b30
-    SKD_METHOD CombatObject* CreateImpl_CombatInventoryItemShout_CombatMagicCasterScript(); // sub_140831bc0
+    __declspec(noinline) CombatObject* CreateImpl_CombatInventoryItemShout_CombatMagicCasterScript(); // sub_140831bc0
     SKD_METHOD BSTDerivedCreator* DeletingDtor_CombatInventoryItemShout_CombatMagicCasterScript(unsigned int deleteFlags /* src: GUESS (medium) */); // sub_140831c90
-    SKD_METHOD CombatObject* CreateImpl_CombatInventoryItemStaff_CombatMagicCasterOffensive(); // sub_140831d20
+    __declspec(noinline) CombatObject* CreateImpl_CombatInventoryItemStaff_CombatMagicCasterOffensive(); // sub_140831d20
     SKD_METHOD BSTDerivedCreator* DeletingDtor_CombatInventoryItemStaff_CombatMagicCasterOffensive(unsigned int flags /* src: GUESS (medium) */); // sub_140831df0
-    SKD_METHOD CombatObject* CreateImpl_CombatInventoryItemStaff_CombatMagicCasterScript(); // sub_140831ea0
+    __declspec(noinline) CombatObject* CreateImpl_CombatInventoryItemStaff_CombatMagicCasterScript(); // sub_140831ea0
     SKD_METHOD BSTDerivedCreator* DeletingDtor_CombatInventoryItemStaff_CombatMagicCasterScript(unsigned int flag /* src: GUESS (medium) */); // sub_140831f90
-    SKD_METHOD CombatObject* CreateImpl_CombatInventoryItemPotion_CombatMagicCasterOffensive(); // sub_140832020
+    __declspec(noinline) CombatObject* CreateImpl_CombatInventoryItemPotion_CombatMagicCasterOffensive(); // sub_140832020
     SKD_METHOD BSTDerivedCreator* DeletingDtor_CombatInventoryItemPotion_CombatMagicCasterOffensive(unsigned int deleteFlags /* src: GUESS (medium) */); // sub_1408320f0
-    SKD_METHOD CombatObject* CreateImpl_CombatInventoryItemPotion_CombatMagicCasterScript(); // sub_140832180
+    __declspec(noinline) CombatObject* CreateImpl_CombatInventoryItemPotion_CombatMagicCasterScript(); // sub_140832180
     SKD_METHOD BSTDerivedCreator* DeletingDtor_CombatInventoryItemPotion_CombatMagicCasterScript(unsigned int flags /* src: GUESS (medium) */); // sub_140832250
-    SKD_METHOD CombatObject* CreateImpl_CombatInventoryItemScroll_CombatMagicCasterOffensive(); // sub_1408322e0
+    __declspec(noinline) CombatObject* CreateImpl_CombatInventoryItemScroll_CombatMagicCasterOffensive(); // sub_1408322e0
     SKD_METHOD BSTDerivedCreator* DeletingDtor_CombatInventoryItemScroll_CombatMagicCasterOffensive(unsigned int flags /* src: GUESS (medium) */); // sub_1408323b0
-    SKD_METHOD CombatObject* CreateImpl_CombatInventoryItemScroll_CombatMagicCasterScript(); // sub_140832440
+    __declspec(noinline) CombatObject* CreateImpl_CombatInventoryItemScroll_CombatMagicCasterScript(); // sub_140832440
     SKD_METHOD BSTDerivedCreator* DeletingDtor_CombatInventoryItemScroll_CombatMagicCasterScript(unsigned int flags /* src: GUESS (high) */); // sub_140832510
-    SKD_METHOD CombatObject* CreateImpl_CombatInventoryItemMagic_CombatMagicCasterWard(); // sub_140832820
+    __declspec(noinline) CombatObject* CreateImpl_CombatInventoryItemMagic_CombatMagicCasterWard(); // sub_140832820
     SKD_METHOD BSTDerivedCreator* DeletingDtor_CombatInventoryItemMagic_CombatMagicCasterWard(unsigned int deleteFlags /* src: GUESS (medium) */); // sub_1408328f0
-    SKD_METHOD CombatObject* CreateImpl_CombatInventoryItemShout_CombatMagicCasterWard(); // sub_1408329c0
+    __declspec(noinline) CombatObject* CreateImpl_CombatInventoryItemShout_CombatMagicCasterWard(); // sub_1408329c0
     SKD_METHOD BSTDerivedCreator* DeletingDtor_CombatInventoryItemShout_CombatMagicCasterWard(unsigned int flags /* src: GUESS (medium) */); // sub_140832a60
-    SKD_METHOD CombatObject* CreateImpl_CombatInventoryItemStaff_CombatMagicCasterWard(); // sub_140838890
+    __declspec(noinline) CombatObject* CreateImpl_CombatInventoryItemStaff_CombatMagicCasterWard(); // sub_140838890
     SKD_METHOD BSTDerivedCreator* DeletingDtor_CombatInventoryItemStaff_CombatMagicCasterWard(unsigned int deleteFlags /* src: GUESS (high) */); // sub_140838930
-    SKD_METHOD CombatObject* CreateImpl_CombatInventoryItemPotion_CombatMagicCasterWard(); // sub_140838f30
+    __declspec(noinline) CombatObject* CreateImpl_CombatInventoryItemPotion_CombatMagicCasterWard(); // sub_140838f30
     SKD_METHOD BSTDerivedCreator* DeletingDtor_CombatInventoryItemPotion_CombatMagicCasterWard(unsigned int deleteFlags /* src: GUESS (high) */); // sub_1408394d0
-    SKD_METHOD CombatObject* CreateImpl_CombatInventoryItemScroll_CombatMagicCasterWard(); // sub_14083b110
+    __declspec(noinline) CombatObject* CreateImpl_CombatInventoryItemScroll_CombatMagicCasterWard(); // sub_14083b110
     SKD_METHOD BSTDerivedCreator* DeletingDtor_CombatInventoryItemScroll_CombatMagicCasterWard(unsigned int flags /* src: GUESS (high) */); // sub_14083b1b0
-    SKD_METHOD CombatObject* CreateImpl_CombatInventoryItemMagic_CombatMagicCasterRestore(); // sub_14083b450
+    __declspec(noinline) CombatObject* CreateImpl_CombatInventoryItemMagic_CombatMagicCasterRestore(); // sub_14083b450
     SKD_METHOD BSTDerivedCreator* DeletingDtor_CombatInventoryItemMagic_CombatMagicCasterRestore(unsigned int flags /* src: GUESS (medium) */); // sub_14083b4f0
-    SKD_METHOD CombatObject* CreateImpl_CombatInventoryItemShout_CombatMagicCasterRestore(); // sub_14083b5b0
+    __declspec(noinline) CombatObject* CreateImpl_CombatInventoryItemShout_CombatMagicCasterRestore(); // sub_14083b5b0
     SKD_METHOD BSTDerivedCreator* DeletingDtor_CombatInventoryItemShout_CombatMagicCasterRestore(unsigned int flags /* src: GUESS (medium) */); // sub_14083b650
-    SKD_METHOD CombatObject* CreateImpl_CombatInventoryItemStaff_CombatMagicCasterRestore(); // sub_14083b710
+    __declspec(noinline) CombatObject* CreateImpl_CombatInventoryItemStaff_CombatMagicCasterRestore(); // sub_14083b710
     SKD_METHOD BSTDerivedCreator* DeletingDtor_CombatInventoryItemStaff_CombatMagicCasterRestore(unsigned int deleteFlags /* src: GUESS (medium) */); // sub_14083b7b0
-    SKD_METHOD CombatObject* CreateImpl_CombatInventoryItemPotion_CombatMagicCasterRestore(); // sub_14083b870
+    __declspec(noinline) CombatObject* CreateImpl_CombatInventoryItemPotion_CombatMagicCasterRestore(); // sub_14083b870
     SKD_METHOD BSTDerivedCreator* DeletingDtor_CombatInventoryItemPotion_CombatMagicCasterRestore(unsigned int flags /* src: GUESS (medium) */); // sub_14083b910
-    SKD_METHOD CombatObject* CreateImpl_CombatInventoryItemScroll_CombatMagicCasterRestore(); // sub_14083ba70
+    __declspec(noinline) CombatObject* CreateImpl_CombatInventoryItemScroll_CombatMagicCasterRestore(); // sub_14083ba70
     SKD_METHOD BSTDerivedCreator* DeletingDtor_CombatInventoryItemScroll_CombatMagicCasterRestore(unsigned int freeSelf /* src: GUESS (medium) */); // sub_14083bb10
-    SKD_METHOD CombatObject* CreateImpl_CombatInventoryItemMagic_CombatMagicCasterSummon(); // sub_14083be70
+    __declspec(noinline) CombatObject* CreateImpl_CombatInventoryItemMagic_CombatMagicCasterSummon(); // sub_14083be70
     SKD_METHOD BSTDerivedCreator* DeletingDtor_CombatInventoryItemMagic_CombatMagicCasterSummon(unsigned int flags /* src: GUESS (medium) */); // sub_14083bf10
-    SKD_METHOD CombatObject* CreateImpl_CombatInventoryItemShout_CombatMagicCasterSummon(); // sub_14083bfd0
+    __declspec(noinline) CombatObject* CreateImpl_CombatInventoryItemShout_CombatMagicCasterSummon(); // sub_14083bfd0
     SKD_METHOD BSTDerivedCreator* DeletingDtor_CombatInventoryItemShout_CombatMagicCasterSummon(unsigned int flags /* src: GUESS (medium) */); // sub_14083c070
-    SKD_METHOD CombatObject* CreateImpl_CombatInventoryItemStaff_CombatMagicCasterSummon(); // sub_14083c130
+    __declspec(noinline) CombatObject* CreateImpl_CombatInventoryItemStaff_CombatMagicCasterSummon(); // sub_14083c130
     SKD_METHOD BSTDerivedCreator* DeletingDtor_CombatInventoryItemStaff_CombatMagicCasterSummon(unsigned int deleteFlags /* src: GUESS (medium) */); // sub_14083c1d0
-    SKD_METHOD CombatObject* CreateImpl_CombatInventoryItemPotion_CombatMagicCasterSummon(); // sub_14083c290
+    __declspec(noinline) CombatObject* CreateImpl_CombatInventoryItemPotion_CombatMagicCasterSummon(); // sub_14083c290
     SKD_METHOD BSTDerivedCreator* DeletingDtor_CombatInventoryItemPotion_CombatMagicCasterSummon(unsigned int flags /* src: GUESS (medium) */); // sub_14083c330
-    SKD_METHOD CombatObject* CreateImpl_CombatInventoryItemScroll_CombatMagicCasterSummon(); // sub_14083c3f0
+    __declspec(noinline) CombatObject* CreateImpl_CombatInventoryItemScroll_CombatMagicCasterSummon(); // sub_14083c3f0
     SKD_METHOD BSTDerivedCreator* DeletingDtor_CombatInventoryItemScroll_CombatMagicCasterSummon(unsigned int freeMemory /* src: GUESS (medium) */); // sub_14083c490
-    SKD_METHOD CombatObject* CreateImpl_CombatInventoryItemMagic_CombatMagicCasterStagger(); // sub_14083cf30
+    __declspec(noinline) CombatObject* CreateImpl_CombatInventoryItemMagic_CombatMagicCasterStagger(); // sub_14083cf30
     SKD_METHOD BSTDerivedCreator* DeletingDtor_CombatInventoryItemMagic_CombatMagicCasterStagger(unsigned int flags /* src: GUESS (medium) */); // sub_14083d1a0
-    SKD_METHOD CombatObject* CreateImpl_CombatInventoryItemShout_CombatMagicCasterStagger(); // sub_14083d470
+    __declspec(noinline) CombatObject* CreateImpl_CombatInventoryItemShout_CombatMagicCasterStagger(); // sub_14083d470
     SKD_METHOD BSTDerivedCreator* DeletingDtor_CombatInventoryItemShout_CombatMagicCasterStagger(unsigned int flags /* src: GUESS (high) */); // sub_14083d550
-    SKD_METHOD CombatObject* CreateImpl_CombatInventoryItemStaff_CombatMagicCasterStagger(); // sub_14083d9f0
+    __declspec(noinline) CombatObject* CreateImpl_CombatInventoryItemStaff_CombatMagicCasterStagger(); // sub_14083d9f0
     SKD_METHOD BSTDerivedCreator* DeletingDtor_CombatInventoryItemStaff_CombatMagicCasterStagger(unsigned int flags /* src: GUESS (medium) */); // sub_14083dad0
-    SKD_METHOD CombatObject* CreateImpl_CombatInventoryItemPotion_CombatMagicCasterStagger(); // sub_14083dfc0
+    __declspec(noinline) CombatObject* CreateImpl_CombatInventoryItemPotion_CombatMagicCasterStagger(); // sub_14083dfc0
     SKD_METHOD BSTDerivedCreator* DeletingDtor_CombatInventoryItemPotion_CombatMagicCasterStagger(unsigned int flags /* src: GUESS (low) */); // sub_14083e080
-    SKD_METHOD CombatObject* CreateImpl_CombatInventoryItemScroll_CombatMagicCasterStagger(); // sub_14083e400
+    __declspec(noinline) CombatObject* CreateImpl_CombatInventoryItemScroll_CombatMagicCasterStagger(); // sub_14083e400
     SKD_METHOD BSTDerivedCreator* DeletingDtor_CombatInventoryItemScroll_CombatMagicCasterStagger(unsigned int flags /* src: GUESS (medium) */); // sub_14083e640
-    SKD_METHOD CombatObject* CreateImpl_CombatInventoryItemMagic_CombatMagicCasterDisarm(); // sub_14083f550
+    __declspec(noinline) CombatObject* CreateImpl_CombatInventoryItemMagic_CombatMagicCasterDisarm(); // sub_14083f550
     SKD_METHOD BSTDerivedCreator* DeletingDtor_CombatInventoryItemMagic_CombatMagicCasterDisarm(unsigned int flags /* src: GUESS (medium) */); // sub_14083f610
     SKD_METHOD long long CreateImpl_CombatInventoryItemShout_CombatMagicCasterDisarm(); // sub_14083fa80
     SKD_METHOD BSTDerivedCreator* DeletingDtor_CombatInventoryItemShout_CombatMagicCasterDisarm(unsigned int flags /* src: GUESS (medium) */); // sub_14083fc90
-    SKD_METHOD CombatObject* CreateImpl_CombatInventoryItemStaff_CombatMagicCasterDisarm(); // sub_140840020
+    __declspec(noinline) CombatObject* CreateImpl_CombatInventoryItemStaff_CombatMagicCasterDisarm(); // sub_140840020
     SKD_METHOD BSTDerivedCreator* DeletingDtor_CombatInventoryItemStaff_CombatMagicCasterDisarm(unsigned int deleteFlags /* src: GUESS (medium) */); // sub_140840130
-    SKD_METHOD CombatObject* CreateImpl_CombatInventoryItemPotion_CombatMagicCasterDisarm(); // sub_140840640
+    __declspec(noinline) CombatObject* CreateImpl_CombatInventoryItemPotion_CombatMagicCasterDisarm(); // sub_140840640
     SKD_METHOD BSTDerivedCreator* DeletingDtor_CombatInventoryItemPotion_CombatMagicCasterDisarm(unsigned int deleteFlags /* src: GUESS (medium) */); // sub_140840720
-    SKD_METHOD CombatObject* CreateImpl_CombatInventoryItemScroll_CombatMagicCasterDisarm(); // sub_140840bc0
+    __declspec(noinline) CombatObject* CreateImpl_CombatInventoryItemScroll_CombatMagicCasterDisarm(); // sub_140840bc0
     SKD_METHOD BSTDerivedCreator* DeletingDtor_CombatInventoryItemScroll_CombatMagicCasterDisarm(unsigned int flags /* src: GUESS (medium) */); // sub_140840ca0
-    SKD_METHOD CombatObject* CreateImpl_CombatInventoryItemMagic_CombatMagicCasterCloak(); // sub_140841a30
+    __declspec(noinline) CombatObject* CreateImpl_CombatInventoryItemMagic_CombatMagicCasterCloak(); // sub_140841a30
     SKD_METHOD BSTDerivedCreator* DeletingDtor_CombatInventoryItemMagic_CombatMagicCasterCloak(unsigned int flags); // sub_140841c20
-    SKD_METHOD CombatObject* CreateImpl_CombatInventoryItemShout_CombatMagicCasterCloak(); // sub_140841f70
+    __declspec(noinline) CombatObject* CreateImpl_CombatInventoryItemShout_CombatMagicCasterCloak(); // sub_140841f70
     SKD_METHOD BSTDerivedCreator* DeletingDtor_CombatInventoryItemShout_CombatMagicCasterCloak(unsigned int flags /* src: GUESS (medium) */); // sub_140842050
-    SKD_METHOD CombatObject* CreateImpl_CombatInventoryItemStaff_CombatMagicCasterCloak(); // sub_1408424c0
+    __declspec(noinline) CombatObject* CreateImpl_CombatInventoryItemStaff_CombatMagicCasterCloak(); // sub_1408424c0
     SKD_METHOD BSTDerivedCreator* DeletingDtor_CombatInventoryItemStaff_CombatMagicCasterCloak(unsigned int flags /* src: GUESS (low) */); // sub_140842590
-    SKD_METHOD CombatObject* CreateImpl_CombatInventoryItemPotion_CombatMagicCasterCloak(); // sub_1408428a0
+    __declspec(noinline) CombatObject* CreateImpl_CombatInventoryItemPotion_CombatMagicCasterCloak(); // sub_1408428a0
     SKD_METHOD BSTDerivedCreator* DeletingDtor_CombatInventoryItemPotion_CombatMagicCasterCloak(unsigned int deleteFlags /* src: GUESS (medium) */); // sub_140842b10
-    SKD_METHOD CombatObject* CreateImpl_CombatInventoryItemScroll_CombatMagicCasterCloak(); // sub_140842e10
+    __declspec(noinline) CombatObject* CreateImpl_CombatInventoryItemScroll_CombatMagicCasterCloak(); // sub_140842e10
     SKD_METHOD BSTDerivedCreator* DeletingDtor_CombatInventoryItemScroll_CombatMagicCasterCloak(unsigned int flags /* src: GUESS (high) */); // sub_140842eb0
-    SKD_METHOD CombatObject* CreateImpl_CombatInventoryItemMagic_CombatMagicCasterLight(); // sub_140843b20
+    __declspec(noinline) CombatObject* CreateImpl_CombatInventoryItemMagic_CombatMagicCasterLight(); // sub_140843b20
     SKD_METHOD BSTDerivedCreator* DeletingDtor_CombatInventoryItemMagic_CombatMagicCasterLight(unsigned int flags /* src: GUESS (low) */); // sub_140843d90
-    SKD_METHOD CombatObject* CreateImpl_CombatInventoryItemShout_CombatMagicCasterLight(); // sub_1408440a0
+    __declspec(noinline) CombatObject* CreateImpl_CombatInventoryItemShout_CombatMagicCasterLight(); // sub_1408440a0
     SKD_METHOD BSTDerivedCreator* DeletingDtor_CombatInventoryItemShout_CombatMagicCasterLight(unsigned int flags /* src: GUESS (medium) */); // sub_1408442f0
-    SKD_METHOD CombatObject* CreateImpl_CombatInventoryItemStaff_CombatMagicCasterLight(); // sub_140844620
+    __declspec(noinline) CombatObject* CreateImpl_CombatInventoryItemStaff_CombatMagicCasterLight(); // sub_140844620
     SKD_METHOD BSTDerivedCreator* DeletingDtor_CombatInventoryItemStaff_CombatMagicCasterLight(unsigned int flags /* src: GUESS (high) */); // sub_1408446c0
-    SKD_METHOD CombatObject* CreateImpl_CombatInventoryItemPotion_CombatMagicCasterLight(); // sub_140844b40
+    __declspec(noinline) CombatObject* CreateImpl_CombatInventoryItemPotion_CombatMagicCasterLight(); // sub_140844b40
     SKD_METHOD BSTDerivedCreator* DeletingDtor_CombatInventoryItemPotion_CombatMagicCasterLight(unsigned int flags); // sub_140844c20
-    SKD_METHOD CombatObject* CreateImpl_CombatInventoryItemScroll_CombatMagicCasterLight(); // sub_140845020
+    __declspec(noinline) CombatObject* CreateImpl_CombatInventoryItemScroll_CombatMagicCasterLight(); // sub_140845020
     SKD_METHOD BSTDerivedCreator* DeletingDtor_CombatInventoryItemScroll_CombatMagicCasterLight(unsigned int flags /* src: GUESS (high) */); // sub_140845140
-    SKD_METHOD CombatObject* CreateImpl_CombatInventoryItemMagic_CombatMagicCasterInvisibility(); // sub_140845d60
+    __declspec(noinline) CombatObject* CreateImpl_CombatInventoryItemMagic_CombatMagicCasterInvisibility(); // sub_140845d60
     SKD_METHOD BSTDerivedCreator* DeletingDtor_CombatInventoryItemMagic_CombatMagicCasterInvisibility(unsigned int deleteFlags /* src: GUESS (medium) */); // sub_140845e40
-    SKD_METHOD CombatObject* CreateImpl_CombatInventoryItemShout_CombatMagicCasterInvisibility(); // sub_140846240
+    __declspec(noinline) CombatObject* CreateImpl_CombatInventoryItemShout_CombatMagicCasterInvisibility(); // sub_140846240
     SKD_METHOD BSTDerivedCreator* DeletingDtor_CombatInventoryItemShout_CombatMagicCasterInvisibility(unsigned int flags /* src: GUESS (high) */); // sub_140846360
     SKD_METHOD CombatObject* CreateImpl_CombatInventoryItemStaff_CombatMagicCasterInvisibility(); // sub_140846670
     SKD_METHOD BSTDerivedCreator* DeletingDtor_CombatInventoryItemStaff_CombatMagicCasterInvisibility(unsigned int doDelete /* src: GUESS (medium) */); // sub_1408468e0
-    SKD_METHOD CombatObject* CreateImpl_CombatInventoryItemPotion_CombatMagicCasterInvisibility(); // sub_140846bf0
+    __declspec(noinline) CombatObject* CreateImpl_CombatInventoryItemPotion_CombatMagicCasterInvisibility(); // sub_140846bf0
     SKD_METHOD BSTDerivedCreator* DeletingDtor_CombatInventoryItemPotion_CombatMagicCasterInvisibility(unsigned int flags /* src: GUESS (medium) */); // sub_140846e30
-    SKD_METHOD CombatObject* CreateImpl_CombatInventoryItemScroll_CombatMagicCasterInvisibility(); // sub_140847160
+    __declspec(noinline) CombatObject* CreateImpl_CombatInventoryItemScroll_CombatMagicCasterInvisibility(); // sub_140847160
     SKD_METHOD BSTDerivedCreator* DeletingDtor_CombatInventoryItemScroll_CombatMagicCasterInvisibility(unsigned int deleteFlags /* src: GUESS (medium) */); // sub_140847240
-    SKD_METHOD CombatObject* CreateImpl_CombatInventoryItemMagic_CombatMagicCasterBoundItem(); // sub_140847fb0
+    __declspec(noinline) CombatObject* CreateImpl_CombatInventoryItemMagic_CombatMagicCasterBoundItem(); // sub_140847fb0
     SKD_METHOD BSTDerivedCreator* DeletingDtor_CombatInventoryItemMagic_CombatMagicCasterBoundItem(unsigned int flags /* src: GUESS (medium) */); // sub_1408481f0
-    SKD_METHOD CombatObject* CreateImpl_CombatInventoryItemShout_CombatMagicCasterBoundItem(); // sub_140848530
+    __declspec(noinline) CombatObject* CreateImpl_CombatInventoryItemShout_CombatMagicCasterBoundItem(); // sub_140848530
     SKD_METHOD BSTDerivedCreator* DeletingDtor_CombatInventoryItemShout_CombatMagicCasterBoundItem(unsigned int flags /* src: GUESS (medium) */); // sub_1408485d0
-    SKD_METHOD CombatObject* CreateImpl_CombatInventoryItemStaff_CombatMagicCasterBoundItem(); // sub_140848a70
+    __declspec(noinline) CombatObject* CreateImpl_CombatInventoryItemStaff_CombatMagicCasterBoundItem(); // sub_140848a70
     SKD_METHOD BSTDerivedCreator* DeletingDtor_CombatInventoryItemStaff_CombatMagicCasterBoundItem(unsigned int flags /* src: GUESS (high) */); // sub_140848b50
-    SKD_METHOD CombatObject* CreateImpl_CombatInventoryItemPotion_CombatMagicCasterBoundItem(); // sub_140848e70
+    __declspec(noinline) CombatObject* CreateImpl_CombatInventoryItemPotion_CombatMagicCasterBoundItem(); // sub_140848e70
     SKD_METHOD BSTDerivedCreator* DeletingDtor_CombatInventoryItemPotion_CombatMagicCasterBoundItem(unsigned int flags /* src: GUESS (high) */); // sub_140849030
-    SKD_METHOD CombatObject* CreateImpl_CombatInventoryItemScroll_CombatMagicCasterBoundItem(); // sub_140849310
+    __declspec(noinline) CombatObject* CreateImpl_CombatInventoryItemScroll_CombatMagicCasterBoundItem(); // sub_140849310
     SKD_METHOD BSTDerivedCreator* DeletingDtor_CombatInventoryItemScroll_CombatMagicCasterBoundItem(unsigned int flags /* src: GUESS (medium) */); // sub_140849550
     SKD_METHOD __int64 CreateImpl_CombatInventoryItemMagic_CombatMagicCasterArmor(); // sub_1408499d0
     SKD_METHOD BSTDerivedCreator* DeletingDtor_CombatInventoryItemMagic_CombatMagicCasterArmor(unsigned int flags /* src: GUESS (high) */); // sub_140849a70
-    SKD_METHOD CombatObject* CreateImpl_CombatInventoryItemShout_CombatMagicCasterArmor(); // sub_140849b30
+    __declspec(noinline) CombatObject* CreateImpl_CombatInventoryItemShout_CombatMagicCasterArmor(); // sub_140849b30
     SKD_METHOD BSTDerivedCreator* DeletingDtor_CombatInventoryItemShout_CombatMagicCasterArmor(unsigned int flags /* src: GUESS (medium) */); // sub_140849bd0
-    SKD_METHOD CombatObject* CreateImpl_CombatInventoryItemStaff_CombatMagicCasterArmor(); // sub_140849c90
+    __declspec(noinline) CombatObject* CreateImpl_CombatInventoryItemStaff_CombatMagicCasterArmor(); // sub_140849c90
     SKD_METHOD BSTDerivedCreator* DeletingDtor_CombatInventoryItemStaff_CombatMagicCasterArmor(unsigned int flags /* src: GUESS (high) */); // sub_140849d30
-    SKD_METHOD CombatObject* CreateImpl_CombatInventoryItemPotion_CombatMagicCasterArmor(); // sub_140849df0
+    __declspec(noinline) CombatObject* CreateImpl_CombatInventoryItemPotion_CombatMagicCasterArmor(); // sub_140849df0
     SKD_METHOD BSTDerivedCreator* DeletingDtor_CombatInventoryItemPotion_CombatMagicCasterArmor(unsigned int deleteFlags /* src: GUESS (medium) */); // sub_140849e90
-    SKD_METHOD CombatObject* CreateImpl_CombatInventoryItemScroll_CombatMagicCasterArmor(); // sub_140849f50
+    __declspec(noinline) CombatObject* CreateImpl_CombatInventoryItemScroll_CombatMagicCasterArmor(); // sub_140849f50
     SKD_METHOD BSTDerivedCreator* DeletingDtor_CombatInventoryItemScroll_CombatMagicCasterArmor(unsigned int flags /* src: GUESS (high) */); // sub_140849ff0
-    SKD_METHOD CombatObject* CreateImpl_CombatInventoryItemMagic_CombatMagicCasterTargetEffect(); // sub_14084a290
+    __declspec(noinline) CombatObject* CreateImpl_CombatInventoryItemMagic_CombatMagicCasterTargetEffect(); // sub_14084a290
     SKD_METHOD BSTDerivedCreator* DeletingDtor_CombatInventoryItemMagic_CombatMagicCasterTargetEffect(unsigned int flags /* src: GUESS (medium) */); // sub_14084a330
-    SKD_METHOD CombatObject* CreateImpl_CombatInventoryItemShout_CombatMagicCasterTargetEffect(); // sub_14084a3f0
+    __declspec(noinline) CombatObject* CreateImpl_CombatInventoryItemShout_CombatMagicCasterTargetEffect(); // sub_14084a3f0
     SKD_METHOD BSTDerivedCreator* DeletingDtor_CombatInventoryItemShout_CombatMagicCasterTargetEffect(unsigned int flags /* src: GUESS (medium) */); // sub_14084a490
     SKD_METHOD CombatObject* CreateImpl_14085e3f0();    // sub_14085e3f0
     SKD_METHOD BSTDerivedCreator* DeletingDtor_14085e510(unsigned int deleteFlags /* src: GUESS (medium) */); // sub_14085e510

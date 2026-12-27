@@ -10,7 +10,7 @@ struct MemoryManager; extern "C" MemoryManager DAT_14369a810;
 extern "C" int  DAT_14369ac98;
 extern "C" void  MemoryManager_OneTimeInit(void*, void*);  // 140cde810
 extern "C" void* MemoryManager_Allocate_size_align_aligned(void*, unsigned long long, int, int);  // 140cde250
-extern "C" void  operator_delete_sized(void*, unsigned int);  // 1415a743c: sized operator delete
+extern "C" void  operator_delete_sized(void*, unsigned int) throw(...);  // 1415a743c: sized operator delete
 
 static __forceinline void* G4_MMAlloc(unsigned long long size) {
     if (DAT_14369ac98 != 2) MemoryManager_OneTimeInit(&DAT_14369a810, &DAT_14369ac98);

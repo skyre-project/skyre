@@ -7,7 +7,7 @@ struct Opaque_140438d60_ctorResult;
 #include "global_names.h"  // global names
 extern "C" void* BSFixedString_ctor_b0f90(void* out, const char* str);  // 140eb0f90
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
-extern "C" char* BSFixedString_MoveAssign(void* a, void* b);  // 140eb1250
+extern "C" char* BSFixedString_MoveAssign(void* a, void* b) throw(...);  // 140eb1250
 extern "C" char DAT_1418c03d8[];
 extern "C" char DAT_1431e76a8[];
 
@@ -19,9 +19,11 @@ struct Holder {
 };
 }
 
+#include "call_noexcept.h"
+
 extern "C" void sub_140438d60() {
     Holder h;  // src: GUESS (medium)
     // BSFixedString::ctor8 (sub_140eb0f90) fills h.s and returns its address
     Opaque_140438d60_ctorResult* ctorResult = (Opaque_140438d60_ctorResult*)BSFixedString_ctor_b0f90(&h.s, str_FOD);  // src: GUESS (medium)
-    BSFixedString_MoveAssign(BSFaceGenBaseMorphExtraData_sTag, ctorResult);
+    CallNoexcept(BSFixedString_MoveAssign, BSFaceGenBaseMorphExtraData_sTag, ctorResult);
 }

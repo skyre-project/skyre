@@ -10,7 +10,8 @@ extern char desc_1420bc2f0[];
 void dtor_1417abfd0();
 }
 
-extern "C" void sub_1400c1a50() {
+#pragma optimize("s", on)  // this source file of the original was built for size
+extern "C" void sub_1400c1a50() throw(...) {
     {
         TagScope s(0x66);
         RegistryRegister(SettingT_INISettingCollection_InitCollection(), desc_1420bc2f0);

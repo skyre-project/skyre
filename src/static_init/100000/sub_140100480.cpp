@@ -4,16 +4,14 @@
 extern "C" char DAT_1433d49e8[];
 extern "C" char DAT_1433d49f8[];
 extern "C" void dtor_1417c17f0(void);
-extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
-extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
+extern "C" char* BSTArrayBase_ctor(char* a) throw(...);  // 140ce0970
+extern "C" char* BSTArrayHeapAllocator_ctor(char* a) throw(...);  // 140ce0cb0
 extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
 
+#include "call_noexcept.h"
+
 extern "C" int sub_140100480() {
-    try {
-        BSTArrayHeapAllocator_ctor(g_BSLightingShaderProperty_AddToDebugTintTable_BSTArrayHeapAllocator);
-        BSTArrayBase_ctor(g_CleanupStaticInitGlobals_BSTArrayBase);
-    } catch (...) {
-        throw;
-    }
+    CallNoexcept(BSTArrayHeapAllocator_ctor, g_BSLightingShaderProperty_AddToDebugTintTable_BSTArrayHeapAllocator);
+    CallNoexcept(BSTArrayBase_ctor, g_CleanupStaticInitGlobals_BSTArrayBase);
     return crt_atexit(dtor_1417c17f0);
 }

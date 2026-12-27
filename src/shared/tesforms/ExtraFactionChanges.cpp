@@ -46,10 +46,10 @@ extern "C" char vtbl_1417ea358[];
 extern "C" char* BSTArrayHeapAllocator_ctor(char* self);  // 140ce0cb0
 extern "C" char* BSTArrayBase_ctor(char* self);  // 140ce0970
 extern "C" char DAT_1417e5f20[];
-extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
-extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
-extern "C" void BSTArrayHeapAllocator_dtor(void* self);  // 140ce0f30
-extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
+extern "C" void BSTArrayBase_dtor_e0ca0(void* self) throw(...);  // 140ce0ca0
+extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder) throw(...);  // 140ce0ed0
+extern "C" void BSTArrayHeapAllocator_dtor(void* self) throw(...);  // 140ce0f30
+extern "C" void operator_delete_sized(void* block, unsigned int size) throw(...);  // 1415a743c
 extern "C" char DAT_1417e16e8[];
 // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> vtable
 namespace {
@@ -230,6 +230,8 @@ ExtraFactionChanges* ExtraFactionChanges::Construct_14017b1f0() {
 
 // sub_14017c8c0  name: ExtraFactionChanges::~ExtraFactionChanges  // src: COMMONLIB (vtable slot 0x0: virtual ~ExtraFactionChanges())
 // sub_14017c8c0: BSExtraData-style dtor (vtable reset, holder release, optional free when a2&1).
+#include "call_noexcept.h"
+
 void* ExtraFactionChanges::DeletingDtor(unsigned int freeFlag /* src: GUESS (medium) */) {
     SKD_FN(14017c8c0);
     ExtraFactionChanges* self /* src: GUESS (high) */ = this;
@@ -237,18 +239,18 @@ void* ExtraFactionChanges::DeletingDtor(unsigned int freeFlag /* src: GUESS (med
     void* innerData;  // src: GUESS (low)
     if (base->unk10) {
         // holder at +0x10 is a BSTArray buffer (sub_140ce0ed0 = BSTArrayBase::FreeBuffer)
-        BSTArrayHeapAllocator_Deallocate(&base->unk10);
+        CallNoexcept(BSTArrayHeapAllocator_Deallocate, &base->unk10);
         innerData = &base->unk20;
         base->unk20 = 0;
     } else {
         innerData = &base->unk20;
     }
-    BSTArrayBase_dtor_e0ca0(innerData);
-    BSTArrayHeapAllocator_dtor(&base->unk10);
+    CallNoexcept(BSTArrayBase_dtor_e0ca0, innerData);
+    CallNoexcept(BSTArrayHeapAllocator_dtor, &base->unk10);
     // reset vtable to the base BSExtraData vtable
     *(void**)self = BSExtraData_vftable;
     if ((freeFlag & 1) != 0)
-        operator_delete_sized(self, 0x38);
+        CallNoexcept(operator_delete_sized, self, 0x38);
     return self;  // src: GUESS (low)
 }
 

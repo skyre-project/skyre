@@ -4,18 +4,16 @@
 #include "global_names.h"  // global names
 extern "C" char DAT_1418c22a8[];
 extern "C" char DAT_1417df350[];
-extern "C" void IFormFactory_UnregisterFormFactory(unsigned char idx);  // 1401e2e40
-extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
+extern "C" void IFormFactory_UnregisterFormFactory(unsigned char idx) throw(...);  // 1401e2e40
+extern "C" void operator_delete_sized(void*, unsigned long long) throw(...);  // 1415a743c
 
-extern "C" _A0xdf2ae3c3__ActorValueFormFactory* sub_140442e40(_A0xdf2ae3c3__ActorValueFormFactory* self /* src: GUESS (medium) */, unsigned char flags /* src: GUESS (medium) */) {
-    try {
-        *(void**)self = ActorValueFormFactory_vftable;
-        IFormFactory_UnregisterFormFactory(0x5f);
-        *(void**)self = IFormFactory_vftable;
-        if (flags & 1)
-            operator_delete_sized(self, 0x8);  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+#include "call_noexcept.h"
+
+extern "C" _A0xdf2ae3c3__ActorValueFormFactory* sub_140442e40(_A0xdf2ae3c3__ActorValueFormFactory* self /* src: GUESS (medium) */, unsigned int flags /* src: GUESS (medium) */) {
+    *(void**)self = ActorValueFormFactory_vftable;
+    CallNoexcept(IFormFactory_UnregisterFormFactory, 0x5f);
+    *(void**)self = IFormFactory_vftable;
+    if (flags & 1)
+        CallNoexcept(operator_delete_sized, self, 0x8);  // src: GUESS (low)
     return self;  // src: GUESS (low)
 }

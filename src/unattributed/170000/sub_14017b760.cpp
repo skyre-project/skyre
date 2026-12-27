@@ -10,30 +10,27 @@ struct Struct_14017b760_child {
 static_assert(sizeof(Struct_14017b760_child) == 0x10, "Struct_14017b760_child layout");
 }
 
-extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
+extern "C" void operator_delete_sized(void* block, unsigned long long size) throw(...);  // 1415a743c
 
-extern "C" long long* sub_14017b760(Struct_14017b760_child* list /* src: GUESS (medium) */) {
+#include "call_noexcept.h"
+
+extern "C" void sub_14017b760(Struct_14017b760_child* list /* src: GUESS (medium) */) throw(...) {
     long long* lastLink = 0;  // src: GUESS (medium) address of the last node's link field
-    try {
-        Struct_14017b760_child* node = (Struct_14017b760_child*)list->unk08;  // src: GUESS (medium) head node
-        if (node) {
-            do {
-                lastLink = &node->unk08;
-                node = (Struct_14017b760_child*)node->unk08;
-                *lastLink = 0;
-                Struct_14017b760_child* child = (Struct_14017b760_child*)list->unk08;  // src: GUESS (medium) current head to tear down
-                if (child) {
-                    sub_14017b760(child);
-                    operator_delete_sized(child, 16);
-                }
-                list->unk08 = (long long)node;
-            } while (node);
-            list->unk00 = 0;
-        } else {
-            list->unk00 = 0;
-        }
-    } catch (...) {
-        throw;
+    Struct_14017b760_child* node = (Struct_14017b760_child*)list->unk08;  // src: GUESS (medium) head node
+    if (node) {
+        do {
+            lastLink = &node->unk08;
+            node = (Struct_14017b760_child*)node->unk08;
+            *lastLink = 0;
+            Struct_14017b760_child* child = (Struct_14017b760_child*)list->unk08;  // src: GUESS (medium) current head to tear down
+            if (child) {
+                CallNoexcept(sub_14017b760, child);
+                CallNoexcept(operator_delete_sized, child, 16);
+            }
+            list->unk08 = (long long)node;
+        } while (node);
+        list->unk00 = 0;
+    } else {
+        list->unk00 = 0;
     }
-    return lastLink;  // src: GUESS (low)
 }

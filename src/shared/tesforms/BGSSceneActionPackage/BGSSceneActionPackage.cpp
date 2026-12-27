@@ -53,10 +53,10 @@ struct Struct_1403ac2e0_resolved {
 };
 static_assert(sizeof(Struct_1403ac2e0_resolved) == 0x28, "Struct_1403ac2e0_resolved layout");
 }
-extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
-extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
-extern "C" void BSTArrayHeapAllocator_dtor(void* self);  // 140ce0f30
-extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
+extern "C" void BSTArrayBase_dtor_e0ca0(void* self) throw(...);  // 140ce0ca0
+extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder) throw(...);  // 140ce0ed0
+extern "C" void BSTArrayHeapAllocator_dtor(void* self) throw(...);  // 140ce0f30
+extern "C" void operator_delete_sized(void* block, unsigned int size) throw(...);  // 1415a743c
 extern "C" char DAT_141859580[];
 extern "C" char vtbl_1417e16e8[];
 extern "C" char vtbl_1417e1408[];
@@ -129,27 +129,25 @@ struct RefGuard_1403ac630 {
 
 // sub_1403ab1f0  name: BGSSceneActionPackage::~BGSSceneActionPackage  // src: COMMONLIB (vtable slot 0x0: ~BGSSceneActionPackage() override)
 // sub_1403ab1f0: BGSSceneAction-style ctor/teardown; sets vtable, optional free(0x40) when flag bit0 set.
+#include "call_noexcept.h"
+
 void* BGSSceneActionPackage::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1403ab1f0);
     BGSSceneActionPackage* base = (BGSSceneActionPackage*)this;  // byte view; offsets 0x28 (packages) and 0x38 lie past the header (src: GUESS (low))
-    try {
-        char* tail;  // src: GUESS (low)
-        if (this->packages.data) {
-            BSTArrayHeapAllocator_Deallocate((void**)&base->packages);  // src: GUESS (low)
-            tail = (char*)&base->packages.size;
-            this->packages.size = 0;
-        } else {
-            tail = (char*)&base->packages.size;
-        }
-        BSTArrayBase_dtor_e0ca0(tail);
-        BSTArrayHeapAllocator_dtor(&base->packages);
-        (*(void**)base) = BGSSceneAction_vftable;
-        if ((flags & 1) != 0)
-            operator_delete_sized(base, 0x40);
-        return base;  // src: GUESS (low)
-    } catch (...) {
-        throw;
+    char* tail;  // src: GUESS (low)
+    if (this->packages.data) {
+        CallNoexcept(BSTArrayHeapAllocator_Deallocate, (void**)&base->packages);  // src: GUESS (low)
+        tail = (char*)&base->packages.size;
+        this->packages.size = 0;
+    } else {
+        tail = (char*)&base->packages.size;
     }
+    CallNoexcept(BSTArrayBase_dtor_e0ca0, tail);
+    CallNoexcept(BSTArrayHeapAllocator_dtor, &base->packages);
+    (*(void**)base) = BGSSceneAction_vftable;
+    if ((flags & 1) != 0)
+        CallNoexcept(operator_delete_sized, base, 0x40);
+    return base;  // src: GUESS (low)
 }
 
 // sub_1403abda0  name: BGSSceneActionPackage::Load  // src: LE_MAP (?Load@BGSSceneActionPackage@@UAE_NPAVTESFile@@@Z, pair by vtable; the FO4 pair, by diaphora_partial_le, has the same name; CommonLib: BGSSceneActionPackage::LoadSceneAction)

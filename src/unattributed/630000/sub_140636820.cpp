@@ -22,11 +22,13 @@ struct Struct_140636820_list {
 };
 static_assert(sizeof(Struct_140636820_list) == 0x10, "Struct_140636820_list layout");
 }
-extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
-extern "C" void* sub_140636820(Struct_140636820_list* list /* src: GUESS (low) */);
+extern "C" void operator_delete_sized(void* block, unsigned long long size) throw(...);  // 1415a743c
+#include "call_noexcept.h"
+
+extern "C" void sub_140636820(Struct_140636820_list* list /* src: GUESS (low) */) throw(...);
 
 // Walks the chain at list[1], clearing each link and freeing nested chains.
-extern "C" void* sub_140636820(Struct_140636820_list* list /* src: GUESS (low) */) {
+extern "C" void sub_140636820(Struct_140636820_list* list /* src: GUESS (low) */) throw(...) {
     Struct_140636820_cur* cur = (Struct_140636820_cur*)list->unk08;  // src: GUESS (medium)
     Opaque_140636820_result* result;  // src: GUESS (medium)
     if (cur) {
@@ -36,8 +38,8 @@ extern "C" void* sub_140636820(Struct_140636820_list* list /* src: GUESS (low) *
             *(void**)result = 0;
             Struct_140636820_cur* head = (Struct_140636820_cur*)list->unk08;  // src: GUESS (medium)
             if (head) {
-                sub_140636820((Struct_140636820_list*)list->unk08);  // src: GUESS (low)
-                result = (Opaque_140636820_result*)(((void* (*)(void*, unsigned))operator_delete_sized)(head, 0x10));
+                CallNoexcept(sub_140636820, (Struct_140636820_list*)list->unk08);  // src: GUESS (low)
+                CallNoexcept(operator_delete_sized, (void*)(head), 0x10);
             }
             list->unk08 = cur;
         } while (cur);
@@ -45,5 +47,4 @@ extern "C" void* sub_140636820(Struct_140636820_list* list /* src: GUESS (low) *
     } else {
         list->unk00 = 0;
     }
-    return result;
 }

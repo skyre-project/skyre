@@ -63,9 +63,9 @@ static_assert(sizeof(Struct_140e13130_this) == 0xA8, "Struct_140e13130_this layo
 }
 extern "C" char DAT_141a24190[];
 extern "C" char DAT_141a24140[];
-extern "C" void* BSInputDevice_FreeEntryTable(void*);  // 14020eb30
-extern "C" void BSTHashMap_dtor_fbf10(void*);  // 140cfbf10
-extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
+extern "C" void* BSInputDevice_FreeEntryTable(void*) throw(...);  // 14020eb30
+extern "C" void BSTHashMap_dtor_fbf10(void*) throw(...);  // 140cfbf10
+extern "C" void operator_delete_sized(void* block, unsigned long long size) throw(...);  // 1415a743c
 extern "C" __declspec(dllimport) HWND GetActiveWindow(void);
 extern "C" BSDirectInputManager* DAT_1432309d0;
 extern "C" char DAT_14190f290[];
@@ -137,16 +137,18 @@ struct SpinLockGuard {
 
 // sub_140d6edb0  name: BSWin32MouseDevice::~BSWin32MouseDevice  // src: COMMONLIB (vtable slot 0x0: ~BSWin32MouseDevice() override)
 // sub_140d6edb0: scalar deleting destructor for BSInputDevice (size 0xb8); frees when a2 & 1.
+#include "call_noexcept.h"
+
 BSWin32MouseDevice* BSWin32MouseDevice::DeletingDtor(unsigned int deleteFlag /* src: GUESS (medium) */) {
     SKD_FN(140d6edb0);
     (*(void**)this) = BSInputDevice_vftable;
     this->ClearButtonMaps();  // src: GUESS (low)
-    BSInputDevice_FreeEntryTable(((Struct_140d6edb0_this*)this)->unk48);  // src: GUESS (low)
-    BSTHashMap_dtor_fbf10(((Struct_140d6edb0_this*)this)->unk18);  // src: GUESS (low)
+    CallNoexcept(BSInputDevice_FreeEntryTable, ((Struct_140d6edb0_this*)this)->unk48);  // src: GUESS (low)
+    CallNoexcept(BSTHashMap_dtor_fbf10, ((Struct_140d6edb0_this*)this)->unk18);  // src: GUESS (low)
     (*(void**)this) = BSIInputDevice_vftable;
     // bit 0 of the flag requests the scalar-deleting free of the 0xb8-byte object
     if (deleteFlag & 1)
-        operator_delete_sized(this, 0xb8);
+        CallNoexcept(operator_delete_sized, this, 0xb8);
     return this;  // src: GUESS (low)
 }
 

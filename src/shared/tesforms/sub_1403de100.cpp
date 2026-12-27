@@ -29,9 +29,11 @@ struct Struct_1403de100_list {
 static_assert(sizeof(Struct_1403de100_list) == 0x10, "Struct_1403de100_list layout");
 }
 
-extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
+extern "C" void operator_delete_sized(void* block, unsigned long long size) throw(...);  // 1415a743c
 
-extern "C" void* sub_1403de100(Struct_1403de100_list* list /* src: GUESS (medium) */) {
+#include "call_noexcept.h"
+
+extern "C" void sub_1403de100(Struct_1403de100_list* list /* src: GUESS (medium) */) throw(...) {
     Opaque_1403de100_lastLink* lastLink = 0;  // src: GUESS (medium) address of the previous node's next field
     Struct_1403de100_child* node = (Struct_1403de100_child*)list->unk08;  // src: GUESS (medium) current list node
     if (node) {
@@ -41,8 +43,8 @@ extern "C" void* sub_1403de100(Struct_1403de100_list* list /* src: GUESS (medium
             *(void**)lastLink = 0;
             Struct_1403de100_child* child = (Struct_1403de100_child*)list->unk08;  // src: GUESS (medium) subtree to tear down before freeing
             if (child) {
-                sub_1403de100((Struct_1403de100_list*)list->unk08);
-                lastLink = (Opaque_1403de100_lastLink*)(((void* (*)(void*, unsigned))operator_delete_sized)(child, 0x10));
+                CallNoexcept(sub_1403de100, (Struct_1403de100_list*)list->unk08);
+                CallNoexcept(operator_delete_sized, (void*)(child), 0x10);
             }
             list->unk08 = node;
         } while (node);
@@ -50,5 +52,4 @@ extern "C" void* sub_1403de100(Struct_1403de100_list* list /* src: GUESS (medium
     } else {
         list->unk00 = 0;
     }
-    return lastLink;  // src: GUESS (low)
 }

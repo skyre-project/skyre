@@ -20,7 +20,7 @@ namespace {
 typedef void (*NodeCallback)(void*, void*);
 }
 
-extern "C" void sub_1402a5f00(Struct_1402a5f00_list* list /* src: GUESS (medium) */, NodeCallback callback /* src: GUESS (medium) */, Opaque_1402a5f00_context* context /* src: GUESS (low) */);
+extern "C" void sub_1402a5f00(Struct_1402a5f00_list* list /* src: GUESS (medium) */, NodeCallback callback /* src: GUESS (medium) */, Opaque_1402a5f00_context* context /* src: GUESS (low) */) throw(...);
 
 namespace {
 struct Node {
@@ -36,7 +36,7 @@ struct Node {
 }
 
 // list[1] is the head pointer; list[0] is cleared once the walk finishes.
-extern "C" void sub_1402a5f00(Struct_1402a5f00_list* list /* src: GUESS (medium) */, NodeCallback callback /* src: GUESS (medium) */, Opaque_1402a5f00_context* context /* src: GUESS (low) */) {
+extern "C" void sub_1402a5f00(Struct_1402a5f00_list* list /* src: GUESS (medium) */, NodeCallback callback /* src: GUESS (medium) */, Opaque_1402a5f00_context* context /* src: GUESS (low) */) throw(...) {
     Node* cur = (Node*)list->unk08;  // src: GUESS (medium)
     if (cur) {
         do {

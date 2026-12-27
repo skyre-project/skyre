@@ -10,10 +10,12 @@ struct Struct_1405f2130_list {
 };
 static_assert(sizeof(Struct_1405f2130_list) == 0x10, "Struct_1405f2130_list layout");
 }
-extern "C" void* sub_1405f2130(Struct_1405f2130_list* list /* src: GUESS (medium) */);
-extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
+#include "call_noexcept.h"
 
-extern "C" void* sub_1405f2130(Struct_1405f2130_list* list /* src: GUESS (medium) */) {
+extern "C" void sub_1405f2130(Struct_1405f2130_list* list /* src: GUESS (medium) */) throw(...);
+extern "C" void operator_delete_sized(void* block, unsigned long long size) throw(...);  // 1415a743c
+
+extern "C" void sub_1405f2130(Struct_1405f2130_list* list /* src: GUESS (medium) */) throw(...) {
     Struct_1405f2130_list* node = (Struct_1405f2130_list*)list->unk08;  // src: GUESS (medium)
     Opaque_1405f2130_ret* ret = 0;  // src: GUESS (medium)
     if (node) {
@@ -23,9 +25,9 @@ extern "C" void* sub_1405f2130(Struct_1405f2130_list* list /* src: GUESS (medium
             *(void**)ret = 0;
             Struct_1405f2130_list* child = (Struct_1405f2130_list*)list->unk08;  // src: GUESS (medium)
             if (child) {
-                sub_1405f2130((Struct_1405f2130_list*)list->unk08);
+                CallNoexcept(sub_1405f2130, (Struct_1405f2130_list*)list->unk08);
                 // frees the child block (size 0x10)
-                ret = (Opaque_1405f2130_ret*)(((void* (*)(void*, unsigned))operator_delete_sized)(child, 0x10));
+                CallNoexcept(operator_delete_sized, (void*)(child), 0x10);
             }
             list->unk08 = node;
         } while (node);
@@ -33,5 +35,4 @@ extern "C" void* sub_1405f2130(Struct_1405f2130_list* list /* src: GUESS (medium
     } else {
         list->unk00 = 0;
     }
-    return ret;  // src: GUESS (low)
 }

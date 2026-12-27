@@ -20,7 +20,7 @@ extern "C" void operator_delete_sized(void* p, unsigned long long bytes);  // 14
 typedef void (*DelFn)(void* node, void* arg);
 typedef unsigned long long u64;
 
-extern "C" void sub_140317d70(u64* list, DelFn del, Opaque_140317d70_arg* arg);
+extern "C" void sub_140317d70(u64* list, DelFn del, Opaque_140317d70_arg* arg) throw(...);
 
 namespace {
 struct Node {
@@ -31,7 +31,7 @@ struct Node {
 };
 }
 
-extern "C" void sub_140317d70(u64* list /* src: GUESS (high) */, DelFn del /* src: GUESS (medium) */, Opaque_140317d70_arg* arg /* src: GUESS (medium) */) {
+extern "C" void sub_140317d70(u64* list /* src: GUESS (high) */, DelFn del /* src: GUESS (medium) */, Opaque_140317d70_arg* arg /* src: GUESS (medium) */) throw(...) {
     u64 node = ((Struct_BGSCameraPath_shots_next*)list)->unk08;  // src: GUESS (high) first node of the list
     if (node != 0) {
         do {

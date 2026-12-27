@@ -4,15 +4,12 @@
 extern "C" char DAT_1417dfad8[];
 extern "C" char DAT_1417df350[];
 extern "C" void* DAT_142076010;
-extern "C" void IFormFactory_UnregisterFormFactory(unsigned char idx);  // 1401e2e40
+extern "C" void IFormFactory_UnregisterFormFactory(unsigned char idx) throw(...);  // 1401e2e40
 
-extern "C" void** sub_14173c0e0() {
-  try {
-    DAT_142076010 = (void*)DAT_1417dfad8;
-    IFormFactory_UnregisterFormFactory(0x81);
-    DAT_142076010 = (void*)IFormFactory_vftable;
-  } catch (...) {
-    throw;
-  }
-  return (void**)IFormFactory_vftable;
+#include "static_form_factory.h"
+
+extern "C" void sub_14173c0e0() {
+    StaticFormFactory<0x81>* factory = (StaticFormFactory<0x81>*)&DAT_142076010;
+    factory->vtbl = DAT_1417dfad8;
+    factory->~StaticFormFactory();
 }

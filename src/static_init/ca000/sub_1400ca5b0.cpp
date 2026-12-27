@@ -17,7 +17,7 @@ struct TagScope {
   ~TagScope() { m51d_tls_tag = old; }
 };
 
-extern "C" void sub_1400ca5b0(void) {
+extern "C" void sub_1400ca5b0(void) throw(...) {
   {
     TagScope s(0x66);
     void** reg = (void**)SettingT_INISettingCollection_InitCollection();

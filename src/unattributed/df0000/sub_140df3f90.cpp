@@ -7,7 +7,7 @@ extern "C" void crt_global_delete(void* block, int size);  // 141177a80
 extern "C" void GFxLoaderTask_dtor(void*);  // 140df3b80
 extern "C" GMemoryHeap* DAT_143275ae0;
 
-extern "C" void* sub_140df3f90(GVClass_141a2aa40* self /* src: GUESS (low) */, unsigned char flags /* src: GUESS (medium) */) {
+extern "C" void* sub_140df3f90(GVClass_141a2aa40* self /* src: GUESS (low) */, unsigned int flags /* src: GUESS (medium) */) {
     GFxLoaderTask_dtor(self);  // src: GUESS (low)
     if ((flags & 1) != 0) {
         if ((flags & 4) == 0) {

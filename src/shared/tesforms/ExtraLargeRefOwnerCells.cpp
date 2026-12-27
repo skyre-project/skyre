@@ -9,29 +9,31 @@
 #include "bs_spin_lock.h"
 #include "global_names.h"  // global names
 extern "C" char DAT_1417e5f20[];
-extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
-extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0
-extern "C" void BSTArrayHeapAllocator_dtor(void* self);  // 140ce0f30
-extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
+extern "C" void BSTArrayBase_dtor_e0ca0(void* self) throw(...);  // 140ce0ca0
+extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder) throw(...);  // 140ce0ed0
+extern "C" void BSTArrayHeapAllocator_dtor(void* self) throw(...);  // 140ce0f30
+extern "C" void operator_delete_sized(void* block, unsigned long long size) throw(...);  // 1415a743c
 extern "C" DWORD DAT_14219e580;
 extern "C" long DAT_14219e584;
 extern "C" void BSTArrayBase_MoveItems(void*, long long, unsigned long long, unsigned, unsigned, int);  // 140ce0980
 
 // sub_14017cdf0  name: ExtraLargeRefOwnerCells::~ExtraLargeRefOwnerCells  // src: COMMONLIB (vtable slot 0x0: virtual ~ExtraLargeRefOwnerCells())
 // sub_14017cdf0: BSExtraData-style teardown; releases holder/members, sets vtable, optionally frees (size 0x30).
+#include "call_noexcept.h"
+
 ExtraLargeRefOwnerCells* ExtraLargeRefOwnerCells::DeletingDtor(unsigned int freeFlag /* src: GUESS (medium) */) {
     SKD_FN(14017cdf0);
     ExtraLargeRefOwnerCells* const self_ = this;
     ExtraLargeRefOwnerCells* self = this;  // src: GUESS (high) object being destroyed [retyped self -> ExtraLargeRefOwnerCells: GUESS (confidence: low), read off the code]
     if (self_->ownerCells.data) {
-        BSTArrayHeapAllocator_Deallocate(&self->ownerCells.data);  // BSTArrayBase::FreeBuffer
+        CallNoexcept(BSTArrayHeapAllocator_Deallocate, &self->ownerCells.data);  // BSTArrayBase::FreeBuffer
         self_->ownerCells.size = 0;
     }
-    BSTArrayBase_dtor_e0ca0(&self->ownerCells.size);
-    BSTArrayHeapAllocator_dtor(&self->ownerCells.data);
+    CallNoexcept(BSTArrayBase_dtor_e0ca0, &self->ownerCells.size);
+    CallNoexcept(BSTArrayHeapAllocator_dtor, &self->ownerCells.data);
     *(void**)self = BSExtraData_vftable;  // reset vtable to base
     if (freeFlag & 1)  // bit 0 requests operator delete on the object
-        operator_delete_sized(self, 0x30);
+        CallNoexcept(operator_delete_sized, self, 0x30);
     return this;  // src: GUESS (low)
 }
 

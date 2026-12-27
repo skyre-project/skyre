@@ -24,9 +24,11 @@ struct Struct_140346800_self {
 };
 static_assert(sizeof(Struct_140346800_self) == 0x10, "Struct_140346800_self layout");
 }
-extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
-extern "C" void* sub_140346800(Struct_140346800_headNode* a1);
-extern "C" void* sub_140346800(Struct_140346800_headNode* listHead /* src: GUESS (medium) */) {
+extern "C" void operator_delete_sized(void* block, unsigned long long size) throw(...);  // 1415a743c
+#include "call_noexcept.h"
+
+extern "C" void sub_140346800(Struct_140346800_headNode* a1) throw(...);
+extern "C" void sub_140346800(Struct_140346800_headNode* listHead /* src: GUESS (medium) */) throw(...) {
     Struct_140346800_self* self = (Struct_140346800_self*)listHead;
     Opaque_140346800_link* link = 0;  // src: GUESS (medium) last unlinked link address, returned to caller
     Struct_140346800_headNode* node = (Struct_140346800_headNode*)self->unk08;  // src: GUESS (medium) current node in the chain
@@ -37,8 +39,8 @@ extern "C" void* sub_140346800(Struct_140346800_headNode* listHead /* src: GUESS
             *(void**)link = 0;
             Struct_140346800_headNode* headNode = (Struct_140346800_headNode*)self->unk08;  // src: GUESS (medium) head node to free
             if (headNode) {
-                sub_140346800(headNode);
-                link = (Opaque_140346800_link*)(((void* (*)(void*, int))operator_delete_sized)(headNode, 16));
+                CallNoexcept(sub_140346800, headNode);
+                CallNoexcept(operator_delete_sized, (void*)(headNode), 16);
             }
             self->unk08 = node;
         } while (node);
@@ -46,5 +48,4 @@ extern "C" void* sub_140346800(Struct_140346800_headNode* listHead /* src: GUESS
     } else {
         self->unk00 = 0;
     }
-    return link;  // src: GUESS (low)
 }

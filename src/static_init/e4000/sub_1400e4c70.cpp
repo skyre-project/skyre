@@ -4,16 +4,14 @@
 extern "C" char DAT_14331b418[];
 extern "C" char DAT_14331b428[];
 extern "C" void BSTArray_Destroy_BSTArray_On(void);  // 1417b1af0
-extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
-extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
+extern "C" char* BSTArrayHeapAllocator_ctor(char* a) throw(...);  // 140ce0cb0
+extern "C" char* BSTArrayBase_ctor(char* a) throw(...);  // 140ce0970
 extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
 
+#include "call_noexcept.h"
+
 extern "C" int sub_1400e4c70(void) {
-    try {
-        BSTArrayHeapAllocator_ctor(g_BSResource_ParseCommaListItems_BSTArrayHeapAllocator);
-        BSTArrayBase_ctor(g_BSResource_CreateResourceRecord_BSTArrayBase);
-    } catch (...) {
-        throw;
-    }
+    CallNoexcept(BSTArrayHeapAllocator_ctor, g_BSResource_ParseCommaListItems_BSTArrayHeapAllocator);
+    CallNoexcept(BSTArrayBase_ctor, g_BSResource_CreateResourceRecord_BSTArrayBase);
     return crt_atexit(BSTArray_Destroy_BSTArray_On);
 }

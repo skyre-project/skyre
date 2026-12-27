@@ -22,10 +22,12 @@ struct Struct_140346880_list {
 };
 static_assert(sizeof(Struct_140346880_list) == 0x10, "Struct_140346880_list layout");
 }
-extern "C" void* sub_140346880(Struct_140346880_list* list /* src: GUESS (low) */);
-extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
+#include "call_noexcept.h"
 
-extern "C" void* sub_140346880(Struct_140346880_list* list /* src: GUESS (low) */) {
+extern "C" void sub_140346880(Struct_140346880_list* list /* src: GUESS (low) */) throw(...);
+extern "C" void operator_delete_sized(void* block, unsigned long long size) throw(...);  // 1415a743c
+
+extern "C" void sub_140346880(Struct_140346880_list* list /* src: GUESS (low) */) throw(...) {
     Struct_140346880_child* node = (Struct_140346880_child*)list->unk08;  // src: GUESS (medium) first node of the list at +8
     Opaque_140346880_last* last = 0;  // src: GUESS (low) last link visited, returned to the caller
     if (node) {
@@ -36,8 +38,8 @@ extern "C" void* sub_140346880(Struct_140346880_list* list /* src: GUESS (low) *
             Struct_140346880_child* child = (Struct_140346880_child*)list->unk08;  // src: GUESS (medium) node being released
             if (child) {
                 // recurse: release the child's own sub-list before freeing the node
-                sub_140346880((Struct_140346880_list*)list->unk08);  // src: GUESS (low)
-                last = (Opaque_140346880_last*)(((void* (*)(void*, unsigned))operator_delete_sized)(child, 0x10));
+                CallNoexcept(sub_140346880, (Struct_140346880_list*)list->unk08);  // src: GUESS (low)
+                CallNoexcept(operator_delete_sized, (void*)(child), 0x10);
             }
             list->unk08 = node;
         } while (node);
@@ -45,5 +47,4 @@ extern "C" void* sub_140346880(Struct_140346880_list* list /* src: GUESS (low) *
     } else {
         list->unk00 = 0;
     }
-    return last;  // src: GUESS (low)
 }

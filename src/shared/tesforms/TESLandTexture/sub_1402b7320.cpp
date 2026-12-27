@@ -23,10 +23,12 @@ struct Struct_1402b7320_chain {
 };
 static_assert(sizeof(Struct_1402b7320_chain) == 0x10, "Struct_1402b7320_chain layout");
 }
-extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
-extern "C" void* sub_1402b7320(Struct_1402b7320_chainHead* chainHead /* src: GUESS (medium) */);
+extern "C" void operator_delete_sized(void* block, unsigned long long size) throw(...);  // 1415a743c
+#include "call_noexcept.h"
 
-extern "C" void* sub_1402b7320(Struct_1402b7320_chainHead* chainHead /* src: GUESS (medium) */) {
+extern "C" void sub_1402b7320(Struct_1402b7320_chainHead* chainHead /* src: GUESS (medium) */) throw(...);
+
+extern "C" void sub_1402b7320(Struct_1402b7320_chainHead* chainHead /* src: GUESS (medium) */) throw(...) {
     Struct_1402b7320_chain* chain = (Struct_1402b7320_chain*)chainHead;  // src: GUESS (medium)
     Struct_1402b7320_chainHead* node = (Struct_1402b7320_chainHead*)chain->unk08;  // src: GUESS (medium)
     Opaque_1402b7320_retval* retval;  // src: GUESS (low)
@@ -37,8 +39,8 @@ extern "C" void* sub_1402b7320(Struct_1402b7320_chainHead* chainHead /* src: GUE
             *(void**)retval = 0;
             Struct_1402b7320_chainHead* child = (Struct_1402b7320_chainHead*)chain->unk08;  // src: GUESS (medium)
             if (child) {
-                sub_1402b7320(child);
-                retval = (Opaque_1402b7320_retval*)(((void* (*)(void*, unsigned))operator_delete_sized)(child, 0x10));
+                CallNoexcept(sub_1402b7320, child);
+                CallNoexcept(operator_delete_sized, (void*)(child), 0x10);
             }
             chain->unk08 = node;
         } while (node);
@@ -46,5 +48,4 @@ extern "C" void* sub_1402b7320(Struct_1402b7320_chainHead* chainHead /* src: GUE
     } else {
         chain->unk00 = 0;
     }
-    return retval;  // src: GUESS (low)
 }

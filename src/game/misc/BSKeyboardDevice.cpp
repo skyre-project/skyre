@@ -16,9 +16,9 @@ extern "C" char DAT_1420ccdf8[];
 extern "C" char DAT_142079620[];
 extern "C" char DAT_141a24190[];
 extern "C" char DAT_141a24140[];
-extern "C" void* BSInputDevice_FreeEntryTable(void*);  // 14020eb30
-extern "C" void BSTHashMap_dtor_fbf10(void*);  // 140cfbf10
-extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
+extern "C" void* BSInputDevice_FreeEntryTable(void*) throw(...);  // 14020eb30
+extern "C" void BSTHashMap_dtor_fbf10(void*) throw(...);  // 140cfbf10
+extern "C" void operator_delete_sized(void* block, unsigned long long size) throw(...);  // 1415a743c
 
 // sub_140e124d0  name: BSKeyboardDevice::BSKeyboardDevice  // src: LE_MAP (??0BSKeyboardDevice@@QAE@XZ, matched by unique string "ENGLISH.txt")
 // sub_140e124d0: BSKeyboardDevice init; zero fields, then probe localized keyboard-config .txt paths.
@@ -58,14 +58,16 @@ BSKeyboardDevice* BSKeyboardDevice::Construct() {
 }
 
 // sub_140e12680  name: BSKeyboardDevice::~BSKeyboardDevice  // src: COMMONLIB (vtable slot 0x0: ~BSKeyboardDevice() override)
+#include "call_noexcept.h"
+
 BSKeyboardDevice* BSKeyboardDevice::DeletingDtor(unsigned int deleteSelf /* src: GUESS (medium) */) {
     SKD_FN(140e12680);
     (*(void**)this) = BSInputDevice_vftable;
     this->ClearButtonMaps();  // src: GUESS (low)
-    BSInputDevice_FreeEntryTable((char*)SCATTER_BODY(&this->buttonNameIDMap));  // src: GUESS (low)  // offset 0x48 used by code; header lists 0x40
-    BSTHashMap_dtor_fbf10((char*)SCATTER_BODY(&this->deviceButtons));  // src: GUESS (low)  // offset 0x18 used by code; header lists 0x10
+    CallNoexcept(BSInputDevice_FreeEntryTable, (char*)SCATTER_BODY(&this->buttonNameIDMap));  // src: GUESS (low)  // offset 0x48 used by code; header lists 0x40
+    CallNoexcept(BSTHashMap_dtor_fbf10, (char*)SCATTER_BODY(&this->deviceButtons));  // src: GUESS (low)  // offset 0x18 used by code; header lists 0x10
     (*(void**)this) = BSIInputDevice_vftable;
     if (deleteSelf & 1)
-        operator_delete_sized(this, 0x70);
+        CallNoexcept(operator_delete_sized, this, 0x70);
     return this;  // src: GUESS (low)
 }

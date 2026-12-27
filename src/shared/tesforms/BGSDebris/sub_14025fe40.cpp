@@ -21,10 +21,12 @@ struct Struct_14025fe40_listOwner {
 };
 static_assert(sizeof(Struct_14025fe40_listOwner) == 0x10, "Struct_14025fe40_listOwner layout");
 }
-extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
+extern "C" void operator_delete_sized(void* block, unsigned long long size) throw(...);  // 1415a743c
 
 // Frees a singly linked list of 0x10-byte nodes; the link lives at +0x8 of each node.
-extern "C" void sub_14025fe40(Struct_14025fe40_listOwner* listOwner /* src: GUESS (low) */) {
+#include "call_noexcept.h"
+
+extern "C" void sub_14025fe40(Struct_14025fe40_listOwner* listOwner /* src: GUESS (low) */) throw(...) {
     Struct_14025fe40_nextInList* node = (Struct_14025fe40_nextInList*)listOwner->unk08;  // src: GUESS (medium)
     if (node) {
         do {
@@ -32,8 +34,8 @@ extern "C" void sub_14025fe40(Struct_14025fe40_listOwner* listOwner /* src: GUES
             node->unk08 = 0;  // unlink before clearing the child
             Struct_14025fe40_nextInList* ownerHeadNode = (Struct_14025fe40_nextInList*)listOwner->unk08;  // src: GUESS (medium)
             if (ownerHeadNode) {
-                sub_14025fe40((Struct_14025fe40_listOwner*)ownerHeadNode);
-                operator_delete_sized(ownerHeadNode, 0x10);  // free the 0x10-byte node
+                CallNoexcept(sub_14025fe40, (Struct_14025fe40_listOwner*)ownerHeadNode);
+                CallNoexcept(operator_delete_sized, (void*)(ownerHeadNode), 0x10);  // free the 0x10-byte node
             }
             listOwner->unk08 = nextInList;
             node = nextInList;

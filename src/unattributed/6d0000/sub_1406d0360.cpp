@@ -22,10 +22,12 @@ struct Struct_1406d0360_list {
 };
 static_assert(sizeof(Struct_1406d0360_list) == 0x10, "Struct_1406d0360_list layout");
 }
-extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
-extern "C" void* sub_1406d0360(Struct_1406d0360_list* list /* src: GUESS (medium) */);
+extern "C" void operator_delete_sized(void* block, unsigned long long size) throw(...);  // 1415a743c
+#include "call_noexcept.h"
 
-extern "C" void* sub_1406d0360(Struct_1406d0360_list* list /* src: GUESS (medium) */) {
+extern "C" void sub_1406d0360(Struct_1406d0360_list* list /* src: GUESS (medium) */) throw(...);
+
+extern "C" void sub_1406d0360(Struct_1406d0360_list* list /* src: GUESS (medium) */) throw(...) {
     Struct_1406d0360_node* node = (Struct_1406d0360_node*)list->unk08;  // src: GUESS (medium) current node in the chain
     char* lastLink = 0;  // src: GUESS (medium) link field of the last node visited
     if (node) {
@@ -35,8 +37,8 @@ extern "C" void* sub_1406d0360(Struct_1406d0360_list* list /* src: GUESS (medium
             *(void**)lastLink = 0;
             Struct_1406d0360_node* oldHead = (Struct_1406d0360_node*)list->unk08;  // src: GUESS (medium) head before this node is pushed
             if (oldHead) {
-                sub_1406d0360((Struct_1406d0360_list*)(list->unk08));
-                operator_delete_sized(oldHead, 0x10u);
+                CallNoexcept(sub_1406d0360, (Struct_1406d0360_list*)(list->unk08));
+                CallNoexcept(operator_delete_sized, (void*)(oldHead), 0x10u);
             }
             list->unk08 = node;
         } while (node);
@@ -44,5 +46,4 @@ extern "C" void* sub_1406d0360(Struct_1406d0360_list* list /* src: GUESS (medium
     } else {
         list->unk00 = 0;
     }
-    return lastLink;  // src: GUESS (low)
 }

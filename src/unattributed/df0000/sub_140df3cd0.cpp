@@ -9,7 +9,7 @@ extern "C" void GRefCountImplCore_dtor_f3100(void* a);  // 140cf3100
 extern "C" void crt_global_delete(void* block, int size);  // 141177a80
 extern "C" GMemoryHeap* DAT_143275ae0;
 
-extern "C" void* sub_140df3cd0(Opaque_140df3cd0_self* self /* src: GUESS (medium) */, char flags /* src: GUESS (high) */) {
+extern "C" void* sub_140df3cd0(Opaque_140df3cd0_self* self /* src: GUESS (medium) */, unsigned int flags /* src: GUESS (high) */) {
     GRefCountImplCore_dtor_f3100(self);  // src: GUESS (low)
     if ((flags & 1) != 0) {
         if ((flags & 4) == 0) {

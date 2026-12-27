@@ -9,10 +9,12 @@ struct Struct_14017b660_head {
 };
 static_assert(sizeof(Struct_14017b660_head) == 0x10, "Struct_14017b660_head layout");
 }
-extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
-extern "C" void sub_14017b660(Struct_14017b660_head* head /* src: GUESS (medium) */);
+extern "C" void operator_delete_sized(void* block, unsigned long long size) throw(...);  // 1415a743c
+#include "call_noexcept.h"
 
-extern "C" void sub_14017b660(Struct_14017b660_head* head /* src: GUESS (medium) */) {
+extern "C" void sub_14017b660(Struct_14017b660_head* head /* src: GUESS (medium) */) throw(...);
+
+extern "C" void sub_14017b660(Struct_14017b660_head* head /* src: GUESS (medium) */) throw(...) {
     Struct_14017b660_head* node = (Struct_14017b660_head*)head->unk08;  // src: GUESS (medium) first chained node
     if (node) {
         do {
@@ -21,8 +23,8 @@ extern "C" void sub_14017b660(Struct_14017b660_head* head /* src: GUESS (medium)
             *nextSlot = 0;
             Struct_14017b660_head* chain = (Struct_14017b660_head*)head->unk08;  // src: GUESS (medium) node being freed
             if (chain) {
-                sub_14017b660((Struct_14017b660_head*)head->unk08);
-                operator_delete_sized(chain, 0x10);
+                CallNoexcept(sub_14017b660, (Struct_14017b660_head*)head->unk08);
+                CallNoexcept(operator_delete_sized, (void*)(chain), 0x10);
             }
             head->unk08 = node;
         } while (node);

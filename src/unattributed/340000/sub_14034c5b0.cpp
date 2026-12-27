@@ -23,9 +23,11 @@ struct Struct_14034c5b0_chain {
 };
 static_assert(sizeof(Struct_14034c5b0_chain) == 0x10, "Struct_14034c5b0_chain layout");
 }
-extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
+extern "C" void operator_delete_sized(void* block, unsigned long long size) throw(...);  // 1415a743c
 
-extern "C" void* sub_14034c5b0(Struct_14034c5b0_chain* chain /* src: GUESS (medium) */) {
+#include "call_noexcept.h"
+
+extern "C" void sub_14034c5b0(Struct_14034c5b0_chain* chain /* src: GUESS (medium) */) throw(...) {
     Struct_14034c5b0_chain* node = (Struct_14034c5b0_chain*)chain->unk08;  // src: GUESS (medium) current list node
     Opaque_14034c5b0_result* result = 0;  // src: GUESS (low) last value from the free call
     if (node) {
@@ -35,8 +37,8 @@ extern "C" void* sub_14034c5b0(Struct_14034c5b0_chain* chain /* src: GUESS (medi
             *(void**)result = 0;
             Struct_14034c5b0_child* child = (Struct_14034c5b0_child*)chain->unk08;  // src: GUESS (medium) head of the nested chain
             if (child) {
-                sub_14034c5b0((Struct_14034c5b0_chain*)child);
-                result = (Opaque_14034c5b0_result*)(((void* (*)(void*, int))operator_delete_sized)(child, 0x10));
+                CallNoexcept(sub_14034c5b0, (Struct_14034c5b0_chain*)child);
+                CallNoexcept(operator_delete_sized, (void*)(child), 0x10);
             }
             chain->unk08 = node;
         } while (node);
@@ -44,5 +46,4 @@ extern "C" void* sub_14034c5b0(Struct_14034c5b0_chain* chain /* src: GUESS (medi
     } else {
         chain->unk00 = 0;
     }
-    return result;
 }

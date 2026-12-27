@@ -9,7 +9,7 @@ extern "C" void crt_global_delete(void* block, int size);  // 141177a80
 extern "C" GMemoryHeap* DAT_143275ae0;
 
 // Conditional teardown/dispatch on flag byte a2 (bit0: run, bit2: free-sized vs vcall), returns this.
-extern "C" void* sub_140e5a580(Opaque_140e5a580_self* self /* src: GUESS (medium) */, unsigned char flags /* src: GUESS (medium) */) {
+extern "C" void* sub_140e5a580(Opaque_140e5a580_self* self /* src: GUESS (medium) */, unsigned int flags /* src: GUESS (medium) */) {
     GRefCountImplCore_dtor_f3100(self);  // src: GUESS (low)
     if (flags & 1) {
         // bit2 selects the sized free path; otherwise the object is handed to the allocator vtable

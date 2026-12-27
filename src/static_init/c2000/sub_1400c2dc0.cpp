@@ -10,7 +10,7 @@ extern char desc_1420bc5a0[];
 void dtor_1417acb00();
 }
 
-extern "C" void sub_1400c2dc0() {
+extern "C" void sub_1400c2dc0() throw(...) {
     {
         TagScope s(0x66);
         RegistryRegister(SettingT_INISettingCollection_InitCollection(), desc_1420bc5a0);

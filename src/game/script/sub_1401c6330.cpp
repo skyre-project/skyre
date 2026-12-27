@@ -23,10 +23,12 @@ struct Struct_1401c6330_head {
 };
 static_assert(sizeof(Struct_1401c6330_head) == 0x10, "Struct_1401c6330_head layout");
 }
-extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
-extern "C" void* sub_1401c6330(Struct_1401c6330_head* head /* src: GUESS (medium) */);
+extern "C" void operator_delete_sized(void* block, unsigned long long size) throw(...);  // 1415a743c
+#include "call_noexcept.h"
 
-extern "C" void* sub_1401c6330(Struct_1401c6330_head* head /* src: GUESS (medium) */) {
+extern "C" void sub_1401c6330(Struct_1401c6330_head* head /* src: GUESS (medium) */) throw(...);
+
+extern "C" void sub_1401c6330(Struct_1401c6330_head* head /* src: GUESS (medium) */) throw(...) {
     Opaque_1401c6330_nodeLink* nodeLink = 0;  // src: GUESS (medium)
     Struct_1401c6330_head* node = (Struct_1401c6330_head*)head->unk08;  // src: GUESS (medium)
     if (node) {
@@ -36,8 +38,8 @@ extern "C" void* sub_1401c6330(Struct_1401c6330_head* head /* src: GUESS (medium
             *(void**)nodeLink = 0;
             Struct_1401c6330_child* child = (Struct_1401c6330_child*)head->unk08;  // src: GUESS (medium)
             if (child) {
-                sub_1401c6330((Struct_1401c6330_head*)child);
-                nodeLink = (Opaque_1401c6330_nodeLink*)(((void* (*)(void*, unsigned))operator_delete_sized)(child, 0x10));
+                CallNoexcept(sub_1401c6330, (Struct_1401c6330_head*)child);
+                CallNoexcept(operator_delete_sized, (void*)(child), 0x10);
             }
             head->unk08 = node;
         } while (node);
@@ -45,5 +47,4 @@ extern "C" void* sub_1401c6330(Struct_1401c6330_head* head /* src: GUESS (medium
     } else {
         head->unk00 = 0;
     }
-    return nodeLink;  // src: GUESS (low)
 }

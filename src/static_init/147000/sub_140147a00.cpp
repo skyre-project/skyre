@@ -13,17 +13,19 @@ static_assert(sizeof(Struct_140147a00_self) == 0x18, "Struct_140147a00_self layo
 }
 extern "C" char DAT_1417e0450[];
 extern "C" char DAT_1417e03c8[];
-extern "C" void BSTHashMap_Clear_49b10(char* param_1);  // 140149b10
-extern "C" void crt_NiFree(char* a);  // 140eaca30
-extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
+extern "C" void BSTHashMap_Clear_49b10(char* param_1) throw(...);  // 140149b10
+extern "C" void crt_NiFree(char* a) throw(...);  // 140eaca30
+extern "C" void operator_delete_sized(void* block, unsigned int size) throw(...);  // 1415a743c
 
-extern "C" char* sub_140147a00(NiTMap* self, char a2) {
+#include "call_noexcept.h"
+
+extern "C" char* sub_140147a00(NiTMap* self, unsigned int a2) {
   *(void**)self = (void*)DAT_1417e0450;
-  BSTHashMap_Clear_49b10((char*)self);
+  CallNoexcept(BSTHashMap_Clear_49b10, (char*)self);
   *(void**)self = (void*)DAT_1417e03c8;
-  BSTHashMap_Clear_49b10((char*)self);
-  crt_NiFree(((Struct_140147a00_self*)self)->unk10);
+  CallNoexcept(BSTHashMap_Clear_49b10, (char*)self);
+  CallNoexcept(crt_NiFree, ((Struct_140147a00_self*)self)->unk10);
   if ((a2 & 1) != 0)
-    operator_delete_sized((char*)self, 0x20);
+    CallNoexcept(operator_delete_sized, (char*)self, 0x20);
   return (char*)self;
 }

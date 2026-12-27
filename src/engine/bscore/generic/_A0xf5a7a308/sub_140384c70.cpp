@@ -14,10 +14,10 @@ struct Struct_140384c70_refObj {
 static_assert(sizeof(Struct_140384c70_refObj) == 0x10, "Struct_140384c70_refObj layout");
 }
 
-extern "C" void BSScript_IForEachScriptObjectFunctor_dtor(void* a);  // 141496d90
-extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
+extern "C" void BSScript_IForEachScriptObjectFunctor_dtor(void* a) throw(...);  // 141496d90
+extern "C" void operator_delete_sized(void* block, unsigned long long size) throw(...);  // 1415a743c
 
-extern "C" _A0xf5a7a308__PrintPapyrusObjectsToConsole* sub_140384c70(_A0xf5a7a308__PrintPapyrusObjectsToConsole* self, char flags /* src: GUESS (medium) */) {
+extern "C" _A0xf5a7a308__PrintPapyrusObjectsToConsole* sub_140384c70(_A0xf5a7a308__PrintPapyrusObjectsToConsole* self, unsigned int flags /* src: GUESS (medium) */) {
     Struct_140384c70_refObj* refObj = (Struct_140384c70_refObj*)self->vm;  // src: GUESS (medium)
     if (refObj && _InterlockedExchangeAdd((volatile long*)&refObj->unk08, -1) == 1)
         ((PolymorphicObject*)refObj)->DeletingDtor(1);

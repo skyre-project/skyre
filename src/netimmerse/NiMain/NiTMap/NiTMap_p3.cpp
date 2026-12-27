@@ -41,9 +41,9 @@ struct Struct_1402dcb90_record {
 };
 static_assert(sizeof(Struct_1402dcb90_record) == 0x30, "Struct_1402dcb90_record layout");
 }
-extern "C" void NiTMapBase_RemoveAll_dcf20(void* self);  // 1402dcf20
-extern "C" void crt_NiFree(const char* a);  // 140eaca30
-extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
+extern "C" void NiTMapBase_RemoveAll_dcf20(void* self) throw(...);  // 1402dcf20
+extern "C" void crt_NiFree(const char* a) throw(...);  // 140eaca30
+extern "C" void operator_delete_sized(void* block, unsigned long long size) throw(...);  // 1415a743c
 extern "C" char DAT_141825138[];
 extern "C" char DAT_1418250f8[];
 #include <stdint.h>
@@ -56,18 +56,20 @@ extern "C" int DAT_14369ac98;
 
 // sub_1402dc8c0  name: NiTMap<NiAVObject*,QUEUED_ATTACH>::~NiTMap  // src: GUESS (confidence: medium) (scalar deleting dtor; resets two vtables, runs base dtor twice, frees buffer at +0x10, conditionally)
 // sub_1402dc8c0: NiTMap<NiAVObject*,QUEUED_ATTACH> scalar deleting dtor (frees this if flag&1).
+#include "call_noexcept.h"
+
 NiTMap* NiTMap::DeletingDtor_NiAVObject(unsigned int flag /* src: GUESS (medium) (bit 0 gates the free) */) {
     SKD_FN(1402dc8c0);
     Struct_1402dc8c0_self* self = (Struct_1402dc8c0_self*)this;
     // Vtable pointers are set per base class before each base dtor runs.
     self->unk00 = NiTMap_NiAVObject_Ptr_QUEUED_ATTACH_vftable;
-    NiTMapBase_RemoveAll_dcf20(self);
+    CallNoexcept(NiTMapBase_RemoveAll_dcf20, self);
     self->unk00 = NiTMapBase_Ptr_QUEUED_ATTACH_vftable;
-    NiTMapBase_RemoveAll_dcf20(self);
-    crt_NiFree(self->unk10);
+    CallNoexcept(NiTMapBase_RemoveAll_dcf20, self);
+    CallNoexcept(crt_NiFree, self->unk10);
     // Scalar deleting dtor: free the 0x20-byte object when bit 0 of flag is set.
     if ((flag & 1) != 0)
-        operator_delete_sized(self, 0x20);
+        CallNoexcept(operator_delete_sized, self, 0x20);
     return (NiTMap*)self;
 }
 

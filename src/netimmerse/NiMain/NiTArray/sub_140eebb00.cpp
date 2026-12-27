@@ -8,15 +8,17 @@
 struct Opaque_140eebb00_obj;
 
 extern "C" char DAT_141a47ae0[];
-extern "C" void crt_NiFree(const char* a);  // 140eaca30
-extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
+extern "C" void crt_NiFree(const char* a) throw(...);  // 140eaca30
+extern "C" void operator_delete_sized(void* block, unsigned long long size) throw(...);  // 1415a743c
+
+#include "call_noexcept.h"
 
 extern "C" void* sub_140eebb00(clib::NiTArray<void>* self /* src: GUESS (high) */, unsigned int flags) {
     // self[0] holds the vtable pointer, self[1] the element buffer released below
     self->__vftable = NiTArray_short_NiTMallocInterface_short_vftable;
-    crt_NiFree((char*)self->data);
+    CallNoexcept(crt_NiFree, (char*)self->data);
     // flag bit 0 = deleting destructor: free the 0x18-byte object
     if (flags & 1)
-        operator_delete_sized(self, 0x18);
+        CallNoexcept(operator_delete_sized, self, 0x18);
     return self;
 }

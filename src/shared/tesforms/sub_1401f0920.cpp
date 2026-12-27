@@ -20,7 +20,7 @@ struct Node {
 };
 }
 
-extern "C" void sub_1401f0920(void* head /* src: GUESS (medium) */, NodeCallback callback /* src: GUESS (medium) */, Opaque_1401f0920_ctx* ctx /* src: GUESS (low) */);
+extern "C" void sub_1401f0920(void* head /* src: GUESS (medium) */, NodeCallback callback /* src: GUESS (medium) */, Opaque_1401f0920_ctx* ctx /* src: GUESS (low) */) throw(...);
 
 namespace {
 __forceinline Node::~Node() {
@@ -28,7 +28,7 @@ __forceinline Node::~Node() {
 }
 }
 
-extern "C" void sub_1401f0920(void* head /* src: GUESS (medium) */, NodeCallback callback /* src: GUESS (medium) */, Opaque_1401f0920_ctx* ctx /* src: GUESS (low) */) {
+extern "C" void sub_1401f0920(void* head /* src: GUESS (medium) */, NodeCallback callback /* src: GUESS (medium) */, Opaque_1401f0920_ctx* ctx /* src: GUESS (low) */) throw(...) {
     Node* self = (Node*)head;  // src: GUESS (high)
     Node* cur = self->next;  // src: GUESS (medium)
     while (cur) {

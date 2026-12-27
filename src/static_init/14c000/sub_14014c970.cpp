@@ -26,7 +26,7 @@ struct ChainNode {
 };
 }  // namespace
 
-extern "C" void sub_14014c970(long long* self, CallbackFn cb, void* arg) {
+extern "C" void sub_14014c970(long long* self, CallbackFn cb, void* arg) throw(...) {
   long long n = ((Struct_14014c970_a0*)self)->unk08;
   if (n != 0) {
     do {

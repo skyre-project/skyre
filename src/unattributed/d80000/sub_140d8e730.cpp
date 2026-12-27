@@ -6,7 +6,7 @@ extern "C" void GRefCountImplCore_dtor_f3100(void** a);  // 140cf3100
 extern "C" void crt_global_delete(void* block, unsigned int size);  // 141177a80
 extern "C" GMemoryHeap* DAT_143275ae0;
 
-extern "C" void** sub_140d8e730(void** obj /* src: GUESS (medium) */, char flags /* src: GUESS (medium) */) {
+extern "C" void** sub_140d8e730(void** obj /* src: GUESS (medium) */, unsigned int flags /* src: GUESS (medium) */) {
     GRefCountImplCore_dtor_f3100(obj);  // src: GUESS (low)
     if (flags & 1) {
         // bit 2 selects the sized free path instead of the global vtable release

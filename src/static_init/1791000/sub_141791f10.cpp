@@ -4,15 +4,12 @@
 extern "C" char DAT_1418f9210[];
 extern "C" char DAT_1418d6780[];
 extern "C" void* DAT_1420b4968;
-extern "C" void ITempEffectFactory_UnregisterFactory(unsigned char);  // 1404a97c0
+extern "C" void ITempEffectFactory_UnregisterFactory(unsigned char) throw(...);  // 1404a97c0
 
-extern "C" void** sub_141791f10() {
-    try {
-        DAT_1420b4968 = (void*)ConcreteTempEffectFactory_ModelReferenceEffect_9_vftable;
-        ITempEffectFactory_UnregisterFactory((unsigned char)9);
-    } catch (...) {
-        throw;
-    }
-    DAT_1420b4968 = (void*)ITempEffectFactory_vftable;
-    return (void**)ITempEffectFactory_vftable;
+#include "static_temp_effect_factory.h"
+
+extern "C" void sub_141791f10() {
+    StaticTempEffectFactory<9>* factory = (StaticTempEffectFactory<9>*)&DAT_1420b4968;
+    factory->vtbl = ConcreteTempEffectFactory_ModelReferenceEffect_9_vftable;
+    factory->~StaticTempEffectFactory();
 }

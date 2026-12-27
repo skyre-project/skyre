@@ -6685,333 +6685,454 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_ZeroPitchHandler(unsigned int
 
 // sub_1407d48a0  name: BSTDerivedCreator<ActionActivateDoneHandler,IHandlerFunctor<Actor,BSFixedStringCI> >::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI> >; the name our header has for it from CommonLib; LE: Create)
 // sub_1407d48a0: lazily init MM singleton, allocate 0x10 bytes, set ActionActivateDoneHandler vtable and zero +8.
+#include "game_heap_new.h"
+namespace {
+// what CreateImpl_ActionActivateDoneHandler makes: vtable and reference count, on the game heap
+struct ActionActivateDoneHandlerObject : GameHeapObject {
+    void* vtbl;
+    unsigned int refCount;
+    unsigned int pad;
+    __forceinline ActionActivateDoneHandlerObject() noexcept(false) { refCount = 0; vtbl = ActionActivateDoneHandler_vftable; }
+};
+}
+
 ActionActivateDoneHandler* BSTDerivedCreator::CreateImpl_ActionActivateDoneHandler() {
     SKD_FN(1407d48a0);
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    ActionActivateDoneHandler* handler = (ActionActivateDoneHandler*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, false);  // src: GUESS (medium) newly allocated 0x10-byte handler object
-    if (handler) {
-        handler->_refCount = 0;
-        *(void**)handler = ActionActivateDoneHandler_vftable;  // not a BSTDerivedCreator vtable; ActionActivateDoneHandler's
-    }
-    return handler;  // src: GUESS (low)
+    // src: GUESS (medium) newly allocated 0x10-byte handler object
+    // not a BSTDerivedCreator vtable; ActionActivateDoneHandler's
+    // src: GUESS (low)
+    return (ActionActivateDoneHandler*)new ActionActivateDoneHandlerObject();
 }
 
 // sub_1407d4900  name: BSTDerivedCreator<AddRagdollHandler,IHandlerFunctor<Actor,BSFixedStringCI> >::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI> >; the name our header has for it from CommonLib; LE: Create)
 // sub_1407d4900: lazily init MM singleton guard, allocate 0x10 bytes, construct AddRagdollHandler (vptr, +8=0).
+namespace {
+// what CreateImpl_AddRagdollHandler makes: vtable and reference count, on the game heap
+struct AddRagdollHandlerObject : GameHeapObject {
+    void* vtbl;
+    unsigned int refCount;
+    unsigned int pad;
+    __forceinline AddRagdollHandlerObject() noexcept(false) { refCount = 0; vtbl = AddRagdollHandler_vftable; }
+};
+}
+
 AddRagdollHandler* BSTDerivedCreator::CreateImpl_AddRagdollHandler() {
     SKD_FN(1407d4900);
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    IHandlerFunctor* handler = (IHandlerFunctor*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);  // src: GUESS (medium) MemoryManager allocation for the handler object
-    if (handler) {
-        handler->_refCount = 0;
-        *(void**)handler = AddRagdollHandler_vftable;  // vtable pointer for AddRagdollHandler
-    }
-    return (AddRagdollHandler*)(handler);  // src: GUESS (low)
+    // src: GUESS (medium) MemoryManager allocation for the handler object
+    // vtable pointer for AddRagdollHandler
+    // src: GUESS (low)
+    return (AddRagdollHandler*)new AddRagdollHandlerObject();
 }
 
 // sub_1407d4960  name: BSTDerivedCreator<AllowRotationHandler,IHandlerFunctor<Actor,BSFixedStringCI> >::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI> >; the name our header has for it from CommonLib; LE: Create)
 // sub_1407d4960: lazy-init MemoryManager singleton, allocate 0x10-byte AllowRotationHandler, set vtable and +8 flag to 0.
+namespace {
+// what CreateImpl_AllowRotationHandler makes: vtable and reference count, on the game heap
+struct AllowRotationHandlerObject : GameHeapObject {
+    void* vtbl;
+    unsigned int refCount;
+    unsigned int pad;
+    __forceinline AllowRotationHandlerObject() noexcept(false) { refCount = 0; vtbl = AllowRotationHandler_vftable; }
+};
+}
+
 AllowRotationHandler* BSTDerivedCreator::CreateImpl_AllowRotationHandler() {
     SKD_FN(1407d4960);
-    IHandlerFunctor* handler;  // src: GUESS (medium) allocated AllowRotationHandler instance
+    // src: GUESS (medium) allocated AllowRotationHandler instance
     // Lazy-init the MemoryManager singleton once (state 2 means initialised).
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    handler = (IHandlerFunctor*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, false);  // src: GUESS (low)
-    if (handler) {
-        handler->_refCount = 0;
-        *(void**)handler = AllowRotationHandler_vftable;
-    }
-    return (AllowRotationHandler*)(handler);  // src: GUESS (low)
+    // src: GUESS (low)
+    // src: GUESS (low)
+    return (AllowRotationHandler*)new AllowRotationHandlerObject();
 }
 
 // sub_1407d49c0  name: BSTDerivedCreator<AnimatedCameraDeltaStartHandler,IHandlerFunctor<Actor,BSFixedStringCI> >::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI> >; the name our header has for it from CommonLib; LE: Create)
 // sub_1407d49c0: lazy-init MM singleton, allocate 0x10 object, set vftable and zero +8 (AnimatedCameraDeltaStartHandler)
+namespace {
+// what CreateImpl_AnimatedCameraDeltaStartHandler makes: vtable and reference count, on the game heap
+struct AnimatedCameraDeltaStartHandlerObject : GameHeapObject {
+    void* vtbl;
+    unsigned int refCount;
+    unsigned int pad;
+    __forceinline AnimatedCameraDeltaStartHandlerObject() noexcept(false) { refCount = 0; vtbl = AnimatedCameraDeltaStartHandler_vftable; }
+};
+}
+
 AnimatedCameraDeltaStartHandler* BSTDerivedCreator::CreateImpl_AnimatedCameraDeltaStartHandler() {
     SKD_FN(1407d49c0);
     // Run the one-time init unless the guard already reads 2.
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    AnimatedCameraDeltaStartHandler* obj = (AnimatedCameraDeltaStartHandler*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, false);  // src: GUESS (medium) (allocated object, 0x10 bytes)
-    if (obj) {
-        // +8 is a zeroed field; vtable pointer goes in slot 0.
-        obj->_refCount = 0;
-        (*(void**)obj) = AnimatedCameraDeltaStartHandler_vftable;
-    }
-    return obj;  // src: GUESS (low)
+    // src: GUESS (medium) (allocated object, 0x10 bytes)
+    // +8 is a zeroed field; vtable pointer goes in slot 0.
+    // src: GUESS (low)
+    return (AnimatedCameraDeltaStartHandler*)new AnimatedCameraDeltaStartHandlerObject();
 }
 
 // sub_1407d4a20  name: BSTDerivedCreator<AnimatedCameraEndHandler,IHandlerFunctor<Actor,BSFixedStringCI> >::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI> >; the name our header has for it from CommonLib; LE: Create)
 // sub_1407d4a20: lazy-init MM singleton, allocate 0x10 bytes, set vftable and zero +8 (AnimatedCameraEndHandler).
+namespace {
+// what CreateImpl_AnimatedCameraEndHandler makes: vtable and reference count, on the game heap
+struct AnimatedCameraEndHandlerObject : GameHeapObject {
+    void* vtbl;
+    unsigned int refCount;
+    unsigned int pad;
+    __forceinline AnimatedCameraEndHandlerObject() noexcept(false) { refCount = 0; vtbl = AnimatedCameraEndHandler_vftable; }
+};
+}
+
 AnimatedCameraEndHandler* BSTDerivedCreator::CreateImpl_AnimatedCameraEndHandler() {
     SKD_FN(1407d4a20);
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    IHandlerFunctor* handler = (IHandlerFunctor*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, false);  // src: GUESS (medium) allocated AnimatedCameraEndHandler object
-    if (handler) {
-        handler->_refCount = 0;  // zero the field at +8
-        *(void**)handler = AnimatedCameraEndHandler_vftable;  // vftable pointer
-    }
-    return (AnimatedCameraEndHandler*)(handler);  // src: GUESS (low) returns null if allocation failed
+    // src: GUESS (medium) allocated AnimatedCameraEndHandler object
+    // zero the field at +8
+    // vftable pointer
+    // src: GUESS (low) returns null if allocation failed
+    return (AnimatedCameraEndHandler*)new AnimatedCameraEndHandlerObject();
 }
 
 // sub_1407d4a80  name: BSTDerivedCreator<AnimatedCameraStartHandler,IHandlerFunctor<Actor,BSFixedStringCI> >::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI> >; the name our header has for it from CommonLib; LE: Create)
+namespace {
+// what CreateImpl_AnimatedCameraStartHandler makes: vtable and reference count, on the game heap
+struct AnimatedCameraStartHandlerObject : GameHeapObject {
+    void* vtbl;
+    unsigned int refCount;
+    unsigned int pad;
+    __forceinline AnimatedCameraStartHandlerObject() noexcept(false) { refCount = 0; vtbl = AnimatedCameraStartHandler_vftable; }
+};
+}
+
 AnimatedCameraStartHandler* BSTDerivedCreator::CreateImpl_AnimatedCameraStartHandler() {
     SKD_FN(1407d4a80);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    AnimatedCameraStartHandler* handler = (AnimatedCameraStartHandler*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);  // src: GUESS (medium)
-    if (handler) {
-        handler->_refCount = 0;
-        (*(const BSTDerivedCreator_vtbl**)(handler)) = (const BSTDerivedCreator_vtbl*)AnimatedCameraStartHandler_vftable;  // vptr store, same bytes as before
-    }
-    return handler;  // src: GUESS (low)
+    // src: GUESS (medium)
+    // vptr store, same bytes as before
+    // src: GUESS (low)
+    return (AnimatedCameraStartHandler*)new AnimatedCameraStartHandlerObject();
 }
 
 // sub_1407d4ae0  name: BSTDerivedCreator<AnimationDrivenHandler,IHandlerFunctor<Actor,BSFixedStringCI> >::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI> >; the name our header has for it from CommonLib; LE: Create)
 // sub_1407d4ae0: lazy MM init, allocate 0x10 bytes, construct AnimationDrivenHandler (zero +8, set vptr).
+namespace {
+// what CreateImpl_AnimationDrivenHandler makes: vtable and reference count, on the game heap
+struct AnimationDrivenHandlerObject : GameHeapObject {
+    void* vtbl;
+    unsigned int refCount;
+    unsigned int pad;
+    __forceinline AnimationDrivenHandlerObject() noexcept(false) { refCount = 0; vtbl = AnimationDrivenHandler_vftable; }
+};
+}
+
 AnimationDrivenHandler* BSTDerivedCreator::CreateImpl_AnimationDrivenHandler() {
     SKD_FN(1407d4ae0);
     // one-time init of the memory manager before first allocation
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    AnimationDrivenHandler* handler = (AnimationDrivenHandler*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, false);  // src: GUESS (medium)
-    if (handler) {
-        handler->_refCount = 0;
-        (*(void**)handler) = AnimationDrivenHandler_vftable;
-    }
-    return handler;  // src: GUESS (low)
+    // src: GUESS (medium)
+    // src: GUESS (low)
+    return (AnimationDrivenHandler*)new AnimationDrivenHandlerObject();
 }
 
 // sub_1407d4b40  name: BSTDerivedCreator<AnimationObjectDrawHandler,IHandlerFunctor<Actor,BSFixedStringCI> >::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI> >; the name our header has for it from CommonLib; LE: Create)
 // sub_1407d4b40: lazy-init MM and allocate 0x10-byte AnimationObjectDrawHandler (vtable set, +8 = 0); returns null on failure.
+namespace {
+// what CreateImpl_AnimationObjectDrawHandler makes: vtable and reference count, on the game heap
+struct AnimationObjectDrawHandlerObject : GameHeapObject {
+    void* vtbl;
+    unsigned int refCount;
+    unsigned int pad;
+    __forceinline AnimationObjectDrawHandlerObject() noexcept(false) { refCount = 0; vtbl = AnimationObjectDrawHandler_vftable; }
+};
+}
+
 AnimationObjectDrawHandler* BSTDerivedCreator::CreateImpl_AnimationObjectDrawHandler() {
     SKD_FN(1407d4b40);
-    IHandlerFunctor* handler;  // src: GUESS (medium) allocated AnimationObjectDrawHandler
+    // src: GUESS (medium) allocated AnimationObjectDrawHandler
     // Lazily initialise the memory manager once (state 2 means done).
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    handler = (IHandlerFunctor*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, false);  // src: GUESS (low)
-    if (handler) {
-        handler->_refCount = 0;
-        *(void**)handler = AnimationObjectDrawHandler_vftable;
-    }
-    return (AnimationObjectDrawHandler*)(handler);  // src: GUESS (low)
+    // src: GUESS (low)
+    // src: GUESS (low)
+    return (AnimationObjectDrawHandler*)new AnimationObjectDrawHandlerObject();
 }
 
 // sub_1407d4ba0  name: BSTDerivedCreator<AnimationObjectLoadHandler,IHandlerFunctor<Actor,BSFixedStringCI> >::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI> >; the name our header has for it from CommonLib; LE: Create)
 // sub_1407d4ba0: lazy-init MM singleton, allocate 0x10-byte AnimationObjectLoadHandler, set vtable, return it (or null).
+namespace {
+// what CreateImpl_AnimationObjectLoadHandler makes: vtable and reference count, on the game heap
+struct AnimationObjectLoadHandlerObject : GameHeapObject {
+    void* vtbl;
+    unsigned int refCount;
+    unsigned int pad;
+    __forceinline AnimationObjectLoadHandlerObject() noexcept(false) { refCount = 0; vtbl = AnimationObjectLoadHandler_vftable; }
+};
+}
+
 AnimationObjectLoadHandler* BSTDerivedCreator::CreateImpl_AnimationObjectLoadHandler() {
     SKD_FN(1407d4ba0);
-    IHandlerFunctor* handler;  // src: GUESS (medium) newly allocated AnimationObjectLoadHandler
+    // src: GUESS (medium) newly allocated AnimationObjectLoadHandler
     // One-time init guard for the MemoryManager singleton (state 2 = initialised).
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    handler = (IHandlerFunctor*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, false);  // src: GUESS (low)
-    if (handler) {
-        handler->_refCount = 0;
-        *(void**)handler = AnimationObjectLoadHandler_vftable;  // vtable pointer
-    }
-    return (AnimationObjectLoadHandler*)(handler);  // src: GUESS (low)
+    // src: GUESS (low)
+    // vtable pointer
+    // src: GUESS (low)
+    return (AnimationObjectLoadHandler*)new AnimationObjectLoadHandlerObject();
 }
 
 // sub_1407d4c00  name: BSTDerivedCreator<AnticipateAttackHandler,IHandlerFunctor<Actor,BSFixedStringCI> >::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI> >; the name our header has for it from CommonLib; LE: Create)
+namespace {
+// what CreateImpl_AnticipateAttackHandler makes: vtable and reference count, on the game heap
+struct AnticipateAttackHandlerObject : GameHeapObject {
+    void* vtbl;
+    unsigned int refCount;
+    unsigned int pad;
+    __forceinline AnticipateAttackHandlerObject() noexcept(false) { refCount = 0; vtbl = AnticipateAttackHandler_vftable; }
+};
+}
+
 AnticipateAttackHandler* BSTDerivedCreator::CreateImpl_AnticipateAttackHandler() {
     SKD_FN(1407d4c00);
-    AnticipateAttackHandler* handler;  // src: GUESS (medium) allocated AnticipateAttackHandler instance
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    handler = (AnticipateAttackHandler*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, false);  // MemoryManager::GetThreadScrapHeap (src: GUESS (low))
-    if (handler) {
-        handler->_refCount = 0;
-        (*(void**)handler) = AnticipateAttackHandler_vftable;  // vtable is the first qword
-    }
-    return handler;  // src: GUESS (low)
+    // src: GUESS (medium) allocated AnticipateAttackHandler instance
+    // MemoryManager::GetThreadScrapHeap (src: GUESS (low))
+    // vtable is the first qword
+    // src: GUESS (low)
+    return (AnticipateAttackHandler*)new AnticipateAttackHandlerObject();
 }
 
 // sub_1407d4c60  name: BSTDerivedCreator<ArrowAttachHandler,IHandlerFunctor<Actor,BSFixedStringCI> >::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI> >; the name our header has for it from CommonLib; LE: Create)
 // sub_1407d4c60: lazy-init MM singleton, allocate 0x10 bytes, construct ArrowAttachHandler (vptr, +8 = 0).
+namespace {
+// what CreateImpl_ArrowAttachHandler makes: vtable and reference count, on the game heap
+struct ArrowAttachHandlerObject : GameHeapObject {
+    void* vtbl;
+    unsigned int refCount;
+    unsigned int pad;
+    __forceinline ArrowAttachHandlerObject() noexcept(false) { refCount = 0; vtbl = ArrowAttachHandler_vftable; }
+};
+}
+
 ArrowAttachHandler* BSTDerivedCreator::CreateImpl_ArrowAttachHandler() {
     SKD_FN(1407d4c60);
     // one-time MM init guard; the value 2 means already initialised
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    IHandlerFunctor* handler = (IHandlerFunctor*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);  // src: GUESS (medium)
-    if (handler) {
-        // zero the +8 field, then install the ArrowAttachHandler vtable pointer
-        handler->_refCount = 0;
-        *(void**)handler = ArrowAttachHandler_vftable;
-    }
-    return (ArrowAttachHandler*)(handler);  // src: GUESS (low)
+    // src: GUESS (medium)
+    // zero the +8 field, then install the ArrowAttachHandler vtable pointer
+    // src: GUESS (low)
+    return (ArrowAttachHandler*)new ArrowAttachHandlerObject();
 }
 
 // sub_1407d4cc0  name: BSTDerivedCreator<ArrowDetachHandler,IHandlerFunctor<Actor,BSFixedStringCI> >::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI> >; the name our header has for it from CommonLib; LE: Create)
 // sub_1407d4cc0: lazy-init MM singleton, allocate 0x10-byte ArrowDetachHandler (vtbl, +8 = 0) or return null.
+namespace {
+// what CreateImpl_ArrowDetachHandler makes: vtable and reference count, on the game heap
+struct ArrowDetachHandlerObject : GameHeapObject {
+    void* vtbl;
+    unsigned int refCount;
+    unsigned int pad;
+    __forceinline ArrowDetachHandlerObject() noexcept(false) { refCount = 0; vtbl = ArrowDetachHandler_vftable; }
+};
+}
+
 ArrowDetachHandler* BSTDerivedCreator::CreateImpl_ArrowDetachHandler() {
     SKD_FN(1407d4cc0);
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    IHandlerFunctor* handler = (IHandlerFunctor*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, false);  // src: GUESS (medium)
-    if (handler) {
-        // Initialise the handler's vtable pointer and its +8 field; null is returned on allocation failure.
-        handler->_refCount = 0;
-        *(void**)handler = ArrowDetachHandler_vftable;
-    }
-    return (ArrowDetachHandler*)(handler);  // src: GUESS (low)
+    // src: GUESS (medium)
+    // Initialise the handler's vtable pointer and its +8 field; null is returned on allocation failure.
+    // src: GUESS (low)
+    return (ArrowDetachHandler*)new ArrowDetachHandlerObject();
 }
 
 // sub_1407d4d20  name: BSTDerivedCreator<ArrowReleaseHandler,IHandlerFunctor<Actor,BSFixedStringCI> >::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI> >; the name our header has for it from CommonLib; LE: Create)
+namespace {
+// what CreateImpl_ArrowReleaseHandler makes: vtable and reference count, on the game heap
+struct ArrowReleaseHandlerObject : GameHeapObject {
+    void* vtbl;
+    unsigned int refCount;
+    unsigned int pad;
+    __forceinline ArrowReleaseHandlerObject() noexcept(false) { refCount = 0; vtbl = ArrowReleaseHandler_vftable; }
+};
+}
+
 ArrowReleaseHandler* BSTDerivedCreator::CreateImpl_ArrowReleaseHandler() {
     SKD_FN(1407d4d20);
-    ArrowReleaseHandler* alloc;  // src: GUESS (medium) (raw result of MemoryManager::GetThreadScrapHeap, 16-byte block)
+    // src: GUESS (medium) (raw result of MemoryManager::GetThreadScrapHeap, 16-byte block)
     // one-time init guard for the memory manager (state 2 means ready)
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    alloc = (ArrowReleaseHandler*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, false);  // src: GUESS (low)
-    if (alloc) {
-        // clear the int at +8 and store the global pointer at offset 0 (__vftable slot)
-        alloc->_refCount = 0;
-        (*(void**)alloc) = ArrowReleaseHandler_vftable;
-    }
-    return alloc;  // src: GUESS (low)
+    // src: GUESS (low)
+    // clear the int at +8 and store the global pointer at offset 0 (__vftable slot)
+    // src: GUESS (low)
+    return (ArrowReleaseHandler*)new ArrowReleaseHandlerObject();
 }
 
 // sub_1407d4d80  name: BSTDerivedCreator<AttackStopHandler,IHandlerFunctor<Actor,BSFixedStringCI> >::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI> >; the name our header has for it from CommonLib; LE: Create)
 // sub_1407d4d80: lazy-init MM singleton, allocate 0x10 bytes, set AttackStopHandler vtable and zero +8.
+namespace {
+// what CreateImpl_AttackStopHandler makes: vtable and reference count, on the game heap
+struct AttackStopHandlerObject : GameHeapObject {
+    void* vtbl;
+    unsigned int refCount;
+    unsigned int pad;
+    __forceinline AttackStopHandlerObject() noexcept(false) { refCount = 0; vtbl = AttackStopHandler_vftable; }
+};
+}
+
 AttackStopHandler* BSTDerivedCreator::CreateImpl_AttackStopHandler() {
     SKD_FN(1407d4d80);
-    AttackStopHandler* handler;  // src: GUESS (medium) allocated AttackStopHandler instance
+    // src: GUESS (medium) allocated AttackStopHandler instance
     // lazy-init of the MemoryManager singleton (once flag == 2 when ready)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    handler = (AttackStopHandler*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, false);  // src: GUESS (low)
-    if (handler) {
-        handler->_refCount = 0;
-        (*(void**)handler) = AttackStopHandler_vftable;
-    }
-    return handler;  // src: GUESS (low)
+    // src: GUESS (low)
+    // src: GUESS (low)
+    return (AttackStopHandler*)new AttackStopHandlerObject();
 }
 
 // sub_1407d4de0  name: BSTDerivedCreator<AttackWinEndHandler,IHandlerFunctor<Actor,BSFixedStringCI> >::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI> >; the name our header has for it from CommonLib; LE: Create)
 // sub_1407d4de0: lazy-init MM singleton, allocate 0x10-byte AttackWinEndHandler, set vtable, return it (or null).
+namespace {
+// what CreateImpl_AttackWinEndHandler makes: vtable and reference count, on the game heap
+struct AttackWinEndHandlerObject : GameHeapObject {
+    void* vtbl;
+    unsigned int refCount;
+    unsigned int pad;
+    __forceinline AttackWinEndHandlerObject() noexcept(false) { refCount = 0; vtbl = AttackWinEndHandler_vftable; }
+};
+}
+
 AttackWinEndHandler* BSTDerivedCreator::CreateImpl_AttackWinEndHandler() {
     SKD_FN(1407d4de0);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    IHandlerFunctor* handler = (IHandlerFunctor*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, false);  // src: GUESS (medium) allocated AttackWinEndHandler
-    if (handler) {
-        // zero the field at +0x8, then install the vtable pointer at +0x0
-        handler->_refCount = 0;
-        *(char**)handler = AttackWinEndHandler_vftable;
-    }
-    return (AttackWinEndHandler*)(handler);  // src: GUESS (low)
+    // src: GUESS (medium) allocated AttackWinEndHandler
+    // zero the field at +0x8, then install the vtable pointer at +0x0
+    // src: GUESS (low)
+    return (AttackWinEndHandler*)new AttackWinEndHandlerObject();
 }
 
 // sub_1407d4e40  name: BSTDerivedCreator<AttackWinStartHandler,IHandlerFunctor<Actor,BSFixedStringCI> >::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI> >; the name our header has for it from CommonLib; LE: Create)
 // sub_1407d4e40: lazy-init MM singleton, allocate 0x10-byte AttackWinStartHandler, set vptr and clear +8.
+namespace {
+// what CreateImpl_AttackWinStartHandler makes: vtable and reference count, on the game heap
+struct AttackWinStartHandlerObject : GameHeapObject {
+    void* vtbl;
+    unsigned int refCount;
+    unsigned int pad;
+    __forceinline AttackWinStartHandlerObject() noexcept(false) { refCount = 0; vtbl = AttackWinStartHandler_vftable; }
+};
+}
+
 AttackWinStartHandler* BSTDerivedCreator::CreateImpl_AttackWinStartHandler() {
     SKD_FN(1407d4e40);
-    IHandlerFunctor* handler;  // src: GUESS (medium) allocated AttackWinStartHandler instance
+    // src: GUESS (medium) allocated AttackWinStartHandler instance
     // Run the MM singleton init once ((*(int*)&DAT_14369ac98) == 2 means already initialised).
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    handler = (IHandlerFunctor*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10ULL, 0u, false);  // src: GUESS (low)
-    if (handler) {
-        handler->_refCount = 0;
-        *(void**)handler = AttackWinStartHandler_vftable;
-    }
-    return (AttackWinStartHandler*)(handler);  // src: GUESS (low)
+    // src: GUESS (low)
+    // src: GUESS (low)
+    return (AttackWinStartHandler*)new AttackWinStartHandlerObject();
 }
 
 // sub_1407d4ea0  name: BSTDerivedCreator<BedEnterHandler,IHandlerFunctor<Actor,BSFixedStringCI> >::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI> >; the name our header has for it from CommonLib; LE: Create)
 // sub_1407d4ea0: lazily init MM singleton, allocate 0x10-byte BedEnterHandler, set vtable and zero +8.
+namespace {
+// what CreateImpl_BedEnterHandler makes: vtable and reference count, on the game heap
+struct BedEnterHandlerObject : GameHeapObject {
+    void* vtbl;
+    unsigned int refCount;
+    unsigned int pad;
+    __forceinline BedEnterHandlerObject() noexcept(false) { refCount = 0; vtbl = BedEnterHandler_vftable; }
+};
+}
+
 BedEnterHandler* BSTDerivedCreator::CreateImpl_BedEnterHandler() {
     SKD_FN(1407d4ea0);
     // Run the one-time init unless the once-flag is already 2.
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    IHandlerFunctor* handler = (IHandlerFunctor*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, false);  // src: GUESS (medium) (allocated object is a 0x10-byte BedEnterHandler)
-    if (handler) {
-        // +8 is zeroed; vtable pointer is at +0.
-        handler->_refCount = 0;
-        (*(void**)handler) = BedEnterHandler_vftable;
-    }
-    return (BedEnterHandler*)(handler);  // src: GUESS (low)
+    // src: GUESS (medium) (allocated object is a 0x10-byte BedEnterHandler)
+    // +8 is zeroed; vtable pointer is at +0.
+    // src: GUESS (low)
+    return (BedEnterHandler*)new BedEnterHandlerObject();
 }
 
 // sub_1407d4f00  name: BSTDerivedCreator<BedFurnitureExitHandler,IHandlerFunctor<Actor,BSFixedStringCI> >::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI> >; the name our header has for it from CommonLib; LE: Create)
 // BedFurnitureExitHandler factory: lazy-init MM singleton, allocate 0x10 bytes, construct header.
+namespace {
+// what CreateImpl_BedFurnitureExitHandler makes: vtable and reference count, on the game heap
+struct BedFurnitureExitHandlerObject : GameHeapObject {
+    void* vtbl;
+    unsigned int refCount;
+    unsigned int pad;
+    __forceinline BedFurnitureExitHandlerObject() noexcept(false) { refCount = 0; vtbl = BedFurnitureExitHandler_vftable; }
+};
+}
+
 BedFurnitureExitHandler* BSTDerivedCreator::CreateImpl_BedFurnitureExitHandler() {
     SKD_FN(1407d4f00);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    IHandlerFunctor* handler = (IHandlerFunctor*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);  // src: GUESS (medium)
-    if (handler) {
-        // +0x8: zero-initialised field; +0x0: vtable pointer (no header layout for this class)
-        handler->_refCount = 0;
-        *(void**)handler = BedFurnitureExitHandler_vftable;
-    }
-    return (BedFurnitureExitHandler*)(handler);  // src: GUESS (low)
+    // src: GUESS (medium)
+    // +0x8: zero-initialised field; +0x0: vtable pointer (no header layout for this class)
+    // src: GUESS (low)
+    return (BedFurnitureExitHandler*)new BedFurnitureExitHandlerObject();
 }
 
 // sub_1407d4f60  name: BSTDerivedCreator<BowDrawnHandler,IHandlerFunctor<Actor,BSFixedStringCI> >::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI> >; the name our header has for it from CommonLib; LE: Create)
+namespace {
+// what CreateImpl_BowDrawnHandler makes: vtable and reference count, on the game heap
+struct BowDrawnHandlerObject : GameHeapObject {
+    void* vtbl;
+    unsigned int refCount;
+    unsigned int pad;
+    __forceinline BowDrawnHandlerObject() noexcept(false) { refCount = 0; vtbl = BowDrawnHandler_vftable; }
+};
+}
+
 BowDrawnHandler* BSTDerivedCreator::CreateImpl_BowDrawnHandler() {
     SKD_FN(1407d4f60);
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    BowDrawnHandler* handler = (BowDrawnHandler*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, false);  // src: GUESS (medium) BowDrawnHandler allocation
-    if (handler) {
-        handler->_refCount = 0;
-        // first qword is the vtable pointer
-        (*(const BSTDerivedCreator_vtbl**)(handler)) = (const BSTDerivedCreator_vtbl*)BowDrawnHandler_vftable;
-    }
-    return handler;  // src: GUESS (low)
+    // src: GUESS (medium) BowDrawnHandler allocation
+    // first qword is the vtable pointer
+    // src: GUESS (low)
+    return (BowDrawnHandler*)new BowDrawnHandlerObject();
 }
 
 // sub_1407d4fc0  name: BSTDerivedCreator<BowReleaseHandler,IHandlerFunctor<Actor,BSFixedStringCI> >::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI> >; the name our header has for it from CommonLib; LE: Create)
 // BowReleaseHandler factory: lazy-init MM singleton, allocate 0x10-byte handler, set vtable and clear +8.
+namespace {
+// what CreateImpl_BowReleaseHandler makes: vtable and reference count, on the game heap
+struct BowReleaseHandlerObject : GameHeapObject {
+    void* vtbl;
+    unsigned int refCount;
+    unsigned int pad;
+    __forceinline BowReleaseHandlerObject() noexcept(false) { refCount = 0; vtbl = BowReleaseHandler_vftable; }
+};
+}
+
 BowReleaseHandler* BSTDerivedCreator::CreateImpl_BowReleaseHandler() {
     SKD_FN(1407d4fc0);
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    BowReleaseHandler* handler = (BowReleaseHandler*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);  // src: GUESS (high)
-    if (handler) {
-        handler->_refCount = 0;
-        (*(const BSTDerivedCreator_vtbl**)(handler)) = (const BSTDerivedCreator_vtbl*)BowReleaseHandler_vftable;  // vtable at +0
-    }
-    return handler;  // src: GUESS (low)
+    // src: GUESS (high)
+    // vtable at +0
+    // src: GUESS (low)
+    return (BowReleaseHandler*)new BowReleaseHandlerObject();
 }
 
 // sub_1407d5020  name: BSTDerivedCreator<BowZoomStartHandler,IHandlerFunctor<Actor,BSFixedStringCI> >::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI> >; the name our header has for it from CommonLib; LE: Create)
 // sub_1407d5020: lazy-init MM singleton guard, allocate 0x10-byte BowZoomStartHandler, set vptr, zero +8
+namespace {
+// what CreateImpl_BowZoomStartHandler makes: vtable and reference count, on the game heap
+struct BowZoomStartHandlerObject : GameHeapObject {
+    void* vtbl;
+    unsigned int refCount;
+    unsigned int pad;
+    __forceinline BowZoomStartHandlerObject() noexcept(false) { refCount = 0; vtbl = BowZoomStartHandler_vftable; }
+};
+}
+
 void* BSTDerivedCreator::CreateImpl_BowZoomStartHandler() {
     SKD_FN(1407d5020);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    IHandlerFunctor* handler = (IHandlerFunctor*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, false);  // src: GUESS (medium)
-    if (handler) {
-        // +8 is the handler's state field, cleared on construction
-        handler->_refCount = 0;
-        *(void**)handler = BowZoomStartHandler_vftable;
-    }
-    return handler;  // src: GUESS (low)
+    // src: GUESS (medium)
+    // +8 is the handler's state field, cleared on construction
+    // src: GUESS (low)
+    return (void*)new BowZoomStartHandlerObject();
 }
 
 // sub_1407d5080  name: BSTDerivedCreator<BowZoomStopHandler,IHandlerFunctor<Actor,BSFixedStringCI> >::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI> >; the name our header has for it from CommonLib; LE: Create)
 // sub_1407d5080: lazy-init MM singleton, allocate 0x10-byte BowZoomStopHandler, set vptr and +8 dword.
 // sub_140cde250 = MemoryManager::GetThreadScrapHeap, sub_140cde810 = MemoryManager::OneTimeInit
+namespace {
+// what CreateImpl_BowZoomStopHandler makes: vtable and reference count, on the game heap
+struct BowZoomStopHandlerObject : GameHeapObject {
+    void* vtbl;
+    unsigned int refCount;
+    unsigned int pad;
+    __forceinline BowZoomStopHandlerObject() noexcept(false) { refCount = 0; vtbl = BowZoomStopHandler_vftable; }
+};
+}
+
 void* BSTDerivedCreator::CreateImpl_BowZoomStopHandler() {
     SKD_FN(1407d5080);
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    IHandlerFunctor* handler = (IHandlerFunctor*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, false);  // src: GUESS (medium) (allocated BowZoomStopHandler object)
-    if (handler) {
-        handler->_refCount = 0;  // zero the +8 dword of the new object
-        *(void**)handler = BowZoomStopHandler_vftable;  // install vtable pointer
-    }
-    return handler;  // src: GUESS (low)
+    // src: GUESS (medium) (allocated BowZoomStopHandler object)
+    // zero the +8 dword of the new object
+    // install vtable pointer
+    // src: GUESS (low)
+    return (void*)new BowZoomStopHandlerObject();
 }
 
 // sub_1407d50e0  name: BSTDerivedCreator<CameraOverrideStartHandler,IHandlerFunctor<Actor,BSFixedStringCI> >::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI> >; the name our header has for it from CommonLib; LE: Create)
@@ -7062,89 +7183,120 @@ void* BSTDerivedCreator::CreateImpl_CameraShakeHandler() {
 
 // sub_1407d5200  name: BSTDerivedCreator<ChairEnterHandler,IHandlerFunctor<Actor,BSFixedStringCI> >::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI> >; the name our header has for it from CommonLib; LE: Create)
 // sub_1407d5200: lazy-init MM singleton, allocate 0x10-byte ChairEnterHandler, zero +8, set vtable.
+namespace {
+// what CreateImpl_ChairEnterHandler makes: vtable and reference count, on the game heap
+struct ChairEnterHandlerObject : GameHeapObject {
+    void* vtbl;
+    unsigned int refCount;
+    unsigned int pad;
+    __forceinline ChairEnterHandlerObject() noexcept(false) { refCount = 0; vtbl = ChairEnterHandler_vftable; }
+};
+}
+
 void* BSTDerivedCreator::CreateImpl_ChairEnterHandler() {
     SKD_FN(1407d5200);
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    IHandlerFunctor* handler = (IHandlerFunctor*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);  // src: GUESS (medium)
-    if (handler) {
-        handler->_refCount = 0;
-        *(void**)handler = ChairEnterHandler_vftable;
-    }
-    return handler;  // src: GUESS (low)
+    // src: GUESS (medium)
+    // src: GUESS (low)
+    return (void*)new ChairEnterHandlerObject();
 }
 
 // sub_1407d5260  name: BSTDerivedCreator<ChairFurnitureExitHandler,IHandlerFunctor<Actor,BSFixedStringCI> >::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI> >; the name our header has for it from CommonLib; LE: Create)
 // sub_1407d5260: lazy-init MM singleton, allocate 0x10-byte ChairFurnitureExitHandler, zero +8, set vptr.
+namespace {
+// what CreateImpl_ChairFurnitureExitHandler makes: vtable and reference count, on the game heap
+struct ChairFurnitureExitHandlerObject : GameHeapObject {
+    void* vtbl;
+    unsigned int refCount;
+    unsigned int pad;
+    __forceinline ChairFurnitureExitHandlerObject() noexcept(false) { refCount = 0; vtbl = ChairFurnitureExitHandler_vftable; }
+};
+}
+
 ChairFurnitureExitHandler* BSTDerivedCreator::CreateImpl_ChairFurnitureExitHandler() {
     SKD_FN(1407d5260);
     // one-time init of the memory manager; state 2 means already initialised
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    ChairFurnitureExitHandler* handler = (ChairFurnitureExitHandler*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, false);  // src: GUESS (medium)
-    if (handler) {
-        handler->_refCount = 0;
-        *(void**)handler = ChairFurnitureExitHandler_vftable;  // vptr of ChairFurnitureExitHandler
-    }
-    return handler;  // src: GUESS (low)
+    // src: GUESS (medium)
+    // vptr of ChairFurnitureExitHandler
+    // src: GUESS (low)
+    return (ChairFurnitureExitHandler*)new ChairFurnitureExitHandlerObject();
 }
 
 // sub_1407d52c0  name: BSTDerivedCreator<DeathEmoteHandler,IHandlerFunctor<Actor,BSFixedStringCI> >::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI> >; the name our header has for it from CommonLib; LE: Create)
 // Lazy-init MemoryManager allocation of a DeathEmoteHandler (vtable + zeroed dword at +8).
+namespace {
+// what CreateImpl_DeathEmoteHandler makes: vtable and reference count, on the game heap
+struct DeathEmoteHandlerObject : GameHeapObject {
+    void* vtbl;
+    unsigned int refCount;
+    unsigned int pad;
+    __forceinline DeathEmoteHandlerObject() noexcept(false) { refCount = 0; vtbl = DeathEmoteHandler_vftable; }
+};
+}
+
 DeathEmoteHandler* BSTDerivedCreator::CreateImpl_DeathEmoteHandler() {
     SKD_FN(1407d52c0);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    IHandlerFunctor* handler = (IHandlerFunctor*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, false);  // src: GUESS (medium)
-    if (handler) {
-        handler->_refCount = 0;
-        *(void**)handler = DeathEmoteHandler_vftable;
-    }
-    return (DeathEmoteHandler*)(handler);  // src: GUESS (low)
+    // src: GUESS (medium)
+    // src: GUESS (low)
+    return (DeathEmoteHandler*)new DeathEmoteHandlerObject();
 }
 
 // sub_1407d5320  name: BSTDerivedCreator<DeathStopHandler,IHandlerFunctor<Actor,BSFixedStringCI> >::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI> >; the name our header has for it from CommonLib; LE: Create)
 // sub_1407d5320: DeathStopHandler lazy allocate-and-init from the MM singleton (returns object or null)
+namespace {
+// what CreateImpl_DeathStopHandler makes: vtable and reference count, on the game heap
+struct DeathStopHandlerObject : GameHeapObject {
+    void* vtbl;
+    unsigned int refCount;
+    unsigned int pad;
+    __forceinline DeathStopHandlerObject() noexcept(false) { refCount = 0; vtbl = DeathStopHandler_vftable; }
+};
+}
+
 DeathStopHandler* BSTDerivedCreator::CreateImpl_DeathStopHandler() {
     SKD_FN(1407d5320);
-    DeathStopHandler* handler;  // src: GUESS (medium)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    handler = (DeathStopHandler*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, false);  // src: GUESS (low)
-    if (handler) {
-        // zero the field at +0x8 and install the vtable pointer
-        (*(volatile int*)&handler->_refCount) = 0;
-        *(void**)handler = DeathStopHandler_vftable;
-    }
-    return handler;  // src: GUESS (low)
+    // src: GUESS (medium)
+    // src: GUESS (low)
+    // zero the field at +0x8 and install the vtable pointer
+    // src: GUESS (low)
+    return (DeathStopHandler*)new DeathStopHandlerObject();
 }
 
 // sub_1407d5380  name: BSTDerivedCreator<DecapitateHandler,IHandlerFunctor<Actor,BSFixedStringCI> >::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI> >; the name our header has for it from CommonLib; LE: Create)
 // Lazy-init MM allocation of a DecapitateHandler (16 bytes), zero +8, set vtable.
+namespace {
+// what CreateImpl_DecapitateHandler makes: vtable and reference count, on the game heap
+struct DecapitateHandlerObject : GameHeapObject {
+    void* vtbl;
+    unsigned int refCount;
+    unsigned int pad;
+    __forceinline DecapitateHandlerObject() noexcept(false) { refCount = 0; vtbl = DecapitateHandler_vftable; }
+};
+}
+
 DecapitateHandler* BSTDerivedCreator::CreateImpl_DecapitateHandler() {
     SKD_FN(1407d5380);
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    IHandlerFunctor* handler = (IHandlerFunctor*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);  // src: GUESS (medium)
-    if (handler) {
-        handler->_refCount = 0;
-        *(void**)handler = DecapitateHandler_vftable;
-    }
-    return (DecapitateHandler*)(handler);  // src: GUESS (low)
+    // src: GUESS (medium)
+    // src: GUESS (low)
+    return (DecapitateHandler*)new DecapitateHandlerObject();
 }
 
 // sub_1407d53e0  name: BSTDerivedCreator<DisableCharacterBumperHandler,IHandlerFunctor<Actor,BSFixedStringCI> >::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI> >; the name our header has for it from CommonLib; LE: Create)
+namespace {
+// what CreateImpl_DisableCharacterBumperHandler makes: vtable and reference count, on the game heap
+struct DisableCharacterBumperHandlerObject : GameHeapObject {
+    void* vtbl;
+    unsigned int refCount;
+    unsigned int pad;
+    __forceinline DisableCharacterBumperHandlerObject() noexcept(false) { refCount = 0; vtbl = DisableCharacterBumperHandler_vftable; }
+};
+}
+
 DisableCharacterBumperHandler* BSTDerivedCreator::CreateImpl_DisableCharacterBumperHandler() {
     SKD_FN(1407d53e0);
-    IHandlerFunctor* handler;  // src: GUESS (medium)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    handler = (IHandlerFunctor*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, false);  // src: GUESS (low)
-    if (handler) {
-        handler->_refCount = 0;
-        *(void**)handler = DisableCharacterBumperHandler_vftable;
-    }
-    return (DisableCharacterBumperHandler*)(handler);  // src: GUESS (low)
+    // src: GUESS (medium)
+    // src: GUESS (low)
+    // src: GUESS (low)
+    return (DisableCharacterBumperHandler*)new DisableCharacterBumperHandlerObject();
 }
 
 // sub_1407d5440  name: BSTDerivedCreator<DisableCharacterPitchHandler,IHandlerFunctor<Actor,BSFixedStringCI> >::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI> >; the name our header has for it from CommonLib; LE: Create)
@@ -7162,108 +7314,144 @@ BSTDerivedCreator* BSTDerivedCreator::CreateImpl_DisableCharacterPitchHandler() 
 }
 
 // sub_1407d54a0  name: BSTDerivedCreator<EnableCharacterBumperHandler,IHandlerFunctor<Actor,BSFixedStringCI> >::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI> >; the name our header has for it from CommonLib; LE: Create)
+namespace {
+// what CreateImpl_EnableCharacterBumperHandler makes: vtable and reference count, on the game heap
+struct EnableCharacterBumperHandlerObject : GameHeapObject {
+    void* vtbl;
+    unsigned int refCount;
+    unsigned int pad;
+    __forceinline EnableCharacterBumperHandlerObject() noexcept(false) { refCount = 0; vtbl = EnableCharacterBumperHandler_vftable; }
+};
+}
+
 EnableCharacterBumperHandler* BSTDerivedCreator::CreateImpl_EnableCharacterBumperHandler() {
     SKD_FN(1407d54a0);
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    EnableCharacterBumperHandler* obj = (EnableCharacterBumperHandler*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);  // src: GUESS (medium)
-    if (obj) {
-        obj->_refCount = 0;
-        (*(void**)obj) = EnableCharacterBumperHandler_vftable;
-    }
-    return obj;  // src: GUESS (low)
+    // src: GUESS (medium)
+    // src: GUESS (low)
+    return (EnableCharacterBumperHandler*)new EnableCharacterBumperHandlerObject();
 }
 
 // sub_1407d5500  name: BSTDerivedCreator<EnableCharacterPitchHandler,IHandlerFunctor<Actor,BSFixedStringCI> >::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI> >; the name our header has for it from CommonLib; LE: Create)
 // sub_1407d5500: lazy-init MM singleton, allocate 0x10 bytes, set vtable and +8 = 0 if non-null.
+namespace {
+// what CreateImpl_EnableCharacterPitchHandler makes: vtable and reference count, on the game heap
+struct EnableCharacterPitchHandlerObject : GameHeapObject {
+    void* vtbl;
+    unsigned int refCount;
+    unsigned int pad;
+    __forceinline EnableCharacterPitchHandlerObject() noexcept(false) { refCount = 0; vtbl = EnableCharacterPitchHandler_vftable; }
+};
+}
+
 EnableCharacterPitchHandler* BSTDerivedCreator::CreateImpl_EnableCharacterPitchHandler() {
     SKD_FN(1407d5500);
-    EnableCharacterPitchHandler* allocated;  // src: GUESS (medium) result of 0x10-byte MemoryManager allocation
+    // src: GUESS (medium) result of 0x10-byte MemoryManager allocation
     // Initialise the MemoryManager singleton once (state 2 means ready).
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    allocated = (EnableCharacterPitchHandler*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, false);  // src: GUESS (low)
-    if (allocated) {
-        allocated->_refCount = 0;
-        // Install the vtable pointer at +0 of the new object.
-        (*(const BSTDerivedCreator_vtbl**)(allocated)) = (const BSTDerivedCreator_vtbl*)EnableCharacterPitchHandler_vftable;
-    }
-    return allocated;  // src: GUESS (low)
+    // src: GUESS (low)
+    // Install the vtable pointer at +0 of the new object.
+    // src: GUESS (low)
+    return (EnableCharacterPitchHandler*)new EnableCharacterPitchHandlerObject();
 }
 
 // sub_1407d5560  name: BSTDerivedCreator<EndSummonAnimationHandler,IHandlerFunctor<Actor,BSFixedStringCI> >::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI> >; the name our header has for it from CommonLib; LE: Create)
 // sub_1407d5560: lazy-init MM allocate 0x10 bytes and construct EndSummonAnimationHandler (vptr + zeroed +8)
+namespace {
+// what CreateImpl_EndSummonAnimationHandler makes: vtable and reference count, on the game heap
+struct EndSummonAnimationHandlerObject : GameHeapObject {
+    void* vtbl;
+    unsigned int refCount;
+    unsigned int pad;
+    __forceinline EndSummonAnimationHandlerObject() noexcept(false) { refCount = 0; vtbl = EndSummonAnimationHandler_vftable; }
+};
+}
+
 EndSummonAnimationHandler* BSTDerivedCreator::CreateImpl_EndSummonAnimationHandler() {
     SKD_FN(1407d5560);
     // one-time init of the memory manager, guarded by DAT_14369ac98 == 2
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    IHandlerFunctor* handler = (IHandlerFunctor*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);  // src: GUESS (medium)
-    if (handler) {
-        // zero the +8 field, then install the vtable pointer
-        handler->_refCount = 0;
-        *(void**)handler = EndSummonAnimationHandler_vftable;
-    }
-    return (EndSummonAnimationHandler*)(handler);  // src: GUESS (low)
+    // src: GUESS (medium)
+    // zero the +8 field, then install the vtable pointer
+    // src: GUESS (low)
+    return (EndSummonAnimationHandler*)new EndSummonAnimationHandlerObject();
 }
 
 // sub_1407d55c0  name: BSTDerivedCreator<ExitCartBeginHandler,IHandlerFunctor<Actor,BSFixedStringCI> >::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI> >; the name our header has for it from CommonLib; LE: Create)
 // sub_1407d55c0: lazy-init MM singleton, allocate 0x10-byte ExitCartBeginHandler and set vtable.
+namespace {
+// what CreateImpl_ExitCartBeginHandler makes: vtable and reference count, on the game heap
+struct ExitCartBeginHandlerObject : GameHeapObject {
+    void* vtbl;
+    unsigned int refCount;
+    unsigned int pad;
+    __forceinline ExitCartBeginHandlerObject() noexcept(false) { refCount = 0; vtbl = ExitCartBeginHandler_vftable; }
+};
+}
+
 ExitCartBeginHandler* BSTDerivedCreator::CreateImpl_ExitCartBeginHandler() {
     SKD_FN(1407d55c0);
-    ExitCartBeginHandler* handler;  // src: GUESS (medium)
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    handler = (ExitCartBeginHandler*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, false);  // src: GUESS (low)
-    if (handler) {
-        handler->_refCount = 0;
-        (*(void**)handler) = ExitCartBeginHandler_vftable;  // vtable pointer at offset 0
-    }
-    return handler;  // src: GUESS (low)
+    // src: GUESS (medium)
+    // src: GUESS (low)
+    // vtable pointer at offset 0
+    // src: GUESS (low)
+    return (ExitCartBeginHandler*)new ExitCartBeginHandlerObject();
 }
 
 // sub_1407d5620  name: BSTDerivedCreator<ExitCartEndHandler,IHandlerFunctor<Actor,BSFixedStringCI> >::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI> >; the name our header has for it from CommonLib; LE: Create)
 // sub_1407d5620: ExitCartEndHandler allocator/factory; init-once MM then allocate 0x10 and set vtable.
+namespace {
+// what CreateImpl_ExitCartEndHandler makes: vtable and reference count, on the game heap
+struct ExitCartEndHandlerObject : GameHeapObject {
+    void* vtbl;
+    unsigned int refCount;
+    unsigned int pad;
+    __forceinline ExitCartEndHandlerObject() noexcept(false) { refCount = 0; vtbl = ExitCartEndHandler_vftable; }
+};
+}
+
 ExitCartEndHandler* BSTDerivedCreator::CreateImpl_ExitCartEndHandler() {
     SKD_FN(1407d5620);
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
     // allocate 0x10-byte object via MemoryManager (sub_140cde250)
-    ExitCartEndHandler* handler = (ExitCartEndHandler*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);  // src: GUESS (medium)
-    if (handler) {
-        handler->_refCount = 0;
-        (*(void**)handler) = ExitCartEndHandler_vftable;
-    }
-    return handler;  // src: GUESS (low)
+    // src: GUESS (medium)
+    // src: GUESS (low)
+    return (ExitCartEndHandler*)new ExitCartEndHandlerObject();
 }
 
 // sub_1407d5680  name: BSTDerivedCreator<FlightActionEndHandler,IHandlerFunctor<Actor,BSFixedStringCI> >::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI> >; the name our header has for it from CommonLib; LE: Create)
 // FlightActionEndHandler factory: lazy MM init, allocate 0x10 bytes, set vtable, zero +8.
+namespace {
+// what CreateImpl_FlightActionEndHandler makes: vtable and reference count, on the game heap
+struct FlightActionEndHandlerObject : GameHeapObject {
+    void* vtbl;
+    unsigned int refCount;
+    unsigned int pad;
+    __forceinline FlightActionEndHandlerObject() noexcept(false) { refCount = 0; vtbl = FlightActionEndHandler_vftable; }
+};
+}
+
 FlightActionEndHandler* BSTDerivedCreator::CreateImpl_FlightActionEndHandler() {
     SKD_FN(1407d5680);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    FlightActionEndHandler* handler = (FlightActionEndHandler*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, false);  // src: GUESS (medium)
-    if (handler) {
-        handler->_refCount = 0;
-        // vtable pointer is the first qword of the object
-        (*(const BSTDerivedCreator_vtbl**)(handler)) = (const BSTDerivedCreator_vtbl*)FlightActionEndHandler_vftable;
-    }
-    return handler;  // src: GUESS (low)
+    // src: GUESS (medium)
+    // vtable pointer is the first qword of the object
+    // src: GUESS (low)
+    return (FlightActionEndHandler*)new FlightActionEndHandlerObject();
 }
 
 // sub_1407d56e0  name: BSTDerivedCreator<FlightActionEntryEndHandler,IHandlerFunctor<Actor,BSFixedStringCI> >::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI> >; the name our header has for it from CommonLib; LE: Create)
 // FlightActionEntryEndHandler allocator: lazy MM init, alloc 0x10, set vptr and +8 = 0.
+namespace {
+// what CreateImpl_FlightActionEntryEndHandler makes: vtable and reference count, on the game heap
+struct FlightActionEntryEndHandlerObject : GameHeapObject {
+    void* vtbl;
+    unsigned int refCount;
+    unsigned int pad;
+    __forceinline FlightActionEntryEndHandlerObject() noexcept(false) { refCount = 0; vtbl = FlightActionEntryEndHandler_vftable; }
+};
+}
+
 FlightActionEntryEndHandler* BSTDerivedCreator::CreateImpl_FlightActionEntryEndHandler() {
     SKD_FN(1407d56e0);
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    FlightActionEntryEndHandler* entry = (FlightActionEntryEndHandler*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, false);  // src: GUESS (high) allocated entry block
-    if (entry) {
-        entry->_refCount = 0;
-        (*(void**)entry) = FlightActionEntryEndHandler_vftable;
-    }
-    return entry;  // src: GUESS (low)
+    // src: GUESS (high) allocated entry block
+    // src: GUESS (low)
+    return (FlightActionEntryEndHandler*)new FlightActionEntryEndHandlerObject();
 }
 
 // sub_1407d5740  name: BSTDerivedCreator<FlightActionGrabHandler,IHandlerFunctor<Actor,BSFixedStringCI> >::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI> >; the name our header has for it from CommonLib; LE: Create)
@@ -7284,31 +7472,41 @@ void* BSTDerivedCreator::CreateImpl_FlightActionGrabHandler() {
 
 // sub_1407d57a0  name: BSTDerivedCreator<FlightActionHandler,IHandlerFunctor<Actor,BSFixedStringCI> >::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI> >; the name our header has for it from CommonLib; LE: Create)
 // sub_1407d57a0: FlightActionHandler singleton-style allocation via MM (0x10 bytes), init vptr and +8 dword.
+namespace {
+// what CreateImpl_FlightActionHandler makes: vtable and reference count, on the game heap
+struct FlightActionHandlerObject : GameHeapObject {
+    void* vtbl;
+    unsigned int refCount;
+    unsigned int pad;
+    __forceinline FlightActionHandlerObject() noexcept(false) { refCount = 0; vtbl = FlightActionHandler_vftable; }
+};
+}
+
 FlightActionHandler* BSTDerivedCreator::CreateImpl_FlightActionHandler() {
     SKD_FN(1407d57a0);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    FlightActionHandler* obj = (FlightActionHandler*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, false);  // src: GUESS (medium)
-    if (obj) {
-        // +8 field is cleared on construction; first word is the vtable pointer
-        obj->_refCount = 0;
-        (*(void**)obj) = FlightActionHandler_vftable;
-    }
-    return obj;  // src: GUESS (low)
+    // src: GUESS (medium)
+    // +8 field is cleared on construction; first word is the vtable pointer
+    // src: GUESS (low)
+    return (FlightActionHandler*)new FlightActionHandlerObject();
 }
 
 // sub_1407d5800  name: BSTDerivedCreator<FlightActionReleaseHandler,IHandlerFunctor<Actor,BSFixedStringCI> >::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI> >; the name our header has for it from CommonLib; LE: Create)
+namespace {
+// what CreateImpl_FlightActionReleaseHandler makes: vtable and reference count, on the game heap
+struct FlightActionReleaseHandlerObject : GameHeapObject {
+    void* vtbl;
+    unsigned int refCount;
+    unsigned int pad;
+    __forceinline FlightActionReleaseHandlerObject() noexcept(false) { refCount = 0; vtbl = FlightActionReleaseHandler_vftable; }
+};
+}
+
 FlightActionReleaseHandler* BSTDerivedCreator::CreateImpl_FlightActionReleaseHandler() {
     SKD_FN(1407d5800);
-    FlightActionReleaseHandler* obj;  // src: GUESS (medium) (allocated object, stores vtable at +0)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    obj = (FlightActionReleaseHandler*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);  // src: GUESS (low)
-    if (obj) {
-        obj->_refCount = 0;
-        (*(void**)obj) = FlightActionReleaseHandler_vftable;
-    }
-    return obj;  // src: GUESS (low)
+    // src: GUESS (medium) (allocated object, stores vtable at +0)
+    // src: GUESS (low)
+    // src: GUESS (low)
+    return (FlightActionReleaseHandler*)new FlightActionReleaseHandlerObject();
 }
 
 // sub_1407d5860  name: BSTDerivedCreator<FlightCrashLandStartHandler,IHandlerFunctor<Actor,BSFixedStringCI> >::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI> >; the name our header has for it from CommonLib; LE: Create)
@@ -7328,500 +7526,679 @@ void* BSTDerivedCreator::CreateImpl_FlightCrashLandStartHandler() {
 
 // sub_1407d58c0  name: BSTDerivedCreator<FlightCruisingHandler,IHandlerFunctor<Actor,BSFixedStringCI> >::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI> >; the name our header has for it from CommonLib; LE: Create)
 // sub_1407d58c0: lazy-init MemoryManager, allocate 0x10 bytes, init as FlightCruisingHandler (vptr, +8 = 0).
+namespace {
+// what CreateImpl_FlightCruisingHandler makes: vtable and reference count, on the game heap
+struct FlightCruisingHandlerObject : GameHeapObject {
+    void* vtbl;
+    unsigned int refCount;
+    unsigned int pad;
+    __forceinline FlightCruisingHandlerObject() noexcept(false) { refCount = 0; vtbl = FlightCruisingHandler_vftable; }
+};
+}
+
 FlightCruisingHandler* BSTDerivedCreator::CreateImpl_FlightCruisingHandler() {
     SKD_FN(1407d58c0);
-    IHandlerFunctor* handler;  // src: GUESS (medium) (allocated object, initialised below)
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    handler = (IHandlerFunctor*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);  // src: GUESS (low)
-    if (handler) {
-        handler->_refCount = 0;
-        *(void**)handler = FlightCruisingHandler_vftable;
-    }
-    return (FlightCruisingHandler*)(handler);  // src: GUESS (low)
+    // src: GUESS (medium) (allocated object, initialised below)
+    // src: GUESS (low)
+    // src: GUESS (low)
+    return (FlightCruisingHandler*)new FlightCruisingHandlerObject();
 }
 
 // sub_1407d5920  name: BSTDerivedCreator<FlightHoveringHandler,IHandlerFunctor<Actor,BSFixedStringCI> >::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI> >; the name our header has for it from CommonLib; LE: Create)
 // sub_1407d5920: lazy-init MM singleton, allocate FlightHoveringHandler (0x10 bytes), set vtable, return it
+namespace {
+// what CreateImpl_FlightHoveringHandler makes: vtable and reference count, on the game heap
+struct FlightHoveringHandlerObject : GameHeapObject {
+    void* vtbl;
+    unsigned int refCount;
+    unsigned int pad;
+    __forceinline FlightHoveringHandlerObject() noexcept(false) { refCount = 0; vtbl = FlightHoveringHandler_vftable; }
+};
+}
+
 FlightHoveringHandler* BSTDerivedCreator::CreateImpl_FlightHoveringHandler() {
     SKD_FN(1407d5920);
     // Run the one-time init unless the once-flag already reads 2 (done).
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    FlightHoveringHandler* handler = (FlightHoveringHandler*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, false);  // src: GUESS (medium)
-    if (handler) {
-        handler->_refCount = 0;
-        (*(void**)handler) = FlightHoveringHandler_vftable;  // vtable pointer
-    }
-    return handler;  // src: GUESS (low)
+    // src: GUESS (medium)
+    // vtable pointer
+    // src: GUESS (low)
+    return (FlightHoveringHandler*)new FlightHoveringHandlerObject();
 }
 
 // sub_1407d5980  name: BSTDerivedCreator<FlightLandEndHandler,IHandlerFunctor<Actor,BSFixedStringCI> >::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI> >; the name our header has for it from CommonLib; LE: Create)
 // sub_1407d5980: lazy-init MM guard, allocate 0x10 bytes, construct FlightLandEndHandler (vtable + dword +8 = 0), return it or null.
+namespace {
+// what CreateImpl_FlightLandEndHandler makes: vtable and reference count, on the game heap
+struct FlightLandEndHandlerObject : GameHeapObject {
+    void* vtbl;
+    unsigned int refCount;
+    unsigned int pad;
+    __forceinline FlightLandEndHandlerObject() noexcept(false) { refCount = 0; vtbl = FlightLandEndHandler_vftable; }
+};
+}
+
 FlightLandEndHandler* BSTDerivedCreator::CreateImpl_FlightLandEndHandler() {
     SKD_FN(1407d5980);
-    FlightLandEndHandler* handler;  // src: GUESS (medium) (allocated object returned to caller)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    handler = (FlightLandEndHandler*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);  // src: GUESS (low)
-    if (handler) {
-        handler->_refCount = 0;  // +8 field has no header member; left as raw offset
-        (*(void**)handler) = FlightLandEndHandler_vftable;
-    }
-    return handler;  // src: GUESS (low)
+    // src: GUESS (medium) (allocated object returned to caller)
+    // src: GUESS (low)
+    // +8 field has no header member; left as raw offset
+    // src: GUESS (low)
+    return (FlightLandEndHandler*)new FlightLandEndHandlerObject();
 }
 
 // sub_1407d59e0  name: BSTDerivedCreator<FlightLandHandler,IHandlerFunctor<Actor,BSFixedStringCI> >::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI> >; the name our header has for it from CommonLib; LE: Create)
+namespace {
+// what CreateImpl_FlightLandHandler makes: vtable and reference count, on the game heap
+struct FlightLandHandlerObject : GameHeapObject {
+    void* vtbl;
+    unsigned int refCount;
+    unsigned int pad;
+    __forceinline FlightLandHandlerObject() noexcept(false) { refCount = 0; vtbl = FlightLandHandler_vftable; }
+};
+}
+
 FlightLandHandler* BSTDerivedCreator::CreateImpl_FlightLandHandler() {
     SKD_FN(1407d59e0);
-    FlightLandHandler* instance;  // src: GUESS (medium) allocated creator object, or null on failure
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    instance = (FlightLandHandler*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, false);  // src: GUESS (low)
-    if (instance) {
-        // Zero the dword at +8 and install the vtable pointer.
-        instance->_refCount = 0;
-        (*(void**)instance) = FlightLandHandler_vftable;
-    }
-    return instance;  // src: GUESS (low)
+    // src: GUESS (medium) allocated creator object, or null on failure
+    // src: GUESS (low)
+    // Zero the dword at +8 and install the vtable pointer.
+    // src: GUESS (low)
+    return (FlightLandHandler*)new FlightLandHandlerObject();
 }
 
 // sub_1407d5a40  name: BSTDerivedCreator<FlightLandingHandler,IHandlerFunctor<Actor,BSFixedStringCI> >::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI> >; the name our header has for it from CommonLib; LE: Create)
 // sub_1407d5a40: lazy-init MM singleton guard, allocate 0x10 bytes, construct FlightLandingHandler (vtbl + zeroed dword at +8).
+namespace {
+// what CreateImpl_FlightLandingHandler makes: vtable and reference count, on the game heap
+struct FlightLandingHandlerObject : GameHeapObject {
+    void* vtbl;
+    unsigned int refCount;
+    unsigned int pad;
+    __forceinline FlightLandingHandlerObject() noexcept(false) { refCount = 0; vtbl = FlightLandingHandler_vftable; }
+};
+}
+
 FlightLandingHandler* BSTDerivedCreator::CreateImpl_FlightLandingHandler() {
     SKD_FN(1407d5a40);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    FlightLandingHandler* handler = (FlightLandingHandler*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, false);  // src: GUESS (medium)
-    if (handler) {
-        handler->_refCount = 0;  // +8 field is not in the header yet
-        (*(void**)handler) = FlightLandingHandler_vftable;
-    }
-    return handler;  // src: GUESS (low)
+    // src: GUESS (medium)
+    // +8 field is not in the header yet
+    // src: GUESS (low)
+    return (FlightLandingHandler*)new FlightLandingHandlerObject();
 }
 
 // sub_1407d5aa0  name: BSTDerivedCreator<FlightPerchingHandler,IHandlerFunctor<Actor,BSFixedStringCI> >::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI> >; the name our header has for it from CommonLib; LE: Create)
 // FlightPerchingHandler allocator/constructor: lazy-init MM singleton, alloc 0x10, set vptr, zero +8.
+namespace {
+// what CreateImpl_FlightPerchingHandler makes: vtable and reference count, on the game heap
+struct FlightPerchingHandlerObject : GameHeapObject {
+    void* vtbl;
+    unsigned int refCount;
+    unsigned int pad;
+    __forceinline FlightPerchingHandlerObject() noexcept(false) { refCount = 0; vtbl = FlightPerchingHandler_vftable; }
+};
+}
+
 FlightPerchingHandler* BSTDerivedCreator::CreateImpl_FlightPerchingHandler() {
     SKD_FN(1407d5aa0);
-    IHandlerFunctor* handler;  // src: GUESS (medium) allocated FlightPerchingHandler instance
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));  // MemoryManager::OneTimeInit
-    handler = (IHandlerFunctor*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);  // MemoryManager::GetThreadScrapHeap  // src: GUESS (low)
-    if (handler) {
-        handler->_refCount = 0;
-        *(void**)handler = FlightPerchingHandler_vftable;
-    }
-    return (FlightPerchingHandler*)(handler);  // src: GUESS (low)
+    // src: GUESS (medium) allocated FlightPerchingHandler instance
+    // MemoryManager::OneTimeInit
+    // MemoryManager::GetThreadScrapHeap  // src: GUESS (low)
+    // src: GUESS (low)
+    return (FlightPerchingHandler*)new FlightPerchingHandlerObject();
 }
 
 // sub_1407d5b00  name: BSTDerivedCreator<FlightTakeOffHandler,IHandlerFunctor<Actor,BSFixedStringCI> >::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI> >; the name our header has for it from CommonLib; LE: Create)
 // FlightTakeOffHandler factory: lazy-init pool, allocate 0x10 bytes, set vtable and zero +8.
+namespace {
+// what CreateImpl_FlightTakeOffHandler makes: vtable and reference count, on the game heap
+struct FlightTakeOffHandlerObject : GameHeapObject {
+    void* vtbl;
+    unsigned int refCount;
+    unsigned int pad;
+    __forceinline FlightTakeOffHandlerObject() noexcept(false) { refCount = 0; vtbl = FlightTakeOffHandler_vftable; }
+};
+}
+
 FlightTakeOffHandler* BSTDerivedCreator::CreateImpl_FlightTakeOffHandler() {
     SKD_FN(1407d5b00);
-    IHandlerFunctor* handler;  // src: GUESS (medium)
+    // src: GUESS (medium)
     // (*(int*)&DAT_14369ac98) == 2 appears to mean the pool is already initialised.
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    handler = (IHandlerFunctor*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);  // src: GUESS (low)
-    if (handler) {
-        // +8 is cleared, then the vtable pointer goes in slot 0.
-        handler->_refCount = 0;
-        *(void**)handler = FlightTakeOffHandler_vftable;
-    }
-    return (FlightTakeOffHandler*)(handler);  // src: GUESS (low)
+    // src: GUESS (low)
+    // +8 is cleared, then the vtable pointer goes in slot 0.
+    // src: GUESS (low)
+    return (FlightTakeOffHandler*)new FlightTakeOffHandlerObject();
 }
 
 // sub_1407d5b60  name: BSTDerivedCreator<GetUpEndHandler,IHandlerFunctor<Actor,BSFixedStringCI> >::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI> >; the name our header has for it from CommonLib; LE: Create)
 // sub_1407d5b60: GetUpEndHandler factory - lazy-init MM, allocate 0x10 bytes, set vptr and zero +8.
+namespace {
+// what CreateImpl_GetUpEndHandler makes: vtable and reference count, on the game heap
+struct GetUpEndHandlerObject : GameHeapObject {
+    void* vtbl;
+    unsigned int refCount;
+    unsigned int pad;
+    __forceinline GetUpEndHandlerObject() noexcept(false) { refCount = 0; vtbl = GetUpEndHandler_vftable; }
+};
+}
+
 GetUpEndHandler* BSTDerivedCreator::CreateImpl_GetUpEndHandler() {
     SKD_FN(1407d5b60);
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
     // 0x10-byte allocation from the memory manager; null means allocation failed
-    GetUpEndHandler* handler = (GetUpEndHandler*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);  // src: GUESS (medium)
-    if (handler) {
-        handler->_refCount = 0;
-        (*(const BSTDerivedCreator_vtbl**)(handler)) = (const BSTDerivedCreator_vtbl*)GetUpEndHandler_vftable;
-    }
-    return handler;  // src: GUESS (low)
+    // src: GUESS (medium)
+    // src: GUESS (low)
+    return (GetUpEndHandler*)new GetUpEndHandlerObject();
 }
 
 // sub_1407d5bc0  name: BSTDerivedCreator<GetUpStartHandler,IHandlerFunctor<Actor,BSFixedStringCI> >::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI> >; the name our header has for it from CommonLib; LE: Create)
 // Lazy-init MemoryManager once-guard, allocate 0x10-byte GetUpStartHandler, set vtable and +8 = 0.
+namespace {
+// what CreateImpl_GetUpStartHandler makes: vtable and reference count, on the game heap
+struct GetUpStartHandlerObject : GameHeapObject {
+    void* vtbl;
+    unsigned int refCount;
+    unsigned int pad;
+    __forceinline GetUpStartHandlerObject() noexcept(false) { refCount = 0; vtbl = GetUpStartHandler_vftable; }
+};
+}
+
 GetUpStartHandler* BSTDerivedCreator::CreateImpl_GetUpStartHandler() {
     SKD_FN(1407d5bc0);
-    IHandlerFunctor* handler;  // src: GUESS (medium) (allocated GetUpStartHandler instance)
+    // src: GUESS (medium) (allocated GetUpStartHandler instance)
     // Initialise MemoryManager once (state 2 means already done).
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    handler = (IHandlerFunctor*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);  // src: GUESS (low)
-    if (handler) {
-        handler->_refCount = 0;
-        *(void**)handler = GetUpStartHandler_vftable;
-    }
-    return (GetUpStartHandler*)(handler);  // src: GUESS (low)
+    // src: GUESS (low)
+    // src: GUESS (low)
+    return (GetUpStartHandler*)new GetUpStartHandlerObject();
 }
 
 // sub_1407d5c20  name: BSTDerivedCreator<HeadTrackingOffHandler,IHandlerFunctor<Actor,BSFixedStringCI> >::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI> >; the name our header has for it from CommonLib; LE: Create)
 // sub_1407d5c20: lazy-init MM singleton, allocate 0x10-byte HeadTrackingOffHandler, set vtable, clear +8.
+namespace {
+// what CreateImpl_HeadTrackingOffHandler makes: vtable and reference count, on the game heap
+struct HeadTrackingOffHandlerObject : GameHeapObject {
+    void* vtbl;
+    unsigned int refCount;
+    unsigned int pad;
+    __forceinline HeadTrackingOffHandlerObject() noexcept(false) { refCount = 0; vtbl = HeadTrackingOffHandler_vftable; }
+};
+}
+
 HeadTrackingOffHandler* BSTDerivedCreator::CreateImpl_HeadTrackingOffHandler() {
     SKD_FN(1407d5c20);
-    HeadTrackingOffHandler* handler;  // src: GUESS (medium) allocated HeadTrackingOffHandler, 0x10 bytes
+    // src: GUESS (medium) allocated HeadTrackingOffHandler, 0x10 bytes
     // Run the MemoryManager one-time init unless the once-flag is already 2.
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    handler = (HeadTrackingOffHandler*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);  // src: GUESS (low)
-    if (handler) {
-        handler->_refCount = 0;
-        *(char**)handler = HeadTrackingOffHandler_vftable;
-    }
-    return handler;  // src: GUESS (low)
+    // src: GUESS (low)
+    // src: GUESS (low)
+    return (HeadTrackingOffHandler*)new HeadTrackingOffHandlerObject();
 }
 
 // sub_1407d5c80  name: BSTDerivedCreator<HeadTrackingOnHandler,IHandlerFunctor<Actor,BSFixedStringCI> >::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI> >; the name our header has for it from CommonLib; LE: Create)
 // Lazy-init MemoryManager once, allocate 0x10 bytes, construct HeadTrackingOnHandler (vptr + zeroed +8) if non-null.
+namespace {
+// what CreateImpl_HeadTrackingOnHandler makes: vtable and reference count, on the game heap
+struct HeadTrackingOnHandlerObject : GameHeapObject {
+    void* vtbl;
+    unsigned int refCount;
+    unsigned int pad;
+    __forceinline HeadTrackingOnHandlerObject() noexcept(false) { refCount = 0; vtbl = HeadTrackingOnHandler_vftable; }
+};
+}
+
 HeadTrackingOnHandler* BSTDerivedCreator::CreateImpl_HeadTrackingOnHandler() {
     SKD_FN(1407d5c80);
-    IHandlerFunctor* handler;  // src: GUESS (medium) (allocated object that gets the handler vtable)
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    handler = (IHandlerFunctor*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, false);  // src: GUESS (low)
-    if (handler) {
-        handler->_refCount = 0;
-        *(void**)handler = HeadTrackingOnHandler_vftable;
-    }
-    return (HeadTrackingOnHandler*)(handler);  // src: GUESS (low)
+    // src: GUESS (medium) (allocated object that gets the handler vtable)
+    // src: GUESS (low)
+    // src: GUESS (low)
+    return (HeadTrackingOnHandler*)new HeadTrackingOnHandlerObject();
 }
 
 // sub_1407d5ce0  name: BSTDerivedCreator<HitFrameHandler,IHandlerFunctor<Actor,BSFixedStringCI> >::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI> >; the name our header has for it from CommonLib; LE: Create)
+namespace {
+// what CreateImpl_HitFrameHandler makes: vtable and reference count, on the game heap
+struct HitFrameHandlerObject : GameHeapObject {
+    void* vtbl;
+    unsigned int refCount;
+    unsigned int pad;
+    __forceinline HitFrameHandlerObject() noexcept(false) { refCount = 0; vtbl = HitFrameHandler_vftable; }
+};
+}
+
 HitFrameHandler* BSTDerivedCreator::CreateImpl_HitFrameHandler() {
     SKD_FN(1407d5ce0);
     // one-time init guard for the memory manager
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    HitFrameHandler* created = (HitFrameHandler*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, false);  // src: GUESS (medium)
-    if (created) {
-        created->_refCount = 0;
-        *(void**)created = HitFrameHandler_vftable;
-    }
-    return created;  // src: GUESS (low)
+    // src: GUESS (medium)
+    // src: GUESS (low)
+    return (HitFrameHandler*)new HitFrameHandlerObject();
 }
 
 // sub_1407d5d40  name: BSTDerivedCreator<IdleDialogueEnterHandler,IHandlerFunctor<Actor,BSFixedStringCI> >::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI> >; the name our header has for it from CommonLib; LE: Create)
 // Allocates and constructs an IdleDialogueEnterHandler (0x10 bytes) from the MM singleton; returns it or null.
+namespace {
+// what CreateImpl_IdleDialogueEnterHandler makes: vtable and reference count, on the game heap
+struct IdleDialogueEnterHandlerObject : GameHeapObject {
+    void* vtbl;
+    unsigned int refCount;
+    unsigned int pad;
+    __forceinline IdleDialogueEnterHandlerObject() noexcept(false) { refCount = 0; vtbl = IdleDialogueEnterHandler_vftable; }
+};
+}
+
 IdleDialogueEnterHandler* BSTDerivedCreator::CreateImpl_IdleDialogueEnterHandler() {
     SKD_FN(1407d5d40);
     // Lazily run MemoryManager one-time init until the once-flag reads 2.
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
     // MemoryManager::GetThreadScrapHeap: 0x10-byte allocation, no alignment requirement.
-    IHandlerFunctor* handler = (IHandlerFunctor*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, false);  // src: GUESS (medium)
-    if (handler) {
-        // Clear the field at +8 and install the vtable pointer at +0.
-        handler->_refCount = 0;
-        *(void**)handler = IdleDialogueEnterHandler_vftable;
-    }
-    return (IdleDialogueEnterHandler*)(handler);  // src: GUESS (low)
+    // src: GUESS (medium)
+    // Clear the field at +8 and install the vtable pointer at +0.
+    // src: GUESS (low)
+    return (IdleDialogueEnterHandler*)new IdleDialogueEnterHandlerObject();
 }
 
 // sub_1407d5da0  name: BSTDerivedCreator<IdleDialogueExitHandler,IHandlerFunctor<Actor,BSFixedStringCI> >::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI> >; the name our header has for it from CommonLib; LE: Create)
 // sub_1407d5da0: lazy-init MM singleton, allocate 0x10-byte IdleDialogueExitHandler, set vtable, return it
+namespace {
+// what CreateImpl_IdleDialogueExitHandler makes: vtable and reference count, on the game heap
+struct IdleDialogueExitHandlerObject : GameHeapObject {
+    void* vtbl;
+    unsigned int refCount;
+    unsigned int pad;
+    __forceinline IdleDialogueExitHandlerObject() noexcept(false) { refCount = 0; vtbl = IdleDialogueExitHandler_vftable; }
+};
+}
+
 IdleDialogueExitHandler* BSTDerivedCreator::CreateImpl_IdleDialogueExitHandler() {
     SKD_FN(1407d5da0);
     // one-time init of the memory manager; state 2 means already initialised
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    IdleDialogueExitHandler* handler = (IdleDialogueExitHandler*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, false);  // src: GUESS (medium)
-    if (handler) {
-        handler->_refCount = 0;
-        (*(void**)handler) = IdleDialogueExitHandler_vftable;  // vtable pointer
-    }
-    return handler;  // src: GUESS (low)
+    // src: GUESS (medium)
+    // vtable pointer
+    // src: GUESS (low)
+    return (IdleDialogueExitHandler*)new IdleDialogueExitHandlerObject();
 }
 
 // sub_1407d5e00  name: BSTDerivedCreator<InterruptCastHandler,IHandlerFunctor<Actor,BSFixedStringCI> >::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI> >; the name our header has for it from CommonLib; LE: Create)
 // sub_1407d5e00: one-time init of MM pool, allocate 0x10-byte InterruptCastHandler, set vptr and +8 = 0.
+namespace {
+// what CreateImpl_InterruptCastHandler makes: vtable and reference count, on the game heap
+struct InterruptCastHandlerObject : GameHeapObject {
+    void* vtbl;
+    unsigned int refCount;
+    unsigned int pad;
+    __forceinline InterruptCastHandlerObject() noexcept(false) { refCount = 0; vtbl = InterruptCastHandler_vftable; }
+};
+}
+
 InterruptCastHandler* BSTDerivedCreator::CreateImpl_InterruptCastHandler() {
     SKD_FN(1407d5e00);
     // Lazily initialise the pool once; the flag value 2 means ready.
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    InterruptCastHandler* handler = (InterruptCastHandler*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);  // src: GUESS (medium) (0x10-byte allocation from pool)
-    if (handler) {
-        handler->_refCount = 0;
-        *(void**)handler = InterruptCastHandler_vftable;  // vptr of InterruptCastHandler
-    }
-    return handler;  // src: GUESS (low)
+    // src: GUESS (medium) (0x10-byte allocation from pool)
+    // vptr of InterruptCastHandler
+    // src: GUESS (low)
+    return (InterruptCastHandler*)new InterruptCastHandlerObject();
 }
 
 // sub_1407d5e60  name: BSTDerivedCreator<JumpAnimEventHandler,IHandlerFunctor<Actor,BSFixedStringCI> >::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI> >; the name our header has for it from CommonLib; LE: Create)
 // sub_1407d5e60: lazily init MM singleton, allocate 0x10 bytes, set JumpAnimEventHandler vtable and zero +8.
+namespace {
+// what CreateImpl_JumpAnimEventHandler makes: vtable and reference count, on the game heap
+struct JumpAnimEventHandlerObject : GameHeapObject {
+    void* vtbl;
+    unsigned int refCount;
+    unsigned int pad;
+    __forceinline JumpAnimEventHandlerObject() noexcept(false) { refCount = 0; vtbl = JumpAnimEventHandler_vftable; }
+};
+}
+
 JumpAnimEventHandler* BSTDerivedCreator::CreateImpl_JumpAnimEventHandler() {
     SKD_FN(1407d5e60);
     // lazy-init the MemoryManager singleton once (state 2 = ready)
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    JumpAnimEventHandler* handler = (JumpAnimEventHandler*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, false);  // src: GUESS (medium) (JumpAnimEventHandler instance per the summary)
-    if (handler) {
-        handler->_refCount = 0;
-        *(void**)handler = JumpAnimEventHandler_vftable;  // vtable for the handler
-    }
-    return handler;  // src: GUESS (low)
+    // src: GUESS (medium) (JumpAnimEventHandler instance per the summary)
+    // vtable for the handler
+    // src: GUESS (low)
+    return (JumpAnimEventHandler*)new JumpAnimEventHandlerObject();
 }
 
 // sub_1407d5ec0  name: BSTDerivedCreator<KillActorHandler,IHandlerFunctor<Actor,BSFixedStringCI> >::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI> >; the name our header has for it from CommonLib; LE: Create)
 // sub_1407d5ec0: lazy-init MM guard, allocate 0x10-byte KillActorHandler, zero +8, set vtable.
+namespace {
+// what CreateImpl_KillActorHandler makes: vtable and reference count, on the game heap
+struct KillActorHandlerObject : GameHeapObject {
+    void* vtbl;
+    unsigned int refCount;
+    unsigned int pad;
+    __forceinline KillActorHandlerObject() noexcept(false) { refCount = 0; vtbl = KillActorHandler_vftable; }
+};
+}
+
 KillActorHandler* BSTDerivedCreator::CreateImpl_KillActorHandler() {
     SKD_FN(1407d5ec0);
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    IHandlerFunctor* handler = (IHandlerFunctor*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, false);  // src: GUESS (medium) allocated KillActorHandler
-    if (handler) {
-        handler->_refCount = 0;
-        *(void**)handler = KillActorHandler_vftable;
-    }
-    return (KillActorHandler*)(handler);  // src: GUESS (low)
+    // src: GUESS (medium) allocated KillActorHandler
+    // src: GUESS (low)
+    return (KillActorHandler*)new KillActorHandlerObject();
 }
 
 // sub_1407d5f20  name: BSTDerivedCreator<KillMoveEndHandler,IHandlerFunctor<Actor,BSFixedStringCI> >::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI> >; the name our header has for it from CommonLib; LE: Create)
+namespace {
+// what CreateImpl_KillMoveEndHandler makes: vtable and reference count, on the game heap
+struct KillMoveEndHandlerObject : GameHeapObject {
+    void* vtbl;
+    unsigned int refCount;
+    unsigned int pad;
+    __forceinline KillMoveEndHandlerObject() noexcept(false) { refCount = 0; vtbl = KillMoveEndHandler_vftable; }
+};
+}
+
 KillMoveEndHandler* BSTDerivedCreator::CreateImpl_KillMoveEndHandler() {
     SKD_FN(1407d5f20);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    KillMoveEndHandler* handler = (KillMoveEndHandler*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0u, false);  // src: GUESS (high)
-    if (handler) {
-        (*(volatile int*)&handler->_refCount) = 0;
-        (*(void**)handler) = KillMoveEndHandler_vftable;  // vptr write at offset 0
-    }
-    return handler;  // src: GUESS (low)
+    // src: GUESS (high)
+    // vptr write at offset 0
+    // src: GUESS (low)
+    return (KillMoveEndHandler*)new KillMoveEndHandlerObject();
 }
 
 // sub_1407d5f80  name: BSTDerivedCreator<KillMoveStartHandler,IHandlerFunctor<Actor,BSFixedStringCI> >::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI> >; the name our header has for it from CommonLib; LE: Create)
 // sub_1407d5f80: lazily init MM singleton, allocate 0x10 bytes, set KillMoveStartHandler vtable.
+namespace {
+// what CreateImpl_KillMoveStartHandler makes: vtable and reference count, on the game heap
+struct KillMoveStartHandlerObject : GameHeapObject {
+    void* vtbl;
+    unsigned int refCount;
+    unsigned int pad;
+    __forceinline KillMoveStartHandlerObject() noexcept(false) { refCount = 0; vtbl = KillMoveStartHandler_vftable; }
+};
+}
+
 KillMoveStartHandler* BSTDerivedCreator::CreateImpl_KillMoveStartHandler() {
     SKD_FN(1407d5f80);
-    IHandlerFunctor* obj;  // src: GUESS (medium)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    obj = (IHandlerFunctor*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);  // src: GUESS (low)
-    if (obj) {
-        obj->_refCount = 0;  // clear the field at +8
-        *(void**)obj = KillMoveStartHandler_vftable;  // vtable pointer
-    }
-    return (KillMoveStartHandler*)(obj);  // src: GUESS (low)
+    // src: GUESS (medium)
+    // src: GUESS (low)
+    // clear the field at +8
+    // vtable pointer
+    // src: GUESS (low)
+    return (KillMoveStartHandler*)new KillMoveStartHandlerObject();
 }
 
 // sub_1407d5fe0  name: BSTDerivedCreator<LeftHandSpellCastHandler,IHandlerFunctor<Actor,BSFixedStringCI> >::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI> >; the name our header has for it from CommonLib; LE: Create)
+namespace {
+// what CreateImpl_LeftHandSpellCastHandler makes: vtable and reference count, on the game heap
+struct LeftHandSpellCastHandlerObject : GameHeapObject {
+    void* vtbl;
+    unsigned int refCount;
+    unsigned int pad;
+    __forceinline LeftHandSpellCastHandlerObject() noexcept(false) { refCount = 0; vtbl = LeftHandSpellCastHandler_vftable; }
+};
+}
+
 LeftHandSpellCastHandler* BSTDerivedCreator::CreateImpl_LeftHandSpellCastHandler() {
     SKD_FN(1407d5fe0);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    IHandlerFunctor* handler = (IHandlerFunctor*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, false);  // src: GUESS (medium)
-    if (handler) {
-        handler->_refCount = 0;
-        *(void**)handler = LeftHandSpellCastHandler_vftable;
-    }
-    return (LeftHandSpellCastHandler*)(handler);  // src: GUESS (low)
+    // src: GUESS (medium)
+    // src: GUESS (low)
+    return (LeftHandSpellCastHandler*)new LeftHandSpellCastHandlerObject();
 }
 
 // sub_1407d6040  name: BSTDerivedCreator<LeftHandSpellFireHandler,IHandlerFunctor<Actor,BSFixedStringCI> >::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI> >; the name our header has for it from CommonLib; LE: Create)
+namespace {
+// what CreateImpl_LeftHandSpellFireHandler makes: vtable and reference count, on the game heap
+struct LeftHandSpellFireHandlerObject : GameHeapObject {
+    void* vtbl;
+    unsigned int refCount;
+    unsigned int pad;
+    __forceinline LeftHandSpellFireHandlerObject() noexcept(false) { refCount = 0; vtbl = LeftHandSpellFireHandler_vftable; }
+};
+}
+
 LeftHandSpellFireHandler* BSTDerivedCreator::CreateImpl_LeftHandSpellFireHandler() {
     SKD_FN(1407d6040);
-    LeftHandSpellFireHandler* handler;  // src: GUESS (medium) allocated LeftHandSpellFireHandler, returned to caller
+    // src: GUESS (medium) allocated LeftHandSpellFireHandler, returned to caller
     // one-time init of the MM singleton, guarded by (*(int*)&DAT_14369ac98) == 2
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    handler = (LeftHandSpellFireHandler*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);  // src: GUESS (low)
-    if (handler) {
-        handler->_refCount = 0;
-        (*(void**)handler) = LeftHandSpellFireHandler_vftable;
-    }
-    return handler;  // src: GUESS (low)
+    // src: GUESS (low)
+    // src: GUESS (low)
+    return (LeftHandSpellFireHandler*)new LeftHandSpellFireHandlerObject();
 }
 
 // sub_1407d60a0  name: BSTDerivedCreator<MTStateHandler,IHandlerFunctor<Actor,BSFixedStringCI> >::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI> >; the name our header has for it from CommonLib; LE: Create)
 // sub_1407d60a0: lazy-init MemoryManager, allocate 0x10-byte MTStateHandler, set vtable and zero +8.
+namespace {
+// what CreateImpl_MTStateHandler makes: vtable and reference count, on the game heap
+struct MTStateHandlerObject : GameHeapObject {
+    void* vtbl;
+    unsigned int refCount;
+    unsigned int pad;
+    __forceinline MTStateHandlerObject() noexcept(false) { refCount = 0; vtbl = MTStateHandler_vftable; }
+};
+}
+
 void* BSTDerivedCreator::CreateImpl_MTStateHandler() {
     SKD_FN(1407d60a0);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    IHandlerFunctor* handler = (IHandlerFunctor*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, false);  // src: GUESS (medium)
-    if (handler) {
-        // +8 is cleared before the vtable is stored, as the original order requires
-        handler->_refCount = 0;
-        *(void**)handler = MTStateHandler_vftable;
-    }
-    return handler;  // src: GUESS (low)
+    // src: GUESS (medium)
+    // +8 is cleared before the vtable is stored, as the original order requires
+    // src: GUESS (low)
+    return (void*)new MTStateHandlerObject();
 }
 
 // sub_1407d6100  name: BSTDerivedCreator<MotionDrivenHandler,IHandlerFunctor<Actor,BSFixedStringCI> >::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI> >; the name our header has for it from CommonLib; LE: Create)
 // sub_1407d6100: lazily init MM singleton, allocate 0x10-byte MotionDrivenHandler, set vtable, zero +8.
+namespace {
+// what CreateImpl_MotionDrivenHandler makes: vtable and reference count, on the game heap
+struct MotionDrivenHandlerObject : GameHeapObject {
+    void* vtbl;
+    unsigned int refCount;
+    unsigned int pad;
+    __forceinline MotionDrivenHandlerObject() noexcept(false) { refCount = 0; vtbl = MotionDrivenHandler_vftable; }
+};
+}
+
 MotionDrivenHandler* BSTDerivedCreator::CreateImpl_MotionDrivenHandler() {
     SKD_FN(1407d6100);
-    IHandlerFunctor* handler;  // src: GUESS (medium)
+    // src: GUESS (medium)
     // Run the MM singleton's one-time init unless it has already completed (state 2).
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    handler = (IHandlerFunctor*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, false);  // src: GUESS (low)
-    if (handler) {
-        handler->_refCount = 0;
-        *(void**)handler = MotionDrivenHandler_vftable;  // vtable pointer
-    }
-    return (MotionDrivenHandler*)(handler);  // src: GUESS (low)
+    // src: GUESS (low)
+    // vtable pointer
+    // src: GUESS (low)
+    return (MotionDrivenHandler*)new MotionDrivenHandlerObject();
 }
 
 // sub_1407d6160  name: BSTDerivedCreator<MountDismountEndHandler,IHandlerFunctor<Actor,BSFixedStringCI> >::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI> >; the name our header has for it from CommonLib; LE: Create)
 // sub_1407d6160: lazy-init MM singleton, allocate 0x10-byte MountDismountEndHandler, set vptr, zero +8
+namespace {
+// what CreateImpl_MountDismountEndHandler makes: vtable and reference count, on the game heap
+struct MountDismountEndHandlerObject : GameHeapObject {
+    void* vtbl;
+    unsigned int refCount;
+    unsigned int pad;
+    __forceinline MountDismountEndHandlerObject() noexcept(false) { refCount = 0; vtbl = MountDismountEndHandler_vftable; }
+};
+}
+
 MountDismountEndHandler* BSTDerivedCreator::CreateImpl_MountDismountEndHandler() {
     SKD_FN(1407d6160);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    IHandlerFunctor* handler = (IHandlerFunctor*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);  // src: GUESS (medium) MemoryManager allocation
-    if (handler) {
-        handler->_refCount = 0;
-        *(void**)handler = MountDismountEndHandler_vftable;  // vtable for MountDismountEndHandler
-    }
-    return (MountDismountEndHandler*)(handler);  // src: GUESS (low)
+    // src: GUESS (medium) MemoryManager allocation
+    // vtable for MountDismountEndHandler
+    // src: GUESS (low)
+    return (MountDismountEndHandler*)new MountDismountEndHandlerObject();
 }
 
 // sub_1407d61c0  name: BSTDerivedCreator<NPCAttachHandler,IHandlerFunctor<Actor,BSFixedStringCI> >::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI> >; the name our header has for it from CommonLib; LE: Create)
 // sub_1407d61c0: NPCAttachHandler allocation via MemoryManager with lazy singleton init.
+namespace {
+// what CreateImpl_NPCAttachHandler makes: vtable and reference count, on the game heap
+struct NPCAttachHandlerObject : GameHeapObject {
+    void* vtbl;
+    unsigned int refCount;
+    unsigned int pad;
+    __forceinline NPCAttachHandlerObject() noexcept(false) { refCount = 0; vtbl = NPCAttachHandler_vftable; }
+};
+}
+
 NPCAttachHandler* BSTDerivedCreator::CreateImpl_NPCAttachHandler() {
     SKD_FN(1407d61c0);
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    NPCAttachHandler* handler = (NPCAttachHandler*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);  // src: GUESS (medium)
-    if (handler) {
-        // Clear the field at +8, then store the vtable pointer at +0.
-        handler->_refCount = 0;
-        (*(void**)handler) = NPCAttachHandler_vftable;
-    }
-    return handler;  // src: GUESS (low)
+    // src: GUESS (medium)
+    // Clear the field at +8, then store the vtable pointer at +0.
+    // src: GUESS (low)
+    return (NPCAttachHandler*)new NPCAttachHandlerObject();
 }
 
 // sub_1407d6220  name: BSTDerivedCreator<NPCDetachHandler,IHandlerFunctor<Actor,BSFixedStringCI> >::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI> >; the name our header has for it from CommonLib; LE: Create)
 // sub_1407d6220: lazy-init MemoryManager singleton, allocate 0x10 bytes, construct NPCDetachHandler-like object (vptr + dword 0 at +8), return it or null.
+namespace {
+// what CreateImpl_NPCDetachHandler makes: vtable and reference count, on the game heap
+struct NPCDetachHandlerObject : GameHeapObject {
+    void* vtbl;
+    unsigned int refCount;
+    unsigned int pad;
+    __forceinline NPCDetachHandlerObject() noexcept(false) { refCount = 0; vtbl = vtbl_141938550; }
+};
+}
+
 NPCDetachHandler* BSTDerivedCreator::CreateImpl_NPCDetachHandler() {
     SKD_FN(1407d6220);
-    IHandlerFunctor* handler;  // src: GUESS (medium)
+    // src: GUESS (medium)
     // Run one-time MemoryManager init unless the once-flag is already set to 2.
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    handler = (IHandlerFunctor*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, false);  // src: GUESS (low)
-    if (handler) {
-        handler->_refCount = 0;
-        *(void**)handler = vtbl_141938550;
-    }
-    return (NPCDetachHandler*)(handler);  // src: GUESS (low)
+    // src: GUESS (low)
+    // src: GUESS (low)
+    return (NPCDetachHandler*)new NPCDetachHandlerObject();
 }
 
 // sub_1407d6280  name: BSTDerivedCreator<PairedStopHandler,IHandlerFunctor<Actor,BSFixedStringCI> >::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI> >; the name our header has for it from CommonLib; LE: Create)
 // Lazy-init MM singleton, allocate 0x10 bytes, set PairedStopHandler vtable and zero +8 dword (null-checked).
+namespace {
+// what CreateImpl_PairedStopHandler makes: vtable and reference count, on the game heap
+struct PairedStopHandlerObject : GameHeapObject {
+    void* vtbl;
+    unsigned int refCount;
+    unsigned int pad;
+    __forceinline PairedStopHandlerObject() noexcept(false) { refCount = 0; vtbl = PairedStopHandler_vftable; }
+};
+}
+
 PairedStopHandler* BSTDerivedCreator::CreateImpl_PairedStopHandler() {
     SKD_FN(1407d6280);
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    PairedStopHandler* allocated = (PairedStopHandler*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);  // src: GUESS (medium)
-    if (allocated) {
-        allocated->_refCount = 0;
-        (*(void**)allocated) = PairedStopHandler_vftable;  // PairedStopHandler vtable
-    }
-    return allocated;  // src: GUESS (low)
+    // src: GUESS (medium)
+    // PairedStopHandler vtable
+    // src: GUESS (low)
+    return (PairedStopHandler*)new PairedStopHandlerObject();
 }
 
 // sub_1407d62e0  name: BSTDerivedCreator<PickNewIdleHandler,IHandlerFunctor<Actor,BSFixedStringCI> >::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI> >; the name our header has for it from CommonLib; LE: Create)
 // sub_1407d62e0: lazy-init MM guard, allocate 0x10-byte PickNewIdleHandler, zero +8, set vtable.
+namespace {
+// what CreateImpl_PickNewIdleHandler makes: vtable and reference count, on the game heap
+struct PickNewIdleHandlerObject : GameHeapObject {
+    void* vtbl;
+    unsigned int refCount;
+    unsigned int pad;
+    __forceinline PickNewIdleHandlerObject() noexcept(false) { refCount = 0; vtbl = PickNewIdleHandler_vftable; }
+};
+}
+
 PickNewIdleHandler* BSTDerivedCreator::CreateImpl_PickNewIdleHandler() {
     SKD_FN(1407d62e0);
     // Init guard: state 2 means the MemoryManager once-init has already run.
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     // MemoryManager::GetThreadScrapHeap: allocate 0x10 bytes, unaligned.
-    PickNewIdleHandler* handler = (PickNewIdleHandler*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);  // src: GUESS (medium)
-    if (handler) {
-        // +8 has no header member; left as a raw store.
-        handler->_refCount = 0;
-        (*(void**)handler) = PickNewIdleHandler_vftable;
-    }
-    return handler;  // src: GUESS (low)
+    // src: GUESS (medium)
+    // +8 has no header member; left as a raw store.
+    // src: GUESS (low)
+    return (PickNewIdleHandler*)new PickNewIdleHandlerObject();
 }
 
 // sub_1407d6340  name: BSTDerivedCreator<PitchOverrideEndHandler,IHandlerFunctor<Actor,BSFixedStringCI> >::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI> >; the name our header has for it from CommonLib; LE: Create)
 // sub_1407d6340: lazy-init MM singleton if needed, allocate 0x10 bytes, set vtable and clear +8 (PitchOverrideEndHandler).
+namespace {
+// what CreateImpl_PitchOverrideEndHandler makes: vtable and reference count, on the game heap
+struct PitchOverrideEndHandlerObject : GameHeapObject {
+    void* vtbl;
+    unsigned int refCount;
+    unsigned int pad;
+    __forceinline PitchOverrideEndHandlerObject() noexcept(false) { refCount = 0; vtbl = PitchOverrideEndHandler_vftable; }
+};
+}
+
 PitchOverrideEndHandler* BSTDerivedCreator::CreateImpl_PitchOverrideEndHandler() {
     SKD_FN(1407d6340);
-    PitchOverrideEndHandler* handler;  // src: GUESS (medium) newly allocated handler object
+    // src: GUESS (medium) newly allocated handler object
     // Initialise the memory manager once before the first allocation.
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    handler = (PitchOverrideEndHandler*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);  // src: GUESS (low)
-    if (handler) {
-        handler->_refCount = 0;
-        (*(void**)handler) = PitchOverrideEndHandler_vftable;
-    }
-    return handler;  // src: GUESS (low)
+    // src: GUESS (low)
+    // src: GUESS (low)
+    return (PitchOverrideEndHandler*)new PitchOverrideEndHandlerObject();
 }
 
 // sub_1407d63a0  name: BSTDerivedCreator<PitchOverrideStartHandler,IHandlerFunctor<Actor,BSFixedStringCI> >::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI> >; the name our header has for it from CommonLib; LE: Create)
 // sub_1407d63a0: lazy-init MM guard, allocate 0x10 bytes, set vftable and zero +8 (returns object or null)
+namespace {
+// what CreateImpl_PitchOverrideStartHandler makes: vtable and reference count, on the game heap
+struct PitchOverrideStartHandlerObject : GameHeapObject {
+    void* vtbl;
+    unsigned int refCount;
+    unsigned int pad;
+    __forceinline PitchOverrideStartHandlerObject() noexcept(false) { refCount = 0; vtbl = PitchOverrideStartHandler_vftable; }
+};
+}
+
 PitchOverrideStartHandler* BSTDerivedCreator::CreateImpl_PitchOverrideStartHandler() {
     SKD_FN(1407d63a0);
-    PitchOverrideStartHandler* obj;  // src: GUESS (medium)
+    // src: GUESS (medium)
     // Run the MM one-time init unless the guard already reads 2.
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    obj = (PitchOverrideStartHandler*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10ULL, 0u, false);  // src: GUESS (low)
-    if (obj) {
-        // Zero the field at +8 and install the vtable at +0.
-        obj->_refCount = 0;
-        (*(void**)obj) = PitchOverrideStartHandler_vftable;
-    }
-    return obj;  // src: GUESS (low)
+    // src: GUESS (low)
+    // Zero the field at +8 and install the vtable at +0.
+    // src: GUESS (low)
+    return (PitchOverrideStartHandler*)new PitchOverrideStartHandlerObject();
 }
 
 // sub_1407d6400  name: BSTDerivedCreator<PlayerBedEnterHandler,IHandlerFunctor<Actor,BSFixedStringCI> >::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI> >; the name our header has for it from CommonLib; LE: Create)
 // PlayerBedEnterHandler factory: lazy-init MM guard, allocate 0x10 bytes, set vtable and +8 dword.
+namespace {
+// what CreateImpl_PlayerBedEnterHandler makes: vtable and reference count, on the game heap
+struct PlayerBedEnterHandlerObject : GameHeapObject {
+    void* vtbl;
+    unsigned int refCount;
+    unsigned int pad;
+    __forceinline PlayerBedEnterHandlerObject() noexcept(false) { refCount = 0; vtbl = PlayerBedEnterHandler_vftable; }
+};
+}
+
 PlayerBedEnterHandler* BSTDerivedCreator::CreateImpl_PlayerBedEnterHandler() {
     SKD_FN(1407d6400);
     // Run the one-time MM init unless the guard already reads 2.
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    IHandlerFunctor* instance = (IHandlerFunctor*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, false);  // src: GUESS (medium) (new object from allocation result)
-    if (instance) {
-        instance->_refCount = 0;
-        *(void**)instance = PlayerBedEnterHandler_vftable;
-    }
-    return (PlayerBedEnterHandler*)(instance);  // src: GUESS (low)
+    // src: GUESS (medium) (new object from allocation result)
+    // src: GUESS (low)
+    return (PlayerBedEnterHandler*)new PlayerBedEnterHandlerObject();
 }
 
 // sub_1407d6460  name: BSTDerivedCreator<PlayerChairEnterHandler,IHandlerFunctor<Actor,BSFixedStringCI> >::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI> >; the name our header has for it from CommonLib; LE: Create)
 // sub_1407d6460: lazy-init MM guard, allocate 0x10 bytes, set vtable and zero +8 (PlayerChairEnterHandler).
+namespace {
+// what CreateImpl_PlayerChairEnterHandler makes: vtable and reference count, on the game heap
+struct PlayerChairEnterHandlerObject : GameHeapObject {
+    void* vtbl;
+    unsigned int refCount;
+    unsigned int pad;
+    __forceinline PlayerChairEnterHandlerObject() noexcept(false) { refCount = 0; vtbl = PlayerChairEnterHandler_vftable; }
+};
+}
+
 PlayerChairEnterHandler* BSTDerivedCreator::CreateImpl_PlayerChairEnterHandler() {
     SKD_FN(1407d6460);
     // one-time init of the memory manager guard before first allocation
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    PlayerChairEnterHandler* handler = (PlayerChairEnterHandler*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);  // src: GUESS (medium)
-    if (handler) {
-        handler->_refCount = 0;
-        *(void**)handler = PlayerChairEnterHandler_vftable;
-    }
-    return handler;  // src: GUESS (low)
+    // src: GUESS (medium)
+    // src: GUESS (low)
+    return (PlayerChairEnterHandler*)new PlayerChairEnterHandlerObject();
 }
 
 // sub_1407d64c0  name: BSTDerivedCreator<PlayerFurnitureExitHandler,IHandlerFunctor<Actor,BSFixedStringCI> >::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI> >; the name our header has for it from CommonLib; LE: Create)
 // Allocates a PlayerFurnitureExitHandler (0x10 bytes) from the MM singleton; returns it or null.
+namespace {
+// what CreateImpl_PlayerFurnitureExitHandler makes: vtable and reference count, on the game heap
+struct PlayerFurnitureExitHandlerObject : GameHeapObject {
+    void* vtbl;
+    unsigned int refCount;
+    unsigned int pad;
+    __forceinline PlayerFurnitureExitHandlerObject() noexcept(false) { refCount = 0; vtbl = PlayerFurnitureExitHandler_vftable; }
+};
+}
+
 PlayerFurnitureExitHandler* BSTDerivedCreator::CreateImpl_PlayerFurnitureExitHandler() {
     SKD_FN(1407d64c0);
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    IHandlerFunctor* handler = (IHandlerFunctor*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, false);  // src: GUESS (high) (allocation result, returned to caller)
-    if (handler) {
-        handler->_refCount = 0;
-        *(void**)handler = PlayerFurnitureExitHandler_vftable;  // vtable pointer
-    }
-    return (PlayerFurnitureExitHandler*)(handler);  // src: GUESS (low)
+    // src: GUESS (high) (allocation result, returned to caller)
+    // vtable pointer
+    // src: GUESS (low)
+    return (PlayerFurnitureExitHandler*)new PlayerFurnitureExitHandlerObject();
 }
 
 // sub_1407d6520  name: BSTDerivedCreator<RagdollStartHandler,IHandlerFunctor<Actor,BSFixedStringCI> >::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI> >; the name our header has for it from CommonLib; LE: Create)
@@ -7842,239 +8219,325 @@ void* BSTDerivedCreator::CreateImpl_RagdollStartHandler() {
 
 // sub_1407d6580  name: BSTDerivedCreator<RecoilStopHandler,IHandlerFunctor<Actor,BSFixedStringCI> >::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI> >; the name our header has for it from CommonLib; LE: Create)
 // Lazy-init MM singleton, allocate 0x10-byte RecoilStopHandler, zero +8, set vptr.
+namespace {
+// what CreateImpl_RecoilStopHandler makes: vtable and reference count, on the game heap
+struct RecoilStopHandlerObject : GameHeapObject {
+    void* vtbl;
+    unsigned int refCount;
+    unsigned int pad;
+    __forceinline RecoilStopHandlerObject() noexcept(false) { refCount = 0; vtbl = RecoilStopHandler_vftable; }
+};
+}
+
 void* BSTDerivedCreator::CreateImpl_RecoilStopHandler() {
     SKD_FN(1407d6580);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    IHandlerFunctor* handler = (IHandlerFunctor*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, false);  // src: GUESS (medium)
-    if (handler) {
-        handler->_refCount = 0;
-        *(void**)handler = RecoilStopHandler_vftable;  // vptr at +0
-    }
-    return handler;  // src: GUESS (low)
+    // src: GUESS (medium)
+    // vptr at +0
+    // src: GUESS (low)
+    return (void*)new RecoilStopHandlerObject();
 }
 
 // sub_1407d65e0  name: BSTDerivedCreator<RemoveRagdollHandler,IHandlerFunctor<Actor,BSFixedStringCI> >::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI> >; the name our header has for it from CommonLib; LE: Create)
 // Lazy-init MM singleton, allocate 0x10-byte object, set vtable and zero field at +8.
+namespace {
+// what CreateImpl_RemoveRagdollHandler makes: vtable and reference count, on the game heap
+struct RemoveRagdollHandlerObject : GameHeapObject {
+    void* vtbl;
+    unsigned int refCount;
+    unsigned int pad;
+    __forceinline RemoveRagdollHandlerObject() noexcept(false) { refCount = 0; vtbl = RemoveRagdollHandler_vftable; }
+};
+}
+
 RemoveRagdollHandler* BSTDerivedCreator::CreateImpl_RemoveRagdollHandler() {
     SKD_FN(1407d65e0);
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    RemoveRagdollHandler* obj = (RemoveRagdollHandler*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, false);  // src: GUESS (medium) allocated object
-    if (obj) {
-        obj->_refCount = 0;
-        (*(void**)obj) = RemoveRagdollHandler_vftable;
-    }
-    return obj;  // src: GUESS (low)
+    // src: GUESS (medium) allocated object
+    // src: GUESS (low)
+    return (RemoveRagdollHandler*)new RemoveRagdollHandlerObject();
 }
 
 // sub_1407d6640  name: BSTDerivedCreator<RightHandSpellCastHandler,IHandlerFunctor<Actor,BSFixedStringCI> >::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI> >; the name our header has for it from CommonLib; LE: Create)
 // sub_1407d6640: lazy-init MM singleton, allocate 0x10 bytes, set RightHandSpellCastHandler vtable (+8 = 0) if non-null.
+namespace {
+// what CreateImpl_RightHandSpellCastHandler makes: vtable and reference count, on the game heap
+struct RightHandSpellCastHandlerObject : GameHeapObject {
+    void* vtbl;
+    unsigned int refCount;
+    unsigned int pad;
+    __forceinline RightHandSpellCastHandlerObject() noexcept(false) { refCount = 0; vtbl = RightHandSpellCastHandler_vftable; }
+};
+}
+
 RightHandSpellCastHandler* BSTDerivedCreator::CreateImpl_RightHandSpellCastHandler() {
     SKD_FN(1407d6640);
-    RightHandSpellCastHandler* handler;  // src: GUESS (medium) allocated 0x10-byte handler object
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    handler = (RightHandSpellCastHandler*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, false);  // src: GUESS (low)
-    if (handler) {
-        // Clear the second qword, then install the vtable at offset 0.
-        handler->_refCount = 0;
-        (*(const BSTDerivedCreator_vtbl**)(handler)) = (const BSTDerivedCreator_vtbl*)RightHandSpellCastHandler_vftable;
-    }
-    return handler;  // src: GUESS (low)
+    // src: GUESS (medium) allocated 0x10-byte handler object
+    // src: GUESS (low)
+    // Clear the second qword, then install the vtable at offset 0.
+    // src: GUESS (low)
+    return (RightHandSpellCastHandler*)new RightHandSpellCastHandlerObject();
 }
 
 // sub_1407d66a0  name: BSTDerivedCreator<RightHandSpellFireHandler,IHandlerFunctor<Actor,BSFixedStringCI> >::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI> >; the name our header has for it from CommonLib; LE: Create)
 // sub_1407d66a0: lazy-init MM allocate 0x10 bytes; if non-null, set +8=0 and vtable RightHandSpellFireHandler.
+namespace {
+// what CreateImpl_RightHandSpellFireHandler makes: vtable and reference count, on the game heap
+struct RightHandSpellFireHandlerObject : GameHeapObject {
+    void* vtbl;
+    unsigned int refCount;
+    unsigned int pad;
+    __forceinline RightHandSpellFireHandlerObject() noexcept(false) { refCount = 0; vtbl = RightHandSpellFireHandler_vftable; }
+};
+}
+
 RightHandSpellFireHandler* BSTDerivedCreator::CreateImpl_RightHandSpellFireHandler() {
     SKD_FN(1407d66a0);
     // one-time init of the memory manager, skipped once the guard reads 2
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    RightHandSpellFireHandler* allocated = (RightHandSpellFireHandler*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);  // src: GUESS (medium)
-    if (allocated) {
-        allocated->_refCount = 0;
-        *(void**)allocated = RightHandSpellFireHandler_vftable;
-    }
-    return allocated;  // src: GUESS (low)
+    // src: GUESS (medium)
+    // src: GUESS (low)
+    return (RightHandSpellFireHandler*)new RightHandSpellFireHandlerObject();
 }
 
 // sub_1407d6700  name: BSTDerivedCreator<RightHandWeaponDrawHandler,IHandlerFunctor<Actor,BSFixedStringCI> >::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI> >; the name our header has for it from CommonLib; LE: Create)
 // sub_1407d6700: lazy-init MM singleton, allocate 0x10 bytes, set RightHandWeaponDrawHandler vtable and zero +8.
+namespace {
+// what CreateImpl_RightHandWeaponDrawHandler makes: vtable and reference count, on the game heap
+struct RightHandWeaponDrawHandlerObject : GameHeapObject {
+    void* vtbl;
+    unsigned int refCount;
+    unsigned int pad;
+    __forceinline RightHandWeaponDrawHandlerObject() noexcept(false) { refCount = 0; vtbl = RightHandWeaponDrawHandler_vftable; }
+};
+}
+
 RightHandWeaponDrawHandler* BSTDerivedCreator::CreateImpl_RightHandWeaponDrawHandler() {
     SKD_FN(1407d6700);
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
     // MemoryManager::GetThreadScrapHeap allocates the 0x10-byte block
-    IHandlerFunctor* allocated = (IHandlerFunctor*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, false);  // src: GUESS (medium)
-    if (allocated) {
-        // +8 field starts zeroed; first qword is the vtable
-        allocated->_refCount = 0;
-        (*(void**)allocated) = RightHandWeaponDrawHandler_vftable;
-    }
-    return (RightHandWeaponDrawHandler*)(allocated);  // src: GUESS (low)
+    // src: GUESS (medium)
+    // +8 field starts zeroed; first qword is the vtable
+    // src: GUESS (low)
+    return (RightHandWeaponDrawHandler*)new RightHandWeaponDrawHandlerObject();
 }
 
 // sub_1407d6760  name: BSTDerivedCreator<RightHandWeaponSheatheHandler,IHandlerFunctor<Actor,BSFixedStringCI> >::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI> >; the name our header has for it from CommonLib; LE: Create)
 // Allocates a RightHandWeaponSheatheHandler (0x10 bytes) via the MM singleton after lazy init, sets vtable and +8 = 0.
+namespace {
+// what CreateImpl_RightHandWeaponSheatheHandler makes: vtable and reference count, on the game heap
+struct RightHandWeaponSheatheHandlerObject : GameHeapObject {
+    void* vtbl;
+    unsigned int refCount;
+    unsigned int pad;
+    __forceinline RightHandWeaponSheatheHandlerObject() noexcept(false) { refCount = 0; vtbl = RightHandWeaponSheatheHandler_vftable; }
+};
+}
+
 RightHandWeaponSheatheHandler* BSTDerivedCreator::CreateImpl_RightHandWeaponSheatheHandler() {
     SKD_FN(1407d6760);
-    IHandlerFunctor* handler;  // src: GUESS (medium)
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    handler = (IHandlerFunctor*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);  // src: GUESS (low)
-    if (handler) {
-        handler->_refCount = 0;
-        // DAT_141937fb0 is the handler's vtable address
-        *(void**)handler = RightHandWeaponSheatheHandler_vftable;
-    }
-    return (RightHandWeaponSheatheHandler*)(handler);  // src: GUESS (low)
+    // src: GUESS (medium)
+    // src: GUESS (low)
+    // DAT_141937fb0 is the handler's vtable address
+    // src: GUESS (low)
+    return (RightHandWeaponSheatheHandler*)new RightHandWeaponSheatheHandlerObject();
 }
 
 // sub_1407d67c0  name: BSTDerivedCreator<StaggeredStopHandler,IHandlerFunctor<Actor,BSFixedStringCI> >::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI> >; the name our header has for it from CommonLib; LE: Create)
 // sub_1407d67c0: lazy-init MM singleton, allocate 0x10-byte StaggeredStopHandler and set its vtable.
+namespace {
+// what CreateImpl_StaggeredStopHandler makes: vtable and reference count, on the game heap
+struct StaggeredStopHandlerObject : GameHeapObject {
+    void* vtbl;
+    unsigned int refCount;
+    unsigned int pad;
+    __forceinline StaggeredStopHandlerObject() noexcept(false) { refCount = 0; vtbl = StaggeredStopHandler_vftable; }
+};
+}
+
 StaggeredStopHandler* BSTDerivedCreator::CreateImpl_StaggeredStopHandler() {
     SKD_FN(1407d67c0);
-    IHandlerFunctor* handler;  // src: GUESS (medium) allocated StaggeredStopHandler
+    // src: GUESS (medium) allocated StaggeredStopHandler
     // one-time init of the memory manager; state 2 means already initialised
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    handler = (IHandlerFunctor*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, false);  // src: GUESS (low)
-    if (handler) {
-        // zero the field at +0x8, then install the vtable at +0x0
-        handler->_refCount = 0;
-        *(void**)handler = StaggeredStopHandler_vftable;
-    }
-    return (StaggeredStopHandler*)(handler);  // src: GUESS (low)
+    // src: GUESS (low)
+    // zero the field at +0x8, then install the vtable at +0x0
+    // src: GUESS (low)
+    return (StaggeredStopHandler*)new StaggeredStopHandlerObject();
 }
 
 // sub_1407d6820  name: BSTDerivedCreator<StopMountCameraHandler,IHandlerFunctor<Actor,BSFixedString> >::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI> >; the name our header has for it from CommonLib; LE: Create)
+namespace {
+// what CreateImpl_StopMountCameraHandler makes: vtable and reference count, on the game heap
+struct StopMountCameraHandlerObject : GameHeapObject {
+    void* vtbl;
+    unsigned int refCount;
+    unsigned int pad;
+    __forceinline StopMountCameraHandlerObject() noexcept(false) { refCount = 0; vtbl = StopMountCameraHandler_vftable; }
+};
+}
+
 StopMountCameraHandler* BSTDerivedCreator::CreateImpl_StopMountCameraHandler() {
     SKD_FN(1407d6820);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    IHandlerFunctor* handler = (IHandlerFunctor*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, false);  // src: GUESS (medium)
-    if (handler) {
-        // +8 is cleared before the vtable pointer is written
-        handler->_refCount = 0;
-        *(void**)handler = StopMountCameraHandler_vftable;
-    }
-    return (StopMountCameraHandler*)(handler);  // src: GUESS (low)
+    // src: GUESS (medium)
+    // +8 is cleared before the vtable pointer is written
+    // src: GUESS (low)
+    return (StopMountCameraHandler*)new StopMountCameraHandlerObject();
 }
 
 // sub_1407d6880  name: BSTDerivedCreator<UseStimpakHandler,IHandlerFunctor<Actor,BSFixedString> >::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI> >; the name our header has for it from CommonLib; LE: Create)
 // sub_1407d6880: lazy-init MM singleton, allocate 0x10 bytes, construct VampireFeedEndHandler header (vptr, +8 = 0).
+namespace {
+// what CreateImpl_UseStimpakHandler makes: vtable and reference count, on the game heap
+struct UseStimpakHandlerObject : GameHeapObject {
+    void* vtbl;
+    unsigned int refCount;
+    unsigned int pad;
+    __forceinline UseStimpakHandlerObject() noexcept(false) { refCount = 0; vtbl = VampireFeedEndHandler_vftable; }
+};
+}
+
 VampireFeedEndHandler* BSTDerivedCreator::CreateImpl_UseStimpakHandler() {
     SKD_FN(1407d6880);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    VampireFeedEndHandler* handler = (VampireFeedEndHandler*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);  // src: GUESS (medium)
-    if (handler) {
-        handler->_refCount = 0;  // +8 is not in the header yet; zeroed at construction
-        *(void**)handler = VampireFeedEndHandler_vftable;
-    }
-    return handler;  // src: GUESS (low)
+    // src: GUESS (medium)
+    // +8 is not in the header yet; zeroed at construction
+    // src: GUESS (low)
+    return (VampireFeedEndHandler*)new UseStimpakHandlerObject();
 }
 
 // sub_1407d68e0  name: BSTDerivedCreator<VoiceSpellCastHandler,IHandlerFunctor<Actor,BSFixedStringCI> >::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI> >; the name our header has for it from CommonLib; LE: Create)
 // sub_1407d68e0: lazy-init MM guard, allocate 0x10 bytes, zero +8 and set vtable 0x141937f50 (VoiceSpellCastHandler).
+namespace {
+// what CreateImpl_VoiceSpellCastHandler makes: vtable and reference count, on the game heap
+struct VoiceSpellCastHandlerObject : GameHeapObject {
+    void* vtbl;
+    unsigned int refCount;
+    unsigned int pad;
+    __forceinline VoiceSpellCastHandlerObject() noexcept(false) { refCount = 0; vtbl = VoiceSpellCastHandler_vftable; }
+};
+}
+
 VoiceSpellCastHandler* BSTDerivedCreator::CreateImpl_VoiceSpellCastHandler() {
     SKD_FN(1407d68e0);
     // Run the one-time init guard until the static reaches its ready value (2).
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    VoiceSpellCastHandler* handler = (VoiceSpellCastHandler*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);  // src: GUESS (medium)
-    if (handler) {
-        // Clear the +8 field, then install the VoiceSpellCastHandler vtable at +0.
-        handler->_refCount = 0;
-        *(void**)handler = VoiceSpellCastHandler_vftable;
-    }
-    return handler;  // src: GUESS (low)
+    // src: GUESS (medium)
+    // Clear the +8 field, then install the VoiceSpellCastHandler vtable at +0.
+    // src: GUESS (low)
+    return (VoiceSpellCastHandler*)new VoiceSpellCastHandlerObject();
 }
 
 // sub_1407d6940  name: BSTDerivedCreator<VoiceSpellFireHandler,IHandlerFunctor<Actor,BSFixedStringCI> >::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI> >; the name our header has for it from CommonLib; LE: Create)
 // Lazy-init MemoryManager singleton, allocate 0x10-byte VoiceSpellFireHandler, set vtable and zero +8.
+namespace {
+// what CreateImpl_VoiceSpellFireHandler makes: vtable and reference count, on the game heap
+struct VoiceSpellFireHandlerObject : GameHeapObject {
+    void* vtbl;
+    unsigned int refCount;
+    unsigned int pad;
+    __forceinline VoiceSpellFireHandlerObject() noexcept(false) { refCount = 0; vtbl = VoiceSpellFireHandler_vftable; }
+};
+}
+
 VoiceSpellFireHandler* BSTDerivedCreator::CreateImpl_VoiceSpellFireHandler() {
     SKD_FN(1407d6940);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    IHandlerFunctor* handler = (IHandlerFunctor*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);  // src: GUESS (medium)
-    if (handler) {
-        handler->_refCount = 0;
-        *(void**)handler = VoiceSpellFireHandler_vftable;
-    }
-    return (VoiceSpellFireHandler*)(handler);  // src: GUESS (low)
+    // src: GUESS (medium)
+    // src: GUESS (low)
+    return (VoiceSpellFireHandler*)new VoiceSpellFireHandlerObject();
 }
 
 // sub_1407d69a0  name: BSTDerivedCreator<WeaponBeginDrawRightHandler,IHandlerFunctor<Actor,BSFixedStringCI> >::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI> >; the name our header has for it from CommonLib; LE: Create)
 // sub_1407d69a0: lazy-init MemoryManager guard, allocate 0x10-byte WeaponBeginDrawRightHandler, set vptr and +8 = 0.
+namespace {
+// what CreateImpl_WeaponBeginDrawRightHandler makes: vtable and reference count, on the game heap
+struct WeaponBeginDrawRightHandlerObject : GameHeapObject {
+    void* vtbl;
+    unsigned int refCount;
+    unsigned int pad;
+    __forceinline WeaponBeginDrawRightHandlerObject() noexcept(false) { refCount = 0; vtbl = WeaponBeginDrawRightHandler_vftable; }
+};
+}
+
 WeaponBeginDrawRightHandler* BSTDerivedCreator::CreateImpl_WeaponBeginDrawRightHandler() {
     SKD_FN(1407d69a0);
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    WeaponBeginDrawRightHandler* handler = (WeaponBeginDrawRightHandler*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);  // src: GUESS (high) allocated object returned by MemoryManager::GetThreadScrapHeap
-    if (handler) {
-        handler->_refCount = 0;  // no header member at +8; left as raw store
-        (*(void**)handler) = WeaponBeginDrawRightHandler_vftable;
-    }
-    return handler;  // src: GUESS (low)
+    // src: GUESS (high) allocated object returned by MemoryManager::GetThreadScrapHeap
+    // no header member at +8; left as raw store
+    // src: GUESS (low)
+    return (WeaponBeginDrawRightHandler*)new WeaponBeginDrawRightHandlerObject();
 }
 
 // sub_1407d6a00  name: BSTDerivedCreator<WeaponBeginSheatheRightHandler,IHandlerFunctor<Actor,BSFixedStringCI> >::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI> >; the name our header has for it from CommonLib; LE: Create)
 // sub_1407d6a00: lazy-init MM singleton, allocate 0x10 bytes, set WeaponBeginSheatheRightHandler vtable and zero +8 on success.
+namespace {
+// what CreateImpl_WeaponBeginSheatheRightHandler makes: vtable and reference count, on the game heap
+struct WeaponBeginSheatheRightHandlerObject : GameHeapObject {
+    void* vtbl;
+    unsigned int refCount;
+    unsigned int pad;
+    __forceinline WeaponBeginSheatheRightHandlerObject() noexcept(false) { refCount = 0; vtbl = WeaponBeginSheatheRightHandler_vftable; }
+};
+}
+
 WeaponBeginSheatheRightHandler* BSTDerivedCreator::CreateImpl_WeaponBeginSheatheRightHandler() {
     SKD_FN(1407d6a00);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    WeaponBeginSheatheRightHandler* allocated = (WeaponBeginSheatheRightHandler*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, false);  // src: GUESS (high) (allocation result, nullable)
-    if (allocated) {
-        allocated->_refCount = 0;  // zero the second field on success
-        (*(void**)allocated) = WeaponBeginSheatheRightHandler_vftable;  // vtable pointer
-    }
-    return allocated;  // src: GUESS (low)
+    // src: GUESS (high) (allocation result, nullable)
+    // zero the second field on success
+    // vtable pointer
+    // src: GUESS (low)
+    return (WeaponBeginSheatheRightHandler*)new WeaponBeginSheatheRightHandlerObject();
 }
 
 // sub_1407d6a60  name: BSTDerivedCreator<WeaponLeftSwingHandler,IHandlerFunctor<Actor,BSFixedStringCI> >::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI> >; the name our header has for it from CommonLib; LE: Create)
 // Lazily inits the MM singleton guard, allocates 0x10 bytes, sets vtable and +8 = 0.
+namespace {
+// what CreateImpl_WeaponLeftSwingHandler makes: vtable and reference count, on the game heap
+struct WeaponLeftSwingHandlerObject : GameHeapObject {
+    void* vtbl;
+    unsigned int refCount;
+    unsigned int pad;
+    __forceinline WeaponLeftSwingHandlerObject() noexcept(false) { refCount = 0; vtbl = WeaponLeftSwingHandler_vftable; }
+};
+}
+
 WeaponLeftSwingHandler* BSTDerivedCreator::CreateImpl_WeaponLeftSwingHandler() {
     SKD_FN(1407d6a60);
-    WeaponLeftSwingHandler* allocated;  // src: GUESS (medium) freshly allocated 0x10-byte object
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    allocated = (WeaponLeftSwingHandler*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);  // src: GUESS (low)
-    if (allocated) {
-        allocated->_refCount = 0;  // +8 is not in the header layout yet
-        *(void**)allocated = WeaponLeftSwingHandler_vftable;
-    }
-    return allocated;  // src: GUESS (low)
+    // src: GUESS (medium) freshly allocated 0x10-byte object
+    // src: GUESS (low)
+    // +8 is not in the header layout yet
+    // src: GUESS (low)
+    return (WeaponLeftSwingHandler*)new WeaponLeftSwingHandlerObject();
 }
 
 // sub_1407d6ac0  name: BSTDerivedCreator<WeaponRightSwingHandler,IHandlerFunctor<Actor,BSFixedStringCI> >::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI> >; the name our header has for it from CommonLib; LE: Create)
+namespace {
+// what CreateImpl_WeaponRightSwingHandler makes: vtable and reference count, on the game heap
+struct WeaponRightSwingHandlerObject : GameHeapObject {
+    void* vtbl;
+    unsigned int refCount;
+    unsigned int pad;
+    __forceinline WeaponRightSwingHandlerObject() noexcept(false) { refCount = 0; vtbl = WeaponRightSwingHandler_vftable; }
+};
+}
+
 WeaponRightSwingHandler* BSTDerivedCreator::CreateImpl_WeaponRightSwingHandler() {
     SKD_FN(1407d6ac0);
     // One-time init of the memory manager; state 2 means already initialised.
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    WeaponRightSwingHandler* obj = (WeaponRightSwingHandler*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);  // src: GUESS (medium)
-    if (obj) {
-        obj->_refCount = 0;
-        (*(void**)obj) = WeaponRightSwingHandler_vftable;
-    }
-    return obj;  // src: GUESS (low)
+    // src: GUESS (medium)
+    // src: GUESS (low)
+    return (WeaponRightSwingHandler*)new WeaponRightSwingHandlerObject();
 }
 
 // sub_1407d6b20  name: BSTDerivedCreator<ZeroPitchHandler,IHandlerFunctor<Actor,BSFixedStringCI> >::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI> >; the name our header has for it from CommonLib; LE: Create)
 // Lazy-init MM singleton, allocate 0x10 bytes, construct ZeroPitchHandler (vptr + zeroed +8) or return null.
+namespace {
+// what CreateImpl_ZeroPitchHandler makes: vtable and reference count, on the game heap
+struct ZeroPitchHandlerObject : GameHeapObject {
+    void* vtbl;
+    unsigned int refCount;
+    unsigned int pad;
+    __forceinline ZeroPitchHandlerObject() noexcept(false) { refCount = 0; vtbl = ZeroPitchHandler_vftable; }
+};
+}
+
 ZeroPitchHandler* BSTDerivedCreator::CreateImpl_ZeroPitchHandler() {
     SKD_FN(1407d6b20);
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    IHandlerFunctor* handler = (IHandlerFunctor*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, false);  // src: GUESS (medium)
-    if (handler) {
-        handler->_refCount = 0;
-        *(void**)handler = ZeroPitchHandler_vftable;
-    }
-    return (ZeroPitchHandler*)(handler);  // src: GUESS (low)
+    // src: GUESS (medium)
+    // src: GUESS (low)
+    return (ZeroPitchHandler*)new ZeroPitchHandlerObject();
 }
 
 // sub_1407db450  name: BSTDerivedCreator<BGShkMatFadeController,BShkNonTransformController>::Create  // src: LE_MAP (?Create@?$BSTDerivedCreator@VBGShkMatFadeController@@VBShkNonTransformController@@@@UBEPAVBShkNonTransformController@@XZ, pair by vtable; the FO4 pair, by vtable, has the same name; CommonLib: BSTDerivedCreator<BGShkMatFadeController,BShkNonTransformController>::CreateImpl)

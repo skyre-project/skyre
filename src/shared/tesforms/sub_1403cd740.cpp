@@ -16,7 +16,7 @@ static_assert(sizeof(Struct_1403cd740_list) == 0x10, "Struct_1403cd740_list layo
 }
 
 extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
-extern "C" void sub_1403cd740(Struct_1403cd740_list* list /* src: GUESS (medium) */, Opaque_1403cd740_callback* callback /* src: GUESS (medium) */, long long callbackArg /* src: GUESS (medium) */);
+extern "C" void sub_1403cd740(Struct_1403cd740_list* list /* src: GUESS (medium) */, Opaque_1403cd740_callback* callback /* src: GUESS (medium) */, long long callbackArg /* src: GUESS (medium) */) throw(...);
 
 namespace {
 struct Node {
@@ -29,7 +29,7 @@ struct Node {
 };
 }  // namespace
 
-extern "C" void sub_1403cd740(Struct_1403cd740_list* list /* src: GUESS (medium) */, Opaque_1403cd740_callback* callback /* src: GUESS (medium) */, long long callbackArg /* src: GUESS (medium) */) {
+extern "C" void sub_1403cd740(Struct_1403cd740_list* list /* src: GUESS (medium) */, Opaque_1403cd740_callback* callback /* src: GUESS (medium) */, long long callbackArg /* src: GUESS (medium) */) throw(...) {
     Node* cur = (Node*)list->unk08;  // src: GUESS (medium)
     if (cur) {
         do {
