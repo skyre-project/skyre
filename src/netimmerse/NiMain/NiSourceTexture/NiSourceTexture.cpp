@@ -36,43 +36,33 @@ extern "C" void* NiTexture_dtor_f3d50(NiTexture* self);  // 140ef3d50
 extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 
 // sub_140ef3540  name: NiSourceTexture::GetTextureFormat  // src: COMMONLIB (vtable slot 0x27: char* GetTextureFormat() override)
+// body: MUDCRAB (gamebryo/nimain/NiSourceTexture_ef3540.cpp)
 char* NiSourceTexture::GetTextureFormat() {
     SKD_FN(140ef3540);
-    const char* formatName;  // src: GUESS (medium)
-    // no renderer texture bound: nothing to describe
-    if (!this->rendererTexture)
-        return "n/a";
-    // sub_14100f310 = GetRendererTextureFormat; returns the renderer format id
-    // renderer format id -> format name string; unlisted ids fall through to default
-    switch ((unsigned int)BSGraphics_Renderer_GetTextureFormat(BSGraphics_gRenderer, this->rendererTexture)) {
-    case 0x1Cu:
-        formatName = g_pszRGBA;
-        break;
-    case 0x47u:
-    case 0x48u:
-        formatName = g_pszBC1;
-        break;
-    case 0x4Au:
-    case 0x4Bu:
-        formatName = g_pszBC2;
-        break;
-    case 0x4Du:
-    case 0x4Eu:
-        formatName = g_pszBC3;
-        break;
-    case 0x53u:
-    case 0x54u:
-        formatName = g_pszBC5;
-        break;
-    case 0x57u:
-    case 0x5Bu:
-        formatName = g_pszBGRA;
-        break;
-    default:
-        formatName = g_NiSourceTexture_GetTextureFormat_ptr;
-        break;
+    if (this->rendererTexture) {
+        switch ((unsigned int)BSGraphics_Renderer_GetTextureFormat(BSGraphics_gRenderer, this->rendererTexture)) {
+        case 0x1Cu:
+            return (char*)(g_pszRGBA);
+        case 0x47u:
+        case 0x48u:
+            return (char*)(g_pszBC1);
+        case 0x4Au:
+        case 0x4Bu:
+            return (char*)(g_pszBC2);
+        case 0x4Du:
+        case 0x4Eu:
+            return (char*)(g_pszBC3);
+        case 0x53u:
+        case 0x54u:
+            return (char*)(g_pszBC5);
+        case 0x57u:
+        case 0x5Bu:
+            return (char*)(g_pszBGRA);
+        default:
+            return (char*)(g_NiSourceTexture_GetTextureFormat_ptr);
+        }
     }
-    return (char*)(formatName);  // src: GUESS (low)
+    return "n/a";
 }
 
 // sub_140ef3650  name: NiSourceTexture::GetTextureDimensionsAndMipInfo  // src: COMMONLIB (vtable slot 0x28: void GetTextureDimensionsAndMipInfo(std::uint32_t* width, std::uint32_t* height, std::uint32_t* mipLevels, std::uint32_t* arraySize) override)

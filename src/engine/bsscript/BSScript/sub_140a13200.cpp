@@ -7,30 +7,50 @@ struct BSScript__ObjectTypeInfo;
 extern "C" void BSScript_ObjectTypeInfo_dtor(BSScript__ObjectTypeInfo* self);  // 141491e00
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 
-extern "C" __int64* __fastcall sub_140a13200(__int64* out /* src: GUESS (medium) */, BSScript__IVirtualMachine* obj /* src: GUESS (medium) */) {
-    volatile long* refCount = 0;  // src: GUESS (medium)
-    bool queried = obj->GetScriptObjectType2(0x4E, &refCount);  // src: GUESS (low)
-    volatile long* heldRef = refCount;  // src: GUESS (medium)
-    __int64 value;  // src: GUESS (medium)
-    if (queried) {
-        __int64 t = 0;  // src: GUESS (low)
-        if (refCount) {
-            t = (__int64)refCount;
-        } else {
-            // no ref returned: fall back to 1
-            *(int*)&t = 1;
+// a reference to a script class; the last one destroys it
+struct ScriptTypeRef {
+    volatile long refCount;
+    void Release() {
+        if (_InterlockedExchangeAdd(&refCount, -1) == 1) {
+            BSScript_ObjectTypeInfo_dtor((BSScript__ObjectTypeInfo*)this);
+            operator_delete_sized((void*)this, 0x38);
         }
-        value = t;
-    } else {
-        s64 u = 0;  // src: GUESS (low)
-        *(int*)&u = 1;
-        value = u;
     }
-    *out = value;
-    // drop the reference we took; free when it was the last one
-    if (heldRef && _InterlockedExchangeAdd(heldRef, -1) == 1) {
-        BSScript_ObjectTypeInfo_dtor((BSScript__ObjectTypeInfo*)heldRef);
-        operator_delete_sized((void*)heldRef, 0x38);
+};
+// holds one reference and gives it back when destroyed
+struct ScriptTypeHolder {
+    ScriptTypeRef* type;
+    ~ScriptTypeHolder() {
+        if (type)
+            type->Release();
     }
-    return out;  // src: GUESS (low)
+};
+// the class found, or an error code
+struct ScriptTypeResult {
+    union {
+        ScriptTypeRef* type;
+        unsigned int error;
+    };
+    ScriptTypeResult() : type(nullptr) {}
+    static ScriptTypeResult Of(ScriptTypeRef* found) {
+        ScriptTypeResult result;
+        if (found)
+            result.type = found;
+        else
+            result.error = 1;
+        return result;
+    }
+    static ScriptTypeResult Error(unsigned int code) {
+        ScriptTypeResult result;
+        result.error = code;
+        return result;
+    }
+};
+
+// body: MUDCRAB (unmapped/support/Obja13200.cpp)
+extern "C" __int64* __fastcall sub_140a13200(__int64* out /* src: GUESS (medium) */, BSScript__IVirtualMachine* obj /* src: GUESS (medium) */) throw(...) {
+    ScriptTypeHolder found = {nullptr};
+    const bool ok = obj->GetScriptObjectType2(0x4E, &found.type);
+    *(ScriptTypeResult*)out = ok ? ScriptTypeResult::Of(found.type) : ScriptTypeResult::Error(1);
+    return out;
 }

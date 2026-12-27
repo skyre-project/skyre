@@ -31,30 +31,52 @@ static_assert(sizeof(Struct_140810d20_self) == 0x28, "Struct_140810d20_self layo
 }
 extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
-extern "C" void EmptyFunction_10f90(void*, void*);  // 140810f90
-extern "C" void sub_140810d20(Struct_140810d20_self* self) noexcept {
-    Struct_140810d20_storage* storage = (Struct_140810d20_storage*)self->unk20;  // src: GUESS (high) element array base
-    long long zero = 0;  // src: GUESS (high) null value used for clearing
-    if (storage != 0) {
-        int count = self->unk04;  // src: GUESS (high) element count
-        if (count != 0) {
-            do {
-                count = count - 1;
-                if (storage->unk10 != 0) {  // live payload check
-                    EmptyFunction_10f90(storage, &storage->unk08);
-                    storage->unk10 = zero;
-                }
-                storage = (Struct_140810d20_storage*)(&storage->unk18);
-            } while (count != 0);
-            storage = (Struct_140810d20_storage*)self->unk20;
-        }
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(storage, 0);
-        *(long long*)&self->unk04 = zero;  // src: GUESS (confidence: low) (read off the code: member Struct_140810d20_self)
-        self->unk20 = zero;
-        self->unk0C = zero;
-        return;
+extern "C" void EmptyFunction_10f90(void*, void*) throw(...);  // 140810f90
+namespace {
+// a scatter table whose entries of 0x18 bytes hold the chain link at 0x10
+struct PairScatterTable {
+    unsigned int unk00;
+    unsigned int capacity;
+    unsigned int freeCount;
+    unsigned int lastFree;
+    unsigned char unk10[0x10];
+    Struct_140810d20_storage* entries;
+
+    __forceinline void ReleaseEntries() {
+        void* storage = entries;
+        if (*(int*)&MemoryManager_Instance_uiinitFence != 2)
+            MemoryManager_Instance_cbuffer.OneTimeInit((int*)&MemoryManager_Instance_uiinitFence);
+        MemoryManager_Instance_cbuffer.Deallocate(storage, false);
     }
-    *(long long*)&self->unk04 = zero;
-    self->unk0C = zero;
+    __forceinline void Kill(bool releaseStorage) {
+        Struct_140810d20_storage* entry = entries;
+        if (entry) {
+            unsigned int count = capacity;
+            while (count--) {
+                if (entry->unk10) {
+                    EmptyFunction_10f90(entry, &entry->unk08);
+                    entry->unk10 = 0;
+                }
+                entry = (Struct_140810d20_storage*)&entry->unk18;
+            }
+            if (releaseStorage) {
+                ReleaseEntries();
+                capacity = 0;
+                freeCount = 0;
+                entries = 0;
+                lastFree = 0;
+                return;
+            }
+        } else {
+            capacity = 0;
+        }
+        freeCount = capacity;
+        lastFree = capacity;
+    }
+};
+}
+
+// body: MUDCRAB (bsscript/Key810d20.cpp)
+extern "C" void sub_140810d20(Struct_140810d20_self* self) noexcept {
+    ((PairScatterTable*)self)->Kill(true);
 }

@@ -38,7 +38,7 @@ extern "C" void NiStream_ReadLinkID(NiStream* self);  // 140ee50f0
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" int NiQuaternion_LoadBinary(char* a1, NiStream* a2);  // 140ef9490
 extern "C" void ReadNiPoint3(char* dst, NiStream* ctx);  // 140edbfb0
-extern "C" int NiColorA_LoadBinary_f31c0(char* a1, NiStream* a2);  // 140ef31c0
+extern "C" void NiColorA_LoadBinary_f31c0(char* a1, NiStream* a2);  // 140ef31c0
 extern "C" void* crt_memset(void* d, int c, unsigned long long n);  // 1415a97f8
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;

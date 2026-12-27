@@ -31,7 +31,7 @@ extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memory
 extern "C" void BSLightingShaderMaterialBase_CopyMembers(BSLightingShaderMaterialBase* self, const BSShaderMaterial* src);  // 1415237e0
 extern "C" unsigned int BSCRC32_GenerateCRC_e2510(void* out, const char* data, unsigned int len);  // 140ce2510
 extern "C" int NiColorA_SaveBinary_f32b0(void* field, NiStream* stream);  // 140ef32b0
-extern "C" int NiColorA_LoadBinary_f31c0(void* field, NiStream* stream);  // 140ef31c0
+extern "C" void NiColorA_LoadBinary_f31c0(void* field, NiStream* stream);  // 140ef31c0
 extern "C" void operator_delete_sized(void* p, unsigned long long n);  // 1415a743c
 
 // sub_141527fc0  name: BSLightingShaderMaterialSnow::Ctor  // src: COMMONLIB (CommonLibSSE-po3)

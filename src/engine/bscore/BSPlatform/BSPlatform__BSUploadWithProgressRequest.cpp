@@ -40,17 +40,18 @@ void BSPlatform__BSUploadWithProgressRequest::sub_1412b3ac0() {
 
 // sub_1412b3ae0  name: BSPlatform__BSUploadWithProgressRequest::GetProgress  // src: GUESS (confidence: low) (returns cur/total from two uint64 counters, 0 if empty, capped at 0.95)
 // sub_1412b3ae0: progress fraction from uint64 counters at +0x88 and +0x90
+// body: MUDCRAB (unmapped/support/FreeFunction_12b3ae0.cpp)
 float BSPlatform__BSUploadWithProgressRequest::GetProgress() {
     SKD_FN(1412b3ae0);
     const Struct_1412b3ae0_self* self = (const Struct_1412b3ae0_self*)this;
-    uint64_t total = (const uint64_t)self->unk88;
-    if (!total)
-        return 0.0f;
-
-    uint64_t cur = (const uint64_t)self->unk90;
-    if (cur >= total)
+    const uint64_t total = (uint64_t)self->unk88;
+    if (total) {
+        const uint64_t current = (uint64_t)self->unk90;
+        if (current < total) {
+            const float fraction = (float)current / (float)total;
+            return fraction < 0.95f ? fraction : 0.95f;
+        }
         return 1.0f;
-
-    float r = (float)cur / (float)total;
-    return (r < 0.95f) ? r : 0.95f;
+    }
+    return 0.0f;
 }

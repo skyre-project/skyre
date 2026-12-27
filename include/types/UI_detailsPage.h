@@ -55,7 +55,7 @@ struct UI_detailsPage : public UI_page {
     virtual ~UI_detailsPage();                   // slot 000
     virtual void vf1() override;                        // slot 001  retail: sub_1415ca750
     virtual int64_t vf2() override;                     // slot 002  retail: sub_1415c86e0
-    virtual void vf3() override;                        // slot 003  retail: sub_1415c8860
+    virtual void vf3(float a2) override;                    // slot 003  retail: sub_1415c8860
     virtual uint8_t vf4(void* a2, void* a3) override;   // slot 004  retail: sub_1415c7c10
     virtual void vfE() override;                        // slot 00E  retail: sub_1415c7e60
     virtual void vfF() override;                        // slot 00F  retail: sub_1415c73e0

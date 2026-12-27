@@ -105,7 +105,7 @@ struct bhkHingeLimitsConstraint : public bhkConstraint {
     virtual ~bhkHingeLimitsConstraint();         // slot 000
     virtual void* GetRTTI() override;                   // slot 002  retail: sub_1410b80f0
     virtual NiObject* CreateClone(void* cloning) override; // slot 017  retail: sub_1410b7b50
-    virtual void KillCinfo(char releaseLink /* src: GUESS (high) */) override; // slot 02B  retail: sub_1410b7d40
+    virtual __declspec(noinline) void KillCinfo(char releaseLink /* src: GUESS (high) */) override; // slot 02B  retail: sub_1410b7d40
     virtual void QCinfoSize() override;                 // slot 02C  retail: sub_1410b8100
     virtual long long CreateCinfo(bool* isNull) override; // slot 02F  retail: sub_1410b7c50
     virtual void SetEntityB() override;                 // slot 033  retail: sub_1410b7e00
@@ -115,11 +115,11 @@ struct bhkHingeLimitsConstraint : public bhkConstraint {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void** Destruct();                       // sub_1410b7a40
     SKD_METHOD uint64_t GetOrCreateCInfo(bool* outIsNull /* src: GUESS (medium) */); // sub_1410b7c50
-    SKD_METHOD void KillCinfo(bool releaseSerializable /* src: GUESS (medium) */);           // sub_1410b7d40
-    SKD_METHOD bhkHingeLimitsConstraint* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1410b8040
+    __declspec(noinline) void KillCinfo(bool releaseSerializable /* src: GUESS (medium) */);           // sub_1410b7d40
+    __declspec(noinline) bhkHingeLimitsConstraint* DeletingDtor(unsigned int flags /* src: GUESS (medium) */) noexcept;       // sub_1410b8040
     SKD_METHOD void* Create(void* attachData /* src: GUESS (low) */); // sub_1410b7b50
     static SKD_METHOD bhkHingeLimitsConstraint* Create_1410b7a80(); // sub_1410b7a80
-    static SKD_METHOD bhkHingeLimitsConstraint* Create_1410b7e10(); // sub_1410b7e10
+    static __declspec(noinline) bhkHingeLimitsConstraint* Create_1410b7e10(); // sub_1410b7e10
 };
 
 static_assert(sizeof(bhkHingeLimitsConstraint) == 0x20, "bhkHingeLimitsConstraint layout");

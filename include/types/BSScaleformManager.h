@@ -30,7 +30,7 @@ struct BSScaleformManager {
     BSScaleformTranslator* translator;        // 38
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD bool LoadMovie(IMenu* owner /* src: GUESS (medium) */, void** out /* src: GUESS (medium) */, const char* name /* src: GUESS (high) */, int mode /* src: GUESS (medium) */, float defaultAlpha /* src: GUESS (medium) */); // sub_14116fda0
+    SKD_METHOD bool LoadMovie(IMenu* owner /* src: GUESS (medium) */, void** out /* src: GUESS (medium) */, const char* name /* src: GUESS (high) */, int mode /* src: GUESS (medium) */, float defaultAlpha /* src: GUESS (medium) */) throw(...); // sub_14116fda0
     SKD_METHOD bool IsValidName(char* name /* src: GUESS (high) */); // sub_141170450
     SKD_METHOD void Destruct_14116fc90();               // sub_14116fc90
     SKD_METHOD __int64 GetTextManager(long long* aspTextManager /* name src: FO4_PDB */); // sub_141170350

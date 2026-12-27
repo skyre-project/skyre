@@ -124,7 +124,7 @@ extern "C" void CombatPath_SetSpeed_d95e0(void* a1, int a2);  // 1408d95e0
 extern "C" void CombatPath_BuildRequest(long long* param_1, void* param_2, void* param_3, void* param_4);  // 1408da190
 extern "C" long long CombatPathUtilities_CreatePath_ecc80(char* a1, long long a2, float a3, int a4);  // 1408ecc80
 extern "C" void CombatAIFormulas_CalcAdvanceRanges(void* a1, void* a2, float* a3, float* a4);  // 1408f1c90
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
+extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned) throw(...);  // 140cde250
 // 140cde250
 namespace {
 
@@ -158,7 +158,7 @@ struct TempRef {
 }
 struct CombatBehaviorTreeNode;
 struct MemoryManager;
-extern "C" CombatBehaviorTreeNode* CombatBehaviorTreeNode_ctor(CombatBehaviorTreeNode* a);  // 1408752f0
+extern "C" CombatBehaviorTreeNode* CombatBehaviorTreeNode_ctor(CombatBehaviorTreeNode* a) throw(...);  // 1408752f0
 extern "C" char DAT_14195ad38[];
 namespace {
 // Struct_1408839f0_obj_unk00: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_1408839f0_obj::unk00; class not known)
@@ -335,29 +335,31 @@ done:
     }
 }
 
+#include "game_heap_new.h"
+namespace {
+// CombatBehaviorTreeNodeObject<CombatBehaviorSurround> as its factory builds it: zeroed, base constructor, then the vtable
+struct SurroundNodeBase : GameHeapObject {
+    void* vtbl;
+    unsigned long long unk08;
+    unsigned long long unk10;
+    unsigned long long unk18;
+    unsigned long long unk20;
+    SurroundNodeBase() {
+        CombatBehaviorTreeNode_ctor((CombatBehaviorTreeNode*)this);
+        vtbl = CombatBehaviorTreeNodeObject_CombatBehaviorSurround_vftable;
+    }
+};
+struct SurroundNode : SurroundNodeBase {};
+}
+
 // sub_140887a40  name: CombatBehaviorSurround::Create  // src: GUESS (confidence: medium) (allocates 0x28-byte node, zeroes it, runs ctor, sets vtable)
 // Allocating ctor for CombatBehaviorTreeNodeObject<CombatBehaviorSurround> (0x28 bytes); returns nullptr on alloc failure.
 // static
-CombatBehaviorTreeNodeObject* CombatBehaviorSurround::Create() {
+// body: MUDCRAB (leaves/ZeroInitFactory.cpp)
+// static
+CombatBehaviorTreeNodeObject* CombatBehaviorSurround::Create() throw(...) {
     SKD_FN(140887a40);
-    try {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        CombatBehaviorTreeNodeObject* node = (CombatBehaviorTreeNodeObject*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x28, 0, 0);  // src: GUESS (medium)
-        if (!node)
-            return nullptr;
-        ((unsigned long long*)node)[0] = 0;
-        node->name.data = 0;
-        node->parent = 0;
-        node->children = 0;
-        *(unsigned long long*)&node->childCount = 0;
-        CombatBehaviorTreeNode_ctor(node);  // src: GUESS (low)
-        // Vtable pointer is written after the base ctor so the derived vtable wins.
-        ((void**)node)[0] = CombatBehaviorTreeNodeObject_CombatBehaviorSurround_vftable;
-        return node;  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    return (CombatBehaviorTreeNodeObject*)new SurroundNode();
 }
 
 // sub_1408839f0  name: CombatBehaviorSurround::Update  // src: FO4_PDB (order: between 1408832b0 and 140884280; bytes alike, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 146, here 144)

@@ -106,7 +106,7 @@ struct bhkBallAndSocketConstraint : public bhkConstraint {
     virtual void* GetRTTI() override;                   // slot 002  retail: sub_14109e9e0
     virtual NiObject* CreateClone(void* cloning) override; // slot 017  retail: sub_1410b5ee0
     virtual void LoadBinary(NiStream* stream) override; // slot 018  retail: sub_1410b6190
-    virtual void KillCinfo(char releaseLink /* src: GUESS (high) */) override; // slot 02B  retail: sub_1410b60d0
+    virtual __declspec(noinline) void KillCinfo(char releaseLink /* src: GUESS (high) */) override; // slot 02B  retail: sub_1410b60d0
     virtual void QCinfoSize() override;                 // slot 02C  retail: sub_14109ea20
     virtual long long CreateCinfo(bool* isNull) override; // slot 02F  retail: sub_1410b5fe0
 
@@ -117,9 +117,9 @@ struct bhkBallAndSocketConstraint : public bhkConstraint {
     SKD_METHOD void** DeletingDtor_1410b5dd0(long long unusedArg /* src: GUESS (low) */); // sub_1410b5dd0
     SKD_METHOD void** CreateRefObject(void* context /* src: GUESS (low) */); // sub_1410b5ee0
     SKD_METHOD bhkSerializable* GetCinfo(bool* isNull /* src: GUESS (medium) */); // sub_1410b5fe0
-    SKD_METHOD void KillCinfo(bool doRelease /* src: GUESS (medium) */);           // sub_1410b60d0
+    __declspec(noinline) void KillCinfo(bool doRelease /* src: GUESS (medium) */);           // sub_1410b60d0
     static SKD_METHOD bhkBallAndSocketConstraint* Create_1410b5e10(); // sub_1410b5e10
-    static SKD_METHOD bhkBallAndSocketConstraint* Create_1410b61a0(); // sub_1410b61a0
+    static __declspec(noinline) bhkBallAndSocketConstraint* Create_1410b61a0(); // sub_1410b61a0
 };
 
 static_assert(sizeof(bhkBallAndSocketConstraint) == 0x20, "bhkBallAndSocketConstraint layout");

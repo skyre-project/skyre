@@ -27,23 +27,34 @@ struct Struct_140461a70_self {
 static_assert(sizeof(Struct_140461a70_self) == 0x1A8, "Struct_140461a70_self layout");
 }
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(void*, unsigned long long);  // 140ce25f0
+namespace {
+// one slot of the scatter table: key, value and the next slot of the chain (null in a free slot)
+struct Entry140461a70 {
+    unsigned long long key;
+    unsigned long long value;
+    const Entry140461a70* next;
+};
+}
+
+// body: MUDCRAB (skyrim/ai/BGSAIWorldLocation_461a70.cpp)
 extern "C" unsigned long long sub_140461a70(Struct_140461a70_self* self, u64* keyPtr /* src: GUESS (medium) */) {
-    AutoRegisterCreator* value = 0;  // src: GUESS (high) [retyped value -> AutoRegisterCreator: GUESS (confidence: low), read off the code]
-    unsigned hashValue;  // src: GUESS (high)
-    BSCRC32_CRC_8Bytes(&hashValue, *keyPtr);
-    char* buckets = (char*)self->unk1A0;  // src: GUESS (medium)
-    if (buckets) {
-        // bucket index = (capacity - 1) & hash, capacity read at +0x0c
-        unsigned long long bucketIndex = (unsigned long long)(self->unk0C - 1u) & hashValue;  // src: GUESS (high)
-        Struct_140461a70_node* node = &((Struct_140461a70_node*)buckets)[bucketIndex];  // src: GUESS (medium)
-        if (node->unk10 != 0) {
-            // walk the chain until the key matches or the sentinel is reached
-            while (node->unk00 != *keyPtr) {
-                node = (Struct_140461a70_node*)node->unk10;
-                if ((char*)node == (char*)self->unk18) return 0;
-            }
-            value = (AutoRegisterCreator*)node->unk08;
+    unsigned long long result = 0;
+    unsigned int hash;
+    BSCRC32_CRC_8Bytes(&hash, *keyPtr);
+    const Entry140461a70* entries = (const Entry140461a70*)self->unk1A0;
+    if (entries) {
+        const Entry140461a70* entry = &entries[hash & (self->unk0C - 1)];
+        if (entry->next) {
+            bool found = false;
+            do {
+                if (entry->key == *keyPtr) {
+                    result = entry->value;
+                    found = true;
+                } else {
+                    entry = entry->next;
+                }
+            } while (!found && entry != (const Entry140461a70*)self->unk18);
         }
     }
-    return (unsigned long long)value;  // src: GUESS (low)
+    return result;
 }

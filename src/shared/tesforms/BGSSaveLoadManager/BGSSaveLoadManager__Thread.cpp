@@ -261,7 +261,7 @@ void BGSSaveLoadManager__Thread::ProcessMessage(char** msgRef /* src: GUESS (med
 }
 
 // sub_14062e290  name: BGSSaveLoadManager::Thread::`scalar deleting destructor'  // src: GUESS (confidence: high) (by vtable slot: slot 0x0 of BSThread; 4 of 4 other sourced functions in this slot have the name)
-BGSSaveLoadManager__Thread* BGSSaveLoadManager__Thread::Destruct_14062e290(char freeSelf /* src: GUESS (medium) */) {
+BGSSaveLoadManager__Thread* BGSSaveLoadManager__Thread::Destruct_14062e290(unsigned int freeSelf /* src: GUESS (medium) */) {
     SKD_FN(14062e290);
     // vptr slot written at +0x60 (inside asyncSaveLoadOperationQueue), handle read from +0x58 (haveTask)
     *(void**)&this->asyncSaveLoadOperationQueue = BSTMessageQueue_saveload_Request_BSTSmartPointerIntrusiveRefCount_vftable;

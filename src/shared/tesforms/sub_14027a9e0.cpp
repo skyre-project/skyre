@@ -7,7 +7,7 @@ struct Opaque_14027a9e0_valuePtr;
 extern "C" void BSCRC32_CRC_4Bytes(void* out, unsigned long long key);  // 140ce2570
 extern "C" void* BSFixedString_ctor_b1040(void* dst, void* src);  // 140eb1040
 extern "C" void* BSFixedString_assign_b11e0(void* dst, void* src);  // 140eb11e0
-extern "C" void* BSTHashMap_u32_u64_grow_7b080(void* self);  // 14027b080
+extern "C" void BSTHashMap_u32_u64_grow_7b080(void* self);  // 14027b080
 
 namespace {
 struct Node {

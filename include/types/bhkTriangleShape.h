@@ -109,7 +109,7 @@ struct bhkTriangleShape : public bhkConvexShape {
     virtual NiObject* CreateClone(void* cloning) override; // slot 017  retail: sub_1410b1d20
     virtual void LoadBinary(NiStream* stream /* src: GUESS (medium) */) override; // slot 018  retail: sub_1410b21a0
     virtual void SaveBinary(NiStream* stream) override; // slot 01B  retail: sub_1410b22a0
-    virtual void KillCinfo(char releaseLink /* src: GUESS (high) */) override; // slot 02B  retail: sub_1410b1f80
+    virtual __declspec(noinline) void KillCinfo(char releaseLink /* src: GUESS (high) */) override; // slot 02B  retail: sub_1410b1f80
     virtual void QCinfoSize() override;                 // slot 02C  retail: sub_1410b2600
     virtual long long Init(char* shapeInfo) override;   // slot 02E  retail: sub_1410b2030
     virtual long long CreateCinfo(bool* isNull) override; // slot 02F  retail: sub_1410b1e80
@@ -121,11 +121,11 @@ struct bhkTriangleShape : public bhkConvexShape {
     SKD_METHOD void** Destruct(__int64 flags /* src: GUESS (medium) */);           // sub_1410b1c40
     SKD_METHOD Struct_1410b2530* Clone(void* cloning /* src: GUESS (low) */); // sub_1410b1d20
     SKD_METHOD __int64 GetScaledTransform(bhkShape* unusedArg /* src: GUESS (low) */, void* ctx /* src: GUESS (low) */); // sub_1410b1df0
-    SKD_METHOD void KillCinfo(bool teardown /* src: GUESS (low) */);           // sub_1410b1f80
+    __declspec(noinline) void KillCinfo(bool teardown /* src: GUESS (low) */);           // sub_1410b1f80
     SKD_METHOD __int64 Init(uint32_t* srcData /* src: GUESS (low) */);           // sub_1410b2030
     SKD_METHOD void* LoadBinary(BSStream* stream /* src: GUESS (low) */);           // sub_1410b21a0
     SKD_METHOD void SaveBinary_1410b22a0(NiStream* stream /* src: GUESS (medium) */); // sub_1410b22a0
-    SKD_METHOD bhkTriangleShape* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1410b2590
+    __declspec(noinline) bhkTriangleShape* DeletingDtor(unsigned int flags /* src: GUESS (medium) */) noexcept;       // sub_1410b2590
     SKD_METHOD bhkSerializable* GetOrCreateSerializable(bool* isNew /* src: GUESS (medium) */); // sub_1410b1e80
     SKD_METHOD void CopyCinfo(void* record__p);         // sub_1410b23c0
     static SKD_METHOD bhkTriangleShape* Create_1410b1c80(); // sub_1410b1c80

@@ -38,7 +38,7 @@ struct InfiniteList : public UI_element {
     // virtual functions in retail slot order (implicit vtable pointer at 00)
     virtual ~InfiniteList();                     // slot 000
     virtual int64_t vf2() override;                     // slot 002  retail: sub_141613430
-    virtual void vf3() override;                        // slot 003  retail: sub_1416137d0
+    virtual void vf3(float a2) override;                 // slot 003  retail: sub_1416137d0
     virtual uint8_t vf4(void* a2, void* a3) override;   // slot 004  retail: sub_141613290
 
     // flat union member was: const InfiniteList_vtbl* vtbl;                // classhdr: vtable access

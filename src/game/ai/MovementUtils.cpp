@@ -1,6 +1,7 @@
 // MovementUtils: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/MovementUtils.h
 #include "types/MovementUtils.h"
+#include <math.h>
 #include <intrin.h>
 #include <math.h>
 #include <windows.h>
@@ -77,27 +78,23 @@ static __forceinline float SquareRoot(float value) { return _mm_cvtss_f32(_mm_sq
 static __forceinline float Smaller(float a, float b) { return a < b ? a : b; }
 static __forceinline float Larger(float a, float b) { return a > b ? a : b; }
 
+// the angle difference wrapped into [-pi, pi] by modulo 2*pi
+static __forceinline float NormalizeAngle_14120e1e0(float angle) {
+    if (angle > 3.1415927f)
+        return crt_fmodf(angle - -3.1415927f, 6.2831855f) - 3.1415927f;
+    if (angle < -3.1415927f)
+        return crt_fmodf(angle - -3.1415927f, 6.2831855f) + 3.1415927f;
+    return angle;
+}
+
 // sub_14120e1e0  name: MovementUtils::ComputeRotationFromDelta  // src: FO4_PDB (MovementUtils::ComputeRotationFromDelta, callgraph sim 0.94)
 // sub_14120e1e0: angle-difference wrap to [-pi,pi] then divide by a3 (returns 0 if a3 <= 0)
 // static
+// body: MUDCRAB (unmapped/support/FreeFunction_120e1e0.cpp)
 float MovementUtils::ComputeRotationFromDelta(float fromAngle /* src: GUESS (medium) */, float toAngle /* src: GUESS (medium) */, float divisor /* src: GUESS (medium) */) {
     SKD_FN(14120e1e0);
-    if (divisor > 0.0f) {
-        float angleDiff = toAngle - fromAngle;  // src: GUESS (medium)
-        if (angleDiff > 3.1415927f) {
-            // Wrap back into [-pi, pi] by modulo 2*pi.
-            float wrapped = angleDiff - -3.1415927f;  // src: GUESS (medium)
-            wrapped = crt_fmodf(wrapped, 6.2831855f);
-            return (wrapped - 3.1415927f) / divisor;
-        }
-        if (angleDiff < -3.1415927f) {
-            // Wrap back into [-pi, pi] by modulo 2*pi.
-            float wrapped = angleDiff - -3.1415927f;  // src: GUESS (medium)
-            wrapped = crt_fmodf(wrapped, 6.2831855f);
-            return (wrapped + 3.1415927f) / divisor;
-        }
-        return angleDiff / divisor;
-    }
+    if (divisor > 0.0f)
+        return NormalizeAngle_14120e1e0(toAngle - fromAngle) / divisor;
     return 0.0f;
 }
 
@@ -198,12 +195,14 @@ float MovementUtils::ComputeHeadingOffsetBetweenVectors(float* baseVec /* src: G
 // sub_14120e560  name: MovementUtils::ComputePitchOffsetBetweenVectors  // src: FO4_PDB (order: between 14120e4f0 and 14120e620; bytes alike, no other candidate close, 2 direct neighbours paired; FO4 size 166, here 171)
 // sub_14120e560: wrapped difference of two atan2f elevation angles, result folded into [-pi, pi]
 // static
+// body: MUDCRAB (unmapped/support/FreeFunction_120e560.cpp)
 float MovementUtils::ComputePitchOffsetBetweenVectors(float* vecA /* src: GUESS (medium) */, float* vecB /* src: GUESS (medium) */) {
     SKD_FN(14120e560);
     float y1 = vecA[1];  // src: GUESS (medium)
     float x1 = vecA[0];  // src: GUESS (medium)
-    float angleB = atan2f_a996c(vecB[2], fsqrt_(vecB[0] * vecB[0] + vecB[1] * vecB[1]));  // src: GUESS (medium)
-    float angleDiff = angleB - atan2f_a996c(vecA[2], fsqrt_(x1 * x1 + y1 * y1));  // src: GUESS (medium)
+    const float horizontalB = sqrtf(vecB[0] * vecB[0] + vecB[1] * vecB[1]);
+    float angleB = atan2f_a996c(vecB[2], horizontalB);  // src: GUESS (medium)
+    float angleDiff = angleB - atan2f_a996c(vecA[2], sqrtf(x1 * x1 + y1 * y1));  // src: GUESS (medium)
     // wrap the difference into range using the two boundary constants
     if (angleDiff < kFloat_Neg3p141593)
         angleDiff = angleDiff + kFloat_6p283185;
@@ -229,53 +228,36 @@ float MovementUtils::ComputeAngleBetweenVectors(float* lhs /* src: GUESS (medium
 // sub_14120e670  name: MovementUtils::DenormalizeRotationSpeed  // src: LE_MAP (?DenormalizeRotationSpeed@MovementUtils@@YAMMABUMaxSpeeds@Movement@@@Z, matched within its source file (tools: small pool), confidence: medium: score 15.4, gap 11.8)
 // Directional parameter interpolation by 3D vector length and XY components.
 // static
+// body: MUDCRAB (unmapped/support/FreeFunction_120e670.cpp)
+// static
 float MovementUtils::DenormalizeRotationSpeed(const float* dir /* src: GUESS (medium) */, const char* table /* src: GUESS (medium) */) {
     SKD_FN(14120e670);
-    float x = dir[0];  // src: GUESS (medium)
-    float y = dir[1];  // src: GUESS (medium)
-    float z = dir[2];  // src: GUESS (medium)
-    float len = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(x * x + y * y + z * z)));  // src: GUESS (high) vector length
-    if (len <= 0.0f)
-        return 0.0f;
-
-    float inv = 1.0f / len;  // src: GUESS (high) normalisation factor
-    x *= inv;
-    y *= inv;
-
-    // Blend weights: full weight to the far corner for len >= 2, linear split in [1, 2).
-    float w0, w1;  // src: GUESS (medium)
-    if (len >= 2.0f) {
-        w0 = 0.0f;
-        w1 = 1.0f;
-    } else if (len <= 1.0f) {
-        w0 = len;
-        w1 = 0.0f;
-    } else {
-        w1 = len - 1.0f;
-        w0 = 1.0f - w1;
+    const float* speeds = (const float*)table;  // 0..3: left/right walk/run; 4..7: forward/backward walk/run
+    const float len = sqrtf(dir[0] * dir[0] + dir[1] * dir[1] + dir[2] * dir[2]);
+    if (len > 0.0f) {
+        const float inv = 1.0f / len;
+        const float x = dir[0] * inv;
+        const float y = dir[1] * inv;
+        // Blend weights: full weight to run for len >= 2, linear split in (1, 2).
+        float walkWeight;
+        float runWeight;
+        if (len >= 2.0f) {
+            walkWeight = 0.0f;
+            runWeight = 1.0f;
+        } else if (len <= 1.0f) {
+            walkWeight = len;
+            runWeight = 0.0f;
+        } else {
+            runWeight = len - 1.0f;
+            walkWeight = 1.0f - runWeight;
+        }
+        const float absX = fabsf(x);
+        const float absY = fabsf(y);
+        const float ySpeed = runWeight * speeds[(y >= 0.0f) ? 5 : 7] + walkWeight * speeds[(y >= 0.0f) ? 4 : 6];
+        const float xSpeed = runWeight * speeds[(x >= 0.0f) ? 3 : 1] + walkWeight * speeds[(x >= 0.0f) ? 2 : 0];
+        return (ySpeed * absY + xSpeed * absX) / (absY + absX);
     }
-
-    float ax = fabsf(x);  // src: GUESS (medium) absolute X
-    float ay = fabsf(y);  // src: GUESS (medium) absolute Y
-
-    // Table offsets are selected by the sign of each normalised component.
-    uintptr_t offY1 = (y >= 0.0f) ? 0x14 : 0x1C;  // src: GUESS (low)
-    float vy1 = w1 * *(const float*)(table + offY1);  // src: GUESS (low)
-
-    uintptr_t offY0 = (y >= 0.0f) ? 0x10 : 0x18;  // src: GUESS (low)
-    float vy0 = w0 * *(const float*)(table + offY0);  // src: GUESS (low)
-
-    uintptr_t offX1 = (x >= 0.0f) ? 0x0C : 0x04;  // src: GUESS (low)
-    float vx1 = w1 * *(const float*)(table + offX1);  // src: GUESS (low)
-
-    uintptr_t offX0 = (x >= 0.0f) ? 0x08 : 0x00;  // src: GUESS (low)
-    float vx0 = w0 * *(const float*)(table + offX0);  // src: GUESS (low)
-
-    float termY = (vy1 + vy0) * ay;  // src: GUESS (low)
-    float sumA = ay + ax;  // src: GUESS (low)
-    float termX = (vx1 + vx0) * ax;  // src: GUESS (low)
-
-    return (termY + termX) / sumA;
+    return 0.0f;
 }
 
 // sub_14120e980  name: MovementUtils::ComputeCurrentSpeedForDirection  // src: FO4_PDB (?ComputeCurrentSpeedForDirection@MovementUtils@@YAMAEBVNiPoint3@@AEBUMaxSpeeds@Movement@@@Z, matched within its source file (tools: small pool), confidence: medium: score 10.0, gap 3.3)
@@ -438,38 +420,41 @@ void MovementUtils::EstimateTransitionDistance(float start /* src: GUESS (medium
 // sub_14120f140: solve t for 0.5*a*t^2-style quadratic; only when a1 >= 5.0.
 // disc = (a1+a1)*a2 + a3*a3; if disc >= 0: *a4 = (sqrt(disc)-a3)/a1, *a5 = *a4*a1 + a3.  Returns (disc >= 0) / (a1 >= 5).
 // static
+// body: MUDCRAB (unmapped/support/FreeFunction_120f140.cpp)
+// static
 bool MovementUtils::ComputeSpeedForSlowDownDistance(float accel /* src: GUESS (low) */, float term /* src: GUESS (low) */, float vel /* src: GUESS (low) */, float* outT /* src: GUESS (medium) */, float* outPos /* src: GUESS (medium) */) {
     SKD_FN(14120f140);
-    bool isValid = accel >= 5.0f;  // src: GUESS (low)
-    if (isValid) {
-        float disc = (accel + accel) * term + vel * vel;  // src: GUESS (medium)
-        if (disc >= 0.0f) {
-            float t = (sqrtf(disc) - vel) / accel;  // src: GUESS (medium)
-            *outT = t;
-            *outPos = t * accel + vel;
+    bool solved = accel >= 5.0f;
+    if (solved) {
+        const float disc = (accel + accel) * term + vel * vel;  // src: GUESS (medium)
+        solved = disc >= 0.0f;
+        if (solved) {
+            *outT = (sqrtf(disc) - vel) / accel;
+            *outPos = *outT * accel + vel;
         }
-        return disc >= 0.0f;
     }
-    return isValid;  // src: GUESS (low)
+    return solved;
 }
 
 // sub_14120f1b0  name: MovementUtils::ComputeSpeedForDistanceAndTargetSpeed  // src: FO4_PDB (order: between 14120f140 and 14120f7d0; position, no other candidate close, 1 direct neighbour paired; FO4 size 122, here 129)
 // sub_14120f1b0: quadratic root solve: a = (a3 > a4) ? -a2 : a1; needs |a| >= 5.0;
 // disc = a4*a4 - (a+a)*a5; if disc >= 0: *a6 = (a4 - sqrt(disc))/a, *a7 = a4 - *a6*a.  Returns (disc >= 0).
 // static
+// body: MUDCRAB (unmapped/support/FreeFunction_120f1b0.cpp)
+// static
 bool MovementUtils::ComputeSpeedForDistanceAndTargetSpeed(float acceleration /* src: GUESS (low) */, float deceleration /* src: GUESS (low) */, float targetSpeed /* src: GUESS (low) */, float speed /* src: GUESS (medium) */, float distance /* src: GUESS (medium) */, float* out /* src: GUESS (medium) */, float* finalSpeed /* src: GUESS (medium) */) {
     SKD_FN(14120f1b0);
-    float coef = (targetSpeed <= speed) ? acceleration : -deceleration;  // src: GUESS (medium) leading coefficient selected by a3 vs a4
-    if (!(fabsf(coef) >= 5.0f))
-        return false;
-    float discriminant = speed * speed - (coef + coef) * distance;  // src: GUESS (medium) b^2 - 2*coef*c
-    bool hasRoots = discriminant >= 0.0f;  // src: GUESS (high) returned flag
-    if (hasRoots) {
-        float root = (speed - sqrtf(discriminant)) / coef;  // src: GUESS (medium) first root
-        *out = root;
-        *finalSpeed = speed - root * coef;
+    const float coef = targetSpeed > speed ? -deceleration : acceleration;  // src: GUESS (medium) leading coefficient selected by a3 vs a4
+    bool solved = fabsf(coef) >= 5.0f;
+    if (solved) {
+        const float discriminant = speed * speed - (coef + coef) * distance;  // src: GUESS (medium) b^2 - 2*coef*c
+        solved = discriminant >= 0.0f;
+        if (solved) {
+            *out = (speed - sqrtf(discriminant)) / coef;
+            *finalSpeed = speed - *out * coef;
+        }
     }
-    return hasRoots;  // src: GUESS (low)
+    return solved;
 }
 
 // sub_14120f240  name: MovementUtils::ComputeRotationBetweenDirectionVectors  // src: LE_MAP (?ComputeRotationBetweenDirectionVectors@MovementUtils@@YAXABVNiPoint3@@0AAVNiMatrix3@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
@@ -728,16 +713,19 @@ void MovementUtils::DampenMovementVector_14120fa60(float* cur /* src: GUESS (med
 // sub_14120ff20  name: MovementUtils::ComputeTimeAndDistanceToStop  // src: FO4_PDB (?ComputeTimeAndDistanceToStop@MovementUtils@@YA_NMMAEAM0@Z, matched within its source file (tools: small pool), confidence: medium: score 11.2, gap 8.3)
 // sub_14120ff20: like sub_14120f0d0 with d = -a1 and a single accel a2 (a2 <= 0 -> FLT_MAX in both outputs).
 // static
+// body: MUDCRAB (unmapped/support/FreeFunction_120ff20.cpp)
+// static
 void MovementUtils::ComputeTimeAndDistanceToStop(float offset /* src: GUESS (low) */, float accel /* src: GUESS (medium) */, float* outTime /* src: GUESS (medium) */, float* outDist /* src: GUESS (low) */) {
     SKD_FN(14120ff20);
-    float negOffset = -offset;  // src: GUESS (high)
-    if (accel <= 0.0f) {
+    const float change = -offset;
+    if (accel > 0.0f) {
+        const float time = fabsf(change) / accel;
+        *outTime = time;
+        *outDist = (change * 0.5f + offset) * time;
+    } else {
         // No acceleration: both outputs saturate to FLT_MAX.
         *outTime = FLT_MAX;
         *outDist = FLT_MAX;
-    } else {
-        *outTime = fabsf(negOffset) / accel;
-        *outDist = (negOffset * 0.5f + offset) * (fabsf(negOffset) / accel);
     }
 }
 

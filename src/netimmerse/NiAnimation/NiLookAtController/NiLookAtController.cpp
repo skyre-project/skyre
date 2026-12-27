@@ -215,7 +215,7 @@ void NiLookAtController::SaveBinary(NiStream* stream /* src: GUESS (medium) */) 
     NiBinaryStream* oStr = stream->oStr;  // src: GUESS (medium)
     int linkCount = 2;  // src: GUESS (low) -- passed by pointer to the oStr vcall
     *(int*)&oStr->_absoluteCurrentPos += ((int (*)(void*, void*, int, int*, int))oStr->_writeFn)(oStr, &this->lookAtFlags, 2, &linkCount, 1);
-    return (void)((__int64)stream->SaveLinkID(this->lookAt));
+    stream->SaveLinkID(this->lookAt);
 }
 
 // sub_140f7f4e0  name: NiLookAtController::IsEqual  // src: LE_MAP (?IsEqual@NiLookAtController@@UAE_NPAVNiObject@@@Z, LE mX pick , LE-FO4 name edge closes with the accepted FO4 pair (lever B))

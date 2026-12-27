@@ -198,61 +198,57 @@ BSNodeReferences* BSNodeReferences::CreateObject() {
     }
 }
 
+namespace {
+// is the object's type, or one of the types it derives from, this one
+inline bool IsKindOf_1005b0(NiObject* object, const char* type) {
+    for (const Struct_1410005b0_rtti* rtti = (const Struct_1410005b0_rtti*)object->GetRTTI(); rtti; rtti = (const Struct_1410005b0_rtti*)rtti->unk08) {
+        if ((const char*)rtti == type)
+            return true;
+    }
+    return false;
+}
+// NiTArray of object pointers at BSNodeReferences + 0x10: append, growing by the growth step
+struct ReferenceArray_1005b0 {
+    void* vtbl;
+    void** base;
+    unsigned short capacity;
+    unsigned short size;
+    unsigned short used;
+    unsigned short growBy;
+
+    void SetAtGrow(unsigned int index, void* const& element) {
+        if (index >= capacity)
+            NiTArray_SetSize_007d0(this, index + growBy);
+        if (index >= size) {
+            size = (unsigned short)(index + 1);
+            ++used;
+        } else if (!base[index]) {
+            ++used;
+        }
+        base[index] = element;
+    }
+    void Add(void* const& element) { SetAtGrow(size, element); }
+};
+}
+
 // sub_1410005b0  name: BSNodeReferences::AddParentRef  // src: LE_MAP (?AddParentRef@BSNodeReferences@@IAE_NAAVBSStream@@PAVNiObject@@@Z, LE matcher callgraph_seq candidate, its LE name = the FO4 name (exact key); FO4 side agrees: Diaphora SE-FO4 run 2, Diaphora SE-FO4 run 1)
 // sub_1410005b0: if a3 is-a (NiRTTI chain walk from a3->GetRTTI() [vt+0x10] up via +8 to &DAT_14331c4a8 = the static NiRTTI) and a3+0x30 is non-null
 // and sub_140fd2a70(a2, (a3+0x30)->+0x10) accepts it, store a3 into the NiTObjectArray at a1+0x10 (data +0x18, capacity u16 +0x20,
 // size u16 +0x22, element count u16 +0x24, grow step u16 +0x26) at index size (growing via sub_1410007d0 when full), return 1.
+// body: MUDCRAB (misc/BSNodeReferences_10005b0.cpp)
 char BSNodeReferences::AddParentRef(BSStream* arStream /* name src: FO4_PDB */, NiObject* apObject /* name src: FO4_PDB */) {
     SKD_FN(1410005b0);
-    Struct_1410005b0_rtti* rtti;  // src: GUESS (medium)
-    char isNiObj;  // src: GUESS (medium)
-    Struct_1410005b0_match* match;  // src: GUESS (medium)
-    Struct_1410005b0_typeKey* typeKey;  // src: GUESS (medium)
-    unsigned int size;  // src: GUESS (medium)
-    unsigned short sizeAfterGrow;  // src: GUESS (medium)
-    void** data;  // src: GUESS (medium)
-    if (!apObject)
-        return 0;
-    rtti = (Struct_1410005b0_rtti*)apObject->GetRTTI();
-    if (rtti) {
-        // walk the RTTI parent chain looking for the static NiObject RTTI
-        while ((char*)rtti != NiAVObject_ms_RTTI) {
-            rtti = (Struct_1410005b0_rtti*)rtti->unk08;
-            if (!rtti)
-                goto L5;
+    if (apObject) {
+        Struct_1410005b0_match* match = IsKindOf_1005b0(apObject, NiAVObject_ms_RTTI) ? (Struct_1410005b0_match*)apObject : 0;  // src: GUESS (medium)
+        if (match) {
+            Struct_1410005b0_typeKey* typeKey = (Struct_1410005b0_typeKey*)match->unk30;  // src: GUESS (medium)
+            if (typeKey && arStream->FindObjectByName((char*)typeKey->unk10)) {
+                ((ReferenceArray_1005b0*)&this->refNodeA)->Add(match);
+                return 1;
+            }
         }
-        isNiObj = 1;
-    } else {
-    L5:
-        isNiObj = 0;
     }
-    match = 0;
-    if (isNiObj)
-        match = (Struct_1410005b0_match*)apObject;
-    if (!match)
-        return 0;
-    typeKey = (Struct_1410005b0_typeKey*)match->unk30;
-    if (!typeKey || !arStream->FindObjectByName((char*)typeKey->unk10))
-        return 0;
-    size = this->refNodeA.freeIdx;
-    sizeAfterGrow = this->refNodeA.freeIdx;
-    // grow the this when the size reaches capacity
-    if (size >= this->refNodeA.capacity) {
-        NiTArray_SetSize_007d0(&this->refNodeA, size + this->refNodeA.growthSize);
-        sizeAfterGrow = this->refNodeA.freeIdx;
-    }
-    data = (void**)this->refNodeA.data;
-    if (size < sizeAfterGrow) {
-        if (!data[size])
-            ++this->refNodeA.size;
-        data[size] = match;
-        return 1;
-    } else {
-        ++this->refNodeA.size;
-        this->refNodeA.freeIdx = size + 1;
-        data[size] = match;
-        return 1;
-    }
+    return 0;
 }
 
 // sub_141000730  name: BSNodeReferences::Create  // src: GUESS (confidence: medium) (0x28-byte allocation, constructor sub_140edcbc0, returned to caller)

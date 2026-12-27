@@ -40,7 +40,7 @@ struct UI_detailsPage__OnSale : public UI_element {
     // virtual functions in retail slot order (implicit vtable pointer at 00)
     virtual ~UI_detailsPage__OnSale();           // slot 000
     virtual int64_t vf2() override;                     // slot 002  retail: sub_1415c2a30
-    virtual void vf3() override;                        // slot 003  retail: sub_1415c2c00
+    virtual void vf3(float a2) override;                    // slot 003  retail: sub_1415c2c00
     virtual void vfB() override;                        // slot 00B  retail: sub_1415c2a20
     virtual void vfC() override;                        // slot 00C  retail: sub_1415c2a10
 
@@ -55,7 +55,7 @@ struct UI_detailsPage__OnSale : public UI_element {
     unsigned char _pad_7A[0x6];
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD __int64 Shutdown();                      // sub_1415c2a30
+    SKD_METHOD void Shutdown();                      // sub_1415c2a30
     SKD_METHOD long long SetValue(float value /* src: GUESS (low) */); // sub_1415c2c00
     SKD_METHOD UI_detailsPage__OnSale* OnSale(UI_element* parent /* src: GUESS (high) */); // sub_1415c2e00
 };

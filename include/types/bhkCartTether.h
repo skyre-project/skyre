@@ -107,7 +107,7 @@ struct bhkCartTether : public bhkCollisionObject {
     unsigned char _pad_34[0x4];
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD bhkCartTether* CreateClone(NiCloningProcess* table /* src: GUESS (medium) */); // sub_1403f7bf0
+    __declspec(noinline) bhkCartTether* CreateClone(NiCloningProcess* table /* src: GUESS (medium) */); // sub_1403f7bf0
     SKD_METHOD bhkCartTether* Construct(void* initArg1 /* src: GUESS (low) */, void* initArg2 /* src: GUESS (low) */);           // sub_1403f7e60
     SKD_METHOD void* Destruct();                        // sub_1403f7ee0
     SKD_METHOD void Update(long long ctx /* src: GUESS (low) */); // sub_1403f7f80

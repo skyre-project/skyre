@@ -611,28 +611,26 @@ after_markers:
 // sub_1409946a0  name: LocalMapMenu::GetPinMarkerExtents  // src: LE_MAP (?GetPinMarkerExtents@LocalMapMenu@@SAXAAVNiPoint2@@000@Z, matched within its source file (tools: small pool), confidence: medium: score 10.2, gap 3.4)
 // sub_1409946a0: computes normalized safe-zone / screen corner coordinates into four float[2] out-params
 // static
+// body: MUDCRAB (unmapped/support/FreeFunction_9946a0.cpp)
 void LocalMapMenu::GetPinMarkerExtents(float* rightBottomNorm /* src: GUESS (medium) */, float* topLeftNorm /* src: GUESS (medium) */, float* insetBottomRight /* src: GUESS (medium) */, float* insetTopLeft /* src: GUESS (medium) */) {
     SKD_FN(1409946a0);
     float safeX = GetAspectRatioAdjustedValue_703b0(BSScaleformManager_pInstance);  // src: GUESS (medium)
     float safeY = GetAspectRatioAdjustedValue_70400(BSScaleformManager_pInstance);  // src: GUESS (medium)
 
-    float w = g_BSGraphics_Renderer_Init_07b70_int_33;  // src: GUESS (medium)
-    float h = g_BSGraphics_Renderer_Init_07b70_int_34;  // src: GUESS (medium)
+    float w = static_cast<float>(g_BSGraphics_Renderer_Init_07b70_int_33);  // src: GUESS (medium)
+    float h = static_cast<float>(g_BSGraphics_Renderer_Init_07b70_int_34);  // src: GUESS (medium)
 
-    float invW = 1.0f / w;  // src: GUESS (high)
-    float invH = 1.0f / h;  // src: GUESS (high)
-
-    float rightX = w - safeX;  // src: GUESS (high)
     float bottomY = h - safeY;  // src: GUESS (high)
+    float rightX = w - safeX;  // src: GUESS (high)
 
-    rightBottomNorm[0] = invW * rightX;
-    rightBottomNorm[1] = invH * bottomY;
-    topLeftNorm[0] = invW * safeX;
-    topLeftNorm[1] = invH * safeY;
+    rightBottomNorm[0] = rightX / w;
+    rightBottomNorm[1] = bottomY / h;
+    topLeftNorm[0] = safeX / w;
+    topLeftNorm[1] = safeY / h;
     // 20-unit inset from the right/bottom safe edge
-    insetBottomRight[1] = (bottomY - 20.0f) * invH;
-    insetBottomRight[0] = (rightX - 20.0f) * invW;
+    insetBottomRight[0] = (rightX - 20.0f) / w;
+    insetBottomRight[1] = (bottomY - 20.0f) / h;
     // 20-unit inset from the left/top safe edge
-    insetTopLeft[0] = (safeX + 20.0f) * invW;
-    insetTopLeft[1] = (safeY + 20.0f) * invH;
+    insetTopLeft[0] = (safeX + 20.0f) / w;
+    insetTopLeft[1] = (safeY + 20.0f) / h;
 }

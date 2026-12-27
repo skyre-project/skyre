@@ -385,7 +385,7 @@ static_assert(sizeof(Struct_140818310_refC) == 0x88, "Struct_140818310_refC layo
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(void* handle, void* out);  // 1402676c0
 extern "C" void sub_140852a80(void* a, void* b, TESObjectREFR* c);
 extern "C" void CombatManager_NotifyCombatGroupRemovedMember(void* a, void* b, Actor* c);  // 140852bb0
-extern "C" void BSTArrayBase_dtor_e0ca0(void* p);  // 140ce0ca0
+extern "C" void BSTArrayBase_dtor_e0ca0(void* p) throw(...);  // 140ce0ca0
 extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0
 extern "C" void* DAT_143254a78;
 namespace {
@@ -908,7 +908,7 @@ extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(unsigned* 
 extern "C" bool CombatGroup_AddTarget(char* self, char* target);  // 140818870
 extern "C" unsigned long long CombatGroup_AddMember(unsigned* param_1, long long* param_2);  // 140818f00
 extern "C" void CombatGroup_AddSearchLocation(char* self, Entry_1408198e0* e, float dur, float start);  // 14081ec40
-extern "C" void CombatGroup_AddSearchDoor(char* self, TESObjectREFR* key);  // 14081f390
+extern "C" void CombatGroup_AddSearchDoor(char* self, TESObjectREFR* key) throw(...);  // 14081f390
 struct Pathing;
 extern "C" int DAT_1420a3808, DAT_1420a3820;
 extern "C" float DAT_1420a3850, DAT_1420a3910, DAT_1420a3928, DAT_1420a3940, DAT_1420a3958, DAT_1420a39e8, DAT_1420a3a00;
@@ -1613,7 +1613,7 @@ struct Tmp {
     long long q;
 };
 }
-extern "C" unsigned long long sub_1404da410(Pathing* a, void* b, void* c, float d, void* e);
+extern "C" unsigned long long sub_1404da410(Pathing* a, void* b, void* c, float d, void* e) throw(...);
 // 140ce11f0: known: BSScrapArray::Clear
 namespace {
 struct Frame {
@@ -3790,28 +3790,38 @@ char CombatGroup::UpdateSearchArea() {
     return 1;
 }
 
+namespace {
+// the array the path search fills: a scrap array of references, freed when it goes out of scope
+struct NearbyArraySize {
+    unsigned int size;
+    NearbyArraySize() { BSTArrayBase_ctor(&size); }
+    ~NearbyArraySize() { BSTArrayBase_dtor_e0ca0(&size); }
+};
+struct NearbyArrayStorage {
+    void* allocator;
+    void** data;
+    unsigned int capacity;
+    NearbyArrayStorage() : allocator(0), data(0), capacity(0) {}
+};
+struct NearbyFoundArray : NearbyArrayStorage, NearbyArraySize {
+    ~NearbyFoundArray() {
+        if (data) {
+            BSScrapArrayAllocator_Deallocate(this);
+            size = 0;
+        }
+    }
+};
+}
+
 // sub_14081e850  name: CombatGroup::BuildSearchTeleportDoorArray  // src: FO4_PDB (?BuildSearchTeleportDoorArray@CombatGroup@@QEAAXXZ, matched within its source file (tools: small pool), confidence: high: second source: the LE pair found the same way)
-void CombatGroup::BuildSearchTeleportDoorArray() {
+// body: MUDCRAB (unmapped/support/NearbyVisitor_81e850.cpp)
+void CombatGroup::BuildSearchTeleportDoorArray() throw(...) {
     SKD_FN(14081e850);
     Struct_14081d020* self /* src: GUESS (medium) */ = (Struct_14081d020*)this;
-    try {
-        Frame frame;  // src: GUESS (high) (local frame that receives the gathered entries)
-        frame.lo = 0;
-        frame.arr = 0;
-        frame.v5 = 0;
-        (void)BSTArrayBase_ctor(&frame.count);
-        sub_1404da410(Pathing_pInstance, (void*)self->unk110, &self->unk100,
-                      self->unk118, &frame.lo);
-        for (unsigned i = 0; i < frame.count; i++)  // src: GUESS (high) (loop index over gathered count)
-            ((void (*)(void* self, TESObjectREFR* key))CombatGroup_AddSearchDoor)(self, (TESObjectREFR*)frame.arr[i]);
-        if (frame.arr) {
-            BSScrapArrayAllocator_Deallocate(&frame.lo);
-            frame.count = 0;
-        }
-        BSTArrayBase_dtor_e0ca0(&frame.count);
-    } catch (...) {
-        throw;
-    }
+    NearbyFoundArray found;
+    sub_1404da410(Pathing_pInstance, (void*)self->unk110, &self->unk100, self->unk118, &found);
+    for (unsigned int i = 0; i < found.size; i++)
+        CombatGroup_AddSearchDoor((char*)self, (TESObjectREFR*)found.data[i]);
 }
 
 // sub_14081e910  name: CombatGroup::ClearSearch  // src: FO4_PDB (order: between 14081e780 and 14081ea00; bytes partly alike, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 257, here 230)

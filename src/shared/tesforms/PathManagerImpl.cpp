@@ -176,7 +176,7 @@ extern "C" char* BSTArrayBase_ctor(void* arrayBase);
 extern "C" void BSTArrayBase_dtor_e0ca0(void* arrayBase);
 extern "C" void BSScrapArrayAllocator_Deallocate(void* scrapAlloc);
 extern "C" int sub_1411f6ed0(void* container, void* functor);
-extern "C" void* sub_1411f4940(void* task);
+extern "C" void sub_1411f4940(void* task);
 extern "C" void BSJobs_JobList_AddJob(void* pool, void* fn, void* arg, int a4);
 extern "C" void NiAVObject_Update(NiAVObject* obj, NiUpdateData* arg);
 extern "C" char* DAT_143350a08;

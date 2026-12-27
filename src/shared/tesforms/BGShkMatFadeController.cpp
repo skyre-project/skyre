@@ -61,7 +61,7 @@ void BGShkMatFadeController::Sync(void** arOutput /* name src: FO4_PDB */) {
 
 // sub_1407db3e0  name: BGShkMatFadeController::`scalar deleting destructor'  // src: LE_MAP (??_GBGShkMatFadeController@@UAEPAXI@Z, matched by vtable slot 0x0 of BGShkMatFadeController)
 // BShkNonTransformController scalar deleting dtor: reset vtable, release +0x10 ref, optional sized delete.
-BGShkMatFadeController* BGShkMatFadeController::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) {
+BGShkMatFadeController* BGShkMatFadeController::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) noexcept {
     SKD_FN(1407db3e0);
     Ctl* self /* src: GUESS (high) */ = (Ctl*)this;
     *(void**)self = BShkNonTransformController_vftable;

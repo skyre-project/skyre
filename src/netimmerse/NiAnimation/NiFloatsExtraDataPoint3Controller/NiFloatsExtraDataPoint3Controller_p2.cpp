@@ -35,27 +35,33 @@ unsigned int NiFloatsExtraDataPoint3Controller::CopyMembers(NiFloatsExtraDataPoi
     return value;  // src: GUESS (low)
 }
 
+extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+#include "game_heap_new.h"
+namespace {
+// sets the thread's allocation tag for a scope
+struct AllocTagScope140f7d570 {
+    unsigned int previous;
+    explicit AllocTagScope140f7d570(unsigned int tag) : previous(core1_tlsAllocTag) { core1_tlsAllocTag = tag; }
+    ~AllocTagScope140f7d570() { core1_tlsAllocTag = previous; }
+};
+struct New140f7d570 : GameHeapObject {
+    char bytes[0x70];
+    New140f7d570() {
+        NiFloatsExtraDataPoint3Controller* ctrl = (NiFloatsExtraDataPoint3Controller*)this;
+        ctrl->CControlRectTracker();
+        *(void**)ctrl = NiFloatsExtraDataPoint3Controller_vftable;
+        ctrl->floatsExtraDataIndex = -1;
+        *(int64_t*)&ctrl->ctlrID = 0;
+    }
+};
+}
+
 // sub_140f7d570  name: NiFloatsExtraDataPoint3Controller::Create  // src: GUESS (confidence: medium) (allocates 0x70-byte object and sets vtable)
 // Allocates and constructs NiFloatsExtraDataPoint3Controller (0x70 bytes) under a TLS tag guard; returns it or null.
 // static
+// body: MUDCRAB (leaves/EhContextCreateDerived2.cpp)
 NiFloatsExtraDataPoint3Controller* NiFloatsExtraDataPoint3Controller::Create() {
     SKD_FN(140f7d570);
-    unsigned int tlsSlot = g_tls_index;  // src: GUESS (medium)
-    ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[tlsSlot];  // src: GUESS (medium)
-    int* tagSlot = (int*)&tlsBase->allocTag;  // src: GUESS (medium)
-    TagRestore guard = {tagSlot, *tagSlot};  // restores the previous tag on scope exit (src: GUESS (low))
-    *tagSlot = 0x3F;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    NiFloatsExtraDataPoint3Controller* rawMem = (NiFloatsExtraDataPoint3Controller*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x70, 0, false);  // src: GUESS (medium)
-    NiFloatsExtraDataPoint3Controller* ctrl = rawMem;  // src: GUESS (medium)
-    if (rawMem) {
-        rawMem->CControlRectTracker();
-        (*(const NiFloatsExtraDataPoint3Controller_vtbl**)(ctrl)) = (const NiFloatsExtraDataPoint3Controller_vtbl*)NiFloatsExtraDataPoint3Controller_vftable;
-        ctrl->floatsExtraDataIndex = -1;
-        *(int64_t*)&ctrl->ctlrID = 0;
-    } else {
-        ctrl = nullptr;
-    }
-    return ctrl;  // src: GUESS (low)
+    AllocTagScope140f7d570 tag(0x3F);
+    return (NiFloatsExtraDataPoint3Controller*)(new New140f7d570);
 }

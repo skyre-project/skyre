@@ -168,19 +168,26 @@ bool NiLinPosKey::Insert(float time /* src: GUESS (medium) */, void* keysPtr__p,
     return true;
 }
 
+namespace {
+// three floats with value arithmetic
+struct Vec3_140f912d0 {
+    float x, y, z;
+    Vec3_140f912d0() {}
+    Vec3_140f912d0(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
+    Vec3_140f912d0& operator=(const Vec3_140f912d0& o) { x = o.x; y = o.y; z = o.z; return *this; }
+    Vec3_140f912d0 operator+(const Vec3_140f912d0& o) const { return Vec3_140f912d0(x + o.x, y + o.y, z + o.z); }
+    Vec3_140f912d0 operator*(float f) const { return Vec3_140f912d0(x * f, y * f, z * f); }
+};
+}
+
 // sub_140f912d0  name: NiLinPosKey::Interpolate  // src: FO4_PDB (?Interpolate@NiLinPosKey@@KAXMPEBVNiAnimationKey@@0PEAX@Z, matched within its source file (tools: small pool), confidence: medium: score 12.3, gap 12.3)
 // sub_140f912d0: lerp of three floats: out[i] = (1 - t) * a[i+1] + t * b[i+1], i = 0..2 (each source is a
 // 4-float record whose first float is skipped). xmm0 = t, rdx = a, r8 = b, r9 = out.
 // static
+// body: MUDCRAB (gamebryo/nianimation/LinearPositionKey_f912d0.cpp)
 void NiLinPosKey::Interpolate(float t /* src: GUESS (high) */, const float* recA /* src: GUESS (medium) */, const float* recB /* src: GUESS (medium) */, float* out /* src: GUESS (medium) */) {
     SKD_FN(140f912d0);
-    float oneMinusT = *(float*)kFloat_1_copy10 - t;  // src: GUESS (medium) 1 - t
-    float outX = t * recB[1] + oneMinusT * recA[1];  // src: GUESS (medium) lerp of component 1
-    float outY = oneMinusT * recA[2] + t * recB[2];  // src: GUESS (medium) lerp of component 2
-    float outZ = oneMinusT * recA[3] + t * recB[3];  // src: GUESS (medium) lerp of component 3
-    out[0] = outX;
-    out[1] = outY;
-    out[2] = outZ;
+    *(Vec3_140f912d0*)out = *(const Vec3_140f912d0*)(recB + 1) * t + *(const Vec3_140f912d0*)(recA + 1) * (*(float*)kFloat_1_copy10 - t);
 }
 
 // sub_140f91330  name: NiLinPosKey::InterpolateD1  // src: FO4_PDB (NiLinPosKey::InterpolateD1, exact hash of the masked bytes, unique on both sides)

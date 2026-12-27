@@ -58,7 +58,7 @@ struct TagScope {
     ~TagScope() { core1_tlsAllocTag = old; }
 };
 }
-extern "C" unsigned BSResource_ArchiveStream_ReadEmbeddedName(BSResource__ArchiveStream*, void*);  // 140ec6a10
+extern "C" unsigned BSResource_ArchiveStream_ReadEmbeddedName(BSResource__ArchiveStream*, void*) throw(...);  // 140ec6a10
 extern "C" unsigned sub_140ecc800(void* blk, void* dst, unsigned pos, unsigned long long n, unsigned* outRead);
 extern "C" void BSFixedString_assign_b11e0(void*, void*);  // 140eb11e0
 extern "C" char BSFixedString_NotEqual(void*, void*);  // 140eb12c0
@@ -174,25 +174,28 @@ unsigned int BSResource__ArchiveStream::ReadLengthPrefixedString(long long* stre
     return status;  // src: GUESS (low)
 }
 
+// holds the counted name block while it is read
+struct NameBlock_140ec6c60 {
+    int* block;
+    ~NameBlock_140ec6c60() {
+        // release the block; free it when this was the last reference
+        if (block != 0 && _InterlockedExchangeAdd((volatile long*)block, -1) == 1)
+            BSResource_ArchiveStream_dtor_ca520(block, 1);
+    }
+};
+
 // sub_140ec6c60  name: BSResource::ArchiveStream::DoOpen  // src: LE_MAP (by vtable slot, confidence: high: slot 0x1 of BSResource::StreamBase; 2 of 2 other sourced functions in this slot have the name)
 // sub_140ec6c60 -- BSA reader: refresh the cached read range (+0x24 = +0x20 unless size wraps), then fetch a
 // ref-counted block (sub_140ec6830) and run sub_140ec6a10 on it; the block is released afterwards.
-unsigned BSResource__ArchiveStream::ReadName() {
+// body: MUDCRAB (unmapped/support/FreeFunction_ec6c60.cpp)
+unsigned BSResource__ArchiveStream::ReadName() throw(...) {
     SKD_FN(140ec6c60);
-    unsigned result;  // src: GUESS (medium) (value returned by sub_140ec6a10)
-    try {
-        unsigned cachedSize = this->startOffset;  // src: GUESS (medium) (read at +0x20)
-        int sizeLimit = this->DoGetSize();  // src: GUESS (low) (vtable slot 0x60 result)
-        if (cachedSize <= sizeLimit + cachedSize) this->currentOffset = cachedSize;
-        int* block = 0;  // src: GUESS (medium) (ref-counted block out-param)
-        BSTSmartPointer_CompareExchange_c6830(this, &block);
-        result = BSResource_ArchiveStream_ReadEmbeddedName(this, &block);
-        if (block != 0) {
-            // release the block; free it when this was the last reference
-            if (_InterlockedExchangeAdd((volatile long*)block, -1) == 1) BSResource_ArchiveStream_dtor_ca520(block, 1);
-        }
-    } catch (...) { throw; }
-    return result;
+    const unsigned start = this->startOffset;
+    if (start <= start + this->DoGetSize())
+        this->currentOffset = start;
+    NameBlock_140ec6c60 name = {0};
+    BSTSmartPointer_CompareExchange_c6830(this, &name.block);
+    return BSResource_ArchiveStream_ReadEmbeddedName(this, &name.block);
 }
 
 // sub_140ec6cf0  name: BSResource::ArchiveStream::DoRead  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x6 of BSResource::Stream; 1 of 1 other sourced functions in this slot have the name)

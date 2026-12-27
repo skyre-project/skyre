@@ -56,7 +56,7 @@ struct BSScript__LinkerProcessor : public BSScript__IObjectProcessor {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BSScript__LinkerProcessor* LinkerProcessor(SkyrimScript__Logger* owner /* src: GUESS (medium) */, void* context /* src: GUESS (low) */); // sub_1414de350
     SKD_METHOD void LinkType(unsigned long long* asName /* name src: FO4_PDB */, char abForceReload /* name src: FO4_PDB */); // sub_1414dece0
-    SKD_METHOD BSScript__LinkerProcessor* Destruct_1414e3e40(char flags /* src: GUESS (medium) */); // sub_1414e3e40
+    SKD_METHOD BSScript__LinkerProcessor* Destruct_1414e3e40(unsigned int flags /* src: GUESS (medium) */); // sub_1414e3e40
     SKD_METHOD unsigned char ResolveTypeName(void* typeName /* src: GUESS (high) */, long long* outVarType /* src: GUESS (medium) */); // sub_1414de410
     SKD_METHOD unsigned char LinkParent(void* link__p, void** className /* src: GUESS (medium) */); // sub_1414df3e0
     SKD_METHOD unsigned long long ConvertInitialValues(BSScript__UnlinkedTypes__Object* scriptUnlinkedTypesObject /* src: GUESS (medium) */, void* a3__p); // sub_1414df610

@@ -39,7 +39,7 @@ struct LoadOrder_SSB : public StorageSpaceBar {
     // virtual functions in retail slot order (implicit vtable pointer at 00)
     virtual ~LoadOrder_SSB();                    // slot 000
     virtual int64_t vf2() override;                     // slot 002  retail: sub_1415f2b90
-    virtual void vf3() override;                        // slot 003  retail: sub_1415f2a10
+    virtual void vf3(float a2) override;                 // slot 003  retail: sub_1415f2a10
     virtual int64_t vfE() override;                     // slot 00E  retail: sub_1415f2bd0
 
     // flat union member was: const LoadOrder_SSB_vtbl* vtbl;               // classhdr: vtable access

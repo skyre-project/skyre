@@ -41,7 +41,7 @@ struct StorageSpaceBar : public UI_element {
     // virtual functions in retail slot order (implicit vtable pointer at 00)
     virtual ~StorageSpaceBar();                  // slot 000
     virtual int64_t vf2() override;                     // slot 002  retail: sub_1415f3080
-    virtual void vf3() override;                        // slot 003  retail: sub_1415f2ee0
+    virtual void vf3(float a2) override;                 // slot 003  retail: sub_1415f2ee0
     virtual int64_t vfE();                              // slot 00E  signature: slot_sigs.csv (VCR2 GUESS: 1 raw call site(s) agree (arity, argument kinds); 2 retail implementation(s) read no more)
 
     // flat union member was: const StorageSpaceBar_vtbl* vtbl;             // classhdr: vtable access

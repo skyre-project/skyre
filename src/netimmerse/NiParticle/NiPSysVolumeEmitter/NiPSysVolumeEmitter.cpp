@@ -82,7 +82,7 @@ void NiPSysVolumeEmitter::SaveBinary(NiStream* stream /* src: GUESS (high) */) {
     SKD_FN(140fc0390);
     // Base-class emitter setup runs first; SaveLinkID (slot 0x0C) is then dispatched on the stream.
     this->NiPSysEmitter::SaveBinary(stream);
-    return (void)((void*)stream->SaveLinkID(this->emitterObj));
+    stream->SaveLinkID(this->emitterObj);
 }
 
 // sub_140fc03d0  name: NiPSysVolumeEmitter::IsEqual  // src: FO4_PDB (NiPSysVolumeEmitter::IsEqual, vttail_end sim 0.73)

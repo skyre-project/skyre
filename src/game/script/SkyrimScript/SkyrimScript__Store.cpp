@@ -144,12 +144,14 @@ void SkyrimScript__Store::Close() {
 // sub_1409cede0  name: SkyrimScript::Store::GetIsEOS  // src: LE_MAP (?GetIsEOS@Store@SkyrimScript@@UBE_NXZ, matched by vtable slot 0xb of SkyrimScript::Store)
 // sub_1409cede0 -- SkyrimScript::Store vslot 11: "at end of file / not usable". True when the store is not open (vslot 9),
 // not ok (vslot 10), or the u64 position (+0x20) equals the stream's size (u32 at stream+8, stream at +0x28).
+// body: MUDCRAB (unmapped/support/Obj9cede0.cpp)
 bool SkyrimScript__Store::IsAtEnd() {
     SKD_FN(1409cede0);
-    typedef bool (*Fn)(void*);
-    if (!this->GetIsOpen()) return true;
-    if (!this->GetIsGood()) return true;
-    return this->filePosition == this->stream->totalSize;
+    if (this->GetIsOpen()) {
+        if (this->GetIsGood() && this->filePosition != this->stream->totalSize)
+            return false;
+    }
+    return true;
 }
 
 // sub_1409cee30  name: SkyrimScript::Store::GetSize  // src: LE_MAP (?GetSize@Store@SkyrimScript@@UBEIXZ, matched by vtable slot 0x1 of SkyrimScript::Store)

@@ -144,7 +144,7 @@ struct TESTopic : public TESForm, public TESFullName {
     static SKD_METHOD unsigned GetDialogueSubtypeFrom4CC(int key); // sub_1403ee220
     static SKD_METHOD void AddTopicToSortedList(void* item__p, void* list__p, unsigned char flag /* src: GUESS (low) */); // sub_1403ee820
     static SKD_METHOD bool CompareTopics(char* objA /* src: GUESS (low) */, void* objB__p, bool usePriority /* src: GUESS (medium) */); // sub_1403ee9b0
-    static SKD_METHOD long long KillSDM();              // sub_1403f0080
+    static SKD_METHOD void KillSDM();              // sub_1403f0080
     SKD_METHOD void InsertTopicInfosAt(unsigned int keepCount /* src: GUESS (low) */, void* src__p); // sub_1403f0420
 };
 

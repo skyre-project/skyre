@@ -38,11 +38,7 @@ struct Struct_140461d30_tlsBlock {
 };
 static_assert(sizeof(Struct_140461d30_tlsBlock) == 0x2A10, "Struct_140461d30_tlsBlock layout");
 }
-extern "C" unsigned long long BSTScatterTable_InsertOrAssign_5c9f0(void* param_1, void* param_2, void* param_3);  // 14045c9f0
-extern "C" void* ProcedureFactory_GetSingleton(void);  // 14045d250
-extern "C" void* BSFixedString_ctor_b0f90(void* out, const char* str);  // 140eb0f90
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
-extern "C" char* BSFixedString_MoveAssign(void* a, void* b);  // 140eb1250
 extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
 extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
 extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
@@ -102,28 +98,42 @@ BGSProcedureDialogue* BGSProcedureDialogue::DeletingDtor(unsigned int flags /* s
     return this;
 }
 
+namespace {
+// a temporary BSFixedString; the constructor and the move assignment take it as a whole object
+struct ProcName140461d30 {
+    char* data;
+    ~ProcName140461d30() { BSFixedString_Release((void*)&data); }
+};
+}
+extern "C" char vtbl_1418c8e50[];
+extern "C" ProcName140461d30 BSFixedString_ctor_b0f90(const char* str) throw(...);  // 140eb0f90
+extern "C" void BSFixedString_MoveAssign(char* target, const ProcName140461d30& source) throw(...);  // 140eb1250
+extern "C" void BSTScatterTable_InsertOrAssign_5c9f0(void* table, void* key, void* creator, unsigned int* result) throw(...);  // 14045c9f0
+extern "C" void* ProcedureFactory_GetSingleton(void) throw(...);  // 14045d250
+namespace {
+// the static creator object of the procedure factory: one vtable pointer
+struct ProcCreatorRoot140461d30 {
+    const void* vtbl;
+    ~ProcCreatorRoot140461d30() { vtbl = vtbl_1418c8e50; }
+};
+struct ProcCreatorBase140461d30 : ProcCreatorRoot140461d30 {
+    ProcCreatorBase140461d30() {
+        void* self = this;
+        unsigned int result;
+        BSTScatterTable_InsertOrAssign_5c9f0((char*)ProcedureFactory_GetSingleton() + 8, BGSProcedureTyped_kProcedureDialogueParamTypes_ProcedureTypeName, &self, &result);
+    }
+};
+struct ProcCreator140461d30 : ProcCreatorBase140461d30 {
+    ProcCreator140461d30() { vtbl = AutoRegisterCreator_BSFixedString_IProcedure_256_vftable_4; }
+};
+}
+
 // sub_140461d30  name: BGSProcedureDialogue::InitSDM  // src: FO4_PDB (order: between 140461c00 and 140461f90; position, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 290, here 206)
 // sub_140461d30: static-init thunk registering BGSProcedureDialogue in the IProcedure factory table (guarded by _Init_thread).
 // static
+// body: MUDCRAB (leaves/StaticRegSingleton1.cpp)
 void BGSProcedureDialogue::InitSDM() {
     SKD_FN(140461d30);
-    {
-        // temporary BSFixedString for the "Dialogue" type name
-        StrTmp s;  // src: GUESS (medium)
-        BSFixedString_MoveAssign(BGSProcedureTyped_kProcedureDialogueParamTypes_ProcedureTypeName, BSFixedString_ctor_b0f90(&s, "Dialogue"));
-    }
-    // per-thread storage lookup, indexed by DAT_14369a278
-    ModuleTlsBlock** threadLocals = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium)
-    Struct_140461d30_tlsBlock* tlsBlock = (Struct_140461d30_tlsBlock*)threadLocals[g_tls_index];  // src: GUESS (low)
-    if (BGSProcedureDialogue_InitSDM_guard > (int)tlsBlock->unk2A08) {
-        crt_Init_thread_header(&BGSProcedureDialogue_InitSDM_guard);
-        if (BGSProcedureDialogue_InitSDM_guard == -1) {
-            long long registrySlot = (long long)&g_AutoRegisterFactory_BSFixedString_IProcedure_256_4;  // src: GUESS (medium)
-            Struct_14045c9f0* factory = (Struct_14045c9f0*)((char*)ProcedureFactory_GetSingleton() + 8);  // src: GUESS (low)
-            BSTScatterTable_InsertOrAssign_5c9f0(factory, BGSProcedureTyped_kProcedureDialogueParamTypes_ProcedureTypeName, &registrySlot);
-            g_AutoRegisterFactory_BSFixedString_IProcedure_256_4 = AutoRegisterCreator_BSFixedString_IProcedure_256_vftable_4;
-            crt_atexit(dtor_14178b4d0);
-            crt_Init_thread_footer(&BGSProcedureDialogue_InitSDM_guard);
-        }
-    }
+    BSFixedString_MoveAssign(BGSProcedureTyped_kProcedureDialogueParamTypes_ProcedureTypeName, BSFixedString_ctor_b0f90("Dialogue"));
+    static ProcCreator140461d30 creator;
 }

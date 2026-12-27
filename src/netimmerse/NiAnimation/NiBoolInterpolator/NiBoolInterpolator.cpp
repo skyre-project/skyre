@@ -194,14 +194,14 @@ bool NiBoolInterpolator::RegisterStreamables(NiStream* kStream /* name src: FO4_
 }
 
 // sub_140f758d0  name: NiBoolInterpolator::SaveBinary  // src: FO4_PDB (NiBoolInterpolator::SaveBinary, obj order: same position between paired neighbours, sim 0.87)
-__int64 NiBoolInterpolator::SaveBinary(void** kStream /* name src: FO4_PDB */) {
+void NiBoolInterpolator::SaveBinary(void** kStream /* name src: FO4_PDB */) {
     SKD_FN(140f758d0);
     NiKeyBasedInterpolator_SaveBinary();
     Struct_140f758d0_target* target = (Struct_140f758d0_target*)((Struct_140f758d0_kStream*)kStream)->unk2A0;  // src: GUESS (low)
     int flag = 1;  // src: GUESS (low)
     target->unk08 += (((int (*)(void*, void*, int, int*, int))target->unk18))(
         target, &this->boolValue, 1, &flag, 1);
-    return ((NiStream*)kStream)->SaveLinkID((NiObject*)this->boolData);
+    ((NiStream*)kStream)->SaveLinkID((NiObject*)this->boolData);
 }
 
 // sub_140f75940  name: NiBoolInterpolator::IsEqual  // src: FO4_PDB (NiBoolInterpolator::IsEqual, Diaphora partial match (Local affinity, ratio 0.767), agrees with candidate rank 1)

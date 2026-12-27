@@ -603,7 +603,7 @@ long long LoadOrder::RefreshIndicators() {
 __int64 LoadOrder::UpdateBottomBar(float timeDelta /* src: GUESS (low) */) {
     SKD_FN(1415f6b90);
     LoadOrderBox* refreshTarget = this->loadOrderBox;  // src: GUESS (medium)
-    refreshTarget->vf3();
+    refreshTarget->vf3(timeDelta);
     LoadOrderBox* flagTable = this->loadOrderBox;  // src: GUESS (medium)
     Opaque_1415f6b90_lastEntry* lastEntry = 0;  // src: GUESS (medium)
     int flaggedCount = 0;  // src: GUESS (high)

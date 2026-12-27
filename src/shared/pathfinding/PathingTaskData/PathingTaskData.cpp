@@ -718,7 +718,7 @@ struct BSTaskletManager;
 extern "C" char DAT_141866280[];
 extern "C" void* PathingTaskData_ComputeRayCasts(char* a1);
 extern "C" BSWin32TaskletManager* BSTaskletManager_QInstance(void);
-extern "C" unsigned char BSTaskletManager_AttachTask(BSTaskletManager* a, void* b, BSTasklet* c, int d);
+extern "C" unsigned char BSTaskletManager_AttachTask(BSTaskletManager* a, void* b, BSTasklet* c, int d) throw(...);
 extern "C" void BSTasklet_dtor(void* a);
 // 140ec3ce0
 namespace {
@@ -1054,15 +1054,14 @@ unsigned PathingTaskData::GetRayCastPathToNavmesh(void* outFirst /* src: GUESS (
 
 // sub_1411f4940  name: PathingTaskData::ProcessAndQueueTasklet  // src: GUESS (confidence: low) (calls sub_1411f49c0 first, then clears +0x88 and queues a tasklet when both flags are clear)
 // sub_1411f4940: if neither flag byte at +0x88/+0x89 is set, clear +0x88 and run a tasklet via sub_140ec3a50 under a guard; else return sub_1411f49c0 result.
-void** PathingTaskData::ProcessAndQueueTasklet() {
+// body: MUDCRAB (skyrim_shared/pathfinding/PathingTaskData_11f4940.cpp)
+void PathingTaskData::ProcessAndQueueTasklet() {
     SKD_FN(1411f4940);
-    void** result = (void**)PathingTaskData_ComputeRayCasts((char*)this);  // src: GUESS (medium)
+    PathingTaskData_ComputeRayCasts((char*)this);  // src: GUESS (medium)
     if (!this->waitingForRayCasts && !this->waitingForHavokPath) {
         this->waitingForRayCasts = 0;
         TaskletGuard g((char*)this);
         Struct_1411f3580* mgr = (Struct_1411f3580*)*(void***)((Struct_140650a90 * (*)()) sub_1404d45c0)();  // src: GUESS (low)
-        BSWin32TaskletManager* target = BSTaskletManager_QInstance();  // src: GUESS (low)
-        BSTaskletManager_AttachTask(target, mgr, (BSTasklet*)&g, 0);  // +0x51 xor r9d,r9d
+        BSTaskletManager_AttachTask(BSTaskletManager_QInstance(), mgr, (BSTasklet*)&g, 0);  // src: GUESS (medium)
     }
-    return result;
 }

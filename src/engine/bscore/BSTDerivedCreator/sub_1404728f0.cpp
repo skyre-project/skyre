@@ -5,16 +5,16 @@ extern "C" float DAT_1417ed6a0;  // 2pi
 extern "C" float DAT_1417ed6b0;  // -pi
 extern "C" float DAT_141b5be64;  // pi
 
+// body: MUDCRAB (unmapped/support/FreeFunction_4728f0.cpp)
 extern "C" float sub_1404728f0(float angleFrom /* src: GUESS (medium) */, float angleTo /* src: GUESS (medium) */) {
     float diff = angleTo - angleFrom;  // src: GUESS (high) (difference of the two params)
-    if (diff == 0.0f)
-        return diff;  // src: GUESS (low)
-    if (diff >= 0.0f) {
-        if (diff > kFloat_3p141593)
-            return kFloat_6p283185 - diff;
-        return diff;  // src: GUESS (low)
+    if (diff != 0.0f) {
+        if (diff < 0.0f) {
+            if (diff <= kFloat_Neg3p141593)
+                diff += kFloat_6p283185;
+        } else if (diff > kFloat_3p141593) {
+            diff = kFloat_6p283185 - diff;
+        }
     }
-    if (diff > kFloat_Neg3p141593)
-        return diff;  // src: GUESS (low)
-    return diff + kFloat_6p283185;
+    return diff;
 }

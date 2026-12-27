@@ -8,15 +8,10 @@ extern "C" char DAT_14184089c[];
 extern "C" char DAT_1418426f0[];
 extern "C" void* DAT_1431dfb70;
 
+// body: MUDCRAB (unmapped/support/FreeFunction_37be60.cpp)
 extern "C" char sub_14037be60() {
-    const char* stateText;  // src: GUESS (medium)
-    bool wasEnabled;  // src: GUESS (high)
-    // Flip the flag and log the state it had before the toggle
-    stateText = str_OFF;
-    wasEnabled = bEnableProjecteUVDiffuseNormals_Display != 0;
-    bEnableProjecteUVDiffuseNormals_Display = bEnableProjecteUVDiffuseNormals_Display == 0;
-    if (!wasEnabled)
-        stateText = str_ON;
-    ConsoleLog_PrintLine(g_pConsoleLog, str_ProjectedUvDiffuseAndNormalsAreS, stateText);
+    const bool enabled = !bEnableProjecteUVDiffuseNormals_Display;
+    bEnableProjecteUVDiffuseNormals_Display = enabled;
+    ConsoleLog_PrintLine(g_pConsoleLog, str_ProjectedUvDiffuseAndNormalsAreS, enabled ? str_ON : str_OFF);
     return 1;
 }

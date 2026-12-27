@@ -26,7 +26,7 @@ extern "C" char vtbl_141a4cc80[];
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" long long crt_NiMalloc(long long id);  // 140eac790
 extern "C" void NiExtraData_CopyMembers(NiExtraData* src, char* dst, NiCloningProcess* aw3);  // 140ef9840
-extern "C" void* NiExtraData_ctor_f9a70(void** self);  // 140ef9a70
+extern "C" void* NiExtraData_ctor_f9a70(void** self) throw(...);  // 140ef9a70
 namespace {
 struct TagScope {
     unsigned old;
@@ -180,23 +180,34 @@ NiBinaryExtraData* NiBinaryExtraData::DeletingDtor(unsigned int flags) {
     return this;
 }
 
+#include "game_heap_new.h"
+namespace {
+// sets the thread's allocation tag for a scope
+struct AllocTagScope140f0fb70 {
+    unsigned int previous;
+    explicit AllocTagScope140f0fb70(unsigned int tag) : previous(core1_tlsAllocTag) { core1_tlsAllocTag = tag; }
+    ~AllocTagScope140f0fb70() { core1_tlsAllocTag = previous; }
+};
+struct New140f0fb70 : GameHeapObject {
+    char bytes[0x28];
+    New140f0fb70() {
+        NiBinaryExtraData* data = (NiBinaryExtraData*)this;
+        NiExtraData_ctor_f9a70((void**)data);
+        *(void**)data = NiBinaryExtraData_vftable;
+        data->size = 0;
+        data->pcBinaryData = 0;
+    }
+};
+}
+
 // sub_140f0fb70  name: NiBinaryExtraData::Create  // src: GUESS (confidence: medium) (allocates 0x28 bytes via MemoryManager, runs init, sets vtable to a fixed class table, returns the n)
 // sub_140f0fb70: TLS-tagged allocate of 0x28 bytes + NiBinaryExtraData init; returns object or null.
 // static
+// body: MUDCRAB (leaves/EhContextCreateDerived1.cpp)
 NiBinaryExtraData* NiBinaryExtraData::Create() {
     SKD_FN(140f0fb70);
-    TagScope_140f0fb70 tag(0x3E);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    void** v = (void**)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x28, 0, 0);
-    if (v) {
-        ((NiExtraData * (*)(NiExtraData * self)) NiExtraData_ctor_f9a70)((NiExtraData*)v);
-        *v = NiBinaryExtraData_vftable;
-        ((NiBinaryExtraData*)v)->size = 0;  // src: GUESS (confidence: medium) (read off the code: member NiBinaryExtraData)
-        ((NiBinaryExtraData*)v)->pcBinaryData = 0;
-        return (NiBinaryExtraData*)v;
-    }
-    return nullptr;
+    AllocTagScope140f0fb70 tag(0x3E);
+    return (NiBinaryExtraData*)(new New140f0fb70);
 }
 
 // sub_140f0fc30  name: NiBinaryExtraData::Create  // src: GUESS (confidence: medium) (allocates 0x28-byte object, sets vtable, zeroes fields)

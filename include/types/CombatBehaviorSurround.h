@@ -10,7 +10,7 @@ struct CombatBehaviorTreeNodeObject;  // classhdr: method type
 struct BGSLoadGameBuffer;  // classhdr: method type
 struct CombatBehaviorSurround {
     SKD_METHOD void Enter();                            // sub_1408835e0
-    static SKD_METHOD CombatBehaviorTreeNodeObject* Create(); // sub_140887a40
+    static __declspec(noinline) CombatBehaviorTreeNodeObject* Create() throw(...); // sub_140887a40
     SKD_METHOD char Update();                           // sub_1408839f0
     SKD_METHOD __int64 LoadGame(BGSLoadGameBuffer* source /* src: GUESS (low) */); // sub_140883ab0
 };

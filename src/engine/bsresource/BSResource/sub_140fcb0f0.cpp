@@ -25,19 +25,29 @@ static_assert(sizeof(Struct_140fcb0f0_self) == 0x15C, "Struct_140fcb0f0_self lay
 
 extern "C" void sub_14019d710(void* base, void* val, unsigned int param3);
 
+// body: MUDCRAB (unmapped/support/FreeFunction_fcb0f0.cpp)
+// the queue at +0x128 and its count
+struct JobQueue_140fcb0f0 {
+    char data[0x30];
+    unsigned int count;
+};
 extern "C" void sub_140fcb0f0(Struct_140fcb0f0_self* self /* src: GUESS (high) */, Struct_140152b50* node /* src: GUESS (high) */) {
-    unsigned int state = node->unk0C;  // src: GUESS (medium)
-    for (;;) {
-        unsigned int observed = state;  // src: GUESS (medium)
-        if (((observed - 0x10000000u) & 0xEFFFFFFFu) == 0) {
-            state = _InterlockedCompareExchange((volatile long*)&node->unk0C, 0x40000000, observed);
-            if (state == observed)
-                break;
-        } else {
-            state = _InterlockedCompareExchange((volatile long*)&node->unk0C, (observed & 0x7FFFFFFu) | 0x30000000u, observed);
-            if (state == observed)
+    volatile long* const state = (volatile long*)&node->unk0C;
+    long observed = *state;
+    bool changed;
+    do {
+        const long previous = observed;
+        if (previous == 0x10000000 || previous == 0x20000000) {
+            observed = _InterlockedCompareExchange(state, 0x40000000, previous);
+            if (observed == previous) {
+                JobQueue_140fcb0f0& queue = *(JobQueue_140fcb0f0*)((Struct_140fcb0f0_self_2*)self)->unk128;
+                sub_14019d710(&queue, node, queue.count + 1);
                 return;
+            }
+            changed = false;
+        } else {
+            observed = _InterlockedCompareExchange(state, (previous & 0x07ffffff) | 0x30000000, previous);
+            changed = observed == previous;
         }
-    }
-    sub_14019d710(((Struct_140fcb0f0_self_2*)self)->unk128, node, self->unk158 + 1);
+    } while (!changed);
 }

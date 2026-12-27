@@ -99,7 +99,7 @@ struct bhkRagdollTemplate : public NiExtraData {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void RefreshSlots(NiStream* stream /* src: GUESS (high) */); // sub_14109d9f0
     SKD_METHOD unsigned int RegisterStreamables_14109da90(NiStream* context /* src: GUESS (low) */); // sub_14109da90
-    SKD_METHOD long long SaveBinary_14109db20(NiStream* stream /* src: GUESS (high) */); // sub_14109db20
+    SKD_METHOD void SaveBinary_14109db20(NiStream* stream /* src: GUESS (high) */); // sub_14109db20
     SKD_METHOD bhkRagdollTemplate* Construct();           // sub_14109dc90
     SKD_METHOD void Destruct();                         // sub_14109dcf0
     SKD_METHOD bhkRagdollTemplate* DeletingDtor(unsigned int freeMemory /* src: GUESS (medium) */);       // sub_14109e660

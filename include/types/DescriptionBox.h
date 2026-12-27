@@ -40,7 +40,7 @@ struct DescriptionBox : public UI_element {
     virtual ~DescriptionBox();                   // slot 000
     virtual void vf1() override;                        // slot 001  retail: sub_1415e9e80
     virtual int64_t vf2() override;                     // slot 002  retail: sub_1415e8db0
-    virtual void vf3() override;                        // slot 003  retail: sub_1415e8ed0
+    virtual void vf3(float a2) override;                 // slot 003  retail: sub_1415e8ed0
     virtual uint8_t vf4(void* a2, void* a3) override;   // slot 004  retail: sub_1415e8cb0
 
     // flat union member was: const DescriptionBox_vtbl* vtbl;              // classhdr: vtable access

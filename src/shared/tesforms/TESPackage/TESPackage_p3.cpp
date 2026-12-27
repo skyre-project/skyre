@@ -1214,33 +1214,43 @@ L46:
     return (TESObjectREFR*)retRef;
 }
 
+namespace {
+// the schedule bytes of a package
+struct PackageSchedule14049d110 {
+    unsigned char pad[0x50];
+    signed char month;      // +0
+    signed char dayOfWeek;  // +1
+    signed char date;       // +2
+    signed char hour;       // +3
+};
+}
+
 // sub_14049d110  name: TESPackage::ComparePackageSchedules  // src: FO4_PDB (order: between 14049cfb0 and 14049d360; bytes alike, no other candidate close, 1 direct neighbour paired; FO4 size 163, here 168)
 // sub_14049d110 -- three-way compare of two package records on the bytes at +0x50..+0x53.
 // 0xff is the "unset" marker (sorts after everything); a +0x52 of 0 matches an unset (0xff) peer.
+// body: MUDCRAB (unmapped/support/FreeFunction_49d110.cpp)
 int TESPackage::ComparePackageSchedules(TESPackage* rhs /* src: GUESS (medium) */) {
     SKD_FN(14049d110);
-    if (!this || !rhs) return 0;
-    unsigned char lhsVal = ((char*)this)[0x50];  // src: GUESS (medium)
-    unsigned char rhsVal;  // src: GUESS (medium)
-    if (!(lhsVal == 0xff && (unsigned char)((char*)rhs)[0x50] == 0xff)) {
-        rhsVal = ((char*)rhs)[0x50];
-        if (lhsVal != rhsVal) return order(lhsVal, rhsVal);
+    int result = 0;
+    if (this && rhs) {
+        const PackageSchedule14049d110* left = (const PackageSchedule14049d110*)this;
+        const PackageSchedule14049d110* right = (const PackageSchedule14049d110*)rhs;
+        if ((left->month == -1 && right->month == -1) || left->month == right->month) {
+            if ((left->date == 0 && right->date == -1) || left->date == right->date) {
+                if ((left->dayOfWeek == -1 && right->dayOfWeek == -1) || left->dayOfWeek == right->dayOfWeek) {
+                    if (!((left->hour == -1 && right->hour == -1) || left->hour == right->hour))
+                        result = (left->hour != -1 && (right->hour == -1 || left->hour < right->hour)) ? -1 : 1;
+                } else {
+                    result = (left->dayOfWeek != -1 && (right->dayOfWeek == -1 || left->dayOfWeek < right->dayOfWeek)) ? -1 : 1;
+                }
+            } else {
+                result = (left->date != -1 && (right->date == -1 || left->date < right->date)) ? -1 : 1;
+            }
+        } else {
+            result = (left->month != -1 && (right->month == -1 || left->month < right->month)) ? -1 : 1;
+        }
     }
-    lhsVal = ((char*)this)[0x52];
-    if (lhsVal != 0 || (unsigned char)((char*)rhs)[0x52] != 0xff) {
-        rhsVal = ((char*)rhs)[0x52];
-        if (lhsVal != rhsVal) return order(lhsVal, rhsVal);
-    }
-    lhsVal = ((char*)this)[0x51];
-    if (!(lhsVal == 0xff && (unsigned char)((char*)rhs)[0x51] == 0xff)) {
-        rhsVal = ((char*)rhs)[0x51];
-        if (lhsVal != rhsVal) return order(lhsVal, rhsVal);
-    }
-    lhsVal = ((char*)this)[0x53];
-    if (lhsVal == 0xff && (unsigned char)((char*)rhs)[0x53] == 0xff) return 0;
-    rhsVal = ((char*)rhs)[0x53];
-    if (lhsVal == rhsVal) return 0;
-    return order(lhsVal, rhsVal);
+    return result;
 }
 
 // sub_14049d1f0  name: TESPackage::IsTargetAnActor  // src: FO4_PDB (order: between 14049cfb0 and 14049d360; bytes partly alike, no other candidate close, 2 direct neighbours paired; FO4 size 339, here 360)

@@ -22,5 +22,5 @@ struct CombatBehaviorContextMagic {
     SKD_METHOD char CheckAim(float value /* src: GUESS (medium) float forwarded to the +0x18 object */); // sub_1408b4b00
     SKD_METHOD float CalcDualCastMagicChance();         // sub_1408b4c40
     SKD_METHOD bool CheckDualCastCost();                // sub_1408b4dd0
-    SKD_METHOD void* SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (medium) */); // sub_1408b4f40
+    SKD_METHOD void SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (medium) */); // sub_1408b4f40
 };

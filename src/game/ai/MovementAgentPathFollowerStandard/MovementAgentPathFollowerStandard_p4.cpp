@@ -419,6 +419,7 @@ bool MovementAgentPathFollowerStandard::ShouldRotateTowardsPath() {
 }
 
 // sub_1411d1ff0  name: MovementAgentPathFollowerStandard::GetCurrentGoalFaceTarget  // src: LE_MAP (matched by hand, confidence: medium: object order, body, callers; MovementAgentPathFollowerStandard::GetCurrentGoalFaceTarget: gives the target to face from the last node of the present path, false without one; the follower turns the actor to it)
+// body: MUDCRAB (unmapped/support/MovementAgentPathFollowerStandard_11d1ff0.cpp)
 char MovementAgentPathFollowerStandard::GetCurrentGoalFaceTarget(Struct_1411d1ff0* out__p) {
     SKD_FN(1411d1ff0);
     Struct_1411d1ff0* out /* src: GUESS (high) */ = out__p;
@@ -431,7 +432,7 @@ char MovementAgentPathFollowerStandard::GetCurrentGoalFaceTarget(Struct_1411d1ff
         if (pathData) {
             int pathIndex = pathData->pathNodes.size;  // src: GUESS (low)
             if (pathIndex) {
-                pathNode = (Struct_1411d1ff0_pathNode*)ARRAY_ELEMENT(Struct_1411d1ff0_unk90_el, pathData->pathNodes.data, (unsigned)(pathIndex - 1));
+                pathNode = (Struct_1411d1ff0_pathNode*)&((Struct_1411d1ff0_unk90_el*)pathData->pathNodes.data)[(unsigned long long)(unsigned)(pathIndex - 1)];
                 // a door on the way; with unkA8 set any point will do
                 if (pathNode && (pathData->unkA8 != 0 || (pathData->lastLoadedVirtualNodeIndex != pathData->virtualNodeCount - 1 && BSPathingNode_IsTeleportDoorNode((char*)pathNode))))
                     found = true;
@@ -452,9 +453,9 @@ char MovementAgentPathFollowerStandard::GetCurrentGoalFaceTarget(Struct_1411d1ff
         }
         out->unk10 = angle;
         out->unk14 = fTeleportNodeAngleTolerance_Pathfinding * kFloat_0p01745329;
-        out->unk04 = *(int*)NiPoint3_ZERO;
-        out->unk08 = ((Struct_1411d1ff0_DAT_14331c458*)NiPoint3_ZERO)->unk04;
-        out->unk0C = ((Struct_1411d1ff0_DAT_14331c458*)NiPoint3_ZERO)->unk08;
+        *(float*)&out->unk04 = *(float*)NiPoint3_ZERO;
+        *(float*)&out->unk08 = *(float*)&((Struct_1411d1ff0_DAT_14331c458*)NiPoint3_ZERO)->unk04;
+        *(float*)&out->unk0C = *(float*)&((Struct_1411d1ff0_DAT_14331c458*)NiPoint3_ZERO)->unk08;
         return 1;
     }
     PathingRequest* fallback = this->request;  // src: GUESS (low)

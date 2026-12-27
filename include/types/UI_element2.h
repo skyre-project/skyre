@@ -38,7 +38,7 @@ struct UI_element2 : public UI_element {
     // virtual functions in retail slot order (implicit vtable pointer at 00)
     virtual ~UI_element2();                      // slot 000
     virtual int64_t vf2() override;                     // slot 002  retail: sub_14160ab00
-    virtual void vf3() override;                        // slot 003  retail: sub_14160aa90
+    virtual void vf3(float a2) override;                    // slot 003  retail: sub_14160aa90
     virtual uint8_t vf4(void* a2, void* a3) override;   // slot 004  retail: sub_14160a850
     virtual void vf9(void* a2) override;                // slot 009  retail: sub_14160ac30
     virtual void vfD() override;                        // slot 00D  retail: sub_14160abc0

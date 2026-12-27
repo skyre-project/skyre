@@ -100,7 +100,7 @@ struct bhkExtraData : public NiExtraData {
     SKD_METHOD char* CreateClone(char* ctx /* src: GUESS (low) */);          // sub_1410c1920
     SKD_METHOD __int64 LoadObjectsFromStream(NiStream* stream /* src: GUESS (high) */); // sub_1410c1c10
     SKD_METHOD unsigned int RegisterStreamables_1410c1d20(NiStream* context /* src: GUESS (low) */); // sub_1410c1d20
-    SKD_METHOD long long SaveBinary_1410c1db0(NiStream* stream /* src: GUESS (high) */); // sub_1410c1db0
+    SKD_METHOD void SaveBinary_1410c1db0(NiStream* stream /* src: GUESS (high) */); // sub_1410c1db0
     SKD_METHOD void Destruct();                         // sub_1410c1f10
     SKD_METHOD void* Construct();                       // sub_1410c2330
     SKD_METHOD __int64 CopyTo(NiExtraData* dst /* src: GUESS (low) */, NiCloningProcess* cloning /* src: GUESS (medium) */); // sub_1410c1ab0

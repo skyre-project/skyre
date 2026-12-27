@@ -76,11 +76,11 @@ char NiSingleInterpController::RegisterStreamables_140f62ed0(NiStream* kStream /
 
 // sub_140f62f20  name: NiSingleInterpController::SaveBinary  // src: FO4_PDB (NiSingleInterpController::SaveBinary, obj order: same position between paired neighbours, sim 0.92)
 // sub_140f62f20: call sub_140f5f820(a1,a2), then tail-dispatch a2->vtbl[0x60](a2, a1->[0x48])
-long long NiSingleInterpController::SaveBinary(char** kStream /* name src: FO4_PDB */) {
+void NiSingleInterpController::SaveBinary(char** kStream /* name src: FO4_PDB */) {
     SKD_FN(140f62f20);
     // Run the base-class step first, then hand the stored interpolator to the handler's vtable slot 0x60.
     ((void (*)(char*, char**))NiInterpController_SaveBinary)((char*)this, kStream);
-    return ((NiStream*)kStream)->SaveLinkID((NiObject*)this->interpolator);
+    ((NiStream*)kStream)->SaveLinkID((NiObject*)this->interpolator);
 }
 
 // sub_140f62f60  name: NiSingleInterpController::IsEqual  // src: FO4_PDB (NiSingleInterpController::IsEqual, vttail_end sim 0.62)

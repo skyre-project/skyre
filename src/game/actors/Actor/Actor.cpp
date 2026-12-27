@@ -7610,75 +7610,55 @@ unsigned char Actor::IsInMidair() {
   return isMidair;  // src: GUESS (low)
 }
 
+extern "C" __declspec(thread) unsigned char bsa2_tlsFlag5d8;  // module TLS +0x5d8
+// the retail call passes the process and the actor only
+static __forceinline void ForgetPackageData_140674b90(AIProcess* process, Actor* actor) {
+    ((void (*)(AIProcess*, Actor*))AIProcess_ClearCurrentDataforProcess)(process, actor);
+}
+static __forceinline bool TestBit_140674b90(unsigned int flags, unsigned int bit) {
+    return ((flags >> bit) & 1) != 0;
+}
+
 // sub_140674b90  name: Actor::SetCurrentScene  // src: COMMONLIB (vtable slot 0x4b: void SetCurrentScene(BGSScene* a_scene) override)
 // sub_140674b90: TLS-tagged state dispatch on (a1 object, a2 request); restores tag on exit.
-long long Actor::SetCurrentScene_140674b90(BGSScene* scene /* src: GUESS (high) */) {
+// body: MUDCRAB (unmapped/support/Actor_674b90.cpp)
+void Actor::SetCurrentScene_140674b90(BGSScene* scene /* src: GUESS (high) */) {
     SKD_FN(140674b90);
-    TagScope_140674b90 ts(*((char**)__readgsqword(0x58) + g_tls_index));  // src: GUESS (medium)
-    Struct_140674b90_tls* tls = (Struct_140674b90_tls*)ts.tls;
-    long long result;  // src: GUESS (low)
-    BGSScene* currentScene;  // src: GUESS (medium)
-    int tagState;        // src: GUESS (low)
-
-    if ((pSaveLoadGame->globalFlags & 2) == 0 && !tls->unk5D8) {
+    TagScope_140677000 scope(0x73);
+    if (!TestBit_140674b90(pSaveLoadGame->globalFlags, 1) && !bsa2_tlsFlag5d8) {
         this->boolFlags &= ~1u;
     }
     if (!scene) {
-        *(long long*)&this->emotionType = 0;
+        *(int*)&this->emotionType = 0;
+        *((int*)&this->emotionType + 1) = 0;
         if (this->currentProcess) {
             this->currentProcess->ClearScriptHeadTrackTarget(0);
             sub_1406fe770((char*)this->currentProcess);
             if (AIProcess_CheckforNewPackage((long long*)this->currentProcess, this, 1))
-                AIProcess_ClearCurrentDataforProcess((long long)this->currentProcess, this, 0, 0);
+                ForgetPackageData_140674b90(this->currentProcess, this);
             AIProcess_SetProcedureEvalTimer((char*)this->currentProcess, 0.0f);
         }
-        if ((this->boolBits >> 3) & 1) {
-            currentScene = this->GetCurrentScene();
-            if (currentScene->isRandomScene)
-                this->EndDialogue();
-        }
+        if (TestBit_140674b90(this->boolBits, 3) && this->GetCurrentScene()->isRandomScene)
+            this->EndDialogue();
         this->boolBits &= ~8u;
-        goto label28;
-    }
-    result = (unsigned char)this->IsInCombat();
-    if ((unsigned char)result) {
-        result = this->IsIgnoringCombat();
-        if (!(unsigned char)result) {
-            tagState = 1;
-            goto label23;
+    } else {
+        if (this->IsInCombat() && !this->IsIgnoringCombat()) {
+            BGSScene_EvaluateOutsideActorAction((Actor*)scene, this, 1, false);
+        } else if (this->currentProcess && AIProcess_QTalkingtoPC((char*)this->currentProcess)) {
+            BGSScene_EvaluateOutsideActorAction((Actor*)scene, this, 2, false);
+        } else if (this->currentProcess) {
+            TESPackage* const package = (TESPackage*)this->currentProcess->GetPackageThatIsRunning();
+            if (package && package->packData.packType == 0x18)
+                BGSScene_EvaluateOutsideActorAction((Actor*)scene, this, 3, false);
         }
-    }
-    if (this->currentProcess) {
-        result = AIProcess_QTalkingtoPC((char*)this->currentProcess);
-        if ((unsigned char)result) {
-            tagState = 2;
-            goto label23;
-        }
-    }
-    if (this->currentProcess) {
-        result = (long long)this->currentProcess->GetPackageThatIsRunning();
-        if (result) {
-            if (((TESPackage*)result)->packData.packType == 0x18) {
-                tagState = 3;
-                goto label23;
-            }
-        }
-    }
-    goto label24;
-label23:
-    BGSScene_EvaluateOutsideActorAction((Actor*)scene, this, tagState, false);
-label24:
-    if (scene->isPlaying) {
-        if (!(scene->flags & 0x10))
+        if (!scene->isPlaying)
+            return;
+        if (!TestBit_140674b90(scene->flags, 4))
             this->boolFlags &= ~0x10u;
         this->boolBits |= 8u;
-        goto label28;
     }
-    return result;
-label28:
     ExtraDataList_SetSceneExtra((long long)(&this->extraList), scene);
-    result = ((long long (*)(void*, unsigned int))(*(const Actor_vtbl**)(this))->AddChange)(this, 0x80000000u);
-    return result;
+    ((void (*)(void*, unsigned int))(*(const Actor_vtbl**)(this))->AddChange)(this, 0x80000000u);
 }
 
 // sub_140674f90  name: Actor::GetIntimidatedbyPlayer  // src: LE_MAP (?GetIntimidatedbyPlayer@Actor@@QAE_NXZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
@@ -10540,35 +10520,27 @@ float* Actor::GetLookingAtLocation(float* out__p /* src: GUESS (medium) */) {
 }
 
 // sub_140692df0  name: Actor::SetActorStartingPosition  // src: COMMONLIB (vtable slot 0xf0: virtual void SetActorStartingPosition())
-long long Actor::SetActorStartingPosition() {
+// body: MUDCRAB (skyrim_shared/actors/Actor_692df0.cpp)
+void Actor::SetActorStartingPosition() {
     SKD_FN(140692df0);
-    Actor* const self_ = this;
-    Actor* self = this;
-    self_->editorLocCoord.x = self_->data.location.x;
-    self_->editorLocCoord.y = self_->data.location.y;
-    self->editorLocCoord.z = self_->data.location.z;
+    this->editorLocCoord.x = this->data.location.x;
+    this->editorLocCoord.y = this->data.location.y;
+    this->editorLocCoord.z = this->data.location.z;
     // vtbl slot 0A4 = GetHeading(ignoreRaceSettings = false)
-    float editorLocRot = self_->GetHeading(false);  // src: GUESS (low)
-    TESObjectCELL* cell = self_->parentCell;  // src: GUESS (medium)
-    long long result = 0;
-    self_->editorLocRot = editorLocRot;
-    long long handle;  // src: GUESS (low)
+    this->editorLocRot = this->GetHeading(false);
+    TESObjectCELL* const cell = this->parentCell;
+    long long world = 0;
     if (cell && (*(char*)&cell->cellFlags & 1)) {
-        handle = (long long)cell;
+        *(long long*)&((BGSLocation*)this->editorLocForm) = (long long)cell;
     } else {
-        result = (long long)self->GetWorldSpace();
-        handle = result;
+        world = (long long)this->GetWorldSpace();
+        *(long long*)&((BGSLocation*)this->editorLocForm) = world;
     }
-    *(long long*)&((BGSLocation*)self_->editorLocForm) = handle;
     if (cell) {
-        result = (long long)cell->GetLocation();
-    } else {
-        if (!result)
-            return result;
-        result = TESWorldSpace_GetLocationForWorldCoord((char*)result, (float*)&self->editorLocCoord);
+        *(long long*)&((ActorMover*)this->editorLocation) = (long long)cell->GetLocation();
+    } else if (world) {
+        *(long long*)&((ActorMover*)this->editorLocation) = TESWorldSpace_GetLocationForWorldCoord((char*)world, (float*)&this->editorLocCoord);
     }
-    *(long long*)&((ActorMover*)self_->editorLocation) = result;
-    return result;
 }
 
 // sub_140692eb0  name: Actor::SetLooking  // src: COMMONLIB (CommonLibSSE-po3)
@@ -16134,53 +16106,34 @@ void Actor::AddCastPower(MagicItem* caster /* src: GUESS (low) */) {
 
 // sub_1406d4e30  name: Actor::CheckResistance  // src: COMMONLIB (vtable slot 0xa: virtual float CheckResistance(MagicItem* a_magicItem, Effect* a_effect, TESBoundObject* a_object))
 // sub_1406d4e30: compute actor skill multiplier for magic/combat item
+// body: MUDCRAB (skyrim_shared/magic/MagicTarget_6d4e30.cpp)
 float Actor::CheckResistance_1406d4e30(MagicItem* magicItem, Effect* effect, TESBoundObject* object) {
     SKD_FN(1406d4e30);
-    char* self /* src: GUESS (high) */ = (char*)this;
-    // Non-hostile items and armor get the base multiplier.
-    if (magicItem->hostileCount <= 0 || (object && object->formType == FormType::kArmor))
-        return (*(float*)&kFloat_1_copy10);
-
-    typedef unsigned int (*GetFormTypeFn)(char*);
-    typedef float (*GetAVFn)(char*, unsigned int);
-
-    MagicItem* checkedItem = nullptr;  // src: GUESS (low) candidate item whose form type is 7
-    if (magicItem->GetSpellType() == 7)
-        checkedItem = magicItem;
-
-    bool isPoison = checkedItem && checkedItem->IsPoison();  // src: GUESS (medium)
-    if ((checkedItem && !isPoison && !EffectItem_IsHostile((char*)effect)) ||
-        (magicItem->GetSpellType() == 8 &&
-         magicItem->IsFood())) {
-        return (*(float*)&kFloat_1_copy10);
+    // Only a hostile item that is not from armor can be resisted.
+    if (magicItem->hostileCount > 0) {
+        if (!object || object->formType != FormType::kArmor) {
+            MagicItem* const special = magicItem->GetSpellType() == 7 ? magicItem : nullptr;
+            const bool isPoison = special && special->IsPoison();
+            if (!special || isPoison || EffectItem_IsHostile((char*)effect)) {
+                if (magicItem->GetSpellType() != 8 || !magicItem->IsFood()) {
+                    const unsigned int actorValueIndex = (isPoison || magicItem->GetSpellType() == 5) ? 0x28 : 0x2C;
+                    ActorValueOwner* const values = (ActorValueOwner*)&this->inGameFormFlags;  // the actor value owner sub-object
+                    float primary = values->GetActorValue(actorValueIndex);
+                    float secondary = 0.0f;
+                    const int resist = ((EffectSetting*)effect->baseEffect)->data.resistVariable;
+                    if (resist != -1 && resist != (int)actorValueIndex)
+                        secondary = values->GetActorValue(resist);
+                    // Clamp both values to a cap when self is the player singleton.
+                    if ((char*)this - 0xA0 == (char*)TESObjectREFR_pPlayerRefr) {
+                        primary = fPlayerMaxResistance < primary ? fPlayerMaxResistance : primary;
+                        secondary = fPlayerMaxResistance < secondary ? fPlayerMaxResistance : secondary;
+                    }
+                    return CombineResistancePercents(primary, secondary);
+                }
+            }
+        }
     }
-
-    unsigned int actorValueIndex;  // src: GUESS (medium) actor value chosen for this item
-    if (isPoison) {
-        actorValueIndex = 0x28;
-    } else {
-        unsigned int formType = magicItem->GetSpellType();  // src: GUESS (medium)
-        actorValueIndex = 0x2C;
-        if (formType == 5)
-            actorValueIndex = 0x28;
-    }
-
-    char* actorValueOwner = (char*)&this->inGameFormFlags;  // src: GUESS (medium) owner sub-object of the actor
-    float primaryAV = ((ActorValueOwner*)actorValueOwner)->GetActorValue(actorValueIndex);  // src: GUESS (medium); class: GUESS (confidence: low) (read, not recorded)
-    float secondaryAV = 0.0f;  // src: GUESS (medium)
-
-    unsigned int secondAVIndex = (unsigned int)((EffectSetting*)effect->baseEffect)->data.resistVariable;  // src: GUESS (medium)
-    if (secondAVIndex != 0xFFFFFFFFu && secondAVIndex != actorValueIndex)
-        secondaryAV = ((ActorValueOwner*)actorValueOwner)->GetActorValue(secondAVIndex);  // class: GUESS (confidence: low) (read, not recorded)
-
-    // Clamp both values to a cap when self is the player singleton.
-    if (self - 0xA0 == ((char*)TESObjectREFR_pPlayerRefr)) {
-        float cap = fPlayerMaxResistance;  // src: GUESS (low)
-        secondaryAV = _mm_cvtss_f32(_mm_min_ss(_mm_set_ss(cap), _mm_set_ss(secondaryAV)));
-        primaryAV = _mm_cvtss_f32(_mm_min_ss(_mm_set_ss(cap), _mm_set_ss(primaryAV)));
-    }
-
-    return CombineResistancePercents(primaryAV, secondaryAV);
+    return (*(float*)&kFloat_1_copy10);
 }
 
 // sub_1406d50c0  name: Actor::EffectAdded  // src: COMMONLIB (vtable slot 0x8: virtual void EffectAdded(ActiveEffect* a_effect))
@@ -16672,19 +16625,18 @@ bool Actor::CanAddActiveEffect_1406d8570() {
 
 // sub_1406d9340  name: Actor::IsCurrentShout  // src: COMMONLIB (CommonLibSSE-po3)
 // sub_1406d9340: returns true if a1->+0xf8 resolves to an object (via sub_140700060/sub_140700020) whose flag at +0x10 bit 7 is set and sub_140387ff0 accepts it with a2.
+// body: MUDCRAB (skyrim_shared/actors/Actor_6d9340.cpp)
+static __forceinline bool FlagIsSet_1406d9340(unsigned int flags, unsigned int bit) {
+    return ((flags >> bit) & 1) != 0;
+}
 bool Actor::IsCurrentShout(SpellItem* form /* src: GUESS (low) */) {
     SKD_FN(1406d9340);
     // Both lookups run only when the actor has a current process.
-    int procResult = 0;  // src: GUESS (low)
-    TESShout* shoutData;     // src: GUESS (low)
-    if (this->currentProcess) {
-        shoutData = (TESShout*)sub_140700060(this->currentProcess);
-        if (this->currentProcess)
-            procResult = AIProcess_GetCurrentVoiceState(this->currentProcess);
-    } else {
-        shoutData = 0;
-    }
-    return shoutData && procResult && (shoutData->formFlags & 0x80) != 0 && TESShout_HasSpell((char*)shoutData, (char*)form);
+    TESShout* const shoutData = this->currentProcess ? (TESShout*)sub_140700060(this->currentProcess) : 0;
+    const int procResult = this->currentProcess ? AIProcess_GetCurrentVoiceState(this->currentProcess) : 0;
+    if (shoutData && procResult && FlagIsSet_1406d9340(shoutData->formFlags, 7) && TESShout_HasSpell((char*)shoutData, (char*)form))
+        return true;
+    return false;
 }
 
 // sub_1406d9570  name: Actor::GetSoulLevel  // src: FO4_PDB (?GetSoulLevel@Actor@@QEAA?AW4SOUL_LEVEL@@XZ, matched within its source file (tools: small pool), confidence: high: second source: both programs; CommonLib: Actor::GetSoulSize)

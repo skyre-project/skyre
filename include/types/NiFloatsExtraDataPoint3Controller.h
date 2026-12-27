@@ -137,7 +137,7 @@ struct NiFloatsExtraDataPoint3Controller : public NiExtraDataController {
     SKD_METHOD NiFloatsExtraDataPoint3Controller* DeletingDtor(unsigned int freeFlags /* src: GUESS (medium) */);       // sub_140f7d630
     SKD_METHOD unsigned int CopyMembers(NiFloatsExtraDataPoint3Controller* pkDest /* name src: FO4_PDB */, void* kCloning /* name src: FO4_PDB */); // sub_140f7ce40
     static SKD_METHOD NiFloatsExtraDataPoint3Controller* CreateObject(); // sub_140f7cfa0
-    static SKD_METHOD NiFloatsExtraDataPoint3Controller* Create(); // sub_140f7d570
+    static __declspec(noinline) NiFloatsExtraDataPoint3Controller* Create(); // sub_140f7d570
 };
 
 static_assert(sizeof(NiFloatsExtraDataPoint3Controller) == 0x70, "NiFloatsExtraDataPoint3Controller layout");

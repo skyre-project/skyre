@@ -39,7 +39,7 @@ struct ArrowScroller : public UI_element {
     // virtual functions in retail slot order (implicit vtable pointer at 00)
     virtual ~ArrowScroller();                    // slot 000
     virtual int64_t vf2() override;                     // slot 002  retail: sub_1415ebe80
-    virtual void vf3() override;                        // slot 003  retail: sub_1415ebdb0
+    virtual void vf3(float a2) override;                 // slot 003  retail: sub_1415ebdb0
     virtual uint8_t vf4(void* a2, void* a3) override;   // slot 004  retail: sub_1415ec050
     virtual void vf7() override;                        // slot 007  retail: sub_1415ebfc0
 

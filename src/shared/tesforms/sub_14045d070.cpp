@@ -28,23 +28,33 @@ struct Entry {
 };
 }
 
+namespace {
+// one slot of the scatter table: key, value and the next slot of the chain (null in a free slot)
+struct Entry14045d070 {
+    unsigned long long key;
+    unsigned long long value;
+    const Entry14045d070* next;
+};
+}
+
+// body: MUDCRAB (skyrim/ai/BGSProcedureBase_45d070.cpp)
 extern "C" u64 sub_14045d070(Struct_14045d070_self* self /* src: GUESS (high) */, u64* keyPtr /* src: GUESS (medium) */) {
-    u64 result = 0;  // src: GUESS (medium)
-    unsigned hash[2];  // src: GUESS (medium)
-    BSCRC32_CRC_8Bytes(hash, *keyPtr);
-    Entry* entries = (Entry*)self->unk1820;  // src: GUESS (medium)
+    unsigned long long result = 0;
+    unsigned int hash;
+    BSCRC32_CRC_8Bytes(&hash, *keyPtr);
+    const Entry14045d070* entries = (const Entry14045d070*)self->unk1820;
     if (entries) {
-        u64 idx = (self->unk0C - 1u) & hash[0];  // src: GUESS (medium)
-        Entry* e = &entries[idx];  // src: GUESS (medium)
-        if (e->next) {
-            u64 key = *keyPtr;  // src: GUESS (medium)
-            while (e->key != key) {
-                e = e->next;
-                _ReadWriteBarrier();  // keep the sentinel reload inside the loop
-                if (e == (Entry*)self->unk18)
-                    return result;
-            }
-            result = e->value;
+        const Entry14045d070* entry = &entries[hash & (self->unk0C - 1)];
+        if (entry->next) {
+            bool found = false;
+            do {
+                if (entry->key == *keyPtr) {
+                    result = entry->value;
+                    found = true;
+                } else {
+                    entry = entry->next;
+                }
+            } while (!found && entry != (const Entry14045d070*)self->unk18);
         }
     }
     return result;

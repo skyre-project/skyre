@@ -8,7 +8,7 @@
 
 struct NiStream;  // classhdr: method type
 struct NiColorKey {
-    SKD_METHOD __int64 LoadBinary(NiStream* arg /* src: GUESS (low) */); // sub_140f6f050
+    SKD_METHOD void LoadBinary(NiStream* arg /* src: GUESS (low) */); // sub_140f6f050
     static SKD_METHOD void SaveBinary(__int64 self /* src: GUESS (low) */, __int64 owner /* src: GUESS (low) */); // sub_140f6f0a0
     static SKD_METHOD bool Equal(float* lhs /* src: GUESS (low) */, float* rhs /* src: GUESS (low) */); // sub_140f6f0e0
     static SKD_METHOD void* GenInterp(void* out__p, float time, const char* keys, int interpType, unsigned int numKeys, unsigned int* lastIdx, unsigned char stride); // sub_140f6f150

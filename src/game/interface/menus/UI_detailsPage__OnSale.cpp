@@ -32,19 +32,18 @@ __forceinline void SetBordersInPicture(UI_image* frame) {
 
 // sub_1415c2a30  name: UI_detailsPage__OnSale::Shutdown  // src: GUESS (confidence: low) (flag at +8 gates three vtable slot-2 release calls on owned sub-objects, returns last result)
 // sub_1415c2a30: if (flag@+8) { vcall2(+0x58); vcall2(+0x68); return vcall2(+0x60); } return rax;
-__int64 UI_detailsPage__OnSale::Shutdown() {
+// body: MUDCRAB (unmapped/support/Obj15c2a30.cpp)
+void UI_detailsPage__OnSale::Shutdown() {
     SKD_FN(1415c2a30);
-    s64 result;
-    // flag at +8 gates the release sequence; otherwise result is returned unset
+    // flag at +8 gates the release sequence
     if (this->visible) {
         void* obj58 = this->unk58;  // src: GUESS (low)
         (*(void (**)(void*))(*(char**)obj58 + 0x10))(obj58);
         UI_image* obj68 = this->unk68;  // src: GUESS (low)
         obj68->vf2();
         UI_Text3* obj60 = this->unk60;  // src: GUESS (low)
-        return obj60->vf2();
+        obj60->vf2();
     }
-    return result;
 }
 
 // sub_1415c2c00  name: UI_detailsPage__OnSale::SetValue  // src: GUESS (confidence: low) (forwards one float to three sub-objects via vtable slot +0x18, returning the last call's result)

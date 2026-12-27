@@ -28,7 +28,7 @@ struct Struct_1410ba570_cinfo {
 };
 static_assert(sizeof(Struct_1410ba570_cinfo) == 0x28, "Struct_1410ba570_cinfo layout");
 }
-extern "C" void** bhkConstraint_dtor_91830(bhkConstraint* a1, long long a2);  // 141091830
+extern "C" void** bhkConstraint_dtor_91830(bhkConstraint* a1, long long a2) throw(...);  // 141091830
 extern "C" char DAT_141a8f7a8[];
 extern "C" int DAT_1433389e0;
 extern "C" unsigned int DAT_14369a278;
@@ -180,37 +180,65 @@ __int64 bhkRagdollLimitsConstraint::GetOrCreateCinfo(bool* wasNull /* src: GUESS
     return (long long)this->serializable;
 }
 
+namespace {
+// sets the thread's allocation tag for a scope
+struct AllocTagScope1410ba660 {
+    unsigned int previous;
+    explicit AllocTagScope1410ba660(unsigned int tag) : previous(core1_tlsAllocTag) { core1_tlsAllocTag = tag; }
+    ~AllocTagScope1410ba660() { core1_tlsAllocTag = previous; }
+};
+// the polymorphic block that starts 8 bytes before the stored pointer
+struct ScrapElemTail1410ba660 {
+    char unk00;
+};
+struct ScrapVtbl1410ba660 {
+    virtual ~ScrapVtbl1410ba660() throw(...);
+};
+struct ScrapElem1410ba660 : ScrapVtbl1410ba660, ScrapElemTail1410ba660 {};
+}
+
 // sub_1410ba660  name: bhkRagdollLimitsConstraint::KillCinfo  // src: LE_MAP (by vtable slot, confidence: high: slot 0x2b of bhkSerializable; 4 of 4 other sourced functions in this slot have the name)
 // sub_1410ba660: cloned from sub_1410b8a30 (same instruction shape; address references re-pointed by shapeclone.py)
 // sub_1410ba660: TLS-tagged release of the object held at +0x18 (guarded by a2), then clear +0x18.
+// body: MUDCRAB (leaves/ScopedScrapDtor.cpp)
 void bhkRagdollLimitsConstraint::KillCinfo(bool releaseSerializable /* src: GUESS (low) */) {
     SKD_FN(1410ba660);
-    MemTagScope tag(0x32);
+    AllocTagScope1410ba660 tag(0x32);
     if (releaseSerializable) {
-        char* serializable = (char*)this->serializable;  // src: GUESS (medium)
+        ScrapElemTail1410ba660* serializable = (ScrapElemTail1410ba660*)this->serializable;
         if (serializable) {
-            char* obj = serializable - 8;  // src: GUESS (medium) (object base before the serializable interface)
-            // vtable slot 0 is the deleting dtor; called with flags 0
-            ((PolymorphicObject*)obj)->DeletingDtor(0);
-            // one-time init guard for the allocator manager before first use
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr);  // src: GUESS (medium)
-            heap->Deallocate((u64)obj);
+            ScrapElem1410ba660* block = static_cast<ScrapElem1410ba660*>(serializable);
+            block->~ScrapElem1410ba660();
+            if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
+                MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
+            MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr)->Deallocate((unsigned long long)block);
             this->serializable = nullptr;
         }
     }
 }
 
+namespace {
+// the base class part, destroyed after the class's own teardown
+struct Base10ba850 {
+    ~Base10ba850() { ((void (*)(bhkConstraint* self))bhkConstraint_dtor_91830)((bhkConstraint*)this); }
+};
+struct Object10ba850 : Base10ba850 {
+    ~Object10ba850() {
+        // vptr is reset to this class's vtable before the base dtor runs
+        (*(void**)this) = bhkRagdollLimitsConstraint_vftable;
+        ((bhkSerializable*)this)->bhkSerializable::Kill();
+        --g_bhkRagdollLimitsConstraint_count;
+    }
+};
+}
+
 // sub_1410ba850  name: bhkRagdollLimitsConstraint::~bhkRagdollLimitsConstraint  // src: FNV_XBOX_PDB (vtable slot 0x0 of bhkRagdollLimitsConstraint, by order between named slots)
 // bhkRagdollLimitsConstraint scalar deleting dtor: vptr set, base dtor, counter--, optional free(0x20).
-bhkRagdollLimitsConstraint* bhkRagdollLimitsConstraint::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
+// body: MUDCRAB (unmapped/support/BhkRagdollLimitsConstraint_10ba850.cpp)
+bhkRagdollLimitsConstraint* bhkRagdollLimitsConstraint::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) noexcept {
     SKD_FN(1410ba850);
-    // Install this class's vtable before running the base-class destructor chain.
-    (*(void**)this) = bhkRagdollLimitsConstraint_vftable;
-    this->bhkSerializable::Kill();
-    --g_bhkRagdollLimitsConstraint_count;
-    ((void (*)(bhkConstraint* self))bhkConstraint_dtor_91830)(this);
+    ((Object10ba850*)this)->~Object10ba850();
+    // bit 0 of flags requests freeing the object (scalar deleting dtor)
     if (flags & 1)
         operator_delete_sized(this, 0x20);
     return this;

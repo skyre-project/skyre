@@ -97,25 +97,26 @@ basic_filebuf* basic_filebuf::DeletingDtor(unsigned int flags /* src: GUESS (med
 char basic_filebuf::_Endwrite() {
     SKD_FN(140a74c80);
     char Buffer[32];  // src: GUESS (medium) (converted output bytes)
-    char scratch[8];  // src: GUESS (low) (unused output buffer for codecvt)
     char* writeEnd;  // src: GUESS (medium) (end of converted output)
     if (this->codecvtFacet == 0 || (char)this->needsUnshift == 0)
         return 1;
     if (((int (*)(void*, unsigned int))(*(StdStreambuf_vtbl**)this)->overflow)(this, 0xFFFFFFFFu) == -1)  // class: GUESS (confidence: medium) (read, not recorded)
         return 0;
-    int status = ((int (*)(void*, void*, char*, char*, char**))import_unshift_codecvt_DDU_Mbstatet_std_QEBAHAEAU_Mbstatet_PEAD1AEAPEAD_Z)(  // src: GUESS (low) (codecvt unshift result code)
-        this->codecvtFacet, &this->conversionState, Buffer, scratch, &writeEnd);
-    if (status == 0)
+    switch (((int (*)(void*, void*, char*, char*, char**))import_unshift_codecvt_DDU_Mbstatet_std_QEBAHAEAU_Mbstatet_PEAD1AEAPEAD_Z)(
+        this->codecvtFacet, &this->conversionState, Buffer, Buffer + sizeof(Buffer), &writeEnd)) {
+    case 0:  // ok
         this->needsUnshift = 0;
-    else if (status != 1)  // src: GUESS (low)
-        return status == 3;  // src: GUESS (low)
-    if (writeEnd != Buffer) {
-        long long count = writeEnd - Buffer;  // src: GUESS (medium) (converted byte count)
-        if ((size_t)count != ((size_t (*)(void*, size_t, size_t, void*))import_fwrite)(
-                                 Buffer, 1, count, this->unk80))
+    case 1: {  // partial: write what was converted
+        size_t count = writeEnd - Buffer;  // src: GUESS (medium) (converted byte count)
+        if (0 < count && count != ((size_t (*)(void*, size_t, size_t, void*))import_fwrite)(Buffer, 1, count, this->unk80))
             return 0;
+        return (char)this->needsUnshift == 0;
     }
-    return (char)this->needsUnshift == 0;  // src: GUESS (low)
+    case 3:  // noconv
+        return 1;
+    default:
+        return 0;
+    }
 }
 
 // sub_140a74d40  name: basic_filebuf::basic_filebuf  // src: GUESS (confidence: medium) (Calls streambuf _Init and CRT buffer-pointer query, stores FILE*, called from basic_ifstream ctor)

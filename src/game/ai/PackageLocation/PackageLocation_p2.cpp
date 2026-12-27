@@ -36,38 +36,38 @@ extern "C" unsigned int DAT_14219e55c;
 
 // sub_1404a33a0  name: PackageLocation::PackageLocation  // src: GUESS (confidence: high) (stores vtable into self, fills fields from src struct, returns self; constructor pattern)
 // sub_1404a33a0: constructs a PackageLocation from a 12-byte location data struct
+// body: MUDCRAB (unmapped/support/Owner4a33a0_4a33a0.cpp)
 PackageLocation* PackageLocation::Construct(const char* src /* src: GUESS (medium) */) {
     SKD_FN(1404a33a0);
     *(void**)this = vtbl_1418d6170;
+    const Struct_1404a33a0_src* source = (const Struct_1404a33a0_src*)src;
     char type = src[0];  // src: GUESS (high) location type selector
     this->locType = type;
-    this->rad = ((Struct_1404a33a0_src*)src)->unk08;
+    this->rad = source->unk08;
 
     switch (type) {
+    case 1:
+        *(uint64_t*)this->data = source->unk04;
+        this->rad = 0;
+        break;
     case 0:
     case 5:
     case 8:
     case 9:
     case 10:
-        *(uint32_t*)this->data = ((Struct_1404a33a0_src*)src)->unk04;
+        *(uint32_t*)this->data = source->unk04;
         break;
-    case 1:
-        *(uint64_t*)this->data = ((Struct_1404a33a0_src*)src)->unk04;
-        this->rad = 0;
+    case 4:
+    case 6:
+        *(uint64_t*)this->data = source->unk04;
         break;
     case 2:
     case 3:
     case 12:
         *(uint64_t*)this->data = 0;
         break;
-    case 4:
-    case 6:
-        *(uint64_t*)this->data = ((Struct_1404a33a0_src*)src)->unk04;
-        break;
     case 11:
-        *(uint8_t*)this->data = *(const uint8_t*)&((Struct_1404a33a0_src*)src)->unk04;
-        break;
-    default:
+        *(uint8_t*)this->data = (uint8_t)source->unk04;
         break;
     }
 

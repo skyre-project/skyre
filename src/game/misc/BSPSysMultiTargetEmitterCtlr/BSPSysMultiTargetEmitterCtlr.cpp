@@ -214,16 +214,22 @@ bool BSPSysMultiTargetEmitterCtlr::RegisterStreamables_140ff5020(NiStream* kStre
 
 // sub_140ff5040  name: BSPSysMultiTargetEmitterCtlr::SaveBinary  // src: LE_MAP (?SaveBinary@BSPSysMultiTargetEmitterCtlr@@UAEXAAVNiStream@@@Z, LE mX pick , LE-FO4 name edge closes with the accepted FO4 pair (lever C))
 // sub_140ff5040: calls sub_140f9a8d0, invokes obj(+0x2a0)->vf[0x18] and adds result to obj+8, then tail-calls a2->vf[0x60](a2, a1->+0x90).
-long long BSPSysMultiTargetEmitterCtlr::SaveBinary_140ff5040(NiStream* kStream /* name src: FO4_PDB */) {
+namespace {
+// writes a 2-byte value and counts the bytes on the stream
+inline void SaveWord_ff5040(NiBinaryStream* stream, void* value) {
+    int count = 2;
+    *(int*)&stream->_absoluteCurrentPos += ((int (*)(void*, void*, int, int*, int))(stream->_writeFn))(stream, value, 2, &count, 1);
+}
+}
+
+// body: MUDCRAB (gamebryo/niparticle/BSPSysMultiTargetEmitterCtlr_ff5040.cpp)
+void BSPSysMultiTargetEmitterCtlr::SaveBinary_140ff5040(NiStream* kStream /* name src: FO4_PDB */) {
     SKD_FN(140ff5040);
-    int count;  // src: GUESS (low) -- passed by pointer as the vfunc's count argument
     // base emitter-controller update runs first
     this->ForwardToHandler(kStream);
-    NiBinaryStream* subObj = kStream->oStr;  // src: GUESS (low)
-    count = 2;
-    *(int*)&subObj->_absoluteCurrentPos += ((int (*)(void*, void*, int, int*, int))(subObj->_writeFn))(subObj, &this->maxFullEmitters, 2, &count, 1);
+    SaveWord_ff5040(kStream->oStr, &this->maxFullEmitters);
     // tail call: ctx vfunc 0x60 receives the multi-target particle system
-    return kStream->SaveLinkID((NiObject*)this->masterParticleSystem);
+    kStream->SaveLinkID((NiObject*)this->masterParticleSystem);
 }
 
 // sub_140ff50c0  name: BSPSysMultiTargetEmitterCtlr::IsEqual  // src: FO4_PDB (BSPSysMultiTargetEmitterCtlr::IsEqual, vttail_end sim 0.96)

@@ -1190,17 +1190,20 @@ bool CombatBehaviorContextMagic::CheckDualCastCost() {
     return result;
 }
 
+extern "C" void BGSSaveGameBuffer_SaveDataEndian(BGSSaveGameBuffer* buf, const void* src, unsigned n, unsigned size, unsigned flag);  // 140639f00
+extern "C" void BGSSaveGameBuffer_SaveFormID_39b00(BGSSaveGameBuffer* buf, unsigned long long other, int flag);  // 140639b00
+
 // sub_1408b4f40  name: CombatBehaviorContextMagic::SaveGame  // src: FO4_PDB (order: between 1408b4780 and 1408b4fc0; bytes alike, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 117, here 112)
 // sub_1408b4f40: vtable+0xA8 int query -> sub_140639f00 store, then 3 object-forwarding calls
-void* CombatBehaviorContextMagic::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (medium) */) {
+// body: MUDCRAB (unmapped/support/Obj8b4f40.cpp)
+void CombatBehaviorContextMagic::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (medium) */) {
     SKD_FN(1408b4f40);
     Struct_1408b4f40* saveFields /* src: GUESS (medium) */ = (Struct_1408b4f40*)this;
     void* owner = (void*)saveFields->unk00;  // src: GUESS (medium)
     // vtable slot 0xA8 returns an int state value, which is then stored into buf
     int queryResult = (*(int (**)(void*))(*(char**)owner + 0xA8))(owner);  // src: GUESS (medium)
-    buf->SaveDataEndian(&queryResult, 4);
-    buf->WriteTag3(saveFields->unk08);
+    BGSSaveGameBuffer_SaveDataEndian(buf, &queryResult, 4, 4, 0);
+    BGSSaveGameBuffer_SaveFormID_39b00(buf, saveFields->unk08, 0);
     CombatObject_Save(buf, (VObj*)saveFields->unk10);
     CombatObject_Save(buf, (VObj*)saveFields->unk18);
-    return 0;
 }

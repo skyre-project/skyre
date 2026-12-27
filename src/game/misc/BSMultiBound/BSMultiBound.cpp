@@ -144,7 +144,7 @@ bool BSMultiBound::RegisterStreamables(NiStream* stream) {
 void BSMultiBound::SaveBinary(NiStream* stream) {
     SKD_FN(140fcd790);
   NiObject_SaveBinary();
-  return (void)((void*)stream->SaveLinkID(this->data));
+  stream->SaveLinkID(this->data);
 }
 
 // sub_140fcd7d0  name: BSMultiBound::IsEqual  // src: COMMONLIB (vtable slot 0x1c: bool IsEqual(NiObject* a_object) override)

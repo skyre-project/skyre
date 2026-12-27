@@ -375,39 +375,32 @@ float CombatMagicItemData::CalculateCost() {
 
 // sub_140833090  name: CombatMagicItemData::AddEffect  // src: LE_MAP (matched by hand, confidence: medium: object order, body, callers; CombatMagicItemData::AddEffect: computes an effect's rating with the given factor and keeps the best one; operator() calls it for the effects of a magic item)
 // Weighted accumulate: scores a sub-object via a3 callbacks, updates a1 running sum and best-candidate slot.
+// body: MUDCRAB (unmapped/support/CombatMagicItemData_833090.cpp)
 void CombatMagicItemData::AddEffect(char* target /* src: GUESS (medium) */, char* scorer /* src: GUESS (medium) */, float scale /* src: GUESS (medium) */) {
     SKD_FN(140833090);
-    float scorerFactor = (*(FunctionPointer<float(void*)>*)((char*)&((Struct_140833090_scorer*)scorer)->unk20[0]))(this);  // src: GUESS (medium)
+    Struct_140833090_scorer* effectScorer = (Struct_140833090_scorer*)scorer;
+    float scorerFactor = (*(FunctionPointer<float(void*)>*)((char*)&effectScorer->unk20[0]))(this);  // src: GUESS (medium)
     float scaled = scorerFactor * scale;  // src: GUESS (medium)
     float base;  // src: GUESS (medium)
-    if (!this->concentration) {
-        float targetValue = ((int (*)(void*))EffectItem_GetDuration)(target);  // src: GUESS (medium)
-        base = targetValue > kFloat_1_copy10 ? targetValue : kFloat_1_copy10;
-    } else {
+    if (this->concentration) {
         base = *(float*)fCombatMagicConcentrationScoreDuration;
+    } else {
+        const float seconds = (float)((int (*)(void*))EffectItem_GetDuration)(target);
+        base = seconds > 1.0f ? seconds : 1.0f;
     }
-    Effect* targetEffect = (Effect*)target;  // src: GUESS (confidence: medium) (read off the code: target -> Effect)
-    EffectSetting* form = targetEffect->baseEffect;  // src: GUESS (medium)
+    EffectSetting* form = ((Effect*)target)->baseEffect;  // src: GUESS (medium)
     // Skip the time bonus when flags 0x600 are set on the form.
-    if (!((form->data).flags & 0x600)) {
-        float timeValue = (form->data).taperDuration;  // src: GUESS (low)
-        if (timeValue > 0.0f) {
-            float timeTerm = timeValue * (form->data).taperWeight;  // src: GUESS (low)
-            timeTerm = timeTerm * kFloat_0p5_copy3;
-            base = base + timeTerm;
-        }
+    if (!((form->data).flags & 0x600) && (form->data).taperDuration > 0.0f) {
+        base += (form->data).taperDuration * (form->data).taperWeight * 0.5f;
     }
-    float rawScore = (*(FunctionPointer<float(void*, void*, void*, float)>*)((char*)&((Struct_140833090_scorer*)scorer)->unk28[0]))(this, target, scorer, base * scaled);  // src: GUESS (low)
-    float weighted = rawScore * ((Struct_140833090_scorer*)scorer)->unk0C;  // src: GUESS (medium)
-    float bestScore = this->bestEffectScore;  // src: GUESS (medium)
-    this->totalScore = weighted + this->totalScore;
+    float weighted = (*(FunctionPointer<float(void*, void*, void*, float)>*)((char*)&effectScorer->unk28[0]))(this, target, scorer, base * scaled) * effectScorer->unk0C;  // src: GUESS (medium)
+    const bool better = weighted > this->bestEffectScore;
+    this->totalScore += weighted;
     // Only a strictly better candidate replaces the best slot, and only if the scorer has a handler.
-    if (!(weighted <= bestScore)) {
-        if (((Struct_140833090_scorer*)scorer)->unk18) {
-            this->bestEffectScore = weighted;
-            *(char**)&this->bestEffect = target;
-            this->bestEffectData = scorer;
-        }
+    if (better && effectScorer->unk18) {
+        this->bestEffectScore = weighted;
+        *(char**)&this->bestEffect = target;
+        this->bestEffectData = scorer;
     }
 }
 

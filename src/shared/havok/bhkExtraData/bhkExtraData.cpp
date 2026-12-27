@@ -345,7 +345,7 @@ unsigned int bhkExtraData::RegisterStreamables_1410c1d20(NiStream* context /* sr
 
 // sub_1410c1db0  name: bhkExtraData::SaveBinary  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x1b of NiObject; 188 of 190 other sourced functions in this slot have the name)
 // sub_1410c1db0: forwards to sub_140ef9920, adds a vtbl+0x18 result into obj+8, then calls vtbl+0x60 on a2 for each non-null a1[0x18][i].
-long long bhkExtraData::SaveBinary_1410c1db0(NiStream* stream /* src: GUESS (high) */) {
+void bhkExtraData::SaveBinary_1410c1db0(NiStream* stream /* src: GUESS (high) */) {
     SKD_FN(1410c1db0);
     this->NiExtraData::SaveBinary(stream);
     NiBinaryStream* outStream = stream->oStr;  // src: GUESS (high)
@@ -353,17 +353,15 @@ long long bhkExtraData::SaveBinary_1410c1db0(NiStream* stream /* src: GUESS (hig
     int elemSize = 4;  // src: GUESS (low)
     uint32_t delta = (*(uint32_t (**)(void*, uint32_t*, int, int*, int))(&outStream->_writeFn))(outStream, &count, 4, &elemSize, 1);  // src: GUESS (low)
     outStream->_absoluteCurrentPos += delta;
-    long long lastResult = delta;  // src: GUESS (medium)
     uint32_t idx = 0;  // src: GUESS (high)
     for (; idx < count; idx++) {
         //: retail +0x60 `mov rax,[rsi+0x18]; mov rdx,[rax+rbx*8]; test rdx,rdx; jz;
         // mov rax,[rdi]; mov rcx,rdi; call [rax+0x60]` -- rdx = the element is SaveLinkID's a_object; we dropped it.
         NiObject* element = (NiObject*)((void**)(*(void**)&this->objects))[idx];  // src: GUESS (medium)
         if (element) {
-            lastResult = stream->SaveLinkID(element);
+            stream->SaveLinkID(element);
         }
     }
-    return lastResult;  // src: GUESS (low)
 }
 
 // sub_1410c1f10  name: bhkExtraData::~bhkExtraData  // src: GUESS (confidence: high) (body is a destructor that releases refcounted array entries, clears the BSTArray, and resets the vta)

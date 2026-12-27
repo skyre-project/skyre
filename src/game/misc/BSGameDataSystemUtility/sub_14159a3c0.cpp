@@ -12,6 +12,6 @@ extern "C" char* sub_14159a3c0(char* name /* src: GUESS (medium) */) {
         if (!_stricmp(table[index], name)) matchIndex = index;
         index = index + 1;
     } while (matchIndex == 0xFFFFFFFF);
-    if (matchIndex >= 4) return nullptr;
-    return table[matchIndex];  // src: GUESS (low)
+    if (matchIndex < 4) return table[matchIndex];  // src: GUESS (low)
+    return nullptr;
 }

@@ -174,21 +174,37 @@ bhkSerializable* bhkBallAndSocketConstraint::GetCinfo(bool* isNull /* src: GUESS
     return this->serializable;
 }
 
+namespace {
+// sets the thread's allocation tag for a scope
+struct AllocTagScope1410b60d0 {
+    unsigned int previous;
+    explicit AllocTagScope1410b60d0(unsigned int tag) : previous(core1_tlsAllocTag) { core1_tlsAllocTag = tag; }
+    ~AllocTagScope1410b60d0() { core1_tlsAllocTag = previous; }
+};
+// the polymorphic block that starts 8 bytes before the stored pointer
+struct ScrapElemTail1410b60d0 {
+    char unk00;
+};
+struct ScrapVtbl1410b60d0 {
+    virtual ~ScrapVtbl1410b60d0() throw(...);
+};
+struct ScrapElem1410b60d0 : ScrapVtbl1410b60d0, ScrapElemTail1410b60d0 {};
+}
+
 // sub_1410b60d0  name: bhkBallAndSocketConstraint::KillCinfo  // src: LE_MAP (by vtable slot, confidence: high: slot 0x2b of bhkSerializable; 4 of 4 other sourced functions in this slot have the name)
 // sub_1410b60d0: TLS-tagged release of this->+0x18 heap object (vcall slot 0, then sub_140cdfc60), clears +0x18.
+// body: MUDCRAB (leaves/ScopedScrapDtor.cpp)
 void bhkBallAndSocketConstraint::KillCinfo(bool doRelease /* src: GUESS (medium) */) {
     SKD_FN(1410b60d0);
-    TagScope_1410b60d0 guard(0x32);  // src: GUESS (medium) RAII TLS memory-tag restore
+    AllocTagScope1410b60d0 tag(0x32);
     if (doRelease) {
-        char* serializable = (char*)this->serializable;  // src: GUESS (medium) the +0x18 serializable pointer
+        ScrapElemTail1410b60d0* serializable = (ScrapElemTail1410b60d0*)this->serializable;
         if (serializable) {
-            // object base is the serializable subobject minus its 8-byte prefix
-            char* block = serializable - 8;  // src: GUESS (low)
-            ((PolymorphicObject*)block)->DeletingDtor(0);
+            ScrapElem1410b60d0* block = static_cast<ScrapElem1410b60d0*>(serializable);
+            block->~ScrapElem1410b60d0();
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr);  // src: GUESS (medium) ScrapHeap from MemoryManager
-            heap->Deallocate((unsigned long long)block);
+            MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr)->Deallocate((unsigned long long)block);
             this->serializable = nullptr;
         }
     }
@@ -218,25 +234,36 @@ bhkBallAndSocketConstraint* bhkBallAndSocketConstraint::Create_1410b5e10() {
     return (bhkBallAndSocketConstraint*)constraint;  // src: GUESS (low)
 }
 
+#include "game_heap_new.h"
+namespace {
+// sets the thread's allocation tag for a scope
+struct AllocTagScope1410b61a0 {
+    unsigned int previous;
+    explicit AllocTagScope1410b61a0(unsigned int tag) : previous(core1_tlsAllocTag) { core1_tlsAllocTag = tag; }
+    ~AllocTagScope1410b61a0() { core1_tlsAllocTag = previous; }
+};
+struct New1410b61a0 : GameHeapObject {
+    char bytes[0x20];
+    New1410b61a0() {
+        bhkBallAndSocketConstraint* self = (bhkBallAndSocketConstraint*)this;
+        self->Construct();
+        self->serializable = 0;
+        *(void**)self = vtbl_141864f78;
+        ++bhkConstraint_iCount;
+        *(void**)self = vtbl_141a8a0c0;
+        ++g_bhkBallAndSocketConstraint_count;
+    }
+};
+}
+
 // sub_1410b61a0  name: bhkBallAndSocketConstraint::Create  // src: GUESS (confidence: high) (allocating create with ctor chain and alloc tag 0x32)
 // sub_1410b61a0 -- allocating create for bhkBallAndSocketConstraint (0x20 bytes, alloc tag 0x32): MemoryManager allocate(0x20), then the
 // inlined ctor chain: bhkRefObject base ctor sub_141082510, field +0x18 = 0, bhkConstraint vptr (vtbl_141864f78,
 // instance counter DAT_143337a68++), then the bhkBallAndSocketConstraint vptr (vtbl_141a8a0c0, counter DAT_143338950++). Returns the object or null.
 // static
+// body: MUDCRAB (leaves/EhContextCreateDerived5.cpp)
 bhkBallAndSocketConstraint* bhkBallAndSocketConstraint::Create_1410b61a0() {
     SKD_FN(1410b61a0);
-    TagScope_1410b61a0 tag(0x32);  // src: GUESS (medium) -- scopes the allocation tag
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    bhkBallAndSocketConstraint* constraint = (bhkBallAndSocketConstraint*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);  // src: GUESS (medium) -- newly allocated bhkBallAndSocketConstraint
-    if (constraint) {
-        constraint->Construct();  // src: GUESS (low)
-        constraint->serializable = 0;
-        *(void* volatile*)constraint = vtbl_141864f78;
-        ++bhkConstraint_iCount;
-        *(void* volatile*)constraint = vtbl_141a8a0c0;
-        ++g_bhkBallAndSocketConstraint_count;
-        return constraint;  // src: GUESS (low)
-    }
-    return nullptr;
+    AllocTagScope1410b61a0 tag(0x32);
+    return (bhkBallAndSocketConstraint*)(new New1410b61a0);
 }

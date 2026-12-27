@@ -329,15 +329,13 @@ extern "C" NiTArray* DAT_14331c508;
 // sub_14019e930 -- NiStream/BSStream vslot 0xC: writes one u32 (the value returned by this->vtable[0xB])
 // to the output binary stream at this+0x2a0 using its write function pointer (stream+0x18:
 // write(stream, buf, nBytes, &compSize, count)), then advances the stream position (stream+8) by the
-// number of bytes written (the callee's return value, which is also passed through in rax).
-long long NiStream::SaveLinkID(NiObject* a_object /* src: GUESS (high) */) {
+// number of bytes written (the callee's return value).
+void NiStream::SaveLinkID(NiObject* a_object /* src: GUESS (high) */) {
     SKD_FN(14019e930);
     uint32_t linkId = this->GetLinkIDFromObject(a_object);  // src: GUESS (medium)
     NiBinaryStream* stream = this->oStr;  // src: GUESS (medium)
     int compSize = 4;  // src: GUESS (medium)
-    s64 written = ((WriteFn)stream->_writeFn)(stream, &linkId, 4, &compSize, 1);  // src: GUESS (medium)
-    *(int*)&stream->_absoluteCurrentPos += (int)written;
-    return written;  // src: GUESS (low)
+    *(int*)&stream->_absoluteCurrentPos += (int)((WriteFn)stream->_writeFn)(stream, &linkId, 4, &compSize, 1);
 }
 
 // sub_140ee3980  name: NiStream::NiStream  // src: FO4_PDB (order: between 140ee3960 and 140ee3de0; bytes partly alike, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 554, here 597)

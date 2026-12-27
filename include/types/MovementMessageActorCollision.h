@@ -39,7 +39,7 @@ struct MovementMessageActorCollision : public MovementMessage {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD MovementMessageActorCollision* DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */);       // sub_1407a6de0
-    SKD_METHOD int GetType_1407a6b20();                 // sub_1407a6b20
+    __declspec(noinline) int GetType_1407a6b20();                 // sub_1407a6b20
     SKD_METHOD char* Construct_1407a6ad0(char* b);      // sub_1407a6ad0
 };
 

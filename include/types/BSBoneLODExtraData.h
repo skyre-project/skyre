@@ -86,7 +86,7 @@ struct BSBoneLODExtraData : public NiExtraData {
     virtual ~BSBoneLODExtraData();               // slot 000
     virtual void* GetRTTI() override;                   // slot 002  retail: sub_140ffff30
     virtual NiObject* CreateClone(void* cloning) override; // slot 017  retail: sub_140fff300
-    virtual SKD_METHOD void LoadBinary(NiStream* stream /* src: GUESS (high) */) override; // slot 018  sub_140fff490
+    virtual void LoadBinary(NiStream* stream /* src: GUESS (high) */) override; // slot 018  sub_140fff490
     virtual void LinkObject(NiStream* stream) override; // slot 019  retail: sub_140fff620
     virtual bool RegisterStreamables(NiStream* stream) override; // slot 01A  retail: sub_140fff630
     virtual void SaveBinary(NiStream* stream) override; // slot 01B  retail: sub_140fff640

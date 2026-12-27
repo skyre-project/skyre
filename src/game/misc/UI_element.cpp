@@ -143,17 +143,9 @@ noChildHit:
 
 // sub_1415e7870  name: BroadcastFloatToElements  // src: GUESS (confidence: low) (loops over pointer array at +0x38..+0x40, virtual slot 0x18 with float, returns count)
 // Iterates vector at +0x38..+0x40 calling vslot 0x18 on each element with xmm1; returns count.
-unsigned __int64 UI_element::sub_1415e7870(float value /* src: GUESS (low) */) {
+// body: MUDCRAB (unmapped/support/Obj15e7870.cpp)
+void UI_element::sub_1415e7870(float value /* src: GUESS (low) */) {
     SKD_FN(1415e7870);
-    unsigned __int64 index = 0;  // src: GUESS (high)
-    unsigned __int64 count = (this->childrenEnd - (unsigned long long)this->childrenBegin) >> 3;  // src: GUESS (medium)
-    if (count) {
-        do {
-            Struct_1415e7870_element* element = (Struct_1415e7870_element*)*(void**)((char*)this->childrenBegin + 8 * index);  // src: GUESS (medium)
-            ((void (*)(void*, float))((UI_element_vtbl*)element->unk00)->vf3)(element, value);
-            ++index;
-            count = (this->childrenEnd - (unsigned long long)this->childrenBegin) >> 3;
-        } while (index < count);
-    }
-    return count;  // src: GUESS (low)
+    for (unsigned __int64 i = 0; i < (unsigned __int64)((UI_element**)this->childrenEnd - (UI_element**)this->childrenBegin); ++i)
+        ((UI_element**)this->childrenBegin)[i]->vf3(value);
 }

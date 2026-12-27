@@ -14,13 +14,14 @@ static_assert(sizeof(Struct_140ce7e10_self) == 0x10, "Struct_140ce7e10_self layo
 }
 struct BSStr;
 extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int reserve);  // 14010d710
-extern "C" void FormatString_27190(void* a, void* b, void* c, void* d);  // 140127190
+extern "C" void FormatString_27190(void* a, void* b, void* c);  // 140127190
 extern "C" char DAT_141b58508[];
-extern "C" bool sub_140ce7e10(Struct_140ce7e10_self* self /* src: GUESS (medium) */, int value /* src: GUESS (medium) */, const char* src /* src: GUESS (medium) */) {
+// body: MUDCRAB (unmapped/support/Objce7e10.cpp)
+extern "C" bool sub_140ce7e10(Struct_140ce7e10_self* self /* src: GUESS (medium) */, long long value /* src: GUESS (medium) */, const char* src /* src: GUESS (medium) */) {
     *(unsigned int*)self = 0xFFFFFFFFu;
     // DAT_141b58508 is the "%d" format string for the embedded string
-    FormatString_27190(self->unk08, str_D_2, nullptr, nullptr);
+    FormatString_27190(self->unk08, str_D_2, nullptr);
     bool result = BSString_Set_0d710(self->unk08, src, 0u);  // assigns src into the embedded string
-    *(unsigned int*)self = value;
+    *(unsigned int*)self = (unsigned int)value;
     return result;
 }

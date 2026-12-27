@@ -32,22 +32,28 @@ struct Struct_1411c5760_ctx {
 };
 static_assert(sizeof(Struct_1411c5760_ctx) == 0x28, "Struct_1411c5760_ctx layout");
 }
-extern "C" unsigned char CombatNavmeshSearch_WalkStraightWithFilter(void* tableA /* src: GUESS (low) */, void* ptrIn /* src: GUESS (low) */, void* tableB /* src: GUESS (low) */, void* ctx /* src: GUESS (low) */);  // 1411c2fa0
+extern "C" bool CombatNavmeshSearch_WalkStraightWithFilter(void* tableA /* src: GUESS (low) */, void* ptrIn /* src: GUESS (low) */, void* tableB /* src: GUESS (low) */, void* ctx /* src: GUESS (low) */);  // 1411c2fa0
 extern "C" bool PathSmootherAddNodeForLargeZDeltaFunctor_GenerateLocationsAndTangents(void* p /* src: GUESS (low) */);  // 141241670
+
+struct WalkInputs_1411c5760 {
+    void* first;
+    void* second;
+};
+struct WalkOutputs_1411c5760 {
+    void* mode;
+    void* nodes;
+    void* tail;
+};
 
 // retwiden.py: returns a zero-extended 32-bit value like retail (it sets the whole eax on every return path and this is a
 // virtual: its callers may test eax). The value in al is unchanged.
+// body: MUDCRAB (unmapped/support/FreeFunction_11c5760.cpp)
 extern "C" unsigned int sub_1411c5760(_A0x6854232c__PathSmootherRayCastBuildNodesForLargeZDelta* self /* src: GUESS (medium) */, Opaque_1411c5760_inputA* inputA /* src: GUESS (low) */, Opaque_1411c5760_inputB* inputB /* src: GUESS (low) */, Struct_1411c5760_ctx* ctx /* src: GUESS (low) */, int* outFlag /* src: GUESS (low) */) {
-    void* ptrTableA[2];  // src: GUESS (medium) holds inputA/inputB for the callee
-    void* ptrTableB[3];  // src: GUESS (medium) holds offsets into self
-    ptrTableA[0] = inputA;
-    ptrTableA[1] = inputB;
-    ptrTableB[1] = &self->nodes;
+    WalkInputs_1411c5760 inputs = {inputA, inputB};
     *outFlag = 0;
-    ptrTableB[0] = &self->unk08[1];
-    ptrTableB[2] = ((Struct_1411c5760_self*)self)->unk58;
-    bool hasResult = CombatNavmeshSearch_WalkStraightWithFilter(ptrTableA, &self->unk08[0], ptrTableB, ctx) != 0;  // src: GUESS (medium)
-    if (hasResult)
+    WalkOutputs_1411c5760 outputs = {&self->unk08[1], &self->nodes, ((Struct_1411c5760_self*)self)->unk58};
+    const bool success = CombatNavmeshSearch_WalkStraightWithFilter((void**)&inputs, &self->unk08[0], (void**)&outputs, ctx);
+    if (success)
         PathSmootherAddNodeForLargeZDeltaFunctor_GenerateLocationsAndTangents(&self->nodes);
-    return (unsigned int)(bool)(hasResult);
+    return success;
 }

@@ -295,7 +295,7 @@ void BSDynamicTriShape::UpdateDynamicPositions(clib::NiPoint3* src__p /* src: GU
     SKD_FN(140efd7c0);
     NiPoint3* src = (NiPoint3*)src__p;
     char* dst = (char*)this->dynamicData;  // src: GUESS (medium)
-    unsigned k = (unsigned)(*(unsigned*)&this->vertexDesc >> 2) & 0x3c;  // src: GUESS (low)
+    unsigned k = (unsigned)((*(unsigned long long*)&this->vertexDesc >> 2) & 0x3c);  // src: GUESS (low)
     typedef void (*Fn)(void*, void*, unsigned, void*, int, unsigned, long long);
     Fn fn = ((Fn)(*(const BSShaderResourceManager_vtbl**)(*(char***)&IRendererResourceManager_pInstance))->vfF);  // src: GUESS (medium); class: GUESS (confidence: medium) (read, not recorded)
     fn((*(char***)&IRendererResourceManager_pInstance), dst, k, src, 0xc, this->vertexCount, 0);

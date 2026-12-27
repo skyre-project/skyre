@@ -9,19 +9,16 @@ extern "C" void BSPathingNode_dtor(void* self);  // 141203e30
 extern "C" void sub_1411dca70(void* self, unsigned int from, unsigned int n);
 extern "C" void sub_1411dcb40(void* self, unsigned int from, unsigned int n);
 
+// body: MUDCRAB (bscore/BSTArray_79b410.cpp)
 extern "C" bool sub_1411dcf10(clib::BSTArray<void>* self /* src: GUESS (high) */, unsigned want /* src: GUESS (high) */) {
     bool ok = true;  // src: GUESS (medium)
-    char* elem;  // src: GUESS (medium)
-    unsigned oldCount;  // src: GUESS (medium)
-    unsigned count;  // src: GUESS (medium)
-    unsigned capacity;  // src: GUESS (medium)
     if (want == 0) {
         // Clearing: destroy every live element before storing the new count.
-        elem = (char*)self->data;
+        char* elem = (char*)self->data;
         if (elem) {
-            oldCount = self->size;
-            if (oldCount) {
-                unsigned remaining = oldCount;  // src: GUESS (medium)
+            const unsigned count = self->size;
+            if (count) {
+                size_t remaining = count;
                 do {
                     BSPathingNode_dtor(elem);
                     elem += 0x48;
@@ -29,30 +26,20 @@ extern "C" bool sub_1411dcf10(clib::BSTArray<void>* self /* src: GUESS (high) */
                 } while (remaining);
             }
         }
-        goto store;
+    } else if (want == self->size) {
+        ok = true;
+    } else if (want > self->capacity) {
+        // Need more capacity: reallocate (with move) if already allocated, otherwise allocate fresh.
+        ok = self->capacity == 0 ? BSTArrayHeapAllocator_Allocate(self, want, 0x48)
+                                 : BSTArrayHeapAllocator_Reallocate(self, want, self->size, 0, 0, 0x48);
+        if (ok)
+            sub_1411dca70(self, self->size, want - self->size);
+    } else if (want < self->size) {
+        sub_1411dcb40(self, want, self->size - want);
+    } else {
+        sub_1411dca70(self, self->size, want - self->size);
     }
-    count = self->size;
-    if (want == count)
-        goto store;
-    capacity = self->capacity;
-    if (want <= capacity) {
-        if (want < count) {
-            sub_1411dcb40(self, want, count - want);
-            goto store;
-        }
-        goto grow_done;
-    }
-    // Need more capacity: reallocate (with move) if already allocated, otherwise allocate fresh.
-    if (capacity)
-        ok = BSTArrayHeapAllocator_Reallocate(self, want, count, 0, 0, 0x48);  // src: GUESS (low)
-    else
-        ok = BSTArrayHeapAllocator_Allocate(self, want, 0x48);  // src: GUESS (low)
-    if (!ok)
-        return ok;  // src: GUESS (low)
-    count = self->size;
-grow_done:
-    sub_1411dca70(self, count, want - count);
-store:
-    self->size = want;
-    return ok;  // src: GUESS (low)
+    if (ok)
+        self->size = want;
+    return ok;
 }

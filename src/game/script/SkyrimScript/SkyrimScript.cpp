@@ -1230,7 +1230,7 @@ struct OwnerLock {
 };
 }
 extern "C" long long BSScript_NativeFunction2_ctor_5e330(void* p, char* a, char* b, void* fn, long long* self);  // 140a5e330
-extern "C" long long Papyrus_Weapon_Fire(BSScript__Internal__VirtualMachine* a1, unsigned a2, char* a3, char* a4, TESAmmo* a5);  // 140a5e190
+extern "C" void Papyrus_Weapon_Fire(BSScript__Internal__VirtualMachine* a1, unsigned a2, char* a3, char* a4, TESAmmo* a5);  // 140a5e190
 extern "C" char DAT_14185b0c8[];
 extern "C" char DAT_141802f8c[];
 namespace {

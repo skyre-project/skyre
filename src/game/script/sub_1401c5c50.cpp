@@ -6,7 +6,7 @@
 #include "skd_ints.h"
 
 extern "C" void BSCRC32_CRC_4Bytes(void* out, unsigned long long key);  // 140ce2570
-extern "C" unsigned long long* HashTable_Rehash_c8850(void* self);  // 1401c8850
+extern "C" void HashTable_Rehash_c8850(void* self);  // 1401c8850
 
 namespace {
 struct Node {

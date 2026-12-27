@@ -643,7 +643,7 @@ struct Actor : public TESObjectREFR, public MagicTarget, public ActorValueOwner,
     virtual SKD_METHOD float GetFastWalkSpeed();        // slot 0ED  sub_1406926b0
     virtual float GetWalkSpeed();                       // slot 0EE
     virtual SKD_METHOD void WeaponSwingCallBack();      // slot 0EF  sub_1406ca380
-    virtual SKD_METHOD long long SetActorStartingPosition(); // slot 0F0  sub_140692df0
+    virtual SKD_METHOD void SetActorStartingPosition(); // slot 0F0  sub_140692df0
     virtual SKD_METHOD unsigned int MoveToHigh();       // slot 0F1  sub_140694850
     virtual SKD_METHOD unsigned int MovetoLow();        // slot 0F2  sub_1406951a0
     virtual SKD_METHOD unsigned int MovetoMiddleLow();  // slot 0F3  sub_1406959f0
@@ -789,7 +789,7 @@ struct Actor : public TESObjectREFR, public MagicTarget, public ActorValueOwner,
     SKD_METHOD void SetHeading(float angle /* src: GUESS (high) */); // sub_1406740b0
     SKD_METHOD unsigned char IsAllowedToSwim();         // sub_140674540
     SKD_METHOD unsigned char IsInMidair();              // sub_1406747f0
-    SKD_METHOD long long SetCurrentScene_140674b90(BGSScene* scene /* src: GUESS (high) */); // sub_140674b90
+    __declspec(noinline) void SetCurrentScene_140674b90(BGSScene* scene /* src: GUESS (high) */); // sub_140674b90
     SKD_METHOD bool GetIntimidatedbyPlayer();           // sub_140674f90
     SKD_METHOD bool CanSpeak();                         // sub_1406754b0
     SKD_METHOD char SaveGameTest_140676140();           // sub_140676140

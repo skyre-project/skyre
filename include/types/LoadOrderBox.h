@@ -44,7 +44,7 @@ struct LoadOrderBox : public UI_element {
     virtual ~LoadOrderBox();                     // slot 000
     virtual void vf1() override;                        // slot 001  retail: sub_141602610
     virtual int64_t vf2() override;                     // slot 002  retail: sub_141601ca0
-    virtual void vf3() override;                        // slot 003  retail: sub_141601df0
+    virtual void vf3(float a2) override;                 // slot 003  retail: sub_141601df0
     virtual uint8_t vf4(void* a2, void* a3) override;   // slot 004  retail: sub_141601c00
 
     // flat union member was: const LoadOrderBox_vtbl* vtbl;                // classhdr: vtable access

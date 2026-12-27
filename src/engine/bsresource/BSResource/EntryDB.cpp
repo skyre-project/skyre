@@ -326,9 +326,6 @@ static_assert(sizeof(Struct_14051fef0_table) == 0x20, "Struct_14051fef0_table la
 }
 
 namespace {
-}
-
-namespace {
 // Struct_14042b4e0_head: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14042b4e0_head {
     void* unk00;  // 00
@@ -552,8 +549,8 @@ struct DrainGuard {
 };
 }
 extern "C" void sub_14051da40(void* self, void* pair, void* extra);
-extern "C" void* BSScatterTable_FindKeySlot(char* self, void* a2, void* a3);  // 140520ad0
-extern "C" void BSTScatterTable_Rehash_20150(char* self);  // 140520150
+extern "C" void* BSScatterTable_FindKeySlot(char* self, void* a2, void* a3) throw(...);  // 140520ad0
+extern "C" void BSTScatterTable_Rehash_20150(char* self) throw(...);  // 140520150
 extern "C" char DAT_1420b3490[];
 namespace {
 struct Buf {
@@ -579,8 +576,8 @@ struct DrainGuard_140fd76f0 {
 }
 extern "C" void sub_140fd6d70(void*, void*, void*);
 extern "C" char DAT_1420b6390[];
-extern "C" void BSTScatterTable_Rehash_d50a0(Struct_140fd4430* a1);  // 140fd50a0
-extern "C" long long BSResource_ConcurrentCache_FindSlot(long long* tbl, unsigned* key, long long* hint);  // 140fd5a50
+extern "C" void BSTScatterTable_Rehash_d50a0(Struct_140fd4430* a1) throw(...);  // 140fd50a0
+extern "C" long long BSResource_ConcurrentCache_FindSlot(long long* tbl, unsigned* key, long long* hint) throw(...);  // 140fd5a50
 namespace {
 struct Guard_140fd8740 {
     char d[0xc0];
@@ -1498,23 +1495,26 @@ void EntryDB::PopBucketNode() {
     }
 }
 
+// what DoFlushLoads hands to the queue drain; the callee counts into `count`
+struct FlushLoadsDispatch {
+    void* database;  // src: GUESS (medium)
+    void* context;  // src: GUESS (medium)
+    unsigned int count;  // src: GUESS (high)
+};
+
 // sub_140513c60  name: BSResource::EntryDB<BGSBtrDB::DBTraits>::DoFlushLoads  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x3 of BSResource::IEntryDB; the LE vtable of the class has 13 slots, here 6; between two slots with known names the same number is open, and this is the function there)
 // sub_140513c60: builds {a1+0xd0, a2} pair, calls sub_1405124a0(a1+0x130, pair, &a1), returns 0-initialised volatile dword.
+// body: MUDCRAB (unmapped/support/Function_513c60.cpp)
 int EntryDB::DoFlushLoads(long long value /* src: GUESS (low) */) {
     SKD_FN(140513c60);
-    // ONE 0x18 object {p, q, count @+0x10} (retail rsp+0x20..0x34): the callee increments the count at +0x10, which is returned
-    struct {
-        void* ptrs[2];  // src: GUESS (medium)
-        unsigned int count;  // src: GUESS (high)
-    } obj;  // src: GUESS (medium)
-    void*(&pair)[2] = obj.ptrs;  // src: GUESS (high)
-    volatile unsigned int& count = obj.count;  // src: GUESS (high)
-    Struct_140513c60_subobj* subobj = (Struct_140513c60_subobj*)(((char*)this) + 0xd0);  // src: GUESS (medium)
-    pair[1] = (void*)value;
-    pair[0] = subobj;
-    count = 0;
-    sub_1405124a0((char*)&subobj->unk60, &obj, &((char*)this));
-    return count;
+    char* database = (char*)this + 0xd0;  // src: GUESS (medium)
+    unsigned __int64 unused;
+    FlushLoadsDispatch dispatch;
+    dispatch.database = database;
+    dispatch.context = (void*)value;
+    dispatch.count = 0;
+    sub_1405124a0(database + 0x60, &dispatch, &unused);
+    return dispatch.count;
 }
 
 // sub_14051e710  name: BSResource::EntryDB<BGSTerrainVisibilityDataDB::DBTraits>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of BSResource::IEntryDB; 4 of 4 other sourced functions in this slot have the name)
@@ -1601,52 +1601,67 @@ struct Struct_14051ec40_this_a {
 };
 }
 
-// sub_14051ec40  name: BSResource::EntryDB<BGSTerrainVisibilityDataDB::DBTraits>::CancelLoads  // src: LE_MAP (by vtable slot, confidence: high: slot 0x1 of BSResource::IEntryDB; 5 of 5 other sourced functions in this slot have the name)
-unsigned int EntryDB::ProcessPendingNodes() {
-    SKD_FN(14051ec40);
-    s64 bucketsLeft = 8;  // src: GUESS (medium) loop counter over the 8 buckets
-    char popped = 0;  // src: GUESS (medium) set when a node was popped
-    _m_prefetchw(&this->loadQueueCursor);
-    do {
-        unsigned int bucket;  // src: GUESS (medium) ring index, wraps with & 7
-        do {
-            bucket = *(volatile unsigned int*)&this->loadQueueCursor;
-        } while (_InterlockedCompareExchange((volatile long*)&this->loadQueueCursor, (bucket + 1) & 7, bucket) != (long)bucket);
-        long long bucketSlot = 3 * (long long)bucket;  // src: GUESS (low) index scaled by 24-byte bucket records
-        Struct_1405079f0_node* node = 0;  // src: GUESS (medium) node removed from the bucket
-        s64* bucketHead = (s64*)&((Struct_140245b00_unk18_el*)(((Struct_14051ec40_this*)this)->unk138))[(long long)bucket];  // src: GUESS (medium) list head slot
-        while (1) {
-            while (_InterlockedCompareExchange((volatile long*)&((Struct_14051ec40_this_a*)this)->unk130[bucketSlot].unk00, 1, 0))
-                Sleep(0);
-            _mm_mfence();
-            Struct_1405079f0_node* first = (Struct_1405079f0_node*)(*bucketHead);  // src: GUESS (medium) current list head
-            if (*bucketHead) {
-                node = (Struct_1405079f0_node*)(*bucketHead);
-                *bucketHead = first->unk18;
-                popped = 1;
-                first->unk18 = 0;
-                if (!*bucketHead)
-                    *(long long**)((Struct_14051ec40_this_a*)this)->unk140[bucketSlot].unk00 = bucketHead;
-            } else {
-                popped = 0;
-            }
-            *(volatile long*)&((Struct_14051ec40_this_a*)this)->unk130[bucketSlot].unk00 = 0;
-            _mm_mfence();
-            if (!popped)
-                break;
-            long long payload = node->unk10;  // src: GUESS (low) data handed to the release call
-            node->unk10 = 0;
-            sub_14051eea0((unsigned long long)((Struct_14051ec40_this*)this)->unk388, payload);
-            unsigned int flags = node->unk0C;  // src: GUESS (medium) node flag word
-            unsigned int expected;  // src: GUESS (medium) value seen before the CAS
-            do {
-                expected = flags;
-                flags = _InterlockedCompareExchange((volatile long*)&node->unk0C, (flags & 0x7FFFFFF) | 0x50000000, flags);
-            } while (flags != expected);
+// a node of one of the eight locked lists of loads
+struct LoadNode_14051ec40 {
+    unsigned char unk00[0xC];
+    volatile long flags;  // 0C
+    long long data;       // 10
+    LoadNode_14051ec40* next;  // 18
+};
+struct LoadQueue_14051ec40 {
+    volatile long lock;
+    LoadNode_14051ec40* head;    // 08
+    LoadNode_14051ec40** tail;   // 10
+
+    bool PopFront(LoadNode_14051ec40*& node) {
+        while (_InterlockedCompareExchange(&lock, 1, 0) != 0)
+            Sleep(0);
+        _mm_mfence();
+        bool popped;
+        LoadNode_14051ec40* first = head;
+        if (first) {
+            LoadNode_14051ec40* second = first->next;
+            node = first;
+            head = second;
+            popped = true;
+            first->next = nullptr;
+            if (!head)
+                tail = &head;
+        } else {
+            popped = false;
         }
-        --bucketsLeft;
-    } while (bucketsLeft);
-    return (unsigned int)(unsigned char)(popped);
+        lock = 0;
+        _mm_mfence();
+        return popped;
+    }
+};
+
+// sub_14051ec40  name: BSResource::EntryDB<BGSTerrainVisibilityDataDB::DBTraits>::CancelLoads  // src: LE_MAP (by vtable slot, confidence: high: slot 0x1 of BSResource::IEntryDB; 5 of 5 other sourced functions in this slot have the name)
+// body: MUDCRAB (unmapped/support/FreeFunction_51ec40.cpp)
+void EntryDB::ProcessPendingNodes() {
+    SKD_FN(14051ec40);
+    for (unsigned __int64 tries = 8; tries != 0; --tries) {
+        unsigned int slot;
+        unsigned int next;
+        do {
+            slot = *(unsigned int*)&this->loadQueueCursor;
+            next = (slot + 1) & 7;
+        } while ((unsigned int)_InterlockedCompareExchange((volatile long*)&this->loadQueueCursor, next, slot) != slot);
+
+        LoadNode_14051ec40* node = nullptr;
+        LoadQueue_14051ec40* queue = &((LoadQueue_14051ec40*)((char*)this + 0x130))[slot];
+        while (queue->PopFront(node)) {
+            long long data = node->data;
+            node->data = 0;
+            sub_14051eea0((unsigned long long)((char*)this + 0x388), data);
+            long expected;
+            long old = node->flags;
+            do {
+                expected = old;
+                old = _InterlockedCompareExchange(&node->flags, (old & 0x7FFFFFF) | 0x50000000, expected);
+            } while (old != expected);
+        }
+    }
 }
 
 // sub_14051f270  name: BSResource::EntryDB<BGSTerrainVisibilityDataDB::DBTraits>::DoFlushLoads  // src: LE_MAP (by vtable slot, confidence: high: slot 0x3 of BSResource::IEntryDB; 5 of 5 other sourced functions in this slot have the name)
@@ -1667,38 +1682,60 @@ unsigned int EntryDB::DoFlushLoads_14051f270(void* arg /* src: GUESS (low) */) {
     return dispatcher.count;
 }
 
-// sub_14051fef0  name: BSResource::InsertEntry  // src: GUESS (confidence: low) (spin-lock on self+0x110 table, hash lookup then insert, grow when half full)
-// sub_14051fef0: spin-lock guarded table insert into a[0x110..] with 192-byte scoped helper object.
-long long EntryDB::InsertEntry_14051fef0(void* key /* src: GUESS (low) */, void* value /* src: GUESS (low) */) {
-    SKD_FN(14051fef0);
-    Buf b;
-    BSResource_Table_FindOrCreateRecord((Struct_140ec8080*)b.d, (Struct_140ec9c20*)key, (void**)value);
-    Struct_14051fef0_table* table = (Struct_14051fef0_table*)((Struct_140509890_this*)this)->unk110;  // src: GUESS (medium)
-    unsigned spinCount = 0;  // src: GUESS (medium)
-    // spin until the lock dword at +0x1c is acquired (0 -> 0x80000000)
-    while (_InterlockedCompareExchange((volatile long*)&table->unk1C, 0x80000000, 0)) {
-        if (spinCount >= 0x2710) {
-            Sleep(1);
-        } else {
-            ++spinCount;
-            Sleep(0);
+// the way from the resource tree's root down to one record
+struct RecordPath_14051fef0 {
+    char data[0xC0];
+    RecordPath_14051fef0() { ((void (*)(void*))sub_140ec7e70)(data); }
+    ~RecordPath_14051fef0() { ((void (*)(void*))sub_140ec7ee0)(data); }
+    void Refresh(void* key, void* source) { BSResource_Table_FindOrCreateRecord((Struct_140ec8080*)data, (Struct_140ec9c20*)key, (void**)source); }
+};
+// the hash table of the database's entries; a removed entry leaves a mark behind
+struct LockedEntryTable_14051fef0 {
+    void* entries;
+    unsigned int capacity;      // 08
+    unsigned int removedCount;  // 0C
+    unsigned int entryCount;    // 10
+    unsigned int unk14;
+    unsigned int unk18;
+    volatile long lock;         // 1C
+
+    void Acquire() {
+        unsigned int attempts = 0;
+        bool acquired = false;
+        while (!acquired) {
+            if (_InterlockedCompareExchange(&lock, 0x80000000, 0) == 0) {
+                acquired = true;
+            } else if (attempts < 10000) {
+                ++attempts;
+                Sleep(0);
+            } else {
+                Sleep(1);
+            }
         }
     }
-    // find the slot for key; a non-null slot whose value differs from the sentinel is filled in
-    void** slot = (void**)BSScatterTable_FindKeySlot((char*)table, key, g_BSResource_GetOrCreateEntry_pNode);  // src: GUESS (medium)
-    if (slot && (void*)g_BSResource_GetOrCreateEntry_pNode != *slot) {
-        *slot = g_BSResource_GetOrCreateEntry_pNode;
-        unsigned count = table->unk0C + 1;  // src: GUESS (medium)
-        table->unk0C = count;
-        --table->unk10;
-        unsigned capacity = table->unk08;  // src: GUESS (low)
-        // grow the table once it is more than half full
-        if (capacity > 0x20 && count > (capacity >> 1))
-            BSTScatterTable_Rehash_20150((char*)table);
-        _mm_mfence();
+    void Remove(void* key, void* mark) {
+        Acquire();
+        void** slot = (void**)BSScatterTable_FindKeySlot((char*)this, key, mark);
+        if (slot && mark != *slot) {
+            *slot = mark;
+            ++removedCount;
+            --entryCount;
+            if (capacity > 0x20 && removedCount > capacity / 2)
+                BSTScatterTable_Rehash_20150((char*)this);
+            _mm_mfence();
+        }
+        lock = 0;
     }
-    // release the lock
-    table->unk1C = 0;
+};
+
+// sub_14051fef0  name: BSResource::InsertEntry  // src: GUESS (confidence: low) (spin-lock on self+0x110 table, hash lookup then insert, grow when half full)
+// sub_14051fef0: spin-lock guarded table insert into a[0x110..] with 192-byte scoped helper object.
+// body: MUDCRAB (bssystem/EntryDB_42eed0.cpp)
+long long EntryDB::InsertEntry_14051fef0(void* key /* src: GUESS (low) */, void* value /* src: GUESS (low) */) {
+    SKD_FN(14051fef0);
+    RecordPath_14051fef0 path;
+    path.Refresh(key, value);
+    ((LockedEntryTable_14051fef0*)((char*)this + 0x110))->Remove(key, (void*)g_BSResource_GetOrCreateEntry_pNode);
     return 0;
 }
 
@@ -1767,21 +1804,17 @@ void EntryDB::ProcessBucketedReleaseQueue() {
 // sub_140bc7ca0  name: BSResource::EntryDB<BShkbHkxDB::DBTraits>::DoFlushLoads  // src: LE_MAP (by vtable slot, confidence: high: slot 0x3 of BSResource::IEntryDB; 5 of 5 other sourced functions in this slot have the name)
 // sub_140bc7ca0: cloned from sub_14051f270 (same instruction shape; address references re-pointed by shapeclone.py)
 // sub_140bc7ca0: a1 += 0xd0; pair={a1,a2}; sub_140bc5c60(a1+0x60, pair, retaddr+8); return 0-init dword
+// body: MUDCRAB (unmapped/support/Function_bc7ca0.cpp)
 unsigned int EntryDB::DoFlushLoads_140bc7ca0(void* ctx /* src: GUESS (low) */) {
     SKD_FN(140bc7ca0);
-    char* self /* src: GUESS (medium) */ = (char*)this;
-    struct Frm {
-        void* pair[2];  // src: GUESS (medium) two-slot {base, ctx} pair passed by address
-        volatile unsigned int result;  // src: GUESS (medium) zero-initialised return value
-        volatile char pad[0x10];
-    } f;  // src: GUESS (medium) stack frame for the callee
-    f.pair[1] = ctx;
-    self += 0xD0;
-    f.pair[0] = self;
-    f.result = 0;
-    // Callee gets the subobject at +0x60 and a pointer to the return address for its own frame.
-    sub_140bc5c60(self + 0x60, f.pair, (char*)_AddressOfReturnAddress() + 8);
-    return f.result;
+    char* database = (char*)this + 0xd0;  // src: GUESS (medium)
+    unsigned __int64 unused;
+    FlushLoadsDispatch dispatch;
+    dispatch.database = database;
+    dispatch.context = ctx;
+    dispatch.count = 0;
+    sub_140bc5c60(database + 0x60, &dispatch, &unused);
+    return dispatch.count;
 }
 
 // sub_140bc7ce0  name: BSResource::EntryDB<BShkbHkxDB::DBTraits>::DoMergeLoadsFromTo  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x4 of BSResource::IEntryDB; 1 of 1 other functions with a known name in this slot have it)
@@ -1836,77 +1869,84 @@ void EntryDB::TransferSlotNodes(unsigned int endIndex /* src: GUESS (low) */, un
     }
 }
 
+// a node of one of the eight locked lists of loads
+struct LoadNode_140fcac80 {
+    unsigned char unk00[0xC];
+    volatile long flags;  // 0C
+    long long data;       // 10
+    LoadNode_140fcac80* next;  // 18
+};
+struct LoadQueue_140fcac80 {
+    volatile long lock;
+    LoadNode_140fcac80* head;    // 08
+    LoadNode_140fcac80** tail;   // 10
+
+    bool PopFront(LoadNode_140fcac80*& node) {
+        while (_InterlockedCompareExchange(&lock, 1, 0) != 0)
+            Sleep(0);
+        _mm_mfence();
+        bool popped;
+        LoadNode_140fcac80* first = head;
+        if (first) {
+            LoadNode_140fcac80* second = first->next;
+            node = first;
+            head = second;
+            popped = true;
+            first->next = nullptr;
+            if (!head)
+                tail = &head;
+        } else {
+            popped = false;
+        }
+        lock = 0;
+        _mm_mfence();
+        return popped;
+    }
+};
+
 // sub_140fcac80  name: BSResource::EntryDB<BSModelDB::DBTraits>::CancelLoads  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x1 of BSResource::IEntryDB; as in the other EntryDB classes: before FlushReleases in LE, FO4 and here)
 // sub_140fcac80: drain up to 8 per-slot lock-protected free lists (pool at a1+0x238), returns last result.
-unsigned int EntryDB::DrainSlottedFreeLists() {
+// body: MUDCRAB (unmapped/support/FreeFunction_fcac80.cpp)
+void EntryDB::DrainSlottedFreeLists() {
     SKD_FN(140fcac80);
-    int remaining = 8;  // src: GUESS (high) loop counter over 8 slots
-    char got = 0;  // src: GUESS (medium) result of the last pop attempt
-    _m_prefetchw(&this->loadQueueCursor);
-    do {
-        unsigned int slotIndex;  // src: GUESS (medium) next slot, advanced atomically at 0x1F0
+    for (unsigned __int64 tries = 8; tries != 0; --tries) {
+        unsigned int slot;
+        unsigned int next;
         do {
-            slotIndex = *(volatile unsigned int*)&this->loadQueueCursor;
-        } while ((unsigned int)_InterlockedCompareExchange((volatile long*)&this->loadQueueCursor,
-                                                           ((unsigned char)slotIndex + 1) & 7, slotIndex) != slotIndex);
-        unsigned long long slotStride = (unsigned long long)slotIndex * 3;  // src: GUESS (medium) 24-byte stride per slot
-        Struct_14042b4e0_head* freeListHead = (Struct_14042b4e0_head*)&((Struct_140245b00_unk18_el*)(((Struct_140245b00_this*)this)->unk138))[(unsigned long long)slotIndex];  // src: GUESS (medium) list head for this slot
-        Struct_140fcac80_node* node = 0;  // src: GUESS (medium) element popped from the list
-        for (;;) {
-            // per-slot spinlock
-            while (_InterlockedCompareExchange((volatile long*)&((Struct_140fcac80_this*)(&((unsigned long long*)this)[slotStride]))->unk130, 1, 0))
-                Sleep(0);
-            _mm_mfence();
-            Struct_140fcac80_node* head = (Struct_140fcac80_node*)freeListHead->unk00;  // src: GUESS (medium) current head
-            if (head) {
-                node = head;
-                freeListHead->unk00 = head->unk18;
-                got = 1;
-                head->unk18 = 0;
-                if (!freeListHead->unk00)
-                    *(char**)&((Struct_140fcac80_this*)(&((unsigned long long*)this)[slotStride]))->unk140[0] = (char*)freeListHead;  // src: GUESS (low) tail pointer reset
-            } else {
-                got = 0;
-            }
-            ((Struct_140fcac80_this*)(&((unsigned long long*)this)[slotStride]))->unk130 = 0;  // release spinlock
-            _mm_mfence();
-            if (!got)
-                break;
-            unsigned long long payload = node->unk10;  // src: GUESS (medium) field handed to pool
-            node->unk10 = 0;
-            // sub_14020b8d0 is BSResource_ReturnPoolSlot
-            sub_14020b8d0((unsigned long long)((Struct_140245b00_this*)this)->unk238, payload);
-            unsigned int flags = node->unk0C;  // src: GUESS (low) packed flags/refcount word
-            unsigned int flagsPrev;  // src: GUESS (low) value before the CAS
+            slot = *(unsigned int*)&this->loadQueueCursor;
+            next = (slot + 1) & 7;
+        } while ((unsigned int)_InterlockedCompareExchange((volatile long*)&this->loadQueueCursor, next, slot) != slot);
+
+        LoadNode_140fcac80* node = nullptr;
+        LoadQueue_140fcac80* queue = &((LoadQueue_140fcac80*)((char*)this + 0x130))[slot];
+        while (queue->PopFront(node)) {
+            long long data = node->data;
+            node->data = 0;
+            sub_14020b8d0((unsigned long long)((char*)this + 0x238), data);
+            long expected;
+            long old = node->flags;
             do {
-                flagsPrev = flags;
-                flags = _InterlockedCompareExchange((volatile long*)&node->unk0C,
-                                                    (flags & 0x7FFFFFF) | 0x50000000, flags);
-            } while (flags != flagsPrev);
+                expected = old;
+                old = _InterlockedCompareExchange(&node->flags, (old & 0x7FFFFFF) | 0x50000000, expected);
+            } while (old != expected);
         }
-        remaining--;
-    } while (remaining);
-    return (unsigned int)(unsigned char)(got);
+    }
 }
 
 // sub_140fcaf60  name: BSResource::EntryDB<BSModelDB::DBTraits>::DoFlushLoads  // src: LE_MAP (by vtable slot, confidence: high: slot 0x3 of BSResource::IEntryDB; 5 of 5 other sourced functions in this slot have the name)
 // sub_140fcaf60: cloned from sub_14051f270 (same instruction shape; address references re-pointed by shapeclone.py)
 // sub_140fcaf60: a1 += 0xd0; pair={a1,a2}; sub_140fca1f0(a1+0x60, pair, retaddr+8); return 0-init dword
+// body: MUDCRAB (unmapped/support/Function_fcaf60.cpp)
 unsigned int EntryDB::DoFlushLoads_140fcaf60(void* arg /* src: GUESS (low) */) {
     SKD_FN(140fcaf60);
-    char* self /* src: GUESS (medium) */ = (char*)this;
-    struct Frm {
-        void* pair[2];  // src: GUESS (medium)
-        volatile unsigned int result;  // src: GUESS (medium)
-        volatile char pad[0x10];
-    } f;
-    f.pair[1] = arg;
-    self += 0xD0;
-    f.pair[0] = self;
-    f.result = 0;
-    // pass the caller's return address + 8 as the extra argument
-    BSResource_DrainDeferredQueue_ca1f0(self + 0x60, f.pair, (char*)_AddressOfReturnAddress() + 8);
-    return f.result;
+    char* database = (char*)this + 0xd0;  // src: GUESS (medium)
+    unsigned __int64 unused;
+    FlushLoadsDispatch dispatch;
+    dispatch.database = database;
+    dispatch.context = arg;
+    dispatch.count = 0;
+    BSResource_DrainDeferredQueue_ca1f0(database + 0x60, &dispatch, &unused);
+    return dispatch.count;
 }
 
 // sub_140fcafa0  name: BSResource::EntryDB<BSModelDB::DBTraits>::DoMergeLoadsFromTo  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x4 of BSResource::IEntryDB; 1 of 1 other functions with a known name in this slot have it)
@@ -2053,79 +2093,83 @@ struct Struct_140fd7b70_this_a {
 };
 }
 
+// a node of one of the eight locked lists of loads
+struct LoadNode_140fd7b70 {
+    unsigned char unk00[0xC];
+    volatile long flags;  // 0C
+    long long data;       // 10
+    LoadNode_140fd7b70* next;  // 18
+};
+struct LoadQueue_140fd7b70 {
+    volatile long lock;
+    LoadNode_140fd7b70* head;    // 08
+    LoadNode_140fd7b70** tail;   // 10
+
+    bool PopFront(LoadNode_140fd7b70*& node) {
+        while (_InterlockedCompareExchange(&lock, 1, 0) != 0)
+            Sleep(0);
+        _mm_mfence();
+        bool popped;
+        LoadNode_140fd7b70* first = head;
+        if (first) {
+            LoadNode_140fd7b70* second = first->next;
+            node = first;
+            head = second;
+            popped = true;
+            first->next = nullptr;
+            if (!head)
+                tail = &head;
+        } else {
+            popped = false;
+        }
+        lock = 0;
+        _mm_mfence();
+        return popped;
+    }
+};
+
 // sub_140fd7b70  name: BSResource::EntryDB<BSTextureDB::DBTraits>::CancelLoads  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x1 of BSResource::IEntryDB; as in the other EntryDB classes: before FlushReleases in LE, FO4 and here)
 // Round-robin bucket pop with per-bucket spinlock; releases popped node via sub_140fd47d0.
-unsigned int EntryDB::PopAndRelease() {
+// body: MUDCRAB (unmapped/support/FreeFunction_fd7b70.cpp)
+void EntryDB::PopAndRelease() {
     SKD_FN(140fd7b70);
-    s64 remaining = 8;  // src: GUESS (medium) bucket count, mask is & 7
-    char popped;  // src: GUESS (medium) whether a node was popped
-    _m_prefetchw(&this->loadQueueCursor);
-    do {
-        unsigned int index;  // src: GUESS (medium) current round-robin bucket
-        long expected;  // src: GUESS (low) value read before the CAS
-        // advance the round-robin cursor (low 3 bits select the bucket)
+    for (unsigned __int64 tries = 8; tries != 0; --tries) {
+        unsigned int slot;
+        unsigned int next;
         do {
-            index = this->loadQueueCursor;
-            expected = this->loadQueueCursor;
-        } while (expected != _InterlockedCompareExchange((volatile long*)&this->loadQueueCursor, (((char)index) + 1) & 7, expected));
-        long long indexX3 = 3 * (long long)index;  // src: GUESS (low) index * 3 for 0x18-byte bucket stride
-        Struct_1405079f0_node* node = 0;  // src: GUESS (medium) popped node
-        s64* head = (s64*)&((Struct_140245b00_unk18_el*)(((Struct_140fd7b70_this*)this)->unk138))[(long long)index];  // src: GUESS (medium) bucket list head
-        for (;;) {
-            // per-bucket spinlock
-            while (_InterlockedCompareExchange((volatile long*)&((Struct_140fd7b70_this_a*)this)->unk130[indexX3].unk00, 1, 0))
-                Sleep(0);
-            _mm_mfence();
-            Struct_1405079f0_node* first = (Struct_1405079f0_node*)(*head);  // src: GUESS (medium) head node
-            if (first) {
-                node = first;
-                *head = first->unk18;
-                popped = 1;
-                first->unk18 = 0;
-                if (!*head)
-                    *(long long**)((Struct_140fd7b70_this_a*)this)->unk140[indexX3].unk00 = head;
-            } else {
-                popped = 0;
-            }
-            ((Struct_140fd7b70_this_a*)this)->unk130[indexX3].unk00 = 0;
-            _mm_mfence();
-            if (!popped)
-                break;
-            long long item = node->unk10;  // src: GUESS (medium) payload to release
-            node->unk10 = 0;
-            ReturnItemToSlotTable((unsigned long long)((Struct_140fd7b70_this*)this)->unk508, item);
-            unsigned int refWord = node->unk0C;  // src: GUESS (low) packed refcount word
-            unsigned int prevWord;  // src: GUESS (low) previous refcount word for CAS retry
-            // CAS loop rewrites the refcount word until no concurrent change is seen
+            slot = *(unsigned int*)&this->loadQueueCursor;
+            next = (slot + 1) & 7;
+        } while ((unsigned int)_InterlockedCompareExchange((volatile long*)&this->loadQueueCursor, next, slot) != slot);
+
+        LoadNode_140fd7b70* node = nullptr;
+        LoadQueue_140fd7b70* queue = &((LoadQueue_140fd7b70*)((char*)this + 0x130))[slot];
+        while (queue->PopFront(node)) {
+            long long data = node->data;
+            node->data = 0;
+            ReturnItemToSlotTable((unsigned long long)((char*)this + 0x508), data);
+            long expected;
+            long old = node->flags;
             do {
-                prevWord = refWord;
-                refWord = _InterlockedCompareExchange((volatile long*)&node->unk0C,
-                                                      (refWord & 0x7FFFFFFu) | 0x50000000u, refWord);
-            } while (refWord != prevWord);
+                expected = old;
+                old = _InterlockedCompareExchange(&node->flags, (old & 0x7FFFFFF) | 0x50000000, expected);
+            } while (old != expected);
         }
-        --remaining;
-    } while (remaining);
-    return (unsigned int)(unsigned char)(popped);
+    }
 }
 
 // sub_140fd7ea0  name: BSResource::EntryDB<BSTextureDB::DBTraits>::DoFlushLoads  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x3 of BSResource::IEntryDB; the LE vtable of the class has 13 slots, here 6; between two slots with known names the same number is open, and this is the function there)
 // sub_140fd7ea0: builds {this+0xD0, a2} pair, calls sub_140fd6d70(this+0x130, pair, &out), returns out dword (0).
+// body: MUDCRAB (unmapped/support/Function_fd7ea0.cpp)
 unsigned int EntryDB::DoFlushLoads_140fd7ea0(void* value /* src: GUESS (low) */) {
     SKD_FN(140fd7ea0);
-    // ONE 0x18 object {p, q, count @+0x10} (retail rsp+0x20..0x34): the callee increments the count at +0x10, which is returned
-    struct {
-        void* p[2];
-        unsigned int n;
-    } pairBlock;  // src: GUESS (low)
-    void*(&pair)[2] = pairBlock.p;  // src: GUESS (medium)
-    unsigned int& count = pairBlock.n;  // src: GUESS (medium)
-    char pad[0x18];  // src: GUESS (low) (unused padding to keep the 0x18 frame layout)
-    char out[0x10];  // src: GUESS (low)
-    pair[1] = value;
-    pair[0] = ((Struct_140fd7ea0_this*)this)->unkD0;
-    count = 0;
-    sub_140fd6d70(((Struct_140fd7ea0_this*)this)->unk130, &pairBlock, out);
-    return count;  // src: GUESS (low)
+    char* database = (char*)this + 0xd0;  // src: GUESS (medium)
+    unsigned __int64 unused;
+    FlushLoadsDispatch dispatch;
+    dispatch.database = database;
+    dispatch.context = value;
+    dispatch.count = 0;
+    sub_140fd6d70(database + 0x60, &dispatch, &unused);
+    return dispatch.count;
 }
 
 // sub_140fd7f40  name: BSResource::EntryDB<BSTextureDB::DBTraits>::DoMergeLoadsFromTo  // src: LE_MAP (by vtable slot, confidence: high: slot 0x4 of BSResource::IEntryDB; 9 of 9 other sourced functions in this slot have the name)
@@ -2177,37 +2221,59 @@ void EntryDB::DoMergeLoadsFromTo_140fd7f40(unsigned int endIndex /* src: GUESS (
     }
 }
 
-// sub_140fd8740  name: BSResource::EntryDB::InsertEntry  // src: GUESS (confidence: medium) (spin-lock CAS on this+0x110 table, RAII helper, hash-table insert with count/capacity rehash)
-// sub_140fd8740: spin-lock (CAS on +0x1c, Sleep backoff) table insert into this+0x110 with a RAII-guarded 192-byte helper object.
-long long EntryDB::InsertEntry_140fd8740(void* key /* src: GUESS (medium) */, void* extra /* src: GUESS (low) */) {
-    SKD_FN(140fd8740);
-    Struct_140fd8740_self* self /* src: GUESS (medium) */ = (Struct_140fd8740_self*)this;
-    Guard_140fd8740 g;  // RAII helper; destructor runs sub_140ec7ee0 on scope exit (src: GUESS (low))
-    sub_140ec7e70(g.d);
-    BSResource_Table_FindOrCreateRecord((Struct_140ec8080*)g.d, (Struct_140ec9c20*)key, (void**)extra);
-    Struct_140fd4430* table = (Struct_140fd4430*)&self->unk110;  // embedded table at this+0x110 (src: GUESS (low))
-    unsigned spins = 0;  // spin-lock backoff counter (src: GUESS (low))
-    // spin-lock: CAS on +0x1c, yield, then sleep after 10000 spins
-    while (_InterlockedCompareExchange((volatile long*)&table->unk1C, 0x80000000, 0)) {
-        if (spins >= 0x2710) {
-            Sleep(1);
-        } else {
-            ++spins;
-            Sleep(0);
+// the way from the resource tree's root down to one record
+struct RecordPath_140fd8740 {
+    char data[0xC0];
+    RecordPath_140fd8740() { ((void (*)(void*))sub_140ec7e70)(data); }
+    ~RecordPath_140fd8740() { ((void (*)(void*))sub_140ec7ee0)(data); }
+    void Refresh(void* key, void* source) { BSResource_Table_FindOrCreateRecord((Struct_140ec8080*)data, (Struct_140ec9c20*)key, (void**)source); }
+};
+// the hash table of the database's entries; a removed entry leaves a mark behind
+struct LockedEntryTable_140fd8740 {
+    void* entries;
+    unsigned int capacity;      // 08
+    unsigned int removedCount;  // 0C
+    unsigned int entryCount;    // 10
+    unsigned int unk14;
+    unsigned int unk18;
+    volatile long lock;         // 1C
+
+    void Acquire() {
+        unsigned int attempts = 0;
+        bool acquired = false;
+        while (!acquired) {
+            if (_InterlockedCompareExchange(&lock, 0x80000000, 0) == 0) {
+                acquired = true;
+            } else if (attempts < 10000) {
+                ++attempts;
+                Sleep(0);
+            } else {
+                Sleep(1);
+            }
         }
     }
-    long long* slot = (long long*)BSResource_ConcurrentCache_FindSlot((long long*)table, (unsigned*)key, (long long*)BSResource_QTombstone_deadbeef);  // src: GUESS (low)
-    if (slot && (long long)BSResource_QTombstone_deadbeef != *slot) {
-        *slot = (long long)BSResource_QTombstone_deadbeef;
-        unsigned newCount = table->unk0C + 1;  // src: GUESS (low)
-        table->unk0C = newCount;
-        --table->unk10;
-        unsigned capacity = table->unk08;  // src: GUESS (low)
-        // grow/rehash when more than half of a table larger than 32 is in use
-        if (capacity > 0x20 && newCount > (capacity >> 1))
-            BSTScatterTable_Rehash_d50a0(table);  // src: GUESS (low)
-        _mm_mfence();
+    void Remove(void* key, void* mark) {
+        Acquire();
+        void** slot = (void**)BSResource_ConcurrentCache_FindSlot((long long*)this, (unsigned*)key, (long long*)mark);
+        if (slot && mark != *slot) {
+            *slot = mark;
+            ++removedCount;
+            --entryCount;
+            if (capacity > 0x20 && removedCount > capacity / 2)
+                BSTScatterTable_Rehash_d50a0((Struct_140fd4430*)this);
+            _mm_mfence();
+        }
+        lock = 0;
     }
-    table->unk1C = 0;  // release the spin-lock
+};
+
+// sub_140fd8740  name: BSResource::EntryDB::InsertEntry  // src: GUESS (confidence: medium) (spin-lock CAS on this+0x110 table, RAII helper, hash-table insert with count/capacity rehash)
+// sub_140fd8740: spin-lock (CAS on +0x1c, Sleep backoff) table insert into this+0x110 with a RAII-guarded 192-byte helper object.
+// body: MUDCRAB (bssystem/DBTraits_246ef0.cpp)
+long long EntryDB::InsertEntry_140fd8740(void* key /* src: GUESS (medium) */, void* extra /* src: GUESS (low) */) {
+    SKD_FN(140fd8740);
+    RecordPath_140fd8740 path;
+    path.Refresh(key, extra);
+    ((LockedEntryTable_140fd8740*)((char*)this + 0x110))->Remove(key, (void*)BSResource_QTombstone_deadbeef);
     return 0;
 }

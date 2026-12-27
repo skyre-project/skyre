@@ -74,7 +74,7 @@ extern "C" float DAT_14331c45c;
 extern "C" float DAT_14331c460;
 extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
-extern "C" long long NiCollisionObject_dtor(char* self /* src: GUESS (low) */);  // 14156af60
+extern "C" long long NiCollisionObject_dtor(char* self /* src: GUESS (low) */) throw(...);  // 14156af60
 extern "C" long long NiCollisionData_SetModelSpaceABV(NiCollisionData*, void*);  // 140f23b00
 extern "C" void* NiCollisionData_FindAncestorWithCollisionData(void*, void*);  // 140f24380
 extern "C" char DAT_14331dcb8;
@@ -453,30 +453,41 @@ NiCollisionData* NiCollisionData::Construct_140f242c0() {
     return this;
 }
 
+namespace {
+// free through the memory manager, initialising it on first use
+inline void FreeCollisionBlock140f24670(void* block) {
+    if (MemoryManager_Instance_uiinitFence != 2)
+        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
+    MemoryManager_Instance_cbuffer.Deallocate(block, false);
+}
+struct CollisionObjectBase140f24670 {
+    ~CollisionObjectBase140f24670() { ((void (*)(void* self))NiCollisionObject_dtor)(this); }
+};
+struct CollisionData140f24670 : CollisionObjectBase140f24670 {
+    ~CollisionData140f24670() {
+        NiCollisionData* self = (NiCollisionData*)this;
+        *(void**)self = NiCollisionData_vftable;
+        FreeCollisionBlock140f24670((void*)self->worldVertex);
+        FreeCollisionBlock140f24670((void*)self->worldNormal);
+        NiBoundingVolume* modelABV = (NiBoundingVolume*)self->modelABV;  // src: GUESS (low)
+        if (modelABV)
+            (*(void (**)(void*, int))(*(char**)modelABV + 0x10))(modelABV, 1);
+        void* worldABV = self->worldABV;  // src: GUESS (low)
+        if (worldABV)
+            (*(void (**)(void*, int))(*(char**)worldABV + 0x10))(worldABV, 1);
+        if (self->obbRoot)
+            ((PolymorphicObject*)self->obbRoot)->DeletingDtor(1);
+        self->obbRoot = 0;
+    }
+};
+}
+
 // sub_140f24670  name: NiCollisionData::~NiCollisionData  // src: FNV_XBOX_PDB (vtable slot 0x0 of NiCollisionData, by order between named slots)
 // NiCollisionData deleting-dtor body: reset vptr, release members, base dtor, optional free.
-NiCollisionData* NiCollisionData::DeletingDtor(unsigned int freeMemory /* src: GUESS (medium) */) {
+// body: MUDCRAB (unmapped/support/NiCollisionData_f24670.cpp)
+NiCollisionData* NiCollisionData::DeletingDtor(unsigned int freeMemory /* src: GUESS (medium) */) noexcept {
     SKD_FN(140f24670);
-    (*(void**)this) = NiCollisionData_vftable;
-    Opaque_140f23800_buf60* ptr60 = (Opaque_140f23800_buf60*)this->worldVertex;  // src: GUESS (medium)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    MemoryManager_Instance_cbuffer.Deallocate(ptr60, false);
-    Opaque_140f23800_buf68* ptr68 = (Opaque_140f23800_buf68*)this->worldNormal;  // src: GUESS (medium)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    MemoryManager_Instance_cbuffer.Deallocate(ptr68, false);
-    NiBoundingVolume* obj38 = (NiBoundingVolume*)this->modelABV;  // src: GUESS (low)
-    if (obj38)
-        (*(void (**)(void*, int))(*(char**)obj38 + 0x10))(obj38, 1);
-    void* obj40 = this->worldABV;  // src: GUESS (low)
-    if (obj40)
-        (*(void (**)(void*, int))(*(char**)obj40 + 0x10))(obj40, 1);
-    void** obj48 = (void**)this->obbRoot;  // src: GUESS (low)
-    if (obj48)
-        ((PolymorphicObject*)obj48)->DeletingDtor(1);
-    this->obbRoot = 0;
-    ((void (*)(void* self))NiCollisionObject_dtor)(this);
+    ((CollisionData140f24670*)this)->~CollisionData140f24670();
     // free the block only when the caller passes the delete flag
     if (freeMemory & 1)
         operator_delete_sized(this, 0x78);

@@ -1075,23 +1075,16 @@ bool Script::GetCurrentAIPackageConditionFunction(TESForm* self, void* unusedArg
 
 // sub_140335440  name: Script::IsWaitingConditionFunction  // src: EXE (script command table entry 142080d40 "IsWaiting": its condition function)
 // static
+// body: MUDCRAB (unmapped/support/FreeFunction_335440.cpp)
 char Script::IsWaitingConditionFunction(TESForm* self, void* arg2__p, void* arg3__p, double* result /* src: GUESS (medium) */) {
     SKD_FN(140335440);
-    Opaque_140335440_arg2* arg2 /* src: GUESS (low) */ = (Opaque_140335440_arg2*)arg2__p;
-    Opaque_140335440_arg3* arg3 /* src: GUESS (low) */ = (Opaque_140335440_arg3*)arg3__p;
-    TESForm* tagged = 0;  // src: GUESS (medium)
-    *((unsigned long long*)result) = 0;
-    if (self) {
-        // byte at +0x1A holds the object tag; 0x3E marks the accepted kind
-        if ((char)self->formType == 0x3e)
-            tagged = self;
-        // sub_1406746d0 is Actor::IsCurrentPackageProcedureActive (comment only)
-        if (tagged && Actor_IsWaiting((long long)tagged))
-            *((unsigned long long*)result) = 0x3ff0000000000000ULL;
-    }
-    // TLS debug flag gates the "Is Waiting" log
-    if (*(char*)(*(char**)((char*)__readgsqword(0x58) + (g_tls_index) * 8) + 0x600))
-        ((ConsoleLog*)g_pConsoleLog)->PrintLine(str_IsWaitingF, *(double*)result);
+    *result = 0.0;
+    TESForm* actor = self ? ((char)self->formType == 0x3e ? self : nullptr) : nullptr;  // src: GUESS (medium)  only the tagged kind 0x3E
+    if (actor && Actor_IsWaiting((long long)actor))
+        *result = 1.0;
+    // per-thread flag: console script running
+    if (tls_flag_600)
+        ((ConsoleLog*)g_pConsoleLog)->PrintLine(str_IsWaitingF, *result);
     return 1;
 }
 
@@ -1145,19 +1138,16 @@ char Script::GetHealthPercentageConditionFunction(TESForm* self_140335710, void*
 
 // sub_140335790  name: Script::IsTalkingConditionFunction  // src: EXE (script command table entry 1420816a0 "IsTalking": its condition function)
 // static
+// body: MUDCRAB (unmapped/support/FreeFunction_335790.cpp)
 char Script::IsTalkingConditionFunction(TESForm* self, void* unused2__p, void* unused3__p, double* outValue /* src: GUESS (high) */) {
     SKD_FN(140335790);
-    Opaque_140335790_unused2* unused2 /* src: GUESS (low) */ = (Opaque_140335790_unused2*)unused2__p;
-    Opaque_140335790_unused3* unused3 /* src: GUESS (low) */ = (Opaque_140335790_unused3*)unused3__p;
-    TESForm* match = 0;  // src: GUESS (medium)  candidate object, set only if type byte at 0x1a is 0x3e
-    *((unsigned long long*)outValue) = 0;
-    if (self) {
-        if (self->formType == 0x3e) match = self;
-        if (match && Actor_IsTalking(match)) *((unsigned long long*)outValue) = 0x3FF0000000000000ULL;  // 0x3FF0000000000000 is double 1.0
-    }
-    // TLS-held per-thread flag at +0x600 gates the debug log
-    if (*((char*)*((char**)__readgsqword(0x58) + (g_tls_index)) + 0x600))
-        ((ConsoleLog*)g_pConsoleLog)->PrintLine(str_TalkingF, *(double*)outValue);
+    *outValue = 0.0;
+    TESForm* actor = self ? (self->formType == 0x3e ? self : nullptr) : nullptr;  // src: GUESS (medium)  only the tagged kind 0x3E
+    if (actor && Actor_IsTalking(actor))
+        *outValue = 1.0;
+    // per-thread flag: console script running
+    if (tls_flag_600)
+        ((ConsoleLog*)g_pConsoleLog)->PrintLine(str_TalkingF, *outValue);
     return 1;
 }
 
@@ -1551,25 +1541,15 @@ char Script::CurrentSpellHasKeywordConditionFunction(TESForm* self_140337300, in
 
 // sub_1403374d0  name: Script::GetGhostConditionFunction  // src: EXE (script command table entry 1420834a0 "GetIsGhost": its condition function)
 // static
+// body: MUDCRAB (unmapped/support/FreeFunction_3374d0.cpp)
 char Script::GetGhostConditionFunction(TESForm* self_1403374d0, void* unusedArg2__p, void* unusedArg3__p, double* out /* src: GUESS (high) */) {
     SKD_FN(1403374d0);
-    Opaque_1403374d0_unusedArg2* unusedArg2 /* src: GUESS (low) */ = (Opaque_1403374d0_unusedArg2*)unusedArg2__p;
-    Opaque_1403374d0_unusedArg3* unusedArg3 /* src: GUESS (low) */ = (Opaque_1403374d0_unusedArg3*)unusedArg3__p;
-    TESObjectREFR* self /* src: GUESS (medium) */ = (TESObjectREFR*)self_1403374d0;
-    char* actor = 0;  // src: GUESS (medium)
-    *(unsigned long long*)out = 0;
-    if (self) {
-        // type byte 0x3E selects the candidate actor
-        if (self->formType == 0x3e)
-            actor = (char*)self;
-        // Actor::IsGhost check
-        if (actor && Actor_IsGhost(actor))
-            *(unsigned long long*)out = 0x3FF0000000000000ULL;
-    }
-    // debug log when the TLS flag is set
-    if (((char**)__readgsqword(0x58))[(g_tls_index)][0x600] == 0)
-        ;
-    else
+    *out = 0.0;
+    TESForm* actor = self_1403374d0 ? (self_1403374d0->formType == 0x3e ? self_1403374d0 : nullptr) : nullptr;  // src: GUESS (medium)  only the tagged kind 0x3E
+    if (actor && Actor_IsGhost((char*)actor))
+        *out = 1.0;
+    // per-thread flag: console script running
+    if (tls_flag_600)
         ((ConsoleLog*)g_pConsoleLog)->PrintLine(str_GetGhostF, *out);
     return 1;
 }
@@ -2142,20 +2122,15 @@ char Script::GetActivationHeightConditionFunction(TESForm* self_14033eac0, void*
 
 // sub_14033eee0  name: Script::IsFleeingConditionFunction  // src: EXE (script command table entry 142085160 "IsFleeing": its condition function)
 // static
+// body: MUDCRAB (unmapped/support/FreeFunction_33eee0.cpp)
 char Script::IsFleeingConditionFunction(TESForm* self_14033eee0, long long arg2 /* src: GUESS (low) */, long long arg3 /* src: GUESS (low) */, double* outValue /* src: GUESS (medium) */) {
     SKD_FN(14033eee0);
-    TESObjectREFR* self = (TESObjectREFR*)self_14033eee0;
-    TESObjectREFR* actorRef = 0;  // src: GUESS (medium)
-    *(unsigned long long*)outValue = 0;
-    if (self) {
-        if (self->formType == FormType::kActorCharacter)
-            actorRef = self;
-        if (actorRef && Actor_IsFleeing((char*)actorRef))
-            *(unsigned long long*)outValue = 0x3ff0000000000000ULL;
-    }
-    unsigned int tlsIndex = (g_tls_index);  // src: GUESS (low)
-    ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)tlsIndex * 8);  // src: GUESS (low)
-    if (tlsBlock->unk600)
+    *outValue = 0.0;
+    TESForm* actor = self_14033eee0 ? (self_14033eee0->formType == FormType::kActorCharacter ? self_14033eee0 : nullptr) : nullptr;  // src: GUESS (medium)  only the tagged kind 0x3E
+    if (actor && Actor_IsFleeing((char*)actor))
+        *outValue = 1.0;
+    // per-thread flag: console script running
+    if (tls_flag_600)
         ((ConsoleLog*)g_pConsoleLog)->PrintLine(str_IsFleeingF, *outValue);
     return 1;
 }

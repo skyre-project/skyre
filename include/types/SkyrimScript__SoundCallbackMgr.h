@@ -33,7 +33,7 @@ struct SkyrimScript__SoundCallbackMgr : public BSTSingletonSDM {
     uint8_t unk0C[20];                        // 0C  std::uint8_t [0x14]
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD SkyrimScript__SoundCallbackMgr* Destruct_1409ce300(char flags /* src: GUESS (medium) (bit 0 selects the free path) */); // sub_1409ce300
+    __declspec(noinline) SkyrimScript__SoundCallbackMgr* Destruct_1409ce300(unsigned int flags /* src: GUESS (medium) (bit 0 selects the free path) */) noexcept; // sub_1409ce300
     SKD_METHOD bool WaitForSoundFinished(unsigned key /* src: GUESS (medium) */, int tag /* src: GUESS (low) */, BSScript__Internal__VirtualMachine* owner /* src: GUESS (low) */); // sub_1409cd360
     SKD_METHOD long long LoadGame(BSMemStorage* stream /* src: GUESS (medium) */); // sub_1409cd720
     SKD_METHOD SkyrimScript__SoundCallbackMgr* SoundCallbackMgr(); // sub_1409cd2c0

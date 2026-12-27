@@ -834,6 +834,7 @@ unsigned char TESObjectREFR::AddMasterParticleAddonNodes(NiNode* self /* src: GU
 // the looked-up record (sub_1401ba9d0(DAT_14219ded8, this->+0x12c)) has bit0 at +0x7a, sets bit0 of +0xf4. Then recurses into each child
 // (array +0x118, count ushort +0x122) via child->vfunc[0x18](), OR-ing results. Returns whether anything was flagged.
 // static
+// body: MUDCRAB (unmapped/support/NiNode_2e5f10.cpp)
 unsigned char TESObjectREFR::RemoveMasterParticleAddonNodes(NiNode* apNode /* name src: FO4_PDB */) {
     SKD_FN(1402e5f10);
     if (!apNode) return 0;
@@ -850,16 +851,12 @@ unsigned char TESObjectREFR::RemoveMasterParticleAddonNodes(NiNode* apNode /* na
         }
         typeNode = (Struct_1402e5f10_typeNode*)typeNode->unk08;
     }
-    unsigned index = 0;  // src: GUESS (high) -- loop index over child array
-    if (apNode->children.freeIdx != 0) {
-        do {
+    for (unsigned int index = 0; index < apNode->children.freeIdx; ++index) {
             Struct_1402e5f10_entry* entry = (Struct_1402e5f10_entry*)((char**)apNode->children.data)[index];  // src: GUESS (medium) -- child slot
             if (entry) {
                 TESObjectREFR* child = ((TESObjectREFR * (*)(void*))(*(const NiObject_vtbl**)entry)->AsNode)(entry);  // src: GUESS (medium)
-                if (child) flagged |= sub_1402e5f10((NiNode*)child);  // src: GUESS (low)
+                if (child) flagged |= RemoveMasterParticleAddonNodes((NiNode*)child);  // src: GUESS (low)
             }
-            index++;
-        } while (index < apNode->children.freeIdx);
     }
     return flagged;  // src: GUESS (low)
 }
@@ -919,19 +916,18 @@ void TESObjectREFR::DropAddOn3DReplacement(long long* source /* src: GUESS (medi
 // sub_1402e9e40 -- "is this ref considered distant/disabled": true when flag 0x8000 is set on the
 // ref or on its base (+0x40, bit 15); otherwise false if the ref is type 0x3e or its base's
 // virtual(+0x210) says so; else true when sub_140277a80(base) > 700.0.
+// body: MUDCRAB (unmapped/support/Owner2e9e40_2e9e40.cpp)
 bool TESObjectREFR::Is3DHighPriority() {
     SKD_FN(1402e9e40);
     Ref* self = (Ref*)this;
-    bool r = false;
-    if (self->flags & 0x8000) return true;
-    Form* base = self->base;
-    if (base != 0 && base->b15()) return true;
-    Ref* t = (self->unk1A == 0x3e) ? self : 0;
-    if (t == 0 && (base == 0 || !((TESObject*)base)->IsMarker())) {
-        if (TESBoundObject_GetBoundSize(self->base) > 700.0f) r = true;
-        return r;
+    bool result = false;
+    if ((self->flags & 0x8000) || (self->base && self->base->b15()))
+        result = true;
+    if (!result && !(self->unk1A == 0x3e ? self : 0) && !(self->base && ((TESObject*)self->base)->IsMarker())) {
+        if (TESBoundObject_GetBoundSize(self->base) > 700.0f)
+            result = true;
     }
-    return r;
+    return result;
 }
 
 // sub_1402ebce0  name: TESObjectREFR::Get3D2  // src: COMMONLIB (vtable slot 0x70: virtual NiAVObject* Get3D2() const)

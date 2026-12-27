@@ -25,8 +25,8 @@ struct CombatPath;
 extern "C" void sub_1408ddef0(void* self, BGSSaveGameBuffer* arg);
 extern "C" void CombatPath_Queue(void* self);  // 1408d8fd0
 extern "C" void CombatPathRequest_CombatPathingRequestAdapter_LoadGame(void* self, BGSLoadGameBuffer* r);  // 1408ddb60
-extern "C" void CombatPath_dtor_d8c20(CombatPath* p1, void* p2, void* p3, void* p4);  // 1408d8c20
-extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
+extern "C" void CombatPath_dtor_d8c20(CombatPath* p1, void* p2, void* p3, void* p4) throw(...);  // 1408d8c20
+extern "C" void operator_delete_sized(void* block, unsigned long long size) throw(...);  // 1415a743c
 extern "C" void CombatPathT_Save(void* self, BGSSaveGameBuffer* w);  // 1408dbf70
 extern "C" void CombatPathDestinationRef_LoadGame(void* self, BGSLoadGameBuffer* r);  // 1408dbfe0
 extern "C" void CombatPath_Start(void* p);  // 1408d9000
@@ -44,52 +44,63 @@ void CombatPathT_Flight_Ref::SaveGame_1408ea870(BGSSaveGameBuffer* writer /* src
 }
 // sub_1408ea8b0  name: CombatPathT<CombatPathRequestFlight,CombatPathDestinationRef>::LoadGame  // src: LE_MAP (by vtable slot, confidence: high: slot 0x4 of CombatObject; the LE vtable of the class has the same number of slots and this function there; 48 of 48 other sourced functions in this slot have the name)
 // sub_1408ea8b0: init helper chain on a1+0x38/+0x48; if state at +0x14 == 6, call sub_1408d8fd0.
-void* CombatPathT_Flight_Ref::LoadGame_1408ea8b0(BGSLoadGameBuffer* r /* src: GUESS (low) */) {
+// body: MUDCRAB (unmapped/support/Function_8ea8b0.cpp)
+void CombatPathT_Flight_Ref::LoadGame_1408ea8b0(BGSLoadGameBuffer* r /* src: GUESS (low) */) {
     SKD_FN(1408ea8b0);
     ((CombatPath*)this)->CombatPath::LoadGame(r);  // CombatPath::LoadGame
     CombatPathRequest_CombatPathingRequestAdapter_LoadGame(&this->request, r);
     CombatPathDestinationRef_LoadGame(&this->destination, r);
     if ((int)this->state == 6) {  // state read as int, not the uchar[4] member
         CombatPath_Queue(this);
-        return nullptr;
     }
-    return nullptr;
 }
 // sub_1408ea900  name: CombatPathT<CombatPathRequestFlight,CombatPathDestinationRef>::UpdateDestination  // src: LE_MAP (by vtable slot, confidence: high: slot 0x6 of CombatPath; the LE vtable of the class has the same number of slots and this function there; 4 of 4 other sourced functions in this slot have the name)
 // sub_1408ea900: dispatch on sub_1408dbeb0 result; state 0 sets field +0x14 = 5, state 1 runs cleanup and tail-calls sub_1408d9000.
-char CombatPathT_Flight_Ref::Update() {
+void CombatPathT_Flight_Ref::Update() {
     SKD_FN(1408ea900);
-    CombatPathT_Flight_Ref* self /* src: GUESS (high) */ = this;
-    // Offsets are in ints: self[5] is the +0x14 state field, self + 0x12 is +0x48.
-    int branch = CombatPathDestinationRef_Update((CombatPath*)&self->destination, self) - 1;  // src: GUESS (medium) (result minus 1 selects the branch)
-    if (branch) {
-        if (branch == 1) {
-            sub_1408da4d0(self);
-            CombatPath_Start(self);  // CombatPath::Start, tail call
-        }
-    } else {
-        self->state = 5;  // +0x14 state field
+    switch (CombatPathDestinationRef_Update((CombatPath*)&this->destination, this)) {
+    case 1:
+        this->state = 5;
+        break;
+    case 2:
+        sub_1408da4d0(this);
+        CombatPath_Start(this);  // CombatPath::Start
+        break;
     }
-    return branch;
 }
+namespace {
+// the parts of a CombatPathT that its destructor releases: the path base and the reference to the request at 0x38
+struct CombatPathDtorBase {
+    unsigned char unk00[0x38];
+    ~CombatPathDtorBase() { ((void (*)(unsigned long long*))CombatPath_dtor_d8c20)((unsigned long long*)this); }
+};
+struct CombatPathRequestRef {
+    NiRefObject* object;
+    ~CombatPathRequestRef() {
+        NiRefObject* held = object;
+        if (held && _InterlockedExchangeAdd((volatile long*)&held->_refCount, -1) == 1)
+            ((PolymorphicObject*)held)->DeletingDtor(1);
+    }
+};
+struct FlightRefPathDtor : CombatPathDtorBase {
+    CombatPathRequestRef request;
+    ~FlightRefPathDtor() {
+        *(void**)this = CombatPathT_CombatPathRequestFlight_CombatPathDestinationRef_vftable;
+        ((CombatPath*)this)->Stop();
+    }
+};
+// the class's operator delete
+inline void DeleteFlightRefPath(void* object) noexcept { operator_delete_sized(object, 0x78); }
+}
+
 // sub_1408ea9c0  name: CombatPathT<CombatPathRequestFlight,CombatPathDestinationRef>::`scalar deleting destructor'  // src: LE_MAP (??_G?$CombatPathT@VCombatPathRequestFlight@@VCombatPathDestinationRef@@@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$CombatPathT@VCombatPathRequestFlight@@VCombatPathDestinationRef@@)
 // CombatPathT<CombatPathRequestFlight,CombatPathDestinationRef> dtor (+optional delete when a2&1)
-long long CombatPathT_Flight_Ref::Destruct_1408ea9c0(char flags /* src: GUESS (medium) */) {
+// body: MUDCRAB (leaves/RefPathDeletingDtor.cpp)
+long long CombatPathT_Flight_Ref::Destruct_1408ea9c0(unsigned int flags /* src: GUESS (medium) */) throw(...) {
     SKD_FN(1408ea9c0);
-    try {
-        // reset to the CombatPathT vtable before running base-class cleanup
-        (*(void**)this) = CombatPathT_CombatPathRequestFlight_CombatPathDestinationRef_vftable;
-        ((CombatPath*)this)->Stop();
-        NiRefObject* refHolder = (NiRefObject*)(*(char**)((long long)this + 0x38));  // src: GUESS (low)
-        // drop the held reference; destroy the holder when this was the last one
-        if (refHolder && _InterlockedExchangeAdd((volatile long*)&refHolder->_refCount, -1) == 1)
-            ((PolymorphicObject*)refHolder)->DeletingDtor(1);
-        ((void (*)(unsigned long long*))CombatPath_dtor_d8c20)((unsigned long long*)this);
-        // flags bit 0 requests freeing the object itself
-        if ((flags & 1) != 0)
-            operator_delete_sized(this, 0x78);
-        return ((long long)this);
-    } catch (...) {
-        throw;
-    }
+    ((FlightRefPathDtor*)this)->~FlightRefPathDtor();
+    // bit 0 requests freeing the object itself
+    if (flags & 1)
+        DeleteFlightRefPath(this);
+    return (long long)this;
 }

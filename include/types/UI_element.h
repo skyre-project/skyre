@@ -36,7 +36,7 @@ struct UI_element {
     virtual ~UI_element();                       // slot 000
     virtual void vf1();                                 // slot 001  signature unknown
     virtual int64_t vf2();                              // slot 002  signature: slot_sigs.csv (VCR2 GUESS: 2 raw call site(s) agree (arity, argument kinds); 45 retail implementation(s) read no more)
-    virtual void vf3();                                 // slot 003  signature unknown
+    virtual void vf3(float a2);                         // slot 003
     virtual uint8_t vf4(void* a2, void* a3);            // slot 004  signature: slot_sigs.csv (VCR2 GUESS: 4 raw call site(s) agree (arity, argument kinds); 35 retail implementation(s) read no more)
     virtual void vf5();                                 // slot 005  signature unknown
     virtual void vf6(bool a2);                          // slot 006  signature: slot_sigs.csv (VCR2 GUESS: 2 raw call site(s) agree (arity, argument kinds); 4 retail implementation(s) read no more)
@@ -74,7 +74,7 @@ struct UI_element {
     SKD_METHOD void sub_1415e7590(uint64_t value /* src: GUESS (medium) */); // sub_1415e7590
     SKD_METHOD void SetParent(char* parent__p /* src: GUESS (high) */); // sub_1415e7620
     SKD_METHOD char sub_1415e7780(float* point /* src: GUESS (medium) */, Struct_1415e7780* hitOut /* src: GUESS (medium) */); // sub_1415e7780
-    SKD_METHOD unsigned __int64 sub_1415e7870(float value /* src: GUESS (low) */); // sub_1415e7870
+    SKD_METHOD void sub_1415e7870(float value /* src: GUESS (low) */); // sub_1415e7870
     SKD_METHOD void SetButton3(unsigned long long b);   // sub_14160ac30
     SKD_METHOD void MoveCenterTo(float x /* src: GUESS (high) */, float y /* src: GUESS (high) */); // sub_1415e76d0
     SKD_METHOD void Draw();                             // sub_1415e78e0

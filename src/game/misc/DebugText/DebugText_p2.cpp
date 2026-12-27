@@ -142,9 +142,9 @@ static_assert(sizeof(Struct_1411789d0_vtbl) == 0xF8, "Struct_1411789d0_vtbl layo
 extern "C" char* DAT_14369b060;
 extern "C" void* DAT_143275ae0;
 extern "C" const float dword_141B5BE14;
-extern "C" __int64 BSScaleformManager_GetTextManager(char* a1, __int64* a2);  // 141170350
+extern "C" __int64 BSScaleformManager_GetTextManager(char* a1, __int64* a2) throw(...);  // 141170350
 extern "C" float* MeasureTextExtents(char* a1, float* a2, unsigned long long* a3, float a4, char* a5);  // 141182710
-extern "C" void GRefCountNTSImpl_Release(void* self);  // 140cf3270
+extern "C" void GRefCountNTSImpl_Release(void* self) throw(...);  // 140cf3270
 namespace {
 // Scope guard: releases the held handle on exit.
 struct HandleGuard {  // src: GUESS (medium)
@@ -321,7 +321,7 @@ extern "C" unsigned char DAT_14333fdd0;
 extern "C" float DAT_14333c57c;
 struct BSScaleformManager;
 extern "C" char DAT_141a9be60[];
-extern "C" float* MeasureTextExtent(void* self, void* out, const void* p3, float p4, const void* p5);
+extern "C" float* MeasureTextExtent(void* self, void* out, const void* p3, float p4, const void* p5) throw(...);
 namespace {
 // Struct_141178fa0_entry_unk00: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_141178fa0_entry::unk00; class not known)
 struct Struct_141178fa0_entry_unk00 {
@@ -884,29 +884,33 @@ long long DebugText::Free() {
     return ret;  // src: GUESS (low)
 }
 
+namespace {
+// a counted reference to the text object, released at the end of the scope
+struct TextRef_11787e0 {
+    void* object;
+    TextRef_11787e0() : object(0) {}
+    ~TextRef_11787e0() {
+        if (object)
+            GRefCountNTSImpl_Release(object);
+    }
+};
+}
+
 // sub_1411787e0  name: DebugText::GetDebugTextFontHeight  // src: LE_MAP (?GetDebugTextFontHeight@DebugText@@SAMXZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // Lazily caches a float obtained via sub_141182970 (out-param float at +4) and returns it.
 // static
-float DebugText::GetDebugTextFontHeight() {
+// body: MUDCRAB (unmapped/support/FreeFunction_11787e0.cpp)
+float DebugText::GetDebugTextFontHeight() throw(...) {
     SKD_FN(1411787e0);
-    try {
-        if (g_DebugText_flag)
-            return DebugText_fFontHeight;
-        Opaque_1411787e0_owner* owner = 0;  // src: GUESS (low) object returned by sub_141170350
-        ((long long (*)(void* self, void* out))BSScaleformManager_GetTextManager)((*(BSScaleformManager**)&BSScaleformManager_pInstance), &owner);
+    if (!g_DebugText_flag) {
+        TextRef_11787e0 owner;  // src: GUESS (low) object returned by sub_141170350
+        ((long long (*)(void* self, void* out))BSScaleformManager_GetTextManager)((*(BSScaleformManager**)&BSScaleformManager_pInstance), &owner.object);
         float pair[2];  // src: GUESS (medium) out-param pair, value read from pair[1]
-        MeasureTextExtent(owner, pair, str_Test, 0.0f, nullptr);
-        float value = pair[1];  // src: GUESS (high) value read from out-param slot +4
-        DebugText_fFontHeight = value;
+        MeasureTextExtent(owner.object, pair, str_Test, 0.0f, nullptr);
+        DebugText_fFontHeight = pair[1];  // src: GUESS (high) value read from out-param slot +4
         g_DebugText_flag = 1;
-        if (owner) {
-            GRefCountNTSImpl_Release(owner);
-            return DebugText_fFontHeight;
-        }
-        return value;  // src: GUESS (low)
-    } catch (...) {
-        throw;
     }
+    return DebugText_fFontHeight;
 }
 
 // sub_141178fa0  name: DebugText::Print  // src: LE_MAP (?Print@DebugText@@QAEHPBDH@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)

@@ -50,9 +50,9 @@ struct CombatPathT_Flight_Ref : public CombatPathT {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void SaveGame_1408ea870(BGSSaveGameBuffer* writer /* src: GUESS (medium) */); // sub_1408ea870
-    SKD_METHOD void* LoadGame_1408ea8b0(BGSLoadGameBuffer* r /* src: GUESS (low) */); // sub_1408ea8b0
-    SKD_METHOD char Update();                           // sub_1408ea900
-    SKD_METHOD long long Destruct_1408ea9c0(char flags /* src: GUESS (medium) */); // sub_1408ea9c0
+    SKD_METHOD void LoadGame_1408ea8b0(BGSLoadGameBuffer* r /* src: GUESS (low) */); // sub_1408ea8b0
+    SKD_METHOD void Update();                           // sub_1408ea900
+    __declspec(noinline) long long Destruct_1408ea9c0(unsigned int flags /* src: GUESS (medium) */) throw(...); // sub_1408ea9c0
 };
 
 static_assert(sizeof(CombatPathT_Flight_Ref) == 0x78, "CombatPathT_Flight_Ref layout");

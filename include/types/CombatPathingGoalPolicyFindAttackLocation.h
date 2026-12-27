@@ -7,7 +7,7 @@
 #include "skd.h"
 
 struct CombatPathingGoalPolicyFindAttackLocation {
-    SKD_METHOD void Destruct_140891cd0();               // sub_140891cd0
+    __declspec(noinline) void Destruct_140891cd0() noexcept;               // sub_140891cd0
     static SKD_METHOD int GetClassType();               // sub_1408928e0
     SKD_METHOD int CalculateKey(float* posB /* src: GUESS (low) */); // sub_14088f240
 

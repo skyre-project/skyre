@@ -244,18 +244,26 @@ bool NiBezPosKey::Insert(float keyT /* src: GUESS (medium) */, void* arrPtr__p, 
     return true;
 }
 
+namespace {
+// three floats with value arithmetic
+struct Vec3_140f8efc0 {
+    float x, y, z;
+    Vec3_140f8efc0() {}
+    Vec3_140f8efc0(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
+    Vec3_140f8efc0& operator=(const Vec3_140f8efc0& o) { x = o.x; y = o.y; z = o.z; return *this; }
+    Vec3_140f8efc0 operator+(const Vec3_140f8efc0& o) const { return Vec3_140f8efc0(x + o.x, y + o.y, z + o.z); }
+    Vec3_140f8efc0 operator*(float f) const { return Vec3_140f8efc0(x * f, y * f, z * f); }
+};
+}
+
 // sub_140f8efc0  name: NiBezPosKey::InterpolateD1  // src: FO4_PDB (order: between 140f8ef40 and 140f8f050; position, no other candidate close, 2 direct neighbours paired; FO4 size 153, here 135)
 // Cubic segment first derivative at t (xmm0): out = (2*c1 + 3t*c2)*t + c0, 3 floats.
 // static
+// body: MUDCRAB (gamebryo/nianimation/NiBezPosKey_f8efc0.cpp)
 void NiBezPosKey::InterpolateD1(float t /* src: GUESS (high) */, float* coeffs /* src: GUESS (medium) */, s64 reserved /* src: GUESS (low) */, float* out /* src: GUESS (high) */) {
     SKD_FN(140f8efc0);
-    float k = t * *(float*)kFloat_3_copy2;  // src: GUESS (medium) (3t factor from global constant)
-    float x = ((coeffs[10] + coeffs[10]) + k * coeffs[13]) * t + coeffs[7];  // src: GUESS (medium) (x component)
-    float y = ((coeffs[11] + coeffs[11]) + k * coeffs[14]) * t + coeffs[8];  // src: GUESS (medium) (y component)
-    float z = ((coeffs[12] + coeffs[12]) + k * coeffs[15]) * t + coeffs[9];  // src: GUESS (medium) (z component)
-    out[0] = x;
-    out[1] = y;
-    out[2] = z;
+    const Vec3_140f8efc0* key = (const Vec3_140f8efc0*)(coeffs + 7);  // outgoing, quadratic, cubic
+    *(Vec3_140f8efc0*)out = (key[1] * 2.0f + key[2] * (t * 3.0f)) * t + key[0];
 }
 
 // sub_140f8f050  name: NiBezPosKey::InterpolateD2  // src: FO4_PDB (order: between 140f8ef40 and 140f8f0b0; position, same number of functions between, several like it, taken in order, 2 direct neighbours paired; FO4 size 113, here 89)

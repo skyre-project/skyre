@@ -131,7 +131,7 @@ extern "C" char DAT_14195c818[];
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void CombatPathingRequest_ctor_87c50(void* self, void* other);  // 140887c50
 extern "C" char DAT_14195c7a8[];
-extern "C" void operator_delete_sized(void* self, unsigned int size);  // 1415a743c
+extern "C" void operator_delete_sized(void* self, unsigned int size) throw(...);  // 1415a743c
 
 // sub_140893e90  name: CombatPathT<CombatPathRequestGeneric<CombatPathingGoalPolicyFlankDistant,CombatPathingSearchPolicyStandard>,CombatPathDestinationLocation>::SaveGame  // src: LE_MAP (?SaveGame@?$CombatPathT@V?$CombatPathRequestGeneric@VCombatPathingGoalPolicyFlankDistant@@VCombatPathingSearchPolicyStandard@@@@VCombatPathDestinationLocation@@@@UBEXPAVBGSSaveGameBuffer@@@Z, matched by vtable slot 0x3 of ?$CombatPathT@V?$CombatPathRequestGeneric@VCombatPathingGoalPolicyFlankDistant@@VCombatPathingSearchPolicyStandard@@@@VCombatPathDestinationLocation@@)
 long long CombatPathT_Generic_FlankDistant_Standard_Location::SaveGame_140893e90(BGSSaveGameBuffer* buf /* src: GUESS (medium) */) {
@@ -314,18 +314,40 @@ void* CombatPathT_Generic_FlankDistant_Standard_Location::CopyOnWriteRequest() {
         ((PolymorphicObject*)previous)->DeletingDtor(1);
     return this->request;
 }
+#include "types/NiRefObject.h"
+extern "C" void CombatPath_dtor_d8c20(void* path) throw(...);  // 1408d8c20
+namespace {
+// the parts of a CombatPathT that its destructor releases: the path base and the reference to the request at 0x38
+struct CombatPathDtorBase {
+    unsigned char unk00[0x38];
+    ~CombatPathDtorBase() { CombatPath_dtor_d8c20(this); }
+};
+struct CombatPathRequestRef {
+    NiRefObject* object;
+    ~CombatPathRequestRef() {
+        NiRefObject* held = object;
+        if (held && _InterlockedExchangeAdd((volatile long*)&held->_refCount, -1) == 1)
+            ((PolymorphicObject*)held)->DeletingDtor(1);
+    }
+};
+struct FlankPathDtor : CombatPathDtorBase {
+    CombatPathRequestRef request;
+    ~FlankPathDtor() {
+        *(void**)this = CombatPathT_CombatPathingGoalPolicyFlankDistant_CombatPathingSearchPolicyStand_vftable;
+        ((CombatPath*)this)->Stop();
+    }
+};
+// the class's operator delete
+inline void DeleteFlankPath(void* object) noexcept { operator_delete_sized(object, 0x98); }
+}
+
 // sub_140894490  name: CombatPathT<CombatPathRequestGeneric<CombatPathingGoalPolicyFlankDistant,CombatPathingSearchPolicyStandard>,CombatPathDestinationLocation>::`scalar deleting destructor'  // src: LE_MAP (??_G?$CombatPathT@V?$CombatPathRequestGeneric@VCombatPathingGoalPolicyFlankDistant@@VCombatPathingSearchPolicyStandard@@@@VCombatPathDestinationLocation@@@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$CombatPathT@V?$CombatPathRequestGeneric@VCombatPathingGoalPolicyFlankDistant@@VCombatPathingSearchPolicyStandard@@@@VCombatPathDestinationLocation@@)
-long long* CombatPathT_Generic_FlankDistant_Standard_Location::Destruct_140894490(char flags /* src: GUESS (medium) */) {
+// body: MUDCRAB (leaves/RefPathDeletingDtor.cpp)
+long long* CombatPathT_Generic_FlankDistant_Standard_Location::Destruct_140894490(unsigned int flags /* src: GUESS (medium) */) throw(...) {
     SKD_FN(140894490);
-    (*(void**)this) = CombatPathT_CombatPathingGoalPolicyFlankDistant_CombatPathingSearchPolicyStand_vftable;
-    ((CombatPath*)this)->Stop();
-    long long refHolder = (long long)((CombatPathT*)this)->request;  // src: GUESS (medium)
-    // Drop the held reference; free the holder when the count reaches zero
-    if (refHolder && _InterlockedExchangeAdd((volatile long*)&((Struct_CombatPathT_request*)refHolder)->unk08, -1) == 1)
-        ((PolymorphicObject*)refHolder)->DeletingDtor(1);
-    ((CombatPath*)this)->Destruct(0, 0, 0);
-    // Bit 0 requests freeing the object itself (sized delete, 0x98 bytes)
-    if ((flags & 1) != 0)
-        operator_delete_sized(this, 0x98);
-    return ((long long*)this);
+    ((FlankPathDtor*)this)->~FlankPathDtor();
+    // bit 0 requests freeing the object itself
+    if (flags & 1)
+        DeleteFlankPath(this);
+    return (long long*)this;
 }

@@ -58,7 +58,7 @@ struct NiStream {
     virtual SKD_METHOD char RegisterSaveObject(NiObject* key /* src: GUESS (medium) */); // slot 009  sub_140ee4da0
     virtual bool ChangeObject(NiObject* object);        // slot 00A
     virtual uint32_t GetLinkIDFromObject(NiObject* object); // slot 00B
-    virtual SKD_METHOD long long SaveLinkID(NiObject* a_object /* src: GUESS (high) */); // slot 00C  sub_14019e930
+    virtual SKD_METHOD void SaveLinkID(NiObject* a_object /* src: GUESS (high) */); // slot 00C  sub_14019e930
     virtual bool LoadHeader();                          // slot 00D
     virtual void SaveHeader();                          // slot 00E
     virtual bool LoadStream();                          // slot 00F

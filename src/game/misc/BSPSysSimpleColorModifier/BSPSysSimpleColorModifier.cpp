@@ -86,7 +86,7 @@ struct BSPSysSimpleColorModifier_14157cd10 {
     }
 };
 }
-extern "C" __int64 NiColorA_LoadBinary_f31c0(void* a, NiStream* b);  // 140ef31c0
+extern "C" void NiColorA_LoadBinary_f31c0(void* a, NiStream* b);  // 140ef31c0
 typedef int (*XferFn)(void* self, void* data, int size, int* pSize, int flag);
 extern "C" void NiColorA_SaveBinary_f32b0(void* a, NiStream* b);  // 140ef32b0
 extern "C" bool NiColorA_IsEqual(void* a, void* b);  // 14155aec0

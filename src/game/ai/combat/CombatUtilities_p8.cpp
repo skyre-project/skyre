@@ -17,7 +17,7 @@
 #include "types/bhkSerializable.h"
 #include <xmmintrin.h>
 #include "global_names.h"  // global names
-extern "C" void CombatUtilities_GetAngleToProjectedPoint(float* out, float* from, float* to);
+
 extern "C" float Actor_GetAimHeading(void*);
 extern "C" float Actor_GetAimLooking(void*);
 static __forceinline float AngDiff(float angle /* src: GUESS (medium) */, float reference /* src: GUESS (medium) */) {
@@ -74,29 +74,54 @@ struct HkGuard {
 };
 }
 
+namespace {
+// angle brought into 0..2pi
+inline float WrapAim_867f80(float angle) {
+    while (angle < 0.0f) angle += 6.2831855f;
+    while (angle > 6.2831855f) angle -= 6.2831855f;
+    return angle;
+}
+// shortest difference between an angle and the current one
+inline float AimDelta_867f80(float angle, float current) {
+    float delta = angle - current;
+    if (delta != 0.0f) {
+        if (delta < 0.0f) {
+            if (delta <= -3.1415927f) delta += 6.2831855f;
+        } else if (delta > 3.1415927f) {
+            delta = 6.2831855f - delta;
+        }
+    }
+    return delta;
+}
+struct Point_867f80 {
+    float x, y, z;
+    Point_867f80(const float* point) : x(point[0]), y(point[1]), z(point[2]) {}
+    Point_867f80(const Point_867f80& point) : x(point.x), y(point.y), z(point.z) {}
+};
+}
+// the two points are passed by value
+extern "C" void CombatUtilities_GetAngleToProjectedPoint(float* angles, Point_867f80 from, Point_867f80 to);
+
 // sub_140867f80  name: CombatUtilities::IsTargetWithinFiringArc  // src: FO4_PDB (order: between 140866ea0 and 140868f20; position, no other candidate close, 1 direct neighbour paired; FO4 size 451, here 422)
 // sub_140867f80 -- angle-window test: computes yaw/pitch from two vectors (sub_140867050) and checks each
 // wrapped angular difference against half of a4 / a5 (a value >= 2*pi disables that test).
 // static
+// body: MUDCRAB (unmapped/support/PlayerCharacter_867f80.cpp)
 bool CombatUtilities::IsTargetWithinFiringArc(TESObjectREFR* self /* src: GUESS (low) */, float* from /* src: GUESS (medium) */, float* to /* src: GUESS (medium) */, float yawWindow /* src: GUESS (low) */, float pitchWindow /* src: GUESS (low) */) {
     SKD_FN(140867f80);
-    float toCopy[4];  // src: GUESS (medium)
-    float fromCopy[4];  // src: GUESS (medium)
     float angles[4];  // src: GUESS (medium)
-    toCopy[0] = to[0];
-    toCopy[1] = to[1];
-    toCopy[2] = to[2];
-    fromCopy[0] = from[0];
-    fromCopy[1] = from[1];
-    fromCopy[2] = from[2];
-    CombatUtilities_GetAngleToProjectedPoint(angles, fromCopy, toCopy);
+    CombatUtilities_GetAngleToProjectedPoint(angles, Point_867f80(from), Point_867f80(to));
     if (yawWindow < 6.2831855f) {
-        float yawDiff = AngDiff(angles[2], Actor_GetAimHeading(self));  // src: GUESS (medium)
+        const float heading = Actor_GetAimHeading(self);
+        const float yawDiff = AimDelta_867f80(WrapAim_867f80(angles[2]), heading);  // src: GUESS (medium)
         if (fabsf(yawDiff) > yawWindow * 0.5f) return false;
     }
-    if (pitchWindow >= 6.2831855f) return true;
-    float pitchDiff = AngDiff(angles[0], Actor_GetAimLooking(self));  // src: GUESS (medium)
-    return fabsf(pitchDiff) <= pitchWindow * 0.5f;
+    if (pitchWindow < 6.2831855f) {
+        const float looking = Actor_GetAimLooking(self);
+        const float pitchDiff = AimDelta_867f80(WrapAim_867f80(angles[0]), looking);  // src: GUESS (medium)
+        if (fabsf(pitchDiff) > pitchWindow * 0.5f) return false;
+    }
+    return true;
 }
 
 // sub_140868130  name: CombatUtilities::CalculateProjectileLOS  // src: FO4_PDB (?CalculateProjectileLOS@CombatUtilities@@SAPEAVNiAVObject@@PEAVActor@@PEAVBGSProjectile@@AEAVbhkPickData@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the LE pair found the same way)

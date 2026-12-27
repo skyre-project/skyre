@@ -130,7 +130,7 @@ struct NiCollisionData : public NiCollisionObject {
     SKD_METHOD long long Initialize(void* src /* src: GUESS (low) */);        // sub_140f23a20
     SKD_METHOD void UpdateWorldData();                  // sub_140f23db0
     SKD_METHOD NiCollisionData* Construct_140f242c0();  // sub_140f242c0
-    SKD_METHOD NiCollisionData* DeletingDtor(unsigned int freeMemory /* src: GUESS (medium) */);       // sub_140f24670
+    __declspec(noinline) NiCollisionData* DeletingDtor(unsigned int freeMemory /* src: GUESS (medium) */) noexcept;       // sub_140f24670
     SKD_METHOD long long CopyMembers(NiCollisionData* dst /* src: GUESS (medium) */, long long kCloning /* name src: FO4_PDB */ /* src: GUESS (low) */); // sub_140f23380
     SKD_METHOD void SetModelSpaceABV(void* collisionObject /* src: GUESS (medium) */);   // sub_140f23b00
     SKD_METHOD __int64 FindCollisionProcessing(NiCollisionContactRecord* kIntr /* name src: FO4_PDB */, unsigned int ePropagationMode1 /* name src: FO4_PDB */, unsigned int ePropagationMode2 /* name src: FO4_PDB */); // sub_140f23b90

@@ -512,6 +512,7 @@ void BSAnimGroupSequence::SaveGame(BGSSaveGameBuffer* buffer /* src: GUESS (medi
 
 // sub_140220d40  name: BSAnimGroupSequence::LoadBinary  // src: GUESS (confidence: medium) (reads timing fields sequentially from stream via LoadDataEndian; resets start/end to -FLT_MAX; condi)
 // sub_140220d40 -- deserialize sequence timing fields from a stream; derive end time for modes 1..3.
+// body: MUDCRAB (unmapped/support/NiControllerSequence_220d40.cpp)
 void BSAnimGroupSequence::LoadBinary_140220d40(BGSLoadGameBuffer* stream /* src: GUESS (medium) */, float base /* src: GUESS (low) */) {
     SKD_FN(140220d40);
     float t = 0.0f;  // src: GUESS (medium)
@@ -526,7 +527,7 @@ void BSAnimGroupSequence::LoadBinary_140220d40(BGSLoadGameBuffer* stream /* src:
     // 0xff7fffff is the bit pattern of -FLT_MAX, written as raw bits to the float fields
     *(unsigned*)&this->startTime = 0xff7fffff;
     *(unsigned*)&this->endTime = 0xff7fffff;
-    if (this->state - 1u < 3u)
+    if (this->state >= 1 && this->state <= 3)
         this->ComputeScaledTime(base + this->offset, true);
 }
 

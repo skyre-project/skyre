@@ -4,9 +4,9 @@
 #include "types/BSWin32SystemUtility.h"
 #include "global_names.h"  // global names
 extern "C" char DAT_14190b620[];
-extern "C" BSWin32SystemUtility* BSWin32SystemUtility_func(void);  // 141598ef0
+extern "C" BSWin32SystemUtility* BSWin32SystemUtility_func(void) throw(...);  // 141598ef0
 extern "C" void sub_141599520(void* a);
-extern "C" void sub_141599530(void* a);
+extern "C" void sub_141599530(void* a) throw(...);
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 
 // sub_140632b30  name: BGSSaveLoadRequest::BGSSaveLoadRequest  // src: GUESS (confidence: medium) (sets vtable, flags and id fields on self; returns self; called from save/load request paths)
@@ -44,20 +44,14 @@ void** bgs__saveload__Request::SaveOperationRequest() {
 
 // sub_140632bc0  name: bgs::saveload::Request::~Request  // src: EXE (RTTI bgs::saveload::Request; scalar deleting destructor slot 0 of vtbl_14190b620)
 // bgs::saveload::Request scalar deleting dtor: reset vptr, release helper, optional sized free (size 0x18).
-bgs__saveload__Request* bgs__saveload__Request::Destruct_140632bc0(char deleteFlags /* src: GUESS (medium) */) {
+bgs__saveload__Request* bgs__saveload__Request::Destruct_140632bc0(unsigned int deleteFlags /* src: GUESS (medium) */) noexcept {
     SKD_FN(140632bc0);
-    try {
-        *(void**)this = bgs_saveload_Request_vftable;
-        // bit 30 at +0xC marks a member that must be released via the global helper
-        if ((this->requestFlags & 0x40000000u) != 0) {
-            BSWin32SystemUtility* utility = BSWin32SystemUtility_func();  // src: GUESS (medium)
-            sub_141599530(utility);
-        }
-        // bit 0 of the flags requests the sized operator delete path
-        if (deleteFlags & 1)
-            operator_delete_sized(this, 0x18);
-    } catch (...) {
-        throw;
-    }
-    return this;  // src: GUESS (low)
+    *(void**)this = bgs_saveload_Request_vftable;
+    // bit 30 at +0xC marks a member that must be released via the global helper
+    if ((this->requestFlags & 0x40000000u) != 0)
+        sub_141599530(BSWin32SystemUtility_func());
+    // bit 0 of the flags requests the sized operator delete path
+    if (deleteFlags & 1)
+        operator_delete_sized(this, 0x18);
+    return this;
 }

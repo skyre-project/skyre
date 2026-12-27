@@ -46,7 +46,7 @@ struct BSResource__ArchiveStream : public BSResource__Stream {
     virtual void DoSeek() override;                     // slot 008  retail: sub_140ec6db0
     virtual bool DoGetName(void* dst) override;         // slot 00A  retail: sub_140ec6e70
     virtual void DoCreateAsync() override;              // slot 00B  retail: sub_140ec6ea0
-    virtual uint32_t DoGetSize();                       // slot 00C
+    virtual uint32_t DoGetSize() throw(...);                       // slot 00C
 
     // flat union member was: const BSResource__ArchiveStream_vtbl* vtbl;   // classhdr: vtable access
 
@@ -59,7 +59,7 @@ struct BSResource__ArchiveStream : public BSResource__Stream {
     SKD_METHOD void* DestroyBody();                     // sub_140ec6700
     SKD_METHOD void CompareExchange(int** out /* src: GUESS (medium) */); // sub_140ec6830
     SKD_METHOD unsigned int ReadLengthPrefixedString(long long* stream /* src: GUESS (medium) */); // sub_140ec6a10
-    SKD_METHOD unsigned ReadName();                     // sub_140ec6c60
+    __declspec(noinline) unsigned ReadName();                     // sub_140ec6c60
     SKD_METHOD unsigned Read(void* dst /* src: GUESS (medium) */, size_t n /* src: GUESS (medium) */, unsigned* outRead /* src: GUESS (medium) */); // sub_140ec6cf0
     SKD_METHOD int Seek(ptrdiff_t offset /* src: GUESS (high) */, int origin /* src: GUESS (high) */, long long* newPos /* src: GUESS (high) */); // sub_140ec6db0
     SKD_METHOD char TakeName(void* out /* src: GUESS (medium) */); // sub_140ec6e70

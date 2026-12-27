@@ -24,7 +24,7 @@ static_assert(sizeof(Struct_1410b7c50_cinfo) == 0x14, "Struct_1410b7c50_cinfo la
 }
 extern "C" char DAT_141a8ed38[];
 extern "C" int DAT_143338998;
-extern "C" void** bhkConstraint_dtor_91830(bhkConstraint* self);  // 141091830
+extern "C" void** bhkConstraint_dtor_91830(bhkConstraint* self) throw(...);  // 141091830
 extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
 extern "C" void sub_141092320(bhkRefObject* self, void* p);
 extern "C" volatile int DAT_14369ac98;
@@ -113,40 +113,67 @@ uint64_t bhkHingeLimitsConstraint::GetOrCreateCInfo(bool* outIsNull /* src: GUES
     return (uint64_t)this->serializable;
 }
 
+extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+namespace {
+// sets the thread's allocation tag for a scope
+struct AllocTagScope1410b7d40 {
+    unsigned int previous;
+    explicit AllocTagScope1410b7d40(unsigned int tag) : previous(core1_tlsAllocTag) { core1_tlsAllocTag = tag; }
+    ~AllocTagScope1410b7d40() { core1_tlsAllocTag = previous; }
+};
+// the polymorphic block that starts 8 bytes before the stored pointer
+struct ScrapElemTail1410b7d40 {
+    char unk00;
+};
+struct ScrapVtbl1410b7d40 {
+    virtual ~ScrapVtbl1410b7d40() throw(...);
+};
+struct ScrapElem1410b7d40 : ScrapVtbl1410b7d40, ScrapElemTail1410b7d40 {};
+}
+
 // sub_1410b7d40  name: bhkHingeLimitsConstraint::KillCinfo  // src: LE_MAP (by vtable slot, confidence: high: slot 0x2b of bhkSerializable; 4 of 4 other sourced functions in this slot have the name)
 // sub_1410b7d40: save TLS word +0x768, set 0x32; if flag and a1[0x18] set, virtual-release it, call mgr, clear slot; restore TLS word.
+// body: MUDCRAB (leaves/ScopedScrapDtor.cpp)
 void bhkHingeLimitsConstraint::KillCinfo(bool releaseSerializable /* src: GUESS (medium) */) {
     SKD_FN(1410b7d40);
-    ModuleTlsBlock** tlsArr = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (high) TLS array pointer
-    char* tlsBlock = (char*)tlsArr[g_tls_index];  // src: GUESS (medium) per-thread block
-    int* tagSlot = (int*)(tlsBlock + 0x768);  // src: GUESS (medium) saved word
-    TagScope_1410b7d40 tagScope(tagSlot, 0x32);  // src: GUESS (medium) RAII restore
+    AllocTagScope1410b7d40 tag(0x32);
     if (releaseSerializable) {
-        bhkSerializable* serializable = this->serializable;
+        ScrapElemTail1410b7d40* serializable = (ScrapElemTail1410b7d40*)this->serializable;
         if (serializable) {
-            char* serObj = (char*)serializable - 8;  // src: GUESS (medium) base of the serializable object
-            ((PolymorphicObject*)serObj)->DeletingDtor(0);
+            ScrapElem1410b7d40* block = static_cast<ScrapElem1410b7d40*>(serializable);
+            block->~ScrapElem1410b7d40();
             if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
                 MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-            ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr);  // src: GUESS (medium) memory heap
-            heap->Deallocate((unsigned long long)serObj);
+            MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr)->Deallocate((unsigned long long)block);
             this->serializable = nullptr;
         }
     }
 }
 
+namespace {
+// the base class part, destroyed after the class's own teardown
+struct Base10b8040 {
+    ~Base10b8040() { bhkConstraint_dtor_91830((bhkConstraint*)this); }
+};
+struct Object10b8040 : Base10b8040 {
+    ~Object10b8040() {
+        // vptr is reset to this class's vtable before the base dtor runs
+        (*(void**)this) = bhkHingeLimitsConstraint_vftable;
+        ((bhkSerializable*)this)->bhkSerializable::Kill();
+        --g_bhkHingeLimitsConstraint_count;
+    }
+};
+}
+
 // sub_1410b8040  name: bhkHingeLimitsConstraint::~bhkHingeLimitsConstraint  // src: FNV_XBOX_PDB (vtable slot 0x0 of bhkHingeLimitsConstraint, by order between named slots)
 // sub_1410b8040: scalar deleting dtor for bhkHingeLimitsConstraint (vptr store, base dtors, dec global, conditional free 0x20 bytes)
-bhkHingeLimitsConstraint* bhkHingeLimitsConstraint::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
+// body: MUDCRAB (unmapped/support/BhkHingeLimitsConstraint_10b8040.cpp)
+bhkHingeLimitsConstraint* bhkHingeLimitsConstraint::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) noexcept {
     SKD_FN(1410b8040);
-    // vptr is reset to this class's vtable before the base dtors run
-    (*(void**)this) = bhkHingeLimitsConstraint_vftable;
-    this->bhkSerializable::Kill();
-    --g_bhkHingeLimitsConstraint_count;
-    bhkConstraint_dtor_91830(this);
-    // bit 0 of flags: free the object (0x20 bytes)
-    if ((flags & 1) != 0)
-        operator_delete_sized(this, 0x20u);
+    ((Object10b8040*)this)->~Object10b8040();
+    // bit 0 of flags requests freeing the object (scalar deleting dtor)
+    if (flags & 1)
+        operator_delete_sized(this, 0x20);
     return this;
 }
 
@@ -175,28 +202,35 @@ bhkHingeLimitsConstraint* bhkHingeLimitsConstraint::Create_1410b7a80() {
     return (bhkHingeLimitsConstraint*)obj;  // src: GUESS (low)
 }
 
+extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+#include "game_heap_new.h"
+namespace {
+// sets the thread's allocation tag for a scope
+struct AllocTagScope1410b7e10 {
+    unsigned int previous;
+    explicit AllocTagScope1410b7e10(unsigned int tag) : previous(core1_tlsAllocTag) { core1_tlsAllocTag = tag; }
+    ~AllocTagScope1410b7e10() { core1_tlsAllocTag = previous; }
+};
+struct New1410b7e10 : GameHeapObject {
+    char bytes[0x20];
+    New1410b7e10() {
+        bhkHingeLimitsConstraint* self = (bhkHingeLimitsConstraint*)this;
+        self->Construct();
+        self->serializable = 0;
+        *(void**)self = bhkConstraint_vftable;
+        ++bhkConstraint_iCount;
+        *(void**)self = bhkHingeLimitsConstraint_vftable;
+        ++g_bhkHingeLimitsConstraint_count;
+    }
+};
+}
+
 // sub_1410b7e10  name: bhkHingeLimitsConstraint::Create  // src: GUESS (confidence: medium) (allocates 0x20 bytes via MemoryManager, runs bhkRefObject ctor, sets vtables, returns object or null)
 // sub_1410b7e10: TLS-tagged allocation of a bhkHingeLimitsConstraint (0x20 bytes), null if allocation fails.
 // static
+// body: MUDCRAB (leaves/EhContextCreateDerived6.cpp)
 bhkHingeLimitsConstraint* bhkHingeLimitsConstraint::Create_1410b7e10() {
     SKD_FN(1410b7e10);
-    unsigned tlsIndex = (*(int*)&g_tls_index);  // src: GUESS (medium) TLS slot index
-    char* tlsArray = (char*)__readgsqword(0x58);  // src: GUESS (medium) TEB ThreadLocalStoragePointer
-    int* tlsTag = (int*)(*(char**)(tlsArray + (unsigned long long)tlsIndex * 8) + 0x768);  // src: GUESS (low) per-thread tag word
-    TagScope_1410b7e10 scope(tlsTag);
-    bhkHingeLimitsConstraint* obj;  // src: GUESS (medium) new bhkHingeLimitsConstraint
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    obj = (bhkHingeLimitsConstraint*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);  // src: GUESS (low)
-    if (obj) {
-        obj->Construct();  // src: GUESS (low) base ctor
-        obj->serializable = nullptr;  // 0x18
-        (*(void**)obj) = bhkConstraint_vftable;  // vtable (0x00)
-        ++bhkConstraint_iCount;
-        (*(void**)obj) = bhkHingeLimitsConstraint_vftable;  // final vtable (0x00)
-        ++g_bhkHingeLimitsConstraint_count;
-    } else {
-        obj = nullptr;
-    }
-    return obj;  // src: GUESS (low)
+    AllocTagScope1410b7e10 tag(0x32);
+    return (bhkHingeLimitsConstraint*)(new New1410b7e10);
 }

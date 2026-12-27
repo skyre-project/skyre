@@ -80,7 +80,7 @@ struct BGSProcedureSleep : public BGSProcedureTyped {
     SKD_METHOD char* InitActorLocation(void** arContext /* name src: FO4_PDB */, BGSVisitProceduresInitActorLocation* arVisitor /* name src: FO4_PDB */); // sub_140486610
     SKD_METHOD long long Process(long long* arContext /* name src: FO4_PDB */); // sub_140486670
     SKD_METHOD BGSProcedureSleep* DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */);       // sub_140487cf0
-    static SKD_METHOD long long InitSDM();              // sub_140486700
+    static __declspec(noinline) void InitSDM();              // sub_140486700
 };
 
 static_assert(sizeof(BGSProcedureSleep) == 0x38, "BGSProcedureSleep layout");

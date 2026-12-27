@@ -8,9 +8,13 @@ extern "C" void* DAT_1431dfb70;
 extern "C" BGSSaveLoadManager* DAT_143223e60;  // class: BGSSaveLoadManager (te: singleton (methods retail calls on it + heap scan))
 extern "C" char DAT_141843e00[];
 
+// body: MUDCRAB (unmapped/support/Obj375570.cpp)
 extern "C" char sub_140375570() {
-    char statusBuf[24];  // src: GUESS (low) (scratch buffer filled by the cache dump)
+    struct {
+        unsigned long long unk00;
+        unsigned char unk08;
+    } statusBuf;  // src: GUESS (low) (scratch buffer filled by the cache dump)
     ConsoleLog_PrintLine(g_pConsoleLog, str_DisplaySaveLoadManagerCacheStatus);
-    SaveLoadManager_DumpSaveEntries(&pSaveLoadManager->loadedEntries, statusBuf);
+    SaveLoadManager_DumpSaveEntries(&pSaveLoadManager->loadedEntries, &statusBuf);
     return 1;
 }

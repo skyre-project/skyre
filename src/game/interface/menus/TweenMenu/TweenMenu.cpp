@@ -45,7 +45,7 @@ extern "C" char DAT_141981910[];
 extern "C" UIBlurManager* DAT_143230018;
 extern "C" void SendHUDMessage_PopHUDMode(const void* a);  // 1409350a0
 extern "C" void UIBlurManager_DecrementBlurCount(void* a);  // 14098caa0
-extern "C" long long sub_140988ea0(void* self);
+extern "C" void sub_140988ea0(void* self);
 extern "C" PlayerCamera* DAT_1431a5478;
 extern "C" void** DAT_143275ae0;
 extern "C" void crt_global_delete(void* block, int size);  // 141177a80

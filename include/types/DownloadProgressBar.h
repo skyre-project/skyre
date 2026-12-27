@@ -38,7 +38,7 @@ struct DownloadProgressBar : public UI_element {
     // virtual functions in retail slot order (implicit vtable pointer at 00)
     virtual ~DownloadProgressBar();              // slot 000
     virtual int64_t vf2() override;                     // slot 002  retail: sub_1415c3740
-    virtual void vf3() override;                        // slot 003  retail: sub_1415c3700
+    virtual void vf3(float a2) override;                 // slot 003  retail: sub_1415c3700
 
     // flat union member was: const DownloadProgressBar_vtbl* vtbl;         // classhdr: vtable access
 

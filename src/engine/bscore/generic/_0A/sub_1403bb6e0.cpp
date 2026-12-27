@@ -28,6 +28,7 @@ struct Struct_1403bb6e0_src {
 static_assert(sizeof(Struct_1403bb6e0_src) == 0x30, "Struct_1403bb6e0_src layout");
 }
 
+// body: MUDCRAB (unmapped/support/Obj3bb6e0.cpp)
 extern "C" void* sub_1403bb6e0(char* dst /* src: GUESS (medium) */, const char* src /* src: GUESS (medium) */) {
     ((Struct_1403bb6e0_dst*)dst)->unk24 = ((Struct_1403bb6e0_src*)src)->unk24;
     ((Struct_1403bb6e0_dst*)dst)->unk26 = ((Struct_1403bb6e0_src*)src)->unk26;
@@ -35,7 +36,7 @@ extern "C" void* sub_1403bb6e0(char* dst /* src: GUESS (medium) */, const char* 
 
     // clamp to uint16 range before truncating to an integer
     float value = *(const float*)&((Struct_1403bb6e0_src*)src)->unk2C;  // src: GUESS (low)
-    ((Struct_1403bb6e0_dst*)dst)->unk2A = _mm_cvtt_ss2si(_mm_min_ss(_mm_set_ss(value), _mm_set_ss(65535.0f)));
+    ((Struct_1403bb6e0_dst*)dst)->unk2A = (int)(value < 65535.0f ? value : 65535.0f);
 
     dst[0x00] = src[0x00];
     dst[0x12] = src[0x12];

@@ -41,7 +41,7 @@ struct UI_MarkdownText : public UI_element {
     // virtual functions in retail slot order (implicit vtable pointer at 00)
     virtual ~UI_MarkdownText();                  // slot 000
     virtual int64_t vf2() override;                     // slot 002  retail: sub_14160e910
-    virtual void vf3() override;                        // slot 003  retail: sub_14160eb40
+    virtual void vf3(float a2) override;                    // slot 003  retail: sub_14160eb40
     virtual void vf8(void* a2) override;                // slot 008  retail: sub_14160edf0
     virtual void vfA() override;                        // slot 00A  retail: sub_14160e9b0
 

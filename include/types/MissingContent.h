@@ -48,7 +48,7 @@ struct MissingContent : public UI_page {
     // virtual functions in retail slot order (implicit vtable pointer at 00)
     virtual ~MissingContent();                   // slot 000
     virtual int64_t vf2() override;                     // slot 002  retail: sub_141621720
-    virtual void vf3() override;                        // slot 003  retail: sub_1416214b0
+    virtual void vf3(float a2) override;                 // slot 003  retail: sub_1416214b0
 
     // flat union member was: const MissingContent_vtbl* vtbl;              // classhdr: vtable access
 

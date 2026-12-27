@@ -46,7 +46,7 @@ struct CraftingMenu : public IMenu {
     SKD_METHOD void Destruct();                         // sub_140916140
     SKD_METHOD CraftingMenu* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_14091d350
     static SKD_METHOD void QuitMenu();                  // sub_14091f930
-    static SKD_METHOD void* Create();                   // sub_140921c80
+    static __declspec(noinline) void* Create() throw(...);                   // sub_140921c80
 };
 
 static_assert(sizeof(CraftingMenu) == 0x38, "CraftingMenu layout");

@@ -51,7 +51,7 @@ struct OfflineLoadOrder : public UI_page {
     // virtual functions in retail slot order (implicit vtable pointer at 00)
     virtual ~OfflineLoadOrder();                 // slot 000
     virtual int64_t vf2() override;                     // slot 002  retail: sub_1415df400
-    virtual void vf3() override;                        // slot 003  retail: sub_1415df490
+    virtual void vf3(float a2) override;                 // slot 003  retail: sub_1415df490
     virtual uint8_t vf4(void* a2, void* a3) override;   // slot 004  retail: sub_1415def90
     virtual void vfE() override;                        // slot 00E  retail: sub_1415df0c0
     virtual void vfF() override;                        // slot 00F  retail: sub_1415dee80

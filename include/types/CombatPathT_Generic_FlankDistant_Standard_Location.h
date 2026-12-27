@@ -55,7 +55,7 @@ struct CombatPathT_Generic_FlankDistant_Standard_Location : public CombatPathT {
     SKD_METHOD unsigned int ResolveDestinationRef_1408941b0(); // sub_1408941b0
     SKD_METHOD void* SetPathingRequest();               // sub_140894220
     SKD_METHOD void* CopyOnWriteRequest();              // sub_140894340
-    SKD_METHOD long long* Destruct_140894490(char flags /* src: GUESS (medium) */); // sub_140894490
+    __declspec(noinline) long long* Destruct_140894490(unsigned int flags /* src: GUESS (medium) */) throw(...); // sub_140894490
 };
 
 static_assert(sizeof(CombatPathT_Generic_FlankDistant_Standard_Location) == 0x78, "CombatPathT_Generic_FlankDistant_Standard_Location layout");

@@ -3615,13 +3615,12 @@ long long PlayerCharacter::SendEvent(int formKey /* src: GUESS (low) */, int eve
 
 // sub_140762ac0  name: PlayerCharacter::SetPlayerRefPosition  // src: GUESS (confidence: medium) (looks up a global form key, casts to TESObjectREFR, forwards pos to SetPosition; called from HandleC)
 // sub_140762ac0: look up form by key, dynamic_cast to TESObjectREFR, forward to sub_1402f0ef0 if non-null.
+// body: MUDCRAB (unmapped/support/Obj762ac0.cpp)
 void PlayerCharacter::SetPlayerRefPosition() {
     SKD_FN(140762ac0);
-    const Actor* pos /* src: GUESS (medium) */ = (const Actor*)this;
-    TESForm* form = TESForm_GetFormByNumericID(iDragonOrbitMarkerReference);  // src: GUESS (medium)
-    TESObjectREFR* refr = (TESObjectREFR*)RTDynamicCast_a97da(form, 0, TESForm_TypeDescriptor, TESObjectREFR_TypeDescriptor, 0);  // src: GUESS (medium)
+    TESObjectREFR* const refr = (TESObjectREFR*)RTDynamicCast_a97da(TESForm_GetFormByNumericID(iDragonOrbitMarkerReference), 0, TESForm_TypeDescriptor, TESObjectREFR_TypeDescriptor, 0);
     if (refr)
-        TESObjectREFR_SetLocationOnReference(refr, (const float*)pos);
+        TESObjectREFR_SetLocationOnReference(refr, (const float*)this);
 }
 
 // sub_140762b20  name: PlayerCharacter::UpdateDistanceGatedState  // src: GUESS (confidence: low) (operates on player global; gates on 64-unit 4096 squared movement from stored position; calls GetMou)

@@ -61,22 +61,25 @@ long long BGSRefAlias::GetUniqueActorRef() {
 // sub_1406c0a60  name: BSTHashMap_Find  // src: GUESS (confidence: low) (CRC32 hashes the 64-bit key, masks it into buckets, walks chained nodes to a sentinel, returns the v)
 // Hash-table lookup: returns the value mapped to key a1 in the global bucket table, or 0 if absent.
 // self is used only as the 64-bit lookup key (its address), not as a BGSRefAlias object.
+// body: MUDCRAB (skyrim_shared/forms/Owner6c0a60.cpp)
 unsigned long long BGSRefAlias::sub_1406c0a60() {
     SKD_FN(1406c0a60);
-    u64 result = 0;  // src: GUESS (high)
-    unsigned hash;  // src: GUESS (medium) hash of key from sub_140ce25f0 (CRC32 SizeOf64)
-    BSCRC32_CRC_8Bytes(&hash, (unsigned long long)this);
+    u64 result = 0;
+    const unsigned long long key = (unsigned long long)this;
+    unsigned hash;
+    BSCRC32_CRC_8Bytes(&hash, key);
     if (g_BGSRefAlias_pScatterEntry_5) {
-        // 0x18-byte entries; bucket index is hash masked by (count - 1)
-        Struct_1406c0a60_node* node = &((Struct_1406c0a60_node*)g_BGSRefAlias_pScatterEntry_5)[(hash & (g_BGSRefAlias_int_4 - 1))];  // src: GUESS (medium)
+        const Struct_1406c0a60_node* node = &((Struct_1406c0a60_node*)g_BGSRefAlias_pScatterEntry_5)[(hash & (g_BGSRefAlias_int_4 - 1))];  // src: GUESS (medium)
         if (node->unk10) {
-            while (node->unk00 != (unsigned long long)this) {
-                node = node->unk10;
-                // end sentinel reached: key not present
-                if ((char*)node == (char*)g_BGSRefAlias_pScatterEntry_4)
-                    return 0;
-            }
-            return node->unk08;
+            bool found = false;
+            do {
+                if (node->unk00 == key) {
+                    result = node->unk08;
+                    found = true;
+                } else {
+                    node = node->unk10;
+                }
+            } while (!found && (char*)node != (char*)g_BGSRefAlias_pScatterEntry_4);
         }
     }
     return result;

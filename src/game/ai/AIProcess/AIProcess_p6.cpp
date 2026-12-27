@@ -1562,18 +1562,14 @@ bool AIProcess::FadeUpdate(Actor* apActor /* name src: FO4_PDB */, float afFadeD
 
 // sub_1406fe7c0  name: AIProcess::ClearScriptHeadTrackTarget  // src: LE_MAP (?ClearScriptHeadTrackTarget@AIProcess@@QAEX_N@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // sub_1406fe7c0: if this->+0x10 is set, call sub_14071dcf0((HighProcessData*)obj, 2, flag); if flag, store DAT_14209eb40 at obj->+0x160.
+// body: MUDCRAB (unmapped/support/Obj6fe7c0.cpp)
 void AIProcess::ClearScriptHeadTrackTarget(unsigned char flag /* src: GUESS (medium) */) {
     SKD_FN(1406fe7c0);
-    HighProcessData* high = this->high;
-    if (high) {
-        high->ClearHeadtrackTarget(2, flag);
-        if (flag) {
-            // high is reloaded after the call, since the callee may replace it
-            HighProcessData* highAfterCall = this->high;  // src: GUESS (low)
-            if (highAfterCall)
-                // raw 32-bit store; +0x160 is headTrackTargetTimer (float) but the bits are copied as an integer
-                *(unsigned int*)&highAfterCall->headTrackTargetTimer = fAIHoldDefaultHeadTrackTimer;
-        }
+    if (this->high) {
+        this->high->ClearHeadtrackTarget(2, flag);
+        // high is reloaded after the call, since the callee may replace it
+        if (flag && this->high)
+            this->high->headTrackTargetTimer = *(float*)&fAIHoldDefaultHeadTrackTimer;
     }
 }
 
