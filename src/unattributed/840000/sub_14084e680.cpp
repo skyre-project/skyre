@@ -15,32 +15,22 @@ struct Struct_14084e680_tlsBlock {
 static_assert(sizeof(Struct_14084e680_tlsBlock) == 0x2A10, "Struct_14084e680_tlsBlock layout");
 }
 
-extern "C" unsigned int BSCRC32_Hash(const char* s);  // 140854f50
+extern "C" unsigned int BSCRC32_Hash(const char* s) throw(...);  // 140854f50
 extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
 extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
-extern "C" unsigned CombatInventoryItemPotion_GetClassType();  // 1408505f0
-extern "C" unsigned CombatMagicCasterLight_GetObjectType_50a70();  // 140850a70
+extern "C" unsigned CombatInventoryItemPotion_GetClassType() throw(...);  // 1408505f0
+extern "C" unsigned CombatMagicCasterLight_GetObjectType_50a70() throw(...);  // 140850a70
 
 extern "C" int DAT_143254508;
 extern "C" unsigned DAT_143254504;
 extern "C" unsigned DAT_14369a278;
 extern "C" char DAT_14194fc50[];
 
-extern "C" unsigned int sub_14084e680() {
-    try {
-        ModuleTlsBlock** tlsSlots = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium) TLS array from gs:[58h]
-        Struct_14084e680_tlsBlock* tlsBlock = (Struct_14084e680_tlsBlock*)tlsSlots[g_tls_index];  // src: GUESS (medium) per-thread block for this index
-        if (CombatInventoryItemMagicT_GetObjectType_4e680_guard <= tlsBlock->unk2A08)
-            return CombatInventoryItemMagicT_GetObjectType_4e680_static_int;
-        crt_Init_thread_header(&CombatInventoryItemMagicT_GetObjectType_4e680_guard);
-        if (CombatInventoryItemMagicT_GetObjectType_4e680_guard != -1)
-            return CombatInventoryItemMagicT_GetObjectType_4e680_static_int;
-        unsigned nameHash = BSCRC32_Hash("CombatInventoryItemMagicT");  // src: GUESS (medium) hash of the literal
-        unsigned mixedHash = CombatInventoryItemPotion_GetClassType() ^ nameHash;  // src: GUESS (low) XORed with a second seed
-        CombatInventoryItemMagicT_GetObjectType_4e680_static_int = mixedHash ^ CombatMagicCasterLight_GetObjectType_50a70();
-        crt_Init_thread_footer(&CombatInventoryItemMagicT_GetObjectType_4e680_guard);
-        return CombatInventoryItemMagicT_GetObjectType_4e680_static_int;
-    } catch (...) {
-        throw;
-    }
+extern "C" unsigned int sub_14084e680() throw(...) {
+    // src: GUESS (medium) TLS array from gs:[58h]
+    // src: GUESS (medium) per-thread block for this index
+    // src: GUESS (medium) hash of the literal
+    // src: GUESS (low) XORed with a second seed
+    static unsigned id = CombatInventoryItemPotion_GetClassType() ^ BSCRC32_Hash("CombatInventoryItemMagicT") ^ CombatMagicCasterLight_GetObjectType_50a70();
+    return id;
 }

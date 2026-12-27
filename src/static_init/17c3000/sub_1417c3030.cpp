@@ -5,18 +5,16 @@
 #include "global_names.h"  // global names
 struct BSShaderAccumulator;
 extern "C" BSShaderAccumulator* DAT_143436250;
-extern "C" long long sub_1417c3030() {
-    try {
-        struct Obj { void** vt; volatile long rc; };
-        Obj* o = (Obj*)g_pBSShaderAccumulator_6;
-        if (o) {
-            unsigned r = (unsigned)_InterlockedExchangeAdd(&o->rc, -1);
-            if (r == 1)
-                return ((long long (*)(Obj *))(*(const NiRefObject_vtbl**)o)->DeleteThis)(o);
-            return (long long)r;
-        }
-        return 0;
-    } catch (...) {
-        throw;
+namespace {
+struct SkdNodePtr_1417c3030 {  // NiPointer: releases its object when destroyed
+    NiRefObject* ptr;
+    ~SkdNodePtr_1417c3030() {
+        NiRefObject* p = ptr;
+        if (p && _InterlockedExchangeAdd((volatile long*)p + 2, -1) == 1)
+            p->DeleteThis();
     }
+};
+}
+extern "C" void sub_1417c3030() {
+    reinterpret_cast<SkdNodePtr_1417c3030*>(&g_pBSShaderAccumulator_6)->~SkdNodePtr_1417c3030();
 }

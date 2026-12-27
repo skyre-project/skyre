@@ -6,26 +6,19 @@ extern "C" unsigned DAT_143255a18;
 extern "C" int DAT_143255a1c;
 extern "C" __declspec(thread) int boot_tls2a08;  // _Init_thread_epoch
 extern "C" char DAT_141954448[];
-extern "C" unsigned BSCRC32_Hash(const char* s);  // 140854f50
-extern "C" unsigned CombatPathRequestStandard_GetHash(void);  // 1408f0ab0
+extern "C" unsigned BSCRC32_Hash(const char* s) throw(...);  // 140854f50
+extern "C" unsigned CombatPathRequestStandard_GetHash(void) throw(...);  // 1408f0ab0
 extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
 extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
 
-extern "C" unsigned sub_1408f03d0(void) {
-    try {
-        // Fast path: guard already initialised for this thread epoch.
-        if (CombatPathT_GetObjectType_f03d0_guard <= boot_tls2a08)
-            return CombatPathT_GetObjectType_f03d0_static_int;
-        crt_Init_thread_header(&CombatPathT_GetObjectType_f03d0_guard);
-        if (CombatPathT_GetObjectType_f03d0_guard != -1)
-            return CombatPathT_GetObjectType_f03d0_static_int;
+extern "C" unsigned sub_1408f03d0(void) throw(...) {
+    // Fast path: guard already initialised for this thread epoch.
+    static unsigned id = [] {
         unsigned hash = BSCRC32_Hash(str_CombatPathT);  // src: GUESS (medium)
         // sub_1408f0ab0 is CombatPathRequestStandard::GetHash.
         hash ^= CombatPathRequestStandard_GetHash();
-        CombatPathT_GetObjectType_f03d0_static_int = hash ^ CombatPathT::GetDestinationLocationHash();
-        crt_Init_thread_footer(&CombatPathT_GetObjectType_f03d0_guard);
-        return CombatPathT_GetObjectType_f03d0_static_int;
-    } catch (...) {
-        throw;
-    }
+        return hash ^ CombatPathT::GetDestinationLocationHash();
+    }();
+    return id;
+    
 }

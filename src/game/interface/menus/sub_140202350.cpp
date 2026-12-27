@@ -3,18 +3,18 @@
 #include "types/NiRefObject.h"
 #include <intrin.h>
 
-extern "C" long long sub_140202350(volatile long** refHolder /* src: GUESS (medium) */) {
-    try {
-        volatile long* refObj = *refHolder;  // src: GUESS (medium)
-        unsigned long prevRefCount = 0;  // src: GUESS (medium)
-        if (refObj) {
-            // Atomic decrement of the refcount at +8; the old value is returned.
-            prevRefCount = _InterlockedExchangeAdd(refObj + 2, -1);
-            if (prevRefCount == 1)
-                return ((long long (*)(volatile long*))(*(const NiRefObject_vtbl**)refObj)->DeleteThis)(refObj);
-        }
-        return prevRefCount;
-    } catch (...) {
-        throw;
+namespace {
+struct SkdRefHolder {  // NiPointer-like: releases its object when destroyed
+    volatile long* refObj;
+    ~SkdRefHolder() {
+        volatile long* p = refObj;
+        if (p && _InterlockedExchangeAdd(p + 2, -1) == 1)
+            (*(const NiRefObject_vtbl**)p)->DeleteThis((NiRefObject*)p);
     }
+};
+}
+extern "C" void sub_140202350(volatile long** refHolder /* src: GUESS (medium) */) {
+    // src: GUESS (medium)
+    // src: GUESS (medium)
+    reinterpret_cast<SkdRefHolder*>(refHolder)->~SkdRefHolder();
 }

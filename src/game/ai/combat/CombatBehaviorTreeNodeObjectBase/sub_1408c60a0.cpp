@@ -5,7 +5,7 @@
 
 // Opaque_1408c60a0_p: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1408c60a0_p;
-extern "C" void* BSFixedString_ctor_b0f90(void* out, const char* str);  // 140eb0f90
+extern "C" void* BSFixedString_ctor_b0f90(void* out, const char* str) throw(...);  // 140eb0f90
 extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
 extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
 extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
@@ -24,18 +24,16 @@ struct InitGuard {
 };
 }  // namespace
 
-extern "C" void* sub_1408c60a0() {
-    if (GUARD > boot_tls2a08) {
-        crt_Init_thread_header(&GUARD);
-        if (GUARD == -1) {
-            InitGuard guard{&GUARD};
-            Opaque_1408c60a0_p* p = (Opaque_1408c60a0_p*)&g_CombatBehaviorTreeNodeObjectBase_CombatBehaviorStrafe_GetType_data;
-            BSFixedString_ctor_b0f90(p, "CombatBehaviorTreeNodeObject");
-            crt_atexit(BSFixedString_Release_On_a2820);
-            guard.g = nullptr;
-            crt_Init_thread_footer(&GUARD);
-            return p;
-        }
-    }
-    return &g_CombatBehaviorTreeNodeObjectBase_CombatBehaviorStrafe_GetType_data;
+extern "C" void BSFixedString_Release(char** str);  // 140eb1100
+namespace {
+struct SkdStaticName {  // a BSFixedString with a static lifetime
+    char* data;
+    __forceinline SkdStaticName(const char* s) { BSFixedString_ctor_b0f90(&data, s); }
+    __forceinline ~SkdStaticName() { BSFixedString_Release(&data); }
+};
+}
+
+extern "C" void* sub_1408c60a0() throw(...) {
+    static SkdStaticName name("CombatBehaviorTreeNodeObject");
+    return &name;
 }

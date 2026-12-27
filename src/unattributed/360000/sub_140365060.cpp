@@ -10,10 +10,10 @@ extern "C" bool Script_ParseParameters(void* params, const char* data, void* off
 extern "C" char GetVATSFrontAreaFree_Condition(TESObjectREFR*, long long, int, double*);  // 140339c90
 
 extern "C" char sub_140365060(SCRIPT_PARAMETER* apParameters /* name src: FO4_PDB */, SCRIPT_FUNCTION__ScriptData* apCompiledParams /* name src: FO4_PDB */, TESObjectREFR* apRefObject /* name src: FO4_PDB */, TESObjectREFR* apContainer /* name src: FO4_PDB */ /* src: GUESS (low) */, Script* apScript /* name src: FO4_PDB */ /* src: GUESS (low) */, ScriptLocals* apScriptLocals /* name src: FO4_PDB */, double* afReturnValue /* name src: FO4_PDB */, int* auiOffset /* name src: FO4_PDB */) {
-    long long scriptSlot[3];  // src: GUESS (low) out-slot filled by ParseParameters
+    long long scriptSlot[1];  // src: GUESS (low) out-slot filled by ParseParameters
     scriptSlot[0] = 0;
     char parsed = Script_ParseParameters(apParameters, (char*)apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, scriptSlot);  // src: GUESS (medium)
-    if (parsed)
-        return GetVATSFrontAreaFree_Condition(apRefObject, scriptSlot[0], 0, afReturnValue);
-    return parsed;  // src: GUESS (low)
+    if (!parsed)
+        return parsed;
+    return GetVATSFrontAreaFree_Condition(apRefObject, scriptSlot[0], 0, afReturnValue);  // src: GUESS (low)
 }

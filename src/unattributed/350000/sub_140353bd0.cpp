@@ -10,11 +10,11 @@ extern "C" bool Script_ParseParameters(void* params, const char* data, void* off
 extern "C" char SameSex_Condition(TESObjectREFR* a, long long b, int c, long long* d);  // 140331220
 
 extern "C" char sub_140353bd0(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (medium) */, TESObjectREFR* owner /* src: GUESS (low) */, TESObjectREFR* a4 /* src: GUESS (low) */, Script* a5 /* src: GUESS (low) */, ScriptLocals* a6 /* src: GUESS (low) */, double* outResult /* src: GUESS (low) */, unsigned* off /* src: GUESS (medium) */) {
-    long long parsed[3];  // src: GUESS (medium) out-slot, parsed[0] is the value
+    long long parsed[1];  // src: GUESS (medium) out-slot, parsed[0] is the value
     char ok;  // src: GUESS (high) bool result of ParseParameters
     parsed[0] = 0;
     ok = Script_ParseParameters(self, (char*)data, off, owner, a4, a5, a6, parsed);  // src: GUESS (low)
-    if (ok)
-        return SameSex_Condition(owner, parsed[0], 0, (long long*)outResult);
-    return ok;  // src: GUESS (low)
+    if (!ok)
+        return ok;
+    return SameSex_Condition(owner, parsed[0], 0, (long long*)outResult);  // src: GUESS (low)
 }

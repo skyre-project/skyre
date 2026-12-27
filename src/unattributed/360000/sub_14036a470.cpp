@@ -12,10 +12,10 @@ extern "C" char IsPlayerInRegion_Condition(TESObjectREFR* a1, TESRegion* a2, lon
 
 // Parses script parameters; on success forwards the parsed value to sub_14033fe50.
 extern "C" char sub_14036a470(SCRIPT_PARAMETER* apParameters /* name src: FO4_PDB */, SCRIPT_FUNCTION__ScriptData* apCompiledParams /* name src: FO4_PDB */, TESObjectREFR* apRefObject /* name src: FO4_PDB */, TESObjectREFR* apContainer /* name src: FO4_PDB */, Script* apScript /* name src: FO4_PDB */, ScriptLocals* apScriptLocals /* name src: FO4_PDB */, double* afReturnValue /* name src: FO4_PDB */, unsigned* auiOffset /* name src: FO4_PDB */) {
-    TESRegion* parsedValue[3];  // src: GUESS (medium) [retyped parsedValue -> TESRegion: GUESS (confidence: low), read off the code]
+    TESRegion* parsedValue[1];  // src: GUESS (medium) [retyped parsedValue -> TESRegion: GUESS (confidence: low), read off the code]
     parsedValue[0] = 0;
     bool result = Script_ParseParameters(apParameters, (char*)apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, parsedValue);
-    if (result)
-        return IsPlayerInRegion_Condition(apRefObject, parsedValue[0], 0, afReturnValue);
-    return result;
+    if (!result)
+        return result;
+    return IsPlayerInRegion_Condition(apRefObject, parsedValue[0], 0, afReturnValue);
 }

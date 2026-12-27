@@ -21,8 +21,9 @@ extern "C" bool sub_1403591c0(SCRIPT_PARAMETER* self /* src: GUESS (low) */, SCR
     (void)((void*)container);
     (void)((void*)script);
     (void)((void*)locals);
-    if (!ref)
-        return true;
-    // tail-call to Script_IsContinuingPackagePCNearConditionFunction (sub_140335f60)
-    return Script_IsContinuingPackagePCNearConditionFunction(ref, 0, 0, result);
+        // tail-call to Script_IsContinuingPackagePCNearConditionFunction (sub_140335f60)
+    if (ref) {
+        return Script_IsContinuingPackagePCNearConditionFunction(ref, 0, 0, result);
+    }
+    return true;
 }

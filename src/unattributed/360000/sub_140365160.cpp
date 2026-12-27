@@ -10,11 +10,11 @@ extern "C" bool Script_ParseParameters(void* params, const char* data, void* off
 extern "C" char Script_GetVATSRightTargetVisibleConditionFunction(TESObjectREFR* a1, long long a2, unsigned a3, double* a4);  // 140339d10
 
 extern "C" char sub_140365160(SCRIPT_PARAMETER* apParameters /* name src: FO4_PDB */, SCRIPT_FUNCTION__ScriptData* apCompiledParams /* name src: FO4_PDB */, TESObjectREFR* apRefObject /* name src: FO4_PDB */, TESObjectREFR* apContainer /* name src: FO4_PDB */, Script* apScript /* name src: FO4_PDB */, ScriptLocals* apScriptLocals /* name src: FO4_PDB */, double* afReturnValue /* name src: FO4_PDB */, int* auiOffset /* name src: FO4_PDB */) {
-    long long outSlot[3];  // src: GUESS (medium) (zeroed slot passed to parser as out-param)
+    long long outSlot[1];  // src: GUESS (medium) (zeroed slot passed to parser as out-param)
     outSlot[0] = 0;
     // parser fills outSlot[0] on success; its value is the input to the condition function
     char parseOk = Script_ParseParameters(apParameters, (char*)apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, outSlot);  // src: GUESS (low)
-    if (parseOk)
-        return Script_GetVATSRightTargetVisibleConditionFunction(apRefObject, outSlot[0], 0, afReturnValue);
-    return parseOk;  // src: GUESS (low)
+    if (!parseOk)
+        return parseOk;
+    return Script_GetVATSRightTargetVisibleConditionFunction(apRefObject, outSlot[0], 0, afReturnValue);  // src: GUESS (low)
 }

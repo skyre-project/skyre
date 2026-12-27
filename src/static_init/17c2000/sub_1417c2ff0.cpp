@@ -1,20 +1,20 @@
 // name: ReleaseGlobalRefCountedObject  // src: GUESS (confidence: medium) (decrements refcount at +8 via interlocked add, calls vtable[1] dtor when it reaches zero)
 // Releases the global refcounted object DAT_143436258 (decrement at +8, vtable[1] dtor on zero).
+#include "types/NiRefObject.h"
 #include <intrin.h>
 #include "types/BSShaderAccumulator.h"
 #include "global_names.h"  // global names
 extern "C" BSShaderAccumulator* DAT_143436258;
-extern "C" long long sub_1417c2ff0() {
-    unsigned int result = 0;
-    try {
-        BSShaderAccumulator* p = g_pBSShaderAccumulator_7;
-        if (p) {
-            result = (unsigned int)_InterlockedExchangeAdd((volatile long*)&p->_refCount, -1);
-            if (result == 1)
-                return ((long long (*)(void*))(*(BSShaderAccumulator_vtbl**)p)->DeleteThis)(p);
-        }
-    } catch (...) {
-        throw;
+namespace {
+struct SkdNodePtr_1417c2ff0 {  // NiPointer: releases its object when destroyed
+    NiRefObject* ptr;
+    ~SkdNodePtr_1417c2ff0() {
+        NiRefObject* p = ptr;
+        if (p && _InterlockedExchangeAdd((volatile long*)p + 2, -1) == 1)
+            p->DeleteThis();
     }
-    return result;
+};
+}
+extern "C" void sub_1417c2ff0() {
+    reinterpret_cast<SkdNodePtr_1417c2ff0*>(&g_pBSShaderAccumulator_7)->~SkdNodePtr_1417c2ff0();
 }

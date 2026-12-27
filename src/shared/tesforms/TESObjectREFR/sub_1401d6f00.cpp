@@ -37,7 +37,7 @@ static_assert(sizeof(Struct_1401d6f00_bucketHead) == 0x8, "Struct_1401d6f00_buck
 extern "C" void sub_1401d6f00(Struct_1401d6f00_self* self) {
     typedef void (*fn_t)(void*, void*);
     unsigned int bucket = 0;  // src: GUESS (medium) (bucket index into the table at self[2])
-    if (self->unk08 != 0) {
+    if (self->unk08 > 0) {
         do {
             while (((Struct_1401d6f00_unk10_el*)self->unk10)[(unsigned long long)bucket].unk00 != 0) {
                 Struct_1401d6f00_bucketHead* bucketHead = (Struct_1401d6f00_bucketHead*)&((Struct_1401d6f00_unk10_el*)self->unk10)[(unsigned long long)bucket];  // src: GUESS (medium) (slot holding the bucket's list head)

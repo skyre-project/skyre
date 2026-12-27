@@ -17,8 +17,9 @@ extern "C" bool sub_140359100(SCRIPT_PARAMETER* self /* src: GUESS (low) */, SCR
     (void)((void*)container);
     (void)((void*)script);
     (void)((void*)locals);
-    if (!ref)
-        return true;
-    // sub_1403358a0 is Actor::GetCurrentAIProcedure per the known-names list (comment only)
-    return Script::GetCurrentAIProcedureConditionFunction(ref, 0, 0, result);
+        // sub_1403358a0 is Actor::GetCurrentAIProcedure per the known-names list (comment only)
+    if (ref) {
+        return Script::GetCurrentAIProcedureConditionFunction(ref, 0, 0, result);
+    }
+    return true;
 }

@@ -3,18 +3,19 @@
 #include "types/NiRefObject.h"
 #include <intrin.h>
 
-extern "C" long long sub_140152030(volatile long** smartPtr /* src: GUESS (medium) */) {
-    try {
-        volatile long* object = *smartPtr;  // src: GUESS (medium)
-        long long prevRefCount;  // src: GUESS (medium)
-        if (object) {
-            prevRefCount = (unsigned)_InterlockedExchangeAdd(object + 2, -1);
-            // vtbl slot 1 (offset 8) is the deleting destructor; called only when the count drops from 1.
-            if ((int)prevRefCount == 1)
-                return ((long long (*)(volatile long*))(*(const NiRefObject_vtbl**)object)->DeleteThis)(object);
-        }
-        return prevRefCount;  // src: GUESS (low)
-    } catch (...) {
-        throw;
+namespace {
+struct SkdRefHolder {  // NiPointer-like: releases its object when destroyed
+    volatile long* refObj;
+    ~SkdRefHolder() {
+        volatile long* p = refObj;
+        if (p && _InterlockedExchangeAdd(p + 2, -1) == 1)
+            (*(const NiRefObject_vtbl**)p)->DeleteThis((NiRefObject*)p);
     }
+};
+}
+extern "C" void sub_140152030(volatile long** smartPtr /* src: GUESS (medium) */) {
+    // src: GUESS (medium)
+    // src: GUESS (medium)
+    // src: GUESS (low)
+    reinterpret_cast<SkdRefHolder*>(smartPtr)->~SkdRefHolder();
 }

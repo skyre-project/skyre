@@ -7,14 +7,16 @@
 
 extern "C" NiNode* DAT_143203520;  // class: NiNode (te: heap scan)
 
-extern "C" void sub_14178e3e0() {
-  try {
-    if (NiPointer_NiNode_BGSTerrainManager_spTreeNode) {
-      long old = _InterlockedExchangeAdd((volatile long*)&NiPointer_NiNode_BGSTerrainManager_spTreeNode->_refCount, -1);
-      if (old == 1)
-        ((NiRefObject*)NiPointer_NiNode_BGSTerrainManager_spTreeNode)->DeleteThis();
+namespace {
+struct SkdNodePtr_14178e3e0 {  // NiPointer: releases its object when destroyed
+    NiRefObject* ptr;
+    ~SkdNodePtr_14178e3e0() {
+        NiRefObject* p = ptr;
+        if (p && _InterlockedExchangeAdd((volatile long*)p + 2, -1) == 1)
+            p->DeleteThis();
     }
-  } catch (...) {
-    throw;
-  }
+};
+}
+extern "C" void sub_14178e3e0() {
+    reinterpret_cast<SkdNodePtr_14178e3e0*>(&NiPointer_NiNode_BGSTerrainManager_spTreeNode)->~SkdNodePtr_14178e3e0();
 }

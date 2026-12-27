@@ -10,10 +10,10 @@ extern "C" bool Script_ParseParameters(void* params, const char* data, void* off
 extern "C" char SameRace_Condition(TESObjectREFR*, long long, int, long long*);  // 140331170
 
 extern "C" char sub_140353b50(SCRIPT_PARAMETER* self /* src: GUESS (low) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (low) */, TESObjectREFR* target /* src: GUESS (low) */, TESObjectREFR* extra /* src: GUESS (low) */, Script* scriptObj /* src: GUESS (low) */, ScriptLocals* ctx /* src: GUESS (low) */, double* out /* src: GUESS (medium) */, int* offset /* src: GUESS (medium) */) {
-    long long results[3];  // src: GUESS (medium)
+    long long results[1];  // src: GUESS (medium)
     results[0] = 0;
     char parsed = Script_ParseParameters(self, (char*)data, offset, target, extra, scriptObj, ctx, results);  // src: GUESS (medium)
-    if (parsed)
-        return SameRace_Condition(target, results[0], 0, (long long*)out);
-    return parsed;  // src: GUESS (low)
+    if (!parsed)
+        return parsed;
+    return SameRace_Condition(target, results[0], 0, (long long*)out);  // src: GUESS (low)
 }

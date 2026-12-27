@@ -13,17 +13,16 @@ struct RcObj {
 };
 }
 
-extern "C" int sub_1417c2f70() {
-    try {
-        RcObj* o = (RcObj*)g_pBSShaderAccumulator_2;
-        long r = 0;
-        if (o) {
-            r = _InterlockedExchangeAdd(&o->rc, -1);
-            if (r == 1)
-                return (*(int (**)(void*))(o->vt + 0) == 0) ? 0 : ((int (*)(void *))(*(const NiRefObject_vtbl**)o)->DeleteThis)(o);
-        }
-        return (int)r;
-    } catch (...) {
-        throw;
+namespace {
+struct SkdNodePtr_1417c2f70 {  // NiPointer: releases its object when destroyed
+    NiRefObject* ptr;
+    ~SkdNodePtr_1417c2f70() {
+        NiRefObject* p = ptr;
+        if (p && _InterlockedExchangeAdd((volatile long*)p + 2, -1) == 1)
+            p->DeleteThis();
     }
+};
+}
+extern "C" void sub_1417c2f70() {
+    reinterpret_cast<SkdNodePtr_1417c2f70*>(&g_pBSShaderAccumulator_2)->~SkdNodePtr_1417c2f70();
 }

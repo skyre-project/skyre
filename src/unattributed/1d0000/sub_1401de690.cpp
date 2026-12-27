@@ -28,7 +28,7 @@ static_assert(sizeof(Struct_1401de690_bucketHead) == 0x8, "Struct_1401de690_buck
 extern "C" void sub_1401de690(Struct_1401de690_self* self) {
     typedef void (*fn_t)(void*, void*);
     unsigned int bucketIndex = 0;  // src: GUESS (medium)
-    if (self->unk08 != 0) {
+    if (self->unk08 > 0) {
         do {
             // pop nodes off this bucket's list until it is empty
             while (*(void**)((char*)((void**)self)[2] + (unsigned long long)bucketIndex * 8) != 0) {

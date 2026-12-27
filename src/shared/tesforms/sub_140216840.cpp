@@ -28,7 +28,7 @@ static_assert(sizeof(Struct_140216840_bucketSlot) == 0x8, "Struct_140216840_buck
 extern "C" void sub_140216840(Struct_140216840_self* self) {
     typedef void (*fn_t)(void*, void*);
     unsigned int bucket = 0;  // src: GUESS (medium) loop index over buckets
-    if (self->unk08 != 0) {
+    if (self->unk08 > 0) {
         do {
             while (*(void**)((char*)((void**)self)[2] + (unsigned long long)bucket * 8) != 0) {
                 Struct_140216840_bucketSlot* bucketSlot = (Struct_140216840_bucketSlot*)((char*)((void**)self)[2] + (unsigned long long)bucket * 8);  // src: GUESS (medium) head pointer of bucket

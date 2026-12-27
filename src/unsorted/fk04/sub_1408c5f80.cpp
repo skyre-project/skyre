@@ -8,7 +8,7 @@ extern "C" char* DAT_143255698;
 extern "C" int DAT_1432556a0;
 extern "C" __declspec(thread) int boot_tls2a08;
 
-extern "C" void* BSFixedString_ctor_b0f90(void* out, const char* str);  // 140eb0f90
+extern "C" void* BSFixedString_ctor_b0f90(void* out, const char* str) throw(...);  // 140eb0f90
 extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
 extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
 extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
@@ -20,16 +20,16 @@ struct InitScope {
 };
 }  // namespace
 
-extern "C" void* sub_1408c5f80() {
-    if (CombatBehaviorTreeCreateContextNodeBase_GetType_c5f80_guard > boot_tls2a08) {
-        crt_Init_thread_header(&CombatBehaviorTreeCreateContextNodeBase_GetType_c5f80_guard);
-        if (CombatBehaviorTreeCreateContextNodeBase_GetType_c5f80_guard == -1) {
-            InitScope scope;
-            Opaque_1408c5f80_p* p = (Opaque_1408c5f80_p*)&CombatBehaviorTreeCreateContextNodeBase_GetType_c5f80_static_data;
-            BSFixedString_ctor_b0f90(p, "CombatBehaviorTreeCreateContextNode");
-            crt_atexit(BSFixedString_Release_On_a2800);
-            return p;
-        }
-    }
-    return &CombatBehaviorTreeCreateContextNodeBase_GetType_c5f80_static_data;
+extern "C" void BSFixedString_Release(char** str);  // 140eb1100
+namespace {
+struct SkdStaticName {  // a BSFixedString with a static lifetime
+    char* data;
+    __forceinline SkdStaticName(const char* s) { BSFixedString_ctor_b0f90(&data, s); }
+    __forceinline ~SkdStaticName() { BSFixedString_Release(&data); }
+};
+}
+
+extern "C" void* sub_1408c5f80() throw(...) {
+    static SkdStaticName name("CombatBehaviorTreeCreateContextNode");
+    return &name;
 }

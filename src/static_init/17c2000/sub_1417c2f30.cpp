@@ -1,20 +1,20 @@
 // name: ShutdownReleaseGlobalRefCounted  // src: GUESS (confidence: low) (loads a global pointer, atomically decrements refcount at +8, and calls virtual slot 1 destructor wh)
+#include "types/NiRefObject.h"
 #include "types/BSShaderAccumulator.h"
 #include <intrin.h>
 #include "global_names.h"  // global names
 struct BSShaderAccumulator;
 extern "C" BSShaderAccumulator* DAT_143436238;
-extern "C" long sub_1417c2f30() {
-  try {
-    BSShaderAccumulator* obj = g_pRefObj_10;
-    long result = 0;
-    if (obj) {
-      result = _InterlockedExchangeAdd((volatile long*)&obj->_refCount, -1);
-      if (result == 1)
-        return ((long (*)(void *))(*(const BSShaderAccumulator_vtbl**)obj)->DeleteThis)(obj);
+namespace {
+struct SkdNodePtr_1417c2f30 {  // NiPointer: releases its object when destroyed
+    NiRefObject* ptr;
+    ~SkdNodePtr_1417c2f30() {
+        NiRefObject* p = ptr;
+        if (p && _InterlockedExchangeAdd((volatile long*)p + 2, -1) == 1)
+            p->DeleteThis();
     }
-    return result;
-  } catch (...) {
-    throw;
-  }
+};
+}
+extern "C" void sub_1417c2f30() {
+    reinterpret_cast<SkdNodePtr_1417c2f30*>(&g_pRefObj_10)->~SkdNodePtr_1417c2f30();
 }

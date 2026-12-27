@@ -19,24 +19,13 @@ extern "C" unsigned int DAT_14369a278;
 extern "C" int DAT_14325595c;
 extern "C" unsigned int DAT_143255958;
 
-extern "C" unsigned int BSCRC32_Hash(const char* s);  // 140854f50
+extern "C" unsigned int BSCRC32_Hash(const char* s) throw(...);  // 140854f50
 extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
 extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
 
-extern "C" unsigned sub_1408f0a30() {
-    try {
-        u64 tlsIndex = g_tls_index;  // src: GUESS (medium) (TLS slot index)
-        Struct_1408f0a30_tlsBlock* tlsBlock = (Struct_1408f0a30_tlsBlock*)*(char**)((char*)__readgsqword(0x58) + tlsIndex * 8);  // src: GUESS (medium) (per-thread data block)
-        // Cached value is valid while the guard is at or below the block's generation counter.
-        if (GetCombatPathRequestMultiGoalId_guard <= tlsBlock->unk2A08)
-            return GetCombatPathRequestMultiGoalId_static_int;
-        crt_Init_thread_header(&GetCombatPathRequestMultiGoalId_guard);
-        if (GetCombatPathRequestMultiGoalId_guard != -1)
-            return GetCombatPathRequestMultiGoalId_static_int;
-        GetCombatPathRequestMultiGoalId_static_int = BSCRC32_Hash("CombatPathRequestMultiGoal");
-        crt_Init_thread_footer(&GetCombatPathRequestMultiGoalId_guard);
-        return GetCombatPathRequestMultiGoalId_static_int;
-    } catch (...) {
-        throw;
-    }
+extern "C" unsigned sub_1408f0a30() throw(...) {
+    // src: GUESS (medium) (TLS slot index)
+    // src: GUESS (medium) (per-thread data block)
+    static unsigned id = BSCRC32_Hash("CombatPathRequestMultiGoal");
+    return id;
 }

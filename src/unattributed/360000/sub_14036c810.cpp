@@ -12,11 +12,11 @@ extern "C" char GetCombatTargetHasKeyword_Condition(TESForm* a1, long long a2, u
 
 extern "C" char sub_14036c810(SCRIPT_PARAMETER* apParameters /* name src: FO4_PDB */, SCRIPT_FUNCTION__ScriptData* apCompiledParams /* name src: FO4_PDB */, TESObjectREFR* apRefObject /* name src: FO4_PDB */, TESObjectREFR* apContainer /* name src: FO4_PDB */, Script* apScript /* name src: FO4_PDB */ /* src: GUESS (low) */, ScriptLocals* apScriptLocals /* name src: FO4_PDB */, double* afReturnValue /* name src: FO4_PDB */, unsigned* auiOffset /* name src: FO4_PDB */) {
     char ok;  // src: GUESS (high)
-    long long outValue[3];  // src: GUESS (high)
+    long long outValue[1];  // src: GUESS (high)
     outValue[0] = 0;
     // parse into the local out-slot first; the resolve step only runs on success
     ok = Script_ParseParameters(apParameters, (char*)apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, outValue);  // src: GUESS (low)
-    if (ok)
-        return GetCombatTargetHasKeyword_Condition(apRefObject, outValue[0], 0, (long long*)afReturnValue);
-    return ok;  // src: GUESS (low)
+    if (!ok)
+        return ok;
+    return GetCombatTargetHasKeyword_Condition(apRefObject, outValue[0], 0, (long long*)afReturnValue);  // src: GUESS (low)
 }

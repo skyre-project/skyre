@@ -5,25 +5,15 @@ extern "C" __declspec(thread) int boot_tls2a08;
 extern "C" int DAT_143254520;
 extern "C" unsigned DAT_14325451c;
 
-extern "C" unsigned BSCRC32_Hash(const char* s);  // 140854f50
-extern "C" unsigned CombatInventoryItemMagic_GetClassType(void);  // 140850570
-extern "C" unsigned CombatMagicCasterLight_GetObjectType_50a70(void);  // 140850a70
+extern "C" unsigned BSCRC32_Hash(const char* s) throw(...);  // 140854f50
+extern "C" unsigned CombatInventoryItemMagic_GetClassType(void) throw(...);  // 140850570
+extern "C" unsigned CombatMagicCasterLight_GetObjectType_50a70(void) throw(...);  // 140850a70
 extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
 extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
 
-extern "C" unsigned sub_14084de10(void) {
-    try {
-        if (CombatInventoryItemMagicT_GetObjectType_4de10_guard <= boot_tls2a08)
-            return CombatInventoryItemMagicT_GetObjectType_4de10_static_int;
-        crt_Init_thread_header(&CombatInventoryItemMagicT_GetObjectType_4de10_guard);
-        if (CombatInventoryItemMagicT_GetObjectType_4de10_guard != -1)
-            return CombatInventoryItemMagicT_GetObjectType_4de10_static_int;
-        unsigned nameHash = BSCRC32_Hash("CombatInventoryItemMagicT");  // src: GUESS (medium) (hash of the type name string)
-        unsigned partialKey = CombatInventoryItemMagic_GetClassType() ^ nameHash;  // src: GUESS (low) (XOR of first key part)
-        CombatInventoryItemMagicT_GetObjectType_4de10_static_int = CombatMagicCasterLight_GetObjectType_50a70() ^ partialKey;
-        crt_Init_thread_footer(&CombatInventoryItemMagicT_GetObjectType_4de10_guard);
-        return CombatInventoryItemMagicT_GetObjectType_4de10_static_int;
-    } catch (...) {
-        throw;
-    }
+extern "C" unsigned sub_14084de10(void) throw(...) {
+    // src: GUESS (medium) (hash of the type name string)
+    // src: GUESS (low) (XOR of first key part)
+    static unsigned id = CombatMagicCasterLight_GetObjectType_50a70() ^ CombatInventoryItemMagic_GetClassType() ^ BSCRC32_Hash("CombatInventoryItemMagicT");
+    return id;
 }
