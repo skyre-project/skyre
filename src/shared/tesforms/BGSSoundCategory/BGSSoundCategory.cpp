@@ -437,9 +437,9 @@ float BGSSoundCategory::GetCategoryFrequency_140329920() {
     SKD_FN(140329920);
     Struct_140329920_self* self = (Struct_140329920_self*)this;
     Struct_140329920_child* child = self->unk10;  // src: GUESS (medium) pointer at +0x10, null-checked before use
-    if (child)
-        return ((BSISoundCategory*)&child->unk30)->GetCategoryFrequency() * self->unk24;
-    return kFloat_1_copy10 * self->unk24;
+    if (!child)
+        return kFloat_1_copy10 * self->unk24;
+    return ((BSISoundCategory*)&child->unk30)->GetCategoryFrequency() * self->unk24;
 }
 
 // sub_140329980  name: BGSSoundCategory::GetCategoryAttenuation  // src: COMMONLIB (vtable slot 0x6: [[nodiscard]] virtual std::uint16_t GetCategoryAttenuation() const = 0)

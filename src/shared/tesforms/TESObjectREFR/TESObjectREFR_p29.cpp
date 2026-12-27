@@ -58,7 +58,7 @@ char TESObjectREFR::MustRefPersist() {
         }
     }
     char lodResult = this->GetFullLODRef();  // src: GUESS (medium) (virtual predicate result)
-    if (lodResult)
-        return 1;
-    return lodResult;  // src: GUESS (low)
+    if (!lodResult)
+        return lodResult;  // src: GUESS (low)
+    return 1;
 }

@@ -13,7 +13,5 @@ extern "C" unsigned int sub_14159bb20(_A0x5fbdcd4e__ZLibCompression* self /* src
         return 0;
     unsigned int value = availableSize;  // src: GUESS (high)
     int status = ZlibUncompress(stream, &value, src, requiredSize);  // src: GUESS (medium)
-    if (status)
-        return 0;
-    return value;  // src: GUESS (low)
+    return status ? 0 : value;  // src: GUESS (low)
 }

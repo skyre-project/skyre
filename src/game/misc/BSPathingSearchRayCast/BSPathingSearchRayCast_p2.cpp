@@ -316,16 +316,16 @@ void BSPathingSearchRayCast::ReleaseBuffers() {
         objB0->vecDelDtor_1(0);
         char* objB0Mem = (char*)this->hitCollector;  // src: GUESS (low) reloaded after the virtual call
         if (objB0Mem) {
-            if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
+            if (MemoryManager_Instance_uiinitFence != 2)
+                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
             MemoryManager_Instance_cbuffer.Deallocate(objB0Mem, true);
         }
         this->hitCollector = nullptr;
     }
     Struct_141240710* bufA8 = (Struct_141240710*)*(char**)&this->pickData;  // src: GUESS (medium) buffer at +0xA8
     if (bufA8) {
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
+        if (MemoryManager_Instance_uiinitFence != 2)
+            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         MemoryManager_Instance_cbuffer.Deallocate(bufA8, true);
         *(char**)&this->pickData = 0;
     }

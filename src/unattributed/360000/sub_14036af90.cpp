@@ -16,7 +16,7 @@ extern "C" char sub_14036af90(SCRIPT_PARAMETER* apParameters /* name src: FO4_PD
     BGSLocationRefType* parsedValue = 0;  // src: GUESS (medium) out-slot filled by the parser
     bool parsed = Script_ParseParameters(apParameters, (char*)apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &parsedValue);  // src: GUESS (medium)
     // Only forward the parsed value when the parser reported success.
-    if (parsed)
-        return HasRefType_Condition(apRefObject, parsedValue, 0, (long long)afReturnValue);
-    return parsed;  // src: GUESS (low)
+    if (!parsed)
+        return parsed;  // src: GUESS (low)
+    return HasRefType_Condition(apRefObject, parsedValue, 0, (long long)afReturnValue);
 }

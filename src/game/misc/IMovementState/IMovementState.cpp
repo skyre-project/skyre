@@ -526,9 +526,9 @@ float IMovementState::DenormalizeSpeed(float scale /* src: GUESS (medium) */) {
         n--;
     } while (n);
     r.tail = 0;
-    if (!((IMovementState*)self)->DoGetCurrentMaxSpeeds(&r))
-        return 0.0f;
-    return EvaluatePiecewiseLinear(scale, &r);
+    if (((IMovementState*)self)->DoGetCurrentMaxSpeeds(&r))
+        return EvaluatePiecewiseLinear(scale, &r);
+    return 0.0f;
 }
 
 // sub_1411d66f0  name: IMovementState::GetTransform  // src: LE_MAP (?GetTransform@IMovementState@@QBEXAAVNiTransform@@@Z, matched within its source file (tools: small pool), confidence: medium: score 10.2, gap 7.1)

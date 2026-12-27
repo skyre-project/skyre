@@ -72,7 +72,7 @@ bool NiBoolKey::Equal(void* lhs__p, void* rhs__p) {
     Struct_140f8fdc0_lhs* rhs /* src: GUESS (low) */ = (Struct_140f8fdc0_lhs*)rhs__p;
     // The helper must succeed before the byte at offset 4 is compared.
     bool ok = FloatEqualsByPtr(lhs, rhs);  // src: GUESS (medium)
-    if (ok)
-        return lhs->unk04 == rhs->unk04;
-    return ok;  // src: GUESS (low)
+    if (!ok)
+        return ok;  // src: GUESS (low)
+    return lhs->unk04 == rhs->unk04;
 }

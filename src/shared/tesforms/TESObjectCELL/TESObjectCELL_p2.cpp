@@ -2616,9 +2616,9 @@ const char* TESObjectCELL::GetFormEditorID() {
     if (ExtraDataList_GetEditorID(&this->extraList))
         return (const char*)ExtraDataList_GetEditorID(&this->extraList);
     const char* defaultName = sDefaultCellName;  // src: GUESS (medium)
-    if ((*(unsigned char*)&this->cellFlags & 1) != 0)
-        return str_Empty_19;
-    return defaultName;  // src: GUESS (low)
+    if ((*(unsigned char*)&this->cellFlags & 1) == 0)
+        return defaultName;  // src: GUESS (low)
+    return str_Empty_19;
 }
 
 // sub_1402bb0c0  name: TESObjectCELL::SetFormEditorID  // src: COMMONLIB (vtable slot 0x33: bool SetFormEditorID(const char* a_str) override)
@@ -4785,9 +4785,9 @@ bool TESObjectCELL::LoadAllTempData() {
 bool TESObjectCELL::NeedsLightingUpdate() {
     SKD_FN(1402c5ce0);
     BGSLightingTemplate* lighting = (BGSLightingTemplate*)this->loadedData;  // src: GUESS (medium) (lighting template held at +0x130)
-    if (!lighting)
-        return false;
-    return (appTimer) > ((Struct_1402c5ce0_lighting*)lighting)->unk178;  // +0x178 not in BGSLightingTemplate header
+    if (lighting)
+        return (appTimer) > ((Struct_1402c5ce0_lighting*)lighting)->unk178;  // +0x178 not in BGSLightingTemplate header
+    return false;
 }
 
 // sub_1402c7d20  name: TESObjectCELL::InitHavok  // src: LE_MAP (?InitHavok@TESObjectCELL@@QAEXXZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)

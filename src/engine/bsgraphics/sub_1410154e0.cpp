@@ -25,7 +25,7 @@ extern "C" unsigned int DAT_1420cfc38;
 extern "C" unsigned int sub_1410154e0(char* table /* src: GUESS (medium) */) {
     if (g_ImageSpaceManager_RenderEffectPasses_data >= 0)
         return ((Struct_1410154e0_table_el*)table)[g_ImageSpaceManager_RenderEffectPasses_data].unk00;
-    if (g_BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget_qword > 0xc)
-        return 0;
-    return ((Struct_1410154e0_table_el_b*)table)[((long long)(int)g_BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget_qword + 0xcb)].unk00;
+    if (g_BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget_qword <= 0xc)
+        return ((Struct_1410154e0_table_el_b*)table)[((long long)(int)g_BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget_qword + 0xcb)].unk00;
+    return 0;
 }

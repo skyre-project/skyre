@@ -175,9 +175,9 @@ bool NiBSplineBasisData::IsEqual(NiObject* pkObject /* name src: FO4_PDB */) {
     SKD_FN(140f76750);
     NiBSplineBasisData* other = (NiBSplineBasisData*)pkObject;
     bool isEqual = this->NiObject::IsEqual(other);  // src: GUESS (medium)
-    if (isEqual)
-        return other->basisDegree3Quantity == this->basisDegree3Quantity;
-    return isEqual;  // src: GUESS (low)
+    if (!isEqual)
+        return isEqual;  // src: GUESS (low)
+    return other->basisDegree3Quantity == this->basisDegree3Quantity;
 }
 
 // sub_140f76860  name: NiBSplineBasisData::CreateClone  // src: COMMONLIB (slot 0x17 of vtbl_141a57508 (RTTI NiBSplineBasisData) = NiObject::CreateClone in include/RE/N/NiObject.h)

@@ -17,7 +17,7 @@ extern "C" bool sub_14036a130(SCRIPT_PARAMETER* self /* src: GUESS (low) */, SCR
     (void)((void*)container);
     (void)((void*)script);
     (void)((void*)locals);
-    if (!ref)
-        return false;
-    return Script_IsFleeingConditionFunction(ref, 0, 0, result);
+    if (ref)
+        return Script_IsFleeingConditionFunction(ref, 0, 0, result);
+    return false;
 }

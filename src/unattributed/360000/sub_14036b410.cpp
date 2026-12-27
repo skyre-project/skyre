@@ -12,7 +12,7 @@ extern "C" char sub_14036b410(SCRIPT_PARAMETER* apParameters /* name src: FO4_PD
     TESObjectREFR* /* src: FO4_PDB */ pcompref /* name src: FO4_PDB */ = 0;  // name was: outA (GUESS medium) first zeroed out-slot
     long long outB = 0;  // src: GUESS (medium) second zeroed out-slot
     char parsed = Script_ParseParameters((char*)apParameters, (char*)apCompiledParams, auiOffset, apRefObject, (long long)apContainer, apScript, (long long)apScriptLocals, &pcompref, &outB);  // src: GUESS (high) return value of parse
-    if (parsed)
-        return HasSameEditorLocAsRef_Condition(apRefObject, (long long)pcompref, outB, afReturnValue);
-    return parsed;  // src: GUESS (low)
+    if (!parsed)
+        return parsed;  // src: GUESS (low)
+    return HasSameEditorLocAsRef_Condition(apRefObject, (long long)pcompref, outB, afReturnValue);
 }

@@ -61,7 +61,5 @@ MovementTweenerAgent* MovementTweenerAgent::DeletingDtor(unsigned int deleteFlag
 // sub_141232990: query interface / subobject at +0x18 if *a2 matches DAT_143351168
 void* MovementTweenerAgent::GetPipelineStageInterface_141232990(const u64* id) {
     SKD_FN(141232990);
-    if ((const uint64_t)(*id) == IMovementTweenerAgent_StageString)
-        return this ? ((char*)((Struct_141232990_self*)this)->unk18) : nullptr;
-    return nullptr;
+    return ((const uint64_t)(*id) == IMovementTweenerAgent_StageString) ? (this ? ((char*)((Struct_141232990_self*)this)->unk18) : nullptr) : nullptr;
 }

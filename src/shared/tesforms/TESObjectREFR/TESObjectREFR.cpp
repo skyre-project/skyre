@@ -9030,10 +9030,9 @@ unsigned long long TESObjectREFR::UnloadWornItemEnchants() {
     try {
         // Target lookup; a null result means there is nothing to unload.
         unsigned long long inventoryChanges = ((unsigned long long (*)(char* a))TESObjectREFR_GetInventoryChanges)((char*)this);  // src: GUESS (medium) (result is passed on as the InventoryChanges this)
-        if (inventoryChanges) {
-            return ((unsigned long long(*)(char**, void*))InventoryChanges_VisitWornItems)((char**)inventoryChanges, &visitor);
-        }
-        return inventoryChanges;  // src: GUESS (low)
+        if (!inventoryChanges)
+            return inventoryChanges;  // src: GUESS (low)
+        return ((unsigned long long(*)(char**, void*))InventoryChanges_VisitWornItems)((char**)inventoryChanges, &visitor);
     } catch (...) {
         throw;
     }

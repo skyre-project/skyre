@@ -75,7 +75,7 @@ BSMap* BSMap::sub_141521ce0(unsigned int flags /* src: GUESS (medium) */) {
 void* BSMap::NewItem_BSFadeNode() {
     SKD_FN(141521e50);
     // once-flag == 2 means the MM singleton is already initialised
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
+    if (MemoryManager_Instance_uiinitFence != 2)
+        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, false);
 }

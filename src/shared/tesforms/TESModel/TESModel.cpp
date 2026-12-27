@@ -808,9 +808,9 @@ long long TESModel::GetModelLength(TESForm* self) {
         return BSFixedString_length((char* const*)&found->unk08);
     TESObjectREFR* castResult = (TESObjectREFR*)RTDynamicCast_a97da(self, 0, (void*)TESForm_TypeDescriptor, (void*)TESObjectREFR_TypeDescriptor, 0);  // src: GUESS (low)
     found = (Struct_1401eb370_found*)TESBipedModelForm_GetWorldTESModel_df810(self, castResult);
-    if (found)
-        return BSFixedString_length((char* const*)&found->unk08);
-    return (long long)found;
+    if (!found)
+        return (long long)found;
+    return BSFixedString_length((char* const*)&found->unk08);
 }
 
 // sub_1401eb3f0  name: TESModel::GetModel  // src: FO4_PDB (TESModel::GetModel, Diaphora partial match (Same rare KOKA hash, ratio 0.837), agrees with candidate rank 1)

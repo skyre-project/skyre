@@ -15,7 +15,7 @@ extern "C" char GetGlobalValue_Condition(TESObjectREFR* a1, TESGlobal* a2, void*
 extern "C" char sub_140355b80(SCRIPT_PARAMETER* apParameters /* name src: FO4_PDB */, SCRIPT_FUNCTION__ScriptData* apCompiledParams /* name src: FO4_PDB */, TESObjectREFR* apRefObject /* name src: FO4_PDB */, TESObjectREFR* apContainer /* name src: FO4_PDB */, Script* apScript /* name src: FO4_PDB */, ScriptLocals* apScriptLocals /* name src: FO4_PDB */, double* afReturnValue /* name src: FO4_PDB */, unsigned* auiOffset /* name src: FO4_PDB */) {
     TESGlobal* parsedValue = 0;  // src: GUESS (medium) out-slot filled by the parser [retyped parsedValue -> TESGlobal: GUESS (confidence: low), read off the code]
     char parseOk = Script_ParseParameters(apParameters, (char*)apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &parsedValue);  // src: GUESS (medium) parser success flag
-    if (parseOk)
-        return GetGlobalValue_Condition(apRefObject, parsedValue, 0, afReturnValue);
-    return parseOk;  // src: GUESS (low)
+    if (!parseOk)
+        return parseOk;  // src: GUESS (low)
+    return GetGlobalValue_Condition(apRefObject, parsedValue, 0, afReturnValue);
 }

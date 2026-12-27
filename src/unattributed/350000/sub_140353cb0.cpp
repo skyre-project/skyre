@@ -13,7 +13,7 @@ extern "C" char Script_GetDetectedConditionFunction(TESForm*, long long, int, lo
 extern "C" char sub_140353cb0(SCRIPT_PARAMETER* apParameters /* name src: FO4_PDB */, SCRIPT_FUNCTION__ScriptData* apCompiledParams /* name src: FO4_PDB */, TESObjectREFR* apRefObject /* name src: FO4_PDB */, TESObjectREFR* apContainer /* name src: FO4_PDB */ /* src: GUESS (low) */, Script* apScript /* name src: FO4_PDB */ /* src: GUESS (low) */, ScriptLocals* apScriptLocals /* name src: FO4_PDB */, double* afReturnValue /* name src: FO4_PDB */, int* auiOffset /* name src: FO4_PDB */) {
     long long detected = 0;  // src: GUESS (medium) (out-slot filled by ParseParameters)
     char ok = Script_ParseParameters(apParameters, (char*)apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &detected);  // src: GUESS (high) (name from its use as the success flag)
-    if (ok)
-        return Script_GetDetectedConditionFunction(apRefObject, detected, 0, (long long*)afReturnValue);
-    return ok;  // src: GUESS (low)
+    if (!ok)
+        return ok;  // src: GUESS (low)
+    return Script_GetDetectedConditionFunction(apRefObject, detected, 0, (long long*)afReturnValue);
 }

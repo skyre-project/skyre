@@ -14,7 +14,7 @@ extern "C" char IsTalkingActivatorActor_Condition(TESObjectREFR* a1, unsigned lo
 extern "C" char sub_14035ff90(SCRIPT_PARAMETER* apParameters /* name src: FO4_PDB */, SCRIPT_FUNCTION__ScriptData* apCompiledParams /* name src: FO4_PDB */, TESObjectREFR* apRefObject /* name src: FO4_PDB */, TESObjectREFR* apContainer /* name src: FO4_PDB */ /* src: GUESS (low) */, Script* apScript /* name src: FO4_PDB */, ScriptLocals* apScriptLocals /* name src: FO4_PDB */, double* afReturnValue /* name src: FO4_PDB */, unsigned* auiOffset /* name src: FO4_PDB */) {
     unsigned long long parsedValue = 0;  // src: GUESS (medium) (out-slot filled by ParseParameters)
     char ok = Script_ParseParameters(apParameters, (char*)apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &parsedValue);  // src: GUESS (high) (tested as success flag)
-    if (ok)
-        return IsTalkingActivatorActor_Condition(apRefObject, parsedValue, 0, afReturnValue);
-    return ok;  // src: GUESS (low)
+    if (!ok)
+        return ok;  // src: GUESS (low)
+    return IsTalkingActivatorActor_Condition(apRefObject, parsedValue, 0, afReturnValue);
 }

@@ -114,9 +114,9 @@ void NiPSysModifierCtlr::LoadBinary(NiStream* stream /* src: GUESS (medium) */) 
     SKD_FN(140fa0990);
     this->NiSingleInterpController::LoadBinary((BSStream*)stream);
     // Streams at version 20.1.0.1 and later take the modifier-ctlr path; older ones use the other handler.
-    if (stream->nifMaxVersion >= 0x14010001u)
-        return (void)(stream->LoadFixedString((long long*)&this->modifierName));
-    return (void)(NiStream_LoadCStringAsFixedString(stream, &this->modifierName));
+    if (stream->nifMaxVersion < 0x14010001u)
+        return (void)(NiStream_LoadCStringAsFixedString(stream, &this->modifierName));
+    return (void)(stream->LoadFixedString((long long*)&this->modifierName));
 }
 
 // sub_140fa0a00  name: NiPSysModifierCtlr::SaveBinary  // src: FO4_PDB (NiPSysModifierCtlr::SaveBinary, vttail_end sim 1.00)

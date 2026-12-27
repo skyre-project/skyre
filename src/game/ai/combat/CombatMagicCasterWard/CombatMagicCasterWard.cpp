@@ -185,9 +185,7 @@ char CombatMagicCasterWard::CheckStartCast_1408343c0(CombatController* apCombatC
     float gateValue = this->inventoryItem->tacticalDuration;  // src: GUESS (low)
     if (gateValue > *(float*)fCombatMagicDefaultLongDuration)
         return ((Struct_1408343c0_state*)apCombatController->state)->unk05;
-    if (gateValue > *(float*)fCombatMagicDefaultShortDuration)
-        return sub_140856750(apCombatController->state);
-    return this->CheckForHostileTarget((char*)apCombatController, 0) || CombatMagicCasterWard_CheckForIncomingProjectile(this, (char*)apCombatController);
+    return (gateValue > *(float*)fCombatMagicDefaultShortDuration) ? sub_140856750(apCombatController->state) : this->CheckForHostileTarget((char*)apCombatController, 0) || CombatMagicCasterWard_CheckForIncomingProjectile(this, (char*)apCombatController);
 }
 
 // sub_140834480  name: CombatMagicCasterWard::CheckStopCast  // src: COMMONLIB (vtable slot 0x7: bool CheckStopCast(CombatController* a_combatController) override)

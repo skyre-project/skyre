@@ -16,7 +16,7 @@ extern "C" char sub_14036b6b0(SCRIPT_PARAMETER* apParameters /* name src: FO4_PD
     outValues[1] = 0;
     outValues[0] = 0;
     char parsed = Script_ParseParameters((char*)apParameters, (char*)apCompiledParams, auiOffset, apRefObject, (long long)apContainer, apScript, (long long)apScriptLocals, &outValues[1], &outValues[0]);  // src: GUESS (medium)
-    if (parsed)
-        return IsLinkedTo_Condition((Actor*)apRefObject, outValues[1], outValues[0], afReturnValue);  // TESObjectREFR::IsLinkedTo
-    return parsed;  // src: GUESS (low)
+    if (!parsed)
+        return parsed;  // src: GUESS (low)
+    return IsLinkedTo_Condition((Actor*)apRefObject, outValues[1], outValues[0], afReturnValue);  // TESObjectREFR::IsLinkedTo
 }

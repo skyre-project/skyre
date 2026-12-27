@@ -52,7 +52,7 @@ uint32_t ExtraLevCreaModifier::GetAllBelowForce() {
 // static
 float ExtraLevCreaModifier::GetMultiplier_140184a50(int a1) {
     SKD_FN(140184a50);
-    if ((unsigned int)a1 > 3)
-        return 1.0f;
-    return *(float*)((char*)((void**)Setting_pLevCreaModMult)[a1] + 8);
+    if ((unsigned int)a1 <= 3)
+        return *(float*)((char*)((void**)Setting_pLevCreaModMult)[a1] + 8);
+    return 1.0f;
 }

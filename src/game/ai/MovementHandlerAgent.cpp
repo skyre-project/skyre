@@ -46,9 +46,7 @@ void MovementHandlerAgent::Destruct() {
 void* MovementHandlerAgent::GetPipelineStageInterface(const uint64_t* typeTag /* src: GUESS (medium) */) {
     SKD_FN(141223fb0);
     // Only hand back the +0x18 sub-object when the caller's type tag matches.
-    if (*typeTag == IMovementHandlerAgent_StageString)
-        return this ? (void*)&this->__vftable_IMovementHandlerAgent_ : nullptr;
-    return nullptr;
+    return (*typeTag == IMovementHandlerAgent_StageString) ? (this ? (void*)&this->__vftable_IMovementHandlerAgent_ : nullptr) : nullptr;
 }
 
 // sub_141224140  name: MovementHandlerAgent::~MovementHandlerAgent  // src: GUESS (confidence: high) (resets vptrs, calls base dtors, conditionally frees 0x20-byte object, scalar deleting pattern)

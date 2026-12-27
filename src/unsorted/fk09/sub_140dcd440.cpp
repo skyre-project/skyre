@@ -34,7 +34,7 @@ extern "C" uint64_t sub_140dcd440(Struct_140dcd440_a1* a1, Opaque_140dcd440_a2* 
         return GHashSetBase_GHashNode_GAllocatorGH_GHashsetNodeEntry_setRawCapacity(a1, a2, 8);
     uint64_t mask = p->unk08;
     uint64_t count = p->unk00;
-    if (5 * count > 4 * mask + 4)
-        return GHashSetBase_GHashNode_GAllocatorGH_GHashsetNodeEntry_setRawCapacity(a1, a2, 2 * mask + 2);
-    return count;
+    if (5 * count <= 4 * mask + 4)
+        return count;
+    return GHashSetBase_GHashNode_GAllocatorGH_GHashsetNodeEntry_setRawCapacity(a1, a2, 2 * mask + 2);
 }

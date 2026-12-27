@@ -16093,9 +16093,9 @@ long long Actor::SetAlpha(float alpha /* src: GUESS (high) */) {
 // sub_1406d45a0: if sub_1406af250((Actor*)this) != 0 return float constant DAT_141b5be28; else tail-call sub_1407029b0((AIProcess*)(this->+0xF8)).
 float Actor::GetAlpha() {
     SKD_FN(1406d45a0);
-    if ((int)this->Actor::GetProcessLevel())
-        return *(float*)kFloat_1_copy10;
-    return this->currentProcess->QMaxAlpha();
+    if ((int)this->Actor::GetProcessLevel() == 0)
+        return this->currentProcess->QMaxAlpha();
+    return *(float*)kFloat_1_copy10;
 }
 
 // sub_1406d4b90  name: Actor::GetMagicCaster  // src: COMMONLIB (vtable slot 0x5c: MagicCaster* GetMagicCaster(MagicSystem::CastingSource a_source) override)
