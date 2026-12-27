@@ -681,9 +681,9 @@ BSMultiBoundNode* BSTreeNode::GetMultiBoundNode() {
     SKD_FN(1414e9650);
     NiNode* self = (NiNode*)this;
     NiAVObject* child = (NiAVObject*)*(void**)self->children.data;  // src: GUESS (medium)
-    if (!child)
-        return nullptr;
-    return child->AsMultiBoundNode();
+    if (child)
+        return child->AsMultiBoundNode();
+    return nullptr;
 }
 
 // sub_1414e9890  name: BSTreeNode::FindBones  // src: FO4_PDB (order: between 1414e9670 and 1414e9f80; same size, bytes alike, no other candidate close; FO4 size 49, here 49)

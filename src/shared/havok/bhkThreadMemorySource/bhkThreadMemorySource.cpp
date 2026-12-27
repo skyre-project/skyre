@@ -215,8 +215,8 @@ void bhkThreadMemorySource::bufFree(void* ptr /* src: GUESS (high) */, int numBy
     // ptr outside [allocBase, addressSpaceEnd) is not a block owned by this source
     if ((unsigned long long)ptr < (unsigned long long)this->allocBase ||
         (unsigned long long)ptr >= (unsigned long long)this->addressSpaceEnd) {
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
+        if (MemoryManager_Instance_uiinitFence != 2)
+            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         MemoryManager_Instance_cbuffer.Deallocate(ptr, true);
     } else {
         this->BaseFree(ptr, (long long)numBytes);

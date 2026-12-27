@@ -15,7 +15,7 @@ extern "C" char Script_GetVATSLeftAreaFreeConditionFunction(TESObjectREFR* thisO
 extern "C" char sub_140364fe0(SCRIPT_PARAMETER* apParameters /* name src: FO4_PDB */, SCRIPT_FUNCTION__ScriptData* apCompiledParams /* name src: FO4_PDB */, TESObjectREFR* apRefObject /* name src: FO4_PDB */, TESObjectREFR* apContainer /* name src: FO4_PDB */, Script* apScript /* name src: FO4_PDB */, ScriptLocals* apScriptLocals /* name src: FO4_PDB */, double* afReturnValue /* name src: FO4_PDB */, unsigned* auiOffset /* name src: FO4_PDB */) {
     long long parsedValue = 0;  // src: GUESS (low)
     bool ok = Script_ParseParameters(apParameters, (char*)apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &parsedValue);  // src: GUESS (medium)
-    if (ok)
-        return Script_GetVATSLeftAreaFreeConditionFunction(apRefObject, parsedValue, 0, afReturnValue);
-    return ok;
+    if (!ok)
+        return ok;
+    return Script_GetVATSLeftAreaFreeConditionFunction(apRefObject, parsedValue, 0, afReturnValue);
 }

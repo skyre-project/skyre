@@ -14,7 +14,7 @@ extern "C" char sub_140353dd0(SCRIPT_PARAMETER* apParameters /* name src: FO4_PD
     slot[0] = 0;
     // The probe writes the parsed value into slot; it is only read when the probe succeeds.
     char result = Script_ParseParameters(apParameters, (char*)apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, slot);  // src: GUESS (medium)
-    if (result)
-        return GetKeywordItemCount_Condition(apRefObject, slot[0], 0, (long long*)afReturnValue);
-    return result;
+    if (!result)
+        return result;
+    return GetKeywordItemCount_Condition(apRefObject, slot[0], 0, (long long*)afReturnValue);
 }

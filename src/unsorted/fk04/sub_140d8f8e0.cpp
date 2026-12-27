@@ -27,7 +27,7 @@ extern "C" void* sub_140d8f8e0(Struct_140d8f8e0_a1* a1, unsigned long long a2) {
         return sub_140d9eb10(a1, a2, 8);
     uint64_t mask = t->unk08;
     uint64_t count = t->unk00;
-    if (5 * count > 4 * mask + 4)
-        return sub_140d9eb10(a1, a2, 2 * mask + 2);
-    return (void*)count;
+    if (5 * count <= 4 * mask + 4)
+        return (void*)count;
+    return sub_140d9eb10(a1, a2, 2 * mask + 2);
 }

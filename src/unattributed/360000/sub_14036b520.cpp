@@ -14,7 +14,7 @@ extern "C" char sub_14036b520(SCRIPT_PARAMETER* apParameters /* name src: FO4_PD
     TESObjectREFR* /* src: FO4_PDB */ pcompref /* name src: FO4_PDB */ = 0;  // name was: argA (GUESS low)
     long long argB = 0;  // src: GUESS (low)
     bool parsed = Script_ParseParameters((char*)apParameters, (char*)apCompiledParams, auiOffset, apRefObject, (long long)apContainer, apScript, (long long)apScriptLocals, (long long)&pcompref, (long long)&argB);  // src: GUESS (medium)
-    if (parsed)
-        return IsInSameCurrentLocAsRef_Condition(apRefObject, (char*)pcompref, (char*)argB, (long long*)afReturnValue);
-    return parsed;  // src: GUESS (low)
+    if (!parsed)
+        return parsed;  // src: GUESS (low)
+    return IsInSameCurrentLocAsRef_Condition(apRefObject, (char*)pcompref, (char*)argB, (long long*)afReturnValue);
 }

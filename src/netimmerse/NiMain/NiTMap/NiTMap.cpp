@@ -294,8 +294,8 @@ NiTMap* NiTMap::DeletingDtor_NiTexture(unsigned int freeFlag /* src: GUESS (medi
 void* NiTMap::NewItem_NiTexture_Bool() {
     SKD_FN(1402165b0);
     // Init-once guard: state 2 means the MemoryManager singleton is already constructed.
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
+    if (MemoryManager_Instance_uiinitFence != 2)
+        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     // MemoryManager::GetThreadScrapHeap: allocate 0x18 bytes, align 0, unaligned.
     return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, false);
 }
@@ -490,8 +490,8 @@ NiTMap* NiTMap::DeletingDtor_NiAVObject_Bool(unsigned int flags /* src: GUESS (m
 void* NiTMap::NewItem_UChar() {
     SKD_FN(14038c700);
     // Lazy-init the memory manager until the init flag reads 2 (MemoryManager::GetThreadScrapHeap).
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
+    if (MemoryManager_Instance_uiinitFence != 2)
+        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     // Allocate 16 bytes from the memory manager, no alignment requirement.
     return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, false);
 }
@@ -500,8 +500,8 @@ void* NiTMap::NewItem_UChar() {
 // sub_14038c740: ensure DAT_14369ac98 is initialised (once == 2), then allocate 0x18 bytes from DAT_14369a810.
 void* NiTMap::NewItem_NiAVObject_Bool() {
     SKD_FN(14038c740);
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
+    if (MemoryManager_Instance_uiinitFence != 2)
+        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     // MemoryManager::GetThreadScrapHeap: 0x18-byte allocation, default alignment
     return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, 0);
 }
@@ -558,8 +558,8 @@ NiTMap* NiTMap::DeletingDtor_UInt(unsigned int deleteFlags /* src: GUESS (medium
 void* NiTMap::NewItem_UInt() {
     SKD_FN(14076b100);
     // Init-once guard: state 2 means the MM singleton is already initialised.
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
+    if (MemoryManager_Instance_uiinitFence != 2)
+        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     // Allocation through MemoryManager::GetThreadScrapHeap (sub_140cde250), 16 bytes, default alignment.
     return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, false);
 }

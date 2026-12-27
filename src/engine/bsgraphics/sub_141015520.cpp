@@ -32,7 +32,7 @@ extern "C" unsigned int DAT_1420cfc38;
 extern "C" unsigned int sub_141015520(char* stateBase /* src: GUESS (low) */) {
     if (g_ImageSpaceManager_RenderEffectPasses_data >= 0)
         return ((Struct_141015520_stateBase_el*)stateBase)[g_ImageSpaceManager_RenderEffectPasses_data].unk04;
-    if (g_BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget_qword > 0xc)
-        return 0;
-    return ((Struct_141015520_stateBase_el_b*)((Struct_141015520_stateBase_h*)stateBase)->unkCB4)[(int)g_BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget_qword].unk00;
+    if (g_BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget_qword <= 0xc)
+        return ((Struct_141015520_stateBase_el_b*)((Struct_141015520_stateBase_h*)stateBase)->unkCB4)[(int)g_BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget_qword].unk00;
+    return 0;
 }

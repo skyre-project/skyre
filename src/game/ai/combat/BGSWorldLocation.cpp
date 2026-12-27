@@ -303,9 +303,9 @@ unsigned char BGSWorldLocation::IsLocationLoaded() {
     SKD_FN(1402a0e90);
     TESObjectCELL* lookupKey /* src: GUESS (low) (passed to the lookup) */ = (TESObjectCELL*)this;
     TESObjectCELL* found = ((TESObjectCELL * (*)(long long a1)) sub_1402a0cf0)((long long)lookupKey);  // src: GUESS (medium) (object returned by lookup)
-    if (found)
-        return ((unsigned char (*)(TES*, TESObjectCELL* obj, unsigned char flag))TES_IsCellLoaded)((TES*)g_tes, found, 0);
-    return (unsigned char)(unsigned long long)((char*)found);
+    if (!found)
+        return (unsigned char)(unsigned long long)((char*)found);
+    return ((unsigned char (*)(TES*, TESObjectCELL* obj, unsigned char flag))TES_IsCellLoaded)((TES*)g_tes, found, 0);
 }
 
 // sub_1402a1070  name: BGSWorldLocation::SaveGame  // src: LE_MAP (matched by hand, confidence: medium: object order, body, callers; BGSWorldLocation::SaveGame: in the exe between GetModifiedDistanceSquared and LoadGame as in the .obj; saves the position and the space's form)

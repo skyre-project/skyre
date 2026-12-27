@@ -46,7 +46,5 @@ extern "C" const char* sub_140604300(const char* String1 /* src: GUESS (medium) 
             return nullptr;
     }
     u64 offset = 0x98ull * (int)index;  // src: GUESS (medium) byte offset of matched record
-    if (*(char**)(g_InitCreationClubContentTable_data_3 + offset))
-        return *(const char**)(g_InitCreationClubContentTable_data_3 + offset);
-    return defaultValue;  // src: GUESS (low)
+    return (*(char**)(g_InitCreationClubContentTable_data_3 + offset)) ? *(const char**)(g_InitCreationClubContentTable_data_3 + offset) : defaultValue;  // src: GUESS (low)
 }

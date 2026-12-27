@@ -39,7 +39,5 @@ const char* BGSLocalizedStringIL::QString() {
     if (text)
         hasIdPrefix = strncmp((const char*)text, "<ID=", 4) == 0;
     const char* afterPrefix = (const char*)&text->unk0D;  // src: GUESS (high)
-    if (!hasIdPrefix)
-        return (const char*)text;  // src: GUESS (low)
-    return afterPrefix;  // src: GUESS (low)
+    return (!hasIdPrefix) ? (const char*)text : afterPrefix;  // src: GUESS (low)  // src: GUESS (low)
 }

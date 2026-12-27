@@ -21,7 +21,5 @@ static_assert(sizeof(Struct_1402fa1f0_refObj) == 0x28, "Struct_1402fa1f0_refObj 
 extern "C" char* sub_1402fa1f0(bhkRefObject* self) {
     Struct_1402fa1f0_refObj* refObj = (Struct_1402fa1f0_refObj*)self->referencedObject;  // src: GUESS (medium)
     char* link = refObj ? (char*)&refObj->unk20 : (char*)0;  // src: GUESS (low)
-    if (link && *(char**)link)
-        return ((Struct_1402fa1f0_link*)(*(char**)link))->unk10;
-    return nullptr;
+    return (link && *(char**)link) ? ((Struct_1402fa1f0_link*)(*(char**)link))->unk10 : nullptr;
 }

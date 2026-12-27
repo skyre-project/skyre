@@ -112,9 +112,9 @@ void EnhanceWeaponEffect::ClearTargetImpl() {
 // sub_14064d0b0: if sub_14064d720(self) then sub_1405e72b0((ValueModifierEffect*)self) else sub_1405bb3b0((ActiveEffect*)self, 1) (tail calls)
 void EnhanceWeaponEffect::Start() {
     SKD_FN(14064d0b0);
-    if (EnhanceWeaponEffect_SetWeaponEnchantment((char*)this))
-        return ValueModifierEffect_Start(this);
-    return this->Dispel(1);
+    if (!EnhanceWeaponEffect_SetWeaponEnchantment((char*)this))
+        return this->Dispel(1);
+    return ValueModifierEffect_Start(this);
 }
 
 // sub_14064d0e0  name: EnhanceWeaponEffect::Finish  // src: COMMONLIB (vtable slot 0x15: virtual void Finish() override)

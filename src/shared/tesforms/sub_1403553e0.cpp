@@ -19,7 +19,7 @@ extern "C" char sub_1403553e0(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, 
     char parseResult;  // src: GUESS (high)
     long long scriptHandle = 0;  // src: GUESS (medium)  // output of the parse, passed on to sub_1403339f0
     parseResult = Script_ParseParameters(self, (char*)data, offset, parseArg3, parseArg4, script, ctx, &scriptHandle);  // src: GUESS (low)
-    if (parseResult)
-        return Script_GetInFactionConditionFunction((TESObjectREFR*)g_pPlayer, (TESFaction*)scriptHandle, nullptr, outValue);  // sub_1403339f0 = GetInFactionCondition (known name)
-    return parseResult;  // src: GUESS (low)
+    if (!parseResult)
+        return parseResult;  // src: GUESS (low)
+    return Script_GetInFactionConditionFunction((TESObjectREFR*)g_pPlayer, (TESFaction*)scriptHandle, nullptr, outValue);  // sub_1403339f0 = GetInFactionCondition (known name)
 }

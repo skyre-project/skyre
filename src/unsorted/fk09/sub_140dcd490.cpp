@@ -31,7 +31,7 @@ extern "C" void* sub_140dcd490(Struct_140dcd490_a1* a1, long long a2) {
         return sub_140dced00(a1, a2, 8);
     unsigned long long cap = p->unk08;
     unsigned long long count = p->unk00;
-    if (5 * count > 4 * cap + 4)
-        return sub_140dced00(a1, a2, 2 * cap + 2);
-    return (void*)count;
+    if (5 * count <= 4 * cap + 4)
+        return (void*)count;
+    return sub_140dced00(a1, a2, 2 * cap + 2);
 }

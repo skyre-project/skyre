@@ -15,7 +15,7 @@ extern "C" unsigned long long sub_140e48890(GFxHashTableRef* a1, Opaque_140e4889
         return (unsigned long long)GFxHashTable_Resize(a1, a2, 8);
     unsigned long long cap = p->unk08;
     unsigned long long count = p->unk00;
-    if (count * 5 > cap * 4 + 4)
-        return (unsigned long long)GFxHashTable_Resize(a1, a2, cap * 2 + 2);
-    return count;
+    if (count * 5 <= cap * 4 + 4)
+        return count;
+    return (unsigned long long)GFxHashTable_Resize(a1, a2, cap * 2 + 2);
 }

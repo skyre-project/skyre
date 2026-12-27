@@ -31,7 +31,7 @@ extern "C" long long* sub_140e6e3c0(Struct_140e6e3c0_a1* object /* src: GUESS (l
         return GHashSetBase_GFxGlyphParam_setRawCapacity(object, a2, 8);
     unsigned long long unk08 = unk00->unk08;
     unsigned long long count = unk00->unk00;
-    if (5 * count > 4 * unk08 + 4)
-        return GHashSetBase_GFxGlyphParam_setRawCapacity(object, a2, 2 * unk08 + 2);
-    return (long long*)count;
+    if (5 * count <= 4 * unk08 + 4)
+        return (long long*)count;
+    return GHashSetBase_GFxGlyphParam_setRawCapacity(object, a2, 2 * unk08 + 2);
 }

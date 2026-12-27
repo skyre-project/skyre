@@ -23,7 +23,7 @@ static_assert(sizeof(Struct_1405ef490_dialogueA) == 0x58, "Struct_1405ef490_dial
 extern "C" int sub_1405ef490(Struct_1405ef490_dialogueA* dialogueA /* src: GUESS (high) */, Struct_1405ef490_dialogueA* dialogueB /* src: GUESS (high) */) {
     unsigned char priorityA = dialogueA->unk50->unk37;  // src: GUESS (medium)
     unsigned char priorityB = dialogueB->unk50->unk37;  // src: GUESS (medium)
-    if (priorityA <= priorityB)
-        return priorityA < priorityB;
-    return -1;
+    if (priorityA > priorityB)
+        return -1;
+    return priorityA < priorityB;
 }

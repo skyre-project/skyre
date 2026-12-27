@@ -13,7 +13,7 @@ extern "C" char Script_HasMagicEffectConditionFunction(Actor* a, long long b, in
 extern "C" char sub_14035ba80(SCRIPT_PARAMETER* apParameters /* name src: FO4_PDB */, SCRIPT_FUNCTION__ScriptData* apCompiledParams /* name src: FO4_PDB */, TESObjectREFR* apRefObject /* name src: FO4_PDB */, TESObjectREFR* apContainer /* name src: FO4_PDB */ /* src: GUESS (low) */, Script* apScript /* name src: FO4_PDB */, ScriptLocals* apScriptLocals /* name src: FO4_PDB */, double* afReturnValue /* name src: FO4_PDB */, unsigned* auiOffset /* name src: FO4_PDB */) {
     long long effectParam = 0;  // src: GUESS (medium) out-slot for sub_140344ca0
     char ok = Script_ParseParameters(apParameters, (char*)apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &effectParam);  // src: GUESS (medium)
-    if (ok)
-        return Script_HasMagicEffectConditionFunction((Actor*)apRefObject, effectParam, 0, afReturnValue);
-    return ok;  // src: GUESS (low)
+    if (!ok)
+        return ok;  // src: GUESS (low)
+    return Script_HasMagicEffectConditionFunction((Actor*)apRefObject, effectParam, 0, afReturnValue);
 }

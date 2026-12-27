@@ -1151,9 +1151,9 @@ int BSPathingLocation::PrintDebugText(char* text /* src: GUESS (high) */, int si
     if (self->navMeshInfo) {
         char name[kNameSize];  // src: GUESS (high)
         PrintId(name, self->navMeshInfo);
-        if (self->triangle == kNoTriangle)
-            return crt_sprintf_s_18990(text, size, "%s, %.2f %.2f %.2f", name, at.x, at.y, at.z);
-        return crt_sprintf_s_18990(text, size, "%s, Tri %d, %.2f %.2f %.2f", name, self->triangle, at.x, at.y, at.z);
+        if (self->triangle != kNoTriangle)
+            return crt_sprintf_s_18990(text, size, "%s, Tri %d, %.2f %.2f %.2f", name, self->triangle, at.x, at.y, at.z);
+        return crt_sprintf_s_18990(text, size, "%s, %.2f %.2f %.2f", name, at.x, at.y, at.z);
     }
 
     if (self->navMeshInfoArray) {

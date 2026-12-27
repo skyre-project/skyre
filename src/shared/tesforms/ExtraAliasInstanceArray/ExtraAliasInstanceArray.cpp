@@ -1064,7 +1064,7 @@ int ExtraAliasInstanceArray::PrioritySortFunc(char*** lhs /* src: GUESS (medium)
     SKD_FN(140188c40);
     unsigned char lhsByte = ((Struct_140188c40_lhs*)(**lhs))->unkDE;  // src: GUESS (medium)
     unsigned char rhsByte = ((Struct_140188c40_rhs*)(**rhs))->unkDE;  // src: GUESS (medium)
-    if (rhsByte <= lhsByte)
-        return -(rhsByte < lhsByte);
-    return 1;
+    if (rhsByte > lhsByte)
+        return 1;
+    return -(rhsByte < lhsByte);
 }

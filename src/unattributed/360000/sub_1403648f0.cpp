@@ -13,7 +13,7 @@ extern "C" bool Script_ParseParameters(void* params, const char* data, void* off
 extern "C" char sub_1403648f0(SCRIPT_PARAMETER* self /* src: GUESS (high) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (medium) */, TESObjectREFR* owner /* src: GUESS (low) */, TESObjectREFR* a4 /* src: GUESS (low) */, Script* script /* src: GUESS (medium) */, ScriptLocals* ctx /* src: GUESS (medium) */, double* extra /* src: GUESS (low) */, unsigned* off /* src: GUESS (medium) */) {
     long long parsedValue = 0;  // src: GUESS (medium)
     bool parsed = Script_ParseParameters(self, (char*)data, off, owner, a4, script, ctx, &parsedValue);  // src: GUESS (medium)
-    if (parsed)
-        return Script_GetConcussedConditionFunction((char*)owner, (char*)parsedValue, 0, (char*)extra);
-    return parsed;
+    if (!parsed)
+        return parsed;
+    return Script_GetConcussedConditionFunction((char*)owner, (char*)parsedValue, 0, (char*)extra);
 }

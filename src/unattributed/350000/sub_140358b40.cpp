@@ -18,7 +18,7 @@ extern "C" bool sub_140358b40(SCRIPT_PARAMETER* self /* src: GUESS (low) */, SCR
     (void)((void*)container);
     (void)((void*)script);
     (void)((void*)locals);
-    if (!ref)
-        return true;
-    return Script_IsWaitingConditionFunction(ref, 0, 0, result);
+    if (ref)
+        return Script_IsWaitingConditionFunction(ref, 0, 0, result);
+    return true;
 }

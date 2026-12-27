@@ -32,7 +32,7 @@ extern "C" void* sub_140d450b0(Struct_140d450b0_a1* a1, Opaque_140d450b0_a2* a2)
         return sub_140d55800(a1, a2, 8);
     unsigned long long mask = p->unk08;
     unsigned long long count = p->unk00;
-    if (5 * count > 4 * mask + 4)
-        return sub_140d55800(a1, a2, 2 * mask + 2);
-    return (void*)count;
+    if (5 * count <= 4 * mask + 4)
+        return (void*)count;
+    return sub_140d55800(a1, a2, 2 * mask + 2);
 }

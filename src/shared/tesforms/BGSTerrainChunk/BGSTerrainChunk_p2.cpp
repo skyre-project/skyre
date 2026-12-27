@@ -48,7 +48,7 @@ long long BGSTerrainChunk::GetTexture(int aTexType /* name src: FO4_PDB */) {
     if ((char*)node->GetRTTI() != BSLightingShaderProperty_ms_RTTI)
         return 0;
     Struct_140511520_data* data = (Struct_140511520_data*)node->material;  // src: GUESS (low)
-    if (aTexType)
-        return data->unk58;
-    return data->unk48;
+    if (!aTexType)
+        return data->unk48;
+    return data->unk58;
 }

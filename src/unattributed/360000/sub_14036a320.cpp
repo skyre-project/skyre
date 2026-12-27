@@ -12,7 +12,7 @@ extern "C" char sub_14036a320(SCRIPT_PARAMETER* apParameters /* name src: FO4_PD
     float* prefB /* name src: FO4_PDB */;  // name was: outB (GUESS low) second out-param of parse
     TESObjectREFR* /* src: FO4_PDB */ prefA /* name src: FO4_PDB */;  // name was: outA (GUESS low) first out-param of parse
     // Parse succeeded: nothing further to report.
-    if (Script_ParseParameters((char*)apParameters, (char*)apCompiledParams, (unsigned*)auiOffset, apRefObject, (long long)apContainer, apScript, (long long)apScriptLocals, &prefA, &prefB))
-        return 0;
-    return IsCloserToAThanB_Condition(apRefObject, (float*)prefA, prefB, (long long*)afReturnValue);
+    if (!Script_ParseParameters((char*)apParameters, (char*)apCompiledParams, (unsigned*)auiOffset, apRefObject, (long long)apContainer, apScript, (long long)apScriptLocals, &prefA, &prefB))
+        return IsCloserToAThanB_Condition(apRefObject, (float*)prefA, prefB, (long long*)afReturnValue);
+    return 0;
 }

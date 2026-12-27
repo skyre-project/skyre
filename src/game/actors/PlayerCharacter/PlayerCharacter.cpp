@@ -2679,9 +2679,9 @@ NiAVObject* PlayerCharacter::Get3D2() {
 NiAVObject* PlayerCharacter::GetCurrent3D() {
     SKD_FN(140747b30);
     // 3rd-person visible: the reference's own 3D; otherwise the cached node at +0x900.
-    if (this->Is3rdPersonVisible())
-        return TESObjectREFR_Get3D2(this);
-    return this->firstPerson3D;
+    if (!this->Is3rdPersonVisible())
+        return this->firstPerson3D;
+    return TESObjectREFR_Get3D2(this);
 }
 
 // sub_140747b70  name: PlayerCharacter::Get3D1  // src: COMMONLIB (vtable slot 0x6f: virtual NiAVObject* Get3D1(bool a_firstPerson) const)

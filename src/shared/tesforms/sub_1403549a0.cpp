@@ -16,7 +16,7 @@ extern "C" char sub_1403549a0(SCRIPT_PARAMETER* apParameters /* name src: FO4_PD
     TESFaction* /* src: FO4_PDB */ pfaction /* name src: FO4_PDB */ = 0;  // name was: valA (GUESS low) out-slot filled by ParseParameters
     long long valB = 0;  // src: GUESS (low) out-slot filled by ParseParameters
     bool parsed = Script_ParseParameters((char*)apParameters, (char*)apCompiledParams, auiOffset, apRefObject, (long long)apContainer, apScript, (long long)apScriptLocals, (long long)&pfaction, (long long)&valB);  // src: GUESS (medium)
-    if (parsed)
-        return GetFactionRankDifference_Condition(apRefObject, pfaction, (Actor*)valB, afReturnValue);
-    return parsed;  // src: GUESS (low)
+    if (!parsed)
+        return parsed;  // src: GUESS (low)
+    return GetFactionRankDifference_Condition(apRefObject, pfaction, (Actor*)valB, afReturnValue);
 }

@@ -22,7 +22,7 @@ extern "C" bool sub_140359220(SCRIPT_PARAMETER* self /* src: GUESS (low) */, SCR
     (void)((void*)script);
     (void)((void*)locals);
     // A null reference means the condition is trivially satisfied.
-    if (!ref)
-        return true;
-    return HasFlames_Condition(ref, 0, 0, result);
+    if (ref)
+        return HasFlames_Condition(ref, 0, 0, result);
+    return true;
 }

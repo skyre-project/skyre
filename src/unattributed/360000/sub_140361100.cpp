@@ -13,7 +13,7 @@ extern "C" char sub_140361100(SCRIPT_PARAMETER* apParameters /* name src: FO4_PD
     TESFaction* /* src: FO4_PDB */ pFaction /* name src: FO4_PDB */ = 0;  // name was: outValue (GUESS low) (first out-slot filled by ParseParameters)
     long long outTmp = 0;  // src: GUESS (low) (second out-slot filled by ParseParameters)
     char ok = Script_ParseParameters((char*)apParameters, (char*)apCompiledParams, (unsigned*)offset, apRefObject, (long long)apContainer, apScript, (long long)apScriptLocals, &pFaction, &outTmp);  // src: GUESS (medium) (bool result of parse)
-    if (ok)
-        return GetFactionCombatReaction_Condition(apRefObject, (long long)pFaction, outTmp, afReturnValue);
-    return ok;  // src: GUESS (low)
+    if (!ok)
+        return ok;  // src: GUESS (low)
+    return GetFactionCombatReaction_Condition(apRefObject, (long long)pFaction, outTmp, afReturnValue);
 }

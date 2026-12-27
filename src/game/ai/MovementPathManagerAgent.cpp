@@ -48,9 +48,7 @@ void MovementPathManagerAgent::Destruct() {
 // sub_1411d3190: returns (char*)self + 0x18 if *type == DAT_143350990, else nullptr
 void* MovementPathManagerAgent::GetPipelineStageInterface(void** type) {
     SKD_FN(1411d3190);
-    if (*type == IMovementPathManagerAgent_StageString)
-        return this ? ((char*)((Struct_1411d3190_this*)this)->unk18) : nullptr;
-    return nullptr;
+    return (*type == IMovementPathManagerAgent_StageString) ? (this ? ((char*)((Struct_1411d3190_this*)this)->unk18) : nullptr) : nullptr;
 }
 
 // sub_1411d5ac0  name: MovementPathManagerAgent::~MovementPathManagerAgent  // src: GUESS (confidence: high) (scalar deleting dtor, vtables at +0 and +0x18)

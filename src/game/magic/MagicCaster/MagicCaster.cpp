@@ -1266,9 +1266,9 @@ long long MagicCaster::GetCasterObjectReference(Actor** appCasterActor /* name s
     TESObjectREFR* statsObject = this->GetCasterStatsObject();  // src: GUESS (high)
     if (appCasterActor)
         *appCasterActor = this->GetCasterAsActor();
-    if (statsObject)
-        return ((long long)statsObject);
-    return (long long)this->GetCasterAsActor();
+    if (!statsObject)
+        return (long long)this->GetCasterAsActor();
+    return ((long long)statsObject);
 }
 
 // sub_1405cd200  name: MagicCaster::SetCurrentSpell  // src: COMMONLIB (CommonLibSSE-po3)

@@ -31,7 +31,7 @@ extern "C" void* sub_140d1e7f0(Struct_140d1e7f0_a1* object /* src: GUESS (low) *
         return GHashSetBase_GHashNode_GASString_GASValue_setRawCapacity(object, a2, 8);
     uint64_t unk08 = unk00->unk08;
     uint64_t count = unk00->unk00;
-    if (5 * count > 4 * unk08 + 4)
-        return GHashSetBase_GHashNode_GASString_GASValue_setRawCapacity(object, a2, 2 * unk08 + 2);
-    return (void*)count;
+    if (5 * count <= 4 * unk08 + 4)
+        return (void*)count;
+    return GHashSetBase_GHashNode_GASString_GASValue_setRawCapacity(object, a2, 2 * unk08 + 2);
 }

@@ -319,7 +319,5 @@ bool TESRegionDataLandscape::GetIconFileName_140250980(void* object__p) {
     SKD_FN(140250980);
     BSStr* object /* src: GUESS (low) */ = (BSStr*)object__p;
     TESTexture* p = this->canopyShadowTexture;
-    if (!p)
-        return BSString_Set_0d710(object, "", 0);
-    return BSString_Set_0d710(object, p->textureName.data, 0);
+    return (!p) ? BSString_Set_0d710(object, "", 0) : BSString_Set_0d710(object, p->textureName.data, 0);
 }

@@ -401,9 +401,9 @@ double CombatAnimation::GetLength() {
         state = 2 - (((unsigned char (*)(long long param_1, void* param_2, void* param_3))AnimationSystemUtils_GetClipInfoFromEvent_477a0)(self->unk08, &self->unk28, &self->clipData) != 0);
         self->unk80 = state;
     }
-    if (state == 2)
-        return 0.0;
-    return AnimationSystemUtils_GetAnimationEndTime(&self->clipData);
+    if (state != 2)
+        return AnimationSystemUtils_GetAnimationEndTime(&self->clipData);
+    return 0.0;
 }
 
 // sub_1408b9880  name: CombatAnimation::ExecuteFromScript  // src: GUESS (confidence: medium) (script-context argument read, calls ConstructAndExecuteactor,target,2, sets actor flag 0x20000000, a)

@@ -34,7 +34,7 @@ extern "C" void* sub_140d12020(Struct_140d12020_a1* a1, Opaque_140d12020_a2* a2)
         return GHashSetBase_setRawCapacity_14d00(a1, a2, 8);
     unsigned long long cap = p->unk08;
     unsigned long long count = p->unk00;
-    if (5 * count > 4 * cap + 4)
-        return GHashSetBase_setRawCapacity_14d00(a1, a2, 2 * cap + 2);
-    return (void*)count;
+    if (5 * count <= 4 * cap + 4)
+        return (void*)count;
+    return GHashSetBase_setRawCapacity_14d00(a1, a2, 2 * cap + 2);
 }

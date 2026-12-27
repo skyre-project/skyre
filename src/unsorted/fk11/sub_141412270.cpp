@@ -16,7 +16,7 @@ static_assert(sizeof(Struct_141412270_a1) == 0x20, "Struct_141412270_a1 layout")
 extern "C" char* sub_141412270(Struct_141412270_a1* a1) {
     char* p = (char*)a1->unk00;
     intptr_t off = (intptr_t)a1->unk18 * 0x968;
-    if (p == (char*)a1->unk08)
-        return (char*)a1 + off - 0x948;
-    return p + off - 0x968;
+    if (p != (char*)a1->unk08)
+        return p + off - 0x968;
+    return (char*)a1 + off - 0x948;
 }
