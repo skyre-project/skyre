@@ -2479,12 +2479,12 @@ void BSResource::FlushDeferredEntries(void* queue__p, void* ctx__p, void* flushA
             *tail = more;
             tail = moreTail;
         }
-        SortLinkedListByKey_29b70(bucket, &list, flushArg__p);
+        MergeSortLinkedList_068c0(bucket, &list, flushArg__p);
         Struct_1405068c0_a0* node = (Struct_1405068c0_a0*)list;
         while (node) {
             Struct_1405068c0_a0* nextNode = (Struct_1405068c0_a0*)node->unk18;
             node->unk18 = 0;
-            BSResource_EntryDB_BSModelDB_HandleRequest(ctx->unk00, node);
+            BSResourceEntry_Release(ctx->unk00, (void**)node);
             BSResource__IEntryDB__NotifyLoadDone* sub = (BSResource__IEntryDB__NotifyLoadDone*)ctx->unk08;
             if (sub)
                 sub->operator_();
