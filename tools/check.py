@@ -583,6 +583,12 @@ def main():
     try:
         # one tree at one path: include/ + the units, head versions first, then base versions
         shutil.copytree(os.path.join(ROOT, "include"), os.path.join(scratch, "include"))
+        for dp, _, fns in os.walk(os.path.join(ROOT, "src")):           # the few headers that lie beside their unit
+            for f in fns:
+                if f.endswith(HDR_EXT):
+                    dst = os.path.join(scratch, os.path.relpath(os.path.join(dp, f), ROOT))
+                    os.makedirs(os.path.dirname(dst), exist_ok=True)
+                    shutil.copyfile(os.path.join(dp, f), dst)
         results, code, built, aliases = {}, {}, {}, {}
         for side, read in (("head", head_read), ("base", base.read)):
             for rel in changed:
