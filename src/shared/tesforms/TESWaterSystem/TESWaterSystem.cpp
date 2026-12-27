@@ -975,7 +975,7 @@ extern "C" void BSCompoundFrustum_GetActivePlaneState(BSCompoundFrustum* rcx, vo
 extern "C" void BSCompoundFrustum_SetActivePlaneState(BSCompoundFrustum* rcx, void* rdx, unsigned int r8);  // 140ff9230
 extern "C" long long ShadowSceneNode_UpdateMultiboundVisibility_10db0(ShadowSceneNode* a1, int* a2, Opaque_14052c760_a3* a3, BSCullingProcess* a4);  // 141510db0
 extern "C" unsigned char HighActorCuller_CullActorList(float* a1, NiCullingProcess* a2, BSMultiBound* a3);  // 141514ce0
-extern "C" int BSShaderUtil_GetMultiBoundVisibleAgainstActiveOccluders(const Pt* a1, NiCullingProcess* a2, BSMultiBoundAABB* a3);  // 141514e70
+extern "C" bool BSShaderUtil_GetMultiBoundVisibleAgainstActiveOccluders(const Pt* a1, NiCullingProcess* a2, BSMultiBoundAABB* a3);  // 141514e70
 // 141514e70
 namespace {
 

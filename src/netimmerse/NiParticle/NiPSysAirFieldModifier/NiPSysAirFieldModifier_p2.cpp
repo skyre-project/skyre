@@ -22,7 +22,7 @@ extern "C" int DAT_14369a278;
 extern "C" int DAT_14369ac98;
 struct MemoryManager;
 extern "C" MemoryManager DAT_14369a810;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
+extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 // 140cde250
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;  // module TLS +0x768
 namespace {
@@ -67,7 +67,7 @@ void NiPSysAirFieldModifier::SetDirection(float* kDirection /* name src: FO4_PDB
     }
 }
 
-extern "C" void* sub_140fa5750(void* self) throw(...);  // NiPSysAirFieldModifier::NiPSysAirFieldModifier
+extern "C" void* NiPSysAirFieldModifier_ctor(void* self) throw(...);  // 140fa5750: NiPSysAirFieldModifier::NiPSysAirFieldModifier
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 namespace {
 // The new-expression: memory from the MemoryManager singleton, then the constructor if there is memory; the block is
@@ -83,7 +83,7 @@ __forceinline NiPSysAirFieldModifier* NewAirFieldModifier() {
                 operator_delete_sized(block, 0x88);
         }
     } guard = { memory };
-    NiPSysAirFieldModifier* object = memory ? (NiPSysAirFieldModifier*)sub_140fa5750(memory) : nullptr;
+    NiPSysAirFieldModifier* object = memory ? (NiPSysAirFieldModifier*)NiPSysAirFieldModifier_ctor(memory) : nullptr;
     guard.block = nullptr;
     return object;
 }
