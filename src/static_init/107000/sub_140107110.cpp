@@ -16,7 +16,8 @@ struct TagScope {
 }
 
 // static-init thunk: TLS-tagged getter + vtable[1] registration, then atexit(dtor)
-extern "C" int sub_140107110() {
+#pragma optimize("s", on)  // this source file of the original was built for size
+extern "C" int sub_140107110() throw(...) {
     void* p;
     {
         TagScope t;

@@ -13,8 +13,8 @@ extern "C" volatile int DAT_14369ac98;
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" char DAT_1418d44c0[];
 extern "C" char DAT_1417df350[];
-extern "C" void IFormFactory_UnregisterFormFactory(unsigned char idx);  // 1401e2e40
-extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
+extern "C" void IFormFactory_UnregisterFormFactory(unsigned char idx) throw(...);  // 1401e2e40
+extern "C" void operator_delete_sized(void* block, unsigned long long size) throw(...);  // 1415a743c
 namespace {
 struct Scope {
     void** slot;
@@ -41,19 +41,17 @@ TESForm* PackageCreator::CreateImpl_140496940() {
 
 // sub_1404969f0  name: PackageCreator::~PackageCreator  // src: EXE (stores the vtables PackageCreator -> IFormFactory into its object in this order (RTTI))
 // PackageCreator ctor: set vptr, call sub_1401e2e40(0x4f), set IFormFactory vptr, optional sub_1415a743c(this, 8).
+#include "call_noexcept.h"
+
 PackageCreator* PackageCreator::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1404969f0);
     // first vptr is set before the base call so the base sees the PackageCreator vtable
     *(void**)this = PackageCreator_vftable;
-    try {
-        IFormFactory_UnregisterFormFactory(0x4f);
-    } catch (...) {
-        throw;
-    }
+    CallNoexcept(IFormFactory_UnregisterFormFactory, 0x4f);
     // second vptr: the IFormFactory interface slot
     *(void**)this = IFormFactory_vftable;
     if ((flags & 1) != 0)
-        operator_delete_sized(this, 8u);
+        CallNoexcept(operator_delete_sized, this, 8u);
     return this;  // src: GUESS (low)
 }
 

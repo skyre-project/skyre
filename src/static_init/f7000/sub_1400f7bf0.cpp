@@ -5,16 +5,14 @@
 extern "C" char DAT_143356568[];
 extern "C" char DAT_143356578[];
 extern "C" void dtor_1417b8490(void);
-extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
-extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
+extern "C" char* BSTArrayBase_ctor(char* a) throw(...);  // 140ce0970
+extern "C" char* BSTArrayHeapAllocator_ctor(char* a) throw(...);  // 140ce0cb0
 extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
 
+#include "call_noexcept.h"
+
 extern "C" int sub_1400f7bf0() {
-    try {
-        BSTArrayHeapAllocator_ctor(DAT_143356568);
-        BSTArrayBase_ctor(DAT_143356578);
-    } catch (...) {
-        throw;
-    }
+    CallNoexcept(BSTArrayHeapAllocator_ctor, DAT_143356568);
+    CallNoexcept(BSTArrayBase_ctor, DAT_143356578);
     return crt_atexit(dtor_1417b8490);
 }

@@ -13,7 +13,7 @@ namespace {
 typedef void (*NodeFn)(void*, void*);
 }
 
-extern "C" void sub_140309f90(Struct_140307d00* head /* src: GUESS (medium) */, NodeFn visit /* src: GUESS (medium) */, Opaque_140309f90_ctx* ctx /* src: GUESS (medium) */);
+extern "C" void sub_140309f90(Struct_140307d00* head /* src: GUESS (medium) */, NodeFn visit /* src: GUESS (medium) */, Opaque_140309f90_ctx* ctx /* src: GUESS (medium) */) throw(...);
 
 namespace {
 struct Node {
@@ -26,7 +26,7 @@ struct Node {
 };
 }
 
-extern "C" void sub_140309f90(Struct_140307d00* head /* src: GUESS (medium) */, NodeFn visit /* src: GUESS (medium) */, Opaque_140309f90_ctx* ctx /* src: GUESS (medium) */) {
+extern "C" void sub_140309f90(Struct_140307d00* head /* src: GUESS (medium) */, NodeFn visit /* src: GUESS (medium) */, Opaque_140309f90_ctx* ctx /* src: GUESS (medium) */) throw(...) {
     Node* cur = (Node*)head->unk08;  // src: GUESS (medium)
     if (cur) {
         do {

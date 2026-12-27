@@ -10,9 +10,11 @@ struct Struct_1403de180_listArg {
 static_assert(sizeof(Struct_1403de180_listArg) == 0x10, "Struct_1403de180_listArg layout");
 }
 
-extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
+extern "C" void operator_delete_sized(void* block, unsigned long long size) throw(...);  // 1415a743c
 
-extern "C" void* sub_1403de180(Struct_1403de180_listArg* list /* src: GUESS (medium) */) {
+#include "call_noexcept.h"
+
+extern "C" void sub_1403de180(Struct_1403de180_listArg* list /* src: GUESS (medium) */) throw(...) {
     void* ret;  // src: GUESS (low)
     Struct_1403de180_listArg* next = (Struct_1403de180_listArg*)list->unk08;  // src: GUESS (medium)
     if (next) {
@@ -23,8 +25,8 @@ extern "C" void* sub_1403de180(Struct_1403de180_listArg* list /* src: GUESS (med
             *(unsigned long long*)ret = 0;
             Struct_1403de180_listArg* node = (Struct_1403de180_listArg*)list->unk08;  // src: GUESS (medium)
             if (node) {
-                sub_1403de180(node);
-                ret = ((void* (*)(void*, int))operator_delete_sized)(node, 0x10);
+                CallNoexcept(sub_1403de180, node);
+                CallNoexcept(operator_delete_sized, (void*)(node), 0x10);
             }
             list->unk08 = (unsigned long long)next;
         } while (next);
@@ -32,5 +34,4 @@ extern "C" void* sub_1403de180(Struct_1403de180_listArg* list /* src: GUESS (med
     } else {
         list->unk00 = 0;
     }
-    return ret;  // src: GUESS (low)
 }

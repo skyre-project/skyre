@@ -8,18 +8,16 @@
 struct Opaque_140eee270_obj;
 
 extern "C" char DAT_141a480a8[];
-extern "C" void crt_NiFree(const char* buffer /* src: GUESS (medium) */);  // 140eaca30
-extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
+extern "C" void crt_NiFree(const char* buffer /* src: GUESS (medium) */) throw(...);  // 140eaca30
+extern "C" void operator_delete_sized(void* block, unsigned long long size) throw(...);  // 1415a743c
 
-extern "C" void* sub_140eee270(Opaque_140eee270_obj* obj /* src: GUESS (high) */, char flags /* src: GUESS (medium) */) {
+#include "call_noexcept.h"
+
+extern "C" void* sub_140eee270(Opaque_140eee270_obj* obj /* src: GUESS (high) */, unsigned int flags /* src: GUESS (medium) */) {
     clib::NiTArray<void>* self = (clib::NiTArray<void>*)obj;  // src: GUESS (high) object the destructor works on
     self->__vftable = NiTArray_int_NiTMallocInterface_int_vftable;
-    try {
-        crt_NiFree((char*)self->data);
-    } catch (...) {
-        throw;
-    }
+    CallNoexcept(crt_NiFree, (char*)self->data);
     if ((flags & 1) != 0)
-        operator_delete_sized(obj, 0x18);
+        CallNoexcept(operator_delete_sized, obj, 0x18);
     return obj;  // src: GUESS (low)
 }

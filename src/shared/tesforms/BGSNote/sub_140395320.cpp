@@ -22,10 +22,12 @@ struct Struct_140395320_list {
 };
 static_assert(sizeof(Struct_140395320_list) == 0x10, "Struct_140395320_list layout");
 }
-extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
-extern "C" void* sub_140395320(Struct_140395320_list* list /* src: GUESS (medium) */);
+extern "C" void operator_delete_sized(void* block, unsigned long long size) throw(...);  // 1415a743c
+#include "call_noexcept.h"
 
-extern "C" void* sub_140395320(Struct_140395320_list* list /* src: GUESS (low) */) {
+extern "C" void sub_140395320(Struct_140395320_list* list /* src: GUESS (medium) */) throw(...);
+
+extern "C" void sub_140395320(Struct_140395320_list* list /* src: GUESS (low) */) throw(...) {
     Struct_140395320_list* node = (Struct_140395320_list*)list->unk08;  // src: GUESS (medium)
     void** returnSlot = 0;  // src: GUESS (low)
     if (node) {
@@ -35,9 +37,9 @@ extern "C" void* sub_140395320(Struct_140395320_list* list /* src: GUESS (low) *
             *returnSlot = 0;
             Struct_140395320_child* child = (Struct_140395320_child*)list->unk08;  // src: GUESS (medium)
             if (child) {
-                sub_140395320((Struct_140395320_list*)child);
+                CallNoexcept(sub_140395320, (Struct_140395320_list*)child);
                 // the freed block is the 0x10-byte child node
-                returnSlot = (void**)((void* (*)(void*, unsigned int))operator_delete_sized)(child, 0x10);
+                CallNoexcept(operator_delete_sized, (void*)(child), 0x10);
             }
             list->unk08 = node;
         } while (node);
@@ -45,5 +47,4 @@ extern "C" void* sub_140395320(Struct_140395320_list* list /* src: GUESS (low) *
     } else {
         list->unk00 = 0;
     }
-    return returnSlot;  // src: GUESS (low)
 }

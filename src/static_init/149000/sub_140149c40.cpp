@@ -5,15 +5,16 @@
 struct Opaque_140149c40_v;
 extern "C" char DAT_1417e1080[];
 extern "C" char DAT_1417df350[];
-extern "C" void IFormFactory_UnregisterFormFactory(unsigned char idx);  // 1401e2e40
-extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
+extern "C" void IFormFactory_UnregisterFormFactory(unsigned char idx) throw(...);  // 1401e2e40
+extern "C" void operator_delete_sized(void* block, unsigned int size) throw(...);  // 1415a743c
+#include "form_factory_dtor.h"
 
-extern "C" void* sub_140149c40(ConcreteFormFactory* self, char a2) {
+extern "C" void* sub_140149c40(ConcreteFormFactory* self, unsigned int a2) {
     Opaque_140149c40_v* v = (Opaque_140149c40_v*)((void*)self);
     *(void**)self = (void*)DAT_1417e1080;
-    IFormFactory_UnregisterFormFactory(0x12);
+    ConcreteFactoryUnregister<0x12>();
     *(void**)v = (Opaque_140149c40_v*)((void*)IFormFactory_vftable);
     if (a2 & 1)
-        operator_delete_sized(v, 0x10);
+        ConcreteFactoryFree(v);
     return v;
 }

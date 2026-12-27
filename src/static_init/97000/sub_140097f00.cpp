@@ -2,19 +2,17 @@
 // Static-init thunk: construct two globals, then atexit(dtor_141793400) via tail call.
 #include <windows.h>
 
-extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
-extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
+extern "C" char* BSTArrayBase_ctor(char* a) throw(...);  // 140ce0970
+extern "C" char* BSTArrayHeapAllocator_ctor(char* a) throw(...);  // 140ce0cb0
 extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
 extern "C" void dtor_141793400(void);
 extern "C" char DAT_143220b48[];
 extern "C" char DAT_143220b58[];
 
+#include "call_noexcept.h"
+
 extern "C" int sub_140097f00(void) {
-  try {
-    BSTArrayHeapAllocator_ctor(DAT_143220b48);
-    BSTArrayBase_ctor(DAT_143220b58);
-  } catch (...) {
-    throw;
-  }
+  CallNoexcept(BSTArrayHeapAllocator_ctor, DAT_143220b48);
+  CallNoexcept(BSTArrayBase_ctor, DAT_143220b58);
   return crt_atexit(dtor_141793400);
 }

@@ -11,9 +11,11 @@ struct Struct_14017b7e0_owner {
 static_assert(sizeof(Struct_14017b7e0_owner) == 0x10, "Struct_14017b7e0_owner layout");
 }
 
-extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
+extern "C" void operator_delete_sized(void* block, unsigned long long size) throw(...);  // 1415a743c
 
-extern "C" void* sub_14017b7e0(Struct_14017b7e0_owner* owner /* src: GUESS (medium) */) {
+#include "call_noexcept.h"
+
+extern "C" void sub_14017b7e0(Struct_14017b7e0_owner* owner /* src: GUESS (medium) */) throw(...) {
     char* lastNode = 0;  // src: GUESS (medium) (last node visited, returned)
     Struct_14017b7e0_owner* node = (Struct_14017b7e0_owner*)owner->unk08;  // src: GUESS (medium) (list head node)
     if (node) {
@@ -23,8 +25,8 @@ extern "C" void* sub_14017b7e0(Struct_14017b7e0_owner* owner /* src: GUESS (medi
             *(void**)lastNode = 0;
             Struct_14017b7e0_owner* child = (Struct_14017b7e0_owner*)owner->unk08;  // src: GUESS (medium) (child list to free)
             if (child) {
-                sub_14017b7e0(child);
-                lastNode = (char*)((void* (*)(void*, int))operator_delete_sized)(child, 0x10);
+                CallNoexcept(sub_14017b7e0, child);
+                CallNoexcept(operator_delete_sized, (void*)(child), 0x10);
             }
             owner->unk08 = node;
         } while (node);
@@ -32,5 +34,4 @@ extern "C" void* sub_14017b7e0(Struct_14017b7e0_owner* owner /* src: GUESS (medi
     } else {
         owner->unk00 = 0;
     }
-    return lastNode;  // src: GUESS (low)
 }

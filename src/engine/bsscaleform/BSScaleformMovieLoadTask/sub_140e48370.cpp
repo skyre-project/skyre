@@ -9,7 +9,7 @@ extern "C" void Destruct_47980(GFxTextDocView*);  // 140e47980
 extern "C" void crt_global_delete(void* block, int size);  // 141177a80
 extern "C" GMemoryHeap* DAT_143275ae0;
 
-extern "C" void* sub_140e48370(GFxTextDocView* self /* src: GUESS (medium) */, char flags /* src: GUESS (low) */) {
+extern "C" void* sub_140e48370(GFxTextDocView* self /* src: GUESS (medium) */, unsigned int flags /* src: GUESS (low) */) {
     Destruct_47980(self);  // src: GUESS (low)
     // bit 0 selects the release path; bit 2 picks the alternate handler
     if ((flags & 1) != 0) {

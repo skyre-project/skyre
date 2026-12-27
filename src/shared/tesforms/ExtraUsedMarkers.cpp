@@ -60,10 +60,10 @@ static_assert(sizeof(Struct_140304450_obj) == 0x28, "Struct_140304450_obj layout
 extern "C" void BSTArrayBase_MoveItems(void*, long long, unsigned long long, unsigned, unsigned, int);  // 140ce0980
 extern "C" void BSTArray_Add_8d300(long long, int, Actor*, float);  // 14018d300
 extern "C" char DAT_1421a4280[];
-extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
-extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
-extern "C" void BSTArrayHeapAllocator_dtor(void* self);  // 140ce0f30
-extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
+extern "C" void BSTArrayBase_dtor_e0ca0(void* self) throw(...);  // 140ce0ca0
+extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder) throw(...);  // 140ce0ed0
+extern "C" void BSTArrayHeapAllocator_dtor(void* self) throw(...);  // 140ce0f30
+extern "C" void operator_delete_sized(void* block, unsigned int size) throw(...);  // 1415a743c
 extern "C" char DAT_1417e5f20[];
 
 // sub_140181f20  name: ExtraUsedMarkers::GetMarkerUsed  // src: LE_MAP (matched by hand, confidence: medium: object order, body, callers; ExtraUsedMarkers::GetMarkerUsed: true if a marker's number is in the list of used markers; SetMarkerUsed and the reference's GetMarkerUsed call it)
@@ -160,18 +160,20 @@ found:
 
 // sub_140304450  name: ExtraUsedMarkers::~ExtraUsedMarkers  // src: COMMONLIB (vtable slot 0x0: ~ExtraUsedMarkers() override)
 // BSExtraData-style dtor: release +0x10 holder, zero +0x20, reset vtable, optional sized delete (0x28).
+#include "call_noexcept.h"
+
 BSExtraData* ExtraUsedMarkers::DeletingDtor(unsigned int freeSelf /* src: GUESS (medium) */) {
     SKD_FN(140304450);
     ExtraUsedMarkers* self = this;
     Struct_140304450_obj* obj = (Struct_140304450_obj*)self;  // src: GUESS (medium)
     if (obj->unk10) {
-        BSTArrayHeapAllocator_Deallocate(&obj->unk10);
+        CallNoexcept(BSTArrayHeapAllocator_Deallocate, &obj->unk10);
         obj->unk20 = 0;
     }
-    BSTArrayBase_dtor_e0ca0(&obj->unk20);
-    BSTArrayHeapAllocator_dtor(&obj->unk10);
+    CallNoexcept(BSTArrayBase_dtor_e0ca0, &obj->unk20);
+    CallNoexcept(BSTArrayHeapAllocator_dtor, &obj->unk10);
     (*(void**)self) = BSExtraData_vftable;  // reset vtable to base
     if ((freeSelf & 1) != 0)
-        operator_delete_sized(self, 0x28);
+        CallNoexcept(operator_delete_sized, self, 0x28);
     return self;
 }

@@ -24,10 +24,12 @@ struct Struct_1401f0840_self {
 static_assert(sizeof(Struct_1401f0840_self) == 0x10, "Struct_1401f0840_self layout");
 }
 
-extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
-extern "C" void sub_1401f0840(Struct_1401f0840_child* node /* src: GUESS (medium) */);
+extern "C" void operator_delete_sized(void* block, unsigned long long size) throw(...);  // 1415a743c
+#include "call_noexcept.h"
 
-extern "C" void sub_1401f0840(Struct_1401f0840_child* node /* src: GUESS (medium) */) {
+extern "C" void sub_1401f0840(Struct_1401f0840_child* node /* src: GUESS (medium) */) throw(...);
+
+extern "C" void sub_1401f0840(Struct_1401f0840_child* node /* src: GUESS (medium) */) throw(...) {
     Struct_1401f0840_self* self = (Struct_1401f0840_self*)node;  // src: GUESS (medium)
     Struct_1401f0840_child* child = (Struct_1401f0840_child*)self->unk08;  // src: GUESS (medium)
     if (child) {
@@ -36,9 +38,9 @@ extern "C" void sub_1401f0840(Struct_1401f0840_child* node /* src: GUESS (medium
             child->unk08 = 0;
             Struct_1401f0840_child* head = (Struct_1401f0840_child*)self->unk08;  // src: GUESS (medium)
             if (head) {
-                sub_1401f0840(head);
+                CallNoexcept(sub_1401f0840, head);
                 // Frees the detached node; size 16 passed to the deallocator.
-                operator_delete_sized(head, 0x10);
+                CallNoexcept(operator_delete_sized, (void*)(head), 0x10);
             }
             self->unk08 = nextChild;
             child = nextChild;

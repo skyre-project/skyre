@@ -30,10 +30,12 @@ struct Struct_14019a990_node {
 };
 static_assert(sizeof(Struct_14019a990_node) == 0x10, "Struct_14019a990_node layout");
 }
-extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
+extern "C" void operator_delete_sized(void* block, unsigned long long size) throw(...);  // 1415a743c
 
 // Recursively releases a node's child list; each child is freed with size 0x10 after its own children are cleared.
-extern "C" void sub_14019a990(Struct_14019a990_child* p /* src: GUESS (medium) */) {
+#include "call_noexcept.h"
+
+extern "C" void sub_14019a990(Struct_14019a990_child* p /* src: GUESS (medium) */) throw(...) {
     Struct_14019a990_node* node = (Struct_14019a990_node*)p;  // src: GUESS (medium)
     Struct_14019a990_cur* cur = (Struct_14019a990_cur*)node->unk08;  // src: GUESS (medium)
     if (cur) {
@@ -43,8 +45,8 @@ extern "C" void sub_14019a990(Struct_14019a990_child* p /* src: GUESS (medium) *
             *linkSlot = 0;
             Struct_14019a990_child* child = (Struct_14019a990_child*)node->unk08;  // src: GUESS (medium)
             if (child) {
-                sub_14019a990(child);
-                operator_delete_sized(child, 0x10);
+                CallNoexcept(sub_14019a990, child);
+                CallNoexcept(operator_delete_sized, (void*)(child), 0x10);
             }
             node->unk08 = cur;
         } while (cur);

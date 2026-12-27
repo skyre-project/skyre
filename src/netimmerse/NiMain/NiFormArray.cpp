@@ -26,8 +26,8 @@ struct Struct_1403b82f0_this {
 };
 static_assert(sizeof(Struct_1403b82f0_this) == 0x48, "Struct_1403b82f0_this layout");
 }
-extern "C" void crt_NiFree(const char* str);  // 140eaca30
-extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
+extern "C" void crt_NiFree(const char* str) throw(...);  // 140eaca30
+extern "C" void operator_delete_sized(void* block, unsigned long long size) throw(...);  // 1415a743c
 extern "C" char DAT_14182ce10[];
 extern "C" char vtbl_14182ce30[];
 extern "C" char vtbl_14182cf68[];
@@ -54,19 +54,17 @@ extern "C" void* BSFixedString_ctor_b1040(void* dst, void* src);  // 140eb1040
 
 // sub_140317d20  name: NiFormArray::`scalar deleting destructor'  // src: LE_MAP (??_GNiFormArray@@UAEPAXI@Z, matched by vtable slot 0x0 of NiFormArray)
 // scalar deleting destructor of NiTLargeArray<TESForm*> (sub_140317d20)
+#include "call_noexcept.h"
+
 NiFormArray* NiFormArray::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140317d20);
-    try {
-        // reset the vtable to the base class before tearing down the members
-        *(void**)this = NiTLargeArray_TESForm_Ptr_NiTMallocInterface_TESForm_Ptr_vftable;
-        crt_NiFree((char*)this->_data);  // src: GUESS (low)
-        // bit 0 set: the deleting variant also frees the object's memory
-        if ((flags & 1) != 0)
-            operator_delete_sized(this, 0x20);
-        return this;  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    // reset the vtable to the base class before tearing down the members
+    *(void**)this = NiTLargeArray_TESForm_Ptr_NiTMallocInterface_TESForm_Ptr_vftable;
+    CallNoexcept(crt_NiFree, (char*)this->_data);  // src: GUESS (low)
+    // bit 0 set: the deleting variant also frees the object's memory
+    if ((flags & 1) != 0)
+        CallNoexcept(operator_delete_sized, this, 0x20);
+    return this;  // src: GUESS (low)
 }
 
 // sub_140317e60  name: NiFormArray::NiFormArray  // src: GUESS (confidence: medium) (vtable install and embedded array init)

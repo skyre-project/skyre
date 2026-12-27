@@ -22,7 +22,7 @@ struct Node {
 };
 }  // namespace
 
-extern "C" void sub_140255ed0(Node* head /* src: GUESS (medium) */, NodeCallback callback /* src: GUESS (medium) */, Opaque_140255ed0_context* context /* src: GUESS (low) */) {
+extern "C" void sub_140255ed0(Node* head /* src: GUESS (medium) */, NodeCallback callback /* src: GUESS (medium) */, Opaque_140255ed0_context* context /* src: GUESS (low) */) throw(...) {
     Node* node = head->next;  // src: GUESS (medium)
     if (node) {
         do {

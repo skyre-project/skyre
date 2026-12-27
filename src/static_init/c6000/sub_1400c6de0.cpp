@@ -18,7 +18,7 @@ extern "C" char DAT_1420bcbc0[];
 
 typedef void (*RegFn)(void* self, void* desc);
 
-extern "C" void sub_1400c6de0(void) {
+extern "C" void sub_1400c6de0(void) throw(...) {
   {
     TagScope scope(0x66);
     void** reg = SettingT_INISettingCollection_InitCollection();

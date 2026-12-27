@@ -62,9 +62,9 @@ static_assert(sizeof(Struct_140d6eeb0_node) == 0x18, "Struct_140d6eeb0_node layo
 }
 extern "C" char DAT_141a24190[];
 extern "C" char DAT_141a24140[];
-extern "C" void BSInputDevice_FreeEntryTable(void* self);  // 14020eb30
-extern "C" void BSTHashMap_dtor_fbf10(void* self);  // 140cfbf10
-extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
+extern "C" void BSInputDevice_FreeEntryTable(void* self) throw(...);  // 14020eb30
+extern "C" void BSTHashMap_dtor_fbf10(void* self) throw(...);  // 140cfbf10
+extern "C" void operator_delete_sized(void* block, unsigned int size) throw(...);  // 1415a743c
 extern "C" void BSCRC32_CRC_4Bytes(unsigned* out, unsigned long long key);  // 140ce2570
 extern "C" char** BSFixedString_assign_b11e0(char** self, char** other);  // 140eb11e0
 extern "C" void BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
@@ -155,24 +155,22 @@ void** BSInputDevice::Destruct() {
 
 // sub_140cfc0e0  name: BSInputDevice::~BSInputDevice  // src: COMMONLIB (vtable slot 0x0: ~BSInputDevice() override)
 // sub_140cfc0e0: BSIInputDevice-derived dtor (base/member teardown, vptr reset, optional sized free)
+#include "call_noexcept.h"
+
 BSInputDevice* BSInputDevice::DeletingDtor(unsigned int freeMemory /* src: GUESS (medium) */) {
     SKD_FN(140cfc0e0);
-    try {
-        // vptr reset to the BSInputDevice vtable before member teardown
-        (*(const BSInputDevice_vtbl**)this) = (const BSInputDevice_vtbl*)BSInputDevice_vftable;
-        // sub_140d6f320 = BSInputDevice::ClearButtonMaps
-        this->ClearButtonMaps();
-        // sub_14020eb30 = BSInputDevice::FreeEntryTable (buttonNameIDMap at 0x40)
-        BSInputDevice_FreeEntryTable((char*)SCATTER_BODY(&this->buttonNameIDMap));
-        // sub_140cfbf10 = BSInputPoolArray::Clear (deviceButtons at 0x10)
-        BSTHashMap_dtor_fbf10((char*)SCATTER_BODY(&this->deviceButtons));
-        (*(const BSInputDevice_vtbl**)this) = (const BSInputDevice_vtbl*)BSIInputDevice_vftable;
-        // bit 0 of the flag requests a sized free of the object
-        if ((freeMemory & 1) != 0)
-            operator_delete_sized(this, 0x70);
-    } catch (...) {
-        throw;
-    }
+    // vptr reset to the BSInputDevice vtable before member teardown
+    (*(const BSInputDevice_vtbl**)this) = (const BSInputDevice_vtbl*)BSInputDevice_vftable;
+    // sub_140d6f320 = BSInputDevice::ClearButtonMaps
+    this->ClearButtonMaps();
+    // sub_14020eb30 = BSInputDevice::FreeEntryTable (buttonNameIDMap at 0x40)
+    CallNoexcept(BSInputDevice_FreeEntryTable, (char*)SCATTER_BODY(&this->buttonNameIDMap));
+    // sub_140cfbf10 = BSInputPoolArray::Clear (deviceButtons at 0x10)
+    CallNoexcept(BSTHashMap_dtor_fbf10, (char*)SCATTER_BODY(&this->deviceButtons));
+    (*(const BSInputDevice_vtbl**)this) = (const BSInputDevice_vtbl*)BSIInputDevice_vftable;
+    // bit 0 of the flag requests a sized free of the object
+    if ((freeMemory & 1) != 0)
+        CallNoexcept(operator_delete_sized, this, 0x70);
     return this;
 }
 

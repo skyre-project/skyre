@@ -10,7 +10,7 @@ extern "C" void Destruct_47850(GFxStyledText*);  // 140e47850
 extern "C" void crt_global_delete(void* block, int size);  // 141177a80
 extern "C" GMemoryHeap* DAT_143275ae0;
 
-extern "C" void* sub_140e48310(GFxStyledText* self /* src: GUESS (medium) */, char flags /* src: GUESS (medium) */) {
+extern "C" void* sub_140e48310(GFxStyledText* self /* src: GUESS (medium) */, unsigned int flags /* src: GUESS (medium) */) {
     Destruct_47850(self);  // src: GUESS (low)
     // bit 0: free self; bit 2 selects the sized free path (0x50) instead of the allocator vtable
     if ((flags & 1) != 0) {

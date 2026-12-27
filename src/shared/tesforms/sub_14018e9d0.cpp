@@ -31,9 +31,11 @@ struct Struct_14018e9d0_head {
 };
 static_assert(sizeof(Struct_14018e9d0_head) == 0x10, "Struct_14018e9d0_head layout");
 }
-extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
+extern "C" void operator_delete_sized(void* block, unsigned long long size) throw(...);  // 1415a743c
 
-extern "C" void sub_14018e9d0(Struct_14018e9d0_head* head /* src: GUESS (medium) */) {
+#include "call_noexcept.h"
+
+extern "C" void sub_14018e9d0(Struct_14018e9d0_head* head /* src: GUESS (medium) */) throw(...) {
     Struct_14018e9d0_cur* cur = (Struct_14018e9d0_cur*)head->unk08;  // src: GUESS (medium)
     if (cur) {
         do {
@@ -42,8 +44,8 @@ extern "C" void sub_14018e9d0(Struct_14018e9d0_head* head /* src: GUESS (medium)
             *link = 0;
             Struct_14018e9d0_child* child = (Struct_14018e9d0_child*)head->unk08;  // src: GUESS (medium)
             if (child) {
-                sub_14018e9d0((Struct_14018e9d0_head*)child);
-                operator_delete_sized(child, 16);
+                CallNoexcept(sub_14018e9d0, (Struct_14018e9d0_head*)child);
+                CallNoexcept(operator_delete_sized, (void*)(child), 16);
             }
             head->unk08 = cur;
         } while (cur);

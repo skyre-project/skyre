@@ -5,10 +5,10 @@
 // then atexit()s the destructor stub at 0x141796400.  Template family: thunks differ only in these addresses.
 extern "C" {
 struct Registry { virtual void v0(); virtual void Register(void* obj); };
-Registry* SettingT_RegSettingCollection_InitCollection();
+Registry* SettingT_RegSettingCollection_InitCollection() throw(...);
 extern char desc_1420b6158[];
 void dtor_141796400();
-int atexit(void (*)());
+int atexit(void (*)()) throw(...);
 }
 
 extern "C" __declspec(thread) unsigned tls_alloc_tag;
@@ -19,8 +19,7 @@ struct TagScope {
     ~TagScope() { tls_alloc_tag = old; }
 };
 
-extern "C" void sub_14009d730()
-{
+extern "C" void sub_14009d730() throw(...) {
     {
         TagScope s(0x66);
         SettingT_RegSettingCollection_InitCollection()->Register(desc_1420b6158);

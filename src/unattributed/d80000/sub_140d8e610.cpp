@@ -6,7 +6,7 @@ extern "C" void GRefCountImplCore_dtor_f3100(void** a);  // 140cf3100
 extern "C" void crt_global_delete(void* block, unsigned int size);  // 141177a80
 extern "C" GMemoryHeap* DAT_143275ae0;
 
-extern "C" void** sub_140d8e610(void** obj /* src: GUESS (low) */, char flags /* src: GUESS (medium) */) {
+extern "C" void** sub_140d8e610(void** obj /* src: GUESS (low) */, unsigned int flags /* src: GUESS (medium) */) {
     GRefCountImplCore_dtor_f3100(obj);  // src: GUESS (low)
     if ((flags & 1) != 0) {
         // bit 2 selects between the vtable dispatch and the direct call with 0x10

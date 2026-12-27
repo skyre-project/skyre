@@ -11,7 +11,7 @@ namespace {
 typedef void (*CallbackFn)(void*, void*);
 }
 
-extern "C" void sub_1401d1240(void* list /* src: GUESS (medium) */, CallbackFn callback /* src: GUESS (medium) */, Opaque_1401d1240_arg* arg /* src: GUESS (low) */);
+extern "C" void sub_1401d1240(void* list /* src: GUESS (medium) */, CallbackFn callback /* src: GUESS (medium) */, Opaque_1401d1240_arg* arg /* src: GUESS (low) */) throw(...);
 
 namespace {
 struct Node {
@@ -28,7 +28,7 @@ struct Node {
 };
 }
 
-extern "C" void sub_1401d1240(void* list /* src: GUESS (medium) */, CallbackFn callback /* src: GUESS (medium) */, Opaque_1401d1240_arg* arg /* src: GUESS (low) */) {
+extern "C" void sub_1401d1240(void* list /* src: GUESS (medium) */, CallbackFn callback /* src: GUESS (medium) */, Opaque_1401d1240_arg* arg /* src: GUESS (low) */) throw(...) {
     Node* self = (Node*)list;  // src: GUESS (medium)
     Node* cur = self->next;  // src: GUESS (medium)
     while (cur) {

@@ -23,10 +23,12 @@ struct Struct_140255d20_self {
 };
 static_assert(sizeof(Struct_140255d20_self) == 0x10, "Struct_140255d20_self layout");
 }
-extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
+extern "C" void operator_delete_sized(void* block, unsigned long long size) throw(...);  // 1415a743c
 
 // Recursively frees the chain hanging off the list head at offset 8, then clears the head.
-extern "C" void* sub_140255d20(Struct_140255d20_child* listHead /* src: GUESS (medium) */) {
+#include "call_noexcept.h"
+
+extern "C" void sub_140255d20(Struct_140255d20_child* listHead /* src: GUESS (medium) */) throw(...) {
     Struct_140255d20_self* self = (Struct_140255d20_self*)listHead;
     Opaque_140255d20_link* link;  // src: GUESS (low)
     Struct_140255d20_child* node = (Struct_140255d20_child*)self->unk08;  // src: GUESS (medium)
@@ -38,8 +40,8 @@ extern "C" void* sub_140255d20(Struct_140255d20_child* listHead /* src: GUESS (m
             *(void**)link = 0;
             Struct_140255d20_child* child = (Struct_140255d20_child*)self->unk08;  // src: GUESS (medium)
             if (child) {
-                sub_140255d20(child);
-                link = (Opaque_140255d20_link*)(((void* (*)(void*, unsigned))operator_delete_sized)(child, 0x10));
+                CallNoexcept(sub_140255d20, child);
+                CallNoexcept(operator_delete_sized, (void*)(child), 0x10);
             }
             self->unk08 = node;
         } while (node);
@@ -47,5 +49,4 @@ extern "C" void* sub_140255d20(Struct_140255d20_child* listHead /* src: GUESS (m
     } else {
         self->unk00 = 0;
     }
-    return link;  // src: GUESS (low)
 }

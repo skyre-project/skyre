@@ -9,6 +9,7 @@ struct Opaque_1415aaad0_Locale;
 extern "C" void* crt_local_stdio_printf_options();  // 1401188a0
 extern "C" int crt_stdio_common_vswprintf(unsigned long long options, wchar_t* buffer, size_t count, const wchar_t* format, void* locale, void* arglist);  // 1415a9ba0
 
+#pragma optimize("s", on)  // this source file of the original was built for size
 extern "C" int sub_1415aaad0(wchar_t* Buffer, size_t BufferCount, const wchar_t* Format, Opaque_1415aaad0_Locale* Locale, va_list ArgList) {
     u64* optionsPtr = (u64*)crt_local_stdio_printf_options();  // src: GUESS (medium) (static options word storage)
     int written = crt_stdio_common_vswprintf(*optionsPtr, Buffer, BufferCount, Format, Locale, ArgList);  // src: GUESS (medium) (vswprintf return value)

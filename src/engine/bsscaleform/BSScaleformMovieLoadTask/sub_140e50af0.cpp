@@ -6,7 +6,7 @@ extern "C" void GRefCountImplCore_dtor_f3100(void** a);  // 140cf3100
 extern "C" void crt_global_delete(void* block, unsigned int size);  // 141177a80
 extern "C" GMemoryHeap* DAT_143275ae0;
 
-extern "C" void** sub_140e50af0(void** self /* src: GUESS (medium) */, char flags /* src: GUESS (medium) */) {
+extern "C" void** sub_140e50af0(void** self /* src: GUESS (medium) */, unsigned int flags /* src: GUESS (medium) */) {
     GRefCountImplCore_dtor_f3100(self);  // src: GUESS (low)
     // bit 0 gates the whole dispatch; bit 2 selects which path runs
     if ((flags & 1) != 0) {

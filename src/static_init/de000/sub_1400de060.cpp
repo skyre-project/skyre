@@ -16,7 +16,8 @@ struct TagScope {
 };
 }
 
-extern "C" void sub_1400de060(void) {
+#pragma optimize("s", on)  // this source file of the original was built for size
+extern "C" void sub_1400de060() throw(...) {
   {
     TagScope s;
     void** o = SettingT_INISettingCollection_InitCollection();

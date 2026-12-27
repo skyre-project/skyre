@@ -6,7 +6,7 @@ extern "C" void crt_global_delete(void* block, unsigned int size);  // 141177a80
 extern "C" GMemoryHeap* DAT_143275ae0;
 
 // Post-construct flag dispatch: init base, then vcall global handler or helper with 0x10; returns base.
-extern "C" void** sub_140d7ce90(void** base /* src: GUESS (low) */, char flags /* src: GUESS (medium) */) {
+extern "C" void** sub_140d7ce90(void** base /* src: GUESS (low) */, unsigned int flags /* src: GUESS (medium) */) {
     GRefCountImplCore_dtor_f3100(base);  // src: GUESS (low)
     if ((flags & 1) != 0) {
         if ((flags & 4) == 0) {

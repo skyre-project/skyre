@@ -30,9 +30,11 @@ struct Struct_140346d20_listHead {
 static_assert(sizeof(Struct_140346d20_listHead) == 0x10, "Struct_140346d20_listHead layout");
 }
 
-extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
+extern "C" void operator_delete_sized(void* block, unsigned long long size) throw(...);  // 1415a743c
 
-extern "C" void* sub_140346d20(Struct_140346d20_listHead* listHead /* src: GUESS (medium) */, void* (*callback)(void*, void*)/* src: GUESS (low) */, Opaque_140346d20_arg* arg /* src: GUESS (low) */) {
+#include "call_noexcept.h"
+
+extern "C" void sub_140346d20(Struct_140346d20_listHead* listHead /* src: GUESS (medium) */, void* (*callback)(void*, void*)/* src: GUESS (low) */, Opaque_140346d20_arg* arg /* src: GUESS (low) */) throw(...) {
     Opaque_140346d20_lastResult* lastResult = nullptr;  // src: GUESS (medium)
     Struct_140346d20_listHead* node = (Struct_140346d20_listHead*)listHead->unk08;  // src: GUESS (medium)
     if (node) {
@@ -41,11 +43,11 @@ extern "C" void* sub_140346d20(Struct_140346d20_listHead* listHead /* src: GUESS
             node = (Struct_140346d20_listHead*)*link;
             *link = nullptr;
             if (callback) {
-                lastResult = (Opaque_140346d20_lastResult*)callback(listHead->unk08, arg);
+                callback(listHead->unk08, arg);
             } else {
                 Struct_140346d20_head* head = (Struct_140346d20_head*)listHead->unk08;  // src: GUESS (medium)
                 if (head) {
-                    sub_140346d20((Struct_140346d20_listHead*)head, nullptr, nullptr);
+                    CallNoexcept(sub_140346d20, (Struct_140346d20_listHead*)head, nullptr, nullptr);
                     operator_delete_sized(head, 0x10);
                 }
             }
@@ -55,5 +57,4 @@ extern "C" void* sub_140346d20(Struct_140346d20_listHead* listHead /* src: GUESS
     } else {
         listHead->unk00 = nullptr;
     }
-    return lastResult;  // src: GUESS (low)
 }

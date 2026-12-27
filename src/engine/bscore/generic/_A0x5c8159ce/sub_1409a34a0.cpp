@@ -4,22 +4,24 @@
 #include <windows.h>
 #include "global_names.h"  // global names
 
-extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
-extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0
-extern "C" void BSTArrayHeapAllocator_dtor(void* self);  // 140ce0f30
-extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
+extern "C" void BSTArrayBase_dtor_e0ca0(void* self) throw(...);  // 140ce0ca0
+extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder) throw(...);  // 140ce0ed0
+extern "C" void BSTArrayHeapAllocator_dtor(void* self) throw(...);  // 140ce0f30
+extern "C" void operator_delete_sized(void* block, unsigned long long size) throw(...);  // 1415a743c
 extern "C" char DAT_141988088[];
 
-extern "C" FavoriteItemHandler* sub_1409a34a0(FavoriteItemHandler* sink /* src: GUESS (medium) */, char flags /* src: GUESS (medium) */) {
+#include "call_noexcept.h"
+
+extern "C" FavoriteItemHandler* sub_1409a34a0(FavoriteItemHandler* sink /* src: GUESS (medium) */, unsigned int flags /* src: GUESS (medium) */) {
     FavoriteItemHandler* self = sink;  // src: GUESS (medium) object the teardown works on
     if (sink->recentItems.data) {
-        BSTArrayHeapAllocator_Deallocate(&self->recentItems);
+        CallNoexcept(BSTArrayHeapAllocator_Deallocate, &self->recentItems);
         sink->recentItems.size = 0;
     }
-    BSTArrayBase_dtor_e0ca0(&self->recentItems.size);
-    BSTArrayHeapAllocator_dtor(&self->recentItems);
+    CallNoexcept(BSTArrayBase_dtor_e0ca0, &self->recentItems.size);
+    CallNoexcept(BSTArrayHeapAllocator_dtor, &self->recentItems);
     sink->__vftable = BSTEventSink_WeaponAttack_Event_vftable;  // reset vtable to this class's
     if ((flags & 1) != 0)
-        operator_delete_sized(self, 0x20);
+        CallNoexcept(operator_delete_sized, self, 0x20);
     return self;
 }

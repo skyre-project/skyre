@@ -6,8 +6,9 @@
 #include "global_names.h"  // global names
 extern "C" char DAT_141852cf0[];
 extern "C" char DAT_1417df350[];
-extern "C" void IFormFactory_UnregisterFormFactory(unsigned char idx);  // 1401e2e40
-extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
+extern "C" void IFormFactory_UnregisterFormFactory(unsigned char idx) throw(...);  // 1401e2e40
+extern "C" void operator_delete_sized(void*, unsigned long long) throw(...);  // 1415a743c
+#include "form_factory_dtor.h"
 extern "C" char DAT_141854d28[];
 extern "C" char DAT_141855178[];
 extern "C" char DAT_141856170[];
@@ -23,30 +24,23 @@ extern "C" char DAT_1418e7bc8[];
 // FormFactory<BGSAssociationType,123> scalar teardown: set vptrs, base teardown, optional free(this,0x10).
 ConcreteObjectFormFactory* ConcreteObjectFormFactory::Destruct_1403892b0(char freeFlag /* src: GUESS (medium) */) {
     SKD_FN(1403892b0);
-    try {
-        *(void**)this = ConcreteFormFactory_BGSAssociationType_123_vftable;
-        IFormFactory_UnregisterFormFactory(0x7B);
-        *(void**)this = IFormFactory_vftable;
-        if (freeFlag & 1)
-            operator_delete_sized(this, 0x10);  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    // src: GUESS (low)
+    *(void**)this = ConcreteFormFactory_BGSAssociationType_123_vftable;
+    ConcreteFactoryUnregister<0x7B>();
+    *(void**)this = IFormFactory_vftable;
+    if (freeFlag & 1)
+        ConcreteFactoryFree(this);
     return this;  // src: GUESS (low)
 }
 
 // sub_14038f2f0  name: ConcreteFormFactory<BGSEquipSlot,120>::~ConcreteFormFactory  // src: EXE (stores the vtables ConcreteFormFactory<BGSEquipSlot,120> -> IFormFactory into its object in this order (RTTI))
 ConcreteObjectFormFactory* ConcreteObjectFormFactory::ConcreteFormFactory(unsigned char flags /* src: GUESS (medium) */) {
     SKD_FN(14038f2f0);
-    try {
-        *(void**)this = ConcreteFormFactory_BGSEquipSlot_120_vftable;
-        IFormFactory_UnregisterFormFactory(0x78);
-        *(void**)this = IFormFactory_vftable;
-        if (flags & 1)
-            ((void (*)(void*, int))operator_delete_sized)(this, 0x10);
-    } catch (...) {
-        throw;
-    }
+    *(void**)this = ConcreteFormFactory_BGSEquipSlot_120_vftable;
+    ConcreteFactoryUnregister<0x78>();
+    *(void**)this = IFormFactory_vftable;
+    if (flags & 1)
+        ConcreteFactoryFree(this);
     return this;  // src: GUESS (low)
 }
 
@@ -82,33 +76,26 @@ ConcreteObjectFormFactory* ConcreteObjectFormFactory::Destruct_1403931f0(char fl
 // sub_1403a4520: ConcreteFormFactory<BGSRelationship,121> ctor/deleting-dtor body; optional free of size 0x10
 ConcreteObjectFormFactory* ConcreteObjectFormFactory::DeletingDtor_BGSRelationship(unsigned int freeFlag /* src: GUESS (medium) */) {
     SKD_FN(1403a4520);
-    try {
-        // vtable is set to the base type, then the base init runs, then the derived vtable is set
-        *(void**)this = ConcreteFormFactory_BGSRelationship_121_vftable;
-        IFormFactory_UnregisterFormFactory(0x79);
-        *(void**)this = IFormFactory_vftable;
-        if ((freeFlag & 1) != 0)
-            ((void (*)(void*, int))operator_delete_sized)(this, 0x10);
-        return this;  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    // vtable is set to the base type, then the base init runs, then the derived vtable is set
+    *(void**)this = ConcreteFormFactory_BGSRelationship_121_vftable;
+    ConcreteFactoryUnregister<0x79>();
+    *(void**)this = IFormFactory_vftable;
+    if (freeFlag & 1)
+        ConcreteFactoryFree(this);
+    return this;  // src: GUESS (low)
 }
 
 // sub_1403aeaf0  name: ConcreteFormFactory<BGSVoiceType,98>::~ConcreteFormFactory  // src: EXE (stores the vtables ConcreteFormFactory<BGSVoiceType,98> -> IFormFactory into its object in this order (RTTI))
 // sub_1403aeaf0: ConcreteFormFactory<BGSVoiceType,98> ctor; sets vtables, optional delete on flag bit 0, returns this
 ConcreteObjectFormFactory* ConcreteObjectFormFactory::ConcreteFormFactory_1403aeaf0(unsigned char flags /* src: GUESS (medium) */) {
     SKD_FN(1403aeaf0);
-    try {
-        *(void**)this = ConcreteFormFactory_BGSVoiceType_98_vftable;
-        IFormFactory_UnregisterFormFactory(0x62);
-        *(void**)this = IFormFactory_vftable;
-        // bit 0 of flags: release the object after the vtable is set
-        if (flags & 1)
-            operator_delete_sized(this, 0x10);  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    // bit 0 of flags: release the object after the vtable is set
+    // src: GUESS (low)
+    *(void**)this = ConcreteFormFactory_BGSVoiceType_98_vftable;
+    ConcreteFactoryUnregister<0x62>();
+    *(void**)this = IFormFactory_vftable;
+    if (flags & 1)
+        ConcreteFactoryFree(this);
     return this;  // src: GUESS (low)
 }
 
@@ -116,17 +103,14 @@ ConcreteObjectFormFactory* ConcreteObjectFormFactory::ConcreteFormFactory_1403ae
 // ctor: ConcreteFormFactory<TESClass,10> -> IFormFactory vtable, optional sized free when flags&1
 ConcreteObjectFormFactory* ConcreteObjectFormFactory::ConcreteFormFactory_1403b26e0(char flags /* src: GUESS (medium) */) {
     SKD_FN(1403b26e0);
-    try {
-        // first vtable: base factory interface
-        *((void**)this) = ConcreteFormFactory_TESClass_10_vftable;
-        IFormFactory_UnregisterFormFactory(0xA);
-        // second vtable: concrete factory
-        *((void**)this) = IFormFactory_vftable;
-        if (flags & 1)
-            operator_delete_sized(this, 0x10);  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    // first vtable: base factory interface
+    // second vtable: concrete factory
+    // src: GUESS (low)
+    *((void**)this) = ConcreteFormFactory_TESClass_10_vftable;
+    ConcreteFactoryUnregister<0xA>();
+    *((void**)this) = IFormFactory_vftable;
+    if (flags & 1)
+        ConcreteFactoryFree(this);
     return this;  // src: GUESS (low)
 }
 
@@ -134,15 +118,11 @@ ConcreteObjectFormFactory* ConcreteObjectFormFactory::ConcreteFormFactory_1403b2
 // sub_1403b3570: ctor-like init of IFormFactory/ConcreteFormFactory<TESFaction,11>; optional dealloc-style call when a2&1.
 ConcreteObjectFormFactory* ConcreteObjectFormFactory::ConcreteFormFactory_1403b3570(char flags /* src: GUESS (medium) */) {
     SKD_FN(1403b3570);
-    try {
-        *((void**)this) = ConcreteFormFactory_TESFaction_11_vftable;
-        IFormFactory_UnregisterFormFactory(0xB);
-        *((void**)this) = IFormFactory_vftable;
-        if (flags & 1)
-            ((void (*)(void*, int))operator_delete_sized)(this, 0x10);
-    } catch (...) {
-        throw;
-    }
+    *((void**)this) = ConcreteFormFactory_TESFaction_11_vftable;
+    ConcreteFactoryUnregister<0xB>();
+    *((void**)this) = IFormFactory_vftable;
+    if (flags & 1)
+        ConcreteFactoryFree(this);
     return this;  // src: GUESS (low)
 }
 
@@ -184,14 +164,10 @@ ConcreteObjectFormFactory* ConcreteObjectFormFactory::Destruct_1403e2f90(char fl
 // Ctor for ConcreteFormFactory<BGSStoryManagerEventNode,114>: register type 0x72, optional sized delete (flag bit 0).
 ConcreteObjectFormFactory* ConcreteObjectFormFactory::DeletingDtor_BGSStoryManagerEventNode(unsigned int flag /* src: GUESS (high) */) {
     SKD_FN(140535f80);
-    try {
-        *(void**)this = ConcreteFormFactory_BGSStoryManagerEventNode_114_vftable;
-        IFormFactory_UnregisterFormFactory(0x72);
-        *(void**)this = IFormFactory_vftable;
-        if ((flag & 1) != 0)
-            ((void (*)(void*, int))operator_delete_sized)(this, 0x10);
-    } catch (...) {
-        throw;
-    }
+    *(void**)this = ConcreteFormFactory_BGSStoryManagerEventNode_114_vftable;
+    ConcreteFactoryUnregister<0x72>();
+    *(void**)this = IFormFactory_vftable;
+    if (flag & 1)
+        ConcreteFactoryFree(this);
     return this;
 }

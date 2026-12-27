@@ -20,7 +20,8 @@ struct TagScope {
 };
 }
 
-extern "C" int sub_140105630(void) {
+#pragma optimize("s", on)  // this source file of the original was built for size
+extern "C" int sub_140105630() throw(...) {
     void* v3;
     {
         TagScope t(0x66);

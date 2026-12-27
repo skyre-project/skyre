@@ -7,19 +7,16 @@ struct Opaque_14014d9b0_self;
 
 extern "C" char DAT_1417e1880[];
 extern "C" char DAT_1417df350[];
-extern "C" void IFormFactory_UnregisterFormFactory(unsigned char idx);  // 1401e2e40
-extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
+extern "C" void IFormFactory_UnregisterFormFactory(unsigned char idx) throw(...);  // 1401e2e40
+extern "C" void operator_delete_sized(void* block, unsigned int size) throw(...);  // 1415a743c
+#include "form_factory_dtor.h"
 
-extern "C" void* sub_14014d9b0(ConcreteFormFactory* concreteFormFactory, char flags) {
+extern "C" void* sub_14014d9b0(ConcreteFormFactory* concreteFormFactory, unsigned int flags) {
     Opaque_14014d9b0_self* self = (Opaque_14014d9b0_self*)((void*)concreteFormFactory);
-    try {
-        *(void**)self = (Opaque_14014d9b0_self*)((void*)DAT_1417e1880);
-        IFormFactory_UnregisterFormFactory(0x15);
-        *(void**)self = (Opaque_14014d9b0_self*)((void*)IFormFactory_vftable);
-        if (flags & 1)
-            operator_delete_sized(self, 0x10);
-    } catch (...) {
-        throw;
-    }
+    *(void**)self = (Opaque_14014d9b0_self*)((void*)DAT_1417e1880);
+    ConcreteFactoryUnregister<0x15>();
+    *(void**)self = (Opaque_14014d9b0_self*)((void*)IFormFactory_vftable);
+    if (flags & 1)
+        ConcreteFactoryFree(self);
     return self;
 }
