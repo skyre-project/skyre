@@ -11,7 +11,7 @@ struct Struct_1412d8640_p {
 static_assert(sizeof(Struct_1412d8640_p) == 0xC, "Struct_1412d8640_p layout");
 }
 
-extern "C" __declspec(dllimport) void* alloc_143356368(unsigned int size);
+extern "C" void* (*alloc_143356368)(unsigned int size);
 extern "C" long long bnet_Mods_DeleteContentRequest_ctor(void* mem, void* pair, long long a, long long b);  // 1413522b0
 
 extern "C" long long sub_1412d8640(long long* a1, long long* a2, long long a3) {

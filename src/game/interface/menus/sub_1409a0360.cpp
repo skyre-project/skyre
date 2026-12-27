@@ -6,7 +6,7 @@
 
 extern "C" void sub_1409a0ba0(char releaseMode);  // ReleaseDeferredEntries
 extern "C" void WorldCameraMode_UndoCameraMoveTransition();  // 1409a0600: TES::ResetSkyAndWeatherState
-extern "C" char* sub_14065c8f0(unsigned long long sceneKey);  // 14065c8f0
+extern "C" char* sub_14065c8f0(void* main);  // 14065c8f0
 
 extern "C" bool DAT_143258d23;  // there is something to end
 extern "C" bool DAT_143258d21;  // it has objects to release
@@ -14,7 +14,7 @@ extern "C" bool DAT_143258d22;  // it left the sky alone
 extern "C" NiAVObject* DAT_143258d40;  // its node
 extern "C" NiNode* DAT_143203530;  // the node that one hangs under
 extern "C" bool DAT_143203342;
-extern "C" unsigned long long WorldCameraMode_sceneKey = 0;  // src: GUESS (low), defined here because no other unit defines it
+extern "C" void* DAT_143230530;  // the game's main object
 
 // body: MUDCRAB (unmapped/support/Obj9a0360.cpp)
 extern "C" void sub_1409a0360(char releaseMode) {
@@ -26,8 +26,8 @@ extern "C" void sub_1409a0360(char releaseMode) {
         WorldCameraMode_UndoCameraMoveTransition();
     if (g_pBSFadeNode)
         BGSTerrainManager_spLODRoot->DetachChild2(g_pBSFadeNode);
-    unsigned long long sceneKey = WorldCameraMode_sceneKey;
+    void* main = appMain;
     g_WorldCameraMode_ReturnAllToNormal_flag = false;
-    sub_14065c8f0(sceneKey)[0x131] = 1;
+    sub_14065c8f0(main)[0x131] = 1;
     g_WorldCameraMode_ReturnAllToNormal_flag_2 = false;
 }
