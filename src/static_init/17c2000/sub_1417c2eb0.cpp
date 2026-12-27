@@ -17,18 +17,16 @@ static_assert(sizeof(Struct_1417c2eb0_v0) == 0x10, "Struct_1417c2eb0_v0 layout")
 
 extern "C" void* DAT_143436220;
 
-extern "C" __int64 sub_1417c2eb0() {
-    Struct_1417c2eb0_v0* v0;
-    unsigned result = 0;
-    try {
-        v0 = (Struct_1417c2eb0_v0*)g_pNiCamera_2;
-        if (v0) {
-            result = (unsigned)_InterlockedExchangeAdd((volatile long*)&v0->unk08, -1);
-            if (result == 1)
-                return ((long long (*)(void *))(*(const NiRefObject_vtbl**)v0)->DeleteThis)(v0);
-        }
-    } catch (...) {
-        throw;
+namespace {
+struct SkdNodePtr_1417c2eb0 {  // NiPointer: releases its object when destroyed
+    NiRefObject* ptr;
+    ~SkdNodePtr_1417c2eb0() {
+        NiRefObject* p = ptr;
+        if (p && _InterlockedExchangeAdd((volatile long*)p + 2, -1) == 1)
+            p->DeleteThis();
     }
-    return (__int64)result;
+};
+}
+extern "C" void sub_1417c2eb0() {
+    reinterpret_cast<SkdNodePtr_1417c2eb0*>(&g_pNiCamera_2)->~SkdNodePtr_1417c2eb0();
 }

@@ -10,10 +10,10 @@ extern "C" bool Script_ParseParameters(void* params, const char* data, void* off
 extern "C" char GetLineOfSight_Condition(TESObjectREFR* owner /* src: GUESS (low) */, long long parsedValue /* src: GUESS (medium) */, unsigned flags /* src: GUESS (low) */, double* outValue /* src: GUESS (medium) */);  // 140330ca0: Condition_GetLineOfSight
 
 extern "C" char sub_1403512c0(SCRIPT_PARAMETER* apParameters /* name src: FO4_PDB */, SCRIPT_FUNCTION__ScriptData* apCompiledParams /* name src: FO4_PDB */, TESObjectREFR* apRefObject /* name src: FO4_PDB */, TESObjectREFR* apContainer /* name src: FO4_PDB */, Script* apScript /* name src: FO4_PDB */, ScriptLocals* apScriptLocals /* name src: FO4_PDB */, double* afReturnValue /* name src: FO4_PDB */, int* auiOffset /* name src: FO4_PDB */) {
-    long long parsed[3];  // src: GUESS (medium) parsed[0] receives the result of ParseParameters
+    long long parsed[1];  // src: GUESS (medium) parsed[0] receives the result of ParseParameters
     parsed[0] = 0;
     char ok = Script_ParseParameters(apParameters, (char*)apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, parsed);  // src: GUESS (low)
-    if (ok)
-        return GetLineOfSight_Condition(apRefObject, parsed[0], 0, afReturnValue);
-    return ok;  // src: GUESS (low)
+    if (!ok)
+        return ok;
+    return GetLineOfSight_Condition(apRefObject, parsed[0], 0, afReturnValue);  // src: GUESS (low)
 }

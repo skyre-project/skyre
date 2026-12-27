@@ -14,17 +14,16 @@ static_assert(sizeof(Struct_141794900_v0) == 0xC, "Struct_141794900_v0 layout");
 // Releases refcounted global DAT_143230748; if last ref, calls vtbl[1] (deleting dtor).
 extern "C" void* DAT_143230748;
 
-extern "C" int sub_141794900() {
-  try {
-    Struct_141794900_v0* v0 = (Struct_141794900_v0*)g_pSceneGraph;
-    int result;
-    if (v0) {
-      result = _InterlockedExchangeAdd((volatile long*)&v0->unk08, -1);
-      if (result == 1)
-        return ((int (*)(void *))(*(const NiRefObject_vtbl**)v0)->DeleteThis)(v0);
+namespace {
+struct SkdNodePtr_141794900 {  // NiPointer: releases its object when destroyed
+    NiRefObject* ptr;
+    ~SkdNodePtr_141794900() {
+        NiRefObject* p = ptr;
+        if (p && _InterlockedExchangeAdd((volatile long*)p + 2, -1) == 1)
+            p->DeleteThis();
     }
-    return result;
-  } catch (...) {
-    throw;
-  }
+};
+}
+extern "C" void sub_141794900() {
+    reinterpret_cast<SkdNodePtr_141794900*>(&g_pSceneGraph)->~SkdNodePtr_141794900();
 }

@@ -18,8 +18,9 @@ extern "C" bool sub_140358a50(SCRIPT_PARAMETER* self /* src: GUESS (low) */, SCR
     (void)((void*)container);
     (void)((void*)script);
     (void)((void*)locals);
-    if (!ref)
-        return true;
-    // callee sub_140334ff0 is Actor::GetEquippedWeaponStat (known name, comment only)
-    return Script_GetWeaponAnimTypeConditionFunction(ref, 0, 0, result);
+        // callee sub_140334ff0 is Actor::GetEquippedWeaponStat (known name, comment only)
+    if (ref) {
+        return Script_GetWeaponAnimTypeConditionFunction(ref, 0, 0, result);
+    }
+    return true;
 }

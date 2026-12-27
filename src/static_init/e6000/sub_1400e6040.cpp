@@ -11,8 +11,7 @@ extern "C" char DAT_14331ed28[];
 extern "C" char DAT_14331ed2c[];
 extern "C" char DAT_14331ed30[];
 
-extern "C" unsigned long long sub_1400e6040() {
-    u64 rax = 0;
+extern "C" void sub_1400e6040() {
     X16 xmm0 = {}, xmm1 = {};
     xmm0 = X16{};
     xmm0.f[0] = *(float*)NiPoint3_ZERO;
@@ -23,5 +22,4 @@ extern "C" unsigned long long sub_1400e6040() {
     xmm0.f[0] = *(float*)g_HighProcessData_ctor_float_2;
     *(float*)g_NiPosKey_GenInterpDefault_float_2 = xmm0.f[0];
     *(float*)g_NiPosKey_GenInterpDefault_float = xmm1.f[0];
-    return rax;
 }

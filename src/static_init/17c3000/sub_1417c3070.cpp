@@ -1,21 +1,22 @@
 // name: ReleaseGlobalRefCountedObject  // src: GUESS (confidence: medium) (decrements refcount at obj+8 via interlocked add, calls vtbl[1] when it hits zero)
+#include "types/NiRefObject.h"
 #include <intrin.h>
 #include "types/BSShaderAccumulator.h"
 #include "skd_ints.h"
 #include "global_names.h"  // global names
 // Release global refcounted object DAT_143436230; call vtbl[1] when count hits zero.
 extern "C" BSShaderAccumulator* DAT_143436230;
-extern "C" __int64 sub_1417c3070() {
-    s64 result = 0;  // src: GUESS (confidence: low) (read off the code: result -> s64)
-    try {
-        BSShaderAccumulator* obj = g_pBSShaderAccumulator_3;
-        if (obj) {
-            result = (unsigned int)_InterlockedExchangeAdd((volatile long*)&obj->_refCount, -1);
-            if ((int)result == 1)
-                return ((__int64 (*)(void*))(*(BSShaderAccumulator_vtbl**)obj)->DeleteThis)(obj);
-        }
-    } catch (...) {
-        throw;
+namespace {
+struct SkdNodePtr_1417c3070 {  // NiPointer: releases its object when destroyed
+    NiRefObject* ptr;
+    ~SkdNodePtr_1417c3070() {
+        NiRefObject* p = ptr;
+        if (p && _InterlockedExchangeAdd((volatile long*)p + 2, -1) == 1)
+            p->DeleteThis();
     }
-    return result;
+};
+}
+extern "C" void sub_1417c3070() {
+    // src: GUESS (confidence: low) (read off the code: result -> s64)
+    reinterpret_cast<SkdNodePtr_1417c3070*>(&g_pBSShaderAccumulator_3)->~SkdNodePtr_1417c3070();
 }

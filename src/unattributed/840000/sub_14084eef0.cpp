@@ -18,27 +18,17 @@ extern "C" unsigned DAT_14369a278;
 extern "C" int DAT_143254500;
 extern "C" unsigned DAT_1432544fc;
 
-extern "C" unsigned int BSCRC32_Hash(const char* s);  // 140854f50
-extern "C" unsigned CombatInventoryItemScroll_GetClassType(void);  // 140850670
-extern "C" unsigned CombatMagicCasterLight_GetObjectType_50a70(void);  // 140850a70
+extern "C" unsigned int BSCRC32_Hash(const char* s) throw(...);  // 140854f50
+extern "C" unsigned CombatInventoryItemScroll_GetClassType(void) throw(...);  // 140850670
+extern "C" unsigned CombatMagicCasterLight_GetObjectType_50a70(void) throw(...);  // 140850a70
 extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
 extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
 
-extern "C" unsigned sub_14084eef0() {
-    try {
-        ModuleTlsBlock** tlsBlocks = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium)
-        Struct_14084eef0_tlsData* tlsData = (Struct_14084eef0_tlsData*)tlsBlocks[g_tls_index];  // src: GUESS (medium)
-        if (CombatInventoryItemMagicT_GetObjectType_4eef0_guard <= tlsData->unk2A08)
-            return CombatInventoryItemMagicT_GetObjectType_4eef0_static_int;
-        crt_Init_thread_header(&CombatInventoryItemMagicT_GetObjectType_4eef0_guard);
-        if (CombatInventoryItemMagicT_GetObjectType_4eef0_guard != -1)
-            return CombatInventoryItemMagicT_GetObjectType_4eef0_static_int;
-        unsigned nameHash = BSCRC32_Hash("CombatInventoryItemMagicT");  // src: GUESS (medium)
-        unsigned partialHash = CombatInventoryItemScroll_GetClassType() ^ nameHash;  // src: GUESS (low)
-        CombatInventoryItemMagicT_GetObjectType_4eef0_static_int = partialHash ^ CombatMagicCasterLight_GetObjectType_50a70();
-        crt_Init_thread_footer(&CombatInventoryItemMagicT_GetObjectType_4eef0_guard);
-        return CombatInventoryItemMagicT_GetObjectType_4eef0_static_int;
-    } catch (...) {
-        throw;
-    }
+extern "C" unsigned sub_14084eef0() throw(...) {
+    // src: GUESS (medium)
+    // src: GUESS (medium)
+    // src: GUESS (medium)
+    // src: GUESS (low)
+    static unsigned id = CombatInventoryItemScroll_GetClassType() ^ BSCRC32_Hash("CombatInventoryItemMagicT") ^ CombatMagicCasterLight_GetObjectType_50a70();
+    return id;
 }

@@ -11,10 +11,10 @@ struct TESObjectREFR;
 extern "C" bool Script_ParseParameters(void* params, const char* data, void* off, TESObjectREFR* a4, TESObjectREFR* a5, void* script, void* ctx, void*);  // 140344ca0
 extern "C" char GetIsUsedItemEquipType_Condition(TESObjectREFR* a1, BGSEquipSlot* a2, void* a3, void* a4);  // 14032fd30
 extern "C" char sub_1403645c0(SCRIPT_PARAMETER* apParameters /* name src: FO4_PDB */, SCRIPT_FUNCTION__ScriptData* apCompiledParams /* name src: FO4_PDB */, TESObjectREFR* apRefObject /* name src: FO4_PDB */ /* src: GUESS (low) */, TESObjectREFR* apContainer /* name src: FO4_PDB */ /* src: GUESS (low) */, Script* apScript /* name src: FO4_PDB */ /* src: GUESS (low) */, ScriptLocals* apScriptLocals /* name src: FO4_PDB */ /* src: GUESS (low) */, double* afReturnValue /* name src: FO4_PDB */, int* auiOffset /* name src: FO4_PDB */) {
-    long long outArgs[3];  // src: GUESS (medium) variadic out-values filled by the parser
+    long long outArgs[1];  // src: GUESS (medium) variadic out-values filled by the parser
     outArgs[0] = 0;
     char parsed = Script_ParseParameters(apParameters, (char*)apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, outArgs);  // src: GUESS (low)
-    if (parsed)
-        return GetIsUsedItemEquipType_Condition(apRefObject, (BGSEquipSlot*)outArgs[0], 0, afReturnValue);
-    return parsed;  // src: GUESS (low)
+    if (!parsed)
+        return parsed;
+    return GetIsUsedItemEquipType_Condition(apRefObject, (BGSEquipSlot*)outArgs[0], 0, afReturnValue);  // src: GUESS (low)
 }

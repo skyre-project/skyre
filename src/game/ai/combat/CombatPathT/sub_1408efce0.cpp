@@ -15,7 +15,7 @@ struct Struct_1408efce0_tlsBlock {
 static_assert(sizeof(Struct_1408efce0_tlsBlock) == 0x2A10, "Struct_1408efce0_tlsBlock layout");
 }
 
-extern "C" unsigned int BSCRC32_Hash(const char* s);  // 140854f50
+extern "C" unsigned int BSCRC32_Hash(const char* s) throw(...);  // 140854f50
 extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
 extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
 
@@ -24,23 +24,12 @@ extern "C" unsigned DAT_1432559d8;
 extern "C" unsigned DAT_14369a278;
 extern "C" char DAT_141954448[];
 
-extern "C" unsigned sub_1408efce0() {
-    try {
-        // Fast path: the cached hash is valid once the per-thread generation has caught up with the guard.
-        ModuleTlsBlock** tlsSlots = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium) (TEB thread-local slot array)
-        Struct_1408efce0_tlsBlock* tlsBlock = (Struct_1408efce0_tlsBlock*)tlsSlots[g_tls_index];  // src: GUESS (medium) (per-thread block for this module)
-        int blockGen = tlsBlock->unk2A08;  // src: GUESS (low) (generation counter compared to cache guard)
-        if (CombatPathT_GetObjectType_efce0_guard <= blockGen)
-            return CombatPathT_GetObjectType_efce0_static_int;
-        crt_Init_thread_header(&CombatPathT_GetObjectType_efce0_guard);
-        if (CombatPathT_GetObjectType_efce0_guard != -1)
-            return CombatPathT_GetObjectType_efce0_static_int;
-        unsigned nameHash = BSCRC32_Hash(str_CombatPathT);  // src: GUESS (medium) (hash of class name string)
-        unsigned mixed = CombatPathT::GetStaticNameHash() ^ nameHash;  // src: GUESS (low) (intermediate XOR mix)
-        CombatPathT_GetObjectType_efce0_static_int = mixed ^ CombatPathT::GetDestinationLocationHash();
-        crt_Init_thread_footer(&CombatPathT_GetObjectType_efce0_guard);
-        return CombatPathT_GetObjectType_efce0_static_int;
-    } catch (...) {
-        throw;
-    }
+extern "C" unsigned sub_1408efce0() throw(...) {
+    // src: GUESS (medium) (TEB thread-local slot array)
+    // src: GUESS (medium) (per-thread block for this module)
+    // src: GUESS (low) (generation counter compared to cache guard)
+    // src: GUESS (medium) (hash of class name string)
+    // src: GUESS (low) (intermediate XOR mix)
+    static unsigned id = CombatPathT::GetStaticNameHash() ^ BSCRC32_Hash(str_CombatPathT) ^ CombatPathT::GetDestinationLocationHash();
+    return id;
 }

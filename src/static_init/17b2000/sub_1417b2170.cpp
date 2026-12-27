@@ -17,17 +17,16 @@ static_assert(sizeof(Struct_1417b2170_p) == 0xC, "Struct_1417b2170_p layout");
 
 extern "C" void* DAT_14331f418;
 
-extern "C" __int64 sub_1417b2170() {
-    try {
-        __int64 result = 0;
-        Struct_1417b2170_p* p = (Struct_1417b2170_p*)g_pNiRefObject_3;
-        if (p) {
-            result = (unsigned int)_InterlockedExchangeAdd((volatile long*)&p->unk08, -1);
-            if ((int)result == 1)
-                return ((long long (*)(void *))(*(const NiRefObject_vtbl**)p)->DeleteThis)(p);
-        }
-        return result;
-    } catch (...) {
-        throw;
+namespace {
+struct SkdNodePtr_1417b2170 {  // NiPointer: releases its object when destroyed
+    NiRefObject* ptr;
+    ~SkdNodePtr_1417b2170() {
+        NiRefObject* p = ptr;
+        if (p && _InterlockedExchangeAdd((volatile long*)p + 2, -1) == 1)
+            p->DeleteThis();
     }
+};
+}
+extern "C" void sub_1417b2170() {
+    reinterpret_cast<SkdNodePtr_1417b2170*>(&g_pNiRefObject_3)->~SkdNodePtr_1417b2170();
 }

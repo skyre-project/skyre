@@ -10,10 +10,10 @@ extern "C" bool Script_ParseParameters(void* params, const char* data, void* off
 extern "C" char Script_GetVATSRightAreaFreeConditionFunction(TESObjectREFR* a1, long long a2, long long a3, double* a4);  // 140339b10
 
 extern "C" char sub_140364f60(SCRIPT_PARAMETER* apParameters /* name src: FO4_PDB */, SCRIPT_FUNCTION__ScriptData* apCompiledParams /* name src: FO4_PDB */, TESObjectREFR* apRefObject /* name src: FO4_PDB */, TESObjectREFR* apContainer /* name src: FO4_PDB */, Script* apScript /* name src: FO4_PDB */, ScriptLocals* apScriptLocals /* name src: FO4_PDB */, double* afReturnValue /* name src: FO4_PDB */, int* auiOffset /* name src: FO4_PDB */) {
-    long long parsedValue[3];  // out-slot filled by Script::ParseParameters  // src: GUESS (medium)
+    long long parsedValue[1];  // out-slot filled by Script::ParseParameters  // src: GUESS (medium)
     parsedValue[0] = 0;
     char success = Script_ParseParameters(apParameters, (char*)apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, parsedValue);  // src: GUESS (medium)
-    if (success)
-        return Script_GetVATSRightAreaFreeConditionFunction(apRefObject, parsedValue[0], 0, afReturnValue);
-    return success;  // src: GUESS (low)
+    if (!success)
+        return success;
+    return Script_GetVATSRightAreaFreeConditionFunction(apRefObject, parsedValue[0], 0, afReturnValue);  // src: GUESS (low)
 }

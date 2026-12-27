@@ -14,7 +14,7 @@ struct Struct_1408b0d30_tlsBlock {
 static_assert(sizeof(Struct_1408b0d30_tlsBlock) == 0x2A10, "Struct_1408b0d30_tlsBlock layout");
 }
 
-extern "C" unsigned int BSCRC32_Hash(const char* s);  // 140854f50
+extern "C" unsigned int BSCRC32_Hash(const char* s) throw(...);  // 140854f50
 extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
 extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
 extern "C" int DAT_143255334;
@@ -22,22 +22,9 @@ extern "C" int DAT_143255338;
 extern "C" unsigned long DAT_14369a278;
 extern "C" char DAT_14195fa88[];
 
-extern "C" unsigned sub_1408b0d30() {
-    try {
-        // gs:0x58 is TEB->ThreadLocalStoragePointer
-        ModuleTlsBlock** tlsSlots = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium)
-        // per-thread block for this module's TLS index
-        Struct_1408b0d30_tlsBlock* tlsBlock = (Struct_1408b0d30_tlsBlock*)tlsSlots[g_tls_index];  // src: GUESS (medium)
-        // guard is already set for this thread's generation, so the cached value is valid
-        if (GetDiveBombSpeedControllerID_guard <= tlsBlock->unk2A08)
-            return GetDiveBombSpeedControllerID_static_int;
-        crt_Init_thread_header(&GetDiveBombSpeedControllerID_guard);
-        if (GetDiveBombSpeedControllerID_guard != -1)
-            return GetDiveBombSpeedControllerID_static_int;
-        GetDiveBombSpeedControllerID_static_int = BSCRC32_Hash(str_DiveBombSpeedController);
-        crt_Init_thread_footer(&GetDiveBombSpeedControllerID_guard);
-        return GetDiveBombSpeedControllerID_static_int;
-    } catch (...) {
-        throw;
-    }
+extern "C" unsigned sub_1408b0d30() throw(...) {
+    // src: GUESS (medium)
+    // src: GUESS (medium)
+    static unsigned id = BSCRC32_Hash(str_DiveBombSpeedController);
+    return id;
 }

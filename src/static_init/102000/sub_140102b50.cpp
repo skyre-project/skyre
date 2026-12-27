@@ -11,8 +11,7 @@ extern "C" char DAT_143436318[];
 extern "C" char DAT_14343631c[];
 extern "C" char DAT_143436320[];
 
-extern "C" unsigned long long sub_140102b50() {
-    u64 rax = 0;
+extern "C" void sub_140102b50() {
     X16 xmm0 = {}, xmm1 = {};
     xmm0 = X16{};
     xmm0.f[0] = *(float*)NiPoint3_ZERO;
@@ -23,5 +22,4 @@ extern "C" unsigned long long sub_140102b50() {
     xmm0.f[0] = *(float*)g_HighProcessData_ctor_float_2;
     *(float*)g_BSGraphics_UpdateCameraState_float_7 = xmm0.f[0];
     *(float*)g_BSGraphics_UpdateCameraState_float_6 = xmm1.f[0];
-    return rax;
 }

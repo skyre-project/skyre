@@ -13,7 +13,7 @@ extern "C" char sub_14036b210(SCRIPT_PARAMETER* apParameters /* name src: FO4_PD
     long long parsedValue = 0;  // src: GUESS (medium)
     // ParseParameters writes the parsed value into parsedValue
     char ok = Script_ParseParameters(apParameters, (char*)apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &parsedValue);  // src: GUESS (medium)
-    if (ok)
-        return GetInCurrentLocFormList_Condition(apRefObject, parsedValue, 0, (long long*)afReturnValue);
-    return ok;  // src: GUESS (low)
+    if (!ok)
+        return ok;
+    return GetInCurrentLocFormList_Condition(apRefObject, parsedValue, 0, (long long*)afReturnValue);  // src: GUESS (low)
 }

@@ -11,8 +11,7 @@ extern "C" char DAT_1434363f0[];
 extern "C" char DAT_1434363f4[];
 extern "C" char DAT_1434363f8[];
 
-extern "C" unsigned long long sub_140106cd0() {
-    u64 rax = 0;
+extern "C" void sub_140106cd0() {
     X16 xmm0 = {}, xmm1 = {};
     xmm0 = X16{};
     xmm0.f[0] = *(float*)NiPoint3_ZERO;
@@ -23,5 +22,4 @@ extern "C" unsigned long long sub_140106cd0() {
     xmm0.f[0] = *(float*)g_HighProcessData_ctor_float_2;
     *(float*)g_ComputeWaterReflectionEdgePoints_float_12 = xmm0.f[0];
     *(float*)g_ComputeWaterReflectionEdgePoints_float_11 = xmm1.f[0];
-    return rax;
 }

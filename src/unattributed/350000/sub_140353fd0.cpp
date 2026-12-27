@@ -14,10 +14,10 @@ extern "C" char IsCurrentFurnitureObj_Condition_31ee0(TESForm* a1, char* a2, voi
 
 extern "C" char sub_140353fd0(SCRIPT_PARAMETER* apParameters /* name src: FO4_PDB */, SCRIPT_FUNCTION__ScriptData* apCompiledParams /* name src: FO4_PDB */, TESObjectREFR* apRefObject /* name src: FO4_PDB */, TESObjectREFR* apContainer /* name src: FO4_PDB */, Script* apScript /* name src: FO4_PDB */, ScriptLocals* apScriptLocals /* name src: FO4_PDB */, double* afReturnValue /* name src: FO4_PDB */, unsigned* auiOffset /* name src: FO4_PDB */) {
     // 3-slot record filled by the parser; slot 0 is forwarded on success
-    long long parsedSlots[3];  // src: GUESS (medium)
+    long long parsedSlots[1];  // src: GUESS (medium)
     parsedSlots[0] = 0;
     char parsed = Script_ParseParameters(apParameters, (char*)apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, parsedSlots);  // src: GUESS (medium)
-    if (parsed)
-        return IsCurrentFurnitureObj_Condition_31ee0(apRefObject, (char*)parsedSlots[0], nullptr, afReturnValue);
-    return parsed;  // src: GUESS (low)
+    if (!parsed)
+        return parsed;
+    return IsCurrentFurnitureObj_Condition_31ee0(apRefObject, (char*)parsedSlots[0], nullptr, afReturnValue);  // src: GUESS (low)
 }

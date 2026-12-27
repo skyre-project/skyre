@@ -19,26 +19,17 @@ extern "C" unsigned int DAT_14369a278;
 extern "C" int DAT_143254630;
 extern "C" unsigned int DAT_14325462c;
 
-extern "C" unsigned int BSCRC32_Hash(const char* s);  // 140854f50
-extern "C" unsigned GetCombatInventoryItemShoutHash(void);  // 1408506f0
-extern "C" unsigned CombatMagicCasterOffensive_GetObjectType_50af0(void);  // 140850af0
+extern "C" unsigned int BSCRC32_Hash(const char* s) throw(...);  // 140854f50
+extern "C" unsigned GetCombatInventoryItemShoutHash(void) throw(...);  // 1408506f0
+extern "C" unsigned CombatMagicCasterOffensive_GetObjectType_50af0(void) throw(...);  // 140850af0
 extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
 extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
 
-extern "C" unsigned int sub_14084f7f0(void) {
-    try {
-        ModuleTlsBlock** tlsSlots = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium) (TLS array base from gs:[0x58])
-        Struct_14084f7f0_threadBlock* threadBlock = (Struct_14084f7f0_threadBlock*)tlsSlots[g_tls_index];  // src: GUESS (medium) (per-thread block indexed by slot)
-        if (CombatInventoryItemMagicT_GetObjectType_4f7f0_guard <= threadBlock->unk2A08)
-            return CombatInventoryItemMagicT_GetObjectType_4f7f0_static_int;
-        crt_Init_thread_header(&CombatInventoryItemMagicT_GetObjectType_4f7f0_guard);
-        // Re-check under the guard: another thread may have finished the build.
-        if (CombatInventoryItemMagicT_GetObjectType_4f7f0_guard != -1)
-            return CombatInventoryItemMagicT_GetObjectType_4f7f0_static_int;
-        unsigned keyHash = BSCRC32_Hash("CombatInventoryItemMagicT");  // src: GUESS (high) (hash of the literal key)
-        unsigned combined = GetCombatInventoryItemShoutHash() ^ keyHash;  // src: GUESS (medium) (xor of first two hash parts)
-        CombatInventoryItemMagicT_GetObjectType_4f7f0_static_int = combined ^ CombatMagicCasterOffensive_GetObjectType_50af0();
-        crt_Init_thread_footer(&CombatInventoryItemMagicT_GetObjectType_4f7f0_guard);
-        return CombatInventoryItemMagicT_GetObjectType_4f7f0_static_int;
-    } catch (...) { throw; }
+extern "C" unsigned int sub_14084f7f0(void) throw(...) {
+    // src: GUESS (medium) (TLS array base from gs:[0x58])
+    // src: GUESS (medium) (per-thread block indexed by slot)
+    // src: GUESS (high) (hash of the literal key)
+    // src: GUESS (medium) (xor of first two hash parts)
+    static unsigned id = GetCombatInventoryItemShoutHash() ^ BSCRC32_Hash("CombatInventoryItemMagicT") ^ CombatMagicCasterOffensive_GetObjectType_50af0();
+    return id;
 }

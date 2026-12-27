@@ -8,27 +8,22 @@ extern "C" char* DAT_1432552a8;
 extern "C" int DAT_1432552b0;
 extern "C" __declspec(thread) int boot_tls2a08;
 
-extern "C" void* BSFixedString_ctor_b0f90(void* out, const char* str);  // 140eb0f90
+extern "C" void* BSFixedString_ctor_b0f90(void* out, const char* str) throw(...);  // 140eb0f90
 extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
 extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
 extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
 extern "C" void BSFixedString_Release_On_a24b0();  // 1417a24b0
 
-extern "C" void* sub_1408a8690() {
-    if (CombatBehaviorTreeNodeObjectBase_GetType_a8690_guard > boot_tls2a08) {
-        crt_Init_thread_header(&CombatBehaviorTreeNodeObjectBase_GetType_a8690_guard);
-        if (CombatBehaviorTreeNodeObjectBase_GetType_a8690_guard == -1) {
-            Opaque_1408a8690_p* p;
-            try {
-                p = (Opaque_1408a8690_p*)&CombatBehaviorTreeNodeObjectBase_GetType_a8690_static_data;
-                BSFixedString_ctor_b0f90(p, "CombatBehaviorTreeNodeObject");
-                crt_atexit(BSFixedString_Release_On_a24b0);
-            } catch (...) {
-                throw;
-            }
-            crt_Init_thread_footer(&CombatBehaviorTreeNodeObjectBase_GetType_a8690_guard);
-            return p;
-        }
-    }
-    return &CombatBehaviorTreeNodeObjectBase_GetType_a8690_static_data;
+extern "C" void BSFixedString_Release(char** str);  // 140eb1100
+namespace {
+struct SkdStaticName {  // a BSFixedString with a static lifetime
+    char* data;
+    __forceinline SkdStaticName(const char* s) { BSFixedString_ctor_b0f90(&data, s); }
+    __forceinline ~SkdStaticName() { BSFixedString_Release(&data); }
+};
+}
+
+extern "C" void* sub_1408a8690() throw(...) {
+    static SkdStaticName name("CombatBehaviorTreeNodeObject");
+    return &name;
 }

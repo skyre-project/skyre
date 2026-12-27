@@ -13,17 +13,16 @@ static_assert(sizeof(Struct_1417c22c0_p) == 0xC, "Struct_1417c22c0_p layout");
 }
 // sub_1417c22c0: release global refcounted object DAT_143435c68 (last ref -> vtbl[1])
 extern "C" void* DAT_143435c68;
-extern "C" int sub_1417c22c0() {
-  try {
-    Struct_1417c22c0_p* p = (Struct_1417c22c0_p*)g_BSImagespaceShaderLensFlare_InitLensFlare_pNiRefObject;
-    if (p) {
-      long old = _InterlockedExchangeAdd((volatile long*)&p->unk08, -1);
-      if (old == 1)
-        return ((int (*)(void *))(*(const NiRefObject_vtbl**)p)->DeleteThis)(p);
-      return old;
+namespace {
+struct SkdNodePtr_1417c22c0 {  // NiPointer: releases its object when destroyed
+    NiRefObject* ptr;
+    ~SkdNodePtr_1417c22c0() {
+        NiRefObject* p = ptr;
+        if (p && _InterlockedExchangeAdd((volatile long*)p + 2, -1) == 1)
+            p->DeleteThis();
     }
-  } catch (...) {
-    throw;
-  }
-  return 0;
+};
+}
+extern "C" void sub_1417c22c0() {
+    reinterpret_cast<SkdNodePtr_1417c22c0*>(&g_BSImagespaceShaderLensFlare_InitLensFlare_pNiRefObject)->~SkdNodePtr_1417c22c0();
 }

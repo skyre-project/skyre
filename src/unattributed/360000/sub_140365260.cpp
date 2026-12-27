@@ -11,10 +11,10 @@ extern "C" char Script_GetVATSFrontTargetVisibleConditionFunction(TESObjectREFR*
 
 // Script_GetVATSFrontTargetVisibleCondition wrapper; parameter roles are guesses from the call sites.
 extern "C" char sub_140365260(SCRIPT_PARAMETER* apParameters /* name src: FO4_PDB */, SCRIPT_FUNCTION__ScriptData* apCompiledParams /* name src: FO4_PDB */, TESObjectREFR* apRefObject /* name src: FO4_PDB */, TESObjectREFR* apContainer /* name src: FO4_PDB */ /* src: GUESS (low) */, Script* apScript /* name src: FO4_PDB */ /* src: GUESS (low) */, ScriptLocals* apScriptLocals /* name src: FO4_PDB */, double* afReturnValue /* name src: FO4_PDB */, int* auiOffset /* name src: FO4_PDB */) {
-    long long outSlot[3];  // src: GUESS (medium) out-slot filled by ParseParameters
+    long long outSlot[1];  // src: GUESS (medium) out-slot filled by ParseParameters
     outSlot[0] = 0;
     char result = Script_ParseParameters(apParameters, (char*)apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, outSlot);  // src: GUESS (medium) ParseParameters success flag
-    if (result)
-        return Script_GetVATSFrontTargetVisibleConditionFunction(apRefObject, outSlot[0], 0, afReturnValue);
-    return result;
+    if (!result)
+        return result;
+    return Script_GetVATSFrontTargetVisibleConditionFunction(apRefObject, outSlot[0], 0, afReturnValue);
 }
