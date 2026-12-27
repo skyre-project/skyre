@@ -7,7 +7,7 @@
 extern "C" void BSTArrayHeapAllocator_Deallocate(void*) throw(...);  // 140ce0ed0
 extern "C" void BSTArrayBase_dtor_e0ca0(void*) throw(...);  // 140ce0ca0
 extern "C" void BSTArrayHeapAllocator_dtor(void*) throw(...);  // 140ce0f30
-extern "C" void operator_delete_sized(void*, unsigned int) throw(...);  // 1415a743c
+extern "C" void operator_delete_sized(void*, unsigned int);  // 1415a743c
 
 namespace {
 // Clear() of the array object: when the array has storage, the storage is freed and the element count is zeroed.
@@ -21,6 +21,10 @@ void Array_Clear_1404ee980(Struct_14046cf60* arrayObj) {
 // The array object as `delete` destroys it: its destructor clears the array, the array's own destructor clears it again,
 // then its bases are destroyed; the 0x20-byte block is then freed by the sized global delete.
 struct ArrayObj1404ee980 : Struct_14046cf60 {
+    // the game's own memory manager made the object, so it has to take it back
+    static __forceinline void operator delete(void* block, size_t size) {
+        operator_delete_sized(block, (unsigned int)size);
+    }
     ~ArrayObj1404ee980() noexcept {
         Array_Clear_1404ee980(this);
         Array_Clear_1404ee980(this);
