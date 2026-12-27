@@ -110,7 +110,7 @@ struct Hold {
 };
 }
 extern "C" bool sub_14018ff80(unsigned* handle, char** out);
-extern "C" void BGSSaveGameBuffer_SaveFormID_39b00(char* s, unsigned long long other);  // 140639b00
+extern "C" void BGSSaveGameBuffer_SaveFormID_39b00(char* s, unsigned long long other, unsigned flags);  // 140639b00
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned key);  // 1401e5860
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void* RTDynamicCast_a97da(void* obj, long kind, void* from, void* to, int flags);  // 1415a97da

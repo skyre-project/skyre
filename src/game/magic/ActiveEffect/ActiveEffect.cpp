@@ -155,8 +155,8 @@ struct MemoryManager;
 extern "C" void ActiveEffect_EvaluateConditions_bb470(ActiveEffect* self, float delta, char forceUpdate);  // 1405bb470
 extern "C" void ActiveEffect_StopHitEffects(ActiveEffect* self);  // 1405bac30
 extern "C" bool sub_14018ff80(unsigned* handle, char** out);
-extern "C" void BGSSaveGameBuffer_SaveFormID_39b00(char* s, unsigned long long other);  // 140639b00
-extern "C" void BGSSaveGameBuffer_SaveDataEndian(char* buf, const void* src, unsigned n);  // 140639f00
+extern "C" void BGSSaveGameBuffer_SaveFormID_39b00(char* s, unsigned long long other, unsigned flags);  // 140639b00
+extern "C" void BGSSaveGameBuffer_SaveDataEndian(char* buf, const void* src, unsigned n, unsigned elementSize, unsigned flags);  // 140639f00
 extern "C" void BGSSaveGameBuffer_SaveFormID_39a80(BGSSaveGameBuffer* s, unsigned v, unsigned z);  // 140639a80
 extern "C" unsigned MagicTarget_GetMagicTargetFormID(char* p);  // 1405d2e40
 namespace {

@@ -90,7 +90,7 @@ static_assert(sizeof(Struct_1403424e0_entry) == 0x10, "Struct_1403424e0_entry la
 struct Owner;
 extern "C" bool ScriptLocals_CheckActionFlag(Owner* self /* src: GUESS (medium) */, long long key /* src: GUESS (low) */, unsigned mask /* src: GUESS (low) */);  // 140341cb0
 extern "C" void BGSSaveGameBuffer_SaveFormID_39a80(BGSSaveGameBuffer* self /* src: GUESS (medium) */, unsigned a /* src: GUESS (medium) */, unsigned b /* src: GUESS (medium) */);  // 140639a80
-extern "C" void BGSSaveGameBuffer_SaveDataEndian(char* buf /* src: GUESS (medium) */, const void* src /* src: GUESS (medium) */, unsigned n /* src: GUESS (medium) */);  // 140639f00
+extern "C" void BGSSaveGameBuffer_SaveDataEndian(char* buf /* src: GUESS (medium) */, const void* src /* src: GUESS (medium) */, unsigned n /* src: GUESS (medium) */, unsigned elementSize, unsigned flags);  // 140639f00
 namespace {
 typedef void (*W5)(char*, const void*, unsigned, unsigned, unsigned);
 // Thin wrapper that forwards to the 5-argument BGSSaveGameBuffer writer with a zero trailing argument.

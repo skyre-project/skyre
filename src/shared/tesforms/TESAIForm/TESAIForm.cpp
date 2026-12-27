@@ -74,7 +74,7 @@ inline void notify8(char* obj /* src: GUESS (medium) */) {
     if (obj != 0) ((fn_t)(*(const TESForm_vtbl**)obj)->AddChange)(obj, 8);  // class: GUESS (confidence: low) (read, not recorded)
 }
 }
-extern "C" void BGSSaveGameBuffer_SaveDataEndian(char* buf, const void* src, unsigned n);  // 140639f00
+extern "C" void BGSSaveGameBuffer_SaveDataEndian(char* buf, const void* src, unsigned n, unsigned elementSize, unsigned flags);  // 140639f00
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 extern "C" float* DAT_1420781e8[];
 

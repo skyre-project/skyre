@@ -62,7 +62,7 @@ extern "C" void ActorPackageData_dtor(void** a);  // 1406e0fe0
 extern "C" void sub_14044b580(void* p);
 extern "C" char DAT_141935cc8[];
 extern "C" bool TESForm_IsCreated(char* self);  // 1401e6010
-extern "C" void BGSSaveGameBuffer_SaveString(BGSSaveGameBuffer* self, const char* text);  // 140639b90
+extern "C" void BGSSaveGameBuffer_SaveString(BGSSaveGameBuffer* self, const char* text, unsigned flags);  // 140639b90
 extern "C" void BGSPackageDataList_SaveGame(char* a, BGSSaveGameBuffer* b, char* c);  // 14044c4d0
 extern "C" void BGSPackageDataList_SaveGameAllData(char* a, BGSSaveGameBuffer* b);  // 14044c610
 extern "C" char DAT_141b58020[];
@@ -142,7 +142,7 @@ void* CustomActorPackageData::SaveGame(BGSSaveGameBuffer* target /* src: GUESS (
         BGSPackageDataList_SaveGame((char*)slot, target, (char*)&resolved->data);
     IProcedureTreeExecState* handler = this->procedureExecState;  // src: GUESS (medium)
     if (!handler)
-        return ((void* (*)(char*, const char*))BGSSaveGameBuffer_SaveString)((char*)target, str_Empty_19);
+        return ((void* (*)(char*, const char*, unsigned))BGSSaveGameBuffer_SaveString)((char*)target, str_Empty_19, 0);
     // retail 0x1407b898f: rdx = [rax] -- the vfunc returns a BSFixedString*, one deref gives the C string
     Struct_1407b8920_nameRef* nameRef = (Struct_1407b8920_nameRef*)((char* (*)(char*))(*(const IProcedureTreeExecState_vtbl**)handler)->QType)((char*)handler);  // src: GUESS (low)
     target->SaveString((char*)nameRef->unk00);

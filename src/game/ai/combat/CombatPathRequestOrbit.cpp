@@ -10,7 +10,7 @@
 #include "types/CombatPathT.h"
 #include "polymorphic_object.h"
 extern "C" void sub_1408ddef0(void* self, BGSSaveGameBuffer*);
-extern "C" void BGSSaveGameBuffer_SaveDataEndian(char* buf, const void* src, unsigned n);
+extern "C" void BGSSaveGameBuffer_SaveDataEndian(char* buf, const void* src, unsigned n, unsigned elementSize, unsigned flags);
 struct BGSLoadGameBuffer;
 namespace {
 }

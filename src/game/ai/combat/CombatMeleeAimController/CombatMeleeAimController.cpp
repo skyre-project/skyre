@@ -110,7 +110,7 @@ extern "C" char DAT_141943e88[];
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 extern "C" long DAT_14331c620;
-extern "C" void BGSSaveGameBuffer_SaveDataEndian(char* buf, const void* src, unsigned n);  // 140639f00
+extern "C" void BGSSaveGameBuffer_SaveDataEndian(char* buf, const void* src, unsigned n, unsigned elementSize, unsigned flags);  // 140639f00
 typedef void (*Fn5)(char*, const void*, unsigned, int, int);
 extern "C" void NiRefObject_dtor_54f30(NiRefObject* obj) throw(...);  // 140854f30
 extern "C" void operator_delete_sized(void* block, unsigned int size) throw(...);  // 1415a743c

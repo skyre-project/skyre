@@ -1308,7 +1308,7 @@ struct Struct_1407620c0_record {
 };
 static_assert(sizeof(Struct_1407620c0_record) == 0x10, "Struct_1407620c0_record layout");
 }
-extern "C" void BGSSaveGameBuffer_SaveDataEndian(char* buf, const void* src, unsigned n);  // 140639f00
+extern "C" void BGSSaveGameBuffer_SaveDataEndian(char* buf, const void* src, unsigned n, unsigned elementSize, unsigned flags);  // 140639f00
 typedef void (*Fn5)(char*, const void*, unsigned, unsigned, unsigned);
 extern "C" BSTEventSource* sub_14076ed90(void);
 extern "C" long long BSTEventSource_Event_SendEvent_6c210(BSTEventSource*, char*);  // 14076c210

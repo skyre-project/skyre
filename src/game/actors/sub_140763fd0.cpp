@@ -1,7 +1,7 @@
 // name: Actor::Save  // src: GUESS (confidence: low) (writes two dwords and three bytes via BGSSaveGameBuffer::SaveDataEndian; field meanings unknown)
 // sub_140763fd0: serializes five fields (two dwords, three bytes) via sub_140639f00.
 #include "global_names.h"  // global names
-extern "C" void BGSSaveGameBuffer_SaveDataEndian(char* buf, const void* src, unsigned n);  // 140639f00
+extern "C" void BGSSaveGameBuffer_SaveDataEndian(char* buf, const void* src, unsigned n, unsigned elementSize, unsigned flags);  // 140639f00
 extern "C" char DAT_143244a84[];
 extern "C" char DAT_143244a81[];
 extern "C" char DAT_1420b7160[];

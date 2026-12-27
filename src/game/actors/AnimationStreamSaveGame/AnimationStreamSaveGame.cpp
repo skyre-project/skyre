@@ -4,7 +4,7 @@
 #include "types/AnimationStreamSaveGame.h"
 extern "C" void AnimationStreamSaveGame_dtor(void** a);  // 1407d95c0
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
-extern "C" void BGSSaveGameBuffer_SaveDataEndian(char* buf, const void* src, unsigned n);  // 140639f00
+extern "C" void BGSSaveGameBuffer_SaveDataEndian(char* buf, const void* src, unsigned n, unsigned elementSize, unsigned flags);  // 140639f00
 typedef void (*sub_140639f00_t5)(char*, const void*, unsigned, unsigned, unsigned);
 extern "C" void sub_140639f00_5(char* buf, const void* src, unsigned n, unsigned a4, unsigned a5);
 #pragma comment(linker, "/alternatename:sub_140639f00_5=sub_140639f00")

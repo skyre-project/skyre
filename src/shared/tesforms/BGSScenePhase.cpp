@@ -133,7 +133,7 @@ struct Struct_1403ae090_obj {
 };
 static_assert(sizeof(Struct_1403ae090_obj) == 0x18, "Struct_1403ae090_obj layout");
 }
-extern "C" void BGSSaveGameBuffer_SaveDataEndian(char* buf, const void* src, unsigned n);
+extern "C" void BGSSaveGameBuffer_SaveDataEndian(char* buf, const void* src, unsigned n, unsigned elementSize, unsigned flags);
 // 140639f00
 namespace {
 typedef long long (*Fn5)(BGSSaveGameBuffer*, const void*, unsigned, int, int);

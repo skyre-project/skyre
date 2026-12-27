@@ -351,7 +351,7 @@ struct NodePtr {  // NiPointer (count at +8)
 extern "C" unsigned char Projectile_ProcessImpacts(Projectile* self);  // 1407fa910
 extern "C" void sub_1407f6c40(char* self);
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
-extern "C" void BGSSaveGameBuffer_SaveDataEndian(char* buf, const void* src, unsigned n);  // 140639f00
+extern "C" void BGSSaveGameBuffer_SaveDataEndian(char* buf, const void* src, unsigned n, unsigned elementSize, unsigned flags);  // 140639f00
 namespace {
 // Struct_1407df690_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407df690_p {

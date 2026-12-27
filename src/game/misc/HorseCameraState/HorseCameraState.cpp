@@ -89,8 +89,8 @@ extern "C" void* ThirdPersonState_ProcessButton(void*, void*, void*);  // 1408fd
 extern "C" UserEvents* DAT_1432048d0;
 extern "C" float DAT_14331c658;
 extern "C" float DAT_14331c65c;
-extern "C" void BGSSaveGameBuffer_SaveFormID_39b00(char* s, unsigned long long other);  // 140639b00
-extern "C" void BGSSaveGameBuffer_SaveDataEndian(char* buf, const void* src, unsigned n);  // 140639f00
+extern "C" void BGSSaveGameBuffer_SaveFormID_39b00(char* s, unsigned long long other, unsigned flags);  // 140639b00
+extern "C" void BGSSaveGameBuffer_SaveDataEndian(char* buf, const void* src, unsigned n, unsigned elementSize, unsigned flags);  // 140639f00
 typedef void (*Fn3v)(char*, unsigned long long, unsigned);
 typedef void* (*Fn5r)(char*, const void*, unsigned, unsigned, unsigned);
 typedef void (*Fn5v)(char*, const void*, unsigned, unsigned, unsigned);

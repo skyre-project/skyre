@@ -23,7 +23,8 @@ struct Tag3 {
 // local {u16,u8} via sub_140632d10(&tag, id); pos = s->+0x14; ensure capacity for pos+3
 // (sub_14063a070(s, pos+3)); unless the global write-lock flag (*(DAT_143223e60 + 0x120)) is set,
 // store the 3 bytes at (buf(+8) + pos); then grow the used size (+0x14) to pos+3 if smaller.
-unsigned long long BGSSaveGameBuffer::WriteTag3(unsigned long long other) {
+// The flags are not used here.
+void BGSSaveGameBuffer::WriteTag3(unsigned long long other, unsigned flags /* src: GUESS (low) */) {
     SKD_FN(140639b00);
     if (other)
         other = ((TESForm*)other)->formID;
@@ -32,14 +33,11 @@ unsigned long long BGSSaveGameBuffer::WriteTag3(unsigned long long other) {
     unsigned pos = this->bufferPosition;  // src: GUESS (high) (write offset into buffer)
     unsigned end = pos + 3;  // src: GUESS (high) (end offset after the 3 bytes)
     BGSSaveGameBuffer_ExpandBuffer(this, end);
-    unsigned long long ret = (unsigned long long)pSaveLoadManager;  // src: GUESS (low) (return value)
     if (((BGSSaveLoadManager*)pSaveLoadManager)->simulatedMode == 0) {
         Tag3* dst = (Tag3*)((char*)this->buffer + pos);  // src: GUESS (medium) (destination record)
         dst->a = t.a;
         dst->b = t.b;
-        ret = t.b;
     }
     if (this->bufferPosition < end)
         this->bufferPosition = end;
-    return ret;
 }

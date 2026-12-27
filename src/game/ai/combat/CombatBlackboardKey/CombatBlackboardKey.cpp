@@ -75,7 +75,7 @@ struct TagScope_1408a6360 {
     ~TagScope_1408a6360() { core1_tlsAllocTag = old; }
 };
 }
-extern "C" void BGSSaveGameBuffer_SaveDataEndian(char* buf, const void* src, unsigned n);  // 140639f00
+extern "C" void BGSSaveGameBuffer_SaveDataEndian(char* buf, const void* src, unsigned n, unsigned elementSize, unsigned flags);  // 140639f00
 extern "C" char DAT_14196b6c8[];
 namespace {
 // Struct_1408108f0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)

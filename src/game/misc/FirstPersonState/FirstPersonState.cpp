@@ -195,7 +195,7 @@ extern "C" void PlayerCamera_ForceThirdPerson(char* self);  // 1408f8f40
 extern "C" void sub_1408f8ed0(char* self);
 extern "C" float DAT_1420b8658;
 extern "C" float DAT_1420ba0f8;
-extern "C" void BGSSaveGameBuffer_SaveDataEndian(char* buf, const void* src, unsigned n);  // 140639f00
+extern "C" void BGSSaveGameBuffer_SaveDataEndian(char* buf, const void* src, unsigned n, unsigned elementSize, unsigned flags);  // 140639f00
 namespace {
 __forceinline void WriteField(char* buf, const void* src, unsigned sz) {
     ((void (*)(char*, const void*, unsigned, unsigned, int))BGSSaveGameBuffer_SaveDataEndian)(buf, src, sz, sz, 0);

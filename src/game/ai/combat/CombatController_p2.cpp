@@ -257,7 +257,7 @@ static_assert(sizeof(Struct_140561c20_combatGroup) == 0x8, "Struct_140561c20_com
 }
 struct BGSSaveGameBuffer;
 struct VObj;
-extern "C" void BGSSaveGameBuffer_SaveDataEndian(BGSSaveGameBuffer* self, const void* src, unsigned n);  // 140639f00
+extern "C" void BGSSaveGameBuffer_SaveDataEndian(BGSSaveGameBuffer* self, const void* src, unsigned n, unsigned elementSize, unsigned flags);  // 140639f00
 extern "C" void AITimer_SaveGame(float* self, BGSSaveGameBuffer* stream);  // 140736e90
 extern "C" void CombatBlackboard_SaveGame(Struct_140563540* a1, BGSSaveGameBuffer* a2, void* a3, void* a4);  // 140810470
 extern "C" void CombatInventory_SaveGame(void* a1, BGSSaveGameBuffer* a2);  // 140825510

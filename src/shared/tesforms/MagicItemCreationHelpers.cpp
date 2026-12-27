@@ -12,7 +12,7 @@
 #include "polymorphic_object.h"
 #include "global_names.h"  // global names
 extern "C" void BGSSaveGameBuffer_SaveVariableSizedValue(BGSSaveGameBuffer* buf, unsigned v);  // 140639cd0
-extern "C" void BGSSaveGameBuffer_SaveDataEndian(BGSSaveGameBuffer* buf, const void* src, unsigned n);  // 140639f00
+extern "C" void BGSSaveGameBuffer_SaveDataEndian(BGSSaveGameBuffer* buf, const void* src, unsigned n, unsigned elementSize, unsigned flags);  // 140639f00
 // Opaque_14063ffa0_item: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14063ffa0_item;
 namespace {

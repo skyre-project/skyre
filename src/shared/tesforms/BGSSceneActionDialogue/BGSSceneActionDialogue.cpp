@@ -127,7 +127,7 @@ typedef char (*vb2_t)(void*, void*);  // bool f(this, a)
 typedef char (*vbd_t)(void*, char);  // bool f(this, dl)
 typedef void (*vv1_t)(void*);  // void f(this)
 }
-extern "C" void BGSSaveGameBuffer_SaveDataEndian(char* buf, const void* src, unsigned n);  // 140639f00
+extern "C" void BGSSaveGameBuffer_SaveDataEndian(char* buf, const void* src, unsigned n, unsigned elementSize, unsigned flags);  // 140639f00
 extern "C" long long BGSSceneAction_SaveGame(BGSSceneAction* a, BGSSaveGameBuffer* b);  // 1403ab010
 extern "C" void Actor_DialogueConversationCallBack(void* /*unused*/, unsigned char param_2);  // 1406a1e50
 namespace {

@@ -1735,7 +1735,7 @@ struct Rec12 {
 extern "C" void AITimer_LoadGame(float* self, BGSLoadGameBuffer* stream);  // 140736f20
 extern "C" void* AITimeStamp_LoadGame(void* self /* src: GUESS (low) */, BGSLoadGameBuffer* stream /* src: GUESS (low) */);  // 140736ff0
 extern "C" void* CombatBehaviorRepeat_LoadGame(void* p, BGSLoadGameBuffer* a3);  // 140871130
-extern "C" void BGSSaveGameBuffer_SaveDataEndian(BGSSaveGameBuffer* self, const void* src, unsigned n);  // 140639f00
+extern "C" void BGSSaveGameBuffer_SaveDataEndian(BGSSaveGameBuffer* self, const void* src, unsigned n, unsigned elementSize, unsigned flags);  // 140639f00
 extern "C" void AITimer_SaveGame(float* self, BGSSaveGameBuffer* stream);  // 140736e90
 extern "C" long long AITimeStamp_SaveGame(float* self, BGSSaveGameBuffer* stream);  // 140736f90
 extern "C" void CombatBehaviorThread_Ascend(char* self);  // 140872fa0
@@ -6875,7 +6875,7 @@ void* CombatBehaviorTreeNodeObjectBase::SaveGame_CombatBehaviorCastImmediateSpel
     float* position = (float*)(*(char**)owner + owner->stackPos);  // src: GUESS (medium)
     AITimer_SaveGame(position, stream);
     // Writes a 1-byte field at position+8 (float index 2) to the stream.
-    return ((void* (*)(char*, const void*, unsigned))BGSSaveGameBuffer_SaveDataEndian)((char*)stream, position + 2, 1u);
+    return ((void* (*)(char*, const void*, unsigned, unsigned, unsigned))BGSSaveGameBuffer_SaveDataEndian)((char*)stream, position + 2, 1u, 1u, 0);
 }
 
 // sub_1408b75e0  name: CombatBehaviorTreeNodeObjectBase<CombatBehaviorCastConcentrationSpell>::Update  // src: LE_MAP (?Update@?$CombatBehaviorTreeNodeObjectBase@VCombatBehaviorCastConcentrationSpell@@@@UBEXPAVCombatBehaviorThread@@@Z, matched by vtable slot 0x4 of ?$CombatBehaviorTreeNodeObjectBase@VCombatBehaviorCastConcentrationSpell@@ +2 more)

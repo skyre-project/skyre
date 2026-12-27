@@ -148,8 +148,8 @@ extern "C" void TaskQueueInterface_QueueAttachDetachCastingAudioVisuals(void* di
 extern "C" void Actor_HandleCastingAudioVisuals(TESObjectREFR* self, int idx, unsigned char equip, unsigned char withAVEffect);  // 1406d7770
 extern "C" BGSSaveLoadGame* DAT_143223e18;  // class: BGSSaveLoadGame (te: EVID1: alloc 0x348 + ctor 0x140615280 stored here; COMMONLIB BGSSaveLoadGame::GetSingleton, sizeof 0x348)
 extern "C" void* DAT_143242650;
-extern "C" void BGSSaveGameBuffer_SaveFormID_39b00(BGSSaveGameBuffer* s, unsigned long long other);  // 140639b00
-extern "C" void BGSSaveGameBuffer_SaveDataEndian(char* buf, const void* src, unsigned n);  // 140639f00
+extern "C" void BGSSaveGameBuffer_SaveFormID_39b00(BGSSaveGameBuffer* s, unsigned long long other, unsigned flags);  // 140639b00
+extern "C" void BGSSaveGameBuffer_SaveDataEndian(char* buf, const void* src, unsigned n, unsigned elementSize, unsigned flags);  // 140639f00
 extern "C" void AnimationStreamSaveGame_dtor(void** a);  // 1407d95c0
 extern "C" void sub_140553030(char* self, void* p, bool b);
 extern "C" char DAT_141829988[];

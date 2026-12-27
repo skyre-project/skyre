@@ -78,7 +78,7 @@ extern "C" bool BGSSaveLoadGame_ShouldRemoveChanges(char* a, char* b);  // 14061
 extern "C" void TESActorBaseData_SaveGame(char* self, char* p2);  // 1401dda10
 extern "C" void TESSpellList_SaveGame(char* self, char* p2);  // 1401f2140
 extern "C" void TESAIForm_SaveGame(char* self, char* p2);  // 1401def00
-extern "C" void BGSSaveGameBuffer_SaveString(char* buf, const char* s);  // 140639b90
+extern "C" void BGSSaveGameBuffer_SaveString(char* buf, const char* s, unsigned flags);  // 140639b90
 extern "C" void TESActorBaseData_LoadGame(char* self, char* p2);  // 1401ddaf0
 extern "C" void TESSpellList_LoadGame(char* self, char* p2);  // 1401f2280
 extern "C" void TESAIForm_LoadGame(char* self, char* p2);  // 1401defb0
@@ -228,7 +228,7 @@ void TESActorBase::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer /* name src: FO4
     if ((*(unsigned*)buf->unk1B >> 5) & 1) {  // save flag bit 5 gates the extra step
         // virtual slot 5 on the embedded TESFullName sub-object (no header for it)
         const char* text = (const char*)(void*)static_cast<TESFullName&>(*this).GetFullName();  // src: GUESS (medium)
-        BGSSaveGameBuffer_SaveString((char*)buf, text);
+        BGSSaveGameBuffer_SaveString((char*)buf, text, 0);
     }
 }
 

@@ -69,7 +69,7 @@ struct AllocFunctorRef {
 }
 extern "C" unsigned char CombatBehaviorThread_CheckParent(void* p, void* cur);  // 1408730a0
 extern "C" void AITimer_SaveGame(float* self, BGSSaveGameBuffer* stream);  // 140736e90
-extern "C" void BGSSaveGameBuffer_SaveDataEndian(char* buf, const void* src, unsigned n);  // 140639f00
+extern "C" void BGSSaveGameBuffer_SaveDataEndian(char* buf, const void* src, unsigned n, unsigned elementSize, unsigned flags);  // 140639f00
 extern "C" void AITimer_LoadGame(float* self, BGSLoadGameBuffer* stream);  // 140736f20
 namespace {
 // Struct_140872ae0_self: the part of an object this function uses; src: SHAPE (a view, class not known)

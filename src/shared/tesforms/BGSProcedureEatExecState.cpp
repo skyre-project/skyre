@@ -20,7 +20,7 @@ struct Opaque_140464cf0_container;
 extern "C" char* IProcedureTreeExecState_dtor_649b0(char* a);  // 1404649b0
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 extern "C" void AIProcess_SetEating(char* a, char* b);  // 1407235a0
-extern "C" void BGSSaveGameBuffer_SaveFormID_39b00(char* s, unsigned long long other);  // 140639b00
+extern "C" void BGSSaveGameBuffer_SaveFormID_39b00(char* s, unsigned long long other, unsigned flags);  // 140639b00
 extern "C" void BGSSaveGameBuffer_SaveDataEndian(char* buf, const void* src, unsigned n, unsigned elementSize, unsigned options);  // 140639f00
 typedef void (*Fn3)(char*, unsigned long long, unsigned);
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned key);  // 1401e5860

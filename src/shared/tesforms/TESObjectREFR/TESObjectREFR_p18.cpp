@@ -29,7 +29,7 @@
 #include <errno.h>
 #include <math.h>
 #include "global_names.h"  // global names
-extern "C" void BGSSaveGameBuffer_SaveString(char* buf, const char* s);  // 140639b90
+extern "C" void BGSSaveGameBuffer_SaveString(char* buf, const char* s, unsigned flags);  // 140639b90
 extern "C" void BGSSaveGameBuffer_WriteVariableSizedInt(BGSSaveGameBuffer* self, unsigned value, unsigned offset);  // 140639de0
 extern "C" void BSAnimGroupSequence_SaveGame(NiControllerSequence* node, BGSSaveGameBuffer* buf, float v);  // 140220c80
 extern "C" float DAT_1417e2820;

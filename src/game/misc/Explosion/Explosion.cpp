@@ -705,8 +705,8 @@ extern "C" void TaskQueueInterface_QueueSet3DNull(void* target, TESObjectREFR* o
 extern "C" bool TaskQueueInterface_ShouldUseTaskQueue();  // 1406e49e0
 extern "C" void* DAT_143242650;
 extern "C" void BGSSaveGameBuffer_WriteRefHandle(BGSSaveGameBuffer* a1, unsigned* a2, unsigned int a3);  // 14017ad80
-extern "C" unsigned long long BGSSaveGameBuffer_SaveFormID_39b00(char* s, unsigned long long other);  // 140639b00
-extern "C" void BGSSaveGameBuffer_SaveDataEndian(char* buf, const void* src, unsigned n);  // 140639f00
+extern "C" unsigned long long BGSSaveGameBuffer_SaveFormID_39b00(char* s, unsigned long long other, unsigned flags);  // 140639b00
+extern "C" void BGSSaveGameBuffer_SaveDataEndian(char* buf, const void* src, unsigned n, unsigned elementSize, unsigned flags);  // 140639f00
 namespace {
 __forceinline void WriteStream(char* buf, const void* src, unsigned n, unsigned elemSize) {
     reinterpret_cast<void (*)(char*, const void*, unsigned, unsigned, unsigned)>(BGSSaveGameBuffer_SaveDataEndian)(buf, src, n, elemSize, 0);

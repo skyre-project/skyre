@@ -447,7 +447,7 @@ extern "C" void* RTDynamicCast_a97da(void* a, long b, void* c, void* d, int e); 
 extern "C" char DAT_1420db9f8[];
 extern "C" char DAT_1420df648[];
 struct VObj;
-extern "C" unsigned long long BGSSaveGameBuffer_SaveFormID_39b00(BGSSaveGameBuffer* self, unsigned long long other);  // 140639b00
+extern "C" unsigned long long BGSSaveGameBuffer_SaveFormID_39b00(BGSSaveGameBuffer* self, unsigned long long other, unsigned flags);  // 140639b00
 extern "C" void CombatObject_Save(void* stream, VObj* obj);  // 140854fa0
 extern "C" unsigned int DAT_14369a278;
 extern "C" float DAT_1420a40f0;

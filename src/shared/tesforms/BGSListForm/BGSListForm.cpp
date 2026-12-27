@@ -53,8 +53,8 @@ extern "C" TESFile* TESForm_GetFile(TESForm* form, int index);  // 1401e5ae0: TE
 extern "C" unsigned char TESForm_IsCreated(char* form);  // 1401e6010: TESForm::IsCreated (GUESS)
 extern "C" void TESForm_AddCompileIndex(unsigned* formID, long long file);  // 1401e6d00: TESFile::AdjustFormID (GUESS)
 extern "C" void BGSSaveGameBuffer_SaveFormID_39a80(void* saveBuf, unsigned formID, unsigned zero);  // 140639a80: BGSSaveFormBuffer::SaveFormID
-extern "C" void BGSSaveGameBuffer_SaveFormID_39b00(void* saveBuf, unsigned long long form);  // 140639b00: BGSSaveFormBuffer::SaveForm
-extern "C" void BGSSaveGameBuffer_SaveDataEndian(void* saveBuf, const void* src, unsigned n);  // 140639f00: BGSSaveFormBuffer::Save
+extern "C" void BGSSaveGameBuffer_SaveFormID_39b00(void* saveBuf, unsigned long long form, unsigned flags);  // 140639b00: BGSSaveFormBuffer::SaveForm
+extern "C" void BGSSaveGameBuffer_SaveDataEndian(void* saveBuf, const void* src, unsigned n, unsigned elementSize, unsigned flags);  // 140639f00: BGSSaveFormBuffer::Save
 extern "C" char* BSTArrayBase_ctor(char* sizeField);  // 140ce0970: BSTArray size field init
 extern "C" void BSTArrayBase_MoveItems(void* sizeField, char* data, int dst, int src, int count, int elemSize);  // 140ce0980: BSTArray::move
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* sizeField, void* allocFunctor, unsigned capacity, unsigned elemSize);  // 140ce0a20
@@ -398,7 +398,7 @@ void BGSListForm::SaveGame(BGSSaveFormBuffer* buf) {
     SKD_FN(140320770);
     this->TESForm::SaveGame(buf);
     if (*(int*)((Struct_140320770_buf*)buf)->unk1B < 0) {
-        BGSSaveGameBuffer_SaveDataEndian(buf, &scriptAddedFormCount, 4);
+        BGSSaveGameBuffer_SaveDataEndian(buf, &scriptAddedFormCount, 4, 4, 0);
         unsigned int** temp = (unsigned int**)scriptAddedTempForms;
         int staticAdded = scriptAddedFormCount;
         if (temp) {
@@ -416,7 +416,7 @@ void BGSListForm::SaveGame(BGSSaveFormBuffer* buf) {
         }
         unsigned i = (int)forms.size - staticAdded;
         while (i < forms.size) {
-            BGSSaveGameBuffer_SaveFormID_39b00(buf, ((unsigned long long*)forms.data)[i]);
+            BGSSaveGameBuffer_SaveFormID_39b00(buf, ((unsigned long long*)forms.data)[i], 0);
             i++;
         }
     }

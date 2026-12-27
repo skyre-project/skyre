@@ -102,7 +102,8 @@ long long BGSSaveGameBuffer::Load(NiBinaryStream* apFile /* name src: FO4_PDB */
 
 // sub_140639a80  name: BGSSaveGameBuffer::SaveFormID  // src: LE_MAP (?SaveFormID@BGSSaveGameBuffer@@QAEXII@Z, LE les pick agreed by les+leq, LE-FO4 name edge closes with the accepted FO4 pair (lever C))
 // sub_140639a80: fill 3-byte stack record via sub_140632d10, reserve 3 bytes at this->bufferPosition, store if not flagged.
-long long BGSSaveGameBuffer::WriteNumericID(ptrdiff_t numericId /* src: GUESS (low) */) {
+// The flags are not used here.
+void BGSSaveGameBuffer::WriteNumericID(ptrdiff_t numericId /* src: GUESS (low) */, unsigned flags /* src: GUESS (low) */) {
     SKD_FN(140639a80);
     // retail +0x12: ONE 3-byte record at rsp+0x30 {u16 +0, u8 +2}; sub_140632d10 writes all three through it
     unsigned char rec3[4] = {0, 0, 0, 0};  // src: GUESS (medium)
@@ -114,16 +115,13 @@ long long BGSSaveGameBuffer::WriteNumericID(ptrdiff_t numericId /* src: GUESS (l
     void* p3;  // src: GUESS (low)
     void* p4;  // src: GUESS (low)
     this->ExpandBuffer(pos + 3, p3, p4);
-    long long ret = (long long)(*(BGSSaveLoadManager**)&pSaveLoadManager);  // src: GUESS (low)
     if (!((BGSSaveLoadManager*)pSaveLoadManager)->simulatedMode) {
         Struct_140639a80_dst* dst = (Struct_140639a80_dst*)((char*)this->buffer + pos);  // src: GUESS (medium)
         dst->unk00 = record16;
-        ret = recTag;
         dst->unk02 = recTag;
     }
     if (newPos > this->bufferPosition)
         this->bufferPosition = newPos;
-    return ret;  // src: GUESS (low)
 }
 
 // sub_140639b90  name: BGSSaveGameBuffer::SaveString  // src: FO4_PDB (BGSSaveGameBuffer::SaveString, obj order: same position between paired neighbours, sim 0.87)

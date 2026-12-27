@@ -42,7 +42,7 @@ extern "C" void TESForm_AddCompileIndex(unsigned* hdr, long long ctx);  // 1401e
 extern "C" void* RTDynamicCast_a97da(void* obj, long off, void* from, void* to, int flags);  // 1415a97da
 extern "C" char DAT_1420db9f8[];
 extern "C" char DAT_1420e4318[];
-extern "C" void BGSSaveGameBuffer_SaveDataEndian(char* buf /* src: GUESS (medium) */, const void* src /* src: GUESS (medium) */, unsigned n /* src: GUESS (medium) */);  // 140639f00
+extern "C" void BGSSaveGameBuffer_SaveDataEndian(char* buf /* src: GUESS (medium) */, const void* src /* src: GUESS (medium) */, unsigned n /* src: GUESS (medium) */, unsigned elementSize, unsigned flags);  // 140639f00
 typedef long long (*Copy5Fn)(void*, const void*, unsigned, int, int);
 extern "C" void TESForm_Revert();  // 1401e5850
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c

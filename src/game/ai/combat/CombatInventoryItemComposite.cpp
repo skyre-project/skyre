@@ -6,7 +6,7 @@
 #include "types/BGSLoadGameBuffer.h"
 #include "types/TESForm.h"
 struct TESForm;
-extern "C" void BGSSaveGameBuffer_SaveFormID_39b00(BGSSaveGameBuffer* s, unsigned long long other);  // 140639b00
+extern "C" void BGSSaveGameBuffer_SaveFormID_39b00(BGSSaveGameBuffer* s, unsigned long long other, unsigned flags);  // 140639b00
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned int key);  // 1401e5860
 extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char* fmt, ...);  // 140118990
 // sub_14082f1e0: CII-style dtor-flag wrapper; run member teardown, then conditionally free (size 0x38) and return self.
@@ -19,7 +19,7 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 void CombatInventoryItemComposite::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer /* name src: FO4_PDB */) {
     SKD_FN(14082d0a0);
     this->CombatInventoryItem::SaveGame(apSaveGameBuffer);
-    return BGSSaveGameBuffer_SaveFormID_39b00(apSaveGameBuffer, (unsigned long long)this->secondaryItem);
+    return BGSSaveGameBuffer_SaveFormID_39b00(apSaveGameBuffer, (unsigned long long)this->secondaryItem, 0);
 }
 
 // sub_14082d0e0  name: CombatInventoryItemComposite::LoadGame  // src: LE_MAP (?LoadGame@CombatInventoryItemComposite@@UAEXPAVBGSLoadGameBuffer@@@Z, matched by vtable slot 0x4 of CombatInventoryItemComposite)

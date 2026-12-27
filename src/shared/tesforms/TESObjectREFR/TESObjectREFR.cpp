@@ -1888,8 +1888,8 @@ struct Form {
 extern "C" bool TESForm_CheckSaveGame();  // 1401e56f0
 extern "C" void* TESObjectREFR_GetInventoryChanges(char* a);  // 14022b2c0
 extern "C" void* ExtraDataList_GetSavedAnimation(char* a);  // 14016fe90
-extern "C" void BGSSaveGameBuffer_SaveFormID_39b00(char* s, unsigned long long other);  // 140639b00
-extern "C" void BGSSaveGameBuffer_SaveDataEndian(char* buf, const void* src, unsigned n);  // 140639f00
+extern "C" void BGSSaveGameBuffer_SaveFormID_39b00(char* s, unsigned long long other, unsigned flags);  // 140639b00
+extern "C" void BGSSaveGameBuffer_SaveDataEndian(char* buf, const void* src, unsigned n, unsigned elementSize, unsigned flags);  // 140639f00
 extern "C" void ExtraDataList_SaveGame(char* list, char* buf);  // 1401749e0
 extern "C" void BGSLoadGameSubBuffer_SaveGame(long long* p, char* obj);  // 140638580
 extern "C" unsigned BGSSaveGameBuffer_StartVariableSizedValue(char* buf);  // 140639c70
@@ -3846,13 +3846,13 @@ long long TESObjectREFR::SaveGame(char* buf /* src: GUESS (high) */) {
     this->TESForm::SaveGame((BGSSaveFormBuffer*)buf);
     flags = *(unsigned*)((Struct_1402e0b10_buf*)buf)->unk1B;
     if (flags & 0x80) {
-        BGSSaveGameBuffer_SaveFormID_39b00(buf, (unsigned long long)this->data.objectReference);
+        BGSSaveGameBuffer_SaveFormID_39b00(buf, (unsigned long long)this->data.objectReference, 0);
         flags = *(unsigned*)((Struct_1402e0b10_buf*)buf)->unk1B;
     }
     actorSelector = 0;
     if (flags & 0x10) {
         scale = (float)this->refScale * 0.01f;
-        BGSSaveGameBuffer_SaveDataEndian(buf, &scale, 4);
+        BGSSaveGameBuffer_SaveDataEndian(buf, &scale, 4, 4, 0);
         flags = *(unsigned*)((Struct_1402e0b10_buf*)buf)->unk1B;
     }
     retval = 0xA6021C40LL;

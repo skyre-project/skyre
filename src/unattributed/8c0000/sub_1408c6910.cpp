@@ -9,5 +9,5 @@ extern "C" void AITimer_SaveGame(void* self, BGSSaveGameBuffer* stream);  // 140
 extern "C" void* sub_1408c6910(float* self /* src: GUESS (medium) */, BGSSaveGameBuffer* stream /* src: GUESS (medium) */) {
     AITimer_SaveGame(self, stream);
     // Copies 4 bytes from self+2 (float index 2) into the stream.
-    return ((void* (*)(char*, const void*, unsigned))BGSSaveGameBuffer_SaveDataEndian)((char*)stream, self + 2, 4u);
+    return ((void* (*)(char*, const void*, unsigned, unsigned, unsigned))BGSSaveGameBuffer_SaveDataEndian)((char*)stream, self + 2, 4u, 4u, 0);
 }

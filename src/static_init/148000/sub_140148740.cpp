@@ -12,8 +12,8 @@ struct Struct_140148740_a1 {
 };
 static_assert(sizeof(Struct_140148740_a1) == 0x20, "Struct_140148740_a1 layout");
 }
-extern "C" void BGSSaveGameBuffer_SaveFormID_39b00(char* s, unsigned long long other);  // 140639b00
-extern "C" void BGSSaveGameBuffer_SaveDataEndian(char* buf, const void* src, unsigned n);  // 140639f00
+extern "C" void BGSSaveGameBuffer_SaveFormID_39b00(char* s, unsigned long long other, unsigned flags);  // 140639b00
+extern "C" void BGSSaveGameBuffer_SaveDataEndian(char* buf, const void* src, unsigned n, unsigned elementSize, unsigned flags);  // 140639f00
 
 extern "C" void sub_140148740(Struct_140148740_a1* object /* src: GUESS (low) */, char* a2) {
     unsigned zero = 0;

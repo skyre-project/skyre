@@ -549,8 +549,8 @@ extern "C" bool BSSoundHandle_NonForwardingRelease(int* self);  // 140cc9dd0
 extern "C" void NiAVObject_AttachParent(NiAVObject* self, NiNode* newOwner);  // 140ee0ef0
 extern "C" unsigned int DAT_143230774;
 extern "C" unsigned int DAT_14219e55c;
-extern "C" void BGSSaveGameBuffer_SaveFormID_39b00(char* s, unsigned long long other);  // 140639b00
-extern "C" void BGSSaveGameBuffer_SaveDataEndian(char* buf, const void* src, unsigned n);  // 140639f00
+extern "C" void BGSSaveGameBuffer_SaveFormID_39b00(char* s, unsigned long long other, unsigned flags);  // 140639b00
+extern "C" void BGSSaveGameBuffer_SaveDataEndian(char* buf, const void* src, unsigned n, unsigned elementSize, unsigned flags);  // 140639f00
 typedef void (*PutWide)(char*, const void*, unsigned, unsigned, unsigned);
 typedef void (*PutQword)(char*, unsigned long long, unsigned);
 extern "C" char DAT_1420db9f8[];

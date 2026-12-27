@@ -326,7 +326,7 @@ extern "C" unsigned char Projectile_ProcessImpacts(char* self);  // 1407fa910
 extern "C" void MissileProjectile_ProcessImpale(char* self);  // 1407f3080
 extern "C" void MissileProjectile_ProcessBounce(char* self);  // 1407f2c00
 extern "C" void Projectile_SaveGame(char* self /* src: GUESS (medium) */, char* buf /* src: GUESS (medium) */);  // 1407fb000
-extern "C" void BGSSaveGameBuffer_SaveDataEndian(BGSSaveGameBuffer* self, const void* src, unsigned n);  // 140639f00
+extern "C" void BGSSaveGameBuffer_SaveDataEndian(BGSSaveGameBuffer* self, const void* src, unsigned n, unsigned elementSize, unsigned flags);  // 140639f00
 extern "C" void Projectile_LoadGame(void*, BGSLoadGameBuffer*);  // 1407fb3b0
 extern "C" void Projectile_FinishLoadGame(void*, char*);  // 1407fbb70
 extern "C" long long Projectile_Revert(void* p, char*);  // 1407fbcf0
@@ -763,7 +763,7 @@ unsigned int MissileProjectile::ProcessImpacts() {
 void* MissileProjectile::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer /* name src: FO4_PDB */) {
     SKD_FN(1407f4d70);
     Projectile_SaveGame((char*)this, (char*)apSaveGameBuffer);
-    return ((void* (*)(char*, const void*, unsigned))BGSSaveGameBuffer_SaveDataEndian)((char*)apSaveGameBuffer, &this->impactResult, 4u);
+    return ((void* (*)(char*, const void*, unsigned, unsigned, unsigned))BGSSaveGameBuffer_SaveDataEndian)((char*)apSaveGameBuffer, &this->impactResult, 4u, 4u, 0);
 }
 
 // sub_1407f4dc0  name: MissileProjectile::LoadGame  // src: COMMONLIB (vtable slot 0xf: void LoadGame(BGSLoadFormBuffer* a_buf) override)
