@@ -116,7 +116,7 @@ extern "C" unsigned TESFile_LoadTESInfo(char* self /* src: GUESS (medium) */, ch
 extern "C" bool sub_1401cb8e0(TESFile* self /* src: GUESS (medium) */);
 extern "C" bool TESFile_SetDependenciesChecked(TESFile*);  // 1401cc550
 extern "C" char* DAT_14219ded8;
-extern "C" void sub_1401bdb30(char* param_1, TESFile* param_2);
+extern "C" void sub_1401bdb30(char* param_1, TESFile* param_2) throw(...);
 extern "C" unsigned int DAT_14369a278;
 extern "C" int DAT_14369ac98;
 namespace {
@@ -129,7 +129,7 @@ struct TagScope_1401cc730 {
 };
 }
 typedef long long longlong;
-extern "C" void ListInsertAt(char* param_1, char* param_2, int param_3, char* param_4, char* param_5);  // 1401d0c40
+extern "C" void ListInsertAt(char* param_1, char* param_2, int param_3, char* param_4, char* param_5) throw(...);  // 1401d0c40
 namespace {
 struct TagScope_1401cc840 {
     int* p;
@@ -746,89 +746,77 @@ tail:
         sub_1401bdb30((char*)(*(void**)&g_pTESDataHandler), this);
 }
 
+extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+namespace {
+// sets the thread's allocation tag for a scope
+struct AllocTagScope1401cc840 {
+    unsigned int previous;
+    explicit AllocTagScope1401cc840(unsigned int tag) : previous(core1_tlsAllocTag) { core1_tlsAllocTag = tag; }
+    ~AllocTagScope1401cc840() { core1_tlsAllocTag = previous; }
+};
+__forceinline bool FileListContains1401cc840(TESDataHandler* handler, const TESFile* file) {
+    for (const Struct_1401cc840_cur* node = (const Struct_1401cc840_cur*)&handler->files; node; node = node->unk08) {
+        if (node->unk00 == (const char*)file)
+            return true;
+    }
+    return false;
+}
+}
+
 // sub_1401cc840  name: TESFile::StartGroup  // src: FO4_PDB (?StartGroup@TESFile@@QEAAXPEAUFORM@@@Z, best candidate within its source file (tools: small pool), confidence: medium: score 9.8, 3.3 above the next one)
 // Walks the global list for a1, inserts via sub_1401d0c40 on miss, calls sub_1401bdb30 if flagged; TLS word at +0x768 held at 0x59 across it.
+// body: MUDCRAB (unmapped/support/Reference1cc840_1cc840.cpp)
 void TESFile::StartGroup(int flags /* src: GUESS (low) */) {
     SKD_FN(1401cc840);
-    unsigned int tlsIndex /* src: GUESS (medium) */ = g_tls_index;
-    int* tag /* src: GUESS (medium) */ = (int*)(((char**)__readgsqword(0x58))[tlsIndex] + 0x768);
-    TagScope_1401cc840 scope(tag);
-    TESDataHandler* list /* src: GUESS (medium) */ = (TESDataHandler*)g_pTESDataHandler;
-    char* head /* src: GUESS (medium) */ = (char*)&list->files;
-    Struct_1401cc840_cur* cur /* src: GUESS (medium) */ = (Struct_1401cc840_cur*)head;
-    while (cur && cur->unk00 != (char*)this) {
-        cur = cur->unk08;
-    }
-    if (!cur) {
-        ListInsertAt(head, (char*)this, flags, 0, 0);
-        list = (TESDataHandler*)g_pTESDataHandler;
-    }
-    // Flag bit 4 at +0x438 requests the follow-up call (sub_1401bdb30 = ProcessLists::RegisterObject).
+    AllocTagScope1401cc840 scope(0x59);
+    if (!FileListContains1401cc840((TESDataHandler*)g_pTESDataHandler, this))
+        ListInsertAt((char*)&((TESDataHandler*)g_pTESDataHandler)->files, (char*)this, flags, 0, 0);
     if (*(unsigned char*)&this->recordFlags & 4)
-        sub_1401bdb30((char*)list, this);
+        sub_1401bdb30((char*)g_pTESDataHandler, this);
 }
 
 // sub_1401cd400  name: TESFile::SeekNextForm  // src: COMMONLIB (CommonLibSSE-po3)
 // sub_1401cd400 -- TESFile::NextForm(skipIgnored, noSubrec): drop any decompressed body, step to the next
 // header, and (when skipIgnored) keep stepping over plain records flagged "ignored" (0x1000) by hand --
 // advancing past their body, re-seeking and re-reading the header. Returns false at EOF / on a bad seek.
+// body: MUDCRAB (unmapped/support/TESFile_1cd400.cpp)
 bool TESFile::SeekNextForm(bool skipIgnored, bool noSubrec) {
     SKD_FN(1401cd400);
     if (this->decompressedFormBuffer) {
         this->decompressedFormBuffer = nullptr;
         this->decompressedFormBufferSize = 0;
     }
-    bool result;  // src: GUESS (medium)
-    result = this->GetNextForm(noSubrec);
-    if (result) {
-        while (skipIgnored) {
-            unsigned formSig = this->currentform.form;  // src: GUESS (medium)
-            if (formSig == g_TESObjectCELL_CreateGroupData_int || formSig == g_TESFile_int || (this->currentform.flags & 0x1000) == 0)
-                break;
-            // skip the body of the ignored record (length + 0x18 header bytes past current offset)
-            unsigned nextOffset = this->currentform.length + this->fileOffset + 0x18;  // src: GUESS (medium)
-            this->fileOffset = nextOffset;
-            if (nextOffset >= this->filesize) {
-                *(unsigned long long*)&this->currentform.form = 0;
-                *(unsigned long long*)&this->currentform.flags = 0;
-                *(unsigned long long*)&this->currentform.versionControl = 0;
-                return false;
-            }
-            int seekResult;  // src: GUESS (medium)
-            if (bLoadEsmInMemory_Archive && this->isInMemory) {
-                if (this->memoryReadOffset != nextOffset) {
-                    TESFile_SeekRaw(this, nextOffset, kInt32_0);
-                    nextOffset = this->memoryReadOffset;
-                    this->fileOffset = nextOffset;
-                }
-                seekResult = nextOffset;
-            } else {
-                BSFile* bsFile = this->file;  // src: GUESS (medium)
-                seekResult = nextOffset;
-                if (bsFile && bsFile->trueFilePos != nextOffset) {
-                    TESFile_SeekRaw(this, nextOffset, kInt32_0);
-                    seekResult = this->file->trueFilePos;
-                    this->fileOffset = seekResult;
-                }
-            }
-            if (seekResult == -1) {
-                DWORD err = GetLastError();  // src: GUESS (medium)
-                LPSTR msg;  // src: GUESS (medium)
-                FormatMessageA(0x1300, nullptr, err, 0x400, (LPSTR)&msg, 0, nullptr);
-                LocalFree(msg);
-                return false;
-            }
-            *(unsigned long long*)&this->formoffset = 0;
-            *(unsigned long long*)&this->currentform.form = 0;
-            *(unsigned long long*)&this->currentform.flags = 0;
-            *(unsigned long long*)&this->currentform.versionControl = 0;
-            if (!this->currentform.form && TESFile_ReadFormHeader(this)) {
-                *(unsigned long long*)&this->currentchunkID = 0;
-                if (!noSubrec) this->ReadChunkHeader();
-            }
-            if (!this->currentform.form) return false;
-            result = true;
+    bool result = this->GetNextForm(noSubrec);
+    while (result && skipIgnored && this->currentform.form != g_TESObjectCELL_CreateGroupData_int
+           && this->currentform.form != g_TESFile_int && (this->currentform.flags & 0x1000)) {
+        this->fileOffset += this->currentform.length + 0x18;
+        if (this->fileOffset >= this->filesize) {
+            memset(&this->currentform, 0, 0x18);
+            return false;
         }
+        if (bLoadEsmInMemory_Archive && this->isInMemory) {
+            if (this->memoryReadOffset != this->fileOffset) {
+                TESFile_SeekRaw(this, this->fileOffset, kInt32_0);
+                this->fileOffset = this->memoryReadOffset;
+            }
+        } else if (this->file && this->file->trueFilePos != this->fileOffset) {
+            TESFile_SeekRaw(this, this->fileOffset, kInt32_0);
+            this->fileOffset = this->file->trueFilePos;
+        }
+        if (this->fileOffset == 0xFFFFFFFFu) {
+            LPSTR msg;  // src: GUESS (medium)
+            FormatMessageA(0x1300, nullptr, GetLastError(), 0x400, (LPSTR)&msg, 0, nullptr);
+            LocalFree(msg);
+            return false;
+        }
+        *(unsigned long long*)&this->formoffset = 0;
+        memset(&this->currentform, 0, 0x18);
+        if (!this->currentform.form && TESFile_ReadFormHeader(this)) {
+            *(unsigned long long*)&this->currentchunkID = 0;
+            if (!noSubrec) this->ReadChunkHeader();
+        }
+        if (!this->currentform.form) return false;
+        result = true;
     }
     return result;
 }

@@ -50,7 +50,7 @@ struct CombatPathT_MultiGoal_Locations : public CombatPathT {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void* SaveGame_1408eac80(BGSSaveGameBuffer* buf /* src: GUESS (medium) */); // sub_1408eac80
-    SKD_METHOD long long Load(BGSLoadGameBuffer* reader /* src: GUESS (low) */); // sub_1408eacc0
+    SKD_METHOD void Load(BGSLoadGameBuffer* reader /* src: GUESS (low) */); // sub_1408eacc0
     SKD_METHOD unsigned int TryRunWithHeldRef();        // sub_1408ead50
     SKD_METHOD long long Destruct_1408eade0(char deleteSelf /* src: GUESS (medium) */); // sub_1408eade0
 };

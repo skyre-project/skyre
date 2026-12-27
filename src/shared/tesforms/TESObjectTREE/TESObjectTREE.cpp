@@ -19,15 +19,15 @@ extern "C" char DAT_141819670[];
 extern "C" char DAT_1418196a8[];
 extern "C" char DAT_1417df548[];
 extern "C" char DAT_1417e1430[];
-extern "C" void TESForm_ClearData();  // 1401e36b0
-extern "C" void TESModel_dtor_ea9e0(void** self);  // 1401ea9e0
-extern "C" void TESObject_dtor_76980(void** a);  // 140276980
-extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
-extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
+extern "C" void TESForm_ClearData(void* form) throw(...);  // 1401e36b0
+extern "C" void TESModel_dtor_ea9e0(void** self) throw(...);  // 1401ea9e0
+extern "C" void TESObject_dtor_76980(void** a) throw(...);  // 140276980
+extern "C" void BSTArrayBase_dtor_e0ca0(void* self) throw(...);  // 140ce0ca0
+extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder) throw(...);  // 140ce0ed0
 struct BSStringPool__Entry;
-extern "C" void BSTArrayHeapAllocator_dtor(void* self);  // 140ce0f30
-extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
-extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
+extern "C" void BSTArrayHeapAllocator_dtor(void* self) throw(...);  // 140ce0f30
+extern "C" void BSFixedString_Release(clib::BSFixedString* str) throw(...);  // 140eb1100
+extern "C" void operator_delete_sized(void* block, unsigned int size) throw(...);  // 1415a743c
 extern "C" void TESForm_LoadForm(char* a, char* b);  // 1401e6900
 extern "C" void TESFullName_LoadFullNameChunk(char* self, TESFile* rec);  // 1401e83d0
 extern "C" void TESModel_LoadModelChunk(long long* self, TESFile* rec);  // 1401eade0
@@ -69,7 +69,7 @@ extern "C" void BSTreeManager_SetTreeFlexibility(void*, void*, float, int);  // 
 void TESObjectTREE::Destruct() {
     SKD_FN(140287e40);
     Struct_140288530* holder;  // src: GUESS (high) (+0xB8 slot named in header comment)
-    TESForm_ClearData();
+    TESForm_ClearData(this);
     // install this class's vtable pointers before tearing down members
     ((void**)this)[0] = TESObjectTREE_vftable;
     ((void**)this)[6] = TESObjectTREE_vftable_TESModel;
@@ -234,41 +234,78 @@ char TESObjectTREE::ReplaceModel() {
     return this->TESObject::ReplaceModel();
 }
 
+namespace {
+// the destructors the compiler chains for TESObjectTREE: bases and members, each calling our function for it
+struct TreeBound140288530 {
+    unsigned char unk00[0x30];
+    ~TreeBound140288530() { TESObject_dtor_76980((void**)this); }
+};
+struct TreeModel140288530 {
+    unsigned char unk00[0x28];
+    ~TreeModel140288530() { TESModel_dtor_ea9e0((void**)this); }
+};
+struct TreeNameRoot140288530 {
+    const void* vtbl;
+    ~TreeNameRoot140288530() { vtbl = BaseFormComponent_vftable; }
+};
+struct TreeNameText140288530 {
+    void* data;
+    ~TreeNameText140288530() { BSFixedString_Release((clib::BSFixedString*)this); }
+};
+struct TreeName140288530 : TreeNameRoot140288530 {
+    TreeNameText140288530 text;
+    ~TreeName140288530() { vtbl = TESFullName_vftable; }
+};
+struct TreeProduce140288530 {
+    const void* vtbl;
+    unsigned char unk08[0x18];
+    ~TreeProduce140288530() { vtbl = BaseFormComponent_vftable; }
+};
+struct TreeArrayBuffer140288530 {
+    void* data;
+    unsigned long long capacity;
+    ~TreeArrayBuffer140288530() { BSTArrayHeapAllocator_dtor(this); }
+};
+struct TreeArraySize140288530 {
+    unsigned int size;
+    ~TreeArraySize140288530() { BSTArrayBase_dtor_e0ca0(this); }
+};
+struct TreeArray140288530 : TreeArrayBuffer140288530 {
+    TreeArraySize140288530 count;
+    ~TreeArray140288530() {
+        if (data) {
+            BSTArrayHeapAllocator_Deallocate((void**)this);
+            count.size = 0;
+        }
+    }
+};
+struct TreeData140288530 {
+    unsigned long long unk00;
+    TreeArray140288530 array08;
+    TreeArray140288530 array20;
+    static void operator delete(void* block, unsigned long long size) { operator_delete_sized(block, (unsigned int)size); }
+};
+struct Tree140288530 : TreeBound140288530, TreeModel140288530, TreeName140288530, TreeProduce140288530 {
+    unsigned char unk88[0x30];
+    TreeData140288530* baseData;
+    ~Tree140288530() {
+        *(void**)this = TESObjectTREE_vftable;
+        *(void**)((char*)this + 0x30) = TESObjectTREE_vftable_TESModel;
+        *(void**)((char*)this + 0x58) = TESObjectTREE_vftable_TESFullName;
+        *(void**)((char*)this + 0x68) = TESObjectTREE_vftable_TESProduceForm;
+        TESForm_ClearData(this);
+        delete baseData;
+    }
+};
+}
+
 // sub_140288530  name: TESObjectTREE::~TESObjectTREE  // src: COMMONLIB (vtable slot 0x0: ~TESObjectTREE() override)
 // sub_140288530: TESObjectTREE ctor body with member teardown; frees this if (a2&1).
-TESObjectTREE* TESObjectTREE::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) {
+// body: MUDCRAB (unmapped/support/TESObjectTREE_288530.cpp)
+TESObjectTREE* TESObjectTREE::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) noexcept {
     SKD_FN(140288530);
-    (*(void**)this) = TESObjectTREE_vftable;
-    (*(void**)&static_cast<TESModel&>(*this)) = TESObjectTREE_vftable_TESModel;
-    (*(void**)&static_cast<TESFullName&>(*this)) = TESObjectTREE_vftable_TESFullName;
-    (*(void**)&static_cast<TESProduceForm&>(*this)) = TESObjectTREE_vftable_TESProduceForm;
-    ((void (*)(void*))TESForm_ClearData)(this);
-
-    // baseData is torn down first; its owned pointers are released before the block is freed
-    Struct_140288530* baseData = (Struct_140288530*)this->baseData;
-    if (baseData) {
-        if (baseData->unk20) {
-            BSTArrayHeapAllocator_Deallocate(&baseData->unk20);
-            baseData->unk30 = 0;
-        }
-        BSTArrayBase_dtor_e0ca0(&baseData->unk30);
-        BSTArrayHeapAllocator_dtor(&baseData->unk20);
-        if (baseData->unk08) {
-            BSTArrayHeapAllocator_Deallocate(&baseData->unk08);
-            baseData->unk18 = 0;
-        }
-        BSTArrayBase_dtor_e0ca0(&baseData->unk18);
-        BSTArrayHeapAllocator_dtor(&baseData->unk08);
-        operator_delete_sized(baseData, 0x38);
-    }
-
-    (*(void**)&static_cast<TESProduceForm&>(*this)) = BaseFormComponent_vftable;
-    (*(void**)&static_cast<TESFullName&>(*this)) = TESFullName_vftable;
-    BSFixedString_Release(&this->fullName);
-    (*(void**)&static_cast<TESFullName&>(*this)) = BaseFormComponent_vftable;
-    TESModel_dtor_ea9e0(&(*(void**)&static_cast<TESModel&>(*this)));
-    TESObject_dtor_76980((void**)this);
-    if ((deleteFlags & 1) != 0)
+    ((Tree140288530*)this)->~Tree140288530();
+    if (deleteFlags & 1)
         operator_delete_sized(this, 0xc8);
     return this;
 }

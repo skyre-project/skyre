@@ -62,18 +62,16 @@ void ArrowScroller::SetScrollPosition(float value /* src: GUESS (low) */) {
 
 // sub_1415ebe80  name: ArrowScroller::ReleaseChildren  // src: GUESS (confidence: low) (two flag-gated virtual calls on members 0x68 and 0x60, likely teardown or update dispatch)
 // sub_1415ebe80: conditional vtable+0x10 calls on this->[0x68] and this->[0x60], returns result
-long long ArrowScroller::ReleaseChildren() {
+void ArrowScroller::ReleaseChildren() {
     SKD_FN(1415ebe80);
-    long long retval;  // src: GUESS (low) holds the first call's result
     if (this->unk8C) {
         void* target = this->unk68;  // src: GUESS (medium) object called via vtbl slot 2
-        retval = (*(long long (**)(void*))(*(char**)target + 0x10))(target);
+        (*(void (**)(void*))(*(char**)target + 0x10))(target);
     }
     if (this->visible) {
         void* target = this->unk60;  // src: GUESS (medium) object called via vtbl slot 2
-        return (*(long long (**)(void*))(*(char**)target + 0x10))(target);
+        (*(void (**)(void*))(*(char**)target + 0x10))(target);
     }
-    return retval;  // src: GUESS (low)
 }
 
 // sub_1415ec050  name: ArrowScroller::HitTest  // src: GUESS (confidence: medium) (walks parent offset chain, bounds-checks local point, calls predicate vfunc+0x20, writes hit record)

@@ -1344,23 +1344,26 @@ BGSRefAlias* BGSRefAlias::DeletingDtor(unsigned int a2) {
 
 // sub_1406db560  name: BGSRefAlias::Find  // src: GUESS (confidence: medium) (bucket walk over 0x18-byte nodes keyed by u64)
 // Hash-table lookup: returns the value mapped to key, or 0 if absent.
+// body: MUDCRAB (skyrim_shared/forms/BGSRefAlias_6db560.cpp)
 unsigned long long BGSRefAlias::Find() {
     SKD_FN(1406db560);
-    unsigned long long result = 0;  // src: GUESS (medium) value returned when key is absent
-    unsigned hash;  // src: GUESS (medium) hash of key from sub_140ce25f0
-    BSCRC32_CRC_8Bytes(&hash, (unsigned long long)this);
-    if (g_BGSRefAlias_ptr_2) {
-        unsigned mask = (g_BGSRefAlias_int_2)-1;
-        // bucket index = hash & mask; each node is 0x18 bytes
-        Struct_1406db560_node* node = &((Struct_1406db560_node*)(*(void**)&g_BGSRefAlias_ptr_2))[(unsigned long long)(hash & mask)];  // src: GUESS (low)
+    unsigned long long result = 0;
+    const void* key = this;
+    unsigned int hash;  // src: GUESS (medium) hash of key from sub_140ce25f0
+    BSCRC32_CRC_8Bytes(&hash, (unsigned long long)key);
+    Struct_1406db560_node* table = (Struct_1406db560_node*)g_BGSRefAlias_ptr_2;  // 24-byte nodes
+    if (table) {
+        Struct_1406db560_node* node = &table[hash & ((unsigned int)g_BGSRefAlias_int_2 - 1)];
         if (node->unk10) {
-            while (node->unk00 != (unsigned long long)this) {
-                node = (Struct_1406db560_node*)node->unk10;
-                // reached the sentinel end of the chain: key not present
-                if ((char*)node == (char*)g_BGSRefAlias_pScatterEntry_2)
-                    return 0;
-            }
-            return node->unk08;
+            bool found = false;
+            do {
+                if (node->unk00 == (unsigned long long)key) {
+                    result = node->unk08;
+                    found = true;
+                } else {
+                    node = (Struct_1406db560_node*)node->unk10;
+                }
+            } while (!found && (void*)node != (void*)g_BGSRefAlias_pScatterEntry_2);
         }
     }
     return result;

@@ -32,7 +32,7 @@ struct BSScaleformFileOpener {
     SKD_METHOD BSScaleformFileOpener* Construct();           // sub_141174070
     SKD_METHOD __int64 OpenFile(__int64 handle /* src: GUESS (low) */, unsigned flags /* src: GUESS (low) */, int mode /* src: GUESS (low) */); // sub_1411740d0
     SKD_METHOD char* OpenFileEx(const char* path /* src: GUESS (high) */, char* logSink /* src: GUESS (medium) */);         // sub_141174150
-    SKD_METHOD BSScaleformFileOpener* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1411756b0
+    SKD_METHOD BSScaleformFileOpener* DeletingDtor(unsigned int flags /* src: GUESS (medium) */) noexcept;       // sub_1411756b0
     static __declspec(noinline) void FlushReleases(unsigned char flag); // sub_141174580
     static SKD_METHOD void KillSDM();                   // sub_1411745e0
     static SKD_METHOD long long InitSDM();              // sub_141174400

@@ -178,20 +178,48 @@ CombatCoverSearchResult* CombatCoverSearchResult::DeletingDtor(unsigned int flag
     return this;
 }
 
+#include <new>
+namespace {
+// the result as its constructor builds it: NiRefObject base, then a counted pointer to the search
+struct CoverResultRefBase {
+    void* vtbl;
+    int refCount;  // 08
+    __forceinline CoverResultRefBase() {
+        vtbl = vtbl_1417fffb8;
+        refCount = 0;
+        _InterlockedIncrement(&NiRefObject_ms_uiObjects);
+    }
+};
+struct CoverSearchPtr {
+    CombatCoverSearch* ptr;
+    __forceinline CoverSearchPtr(CombatCoverSearch* p) : ptr(p) {
+        if (ptr)
+            _InterlockedIncrement((volatile long*)&ptr->_refCount);
+    }
+};
+struct CoverLocationPtr {
+    void* ptr;
+    __forceinline CoverLocationPtr() : ptr(nullptr) {}
+};
+// the vtable pointer is the result's own before the members are built
+struct CoverResultVtbl : CoverResultRefBase {
+    __forceinline CoverResultVtbl() { vtbl = vtbl_1419452a8; }
+};
+struct CombatCoverSearchResultShape : CoverResultVtbl {
+    CoverSearchPtr search;  // 10
+    CoverLocationPtr coverLocation;  // 18
+    __forceinline CombatCoverSearchResultShape(CombatCoverSearch* a_search) : search(a_search) {
+        search.ptr->coverSearchResult = (CombatCoverSearchResult*)this;
+    }
+};
+}  // namespace
+
 // sub_1408145f0  name: CombatCoverSearchResult::CombatCoverSearchResult  // src: FO4_PDB (CombatCoverSearchResult::CombatCoverSearchResult, Diaphora partial match (Nodes, edges, complexity and mnemonics with small differences, ratio 0.891), agrees with candidate rank 1)
 // Reconstruct sub_1408145f0: CombatCoverSearchResult constructor
+// body: MUDCRAB (skyrim/ai/combat/CombatCoverSearchResult_8145f0.cpp)
 CombatCoverSearchResult* CombatCoverSearchResult::Construct_1408145f0(CombatCoverSearch* search) {
     SKD_FN(1408145f0);
-    *(void**)this = vtbl_1417fffb8;
-    this->_refCount = 0;
-    _InterlockedIncrement(&NiRefObject_ms_uiObjects);
-    *(void**)this = vtbl_1419452a8;
-    this->coverSearch = search;
-    if (search)
-        _InterlockedIncrement((volatile long*)(&search->_refCount));
-    this->coverLocation = 0;
-    _ReadWriteBarrier();
-    ((CombatCoverSearch*)this->coverSearch)->coverSearchResult = this;
+    new (this) CombatCoverSearchResultShape(search);
     return this;
 }
 

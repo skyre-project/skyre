@@ -3,113 +3,119 @@
 // (24-byte entries: 16-byte key/value payload + chain link), free the old storage.
 // Hash = sub_140ce2570 (32-bit key); entry size 24.
 #include "types/MemoryManager.h"
-extern "C" void _ReadWriteBarrier(void);
-#pragma intrinsic(_ReadWriteBarrier)
-typedef unsigned long long u64;
+#include <stdint.h>
+#include <string.h>
+#include "global_names.h"  // global names
+
+struct MemoryManager;
+extern "C" MemoryManager DAT_14369a810;
+extern "C" volatile int DAT_14369ac98;
+
+extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
+extern "C" void BSCRC32_CRC_4Bytes(void* out, unsigned long long key);  // 140ce2570
+
+namespace {
+
 struct Entry {
-    unsigned k, a, b, c;
+    uint32_t key;
+    uint64_t value;
     Entry* next;
 };
-struct Table {
-    unsigned pad0, capacity, freeCount, good;
+
+struct ScatterTable {
+    uint32_t pad0;
+    uint32_t size;
+    uint32_t freeCount;
+    uint32_t freeOffset;
     Entry* sentinel;
-    u64 pad18;
-    Entry* entries;
+    uint64_t pad18;
+    Entry* table;
 };
-extern "C" {
-#include <stdint.h>
-#include "global_names.h"  // global names
-struct MemoryManager;
-void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // MemoryManager::GetThreadScrapHeap
-void BSCRC32_CRC_4Bytes(unsigned* out, unsigned key);
-extern MemoryManager DAT_14369a810;
-extern int DAT_14369ac98;
-__declspec(dllimport) int* __cdecl _errno(void);
-__declspec(dllimport) void __cdecl _invalid_parameter_noinfo(void);
+
+}  // namespace
+
+static __forceinline void InitMemoryManager() {
+    if (*(int*)&MemoryManager_Instance_uiinitFence != 2)
+        MemoryManager_Instance_cbuffer.OneTimeInit((int*)&MemoryManager_Instance_uiinitFence);
 }
 
-extern "C" void sub_140cd3a50(Table* self) {
-    unsigned oldCap = self->capacity;
-    Entry* old = self->entries;
-    unsigned newCap = oldCap * 2;
-    if (newCap == 0) {
-        _ReadWriteBarrier();
-        newCap = 8;
-    }  // minimum capacity of 8
-    if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);  // lazy one-time init
-    Entry* ne = (Entry*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, (u64)newCap * 24, 0, 0);
-    self->entries = ne;
-    self->capacity = newCap;
-    self->freeCount = newCap;
-    self->good = newCap;
-    if (ne && newCap) {
-        Entry* p = ne;
-        unsigned n = newCap;
+// an empty slot, searched backwards from the last one taken
+static __forceinline Entry* GetNewEntry(ScatterTable* table, Entry* entries) {
+    Entry* entry = nullptr;
+    const unsigned freeCount = table->freeCount;
+    if (freeCount) {
+        const unsigned mask = table->size - 1;
         do {
-            p->next = 0;
-            ++p;
-        } while (--n);  // clear all chain links
+            table->freeOffset = (table->freeOffset - 1) & mask;
+            Entry* candidate = &entries[table->freeOffset];
+            if (!candidate->next)
+                entry = candidate;
+        } while (!entry);
+        table->freeCount = freeCount - 1;
     }
-    if (!old) return;
-    Entry* src = old;
-    while (oldCap) {
-        --oldCap;
-        if (src->next) {
-            unsigned h;
-            BSCRC32_CRC_4Bytes(&h, src->k);
-            Entry* tbl = self->entries;
-            if (tbl) {
-                unsigned mask = self->capacity - 1;
-                Entry* slot = &tbl[h & mask];
-                if (slot->next == 0) {
-                    *slot = *src;
-                    slot->next = self->sentinel;
-                    --self->freeCount;
-                } else {
-                    Entry* freeSlot = 0;
-                    if (self->freeCount) {
-                        unsigned fc = self->freeCount;
-                        unsigned g = self->good;
-                        do {
-                            g = (g - 1) & mask;
-                            self->good = g;
-                            Entry* cand = &tbl[g];
-                            freeSlot = cand->next ? freeSlot : cand;
-                        } while (!freeSlot);
-                        self->freeCount = fc - 1;
-                    }
-                    unsigned h2;
-                    BSCRC32_CRC_4Bytes(&h2, slot->k);
-                    Entry* home = &tbl[(self->capacity - 1) & h2];
-                    if (slot == home) {
-                        if (!freeSlot) {
-                            *_errno() = 22;
-                            _invalid_parameter_noinfo();
-                        } else
-                            *freeSlot = *src;
-                        freeSlot->next = slot->next;
-                        slot->next = freeSlot;
+    return entry;
+}
+
+// body: MUDCRAB (unmapped/support/FreeFunction_cd3a50.cpp)
+extern "C" void sub_140cd3a50(ScatterTable* self) {
+    unsigned oldCapacity = self->size;
+    Entry* oldEntries = (Entry*)self->table;
+    const unsigned newCapacity = oldCapacity ? (oldCapacity * 2) : 8;
+
+    InitMemoryManager();
+    Entry* newEntries = (Entry*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sizeof(Entry) * newCapacity, 0, false);
+
+    self->table = newEntries;
+    self->size = newCapacity;
+    self->freeCount = newCapacity;
+    self->freeOffset = newCapacity;
+
+    // every bucket starts empty
+    if (newEntries) {
+        Entry* entry = newEntries;
+        for (unsigned i = newCapacity; i != 0; --i) {
+            entry->next = nullptr;
+            ++entry;
+        }
+    }
+
+    if (oldEntries) {
+        Entry* old = oldEntries;
+        while (oldCapacity--) {
+            if (old->next) {
+                unsigned hash;
+                BSCRC32_CRC_4Bytes(&hash, old->key);
+                Entry* entries = (Entry*)self->table;
+                if (entries) {
+                    Entry* target = &entries[hash & (self->size - 1)];
+                    if (!target->next) {
+                        memcpy_s(target, sizeof(Entry), old, sizeof(Entry));
+                        target->next = (Entry*)self->sentinel;
+                        --self->freeCount;
                     } else {
-                        Entry* prev = home;
-                        Entry* n = prev->next;
-                        while (n != slot) {
-                            prev = n;
-                            n = n->next;
+                        Entry* spare = GetNewEntry(self, entries);
+                        unsigned targetHash;
+                        BSCRC32_CRC_4Bytes(&targetHash, target->key);
+                        Entry* home = &entries[targetHash & (self->size - 1)];
+                        if (target == home) {
+                            memcpy_s(spare, sizeof(Entry), old, sizeof(Entry));
+                            spare->next = target->next;
+                            target->next = spare;
+                        } else {
+                            Entry* previous = home;
+                            while (previous->next != target)
+                                previous = previous->next;
+                            memcpy_s(spare, sizeof(Entry), target, sizeof(Entry));
+                            previous->next = spare;
+                            memcpy_s(target, sizeof(Entry), old, sizeof(Entry));
+                            target->next = (Entry*)self->sentinel;
                         }
-                        if (!freeSlot) {
-                            *_errno() = 22;
-                            _invalid_parameter_noinfo();
-                        } else
-                            *freeSlot = *slot;
-                        prev->next = freeSlot;
-                        *slot = *src;
-                        slot->next = self->sentinel;
                     }
                 }
             }
+            ++old;
         }
-        ++src;
+        InitMemoryManager();
+        MemoryManager_Instance_cbuffer.Deallocate(oldEntries, false);
     }
-    if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    MemoryManager_Instance_cbuffer.Deallocate(old, 0);  // free the old storage
 }

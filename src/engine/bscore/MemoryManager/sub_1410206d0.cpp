@@ -21,19 +21,19 @@ extern "C" long long MemoryManager_FreeAligned16(void* p);  // 141020770
 extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
 
+// body: MUDCRAB (unmapped/support/Obj10206d0.cpp)
 extern "C" long long sub_1410206d0(Struct_1410206d0_block* block /* src: GUESS (medium) */, size_t size /* src: GUESS (high) */) {
-    Opaque_1410206d0_result* result;  // src: GUESS (medium)
     if (!size)
         return 0x80070057LL;
     MemoryManager_FreeAligned16(block);
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    result = (Opaque_1410206d0_result*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, size, 0x10u, true);
+    void* result = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, size, 0x10u, true);
     block->unk00 = (unsigned long long)result;
-    if (result) {
-        block->unk08 = size;
-        return 0;
+    if (!result) {
+        MemoryManager_FreeAligned16(block);
+        return 0x8007000ELL;
     }
-    MemoryManager_FreeAligned16(block);
-    return 0x8007000ELL;
+    block->unk08 = size;
+    return 0;
 }

@@ -130,12 +130,13 @@ struct PairDistance {
 // sub_140f44340  name: NiSqrDistance::Compute  // src: FO4_PDB (NiSqrDistance::Compute, callgraph sim 0.83)
 // Clamps a point's three projected axes to [-h,+h] bounds (a2[12..14]), writes clamped values to a3/a4/a5, returns sum of squared overshoots.
 // static
+// body: MUDCRAB (gamebryo/nimain/NiSqrDistance_f44340.cpp)
 float NiSqrDistance::Compute(float* kPoint /* name src: FO4_PDB */, float* kBox /* name src: FO4_PDB */, float* fBoxParam0 /* name src: FO4_PDB */, float* fBoxParam1 /* name src: FO4_PDB */, float* fBoxParam2 /* name src: FO4_PDB */) {
     SKD_FN(140f44340);
-    float dy = kPoint[1] - kBox[1];  // src: GUESS (medium)
     float dx = kPoint[0] - kBox[0];  // src: GUESS (medium)
+    float dy = kPoint[1] - kBox[1];  // src: GUESS (medium)
     float dz = kPoint[2] - kBox[2];  // src: GUESS (medium)
-    float proj0 = (dy * kBox[4] + dx * kBox[3]) + dz * kBox[5];  // src: GUESS (medium)
+    float proj0 = (dx * kBox[3] + dy * kBox[4]) + dz * kBox[5];  // src: GUESS (medium)
     float sumSq = 0.0f;  // src: GUESS (medium)
     if (proj0 < -kBox[0xC]) {
         float overshoot = kBox[0xC] + proj0;  // src: GUESS (medium)
@@ -146,7 +147,7 @@ float NiSqrDistance::Compute(float* kPoint /* name src: FO4_PDB */, float* kBox 
         sumSq = overshoot * overshoot;
         proj0 = kBox[0xC];
     }
-    float proj1 = (dy * kBox[7] + dx * kBox[6]) + dz * kBox[8];  // src: GUESS (medium)
+    float proj1 = (dx * kBox[6] + dy * kBox[7]) + dz * kBox[8];  // src: GUESS (medium)
     if (proj1 < -kBox[0xD]) {
         float overshoot = kBox[0xD] + proj1;  // src: GUESS (medium)
         sumSq = sumSq + overshoot * overshoot;
@@ -156,7 +157,7 @@ float NiSqrDistance::Compute(float* kPoint /* name src: FO4_PDB */, float* kBox 
         sumSq = sumSq + overshoot * overshoot;
         proj1 = kBox[0xD];
     }
-    float proj2 = (dy * kBox[0xA] + dx * kBox[9]) + dz * kBox[0xB];  // src: GUESS (medium)
+    float proj2 = (dx * kBox[9] + dy * kBox[0xA]) + dz * kBox[0xB];  // src: GUESS (medium)
     if (proj2 < -kBox[0xE]) {
         float overshoot = kBox[0xE] + proj2;  // src: GUESS (medium)
         sumSq = sumSq + overshoot * overshoot;
@@ -172,36 +173,43 @@ float NiSqrDistance::Compute(float* kPoint /* name src: FO4_PDB */, float* kBox 
     return sumSq;  // src: GUESS (low)
 }
 
+namespace {
+struct Vec140f46b40 {
+    float x, y, z;
+    Vec140f46b40 operator-(const Vec140f46b40& o) const { Vec140f46b40 r = {x - o.x, y - o.y, z - o.z}; return r; }
+    Vec140f46b40 operator*(float f) const { Vec140f46b40 r = {x * f, y * f, z * f}; return r; }
+    Vec140f46b40& operator-=(const Vec140f46b40& o) { x -= o.x; y -= o.y; z -= o.z; return *this; }
+    float Dot(const Vec140f46b40& o) const { return x * o.x + y * o.y + z * o.z; }
+    float SqrLength() const { return x * x + y * y + z * z; }
+};
+struct Segment140f46b40 {
+    Vec140f46b40 origin, direction;
+};
+}
+
 // sub_140f46b40  name: NiSqrDistance::Compute  // src: FO4_PDB (?Compute@NiSqrDistance@@SAMAEBVNiPoint3@@AEBVNiSegment@@AEAM@Z, matched within its source file (tools: small pool), confidence: medium: score 14.6, gap 14.6)
 // Squared distance from point to segment (direction a2[3..5]); writes clamped parameter t to *a3.
 // static
+// body: MUDCRAB (unmapped/support/Ownerf46b40_f46b40.cpp)
 float NiSqrDistance::Compute_140f46b40(float* point /* src: GUESS (medium) */, float* segment /* src: GUESS (medium) */, float* outT /* src: GUESS (medium) */) {
     SKD_FN(140f46b40);
-    float dx = point[0] - segment[0];  // src: GUESS (medium) offset from segment origin
-    float dy = point[1] - segment[1];  // src: GUESS (medium) offset from segment origin
-    float dz = point[2] - segment[2];  // src: GUESS (medium) offset from segment origin
-    float dot = (dy * segment[4] + dx * segment[3]) + dz * segment[5];  // src: GUESS (medium) projection onto direction
-    outT[0] = dot;
-    if (dot > 0.0f) {
-        float len2 = (segment[3] * segment[3] + segment[4] * segment[4]) + segment[5] * segment[5];  // src: GUESS (high) squared length of direction
-        if (dot < len2) {
-            float t = dot / len2;  // src: GUESS (high) clamped parameter along segment
-            outT[0] = t;
-            dx = dx - t * segment[3];
-            dy = dy - t * segment[4];
-            dz = dz - t * segment[5];
-        } else {
-            // Projection lies past the segment end; clamp to endpoint.
-            outT[0] = 1.0f;
-            dx = dx - segment[3];
-            dy = dy - segment[4];
-            dz = dz - segment[5];
-        }
+    const Segment140f46b40& line = *(const Segment140f46b40*)segment;
+    float& fraction = *outT;
+    Vec140f46b40 difference = *(const Vec140f46b40*)point - line.origin;
+    fraction = difference.Dot(line.direction);
+    if (fraction <= 0.0f) {
+        fraction = 0.0f;
     } else {
-        // Projection lies before the segment start; clamp to origin.
-        outT[0] = 0.0f;
+        const float lengthSquared = line.direction.SqrLength();
+        if (fraction >= lengthSquared) {
+            fraction = 1.0f;
+            difference -= line.direction;
+        } else {
+            fraction /= lengthSquared;
+            difference -= line.direction * fraction;
+        }
     }
-    return (dy * dy + dx * dx) + dz * dz;
+    return difference.SqrLength();
 }
 
 // sub_140f46c30  name: NiSqrDistance::Compute  // src: FO4_PDB (?Compute@NiSqrDistance@@SAMAEBVNiSegment@@0AEAM1@Z)

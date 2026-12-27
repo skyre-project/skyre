@@ -127,14 +127,9 @@ extern "C" int BSFaceGenManager_QueueHeadParts(void* g, void* obj, unsigned int 
 extern "C" void* DAT_14219e5e0;
 extern "C" char* DAT_14219dee8;
 extern "C" void sub_14019d710(char* base, char* val, unsigned int param3);
-extern "C" void** QueuedFile_dtor_c79a0(QueuedFile* a1);  // 140fc79a0
-extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
+extern "C" void** QueuedFile_dtor_c79a0(QueuedFile* a1) throw(...);  // 140fc79a0
+extern "C" void operator_delete_sized(void* block, unsigned int size) throw(...);  // 1415a743c
 namespace {
-struct BaseGuard {
-    void** self;
-    __forceinline BaseGuard(void** s) : self(s) {}
-    __forceinline ~BaseGuard() { QueuedFile_dtor_c79a0((QueuedFile*)self); }
-};
 }
 extern "C" char DAT_14331f570[];
 struct BSFadeNode;
@@ -266,43 +261,64 @@ int QueuedHead::QueueMe() {
     return result;
 }
 
+namespace {
+// the QueuedFile part of a QueuedHead as the destructor sees it; src: SHAPE
+struct QueuedHeadBasePart {
+    void* vtbl;                    // 00
+    unsigned char _pad_08[0x38];
+    ~QueuedHeadBasePart() { QueuedFile_dtor_c79a0((QueuedFile*)this); }
+    static void operator delete(void* p, size_t size) { operator_delete_sized(p, (unsigned int)size); }
+};
+// a counted reference to the head's node
+struct FaceGenNodePointer {
+    BSFaceGenNiNode* node;
+    ~FaceGenNodePointer() {
+        BSFaceGenNiNode* const held = node;
+        if (held && _InterlockedExchangeAdd((volatile long*)&held->_refCount, -1) == 1)
+            held->DeleteThis();
+    }
+};
+// gives up one holder of a model entry; the last one queues the entry
+struct QueuedEntryHandle {
+    Struct_14019c060_item* entry;
+    ~QueuedEntryHandle() {
+        Struct_14019c060_item* const held = entry;
+        if (!held)
+            return;
+        Struct_14019c060_mgr* const manager = (Struct_14019c060_mgr*)BSResource_EntryDB_BSModelDB_D_pInstance;
+        long current = held->unk0C;
+        bool done;
+        do {
+            const long expected = current;
+            if (expected == 0x30000001) {
+                current = _InterlockedCompareExchange((volatile long*)&held->unk0C, 0x40000000, expected);
+                if (current == expected) {
+                    Struct_14019c060_base* queue = (Struct_14019c060_base*)&manager->unk1F8;
+                    sub_14019d710((char*)queue, (char*)held, queue->unk30 + 1);
+                    return;
+                }
+                done = false;
+            } else {
+                current = _InterlockedCompareExchange((volatile long*)&held->unk0C, expected - 1, expected);
+                done = current == expected;
+            }
+        } while (!done);
+    }
+};
+struct QueuedHeadPart : QueuedHeadBasePart {
+    FaceGenNodePointer faceGenNiNode;  // 40
+    QueuedEntryHandle faceGenGeomEntry;  // 48
+};
+}
+
 // sub_14019c060  name: QueuedHead::~QueuedHead  // src: FNV_XBOX_PDB (vtable slot 0x0 of QueuedHead, by order between named slots)
 // sub_14019c060: scalar deleting destructor for task object (size 0x50)
+// body: MUDCRAB (unmapped/support/QueuedHead_19c060.cpp)
 QueuedHead* QueuedHead::DeletingDtor(unsigned int flags) {
     SKD_FN(14019c060);
-    {
-        BaseGuard bg((void**)this);  // src: GUESS (medium) RAII release of base sub-object on scope exit
-        Struct_14019c060_item* item = (Struct_14019c060_item*)this->faceGenGeomEntry;  // src: GUESS (medium) task object still pending in faceGenGeomEntry
-        if (item) {
-            Struct_14019c060_mgr* mgr = (Struct_14019c060_mgr*)BSResource_EntryDB_BSModelDB_D_pInstance;  // src: GUESS (medium) global manager singleton
-            long cur = item->unk0C;  // src: GUESS (medium) task state word
-            for (;;) {
-                long expected = cur;  // src: GUESS (high) value seen before the exchange
-                if (cur == 0x30000001) {
-                    cur = _InterlockedCompareExchange((volatile long*)&item->unk0C, 0x40000000, cur);
-                    if (cur == 0x30000001) {
-                        Struct_14019c060_base* base = (Struct_14019c060_base*)&mgr->unk1F8;  // src: GUESS (low) queue sub-structure in manager
-                        sub_14019d710((char*)base, (char*)item, base->unk30 + 1);
-                        break;
-                    }
-                } else {
-                    cur = _InterlockedCompareExchange((volatile long*)&item->unk0C, cur - 1, cur);
-                    if (cur == expected)
-                        break;
-                }
-            }
-        }
-
-        BSFaceGenNiNode* refObj = this->faceGenNiNode;  // src: GUESS (medium) ref-counted node held by task
-        if (refObj) {
-            if (_InterlockedExchangeAdd((volatile long*)&refObj->_refCount, -1) == 1) {
-                refObj->DeleteThis();
-            }
-        }
-    }
-    if (flags & 1) {
-        operator_delete_sized(this, 0x50);
-    }
+    ((QueuedHeadPart*)this)->~QueuedHeadPart();
+    if (flags & 1)
+        QueuedHeadPart::operator delete(this, 0x50);
     return this;
 }
 

@@ -102,7 +102,7 @@ struct TESFile {
     SKD_METHOD char MastersChecked(Struct_1401cbaf0* loaded /* src: GUESS (medium) */);             // sub_1401cba10
     SKD_METHOD bool ResolveChildGraph();                // sub_1401cc550
     SKD_METHOD void AddToDataHandler();                 // sub_1401cc730
-    SKD_METHOD void StartGroup(int flags /* src: GUESS (low) */);           // sub_1401cc840
+    __declspec(noinline) void StartGroup(int flags /* src: GUESS (low) */);           // sub_1401cc840
     SKD_METHOD bool SeekNextForm(bool skipIgnored, bool noSubrec); // sub_1401cd400
     SKD_METHOD unsigned int GetTESForm();               // sub_1401cd7d0
     SKD_METHOD char Seek(unsigned off /* src: GUESS (high) */); // sub_1401cd860

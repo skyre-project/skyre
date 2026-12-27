@@ -77,8 +77,8 @@ extern "C" void __cdecl EHVectorConstructorIterator(void* ptr, unsigned long lon
 extern "C" char vtbl_1418ef390[];
 extern "C" char vtbl_141a9a1f0[];
 extern "C" char vtbl_141973850[];
-extern "C" void RefCountImpl_Release(void*);  // 140cf3250
-extern "C" void GRefCountImplCore_dtor_f3100(void*);  // 140cf3100
+extern "C" void RefCountImpl_Release(void*) throw(...);  // 140cf3250
+extern "C" void GRefCountImplCore_dtor_f3100(void*) throw(...);  // 140cf3100
 namespace {
 struct Value {
     void* obj;
@@ -90,7 +90,7 @@ struct Value {
     }
 };
 }
-extern "C" void crt_global_delete();  // 141177a80
+extern "C" void crt_global_delete() throw(...);  // 141177a80
 extern "C" char DAT_141a9a1f0[];
 extern "C" char DAT_141973850[];
 struct FxDelegate;
@@ -184,32 +184,57 @@ void IMenu::AdvanceMovie(float interval /* src: GUESS (high) */, unsigned curren
     }
 }
 
+namespace {
+struct ScaleformHeapDeleteMenu {
+    static void operator delete(void* menu) { GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, menu); }
+};
+struct GlobalSizedDeleteMenu {
+    static void operator delete(void* menu, size_t size) { ((void (*)(void*, unsigned))crt_global_delete)(menu, (unsigned)size); }
+};
+// FxDelegateHandler, the counted base of a menu; src: SHAPE
+struct MenuHandlerPart {
+    void* vtbl;                    // 00
+    ~MenuHandlerPart() {
+        vtbl = FxDelegateHandler_vftable;
+        GRefCountImplCore_dtor_f3100(this);
+    }
+};
+struct MovieViewPointer {
+    void* view;
+    ~MovieViewPointer() {
+        if (view)
+            (*(void (**)(void*))(*(char**)view + 0x228))(view);
+    }
+};
+struct DelegatePointer {
+    FxDelegate* delegate;
+    ~DelegatePointer() {
+        if (delegate)
+            RefCountImpl_Release(delegate);
+    }
+};
+struct MenuPart : MenuHandlerPart {
+    unsigned long long unk08;      // 08
+    MovieViewPointer uiMovie;      // 10
+    unsigned char _pad_18[0x10];
+    DelegatePointer fxDelegate;    // 28
+    ~MenuPart() { vtbl = IMenu_vftable; }
+};
+}
+
 // sub_14116f370  name: IMenu::~IMenu  // src: COMMONLIB (vtable slot 0x0: ~IMenu() override = default)
 // IMenu/FxDelegateHandler scalar-deleting-style dtor (sub_14116f370)
+// body: MUDCRAB (skyrim/interface/IMenu_116f370.cpp)
 IMenu* IMenu::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14116f370);
-    try {
-        // reset vtable to the base IMenu table before tearing down members
-        (*(void**)this) = IMenu_vftable;
-        FxDelegate* ownedData = this->fxDelegate;  // src: GUESS (low)
-        if (ownedData)
-            RefCountImpl_Release(ownedData);
-        void* handler = this->uiMovie;  // src: GUESS (low)
-        if (handler)
-            (*(void (**)(void*))(*(char**)handler + 0x228))(handler);
-        (*(void**)this) = FxDelegateHandler_vftable;
-        GRefCountImplCore_dtor_f3100(this);  // src: GUESS (low)
-        if (flags & 1) {
-            if (!(flags & 4)) {
-                GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, this);
-                return this;  // src: GUESS (low)
-            }
-            ((void (*)(void**, unsigned))crt_global_delete)((void**)this, 0x30);
-        }
-    } catch (...) {
-        throw;
+    ((MenuPart*)this)->~MenuPart();
+    if (flags & 1) {
+        if (!(flags & 4))
+            ScaleformHeapDeleteMenu::operator delete(this);
+        else
+            GlobalSizedDeleteMenu::operator delete(this, 0x30);
     }
-    return this;  // src: GUESS (low)
+    return this;
 }
 
 // sub_14116f2a0  name: IMenu::RegisterDelegate  // src: LE_MAP (?RegisterDelegate@IMenu@@IAEXAAVGFxMovieView@@@Z, matched within its source file (tools: small pool), confidence: medium: score 12.1, gap 9.6)

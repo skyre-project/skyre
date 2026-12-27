@@ -94,20 +94,6 @@ __forceinline unsigned streamSize(Stream* s) { return s->file ? ((Struct_1402431
 struct MemoryManager;
 namespace {
 // Struct_140242e90_table: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140242e90_table {
-    unsigned char _pad_0[0x4];
-    unsigned int unk04;  // +04
-    unsigned int unk08;  // +08
-    unsigned char _pad_C[0x4];
-    unsigned long long unk10;           // 10
-    unsigned long long unk18;           // 18
-    signed char unk20;  // +20
-    unsigned char _pad_21[0x7];
-    unsigned long long unk28;           // 28
-    unsigned long long unk30;           // 30
-    unsigned long long unk38;           // 38
-};
-static_assert(sizeof(Struct_140242e90_table) == 0x40, "Struct_140242e90_table layout");
 }
 extern "C" void* crt_memset(void*, int, unsigned long long);
 extern "C" int DAT_14369ac98;
@@ -153,14 +139,6 @@ struct Struct_1402447f0_jobCtx {
 static_assert(sizeof(Struct_1402447f0_jobCtx) == 0x18, "Struct_1402447f0_jobCtx layout");
 }
 namespace {
-// Struct_1402447f0_slot: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1402447f0_slot {
-    int unk00;  // 00
-    unsigned char _pad_4[0x4];
-    long long unk08;                    // 08
-    void* unk10;                        // 10
-};
-static_assert(sizeof(Struct_1402447f0_slot) == 0x18, "Struct_1402447f0_slot layout");
 }
 extern "C" long long BSResource_MergeSortList(char* slot, long long* outHead, long long a3);
 extern "C" void BSTaskPool_ReleaseJob(void* mgr, BSResourceEntry* job);
@@ -270,50 +248,71 @@ done:
     return (char*)lipOut;  // src: GUESS (low)
 }
 
+#include <new>
+namespace {
+// array new of the game: the memory manager is set up on first use
+__forceinline void* GameArrayAlloc(unsigned long long size) {
+    if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
+    return ((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, size, 0, 0);
+}
+struct GameRowPointer {
+    float* value;
+    static __forceinline void* operator new[](size_t size) { return GameArrayAlloc(size); }
+};
+struct GameRowValue {
+    float value;
+    static __forceinline void* operator new[](size_t size) { return GameArrayAlloc(size); }
+};
+struct LipSynchZeroed {
+    unsigned long long value;
+    __forceinline LipSynchZeroed() : value(0) {}
+};
+// the object as its constructor builds it
+struct LipSynchTable_140242e90 {
+    unsigned rowCount;      // 00
+    unsigned extra;         // 04
+    unsigned colCount;      // 08
+    unsigned pad0C;
+    float** rows;           // 10
+    float** secondRows;     // 18
+    char hasSecond;         // 20
+    char pad21[7];
+    LipSynchZeroed unk28, unk30, unk38;
+
+    __forceinline LipSynchTable_140242e90(unsigned a_rowCount, unsigned a_extra, unsigned a_colCount, char a_hasSecond)
+        : colCount(a_colCount), hasSecond(a_hasSecond) {
+        rowCount = a_rowCount;
+        extra = a_extra;
+        rows = nullptr;
+        secondRows = nullptr;
+        if (rowCount) {
+            rows = (float**)new GameRowPointer[rowCount];
+            if (a_hasSecond)
+                secondRows = (float**)new GameRowPointer[rowCount];
+            const unsigned rowSize = a_colCount + (a_hasSecond ? 0x11 : 0);  // src: GUESS (low)
+            float* data = (float*)new GameRowValue[rowCount * rowSize];  // backing block
+            crt_memset(data, 0, sizeof(float) * rowCount * rowSize);
+            for (unsigned i = 0; i < rowCount; ++i) {
+                rows[i] = data;
+                data += a_colCount;
+                if (a_hasSecond) {
+                    secondRows[i] = data;
+                    data += 0x11;
+                }
+            }
+        }
+    }
+};
+}  // namespace
+
 // sub_140242e90  name: LipSynchAnim::LipSynchAnim  // src: FO4_PDB (??0LipSynchAnim@@QEAA@IHI_N@Z, best candidate within its source file (tools: small pool), confidence: medium: score 11.6, 2.3 above the next one)
 // sub_140242e90 -- ctor of a table-of-rows allocator: records dimensions, allocates a row-pointer array (and an optional
 // second array) plus one zeroed backing block, and points each row at its slice of the block.
+// body: MUDCRAB (unmapped/support/LipSynchAnim_242e90.cpp)
 unsigned* LipSynchAnim::Construct_140242e90(unsigned rowCount /* src: GUESS (medium) */, unsigned extra /* src: GUESS (low) */, unsigned colCount /* src: GUESS (medium) */, char hasSecond /* src: GUESS (medium) */) {
     SKD_FN(140242e90);
-    Struct_140242e90_table* table /* src: GUESS (medium) */ = (Struct_140242e90_table*)this;
-    unsigned long long i = 0;  // src: GUESS (medium) (row loop index)
-    table->unk20 = hasSecond;
-    table->unk08 = colCount;
-    table->unk28 = 0;
-    table->unk30 = 0;
-    table->unk38 = 0;
-    *(unsigned*)table = rowCount;
-    table->unk04 = extra;
-    table->unk10 = 0;
-    table->unk18 = 0;
-    if (rowCount == 0) return (unsigned*)table;
-    unsigned long long sz = sat_mul(8, rowCount);  // src: GUESS (medium) (byte size of row-pointer array)
-    if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    *(void**)&table->unk10 = ((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, sz, 0, 0);  // src: GUESS (low)
-    if (hasSecond != 0) {
-        sz = sat_mul(8, *(unsigned*)table);
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        *(void**)&table->unk18 = ((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, sz, 0, 0);  // src: GUESS (low)
-    }
-    unsigned u4 = ((0u - (unsigned)(hasSecond != 0)) & 0x11u) + colCount;  // src: GUESS (low) (per-row stride term)
-    unsigned long long sz2 = sat_mul(4, *(unsigned*)table * u4);  // src: GUESS (medium) (backing block size)
-    if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    char* blk = (char*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, sz2, 0, 0);  // src: GUESS (medium) (backing block cursor)
-    crt_memset(blk, 0, ((unsigned long long)*(unsigned*)table * (unsigned long long)u4) << 2);  // src: GUESS (low)
-    if (*(unsigned*)table != 0) {
-        unsigned n;  // src: GUESS (medium) (next row index)
-        do {
-            ((char**)table->unk10)[i] = blk;
-            blk += (unsigned long long)colCount * 4;
-            if (hasSecond != 0) {
-                ((char**)table->unk18)[i] = blk;
-                blk += 0x44;
-            }
-            n = (unsigned)i + 1;
-            i = n;
-        } while (n < *(unsigned*)table);
-    }
-    return (unsigned*)table;  // src: GUESS (low)
+    new (this) LipSynchTable_140242e90(rowCount, extra, colCount, hasSecond);
+    return (unsigned*)this;
 }
 
 // sub_140243170  name: LipSynchAnim::LoadFromFile  // src: FO4_PDB (?LoadFromFile@LipSynchAnim@@SAPEAV1@PEBD@Z, matched within its source file (tools: small pool), confidence: medium: score 10.4, gap 8.3)
@@ -363,83 +362,77 @@ bool LipSynchAnim::Decompress(char* stream /* src: GUESS (low) */, char* out /* 
     return true;
 }
 
+namespace {
+struct LoadNotifyTarget {
+    virtual void Destroy();
+    virtual void Notify();
+};
+// one spin-locked queue of finished jobs
+struct LoadQueueSlot {
+    volatile long lock;
+    Struct_1402447f0_job* head;
+    Struct_1402447f0_job** tail;
+
+    __forceinline bool PopAll(Struct_1402447f0_job*& a_head, Struct_1402447f0_job**& a_tail) {
+        bool popped = false;
+        while (_InterlockedCompareExchange(&lock, 1, 0) != 0)
+            Sleep(0);
+        _mm_mfence();
+        Struct_1402447f0_job* first = head;
+        if (first) {
+            a_tail = tail;
+            tail = &head;
+            a_head = first;
+            head = nullptr;
+            popped = true;
+        }
+        lock = 0;
+        _mm_mfence();
+        return popped;
+    }
+};
+struct LoadQueuePool {
+    LoadQueueSlot slots[8];
+    unsigned index;  // C0
+};
+}  // namespace
+
 // sub_1402447f0  name: LipSynchAnim::Compress  // src: FO4_PDB (?Compress@LipSynchAnim@@AEBA_NPEADAEAI@Z, best candidate within its source file (tools: small pool), confidence: medium: score 8.4, 2.6 above the next one)
 // Drains a lock-protected job list from a ring of 0x18-byte slots at a1+0xC0 (sub_1402447f0).
-long long LipSynchAnim::Compress(void* ctx__p, long long extra /* src: GUESS (low) */) {
+// body: MUDCRAB (unmapped/support/FreeFunction_2447f0.cpp)
+void LipSynchAnim::Compress(void* ctx__p, long long extra /* src: GUESS (low) */) {
     SKD_FN(1402447f0);
-    LipSynchAnim* ring /* src: GUESS (medium) */ = this;
     Struct_1402447f0_jobCtx* ctx /* src: GUESS (low) */ = (Struct_1402447f0_jobCtx*)ctx__p;
-    Struct_1402447f0_jobCtx* jobCtx = ctx;  // src: GUESS (medium)
-    _m_prefetchw(&ring->nextQueueIndex);
-    unsigned int slotIdx;  // src: GUESS (medium)
-    long headerVal;  // src: GUESS (low)
+    LoadQueuePool* pool = (LoadQueuePool*)this;
+    unsigned slotIdx;  // src: GUESS (medium)
+    unsigned next;
+    // several threads claim queue slots atomically
     do {
-        slotIdx = ring->nextQueueIndex;
-        headerVal = ring->nextQueueIndex;
-    } while (headerVal != _InterlockedCompareExchange((long*)&ring->nextQueueIndex, (slotIdx + 1) & 7, headerVal));
+        slotIdx = pool->index;
+        next = (slotIdx + 1) & 7;
+    } while ((unsigned)_InterlockedCompareExchange((volatile long*)&pool->index, (long)next, (long)slotIdx) != slotIdx);
 
-    unsigned char hasJobs = 0;  // src: GUESS (medium)
-    s64 takenHead = 0;  // src: GUESS (medium)
-    Struct_1402447f0_slot* slot = &((Struct_1402447f0_slot*)ring)[(unsigned long long)slotIdx];  // src: GUESS (medium)
-    long long* prevTail = nullptr;  // src: GUESS (medium)
-    if (_InterlockedCompareExchange((long*)slot, 1, 0)) {
-        do {
-            Sleep(0);
-        } while (_InterlockedCompareExchange((long*)slot, 1, 0));
-        jobCtx = ctx;
-    }
-    _mm_mfence();
-    long long result = slot->unk08;
-    long long* slotHead = &slot->unk08;  // src: GUESS (medium)
-    if (result) {
-        prevTail = (long long*)slot->unk10;
-        hasJobs = 1;
-        slot->unk10 = slotHead;
-        takenHead = result;
-        *slotHead = 0;
-    }
-    slot->unk00 = 0;
-    _mm_mfence();
-    if (hasJobs) {
-        s64 chunk = 0;  // src: GUESS (low)
-        long long* node = nullptr;  // src: GUESS (low)
-        for (;; prevTail = node) {
-            unsigned char gotNode = 0;  // src: GUESS (low)
-            if (_InterlockedCompareExchange((long*)slot, 1, 0)) {
-                do {
-                    Sleep(0);
-                } while (_InterlockedCompareExchange((long*)slot, 1, 0));
-                slotHead = &slot->unk08;
-            }
-            _mm_mfence();
-            if (*slotHead) {
-                node = (long long*)slot->unk10;
-                chunk = *slotHead;
-                slot->unk10 = slotHead;
-                gotNode = 1;
-                *slotHead = 0;
-            }
-            slot->unk00 = 0;
-            _mm_mfence();
-            if (!gotNode)
-                break;
-            *prevTail = chunk;
+    Struct_1402447f0_job* list = nullptr;
+    Struct_1402447f0_job** tail = nullptr;
+    LoadQueueSlot* queue = &pool->slots[slotIdx];
+    if (queue->PopAll(list, tail)) {
+        Struct_1402447f0_job* moreHead = nullptr;
+        Struct_1402447f0_job** moreTail = nullptr;
+        while (queue->PopAll(moreHead, moreTail)) {
+            *tail = moreHead;
+            tail = moreTail;
         }
-        result = BSResource_MergeSortList((char*)slot, &takenHead, extra);
-        Struct_1402447f0_job* job = (Struct_1402447f0_job*)takenHead;  // src: GUESS (medium)
-        long long nextJob;  // src: GUESS (medium)
-        if (job) {
-            do {
-                nextJob = job->unk18;
-                job->unk18 = 0;
-                BSTaskPool_ReleaseJob(jobCtx->unk00, (BSResourceEntry*)job);
-                char* handler = (char*)jobCtx->unk08;  // src: GUESS (low)
-                if (handler)
-                    result = ((long long (*)(char*))(*(const BSResource__IEntryDB__NotifyLoadDone_vtbl**)handler)->operator_)(handler);
-                ++*(long*)&jobCtx->unk10;
-                job = (Struct_1402447f0_job*)nextJob;
-            } while (nextJob);
+        BSResource_MergeSortList((char*)queue, (long long*)&list, extra);
+        Struct_1402447f0_job* job = list;  // src: GUESS (medium)
+        while (job) {
+            Struct_1402447f0_job* nextJob = (Struct_1402447f0_job*)job->unk18;
+            job->unk18 = 0;
+            BSTaskPool_ReleaseJob(ctx->unk00, (BSResourceEntry*)job);
+            LoadNotifyTarget* handler = (LoadNotifyTarget*)ctx->unk08;  // src: GUESS (low)
+            if (handler)
+                handler->Notify();
+            ++*(long*)&ctx->unk10;
+            job = nextJob;
         }
     }
-    return result;
 }

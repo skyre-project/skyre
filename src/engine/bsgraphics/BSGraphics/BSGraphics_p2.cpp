@@ -1420,43 +1420,16 @@ void* BSGraphics::CreateVertexBuffer(unsigned int flags /* src: GUESS (medium) *
 
 // sub_141019090  name: BSGraphics::PackFloatChannelToBytes  // src: GUESS (confidence: medium) (scales float channel to 0..255 bytes, writes with dst stride, optional index buffer)
 // static
+// body: MUDCRAB (unmapped/support/FreeFunction_1019090.cpp)
+// static
 void BSGraphics::PackFloatChannelToBytes(unsigned char* dst /* src: GUESS (medium) */, unsigned strideBytes /* src: GUESS (medium) */, float* samples /* src: GUESS (medium) */, unsigned byteStride /* src: GUESS (low) */, unsigned count /* src: GUESS (medium) */, float rangeMin /* src: GUESS (medium) */, float rangeMax /* src: GUESS (medium) */, unsigned short* indices /* src: GUESS (medium) */) {
     SKD_FN(141019090);
-    unsigned floatStride = byteStride >> 2;  // src: GUESS (medium) — byte stride converted to float units
-    u64 stride = strideBytes;  // src: GUESS (medium) — destination advance per output byte
-    float scale = 255.0f / (rangeMax - rangeMin);  // src: GUESS (medium) — normalise range to 0..255
-    if (count) {
-        if (indices) {
-            u64 n = count;  // src: GUESS (medium)
-            do {
-                unsigned index = *indices++;  // src: GUESS (medium)
-                *dst = enc_sample(samples, floatStride, index, rangeMin, scale);
-                dst += stride;
-            } while (--n);
-        } else {
-            unsigned idx = 0;  // src: GUESS (medium)
-            unsigned r = 2;  // src: GUESS (low) — unrolled sequential index
-            if (count >= 4) {
-                do {
-                    unsigned k = idx;  // src: GUESS (medium)
-                    idx += 4;
-                    *dst = enc_sample(samples, floatStride, k, rangeMin, scale);
-                    dst += stride;
-                    *dst = enc_sample(samples, floatStride, r - 1, rangeMin, scale);
-                    dst += stride;
-                    *dst = enc_sample(samples, floatStride, r, rangeMin, scale);
-                    dst += stride;
-                    *dst = enc_sample(samples, floatStride, r + 1, rangeMin, scale);
-                    dst += stride;
-                    r += 4;
-                } while (idx < count - 3);
-            }
-            for (; idx < count; dst += stride) {
-                unsigned k = idx;  // src: GUESS (medium)
-                idx += 1;
-                *dst = enc_sample(samples, floatStride, k, rangeMin, scale);
-            }
-        }
+    const float scale = 255.0f / (rangeMax - rangeMin);  // src: GUESS (medium) normalise range to 0..255
+    const unsigned floatStride = byteStride >> 2;  // src: GUESS (medium) byte stride converted to float units
+    for (unsigned i = 0; i < count; ++i) {
+        const unsigned index = indices ? indices[i] : i;
+        *dst = (unsigned char)((samples[index * floatStride] - rangeMin) * scale);
+        dst += strideBytes;
     }
 }
 

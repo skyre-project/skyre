@@ -47,7 +47,7 @@ struct UI3DSceneManager {
     unsigned char _pad_114[0x4];
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD unsigned AttachChild(NiAVObject* child /* src: GUESS (low) */, int slot /* src: GUESS (medium) */); // sub_14098aae0
+    __declspec(noinline) void AttachChild(NiAVObject* child /* src: GUESS (low) */, int slot /* src: GUESS (medium) */); // sub_14098aae0
     SKD_METHOD unsigned int DetachChild(BSFadeNode* child /* src: GUESS (medium) */); // sub_14098abb0
     SKD_METHOD void SetCameraPosition(int* rotation /* src: GUESS (medium) */); // sub_14098b0d0
     SKD_METHOD void SetCameraRotate(Struct_14098b180* record /* src: GUESS (medium) */);           // sub_14098b180
@@ -56,7 +56,7 @@ struct UI3DSceneManager {
     SKD_METHOD long long PopLightScheme(int lightScheme /* src: GUESS (medium) */);    // sub_14098adc0
     SKD_METHOD void SetCameraLookAt(Opaque_14098b120_arg* arg /* src: GUESS (low) */); // sub_14098b120
     SKD_METHOD void Destruct_140989240();               // sub_140989240
-    SKD_METHOD unsigned long DetachChild_14098ac60(NiNode* node /* src: GUESS (medium) */, int slot /* src: GUESS (medium) */); // sub_14098ac60
+    __declspec(noinline) void DetachChild_14098ac60(NiNode* node /* src: GUESS (medium) */, int slot /* src: GUESS (medium) */); // sub_14098ac60
     SKD_METHOD void RestoreCamera();                    // sub_14098afe0
     SKD_METHOD long long GetRayFromScreenPoint(long long rayDirOut /* src: GUESS (low) */, long long rayOriginOut /* src: GUESS (low) */, float* windowPoint /* src: GUESS (medium) */); // sub_14098b2c0
     SKD_METHOD void AddImageSpaceMod(void* valueSlot__p); // sub_14098b320

@@ -54,20 +54,20 @@ struct EntryDB {
     SKD_METHOD void RebalanceFreeLists(unsigned int endIdx /* src: GUESS (low) */, unsigned int startIdx /* src: GUESS (low) */);           // sub_140246130
     SKD_METHOD EntryDB* DeletingDtor_14042b4e0(unsigned int flags /* src: GUESS (low) */); // sub_14042b4e0
     SKD_METHOD EntryDB* DeletingDtor_14042b680(unsigned int deleteFlags /* src: GUESS (medium) */); // sub_14042b680
-    SKD_METHOD unsigned int ProcessPendingReleases();   // sub_14042c220
-    SKD_METHOD unsigned int ProcessDeferredReleases();  // sub_14042c360
+    SKD_METHOD void ProcessPendingReleases();   // sub_14042c220
+    SKD_METHOD void ProcessDeferredReleases();  // sub_14042c360
     SKD_METHOD unsigned int DoFlushLoads_14042d040(void* arg /* src: GUESS (low) */); // sub_14042d040
     SKD_METHOD unsigned int CountMatchingEntries(void* arg /* src: GUESS (low) */);   // sub_14042d080
     SKD_METHOD void FlushReleases_DBTraits();           // sub_14042d470
     SKD_METHOD long long* DeletingDtor_140507350(unsigned int flags /* src: GUESS (medium) */); // sub_140507350
-    SKD_METHOD unsigned int CancelLoads_1405079f0();                 // sub_1405079f0
+    SKD_METHOD void CancelLoads_1405079f0();                 // sub_1405079f0
     SKD_METHOD unsigned int DispatchToSubobject(void* arg2 /* src: GUESS (low) */);    // sub_140508150
-    SKD_METHOD __int64 InsertEntry(void* key /* src: GUESS (medium) */, void* value /* src: GUESS (medium) */); // sub_140509890
-    SKD_METHOD unsigned int DrainBucketQueue();         // sub_14050dfb0
+    __declspec(noinline) __int64 InsertEntry(void* key /* src: GUESS (medium) */, void* value /* src: GUESS (medium) */); // sub_140509890
+    SKD_METHOD void DrainBucketQueue();         // sub_14050dfb0
     SKD_METHOD unsigned int DoFlushLoads_14050e2b0(void* ctx /* src: GUESS (low) */); // sub_14050e2b0
-    SKD_METHOD long long Remove(void* key /* src: GUESS (medium) */, void* a3 /* src: GUESS (low) */); // sub_14050f180
+    __declspec(noinline) long long Remove(void* key /* src: GUESS (medium) */, void* a3 /* src: GUESS (low) */); // sub_14050f180
     SKD_METHOD long long* DeletingDtor_140512df0(unsigned int flags /* src: GUESS (medium) */); // sub_140512df0
-    SKD_METHOD unsigned int PopBucketNode();            // sub_1405134d0
+    SKD_METHOD void PopBucketNode();            // sub_1405134d0
     SKD_METHOD int DoFlushLoads(long long value /* src: GUESS (low) */);                   // sub_140513c60
     SKD_METHOD unsigned long long* DeletingDtor_14051e710(unsigned int flags /* src: GUESS (low) */); // sub_14051e710
     SKD_METHOD unsigned int ProcessPendingNodes();      // sub_14051ec40

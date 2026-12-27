@@ -31,7 +31,7 @@ struct Struct_140bdd230_arrData {
 static_assert(sizeof(Struct_140bdd230_arrData) == 0x48, "Struct_140bdd230_arrData layout");
 }
 extern "C" char DAT_1418bc758[];
-extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
+extern "C" void operator_delete_sized(void* block, unsigned long long size) throw(...);  // 1415a743c
 // Resolve a name via sub_140fddac0, swap the refcounted handle at self+0x10 (release old), return non-null.
 struct Obj;
 extern "C" void* BSFixedString_ctor_b0f90(void* out, const char* str);  // 140eb0f90
@@ -54,20 +54,33 @@ char BShkNonTransformController::Init(Struct_140422250* arCInfo /* name src: FO4
     return 1;
 }
 
+namespace {
+// a counted reference to the controller's target; src: SHAPE
+struct ControllerTargetPointer {
+    NiNode* node;
+    ~ControllerTargetPointer() {
+        NiNode* old = node;
+        if (old && _InterlockedExchangeAdd((volatile long*)&old->_refCount, -1) == 1)
+            old->DeleteThis();
+    }
+};
+struct NonTransformControllerPart {
+    void* vtbl;                      // 00
+    unsigned long long unk08;        // 08
+    ControllerTargetPointer target;  // 10
+    ~NonTransformControllerPart() { vtbl = BShkNonTransformController_vftable; }
+    static void operator delete(void* p, size_t size) { operator_delete_sized(p, (unsigned int)size); }
+};
+}
+
 // sub_140422720  name: BShkNonTransformController::`scalar deleting destructor'  // src: LE_MAP (??_GBShkNonTransformController@@UAEPAXI@Z, matched by vtable slot 0x0 of BShkNonTransformController)
+// body: MUDCRAB (gamebryo/nianimation/BShkNonTransformController_422720.cpp)
 BShkNonTransformController* BShkNonTransformController::DeletingDtor(unsigned int freeSelf /* src: GUESS (medium) */) {
     SKD_FN(140422720);
-    try {
-        (*(void**)this) = BShkNonTransformController_vftable;
-        NiNode* refObj = this->target;  // src: GUESS (medium) refcounted member at +0x10
-        if (refObj && _InterlockedExchangeAdd((volatile long*)&refObj->_refCount, -1) == 1)
-            refObj->DeleteThis();
-        if ((freeSelf & 1) != 0)
-            operator_delete_sized(this, 0x18);
-        return this;
-    } catch (...) {
-        throw;
-    }
+    ((NonTransformControllerPart*)this)->~NonTransformControllerPart();
+    if ((freeSelf & 1) != 0)
+        NonTransformControllerPart::operator delete(this, 0x18);
+    return this;
 }
 
 // sub_140422c20  name: BShkNonTransformController::~BShkNonTransformController  // src: GUESS (confidence: medium) (dtor comment in file header)

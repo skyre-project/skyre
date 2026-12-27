@@ -150,48 +150,54 @@ BSWin32SystemUtility* BSWin32SystemUtility::func() {
     return &g_BSWin32SystemUtility;
 }
 
+#include <new>
+namespace {
+// pointer to a member function of a class that is not complete where it is stored
+struct SteamHandler_14159e300 {
+    void* function;
+    int adjust;
+};
+struct SteamCallbackBase_14159e300 {
+    void* vtbl;
+    char flags;     // 08
+    int callbackId; // 0C
+    __forceinline SteamCallbackBase_14159e300() : flags(0), callbackId(0) {}
+};
+struct SteamCallback_14159e300 : SteamCallbackBase_14159e300 {
+    void* object;                    // 10
+    SteamHandler_14159e300 handler;  // 18
+    __forceinline SteamCallback_14159e300(void* table, void* a_object, SteamHandler_14159e300 a_handler, int id) {
+        vtbl = table;
+        object = a_object;
+        handler = a_handler;
+        SteamAPI_RegisterCallback(this, id);
+    }
+};
+struct SteamCallResult_14159e300 : SteamCallbackBase_14159e300 {
+    unsigned long long apiCall;      // 10
+    void* object;                    // 18
+    SteamHandler_14159e300 handler;  // 20
+    __forceinline SteamCallResult_14159e300(void* table, int id) {
+        vtbl = table;
+        apiCall = 0;
+        object = nullptr;
+        callbackId = id;
+        handler = SteamHandler_14159e300{ nullptr, 0 };
+    }
+};
+}  // namespace
+
 // sub_14159e300  name: BSWin32SystemUtility::BSWin32SystemUtility  // src: GUESS (confidence: high) (stores vtable into self, builds three Steam callback objects, calls SteamAPI_RegisterCallback, zeroe)
 // sub_14159e300: BSWin32SystemUtility ctor (registers Steam callbacks)
+// body: MUDCRAB (unmapped/support/BSWin32SystemUtility_159e300.cpp)
 BSWin32SystemUtility* BSWin32SystemUtility::Construct() {
     SKD_FN(14159e300);
-    Fn16 thunk;  // src: GUESS (low) scratch thunk built per callback
     this->Destroy();
-    Struct_14159e300_callback* callback = (Struct_14159e300_callback*)&this->steamcallback_GameOverlayActivated;  // src: GUESS (medium) first Steam callback slot
-    thunk.adj = 0;
     *(void**)this = vtbl_141b525b0;
-    thunk.p = (void*)sub_14159e470;
-    callback->unk08 = 0;
-    callback->unk0C = 0;
-    callback->unk00 = vtbl_141b52538;
-    *(Fn16*)&callback->unk18 = thunk;
-    callback->unk10 = this;
-    SteamAPI_RegisterCallback(callback, 0x14B);
-    callback = (Struct_14159e300_callback*)&this->steamcallback_FloatingGamepadTextInputDismissed;
-    thunk.adj = 0;
-    callback->unk08 = 0;
-    thunk.p = (void*)BSInputDevice_PollDeviceState_Forward;
-    callback->unk0C = 0;
-    callback->unk00 = vtbl_141b52560;
-    *(Fn16*)&callback->unk18 = thunk;
-    callback->unk10 = this;
-    SteamAPI_RegisterCallback(callback, 0x2E2);
-    callback = (Struct_14159e300_callback*)&this->steamcallback_GamepadTextInputDismissed;
-    thunk.adj = 0;
-    callback->unk08 = 0;
-    thunk.p = (void*)sub_14159e4a0;
-    callback->unk0C = 0;
-    callback->unk00 = vtbl_141b52588;
-    *(Fn16*)&callback->unk18 = thunk;
-    callback->unk10 = this;
-    SteamAPI_RegisterCallback(callback, 0x2CA);
-    this->steamcallresult_EncryptedAppTicketResponse.unk08 = 0;
-    this->steamcallresult_EncryptedAppTicketResponse.unk00 = vtbl_141b51828;
-    this->steamcallresult_EncryptedAppTicketResponse.unk10 = 0;
-    this->steamcallresult_EncryptedAppTicketResponse.unk18 = 0;
-    this->steamcallresult_EncryptedAppTicketResponse.unk0C = 0x9A;
-    thunk.p = 0;
-    thunk.adj = 0;
-    *(Fn16*)((Struct_14159e300_this*)this)->unk1C0 = thunk;
+    new (&this->steamcallback_GameOverlayActivated) SteamCallback_14159e300(vtbl_141b52538, this, SteamHandler_14159e300{ (void*)sub_14159e470, 0 }, 0x14B);
+    new (&this->steamcallback_FloatingGamepadTextInputDismissed) SteamCallback_14159e300(vtbl_141b52560, this, SteamHandler_14159e300{ (void*)BSInputDevice_PollDeviceState_Forward, 0 }, 0x2E2);
+    new (&this->steamcallback_GamepadTextInputDismissed) SteamCallback_14159e300(vtbl_141b52588, this, SteamHandler_14159e300{ (void*)sub_14159e4a0, 0 }, 0x2CA);
+    new (&this->steamcallresult_EncryptedAppTicketResponse) SteamCallResult_14159e300(vtbl_141b51828, 0x9A);
     *(char*)&this->steamAPIInitialized = 0;
     this->steamClient = nullptr;
     this->steamPipe = 0;
@@ -201,73 +207,176 @@ BSWin32SystemUtility* BSWin32SystemUtility::Construct() {
     return this;
 }
 
+namespace {
+// Steamworks interfaces: only the slots used here have names
+struct SteamUtils_14159e800 {
+    virtual void Slot00();
+    virtual void Slot01();
+    virtual void Slot02();
+    virtual void Slot03();
+    virtual void Slot04();
+    virtual void Slot05();
+    virtual void Slot06();
+    virtual void Slot07();
+    virtual void Slot08();
+    virtual void Slot09();
+    virtual void Slot0A();
+    virtual void Slot0B();
+    virtual void Slot0C();
+    virtual void Slot0D();
+    virtual void Slot0E();
+    virtual void Slot0F();
+    virtual void Slot10();
+    virtual void Slot11();
+    virtual void Slot12();
+    virtual void Slot13();
+    virtual void Slot14();
+    virtual void Slot15();
+    virtual void Slot16();
+    virtual void Slot17();
+    virtual void Slot18();
+    virtual void Slot19();
+    virtual void Slot1A();
+    virtual void Slot1B();
+    virtual void Slot1C();
+    virtual void Slot1D();
+    virtual void Slot1E();
+    virtual void Slot1F();
+    virtual void Slot20();
+    virtual void Slot21();
+    virtual bool IsSteamRunningOnSteamDeck();
+};
+struct SteamClient_14159e800 {
+    virtual unsigned CreateSteamPipe();
+    virtual void Slot01();
+    virtual void Slot02();
+    virtual void Slot03();
+    virtual void Slot04();
+    virtual void Slot05();
+    virtual void Slot06();
+    virtual void Slot07();
+    virtual void Slot08();
+    virtual SteamUtils_14159e800* GetISteamUtils(unsigned pipe, const char* version);
+};
+struct SteamUser_14159e800 {
+    virtual void Slot00();
+    virtual bool BLoggedOn();
+};
+struct SteamInput_14159e800 {
+    virtual bool Init(bool runFrameCalled);
+    virtual void Slot01();
+    virtual void SetInputActionManifestFilePath(const char* path);
+    virtual void Slot03();
+    virtual void Slot04();
+    virtual void Slot05();
+    virtual int GetConnectedControllers(unsigned long long* handles);
+};
+// the interface pointer kept in a Steam context block
+template <class T>
+__forceinline T* SteamInterface_14159e800(void* context) {
+    return *(T**)SteamInternal_ContextInit(context);
+}
+}  // namespace
+
 // sub_14159e800  name: BSWin32SystemUtility::InitializeSteam  // src: GUESS (confidence: high) (vtable slot 0x5, Unk_05 in CommonLib; SteamAPI_Init, then gets the client, the pipe and the utilities, checks for a Steam Deck and sets up Steam Input)
 // sub_14159e800: Steam init, Steam Deck detection, Steam Input manifest/controller count.
-int BSWin32SystemUtility::Unk_05() {
+// body: MUDCRAB (bsinput/BSWin32SystemUtility_159e800.cpp)
+void BSWin32SystemUtility::Unk_05() {
     SKD_FN(14159e800);
-    char nameBuffer[128];  // src: GUESS (medium) (passed to GetUserName-style call)
     sub_14159f540(this);
-    int status = SteamAPI_Init();  // src: GUESS (low) (init result, reused below)
-    *(unsigned char*)&this->steamAPIInitialized = status;
-    if ((unsigned char)status) {
-        void* clientHandle = *(void**)SteamInternal_ContextInit(g_BSWin32SystemUtility_InitializeSteam_data);  // src: GUESS (medium) (ISteamClient handle)
-        this->steamClient = clientHandle;
-        if (clientHandle) {
-            unsigned pipe = ((unsigned int (*)(void*))(*(ISteamClient_vtbl**)clientHandle)->CreateSteamPipe)(clientHandle);  // src: GUESS (medium) (HSteamPipe)
-            this->steamPipe = pipe;
-            if (pipe) {
-                void* utils = ((void* (*)(void*, unsigned int, const char*))(*(ISteamClient_vtbl**)this->steamClient)->GetISteamUtils)(this->steamClient, pipe, str_SteamUtils010);  // src: GUESS (medium) (ISteamUtils); class: GUESS (confidence: medium) (read, not recorded)
+    *(unsigned char*)&this->steamAPIInitialized = SteamAPI_Init();
+    if (*(unsigned char*)&this->steamAPIInitialized) {
+        this->steamClient = SteamInterface_14159e800<SteamClient_14159e800>(g_BSWin32SystemUtility_InitializeSteam_data);
+        SteamClient_14159e800* client = (SteamClient_14159e800*)this->steamClient;
+        if (client) {
+            this->steamPipe = client->CreateSteamPipe();
+            if (this->steamPipe) {
+                SteamUtils_14159e800* utils = ((SteamClient_14159e800*)this->steamClient)->GetISteamUtils(this->steamPipe, str_SteamUtils010);
                 this->steamUtils = utils;
                 if (utils) {
-                    unsigned char onDeck = ((unsigned char (*)(void*))(*(ISteamUtils_vtbl**)utils)->IsSteamRunningOnSteamDeck)(utils);  // src: GUESS (medium) (Steam Deck flag)
-                    *(unsigned char*)&this->isRunningOnSteamDeck = onDeck;
-                    if (onDeck) DebugPrintf(str_SteamDeckFound);
+                    *(unsigned char*)&this->isRunningOnSteamDeck = utils->IsSteamRunningOnSteamDeck();
+                    if (*(unsigned char*)&this->isRunningOnSteamDeck)
+                        DebugPrintf(str_SteamDeckFound);
                 }
             }
         }
-        Struct_14159e800_appsIface* userIface = (Struct_14159e800_appsIface*)SteamInternal_ContextInit(g_BSWin32SystemUtility_data);  // src: GUESS (low) (user interface wrapper)
-        status = ((unsigned char (*)(void*))(*(const ISteamUser_vtbl**)userIface->unk00)->BLoggedOn)(userIface->unk00);  // class: GUESS (confidence: medium) (read, not recorded)
-        if ((unsigned char)status) {
-            Struct_14159e800_appsIface* appsIface = (Struct_14159e800_appsIface*)SteamInternal_ContextInit(g_BSWin32SystemUtility_InitializeSteam_data_2);  // src: GUESS (low) (apps/input interface wrapper)
-            status = ((unsigned char (*)(void*, unsigned int))(*(const ISteamInput_vtbl**)appsIface->unk00)->Init)(appsIface->unk00, 0);  // class: GUESS (confidence: medium) (read, not recorded)
-            if ((unsigned char)status) {
-                Struct_14159e800_appsIface* inputIfaceA = (Struct_14159e800_appsIface*)SteamInternal_ContextInit(g_BSWin32SystemUtility_InitializeSteam_data_2);  // src: GUESS (low) (Steam Input interface)
-                ((void (*)(void*, const char*))(*(const ISteamInput_vtbl**)inputIfaceA->unk00)->SetInputActionManifestFilePath)(inputIfaceA->unk00, str_SteamInputManifestVdf);  // class: GUESS (confidence: medium) (read, not recorded)
-                Struct_14159e800_appsIface* inputIfaceB = (Struct_14159e800_appsIface*)SteamInternal_ContextInit(g_BSWin32SystemUtility_InitializeSteam_data_2);  // src: GUESS (low) (Steam Input interface)
-                int controllerCount = ((int (*)(void*, char*))(*(const ISteamInput_vtbl**)inputIfaceB->unk00)->GetConnectedControllers)(inputIfaceB->unk00, nameBuffer);  // src: GUESS (medium) (controller count); class: GUESS (confidence: medium) (read, not recorded)
-                return DebugPrintf(str_ControllersD, controllerCount);
-            }
+        if (SteamInterface_14159e800<SteamUser_14159e800>(g_BSWin32SystemUtility_data)->BLoggedOn() &&
+            SteamInterface_14159e800<SteamInput_14159e800>(g_BSWin32SystemUtility_InitializeSteam_data_2)->Init(false)) {
+            SteamInterface_14159e800<SteamInput_14159e800>(g_BSWin32SystemUtility_InitializeSteam_data_2)->SetInputActionManifestFilePath(str_SteamInputManifestVdf);
+            unsigned long long controllers[16];  // src: GUESS (medium) (Steam Input controller handles)
+            const int controllerCount = SteamInterface_14159e800<SteamInput_14159e800>(g_BSWin32SystemUtility_InitializeSteam_data_2)->GetConnectedControllers(controllers);
+            DebugPrintf(str_ControllersD, controllerCount);
         }
     }
-    return status;  // src: GUESS (low)
 }
+
+namespace {
+struct SteamUser_14159e950 {
+    virtual void Slot00();
+    virtual void Slot01();
+    virtual void Slot02();
+    virtual void Slot03();
+    virtual void Slot04();
+    virtual void Slot05();
+    virtual void Slot06();
+    virtual void Slot07();
+    virtual void Slot08();
+    virtual void Slot09();
+    virtual void Slot0A();
+    virtual void Slot0B();
+    virtual void Slot0C();
+    virtual void Slot0D();
+    virtual void Slot0E();
+    virtual void Slot0F();
+    virtual void Slot10();
+    virtual void Slot11();
+    virtual void Slot12();
+    virtual void Slot13();
+    virtual unsigned long long RequestEncryptedAppTicket(void* data, int size);
+};
+__forceinline SteamUser_14159e950* SteamUserInterface_14159e950() {
+    return *(SteamUser_14159e950**)SteamInternal_ContextInit(g_BSWin32SystemUtility_data);
+}
+// pointer to a member function of a class that is not complete where it is stored
+struct SteamHandler_14159e950 {
+    void* function;
+    int adjust;
+};
+struct SteamCallResult_14159e950 {
+    void* vtbl;
+    char unk08[8];
+    unsigned long long apiCall;      // 10
+    void* object;                    // 18
+    SteamHandler_14159e950 handler;  // 20
+
+    __forceinline void Set(unsigned long long call, void* a_object, SteamHandler_14159e950 a_handler) {
+        if (apiCall)
+            ((void (*)(void*, unsigned long long))(void*)&SteamAPI_UnregisterCallResult)(this, apiCall);
+        apiCall = call;
+        object = a_object;
+        handler = a_handler;
+        if (call)
+            SteamAPI_RegisterCallResult(this, (void*)call);
+    }
+};
+}  // namespace
 
 // sub_14159e950  name: BSWin32SystemUtility::RequestEncryptedAppTicket  // src: GUESS (confidence: high) (vtable slot 0x11, Unk_11 in CommonLib; asks Steam for the encrypted application ticket and registers the call result for the answer)
 // sub_14159e950: re-register Steam call result on this+0x1A0 if ready (this+0x1E8), else tail-call this+0x100(0)
-void* BSWin32SystemUtility::Unk_11() {
+// body: MUDCRAB (bsinput/BSWin32SystemUtility_159e950.cpp)
+void BSWin32SystemUtility::Unk_11() {
     SKD_FN(14159e950);
-    if (this->steamAPIInitialized && *((void** (*)(void*))SteamInternal_ContextInit)(g_BSWin32SystemUtility_data) && !(*(char*)&g_BSWin32SystemUtility_flag)) {
+    if (this->steamAPIInitialized && SteamUserInterface_14159e950() && !(*(char*)&g_BSWin32SystemUtility_flag)) {
         unsigned outCookie = 0;  // src: GUESS (low) (out-param passed to Steam register call)
-        CbSlot slot;  // src: GUESS (medium) (callback slot written into this+0x1C0)
-        slot.fn = (void*)BSWin32SystemUtility_UpdateSteamRegionAndDlc;
-        slot.zero = 0;
-        slot.pad = 0;
-        Struct_14159e800_appsIface* steamContext = (Struct_14159e800_appsIface*)((void** (*)(void*))SteamInternal_ContextInit)(g_BSWin32SystemUtility_data);  // src: GUESS (medium) (Steam context handle)
-        void* callResult = ((void* (*)(void*, unsigned int*, int))(*(const ISteamUser_vtbl**)steamContext->unk00)->RequestEncryptedAppTicket)(steamContext->unk00, &outCookie, 4);  // src: GUESS (medium) (returned call handle); class: GUESS (confidence: medium) (read, not recorded)
-        if (this->steamcallresult_EncryptedAppTicketResponse.unk10)
-            SteamAPI_UnregisterCallResult(&this->steamcallresult_EncryptedAppTicketResponse);
-        this->steamcallresult_EncryptedAppTicketResponse.unk10 = callResult;
-        this->steamcallresult_EncryptedAppTicketResponse.unk18 = this;
-        *(CbSlot*)((Struct_14159e300_this*)this)->unk1C0 = slot;
-        if (callResult)
-            return SteamAPI_RegisterCallResult(&this->steamcallresult_EncryptedAppTicketResponse, callResult);  // src: GUESS (low)
-        return callResult;  // src: GUESS (low)
+        ((SteamCallResult_14159e950*)&this->steamcallresult_EncryptedAppTicketResponse)->Set(
+            SteamUserInterface_14159e950()->RequestEncryptedAppTicket(&outCookie, 4), this,
+            SteamHandler_14159e950{ (void*)BSWin32SystemUtility_UpdateSteamRegionAndDlc, 0 });
+    } else {
+        // this+0x100 is the fallback callback (unk060[20]), invoked with 0 when Steam is not ready
+        void (*failed)(void*) = (void (*)(void*))this->unk060[20];  // src: GUESS (medium)
+        if (failed)
+            failed(nullptr);
     }
-    // this+0x100 is the fallback callback (unk060[20]), invoked with 0 when Steam is not ready
-    void* tailFn = (void*)this->unk060[20];  // src: GUESS (medium) (fallback fn pointer at this+0x100)
-    if (tailFn)
-        return ((void* (*)(void*))tailFn)(0);
-    return tailFn;  // src: GUESS (low)
 }
 
 // sub_14159ea40  name: BSSteamInput::EnumerateActiveControllers  // src: GUESS (confidence: low) (loops Steam context entries via vtable, validates each, formats index, forwards to a sink)

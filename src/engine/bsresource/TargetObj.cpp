@@ -7,7 +7,7 @@
 extern "C" void BSResourcePool_ReturnSlot(void* pool, unsigned long long obj);
 extern "C" void BSResource_DAP_Deallocate(void* p);
 extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));
-extern "C" long long BSTHashMap_Clear_44f90(void* self);
+extern "C" void BSTHashMap_Clear_44f90(void* self);
 extern "C" void EmptyFunction_45450(void*);
 extern "C" void EmptyFunction_45480(void*);
 // 140245480

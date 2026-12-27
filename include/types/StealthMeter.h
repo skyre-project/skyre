@@ -47,7 +47,7 @@ struct StealthMeter : public HUDObject {
     uint32_t pad94;                           // 94  std::uint32_t
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD long long* RegisterHUDComponent_14093a680(FxDelegateArgs* params /* src: GUESS (medium) */); // sub_14093a680
+    SKD_METHOD void RegisterHUDComponent_14093a680(FxDelegateArgs* params /* src: GUESS (medium) */); // sub_14093a680
     SKD_METHOD char Update_14093a7e0();                 // sub_14093a7e0
     SKD_METHOD StealthMeter* DeletingDtor(unsigned int freeFlag /* src: GUESS (medium) */);       // sub_14093c220
     SKD_METHOD char ShowStealthMeter(int frameStamp /* src: GUESS (low) */, bool stealthOn /* src: GUESS (medium) */); // sub_14093a930

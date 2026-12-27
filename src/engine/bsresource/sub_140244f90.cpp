@@ -32,9 +32,9 @@ static_assert(sizeof(Struct_140244f90_self) == 0x10, "Struct_140244f90_self layo
 struct Opaque_140244f90_payload;
 extern "C" void BSTHashMap_Clear_45040(void* a1);  // 140245040
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
-extern "C" long long sub_140244ea0(void* a1);
+extern "C" void sub_140244ea0(void* a1);
 
-extern "C" long long sub_140244f90(clib::BSTScatterTable* self /* src: GUESS (high) */) {
+extern "C" void sub_140244f90(clib::BSTScatterTable* self /* src: GUESS (high) */) {
     try {
         Struct_140244f90_entries* entries = (Struct_140244f90_entries*)*(char**)&self->entries;  // src: GUESS (medium) entry array base
         int count;  // src: GUESS (medium) live entry count
@@ -67,5 +67,5 @@ extern "C" long long sub_140244f90(clib::BSTScatterTable* self /* src: GUESS (hi
         throw;
     }
     // tail call: BSResource_DestroyEntryArray on the embedded array at self+8
-    return sub_140244ea0(((Struct_140244f90_self*)self)->unk08);
+    sub_140244ea0(((Struct_140244f90_self*)self)->unk08);
 }

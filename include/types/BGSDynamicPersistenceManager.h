@@ -32,7 +32,7 @@ struct BGSDynamicPersistenceManager {
     static SKD_METHOD void Destroy();                   // sub_140204490
     SKD_METHOD __int64 QueueTask(void* item__p);        // sub_140204f00
     SKD_METHOD unsigned Pause();                        // sub_1402050e0
-    static SKD_METHOD long long Create();               // sub_1402043d0
+    static __declspec(noinline) void Create();               // sub_1402043d0
     SKD_METHOD void RunQueuedTasks();                   // sub_140205600
     SKD_METHOD void RemoveTask(void* target__p);        // sub_140204fd0
     SKD_METHOD unsigned Release();                      // sub_140205410

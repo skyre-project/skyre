@@ -36,7 +36,7 @@ struct BSPassByTargetTriggerModifierInterface : public BSIPassByTargetTriggerMod
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BSPassByTargetTriggerModifierInterface* Construct();     // sub_1407dba40
     SKD_METHOD unsigned int GetEnabledImpl(void** holder /* src: GUESS (low) */);             // sub_1407dbaa0
-    SKD_METHOD unsigned long long GetInfoImpl(float* out_vec /* src: GUESS (medium) */);   // sub_1407dbb40
+    SKD_METHOD float GetInfoImpl(float* out_vec /* src: GUESS (medium) */);   // sub_1407dbb40
     SKD_METHOD void GetMovementDirectionImpl(void** arContext /* name src: FO4_PDB */, float* arMovementDirection /* name src: FO4_PDB */); // sub_1407dbba0
     SKD_METHOD BSPassByTargetTriggerModifierInterface* DeletingDtor(unsigned int freeFlag /* src: GUESS (high) */);       // sub_1407dbc30
 };

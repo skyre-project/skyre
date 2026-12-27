@@ -8,12 +8,10 @@ extern "C" char DAT_141840898[];
 extern "C" char DAT_14184089c[];
 extern "C" char DAT_141843618[];
 
-extern "C" char sub_14037cd90() {
-    const char* stateText = str_OFF;  // src: GUESS (medium) defaults to the "ON" string
-    bool wasOn = bDisableZPrepassOutput_Display != 0;  // src: GUESS (high) flag value before toggling
-    bDisableZPrepassOutput_Display = bDisableZPrepassOutput_Display == 0;
-    if (!wasOn)
-        stateText = str_ON;  // flag was clear before the toggle, so this string is used
-    ConsoleLog_PrintLine(g_pConsoleLog, str_ZPrepassOutputIsNowS, stateText);
-    return 1;
+// body: MUDCRAB (unmapped/support/FreeFunction_37cd90.cpp)
+extern "C" bool sub_14037cd90() {
+    const bool disabled = !bDisableZPrepassOutput_Display;
+    bDisableZPrepassOutput_Display = disabled;
+    ConsoleLog_PrintLine(g_pConsoleLog, str_ZPrepassOutputIsNowS, disabled ? str_ON : str_OFF);
+    return true;
 }

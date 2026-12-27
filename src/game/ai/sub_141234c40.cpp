@@ -71,7 +71,7 @@ struct EHGuard {
 extern "C" void MovementUtils_ComputeRotationFromEulerAngles(float param_1, float param_2, float param_3, void* param_4);  // 14120e350
 extern "C" void MovementUtils_ComputeHeadingFromVector(const NiPoint3* a);  // 14120e4a0
 extern "C" char MovementSelectIdleUtils_ComputeRelativeIdleTransform(void* a1, void* a2);  // 141236ad0
-extern "C" unsigned int sub_141218a40(void* a1, void* a2, void* a3, void* a4, void* a5, void* a6);
+extern "C" void sub_141218a40(void* a1, void* a2, void* a3, void* a4, void* a5, void* a6);
 
 extern "C" char vtbl_141aca0e0[];
 extern "C" float DAT_1418c1508;

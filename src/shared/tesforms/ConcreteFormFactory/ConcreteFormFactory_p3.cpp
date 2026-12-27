@@ -227,11 +227,12 @@ struct Music : TForm_1403277a0 {
 }
 extern "C" char vtbl_141834910[];
 extern "C" char vtbl_141834af0[];
+extern "C" long long* sub_1401e3020(long long* self) throw(...);  // TESForm::TESForm
 namespace {
 struct Reverb : FormAlloc {
     char d[0x38];
     Reverb() {
-        TESForm_ctor(this);
+        sub_1401e3020((long long*)this);  // TESForm::TESForm, may throw
         *(void**)this = vtbl_141834910;
         ((BGSReverbParameters*)d)->__vftable_BSIReverbType_ = vtbl_141834af0;
         d[0x1a] = 0x86;
@@ -296,6 +297,7 @@ TESForm* ConcreteFormFactory::CreateImpl_BGSMusicType() {
 // sub_1403289d0 -- REVB ConcreteFormFactory::CreateImpl_ScrollItem (factory vtbl[1]): allocate 0x38 bytes, TESForm
 // base ctor, BGSReverbParameters vtables at +0 and +0x20, formType 0x86, and the default reverb DATA
 // block at +0x28 (decay 0x04e2, diffusion 0x0032, room/hf/etc. 0x64...).
+// body: MUDCRAB (leaves/EhCreateDerived1.cpp)
 TESForm* ConcreteFormFactory::CreateImpl_BGSReverbParameters() {
     SKD_FN(1403289d0);
     return (TESForm*)(new Reverb());

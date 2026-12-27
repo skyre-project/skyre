@@ -7,7 +7,7 @@
 extern "C" void* DAT_1431a5420;
 extern "C" char vtbl_14180abb8[];
 extern "C" char DAT_14180abb8[];
-extern "C" bool BSSoundHandle_Stop(void* self);  // 140cc96a0
+extern "C" bool BSSoundHandle_Stop(void* self) throw(...);  // 140cc96a0
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 
 // sub_14025be30  name: BGSAddonNodeSoundHandleExtra::BGSAddonNodeSoundHandleExtra  // src: LE_MAP (??0BGSAddonNodeSoundHandleExtra@@QAE@XZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
@@ -38,21 +38,27 @@ void BGSAddonNodeSoundHandleExtra::Destruct() {
     this->Destruct_140ef9b00();
 }
 
+namespace {
+struct ExtraDataBase14025c170 {
+    ~ExtraDataBase14025c170() { ((NiExtraData*)this)->Destruct_140ef9b00(); }
+};
+struct HandleMember14025c170 {
+    ~HandleMember14025c170() { BSSoundHandle_Stop(this); }
+};
+struct HandleExtra14025c170 : ExtraDataBase14025c170 {
+    unsigned char unk00[0x18];
+    HandleMember14025c170 handle;
+    ~HandleExtra14025c170() { *(void**)this = BGSAddonNodeSoundHandleExtra_vftable; }
+};
+}
+
 // sub_14025c170  name: BGSAddonNodeSoundHandleExtra::`scalar deleting destructor'  // src: LE_MAP (??_GBGSAddonNodeSoundHandleExtra@@UAEPAXI@Z, matched by vtable slot 0x0 of BGSAddonNodeSoundHandleExtra; was: BGSAddonNodeSoundHandleExtra::~BGSAddonNodeSoundHandleExtra (src: FNV_XBOX_PDB))
 // BGSAddonNodeSoundHandleExtra scalar dtor: set vptr, member/base dtors, optional delete(0x28).
-BGSAddonNodeSoundHandleExtra* BGSAddonNodeSoundHandleExtra::DeletingDtor(unsigned int freeFlags /* src: GUESS (medium) */) {
+// body: MUDCRAB (skyrim_shared/forms/BGSAddonNodeSoundHandleExtra_25c170.cpp)
+BGSAddonNodeSoundHandleExtra* BGSAddonNodeSoundHandleExtra::DeletingDtor(unsigned int freeFlags /* src: GUESS (medium) */) noexcept {
     SKD_FN(14025c170);
-    try {
-        // reset vptr to this class's vtable before destroying members
-        *(void**)this = BGSAddonNodeSoundHandleExtra_vftable;
-        // +0x18 member is a sound handle, stopped by BSSoundHandle::Stop
-        BSSoundHandle_Stop(&this->unk18);
-        this->Destruct_140ef9b00();
-        // bit 0 set: scalar deleting variant, free the 0x28-byte object
-        if (freeFlags & 1)
-            operator_delete_sized(this, 0x28);
-    } catch (...) {
-        throw;
-    }
+    ((HandleExtra14025c170*)this)->~HandleExtra14025c170();
+    if (freeFlags & 1)
+        ((void (*)(void*, unsigned int))operator_delete_sized)(this, 0x28);
     return this;
 }

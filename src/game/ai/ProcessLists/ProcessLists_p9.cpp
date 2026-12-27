@@ -179,7 +179,7 @@ struct Tracker;
 extern "C" void* BSSimpleList_delete_7bfd0(void* self, unsigned int flags);  // 14017bfd0
 extern "C" long long BSTArray_dtor_038f0(void* a1);  // 1402038f0
 extern "C" void* sub_14078b5a0(void* a1);
-extern "C" void* EscortActorPackageData_ClearNodeList(void* a1);  // 14078b620
+extern "C" void EscortActorPackageData_ClearNodeList(void* a1);  // 14078b620
 extern "C" void ReleaseRefCountedArray_8b740(void* a1);  // 14078b740
 extern "C" long long ReleaseSharedPtrPair(void* a1);  // 14078b870
 extern "C" void Crime_dtor(void* self);  // 1407b6e80

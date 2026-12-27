@@ -116,9 +116,9 @@ struct bhkBallSocketConstraintChain : public bhkConstraintChain {
     SKD_METHOD void** Destruct(__int64 freeFlags /* src: GUESS (low) */);           // sub_1410b6760
     SKD_METHOD void** CreateChainData(void* owner /* src: GUESS (low) */); // sub_1410b6880
     SKD_METHOD bhkSerializable* GetOrCreateCinfo(bool* created /* src: GUESS (high) */); // sub_1410b6990
-    SKD_METHOD void ReleaseSerializable(char releaseFlag /* src: GUESS (medium) */); // sub_1410b6b70
-    SKD_METHOD bhkBallSocketConstraintChain* DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_1410b6ed0
-    static SKD_METHOD bhkBallSocketConstraintChain* Create_1410b6d10(); // sub_1410b6d10
+    __declspec(noinline) void ReleaseSerializable(char releaseFlag /* src: GUESS (medium) */); // sub_1410b6b70
+    __declspec(noinline) bhkBallSocketConstraintChain* DeletingDtor(unsigned int flags /* src: GUESS (high) */) noexcept;       // sub_1410b6ed0
+    static __declspec(noinline) bhkBallSocketConstraintChain* Create_1410b6d10(); // sub_1410b6d10
 };
 
 static_assert(sizeof(bhkBallSocketConstraintChain) == 0x20, "bhkBallSocketConstraintChain layout");

@@ -107,17 +107,17 @@ extern "C" void NiTMapBase_RemoveAll_15600(char* map /* src: GUESS (medium) */);
 extern "C" int DAT_14369ac98;
 extern "C" char DAT_1418e5ee0[];
 extern "C" char DAT_1418e5ea0[];
-extern "C" void NiTPointerMap_RemoveAll_2f8d0(char* a);  // 14052f8d0
+extern "C" void NiTPointerMap_RemoveAll_2f8d0(char* a) throw(...);  // 14052f8d0
 extern "C" char DAT_141a47558[];
 extern "C" char DAT_141a47518[];
-extern "C" void NiTMapBase_RemoveAll(char* a);  // 140ee9ca0
+extern "C" void NiTMapBase_RemoveAll(char* a) throw(...);  // 140ee9ca0
 extern "C" char DAT_141a47290[];
 extern "C" char DAT_141a47250[];
-extern "C" void NiTMapBase_RemoveAll_e9d50(char* a);  // 140ee9d50
+extern "C" void NiTMapBase_RemoveAll_e9d50(char* a) throw(...);  // 140ee9d50
 extern "C" char vtbl_141a47148[];
 extern "C" char vtbl_141a47108[];
-extern "C" void NiTMapBase_RemoveAll_e9e00(void*);  // 140ee9e00
-extern "C" void NiTMapBase_RemoveAll_7e130(char* map /* src: GUESS (medium) */);  // 140f7e130
+extern "C" void NiTMapBase_RemoveAll_e9e00(void*) throw(...);  // 140ee9e00
+extern "C" void NiTMapBase_RemoveAll_7e130(char* map /* src: GUESS (medium) */) throw(...);  // 140f7e130
 extern "C" char DAT_141a597b0[];
 extern "C" char DAT_141a59770[];
 extern "C" char DAT_141a6ec70[];
@@ -125,7 +125,7 @@ extern "C" char DAT_141a6ec30[];
 extern "C" void NiTMapBase_RemoveAll_ed360(char* a);  // 140fed360
 extern "C" char DAT_141a6ebf0[];
 extern "C" char DAT_141a6ebb0[];
-extern "C" void BSTHashMap_Clear_ed410(char* map /* src: GUESS (medium) */);  // 140fed410
+extern "C" void BSTHashMap_Clear_ed410(char* map /* src: GUESS (medium) */) throw(...);  // 140fed410
 extern "C" char DAT_141853858[];
 extern "C" long long NiTMapBase_RemoveAll_8c830(void* self);  // 14038c830
 // 140eaca30
@@ -208,24 +208,36 @@ void* NiTPointerMap::NewItem_UInt_TESObjectREFR() {
     return block;  // src: GUESS (low)
 }
 
+namespace {
+// the destructor of the map and of its base, inlined into the deleting destructor
+struct MapBase14052eeb0 {
+    const void* vtbl;
+    unsigned int hashSize;
+    void* hashTable;
+    unsigned int count;
+    ~MapBase14052eeb0() {
+        vtbl = NiTMapBase_6_WadingWaterData_Ptr_vftable;
+        NiTPointerMap_RemoveAll_2f8d0((char*)this);
+        ((void (*)(void*))crt_NiFree)(hashTable);
+    }
+};
+struct Map14052eeb0 : MapBase14052eeb0 {
+    ~Map14052eeb0() {
+        vtbl = NiTPointerMap_6_WadingWaterData_Ptr_vftable;
+        NiTPointerMap_RemoveAll_2f8d0((char*)this);
+    }
+};
+}
+
 // sub_14052eeb0  name: NiTPointerMap::~NiTPointerMap  // src: GUESS (confidence: medium) (resets vtables, tears down base, frees 0x20-byte object when flag bit 0 set)
 // NiTPointerMap<BSPointerHandle<Actor,...>,WadingWaterData*> scalar deleting dtor: resets vtables, tears down base, optionally frees (size 0x20).
-NiTPointerMap* NiTPointerMap::DeletingDtor_Actor(unsigned int freeSelf /* src: GUESS (medium) */) {
+// body: MUDCRAB (gamebryo/nimain/NiTMap52eeb0.cpp)
+NiTPointerMap* NiTPointerMap::DeletingDtor_Actor(unsigned int freeSelf /* src: GUESS (medium) */) noexcept {
     SKD_FN(14052eeb0);
-    Struct_14052eeb0_self* self /* src: GUESS (high) */ = (Struct_14052eeb0_self*)this;
-    try {
-        self->unk00 = NiTPointerMap_6_WadingWaterData_Ptr_vftable;
-        NiTPointerMap_RemoveAll_2f8d0((char*)self);  // src: GUESS (low)
-        self->unk00 = NiTMapBase_6_WadingWaterData_Ptr_vftable;
-        NiTPointerMap_RemoveAll_2f8d0((char*)self);  // src: GUESS (low)
-        crt_NiFree(self->unk10);  // src: GUESS (low)
-        // Deleting variant: bit 0 of the flag requests freeing the 0x20-byte object.
-        if (freeSelf & 1)
-            operator_delete_sized(self, 0x20);
-    } catch (...) {
-        throw;
-    }
-    return (NiTPointerMap*)self;  // src: GUESS (low)
+    ((Map14052eeb0*)this)->~Map14052eeb0();
+    if (freeSelf & 1)
+        ((void (*)(void*, unsigned int))operator_delete_sized)(this, 0x20);
+    return this;
 }
 
 // sub_14052f870  name: NiTPointerMap<BSPointerHandle<Actor,BSUntypedPointerHandle<20,6> >,WadingWaterData *>::NewItem  // src: LE_MAP (by vtable slot, confidence: high: slot 0x5 of NiTMapBase<NiTPointerAllocator<unsigned __int64>,BSPointerHandle<Actor,BSUntypedPointerHandle<20,6> >,WadingWaterData *>; the LE vtables of the classes with this slot have it there)
@@ -246,52 +258,101 @@ unsigned long long* NiTPointerMap::NewItem_BSPointerHandle() {
     return (unsigned long long*)block;  // src: GUESS (low)
 }
 
+namespace {
+// the destructor of the map and of its base, inlined into the deleting destructor
+struct MapBase140ee9270 {
+    const void* vtbl;
+    unsigned int hashSize;
+    void* hashTable;
+    unsigned int count;
+    ~MapBase140ee9270() {
+        vtbl = NiTMapBase_NiTPointerAllocator_int64_char_Ptr_short_vftable;
+        NiTMapBase_RemoveAll((char*)this);
+        ((void (*)(void*))crt_NiFree)(hashTable);
+    }
+};
+struct Map140ee9270 : MapBase140ee9270 {
+    ~Map140ee9270() {
+        vtbl = NiTPointerMap_char_Ptr_short_vftable;
+        NiTMapBase_RemoveAll((char*)this);
+    }
+};
+}
+
 // sub_140ee9270  name: NiTPointerMap<char const*,unsigned short>::`scalar deleting destructor'  // src: FO4_PDB (order: NiTPointerMap<char const * __ptr64,unsigned short>::`scalar deleting destructor'; position, same number of functions between, no other candidate close, 2 direct neighbours paired; FO4 size 122, here 103)
 // NiTPointerMap<char const*,unsigned short> teardown: rebase vptrs, dtor base, release member, optional free.
-NiTPointerMap* NiTPointerMap::DeletingDtor_Char_UShort(unsigned int freeMemory /* src: GUESS (medium) */) {
+// body: MUDCRAB (gamebryo/nimain/NiTMapee9270.cpp)
+NiTPointerMap* NiTPointerMap::DeletingDtor_Char_UShort(unsigned int freeMemory /* src: GUESS (medium) */) noexcept {
     SKD_FN(140ee9270);
-    Struct_140ee9270_self* self /* src: GUESS (high) */ = (Struct_140ee9270_self*)this;
-    self->unk00 = NiTPointerMap_char_Ptr_short_vftable;
-    NiTMapBase_RemoveAll((char*)self);  // src: GUESS (low)
-    self->unk00 = NiTMapBase_NiTPointerAllocator_int64_char_Ptr_short_vftable;
-    NiTMapBase_RemoveAll((char*)self);  // src: GUESS (low)
-    crt_NiFree(self->unk10);  // src: GUESS (low)
-    // bit 0 of the flag requests freeing the object (size 0x20)
-    if ((freeMemory & 1) != 0)
-        operator_delete_sized(self, 0x20);
-    return (NiTPointerMap*)self;  // src: GUESS (low)
+    ((Map140ee9270*)this)->~Map140ee9270();
+    if (freeMemory & 1)
+        ((void (*)(void*, unsigned int))operator_delete_sized)(this, 0x20);
+    return this;
+}
+
+namespace {
+// the destructor of the map and of its base, inlined into the deleting destructor
+struct MapBase140ee92e0 {
+    const void* vtbl;
+    unsigned int hashSize;
+    void* hashTable;
+    unsigned int count;
+    ~MapBase140ee92e0() {
+        vtbl = NiTMapBase_NiTPointerAllocator_int64_char_Ptr_NiObject_Ptr_cdeclPtr_void_vftable;
+        NiTMapBase_RemoveAll_e9d50((char*)this);
+        ((void (*)(void*))crt_NiFree)(hashTable);
+    }
+};
+struct Map140ee92e0 : MapBase140ee92e0 {
+    ~Map140ee92e0() {
+        vtbl = NiTPointerMap_char_Ptr_NiObject_Ptr_cdeclPtr_void_vftable;
+        NiTMapBase_RemoveAll_e9d50((char*)this);
+    }
+};
 }
 
 // sub_140ee92e0  name: NiTPointerMap<char const*,NiObject * (__cdecl*)(void)>::`scalar deleting destructor'  // src: FO4_PDB (order: NiTPointerMap<char const * __ptr64,NiObject * __ptr64 __cdecl*void>::`scalar deleting destructor'; position, same number of functions between, no other candidate close, 2 direct neighbours paired; FO4 size 122, here 103)
 // sub_140ee92e0: NiTPointerMap<char const*, NiObject*(*)(void)> deleting-style dtor (vtable chain, release a1[2], optional free).
-NiTPointerMap* NiTPointerMap::DeletingDtor_Char_NiObject__cdeclvoid(unsigned int flags /* src: GUESS (medium) */) {
+// body: MUDCRAB (gamebryo/nimain/NiTMapee92e0.cpp)
+NiTPointerMap* NiTPointerMap::DeletingDtor_Char_NiObject__cdeclvoid(unsigned int flags /* src: GUESS (medium) */) noexcept {
     SKD_FN(140ee92e0);
-    Struct_140ee92e0_self* self /* src: GUESS (high) */ = (Struct_140ee92e0_self*)this;
-    // Reset vtable to the base layout, then the derived one, tearing down in between.
-    self->unk00 = NiTPointerMap_char_Ptr_NiObject_Ptr_cdeclPtr_void_vftable;
-    NiTMapBase_RemoveAll_e9d50((char*)self);  // src: GUESS (low)
-    self->unk00 = NiTMapBase_NiTPointerAllocator_int64_char_Ptr_NiObject_Ptr_cdeclPtr_void_vftable;
-    NiTMapBase_RemoveAll_e9d50((char*)self);  // src: GUESS (low)
-    crt_NiFree(self->unk10);  // src: GUESS (low)
-    // Bit 0 of flags requests freeing the storage.
+    ((Map140ee92e0*)this)->~Map140ee92e0();
     if (flags & 1)
-        operator_delete_sized(self, 0x20);
-    return (NiTPointerMap*)self;  // src: GUESS (low)
+        ((void (*)(void*, unsigned int))operator_delete_sized)(this, 0x20);
+    return this;
+}
+
+namespace {
+// the destructor of the map and of its base, inlined into the deleting destructor
+struct MapBase140ee9350 {
+    const void* vtbl;
+    unsigned int hashSize;
+    void* hashTable;
+    unsigned int count;
+    ~MapBase140ee9350() {
+        vtbl = vtbl_141a47108;
+        NiTMapBase_RemoveAll_e9e00((void*)this);
+        ((void (*)(void*))crt_NiFree)(hashTable);
+    }
+};
+struct Map140ee9350 : MapBase140ee9350 {
+    ~Map140ee9350() {
+        vtbl = vtbl_141a47148;
+        NiTMapBase_RemoveAll_e9e00((void*)this);
+    }
+};
 }
 
 // sub_140ee9350  name: NiTPointerMap<NiObject const*,unsigned int>::`scalar deleting destructor'  // src: FO4_PDB (order: NiTPointerMap<NiObject const * __ptr64,unsigned int>::`scalar deleting destructor'; position, same number of functions between, no other candidate close, 2 direct neighbours paired; FO4 size 122, here 103)
 // sub_140ee9350 -- scalar deleting destructor of NiTPointerMap<NiObject const*, unsigned>: clear the map
 // at each level of the hierarchy (derived then NiTMapBase vtable), free the buckets (+0x10), delete self (0x20).
-NiTPointerMap* NiTPointerMap::DeletingDtor_NiObject(int flags /* src: GUESS (medium) (bit 1 = free storage after destruction) */) {
+// body: MUDCRAB (gamebryo/nimain/NiTMapee9350.cpp)
+NiTPointerMap* NiTPointerMap::DeletingDtor_NiObject(int flags /* src: GUESS (medium) (bit 1 = free storage after destruction) */) noexcept {
     SKD_FN(140ee9350);
-    void** self = (void**)this;
-    self[0] = vtbl_141a47148;
-    TC(NiTMapBase_RemoveAll_e9e00(self));
-    self[0] = vtbl_141a47108;
-    TC(NiTMapBase_RemoveAll_e9e00(self));
-    TC(crt_NiFree(self[2]));
-    if (flags & 1) TC(operator_delete_sized(self, 0x20));
-    return (NiTPointerMap*)self;
+    ((Map140ee9350*)this)->~Map140ee9350();
+    if (flags & 1)
+        ((void (*)(void*, unsigned int))operator_delete_sized)(this, 0x20);
+    return this;
 }
 
 // sub_140ee9af0  name: NiTPointerMap<char const * __ptr64,unsigned short>::NewItem  // src: FO4_PDB (NiTPointerMap<char const * __ptr64,unsigned short>::NewItem, grow rv6 G2)
@@ -324,20 +385,36 @@ unsigned long long* NiTPointerMap::NewItem_NiObject() {
     return (unsigned long long*)record;  // src: GUESS (low)
 }
 
+namespace {
+// the destructor of the map and of its base, inlined into the deleting destructor
+struct MapBase140f7deb0 {
+    const void* vtbl;
+    unsigned int hashSize;
+    void* hashTable;
+    unsigned int count;
+    ~MapBase140f7deb0() {
+        vtbl = NiTMapBase_NiTPointerAllocator_int64_char_Ptr_NiPointer_NiSequence_vftable;
+        NiTMapBase_RemoveAll_7e130((char*)this);
+        ((void (*)(void*))crt_NiFree)(hashTable);
+    }
+};
+struct Map140f7deb0 : MapBase140f7deb0 {
+    ~Map140f7deb0() {
+        vtbl = NiTPointerMap_char_Ptr_NiPointer_NiSequence_vftable;
+        NiTMapBase_RemoveAll_7e130((char*)this);
+    }
+};
+}
+
 // sub_140f7deb0  name: NiTPointerMap<char const*,NiPointer<NiSequence>>::`scalar deleting destructor'  // src: FO4_PDB (order: NiTPointerMap<char const * __ptr64,NiPointer<NiSequence> >::`scalar deleting destructor'; position, same number of functions between, no other candidate close, 2 direct neighbours paired; FO4 size 122, here 103)
 // sub_140f7deb0: scalar deleting dtor for NiTPointerMap<char const*, NiPointer<NiSequence>>
-NiTPointerMap* NiTPointerMap::DeletingDtor_Char_NiSequence(unsigned int flags /* src: GUESS (high) */) {
+// body: MUDCRAB (gamebryo/nimain/NiTMapf7deb0.cpp)
+NiTPointerMap* NiTPointerMap::DeletingDtor_Char_NiSequence(unsigned int flags /* src: GUESS (high) */) noexcept {
     SKD_FN(140f7deb0);
-    Struct_140f7deb0_self* self /* src: GUESS (high) */ = (Struct_140f7deb0_self*)this;
-    self->unk00 = NiTPointerMap_char_Ptr_NiPointer_NiSequence_vftable;
-    NiTMapBase_RemoveAll_7e130((char*)self);  // src: GUESS (low)
-    self->unk00 = NiTMapBase_NiTPointerAllocator_int64_char_Ptr_NiPointer_NiSequence_vftable;
-    NiTMapBase_RemoveAll_7e130((char*)self);  // src: GUESS (low)
-    crt_NiFree(self->unk10);  // src: GUESS (low)
-    // bit 0 of flags requests the sized free of the object
+    ((Map140f7deb0*)this)->~Map140f7deb0();
     if (flags & 1)
-        operator_delete_sized(self, 0x20);
-    return (NiTPointerMap*)self;  // src: GUESS (low)
+        ((void (*)(void*, unsigned int))operator_delete_sized)(this, 0x20);
+    return this;
 }
 
 // sub_140f7e000  name: NiTPointerMap<char const * __ptr64,NiPointer<NiSequence> >::DeleteItem  // src: FO4_PDB (NiTPointerMap<char const * __ptr64,NiPointer<NiSequence> >::DeleteItem, vtable sim 0.76)
@@ -387,24 +464,36 @@ NiTPointerMap* NiTPointerMap::DeletingDtor_UInt(unsigned int deleteFlags /* src:
     return (NiTPointerMap*)self;  // src: GUESS (low)
 }
 
+namespace {
+// the destructor of the map and of its base, inlined into the deleting destructor
+struct MapBase140fed000 {
+    const void* vtbl;
+    unsigned int hashSize;
+    void* hashTable;
+    unsigned int count;
+    ~MapBase140fed000() {
+        vtbl = NiTMapBase_NiTPointerAllocator_int64_NiNode_Ptr_int_vftable;
+        BSTHashMap_Clear_ed410((char*)this);
+        ((void (*)(void*))crt_NiFree)(hashTable);
+    }
+};
+struct Map140fed000 : MapBase140fed000 {
+    ~Map140fed000() {
+        vtbl = NiTPointerMap_NiNode_Ptr_int_vftable;
+        BSTHashMap_Clear_ed410((char*)this);
+    }
+};
+}
+
 // sub_140fed000  name: NiTPointerMap::~NiTPointerMap  // src: GUESS (confidence: high) (resets vtables, releases member at +0x10, conditionally frees self when flags bit 0 is set)
 // NiTPointerMap<NiNode*,unsigned int> scalar deleting dtor: reset vtables, release member, optional delete.
-NiTPointerMap* NiTPointerMap::DeletingDtor_NiNode(unsigned int flags /* src: GUESS (medium) */) {
+// body: MUDCRAB (gamebryo/nimain/NiTMapfed000.cpp)
+NiTPointerMap* NiTPointerMap::DeletingDtor_NiNode(unsigned int flags /* src: GUESS (medium) */) noexcept {
     SKD_FN(140fed000);
-    Struct_140fed000_self* self /* src: GUESS (high) */ = (Struct_140fed000_self*)this;
-    try {
-        self->unk00 = NiTPointerMap_NiNode_Ptr_int_vftable;
-        BSTHashMap_Clear_ed410((char*)self);  // src: GUESS (low)
-        self->unk00 = NiTMapBase_NiTPointerAllocator_int64_NiNode_Ptr_int_vftable;
-        BSTHashMap_Clear_ed410((char*)self);  // src: GUESS (low)
-        crt_NiFree(self->unk10);  // src: GUESS (low)
-        // bit 0 requests the delete path (scalar deleting dtor)
-        if (flags & 1)
-            operator_delete_sized(self, 0x20);
-    } catch (...) {
-        throw;
-    }
-    return (NiTPointerMap*)self;  // src: GUESS (low)
+    ((Map140fed000*)this)->~Map140fed000();
+    if (flags & 1)
+        ((void (*)(void*, unsigned int))operator_delete_sized)(this, 0x20);
+    return this;
 }
 
 // sub_140fed2a0  name: NiTPointerMap<unsigned int,bool>::NewItem  // src: LE_MAP (by vtable slot, confidence: high: slot 0x5 of NiTMapBase<NiTPointerAllocator<unsigned __int64>,unsigned int,bool>; the LE vtable of the class has the same number of slots and this function there)

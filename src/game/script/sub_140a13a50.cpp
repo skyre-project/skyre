@@ -19,7 +19,7 @@ extern "C" char sub_140a13a50(BSScript__Internal__VirtualMachine* self /* src: G
     if (guardPassed) {
         void* owner = self->GetObjectHandlePolicy1();  // src: GUESS (low)
         long long lookupValue = (*(long long (**)(void*, unsigned, void*))(*(char**)owner + 0x20))(owner, 0x8b, tag);  // retail mov rdx, rax: the 64-bit handle (cellfix5)  // src: GUESS (low)
-        return sub_1409d9b80(GameVM_pInstance, lookupValue, lhs->formID, rhs->formID);
+        guardPassed = sub_1409d9b80(GameVM_pInstance, lookupValue, lhs->formID, rhs->formID);
     }
     return guardPassed;  // src: GUESS (low)
 }

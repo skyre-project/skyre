@@ -165,7 +165,7 @@ struct LockGuard_140169940 {
 };
 }
 extern "C" char vtbl_1417ea598[];
-extern "C" void ExtraDataList_RemoveExtra(ExtraDataList* self, ExtraPersistentCell* extra, bool flag);  // 14017fa30
+extern "C" void ExtraDataList_RemoveExtra(ExtraDataList* self, ExtraPersistentCell* extra, bool flag) throw(...);  // 14017fa30
 namespace {
 // Scoped write lock on the BSReadWriteLock at self+0x18 (LockForWrite / UnlockForWrite).
 struct LockGuard_140169b80 {
@@ -527,18 +527,27 @@ void ExtraDataList::UpdateHighProcessData() {
     if (entry)
         ExtraDataList_RemoveExtra(this, (ExtraPersistentCell*)entry, true);
 }
+extern "C" void sub_140ce3520(char* lock) throw(...);  // BSReadWriteLock::UnlockForWrite, may unwind here
+namespace {
+// holds the list's write lock for the scope
+struct ListWriteGuard14016db40 {
+    char* lock;
+    explicit ListWriteGuard14016db40(char* l) : lock(l) { BSReadWriteLock_LockForWrite(lock); }
+    ~ListWriteGuard14016db40() {
+        if (lock) sub_140ce3520(lock);  // BSReadWriteLock::UnlockForWrite
+    }
+};
+}
+
 // sub_14016db40  name: ProcessHandlerUnderLock  // src: GUESS (confidence: low) (locks this+0x18, fetches a handler via 0x6c slot, invokes it, then unlocks through RAII guard)
 // Acquires lock at this+0x18, conditionally invokes 0x6c-slot handler, releases lock via RAII guard.
+// body: MUDCRAB (leaves/ExtraListRemove.cpp)
 void ExtraDataList::sub_14016db40() {
     SKD_FN(14016db40);
-    char* lock = (char*)&this->_lock;  // src: GUESS (high) (lock field at +0x18 per summary)
-    BSReadWriteLock_LockForWrite(lock);
-    LockGuard_14016db40 lockGuard;  // src: GUESS (high) (releases the lock on every exit path)
-    lockGuard.p = lock;
-    BSExtraData* handler = ((BaseExtraList*)this)->GetExtraByType(0x6c);  // src: GUESS (low) (result of 0x6c-slot call)
-    if (handler) {
-        ExtraDataList_RemoveExtra(this, (ExtraPersistentCell*)handler, true);
-    }
+    ListWriteGuard14016db40 guard((char*)&this->_lock);
+    ExtraPersistentCell* entry = (ExtraPersistentCell*)((BaseExtraList*)this)->GetExtraByType(0x6c);
+    if (entry)
+        ExtraDataList_RemoveExtra(this, entry, true);
 }
 // sub_14016df80  name: ExtraDataList::SetExtraSayToTopicOnExtra  // src: FO4_PDB (?SetExtraSayToTopicOnExtra@ExtraDataList@@QEAAXPEAVTESTopic@@@Z, matched within its source file (tools: small pool), confidence: medium: score 13.7, gap 7.5)
 // sub_14016df80 -- ExtraData set (type 0x71): under alloc tag 0x61 and the list lock, null `v` removes the node
@@ -655,13 +664,27 @@ void ExtraDataList::SetNorthRotation(float rotation /* src: GUESS (high) */) {
     if (lock)
         BSReadWriteLock_UnlockForWrite(lock);
 }
+extern "C" void sub_140ce3520(char* lock) throw(...);  // BSReadWriteLock::UnlockForWrite, may unwind here
+namespace {
+// holds the list's write lock for the scope
+struct ListWriteGuard14016e9f0 {
+    char* lock;
+    explicit ListWriteGuard14016e9f0(char* l) : lock(l) { BSReadWriteLock_LockForWrite(lock); }
+    ~ListWriteGuard14016e9f0() {
+        if (lock) sub_140ce3520(lock);  // BSReadWriteLock::UnlockForWrite
+    }
+};
+}
+
 // sub_14016e9f0  name: ExtraDataContainer::RemoveExtraDataByType  // src: GUESS (confidence: low) (takes a write lock on self+0x18, looks up extra type 0x19, then calls a helper with true)
 // sub_14016e9f0 -- under the list lock, if the type-0x19 extra-data node exists pass it to sub_14017fa30(self, node, true).
+// body: MUDCRAB (leaves/ExtraListRemove.cpp)
 void ExtraDataList::RemoveExtraDataByType() {
     SKD_FN(14016e9f0);
-    AutoLock_14016e9f0 lock((char*)&this->_lock);  // src: GUESS (medium) (guard over the list lock at +0x18)
-    ExtraPersistentCell* extraNode = (ExtraPersistentCell*)((BaseExtraList*)this)->GetExtraByType(0x19);  // src: GUESS (medium) (type-0x19 extra data node lookup)
-    if (extraNode != 0) ExtraDataList_RemoveExtra(this, extraNode, true);
+    ListWriteGuard14016e9f0 guard((char*)&this->_lock);
+    ExtraPersistentCell* entry = (ExtraPersistentCell*)((BaseExtraList*)this)->GetExtraByType(0x19);
+    if (entry)
+        ExtraDataList_RemoveExtra(this, entry, true);
 }
 // sub_14016f200  name: ExtraDataList::SetCellHfCollision  // src: FO4_PDB (?SetCellHfCollision@ExtraDataList@@QEAAXPEAVCellHfCollision@@@Z, matched within its source file (tools: small pool), confidence: medium: score 14.5, gap 6.6)
 // sub_14016f200 -- ExtraData set (type 1, smart-pointer payload at +0x18): under alloc tag 0x61 and the list

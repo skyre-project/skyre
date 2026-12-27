@@ -82,7 +82,7 @@ struct Opaque_1406a58b0_loc;
 
 // Opaque_1404634d0_mgr3: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1404634d0_mgr3;
-extern "C" char* BGSTopicSubtypeUnion_ctor(char* a);  // 1403ae540
+extern "C" char* BGSTopicSubtypeUnion_ctor(char* a) throw(...);  // 1403ae540
 extern "C" char DAT_1418ca2b0[];
 extern "C" bool sub_14018ff80(unsigned* handle, char** out);
 extern "C" void* sub_140449860(void);
@@ -317,24 +317,36 @@ struct Struct_1404640a0_ctx {
 static_assert(sizeof(Struct_1404640a0_ctx) == 0x28, "Struct_1404640a0_ctx layout");
 }
 
+namespace {
+// the constructor's parts: the vtable comes from the base, so the object is partly built when a member's ctor runs
+struct ExecStateBase140462e00 {
+    void* vtbl;
+    ExecStateBase140462e00() { vtbl = BGSProcedureDialogueActivateExecState_vftable; }
+    __declspec(noinline) ~ExecStateBase140462e00() { vtbl = BGSProcedureDialogueActivateExecState_vftable; }
+};
+struct ExecStateTopic140462e00 {
+    char bytes[0x10];
+    ExecStateTopic140462e00() { BGSTopicSubtypeUnion_ctor(bytes); }
+};
+struct ExecStateBody140462e00 : ExecStateBase140462e00 {
+    unsigned long long waitLocation, targetTriggerLocation, pathRequest;   // 08
+    unsigned int actorToSpeakToHandle;                                     // 20
+    float aiSocialTimerToWaitForEvent;                                     // 24
+    ExecStateTopic140462e00 topicSelection;                                // 28
+    unsigned long long dialogueExecState;                                  // 38
+    unsigned short headTrackTarget;                                        // 40
+    unsigned char scenePlaying;                                            // 42
+    ExecStateBody140462e00() : waitLocation(0), targetTriggerLocation(0), pathRequest(0), actorToSpeakToHandle(0),
+        aiSocialTimerToWaitForEvent(-1.0f), dialogueExecState(0), headTrackTarget(0), scenePlaying(0) {}
+};
+}
+
 // sub_140462e00  name: BGSProcedureDialogueActivateExecState::BGSProcedureDialogueActivateExecState  // src: FO4_PDB (BGSProcedureDialogueActivateExecState::BGSProcedureDialogueActivateExecState, vtref sim 0.83)
 // BGSProcedureDialogueActivateExecState ctor: init fields, construct sub-object at +0x28, return this.
+// body: MUDCRAB (skyrim/ai/BGSProcedureDialogueActivateExecState_462e00.cpp)
 BGSProcedureDialogueActivateExecState* BGSProcedureDialogueActivateExecState::Construct() {
     SKD_FN(140462e00);
-    try {
-        (*(void**)this) = BGSProcedureDialogueActivateExecState_vftable;
-        this->waitLocation = 0;
-        this->targetTriggerLocation = 0;
-        this->pathRequest = 0;
-        this->actorToSpeakToHandle = 0;
-        *(uint32_t*)&this->aiSocialTimerToWaitForEvent = 0xBF800000u;  // float -1.0f bit pattern
-        BGSTopicSubtypeUnion_ctor((char*)&this->topicSelection[0]);
-        this->dialogueExecState = 0;
-        *(uint16_t*)&this->headTrackTarget = 0;
-        this->scenePlaying = 0;
-    } catch (...) {
-        throw;
-    }
+    ((ExecStateBody140462e00*)this)->ExecStateBody140462e00::ExecStateBody140462e00();
     return this;
 }
 

@@ -197,33 +197,33 @@ void TESUseWeaponPackageData::LinkForm(TESForm* apOwner /* name src: FO4_PDB */)
 
 // sub_1404a1d00  name: TESUseWeaponPackageData::SaveGame  // src: LE_MAP (?SaveGame@TESUseWeaponPackageData@@UAEXPAVBGSSaveFormBuffer@@@Z, matched by vtable slot 0x4 of TESUseWeaponPackageData)
 // Serializes a fixed field layout of buf via sub_140639f00 and dispatches optional sub-objects at +8/+0x10.
-long long TESUseWeaponPackageData::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (high) */) {
+// body: MUDCRAB (unmapped/support/TESUseWeaponPackageData_4a1d00.cpp)
+void TESUseWeaponPackageData::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (high) */) {
     SKD_FN(1404a1d00);
-    F00 saveData = (F00)BGSSaveGameBuffer_SaveDataEndian;  // src: GUESS (medium)
+    typedef long long (*SaveField)(BGSSaveGameBuffer*, const void*, unsigned, unsigned, int);  // size, element width, flags
+    SaveField saveData = (SaveField)BGSSaveGameBuffer_SaveDataEndian;
     F0B saveRef = (F0B)BGSSaveGameBuffer_SaveFormID_39b00;  // src: GUESS (medium)
-    saveData((char*)buf, &this->alwaysHit, 1, 0);  // alwaysHit
-    saveData((char*)buf, &this->doNoDamage, 1, 0);  // doNoDamage
-    saveData((char*)buf, &this->crouch, 1, 0);  // crouch
-    saveData((char*)buf, &this->holdFire, 1, 0);  // holdFire
-    saveData((char*)buf, &this->volleyFire, 1, 0);  // volleyFire
-    saveData((char*)buf, &this->repeatFire, 1, 0);  // repeatFire
-    saveData((char*)buf, &this->burstCount, 2, 0);  // burstCount
-    saveData((char*)buf, &this->volleyShotsMin, 2, 0);  // volleyShotsMin
-    saveData((char*)buf, &this->volleyShotsMax, 2, 0);  // volleyShotsMax
-    saveData((char*)buf, &this->volleyWaitMin, 4, 0);  // volleyWaitMin
-    saveData((char*)buf, &this->volleyWaitMax, 4, 0);  // volleyWaitMax
+    saveData(buf, &this->alwaysHit, 1, 1, 0);
+    saveData(buf, &this->doNoDamage, 1, 1, 0);
+    saveData(buf, &this->crouch, 1, 1, 0);
+    saveData(buf, &this->holdFire, 1, 1, 0);
+    saveData(buf, &this->volleyFire, 1, 1, 0);
+    saveData(buf, &this->repeatFire, 1, 1, 0);
+    saveData(buf, &this->burstCount, 2, 2, 0);
+    saveData(buf, &this->volleyShotsMin, 2, 2, 0);
+    saveData(buf, &this->volleyShotsMax, 2, 2, 0);
+    saveData(buf, &this->volleyWaitMin, 4, 4, 0);
+    saveData(buf, &this->volleyWaitMax, 4, 4, 0);
     saveRef((char*)buf, (unsigned long long)this->weapon, 0);
-    // Presence flags are written before each optional sub-object.
     bool hasAttackTarget = this->attackTarget != nullptr;  // src: GUESS (medium)
-    saveData((char*)buf, &hasAttackTarget, 1, 0);
+    saveData(buf, &hasAttackTarget, 1, 1, 0);
     if (hasAttackTarget)
         PackageTarget_SaveGame(this->attackTarget, buf);
     bool hasTargetLocation = this->targetLocation != nullptr;  // src: GUESS (medium)
-    s64 ret = saveData((char*)buf, &hasTargetLocation, 1, 0);  // src: GUESS (medium)
+    saveData(buf, &hasTargetLocation, 1, 1, 0);
     if (hasTargetLocation) {
         this->targetLocation->SaveGame(buf);
     }
-    return ret;  // src: GUESS (low)
 }
 
 // sub_1404a1ec0  name: TESUseWeaponPackageData::LoadGame  // src: LE_MAP (?LoadGame@TESUseWeaponPackageData@@UAEXPAVBGSLoadFormBuffer@@@Z, matched by vtable slot 0x5 of TESUseWeaponPackageData)

@@ -57,34 +57,32 @@ NiCapsuleCapsuleIntersector* NiCapsuleCapsuleIntersector::Construct(void* first 
     return this;
 }
 
+namespace {
+struct Point140f45bb0 {
+    float x, y, z;
+    Point140f45bb0() {}
+    Point140f45bb0(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
+    Point140f45bb0(const Point140f45bb0& o) : x(o.x), y(o.y), z(o.z) {}
+    Point140f45bb0& operator+=(const Point140f45bb0& o) { x += o.x; y += o.y; z += o.z; return *this; }
+    Point140f45bb0 operator*(float f) const { return Point140f45bb0(x * f, y * f, z * f); }
+};
+// a segment given by one end and the step to the other
+struct Segment140f45bb0 {
+    Point140f45bb0 origin;
+    Point140f45bb0 direction;
+};
+}
+
 // sub_140f45bb0  name: NiCapsuleCapsuleIntersector::Pseudodistance  // src: FO4_PDB (NiCapsuleCapsuleIntersector::Pseudodistance, vtable sim 0.84)
 // sub_140f45bb0: builds two transformed 3-vectors from a1+0x40/+0x48 and a2/a3 scaled by a4, calls sub_140f46c30, returns result*[a1+0x50]-1.
+// body: MUDCRAB (unmapped/support/Query_f45bb0.cpp)
 float NiCapsuleCapsuleIntersector::Pseudodistance(float* dirA /* src: GUESS (low) */, float* dirB /* src: GUESS (low) */, float scale /* src: GUESS (medium) */) {
     SKD_FN(140f45bb0);
-    NiCapsuleBV* capsuleA = this->capsule0;  // src: GUESS (medium)
-    NiCapsuleBV* capsuleB = this->capsule1;  // src: GUESS (medium)
-    float segA[6];  // src: GUESS (low)
-    float segB[6];  // src: GUESS (low)
-    // capsule fields 0x24..0x38 hold the two 3-vector endpoints
-    segA[0] = capsuleA->capsuleOrigin.x;
-    segA[1] = capsuleA->capsuleOrigin.y;
-    segA[2] = capsuleA->capsuleOrigin.z;
-    segA[3] = capsuleA->capsuleDirection.x;
-    segA[4] = capsuleA->capsuleDirection.y;
-    segA[5] = capsuleA->capsuleDirection.z;
-    segB[0] = capsuleB->capsuleOrigin.x;
-    segB[1] = capsuleB->capsuleOrigin.y;
-    segB[2] = capsuleB->capsuleOrigin.z;
-    segB[3] = capsuleB->capsuleDirection.x;
-    segB[4] = capsuleB->capsuleDirection.y;
-    segB[5] = capsuleB->capsuleDirection.z;
-    segA[0] = scale * dirA[0] + segA[0];
-    segA[1] = scale * dirA[1] + segA[1];
-    segA[2] = scale * dirA[2] + segA[2];
-    segB[0] = scale * dirB[0] + segB[0];
-    segB[1] = scale * dirB[1] + segB[1];
-    segB[2] = scale * dirB[2] + segB[2];
-    float sepDist = NiSqrDistance_Compute_46c30(segA, segB, &this->parameter0, ((Struct_140f45bb0_this*)this)->unk58);  // src: GUESS (low)
+    Segment140f45bb0 one = *(const Segment140f45bb0*)&this->capsule0->capsuleOrigin;
+    Segment140f45bb0 two = *(const Segment140f45bb0*)&this->capsule1->capsuleOrigin;
+    one.origin += *(const Point140f45bb0*)dirA * scale;
+    two.origin += *(const Point140f45bb0*)dirB * scale;
+    float sepDist = NiSqrDistance_Compute_46c30(&one, &two, &this->parameter0, ((Struct_140f45bb0_this*)this)->unk58);  // src: GUESS (low)
     return sepDist * this->invRadiusSumSqr - 1.0f;
 }
 

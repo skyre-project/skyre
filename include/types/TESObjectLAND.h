@@ -158,7 +158,7 @@ struct TESObjectLAND : public TESForm, public TESChildCell {
     SKD_METHOD float GetWorldCellX();                   // sub_1402ad160
     SKD_METHOD float GetWorldCellY();                   // sub_1402ad1c0
     SKD_METHOD void SetCell(TESObjectCELL* obj);        // sub_1402ad240
-    SKD_METHOD char CreateLandscape();                  // sub_1402b2a80
+    __declspec(noinline) char CreateLandscape();                  // sub_1402b2a80
     SKD_METHOD void UpdateCullState();                  // sub_1402aee30
     SKD_METHOD bool GetLandColor(const clib::NiPoint3* position /* src: GUESS (high) */, clib::NiColorA* result /* src: GUESS (high) */);             // sub_1402b09e0
     SKD_METHOD bool VertexInRect(int* rect /* src: GUESS (medium) */, float* point /* src: GUESS (medium) */); // sub_1402b24d0

@@ -1271,7 +1271,7 @@ struct Actor : public TESObjectREFR, public MagicTarget, public ActorValueOwner,
     SKD_METHOD int GetActorAggression();                // sub_14069d160
     SKD_METHOD int GetActorConfidence();                // sub_14069d1c0
     SKD_METHOD void AddRemoveRelationsonOwnershipFactionsToPlayer(bool useFirstSink /* src: GUESS (low) */, int arg3 /* src: GUESS (low) */); // sub_14069d1f0
-    SKD_METHOD unsigned long long AddBackCrime(Struct_14069dbd0* item /* src: GUESS (medium) */);  // sub_14069dbd0
+    SKD_METHOD void AddBackCrime(Struct_14069dbd0* item /* src: GUESS (medium) */);  // sub_14069dbd0
     SKD_METHOD void QueueEquipObject(TESBoundObject* node /* src: GUESS (medium) */, void* ctx__p); // sub_14069dce0
     SKD_METHOD void QueueUnequipObject(TESBoundObject* payload1 /* src: GUESS (low) */, ActorEquipCache* payload2 /* src: GUESS (low) */);  // sub_14069ddc0
     SKD_METHOD void ProcessDamageImpacts();             // sub_14069f7b0

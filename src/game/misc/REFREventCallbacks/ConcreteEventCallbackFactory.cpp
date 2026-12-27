@@ -69,9 +69,9 @@ extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 extern "C" char DAT_141858b80[];
 extern "C" char DAT_141858bc0[];
-extern "C" void REFREventCallbacks_IEventCallbackFactory_UnregisterFactory(ConcreteEventCallbackFactory* node);  // 1402feb00
-extern "C" void REFREventCallbacks_IEventCallbackFactory_dtor(void** a);  // 1402fe9d0
-extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
+extern "C" void REFREventCallbacks_IEventCallbackFactory_UnregisterFactory(ConcreteEventCallbackFactory* node) throw(...);  // 1402feb00
+extern "C" void REFREventCallbacks_IEventCallbackFactory_dtor(void** a) throw(...);  // 1402fe9d0
+extern "C" void operator_delete_sized(void* block, unsigned int size) throw(...);  // 1415a743c
 extern "C" char DAT_1418598e0[];
 extern "C" char DAT_141859928[];
 extern "C" char DAT_141859b68[];
@@ -127,21 +127,32 @@ void ConcreteEventCallbackFactory::SetNext_SceneResultsCallBack(void* obj /* src
     this->next = obj;
 }
 
+namespace {
+// REFREventCallbacks::IEventCallbackFactory as a factory's destructor sees it; src: SHAPE
+struct EventCallbackFactoryBase {
+    void* vtbl;
+    ~EventCallbackFactoryBase() { REFREventCallbacks_IEventCallbackFactory_dtor((void**)this); }
+    static void operator delete(void* p, size_t size) { operator_delete_sized(p, (unsigned int)size); }
+};
+}
+namespace {
+struct SceneResultsCallBackFactory : EventCallbackFactoryBase {
+    ~SceneResultsCallBackFactory() {
+        vtbl = REFREventCallbacks_ConcreteEventCallbackFactory_SceneResultsCallBack_vftable;
+        REFREventCallbacks_IEventCallbackFactory_UnregisterFactory((ConcreteEventCallbackFactory*)this);
+    }
+};
+}
+
 // sub_1403a5f70  name: REFREventCallbacks::ConcreteEventCallbackFactory<`anonymous namespace'::SceneResultsCallBack>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of REFREventCallbacks::IEventCallbackFactory; the LE vtable of the class has the same number of slots and this function there; 1 of 1 other sourced functions in this slot have the name)
 // sub_1403a5f70: ConcreteEventCallbackFactory<SceneResultsCallBack> dtor (sets vtable, runs base/member dtors, optional sized delete 0x60)
+// body: MUDCRAB (leaves/EventFactoryDeletingDtor.cpp)
 ConcreteEventCallbackFactory* ConcreteEventCallbackFactory::DeletingDtor_SceneResultsCallBack(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1403a5f70);
-    try {
-        *(char**)this = REFREventCallbacks_ConcreteEventCallbackFactory_SceneResultsCallBack_vftable;
-        REFREventCallbacks_IEventCallbackFactory_UnregisterFactory(this);  // src: GUESS (low)
-        REFREventCallbacks_IEventCallbackFactory_dtor((void**)this);  // src: GUESS (low)
-        // bit 0 of flags requests the sized delete of the object
-        if (flags & 1)
-            operator_delete_sized(this, 0x60);
-    } catch (...) {
-        throw;
-    }
-    return this;  // src: GUESS (low)
+    ((SceneResultsCallBackFactory*)this)->~SceneResultsCallBackFactory();
+    if (flags & 1)
+        SceneResultsCallBackFactory::operator delete(this, 0x60);
+    return this;
 }
 
 // sub_1403acca0  name: REFREventCallbacks::ConcreteEventCallbackFactory<`anonymous namespace'::SceneActionResultsCallBack>::Create  // src: LE_MAP (by vtable slot, confidence: high: slot 0x1 of REFREventCallbacks::IEventCallbackFactory; the LE vtable of the class has the same number of slots and this function there)
@@ -197,20 +208,24 @@ long long ConcreteEventCallbackFactory::SetNext(char* obj /* src: GUESS (low) */
     return vfuncResult;  // src: GUESS (low)
 }
 
+namespace {
+struct SceneActionResultsCallBackFactory : EventCallbackFactoryBase {
+    ~SceneActionResultsCallBackFactory() {
+        vtbl = REFREventCallbacks_ConcreteEventCallbackFactory_SceneActionResultsCallBack_vftable;
+        REFREventCallbacks_IEventCallbackFactory_UnregisterFactory((ConcreteEventCallbackFactory*)this);
+    }
+};
+}
+
 // sub_1403acdd0  name: REFREventCallbacks::ConcreteEventCallbackFactory<`anonymous namespace'::SceneActionResultsCallBack>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of REFREventCallbacks::IEventCallbackFactory; the LE vtable of the class has the same number of slots and this function there; 1 of 1 other sourced functions in this slot have the name)
 // sub_1403acdd0: scalar deleting dtor (vtable 0x141859928, dtors 0x1402feb00/0x1402fe9d0, free 0x60 if a2&1)
+// body: MUDCRAB (leaves/EventFactoryDeletingDtor.cpp)
 ConcreteEventCallbackFactory* ConcreteEventCallbackFactory::DeletingDtor_SceneActionResultsCallBack(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1403acdd0);
-    try {
-        *((void**)this) = REFREventCallbacks_ConcreteEventCallbackFactory_SceneActionResultsCallBack_vftable;
-        REFREventCallbacks_IEventCallbackFactory_UnregisterFactory(this);  // src: GUESS (low)
-        REFREventCallbacks_IEventCallbackFactory_dtor((void**)this);  // src: GUESS (low)
-        if (flags & 1)
-            operator_delete_sized(this, 0x60);
-    } catch (...) {
-        throw;
-    }
-    return this;  // src: GUESS (low)
+    ((SceneActionResultsCallBackFactory*)this)->~SceneActionResultsCallBackFactory();
+    if (flags & 1)
+        SceneActionResultsCallBackFactory::operator delete(this, 0x60);
+    return this;
 }
 
 // sub_1403ad9a0  name: REFREventCallbacks::ConcreteEventCallbackFactory<`anonymous namespace'::ScenePhaseResultsCallBack>::Create  // src: LE_MAP (by vtable slot, confidence: high: slot 0x1 of REFREventCallbacks::IEventCallbackFactory; the LE vtable of the class has the same number of slots and this function there)
@@ -265,18 +280,24 @@ void ConcreteEventCallbackFactory::SetNext_SceneActionResultsCallBack(void* obj 
     this->next = obj;
 }
 
+namespace {
+struct ScenePhaseResultsCallBackFactory : EventCallbackFactoryBase {
+    ~ScenePhaseResultsCallBackFactory() {
+        vtbl = REFREventCallbacks_ConcreteEventCallbackFactory_ScenePhaseResultsCallBack_vftable;
+        REFREventCallbacks_IEventCallbackFactory_UnregisterFactory((ConcreteEventCallbackFactory*)this);
+    }
+};
+}
+
 // sub_1403adad0  name: REFREventCallbacks::ConcreteEventCallbackFactory<`anonymous namespace'::ScenePhaseResultsCallBack>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of REFREventCallbacks::IEventCallbackFactory; the LE vtable of the class has the same number of slots and this function there; 1 of 1 other sourced functions in this slot have the name)
 // sub_1403adad0: ScenePhaseResultsCallBack factory teardown (set vtable, base/member dtors, optional sized free, return this)
+// body: MUDCRAB (leaves/EventFactoryDeletingDtor.cpp)
 ConcreteEventCallbackFactory* ConcreteEventCallbackFactory::DeletingDtor_ScenePhaseResultsCallBack(unsigned int freeSelf /* src: GUESS (medium) */) {
     SKD_FN(1403adad0);
-    // Reset the vtable first so the base and member teardown run against this class.
-    *(void**)this = REFREventCallbacks_ConcreteEventCallbackFactory_ScenePhaseResultsCallBack_vftable;
-    REFREventCallbacks_IEventCallbackFactory_UnregisterFactory(this);  // src: GUESS (low)
-    REFREventCallbacks_IEventCallbackFactory_dtor((void**)this);  // src: GUESS (low)
-    // Bit 0 of the flag means the object was heap-allocated; free it with its 0x60-byte size.
-    if ((freeSelf & 1) != 0)
-        operator_delete_sized(this, 0x60);
-    return this;  // src: GUESS (low)
+    ((ScenePhaseResultsCallBackFactory*)this)->~ScenePhaseResultsCallBackFactory();
+    if (freeSelf & 1)
+        ScenePhaseResultsCallBackFactory::operator delete(this, 0x60);
+    return this;
 }
 
 // sub_1403e13b0  name: REFREventCallbacks::ConcreteEventCallbackFactory<`anonymous namespace'::StageItemFinishedCallback>::Create  // src: LE_MAP (by vtable slot, confidence: high: slot 0x1 of REFREventCallbacks::IEventCallbackFactory; the LE vtable of the class has the same number of slots and this function there)
@@ -329,17 +350,24 @@ void* ConcreteEventCallbackFactory::SetNext_StageItemFinishedCallback(void* obj 
     return result;
 }
 
+namespace {
+struct StageItemFinishedCallbackFactory : EventCallbackFactoryBase {
+    ~StageItemFinishedCallbackFactory() {
+        vtbl = REFREventCallbacks_ConcreteEventCallbackFactory_StageItemFinishedCallback_vftable;
+        REFREventCallbacks_IEventCallbackFactory_UnregisterFactory((ConcreteEventCallbackFactory*)this);
+    }
+};
+}
+
 // sub_1403e14e0  name: REFREventCallbacks::ConcreteEventCallbackFactory<`anonymous namespace'::StageItemFinishedCallback>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of REFREventCallbacks::IEventCallbackFactory; the LE vtable of the class has the same number of slots and this function there; 1 of 1 other sourced functions in this slot have the name)
 // Scalar deleting dtor: set vtable, run base/member dtors, optional sized delete (0x60) when flag bit0 set.
+// body: MUDCRAB (leaves/EventFactoryDeletingDtor.cpp)
 ConcreteEventCallbackFactory* ConcreteEventCallbackFactory::DeletingDtor_StageItemFinishedCallback(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1403e14e0);
-    *(void**)this = REFREventCallbacks_ConcreteEventCallbackFactory_StageItemFinishedCallback_vftable;
-    REFREventCallbacks_IEventCallbackFactory_UnregisterFactory(this);  // src: GUESS (low)
-    REFREventCallbacks_IEventCallbackFactory_dtor((void**)this);  // src: GUESS (low)
-    // bit0 = delete-this flag; 0x60 is the object's allocation size
+    ((StageItemFinishedCallbackFactory*)this)->~StageItemFinishedCallbackFactory();
     if (flags & 1)
-        operator_delete_sized(this, 0x60);
-    return this;  // src: GUESS (low)
+        StageItemFinishedCallbackFactory::operator delete(this, 0x60);
+    return this;
 }
 
 // sub_1403f0e80  name: REFREventCallbacks::ConcreteEventCallbackFactory<`anonymous namespace'::TopicResultCallBack>::Create  // src: LE_MAP (by vtable slot, confidence: high: slot 0x1 of REFREventCallbacks::IEventCallbackFactory; the LE vtable of the class has the same number of slots and this function there)
@@ -394,19 +422,22 @@ long long ConcreteEventCallbackFactory::SetNext_TopicResultCallBack(void* replac
     return result;
 }
 
+namespace {
+struct TopicResultCallBackFactory : EventCallbackFactoryBase {
+    ~TopicResultCallBackFactory() {
+        vtbl = REFREventCallbacks_ConcreteEventCallbackFactory_TopicResultCallBack_vftable;
+        REFREventCallbacks_IEventCallbackFactory_UnregisterFactory((ConcreteEventCallbackFactory*)this);
+    }
+};
+}
+
 // sub_1403f0fb0  name: REFREventCallbacks::ConcreteEventCallbackFactory<`anonymous namespace'::TopicResultCallBack>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of REFREventCallbacks::IEventCallbackFactory; the LE vtable of the class has the same number of slots and this function there; 1 of 1 other sourced functions in this slot have the name)
 // sub_1403f0fb0: REFREventCallbacks TopicResultCallBack factory dtor; optional sized delete (0x60) when flag bit0 set.
+// body: MUDCRAB (leaves/EventFactoryDeletingDtor.cpp)
 ConcreteEventCallbackFactory* ConcreteEventCallbackFactory::DeletingDtor_TopicResultCallBack(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1403f0fb0);
-    try {
-        *((void**)this) = REFREventCallbacks_ConcreteEventCallbackFactory_TopicResultCallBack_vftable;
-        REFREventCallbacks_IEventCallbackFactory_UnregisterFactory(this);  // src: GUESS (low)
-        REFREventCallbacks_IEventCallbackFactory_dtor((void**)this);  // src: GUESS (low)
-        // bit0 requests freeing the object with its size (0x60)
-        if (flags & 1)
-            operator_delete_sized(this, 0x60);
-    } catch (...) {
-        throw;
-    }
-    return this;  // src: GUESS (low)
+    ((TopicResultCallBackFactory*)this)->~TopicResultCallBackFactory();
+    if (flags & 1)
+        TopicResultCallBackFactory::operator delete(this, 0x60);
+    return this;
 }

@@ -179,34 +179,37 @@ inline void release(char* obj /* src: GUESS (medium) */) {
 }
 }
 
-// sub_14098aae0  name: UI3DSceneManager::AttachChild  // src: COMMONLIB (CommonLibSSE-po3)
-// Recursive owner-thread lock at a1+0x28 wrapping a virtual dispatch on a1->sub[a3-1].
-unsigned UI3DSceneManager::AttachChild(NiAVObject* child /* src: GUESS (low) */, int slot /* src: GUESS (medium) */) {
-    SKD_FN(14098aae0);
-    // widened for the 8-byte pointer-array index
-    s64 slotIndex = slot;  // src: GUESS (medium)
-    Struct_14098aae0_guard* guard;  // src: GUESS (medium)
-    BSAutoLock_BSSpinLock_ctor((void**)&guard, (volatile unsigned long*)&this->lock);
-    unsigned result = slot - 1;  // src: GUESS (low)
-    if ((unsigned)(slot - 1) <= 6) {
-        NiNode* obj = this->menuObjects[slotIndex];  // src: GUESS (medium)
-        result = ((unsigned (*)(void*, void*, bool))(*(const NiNode_vtbl**)(obj))->AttachChild)(obj, child, true);
-    }
-    Struct_14098aae0_guard* owner = guard;  // src: GUESS (medium)
-    if (owner) {
-        _mm_lfence();
-        result = GetCurrentThreadId();
-        if ((unsigned long)owner->unk00 == result) {
-            if ((unsigned long)owner->unk04 == 1) {
-                owner->unk00 = 0;
-                _mm_mfence();
-                return _InterlockedCompareExchange((volatile long*)&owner->unk04, 0, 1);
-            } else {
-                _InterlockedDecrement((volatile long*)&owner->unk04);
+namespace {
+// holds a BSSpinLock for the scope; the unlock is inlined at the end of it
+struct SceneSpinLockGuard {
+    Struct_14098aae0_guard* lock;
+    SceneSpinLockGuard(void* target) { ((void (*)(void*, void*))BSAutoLock_BSSpinLock_ctor)(this, target); }
+    ~SceneSpinLockGuard() {
+        Struct_14098aae0_guard* owner = lock;
+        if (owner) {
+            _mm_lfence();
+            if ((unsigned long)owner->unk00 == GetCurrentThreadId()) {
+                if (owner->unk04 == 1) {
+                    owner->unk00 = 0;
+                    _mm_mfence();
+                    _InterlockedCompareExchange((volatile long*)&owner->unk04, 0, 1);
+                } else {
+                    _InterlockedDecrement((volatile long*)&owner->unk04);
+                }
             }
         }
     }
-    return result;
+};
+}
+
+// sub_14098aae0  name: UI3DSceneManager::AttachChild  // src: COMMONLIB (CommonLibSSE-po3)
+// Recursive owner-thread lock at a1+0x28 wrapping a virtual dispatch on a1->sub[a3-1].
+// body: MUDCRAB (skyrim/interface/UI3DSceneManager_98aae0.cpp)
+void UI3DSceneManager::AttachChild(NiAVObject* child /* src: GUESS (low) */, int slot /* src: GUESS (medium) */) {
+    SKD_FN(14098aae0);
+    SceneSpinLockGuard guard(&this->lock);
+    if ((unsigned)(slot - 1) <= 6)
+        this->menuObjects[slot]->AttachChild(child, true);
 }
 
 // sub_14098abb0  name: UI3DSceneManager::DetachChild  // src: COMMONLIB (CommonLibSSE-po3)
@@ -381,32 +384,16 @@ void UI3DSceneManager::Destruct_140989240() {
 
 // sub_14098ac60  name: UI3DSceneManager::DetachChild  // src: LE_MAP (matched by hand, confidence: medium: object order, body, callers; UI3DSceneManager::DetachChild: takes a node out of the scene with the given number under the lock; the inventory's 3D item is removed with it)
 // Calls a guard-acquire helper, dispatches a vtable call on a[a3], then releases a recursive thread-owned lock.
-unsigned long UI3DSceneManager::DetachChild_14098ac60(NiNode* node /* src: GUESS (medium) */, int slot /* src: GUESS (medium) */) {
+// body: MUDCRAB (skyrim/interface/UI3DSceneManager_98ac60.cpp)
+void UI3DSceneManager::DetachChild_14098ac60(NiNode* node /* src: GUESS (medium) */, int slot /* src: GUESS (medium) */) {
     SKD_FN(14098ac60);
-    Struct_14098ac60_guard* guard;  // src: GUESS (high) (filled by the BSAutoLock helper)
-    ((void* (*)(void* guard, void* lock))BSAutoLock_BSSpinLock_ctor)(&guard, &this->lock);
+    SceneSpinLockGuard guard(&this->lock);
     ((void (*)(NiAVObject* a))sub_141516f70)(node);
-    DWORD ret = slot - 1;  // src: GUESS (low)
     if ((unsigned)(slot - 1) <= 6) {
         // slot 1-7 selects menuObjects[slot]
         NiNode* obj = this->menuObjects[slot];
-        ret = ((DWORD(*)(void*, void*))(*(const NiNode_vtbl**)(obj))->DetachChild2)(obj, node);
+        ((void (*)(void*, void*))(*(const NiNode_vtbl**)(obj))->DetachChild2)(obj, node);
     }
-    Struct_14098ac60_guard* t = guard;
-    if (t) {
-        _mm_lfence();
-        ret = GetCurrentThreadId();
-        if (*(volatile DWORD*)&t->unk00 == ret) {
-            if (*(volatile long*)&t->unk04 == 1) {
-                t->unk00 = 0;
-                _mm_mfence();
-                return _InterlockedCompareExchange((volatile long*)&t->unk04, 0, 1);
-            } else {
-                _InterlockedDecrement((volatile long*)&t->unk04);
-            }
-        }
-    }
-    return ret;  // src: GUESS (low)
 }
 
 // sub_14098afe0  name: UI3DSceneManager::RestoreCamera  // src: FO4_PDB (order: between 1409894d0 and 14098b1d0; bytes partly alike, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 340, here 229)

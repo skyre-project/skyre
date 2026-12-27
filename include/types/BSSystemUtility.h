@@ -42,7 +42,7 @@ struct BSSystemUtility {
     virtual void vf2();                                 // slot 002  signature unknown
     virtual void Unk_03();                              // slot 003  signature unknown
     virtual void DoInitialize();                        // slot 004
-    virtual int Unk_05();                               // slot 005  signature: slot_sigs.csv (sigunify)
+    virtual void Unk_05();                               // slot 005  signature: slot_sigs.csv (sigunify)
     virtual void DoUpdate();                            // slot 006
     virtual void Unk_07();                              // slot 007  signature unknown
     virtual void DoGetUserName(char* buffer, uint64_t size); // slot 008
@@ -54,7 +54,7 @@ struct BSSystemUtility {
     virtual int Unk_0E(char* buffer, unsigned long size); // slot 00E  signature: slot_sigs.csv (sigunify)
     virtual void Unk_0F();                              // slot 00F  signature unknown
     virtual void DoAuthenticateUser();                  // slot 010
-    virtual void* Unk_11();                             // slot 011  signature: slot_sigs.csv (sigunify)
+    virtual void Unk_11();                             // slot 011  signature: slot_sigs.csv (sigunify)
     virtual void Unk_12();                              // slot 012  signature unknown
     virtual bool vf13();                                // slot 013  signature: slot_sigs.csv (VCR2 GUESS: 1 raw call site(s) agree (arity, argument kinds); 2 retail implementation(s) read no more)
 

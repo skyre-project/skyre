@@ -2,97 +2,109 @@
 // sub_140436c10 -- hash-table grow/rehash (BSTScatterTable-style, 0x18-byte entries {key[2], next@+0x10}): allocate a table of 2x capacity (8 min), then re-insert every occupied old entry (collision-chain relocate), and free the old table.
 #include "types/MemoryManager.h"
 #include "types/_nested.h"
-#include "alloc_tag_vslot_path_helpers.h"
+#include <stdint.h>
+#include <string.h>
 #include "global_names.h"  // global names
-extern "C" unsigned long long BSCRC32_CRC_8Bytes(void*, unsigned long long);  // 140ce25f0
-extern "C" __declspec(dllimport) int* __cdecl _errno(void);
-extern "C" __declspec(dllimport) void __cdecl _invalid_parameter_noinfo(void);
+
+struct MemoryManager;
+extern "C" MemoryManager DAT_14369a810;
+extern "C" volatile int DAT_14369ac98;
+
+extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
+extern "C" unsigned long long BSCRC32_CRC_8Bytes(void* out, unsigned long long key);  // 140ce25f0
+
 namespace {
-struct E {
-    long long a, b;
-    E* next;
+
+struct Entry {
+    uint64_t key;
+    uint64_t value;
+    Entry* next;
 };
+
+}  // namespace
+
+static __forceinline void InitMemoryManager() {
+    if (*(int*)&MemoryManager_Instance_uiinitFence != 2)
+        MemoryManager_Instance_cbuffer.OneTimeInit((int*)&MemoryManager_Instance_uiinitFence);
 }
-extern "C" void sub_140436c10(clib::BSTScatterTableBody* self) {
-    int oldCap = self->capacity;  // src: GUESS (high)
-    E* old = (E*)self->entries;  // src: GUESS (high)
-    unsigned n = (unsigned)oldCap * 2;  // src: GUESS (medium)
-    if (oldCap == 0) n = 8;
-    if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    E* tbl = (E*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, (unsigned long long)n * 0x18, 0, false);  // src: GUESS (medium)
-    self->entries = tbl;
-    self->capacity = n;
-    self->free = n;
-    self->good = n;
-    if (tbl && n) {
-        E* q = tbl;  // src: GUESS (medium)
-        unsigned k = n;  // src: GUESS (medium)
+
+// an empty slot, searched backwards from the last one taken
+static __forceinline Entry* GetNewEntry(clib::BSTScatterTableBody* table, Entry* entries) {
+    Entry* entry = nullptr;
+    const unsigned freeCount = table->free;
+    if (freeCount) {
+        const unsigned mask = table->capacity - 1;
         do {
-            q->next = 0;
-            ++q;
-            --k;
-        } while (k);
+            table->good = (table->good - 1) & mask;
+            Entry* candidate = &entries[table->good];
+            if (!candidate->next)
+                entry = candidate;
+        } while (!entry);
+        table->free = freeCount - 1;
     }
-    if (old) {
-        E* p = old;  // src: GUESS (medium)
-        while (oldCap != 0) {
-            --oldCap;
-            if (p->next != 0) {
-                unsigned h;  // src: GUESS (medium)
-                BSCRC32_CRC_8Bytes(&h, p->a);
-                E* t = (E*)self->entries;  // src: GUESS (medium)
-                if (t) {
-                    unsigned mask = self->capacity - 1;  // src: GUESS (medium)
-                    E* slot = &t[mask & h];  // src: GUESS (medium)
-                    if (slot->next == 0) {
-                        *slot = *p;
-                        slot->next = (E*)self->sentinel;
-                        self->free = self->free - 1;
+    return entry;
+}
+
+// body: MUDCRAB (unmapped/support/FreeFunction_436c10.cpp)
+extern "C" void sub_140436c10(clib::BSTScatterTableBody* self) {
+    unsigned oldCapacity = self->capacity;
+    Entry* oldEntries = (Entry*)self->entries;
+    const unsigned newCapacity = oldCapacity ? (oldCapacity * 2) : 8;
+
+    InitMemoryManager();
+    Entry* newEntries = (Entry*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sizeof(Entry) * newCapacity, 0, false);
+
+    self->entries = newEntries;
+    self->capacity = newCapacity;
+    self->free = newCapacity;
+    self->good = newCapacity;
+
+    // every bucket starts empty
+    if (newEntries) {
+        Entry* entry = newEntries;
+        for (unsigned i = newCapacity; i != 0; --i) {
+            entry->next = nullptr;
+            ++entry;
+        }
+    }
+
+    if (oldEntries) {
+        Entry* old = oldEntries;
+        while (oldCapacity--) {
+            if (old->next) {
+                unsigned hash;
+                BSCRC32_CRC_8Bytes(&hash, old->key);
+                Entry* entries = (Entry*)self->entries;
+                if (entries) {
+                    Entry* target = &entries[hash & (self->capacity - 1)];
+                    if (!target->next) {
+                        memcpy_s(target, sizeof(Entry), old, sizeof(Entry));
+                        target->next = (Entry*)self->sentinel;
+                        --self->free;
                     } else {
-                        E* fs = 0;  // src: GUESS (medium)
-                        if (self->free != 0) {
-                            unsigned idx = self->good;  // src: GUESS (low)
-                            E* prevc = 0;  // src: GUESS (low)
-                            do {
-                                idx = (idx - 1) & mask;
-                                self->good = idx;
-                                fs = &t[idx];
-                                if (fs->next != 0) fs = prevc;
-                                prevc = fs;
-                            } while (fs == 0);
-                            self->free = self->free - 1;
-                        }
-                        unsigned h2;  // src: GUESS (medium)
-                        BSCRC32_CRC_8Bytes(&h2, slot->a);
-                        E* home = &t[(self->capacity - 1) & h2];  // src: GUESS (medium)
-                        if (slot == home) {
-                            if (fs == 0) {
-                                *_errno() = 0x16;
-                                _invalid_parameter_noinfo();
-                            } else {
-                                *fs = *p;
-                            }
-                            fs->next = slot->next;
-                            slot->next = fs;
+                        Entry* spare = GetNewEntry(self, entries);
+                        unsigned targetHash;
+                        BSCRC32_CRC_8Bytes(&targetHash, target->key);
+                        Entry* home = &entries[targetHash & (self->capacity - 1)];
+                        if (target == home) {
+                            memcpy_s(spare, sizeof(Entry), old, sizeof(Entry));
+                            spare->next = target->next;
+                            target->next = spare;
                         } else {
-                            E* prev = home;  // src: GUESS (low)
-                            for (E* c = home->next; c != slot; c = c->next) prev = c;  // src: GUESS (low)
-                            if (fs == 0) {
-                                *_errno() = 0x16;
-                                _invalid_parameter_noinfo();
-                            } else {
-                                *fs = *slot;
-                            }
-                            prev->next = fs;
-                            *slot = *p;
-                            slot->next = (E*)self->sentinel;
+                            Entry* previous = home;
+                            while (previous->next != target)
+                                previous = previous->next;
+                            memcpy_s(spare, sizeof(Entry), target, sizeof(Entry));
+                            previous->next = spare;
+                            memcpy_s(target, sizeof(Entry), old, sizeof(Entry));
+                            target->next = (Entry*)self->sentinel;
                         }
                     }
                 }
             }
-            ++p;
+            ++old;
         }
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(old, false);
+        InitMemoryManager();
+        MemoryManager_Instance_cbuffer.Deallocate(oldEntries, false);
     }
 }

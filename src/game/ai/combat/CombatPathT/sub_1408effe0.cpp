@@ -11,34 +11,28 @@ extern "C" __declspec(thread) int boot_tls2a08;  // _Init_thread_epoch
 extern "C" char DAT_141954448[];
 extern "C" char DAT_141969270[];
 
-extern "C" unsigned BSCRC32_Hash(const char* s);  // 140854f50
+extern "C" unsigned BSCRC32_Hash(const char* s) throw(...);  // 140854f50
 extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
 extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
 
-extern "C" unsigned sub_1408effe0(void) {
-    try {
-        int* tlsEpoch = &boot_tls2a08;  // src: GUESS (medium) thread-local init epoch
-        // Fast path: static already initialised for this epoch.
-        if (CombatPathT_GetObjectType_effe0_guard_2 <= *tlsEpoch)
-            return (unsigned)g_CombatPathT_GetObjectType_effe0_int;
-        crt_Init_thread_header(&CombatPathT_GetObjectType_effe0_guard_2);
-        if (CombatPathT_GetObjectType_effe0_guard_2 != -1)
-            return (unsigned)g_CombatPathT_GetObjectType_effe0_int;
-        // Nested function-local static, initialised under its own guard.
-        if (CombatPathT_GetObjectType_effe0_guard > *tlsEpoch) {
-            crt_Init_thread_header(&CombatPathT_GetObjectType_effe0_guard);
-            if (CombatPathT_GetObjectType_effe0_guard == -1) {
-                CombatPathT_GetObjectType_effe0_static_int = (int)BSCRC32_Hash(str_CombatPathRequestLanding);
-                crt_Init_thread_footer(&CombatPathT_GetObjectType_effe0_guard);
-            }
-        }
-        unsigned innerHash = (unsigned)CombatPathT_GetObjectType_effe0_static_int;  // src: GUESS (medium) nested static value
-        unsigned hash = BSCRC32_Hash(str_CombatPathT);  // src: GUESS (medium) hash of "CombatPathT"
-        hash ^= CombatPathT::GetDestinationLocationHash();
-        g_CombatPathT_GetObjectType_effe0_int = (int)(hash ^ innerHash);
-        crt_Init_thread_footer(&CombatPathT_GetObjectType_effe0_guard_2);
-        return (unsigned)g_CombatPathT_GetObjectType_effe0_int;
-    } catch (...) {
-        throw;
-    }
+namespace {
+// the type id of a path: "CombatPathT", the destination type's id and the request's name
+inline unsigned CombatTypeId_8effe0(unsigned nameHash) {
+    unsigned id = BSCRC32_Hash(str_CombatPathT);
+    id ^= CombatPathT::GetDestinationLocationHash();
+    return id ^ nameHash;
+}
+inline unsigned RequestNameHash_8effe0() {
+    static const unsigned hash = BSCRC32_Hash(str_CombatPathRequestLanding);
+    return hash;
+}
+inline unsigned Compute_1408effe0() {
+    return CombatTypeId_8effe0(RequestNameHash_8effe0());
+}
+}
+
+// body: MUDCRAB (skyrim/ai/combat/FreeFunction_8efe00.cpp)
+extern "C" unsigned sub_1408effe0(void) throw(...) {
+    static const unsigned id = Compute_1408effe0();
+    return id;
 }

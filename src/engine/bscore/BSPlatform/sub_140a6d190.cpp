@@ -7,7 +7,7 @@
 // Opaque_140a6d190_srcRec: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140a6d190_srcRec;
 struct Rec {
-    char d[0x38];
+    char d[0x28];
 };
 extern "C" void* BSPlatform_ContentId_ContentId_Copy(void* dst, const void* src);  // 140584b00
 extern "C" void* BSPlatform_FindEntryByNameAndKey(void* a, void* b);  // 140a6ff20

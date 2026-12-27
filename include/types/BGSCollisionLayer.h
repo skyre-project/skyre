@@ -111,7 +111,7 @@ struct BGSCollisionLayer : public TESForm, public TESDescription {
     SKD_METHOD BGSCollisionLayer* DeletingDtor(unsigned int a2);       // sub_14031ae40
     SKD_METHOD void ReleaseData();                      // sub_14031acb0
     SKD_METHOD void Destruct();                         // sub_14031a370
-    SKD_METHOD void ReleaseEntries();                   // sub_14031ad00
+    __declspec(noinline) void ReleaseEntries() noexcept;       // sub_14031ad00
 };
 
 static_assert(sizeof(BGSCollisionLayer) == 0x60, "BGSCollisionLayer layout");

@@ -97,7 +97,7 @@ static_assert(sizeof(Struct_1402d2660_ctx) == 0x18, "Struct_1402d2660_ctx layout
 struct IAllocatorFunctor;
 
 extern "C" void ExtraDataList_SetNorthRotation(char* a1, float a2);  // 14016e470
-extern "C" void* ExtraDataList_SetWaterCurrentLinearVelocity(void* a1, float* a2);  // 140174070
+extern "C" void ExtraDataList_SetWaterCurrentLinearVelocity(void* a1, float* a2);  // 140174070
 extern "C" float TESObjectREFR_GetScale(char* self);  // 1402e6f30
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 

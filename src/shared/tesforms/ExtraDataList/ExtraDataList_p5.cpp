@@ -187,7 +187,7 @@ struct LockGuard_1402410c0 {
     }
 };
 }
-extern "C" void BaseExtraList_RemoveAll(char* self, unsigned char flag);  // 140156a90
+extern "C" void BaseExtraList_RemoveAll(char* self, unsigned char flag) throw(...);  // 140156a90
 namespace {
 struct LockRelease {
     char* lock;  // src: GUESS (medium) pointer to the guarded lock at +0x18
@@ -270,23 +270,25 @@ void* ExtraDataList::SetWaterData(BGSWaterCollisionManager__bhkWaterfall* extraD
 }
 // sub_140174070  name: ExtraDataList::SetWaterCurrentLinearVelocity  // src: LE_MAP (?SetWaterCurrentLinearVelocity@ExtraDataList@@QAEXABVNiPoint3@@@Z, best candidate within its source file (tools: small pool), confidence: medium: score 14.4, 2.1 above the next one)
 // sub_140174070: compare float triple against constants, acquire via sub_140174330, dispatch on sub_140fcc8a0 result.
-void* ExtraDataList::SetWaterCurrentLinearVelocity(float* pos /* src: GUESS (medium) */) {
+// body: MUDCRAB (skyrim_shared/extradata/ExtraDataList_174070.cpp)
+void ExtraDataList::SetWaterCurrentLinearVelocity(float* pos /* src: GUESS (medium) */) {
     SKD_FN(140174070);
-    // pos differs from the constant origin: flag passed to the acquire call
     bool diff = !(NiPoint3_ZERO == pos[0] && g_HighProcessData_ctor_float == pos[1] && g_HighProcessData_ctor_float_2 == pos[2]);
     void* handle = ExtraDataList_GetWaterCurrentActionArray(((BaseExtraList*)this), diff, 0x400);  // src: GUESS (low) ExtraDataList::GetWaterCurrentActionArray
-    if (!handle)
-        return handle;  // src: GUESS (low)
-    void* record = BSCurrent_ActionArray_GetFirstActionOfType(handle, 0, 0);  // src: GUESS (low)
-    float vec4[4];  // src: GUESS (medium) xyz copied from pos, w zeroed
-    vec4[0] = pos[0];
-    vec4[1] = pos[1];
-    vec4[2] = pos[2];
-    vec4[3] = 0.0f;
-    if (record)
-        return sub_140fcb7c0(vec4, record);
-    long long zeroPair[2] = {0, 0};  // src: GUESS (low) zero-initialised scratch for the fallback call
-    return BSCurrent_ActionArray_Add_cc5a0(handle, vec4, zeroPair);  // src: GUESS (low)
+    if (handle) {
+        void* record = BSCurrent_ActionArray_GetFirstActionOfType(handle, 0, 0);  // src: GUESS (low)
+        __m128 velocity;  // xyz copied from pos, w zeroed
+        velocity.m128_f32[0] = pos[0];
+        velocity.m128_f32[1] = pos[1];
+        velocity.m128_f32[2] = pos[2];
+        velocity.m128_f32[3] = 0.0f;
+        if (!record) {
+            __m128 zero = _mm_setzero_ps();  // the other velocity of the new entry starts at zero
+            BSCurrent_ActionArray_Add_cc5a0(handle, &velocity, &zero);
+        } else {
+            sub_140fcb7c0(&velocity, record);
+        }
+    }
 }
 // sub_140174330  name: ExtraDataList::GetWaterCurrentActionArray  // src: LE_MAP (?GetWaterCurrentActionArray@ExtraDataList@@QAEPAVActionArray@BSCurrent@@_NI@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // sub_140174330: get-or-create ExtraWaterData extra (type 0xAA) and lazily create its +0x20 sub-block.
@@ -346,22 +348,34 @@ void ExtraDataList::GetWaterfallPhantomOffset(unsigned int* out /* src: GUESS (h
         outFloats[2] = g_HighProcessData_ctor_float_2;
     }
 }
+extern "C" void sub_140ce3520(char* lock) throw(...);  // BSReadWriteLock::UnlockForWrite, may unwind here
+namespace {
+// takes the list's write lock for the scope
+struct ListWriteGuard140174760 {
+    char* lock;
+    explicit ListWriteGuard140174760(char* l) : lock(l) { BSReadWriteLock_LockForWrite(lock); }
+    __forceinline ~ListWriteGuard140174760() {
+        if (lock) sub_140ce3520(lock);
+    }
+};
+}
+
 // sub_140174760  name: TESObjectREFR::GetWaterfallPhantomVector  // src: GUESS (confidence: medium) (locks self+0x18, looks up extra id 0xAB, copies 3 dwords or float defaults; sole caller is BuildWate)
 // Lock-guarded lookup (id 0xAB): copies 3 dwords from record or 3 float defaults into out-param.
+// body: MUDCRAB (unmapped/support/FreeFunction_174760.cpp)
 void ExtraDataList::GetWaterfallPhantomVector(unsigned* outVals /* src: GUESS (medium) */) {
     SKD_FN(140174760);
-    char* lock = (char*)&this->_lock;  // lock sits at +0x18 of the object  // src: GUESS (medium)
-    LockGuard_140174760 guard(lock);  // src: GUESS (low)
-    BSReadWriteLock_LockForWrite(lock);
+    ListWriteGuard140174760 guard((char*)&this->_lock);  // lock sits at +0x18 of the object
+    clib::NiPoint3* out = (clib::NiPoint3*)outVals;
     Struct_140174760_record* record = (Struct_140174760_record*)((BaseExtraList*)this)->GetExtraByType(0xAB);  // src: GUESS (medium)
     if (record) {
-        outVals[0] = record->unk50;
-        outVals[1] = record->unk54;
-        outVals[2] = record->unk58;
+        out->x = *(float*)&record->unk50;
+        out->y = *(float*)&record->unk54;
+        out->z = *(float*)&record->unk58;
     } else {
-        ((float*)outVals)[0] = NiPoint3_ZERO;
-        ((clib::NiPoint3*)outVals)->y = g_HighProcessData_ctor_float;
-        ((clib::NiPoint3*)outVals)->z = g_HighProcessData_ctor_float_2;
+        out->x = NiPoint3_ZERO;
+        out->y = g_HighProcessData_ctor_float;
+        out->z = g_HighProcessData_ctor_float_2;
     }
 }
 // sub_140179a70  name: ExtraDataList::RevertUnsavedExtra  // src: LE_MAP (?RevertUnsavedExtra@ExtraDataList@@QAEXPAVBGSLoadFormBuffer@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
@@ -396,13 +410,24 @@ char ExtraDataList::HasExtra(unsigned query /* src: GUESS (low) */) {
     char result = BaseExtraList_HasExtra(((BaseExtraList*)this), query);  // src: GUESS (medium)
     return result;
 }
+extern "C" void sub_140ce3520(char* lock) throw(...);  // BSReadWriteLock::UnlockForWrite, may unwind here
+namespace {
+// holds the list's write lock for the scope
+struct ListWriteGuard140242020 {
+    char* lock;
+    explicit ListWriteGuard140242020(char* l) : lock(l) { BSReadWriteLock_LockForWrite(lock); }
+    ~ListWriteGuard140242020() {
+        if (lock) sub_140ce3520(lock);  // BSReadWriteLock::UnlockForWrite
+    }
+};
+}
+
 // sub_140242020  name: ExtraDataList::LockedReset  // src: GUESS (confidence: medium) (write-locks this+0x18, calls BaseExtraList::Resetself, flag, then unlocks)
 // sub_140242020: acquire lock at this+0x18, call sub_140156a90(this, flag), release lock if non-null.
+// body: MUDCRAB (unmapped/support/FreeFunction_242020.cpp)
 void ExtraDataList::LockedReset(unsigned char flag /* src: GUESS (medium) */) {
     SKD_FN(140242020);
-    LockRelease guard;  // src: GUESS (medium) RAII release of the lock
-    guard.lock = (char*)&this->_lock;
-    BSReadWriteLock_LockForWrite(&this->_lock);
+    ListWriteGuard140242020 guard((char*)&this->_lock);
     BaseExtraList_RemoveAll((char*)this, flag);
 }
 

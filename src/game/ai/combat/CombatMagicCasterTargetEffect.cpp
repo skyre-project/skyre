@@ -16,8 +16,8 @@ struct CombatMagicCaster;
 extern "C" bool CombatMagicCaster_CheckStartCast_339f0(CombatMagicCaster* a, const CombatController* b);  // 1408339f0
 extern "C" unsigned char CombatMagicCaster_CheckAlreadyCast_33bb0(CombatMagicCaster* a, const CombatController* b);  // 140833bb0
 extern "C" char DAT_141953718[];
-extern "C" void NiRefObject_dtor_54f30(NiRefObject* self);  // 140854f30
-extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
+extern "C" void NiRefObject_dtor_54f30(NiRefObject* self) throw(...);  // 140854f30
+extern "C" void operator_delete_sized(void* block, unsigned long long size) throw(...);  // 1415a743c
 extern "C" float DAT_1420a2a88;
 struct Actor;
 struct CombatInventoryItemMagicT;
@@ -67,20 +67,35 @@ unsigned int CombatMagicCasterTargetEffect::CheckStartCast_140837590(CombatContr
     return (unsigned int)(bool)(this->CheckTargetValid(combatController));
 }
 
+namespace {
+// the CombatMagicCaster layers as the destructor sees them; src: SHAPE
+struct CombatObjectPart {
+    void* vtbl;                    // 00
+    unsigned long long refCount;   // 08
+    ~CombatObjectPart() { NiRefObject_dtor_54f30((NiRefObject*)this); }
+    static void operator delete(void* p, size_t size) { operator_delete_sized(p, (unsigned int)size); }
+};
+struct InventoryItemPointer {
+    NiRefObject* item;
+    ~InventoryItemPointer() {
+        NiRefObject* old = item;
+        if (old && _InterlockedExchangeAdd((volatile long*)&old->_refCount, -1) == 1)
+            old->DeleteThis();
+    }
+};
+struct CombatMagicCasterPart : CombatObjectPart {
+    InventoryItemPointer inventoryItem;  // 10
+    ~CombatMagicCasterPart() { vtbl = CombatMagicCaster_vftable; }
+};
+}
+
 // sub_1408403d0  name: CombatMagicCasterTargetEffect::~CombatMagicCasterTargetEffect  // src: COMMONLIB (vtable slot 0x0: ~CombatMagicCasterTargetEffect() override)
+// body: MUDCRAB (skyrim/ai/combat/Owner8403d0.cpp)
 CombatMagicCasterTargetEffect* CombatMagicCasterTargetEffect::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(1408403d0);
-    // Install this class's vtable before releasing members.
-    *(char**)this = CombatMagicCaster_vftable;
-    CombatInventoryItemMagic* refHolder = this->inventoryItem;  // src: GUESS (medium) refcounted member at +0x10
-    // Drop one reference; the last owner releases the holder through its vtable.
-    if (refHolder && _InterlockedExchangeAdd((volatile long*)&refHolder->_refCount, -1) == 1)
-        ((NiRefObject*)refHolder)->DeleteThis();
-    // Base-class teardown.
-    NiRefObject_dtor_54f30(this);
-    // Bit 0 of deleteFlags requests freeing the object (size 0x20 passed to the free routine).
+    ((CombatMagicCasterPart*)this)->~CombatMagicCasterPart();
     if ((deleteFlags & 1) != 0)
-        operator_delete_sized(this, 0x20);
+        CombatMagicCasterPart::operator delete(this, 0x20);
     return this;
 }
 

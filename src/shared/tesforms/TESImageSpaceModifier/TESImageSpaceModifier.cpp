@@ -224,7 +224,7 @@ struct Struct_1402a83e0_self {
 static_assert(sizeof(Struct_1402a83e0_self) == 0x30, "Struct_1402a83e0_self layout");
 }
 struct ImageSpaceManager;
-extern "C" void* ImageSpaceManager_ApplyModDataLimited(ImageSpaceManager* self, void* firstArg, void* sharedArg, void* secondArg, float f);
+extern "C" void ImageSpaceManager_ApplyModDataLimited(ImageSpaceManager* self, void* firstArg, void* sharedArg, void* secondArg, float f);
 extern "C" __int64 ImageSpaceManager_GetRadialBlurCenterFromWorldBound(__int64 a1, __int64 a2);
 extern "C" __int64 ImageSpaceManager_GetDepthOfFieldParamsFromPoint(__int64 a1, __int64 a2);
 extern "C" char* ImageSpaceBaseData_ctor(char* s);
@@ -629,7 +629,7 @@ char* TESImageSpaceModifier::SetupDefaultInterpolators() {
 
 // sub_1402a6fb0  name: TESImageSpaceModifier::Apply  // src: FO4_PDB (order: between 1402a6650 and 1402a7bc0; bytes alike, no other candidate close, callees or strings agree; FO4 size 1920, here 1648)
 // sub_1402a6fb0: sample TESImageSpaceModifier interpolators and apply to ImageSpaceManager
-void* TESImageSpaceModifier::Apply(float a2, float a3, NiAVObject* a4) {
+void TESImageSpaceModifier::Apply(float a2, float a3, NiAVObject* a4) {
     SKD_FN(1402a6fb0);
     TESImageSpaceModifier* const self_ = this;
     float time;
@@ -885,5 +885,5 @@ void* TESImageSpaceModifier::Apply(float a2, float a3, NiAVObject* a4) {
     modData.f[16] = (float)(uint8_t)this->data.dof.flags;
     modData.f[17] = v59;
 
-    return ImageSpaceManager_ApplyModDataLimited(ImageSpaceManager_pInstance, &baseData[0], &baseData[1], &modData, a3);
+    ImageSpaceManager_ApplyModDataLimited(ImageSpaceManager_pInstance, &baseData[0], &baseData[1], &modData, a3);
 }

@@ -22,12 +22,17 @@ ActorTargetCheck* ActorTargetCheck::DeletingDtor(unsigned int flags /* src: GUES
 }
 
 // sub_1405d0630  name: ActorTargetCheck::IsValid  // src: LE_MAP (?IsValid@ActorTargetCheck@@UAE_NPAVActor@@@Z, matched by vtable slot 0x1 of ActorTargetCheck)
+// body: MUDCRAB (unmapped/support/Obj5d0630.cpp)
 bool ActorTargetCheck::IsValidTarget(TESObjectREFR* apActor /* name src: FO4_PDB */) {
     SKD_FN(1405d0630);
     if (!apActor) return false;
     if (!apActor->Get3D2()) return false;
     if (Actor_IsGhost((Actor*)apActor)) return false;
     if (((char*)apActor) == (char*)this->caster) return false;
-    if (this->ignoreLOS) return true;
-    return MagicCaster::RunExplosionLOSPick((float*)this->explosionLocation, apActor) != 0;
+    if (!this->ignoreLOS) {
+        if (MagicCaster::RunExplosionLOSPick((float*)this->explosionLocation, apActor))
+            return true;
+        return false;
+    }
+    return true;
 }

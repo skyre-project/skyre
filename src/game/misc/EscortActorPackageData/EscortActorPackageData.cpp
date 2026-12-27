@@ -53,7 +53,7 @@ struct Opaque_1407b94a0_old;
 extern "C" char DAT_141935ed0[];
 extern "C" void ActorPackageData_dtor(ActorPackageData* a);  // 1406e0fe0
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
-extern "C" void* EscortActorPackageData_ClearNodeList(void* a1);  // 14078b620
+extern "C" void EscortActorPackageData_ClearNodeList(void* a1);  // 14078b620
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned int key);  // 1401e5860
 extern "C" void* RTDynamicCast_a97da(void*, long, void*, void*, int);  // 1415a97da
 extern "C" const TESEscortPackageData* TESPackage_GetEscortPackageData(TESPackage*);  // 14049b3c0

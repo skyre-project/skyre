@@ -55,7 +55,7 @@ struct QueuedHead : public QueuedFile {
     SKD_METHOD QueuedHead* Construct(unsigned int* srcValue /* src: GUESS (low) */, unsigned int prio /* src: GUESS (medium) */, QueuedReference* arg /* src: GUESS (low) */);           // sub_140197ea0
     SKD_METHOD unsigned Run_140197ef0();                // sub_140197ef0
     SKD_METHOD int QueueMe();                           // sub_140198150
-    SKD_METHOD QueuedHead* DeletingDtor(unsigned int flags);       // sub_14019c060
+    __declspec(noinline) QueuedHead* DeletingDtor(unsigned int flags);       // sub_14019c060
     SKD_METHOD void Attach(TESObjectREFR* src /* src: GUESS (medium) */); // sub_140198080
 };
 

@@ -38,7 +38,7 @@ struct Struct_14031ad00_entry {
 };
 static_assert(sizeof(Struct_14031ad00_entry) == 0x18, "Struct_14031ad00_entry layout");
 }
-extern "C" void EmptyFunction_1af90(void*, void*);  // 14031af90
+extern "C" void EmptyFunction_1af90(void*, void*) throw(...);  // 14031af90
 extern "C" MemoryManager DAT_14369a810;
 extern "C" char DAT_14369ac98[];
 
@@ -67,32 +67,59 @@ void BGSCollisionLayer::Destruct() {
 
 // sub_14031ad00  name: BSTScatterTableBase<BSTScatterTableTraits<unsigned int,BGSCollisionLayer *,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<unsigned int>,BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int,BGSCollisionLayer *,BSTScatterTableDefaultKVStorage> >,8> >::~BSTScatterTableBase<BSTScatterTableTraits<unsigned int,BGSCollisionLayer *,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<unsigned int>,BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int,BGSCollisionLayer *,BSTScatterTableDefaultKVStorage> >,8> >  // src: FO4_PDB (??1?$BSTScatterTableBase@U?$BSTScatterTableTraits@IPEAVBGSCollisionLayer@@UBSTScatterTableDefaultKVStorage@@U?$BSTScatterTableDefaultHashPolicy@I@@U?$BSTScatterTableHeapAllocator@U?$BSTScatterTableEntry@IPEAVBGSCollisionLayer@@UBSTScatterTableDefaultKVStorage@@@@@@$07@@@@IEAA@XZ, best candidate within its source file (tools: small pool), confidence: low: score 12.4, 3.0 above the next one)
 // sub_14031ad00: clear/release entries of an array at this+0x20 (count at +4), then reset the container
-void BGSCollisionLayer::ReleaseEntries() {
-    SKD_FN(14031ad00);
-    Struct_14031ad00_entry* entry = (Struct_14031ad00_entry*)*(char**)&static_cast<TESDescription&>(*this);  // src: GUESS (medium)
-    if (entry) {
-        int remaining = ((Struct_14031ad00_self*)this)->unk04;  // src: GUESS (medium)
-        if (remaining) {
-            do {
-                --remaining;
-                // release the per-entry pointer at +0x10 if it is set
-                if (entry->unk10) {
-                    EmptyFunction_1af90(entry, ((Struct_14031ad00_entry_2*)entry)->unk08);
-                    entry->unk10 = 0;
-                }
-                ++entry;
-            } while (remaining);
-            entry = (Struct_14031ad00_entry*)*(char**)&static_cast<TESDescription&>(*this);
-        }
+namespace {
+struct ScatterEntry31ad00 {
+    unsigned int key;
+    void* value;
+    ScatterEntry31ad00* next;
+};
+struct ScatterTable31ad00 {
+    unsigned int unk00;
+    unsigned int capacity;
+    unsigned int freeCount;
+    unsigned int lastFree;
+    void* sentinel;
+    void* unk18;
+    ScatterEntry31ad00* entries;
+
+    void ReleaseEntries() {
+        ScatterEntry31ad00* storage = entries;
         // one-time init of the allocator before freeing the array
         if (*(int*)MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit((volatile int*)MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(entry, false);
-        *(unsigned long long*)&((Struct_14031ad00_self*)this)->unk04 = 0;
-        *(void**)&static_cast<TESDescription&>(*this) = 0;
-        ((Struct_14031ad00_self*)this)->unk0C = 0;
-    } else {
-        *(unsigned long long*)&((Struct_14031ad00_self*)this)->unk04 = 0;
-        ((Struct_14031ad00_self*)this)->unk0C = 0;
+        MemoryManager_Instance_cbuffer.Deallocate(storage, false);
     }
+    // destroy the occupied entries and optionally free the entry array
+    void ClearEach(bool releaseStorage) {
+        ScatterEntry31ad00* entry = entries;
+        if (entry) {
+            unsigned int count = capacity;
+            while (count--) {
+                if (entry->next) {
+                    EmptyFunction_1af90(entry, &entry->value);
+                    entry->next = 0;
+                }
+                ++entry;
+            }
+            if (releaseStorage) {
+                ReleaseEntries();
+                capacity = 0;
+                freeCount = 0;
+                entries = 0;
+                lastFree = 0;
+                return;
+            }
+        } else {
+            capacity = 0;
+        }
+        freeCount = capacity;
+        lastFree = capacity;
+    }
+};
+}
+// body: MUDCRAB (bsscript/Key31ad00.cpp)
+void BGSCollisionLayer::ReleaseEntries() noexcept {
+    SKD_FN(14031ad00);
+    // the object used here is a scatter table
+    ((ScatterTable31ad00*)this)->ClearEach(true);
 }

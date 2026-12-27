@@ -78,7 +78,7 @@ struct BSLightingShaderMaterialBase : public BSShaderMaterial {
     uint32_t pad9C;                           // 9C  std::uint32_t
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BSLightingShaderMaterialBase* Construct(); // sub_1415235f0
+    __declspec(noinline) BSLightingShaderMaterialBase* Construct(); // sub_1415235f0
     SKD_METHOD void Destruct();                         // sub_141523680
     SKD_METHOD BSLightingShaderMaterialBase* DeletingDtor(unsigned flags);       // sub_141528c60
     SKD_METHOD void CopyMembers_1415237e0(void* src__p); // sub_1415237e0

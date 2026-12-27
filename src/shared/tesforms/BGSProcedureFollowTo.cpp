@@ -127,6 +127,7 @@ static_assert(sizeof(Struct_14046f1f0_outData) == 0x48, "Struct_14046f1f0_outDat
 }
 // sub_14046f130: resolve DAT_1431ec800 via sub_14045d070 and tail-dispatch vfunc[1] on the result, else return 0.
 typedef unsigned long long u64;
+extern "C" char vtbl_1418c8e50[];
 extern "C" void* sub_14045adc0(void);  // 14045adc0
 extern "C" u64 BSTScatterTable_Lookup_5d070(char* self, u64* keyPtr);  // 14045d070
 extern "C" char DAT_1431ec800[];
@@ -209,11 +210,9 @@ extern "C" int DAT_1431ec810;
 extern "C" unsigned int DAT_14369a278;
 extern "C" char DAT_1420b1660[];
 extern "C" char DAT_1418cc630[];
-extern "C" unsigned long long BSTScatterTable_InsertOrAssign_5c9f0(long long param_1, long long* param_2, long long* param_3, void* param_4);  // 14045c9f0
-extern "C" void* ProcedureFactory_GetSingleton(void);  // 14045d250
-extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140eb0f90
+extern "C" void BSTScatterTable_InsertOrAssign_5c9f0(void* table, void* key, void* creator, unsigned int* result) throw(...);  // 14045c9f0  // 14045c9f0
+extern "C" void* ProcedureFactory_GetSingleton(void) throw(...);  // 14045d250
 extern "C" void BSFixedString_Release(char** self);  // 140eb1100
-extern "C" char* BSFixedString_MoveAssign(char* a, char* b);  // 140eb1250
 extern "C" void AtExit_AutoRegisterFactory_8b6f0(void);  // 14178b6f0
 extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
 extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
@@ -411,28 +410,34 @@ BGSProcedureFollowTo* BGSProcedureFollowTo::DeletingDtor(unsigned int deleteFlag
 // sub_14046f710  name: BGSProcedureFollowTo::InitSDM  // src: LE_MAP (?InitSDM@BGSProcedureFollowTo@@SAXXZ, Diaphora SE-LE pick (sharded run), its LE name = the FO4 name (exact key); FO4 side agrees: FO4 candidate rank 1)
 // FollowTo procedure-factory one-time registration thunk (TLS-guarded init + atexit dtor).
 // static
+namespace {
+// a temporary BSFixedString; the constructor and the move assignment take it as a whole object
+struct ProcName14046f710 {
+    char* data;
+    ~ProcName14046f710() { BSFixedString_Release((char**)&data); }
+};
+extern "C" ProcName14046f710 BSFixedString_ctor_b0f90(const char* str) throw(...);  // 140eb0f90
+extern "C" void BSFixedString_MoveAssign(char* target, const ProcName14046f710& source) throw(...);  // 140eb1250
+// the static creator object of the procedure factory: one vtable pointer
+struct ProcCreatorRoot14046f710 {
+    const void* vtbl;
+    ~ProcCreatorRoot14046f710() { vtbl = vtbl_1418c8e50; }
+};
+struct ProcCreatorBase14046f710 : ProcCreatorRoot14046f710 {
+    ProcCreatorBase14046f710() {
+        void* self = this;
+        unsigned int result;
+        BSTScatterTable_InsertOrAssign_5c9f0((char*)ProcedureFactory_GetSingleton() + 8, BGSProcedureTyped_kProcedureFollowToParamTypes_ProcedureTypeName, &self, &result);
+    }
+};
+struct ProcCreator14046f710 : ProcCreatorBase14046f710 {
+    ProcCreator14046f710() { vtbl = AutoRegisterCreator_BSFixedString_IProcedure_256_vftable_12; }
+};
+}
+
+// body: MUDCRAB (leaves/StaticRegSingleton1.cpp)
 void BGSProcedureFollowTo::InitSDM() {
     SKD_FN(14046f710);
-    {
-        // Temporary BSFixedString built from "FollowTo", released at scope exit.
-        StrTmp strTmp;  // src: GUESS (medium)
-        char** followToStr = BSFixedString_ctor_b0f90((char**)&strTmp, "FollowTo");  // src: GUESS (medium)
-        BSFixedString_MoveAssign(BGSProcedureTyped_kProcedureFollowToParamTypes_ProcedureTypeName, (char*)followToStr);
-    }
-    // Per-thread slot lookup (TLS index at DAT_14369a278) for the generation check below.
-    Struct_14046f710_tlsBase* tlsBase = (Struct_14046f710_tlsBase*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium)
-    unsigned int currentGen = tlsBase->unk2A08;  // src: GUESS (low)
-    if (BGSProcedureFollowTo_InitSDM_guard > (int)currentGen) {
-        crt_Init_thread_header(&BGSProcedureFollowTo_InitSDM_guard);
-        // Guard is -1 only on first registration; run the one-time init.
-        if (BGSProcedureFollowTo_InitSDM_guard == -1) {
-            void** factoryVtblRef = (void**)g_AutoRegisterFactory_BSFixedString_IProcedure_256_12;  // src: GUESS (low)
-            // Insert the FollowTo entry into the singleton factory's table.
-            Struct_14045c9f0* factoryObj = (Struct_14045c9f0*)((char*)ProcedureFactory_GetSingleton() + 8);  // src: GUESS (low)
-            BSTScatterTable_InsertOrAssign_5c9f0((long long)factoryObj, (long long*)BGSProcedureTyped_kProcedureFollowToParamTypes_ProcedureTypeName, (long long*)&factoryVtblRef, nullptr);
-            *(void**)g_AutoRegisterFactory_BSFixedString_IProcedure_256_12 = AutoRegisterCreator_BSFixedString_IProcedure_256_vftable_12;
-            crt_atexit(AtExit_AutoRegisterFactory_8b6f0);
-            crt_Init_thread_footer(&BGSProcedureFollowTo_InitSDM_guard);
-        }
-    }
+    BSFixedString_MoveAssign(BGSProcedureTyped_kProcedureFollowToParamTypes_ProcedureTypeName, BSFixedString_ctor_b0f90("FollowTo"));
+    static ProcCreator14046f710 creator;
 }

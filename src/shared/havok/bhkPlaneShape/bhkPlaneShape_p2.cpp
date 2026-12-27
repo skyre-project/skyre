@@ -72,32 +72,44 @@ bhkPlaneShape* bhkPlaneShape::Create_1410b11d0() {
     return (bhkPlaneShape*)result;
 }
 
+extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
+namespace {
+// sets the thread's allocation tag for a scope
+struct AllocTagScope1410b19f0 {
+    unsigned int previous;
+    AllocTagScope1410b19f0(unsigned int tag) { previous = core1_tlsAllocTag; core1_tlsAllocTag = tag; }
+    ~AllocTagScope1410b19f0() { core1_tlsAllocTag = previous; }
+};
+// the new-expression of the function: memory from the MemoryManager singleton, then the constructor
+struct NewObject1410b19f0 {
+    unsigned char unk00[0x28];
+    static void* operator new(unsigned long long size) {
+        if (*(int*)&MemoryManager_Instance_uiinitFence != 2)
+            MemoryManager_Instance_cbuffer.OneTimeInit((volatile int*)&MemoryManager_Instance_uiinitFence);
+        return ((void* (*)(MemoryManager*, unsigned long long, unsigned int, bool))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, size, 0, false);
+    }
+    static void operator delete(void* p, unsigned long long size) { operator_delete_sized(p, (unsigned int)size); }
+    NewObject1410b19f0() {
+        ((bhkPlaneShape*)this)->Construct();
+        ((bhkPlaneShape*)this)->serializable = 0;
+        *(void**)this = bhkShape_vftable;
+        ((bhkPlaneShape*)this)->materialID = 0;
+        ++bhkShape_iCount;
+        *(void**)this = bhkHeightFieldShape_vftable;
+        ++g_bhkPlaneShape_count_2;
+        *(void**)this = bhkPlaneShape_vftable;
+        ++g_bhkPlaneShape_count;
+    }
+};
+}
+
 // sub_1410b19f0  name: bhkPlaneShape::Create  // src: GUESS (confidence: medium) (allocates 0x28 bytes via MemoryManager, runs bhkRefObject ctor, sets three vtables, returns object o)
 // sub_1410b19f0: TLS-tagged allocation and init of a bhkPlaneShape-family object (0x28 bytes), returns it or null.
 // static
+// body: MUDCRAB (leaves/EhContextCreateDerived5.cpp)
 bhkPlaneShape* bhkPlaneShape::Create_1410b19f0() {
     SKD_FN(1410b19f0);
-    // Per-thread slot is set to tag 0x35 for the duration of the call; restored by TagScope_1410b19f0.
-    unsigned tlsIndex = (*(int*)&g_tls_index);  // src: GUESS (medium)
-    ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[tlsIndex];  // src: GUESS (medium)
-    unsigned* tagSlot = &tlsBase->allocTag;  // src: GUESS (medium)
-    TagScope_1410b19f0 tagScope(tagSlot, 0x35);  // src: GUESS (medium)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    bhkPlaneShape* obj = (bhkPlaneShape*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28, 0, false);  // src: GUESS (medium)
-    if (obj) {
-        obj->Construct();  // src: GUESS (low)
-        obj->serializable = 0;
-        // Each store overwrites the vtable pointer; the last one written is the final class.
-        *(void* volatile*)obj = bhkShape_vftable;
-        obj->materialID = 0;
-        ++bhkShape_iCount;
-        *(void* volatile*)obj = bhkHeightFieldShape_vftable;
-        ++g_bhkPlaneShape_count_2;
-        *(void* volatile*)obj = bhkPlaneShape_vftable;
-        ++g_bhkPlaneShape_count;
-    } else {
-        obj = 0;
-    }
-    return obj;  // src: GUESS (low)
+    AllocTagScope1410b19f0 tag(0x35);
+    return (bhkPlaneShape*)new NewObject1410b19f0;
 }

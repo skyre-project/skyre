@@ -54,25 +54,30 @@ void BSLightingShaderMaterialGlowmap::Destruct() {
     this->BSLightingShaderMaterialBase::Destruct();
 }
 
+#include "game_heap_new.h"
+namespace {
+// the material Create builds: the base by its constructor, then the glowmap's own vtable and texture
+struct GlowmapMaterialBase : GameHeapObject {
+    void* vtbl;
+    unsigned char unk08[0x98];
+    __forceinline GlowmapMaterialBase() { ((BSLightingShaderMaterialBase*)this)->Construct(); }
+    static __forceinline void operator delete(void* block) { MemoryManager_Instance_cbuffer.Deallocate(block, false); }
+};
+struct GlowmapMaterialCopy : GlowmapMaterialBase {
+    void* glowTexture;  // A0
+    __forceinline GlowmapMaterialCopy() {
+        vtbl = BSLightingShaderMaterialGlowmap_vftable;
+        glowTexture = nullptr;
+    }
+};
+}  // namespace
+
 // sub_141525940  name: BSLightingShaderMaterialGlowmap::Create  // src: COMMONLIB (vtable slot 0x1: BSShaderMaterial* Create() override)
 // sub_141525940: lazy-init MM singleton, allocate 0xA8-byte BSLightingShaderMaterialGlowmap, construct, set vtable and +0xA0 = 0.
+// body: MUDCRAB (leaves/EhCreateDerived3.cpp)
 void* BSLightingShaderMaterialGlowmap::Create() {
     SKD_FN(141525940);
-    try {
-        // Lazily initialise the memory manager singleton once.
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        BSLightingShaderMaterialBase* memory = (BSLightingShaderMaterialBase*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xA8, 0, 0);  // src: GUESS (high) (0xA8 = Glowmap size)
-        BSLightingShaderMaterialGlowmap* material = (BSLightingShaderMaterialGlowmap*)memory;  // src: GUESS (medium) (object returned by allocator)
-        if (!memory)
-            return nullptr;
-        memory->Construct();  // base-class constructor
-        *(void**)material = BSLightingShaderMaterialGlowmap_vftable;  // vtable pointer
-        material->glowTexture = nullptr;  // +0xA0: glowTexture = nullptr
-        return material;  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    return new GlowmapMaterialCopy();
 }
 
 // sub_1415259d0  name: BSLightingShaderMaterialGlowmap::CopyMembers  // src: COMMONLIB (vtable slot 0x2: void CopyMembers(BSShaderMaterial* a_other) override)

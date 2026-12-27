@@ -47,7 +47,7 @@ struct TESTexture : public BaseFormComponent {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD TESTexture* Construct();                 // sub_1401f2950
     SKD_METHOD TESTexture* DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_1401f33d0
-    SKD_METHOD void* SetTextureName(const char* str /* src: GUESS (medium) */); // sub_1401f3420
+    __declspec(noinline) void* SetTextureName(const char* str /* src: GUESS (medium) */); // sub_1401f3420
     SKD_METHOD void* Destruct();                        // sub_1401f2a20
     SKD_METHOD void LoadTextureChunk(TESFile* rec /* src: GUESS (medium) */); // sub_1401f3100
     static SKD_METHOD const char* GetTextureName(TESForm* self, TESObjectREFR* ctx /* src: GUESS (low) */); // sub_1401f3240

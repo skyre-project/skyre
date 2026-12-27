@@ -149,20 +149,19 @@ unsigned int BSPassByTargetTriggerModifierInterface::GetEnabledImpl(void** holde
 
 // sub_1407dbb40  name: BSPassByTargetTriggerModifierInterface::GetInfoImpl  // src: FO4_PDB (BSPassByTargetTriggerModifierInterface::GetInfoImpl, grow rv6 G2)
 // Query 3D vector from global manager into 4-float output
-unsigned long long BSPassByTargetTriggerModifierInterface::GetInfoImpl(float* out_vec /* src: GUESS (medium) */) {
+// body: MUDCRAB (unmapped/support/Obj7dbb40.cpp)
+float BSPassByTargetTriggerModifierInterface::GetInfoImpl(float* out_vec /* src: GUESS (medium) */) {
     SKD_FN(1407dbb40);
     Vec3 tmp;  // src: GUESS (medium)
     *(uint64_t*)&tmp.x = 0;
     *(uint32_t*)&tmp.z = 0;
-    u64 res = ((unsigned long long (*)(long long, float*))PlayerCamera_GetCameraPosition_f89b0)(PlayerCamera_pInstance, &tmp.x);  // src: GUESS (low)
-    float x = tmp.x;  // src: GUESS (medium)
-    float y = tmp.y;  // src: GUESS (medium)
-    out_vec[0] = x;
+    ((void (*)(long long, float*))PlayerCamera_GetCameraPosition_f89b0)(PlayerCamera_pInstance, &tmp.x);
+    out_vec[0] = tmp.x;
     out_vec[2] = tmp.z;
-    out_vec[1] = y;
+    out_vec[1] = tmp.y;
     // zero the 4th float of the output
     *(uint32_t*)&out_vec[3] = 0;
-    return res;
+    return tmp.z;
 }
 
 // sub_1407dbba0  name: BSPassByTargetTriggerModifierInterface::GetMovementDirectionImpl  // src: FO4_PDB (BSPassByTargetTriggerModifierInterface::GetMovementDirectionImpl, vtable sim 0.75)

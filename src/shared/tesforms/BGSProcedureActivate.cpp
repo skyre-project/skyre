@@ -54,6 +54,7 @@ struct Struct_14045f000_link {
 };
 static_assert(sizeof(Struct_14045f000_link) == 0x20, "Struct_14045f000_link layout");
 }
+extern "C" char vtbl_1418c8e50[];
 extern "C" __int64 BGSProcedureBase_ParameterArray_GetParam(void* self, unsigned int flag, void* key);  // 14045c380
 extern "C" __int64 BGSProcedureActivateExecState_SetLocationFromTarget(void* self, void* arg);  // 1404612e0
 extern "C" __int64 BGSVisitProceduresInitActorLocation_SetInitialLocation(void* dst /* src: GUESS (low) */, void* src /* src: GUESS (low) */);  // 1404964b0
@@ -65,11 +66,9 @@ extern "C" char DAT_1418c97a8[];
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 // Opaque_14045f160_factoryPtr: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14045f160_factoryPtr;
-extern "C" unsigned long long BSTScatterTable_InsertOrAssign_5c9f0(long long param_1, long long* param_2, long long* param_3);  // 14045c9f0
-extern "C" void* ProcedureFactory_GetSingleton(void);  // 14045d250
-extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140eb0f90
+extern "C" void BSTScatterTable_InsertOrAssign_5c9f0(void* table, void* key, void* creator, unsigned int* result) throw(...);  // 14045c9f0  // 14045c9f0
+extern "C" void* ProcedureFactory_GetSingleton(void) throw(...);  // 14045d250
 extern "C" void BSFixedString_Release(char** p);  // 140eb1100
-extern "C" char* BSFixedString_MoveAssign(char* a, char* b);  // 140eb1250
 extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
 extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
 extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
@@ -126,21 +125,14 @@ __int64 BGSProcedureActivate::InitExecState(void* arContext /* name src: FO4_PDB
 // sub_14045f000  name: BGSProcedureActivate::InitActorLocation  // src: LE_MAP (?InitActorLocation@BGSProcedureActivate@@UBEXAAVBGSProcessContext@@AAVBGSVisitProceduresInitActorLocation@@@Z, matched by vtable slot 0xa of BGSProcedureActivate)
 // sub_14045f000: cloned from sub_1404838c0 (same instruction shape; address references re-pointed by shapeclone.py)
 // sub_14045f000: dispatch on a2->+8->+0x18 virtual check, then vtbl+0x48 or sub_1404964b0.
-__int64 BGSProcedureActivate::InitActorLocation(Struct_14045f000* arContext /* name src: FO4_PDB */, BGSVisitProceduresInitActorLocation* arVisitor /* name src: FO4_PDB */) {
+// body: MUDCRAB (unmapped/support/Function_45f000.cpp)
+void BGSProcedureActivate::InitActorLocation(Struct_14045f000* arContext /* name src: FO4_PDB */, BGSVisitProceduresInitActorLocation* arVisitor /* name src: FO4_PDB */) {
     SKD_FN(14045f000);
-    // target+8 holds a link object whose +0x18 slot is checked first
     Struct_14045f000_link* link = (Struct_14045f000_link*)arContext->execState;  // src: GUESS (low)
-    BGSAIWorldLocationRefRadius* primary = (BGSAIWorldLocationRefRadius*)link->unk18;  // src: GUESS (low) [retyped primary -> BGSAIWorldLocationRefRadius: GUESS (confidence: medium), read off the code]
-    __int64 outcome = 0;  // src: GUESS (low)
-    if (!primary || (outcome = primary->IsValid(), !(unsigned char)outcome))
-        outcome = ((__int64 (*)(void*, void*))(*(const BGSProcedureActivate_vtbl**)this)->InitExecState)(this, arContext);
-    BGSAIWorldLocationRefRadius* secondary = (BGSAIWorldLocationRefRadius*)link->unk18;  // src: GUESS (low) [retyped secondary -> BGSAIWorldLocationRefRadius: GUESS (confidence: medium), read off the code]
-    if (secondary) {
-        outcome = secondary->IsValid();
-        if ((unsigned char)outcome)
-            return BGSVisitProceduresInitActorLocation_SetInitialLocation(arVisitor, link->unk18);
-    }
-    return outcome;  // src: GUESS (low)
+    if (!link->unk18 || !((BGSAIWorldLocationRefRadius*)link->unk18)->IsValid())
+        ((void (*)(void*, void*))(*(const BGSProcedureActivate_vtbl**)this)->InitExecState)(this, arContext);
+    if (link->unk18 && ((BGSAIWorldLocationRefRadius*)link->unk18)->IsValid())
+        BGSVisitProceduresInitActorLocation_SetInitialLocation(arVisitor, link->unk18);
 }
 
 // sub_14045f080  name: BGSProcedureActivate::Process  // src: LE_MAP (?Process@BGSProcedureActivate@@UBEXAAVBGSProcessContext@@@Z, matched by vtable slot 0xc of BGSProcedureActivate)
@@ -183,29 +175,34 @@ BGSProcedureActivate* BGSProcedureActivate::DeletingDtor(unsigned int flags) {
 // sub_14045f160  name: BGSProcedureActivate::InitSDM  // src: LE_MAP (?InitSDM@BGSProcedureActivate@@SAXXZ, Diaphora SE-LE pick (sharded run), its LE name = the FO4 name (exact key); FO4 side agrees: FO4 candidate rank 1)
 // sub_14045f160: one-time BGSProcedureActivate factory registration with atexit teardown (TLS-indexed check).
 // static
-long long BGSProcedureActivate::InitSDM() {
-    SKD_FN(14045f160);
-    try {
-        unsigned long long actionName;  // src: GUESS (medium) BSFixedString storage for "Activate"
-        Opaque_14045f160_factoryPtr* factoryPtr;  // src: GUESS (low) vtable-pointer argument passed to the factory insert
-        char* activateStr = (char*)BSFixedString_ctor_b0f90((char**)&actionName, "Activate");  // src: GUESS (medium) BSFixedString data pointer
-        BSFixedString_MoveAssign(BGSProcedureTyped_kProcedureActivateParamTypes_ProcedureTypeName, activateStr);  // append "Activate" to the global name buffer
-        BSFixedString_Release((char**)&actionName);  // release temporary BSFixedString
-        long long threadSlot = *(unsigned int*)(((char**)__readgsqword(0x58))[g_tls_index] + 0x2A08);  // src: GUESS (low) per-thread slot value
-        if (BGSProcedureActivate_InitSDM_guard > (int)threadSlot) {
-            crt_Init_thread_header(&BGSProcedureActivate_InitSDM_guard);  // enter guard before one-time init
-            if (BGSProcedureActivate_InitSDM_guard == -1) {
-                factoryPtr = (Opaque_14045f160_factoryPtr*)&g_AutoRegisterFactory_BSFixedString_IProcedure_256_3;
-                Struct_14045c9f0* factoryObj = (Struct_14045c9f0*)((char*)ProcedureFactory_GetSingleton() + 8);  // src: GUESS (low) factory object, +8 subobject
-                BSTScatterTable_InsertOrAssign_5c9f0((long long)factoryObj, (long long*)BGSProcedureTyped_kProcedureActivateParamTypes_ProcedureTypeName, (long long*)&factoryPtr);
-                g_AutoRegisterFactory_BSFixedString_IProcedure_256_3 = AutoRegisterCreator_BSFixedString_IProcedure_256_vftable_3;
-                crt_atexit(StaticObject_AtExitDtor_8b490);  // register atexit teardown
-                crt_Init_thread_footer(&BGSProcedureActivate_InitSDM_guard);  // leave guard, init done
-                return threadSlot;  // src: GUESS (low)
-            }
-        }
-        return threadSlot;  // src: GUESS (low)
-    } catch (...) {
-        throw;
+namespace {
+// a temporary BSFixedString; the constructor and the move assignment take it as a whole object
+struct ProcName14045f160 {
+    char* data;
+    ~ProcName14045f160() { BSFixedString_Release((char**)&data); }
+};
+extern "C" ProcName14045f160 BSFixedString_ctor_b0f90(const char* str) throw(...);  // 140eb0f90
+extern "C" void BSFixedString_MoveAssign(char* target, const ProcName14045f160& source) throw(...);  // 140eb1250
+// the static creator object of the procedure factory: one vtable pointer
+struct ProcCreatorRoot14045f160 {
+    const void* vtbl;
+    ~ProcCreatorRoot14045f160() { vtbl = vtbl_1418c8e50; }
+};
+struct ProcCreatorBase14045f160 : ProcCreatorRoot14045f160 {
+    ProcCreatorBase14045f160() {
+        void* self = this;
+        unsigned int result;
+        BSTScatterTable_InsertOrAssign_5c9f0((char*)ProcedureFactory_GetSingleton() + 8, BGSProcedureTyped_kProcedureActivateParamTypes_ProcedureTypeName, &self, &result);
     }
+};
+struct ProcCreator14045f160 : ProcCreatorBase14045f160 {
+    ProcCreator14045f160() { vtbl = AutoRegisterCreator_BSFixedString_IProcedure_256_vftable_3; }
+};
+}
+
+// body: MUDCRAB (leaves/StaticRegSingleton1.cpp)
+void BGSProcedureActivate::InitSDM() {
+    SKD_FN(14045f160);
+    BSFixedString_MoveAssign(BGSProcedureTyped_kProcedureActivateParamTypes_ProcedureTypeName, BSFixedString_ctor_b0f90("Activate"));
+    static ProcCreator14045f160 creator;
 }

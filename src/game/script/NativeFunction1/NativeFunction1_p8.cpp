@@ -37,7 +37,7 @@ struct Struct_14149c7d0;
 namespace {
 struct Variant_140a0f680;
 }
-extern "C" void BSScript_Variable_Cleanup(Variant_140a0f680* variant);  // 141491a00
+extern "C" void BSScript_Variable_Cleanup(Variant_140a0f680* variant) throw(...);  // 141491a00
 extern "C" unsigned long long* sub_140a0a580(unsigned long long* a1, void* a2, char* a3);
 namespace {
 struct Variant_140a0f680 {
@@ -51,7 +51,7 @@ struct Variant_140a0f680 {
 };
 }
 extern "C" long long BSScript_TypeTraits_Actor_ExtractFromVariable(unsigned* self);  // 140a0d920
-extern "C" void BSScript_Variable_Assign(unsigned long long* dst, unsigned long long* src);  // 141491b00
+extern "C" void BSScript_Variable_Assign(unsigned long long* dst, unsigned long long* src) throw(...);  // 141491b00
 extern "C" unsigned BSScript_Stack_GetPageForFrame(Struct_14149c7d0* self, unsigned long long addr);  // 14149e7f0
 extern "C" long long BSScript_Stack_GetStackFrameVariable(char* self, void* a, void* b, unsigned idx);  // 14149e860
 struct Variant_140a589c0;
@@ -75,39 +75,61 @@ NativeFunction1* NativeFunction1::DeletingDtor_Actor_Bool_ToTESObjectWEAP(unsign
     return this;
 }
 
+namespace {
+// ScriptType: the type of a script value: a raw type number, or the class of an object; src: SHAPE
+struct ScriptType {
+    union { unsigned type; unsigned long long raw; };
+    explicit ScriptType(unsigned t) { raw = 0; type = t; }
+    bool IsBuiltinArray() const { return type - 11 <= 4; }
+    bool IsObjectArray() const { return type >= 16 && (raw & 1); }
+    bool IsArray() const { return IsBuiltinArray() || IsObjectArray(); }
+    // the type number with script classes folded into "object" (1) and "object array" (11)
+    unsigned RawType() const {
+        if (type < 16) return type;
+        return IsArray() ? 11 : 1;
+    }
+};
+// ScriptValue: a Papyrus script value (BSScript::Variable) that lives for one native dispatch; src: SHAPE
+struct ScriptValue {
+    ScriptType kind;           // 00
+    unsigned long long value;  // 08
+    explicit ScriptValue(const ScriptType& t) : kind(t), value(0) {}
+    ScriptValue(const ScriptValue& other) : kind(0), value(0) { *this = other; }
+    ScriptValue& operator=(const ScriptValue& other) {
+        BSScript_Variable_Assign((unsigned long long*)this, (unsigned long long*)&other);
+        return *this;
+    }
+    ~ScriptValue() { BSScript_Variable_Cleanup((Variant_140a0f680*)this); }
+};
+}
+namespace {
+// an argument the script left out reads as false
+inline bool UnpackBoolArgument(BSScript__StackFrame* frame, unsigned index, unsigned page) {
+    if (index < frame->size) {
+        ScriptValue* value = (ScriptValue*)BSScript_Stack_GetStackFrameVariable((char*)frame->parent, frame, (void*)index, page);
+        return value->kind.RawType() == 5 ? value->value != 0 : false;
+    }
+    return false;
+}
+}
+
 // sub_140a0f680  name: BSScript::NativeFunction1<Actor,TESObjectWEAP *,bool>::MarshallAndDispatch  // src: LE_MAP (by vtable slot, confidence: high: slot 0x16 of BSScript::NF_util::NativeFunctionBase; 184 of 184 other sourced functions in this slot have the name)
 // Papyrus NativeFunction1<TESObjectREFR, TESForm*, bool>::UnpackAndCall
+// body: MUDCRAB (bsscript/NativeFunction1_a0f680.cpp)
 bool NativeFunction1::MarshallAndDispatch_Actor_Bool_ToTESObjectWEAP(unsigned* type /* src: GUESS (medium) */, char* vm /* src: GUESS (medium) */, unsigned stackId /* src: GUESS (medium) */, unsigned long long* retVal /* src: GUESS (medium) */, char** frame /* src: GUESS (medium) */) {
     SKD_FN(140a0f680);
-    // frame slot 0x38 holds the count of stack frame variables
-    unsigned varCount = BSScript_Stack_GetPageForFrame((Struct_14149c7d0*)*frame, (unsigned long long)frame);  // src: GUESS (medium)
-    bool arg0;  // src: GUESS (medium)
-    if (((Struct_140a0f680_frame*)frame)->unk38 > 0) {
-        Struct_140a0f680_v* v = (Struct_140a0f680_v*)BSScript_Stack_GetStackFrameVariable(*frame, frame, 0, varCount);  // src: GUESS (low)
-        unsigned t = v->unk00;  // src: GUESS (low)
-        if (t >= 0x10) {
-            bool isObj = (t - 0xB) <= 4 || (t & 1) != 0;  // src: GUESS (low)
-            t = 1;
-            if (isObj)
-                t = 0xB;
-        }
-        if (t == 5)
-            arg0 = v->unk08 != 0;
-        else
-            arg0 = false;
-    } else {
-        arg0 = false;
-    }
-
-    typedef void*(__fastcall * Callback)(char*, unsigned, long long, unsigned int);
-    Callback cb = (Callback)this->stub;  // src: GUESS (medium)
-    long long baseObj = BSScript_TypeTraits_Actor_ExtractFromVariable(type);  // src: GUESS (medium)
-    if (!baseObj)
+    BSScript__StackFrame* stack = (BSScript__StackFrame*)frame;
+    unsigned page = BSScript_Stack_GetPageForFrame((Struct_14149c7d0*)stack->parent, (unsigned long long)stack);
+    bool arg0 = UnpackBoolArgument(stack, 0, page);
+    typedef void* (*Stub)(void*, unsigned, void*, bool);
+    Stub callback = (Stub)this->stub;
+    void* base = (void*)((long long (*)(unsigned*, void*))BSScript_TypeTraits_Actor_ExtractFromVariable)((unsigned*)type, (void*)vm);
+    if (!base) {
         return false;
-
-    void* res = cb(vm, stackId, baseObj, arg0);  // src: GUESS (medium)
-    Variant_140a0f680 tmp(res, vm);  // src: GUESS (medium)
-    BSScript_Variable_Assign(retVal, tmp.d);
+    }
+    void* value = callback(vm, stackId, base, arg0);
+    Variant_140a0f680 packed(value, vm);
+    BSScript_Variable_Assign(retVal, (unsigned long long*)&packed);
     return true;
 }
 
@@ -131,25 +153,31 @@ NativeFunction1* NativeFunction1::DeletingDtor_TESObjectREFR_BGSKeyword_ToTESObj
     return this;
 }
 
+namespace {
+// the script value of an object reference: built in place, released when the dispatch ends
+struct PackedReference {
+    unsigned long long d[2];
+    PackedReference(TESObjectREFR* form, void* vm) { sub_140a535d0(this, form, vm); }
+    ~PackedReference() { BSScript_Variable_Cleanup((Variant_140a0f680*)this); }
+};
+}
+
 // sub_140a589c0  name: BSScript::NativeFunction1<TESObjectREFR,TESObjectREFR *,BGSKeyword *>::MarshallAndDispatch  // src: LE_MAP (by vtable slot, confidence: high: slot 0x16 of BSScript::NF_util::NativeFunctionBase; 123 of 123 other functions with a known name in this slot have it)
 // sub_140a589c0: resolve a callee via a6/a2, invoke vfunc at a1+0x50, copy result into a5 via Variant.
-char NativeFunction1::MarshallAndDispatch_TESObjectREFR_BGSKeyword_ToTESObjectREFR(int* calleeKey /* src: GUESS (low) */, void* vmContext /* src: GUESS (low) */, unsigned argId /* src: GUESS (low) */, unsigned long long* result /* src: GUESS (medium) */, unsigned long long* key__p /* src: GUESS (medium) */) {
-    BSScript__StackFrame* key = (BSScript__StackFrame*)key__p;
+// body: MUDCRAB (bsscript/NativeFunction1_a589c0.cpp)
+bool NativeFunction1::MarshallAndDispatch_TESObjectREFR_BGSKeyword_ToTESObjectREFR(int* calleeKey /* src: GUESS (low) */, void* vmContext /* src: GUESS (low) */, unsigned argId /* src: GUESS (low) */, unsigned long long* result /* src: GUESS (medium) */, unsigned long long* key__p /* src: GUESS (medium) */) {
     SKD_FN(140a589c0);
-    unsigned hash = BSScript_Stack_GetPageForFrame((Struct_14149c7d0*)key->parent, (unsigned long long)key);  // src: GUESS (low)
-    long long extra = BSScript_TypeTraits_BGSKeyword_GetFromStackFrame(key, 0, hash);  // src: GUESS (low)
-    long long (*invokeFn)(void*, unsigned, long long, long long) =  // src: GUESS (medium)
-        *(long long (**)(void*, unsigned, long long, long long))(&this->stub);
-    long long callee = BSScript_TypeTraits_TESObjectREFR_ExtractFromVariable((unsigned*)calleeKey);  // src: GUESS (medium)
-    if (callee) {
-        TESObjectREFR* retVal = (TESObjectREFR*)invokeFn(vmContext, argId, callee, extra);  // src: GUESS (medium)
-        {
-            // Variant_140a589c0 temporary is destroyed at scope end, releasing its payload
-            Holder held;  // src: GUESS (low)
-            sub_140a535d0(&held, retVal, vmContext);  // src: GUESS (low)
-            BSScript_Variable_Assign(result, reinterpret_cast<unsigned long long*>(&held));  // src: GUESS (low)
-        }
-        return 1;
+    BSScript__StackFrame* key = (BSScript__StackFrame*)key__p;
+    unsigned page = BSScript_Stack_GetPageForFrame((Struct_14149c7d0*)key->parent, (unsigned long long)key);
+    long long arg0 = ((long long (*)(void*, int, unsigned, void*))BSScript_TypeTraits_BGSKeyword_GetFromStackFrame)(key, 0, page, vmContext);
+    typedef TESObjectREFR* (*Stub)(void*, unsigned, void*, long long);
+    Stub callback = (Stub)this->stub;
+    void* base = (void*)((long long (*)(unsigned*, void*))BSScript_TypeTraits_TESObjectREFR_ExtractFromVariable)((unsigned*)calleeKey, (void*)vmContext);
+    if (!base) {
+        return false;
     }
-    return callee;
+    TESObjectREFR* value = callback(vmContext, argId, base, arg0);
+    PackedReference packed(value, vmContext);
+    BSScript_Variable_Assign(result, (unsigned long long*)&packed);
+    return true;
 }

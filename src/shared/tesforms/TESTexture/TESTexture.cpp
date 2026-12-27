@@ -110,7 +110,7 @@ extern "C" char DAT_1417df548[];
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 typedef unsigned long long u64;
-extern "C" unsigned long long* BSFixedString_write(void* self, const char* str);  // 140eb1120
+extern "C" unsigned long long* BSFixedString_write(void* self, const char* str) throw(...);  // 140eb1120
 namespace {
 extern "C" __declspec(thread) unsigned cellaudit_tls768;  // module TLS +0x768: the allocation-tag word
 
@@ -219,11 +219,22 @@ TESTexture* TESTexture::DeletingDtor(unsigned int flags /* src: GUESS (high) */)
     return this;
 }
 
+extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+namespace {
+// sets the thread's allocation tag for a scope
+struct AllocTagScope1401f3420 {
+    unsigned int previous;
+    explicit AllocTagScope1401f3420(unsigned int tag) : previous(core1_tlsAllocTag) { core1_tlsAllocTag = tag; }
+    ~AllocTagScope1401f3420() { core1_tlsAllocTag = previous; }
+};
+}
+
 // sub_1401f3420  name: TESTexture::SetTextureName  // src: LE_MAP (matched by hand, confidence: medium: body, callers; TESTexture::SetTextureName: sets textureName of a TESTexture from a text; the Load functions call it)
 // sub_1401f3420: set TLS tag word to 0x65, call sub_140eb1120(a1+8, a2), restore tag.
+// body: MUDCRAB (leaves/ScopedMemberCall.cpp)
 void* TESTexture::SetTextureName(const char* str /* src: GUESS (medium) */) {
     SKD_FN(1401f3420);
-    TagScope_1401f3420 t(0x65);
+    AllocTagScope1401f3420 tag(0x65);
     return BSFixedString_write(&this->textureName, str);
 }
 

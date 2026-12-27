@@ -190,7 +190,7 @@ struct Struct_1402aa440_out {
 static_assert(sizeof(Struct_1402aa440_out) == 0x40, "Struct_1402aa440_out layout");
 }
 extern "C" TESDataHandler* DAT_14219ded8;
-extern "C" void TESObjectCELL_GetDataXandY(void* obj, int* sx, int* sy);  // 1402bc660
+extern "C" void TESObjectCELL_GetDataXandY(void* obj, int* sx, int* sy) throw(...);  // 1402bc660
 extern "C" TESObjectLAND* TESObjectCELL_GetLand_bcbf0(void* x);  // 1402bcbf0
 extern "C" TESObjectCELL* TESDataHandler_GetCellFromCellCoord(void* table, int x, int y, TESWorldSpace* zone, int zero);  // 1401bb4e0
 extern "C" void TESObjectLAND_LoadVertices(void* obj, int a, int b);  // 1402ad4b0
@@ -257,7 +257,7 @@ extern "C" char vtbl_1417ff478[];
 extern "C" NiNode* TESObjectCELL_Get3D(TESObjectCELL* cell);  // 1402be360
 extern "C" float TESObjectLAND_GetWorldCellY(TESObjectLAND* self);  // 1402ad1c0
 extern "C" float TESObjectLAND_GetWorldCellX(TESObjectLAND* self);  // 1402ad160
-extern "C" float TESWorldSpace_GetDefaultLandHeight(TESWorldSpace* self);  // 14030de30
+extern "C" float TESWorldSpace_GetDefaultLandHeight(TESWorldSpace* self) throw(...);  // 14030de30
 extern "C" void* BSGraphics_CreateLines(int a1, void* a2, unsigned a3, float* a4, long long a5, long long a6, long long a7, long long a8, long long a9, void* a10, long long a11, Opaque_1410184e0_a12* a12, long long a13, long long a14, long long a15);
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" BSEffectShaderProperty* BSEffectShaderProperty_ctor(char* self);  // 141529a00
@@ -269,7 +269,7 @@ extern "C" int TESObjectCELL_GetDataY(void*);  // 1402bc640
 extern "C" TESWorldSpace* TESWorldSpace_GetParentWorld(void*, int);  // 14030e050
 extern "C" __declspec(thread) char tls_5d9;
 extern "C" __declspec(thread) char tls_5da;
-extern "C" LandTextureLayerData* TESObjectLAND_GetPooledLoadedData();  // 1402b4820
+extern "C" LandTextureLayerData* TESObjectLAND_GetPooledLoadedData() throw(...);  // 1402b4820
 namespace {
 struct TagScope_1402b2a80 {
     unsigned old;
@@ -1200,58 +1200,60 @@ struct Struct_1402b2a80_loadedData_a {
 };
 }
 
+namespace {
+struct LandVector1402b2a80 {
+    unsigned char x, y, z;
+};
+// the loaded land data block, as far as this function writes it
+struct LandData1402b2a80 {
+    unsigned char unk00[0x20];
+    float heights[4 * 289];
+    unsigned char weights[4][289][6];
+    LandVector1402b2a80 colors[4][289];
+    LandVector1402b2a80 normals[4][289];
+    unsigned char unk4860[0x50];
+    void* textures[4][6];
+};
+}
+
 // sub_1402b2a80  name: TESObjectLAND::CreateLandscape  // src: FO4_PDB (order: between 1402b24d0 and 1402b3ce0; position, no other candidate close, 1 direct neighbour paired; FO4 size 423, here 472)
 // Allocates and initializes loaded land data for TESObjectLAND.
+// body: MUDCRAB (unmapped/support/TESObjectLAND_2b2a80.cpp)
 char TESObjectLAND::CreateLandscape() {
     SKD_FN(1402b2a80);
     TagScope_1402b2a80 scope(0x6Cu);
     if (this->loadedData) {
-        if (!tls_5d9) {
+        if (tls_5d9) {
+            this->UnLoadVertices();
+            tls_5da = 1;
+        } else {
             return 0;
         }
-        this->UnLoadVertices();
-        tls_5da = 1;
     }
-    // Pooled allocation (sub_1402b4820 = TESObjectLAND::GetPooledLoadedData)
-    LandTextureLayerData* data = TESObjectLAND_GetPooledLoadedData();  // src: GUESS (medium) (new loaded land data block)
-    this->loadedData = data;
-    ((unsigned int (*)(char* a, char* b, char* c))TESObjectCELL_GetDataXandY)((char*)this->parentCell, (char*)&data->cellX, (char*)&data->cellY);
+    this->loadedData = TESObjectLAND_GetPooledLoadedData();
+    LandData1402b2a80* data = (LandData1402b2a80*)this->loadedData;
+    TESObjectCELL_GetDataXandY(this->parentCell, (int*)&((LandTextureLayerData*)data)->cellX, (int*)&((LandTextureLayerData*)data)->cellY);
 
     float defaultHeight = -2048.0f;  // src: GUESS (medium) (default height when parent cell has no water/height data)
     TESObjectCELL* cell = this->parentCell;
-    if (cell && (*(uint8_t*)&cell->cellFlags & 1) == 0) {
-        TESWorldSpace* ext = cell->worldSpace;  // src: GUESS (medium) (cell's loaded data, used for height)
-        if (ext) {
-            defaultHeight = TESWorldSpace_GetDefaultLandHeight(ext);
-        }
+    if (cell && !(*(uint8_t*)&cell->cellFlags & 1) && cell->worldSpace) {
+        defaultHeight = TESWorldSpace_GetDefaultLandHeight(cell->worldSpace);
     }
 
-    unsigned int quadrant = 0;  // src: GUESS (medium) (4 quadrants of 17x17 vertices)
-    size_t rgbOff = 0;  // src: GUESS (medium) (byte offset into per-vertex color arrays, 3 bytes each)
-    size_t texOff = 0;  // src: GUESS (medium) (byte offset into per-quadrant texture table, 0x30 each)
-    do {
-        for (unsigned int i = 0; i < 0x121u; ++i) {
-            ((Struct_1402b2a80_loadedData_a*)this->loadedData)->unk20[(size_t)(0x121u * quadrant + i)] = defaultHeight;
-            ((Struct_1402b2a80_loadedData_b*)((char*)this->loadedData + rgbOff))->unk3AD4 = 0;
-            ((Struct_1402b2a80_loadedData_b*)((char*)this->loadedData + rgbOff))->unk3AD5 = 0;
-            ((Struct_1402b2a80_loadedData_b*)((char*)this->loadedData + rgbOff))->unk3AD6 = 0x7F;
-            ((Struct_1402b2a80_loadedData_b*)((char*)this->loadedData + rgbOff))->unk2D48 = 0xFF;
-            ((Struct_1402b2a80_loadedData_b*)((char*)this->loadedData + rgbOff))->unk2D49 = 0xFF;
-            ((Struct_1402b2a80_loadedData_b*)((char*)this->loadedData + rgbOff))->unk2D4A = 0xFF;
-            memset(((Struct_1402b2a80_loadedData*)this->loadedData)->percentArrays, 0, 0x1B18u);
-            rgbOff += 3;
+    for (unsigned int quadrant = 0; quadrant < 4; ++quadrant) {
+        for (unsigned int vertex = 0; vertex < 289; ++vertex) {
+            ((LandData1402b2a80*)this->loadedData)->heights[quadrant * 289 + vertex] = defaultHeight;
+            ((LandData1402b2a80*)this->loadedData)->normals[quadrant][vertex].x = 0;
+            ((LandData1402b2a80*)this->loadedData)->normals[quadrant][vertex].y = 0;
+            ((LandData1402b2a80*)this->loadedData)->normals[quadrant][vertex].z = 127;
+            ((LandData1402b2a80*)this->loadedData)->colors[quadrant][vertex].x = 255;
+            ((LandData1402b2a80*)this->loadedData)->colors[quadrant][vertex].y = 255;
+            ((LandData1402b2a80*)this->loadedData)->colors[quadrant][vertex].z = 255;
+            // the original clears the weights of all quadrants and vertices once per vertex
+            memset(((LandData1402b2a80*)this->loadedData)->weights, 0, sizeof(((LandData1402b2a80*)0)->weights));
         }
-        char* d = (char*)this->loadedData;
-        ((Struct_1402b2a80_d*)((char*)d + texOff))->unk48B0 = 0;
-        ((Struct_1402b2a80_d*)((char*)d + texOff))->unk48B8 = 0;
-        ((Struct_1402b2a80_d*)((char*)d + texOff))->unk48C0 = 0;
-        ((Struct_1402b2a80_d*)((char*)d + texOff))->unk48C8 = 0;
-        ((Struct_1402b2a80_d*)((char*)d + texOff))->unk48D0 = 0;
-        ((Struct_1402b2a80_d*)((char*)d + texOff))->unk48D8 = 0;
-        ++quadrant;
-        texOff += 0x30;
-    } while (quadrant < 4u);
-
+        memset(((LandData1402b2a80*)this->loadedData)->textures[quadrant], 0, sizeof(((LandData1402b2a80*)0)->textures[quadrant]));
+    }
     return 1;
 }
 

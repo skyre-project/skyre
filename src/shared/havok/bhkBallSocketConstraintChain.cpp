@@ -128,7 +128,7 @@ struct TagScope_1410b6b70 {
     ~TagScope_1410b6b70() { *slot = old; }
 };
 }
-extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
+extern "C" void operator_delete_sized(void* block, unsigned int size) throw(...);  // 1415a743c
 struct MemoryManager;
 
 // sub_1410b6760  name: bhkBallSocketConstraintChain::~bhkBallSocketConstraintChain  // src: GUESS (confidence: high) (scalar deleting dtor: vtable set, base dtor, counter decrement, free)
@@ -237,72 +237,97 @@ bhkSerializable* bhkBallSocketConstraintChain::GetOrCreateCinfo(bool* created /*
     return this->serializable;
 }
 
+namespace {
+// sets the thread's allocation tag for a scope
+struct AllocTagScope1410b6b70 {
+    unsigned int previous;
+    AllocTagScope1410b6b70(unsigned int tag) { previous = core1_tlsAllocTag; core1_tlsAllocTag = tag; }
+    ~AllocTagScope1410b6b70() { core1_tlsAllocTag = previous; }
+};
+// the object that starts 8 bytes before the serializable: only its virtual destructor is used
+struct ScrapObject1410b6b70 {
+    virtual ~ScrapObject1410b6b70();
+};
+}
+
 // sub_1410b6b70  name: bhkBallSocketConstraintChain::KillCinfo  // src: LE_MAP (by vtable slot, confidence: high: slot 0x2b of bhkSerializable; 4 of 4 other sourced functions in this slot have the name)
 // sub_1410b6b70: TLS-tagged scope; if flag and a1+0x18 set, virtual-release it, lazy-init mm, call heap free, clear a1+0x18.
+// body: MUDCRAB (leaves/ScopedScrapDtor.cpp)
 void bhkBallSocketConstraintChain::ReleaseSerializable(char releaseFlag /* src: GUESS (medium) */) {
     SKD_FN(1410b6b70);
-    char* tls = (char*)__readgsqword(0x58);  // src: GUESS (high) TEB thread-local storage pointer
-    unsigned int tlsIndex /* src: GUESS (medium) */ = g_tls_index;
-    int* tagSlot /* src: GUESS (medium) */ = (int*)(*(char**)(tls + (u64)tlsIndex * 8) + 0x768);
-    TagScope_1410b6b70 g(tagSlot);
-    if (releaseFlag) {
-        bhkSerializable* serializable = this->serializable;
-        if (serializable) {
-            char* block /* src: GUESS (medium) */ = (char*)serializable - 8;
-            ((PolymorphicObject*)block)->DeletingDtor(0u);
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            ScrapHeap* heap /* src: GUESS (high) */ = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr);
-            heap->Deallocate((u64)block);
-            this->serializable = nullptr;
-        }
+    AllocTagScope1410b6b70 tag(0x32);
+    if (releaseFlag && this->serializable) {
+        ScrapObject1410b6b70* object = (ScrapObject1410b6b70*)((char*)this->serializable - 8);
+        object->~ScrapObject1410b6b70();
+        if (*(int*)&MemoryManager_Instance_uiinitFence != 2)
+            MemoryManager_Instance_cbuffer.OneTimeInit((volatile int*)&MemoryManager_Instance_uiinitFence);
+        MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, 0)->Deallocate((unsigned long long)object);
+        this->serializable = 0;
     }
+}
+
+namespace {
+// the destructor of the class and its base, inlined into the deleting destructor
+struct DtorBase1410b6ed0 {
+    ~DtorBase1410b6ed0() {
+        ((bhkConstraintChain*)this)->bhkConstraintChain::Destruct();
+    }
+};
+struct DtorBody1410b6ed0 : DtorBase1410b6ed0 {
+    ~DtorBody1410b6ed0() {
+        *(void**)this = bhkBallSocketConstraintChain_vftable;
+        ((bhkSerializable*)this)->bhkSerializable::Kill();
+        --g_bhkBallSocketConstraintChain_count;
+    }
+};
 }
 
 // sub_1410b6ed0  name: bhkBallSocketConstraintChain::~bhkBallSocketConstraintChain  // src: FNV_XBOX_PDB (vtable slot 0x0 of bhkBallSocketConstraintChain, by order between named slots)
 // sub_1410b6ed0: bhkBallSocketConstraintChain scalar deleting dtor (vtable set, base dtor, optional free of 0x20 bytes)
-bhkBallSocketConstraintChain* bhkBallSocketConstraintChain::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
+// body: MUDCRAB (unmapped/support/BhkBallSocketConstraintChain_10b6ed0.cpp)
+bhkBallSocketConstraintChain* bhkBallSocketConstraintChain::DeletingDtor(unsigned int flags /* src: GUESS (high) */) noexcept {
     SKD_FN(1410b6ed0);
-    unsigned char free_memory = flags;  // src: GUESS (medium) low bit of flags selects delete
-    try {
-        // reset vtable to this class before running base dtor
-        *(void**)this = bhkBallSocketConstraintChain_vftable;
-        this->bhkSerializable::Kill();
-        --g_bhkBallSocketConstraintChain_count;
-        this->bhkConstraintChain::Destruct();
-        if (free_memory & 1)
-            operator_delete_sized(this, 0x20);
-    } catch (...) {
-        throw;
-    }
+    ((DtorBody1410b6ed0*)this)->~DtorBody1410b6ed0();
+    if (flags & 1)
+        operator_delete_sized(this, 0x20);
     return this;
+}
+
+namespace {
+// sets the thread's allocation tag for a scope
+struct AllocTagScope1410b6d10 {
+    unsigned int previous;
+    AllocTagScope1410b6d10(unsigned int tag) { previous = core1_tlsAllocTag; core1_tlsAllocTag = tag; }
+    ~AllocTagScope1410b6d10() { core1_tlsAllocTag = previous; }
+};
+// the new-expression of the function: memory from the MemoryManager singleton, then the constructor
+struct NewObject1410b6d10 {
+    unsigned char unk00[0x20];
+    static void* operator new(unsigned long long size) {
+        if (*(int*)&MemoryManager_Instance_uiinitFence != 2)
+            MemoryManager_Instance_cbuffer.OneTimeInit((volatile int*)&MemoryManager_Instance_uiinitFence);
+        return ((void* (*)(MemoryManager*, unsigned long long, unsigned int, bool))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, size, 0, false);
+    }
+    static void operator delete(void* p, unsigned long long size) { operator_delete_sized(p, (unsigned int)size); }
+    NewObject1410b6d10() {
+        ((bhkConstraint*)this)->Construct();
+        ((void**)this)[3] = 0;
+        *(void**)this = bhkConstraint_vftable;
+        ++bhkConstraint_iCount;
+        *(void**)this = bhkConstraintChain_vftable;
+        ++g_bhkConstraint_Create_count;
+        *(void**)this = bhkBallSocketConstraintChain_vftable;
+        ++g_bhkBallSocketConstraintChain_count;
+    }
+};
 }
 
 // sub_1410b6d10  name: bhkBallSocketConstraintChain::Create  // src: GUESS (confidence: medium) (allocates 0x20 bytes via MemoryManager, runs bhkRefObject ctor, then sets three vtables and returns )
 // sub_1410b6d10: save TLS tag word (+0x768), set 0x32, alloc+init bhkBallSocketConstraintChain (0x20 bytes), restore tag.
 // static
+// body: MUDCRAB (leaves/EhContextCreateDerived5.cpp)
 bhkBallSocketConstraintChain* bhkBallSocketConstraintChain::Create_1410b6d10() {
     SKD_FN(1410b6d10);
-    // per-thread TLS block, indexed by the TLS slot id
-    ModuleTlsBlock* tls = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[(unsigned)(*(int*)&g_tls_index)];  // src: GUESS (medium)
-    int* tagSlot = (int*)&tls->allocTag;  // src: GUESS (medium)
-    int savedTag = *tagSlot;  // src: GUESS (medium)
-    *tagSlot = 0x32;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    bhkConstraint* chain = (bhkConstraint*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);  // src: GUESS (medium)
-    if (chain) {
-        chain->Construct();  // src: GUESS (low)
-        ((void**)chain)[3] = 0;
-        *(void**)chain = bhkConstraint_vftable;
-        ++bhkConstraint_iCount;
-        *(void**)chain = bhkConstraintChain_vftable;
-        ++g_bhkConstraint_Create_count;
-        *(void**)chain = bhkBallSocketConstraintChain_vftable;
-        ++g_bhkBallSocketConstraintChain_count;
-    } else {
-        chain = nullptr;
-    }
-    *tagSlot = savedTag;
-    return (bhkBallSocketConstraintChain*)chain;  // src: GUESS (low)
+    AllocTagScope1410b6d10 tag(0x32);
+    return (bhkBallSocketConstraintChain*)new NewObject1410b6d10;
 }

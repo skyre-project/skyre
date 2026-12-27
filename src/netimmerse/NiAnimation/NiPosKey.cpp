@@ -215,10 +215,17 @@ float* NiPosKey::CoordinateFrame(float t /* src: GUESS (medium) */, s64 keyA /* 
     binormal[2] = tx * invN - ty * nxN;
     return binormal;  // src: GUESS (low)
 }
+namespace {
+// the key at an index in an array of keys of `stride` bytes each
+inline const void* KeyAt_f70340(const void* keys, unsigned index, unsigned char stride) {
+    return (const char*)keys + index * stride;
+}
+}
 
 // sub_140f70340  name: NiPosKey::GenInterpDefault  // src: LE_MAP (?GenInterpDefault@NiPosKey@@KA?AVNiPoint3@@MPAV1@W4KeyType@NiAnimationKey@@IE@Z, Diaphora SE-LE pick (sharded run), its LE name = the FO4 name (exact key); FO4 side agrees: Diaphora SE-FO4 run 2, Diaphora SE-FO4 run 1)
 // Keyframe lookup: writes the closest/interpolated float3 for time t into out (sub_140f70340).
 // static
+// body: MUDCRAB (unmapped/support/NiPosKey_f70340.cpp)
 float* NiPosKey::GenInterpDefault(float* out /* src: GUESS (high) (float3 destination) */, float t /* src: GUESS (high) (lookup time) */, float* arr /* src: GUESS (high) (keyframe buffer) */, int extraArg /* src: GUESS (low) (passed through to helper) */, unsigned count /* src: GUESS (high) (key count) */, unsigned char stride /* src: GUESS (medium) (bytes per key) */) {
     SKD_FN(140f70340);
     unsigned* dst = (unsigned*)out;  // src: GUESS (high) (float3 written as raw dwords)
@@ -230,9 +237,8 @@ float* NiPosKey::GenInterpDefault(float* out /* src: GUESS (high) (float3 destin
             dst[2] = keys[3];
             return out;
         }
-        unsigned byteOffset = (count - 1) * (unsigned)stride;  // src: GUESS (medium) (offset of last key)
-        const unsigned* lastKey = (const unsigned*)((const char*)arr + byteOffset);  // src: GUESS (medium) (last keyframe)
-        if (t > *(const float*)lastKey) {
+        if (t > *(const float*)KeyAt_f70340(arr, count - 1, stride)) {
+            const unsigned* lastKey = (const unsigned*)KeyAt_f70340(arr, count - 1, stride);
             dst[0] = lastKey[1];
             dst[1] = lastKey[2];
             dst[2] = lastKey[3];

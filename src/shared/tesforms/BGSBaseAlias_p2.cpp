@@ -236,28 +236,29 @@ void BGSBaseAlias::ClearAliasedRef(unsigned* handle /* src: GUESS (high) */) {
 
 // sub_1403dffb0  name: BGSBaseAlias::QForceToAlias  // src: FO4_PDB (?QForceToAlias@BGSBaseAlias@@QEBAIXZ, best candidate within its source file (tools: small pool), confidence: medium: score 9.8, 6.2 above the next one)
 // Hash-table lookup: key -> 32-bit value at node+8, or 0xFFFFFFFF if not found.
+// body: MUDCRAB (skyrim_shared/quest/BGSBaseAlias_3dffb0.cpp)
 unsigned int BGSBaseAlias::FindValue_1403dffb0() {
     SKD_FN(1403dffb0);
-    unsigned int notFound = 0xFFFFFFFF;  // sentinel returned on a miss (src: GUESS (low))
-    unsigned int hash;  // src: GUESS (high) (filled by sub_140ce25f0 from key)
-    BSCRC32_CRC_8Bytes(&hash, (unsigned long long)this);
-    char* bucketTable = (char*)g_BGSRefAlias_KillSDM_ptr;  // src: GUESS (medium) (bucket array base)
-    if (bucketTable) {
-        unsigned long long bucketMask = (unsigned)(g_BGSRefAlias_KillSDM_qword - 1);  // src: GUESS (medium) (bucket count - 1)
-        unsigned long long bucketIndex = bucketMask & hash;  // src: GUESS (medium) (masked hash index)
-        Struct_1403dffb0_bucketNode* bucketNode = (Struct_1403dffb0_bucketNode*)&((Struct_1402887e0_unk10_el*)bucketTable)[(bucketIndex + bucketIndex * 2)];  // src: GUESS (medium) (24-byte nodes)
-        if (bucketNode->unk10) {
-            Struct_1403dffb0_node* node = (Struct_1403dffb0_node*)bucketNode;  // src: GUESS (medium) (chain cursor)
-            while (node->unk00 != (unsigned long long)this) {
-                node = (Struct_1403dffb0_node*)node->unk10;
-                // end-of-chain sentinel: key not present
-                if ((void*)node == g_BGSLocAlias_dtor_92450_pScatterEntry)
-                    return 0xFFFFFFFF;
-            }
-            return node->unk08;
+    unsigned int result = 0xFFFFFFFF;
+    const void* key = this;
+    unsigned int hash;  // src: GUESS (medium) hash of key from sub_140ce25f0
+    BSCRC32_CRC_8Bytes(&hash, (unsigned long long)key);
+    Struct_1403dffb0_node* table = (Struct_1403dffb0_node*)g_BGSRefAlias_KillSDM_ptr;  // 24-byte nodes
+    if (table) {
+        Struct_1403dffb0_node* node = &table[hash & ((unsigned int)g_BGSRefAlias_KillSDM_qword - 1)];
+        if (node->unk10) {
+            bool found = false;
+            do {
+                if (node->unk00 == (unsigned long long)key) {
+                    result = node->unk08;
+                    found = true;
+                } else {
+                    node = (Struct_1403dffb0_node*)node->unk10;
+                }
+            } while (!found && (void*)node != (void*)g_BGSLocAlias_dtor_92450_pScatterEntry);
         }
     }
-    return notFound;  // src: GUESS (low)
+    return result;
 }
 
 namespace {

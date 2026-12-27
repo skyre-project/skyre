@@ -315,7 +315,7 @@ struct Struct_14093eb20_req {
 static_assert(sizeof(Struct_14093eb20_req) == 0x20, "Struct_14093eb20_req layout");
 }
 extern "C" BGSMenuDisplayObject* BGSMenuDisplayObject_GetFormAsMenuDisplayObject(TESForm* p);
-extern "C" unsigned long UI3DSceneManager_DetachChild_8ac60(UI3DSceneManager* rcx, NiNode* rdx, int r8);
+extern "C" void UI3DSceneManager_DetachChild_8ac60(UI3DSceneManager* rcx, NiNode* rdx, int r8);
 extern "C" unsigned long sub_140eec430(void* p);
 extern "C" void ExtraDataList_LockedReset(void* self, unsigned char b);
 namespace {
@@ -707,24 +707,19 @@ char Inventory3DManager::ProcessThumbstick(Struct_14093e5a0* src /* src: GUESS (
 
 // sub_14093e620  name: Inventory3DManager::ProcessMouseMove  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x6 of MenuEventHandler; CommonLib's name; its number is 0x4: this build has two more slots here, the order follows from the event types the functions read)
 // sub_14093e620: if guard byte set, scale two int fields at +0x28/+0x2c into a float pair, call two helpers, return true
+// body: MUDCRAB (skyrim/interface/Inventory3DManager_93e620.cpp)
 char Inventory3DManager::ProcessMouseMove(Struct_14093e620* mouseDelta /* src: GUESS (low) */) {
     SKD_FN(14093e620);
-    // splitlocal_fix: retail stack record rsp+0x40..0x48 {v4 +0x0, v5 +0x4} as ONE object (were separate locals)
-    alignas(16) unsigned char slf_v4[0x0 + 0x10];
-    using slf_v4_t0 = float;
-    slf_v4_t0& scaledX = *reinterpret_cast<slf_v4_t0*>(slf_v4 + 0x0 + 0x0);  // src: GUESS (medium)
-    static_assert(sizeof(slf_v4_t0) <= 0x4, "splitlocal_fix: v4 overruns its retail slot");
-    using slf_v4_t1 = float;
-    slf_v4_t1& scaledY = *reinterpret_cast<slf_v4_t1*>(slf_v4 + 0x0 + 0x4);  // src: GUESS (medium)
-    static_assert(sizeof(slf_v4_t1) <= 0x4, "splitlocal_fix: v5 overruns its retail slot");
-    if (!(g_Inventory3DManager_flag))
-        return 0;
-    float scale = fInventory3DItemRotMouseSpeed_Interface * g_TweenMenuCameraState_Update_float;  // src: GUESS (medium)
-    scaledX = -((float)mouseDelta->unk28 * scale);
-    scaledY = (float)mouseDelta->unk2C * scale;
-    PlayerControls_ProcessLookInput(PlayerControls_pInstance, &scaledX);
-    this->RotateModel(&scaledX);
-    return 1;
+    if (g_Inventory3DManager_flag) {
+        float scale = fInventory3DItemRotMouseSpeed_Interface * g_TweenMenuCameraState_Update_float;  // src: GUESS (medium)
+        float scaled[2];  // src: GUESS (medium) x and y of the rotation input
+        scaled[0] = -((float)mouseDelta->unk28 * scale);
+        scaled[1] = (float)mouseDelta->unk2C * scale;
+        PlayerControls_ProcessLookInput(PlayerControls_pInstance, scaled);
+        this->RotateModel(scaled);
+        return 1;
+    }
+    return 0;
 }
 
 // sub_14093f730  name: Inventory3DManager::~Inventory3DManager  // src: COMMONLIB (vtable slot 0x0: ~Inventory3DManager() override)

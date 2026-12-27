@@ -13,21 +13,24 @@ float NiInterpScalar::Linear(float t, float a, float b) {
 // sub_140f98b20  name: NiInterpScalar::AdjustBezier  // src: LE_MAP (?AdjustBezier@NiInterpScalar@@SAXMMAAMMM0MM00@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // sub_140f98b20: evaluates and rescales Hermite tangents when splitting a cubic curve segment
 // static
+// body: MUDCRAB (gamebryo/nianimation/NiInterpScalar_f98b20.cpp)
 void NiInterpScalar::AdjustBezier(float y0, float t0, float* m0, float y1, float t1, float* m1, float t, float /*y: decl_audit -- the 8th argument is a float both callers store with movss at [rsp+0x38]; retail never reads the slot.*/, float* mL, float* mR) {
     SKD_FN(140f98b20);
-    float dt1 = t - t0;
-    float dt2 = t1 - t;
-    float inv_dt = 1.0f / (t1 - t0);
-    float u = inv_dt * dt1;
-    float dy = y1 - y0;
-    float m0_val = *m0;
-    float m1_val = *m1;
-    float c2 = 3.0f * dy - 2.0f * m0_val - m1_val;
-    float c3 = m0_val + m1_val - 2.0f * dy;
-    float d = ((3.0f * c3 * u + 2.0f * c2) * u + m0_val) * inv_dt;
-    *mL = d;
-    *mR = d * dt2;
-    *mL *= dt1;
-    *m0 *= u;
-    *m1 *= inv_dt * dt2;
+    float valueChange = y1 - y0;
+    float duration = t1 - t0;
+    float durationBefore = t - t0;
+    float durationAfter = t1 - t;
+    float u = durationBefore / duration;
+
+    // the cubic and quadratic coefficients of the old segment
+    float c3 = -2.0f * valueChange + *m0 + *m1;
+    float c2 = 3.0f * valueChange - 2.0f * *m0 - *m1;
+
+    // the slope at the new key, per unit of time, then scaled to each side
+    *mL = ((3.0f * c3 * u + 2.0f * c2) * u + *m0) / duration;
+    *mR = *mL * durationAfter;
+    *mL *= durationBefore;
+
+    *m0 *= durationBefore / duration;
+    *m1 *= durationAfter / duration;
 }

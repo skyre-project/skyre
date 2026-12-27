@@ -5,20 +5,6 @@
 #include "global_names.h"  // global names
 
 namespace {
-// Struct_1405400c0_ull_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
-struct Struct_1405400c0_ull_el {
-    unsigned char unk00[0xC];  // 00
-};
-}
-
-namespace {
-// Struct_1405400c0_base_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
-struct Struct_1405400c0_base_el {
-    unsigned char unk00[0xC];  // 00
-};
-}
-
-namespace {
 // Struct_1405400c0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405400c0_self {
     unsigned long long unk00;           // 00
@@ -32,90 +18,78 @@ extern "C" char DAT_14331c458[];  // default Vector3 (12 bytes)
 extern "C" char DAT_141b5be28[];  // 1.0f
 extern "C" char DAT_141829400[];  // epsilon
 
+namespace {
+struct Point_1405400c0 {
+    float x, y, z;
+    __forceinline Point_1405400c0& operator=(const Point_1405400c0& p) {
+        x = p.x;
+        y = p.y;
+        z = p.z;
+        return *this;
+    }
+    __forceinline void Scale(float n) { x *= n; y *= n; z *= n; }
+    __forceinline Point_1405400c0 operator*(float n) const {
+        Point_1405400c0 result = {x * n, y * n, z * n};
+        return result;
+    }
+    __forceinline void Add(const Point_1405400c0& p) { x += p.x; y += p.y; z += p.z; }
+};
+// points followed by their half-float times; bit 0 of the pointer: the first time is zero
+struct Track_1405400c0 {
+    unsigned long long taggedPoints;  // 00
+    unsigned count;                   // 08
+
+    __forceinline bool StartsAtZero() const { return (taggedPoints & 1) != 0; }
+    __forceinline bool Valid() const { return count > (unsigned)!StartsAtZero(); }
+    __forceinline const Point_1405400c0* Points() const { return (const Point_1405400c0*)(taggedPoints & ~1ull); }
+    __forceinline const unsigned short* Times() const { return (const unsigned short*)(Points() + count); }
+    __forceinline float LastTime() const { return count ? Float16ToFloat32(Times()[count - 1]) : 0.0f; }
+    __forceinline float TimeAt(unsigned i) const { return count > 0 ? Float16ToFloat32(Times()[i]) : 0.0f; }
+    __forceinline const Point_1405400c0& Point(unsigned i) const {
+        return Valid() ? Points()[i] : *(const Point_1405400c0*)NiPoint3_ZERO;
+    }
+};
+__forceinline void Interpolate_1405400c0(Point_1405400c0& result, const Point_1405400c0& left, const Point_1405400c0& right, float t) {
+    result = left;
+    result.Scale(1.0f - t);
+    result.Add(right * t);
+}
+}  // namespace
+
+// body: MUDCRAB (unmapped/support/FreeFunction_5400c0.cpp)
 extern "C" void sub_1405400c0(Struct_1405400c0_self* self /* src: GUESS (medium) */, float key /* src: GUESS (medium) */, float* out /* src: GUESS (medium) */) {
-    unsigned int count = self->unk08;  // src: GUESS (medium)
-    unsigned int minCnt = (~*(unsigned char*)self) & 1;  // src: GUESS (medium)
-    if (count <= minCnt) return;
-
-    float prevKey = 0.0f;  // src: GUESS (medium)
-    unsigned short* keys = (unsigned short*)&((Struct_1405400c0_ull_el*)(self->unk00 & ~1ull))[count];  // src: GUESS (medium)
-    unsigned char isInline = self->unk00 & 1;  // src: GUESS (medium)
-    float firstKey;  // src: GUESS (medium)
-    if (isInline || !count) {
-        firstKey = 0.0f;
-    } else {
-        firstKey = Float16ToFloat32(*keys);
-        count = self->unk08;
-    }
-    float target;  // src: GUESS (medium)
-    if (count)
-        target = Float16ToFloat32(((unsigned short(*)[6])(self->unk00 & ~1ull))[count][(count - 1)]);  // src: GUESS (low)
-    else
-        target = 0.0f;  // src: GUESS (low)
-    if (!(key > target)) target = (firstKey > key) ? firstKey : key;
-
-    bool hit = false;  // src: GUESS (medium)
-    float hitKey = 0.0f;  // src: GUESS (medium)
-    unsigned int idx = 0;  // src: GUESS (medium)
-    unsigned int count2;  // src: GUESS (medium)
-    for (;;) {
-        count2 = self->unk08;
-        if (idx >= count2) break;
-        float k = Float16ToFloat32(keys[idx]);  // src: GUESS (medium)
-        hitKey = k;
-        hit = k >= target;
-        idx++;
-        if (k >= target) goto found;
-    }
-    if (!hit) {
-        const float* src;  // src: GUESS (medium)
-        if (count2 <= ((~*(unsigned char*)self) & 1u))
-            src = (const float*)NiPoint3_ZERO;
-        else
-            src = (const float*)&((Struct_1405400c0_ull_el*)(self->unk00 & ~1ull))[(count2 - 1)];
-        out[0] = src[0];
-        out[1] = src[1];
-        out[2] = src[2];
+    const Track_1405400c0* track = (const Track_1405400c0*)self;
+    Point_1405400c0& result = *(Point_1405400c0*)out;
+    if (!track->Valid())
         return;
+    const unsigned short* times = track->Times();
+    const bool zeroStart = track->StartsAtZero();
+    const float low = !zeroStart ? track->TimeAt(0) : 0.0f;
+    const float high = track->LastTime();
+    key = key > high ? high : (low > key ? low : key);
+    bool found = false;
+    unsigned index = 0;
+    float end = 0;
+    while (!found) {
+        if (index >= track->count)
+            break;
+        end = Float16ToFloat32(times[index]);
+        found = end >= key;
+        ++index;
     }
-found:
-    unsigned int seg = idx - 1;  // src: GUESS (medium)
-    if (seg == 0 && !isInline) {
-        // First segment with an out-of-table or inline header: return the boundary value directly.
-        if (self->unk08 <= ((~*(unsigned char*)self) & 1u)) {
-            const float* d = (const float*)NiPoint3_ZERO;  // src: GUESS (medium)
-            out[0] = d[0];
-            out[1] = d[1];
-            out[2] = d[2];
+    if (found) {
+        if (--index == 0 && !zeroStart) {
+            result = track->Point(0);
         } else {
-            const float* s = (const float*)(self->unk00 & ~1ull);  // src: GUESS (medium)
-            out[0] = s[0];
-            out[1] = s[1];
-            out[2] = s[2];
+            float fraction = 1.0f;
+            const float start = index ? Float16ToFloat32(times[index - 1]) : 0.0f;
+            const float span = end - start;
+            if (span > *(float*)kFloat_1p192093em7)
+                fraction = (key - start) / span;
+            const Point_1405400c0* points = track->Points();
+            Interpolate_1405400c0(result, index == 0 ? *(const Point_1405400c0*)NiPoint3_ZERO : points[index - 1], points[index], fraction);
         }
-        return;
+    } else {
+        result = track->Point(track->count - 1);
     }
-    float frac = *(float*)kFloat_1_copy10;  // src: GUESS (medium)
-    if (seg) prevKey = Float16ToFloat32(keys[seg - 1]);
-    float span = hitKey - prevKey;  // src: GUESS (medium)
-    if (span > *(float*)kFloat_1p192093em7) frac = (target - prevKey) / span;
-    unsigned long long base = self->unk00 & ~1ull;  // src: GUESS (medium)
-    const float* lo = seg ? (const float*)&((Struct_1405400c0_base_el*)base)[(seg - 1)] : (const float*)NiPoint3_ZERO;  // src: GUESS (medium)
-    const float* hi = (const float*)&((Struct_1405400c0_base_el*)base)[seg];  // src: GUESS (medium)
-    float omt = 1.0f - frac;  // src: GUESS (medium)
-    float x = lo[0];  // src: GUESS (low)
-    out[0] = x;
-    float y = lo[1];  // src: GUESS (low)
-    out[1] = y;
-    float z = lo[2] * omt;  // src: GUESS (low)
-    x = x * omt;
-    out[2] = z;
-    y = y * omt;
-    out[0] = x;
-    out[1] = y;
-    float ry = hi[1] * frac + y;  // src: GUESS (low)
-    float rz = hi[2] * frac + z;  // src: GUESS (low)
-    out[0] = frac * hi[0] + x;
-    out[1] = ry;
-    out[2] = rz;
 }

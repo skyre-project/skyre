@@ -79,15 +79,14 @@ void* CombatPathT_MultiGoal_Locations::SaveGame_1408eac80(BGSSaveGameBuffer* buf
 }
 // sub_1408eacc0  name: CombatPathT<CombatPathRequestMultiGoal,CombatPathDestinationLocations>::LoadGame  // src: LE_MAP (?LoadGame@?$CombatPathT@VCombatPathRequestMultiGoal@@VCombatPathDestinationLocations@@@@UAEXPAVBGSLoadGameBuffer@@@Z, matched by vtable slot 0x4 of ?$CombatPathT@VCombatPathRequestMultiGoal@@VCombatPathDestinationLocations@@)
 // sub_1408eacc0: dispatch init on sub-objects at +0x38/+0x48, then finalize if state==6
-long long CombatPathT_MultiGoal_Locations::Load(BGSLoadGameBuffer* reader /* src: GUESS (low) */) {
+void CombatPathT_MultiGoal_Locations::Load(BGSLoadGameBuffer* reader /* src: GUESS (low) */) {
     SKD_FN(1408eacc0);
     ((CombatPath*)this)->CombatPath::LoadGame(reader);
     sub_1408f0bb0(&this->request, reader);
-    s64 subInitResult = CombatPathDestinationLocations_LoadGame(&this->destination, reader);  // src: GUESS (medium)
+    CombatPathDestinationLocations_LoadGame(&this->destination, reader);  // src: GUESS (medium)
     if ((int)this->state == 6) {
         CombatPath_Queue(this);
     }
-    return subInitResult;  // src: GUESS (low)
 }
 // sub_1408ead50  name: CombatPathT<CombatPathRequestMultiGoal,CombatPathDestinationLocations>::QueueRequest  // src: LE_MAP (by vtable slot, confidence: high: slot 0xa of CombatPath; the LE vtable of the class has the same number of slots and this function there; 2 of 2 other sourced functions in this slot have the name)
 // sub_1408ead50: take a ref on a1->[+0x38], call sub_1408dc9d0 with the slot, release the slot via RAII.

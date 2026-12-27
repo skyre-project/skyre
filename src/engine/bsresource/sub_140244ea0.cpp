@@ -32,37 +32,50 @@ struct Struct_140244ea0_self {
 };
 static_assert(sizeof(Struct_140244ea0_self) == 0x28, "Struct_140244ea0_self layout");
 }
-extern "C" void EmptyFunction_46e60(void*, void*);  // 140246e60
-extern "C" void BSResource_DeallocateTagged_45c40(void* a1);  // 140245c40
+extern "C" void EmptyFunction_46e60(void*, void*) throw(...);  // 140246e60
+extern "C" void BSResource_DeallocateTagged_45c40(void* a1) throw(...);  // 140245c40
 
-extern "C" long long sub_140244ea0(Struct_140244ea0_self* self /* src: GUESS (medium) */) {
-    s64 result = 0;  // src: GUESS (low)
-    try {
-        Struct_140244ea0_entries* entries = (Struct_140244ea0_entries*)self->unk20;  // src: GUESS (medium)
-        if (entries) {
-            int remaining = self->unk04;  // src: GUESS (medium)
-            if (remaining) {
-                do {
-                    --remaining;
-                    if (entries->unk10) {
-                        EmptyFunction_46e60(entries, ((Struct_140244ea0_entries_2*)entries)->unk08);
-                        entries->unk10 = 0;
-                    }
-                    ++entries;
-                } while (remaining);
-                entries = (Struct_140244ea0_entries*)self->unk20;
-            }
-            // Free the array block itself once all entries are released.
-            BSResource_DeallocateTagged_45c40(entries);
-            *(long long*)&self->unk04 = 0;
-            self->unk20 = 0;
-            self->unk0C = 0;
-        } else {
-            *(long long*)&self->unk04 = 0;
-            self->unk0C = 0;
+namespace {
+struct ScatterEntry_140244ea0 {
+    void* key;
+    void* value;                   // 08
+    ScatterEntry_140244ea0* next;  // 10
+};
+struct ScatterShape_140244ea0 {
+    unsigned unk00;
+    unsigned capacity;    // 04
+    unsigned freeCount;   // 08
+    unsigned freeOffset;  // 0C
+    char unk10[0x10];
+    ScatterEntry_140244ea0* entries;  // 20
+};
+}  // namespace
+
+// body: MUDCRAB (unmapped/support/Owner_244ea0.cpp)
+extern "C" void sub_140244ea0(Struct_140244ea0_self* self /* src: GUESS (medium) */) noexcept {
+    ScatterShape_140244ea0* table = (ScatterShape_140244ea0*)self;
+    if (table->entries) {
+        unsigned count = table->capacity;  // src: GUESS (medium)
+        if (count) {
+            ScatterEntry_140244ea0* entry = table->entries;
+            do {
+                --count;
+                if (entry->next) {
+                    EmptyFunction_46e60(entry, &entry->value);
+                    entry->next = nullptr;
+                }
+                ++entry;
+            } while (count);
         }
-    } catch (...) {
-        throw;
+        // Free the array block itself once all entries are released.
+        BSResource_DeallocateTagged_45c40(table->entries);
+        table->capacity = 0;
+        table->freeCount = 0;
+        table->entries = nullptr;
+        table->freeOffset = 0;
+    } else {
+        table->capacity = 0;
+        table->freeCount = 0;
+        table->freeOffset = 0;
     }
-    return result;  // src: GUESS (low)
 }

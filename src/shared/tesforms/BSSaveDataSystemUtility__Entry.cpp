@@ -3,28 +3,35 @@
 #include "types/BSSaveDataSystemUtility__Entry.h"
 extern "C" void* vtbl_141b51dd0[];
 
+namespace {
+// the constructor's member order: each string is a pointer with a 32-bit length
+struct SaveEntryText14159acc0 {
+    char* data;
+    unsigned int length;
+    SaveEntryText14159acc0() : data(0), length(0) {}
+};
+struct SaveEntryBase14159acc0 {
+    void* vtbl;                        // 00
+    SaveEntryBase14159acc0() { vtbl = vtbl_141b51dd0; }
+};
+struct SaveEntryBody14159acc0 : SaveEntryBase14159acc0 {
+    char name[0x108];                  // 08
+    SaveEntryText14159acc0 text[5];    // 110
+    unsigned long long unk160, unk168, unk170;
+    unsigned int unk178, unk17C, unk180, unk184;
+    unsigned short unk188;
+    unsigned char unk18A;
+    unsigned long long unk190;
+    unsigned int unk198;
+    SaveEntryBody14159acc0() : unk160(0), unk170(0), unk17C(1), unk180(0), unk184(0), unk188(0), unk18A(0), unk190(0), unk198(3) {}
+};
+}
+
 // sub_14159acc0  name: BSSaveDataSystemUtility::Entry::Entry  // src: GUESS (confidence: medium) (sets vtable 0x141b51dd0 then zeroes a run of fields; the vtable comment names the class)
 // sub_14159acc0: constructor, vtbl 0x141b51dd0 (BSSaveDataSystemUtility::Entry); zeroes the arrays/fields
+// body: MUDCRAB (bssystem/BSSaveDataSystemUtility_159acc0.cpp)
 BSSaveDataSystemUtility__Entry* BSSaveDataSystemUtility__Entry::Entry() {
     SKD_FN(14159acc0);
-    *(void***)this = vtbl_141b51dd0;
-    this->fileNamePtr.data = 0;
-    *(unsigned int*)&this->fileNamePtr.size = 0;
-    this->unk120 = 0;
-    this->unk128 = 0;
-    this->locationName.data = 0;
-    *(unsigned int*)&this->locationName.size = 0;
-    this->playTimeText.data = 0;
-    *(unsigned int*)&this->playTimeText.size = 0;
-    this->characterName.data = 0;
-    *(unsigned int*)&this->characterName.size = 0;
-    this->headerData = 0;
-    this->unk170 = 0;
-    this->headerDataSize = 0;
-    *(unsigned short*)&this->fileNameValid = 0;
-    this->unk18A = 0;
-    this->saveTypeName.data = 0;
-    *(unsigned long long*)&this->saveNumber = 1;
-    this->saveType = 3;
+    ((SaveEntryBody14159acc0*)this)->SaveEntryBody14159acc0::SaveEntryBody14159acc0();
     return this;
 }

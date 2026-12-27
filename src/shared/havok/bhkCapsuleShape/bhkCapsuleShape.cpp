@@ -93,7 +93,7 @@ extern "C" unsigned int DAT_14325a844;
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" void* bhkConvexShape_LoadBinary(bhkConvexShape* a1, BSStream* a2);  // 141083c10
 extern "C" char DAT_141867590[];
-extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
+extern "C" void operator_delete_sized(void* block, unsigned int size) throw(...);  // 1415a743c
 namespace {
 // Struct_141088f50_refBase: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141088f50_refBase {
@@ -185,23 +185,27 @@ bhkSerializable* bhkCapsuleShape::GetOrCreateSerializable(bool* out) {
     return this->serializable;
 }
 
+namespace {
+// sets the thread's allocation tag for a scope
+struct AllocTagScope1410886e0 {
+    unsigned int previous;
+    AllocTagScope1410886e0(unsigned int tag) { previous = core1_tlsAllocTag; core1_tlsAllocTag = tag; }
+    ~AllocTagScope1410886e0() { core1_tlsAllocTag = previous; }
+};
+}
+
 // sub_1410886e0  name: bhkCapsuleShape::KillCinfo  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x2b of bhkSerializable; the LE vtable of the class has 50 slots, here 54; between two slots with known names the same number is open, and this is the function there)
 // sub_1410886e0: sets TLS tag 0x35, releases heap at a1+0x18 if a2 set, restores tag.
+// body: MUDCRAB (leaves/ScopedScrapFree.cpp)
 void bhkCapsuleShape::KillCinfo(bool releaseSerializable /* src: GUESS (low) */) {
     SKD_FN(1410886e0);
-    // Thread-local tag is set for the duration of the call and restored by ~TagScope_1410886e0.
-    TagScope_1410886e0 tag = {(int*)(((char**)__readgsqword(0x58))[(unsigned)(*(int*)&g_tls_index)] + 0x768), 0};
-    tag.old = *tag.slot;
-    *tag.slot = 0x35;
-    if (releaseSerializable) {
-        bhkSerializable* serializable = this->serializable;  // src: GUESS (medium)
-        if (serializable) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr);  // src: GUESS (medium)
-            heap->Deallocate((uint64_t)serializable);
-            this->serializable = nullptr;
-        }
+    AllocTagScope1410886e0 tag(0x35);
+    if (releaseSerializable && this->serializable) {
+        void* object = this->serializable;
+        if (*(int*)&MemoryManager_Instance_uiinitFence != 2)
+            MemoryManager_Instance_cbuffer.OneTimeInit((volatile int*)&MemoryManager_Instance_uiinitFence);
+        MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, 0)->Deallocate((unsigned long long)object);
+        this->serializable = 0;
     }
 }
 
@@ -296,16 +300,28 @@ void bhkCapsuleShape::SaveBinary_141088990(NiStream* stream /* src: GUESS (mediu
     }
 }
 
+namespace {
+// the destructor of the class and its base, inlined into the deleting destructor
+struct DtorBase141089140 {
+    ~DtorBase141089140() {
+        bhkConvexShape_dtor_83bd0((bhkConvexShape*)this);
+    }
+};
+struct DtorBody141089140 : DtorBase141089140 {
+    ~DtorBody141089140() {
+        *(void**)this = bhkCapsuleShape_vftable;
+        ((bhkSerializable*)this)->bhkSerializable::Kill();
+        --g_bhkCapsuleShape_count;
+    }
+};
+}
+
 // sub_141089140  name: bhkCapsuleShape::~bhkCapsuleShape  // src: FNV_XBOX_PDB (vtable slot 0x0 of bhkCapsuleShape, by order between named slots)
 // bhkCapsuleShape scalar deleting destructor: vptr set, base dtor chain, optional sized free.
-bhkCapsuleShape* bhkCapsuleShape::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
+// body: MUDCRAB (unmapped/support/BhkCapsuleShape_1089140.cpp)
+bhkCapsuleShape* bhkCapsuleShape::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) noexcept {
     SKD_FN(141089140);
-    (*(void**)this) = bhkCapsuleShape_vftable;
-    // base-class destructor chain takes the raw void** view of the object
-    this->bhkSerializable::Kill();
-    --g_bhkCapsuleShape_count;
-    bhkConvexShape_dtor_83bd0(this);
-    // bit 0 of flags: free the block (size 0x28)
+    ((DtorBody141089140*)this)->~DtorBody141089140();
     if (flags & 1)
         operator_delete_sized(this, 0x28);
     return this;

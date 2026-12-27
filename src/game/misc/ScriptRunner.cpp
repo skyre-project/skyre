@@ -1,3 +1,4 @@
+#include <stdarg.h>
 // ScriptRunner: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/ScriptRunner.h
 #include "types/ScriptRunner.h"
@@ -24,7 +25,7 @@ extern "C" char desc_1420de278[];
 extern "C" char* CExpression_ctor(void* a);  // 14032e200
 extern "C" void EmptyFunction_2e230();  // 14032e230
 extern "C" bool ScriptRunner_ExecuteCommand(char* a1, Script* a2, int a3, char* a4, int* a5, unsigned a6, int* a7, int a8, char a9, char a10);  // 140386320
-extern "C" int ScriptRunner_ScriptError(char* a1, Script* a2, const char* a3, ...);  // 140386df0
+extern "C" void ScriptRunner_ScriptError(char* a1, Script* a2, const char* a3, ...);  // 140386df0
 extern "C" void* RTDynamicCast_a97da(void*, long, void*, void*, int);  // 1415a97da
 // 1415a97da
 namespace {
@@ -523,9 +524,9 @@ bool ScriptRunner::GetNextLine(Script* apScript /* name src: FO4_PDB */, int* ae
             ScriptCommandDefinition* funcName = ScriptCompiler::GetFunctionDef((unsigned)*aeNextExp);  // src: GUESS (medium)
             const char* scriptEditorID = apScript->GetFormEditorID();  // src: GUESS (medium)
             if (funcName) {
-                ((int (*)(Struct_1403860e0* a1, Script* a2, const char* a3, ...))ScriptRunner_ScriptError)(ctx, apScript, "Unknown reference object for function '%s'.  Execution of script '%s' stopped.", (char*)funcName->vtable, scriptEditorID);
+                ((void (*)(Struct_1403860e0* a1, Script* a2, const char* a3, ...))ScriptRunner_ScriptError)(ctx, apScript, "Unknown reference object for function '%s'.  Execution of script '%s' stopped.", (char*)funcName->vtable, scriptEditorID);
             } else {
-                ((int (*)(Struct_1403860e0* a1, Script* a2, const char* a3, ...))ScriptRunner_ScriptError)(ctx, apScript, "Unknown reference object.  Execution of script '%s' stopped.", scriptEditorID);
+                ((void (*)(Struct_1403860e0* a1, Script* a2, const char* a3, ...))ScriptRunner_ScriptError)(ctx, apScript, "Unknown reference object.  Execution of script '%s' stopped.", scriptEditorID);
             }
             return false;
         }
@@ -586,17 +587,17 @@ L13:
 // sub_140386df0  name: ScriptRunner::ScriptError  // src: LE_MAP (?ScriptError@ScriptRunner@@IAAXPAVScript@@PADZZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // sub_140386df0: formats a varargs string into a local 280-byte buffer (result discarded
 // apart from the return value), then clears a2+0x28 and sets a1+0x5c = 1.
-int ScriptRunner::ScriptError(Script* script /* src: GUESS (medium) */, const char* format /* src: GUESS (high) */, ...) {
+// body: MUDCRAB (unmapped/support/Obj386df0.cpp)
+void ScriptRunner::ScriptError(Script* script /* src: GUESS (medium) */, const char* format /* src: GUESS (high) */, ...) {
     SKD_FN(140386df0);
-    Struct_1403860e0* self /* src: GUESS (medium) */ = (Struct_1403860e0*)this;
-    char buffer[280];  // scratch output for vsprintf; contents are not used  // src: GUESS (medium)
+    char buffer[260];  // scratch output for vsprintf; contents are not used  // src: GUESS (medium)
     const char* fmt = format;  // src: GUESS (high)
-    char* argList = (char*)&format;  // varargs start right after the format parameter // src: GUESS (medium)
-    u64* options = crt_local_stdio_printf_options();  // src: GUESS (medium)
-    int printed = __stdio_common_vsprintf(*options | 1ULL, buffer, -1, fmt, 0, argList);  // src: GUESS (medium)
+    va_list args;
+    va_start(args, format);
+    __stdio_common_vsprintf(*crt_local_stdio_printf_options() | 1ULL, buffer, -1, fmt, 0, (char*)args);
+    va_end(args);
     script->header.dataSize = 0;
-    self->scriptErrorFound = 1;
-    return printed;  // src: GUESS (low)
+    ((Struct_1403860e0*)this)->scriptErrorFound = 1;
 }
 
 // sub_140386320  name: ScriptRunner::ExecuteCommand  // src: GUESS (confidence: medium) (dispatches one command by id, handling If/ElseIf/EndIf, set-variable and skipMode; called from Scrip)

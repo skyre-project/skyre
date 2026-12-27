@@ -105,7 +105,7 @@ __forceinline char release_ref(char* base) {
     return 0;
 }
 }
-extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
+extern "C" void operator_delete_sized(void* block, unsigned int size) throw(...);  // 1415a743c
 
 // sub_1405c4720  name: CommandEffect::CommandEffect  // src: EXE (RTTI CommandEffect; constructor stores vtbl_1418f68d0)
 // CommandEffect::CommandEffect(args...) -- calls base ctor, sets vtable, clears +0x90, returns this
@@ -354,14 +354,30 @@ char CommandEffect::Finish_1405c4d80() {
     return status;  // src: GUESS (low)
 }
 
+extern "C" void sub_1405bcbc0(void* effect) throw(...);  // ActiveEffect::ClearTarget
+extern "C" void sub_1405bccd0(void* effect) throw(...);  // ActiveEffect's destructor
+namespace {
+// the ActiveEffect part of a CommandEffect as the destructor sees it; src: SHAPE
+struct ActiveEffectPart {
+    void* vtbl;
+    ~ActiveEffectPart() { sub_1405bccd0(this); }
+    static void operator delete(void* p, size_t size) { operator_delete_sized(p, (unsigned int)size); }
+};
+struct CommandEffectPart : ActiveEffectPart {
+    ~CommandEffectPart() {
+        vtbl = CommandEffect_vftable;
+        sub_1405bcbc0(this);
+    }
+};
+}
+
 // sub_1405c4e40  name: CommandEffect::~CommandEffect  // src: COMMONLIB (vtable slot 0x13: ~CommandEffect() override)
 // sub_1405c4e40: CommandEffect scalar deleting destructor (vtable store, base/member dtors, sized free if flags&1)
+// body: MUDCRAB (leaves/EventFactoryDeletingDtor.cpp)
 CommandEffect* CommandEffect::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(1405c4e40);
-    *(void**)this = CommandEffect_vftable;
-    this->ClearTarget();
-    this->Destruct_1405bccd0();
+    ((CommandEffectPart*)this)->~CommandEffectPart();
     if ((deleteFlags & 1) != 0)
-        operator_delete_sized(this, 0x98);
+        CommandEffectPart::operator delete(this, 0x98);
     return this;
 }

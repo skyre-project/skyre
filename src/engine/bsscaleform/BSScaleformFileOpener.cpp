@@ -99,8 +99,8 @@ extern "C" void GFxLogBase_LogError_FromSubobject(void* sink, const char* fmt, .
 extern "C" void GString_ctor_fc860(void* dst, void* src);  // 140cfc860
 extern "C" void sub_141177120(void* tbl, void* obj, unsigned n, unsigned x);
 extern "C" char DAT_141a9a998[];
-extern "C" void GRefCountImplCore_dtor_f3100(void** a);  // 140cf3100
-extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
+extern "C" void GRefCountImplCore_dtor_f3100(void** a) throw(...);  // 140cf3100
+extern "C" void operator_delete_sized(void* block, unsigned int size) throw(...);  // 1415a743c
 #pragma pack(push, 1)
 #pragma pack(pop)
 extern "C" char BSResource_IEntryDB_ExistsIn(void* a, void* b);
@@ -250,24 +250,20 @@ LABEL_20:
 }
 
 // sub_1411756b0  name: BSScaleformFileOpener::`scalar deleting destructor'  // src: LE_MAP (??_GBSScaleformFileOpener@@UAEPAXI@Z, matched by vtable slot 0x0 of BSScaleformFileOpener)
-BSScaleformFileOpener* BSScaleformFileOpener::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
+BSScaleformFileOpener* BSScaleformFileOpener::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) noexcept {
     SKD_FN(1411756b0);
-    try {
-        (*(void**)this) = GFxState_vftable;
-        GRefCountImplCore_dtor_f3100((void**)this);  // src: GUESS (low)
-        if ((flags & 1) != 0) {
-            if ((flags & 4) == 0) {
-                void** manager = (void**)(*(void**)&GMemory_pGlobalHeap);  // src: GUESS (low)
-                // slot 0x60 of the manager's vtable takes the slot
-                ((GMemoryHeap*)manager)->vtbl->Free((GMemoryHeap*)manager, this);
-                return this;  // src: GUESS (low)
-            }
+    (*(void**)this) = GFxState_vftable;
+    GRefCountImplCore_dtor_f3100((void**)this);  // src: GUESS (low)
+    if ((flags & 1) != 0) {
+        if ((flags & 4) == 0) {
+            void** manager = (void**)(*(void**)&GMemory_pGlobalHeap);  // src: GUESS (low)
+            // slot 0x60 of the manager's vtable takes the slot
+            ((GMemoryHeap*)manager)->vtbl->Free((GMemoryHeap*)manager, this);
+        } else {
             operator_delete_sized(this, 0x18);
         }
-        return this;  // src: GUESS (low)
-    } catch (...) {
-        throw;
     }
+    return this;  // src: GUESS (low)
 }
 
 // sub_141174580  name: BSScaleformFileOpener::FlushReleases  // src: LE_MAP (?FlushReleases@BSScaleformFileOpener@@SAX_N@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)

@@ -3,66 +3,66 @@
 // entry (next @+0x10 != 0) call the per-entry destroy hook sub_140cd34d0(entry, entry+8) and null the link; then
 // free the entry array through the MemoryManager singleton (DAT_14369a810) and zero capacity/freeCount/free-index.
 // Compile: -EHs.
-#include "types/_nested.h"
 #include "types/MemoryManager.h"
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_140cd2420_entry_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140cd2420_entry_2 {
-    unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140cd2420_entry_2) == 0x10, "Struct_140cd2420_entry_2 layout");
-}
-
-namespace {
-// Struct_140cd2420_entry: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140cd2420_entry {
-    unsigned char _pad_0[0x10];
-    long long unk10;  // 10
-};
-static_assert(sizeof(Struct_140cd2420_entry) == 0x18, "Struct_140cd2420_entry layout");
-}
-
-namespace {
-// Struct_140cd2420_self: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140cd2420_self {
-    unsigned char _pad_0[0x4];
-    unsigned char unk04[0x4];  // 04  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140cd2420_self) == 0x8, "Struct_140cd2420_self layout");
-}
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
-extern "C" void EmptyFunction_d34d0(void* entry /* src: GUESS (medium) */, void* val /* src: GUESS (medium) */);  // 140cd34d0
+extern "C" void EmptyFunction_d34d0(void* key, void* value) throw(...);  // 140cd34d0
 
-extern "C" void sub_140cd2420(clib::BSTScatterTableBody* self) {
-    try {
-        Struct_140cd2420_entry* entry = (Struct_140cd2420_entry*)self->entries;  // src: GUESS (medium)
-        if (entry) {
-            int remaining = self->capacity;  // src: GUESS (medium)
-            if (remaining) {
-                do {
-                    --remaining;
-                    if (entry->unk10) {
-                        EmptyFunction_d34d0(entry, ((Struct_140cd2420_entry_2*)entry)->unk08);
-                        entry->unk10 = 0;
-                    }
-                    ++entry;
-                } while (remaining);
-                entry = (Struct_140cd2420_entry*)self->entries;
-            }
-            if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(entry, 0);
-            *(long long*)((Struct_140cd2420_self*)self)->unk04 = 0;
-            self->entries = 0;
-            self->good = 0;
-        } else {
-            *(long long*)((Struct_140cd2420_self*)self)->unk04 = 0;
-            self->good = 0;
-        }
-    } catch (...) {
-        throw;
+namespace {
+// the table as KillTable sees it: entries of a key and a value; next is null in a free one
+struct KillableTable {
+    struct Entry {
+        unsigned long long key;
+        unsigned long long value;
+        Entry* next;
+    };
+    unsigned unk00;
+    unsigned capacity;   // 04
+    unsigned freeCount;  // 08
+    unsigned lastFree;   // 0C
+    Entry* sentinel;     // 10
+    void* unk18;
+    Entry* entries;      // 20
+
+    __forceinline void ReleaseEntries() {
+        Entry* storage = entries;
+        if (MemoryManager_Instance_uiinitFence != 2)
+            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
+        MemoryManager_Instance_cbuffer.Deallocate(storage, false);
     }
+
+    // destroys the occupied entries and, if asked, returns the storage to the heap
+    __forceinline void ClearEach(bool releaseStorage) {
+        Entry* entry = entries;
+        if (entry) {
+            unsigned count = capacity;
+            while (count--) {
+                if (entry->next) {
+                    EmptyFunction_d34d0(&entry->key, &entry->value);
+                    entry->next = nullptr;
+                }
+                ++entry;
+            }
+            if (releaseStorage) {
+                ReleaseEntries();
+                capacity = 0;
+                freeCount = 0;
+                entries = nullptr;
+                lastFree = 0;
+                return;
+            }
+        } else {
+            capacity = 0;
+        }
+        freeCount = capacity;
+        lastFree = capacity;
+    }
+};
+}  // namespace
+
+// body: MUDCRAB (bsscript/Keycd2420.cpp)
+extern "C" void sub_140cd2420(KillableTable* self) noexcept {
+    self->ClearEach(true);
 }

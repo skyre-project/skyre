@@ -46,7 +46,7 @@ extern "C" void EmptyFunction_2e230(void* a);  // 14032e230
 extern "C" long long ScriptLocals_dtor(void* a1);  // 140341a10
 extern "C" void ScriptLocals_ClearActionFlags(void* a1);  // 140341a60
 extern "C" bool ScriptRunner_ExecuteCommand(ScriptExecutionContext* a1, Script* a2, int a3, char* a4, int* a5, unsigned int a6, int* a7, int a8, bool a9, bool a10);  // 140386320
-extern "C" int ScriptRunner_ScriptError(char* a1, Script* a2, const char* a3, ...);  // 140386df0
+extern "C" void ScriptRunner_ScriptError(char* a1, Script* a2, const char* a3, ...);  // 140386df0
 extern "C" void operator_delete_sized(void* p, unsigned long long size);  // 1415a743c
 extern "C" void* RTDynamicCast_a97da(void* p, long offset, void* fromType, void* toType, int isRef);  // 1415a97da
 

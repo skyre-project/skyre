@@ -12,9 +12,9 @@ extern "C" char DAT_141b51800[];
 // sub_141598fc0: CCallbackImpl<1> deleting destructor (vtable reset, SteamAPI_UnregisterCallback, optional free)
 CCallbackImpl* CCallbackImpl::DeletingDtor_141598fc0(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(141598fc0);
+    (*(void**)this) = CCallbackImpl_1_vftable;
     if (this->callbackFlags & 1)
         SteamAPI_UnregisterCallback(this);
-    (*(void**)this) = CCallbackImpl_1_vftable;
     // bit 0 of deleteFlags requests freeing the object (deleting-destructor behaviour)
     if (deleteFlags & 1)
         operator_delete_sized(this, 0x10);  // src: GUESS (low)

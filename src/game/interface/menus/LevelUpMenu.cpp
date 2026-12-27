@@ -49,7 +49,7 @@ struct GFxValue {
     }
 };
 }
-extern "C" void crt_global_delete(void* block, int size);  // 141177a80
+extern "C" void crt_global_delete(void* block, int size) throw(...);  // 141177a80
 
 // sub_14094aa80  name: LevelUpMenu::Accept  // src: COMMONLIB (vtable slot 0x1: void Accept(CallbackProcessor* a_cbReg) override)
 // sub_14094aa80: registers LevelUpMenu Scaleform callbacks
@@ -94,18 +94,33 @@ void LevelUpMenu::RefreshPlatform() {
     }
 }
 
+extern "C" void sub_14116ed80(void* menu) throw(...);  // IMenu's destructor
+namespace {
+// the two deletes of a Scaleform-allocated menu: the GFx heap, or the global delete when bit 2 of the flags is set
+struct ScaleformHeapDelete {
+    static void operator delete(void* menu) {
+        ((GMemoryHeap*)GMemory_pGlobalHeap)->vtbl->Free((GMemoryHeap*)GMemory_pGlobalHeap, menu);
+    }
+};
+struct GlobalSizedDelete {
+    static void operator delete(void* menu, size_t size) { crt_global_delete(menu, (int)size); }
+};
+struct LevelUpMenuBasePart {
+    ~LevelUpMenuBasePart() { sub_14116ed80(this); }
+};
+}
+
 // sub_14094aeb0  name: LevelUpMenu::~LevelUpMenu  // src: COMMONLIB (vtable slot 0x0: ~LevelUpMenu() override)
 // sub_14094aeb0: flag-dispatch helper; calls sub_14116ed80(self), then vtbl+0x60 on global or sub_141177a80(self,0x38); returns self.
+// body: MUDCRAB (unmapped/support/Obj94aeb0.cpp)
 LevelUpMenu* LevelUpMenu::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14094aeb0);
-    this->Destruct();
-    if ((flags & 1) != 0) {
-        if ((flags & 4) == 0) {
-            void* manager = GMemory_pGlobalHeap;  // src: GUESS (medium) global object whose vtbl+0x60 is called
-            ((GMemoryHeap*)manager)->vtbl->Free((GMemoryHeap*)manager, this);
-            return this;
-        }
-        crt_global_delete(this, 0x38);
+    ((LevelUpMenuBasePart*)this)->~LevelUpMenuBasePart();
+    if (flags & 1) {
+        if ((flags & 4) == 0)
+            ScaleformHeapDelete::operator delete(this);
+        else
+            GlobalSizedDelete::operator delete(this, 0x38);
     }
     return this;
 }
