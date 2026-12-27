@@ -278,13 +278,12 @@ void* bhkBoxShape::LoadBinary(BSStream* stream /* src: GUESS (low) */) {
 }
 
 // sub_141089770  name: bhkBoxShape::SaveBinary  // src: FNV_XBOX_PDB (vtable slot 0x1b of bhkBoxShape, by order between named slots)
-__int64 bhkBoxShape::SaveBinary_141089770(NiStream* a2) {
+// body: MUDCRAB (unmapped/support/Obj1089770.cpp)
+void bhkBoxShape::SaveBinary_141089770(NiStream* a2) {
     SKD_FN(141089770);
     char outFlag;  // src: GUESS (low)
     // Unk_2F returns a block pointer and writes a flag through outFlag
     unsigned int* block = (unsigned int*)this->CreateCinfo((bool*)&outFlag);  // src: GUESS (low)
-    unsigned int* savedBlock = block;  // src: GUESS (low)
-    __int64 result;  // src: GUESS (medium)
     // swap the block words to the stream's byte order when the flag at 0x20C is not 1
     if (*((unsigned char*)a2 + 0x20C) != 1) {
         block[4] = _byteswap_ulong(block[4]);
@@ -292,16 +291,14 @@ __int64 bhkBoxShape::SaveBinary_141089770(NiStream* a2) {
         block[6] = _byteswap_ulong(block[6]);
         block[7] = _byteswap_ulong(block[7]);
     }
-    result = this->SaveBinary_141083c90(a2);
+    this->SaveBinary_141083c90(a2);
     // restore byte order after the base SaveBinary call
     if (*((unsigned char*)a2 + 0x20C) != 1) {
-        savedBlock[4] = _byteswap_ulong(savedBlock[4]);
-        savedBlock[5] = _byteswap_ulong(savedBlock[5]);
-        savedBlock[6] = _byteswap_ulong(savedBlock[6]);
-        result = _byteswap_ulong(savedBlock[7]);
-        savedBlock[7] = result;
+        block[4] = _byteswap_ulong(block[4]);
+        block[5] = _byteswap_ulong(block[5]);
+        block[6] = _byteswap_ulong(block[6]);
+        block[7] = _byteswap_ulong(block[7]);
     }
-    return result;
 }
 
 // sub_141089910  name: bhkBoxShape::bhkBoxShape  // src: GUESS (confidence: medium) (ctor chain: base ctor, then vptr chain with counter increments)

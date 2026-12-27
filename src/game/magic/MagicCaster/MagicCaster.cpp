@@ -889,16 +889,15 @@ void MagicCaster::Update(float deltaTime /* src: GUESS (medium) */) {
 
 // sub_1405ca500  name: MagicCaster::CastSpellImmediate  // src: COMMONLIB (vtable slot 0x1: virtual void CastSpellImmediate(MagicItem* a_spell, bool a_noHitEffectArt, TESObjectREFR* a_target, float a_effectiveness, bool a_hostileEffectivenessOnly, float a_magnitudeOverride, Actor* a_blameActor))
 // sub_1405ca500: object init helper; fills fields at +0x20..+0x40, virtual dispatch, then calls sub_1405caca0 and clears +0x3c.
+// body: MUDCRAB (unmapped/support/MagicCaster_5ca500.cpp)
 long long MagicCaster::CastSpellImmediate(MagicItem* spell, char a3, TESObjectREFR* target, float a5, char a6, float a7) {
     SKD_FN(1405ca500);
     if (target) {
         unsigned targetHandle;  // src: GUESS (confidence: high)
-        if ((target->_refCount & 0x3ff) != 0) {
-            unsigned v;
-            CreateRefHandle(&v, target);
-            targetHandle = v;
-        } else {
+        if ((target->_refCount & 0x3ff) == 0) {
             targetHandle = BSUntypedPointerHandle_16_10_hNull;
+        } else {
+            CreateRefHandle(&targetHandle, target);
         }
         this->desiredTarget = targetHandle;
     }

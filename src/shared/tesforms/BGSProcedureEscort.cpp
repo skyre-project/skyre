@@ -523,17 +523,32 @@ long long BGSProcedureEscort::InitActorLocation(Struct_1404655e0* arContext /* n
     return handled;  // src: GUESS (low)
 }
 
+namespace {
+// the parts of the process context that this function reads
+struct ProcessParams_140465660 {
+    void* rProcessingActor;  // 00
+    unsigned char _pad_08[8];
+    void* PackageData;  // 10
+};
+struct ProcessContext_140465660 {
+    ProcessParams_140465660* rParams;  // 00
+};
+}
+
 // sub_140465660  name: BGSProcedureEscort::InitActorAnimPose  // src: LE_MAP (?InitActorAnimPose@BGSProcedureEscort@@UBEXAAVBGSProcessContext@@@Z, matched by vtable slot 0xb of BGSProcedureEscort)
 // Lookup record via sub_14045c380(this+8, 6, (*a2)[2]); if flag bit set, call acc10 then tail-call abc90 on **a2.
+// body: MUDCRAB (unmapped/support/BGSProcedureEscort_465660.cpp)
 char BGSProcedureEscort::InitActorAnimPose(void** arContext /* name src: FO4_PDB */) {
     SKD_FN(140465660);
-    char* record = (char*)BGSProcedureBase_ParameterArray_GetParam(&this->parameters, 6, (Struct_14044bcd0*)((void**)*arContext)[2]);  // src: GUESS (medium)
+    ProcessContext_140465660* ctx = (ProcessContext_140465660*)arContext;
+    void* packageData = ctx->rParams->PackageData;
+    char* record = (char*)BGSProcedureBase_ParameterArray_GetParam(&this->parameters, 6, (Struct_14044bcd0*)packageData);  // src: GUESS (medium)
     char result = 0;  // src: GUESS (high)
     if (record) {
         // flag byte at record+8; bit 0 of (flags >> 1) gates the target handling
         result = (unsigned char)record[8] >> 1;
         if (result & 1) {
-            Actor* target = (Actor*)(((void**)*arContext)[0]);  // src: GUESS (low)
+            Actor* target = (Actor*)ctx->rParams->rProcessingActor;  // src: GUESS (low)
             result = Actor_CanUseMount(target);
             if (result)
                 result = Actor_FindHorsetoRideOnLoad(target);

@@ -47,7 +47,7 @@ struct Journal_SystemTab : public JournalTab, public BSTEventSinkT<BSSaveDataEve
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD Journal_SystemTab* Construct();           // sub_1409a5d20
-    SKD_METHOD void Destruct();                         // sub_1409a5e10
+    SKD_METHOD void Destruct() noexcept;                // sub_1409a5e10
     SKD_METHOD BSEventNotifyControl sub_1409a7b20(unsigned char* eventType /* src: GUESS (medium) */); // sub_1409a7b20
     SKD_METHOD BSEventNotifyControl ProcessEvent();     // sub_1409a7b60
     SKD_METHOD Journal_SystemTab* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1409a7f90

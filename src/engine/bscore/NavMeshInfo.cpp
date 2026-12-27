@@ -155,7 +155,8 @@ namespace {
 struct Struct_1411ea020_self {
     unsigned int unk00;                 // 00
     float unk04;                        // 04
-    unsigned long long unk08;           // 08
+    float unk08;                        // 08
+    float unk0C;                        // 0C
     unsigned long long unk10;           // 10
     unsigned long long unk18;           // 18
     unsigned long long unk20;           // 20
@@ -168,8 +169,7 @@ struct Struct_1411ea020_self {
 };
 static_assert(sizeof(Struct_1411ea020_self) == 0x48, "Struct_1411ea020_self layout");
 }
-extern "C" float DAT_14331c458;
-extern "C" unsigned long long DAT_14331c45c;
+extern "C" float DAT_14331c458[3];  // x, y, z defaults of the NavMeshInfo constructor body
 
 // sub_1404c2880  name: NavMeshInfo::NavMeshInfo  // src: LE_MAP (??0NavMeshInfo@@QAE@XZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 void* NavMeshInfo::Construct_1404c2880() {
@@ -361,23 +361,29 @@ bool NavMeshInfo::RemoveDuplicateConnections() {
     return true;
 }
 
+namespace {
+// copies the zero point into the center floats (unk04, unk08, unk0C), in order
+inline void CopyZeroPoint_1411ea020(float* dst) {
+    for (int i = 0; i < 3; ++i) dst[i] = DAT_14331c458[i];
+}
+}
+
 // sub_1411ea020  name: NavMeshInfo::NavMeshInfo  // src: GUESS (confidence: medium) (zeroes formID and pointer/count fields, sets a zero-point center, returns self; constructor body)
 // sub_1411ea020 -- NavMeshInfo ctor body: formID 0, center = the zero point (DAT_14331c458..), all pointers /
 // counts cleared, +0x40 u16 and +0x42 flags 0.
+// body: MUDCRAB (unmapped/support/FreeFunction_11ea020.cpp)
 Struct_1404c3b90* NavMeshInfo::Construct_1411ea020() {
     SKD_FN(1411ea020);
-    Struct_1404c3b90* self = (Struct_1404c3b90*)this;
-    // No type headers are available for NavMeshInfo, so fields stay as raw offsets.
+    Struct_1411ea020_self* self = (Struct_1411ea020_self*)this;
     self->unk00 = 0;
-    self->unk04 = NiPoint3_ZERO;
-    self->unk08 = g_HighProcessData_ctor_float;
+    CopyZeroPoint_1411ea020(&self->unk04);
     self->unk10 = 0;
     self->unk18 = 0;
     self->unk20 = 0;
-    self->navMesh = 0;
+    self->unk28 = 0;
     self->unk30 = 0;
     self->unk38 = 0;
     self->unk40 = 0;
     self->unk42 = 0;
-    return self;
+    return (Struct_1404c3b90*)this;
 }

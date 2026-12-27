@@ -122,37 +122,36 @@ long long NiTriShapeData::LoadBinary_140f17050(NiStream* stream /* src: GUESS (h
     return ret;  // src: GUESS (low)
 }
 
+namespace {
+// writes count elements of T to the stream; the element size is passed to the write function by reference
+template <typename T>
+void SaveBinaryValue_140f171e0(NiBinaryStream* o, const T* data, unsigned int count = 1) {
+    int elemSize = (int)sizeof(T);
+    int written = (((StreamWriteFn)o->_writeFn))(o, (void*)data, count * (unsigned int)sizeof(T), &elemSize, 1);
+    o->_absoluteCurrentPos += (uint32_t)written;
+}
+}
+
 // sub_140f171e0  name: NiTriShapeData::SaveBinary  // src: FO4_PDB (NiTriShapeData::SaveBinary, Diaphora partial match (Local affinity, ratio 0.712), agrees with candidate rank 1)
 // Stream-write sequence: writes count/flag/optional payload/zero word via vtable stream at a2+0x2A0.
+// body: MUDCRAB (unmapped/support/NiTriShapeData_f171e0.cpp)
 void NiTriShapeData::SaveBinary(NiStream* stream /* src: GUESS (medium) */) {
     SKD_FN(140f171e0);
     NiStream* streamBytes = stream;  // src: GUESS (medium)
     this->NiTriBasedGeomData::SaveBinary(stream);
 
-    NiBinaryStream* o = streamBytes->oStr;
-    int elemSize = 4;  // src: GUESS (medium)
-    int written = (((StreamWriteFn)o->_writeFn))(o, &this->triListLength, 4, &elemSize, 1);  // src: GUESS (low)
-    elemSize = 1;
-    *(int*)&o->_absoluteCurrentPos += written;
+    SaveBinaryValue_140f171e0(streamBytes->oStr, &this->triListLength);
 
-    NiBinaryStream* o2 = streamBytes->oStr;
     bool hasTriList = this->pusTriList != nullptr;  // src: GUESS (medium)
-    *(int*)&o2->_absoluteCurrentPos += (((StreamWriteFn)o2->_writeFn))(o2, &hasTriList, 1, &elemSize, 1);
+    SaveBinaryValue_140f171e0(streamBytes->oStr, &hasTriList);
 
     if (hasTriList) {
-        NiBinaryStream* o3 = streamBytes->oStr;
-        Opaque_140f171e0_triList* triList = (Opaque_140f171e0_triList*)(this->pusTriList);  // src: GUESS (low)
-        unsigned byteCount = 2 * this->triListLength;  // src: GUESS (medium)
-        elemSize = 2;
-        *(int*)&o3->_absoluteCurrentPos += (((StreamWriteFn)o3->_writeFn))(o3, triList, byteCount, &elemSize, 1);
+        const unsigned short* triList = (const unsigned short*)this->pusTriList;  // src: GUESS (low)
+        SaveBinaryValue_140f171e0(streamBytes->oStr, triList, this->triListLength);
     }
 
-    NiBinaryStream* o4 = streamBytes->oStr;
-    elemSize = 2;
     unsigned short zeroWord = 0;  // src: GUESS (low)
-    int zeroWritten = (((StreamWriteFn)o4->_writeFn))(o4, &zeroWord, 2, &elemSize, 1);  // src: GUESS (low)
-    *(int*)&o4->_absoluteCurrentPos += zeroWritten;
-    return;  // src: GUESS (low)
+    SaveBinaryValue_140f171e0(streamBytes->oStr, &zeroWord);
 }
 
 // sub_140f172f0  name: NiTriShapeData::IsEqual  // src: FO4_PDB (NiTriShapeData::IsEqual, vttail_end sim 0.60)
@@ -393,13 +392,16 @@ NiTriShapeData* NiTriShapeData::CreateObject() {
 // sub_140f17880: the three vertex indices of triangle `triangle` from the triangle list.
 // Virtual (slot 44 of NiTriShapeData, vtable 141a4eb30); used by code that walks the triangles of old-style NiTriShape geometry
 // (collision / decal / picking on NiTriShape meshes).
+// body: MUDCRAB (gamebryo/nimain/NiTriShapeData_f17880.cpp)
 void NiTriShapeData::GetTriangleIndices_140f17880(unsigned short triangle, unsigned short* i0, unsigned short* i1, unsigned short* i2) {
     SKD_FN(140f17880);
-    const unsigned short* list = (const unsigned short*)this->pusTriList;
-    unsigned int first = triangle * 3u;
-    *i0 = list[first];
-    *i1 = list[first + 1];
-    *i2 = list[first + 2];
+    unsigned int firstIndex = 3 * triangle;
+    unsigned int secondIndex = firstIndex + 1;
+    unsigned int thirdIndex = secondIndex + 1;
+    const unsigned short* indices = (const unsigned short*)this->pusTriList;
+    *i0 = indices[firstIndex];
+    *i1 = indices[secondIndex];
+    *i2 = indices[thirdIndex];
 }
 
 // sub_140f17860  name: NiTriShapeData::GetTriList  // src: GUESS (confidence: high) (reads the field at that offset; nothing else happens)

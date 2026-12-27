@@ -332,18 +332,20 @@ TESShout* TESShout::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
 
 // sub_1403881c0  name: TESShout::GetWordText  // src: FO4_PDB (order: between 140388020 and 140388620; bytes alike, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 86, here 88)
 // sub_1403881c0: table[a2+4] lookup; optional int out via sub_14020d280, then tail-call sub_14020d100
+// body: MUDCRAB (skyrim_shared/dialogue/TESShout_3881c0.cpp)
 char* TESShout::GetWordText(int index /* src: GUESS (medium) */, int* outValue /* src: GUESS (medium) */) {
     SKD_FN(1403881c0);
     long long idx = index + 4;  // src: GUESS (medium) table slot index, biased by 4
     Struct_1403881c0_slot* slot = (Struct_1403881c0_slot*)((Struct_1403881c0_self_el*)this)[idx].unk00;  // src: GUESS (medium) 0x18-byte table entries
     Struct_1403881c0_entry* entry = (Struct_1403881c0_entry*)slot->unk00;  // src: GUESS (medium) entry holding a sub-object at +0x30
-    if (!entry)
-        return nullptr;
-    if (outValue) {
-        *outValue = BGSLocalizedString_QLength((char**)&entry->unk30);
-        entry = (Struct_1403881c0_entry*)slot->unk00;  // reload in case the callee changed the table
+    if (entry) {
+        if (outValue) {
+            *outValue = BGSLocalizedString_QLength((char**)&entry->unk30);
+            entry = (Struct_1403881c0_entry*)slot->unk00;  // reload in case the callee changed the table
+        }
+        return SkipIDTagPrefix((char**)&entry->unk30);
     }
-    return SkipIDTagPrefix((char**)&entry->unk30);
+    return nullptr;
 }
 
 // sub_140387df0  name: TESShout::GetHighestUnlockedVariation  // src: FO4_PDB (TESShout::GetHighestUnlockedVariation, Diaphora partial match (Local affinity, ratio 0.702), agrees with candidate rank 1)

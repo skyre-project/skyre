@@ -141,7 +141,7 @@ struct TagScope_1410483b0 {
     ~TagScope_1410483b0() { *slot = old; }
 };
 }
-extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
+extern "C" void operator_delete_sized(void* block, unsigned int size) throw(...);  // 1415a743c
 extern "C" char DAT_143337a70[];
 extern "C" void* bhkConstraint_GetWorld1(bhkConstraint* constraint);  // 141091870
 extern "C" void BSTArray_RemoveRange_5cac0(void* arr, unsigned idx, int count);  // 14105cac0
@@ -469,14 +469,28 @@ long long bhkWorldObject::AdjustRefCount(unsigned char increment /* src: GUESS (
     return bhkRefObject_AdjustRefCount(this, increment);
 }
 
+namespace {
+// the destructor of the class and its base, inlined into the deleting destructor
+struct DtorBase1410485f0 {
+    ~DtorBase1410485f0() {
+        ((bhkSerializable*)this)->bhkSerializable::Destruct();
+    }
+};
+struct DtorBody1410485f0 : DtorBase1410485f0 {
+    ~DtorBody1410485f0() {
+        *(void**)this = bhkWorldObject_vftable;
+        ((bhkSerializable*)this)->bhkSerializable::Kill();
+        --bhkWorldObject_iCount;
+    }
+};
+}
+
 // sub_1410485f0  name: bhkWorldObject::~bhkWorldObject  // src: COMMONLIB (vtable slot 0x0: ~bhkWorldObject() override)
 // sub_1410485f0: scalar deleting-dtor shape for bhkWorldObject (vtbl 0x141a7b808); frees 0x28-byte object when a2&1.
-bhkWorldObject* bhkWorldObject::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
+// body: MUDCRAB (unmapped/support/BhkWorldObject_10485f0.cpp)
+bhkWorldObject* bhkWorldObject::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) noexcept {
     SKD_FN(1410485f0);
-    *((void**)this) = bhkWorldObject_vftable;
-    this->bhkSerializable::Kill();
-    --bhkWorldObject_iCount;
-    this->bhkSerializable::Destruct();
+    ((DtorBody1410485f0*)this)->~DtorBody1410485f0();
     // bit 0 of flags requests the deleting-dtor free of the 0x28-byte object
     if ((flags & 1) != 0)
         operator_delete_sized(this, 0x28);

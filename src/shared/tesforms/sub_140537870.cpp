@@ -35,12 +35,33 @@ struct Table {
 
 }  // namespace
 
+// the next free slot, searching down from the last one handed out; null when none is left
+namespace {
+Entry* TakeFreeSlot_140537870(Table* self, Entry* table) {
+    Entry* entry = nullptr;
+    uint32_t freeCount = self->freeCount;
+    if (freeCount) {
+        uint32_t mask = self->size - 1;
+        do {
+            self->freeOffset = (self->freeOffset - 1) & mask;
+            Entry* candidate = &table[self->freeOffset];
+            if (!candidate->next) {
+                entry = candidate;
+            }
+        } while (!entry);
+        self->freeCount = freeCount - 1;
+    }
+    return entry;
+}
+}  // namespace
+
+// body: MUDCRAB (unmapped/support/FreeFunction_537870.cpp)
 extern "C" void sub_140537870(Table* self) {
     uint32_t oldSize = self->size;
     Entry* oldTable = self->table;
     uint32_t newSize = oldSize ? (oldSize * 2) : 8;
 
-    if (MemoryManager_Instance_uiinitFence != 2) {
+    if (*(int*)&MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     }
     Entry* newTable = (Entry*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sizeof(Entry) * (uint64_t)newSize, 0, false);
@@ -50,87 +71,54 @@ extern "C" void sub_140537870(Table* self) {
     self->freeCount = newSize;
     self->freeOffset = newSize;
 
-    if (newTable && newSize) {
-        Entry** pNext = &newTable[0].next;
-        uint32_t count = newSize;
-        do {
-            *pNext = nullptr;
-            pNext = (Entry**)((char*)pNext + sizeof(Entry));
-            --count;
-        } while (count);
+    if (newTable) {
+        Entry* init = newTable;
+        for (uint32_t i = newSize; i != 0; --i) {
+            init->next = nullptr;
+            ++init;
+        }
     }
 
-    if (!oldTable) {
-        return;
-    }
-
-    for (Entry* cur = oldTable; oldSize; ++cur) {
-        --oldSize;
-        if (!cur->next) {
-            continue;
-        }
-
-        unsigned hash = 0;
-        BSCRC32_CRC_8Bytes(&hash, cur->key);
-        Entry* tab = self->table;
-        if (!tab) {
-            continue;
-        }
-
-        uint32_t mask = self->size - 1;
-        Entry* slot = &tab[hash & mask];
-        if (!slot->next) {
-            *slot = *cur;
-            slot->next = self->sentinel;
-            --self->freeCount;
-            continue;
-        }
-
-        uint32_t freeLeft = self->freeCount;
-        Entry* freeSlot = nullptr;
-        if (freeLeft) {
-            uint32_t idx = self->freeOffset;
-            do {
-                idx = (idx - 1) & mask;
-                self->freeOffset = idx;
-                Entry* cand = &tab[idx];
-                if (!cand->next) {
-                    freeSlot = cand;
+    if (oldTable) {
+        Entry* cur = oldTable;
+        while (oldSize--) {
+            if (cur->next) {
+                uint32_t hash;
+                BSCRC32_CRC_8Bytes(&hash, cur->key);
+                Entry* table = self->table;
+                if (table) {
+                    Entry* dest = &table[hash & (self->size - 1)];
+                    if (!dest->next) {
+                        memcpy_s(dest, sizeof(Entry), cur, sizeof(Entry));
+                        dest->next = self->sentinel;
+                        --self->freeCount;
+                    } else {
+                        Entry* fresh = TakeFreeSlot_140537870(self, table);
+                        uint32_t destHash;
+                        BSCRC32_CRC_8Bytes(&destHash, dest->key);
+                        Entry* home = &table[destHash & (self->size - 1)];
+                        if (dest == home) {
+                            memcpy_s(fresh, sizeof(Entry), cur, sizeof(Entry));
+                            fresh->next = dest->next;
+                            dest->next = fresh;
+                        } else {
+                            Entry* prev = home;
+                            while (prev->next != dest) {
+                                prev = prev->next;
+                            }
+                            memcpy_s(fresh, sizeof(Entry), dest, sizeof(Entry));
+                            prev->next = fresh;
+                            memcpy_s(dest, sizeof(Entry), cur, sizeof(Entry));
+                            dest->next = self->sentinel;
+                        }
+                    }
                 }
-            } while (!freeSlot);
-            self->freeCount = freeLeft - 1;
+            }
+            ++cur;
         }
-
-        unsigned otherHash = 0;
-        BSCRC32_CRC_8Bytes(&otherHash, slot->key);
-        Entry* head = &tab[otherHash & (self->size - 1)];
-        if (slot == head) {
-            if (freeSlot) {
-                *freeSlot = *cur;
-            } else {
-                *_errno() = 0x16;
-                _invalid_parameter_noinfo();
-            }
-            freeSlot->next = slot->next;
-            slot->next = freeSlot;
-        } else {
-            for (Entry* next = head->next; next != slot; next = next->next) {
-                head = next;
-            }
-            if (freeSlot) {
-                *freeSlot = *slot;
-            } else {
-                *_errno() = 0x16;
-                _invalid_parameter_noinfo();
-            }
-            head->next = freeSlot;
-            *slot = *cur;
-            slot->next = self->sentinel;
+        if (*(int*)&MemoryManager_Instance_uiinitFence != 2) {
+            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         }
+        MemoryManager_Instance_cbuffer.Deallocate(oldTable, false);
     }
-
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Instance_cbuffer.Deallocate(oldTable, false);
 }

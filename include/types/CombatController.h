@@ -89,7 +89,7 @@ struct CombatController {
     SKD_METHOD void LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (medium) */); // sub_140561fd0
     SKD_METHOD unsigned long FinishLoadGame(BGSLoadFormBuffer* visitor /* src: GUESS (low) */); // sub_140562620
     SKD_METHOD unsigned AddAimController(CombatAimController* apAimController /* name src: FO4_PDB */); // sub_140562800
-    SKD_METHOD void RemoveAimController(CombatAimController* aim); // sub_1405628c0
+    __declspec(noinline) void RemoveAimController(CombatAimController* aim); // sub_1405628c0
     SKD_METHOD unsigned* GetAimTarget(unsigned* out /* src: GUESS (medium) */, MagicCaster* key /* src: GUESS (medium) */); // sub_140562ad0
     SKD_METHOD bool SetupPath(float slotValue /* src: GUESS (medium) */);             // sub_140563320
     SKD_METHOD bool IsTargetReachable(float threshold /* src: GUESS (medium) */);       // sub_140563540

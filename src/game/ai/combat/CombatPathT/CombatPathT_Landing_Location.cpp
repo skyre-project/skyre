@@ -72,17 +72,15 @@ void* CombatPathT_Landing_Location::SaveGame_1408ebc10(BGSSaveGameBuffer* writer
     return CombatPathDestinationLocation_SaveGame(((Struct_1408ebc10_this*)this)->unk50, writer);
 }
 // sub_1408ebc50  name: CombatPathT<CombatPathRequestLanding,CombatPathDestinationLocation>::LoadGame  // src: LE_MAP (?LoadGame@?$CombatPathT@VCombatPathRequestLanding@@VCombatPathDestinationLocation@@@@UAEXPAVBGSLoadGameBuffer@@@Z, matched by vtable slot 0x4 of ?$CombatPathT@VCombatPathRequestLanding@@VCombatPathDestinationLocation@@)
-void* CombatPathT_Landing_Location::LoadGame_1408ebc50(BGSLoadGameBuffer* r /* src: GUESS (medium) */) {
+// body: MUDCRAB (unmapped/support/Function_8ebc50.cpp)
+void CombatPathT_Landing_Location::LoadGame_1408ebc50(BGSLoadGameBuffer* r /* src: GUESS (medium) */) {
     SKD_FN(1408ebc50);
     ((CombatPath*)this)->CombatPath::LoadGame(r);
     CombatPathRequestLanding_LoadGame(&this->request, r);
     CombatPathDestinationLocation_LoadGame(((Struct_1408ebc10_this*)this)->unk50, r);
     // state word at +0x14 (CombatPathT::state) selects a special case (value 6)
-    if ((int)this->state == 6) {
+    if ((int)this->state == 6)
         CombatPath_Queue((CombatPath*)this);
-        return nullptr;
-    }
-    return nullptr;
 }
 // sub_1408ebce0  name: CombatPathT<CombatPathRequestLanding,CombatPathDestinationLocation>::QueueRequest  // src: LE_MAP (by vtable slot, confidence: high: slot 0xa of CombatPath; the LE vtable of the class has the same number of slots and this function there; 2 of 2 other sourced functions in this slot have the name)
 unsigned int CombatPathT_Landing_Location::SubmitPathRequest() {

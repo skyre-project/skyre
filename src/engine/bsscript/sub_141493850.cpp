@@ -118,7 +118,7 @@ extern "C" const void* InputEvent_QUserEvent_7eed0();  // 14017eed0: the empty s
 extern "C" int crt_sprintf_s_18990(char* text, size_t size, const char* format, ...);  // 140118990: sprintf_s
 extern "C" void BSCRC32_CRC_8Bytes(uint32_t* hash, unsigned long long key);  // 140ce25f0
 extern "C" const clib::BSFixedString* GetEmptyUserEvent();  // 140545380: the name of the empty state
-extern "C" long long BSScript_DecRefAndFree(volatile long* objectType);  // 140a13500: releases it
+extern "C" void BSScript_DecRefAndFree(volatile long* objectType);  // 140a13500: releases it
 extern "C" void BSFixedString_ctor_b1040(clib::BSFixedString* self, const void* other);  // 140eb1040: BSFixedString(other)
 extern "C" void BSFixedString_Release(clib::BSFixedString* self);  // 140eb1100: ~BSFixedString()
 extern "C" void BSFixedString_assign_b11e0(clib::BSFixedString* self, const clib::BSFixedString* other);  // 140eb11e0: operator=

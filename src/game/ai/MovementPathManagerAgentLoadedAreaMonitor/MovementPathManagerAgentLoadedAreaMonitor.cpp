@@ -154,7 +154,8 @@ int MovementPathManagerAgentLoadedAreaMonitor::RefreshCachedState() {
 }
 
 // sub_141227710  name: MovementPathManagerAgentLoadedAreaMonitor::SetNewPath  // src: FO4_PDB (MovementPathManagerAgentLoadedAreaMonitor::SetNewPath, vtable sim 0.65)
-long long MovementPathManagerAgentLoadedAreaMonitor::SetNewPath(long long aspRequest /* name src: FO4_PDB */ /* src: GUESS (low) */, long long* refSlot /* src: GUESS (medium) */) {
+// body: MUDCRAB (skyrim/ai/movement/MovementPathManagerAgentLoadedAreaMonitor_1227710.cpp)
+void MovementPathManagerAgentLoadedAreaMonitor::SetNewPath(long long aspRequest /* name src: FO4_PDB */ /* src: GUESS (low) */, long long* refSlot /* src: GUESS (medium) */) {
     SKD_FN(141227710);
     // `this` is the IMovementPathManagerAgent sub-object at +0x18 (retail: MovementPathManagerAgentLoadedAreaMonitor's vtable for IMovementPathManagerAgent, slot 0x2); the object is `outer`
     MovementPathManagerAgentLoadedAreaMonitor* outer = reinterpret_cast<MovementPathManagerAgentLoadedAreaMonitor*>(reinterpret_cast<char*>(this) - 0x18);
@@ -166,15 +167,14 @@ long long MovementPathManagerAgentLoadedAreaMonitor::SetNewPath(long long aspReq
         (*(long long*)&outer->unk28) = newPtr;
         if (oldPtr) {
             // Slot +0x10 is not a header member here (inside _pad_8), so the raw offset stays.
-            newPtr = (unsigned int)_InterlockedExchangeAdd(oldPtr, -1);
-            if ((int)newPtr == 1) {
+            unsigned int refs = (unsigned int)_InterlockedExchangeAdd(oldPtr, -1);
+            if (refs == 1) {
                 BSPathingSolution_dtor((char*)oldPtr);
                 // Last reference dropped: release the 0xB0-byte object.
-                return ((long long (*)(void*, unsigned int))&operator_delete_sized)((char*)oldPtr, 0xb0);
+                operator_delete_sized((char*)oldPtr, 0xb0);
             }
         }
     }
-    return newPtr;  // src: GUESS (low)
 }
 
 // sub_141227770  name: MovementPathManagerAgentLoadedAreaMonitor::AddRestrictionsForRepath  // src: LE_MAP (by vtable slot, confidence: high: slot 0x4 of IMovementPathManagerAgent; 4 of 4 other functions with a known name in this slot have it; the LE vtable of the class too)

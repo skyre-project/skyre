@@ -99,36 +99,37 @@ void BSMemStorage::Destruct() {
 // current, 2 = from end (offset must be <= 0). Position (+0x24) stays within [0, size) where
 // size is at +0x20. Returns 0 on success, 1 when out of range; unknown modes succeed
 // without moving.
+// body: MUDCRAB (bscore/Ownerec1730.cpp)
 unsigned BSMemStorage::Seek(int off /* src: GUESS (high) */, int mode /* src: GUESS (high) */) {
     SKD_FN(140ec1730);
     unsigned* pos = &((Struct_140ec1730_self*)this)->unk24;  // src: GUESS (medium)
     unsigned* size = (unsigned*)&this->file;  // src: GUESS (medium)
-    if (mode == 0) {
-        if (off >= 0 && (unsigned)off < *size) {
+    unsigned result = 0;
+    switch (mode) {
+    case 0:
+        if (off < 0 || (unsigned)off >= *size)
+            result = 1;
+        else
             *pos = off;
-            return 0;
-        }
-        return 1;
-    }
-    if (mode == 1) {
-        if (off < 0 && (unsigned)-off > *pos) return 1;
-        if (off <= 0 || (unsigned)(off + *pos) < *size) {
+        break;
+    case 1:
+        if (off < 0 && (unsigned)-off > *pos)
+            result = 1;
+        else if (off > 0 && *pos + (unsigned)off >= *size)
+            result = 1;
+        else
             *pos += off;
-            return 0;
-        }
-        return 1;
+        break;
+    case 2:
+        if (off > 0 || (unsigned)-off >= *size)
+            result = 1;
+        else
+            *pos = *size + off;
+        break;
+    default:
+        break;
     }
-    if (mode == 2) {
-        if (off <= 0) {
-            unsigned s = *size;  // src: GUESS (medium)
-            if ((unsigned)-off < s) {
-                *pos = s + off;
-                return 0;
-            }
-        }
-        return 1;
-    }
-    return 0;
+    return result;
 }
 
 // sub_141491d90  name: BSStorage::Write<unsigned __int64>  // src: FO4_PDB (BSStorage::Write<unsigned __int64>, confidence: medium; stands at the same place in 1 paired function; 0 neighbours of the same source file paired; size 1.19; callees same 1, other 0)

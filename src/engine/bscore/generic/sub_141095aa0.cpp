@@ -22,52 +22,51 @@ extern "C" void* DAT_143338718;
 extern "C" int DAT_143337afc;
 extern "C" int DAT_143337b00;
 extern "C" int DAT_143337b04;
+extern "C" __declspec(thread) unsigned int cellaudit_tls768;  // TLS slot at offset 0x768
 
-extern "C" void sub_140ceb3b0(void* tlsObj /* src: GUESS (low) */);
-extern "C" void EmptyFunction_95d50(void*, void*);  // 141095d50
-extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
-extern "C" void HavokThread_dtor(void* refCountObj /* src: GUESS (low) */);  // 1410a0ea0
+extern "C" void sub_140ceb3b0(void* tlsObj /* src: GUESS (low) */) throw(...);
+extern "C" void EmptyFunction_95d50(void*, void*);  // 141095d50 (noexcept: entry release callback cannot throw)
+extern "C" void operator_delete_sized(void* block, unsigned int size) throw(...);  // 1415a743c
+extern "C" void HavokThread_dtor(void* refCountObj /* src: GUESS (low) */) throw(...);  // 1410a0ea0
 
 namespace {
-struct TagScope {
-    int* p;  // src: GUESS (medium) (saved tag slot)
-    int old;  // src: GUESS (medium) (previous tag value)
-    __forceinline TagScope(int* q /* src: GUESS (medium) */) : p(q), old(*q) { *q = 0x2f; }
-    __forceinline ~TagScope() { *p = old; }
+// sets the thread's allocation tag for a scope; the destructor restores the previous tag
+struct AllocTagScope141095aa0 {
+    unsigned int saved;  // src: GUESS (medium) (previous tag value)
+    explicit AllocTagScope141095aa0(unsigned int tag) : saved(cellaudit_tls768) { cellaudit_tls768 = tag; }
+    ~AllocTagScope141095aa0() { cellaudit_tls768 = saved; }
 };
 }
 
-extern "C" _A0xd74036dd__HavokThreadMemorySink* sub_141095aa0(_A0xd74036dd__HavokThreadMemorySink* self /* src: GUESS (medium) */, char flags /* src: GUESS (medium) */) {
+// body: MUDCRAB (unmapped/support/FreeFunction_1095aa0.cpp)
+extern "C" _A0xd74036dd__HavokThreadMemorySink* sub_141095aa0(_A0xd74036dd__HavokThreadMemorySink* self /* src: GUESS (medium) */, unsigned int flags /* src: GUESS (medium) */) noexcept {
     *((void**)self) = HavokThreadMemorySink_vftable;
     int count;  // src: GUESS (medium) (remaining entry count)
     {
-        // TLS slot holds a per-thread tag; it is restored when the scope ends
-        TagScope tag((int*)(*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8) + 0x768));  // src: GUESS (medium) (scoped tag guard)
+        // the thread's allocation tag is 0x2F while the sinks are released; the scope restores it
+        AllocTagScope141095aa0 tag(0x2F);  // src: GUESS (medium) (scoped tag guard)
         Struct_141095aa0_entry* entry = (Struct_141095aa0_entry*)g_InitStaticTableAndRegisterAtexit_pEntry_2;  // src: GUESS (medium) (sink list head)
         if (entry) {
-            count = g_InitStaticTableAndRegisterAtexit_qword;
-            if (count) {
-                do {
-                    --count;
-                    if (entry->unk10) {
-                        EmptyFunction_95d50(entry, &entry->unk08);
-                        entry->unk10 = 0;
-                        volatile long* refCount = *(volatile long**)&entry->unk08;  // src: GUESS (medium) (intrusive refcount)
-                        if (refCount) {
-                            if (_InterlockedExchangeAdd(refCount, -1) == 1) {
-                                HavokThread_dtor((char*)refCount);
-                                operator_delete_sized((void*)refCount, 0x258);
-                            }
+            int left = g_InitStaticTableAndRegisterAtexit_qword;
+            while (left) {
+                --left;
+                if (entry->unk10) {
+                    EmptyFunction_95d50(entry, &entry->unk08);
+                    entry->unk10 = 0;
+                    volatile long* refCount = *(volatile long**)&entry->unk08;  // src: GUESS (medium) (intrusive refcount)
+                    if (refCount) {
+                        if (_InterlockedExchangeAdd(refCount, -1) == 1) {
+                            HavokThread_dtor((char*)refCount);
+                            operator_delete_sized((void*)refCount, 0x258);
                         }
                     }
-                    ++entry;
-                } while (count);
-                count = g_InitStaticTableAndRegisterAtexit_qword;
+                }
+                ++entry;
             }
         } else {
-            count = 0;
             g_InitStaticTableAndRegisterAtexit_qword = 0;
         }
+        count = g_InitStaticTableAndRegisterAtexit_qword;
         g_HavokThreadMemorySink_delete_int = count;
         g_InitStaticTableAndRegisterAtexit_int = count;
         sub_140ceb3b0(g_pHavokThreadMemorySink);

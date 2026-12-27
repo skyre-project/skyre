@@ -101,38 +101,39 @@ unsigned long long GFxGlyphFitter::LineTo(short packedLo /* src: GUESS (medium) 
     return value;  // src: GUESS (low)
 }
 
+namespace {
+// Span_140eab2f0: one entry of the span list, the first point index and the point count
+struct Span_140eab2f0 {
+    unsigned int start;
+    unsigned int count;
+};
+// Point_140eab2f0: one packed point (x, y)
+struct Point_140eab2f0 {
+    short x;
+    short y;
+};
+}
+
 // sub_140eab2f0  name: GFxGlyphFitter::MoveTo  // src: SCALEFORM_SDK (between matched neighbours of the same object 0.767, 1 matched callees agree; declared void GFxGlyphFitter::MoveTo(int,int))
-// sub_140eab2f0: append a (u64 record) to chunked array at +0x8 and a packed u16 pair to chunked array at +0x28.
+// sub_140eab2f0: append a span (start index, count 1) to the paged span list at +0x8 and a point (lo, hi) to the paged point list at +0x28.
+// body: MUDCRAB (unmapped/support/FreeFunction_eab2f0.cpp)
 unsigned int GFxGlyphFitter::MoveTo(short lo /* src: GUESS (low) */, short hi /* src: GUESS (low) */) {
     SKD_FN(140eab2f0);
-    Struct_140eab2f0_self* self /* src: GUESS (medium) */ = (Struct_140eab2f0_self*)this;
-    Struct_140eab3a0* recordList = (Struct_140eab3a0*)&self->unk08;  // src: GUESS (medium)
-    Struct_140eab2f0_pairList* pairList = (Struct_140eab2f0_pairList*)&self->unk28;  // src: GUESS (medium)
-    unsigned short pairWords[2];  // src: GUESS (medium)
-    unsigned long long record;  // src: GUESS (medium)
-    unsigned int pair;  // src: GUESS (medium)
-    *(unsigned int*)&record = self->unk28;
-    ((unsigned int*)&record)[1] = 1;
-    pairWords[0] = lo;
-    pairWords[1] = hi;
-    pair = *(unsigned int*)pairWords;
-    unsigned long long recIndex = self->unk08;  // src: GUESS (medium)
-    u64 recBlockIdx = recIndex >> 4;  // src: GUESS (medium)
-    if (recBlockIdx >= self->unk10) {
-        GArrayPagedBase_allocatePage_ab3a0(recordList, recBlockIdx);
-        recIndex = recordList->unk00;
-    }
-    unsigned long long* recBlock = ((unsigned long long**)recordList->unk18)[recBlockIdx];  // src: GUESS (medium)
-    recBlock[recIndex & 0xF] = record;
-    ++recordList->unk00;
-    unsigned long long pairIndex = pairList->unk00;  // src: GUESS (medium)
-    u64 pairBlockIdx = pairIndex >> 6;  // src: GUESS (medium)
-    if (pairBlockIdx >= pairList->unk08) {
-        ((void (*)(void* self, unsigned long long idx))sub_140eab440)(pairList, pairBlockIdx);
-        pairIndex = pairList->unk00;
-    }
-    unsigned int* pairBlock = ((unsigned int**)pairList->unk18)[pairBlockIdx];  // src: GUESS (medium)
-    pairBlock[pairIndex & 0x3F] = pair;
-    ++pairList->unk00;
-    return pair;  // src: GUESS (low)
+    Struct_140eab3a0* spans = (Struct_140eab3a0*)&this->Contours;  // src: GUESS (medium)
+    Struct_140eab2f0_pairList* points = (Struct_140eab2f0_pairList*)&this->Vertices;  // src: GUESS (medium)
+    Span_140eab2f0 span;
+    span.count = 1;
+    span.start = (unsigned int)points->unk00;
+    Point_140eab2f0 point = {lo, hi};
+    unsigned long long spanPage = spans->unk00 >> 4;  // src: GUESS (medium)
+    if (spanPage >= spans->unk08)
+        GArrayPagedBase_allocatePage_ab3a0(spans, spanPage);
+    ((Span_140eab2f0**)spans->unk18)[spanPage][spans->unk00 & 0xF] = span;
+    ++spans->unk00;
+    unsigned long long pointPage = points->unk00 >> 6;  // src: GUESS (medium)
+    if (pointPage >= points->unk08)
+        sub_140eab440((char*)&this->Vertices, pointPage);
+    ((Point_140eab2f0**)points->unk18)[pointPage][points->unk00 & 0x3F] = point;
+    ++points->unk00;
+    return *(unsigned int*)&point;  // src: GUESS (low)
 }

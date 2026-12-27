@@ -60,8 +60,8 @@ extern "C" char DAT_1417fffb8[];
 extern "C" char DAT_141943e28[];
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" char DAT_141944600[];
-extern "C" void NiRefObject_dtor_54f30(NiRefObject* a);  // 140854f30
-extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
+extern "C" void NiRefObject_dtor_54f30(NiRefObject* a) throw(...);  // 140854f30
+extern "C" void operator_delete_sized(void* block, unsigned int size) throw(...);  // 1415a743c
 extern "C" int DAT_1432542b8;
 extern "C" unsigned DAT_1432542b4;
 extern "C" unsigned DAT_14369a278;
@@ -228,12 +228,14 @@ void CombatTrackTargetAimController::Load(BGSLoadGameBuffer* apLoadGameBuffer /*
 }
 
 // sub_14080d500  name: CombatAimController::~CombatAimController  // src: EXE (stores the vtables CombatAimController -> CombatAimControllerBase into its object in this order (RTTI))
-CombatTrackTargetAimController* CombatTrackTargetAimController::sub_14080d500(char flags /* src: GUESS (high) */) {
+// body: MUDCRAB (skyrim/ai/combat/CombatTrackTargetAimController_80d500.cpp)
+CombatTrackTargetAimController* CombatTrackTargetAimController::sub_14080d500(unsigned int flags /* src: GUESS (high) */) noexcept {
     SKD_FN(14080d500);
-    (*(void**)this) = CombatAimController_vftable;
-    CombatController* owned = this->combatController;  // src: GUESS (medium) member released before the vtable is reset
+    (*(void**)this) = CombatTrackTargetAimController_vftable;
+    CombatController* owned = this->combatController;  // src: GUESS (medium) member released before the base vtables are reset
     if (owned)
         owned->RemoveAimController(this);
+    (*(void**)this) = CombatAimController_vftable;
     (*(void**)this) = CombatAimControllerBase_vftable;
     NiRefObject_dtor_54f30(this);
     // bit 0 requests freeing the object (size 0x50)

@@ -167,27 +167,17 @@ void UIUtils::PlayMenuSound_140992170(BGSSoundDescriptorForm* self /* src: GUESS
 // sub_140992020  name: UIUtils::GetButtonFromUserEvent  // src: LE_MAP (?GetButtonFromUserEvent@UIUtils@@YA_NABVBSFixedString@@AAV2@@Z, best candidate within its source file (tools: small pool), confidence: low: score 7.7, 6.5 above the next one)
 // sub_140992020: bool dispatch via sub_140cefd90 modes 2/0/1, then sub_140eb1380(a2) != 0
 // static
+// body: MUDCRAB (unmapped/support/Obj992020.cpp)
 bool UIUtils::GetButtonFromUserEvent(void* ref__p, char* const* args /* src: GUESS (low) */) {
     SKD_FN(140992020);
     Opaque_140992020_ref* ref /* src: GUESS (low) */ = (Opaque_140992020_ref*)ref__p;
-    bool gamepadActive;  // src: GUESS (medium)
-    ControlMap* target;  // src: GUESS (low)
-    int mode;  // src: GUESS (medium)
-    gamepadActive = sub_140cf97b0(DAT_143204B30);
-    target = (ControlMap*)DAT_1431A5690;
-    if (gamepadActive) {
-        // gamepad active: go straight to mode 2
-        mode = 2;
-        goto L5;
+    if (sub_140cf97b0(DAT_143204B30)) {
+        // gamepad active: mode 2 only
+        ControlMap_GetButtonNameFromUserEvent(DAT_1431A5690, (char*)ref, 2, args);
+        return (unsigned)BSFixedString_length((void*)args) != 0;
     }
     // mode 0 first; on failure fall back to mode 1
-    if (!ControlMap_GetButtonNameFromUserEvent(DAT_1431A5690, (char*)ref, 0, args)) {
-        target = (ControlMap*)DAT_1431A5690;
-        mode = 1;
-        goto L5;
-    }
-    return (unsigned)BSFixedString_length((void*)args) != 0;
-L5:
-    ControlMap_GetButtonNameFromUserEvent((char*)target, (char*)ref, mode, args);
+    if (!ControlMap_GetButtonNameFromUserEvent(DAT_1431A5690, (char*)ref, 0, args))
+        ControlMap_GetButtonNameFromUserEvent(DAT_1431A5690, (char*)ref, 1, args);
     return (unsigned)BSFixedString_length((void*)args) != 0;
 }

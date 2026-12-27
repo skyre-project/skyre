@@ -247,30 +247,45 @@ BSDecalPlacementVectorExtraData* BSDecalPlacementVectorExtraData::Construct(int 
     return this;
 }
 
+namespace {
+// the node list at +0x68 (head, tail, count): its destructor frees the nodes, then clears count, head, tail
+struct NodeList1410016e0 {
+    Struct_1410016e0_cur* head;  // 00 (+0x68)
+    Struct_1410016e0_cur* tail;  // 08 (+0x70)
+    uint32_t count;              // 10 (+0x78)
+    ~NodeList1410016e0() {
+        Struct_1410016e0_cur* node = head;
+        while (node) {
+            Struct_1410016e0_cur* cur = node;
+            node = (Struct_1410016e0_cur*)cur->unk00;
+            cur->unk10 = 0;
+            FreeMem(cur, 0x18);
+        }
+        count = 0;
+        head = 0;
+        tail = 0;
+    }
+};
+static_assert(sizeof(NodeList1410016e0) == 0x18, "NodeList1410016e0 layout");
+}
+
 // sub_1410016e0  name: BSDecalPlacementVectorExtraData::`scalar deleting destructor'  // src: LE_MAP (??_GBSDecalPlacementVectorExtraData@@UAEPAXI@Z, matched by vtable slot 0x0 of BSDecalPlacementVectorExtraData; was: BSDecalPlacementVectorExtraData::~BSDecalPlacementVectorExtraData (src: FNV_XBOX_PDB))
 // Extra-data dtor (BSDecalPlacementVectorExtraData -> NiIntegerExtraData): clears owned slots/list, base dtor, optional delete.
+// body: MUDCRAB (unmapped/support/BSDecalPlacementVectorExtraData_10016e0.cpp)
 void* BSDecalPlacementVectorExtraData::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1410016e0);
     BSDecalPlacementVectorExtraData* bytes = this;  // byte-offset view for the slot array at 0x28 (src: GUESS (low))
     (*(void**)this) = BSDecalPlacementVectorExtraData_vftable;
     void** slots = &bytes->groups;  // src: GUESS (medium)
-    int n = 8;
+    size_t n = 8;
     do {
         if (*slots)
             FreeMem(*slots, 0xc4);
         *slots++ = 0;
         --n;
     } while (n);
-    Struct_1410016e0_cur* node = (Struct_1410016e0_cur*)this->unk68;  // src: GUESS (medium)
-    while (node) {
-        Struct_1410016e0_cur* cur = node;  // src: GUESS (medium)
-        node = (Struct_1410016e0_cur*)cur->unk00;
-        cur->unk10 = 0;
-        FreeMem(cur, 0x18);
-    }
-    this->unk78 = 0;
-    this->unk68 = 0;
-    this->unk70 = 0;
+    NodeList1410016e0& list = *(NodeList1410016e0*)&this->unk68;
+    list.~NodeList1410016e0();
     (*(void**)this) = NiIntegerExtraData_vftable;
     bytes->Destruct_140ef9b00();  // src: GUESS (low)
     if (flags & 1)

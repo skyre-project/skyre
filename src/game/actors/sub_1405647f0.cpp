@@ -24,36 +24,50 @@ struct Struct_1405647f0_self {
 };
 static_assert(sizeof(Struct_1405647f0_self) == 0x8, "Struct_1405647f0_self layout");
 }
-extern "C" void EmptyFunction_64b60(void* e, void* p);  // 140564b60
-extern "C" void BSFixedString_Release(void* e);  // 140eb1100
+extern "C" void EmptyFunction_64b60(void* e, void* p) throw(...);  // 140564b60
+extern "C" void BSFixedString_Release(void* e) throw(...);  // 140eb1100
 
-#define EH(x) try { x; } catch (...) { throw; }
+namespace {
+// the process allocator; its one-time setup runs first while the state word is not yet 2
+inline MemoryManager& Instance_1405647f0() {
+    if (MemoryManager_Instance_uiinitFence != 2)
+        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
+    return MemoryManager_Instance_cbuffer;
+}
+}
 
-extern "C" void sub_1405647f0(clib::BSTScatterTableBody* self) {
-  char* elem = (char*)self->entries;  // src: GUESS (medium) current element cursor over the 0x18-byte array
-  if (elem != 0) {
-    int count = self->capacity;  // src: GUESS (medium) element count
-    if (count != 0) {
-      do {
-        count--;
-        // Only elements with a non-null field at +0x10 hold a resource to tear down.
-        if (((Struct_1405647f0_elem*)elem)->unk10 != 0) {
-          EH(EmptyFunction_64b60(elem, (char*)&((Struct_1405647f0_elem*)elem)->unk08[0]));
-          ((Struct_1405647f0_elem*)elem)->unk10 = 0;
-          EH(BSFixedString_Release(elem));
+namespace {
+// the key of an element: its destructor releases the element's string, as the table does when an entry is torn down
+struct ElementKey_1405647f0 {
+    Struct_1405647f0_elem* element;
+    explicit ElementKey_1405647f0(Struct_1405647f0_elem* e) : element(e) {}
+    ~ElementKey_1405647f0() throw(...) { BSFixedString_Release(element); }
+};
+}
+
+// body: MUDCRAB (unmapped/support/ScatterTable_5647f0.cpp)
+extern "C" void sub_1405647f0(clib::BSTScatterTableBody* self) noexcept {
+    Struct_1405647f0_elem* entry = (Struct_1405647f0_elem*)self->entries;  // src: GUESS (medium) current element cursor over the 0x18-byte array
+    if (entry) {
+        int count = self->capacity;  // src: GUESS (medium) element count
+        while (count) {
+            --count;
+            // Only elements with a non-null field at +0x10 hold a resource to tear down.
+            if (entry->unk10) {
+                EmptyFunction_64b60(entry, entry->unk08);
+                entry->unk10 = 0;
+                ElementKey_1405647f0 keyScope(entry);
+            }
+            ++entry;
         }
-        elem += 0x18;
-      } while (count != 0);
-      elem = (char*)self->entries;
+        // Free the array storage through the memory manager (sub_140cde6a0 = MemoryManager::Deallocate).
+        void* old = self->entries;
+        Instance_1405647f0().Deallocate(old, false);
+        *(long long*)((Struct_1405647f0_self*)self)->unk04 = 0;
+        self->entries = 0;
+        self->good = 0;
+    } else {
+        *(long long*)((Struct_1405647f0_self*)self)->unk04 = 0;
+        self->good = 0;
     }
-    if (MemoryManager_Instance_uiinitFence != 2) EH(MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence));
-    // Free the array storage through the memory manager (sub_140cde6a0 = MemoryManager::Deallocate).
-    EH(MemoryManager_Instance_cbuffer.Deallocate(elem, 0));
-    *(long long*)((Struct_1405647f0_self*)self)->unk04 = 0;
-    self->entries = 0;
-    self->good = 0;
-  } else {
-    *(long long*)((Struct_1405647f0_self*)self)->unk04 = 0;
-    self->good = 0;
-  }
 }

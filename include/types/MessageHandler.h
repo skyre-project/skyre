@@ -41,7 +41,7 @@ struct MessageHandler : public BSCoreMessage {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD MessageHandler* Construct(char flag /* src: GUESS (medium) */);           // sub_140fdc660
     SKD_METHOD void Destruct();                         // sub_140fdc970
-    SKD_METHOD MessageHandler* DeletingDtor(unsigned int flags);       // sub_140fdd250
+    SKD_METHOD MessageHandler* DeletingDtor(unsigned int flags) noexcept;       // sub_140fdd250
     SKD_METHOD long long MenuMessageBoxYesNo();         // sub_140fdcc30
     SKD_METHOD unsigned ShowMessageBoxWithCBTHook(void* msgCaption /* src: GUESS (low) */, unsigned flagsIn /* src: GUESS (medium) */); // sub_140fdcc60
     static SKD_METHOD long long MenuMessageBoxYesNoAll(MessageHandler* self /* src: GUESS (medium) */); // sub_140fdcc00

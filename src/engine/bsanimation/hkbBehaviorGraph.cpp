@@ -679,10 +679,10 @@ void hkbBehaviorGraph::Destruct_140acb5a0() {
 
 // sub_140acc300  name: hkbBehaviorGraph::handleEvent  // src: LE_MAP (?handleEvent@hkbBehaviorGraph@@UAEXABVhkbContext@@VhkbEvent@@@Z, matched by vtable slot 0x6 of hkbBehaviorGraph)
 // sub_140acc300: if (a2->+8 == 0) call sub_140acfc70(a1, a2, copy of *a3 as 24-byte record)
-long long hkbBehaviorGraph::handleEvent_140acc300(Struct_140acfc70* context /* name src: FO4_PDB */, void* e__p) {
+// body: MUDCRAB (unmapped/support/Objacc300.cpp)
+void hkbBehaviorGraph::handleEvent_140acc300(Struct_140acfc70* context /* name src: FO4_PDB */, void* e__p) {
     SKD_FN(140acc300);
     Struct_140acc300_record* e /* name src: FO4_PDB */ = (Struct_140acc300_record*)e__p;
-    s64 result;
     // Only act when the target's second slot is still empty.
     if ((long long)context->unk08 == 0) {
         struct Tmp {
@@ -696,21 +696,28 @@ long long hkbBehaviorGraph::handleEvent_140acc300(Struct_140acfc70* context /* n
         copy.c = e->unk10;
         hkbBehaviorGraph_handleEventInternal(this, context, &copy);
     }
-    return result;
+}
+
+namespace {
+// the entry list object: its first member is the pointer to the entries
+struct EntryList_140acc590 {
+    Struct_140acc590_entryTable_el* data;  // 00
+};
 }
 
 // sub_140acc590  name: hkbBehaviorGraph::UpdateSync  // src: COMMONLIB (vtable slot 0x19: void UpdateSync(const hkbContext& a_context) override)
 // sub_140acc590: remaps the index stored at a3+0x74 through the table at ((*a2)->+0x58)->+0xA8,
 // sets a3[0x89] = 1, then a3+0x68 = (entry[idx].+0x89 ? entry[idx].+0x68 : idx) with 0x90-byte entries.
+// body: MUDCRAB (unmapped/support/FreeFunction_acc590.cpp)
 void hkbBehaviorGraph::UpdateSync_140acc590(char*** graphHolder /* src: GUESS (medium) */, void* self__p) {
     SKD_FN(140acc590);
     Struct_140acc590_self* self /* src: GUESS (medium) */ = (Struct_140acc590_self*)self__p;
     Struct_140acc590_ownerData* ownerData = (Struct_140acc590_ownerData*)((Struct_140acc590_graphHolder*)(*graphHolder))->unk58;  // src: GUESS (medium)
     long long remappedIdx = ((int*)(*(char**)ownerData->unkA8))[self->unk74];  // src: GUESS (medium)
     self->unk89 = 1;
-    char* entryTable = *(char**)ownerData->unk98;  // src: GUESS (medium)
-    if (*(char*)&((Struct_140acc590_entryTable_el*)entryTable)[remappedIdx].unk89)
-        self->unk68 = *(unsigned*)&((Struct_140acc590_entryTable_el*)entryTable)[remappedIdx].unk68;
+    EntryList_140acc590* list = (EntryList_140acc590*)ownerData->unk98;  // src: GUESS (medium)
+    if (list->data[remappedIdx].unk89)
+        self->unk68 = list->data[remappedIdx].unk68;
     else
         self->unk68 = remappedIdx;
 }

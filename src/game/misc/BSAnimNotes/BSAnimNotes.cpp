@@ -156,22 +156,37 @@ BSAnimNotes* BSAnimNotes::Construct() {
     return this;
 }
 
+namespace {
+// the NiRefObject part of the destructor: its vtable store and live-object count, run when the scope ends
+struct NiRefObjectDtor140f8ae70 {
+    void** obj;
+    explicit NiRefObjectDtor140f8ae70(void* o) : obj((void**)o) {}
+    ~NiRefObjectDtor140f8ae70() {
+        *obj = NiRefObject_vftable;
+        _InterlockedDecrement((volatile long*)NiRefObject_ms_uiObjects);
+    }
+};
+}
+
 // sub_140f8ae70  name: BSAnimNotes::`scalar deleting destructor'  // src: LE_MAP (??_GBSAnimNotes@@UAEPAXI@Z, matched by vtable slot 0x0 of BSAnimNotes; was: BSAnimNotes::~BSAnimNotes (src: FNV_XBOX_PDB))
-BSAnimNotes* BSAnimNotes::DeletingDtor(unsigned int a2 /* src: GUESS (medium) freeMemory flag */) {
+// body: MUDCRAB (unmapped/support/BSAnimNotes_f8ae70.cpp)
+BSAnimNotes* BSAnimNotes::DeletingDtor(unsigned int a2 /* src: GUESS (medium) freeMemory flag */) noexcept {
     SKD_FN(140f8ae70);
     (*(void**)this) = BSAnimNotes_vftable;
-    // numNotes is the element count; each slot is a pointer to a notify object
-    for (unsigned idx = 0; (unsigned short)idx < this->numNotes; idx = idx + 1) {
-        char* el = ((char**)this->noteA)[(unsigned long long)idx];  // src: GUESS (medium)
-        if (el)
-            ((PolymorphicObject*)el)->DeletingDtor(1);
+    {
+        // the base part runs when this scope ends, after the note array is released
+        NiRefObjectDtor140f8ae70 base(this);
+        // numNotes is the element count; each slot is a pointer to a notify object
+        for (unsigned idx = 0; idx < this->numNotes; idx = idx + 1) {
+            char* el = ((char**)this->noteA)[(unsigned long long)idx];  // src: GUESS (medium)
+            if (el)
+                ((PolymorphicObject*)el)->DeletingDtor(1);
+        }
+        Opaque_140f8abd0_noteArray* arr = (Opaque_140f8abd0_noteArray*)this->noteA;  // src: GUESS (medium) element array to free
+        if (MemoryManager_Instance_uiinitFence != 2)
+            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
+        MemoryManager_Instance_cbuffer.Deallocate(arr, 0);
     }
-    Opaque_140f8abd0_noteArray* arr = (Opaque_140f8abd0_noteArray*)this->noteA;  // src: GUESS (medium) element array to free
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    MemoryManager_Instance_cbuffer.Deallocate(arr, 0);
-    (*(void**)this) = NiRefObject_vftable;
-    _InterlockedDecrement((volatile long*)NiRefObject_ms_uiObjects);
     if (a2 & 1)
         operator_delete_sized(this, 0x20);
     return this;

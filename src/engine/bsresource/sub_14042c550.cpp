@@ -10,10 +10,26 @@ struct Struct_14042c550_elem {
 };
 static_assert(sizeof(Struct_14042c550_elem) == 0x14, "Struct_14042c550_elem layout");
 }
-extern "C" void BSTArrayHeapAllocator_Deallocate(void*);  // 140ce0ed0
-extern "C" void BSTArrayBase_dtor_e0ca0(void*);  // 140ce0ca0
-extern "C" void BSTArrayHeapAllocator_dtor(void*);  // 140ce0f30
-extern "C" void BSFixedString_Release(void*);  // 140eb1100
+extern "C" void BSTArrayHeapAllocator_Deallocate(void*) throw(...);  // 140ce0ed0
+extern "C" void BSTArrayBase_dtor_e0ca0(void*) throw(...);  // 140ce0ca0
+extern "C" void BSTArrayHeapAllocator_dtor(void*) throw(...);  // 140ce0f30
+extern "C" void BSFixedString_Release(void*) throw(...);  // 140eb1100
+namespace {
+// the sub-array at +0x18 of an element: released when this object leaves scope, before the element's name is released
+struct SubArrayScope_14042c550 {
+    Struct_14042c550_elem* elem;
+    explicit SubArrayScope_14042c550(Struct_14042c550_elem* e) : elem(e) {}
+    ~SubArrayScope_14042c550() {
+        if (*(long long*)elem != 0) {
+            BSTArrayHeapAllocator_Deallocate(elem);
+            elem->unk10 = 0;  // src: GUESS (low) reset sub-array count after release
+        }
+        BSTArrayBase_dtor_e0ca0(&elem->unk10);
+        BSTArrayHeapAllocator_dtor(elem);
+    }
+};
+}
+// body: MUDCRAB (bscore/NamedEntry42c4a0.cpp)
 extern "C" void sub_14042c550(clib::BSTArray<void>* array /* src: GUESS (medium) */, unsigned char freeStorage /* src: GUESS (medium) */) {
     long long elemBase = (long long)array->data;  // src: GUESS (medium) first element of the storage
     if (elemBase != 0) {
@@ -21,12 +37,9 @@ extern "C" void sub_14042c550(clib::BSTArray<void>* array /* src: GUESS (medium)
             Struct_14042c550_elem* elem = (Struct_14042c550_elem*)(elemBase + 0x18);  // src: GUESS (medium) sub-array of the current element
             unsigned long long remaining = array->size;  // src: GUESS (medium) elements left to destroy
             do {
-                if (*(long long*)elem != 0) {
-                    BSTArrayHeapAllocator_Deallocate(elem);
-                    elem->unk10 = 0;  // src: GUESS (low) reset sub-array count after release
+                {
+                    SubArrayScope_14042c550 sub(elem);
                 }
-                BSTArrayBase_dtor_e0ca0(&elem->unk10);
-                BSTArrayHeapAllocator_dtor(elem);
                 BSFixedString_Release((void*)elemBase);
                 elemBase = elemBase + 0x30;
                 elem = (Struct_14042c550_elem*)((long long*)elem + 6);

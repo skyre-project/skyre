@@ -260,26 +260,22 @@ long long MovementTweenerAgentFixedDelta::SetCorrectionData(MovementTweenerAgent
 
 // sub_141223300  name: MovementTweenerAgentFixedDelta::~MovementTweenerAgentFixedDelta  // src: GUESS (confidence: high) (resets vtables, releases +0xa8 controller, calls base dtor, conditional sized delete 0xb0 on flags&1)
 // sub_141223300: MovementTweenerAgentFixedDelta vtable setup, +0xa8 release, callees, optional sized free (a2&1).
-MovementTweenerAgentFixedDelta* MovementTweenerAgentFixedDelta::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
+// body: MUDCRAB (unmapped/support/MovementTweenerAgentFixedDelta_1223300.cpp)
+MovementTweenerAgentFixedDelta* MovementTweenerAgentFixedDelta::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) noexcept {
     SKD_FN(141223300);
-    try {
-        // Install this class's vtables, then drop the controller reference held at +0xa8.
-        (*(void**)this) = MovementTweenerAgentFixedDelta_vftable;
-        this->__vftable_IMovementTweenerAgent_ = MovementTweenerAgentFixedDelta_vftable_IMovementTweenerAgent;
-        (*(void**)&static_cast<IMovementSetCorrectionData&>(*this)) = MovementTweenerAgentFixedDelta_vftable_IMovementSetCorrectionData;
-        MovementControllerNPC* controller = this->registerInterface;  // src: GUESS (medium)
-        if (controller) {
-            ((void (*)(void*, void*))(*(const MovementControllerNPC_vtbl**)(controller))->UnregisterInterface)(controller, IMovementSetCorrectionData_TypeString);
-            this->registerInterface = 0;
-        }
-        (*(void**)&static_cast<IMovementSetCorrectionData&>(*this)) = IMovementSetCorrectionData_vftable;
-        IMovementInterface_dtor_15fa0(&(*(void**)&static_cast<IMovementSetCorrectionData&>(*this)));
-        this->MovementTweenerAgent::Destruct();
-        if (flags & 1)
-            operator_delete_sized(this, 0xb0);
-    } catch (...) {
-        throw;
+    (*(void**)this) = MovementTweenerAgentFixedDelta_vftable;
+    this->__vftable_IMovementTweenerAgent_ = MovementTweenerAgentFixedDelta_vftable_IMovementTweenerAgent;
+    (*(void**)&static_cast<IMovementSetCorrectionData&>(*this)) = MovementTweenerAgentFixedDelta_vftable_IMovementSetCorrectionData;
+    MovementControllerNPC* controller = this->registerInterface;  // src: GUESS (medium)
+    if (controller) {
+        ((void (*)(void*, void*))(*(const MovementControllerNPC_vtbl**)(controller))->UnregisterInterface)(controller, IMovementSetCorrectionData_TypeString);
+        this->registerInterface = nullptr;
     }
+    (*(void**)&static_cast<IMovementSetCorrectionData&>(*this)) = IMovementSetCorrectionData_vftable;
+    IMovementInterface_dtor_15fa0((void**)&static_cast<IMovementSetCorrectionData&>(*this));
+    this->MovementTweenerAgent::Destruct();
+    if (flags & 1)
+        operator_delete_sized(this, 0xb0);
     return this;
 }
 

@@ -136,7 +136,7 @@ struct CombatInventoryItemMagicT {
     SKD_METHOD void* Clone_CombatInventoryItemShout_CombatMagicCasterReanimate(); // sub_14083eb30
     SKD_METHOD bool CheckShouldEquip_CombatInventoryItemShout_CombatMagicCasterReanimate(CombatController* actor /* src: GUESS (low) */); // sub_14083ebf0
     SKD_METHOD long long CreateCaster_CombatInventoryItemMagic_CombatMagicCasterReanimate(); // sub_14083ed20
-    SKD_METHOD CombatInventoryItemMagicT* Clone_CombatInventoryItemMagic_CombatMagicCasterReanimate(); // sub_14083edb0
+    __declspec(noinline) CombatInventoryItemMagicT* Clone_CombatInventoryItemMagic_CombatMagicCasterReanimate(); // sub_14083edb0
     SKD_METHOD bool CheckShouldEquip_CombatInventoryItemMagic_CombatMagicCasterReanimate(CombatController* second /* src: GUESS (low) */); // sub_14083ee70
     SKD_METHOD CombatInventoryItemMagicT* DeletingDtor_CombatInventoryItemMagic_CombatMagicCasterReanimate(unsigned int flags /* src: GUESS (low) */); // sub_14083eef0
     SKD_METHOD void* CreateCaster_CombatInventoryItemScroll_CombatMagicCasterTargetEffect(); // sub_14083f070

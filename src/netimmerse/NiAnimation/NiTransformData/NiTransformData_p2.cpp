@@ -58,9 +58,9 @@ extern "C" ReleaseFn DAT_14331e730[];
 extern "C" unsigned char DAT_14331eb86[];
 extern "C" char DAT_14331eb80[];
 extern "C" void NiAnimationKey_CopySequence(int a1, int a2, char* a3, unsigned a4, float hi, float lo, void** a7, int* a8);  // 140f602e0
-extern "C" unsigned __int64 NiTransformData_ReplaceRotAnim(char* a1, __int64 a2, unsigned a3, int a4);  // 140f70d00
+extern "C" void NiTransformData_ReplaceRotAnim(char* a1, __int64 a2, unsigned a3, int a4);  // 140f70d00
 extern "C" __int64 NiTransformData_ReplacePosAnim(char* a1, __int64 a2, int a3, int a4);  // 140f70df0
-extern "C" long long NiTransformData_ReplaceScaleAnim(char* a1, void* a2, int a3, int a4);  // 140f70ed0
+extern "C" void NiTransformData_ReplaceScaleAnim(char* a1, void* a2, int a3, int a4);  // 140f70ed0
 namespace {
 struct RefObj {
     Struct_140f710d0_vftable* vftable;
@@ -177,34 +177,29 @@ void** NiTransformData::Destruct() {
 }
 
 // sub_140f70d00  name: NiTransformData::ReplaceRotAnim  // src: FO4_PDB (NiTransformData::ReplaceRotAnim, Diaphora partial match (Same rare KOKA hash, ratio 0.825), agrees with candidate rank 1)
-// sub_140f70d00: release current slot via vtable table, store new (ptr,tag,word) state, return table byte.
-unsigned __int64 NiTransformData::ReplaceRotAnim(__int64 slotPtr /* src: GUESS (medium) */, unsigned slotWord /* src: GUESS (medium) */, int slotTag /* src: GUESS (medium) */) {
+// sub_140f70d00: release the current key array through the type table (rot type 4 is cleaned up first),
+// then store the new key array, its count and type, and the size byte from the table.
+// body: MUDCRAB (gamebryo/nimain/NiTransformData_f70d00.cpp)
+void NiTransformData::ReplaceRotAnim(__int64 slotPtr /* src: GUESS (medium) */, unsigned slotWord /* src: GUESS (medium) */, int slotTag /* src: GUESS (medium) */) {
     SKD_FN(140f70d00);
-    void* curPtr = this->rotKeys;  // src: GUESS (medium) current slot pointer
-    s64 tagIndex = slotTag;  // src: GUESS (medium) table index
-    unsigned char slotByte;  // src: GUESS (medium) byte from table
+    void* const curPtr = this->rotKeys;  // src: GUESS (medium) current slot pointer
     if (curPtr) {
-        // Release the current slot: tag 4 needs a dedicated release first, then the generic table dtor.
-        int curTag = this->rotType;  // src: GUESS (medium) current slot tag
-        if (curTag == 4) {
+        if (this->rotType == 4) {
             NiEulerRotKey_CleanUp(curPtr);
-            curTag = this->rotType;
         }
-        ((void (**)(void*))g_NiRotData_data)[(__int64)curTag](curPtr);
+        ((void (**)(void*))g_NiRotData_data)[this->rotType](curPtr);
     }
     if (slotPtr && slotWord) {
         this->numRotKeys = slotWord;
         this->rotKeys = (void*)slotPtr;
-        this->rotType = tagIndex;
-        slotByte = g_NiRotData_LoadBinary_data[tagIndex];
+        this->rotType = slotTag;
+        this->rotSize = g_NiRotData_LoadBinary_data[slotTag];
     } else {
-        slotByte = 0;
         this->numRotKeys = 0;
         this->rotKeys = nullptr;
         this->rotType = 0;
+        this->rotSize = 0;
     }
-    this->rotSize = slotByte;
-    return slotByte;  // src: GUESS (low)
 }
 
 // sub_140f70df0  name: NiTransformData::ReplacePosAnim  // src: FO4_PDB (NiTransformData::ReplacePosAnim, Diaphora partial match (Local affinity, ratio 0.831), agrees with candidate rank 1)
@@ -234,28 +229,25 @@ unsigned long long NiTransformData::ReplacePosAnim(void* payload /* src: GUESS (
 }
 
 // sub_140f70ed0  name: NiTransformData::ReplaceScaleAnim  // src: FO4_PDB (order: between 140f70df0 and 140f70fb0; same size, bytes alike, no other candidate close, 2 direct neighbours paired; FO4 size 140, here 140)
-// sub_140f70ed0: conditional release of a table-dispatched handler, then store state fields and return table byte.
-long long NiTransformData::ReplaceScaleAnim(void* handler /* src: GUESS (low) */, int slot /* src: GUESS (low) */, int key /* src: GUESS (low) */) {
+// sub_140f70ed0: conditional release of a table-dispatched handler, then store the new handler, its count and key.
+// body: MUDCRAB (gamebryo/nimain/NiTransformData_f70ed0.cpp)
+void NiTransformData::ReplaceScaleAnim(void* handler /* src: GUESS (low) */, int slot /* src: GUESS (low) */, int key /* src: GUESS (low) */) {
     SKD_FN(140f70ed0);
-    long long wideKey = key;  // src: GUESS (medium) sign-extended copy of key
-    long long tableByte;  // src: GUESS (medium) byte read from DAT_14331eb80 table
     // release the previous handler through the dispatch table, indexed by the stored key
     if (this->scaleKeys) {
         ((void (*)(void*))(((void**)NiAnimationKey_ms_deletes)[(long long)this->scaleType]))(this->scaleKeys);
     }
     if (handler && slot) {
-        this->numScaleKeys = slot;
+        this->numScaleKeys = (uint16_t)slot;
         this->scaleKeys = handler;
-        this->scaleType = wideKey;
-        tableByte = *(unsigned char*)(NiAnimationKey_ms_keysizes + wideKey);
+        this->scaleType = key;
+        this->scaleSize = NiAnimationKey_ms_keysizes[key];
     } else {
-        tableByte = 0;
         this->numScaleKeys = 0;
         this->scaleKeys = 0;
         this->scaleType = 0;
+        this->scaleSize = 0;
     }
-    this->scaleSize = tableByte;
-    return tableByte;  // src: GUESS (low)
 }
 
 // sub_140f710d0  name: NiTransformData::GetSequenceData  // src: FO4_PDB (NiTransformData::GetSequenceData, grow rv6 G1 (name deferred to rv8: file was claimed by another lane))
@@ -345,8 +337,9 @@ NiObject* NiTransformData::CreateObject() {
 }
 
 // sub_140f70fb0  name: NiTransformData::GuaranteeKeysAtStartAndEnd  // src: LE_MAP (?GuaranteeKeysAtStartAndEnd@NiTransformData@@QAEXMM@Z, Diaphora SE-LE pick (sharded run), its LE name = the FO4 name (exact key); FO4 side agrees: Diaphora SE-FO4 run 2, Diaphora SE-FO4 run 1)
-// sub_140f70fb0: three conditional refresh calls on a1 fields (u16 @+0x10/+0x12/+0x14, u64 @+0x28/+0x30/+0x38), returns final slot value
-unsigned long long NiTransformData::GuaranteeKeysAtStartAndEnd(float timeA /* src: GUESS (low) */, float timeB /* src: GUESS (low) */) {
+// sub_140f70fb0: three conditional refresh calls on a1 fields (u16 @+0x10/+0x12/+0x14, u64 @+0x28/+0x30/+0x38)
+// body: MUDCRAB (unmapped/support/KeySets_f70fb0.cpp)
+void NiTransformData::GuaranteeKeysAtStartAndEnd(float timeA /* src: GUESS (low) */, float timeB /* src: GUESS (low) */) {
     SKD_FN(140f70fb0);
     unsigned short chan2Count = this->numRotKeys;  // src: GUESS (medium)
     if (chan2Count) {
@@ -366,17 +359,15 @@ unsigned long long NiTransformData::GuaranteeKeysAtStartAndEnd(float timeA /* sr
         this->numPosKeys = remaining;
         *(unsigned long long*)&this->posKeys = state;
     }
-    unsigned long long lastSlot = this->numScaleKeys;  // src: GUESS (medium)
-    if (lastSlot) {
+    unsigned short chan0Count = this->numScaleKeys;  // src: GUESS (medium)
+    if (chan0Count) {
         int chan0Ctx = this->scaleType;  // src: GUESS (medium)
-        int remaining = lastSlot;  // src: GUESS (medium)
+        int remaining = chan0Count;  // src: GUESS (medium)
         unsigned long long state = (unsigned long long)this->scaleKeys;  // src: GUESS (medium)
         NiAnimationKey_GuaranteeKeyAtStartAndEnd(0, chan0Ctx, &state, &remaining, timeA, timeB);
         this->numScaleKeys = remaining;
-        lastSlot = state;
         *(unsigned long long*)&this->scaleKeys = state;
     }
-    return lastSlot;  // src: GUESS (low)
 }
 
 // sub_140f712c0  name: NiTransformData::CleanRotAnim  // src: FO4_PDB (order: between 140f710d0 and 140f713e0; bytes alike, no other candidate close, 1 direct neighbour paired; FO4 size 64, here 63)

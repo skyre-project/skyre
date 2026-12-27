@@ -93,7 +93,7 @@ static_assert(sizeof(Struct_1410bcca0_action) == 0x58, "Struct_1410bcca0_action 
 }
 extern "C" char DAT_141a90608[];
 extern "C" int DAT_143338a40;
-extern "C" __int64 bhkBinaryAction_dtor_eda80(bhkBinaryAction* self);  // 1410eda80
+extern "C" __int64 bhkBinaryAction_dtor_eda80(bhkBinaryAction* self) throw(...);  // 1410eda80
 namespace {
 struct DecGuard {
     ~DecGuard() { --g_bhkAngularDashpotAction_count; }
@@ -296,9 +296,10 @@ void bhkAngularDashpotAction::CreateHavokObject(char* cinfo /* src: GUESS (low) 
 }
 
 // sub_1410bcda0  name: bhkAngularDashpotAction::LoadBinary  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x18 of NiObject; 196 of 201 other sourced functions in this slot have the name)
-long long bhkAngularDashpotAction::SwapEndianness(NiStream* info /* src: GUESS (low) */) {
+// body: MUDCRAB (unmapped/support/Obj10bcda0.cpp)
+void bhkAngularDashpotAction::SwapEndianness(NiStream* info /* src: GUESS (low) */) {
     SKD_FN(1410bcda0);
-    long long result = bhkBinaryAction_LoadBinary(this, info);
+    bhkBinaryAction_LoadBinary(this, info);
     if (info->sourceIsLittleEndian != 1) {
         char tmp;  // src: GUESS (low) scratch passed by address to the virtual fetch
         unsigned int* dwords = (unsigned int*)this->CreateCinfo((bool*)&tmp);  // src: GUESS (medium) dword block being swapped
@@ -307,11 +308,8 @@ long long bhkAngularDashpotAction::SwapEndianness(NiStream* info /* src: GUESS (
         dwords[0xA] = _byteswap_ulong(dwords[0xA]);
         dwords[0xB] = _byteswap_ulong(dwords[0xB]);
         dwords[0xC] = _byteswap_ulong(dwords[0xC]);
-        unsigned int swappedLast = _byteswap_ulong(dwords[0xD]);  // src: GUESS (low) value of the sixth swapped dword
-        dwords[0xD] = swappedLast;
-        result = swappedLast;
+        dwords[0xD] = _byteswap_ulong(dwords[0xD]);
     }
-    return result;
 }
 
 // sub_1410bce20  name: bhkAngularDashpotAction::SaveBinary  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x1b of NiObject; 188 of 190 other sourced functions in this slot have the name)
@@ -341,17 +339,31 @@ __int64 bhkAngularDashpotAction::SwapEndianAndProcess(NiStream* context /* src: 
     return result;
 }
 
+namespace {
+// the base destructor step: bhkBinaryAction's destructor, called out of line after the class body
+struct DtorBase_1410bd0c0 {
+    ~DtorBase_1410bd0c0() {
+        bhkBinaryAction_dtor_eda80((bhkBinaryAction*)this);
+    }
+};
+// the class body of the destructor, inlined into the deleting destructor: vptr, Kill, instance count
+struct DtorBody_1410bd0c0 : DtorBase_1410bd0c0 {
+    ~DtorBody_1410bd0c0() {
+        *(void**)this = bhkAngularDashpotAction_vftable;
+        ((bhkSerializable*)this)->bhkSerializable::Kill();
+        --g_bhkAngularDashpotAction_count;
+    }
+};
+}
+
 // sub_1410bd0c0  name: bhkAngularDashpotAction::~bhkAngularDashpotAction  // src: FNV_XBOX_PDB (vtable slot 0x0 of bhkAngularDashpotAction, by order between named slots)
 // bhkAngularDashpotAction scalar deleting destructor (sub_1410bd0c0)
-bhkAngularDashpotAction* bhkAngularDashpotAction::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
+// body: MUDCRAB (unmapped/support/BhkAngularDashpotAction_10bd0c0.cpp)
+bhkAngularDashpotAction* bhkAngularDashpotAction::DeletingDtor(unsigned int flags /* src: GUESS (high) */) noexcept {
     SKD_FN(1410bd0c0);
+    ((DtorBody_1410bd0c0*)this)->~DtorBody_1410bd0c0();
     // bit 0 of flags requests freeing the object memory (0x20 bytes)
-    unsigned char deleteFlag /* src: GUESS (medium) */ = flags;
-    (*(void**)this) = bhkAngularDashpotAction_vftable;
-    this->bhkSerializable::Kill();
-    --g_bhkAngularDashpotAction_count;
-    bhkBinaryAction_dtor_eda80(this);
-    if ((deleteFlag & 1) != 0)
+    if ((flags & 1) != 0)
         operator_delete_sized(this, 0x20);
     return this;
 }

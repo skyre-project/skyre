@@ -10,45 +10,85 @@ extern "C" char DAT_141a75d10[];
 extern "C" char DAT_141a75d00[];
 
 namespace {
-struct Ref {
-    void* p;
-    ~Ref() {
-        if (p) (*(void (**)(void*))(*(char**)p + 0x10))(p);
-    }
+// COM interfaces as the factory and the component info expose them; slot order matches the vtables
+struct IUnknown_141020970 {
+    virtual long __stdcall QueryInterface(const GUID& riid, void** ppvObject) = 0;
+    virtual unsigned long __stdcall AddRef() = 0;
+    virtual unsigned long __stdcall Release() = 0;
 };
+struct IComponentInfo_141020970 : IUnknown_141020970 {
+    virtual long __stdcall GetComponentType(int* type) = 0;
+};
+struct IPixelFormatInfo_141020970 : IComponentInfo_141020970 {
+    virtual long __stdcall GetCLSID(GUID* clsid) = 0;
+    virtual long __stdcall GetSigningStatus(unsigned long* status) = 0;
+    virtual long __stdcall GetAuthor(unsigned int cch, wchar_t* name, unsigned int* actual) = 0;
+    virtual long __stdcall GetVendorGUID(GUID* guid) = 0;
+    virtual long __stdcall GetVersion(unsigned int cch, wchar_t* name, unsigned int* actual) = 0;
+    virtual long __stdcall GetSpecVersion(unsigned int cch, wchar_t* name, unsigned int* actual) = 0;
+    virtual long __stdcall GetFriendlyName(unsigned int cch, wchar_t* name, unsigned int* actual) = 0;
+    virtual long __stdcall GetFormatGUID(GUID* format) = 0;
+    virtual long __stdcall GetColorContext(void** colorContext) = 0;
+    virtual long __stdcall GetBitsPerPixel(unsigned int* bpp) = 0;
+};
+struct IImagingFactory_141020970 : IUnknown_141020970 {
+    virtual long __stdcall CreateDecoderFromFilename(const wchar_t* name, const GUID* vendor, unsigned long access, int options, void** decoder) = 0;
+    virtual long __stdcall CreateDecoderFromStream(void* stream, const GUID* vendor, int options, void** decoder) = 0;
+    virtual long __stdcall CreateDecoderFromFileHandle(unsigned __int64 handle, const GUID* vendor, int options, void** decoder) = 0;
+    virtual long __stdcall CreateComponentInfo(const GUID& clsid, IComponentInfo_141020970** info) = 0;
+};
+
+// holds a COM interface for the scope; the destructor releases it and clears the pointer
+template <class T>
+struct ComPtr_141020970 {
+    T* ptr;
+    explicit ComPtr_141020970(T* p = nullptr) : ptr(p) {}
+    ~ComPtr_141020970() {
+        if (ptr) {
+            ptr->Release();
+            ptr = nullptr;
+        }
+    }
+    T* operator->() { return ptr; }
+    T** out() { return &ptr; }
+};
+
+// the cached factory, created on first use; null if creation failed
+inline IImagingFactory_141020970* GetFactory_141020970() {
+    if (g_BSShaderManager_ctor_data)
+        return (IImagingFactory_141020970*)g_BSShaderManager_ctor_data;
+    long hr = CoCreateInstance(*(const GUID*)Table_MemoryManager_GetComInstance, nullptr, 1, *(const GUID*)Table_MemoryManager_GetComInstance_2, &g_BSShaderManager_ctor_data);
+    if (hr < 0) {
+        g_BSShaderManager_ctor_data = nullptr;
+        return nullptr;
+    }
+    return (IImagingFactory_141020970*)g_BSShaderManager_ctor_data;
+}
 }
 
-extern "C" __int64 sub_141020970(__int64 query /* src: GUESS (low) */) {
-    void* comObj = g_BSShaderManager_ctor_data;  // src: GUESS (medium) cached COM instance
-    if (!comObj) {
-        if (CoCreateInstance(*(const GUID*)Table_MemoryManager_GetComInstance, 0, 1, *(const GUID*)Table_MemoryManager_GetComInstance_2, &g_BSShaderManager_ctor_data) < 0) {
-            g_BSShaderManager_ctor_data = 0;
-            return 0;
-        }
-        comObj = g_BSShaderManager_ctor_data;
-        if (!comObj) return 0;
-    }
-    Ref r;  // src: GUESS (medium) RAII holder for the QI'd interface, released on scope exit
-    r.p = 0;
-    unsigned result = 0;  // src: GUESS (medium) return value, 0 on failure
-    long hr = (*(long (**)(void*, __int64, void**))(*(char**)comObj + 0x30))(comObj, query, &r.p);  // src: GUESS (medium) HRESULT of the last call
-    if (hr >= 0) {
-        int flags = 0;  // src: GUESS (low) value read via vtable slot 0x18
-        hr = (*(long (**)(void*, int*))(*(char**)r.p + 0x18))(r.p, &flags);
-        if (hr >= 0 && flags == 0x20) {
-            void* innerObj = 0;  // src: GUESS (medium) interface QI'd from r.p
-            unsigned value = 0;  // src: GUESS (low) DWORD read from innerObj
-            if ((*(long (**)(void*, void*, void**))(*(char**)r.p))(r.p, Table_DirectX_ResizeSeparateColorAndAlpha, &innerObj) < 0 ||
-                (*(long (**)(void*, unsigned*))(*(char**)innerObj + 0x68))(innerObj, &value) < 0) {
-                result = 0;
-            } else {
-                result = value;
-            }
-            if (innerObj) {
-                (*(void (**)(void*))(*(char**)innerObj + 0x10))(innerObj);
-                innerObj = 0;
-            }
-        }
-    }
-    return result;
+// body: MUDCRAB (unmapped/support/FreeFunction_1020970.cpp)
+extern "C" size_t sub_141020970(const GUID& query /* src: GUESS (low) */) {
+    IImagingFactory_141020970* factory = GetFactory_141020970();
+    if (!factory)
+        return 0;
+
+    ComPtr_141020970<IComponentInfo_141020970> cinfo;
+    if (factory->CreateComponentInfo(query, cinfo.out()) < 0)
+        return 0;
+
+    int type;
+    if (cinfo->GetComponentType(&type) < 0)
+        return 0;
+    // only pixel formats (component type 0x20) have bits per pixel
+    if (type != 0x20)
+        return 0;
+
+    ComPtr_141020970<IPixelFormatInfo_141020970> pfinfo;
+    if (cinfo->QueryInterface(*(const GUID*)Table_DirectX_ResizeSeparateColorAndAlpha, reinterpret_cast<void**>(pfinfo.out())) < 0)
+        return 0;
+
+    unsigned int bpp;
+    if (pfinfo->GetBitsPerPixel(&bpp) < 0)
+        return 0;
+    return bpp;
 }

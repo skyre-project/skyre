@@ -5,31 +5,31 @@
 namespace {
 // Struct_141203560_node: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141203560_node {
-    unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    unsigned int key;  // 00
+    unsigned int unk04;  // 04
+    Struct_141203560_node* next;  // 08
 };
 static_assert(sizeof(Struct_141203560_node) == 0x10, "Struct_141203560_node layout");
 }
-extern "C" void BSCRC32_CRC_4Bytes(void* out, unsigned long long key);  // 140ce2570
+extern "C" void BSCRC32_CRC_4Bytes(void* out, unsigned int key);  // 140ce2570
 
-extern "C" unsigned char sub_141203560(clib::BSTScatterTable* table /* src: GUESS (medium) */, unsigned long long key /* src: GUESS (medium) */) {
-    unsigned hash;  // src: GUESS (medium) hash output of sub_140ce2570
+// body: MUDCRAB (bssystem/UIntSet1203560.cpp)
+extern "C" bool sub_141203560(clib::BSTScatterTable* table /* src: GUESS (medium) */, unsigned int key /* src: GUESS (medium) */) {
+    unsigned int hash;  // src: GUESS (medium) hash output of sub_140ce2570
     BSCRC32_CRC_4Bytes(&hash, key);
-    unsigned keyLow = key;  // src: GUESS (medium) low 32 bits compared against node key
-    unsigned char found = 0;  // src: GUESS (medium) lookup result
-    Struct_141203560_node* node = (Struct_141203560_node*)*(char**)&table->entries;  // src: GUESS (medium) bucket array base
-    if (node) {
-        // bucket index = hash & (mask); nodes are 0x10 bytes apart
-        node = (Struct_141203560_node*)((char*)node + (0x10ULL * ((unsigned long long)(table->capacity - 1) & (unsigned long long)hash)));
-        if (node->unk08) {
-            for (;;) {
-                if (*(unsigned*)node == keyLow) {
-                    found = 1;
-                    break;
+    bool found = false;  // src: GUESS (medium) lookup result
+    Struct_141203560_node* entries = (Struct_141203560_node*)table->entries;  // src: GUESS (medium) bucket array base
+    if (entries) {
+        // bucket index = hash & (capacity - 1); nodes are 0x10 bytes apart
+        Struct_141203560_node* node = &entries[(unsigned long long)(table->capacity - 1) & hash];
+        if (node->next) {
+            do {
+                if (node->key == key) {
+                    found = true;
+                } else {
+                    node = node->next;
                 }
-                node = (Struct_141203560_node*)*(char**)&node->unk08;
-                if ((char*)node == (char*)table->sentinel) break;
-            }
+            } while (!found && node != (Struct_141203560_node*)table->sentinel);
         }
     }
     return found;  // src: GUESS (low)

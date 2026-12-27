@@ -35,7 +35,7 @@ struct SettingT {
     SKD_METHOD void Destruct();                         // sub_140329c60
     SKD_METHOD void Construct_140329ca0();              // sub_140329ca0
     SKD_METHOD void Shutdown();                         // sub_1410a1b10
-    SKD_METHOD Setting* DeletingDtor_RegSettingCollection(unsigned int flags); // sub_1406508a0
+    __declspec(noinline) Setting* DeletingDtor_RegSettingCollection(unsigned int flags) noexcept; // sub_1406508a0
 };
 
 static_assert(sizeof(SettingT) == 0x18, "SettingT layout");

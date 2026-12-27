@@ -25,7 +25,7 @@ struct CraftingSubMenus__AlchemyMenu__ModEffectivenessFunctor {
     // flat union member was: const CraftingSubMenus__AlchemyMenu__ModEffectivenessFunctor_vtbl* vtbl; // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD long long ApplyEffectScaling(void** effect /* src: GUESS (medium) */); // sub_14091cf10
+    SKD_METHOD unsigned int ApplyEffectScaling(void** effect /* src: GUESS (medium) */); // sub_14091cf10
     SKD_METHOD CraftingSubMenus__AlchemyMenu__ModEffectivenessFunctor* Destruct_14091d9a0(char deleteFlags /* src: GUESS (medium) */); // sub_14091d9a0
 };
 

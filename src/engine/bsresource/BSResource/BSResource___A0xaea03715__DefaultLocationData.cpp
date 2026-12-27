@@ -118,7 +118,7 @@ BSResource___A0xaea03715__DefaultLocationData* BSResource___A0xaea03715__Default
 // sub_140ed7da0 -- scalar-deleting destructor of a 0x28-byte object (vtable 0x141a45588): sets the vptr, deletes the three
 // owned sub-objects at +0x10/+0x18/+0x20 through their virtual deleting dtor (slot 0, flag 1), clears the global singleton
 // pointer DAT_14331c370, and frees the object (sized delete 0x28) when bit0 of the flags is set. Returns this.
-BSResource___A0xaea03715__DefaultLocationData* BSResource___A0xaea03715__DefaultLocationData::Destruct_140ed7da0(char flags) {
+BSResource___A0xaea03715__DefaultLocationData* BSResource___A0xaea03715__DefaultLocationData::Destruct_140ed7da0(unsigned int flags) {
     SKD_FN(140ed7da0);
     *((void**)this) = vtbl_141a45588;
     DelObj(this->exeLocation);

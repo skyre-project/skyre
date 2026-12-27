@@ -99,12 +99,12 @@ extern "C" void AIProcess_SetHigh_DetectAlert(char* a, char* b);  // 1406f22b0
 extern "C" void sub_140700dc0(char* a, char* b);
 extern "C" void AIProcess_SetMiddleHigh_AlwaysHit(char* a, char* b);  // 140727d10
 extern "C" void AIProcess_SetMiddleHigh_DoNoDamage(char* a, char* b);  // 140727d50
-extern "C" void* sub_140449860(void);
+extern "C" void* sub_140449860(void) throw(...);
 #include "skd_ints.h"
 #include "global_names.h"  // global names
-extern "C" void* sub_14045adc0(void);
-extern "C" u64 BSTScatterTable_Lookup_5d070(char* self, u64* keyPtr);  // 14045d070
-extern "C" unsigned long long sub_140461a70(char* self, u64* keyPtr);
+extern "C" void* sub_14045adc0(void) throw(...);
+extern "C" u64 BSTScatterTable_Lookup_5d070(char* self, u64* keyPtr) throw(...);  // 14045d070
+extern "C" unsigned long long sub_140461a70(char* self, u64* keyPtr) throw(...);
 extern "C" void BGSSaveGameBuffer_SaveFormID_39b00(BGSSaveGameBuffer* buf, unsigned long long v, unsigned zero);  // 140639b00
 extern "C" void BGSSaveGameBuffer_SaveString(BGSSaveGameBuffer* buf, unsigned long long v, unsigned zero);  // 140639b90
 extern "C" void BGSSaveGameBuffer_SaveDataEndian(BGSSaveGameBuffer* buf, const void* src, unsigned n, unsigned r9, unsigned stk);  // 140639f00
@@ -155,8 +155,8 @@ __forceinline void* LookupAndCreate(u64 key) {
 }
 
 }
-extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
-extern "C" void sub_140485830(void* a, void* b);
+extern "C" void operator_delete_sized(void* block, unsigned int size) throw(...);  // 1415a743c
+extern "C" void sub_140485830(void* a, void* b) throw(...);
 extern "C" char DAT_1418d0280[];
 extern "C" char DAT_1418c6910[];
 namespace {
@@ -387,7 +387,8 @@ void BGSProcedureUseMagicExecState::LoadGame(BGSLoadGameBuffer* stream /* src: G
 
 // sub_140491020  name: BGSProcedureUseMagicExecState::`scalar deleting destructor'  // src: LE_MAP (??_GBGSProcedureUseMagicExecState@@UAEPAXI@Z, matched by vtable slot 0x0 of BGSProcedureUseMagicExecState)
 // sub_140491020: BGSProcedureUseMagicExecState ctor/dtor body; releases held refs, registers event sink, optional delete (size 0x60).
-char* BGSProcedureUseMagicExecState::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
+// body: MUDCRAB (unmapped/support/BGSProcedureUseMagicExecState_491020.cpp)
+char* BGSProcedureUseMagicExecState::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) noexcept {
     SKD_FN(140491020);
     ProcGuard g;
     g.p = this;
@@ -395,27 +396,21 @@ char* BGSProcedureUseMagicExecState::DeletingDtor(unsigned int flags /* src: GUE
     (*(void**)&static_cast<BSTEventSinkT<TESSpellCastEvent>&>(*this)) = BGSProcedureUseMagicExecState_vftable_BSTEventSink;
     void* heldA = this->location;  // src: GUESS (medium)
     if (heldA) {
-        u64 keyA = ((unsigned long long (*)(void*))(*(const IAIWorldLocation_vtbl**)heldA)->QType)(heldA);  // src: GUESS (low)
-        Opaque_140491020_mgrA* mgrA = (Opaque_140491020_mgrA*)sub_140449860();  // src: GUESS (low)
-        u64 sinkA = sub_140461a70((char*)mgrA, (u64*)keyA);  // src: GUESS (low)
+        u64 sinkA = sub_140461a70((char*)sub_140449860(), (u64*)((unsigned long long (*)(void*))(*(const IAIWorldLocation_vtbl**)heldA)->QType)(heldA));  // src: GUESS (low)
         if (sinkA)
             ((BSTDerivedCreator*)sinkA)->Destroy(heldA);
     }
     this->location = 0;
     void* heldB = this->targetLocation;  // src: GUESS (medium)
     if (heldB) {
-        u64 keyB = ((unsigned long long (*)(void*))(*(const IAIWorldLocation_vtbl**)heldB)->QType)(heldB);  // src: GUESS (low)
-        Opaque_140491020_mgrB* mgrB = (Opaque_140491020_mgrB*)sub_140449860();  // src: GUESS (low)
-        u64 sinkB = sub_140461a70((char*)mgrB, (u64*)keyB);  // src: GUESS (low)
+        u64 sinkB = sub_140461a70((char*)sub_140449860(), (u64*)((unsigned long long (*)(void*))(*(const IAIWorldLocation_vtbl**)heldB)->QType)(heldB));  // src: GUESS (low)
         if (sinkB)
             ((void (*)(void*, void*))(*(const AutoRegisterCreator_vtbl**)sinkB)->Destroy)((void*)sinkB, heldB);
     }
     this->targetLocation = 0;
     void* heldC = this->travelExecState;  // src: GUESS (medium)
     if (heldC) {
-        u64 keyC = ((u64(*)(void*))(*(const IProcedureTreeExecState_vtbl**)heldC)->QType)(heldC);  // src: GUESS (low); class: GUESS (confidence: medium) (read, not recorded)
-        Opaque_140491020_mgrC* mgrC = (Opaque_140491020_mgrC*)sub_14045adc0();  // src: GUESS (low)
-        u64 sinkC = BSTScatterTable_Lookup_5d070((char*)mgrC, (u64*)keyC);  // src: GUESS (low)
+        u64 sinkC = BSTScatterTable_Lookup_5d070((char*)sub_14045adc0(), (u64*)((u64(*)(void*))(*(const IProcedureTreeExecState_vtbl**)heldC)->QType)(heldC));  // src: GUESS (low); class: GUESS (confidence: medium) (read, not recorded)
         if (sinkC)
             ((void (*)(void*, void*))(*(const AutoRegisterCreator_vtbl**)sinkC)->Destroy)((void*)sinkC, heldC);
     }

@@ -112,7 +112,7 @@ extern "C" u64 BSTScatterTable_Lookup_5d070(char* self, u64* keyPtr);  // 14045d
 extern "C" int Actor_GetProcessLevel_af250(void* obj);  // 1406af250
 extern "C" void* BGSProcedureBase_ParameterArray_GetParam(void* self, unsigned edx, u64 r8);  // 14045c380
 extern "C" char BGSProcedureTravelExecState_Init(void* a, BGSAIWorldLocationRefRadius* b);  // 1404884f0
-extern "C" char BGSProcedureTravelExecState_Process(void* a, void* b, unsigned c);  // 140488530
+extern "C" void BGSProcedureTravelExecState_Process(void* a, void* b, unsigned c);  // 140488530
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 extern "C" char DAT_1418d0110[];
 namespace {
@@ -430,7 +430,7 @@ char BGSProcedureShout::Process(void** args /* src: GUESS (low) */) {
                             cached = (BGSProcedureTravelExecState*)ctx->unk20;
                         }
                         if (cached)
-                            state = BGSProcedureTravelExecState_Process(cached, args, 0);
+                            BGSProcedureTravelExecState_Process(cached, args, 0);
                     }
                 }
             }

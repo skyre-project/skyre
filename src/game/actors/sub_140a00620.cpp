@@ -16,10 +16,12 @@ extern "C" unsigned int ActorValueList_LookupActorValueByName(void*);  // 140443
 extern "C" long long SkyrimScript_LogAVError(void*, const void*, const BSScript__IVirtualMachine*, unsigned int);  // 140a0e650
 extern "C" char DAT_1419952c0[];
 
+// body: MUDCRAB (skyrim_shared/actors/Actor_a00620.cpp)
 extern "C" float sub_140a00620(BSScript__Internal__VirtualMachine* self /* src: GUESS (low) */, unsigned int reportFlags /* src: GUESS (low) */, Actor* owner /* src: GUESS (low) */, Struct_140a00620_nameRef* nameRef /* src: GUESS (medium) */) {
     unsigned int avId = ActorValueList_LookupActorValueByName(nameRef->unk00);  // src: GUESS (medium)
-    if (avId != 0xA4)  // 0xA4 is the "not found" sentinel
-        return owner->GetActorValuePercentage(avId);
-    SkyrimScript_LogAVError(nameRef->unk00, str_DoesNotExist, self, reportFlags);
-    return 0.0f;
+    if (avId == 0xA4) {  // 0xA4 is the "not found" sentinel
+        SkyrimScript_LogAVError(nameRef->unk00, str_DoesNotExist, self, reportFlags);
+        return 0.0f;
+    }
+    return owner->GetActorValuePercentage(avId);
 }

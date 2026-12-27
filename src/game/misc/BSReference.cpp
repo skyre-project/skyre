@@ -14,12 +14,12 @@
 extern "C" char DAT_141a69fe0[];
 extern "C" char DAT_1417fffb8[];
 extern "C" volatile long DAT_14331c620;
-extern "C" void BSReference_SetName(BSReference* self, const char* s);  // 1410002a0
+extern "C" void BSReference_SetName(BSReference* self, const char* s) throw(...);  // 1410002a0
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 extern "C" void NiObject_LoadBinary();  // 140edc790
 extern "C" NiObject* BSStream_GetObjectReference(void* a, void* b);  // 140fd2a70
 extern "C" void NiObject_SaveBinary();  // 140edc7d0
-extern "C" long long NiStream_SaveCString(NiStream*, long long);  // 140ee48e0
+extern "C" void NiStream_SaveCString(NiStream*, long long);  // 140ee48e0
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 struct MemoryManager;
@@ -28,14 +28,28 @@ extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memory
 extern "C" NiObject* NiObject_ctor(NiObject* self /* src: GUESS (low) */) throw(...);
 extern "C" __declspec(dllimport) int strcpy_s(char* dst, unsigned long long n, const char* src);
 
+namespace {
+// The name is released while the object still has the BSReference vtable; the guard's
+// constructor sets that vtable, its destructor makes the object a plain NiRefObject and leaves the live-object count.
+struct Guard_140fd2a10 {
+    BSReference* self;
+    explicit Guard_140fd2a10(BSReference* s) : self(s) { *(void**)self = BSReference_vftable; }
+    ~Guard_140fd2a10() {
+        *(void**)self = NiRefObject_vftable;
+        _InterlockedDecrement(&NiRefObject_ms_uiObjects);
+    }
+};
+}
+
 // sub_140fd2a10  name: BSReference::`scalar deleting destructor'  // src: LE_MAP (??_GBSReference@@MAEPAXI@Z, matched by vtable slot 0x0 of BSReference; was: BSReference::~BSReference (src: FNV_XBOX_PDB))
 // Dtor for BSReference-derived object (vptr reset chain, lock dec, optional 0x18-byte free).
-BSReference* BSReference::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
+// body: MUDCRAB (bscore/BSReference_fd2a10.cpp)
+BSReference* BSReference::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) noexcept {
     SKD_FN(140fd2a10);
-    *(void**)this = BSReference_vftable;
-    BSReference_SetName(this, 0);
-    *(void**)this = NiRefObject_vftable;
-    _InterlockedDecrement(&NiRefObject_ms_uiObjects);
+    {
+        Guard_140fd2a10 guard(this);
+        BSReference_SetName(this, 0);
+    }
     if (flags & 1)
         operator_delete_sized(this, 0x18);
     return this;
@@ -54,11 +68,11 @@ void* BSReference::Load(NiStream* stream /* src: GUESS (medium) */) {
 
 // sub_141000180  name: BSReference::SaveBinary  // src: FO4_PDB (BSReference::SaveBinary, Diaphora partial match (Local affinity, ratio 0.736), agrees with candidate rank 1)
 // sub_141000180: call nullsub sub_140edc7d0, then tail-call sub_140ee48e0(a2, *(a1+0x10)).
-long long BSReference::SaveBinary_141000180(NiStream* arStream /* name src: FO4_PDB */) {
+void BSReference::SaveBinary_141000180(NiStream* arStream /* name src: FO4_PDB */) {
     SKD_FN(141000180);
     NiObject_SaveBinary();
     // forwards the object's cached pointer at +0x10 as the second argument
-    return NiStream_SaveCString(arStream, (long long)this->name);
+    NiStream_SaveCString(arStream, (long long)this->name);
 }
 
 // sub_1410001c0  name: BSReference::IsEqual  // src: FO4_PDB (BSReference::IsEqual, Diaphora partial match (Local affinity, ratio 0.870), agrees with candidate rank 1)

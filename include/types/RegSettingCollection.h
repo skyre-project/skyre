@@ -35,7 +35,7 @@ struct RegSettingCollection : public SettingCollectionList {
     // virtual functions in retail slot order (implicit vtable pointer at 00)
     virtual ~RegSettingCollection();             // slot 000
     virtual void InsertSetting(void* setting);          // slot 001
-    virtual void RemoveSetting(void* setting);          // slot 002
+    virtual void RemoveSetting(void* setting) throw(...);  // slot 002
     virtual SKD_METHOD unsigned int WriteSetting(SettingT* setting /* src: GUESS (high) */); // slot 003  sub_140ffae90
     virtual SKD_METHOD bool ReadSetting(char create /* src: GUESS (high) */); // slot 004  sub_140ffafe0
     virtual bool OpenHandle(bool create);               // slot 005

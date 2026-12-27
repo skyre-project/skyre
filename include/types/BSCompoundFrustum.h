@@ -37,7 +37,7 @@ struct BSCompoundFrustum {
     SKD_METHOD void StartGroupIntersection();           // sub_140ff7ce0
     SKD_METHOD void EndGroup();                         // sub_140ff7d90
     SKD_METHOD void* Construct_140ff70f0();             // sub_140ff70f0
-    SKD_METHOD void Destruct_140ff72a0();               // sub_140ff72a0
+    SKD_METHOD void Destruct_140ff72a0() noexcept;      // sub_140ff72a0
     static SKD_METHOD void* Allocate();                 // sub_140ff7350
     static SKD_METHOD void Free(char* poolBlock /* src: GUESS (medium) */); // sub_140ff7430
     SKD_METHOD void CopyMembers(void* dstObj__p);       // sub_140ff74e0

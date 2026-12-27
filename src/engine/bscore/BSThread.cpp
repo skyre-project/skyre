@@ -24,7 +24,8 @@ struct Thread {
     char pad1[4];
     unsigned char run;  // +0x48
     char pad2[7];
-    __forceinline ~Thread() {
+    // the destructor's first part: stop the worker thread and close its handle; the lock is deleted by the caller
+    __forceinline void Stop_140ce3fe0() {
         vt = ((void**)vtbl_141a22168);
         if (handle) {
             run = 0;
@@ -38,6 +39,9 @@ struct Thread {
             handle = 0;
             LeaveCriticalSection(&lock.cs);
         }
+    }
+    __forceinline ~Thread() {
+        Stop_140ce3fe0();
     }
 };
 }
@@ -68,24 +72,13 @@ BSThread* BSThread::Construct() {
 // sub_140ce3fe0  name: BSThread::~BSThread  // src: FO4_PDB (??1BSThread@@UEAA@XZ, best candidate within its source file (tools: small pool), confidence: medium: score 9.8, 8.5 above the next one)
 // BSThread destructor: if a thread handle exists, wait for it to finish (pumping the
 // virtual idle hook at vtbl+0x10 while it is still running), close it, then destroy the lock.
+// body: MUDCRAB (bscore/BSThread_ce3fe0.cpp)
 void BSThread::Destruct_140ce3fe0() noexcept {
     SKD_FN(140ce3fe0);
-    (*(void**)this) = vtbl_141a22168;
-    CRITICAL_SECTION* cs = (CRITICAL_SECTION*)this->lock;  // src: GUESS (medium) lock guarding the thread handle
-    if (this->thread) {
-        this->initialized = false;
-        EnterCriticalSection(cs);
-        if (GetCurrentThreadId() != this->threadID &&
-            WaitForSingleObject(this->thread, 10) == WAIT_TIMEOUT) {
-            do {
-                this->Unk_02();
-            } while (WaitForSingleObject(this->thread, 10) == WAIT_TIMEOUT);
-        }
-        CloseHandle(this->thread);
-        this->thread = nullptr;
-        LeaveCriticalSection(cs);
-    }
-    DeleteCriticalSection(cs);
+    // stop the worker, then delete the lock as the last call (a tail call)
+    Thread* self = (Thread*)this;
+    self->Stop_140ce3fe0();
+    DeleteCriticalSection(&self->lock.cs);
 }
 
 // sub_140ce40a0  name: BSThread::Initialize  // src: FO4_PDB (BSThread::Initialize, grow rv6 G1)

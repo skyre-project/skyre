@@ -27,7 +27,7 @@ extern "C" void GRefCountNTSImpl_Release(void* a);  // 140cf3270
 struct Struct_140e0b610;
 
 // sub_141180b50: vtable-set teardown of object at a1; releases members, base dtor, optional free (a2&1)
-extern "C" GFxDrawTextImpl* sub_141180b50(GFxDrawTextImpl* self, char flags /* src: GUESS (medium) */) {
+extern "C" GFxDrawTextImpl* sub_141180b50(GFxDrawTextImpl* self, unsigned int flags /* src: GUESS (medium) */) {
     void* handle = self->unk38;  // src: GUESS (low)
     ((((Struct_141180b50_self*)self)->unk00)) = GFxDrawTextImpl_vftable_3;
     if (handle) {

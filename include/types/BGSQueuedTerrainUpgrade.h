@@ -46,8 +46,8 @@ struct BGSQueuedTerrainUpgrade : public BGSQueuedTerrainUpdate {
     SKD_METHOD void* Construct(char* apNode /* name src: FO4_PDB */);           // sub_14051a840
     SKD_METHOD __int64 UpdateHandles();                 // sub_14051a9b0
     SKD_METHOD void ReleaseSlots();                     // sub_14051aac0
-    SKD_METHOD BGSQueuedTerrainUpgrade* DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */);       // sub_14051c4b0
-    SKD_METHOD unsigned int QReady_14051a930();         // sub_14051a930
+    SKD_METHOD BGSQueuedTerrainUpgrade* DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) noexcept;       // sub_14051c4b0
+    SKD_METHOD bool QReady_14051a930();                 // sub_14051a930
     SKD_METHOD unsigned int CheckValid_14051c6c0();     // sub_14051c6c0
 };
 

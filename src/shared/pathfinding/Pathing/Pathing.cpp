@@ -269,12 +269,12 @@ extern "C" char DAT_1418dbc10[];
 extern "C" char DAT_1418dcd70[];
 extern "C" void* DAT_1431eccb8;
 extern "C" Pathing* DAT_1431df208;
-extern "C" char* BSPathing_dtor_b90c0(char* a);  // 1411b90c0
+extern "C" char* BSPathing_dtor_b90c0(char* a) throw(...);  // 1411b90c0
 extern "C" void BSPathingRequest_KillSDM();  // 1411cba80
-extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
-extern "C" long long BSTArray_dtor_de820(clib::BSTArray<void>* arr);  // 1404de820
-extern "C" void Pathing_ClearEntries(void* self);  // 1404de970
-extern "C" void MovementManager_dtor(void* self);  // 1411fd7a0
+extern "C" void operator_delete_sized(void* block, unsigned int size) throw(...);  // 1415a743c
+extern "C" long long BSTArray_dtor_de820(clib::BSTArray<void>* arr) throw(...);  // 1404de820
+extern "C" void Pathing_ClearEntries(void* self) throw(...);  // 1404de970
+extern "C" void MovementManager_dtor(void* self) throw(...);  // 1411fd7a0
 extern "C" bool BSNavmesh_ComputeTriangleZForLocation(long long p1, unsigned short p2, float* p3, float* p4);  // 1411e3a50
 extern "C" unsigned int DAT_14369a278;
 namespace {
@@ -529,40 +529,49 @@ bool Pathing::IsCloseTo(float* loc1 /* src: GUESS (high) COMMONLIB a_loc1 */, ch
 // sub_1404da7d0  name: Pathing::FindConnectedNavmeshesForLocation  // src: LE_MAP (?FindConnectedNavmeshesForLocation@Pathing@@UBEXAAVBSPathingLocation@@MAAV?$BSScrapArray@V?$BSTSmartPointer@VBSNavmesh@@UBSTSmartPointerIntrusiveRefCount@@@@@@@Z, pair by vtable; the FO4 pair, by vtable, has the same name; CommonLib: Pathing::FindConnectedNavmeshesForLocation5)
 // sub_1404da7d0: cloned from sub_1404da740 (same instruction shape; address references re-pointed by shapeclone.py)
 // sub_1404da7d0: build a +/-radius float AABB around (x,y) and forward to sub_1404dd310 if sub_1411b70b0 succeeds
-long long Pathing::FindConnectedNavmeshesForLocation5(char* location /* src: GUESS (medium) */, float radius /* src: GUESS (medium) */, long long navMeshesOut /* src: GUESS (medium) */) {
+// body: MUDCRAB (unmapped/support/Function_4da7d0.cpp)
+void Pathing::FindConnectedNavmeshesForLocation5(char* location /* src: GUESS (medium) */, float radius /* src: GUESS (medium) */, long long navMeshesOut /* src: GUESS (medium) */) {
     SKD_FN(1404da7d0);
-    BSPathingCellManager* self /* src: GUESS (medium) */ = (BSPathingCellManager*)this;
+    // the out-pointer is copied to a local and that local's address is passed on
+    long long navMeshesCopy = navMeshesOut;
     float boxMax[3];  // src: GUESS (medium) (x+r, y+r, z ceiling)
     float boxMin[3];  // src: GUESS (medium) (x-r, y-r, z floor)
     boxMin[0] = *(float*)location - radius;
-    boxMin[2] = kFloat_NegMax;
-    boxMax[2] = kFloat_Max;
     boxMin[1] = ((Struct_1404da7d0_location*)location)->unk04 - radius;
+    boxMin[2] = kFloat_NegMax;
     boxMax[0] = *(float*)location + radius;
     boxMax[1] = ((Struct_1404da7d0_location*)location)->unk04 + radius;
-    char r = ((char (*)(char*))BSPathingLocation_ResolveNavMeshInfo_b70b0)(location);
-    if (r)
-        return sub_1404dd310(((Struct_1404da7d0_location*)location)->unk10, boxMin, boxMax, &navMeshesOut);
-    return r;
+    boxMax[2] = kFloat_Max;
+    if (((char (*)(char*))BSPathingLocation_ResolveNavMeshInfo_b70b0)(location))
+        sub_1404dd310(((Struct_1404da7d0_location*)location)->unk10, boxMin, boxMax, &navMeshesCopy);
+}
+
+namespace {
+// the axis-aligned box corner handed to the navmesh query
+struct Vec3_1404da8f0 {
+    float x;
+    float y;
+    float z;
+};
 }
 
 // sub_1404da8f0  name: Pathing::FindConnectedNavmeshesForLocation  // src: LE_MAP (?FindConnectedNavmeshesForLocation@Pathing@@UBEXAAVBSPathingLocation@@MAAV?$BSScrapArray@PBVBSNavmeshInfo@@@@@Z, pair by vtable; the FO4 pair, by vtable, has the same name; CommonLib: Pathing::FindConnectedNavmeshesForLocation3)
 // sub_1404da8f0: cloned from sub_1404da740 (same instruction shape; address references re-pointed by shapeclone.py)
 // sub_1404da8f0: build a +/-radius float AABB around (x,y) and forward to sub_1404dd710 if sub_1411b70b0 succeeds
-long long Pathing::FindConnectedNavmeshesForLocation3(char* location /* src: GUESS (medium) */, float radius /* src: GUESS (high) */, long long navMeshesOut /* src: GUESS (medium) */) {
+// body: MUDCRAB (unmapped/support/Function_4da8f0.cpp)
+void Pathing::FindConnectedNavmeshesForLocation3(char* location /* src: GUESS (medium) */, float radius /* src: GUESS (high) */, long long navMeshesOut /* src: GUESS (medium) */) {
     SKD_FN(1404da8f0);
-    float aabbMax[3];  // src: GUESS (medium)
-    float aabbMin[3];  // src: GUESS (medium)
-    aabbMin[0] = *(float*)location - radius;
-    aabbMin[2] = kFloat_NegMax;
-    aabbMax[2] = kFloat_Max;
-    aabbMin[1] = ((Struct_1404da7d0_location*)location)->unk04 - radius;
-    aabbMax[0] = *(float*)location + radius;
-    aabbMax[1] = ((Struct_1404da7d0_location*)location)->unk04 + radius;
-    char succeeded = ((char (*)(char*))BSPathingLocation_ResolveNavMeshInfo_b70b0)(location);  // src: GUESS (medium)
-    if (succeeded)
-        return ForEachConnectedNavmeshWithinRadiusRecursive(((Struct_1404da7d0_location*)location)->unk10, aabbMin, aabbMax, &navMeshesOut);
-    return succeeded;
+    void* navMeshes = (void*)navMeshesOut;
+    Vec3_1404da8f0 minCorner;
+    minCorner.x = *(float*)location - radius;
+    minCorner.y = ((Struct_1404da7d0_location*)location)->unk04 - radius;
+    minCorner.z = kFloat_NegMax;
+    Vec3_1404da8f0 maxCorner;
+    maxCorner.x = *(float*)location + radius;
+    maxCorner.y = ((Struct_1404da7d0_location*)location)->unk04 + radius;
+    maxCorner.z = kFloat_Max;
+    if (((char (*)(char*))BSPathingLocation_ResolveNavMeshInfo_b70b0)(location))  // src: GUESS (medium)
+        ForEachConnectedNavmeshWithinRadiusRecursive(((Struct_1404da7d0_location*)location)->unk10, &minCorner, &maxCorner, &navMeshes);
 }
 
 // sub_1404da980  name: Pathing::GetWaterHeight  // src: COMMONLIB (vtable slot 0x9: virtual float GetWaterHeight(const BSPathingLocation* a_location) const = 0)
@@ -763,21 +772,36 @@ BSEventNotifyControl Pathing::ProcessEvent(void* evt__p) {
 }
 
 // sub_1404df070  name: Pathing::~Pathing  // src: COMMONLIB (vtable slot 0x0: virtual ~BSPathing())
+namespace {
+// the base part of Pathing's destructor: the BSPathing base, then the global that points at the instance
+struct PathingBase_1404df070 {
+    ~PathingBase_1404df070() {
+        BSPathing_dtor_b90c0((char*)this);
+        Pathing_pInstance = 0;
+    }
+};
+// the members of Pathing in destruction order; the base part runs after this body
+struct PathingBody_1404df070 : PathingBase_1404df070 {
+    ~PathingBody_1404df070() {
+        Pathing* self = (Pathing*)this;
+        *(void**)this = Pathing_vftable;
+        self->__vftable_BSPathingCellManager_ = Pathing_vftable_BSPathingCellManager;
+        self->__vftable_BSTEventSink_ = Pathing_vftable_BSTSingletonExplicit;
+        ((void (*)(void*))BSPathingRequest_KillSDM)(this);
+        BSTArray_dtor_de820(&self->recentCells);
+        Pathing_ClearEntries((char*)SCATTER_BODY(&self->loadedCells));
+        self->__vftable_BSTEventSink_ = BSTEventSink_CellAttachDetachEvent_vftable;
+        MovementManager_dtor(&self->vectorAdd);
+        self->__vftable_BSPathingCellManager_ = BSPathingCellManager_vftable;
+        BSPathingCellManager_pInstance = 0;
+    }
+};
+}
 // BSPathingCellManager ctor (scalar-deleting variant when a2 & 1), FUN_1404df070
-Pathing* Pathing::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
+// body: MUDCRAB (skyrim_shared/pathfinding/Pathing_4df070.cpp)
+Pathing* Pathing::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) noexcept {
     SKD_FN(1404df070);
-    (*(void**)(this)) = Pathing_vftable;
-    this->__vftable_BSPathingCellManager_ = Pathing_vftable_BSPathingCellManager;
-    this->__vftable_BSTEventSink_ = Pathing_vftable_BSTSingletonExplicit;
-    ((void (*)(void*))BSPathingRequest_KillSDM)(this);
-    BSTArray_dtor_de820(&this->recentCells);
-    Pathing_ClearEntries((char*)SCATTER_BODY(&this->loadedCells));
-    this->__vftable_BSTEventSink_ = BSTEventSink_CellAttachDetachEvent_vftable;
-    MovementManager_dtor(&this->vectorAdd);
-    this->__vftable_BSPathingCellManager_ = BSPathingCellManager_vftable;
-    BSPathingCellManager_pInstance = 0;
-    BSPathing_dtor_b90c0((char*)this);
-    Pathing_pInstance = 0;
+    ((PathingBody_1404df070*)this)->~PathingBody_1404df070();
     if (flags & 1)
         operator_delete_sized(this, 0xb8);
     return this;

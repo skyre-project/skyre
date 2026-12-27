@@ -216,31 +216,37 @@ char* BSCurrent__ActionArray::Add_140fcc700(void* head__p, void* tail__p, char* 
     return (char*)v;
 }
 
+namespace {
+// KindOf_140fcc8a0: the kind of an entry, kept as float bits at +0x2c
+int KindOf_140fcc8a0(unsigned __int64 entry) {
+    float kindFloat = ((Struct_140fcc8a0_start*)entry)->unk2C;  // src: GUESS (low)
+    return *(int*)&kindFloat;
+}
+}
+
+namespace {
+// First_140fcc8a0: the entry a search starts at: start, or the first entry without one; 0 when the list is empty
+unsigned __int64 First_140fcc8a0(const Struct_140fcc8a0_self* self, unsigned __int64 start) {
+    return self->unk0C ? (start ? start : self->unk00) : 0;
+}
+
+// Next_140fcc8a0: the entry after entry, or 0 when entry is the last one; the stride comes from a per-kind table
+unsigned __int64 Next_140fcc8a0(const Struct_140fcc8a0_self* self, unsigned __int64 entry) {
+    unsigned __int64 next = entry + 0x10ULL * ((unsigned int*)BSCurrent_Action_Size)[KindOf_140fcc8a0(entry)];  // src: GUESS (medium)
+    return next < self->unk00 + 0x10ULL * self->unk0C ? next : 0;
+}
+}
+
 // sub_140fcc8a0  name: BSCurrent::ActionArray::GetFirstActionOfType  // src: LE_MAP (?GetFirstActionOfType@ActionArray@BSCurrent@@QBEPAVAction@2@W4TYPE@32@PAV32@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
+// body: MUDCRAB (unmapped/support/Objfcc5a0_fcc8a0.cpp)
 unsigned __int64 BSCurrent__ActionArray::GetFirstActionOfType(int key /* src: GUESS (medium) */, unsigned __int64 start /* src: GUESS (medium) */) {
     SKD_FN(140fcc8a0);
     Struct_140fcc8a0_self* self /* src: GUESS (medium) */ = (Struct_140fcc8a0_self*)this;
     unsigned __int64 match = 0;  // src: GUESS (medium)
-    unsigned __int64 count = self->unk0C;  // src: GUESS (medium)
-    if (count) {
-        if (!start)
-            start = self->unk00;
-    } else {
-        start = 0;
+    for (unsigned __int64 entry = First_140fcc8a0(self, start); match == 0 && entry != 0; entry = Next_140fcc8a0(self, entry)) {
+        if (KindOf_140fcc8a0(entry) == key)
+            match = entry;
     }
-    do {
-        if (!start)
-            break;
-        float keyFloat = ((Struct_140fcc8a0_start*)start)->unk2C;  // src: GUESS (low)
-        volatile int keyBits = *(int*)&keyFloat;  // src: GUESS (medium)
-        if (keyBits == key)
-            match = start;
-        // stride per record comes from a per-type table indexed by the key bits
-        u64 next = start + 0x10ULL * (unsigned __int64)((unsigned int*)BSCurrent_Action_Size)[keyBits];  // src: GUESS (medium)
-        start = 0;
-        if (next < self->unk00 + 0x10ULL * count)
-            start = next;
-    } while (!match);
     return match;  // src: GUESS (low)
 }
 

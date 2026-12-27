@@ -13,16 +13,16 @@ extern "C" char DAT_143698a68;
 extern "C" char DAT_1420d9108[];
 
 // sub_141563ca0  name: BSMaterialManager::BSMaterialManager  // src: GUESS (confidence: medium) (ctor body that publishes the singleton and inits the hash map)
+// body: MUDCRAB (unmapped/support/Obj1563ca0.cpp)
 void* BSMaterialManager::Construct_141563ca0() {
     SKD_FN(141563ca0);
-    BSMaterialManager* self = this;
-    BSMaterialManager_pInstance = self;
-    self->unk20 = g_BSMaterialManager_ctor_data;
-    s64 zero = 0;  // src: GUESS (high) (constant zero used to clear the map header)
-    (*(long long*)&self->unk14) = zero;
-    self->unk1C = zero;
-    self->unk30 = zero;
-    self->unk38 = 1;
+    BSMaterialManager_pInstance = this;
+    unk14[0] = 0;
+    unk14[1] = 0;
+    unk14[2] = 0;
+    unk20 = g_BSMaterialManager_ctor_data;
+    unk30 = 0;
+    unk38 = 1;
     g_BSMaterialManager_ctor_flag = 1;
-    return self;
+    return this;
 }

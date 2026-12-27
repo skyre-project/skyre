@@ -8,8 +8,8 @@
 
 struct CompactingStore__BatchDeallocateOperation {
     SKD_METHOD void* BatchDeallocateOperation();        // sub_140ce7260
-    SKD_METHOD void Destruct_140ce72b0();               // sub_140ce72b0
-    SKD_METHOD void Reset(unsigned char releaseChunks /* src: GUESS (medium) */); // sub_140ce7470
+    SKD_METHOD void Destruct_140ce72b0() noexcept;      // sub_140ce72b0
+    __declspec(noinline) void Reset(unsigned char releaseChunks /* src: GUESS (medium) */); // sub_140ce7470
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     unsigned char _pad_0[0x8];

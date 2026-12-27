@@ -7,14 +7,7 @@
 namespace {
 }
 extern "C" __declspec(dllimport) int _splitpath_s(const char*, char*, size_t, char*, size_t, char*, size_t, char*, size_t);
-namespace {
-// Struct_140eb0170_apcStr: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140eb0170_apcStr {
-    unsigned char _pad_0[0x1];
-    unsigned char unk01[0x7];  // 01  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140eb0170_apcStr) == 0x8, "Struct_140eb0170_apcStr layout");
-}
+
 
 // sub_140eb0090  name: NiFilename::NiFilename  // src: FO4_PDB (NiFilename::NiFilename, Diaphora best match (Same low complexity and names, ratio 1.000), agrees with candidate rank 1)
 // sub_140eb0090 -- split a path into the components of a 0x304-byte path record:
@@ -43,37 +36,31 @@ int NiFilename::Splitpath(const char* FullPath) {
 // Layout produced: [drive ':'] dir '\' extraDir '\' fname [ '.' ] ext ; a separator is added only
 // when the preceding part does not already end in '\' or '/'.  Returns false (leaving dest
 // untouched) when dest is null or the result would not fit.
+// body: MUDCRAB (unmapped/support/NiFilename_eb0170.cpp)
 bool NiFilename::Makepath(char* apcStr /* name src: FO4_PDB */, size_t auiStrLen /* name src: FO4_PDB */) {
     SKD_FN(140eb0170);
-    const char* rec /* src: GUESS (high) */ = (const char*)this;
     if (!apcStr)
         return false;
 
-    const char* dir = rec;  // src: GUESS (high) -- record +0 is the directory
-    const char* drive = rec + 0x100;  // src: GUESS (high) -- record +0x100
-    const char* ext = rec + 0x103;  // src: GUESS (high) -- record +0x103
-    const char* fname = rec + 0x203;  // src: GUESS (high) -- record +0x203
-    const char* sub = rec + 0x303;  // src: GUESS (high) -- record +0x303 (extra dir)
-
-    size_t need = drive[0] ? 3 : 1;  // src: GUESS (medium) -- required buffer length
+    size_t need = !drive[0] ? 1 : 3;  // src: GUESS (medium) -- required buffer length
     if (dir[0]) {
         size_t n = strlen(dir);  // src: GUESS (low)
         need += n;
         if (dir[n - 1] != '\\' && dir[n - 1] != '/')
             need++;
     }
-    if (sub[0]) {
-        size_t n = strlen(sub);  // src: GUESS (low)
+    if (unk303[0]) {
+        size_t n = strlen(unk303);  // src: GUESS (low)
         need += n;
-        if (sub[n - 1] != '\\' && sub[n - 1] != '/')
+        if (unk303[n - 1] != '\\' && unk303[n - 1] != '/')
             need++;
     }
-    if (fname[0])
-        need += strlen(fname);
-    if (ext[0]) {
-        size_t n = strlen(ext);  // src: GUESS (low)
-        need += (ext[0] == '.') ? 0 : 1;
-        need += n;
+    if (unk203[0])
+        need += strlen(unk203);
+    if (unk103[0]) {
+        if (unk103[0] != '.')
+            need++;
+        need += strlen(unk103);
     }
     if (need > auiStrLen)
         return false;
@@ -81,7 +68,8 @@ bool NiFilename::Makepath(char* apcStr /* name src: FO4_PDB */, size_t auiStrLen
     apcStr[0] = 0;
     if (drive[0]) {
         apcStr[0] = drive[0];
-        *(unsigned short*)((Struct_140eb0170_apcStr*)apcStr)->unk01 = 0x3a;  // writes ':' and the terminator in one store
+        apcStr[1] = ':';
+        apcStr[2] = 0;
     }
     if (dir[0]) {
         strcat_s(apcStr, auiStrLen, dir);
@@ -89,18 +77,18 @@ bool NiFilename::Makepath(char* apcStr /* name src: FO4_PDB */, size_t auiStrLen
         if (apcStr[n - 1] != '\\' && apcStr[n - 1] != '/')
             strcat_s(apcStr, auiStrLen, "\\");
     }
-    if (sub[0]) {
-        strcat_s(apcStr, auiStrLen, sub);
+    if (unk303[0]) {
+        strcat_s(apcStr, auiStrLen, unk303);
         size_t n = strlen(apcStr);  // src: GUESS (low)
         if (apcStr[n - 1] != '\\' && apcStr[n - 1] != '/')
             strcat_s(apcStr, auiStrLen, "\\");
     }
-    if (fname[0])
-        strcat_s(apcStr, auiStrLen, fname);
-    if (ext[0]) {
-        if (ext[0] != '.')
+    if (unk203[0])
+        strcat_s(apcStr, auiStrLen, unk203);
+    if (unk103[0]) {
+        if (unk103[0] != '.')
             strcat_s(apcStr, auiStrLen, ".");
-        strcat_s(apcStr, auiStrLen, ext);
+        strcat_s(apcStr, auiStrLen, unk103);
     }
     return true;
 }

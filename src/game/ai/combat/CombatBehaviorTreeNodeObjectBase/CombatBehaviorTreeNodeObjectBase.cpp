@@ -3181,14 +3181,14 @@ void* CombatBehaviorTreeNodeObjectBase::LoadGame_CombatBehaviorSpawnParallel(Com
 
 // sub_14087dac0  name: CombatBehaviorTreeNodeObjectBase<CombatBehaviorChildSelector<ValueChildSelector> >::Validate  // src: LE_MAP (?Validate@?$CombatBehaviorTreeNodeObjectBase@V?$CombatBehaviorChildSelector@VValueChildSelector@@@@@@UBE_NPBVCombatBehaviorTreeNode@@@Z, matched by vtable slot 0x8 of ?$CombatBehaviorTreeNodeObjectBase@V?$CombatBehaviorChildSelector@VValueChildSelector@@@@ +1 more)
 // sub_14087dac0: returns sub_14086d900(a2) if sub_140870060(a2) is true, else false.
+// body: MUDCRAB (unmapped/support/FreeFunction_87dac0.cpp)
 unsigned int CombatBehaviorTreeNodeObjectBase::Validate_ValueChildSelector(CombatBehaviorTreeNode* target /* src: GUESS (low) */) {
     SKD_FN(14087dac0);
-    bool targetValid = CombatBehaviorNode_Validate((char*)target);  // src: GUESS (medium)
+    bool result = CombatBehaviorNode_Validate((char*)target);  // src: GUESS (medium)
     bool compatible = ValueChildSelector_Validate((char*)target);  // src: GUESS (high)
-    bool retVal = targetValid;  // src: GUESS (low)
     if (!compatible)
-        return (unsigned int)(bool)(false);
-    return (unsigned int)(bool)(retVal);
+        result = false;
+    return result;
 }
 
 // sub_14087f1c0  name: CombatBehaviorTreeNodeObjectBase<CombatBehaviorDodgeThreat>::`scalar deleting destructor'  // src: FO4_PDB (CombatBehaviorTreeNodeObjectBase<CombatBehaviorDodgeThreat>::`scalar deleting destructor', vtable sim 0.74)
@@ -3790,23 +3790,30 @@ __int64 CombatBehaviorTreeNodeObjectBase::Exit_CombatBehaviorCircleDistant(Comba
     return callResult;  // src: GUESS (low)
 }
 
+namespace {
+// the stack entry's reference: its destructor drops the count and deletes the object on the last release
+struct EntryRef140889920 {
+    NiRefObject* ptr;  // 00
+    ~EntryRef140889920() {
+        // load the held pointer once; the final release calls the object's vtable slot at +8
+        NiRefObject* held = ptr;
+        if (held && _InterlockedExchangeAdd((volatile long*)&held->_refCount, -1) == 1)
+            held->DeleteThis();
+    }
+};
+}
+
 // sub_140889920  name: CombatBehaviorTreeNodeObjectBase<CombatBehaviorFallback>::Exit  // src: LE_MAP (?Exit@?$CombatBehaviorTreeNodeObjectBase@VCombatBehaviorFallback@@@@UBEXPAVCombatBehaviorThread@@@Z, matched by vtable slot 0x3 of ?$CombatBehaviorTreeNodeObjectBase@VCombatBehaviorFallback@@ +1 more)
 // Release refcounted entry at (base + off - 0x18) and step the offset field back by 0x18.
+// body: MUDCRAB (unmapped/support/FreeFunction_889920.cpp)
 void CombatBehaviorTreeNodeObjectBase::Exit_CombatBehaviorFallback(CombatBehaviorThread* list /* src: GUESS (low) */) {
     SKD_FN(140889920);
-    (void)((void*)this);
-    try {
-        NiRefObject* entry = (NiRefObject*)*(char**)(*(char**)list + (list->stack.size - 0x18));  // src: GUESS (medium)
-        // Refcount lives at entry+8; the final release calls the object's vtable slot at +8.
-        if (entry && _InterlockedExchangeAdd((volatile long*)&entry->_refCount, -1) == 1) {
-            entry->DeleteThis();
-            list->stack.size -= 0x18;
-        } else {
-            list->stack.size -= 0x18;
-        }
-    } catch (...) {
-        throw;
-    }
+    // pop the top 0x18-byte entry: release its reference, then shrink the stack
+    // the top entry sits 0x18 bytes below the stack end
+    unsigned int offset = list->stack.size - 0x18;
+    EntryRef140889920* entry = (EntryRef140889920*)(*(char**)list + offset);  // src: GUESS (medium)
+    entry->~EntryRef140889920();
+    list->stack.size -= 0x18;
 }
 
 // sub_140889970  name: CombatBehaviorTreeNodeObjectBase<CombatBehaviorFallbackToRanged>::Exit  // src: FO4_PDB (CombatBehaviorTreeNodeObjectBase<CombatBehaviorFallbackToRanged>::Exit, vtable sim 0.83)
@@ -4339,12 +4346,13 @@ char CombatBehaviorTreeNodeObjectBase::Update_CombatBehaviorSurround(CombatBehav
 
 // sub_14088cb40  name: CombatBehaviorTreeNodeObjectBase<CombatBehaviorChildSelector<ConditionalChildSelector> >::Validate  // src: LE_MAP (?Validate@?$CombatBehaviorTreeNodeObjectBase@V?$CombatBehaviorChildSelector@VConditionalChildSelector@@@@@@UBE_NPBVCombatBehaviorTreeNode@@@Z, matched by vtable slot 0x8 of ?$CombatBehaviorTreeNodeObjectBase@V?$CombatBehaviorChildSelector@VConditionalChildSelector@@@@ +1 more)
 // sub_14088cb40: returns sub_14086d900(a2) if sub_140870170(a2) is true, else false.
+// body: MUDCRAB (unmapped/support/FreeFunction_88cb40.cpp)
 unsigned int CombatBehaviorTreeNodeObjectBase::Validate_ConditionalChildSelector(CombatBehaviorTreeNodeObjectBase* target /* src: GUESS (low) */) {
     SKD_FN(14088cb40);
-    (void)((char*)this);
-    bool satisfies = CombatBehaviorNode_Validate((char*)target);  // src: GUESS (medium)
-    bool resolved = ConditionalChildSelector_Validate(target);  // src: GUESS (medium)
-    return (unsigned int)(bool)(resolved ? satisfies : false);
+    bool result = CombatBehaviorNode_Validate((char*)target);  // src: GUESS (medium)
+    if (!ConditionalChildSelector_Validate(target))  // src: GUESS (medium)
+        result = false;
+    return result;
 }
 
 // sub_14088cb80  name: CombatBehaviorTreeNodeObjectBase<CombatBehaviorChildSelector<RandomValueChildSelector> >::Validate  // src: LE_MAP (?Validate@?$CombatBehaviorTreeNodeObjectBase@V?$CombatBehaviorChildSelector@VRandomValueChildSelector@@@@@@UBE_NPBVCombatBehaviorTreeNode@@@Z, matched by vtable slot 0x8 of ?$CombatBehaviorTreeNodeObjectBase@V?$CombatBehaviorChildSelector@VRandomValueChildSelector@@@@ +1 more)

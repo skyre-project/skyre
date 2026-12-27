@@ -29,7 +29,7 @@ struct ModManager__CloseModManager_ConfirmCallback : public IMessageBoxCallback 
     // flat union member was: const ModManager__CloseModManager_ConfirmCallback_vtbl* vtbl; // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD unsigned char Invoke(char action /* src: GUESS (low) */); // sub_1405b74a0
+    SKD_METHOD void Invoke(char action /* src: GUESS (low) */); // sub_1405b74a0
     SKD_METHOD ModManager__CloseModManager_ConfirmCallback* Destruct_1405b7b20(char flags); // sub_1405b7b20
 };
 

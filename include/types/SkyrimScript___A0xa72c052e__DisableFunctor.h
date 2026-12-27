@@ -27,7 +27,7 @@ struct SkyrimScript___A0xa72c052e__DisableFunctor {
     SKD_METHOD unsigned long long* sub_140a42aa0(unsigned long long* outBuf /* src: GUESS (medium) */); // sub_140a42aa0
     SKD_METHOD char sub_140a42c00(SaveStorageWrapper* writer /* src: GUESS (low) */); // sub_140a42c00
     SKD_METHOD unsigned int UpdateDebugInterfaceState(void** obj /* src: GUESS (medium) */, unsigned int mode /* src: GUESS (low) */); // sub_140a42cb0
-    SKD_METHOD SkyrimScript___A0xa72c052e__DisableFunctor* Destruct_140a50510(char flags /* src: GUESS (high) */); // sub_140a50510
+    SKD_METHOD SkyrimScript___A0xa72c052e__DisableFunctor* Destruct_140a50510(unsigned int flags /* src: GUESS (high) */); // sub_140a50510
 };
 
 static_assert(sizeof(SkyrimScript___A0xa72c052e__DisableFunctor) == 0x28, "SkyrimScript___A0xa72c052e__DisableFunctor layout");

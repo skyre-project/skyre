@@ -118,9 +118,9 @@ struct bhkOrientHingedBodyAction : public bhkUnaryAction {
     SKD_METHOD void Destruct();                         // sub_1410c01f0
     SKD_METHOD void* Create(void* extra /* src: GUESS (low) */); // sub_1410c0310
     SKD_METHOD void KillCinfo(bool doFree /* src: GUESS (medium) */);     // sub_1410c0570
-    SKD_METHOD __int64 LoadBinary_1410c0710(NiStream* stream /* src: GUESS (medium) */); // sub_1410c0710
+    SKD_METHOD void LoadBinary_1410c0710(NiStream* stream /* src: GUESS (medium) */); // sub_1410c0710
     SKD_METHOD long long SaveBinary_1410c07b0(NiStream* ctx /* src: GUESS (low) */); // sub_1410c07b0
-    SKD_METHOD bhkOrientHingedBodyAction* DeletingDtor(int flags /* src: GUESS (medium) */);       // sub_1410c09e0
+    SKD_METHOD bhkOrientHingedBodyAction* DeletingDtor(int flags /* src: GUESS (medium) */) noexcept;       // sub_1410c09e0
     SKD_METHOD bhkSerializable* GetOrCreateSerializable(bool* wasCreated /* src: GUESS (medium) */); // sub_1410c0430
     SKD_METHOD long long CreateFromSerialized(char* serialData /* src: GUESS (medium) */); // sub_1410c0620
     static SKD_METHOD bhkOrientHingedBodyAction* Create_1410c0230(); // sub_1410c0230

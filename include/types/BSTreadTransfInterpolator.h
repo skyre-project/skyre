@@ -149,7 +149,7 @@ struct BSTreadTransfInterpolator : public NiKeyBasedInterpolator {
     SKD_METHOD BSTreadTransfInterpolator* Construct_140f8cef0(); // sub_140f8cef0
     SKD_METHOD BSTreadTransfInterpolator* Construct_140f8cf30(int kind /* src: GUESS (medium) */, void* target /* src: GUESS (low) */, void* refobj /* src: GUESS (medium) */); // sub_140f8cf30
     SKD_METHOD void Destruct();                         // sub_140f8cfa0
-    SKD_METHOD unsigned int Update1(float time /* src: GUESS (high) */); // sub_140f8d110
+    SKD_METHOD bool Update1(float time /* src: GUESS (high) */); // sub_140f8d110
     SKD_METHOD BSTreadTransfInterpolator* DeletingDtor(unsigned int shouldFree /* src: GUESS (high) */);       // sub_140f8d3c0
     SKD_METHOD unsigned long long CopyMembers(BSTreadTransfInterpolator* dst__p /* src: FO4_PDB */, long long cloning /* src: GUESS (low) */); // sub_140f8ccf0
     static SKD_METHOD BSTreadTransfInterpolator* CreateObject(); // sub_140f8cb50

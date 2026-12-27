@@ -97,7 +97,7 @@ struct Opaque_1410ae400_queryResult;
 struct Opaque_1410ae8c0_tail;
 extern "C" char DAT_141a8c688[];
 extern "C" int DAT_143338890;
-extern "C" void* bhkConvexShape_dtor_83bd0(bhkConvexShape* self);  // 141083bd0
+extern "C" void* bhkConvexShape_dtor_83bd0(bhkConvexShape* self) throw(...);  // 141083bd0
 extern "C" unsigned int DAT_14369a278;
 extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
@@ -246,7 +246,7 @@ extern "C" char DAT_141827fe0[];
 extern "C" int DAT_143337858;
 extern "C" int DAT_1433378c8;
 extern "C" int DAT_1433378e0;
-extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
+extern "C" void operator_delete_sized(void* block, unsigned int size) throw(...);  // 1415a743c
 struct MemoryManager;
 namespace {
 struct TagScope_1410af300 {
@@ -404,25 +404,31 @@ __int64 bhkConvexVerticesShape::InitFromGeometryCache(char* geomCache /* src: GU
     return ((__int64 (*)(char*, char*))(*(const bhkConvexVerticesShape_vtbl**)this)->PostInit)((char*)this, geomCache);
 }
 
+namespace {
+// reads numBytes into target and adds the number of bytes read to the stream position
+inline void ReadWords_1410ae7f0(NiBinaryStream* input, void* target, uint32_t numBytes) {
+    uint32_t elementSize = numBytes;
+    input->_absoluteCurrentPos += ((uint32_t (*)(NiBinaryStream*, void*, uint32_t, uint32_t*, uint32_t))input->_readFn)(input, target, numBytes, &elementSize, 1);
+}
+// reads a block from the stream's input into target
+inline void ReadBlock_1410ae7f0(NiStream* stream, void* target, uint32_t numBytes) {
+    ReadWords_1410ae7f0(stream->iStr, target, numBytes);  // src: GUESS (medium)
+}
+}
+
 // sub_1410ae7f0  name: bhkConvexVerticesShape::LoadCInfo  // src: GUESS (confidence: high) (by vtable slot: slot 0x2d of bhkSerializable; 2 of 2 other sourced functions in this slot have the name)
 // sub_1410ae7f0: reads counts via vfuncs on a2->+0x298, calls sub_1410af390 twice, returns delta of count vfunc.
+// body: MUDCRAB (bshavok/bhkConvexVerticesShape_10ae7f0.cpp)
 int bhkConvexVerticesShape::Load(NiStream* stream /* src: GUESS (medium) */) {
     SKD_FN(1410ae7f0);
     NiBinaryStream* binStream = stream->iStr;  // src: GUESS (medium) NiBinaryStream* at +0x298
     int posBefore = binStream->tell();  // src: GUESS (medium)
     char scratch;  // src: GUESS (low)
-    int dataSize;  // src: GUESS (low)
     char* buffer = (char*)this->CreateCinfo((bool*)&scratch);  // src: GUESS (medium)
-    NiBinaryStream* readStream = stream->iStr;  // src: GUESS (medium)
-    dataSize = 4;
-    char* bufBase = buffer;  // src: GUESS (low)
-    int bytesRead = ((int (*)(void*, void*, int, int*, int))readStream->_readFn)(readStream, buffer, 4, &dataSize, 1);  // src: GUESS (medium)
-    dataSize = 4;
-    *(int*)&readStream->_absoluteCurrentPos += bytesRead;
-    NiBinaryStream* countStream = stream->iStr;  // src: GUESS (medium)
-    *(int*)&countStream->_absoluteCurrentPos += ((int (*)(void*, void*, int, int*, int))countStream->_readFn)(countStream, bufBase + 4, 4, &dataSize, 1);
-    sub_1410af390(stream, bufBase + 8);
-    sub_1410af390(stream, bufBase + 0x18);
+    ReadBlock_1410ae7f0(stream, buffer, 4);
+    ReadBlock_1410ae7f0(stream, buffer + 4, 4);
+    sub_1410af390(stream, buffer + 8);
+    sub_1410af390(stream, buffer + 0x18);
     NiBinaryStream* tailStream = stream->iStr;  // src: GUESS (medium)
     return (int)tailStream->tell() - posBefore;
 }
@@ -503,15 +509,29 @@ bhkConvexVerticesShape* bhkConvexVerticesShape::Construct_1410af580() {
     return self;
 }
 
+namespace {
+// the base destructor of the class chain, run last
+struct DtorBase1410af6e0 {
+    ~DtorBase1410af6e0() {
+        bhkConvexShape_dtor_83bd0((bhkConvexShape*)this);
+    }
+};
+// the class destructor body: vptr, base Kill, instance count
+struct DtorBody1410af6e0 : DtorBase1410af6e0 {
+    ~DtorBody1410af6e0() {
+        *(void**)this = bhkConvexVerticesShape_vftable;
+        ((bhkSerializable*)this)->bhkSerializable::Kill();
+        --g_bhkConvexVerticesShape_count;
+    }
+};
+}
+
 // sub_1410af6e0  name: bhkConvexVerticesShape::~bhkConvexVerticesShape  // src: FNV_XBOX_PDB (vtable slot 0x0 of bhkConvexVerticesShape, by order between named slots)
 // bhkConvexVerticesShape scalar deleting dtor: vtbl set, base dtor, --counter, member dtor, conditional delete(0x28).
-bhkConvexVerticesShape* bhkConvexVerticesShape::DeletingDtor(int flags /* src: GUESS (high) */) {
+// body: MUDCRAB (unmapped/support/BhkConvexVerticesShape_10af6e0.cpp)
+bhkConvexVerticesShape* bhkConvexVerticesShape::DeletingDtor(int flags /* src: GUESS (high) */) noexcept {
     SKD_FN(1410af6e0);
-    (*(void**)this) = bhkConvexVerticesShape_vftable;
-    // base dtor expects the raw object slot array
-    this->bhkSerializable::Kill();
-    --g_bhkConvexVerticesShape_count;
-    bhkConvexShape_dtor_83bd0(this);
+    ((DtorBody1410af6e0*)this)->~DtorBody1410af6e0();
     // bit 0 of flags requests freeing the object (scalar deleting dtor)
     if (flags & 1)
         operator_delete_sized(this, 0x28);

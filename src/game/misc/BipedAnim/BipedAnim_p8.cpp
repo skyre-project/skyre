@@ -98,10 +98,18 @@ __forceinline void releaseRef(char* p) {
 }
 extern "C" void BSVisit_TraverseScenegraphObjects_1e7a0(void*, void*);  // 14021e7a0
 namespace {
+// the handle as the query holds it: a copy of the raw value at 0x2770
+struct QueryHandle_14021d9c0 {
+    QueryHandle_14021d9c0(unsigned a_raw) : raw(a_raw) {}
+    QueryHandle_14021d9c0(const QueryHandle_14021d9c0& a_other) : raw(a_other.raw) {}
+    unsigned raw;
+};
+// the query record: value, a pointer to the object's first slot and the handle, stored in that order
 struct QueryRec {
+    QueryRec(unsigned a_value, void* a_ptr, QueryHandle_14021d9c0 a_handle) : value(a_value), ptr(a_ptr), handle(a_handle) {}
     unsigned value;
     void* ptr;
-    unsigned count;
+    QueryHandle_14021d9c0 handle;
 };
 }
 
@@ -208,11 +216,10 @@ NiNode* BipedAnim::ApplySkinnedObjects(NiNode* scene /* src: GUESS (high) */, in
 
 // sub_14021d9c0  name: BipedAnim::AdjustSkinComplexion  // src: LE_MAP (?AdjustSkinComplexion@BipedAnim@@IAEXPAVNiAVObject@@W4BIPED_OBJECT@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // sub_14021d9c0 -- build a small query record on the stack {value, &self[0x10], self[0x2770]} and forward it.
+// body: MUDCRAB (unmapped/support/NodeVisitor_21d9c0.cpp)
 void BipedAnim::AdjustSkinComplexion(NiNode* dst, unsigned v /* src: GUESS (medium) */) {
     SKD_FN(14021d9c0);
-    QueryRec query;  // src: GUESS (medium)
-    query.count = this->actorRef;  // count field read from offset 0x2770
-    query.ptr = &this->objects[0];
-    query.value = v;
+    // the handle at 0x2770 supplies the count; the state is the object block at 0x10
+    QueryRec query(v, &this->objects[0], this->actorRef);  // src: GUESS (medium)
     BSVisit_TraverseScenegraphObjects_1e7a0(dst, &query);
 }

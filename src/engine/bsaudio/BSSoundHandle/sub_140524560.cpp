@@ -8,7 +8,8 @@ extern "C" char DAT_1420b3648[];
 extern "C" float DAT_1420b35e0;
 
 // Conditionally refreshes two flag-guarded globals via sub_140cd4860/sub_140cc9ee0.
-extern "C" bool sub_140524560() {
+// body: MUDCRAB (unmapped/support/Obj524560.cpp)
+extern "C" void sub_140524560() {
     if (BSSoundHandle_IsPlaying(hAWSound)) {
         unsigned short level = BSAudioUtil_ClampFadeTimeSeconds(fWaterAudioFadeOutSeconds_Audio);  // src: GUESS (low)
         BSSoundHandle_FadeOutAndRelease(hAWSound, level);
@@ -16,7 +17,6 @@ extern "C" bool sub_140524560() {
     bool wasPlaying = BSSoundHandle_IsPlaying(hAWSound2D);  // src: GUESS (medium)
     if (wasPlaying) {
         unsigned short level2 = BSAudioUtil_ClampFadeTimeSeconds(fWaterAudioFadeOutSeconds_Audio);  // src: GUESS (low)
-        return BSSoundHandle_FadeOutAndRelease(hAWSound2D, level2);
+        BSSoundHandle_FadeOutAndRelease(hAWSound2D, level2);
     }
-    return wasPlaying;  // src: GUESS (low)
 }

@@ -54,20 +54,20 @@ struct BSTCommonMessageQueue : public BSTMessageQueue {
     SKD_METHOD bool TryPop_DelayFunctor(void* msg /* src: GUESS (medium) */);          // sub_1409f7670
     SKD_METHOD bool TryPush_DelayFunctor(void* msg /* src: GUESS (medium) */);        // sub_1409f76d0
     SKD_METHOD BSTCommonMessageQueue* DeletingDtor_BSAnimationGraphManager(unsigned int flags /* src: GUESS (medium) */); // sub_140bc3ba0
-    SKD_METHOD unsigned int Pop_BSAnimationGraphManager(void* msg /* src: GUESS (medium) */); // sub_140bc3f10
-    SKD_METHOD unsigned int Push_BSAnimationGraphManager(void* msg); // sub_140bc3f60
-    SKD_METHOD unsigned int TryPop_BSAnimationGraphManager(void* msg /* src: GUESS (low) */); // sub_140bc4300
-    SKD_METHOD unsigned int TryPush_BSAnimationGraphManager(void* msg /* src: GUESS (medium) */); // sub_140bc4360
+    SKD_METHOD bool Pop_BSAnimationGraphManager(void* msg /* src: GUESS (medium) */); // sub_140bc3f10
+    SKD_METHOD bool Push_BSAnimationGraphManager(void* msg); // sub_140bc3f60
+    SKD_METHOD bool TryPop_BSAnimationGraphManager(void* msg /* src: GUESS (low) */); // sub_140bc4300
+    SKD_METHOD bool TryPush_BSAnimationGraphManager(void* msg /* src: GUESS (medium) */); // sub_140bc4360
     SKD_METHOD BSTCommonMessageQueue* DeletingDtor_UIMessage(unsigned int flags /* src: GUESS (medium) */); // sub_14116cb00
-    SKD_METHOD unsigned int Pop_UIMessage(void* outMessage /* src: GUESS (medium) */);    // sub_14116d740
-    SKD_METHOD unsigned int Push_UIMessage(void* message /* src: GUESS (medium) */);    // sub_14116d790
-    SKD_METHOD unsigned int TryPop_UIMessage(void* msg /* src: GUESS (medium) */);            // sub_14116dc70
-    SKD_METHOD unsigned int TryPush_UIMessage(void* msg /* src: GUESS (medium) */);            // sub_14116dcd0
+    SKD_METHOD bool Pop_UIMessage(void* outMessage /* src: GUESS (medium) */);    // sub_14116d740
+    SKD_METHOD bool Push_UIMessage(void* message /* src: GUESS (medium) */);    // sub_14116d790
+    SKD_METHOD bool TryPop_UIMessage(void* msg /* src: GUESS (medium) */);            // sub_14116dc70
+    SKD_METHOD bool TryPush_UIMessage(void* msg /* src: GUESS (medium) */);            // sub_14116dcd0
     SKD_METHOD BSTCommonMessageQueue* DeletingDtor_NiPointer(unsigned int flags /* src: GUESS (medium) */); // sub_1411f78c0
-    SKD_METHOD unsigned int Pop_NiPointer(void* out /* src: GUESS (medium) */); // sub_1411f7eb0
-    SKD_METHOD unsigned int Push_NiPointer(void* msg /* src: GUESS (medium) */);                 // sub_1411f7f00
-    SKD_METHOD unsigned int TryPop_NiPointer(void* msg /* src: GUESS (low) */);             // sub_1411f8520
-    SKD_METHOD unsigned int TryPush_NiPointer(void* msg /* src: GUESS (medium) */);            // sub_1411f8580
+    SKD_METHOD bool Pop_NiPointer(void* out /* src: GUESS (medium) */); // sub_1411f7eb0
+    SKD_METHOD bool Push_NiPointer(void* msg /* src: GUESS (medium) */);                 // sub_1411f7f00
+    SKD_METHOD bool TryPop_NiPointer(void* msg /* src: GUESS (low) */);             // sub_1411f8520
+    SKD_METHOD bool TryPush_NiPointer(void* msg /* src: GUESS (medium) */);            // sub_1411f8580
     SKD_METHOD BSTCommonMessageQueue* DeletingDtor_FunctionMessage(unsigned int flags /* src: GUESS (medium) */); // sub_1414c87d0
     SKD_METHOD BSTCommonMessageQueue* DeletingDtor_SuspendedStack(unsigned int flags /* src: GUESS (medium) */); // sub_1414c8800
     SKD_METHOD bool Pop_FunctionMessage(void* out /* src: GUESS (low) */); // sub_1414cabc0

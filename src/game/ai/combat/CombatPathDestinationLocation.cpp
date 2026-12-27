@@ -13,6 +13,7 @@
 extern "C" void BGSWorldLocation_SaveGame(void* a, BGSSaveGameBuffer* b);
 extern "C" void BGSSaveGameBuffer_SaveDataEndian(char* buf, const void* src, unsigned n);
 extern "C" void BGSWorldLocation_LoadGame(CombatPath* a, BGSLoadGameBuffer* b);
+extern "C" void BGSLoadGameBuffer_LoadDataEndian(BGSLoadGameBuffer* buf, void* dst, unsigned n, unsigned count);  // 140637e70
 struct Pathing;
 namespace {
 // Struct_1408db850_obj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -40,11 +41,12 @@ void* CombatPathDestinationLocation::SaveGame(BGSSaveGameBuffer* buffer /* src: 
 }
 
 // sub_1408db940  name: CombatPathDestinationLocation::LoadGame  // src: FO4_PDB (order: between 1408db7e0 and 1408ddb60; same size, bytes alike, no other candidate close, callees or strings agree; FO4 size 52, here 52)
+// body: MUDCRAB (unmapped/support/Obj8db940.cpp)
 void CombatPathDestinationLocation::LoadGame(BGSLoadGameBuffer* loadBuffer /* src: GUESS (medium) */) {
     SKD_FN(1408db940);
     CombatPathT* self = (CombatPathT*)this;
     BGSWorldLocation_LoadGame((CombatPath*)self, loadBuffer);
-    loadBuffer->LoadDataEndian(&self->lastState, 4u);
+    BGSLoadGameBuffer_LoadDataEndian(loadBuffer, &self->lastState, 4u, 4u);
 }
 
 // sub_1408db850  name: CombatPathDestinationLocation::SetupRequest  // src: FO4_PDB (order: between 1408db7e0 and 1408db940; bytes alike, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 146, here 154)

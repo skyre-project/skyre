@@ -83,13 +83,13 @@ void CombatPathT_FlyingAttack_None::SaveGame_1408ec280(BGSSaveGameBuffer* buf /*
     sub_1408db7a0((char*)&this->request, buf);
 }
 // sub_1408ec2b0  name: CombatPathT<CombatPathRequestFlyingAttack,CombatPathDestinationNone>::LoadGame  // src: LE_MAP (?LoadGame@?$CombatPathT@VCombatPathRequestFlyingAttack@@VCombatPathDestinationNone@@@@UAEXPAVBGSLoadGameBuffer@@@Z, matched by vtable slot 0x4 of ?$CombatPathT@VCombatPathRequestFlyingAttack@@VCombatPathDestinationNone@@)
-long long CombatPathT_FlyingAttack_None::LoadGame_1408ec2b0(BGSLoadGameBuffer* context /* src: GUESS (low) */) {
+// body: MUDCRAB (unmapped/support/Obj8ec2b0.cpp)
+void CombatPathT_FlyingAttack_None::LoadGame_1408ec2b0(BGSLoadGameBuffer* context /* src: GUESS (low) */) {
     SKD_FN(1408ec2b0);
     ((CombatPath*)this)->CombatPath::LoadGame(context);
-    s64 combatResult = CombatPathRequestFlyingAttack_LoadGame(&this->request, context);  // src: GUESS (low)
+    CombatPathRequestFlyingAttack_LoadGame(&this->request, context);  // src: GUESS (low)
     if ((int)this->state == 6)
         CombatPath_Queue((CombatPath*)this);
-    return combatResult;  // src: GUESS (low)
 }
 // sub_1408ec330  name: CombatPathT<CombatPathRequestFlyingAttack,CombatPathDestinationNone>::QueueRequest  // src: LE_MAP (by vtable slot, confidence: high: slot 0xa of CombatPath; the LE vtable of the class has the same number of slots and this function there; 2 of 2 other sourced functions in this slot have the name)
 unsigned int CombatPathT_FlyingAttack_None::RequestPath() {

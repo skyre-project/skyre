@@ -69,7 +69,7 @@ struct BGSProcedureWander : public BGSProcedureTyped {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD __int64 Process(Struct_140494aa0* arContext /* name src: FO4_PDB */);              // sub_140494aa0
-    SKD_METHOD long long InitActorLocation(Struct_140494b80* arContext /* name src: FO4_PDB */, BGSVisitProceduresInitActorLocation* arVisitor /* name src: FO4_PDB */); // sub_140494b80
+    SKD_METHOD void InitActorLocation(Struct_140494b80* arContext /* name src: FO4_PDB */, BGSVisitProceduresInitActorLocation* arVisitor /* name src: FO4_PDB */); // sub_140494b80
     SKD_METHOD void* InitExecState(void* arContext /* name src: FO4_PDB */);     // sub_140494c00
     SKD_METHOD BGSProcedureWander* DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */);       // sub_140496170
     static SKD_METHOD void InitSDM();                   // sub_140494cd0

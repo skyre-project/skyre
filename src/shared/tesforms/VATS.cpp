@@ -1316,42 +1316,46 @@ void VATS::UpdateVATSLight(Actor* ref) {
     agentRec->flags &= 0xfffffffe;
 }
 
+namespace {
+// one entry of the camera shot queue: the shot, then the next entry
+struct CameraShotQueueNode_1408091c0 {
+    BGSCameraShot* item;                  // 00
+    CameraShotQueueNode_1408091c0* next;  // 08
+};
+
+// the shot starts in first person when bit 3 of its flags word is set
+bool StartsInFirstPerson_1408091c0(Struct_1408091c0_obj* shot) {
+    return (shot->unk64 >> 3) & 1;
+}
+}
+
 // sub_1408091c0  name: VATS::UseNextCamera  // src: LE_MAP (?UseNextCamera@VATS@@AAE_NXZ, matched within its source file (tools: small pool), confidence: medium: score 15.1, gap 8.5)
+// body: MUDCRAB (unmapped/support/VATS_8091c0.cpp)
 char VATS::UseNextCamera() {
     SKD_FN(1408091c0);
-    if ((char**)this->cameraShotList != 0) {
-        char** node = (char**)this->cameraShotList;  // src: GUESS (medium) (list walk node)
-        BGSCameraShot* cursor = (BGSCameraShot*)*(char**)&this->cameraShot;  // src: GUESS (medium) (current cursor entry)
-        do {
-            char** next = (char**)node[1];  // src: GUESS (medium) (next list node)
-            if (node[0] == (char*)cursor) {
-                if (next != 0) {
-                    if (cursor != 0) {
-                        // release the old cursor entry before moving on
-                        BGSCameraShot_FreeCamera(cursor);
-                        this->cameraShot = nullptr;
-                    }
-                    Struct_1408091c0_obj* obj = (Struct_1408091c0_obj*)next[0];  // src: GUESS (medium) (entry the cursor moves to)
-                    *(char**)&this->cameraShot = (char*)obj;
-                    if (obj != 0) {
-                        float value = obj->unk78;  // src: GUESS (low) (per-entry float)
-                        // keep the running maximum of the per-entry float
-                        if (this->cameraTime < value) this->cameraTime = value;
-                        if (obj != 0 && ((obj->unk64 >> 3) & 1) != 0) PlayerCamera_pInstance->ForceFirstPerson();
-                    }
-                    return 1;
-                }
-                break;
+    // walk the queue; the entry after the current shot becomes the new current shot
+    for (CameraShotQueueNode_1408091c0* node = (CameraShotQueueNode_1408091c0*)this->cameraShotList; node; node = node->next) {  // src: GUESS (medium) (list walk node)
+        if (node->item == cameraShot) {
+            CameraShotQueueNode_1408091c0* const following = node->next;  // src: GUESS (medium) (next list node)
+            if (!following) break;
+            if (cameraShot) {
+                // release the old cursor entry before moving on
+                BGSCameraShot_FreeCamera(cameraShot);
+                cameraShot = nullptr;
             }
-            node = next;
-        } while (node != 0);
-    }
-    if (this->cameraShot != nullptr) {
-        // drop the cursor entry if it no longer passes the check
-        if (((char (*)(void*))BGSCameraShot_IsInitialized)(this->cameraShot) == 0) {
-            BGSCameraShot_FreeCamera((BGSCameraShot*)(*(char**)&this->cameraShot));
-            this->cameraShot = nullptr;
+            cameraShot = following->item;
+            // keep the running maximum of the per-entry float
+            if (cameraShot && ((Struct_1408091c0_obj*)cameraShot)->unk78 > cameraTime)
+                cameraTime = ((Struct_1408091c0_obj*)cameraShot)->unk78;
+            if (cameraShot && StartsInFirstPerson_1408091c0((Struct_1408091c0_obj*)cameraShot))
+                PlayerCamera_pInstance->ForceFirstPerson();
+            return 1;
         }
+    }
+    // drop the cursor entry if it no longer passes the check
+    if (cameraShot && !BGSCameraShot_IsInitialized(cameraShot)) {
+        BGSCameraShot_FreeCamera(cameraShot);
+        cameraShot = nullptr;
     }
     return 0;
 }

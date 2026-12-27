@@ -14,14 +14,14 @@ extern "C" char SkyrimScript_CheckRegisterLOSValid(Actor*, TESObjectREFR*, BSScr
 extern "C" char sub_1409d9a80(void*, long long, int, int);
 extern "C" SkyrimVM* DAT_1421a36e0;
 
+// body: MUDCRAB (unmapped/support/Function_9fbcc0.cpp)
 extern "C" char sub_1409fbcc0(BSScript__Internal__VirtualMachine* self /* src: GUESS (medium) */, unsigned int mode /* src: GUESS (low) */, ActiveEffect* context /* src: GUESS (low) */, Actor* refA /* src: GUESS (low) */, TESObjectREFR* refB /* src: GUESS (low) */) {
     char ok = SkyrimScript_CheckRegisterLOSValid(refA, refB, self, mode);  // src: GUESS (medium)
-    if (ok) {
-        // vtable slot +0x168 yields a sub-object of self
-        void* subObj = self->GetObjectHandlePolicy1();  // src: GUESS (low)
-        // slot +0x20 with 0x8E: lookup keyed by a constant id
-        long long value = (*(long long (**)(void*, int, void*))(*(char**)subObj + 0x20))(subObj, 0x8E, context);  // retail mov rdx, rax: the 64-bit handle (cellfix5)  // src: GUESS (low)
-        return sub_1409d9a80(GameVM_pInstance, value, refA->formID, refB->formID);
-    }
-    return ok;  // src: GUESS (low)
+    if (!ok)
+        return 0;
+    // vtable slot +0x168 yields a sub-object of self
+    void* subObj = self->GetObjectHandlePolicy1();  // src: GUESS (low)
+    // slot +0x20 with 0x8E: lookup keyed by a constant id
+    long long value = (*(long long (**)(void*, int, void*))(*(char**)subObj + 0x20))(subObj, 0x8E, context);  // retail mov rdx, rax: the 64-bit handle (cellfix5)  // src: GUESS (low)
+    return sub_1409d9a80(GameVM_pInstance, value, refA->formID, refB->formID);
 }

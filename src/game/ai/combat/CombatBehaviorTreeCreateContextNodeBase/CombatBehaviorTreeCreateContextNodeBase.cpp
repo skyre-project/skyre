@@ -565,7 +565,7 @@ struct Out16_1408b7300 {
     long long c;
 };
 }
-extern "C" void BGSSaveGameBuffer_SaveDataEndian(BGSSaveGameBuffer* self, const void* src, unsigned n);  // 140639f00
+extern "C" void BGSSaveGameBuffer_SaveDataEndian(BGSSaveGameBuffer* self, const void* src, unsigned n, unsigned unk18 = 4, unsigned unk1C = 0);  // 140639f00
 extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
 extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
 extern "C" void BSTArrayHeapAllocator_dtor(void* self);  // 140ce0f30
@@ -1183,20 +1183,22 @@ void* CombatBehaviorTreeCreateContextNodeBase::GetType_CombatBehaviorContextFind
 }
 
 // sub_140892c40  name: CombatBehaviorTreeCreateContextNodeBase<CombatBehaviorContextFindAttackLocation>::LoadGame  // src: LE_MAP (by vtable slot, confidence: high: slot 0x7 of CombatBehaviorTreeNode; the LE vtable of the class has the same number of slots and this function there; 64 of 64 other sourced functions in this slot have the name)
+// body: MUDCRAB (unmapped/support/FreeFunction_892c40.cpp)
 void* CombatBehaviorTreeCreateContextNodeBase::LoadGame(void* self /* src: GUESS (medium) */) {
     SKD_FN(140892c40);
-    __m128 savedValue;  // src: GUESS (medium) swap slot exchanged with self+0x128
-    char buffer[24];  // src: GUESS (medium) scratch output for sub_14055f110
-    ByteBuffer_ReserveAdvance((void**)self, (void**)&savedValue, 1);
-    __m128 value = *(__m128*)((Struct_14055f9e0_buffer*)self)->unk128;  // src: GUESS (medium) value read before the swap
+    unsigned char savedValue[16];  // src: GUESS (medium) swap slot exchanged with self+0x128
+    unsigned char buffer[16];  // src: GUESS (medium) scratch output for sub_14055f110
+    ByteBuffer_ReserveAdvance((void**)self, (void**)savedValue, 1);
+    unsigned char value[16];  // src: GUESS (medium) value read before the swap
+    memcpy(value, (char*)self + 0x128, sizeof(value));
     Struct_14055f110* handle = (Struct_14055f110*)ByteBuffer_ReserveAdvance((void**)self, (void**)buffer, 0x10);  // src: GUESS (low) returned handle
     char* dest;  // src: GUESS (medium) destination address for the store
     if (handle->unk00)
         dest = (char*)*(void**)(handle->unk00) + handle->unk08;
     else
         dest = 0;
-    *(__m128*)dest = value;
-    *(__m128*)((Struct_14055f9e0_buffer*)self)->unk128 = savedValue;
+    memcpy(dest, value, sizeof(value));
+    memcpy((char*)self + 0x128, savedValue, sizeof(savedValue));
     return dest;  // src: GUESS (low)
 }
 
@@ -1800,11 +1802,12 @@ __int64 CombatBehaviorTreeCreateContextNodeBase::LoadGame_CombatBehaviorContextS
 
 // sub_1408d0680  name: CombatBehaviorTreeCreateContextNodeBase<CombatBehaviorContextSearch>::SaveGame  // src: LE_MAP (?SaveGame@?$CombatBehaviorTreeCreateContextNodeBase@VCombatBehaviorContextSearch@@@@UBEXPAVCombatBehaviorThread@@PAVBGSSaveFormBuffer@@@Z, matched by vtable slot 0x6 of ?$CombatBehaviorTreeCreateContextNodeBase@VCombatBehaviorContextSearch@@ +1 more)
 // Computes float* from a2 (ptr + u32 offset @0x120), calls sub_140736e90, then sub_140639f00(a3, v4+2, 4).
-void* CombatBehaviorTreeCreateContextNodeBase::SaveGame(Struct_1408d0680* owner /* src: GUESS (low) */, BGSSaveGameBuffer* buf /* src: GUESS (medium) */) {
+// body: MUDCRAB (unmapped/support/Obj8d0680.cpp)
+void CombatBehaviorTreeCreateContextNodeBase::SaveGame(Struct_1408d0680* owner /* src: GUESS (low) */, BGSSaveGameBuffer* buf /* src: GUESS (medium) */) {
     SKD_FN(1408d0680);
     float* data = (float*)((char*)owner->unk00 + owner->unk120);  // src: GUESS (medium)
     AITimer_SaveGame(data, buf);
-    return ((void* (*)(char*, const void*, unsigned)) & BGSSaveGameBuffer_SaveDataEndian)((char*)buf, data + 2, 4u);
+    BGSSaveGameBuffer_SaveDataEndian(buf, data + 2, 4);
 }
 
 // sub_1408d1d00  name: CombatBehaviorTreeCreateContextNodeBase<CombatBehaviorContextShout>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of CombatBehaviorTreeNode; the LE vtable of the class has the same number of slots and this function there; 199 of 199 other sourced functions in this slot have the name)

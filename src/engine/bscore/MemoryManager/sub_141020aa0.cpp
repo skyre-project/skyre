@@ -7,14 +7,13 @@ extern "C" char DAT_141a753d8[];
 extern "C" char DAT_141a75d10[];
 extern "C" __declspec(dllimport) long CoCreateInstance(void*, void*, unsigned int, void*, void**);
 
+// body: MUDCRAB (unmapped/leaves/Unk1020aa0_1020aa0.cpp)
 extern "C" void* sub_141020aa0(void) {
     Opaque_141020aa0_instance* instance = (Opaque_141020aa0_instance*)(g_BSShaderManager_ctor_data);  // src: GUESS (medium)
-    if (!instance) {
-        // Create on first use; clear the cache if creation fails so a later call retries.
-        if (CoCreateInstance(Table_MemoryManager_GetComInstance, 0, 1u, Table_MemoryManager_GetComInstance_2, &g_BSShaderManager_ctor_data) >= 0)
-            return g_BSShaderManager_ctor_data;
+    // Create on first use; clear the cache if creation fails so a later call retries.
+    if (!instance && CoCreateInstance(Table_MemoryManager_GetComInstance, 0, 1u, Table_MemoryManager_GetComInstance_2, &g_BSShaderManager_ctor_data) < 0) {
         g_BSShaderManager_ctor_data = 0;
         return 0;
     }
-    return instance;  // src: GUESS (low)
+    return g_BSShaderManager_ctor_data;
 }

@@ -15,7 +15,7 @@ struct Struct_140f70500_buf {
 }
 
 extern "C" void NiObject_LoadBinary();  // 140edc790
-extern "C" long long NiTransformData_ReplaceScaleAnim(NiTransformData* a1, void* a2, int a3, int a4);  // 140f70ed0
+extern "C" void NiTransformData_ReplaceScaleAnim(NiTransformData* a1, void* a2, int a3, int a4);  // 140f70ed0
 
 extern "C" __declspec(dllimport) int __cdecl _isnan(double);
 extern "C" __declspec(dllimport) int __cdecl _finite(double);

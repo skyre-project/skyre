@@ -1512,7 +1512,7 @@ struct Actor : public TESObjectREFR, public MagicTarget, public ActorValueOwner,
     SKD_METHOD bool HasLineOfSight_1408689e0(Actor* target /* src: GUESS (medium) */, float* startOffset /* src: GUESS (medium) */, float* endOffset /* src: GUESS (medium) */, int layerParam /* src: GUESS (medium) */); // sub_1408689e0
     SKD_METHOD float CombatNavmeshSearchT_CalcSquaredDistanceWithRadii(Actor* objB /* src: GUESS (medium) */, float t); // sub_14086a5f0
     SKD_METHOD char UpdateCombatController(Actor* ctx /* src: GUESS (low) */); // sub_1408ae790
-    SKD_METHOD unsigned int IsFlagFieldInAllowedState(); // sub_1408ae7d0
+    SKD_METHOD bool IsFlagFieldInAllowedState(); // sub_1408ae7d0
     SKD_METHOD float Combat_GetNormalizedValue();       // sub_1408f2340
     SKD_METHOD float GetSubObjectFloatScaled();         // sub_1408f2900
     SKD_METHOD float GetCombatControllerValue_1408f2d80(); // sub_1408f2d80

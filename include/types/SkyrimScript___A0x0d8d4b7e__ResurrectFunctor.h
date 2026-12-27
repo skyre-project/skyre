@@ -26,7 +26,7 @@ struct SkyrimScript___A0x0d8d4b7e__ResurrectFunctor {
     SKD_METHOD void* sub_1409ff500(unsigned long long* result /* src: GUESS (medium) */); // sub_1409ff500
     SKD_METHOD unsigned int Evaluate(SaveStorageWrapper* ctx /* src: GUESS (low) */); // sub_1409ff5e0
     SKD_METHOD unsigned int LoadFormReference(BSMemStorage* ctx /* src: GUESS (low) */); // sub_1409ff690
-    SKD_METHOD SkyrimScript___A0x0d8d4b7e__ResurrectFunctor* Destruct_140a09200(char freeSelf /* src: GUESS (medium) */); // sub_140a09200
+    SKD_METHOD SkyrimScript___A0x0d8d4b7e__ResurrectFunctor* Destruct_140a09200(unsigned int freeSelf /* src: GUESS (medium) */); // sub_140a09200
 };
 
 static_assert(sizeof(SkyrimScript___A0x0d8d4b7e__ResurrectFunctor) == 0x20, "SkyrimScript___A0x0d8d4b7e__ResurrectFunctor layout");

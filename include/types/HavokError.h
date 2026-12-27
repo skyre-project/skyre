@@ -44,7 +44,7 @@ struct HavokError {
     virtual void vf7();                                 // slot 007  signature unknown
     virtual void vf8();                                 // slot 008  signature unknown
     virtual SKD_METHOD long long disableReport(const char* path /* src: GUESS (high) */, int value /* src: GUESS (medium) */); // slot 009  sub_1403fecb0
-    virtual SKD_METHOD int enableReport(const char* path /* src: GUESS (high) */, int key /* src: GUESS (medium) */); // slot 00A  sub_1403fedb0
+    virtual SKD_METHOD void enableReport(const char* path /* src: GUESS (high) */, int key /* src: GUESS (medium) */); // slot 00A  sub_1403fedb0
     virtual SKD_METHOD long long assertMessage(const char* apWhat /* name src: FO4_PDB */, void* aiID /* name src: FO4_PDB */, const char* apDescription /* name src: FO4_PDB */, char* Str, unsigned int aiLine /* name src: FO4_PDB */); // slot 00B  sub_1403feb50
     virtual SKD_METHOD long long errorMessage(const char* apWhat /* name src: FO4_PDB */, long long reserved /* src: GUESS (low) */, const char* apDescription /* name src: FO4_PDB */, const char* apFile /* name src: FO4_PDB */, int aiLine /* name src: FO4_PDB */); // slot 00C  sub_1403fef10
     virtual void warningMessage(char* a2, int32_t a3, char* a4, char* a5, int32_t a6); // slot 00D  signature: slot_sigs.csv (FO4_PDB: declared signature)

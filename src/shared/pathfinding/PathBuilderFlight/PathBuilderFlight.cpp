@@ -503,36 +503,51 @@ bool PathBuilderFlight::ValidateVector(void* ctx__p, float* start /* src: GUESS 
     return pathClear;  // src: GUESS (low)
 }
 
+namespace {
+// a point, copied member by member
+struct Point_140501d90 {
+    Point_140501d90(const Point_140501d90& a_other) : x(a_other.x), y(a_other.y), z(a_other.z) {}
+    Point_140501d90& operator=(const Point_140501d90& a_other) {
+        x = a_other.x;
+        y = a_other.y;
+        z = a_other.z;
+        return *this;
+    }
+
+    float x;
+    float y;
+    float z;
+};
+
+// element idx of the scrap array of points
+Point_140501d90& PointAt_140501d90(PointArray* pts, unsigned idx) {
+    return ((Point_140501d90*)pts->data)[idx];
+}
+}
+
 // sub_140501d90  name: PathBuilderFlight::SmoothPositions  // src: LE_MAP (?SmoothPositions@PathBuilderFlight@@YAXABV?$BSTSmartPointer@VPathingRequestFly@@UBSTSmartPointerIntrusiveRefCount@@@@AAV?$BSScrapArray@VNiPoint3@@@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // Retail 0x140501d90 (659 B, loop unrolled x4), called at the end of sub_140500470.
 // static
+// body: MUDCRAB (unmapped/support/RouteSmoother_501d90.cpp)
 void PathBuilderFlight::SmoothPositions(void* builder__p, void* pts__p) {
     SKD_FN(140501d90);
     Struct_140501d90_builder* builder /* src: GUESS (high) */ = (Struct_140501d90_builder*)builder__p;
     PointArray* pts /* src: GUESS (medium) */ = (PointArray*)pts__p;
-    unsigned pointCount = pts->size;  // src: GUESS (medium)
-    if (pointCount <= 2) return;
+    const unsigned count = pts->size;
+    if (count <= 2) return;
     Struct_140501d90* builderObj = (Struct_140501d90*)builder->unk00;  // src: GUESS (medium)
-    // destination position stored in the builder (0x58..0x60)
-    float destination[3];  // src: GUESS (medium)
-    destination[0] = builderObj->unk58;
-    destination[1] = builderObj->unk5C;
-    destination[2] = builderObj->unk60;
+    // the destination is stored in the builder as one point (0x58..0x60)
+    const Point_140501d90 goal = *(Point_140501d90*)&builderObj->unk58;
     // only smooth when the destination is below the start height (0x18)
-    if (!(destination[2] < builderObj->unk18)) return;
-    for (unsigned idx = pointCount - 1; idx != 0; --idx) {  // src: GUESS (medium)
-        float* pointData = pts->data;  // src: GUESS (medium)
-        unsigned liveCount = pts->size;  // src: GUESS (medium)
-        float* point = pointData + (unsigned long long)idx * 3;  // src: GUESS (medium)
-        float px = point[0], py = point[1];  // src: GUESS (medium)
-        const float* nextPoint = (idx == liveCount - 1) ? destination : pointData + (unsigned long long)(idx + 1) * 3;  // src: GUESS (medium)
-        float nextZ = nextPoint[2];  // src: GUESS (medium)
-        if (nextZ > point[2]) {
+    if (!(goal.z < builderObj->unk18)) return;
+    // walk from the end back to the second point
+    for (unsigned index = count - 1; index > 0; --index) {
+        Point_140501d90 position = PointAt_140501d90(pts, index);
+        const Point_140501d90& next = index == pts->size - 1 ? goal : PointAt_140501d90(pts, index + 1);
+        if (next.z > position.z) {
             // lower this point to the mean height of its neighbours
-            float newZ = (nextZ + pointData[(unsigned long long)(idx - 1) * 3 + 2]) * 0.5f;  // src: GUESS (medium)
-            point[0] = px;
-            point[1] = py;
-            point[2] = newZ;
+            position.z = (next.z + PointAt_140501d90(pts, index - 1).z) * 0.5f;
+            PointAt_140501d90(pts, index) = position;
         }
     }
 }

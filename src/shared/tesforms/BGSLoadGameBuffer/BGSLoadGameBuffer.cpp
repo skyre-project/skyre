@@ -577,11 +577,11 @@ unsigned BGSLoadGameBuffer::ReadVarCount() {
 
 // sub_140637e70  name: BGSLoadGameBuffer::LoadDataEndian  // src: COMMONLIB (CommonLibSSE-po3)
 // sub_140637e70 -- memory-stream read: memcpy(dst, buf + pos, n); pos += n.
-//   +0x08 = byte buffer ptr, +0x24 = u32 read position.
-void BGSLoadGameBuffer::LoadDataEndian(void* dst, unsigned n) {
+//   +0x08 = byte buffer ptr, +0x24 = u32 read position. The element size is for byte swapping and is not used on this platform.
+void BGSLoadGameBuffer::LoadDataEndian(void* dst, unsigned size, unsigned elementSize) {
     SKD_FN(140637e70);
-    memcpy(dst, (char*)this->buffer + this->bufferPosition, n);
-    this->bufferPosition += n;
+    memcpy(dst, (char*)this->buffer + this->bufferPosition, size);
+    this->bufferPosition += size;
 }
 
 // sub_140638010  name: BGSLoadGameBuffer::`scalar deleting destructor'  // src: FO4_PDB (BGSLoadGameBuffer::`scalar deleting destructor', vtable sim 0.71)

@@ -280,6 +280,7 @@ static_assert(sizeof(Struct_140538150_entry) == 0x18, "Struct_140538150_entry la
 
 // sub_1405382a0  name: BGSStoryManagerQuestNode::GetPerQuestHoursUntilReset  // src: GUESS (confidence: medium) (hash lookup over perQuestHoursUntilReset)
 // Hash-table lookup keyed by u64 (24-byte nodes); returns float value at node+8, or 0.0f if not found.
+// body: MUDCRAB (skyrim_shared/quest/BGSStoryManagerQuestNode_5382a0.cpp)
 float BGSStoryManagerQuestNode::GetPerQuestHoursUntilReset(TESQuest* key /* src: GUESS (medium) */) {
     SKD_FN(1405382a0);
     float hoursUntilReset = 0.0f;  // src: GUESS (medium)
@@ -291,13 +292,15 @@ float BGSStoryManagerQuestNode::GetPerQuestHoursUntilReset(TESQuest* key /* src:
         unsigned long long bucket = (unsigned long long)hash & (unsigned)(this->perQuestHoursUntilReset.capacity - 1);  // src: GUESS (medium)
         Struct_1405382a0_node* node = &((Struct_1405382a0_node*)entries)[bucket];  // src: GUESS (medium)
         if (node->unk10) {
+            bool found = false;
             do {
                 if (node->unk00 == (unsigned long long)key) {
                     hoursUntilReset = node->unk08;
-                    break;
+                    found = true;
+                } else {
+                    node = (Struct_1405382a0_node*)node->unk10;
                 }
-                node = (Struct_1405382a0_node*)node->unk10;
-            } while ((char*)node != (char*)this->perQuestHoursUntilReset.sentinel);
+            } while (!found && (char*)node != (char*)this->perQuestHoursUntilReset.sentinel);
         }
     }
     return hoursUntilReset;  // src: GUESS (low)

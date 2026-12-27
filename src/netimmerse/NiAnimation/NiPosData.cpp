@@ -14,14 +14,14 @@
 #include "global_names.h"  // global names
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 extern "C" void NiObject_LoadBinary();  // 140edc790
-extern "C" long long NiPosData_ReplaceAnim(NiPosData* a1, void* a2, unsigned a3, int a4, int a5);  // 140f71860
+extern "C" void NiPosData_ReplaceAnim(NiPosData* a1, void* a2, unsigned a3, int a4, int a5);  // 140f71860
 extern "C" char DAT_14331eb86[];
 extern "C" char DAT_14331de00[];
 extern "C" char DAT_14331ea60[];
 namespace {
 typedef int (*StreamRead)(void* stream, void* buf, int size, int* io, int flag);
 }
-extern "C" void NiObject_SaveBinary();  // 140edc7d0
+extern "C" void NiObject_SaveBinary(void* self, NiStream* stream);  // 140edc7d0
 extern "C" void* DAT_14331e970[];
 extern "C" char DAT_14331e3d0[];
 extern "C" char DAT_141a54250[];
@@ -82,7 +82,7 @@ NiPosData* NiPosData::DeletingDtor(unsigned int a2) {
 // sub_140f714c0 -- NiPosData stream load: read the key count and the key type from the stream (object at +0x298 of
 // the loader, read function pointer in its +0x10 field), size the key array through the per-type allocator table,
 // then read the keys with sub_140f71860.
-long long NiPosData::LoadBinary_140f714c0(NiStream* stream /* src: GUESS (high) */) {
+void NiPosData::LoadBinary_140f714c0(NiStream* stream /* src: GUESS (high) */) {
     SKD_FN(140f714c0);
     NiObject_LoadBinary();
     NiBinaryStream* binStream = stream->iStr;  // src: GUESS (medium) binary stream reached via +0x298
@@ -101,28 +101,31 @@ long long NiPosData::LoadBinary_140f714c0(NiStream* stream /* src: GUESS (high) 
         this->keySize = g_NiTransformData_SetPosAnim_data[typeIndex];
         NiPosDataKey* keyData = ((NiPosDataKey * (*)(void*, unsigned))(*(void**)(g_NiUVData_LoadBinary_data + tableOffset)))(stream, keyCount);  // src: GUESS (medium) allocate key array (NiPosDataKey per the header the file already uses)
         ((void (*)(NiPosDataKey*, unsigned, unsigned int))(*(void**)(NiAnimationKey_ms_fillderived + tableOffset)))(keyData, keyCount, this->keySize);
-        return NiPosData_ReplaceAnim(this, keyData, keyCount, keyType, 1);
+        NiPosData_ReplaceAnim(this, keyData, keyCount, keyType, 1);
     }
-    return bytesRead;  // src: GUESS (low)
+}
+
+namespace {
+// writes one value through the stream's write hook and advances the stream position by the bytes written
+template <class T>
+inline void WriteValue_140f715e0(NiBinaryStream* stream, const T& value) {
+    int size = sizeof(T);
+    stream->_absoluteCurrentPos += ((int (*)(void*, const void*, int, int*, int))stream->_writeFn)(stream, &value, size, &size, 1);
+}
 }
 
 // sub_140f715e0  name: NiPosData::SaveBinary  // src: FO4_PDB (NiPosData::SaveBinary, Diaphora partial match (Local affinity, ratio 0.743), agrees with candidate rank 1)
 // sub_140f715e0: stream-write two 4-byte fields, then indirect-dispatch through DAT_14331e970 table.
+// body: MUDCRAB (unmapped/support/Function_f715e0.cpp)
 void NiPosData::SaveBinary(NiStream* ctx__p /* src: GUESS (low) */) {
     SKD_FN(140f715e0);
-    NiStream* ctx = ctx__p;
-    NiObject_SaveBinary();
-    NiBinaryStream* stream = ctx->oStr;  // src: GUESS (low) stream object at ctx+0x2A0
-    int writeSize = 4;  // src: GUESS (medium) byte count passed by pointer to the write
-    s64 bytesWritten = (((long long (*)(void*, void*, long long, int*, int))stream->_writeFn))(stream, &this->numKeys, 4, &writeSize, 1);  // src: GUESS (medium)
-    *(int*)&stream->_absoluteCurrentPos += (int)bytesWritten;
-    if (this->numKeys != 0) {
-        NiBinaryStream* stream2 = ctx->oStr;  // src: GUESS (low) reloaded stream pointer
-        writeSize = 4;
-        *(int*)&stream2->_absoluteCurrentPos += (int)(((long long (*)(void*, void*, long long, int*, int))stream2->_writeFn))(stream2, &this->type, 4, &writeSize, 1);
-        return (void)(((long long (*)(void*, long long, unsigned))g_NiPosData_SaveBinary_data[this->type])(ctx, (long long)this->pkKeys, this->numKeys));
+    NiObject_SaveBinary(this, ctx__p);
+    WriteValue_140f715e0(ctx__p->oStr, this->numKeys);
+    // the write above may change the stream, so the type is written through a fresh read of it
+    if (this->numKeys > 0) {
+        WriteValue_140f715e0(ctx__p->oStr, this->type);
+        ((void (*)(NiStream*, void*, unsigned))g_NiPosData_SaveBinary_data[this->type])(ctx__p, this->pkKeys, this->numKeys);
     }
-    return;  // src: GUESS (low)
 }
 
 // sub_140f716a0  name: NiPosData::IsEqual  // src: FO4_PDB (NiPosData::IsEqual, Diaphora partial match (Local affinity, ratio 0.829), agrees with candidate rank 1)
@@ -167,31 +170,24 @@ void* NiPosData::Destruct() {
 }
 
 // sub_140f71860  name: NiPosData::ReplaceAnim  // src: FO4_PDB (NiPosData::ReplaceAnim, Diaphora partial match (Local affinity, ratio 0.799), agrees with candidate rank 1)
-// sub_140f71860: conditional table-dispatch call, then store byte/dword/qword state fields into *a1.
-long long NiPosData::ReplaceAnim(void* dataPtr /* src: GUESS (medium) */, int uiNumKeys /* name src: FO4_PDB */, int eType /* name src: FO4_PDB */) {
+// sub_140f71860: releases the old key array through the type's table, then stores the new key array, its count, type and stride into this.
+// body: MUDCRAB (gamebryo/nianimation/KeyTrack_f71860.cpp)
+void NiPosData::ReplaceAnim(void* dataPtr /* src: GUESS (medium) */, int uiNumKeys /* name src: FO4_PDB */, int eType /* name src: FO4_PDB */) {
     SKD_FN(140f71860);
-    long long dispatchResult = 0;  // src: GUESS (medium)
-    s64 index64 = eType;  // src: GUESS (medium)
-    char keyByte;  // src: GUESS (medium)
-    NiPosDataKey* obj = this->pkKeys;
-    if (obj) {
-        int idx = this->type;  // src: GUESS (medium)
-        dispatchResult = ((long long (*)(void*))((void**)g_NiPosData_dtor_data)[idx])(obj);
-    }
+    NiPosDataKey* held = this->pkKeys;
+    if (held)
+        ((void (**)(void*))g_NiPosData_dtor_data)[this->type](held);  // type indexes the release table
     if (dataPtr && uiNumKeys) {
-        keyByte = g_NiTransformData_SetPosAnim_data[index64];
+        this->keySize = ((unsigned char*)g_NiTransformData_SetPosAnim_data)[eType];  // src: GUESS (medium) stride byte of this type
+        this->numKeys = uiNumKeys;
+        this->pkKeys = (NiPosDataKey*)dataPtr;
+        this->type = eType;
     } else {
-        index64 = 0;
-        dataPtr = 0;
-        uiNumKeys = 0;
-        keyByte = 0;
+        this->keySize = 0;
+        this->numKeys = 0;
+        this->pkKeys = 0;
+        this->type = 0;
     }
-    // Stores keySize (byte), numKeys (dword), pkKeys (qword), type (dword) as one state block.
-    this->keySize = keyByte;
-    this->numKeys = uiNumKeys;
-    *(void**)&this->pkKeys = dataPtr;
-    this->type = index64;
-    return dispatchResult;  // src: GUESS (low)
 }
 
 // sub_140f71740  name: NiPosData::CreateObject  // src: FO4_PDB (order: between 140f716a0 and 140f71800; bytes partly alike, no other candidate close, 2 direct neighbours paired; FO4 size 180, here 186)

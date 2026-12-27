@@ -128,7 +128,10 @@ struct BoundItemEffect_1405c33c0 : BaseEffect {
 }
 extern "C" long long MagicTarget_DispelFromBoundObject_ctor(void* rcx, void* rdx, int* r8, void* r9, long long s5, int s6);  // 1405d0e30
 extern "C" long long DisplacedItems_SaveGame(void* a, void* b);  // 1406dda60
+// 140639f00 as called from SaveGame: buffer, field, count 1, size 1, flag 0 (fifth argument on the stack)
+extern "C" void sub_140639f00(BGSSaveGameBuffer* buf, const void* src, unsigned n, unsigned a, unsigned b);  // 140639f00
 extern "C" long long LoadBoundItemEntryArray(void* a, BGSLoadGameBuffer* b);  // 1406ddb90
+extern "C" void sub_140637e70(BGSLoadGameBuffer* buf, void* flag, unsigned int size, unsigned int count);  // 140637e70
 struct Obj;
 extern "C" void ActiveEffect_Revert(char* a);  // 1405bc0b0
 extern "C" Actor* MagicTarget_GetTargetAsActor(void* magicTarget);  // 1405d26e0
@@ -192,8 +195,8 @@ extern "C" void ActiveEffect_ClearTargetImpl();  // 1405bcc10
 extern "C" char DAT_1418f6488[];
 extern "C" char DAT_1418f6558[];
 extern "C" char DAT_1418f6470[];
-extern "C" void sub_1406dd900(char* self);
-extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
+extern "C" void sub_1406dd900(char* self) throw(...);
+extern "C" void operator_delete_sized(void* block, unsigned int size) throw(...);  // 1415a743c
 struct ActiveEffect;
 struct Actor;
 struct EffectSetting;
@@ -253,23 +256,25 @@ L6:
 
 // sub_1405c3640  name: BoundItemEffect::SaveGame  // src: COMMONLIB (vtable slot 0x8: virtual void SaveGame(BGSSaveFormBuffer* a_buf) override)
 // sub_1405c3640: calls 1405bb9d0, two 140639f00 byte-flag calls, tail-jumps 1406dda60
+// body: MUDCRAB (unmapped/support/Obj5c3640.cpp)
 void BoundItemEffect::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (medium) */) {
     SKD_FN(1405c3640);
     this->ActiveEffect::SaveGame(buf);
-    buf->SaveDataEndian(&this->hasBoundItem, 1);
-    buf->SaveDataEndian(&this->needsWeaponCheck, 1);
-    return (void)(DisplacedItems_SaveGame(&this->spells, buf));
+    sub_140639f00(buf, &this->hasBoundItem, 1, 1, 0);
+    sub_140639f00(buf, &this->needsWeaponCheck, 1, 1, 0);
+    DisplacedItems_SaveGame(&this->spells, buf);
 }
 
 // sub_1405c36c0  name: BoundItemEffect::LoadGame  // src: COMMONLIB (vtable slot 0x9: virtual void LoadGame(BGSLoadFormBuffer* a_buf) override)
 // sub_1405c36c0: calls sub_1405bbc00((ActiveEffect*)a1, a2), two sub_140637e70 on a1+0xB0/+0xB1 (n=1), then tail-returns sub_1406ddb90(a1+0x98,a2).
+// body: MUDCRAB (unmapped/support/Obj5c36c0.cpp)
 void BoundItemEffect::LoadGame(BGSLoadGameBuffer* buf /* src: GUESS (medium) */) {
     SKD_FN(1405c36c0);
     // Base ActiveEffect load runs first, then the two flags and the spell array.
     this->ActiveEffect::LoadGame(buf);
-    buf->LoadDataEndian(&this->hasBoundItem, 1);
-    buf->LoadDataEndian(&this->needsWeaponCheck, 1);
-    return (void)(LoadBoundItemEntryArray(&this->spells, buf));
+    sub_140637e70(buf, &this->hasBoundItem, 1, 1);
+    sub_140637e70(buf, &this->needsWeaponCheck, 1, 1);
+    LoadBoundItemEntryArray(&this->spells, buf);
 }
 
 // sub_1405c3730  name: BoundItemEffect::FinishLoadGame  // src: COMMONLIB (vtable slot 0xa: virtual void FinishLoadGame(BGSLoadFormBuffer* a_buf) override)
@@ -483,15 +488,30 @@ void BoundItemEffect::ClearTargetImpl() {
     ((void (*)(char*))ActiveEffect_ClearTargetImpl)((char*)this);
 }
 
+namespace {
+// end of the BoundItemEffect destructor: reset the event sink vtable, then the base teardown
+struct DtorScope_1405c3fb0 {
+    BoundItemEffect* self;
+    explicit DtorScope_1405c3fb0(BoundItemEffect* obj) : self(obj) {}
+    ~DtorScope_1405c3fb0() {
+        (*(void**)&static_cast<BSTEventSinkT<ActorInventoryEvent>&>(*self)) = BSTEventSink_ActorInventoryEvent_vftable;
+        self->Destruct_1405bccd0();
+    }
+};
+}
+
 // sub_1405c3fb0  name: BoundItemEffect::~BoundItemEffect  // src: COMMONLIB (vtable slot 0x13: virtual ~BoundItemEffect())
-BoundItemEffect* BoundItemEffect::DeletingDtor(unsigned int flag) {
+// body: MUDCRAB (unmapped/support/BoundItemEffect_5c3fb0.cpp)
+BoundItemEffect* BoundItemEffect::DeletingDtor(unsigned int flag) noexcept {
     SKD_FN(1405c3fb0);
-    (*(void**)this) = BoundItemEffect_vftable;
-    (*(void**)&static_cast<BSTEventSinkT<ActorInventoryEvent>&>(*this)) = BoundItemEffect_vftable_BSTEventSink;
-    this->ClearTarget();
-    sub_1406dd900((char*)&this->spells);
-    (*(void**)&static_cast<BSTEventSinkT<ActorInventoryEvent>&>(*this)) = BSTEventSink_ActorInventoryEvent_vftable;
-    this->Destruct_1405bccd0();
+    {
+        // the base teardown runs when this scope ends, after the member98 destructor
+        DtorScope_1405c3fb0 scope(this);
+        (*(void**)this) = BoundItemEffect_vftable;
+        (*(void**)&static_cast<BSTEventSinkT<ActorInventoryEvent>&>(*this)) = BoundItemEffect_vftable_BSTEventSink;
+        this->ClearTarget();
+        sub_1406dd900((char*)&this->spells);
+    }
     if ((flag & 1) != 0)
         operator_delete_sized(this, 0xb8);
     return this;

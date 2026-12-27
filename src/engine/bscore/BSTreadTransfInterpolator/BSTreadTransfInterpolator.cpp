@@ -278,7 +278,8 @@ bool BSTreadTransfInterpolator::GetChannelPosed(unsigned short channel) {
 
 // sub_140f8d110  name: BSTreadTransfInterpolator::Update1  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x25 of NiInterpolator; the name our header has for it from CommonLib)
 // Updates timed float state on self: calls sub_140f6ecb0 when count is nonzero, computes wrapped delta, stores value.
-unsigned int BSTreadTransfInterpolator::Update1(float time /* src: GUESS (high) */) {
+// body: MUDCRAB (gamebryo/nianimation/BSTreadTransfInterpolator_f8d110.cpp)
+bool BSTreadTransfInterpolator::Update1(float time /* src: GUESS (high) */) {
     SKD_FN(140f8d110);
     NiFloatData* payload = this->lerpData;  // src: GUESS (low)
     unsigned int count = payload->numKeys;  // src: GUESS (medium)
@@ -300,7 +301,7 @@ unsigned int BSTreadTransfInterpolator::Update1(float time /* src: GUESS (high) 
         this->currLerp = sampled;
     }
     this->lastTime = time;
-    return 1;
+    return true;
 }
 
 // sub_140f8d3c0  name: BSTreadTransfInterpolator::`scalar deleting destructor'  // src: LE_MAP (??_GBSTreadTransfInterpolator@@UAEPAXI@Z, matched by vtable slot 0x0 of BSTreadTransfInterpolator; was: BSTreadTransfInterpolator::~BSTreadTransfInterpolator (src: FNV_XBOX_PDB))

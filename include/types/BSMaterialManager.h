@@ -11,8 +11,7 @@ struct BSMaterialManager {
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     unsigned char _pad_0[0x14];
-    unsigned char unk14[0x8];                // 14
-    int32_t unk1C;                           // 1C
+    uint32_t unk14[3];                       // 14 (unk14[2] is +0x1C)
     void* unk20;                             // 20
     unsigned char _pad_28[0x8];
     int64_t unk30;                           // 30

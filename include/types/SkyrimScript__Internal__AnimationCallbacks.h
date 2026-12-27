@@ -41,7 +41,7 @@ struct SkyrimScript__Internal__AnimationCallbacks : public BSIntrusiveRefCounted
     SKD_METHOD BSEventNotifyControl DispatchCallback(BSAnimationGraphEvent* callbackArg /* src: GUESS (low) */); // sub_1409ae6a0
     SKD_METHOD __int64 RegisterScriptCallback(__int64 a2 /* src: GUESS (medium) */, __int64 a3 /* src: GUESS (medium) */); // sub_1409ae710
     SKD_METHOD bool ReadCallbacks(long long ctx /* src: GUESS (low) */, BSMemStorage* stream /* src: GUESS (high) */, unsigned char* outFailed /* src: GUESS (medium) */); // sub_1409aee80
-    SKD_METHOD SkyrimScript__Internal__AnimationCallbacks* Destruct_1409b10d0(char flags /* src: GUESS (medium) */); // sub_1409b10d0
+    SKD_METHOD SkyrimScript__Internal__AnimationCallbacks* Destruct_1409b10d0(unsigned int flags /* src: GUESS (medium) */); // sub_1409b10d0
     SKD_METHOD void** Destruct_1409ae640();             // sub_1409ae640
     SKD_METHOD long long AddEvent(void* key__p, void* arg /* src: GUESS (low) */); // sub_1409ae8b0
     SKD_METHOD void ReceivedEvent(BSAnimationGraphEvent* a2); // sub_1409aeb20

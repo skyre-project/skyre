@@ -526,7 +526,7 @@ extern "C" long long sub_14152bd80();
 extern "C" void BSImagespaceShaderLensFlare_ShutdownLensFlare(void);  // 14152f670
 extern "C" void sub_141555be0(void);
 extern "C" void BSBatchRenderer_KillSDM();  // 141561200
-extern "C" __int64 BSShaderSDM_KillSDM(void);  // 1415623d0
+extern "C" void BSShaderSDM_KillSDM(void);  // 1415623d0
 extern "C" long long sub_141563ce0(char* a1);
 extern "C" void*** sub_14159de50();
 extern "C" unsigned char DAT_1420b64a0;
@@ -1115,7 +1115,7 @@ extern "C" long long InstalledContent_Init(void* a1);  // 140607ee0
 extern "C" void EmptyFunction_07f30();  // 140607f30
 extern "C" void sub_14060ebd0();
 extern "C" void BGSSaveLoadGame_RevertAllChanges(void* a1);  // 140617070
-extern "C" char BGSSaveLoadManager_Autosave(void* a1);  // 140623160
+extern "C" void BGSSaveLoadManager_Autosave(void* a1);  // 140623160
 extern "C" void sub_140626e00(void* a1);
 extern "C" void* BGSSaveLoadManager_LoadSaveFiles(char* a1);  // 1406273f0
 extern "C" unsigned long GarbageCollector_ClearAll(long long param_1, char param_2);  // 14064eb80

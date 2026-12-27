@@ -54,11 +54,11 @@ struct bhkQuadOrientationController : public bhkICharOrientationController {
     SKD_METHOD unsigned long long AddToClosestSupportImpl(void* query__p);    // sub_1410c9e60
     SKD_METHOD __int64 AdjustCastBasedOnSupportImpl(bhkCharacterController* charCtrl /* src: GUESS (medium) */, char* altBasis /* src: GUESS (low) */, void* point__p, void* outVec /* src: GUESS (medium) */); // sub_1410c9fb0
     SKD_METHOD void ApplyRotationForBumpedCharacterImpl(char* axisProvider /* src: GUESS (low) */, void* startDir__p, char* shape /* src: GUESS (medium) */); // sub_1410ca150
-    SKD_METHOD unsigned int IsContactPointTooHighImpl(bhkCharRigidBodyController* self /* src: GUESS (medium) */, float threshold /* src: GUESS (medium) */, float value /* src: GUESS (medium) */, int index /* src: GUESS (high) */, unsigned char* outFlag /* src: GUESS (medium) */); // sub_1410ca420
+    SKD_METHOD bool IsContactPointTooHighImpl(bhkCharRigidBodyController* self /* src: GUESS (medium) */, float threshold /* src: GUESS (medium) */, float value /* src: GUESS (medium) */, int index /* src: GUESS (high) */, unsigned char* outFlag /* src: GUESS (medium) */); // sub_1410ca420
     SKD_METHOD __int64 CalculatePitchAndRollImpl(float* state /* src: GUESS (low) */); // sub_1410ca460
     SKD_METHOD void ResetOrientation();                 // sub_1410ca590
     SKD_METHOD char FindSupportPoint(bhkCharacterController* controller /* src: GUESS (high) */, unsigned int pointIndex /* src: GUESS (medium) */, void* outPos__p);    // sub_1410ca760
-    SKD_METHOD bhkQuadOrientationController* DeletingDtor(unsigned flags /* src: GUESS (high) */);       // sub_1410ca9c0
+    SKD_METHOD bhkQuadOrientationController* DeletingDtor(unsigned flags /* src: GUESS (high) */) noexcept;       // sub_1410ca9c0
     SKD_METHOD float ComputeTiltUsingSupport(bhkCharRigidBodyController* ctx /* src: GUESS (low) */, int idxA /* src: GUESS (medium) */, int idxB /* src: GUESS (medium) */, float baseAngle /* src: GUESS (low) */, float blendWeight /* src: GUESS (low) */); // sub_1410ca620
 };
 

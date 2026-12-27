@@ -4,10 +4,14 @@
 #include "mem_tag_scope_field64.h"
 
 namespace {
+// Lock_1405f7140: the critical section object embedded at +0x10; src: SHAPE (size 0x28 from the lock calls)
+struct Lock_1405f7140 {
+    unsigned char storage[0x28];
+};
 // Struct_1405f7140_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405f7140_self {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x28];          // 10  src: SHAPE (embedded object: address only)
+    Lock_1405f7140 unk10;               // 10  src: SHAPE (embedded object: address only)
     int unk38;                          // 38
 };
 static_assert(sizeof(Struct_1405f7140_self) == 0x3C, "Struct_1405f7140_self layout");
@@ -20,19 +24,21 @@ struct Opaque_1405f7140_a;
 struct Opaque_1405f7140_b;
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void*);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void*);
-extern "C" void* sub_1405fcf60(int, const char*, void*, void*);
+extern "C" void sub_1405fcf60(unsigned int id, Opaque_1405f7140_a* a, Opaque_1405f7140_b* b, Struct_1405f7140_self* self) throw(...);
 
 namespace {
-struct CSLock {
-    void* p;
-    CSLock(void* q) : p(q) { EnterCriticalSection(q); }
-    ~CSLock() {
-        if (p) LeaveCriticalSection(p);
+// Guard_1405f7140: holds the object's critical section for the scope; the lock is released on every exit
+struct Guard_1405f7140 {
+    Lock_1405f7140* held;
+    explicit Guard_1405f7140(Lock_1405f7140* lock) : held(lock) { EnterCriticalSection(held); }
+    ~Guard_1405f7140() {
+        if (held) LeaveCriticalSection(held);
     }
 };
 }
-extern "C" void sub_1405f7140(Struct_1405f7140_self* self, unsigned id, Opaque_1405f7140_a* a, Opaque_1405f7140_b* b) {
-    CSLock l((char*)&self->unk10);
-    sub_1405fcf60(id, (const char*)a, b, self);
-    self->unk38 += 1;
+// body: MUDCRAB (unmapped/support/FreeFunction_5f7140.cpp)
+extern "C" void sub_1405f7140(Struct_1405f7140_self* self, unsigned id, Opaque_1405f7140_a* a, Opaque_1405f7140_b* b) throw(...) {
+    Guard_1405f7140 guard(&self->unk10);
+    sub_1405fcf60(id, a, b, self);
+    ++self->unk38;
 }

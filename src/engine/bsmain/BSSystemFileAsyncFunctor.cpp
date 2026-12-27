@@ -23,6 +23,12 @@ struct Struct_140ec09a0_data {
 };
 static_assert(sizeof(Struct_140ec09a0_data) == 0x10, "Struct_140ec09a0_data layout");
 }
+namespace {
+// how often the waiting thread has backed off
+struct SpinCount_140ec09d0 {
+    unsigned int count;
+};
+}
 
 // sub_140ec0160  name: BSSystemFileAsyncFunctor::`scalar deleting destructor'  // src: FO4_PDB (BSSystemFileAsyncFunctor::`scalar deleting destructor', vtable sim 0.73)
 // sub_140ec0160 -- BSSystemFileAsyncFunctor scalar deleting destructor (0x30 bytes): reset vptr,
@@ -40,6 +46,7 @@ BSSystemFileAsyncFunctor* BSSystemFileAsyncFunctor::DeletingDtor(unsigned flags 
 // another thread spin Sleep(0) (up to 10000 times, then Sleep(1)) until completed; completion resets status to
 // 0 and returns true. Poll mode: on the issuing thread alertable SleepEx(1) once and, if completed, reset
 // status and return true; otherwise return false.
+// body: MUDCRAB (bscore/FileRequest_ec09d0.cpp)
 bool BSSystemFileAsyncFunctor::Wait(bool abBlock /* name src: FO4_PDB */) {
     SKD_FN(140ec09d0);
     BSResourceAsyncRequest* self = (BSResourceAsyncRequest*)this;
@@ -54,22 +61,17 @@ bool BSSystemFileAsyncFunctor::Wait(bool abBlock /* name src: FO4_PDB */) {
             *status = 0;
             return true;
         }
-        unsigned spins = 0;  // src: GUESS (medium) spin counter before backing off
+        SpinCount_140ec09d0 spins = { 0 };  // src: GUESS (medium) spin counter before backing off
         bool done;  // src: GUESS (medium) completion flag from last poll
-        int poll_val;  // src: GUESS (medium) last status read in wait loop
         do {
-            DWORD ms;  // src: GUESS (medium) sleep interval in ms
-            if (spins >= 10000) {
-                ms = 1;
+            if (spins.count < 10000) {
+                ++spins.count;
+                Sleep(0);
             } else {
-                ++spins;
-                _ReadWriteBarrier();
-                ms = 0;
+                Sleep(1);
             }
-            Sleep(ms);
-            poll_val = *status;
-            done = poll_val == 1;
-        } while (poll_val != 1);
+            done = *status == 1;
+        } while (!done);
         *status = 0;
         return done;
     }

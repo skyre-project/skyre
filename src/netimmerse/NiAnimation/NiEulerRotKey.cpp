@@ -331,34 +331,39 @@ void NiEulerRotKey::Interpolate(float x /* src: GUESS (medium) evaluation time *
 
 // sub_140f6e310  name: NiEulerRotKey::Equal  // src: LE_MAP (?Equal@NiEulerRotKey@@KA_NABVNiAnimationKey@@0@Z, Diaphora SE-LE pick (sequential run), its LE name = the FO4 name (exact key); FO4 side agrees: Diaphora SE-FO4 run 2)
 // sub_140f6e310: compare two 3-channel track structures for equality
+namespace {
+// address of element `index` in a key array whose elements are `size` bytes long
+const char* KeyAt_140f6e310(const char* keys, unsigned int index, unsigned int size) {
+    return keys + index * size;
+}
+}
+
 // static
+// body: MUDCRAB (unmapped/support/NiEulerRotKey_f6e310.cpp)
 bool NiEulerRotKey::Equal(void* key0__p, void* key1__p) {
     SKD_FN(140f6e310);
-    const ChannelTrack* key0 /* name src: FO4_PDB */ = (const ChannelTrack*)key0__p;
-    const ChannelTrack* key1 /* name src: FO4_PDB */ = (const ChannelTrack*)key1__p;
+    const ChannelTrack& key0 /* name src: FO4_PDB */ = *(const ChannelTrack*)key0__p;
+    const ChannelTrack& key1 /* name src: FO4_PDB */ = *(const ChannelTrack*)key1__p;
     for (unsigned int i = 0; i < 3; ++i) {  // src: GUESS (low)
-        unsigned int count = key0->counts[i];  // src: GUESS (medium)
-        if (count != key1->counts[i]) {
+        if (key0.counts[i] != key1.counts[i]) {
             return false;
         }
-        s64 type = key0->types[i];  // src: GUESS (medium)
-        if ((int)type != key1->types[i]) {
+        if (key0.types[i] != key1.types[i]) {
             return false;
         }
-        if (key0->strides[i] != key1->strides[i]) {
+        if (key0.strides[i] != key1.strides[i]) {
             return false;
         }
-        if (count) {
-            // type indexes a table of element comparators
-            bool (*cmpFn)(const char*, const char*) = NiAnimationKey_ms_equals[type];  // src: GUESS (medium)
+        if (key0.counts[i]) {
+            // the type indexes a table of element comparators
+            bool (*equal)(const char*, const char*) = NiAnimationKey_ms_equals[key0.types[i]];  // src: GUESS (medium)
             unsigned int j = 0;  // src: GUESS (medium)
             do {
-                if (!cmpFn(key0->data[i] + j * (unsigned int)key0->strides[i],
-                           key1->data[i] + j * (unsigned int)key1->strides[i])) {
+                if (!equal(KeyAt_140f6e310(key0.data[i], j, key0.strides[i]),
+                           KeyAt_140f6e310(key1.data[i], j, key1.strides[i]))) {
                     return false;
                 }
-                ++j;
-            } while (j < key0->counts[i]);
+            } while (++j < key0.counts[i]);
         }
     }
     return true;

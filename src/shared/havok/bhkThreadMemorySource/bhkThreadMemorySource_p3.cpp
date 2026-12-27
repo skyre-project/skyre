@@ -942,79 +942,59 @@ void* bhkThreadMemorySource::BaseRowBlockAllocate(void* slab__p, int* outNodeSiz
     }
 }
 
+namespace {
+// the fixed size row at an index of the row table
+void* RowAt_1410e3660(void* rows, unsigned short index) {
+    return &((Struct_bhkThreadMemorySource_rows_el*)rows)[index];
+}
+}
+
 // sub_1410e3660  name: bhkThreadMemorySource::BaseBlockAllocate  // src: FO4_PDB (bhkThreadMemorySource::BaseBlockAllocate, Diaphora partial match (Same nodes, edges, loops and strongly connected components, ratio 0.887), agrees with candidate rank 1)
-// Allocator dispatch by size class: small free-list lookup, large bucket lookup, fallback to sub_1410e31d0.
+// Allocator dispatch by size class: small rows and free lists first, then the large bucket row, then AllocLargeBlock.
+// body: MUDCRAB (unmapped/support/Arena_10e3660.cpp)
 unsigned long long* bhkThreadMemorySource::BaseBlockAllocate(size_t numBytes /* src: GUESS (medium) */, unsigned int* outSize /* src: GUESS (medium) */) {
     SKD_FN(1410e3660);
-    unsigned int* v3 = outSize;
-    u64 sizeGranules = (numBytes + 0xF) >> 4;  // src: GUESS (medium) 16-byte granule index
+    int rowCount = (int)((numBytes + 0xF) >> 4);  // src: GUESS (medium) 16-byte granule index
     unsigned long long* result = 0;
-    s64 sizeClass;  // src: GUESS (medium) small size class index
-    s64 byteOffset;  // src: GUESS (low) byte offset into row index table
-    unsigned long long** listCursor;  // src: GUESS (medium) walks lists[] by size class
-    Struct_1410e3660_block* block;  // src: GUESS (medium) candidate free block
-    unsigned long long blockHeader;  // src: GUESS (medium) header word of block
-    bool flag;  // src: GUESS (low) passed as the last arg to sub_1410e3450
-    unsigned long long rowIndex;  // src: GUESS (low) row index for the size class
-    unsigned long long largeClass;  // src: GUESS (medium) large bucket index
-
-    if ((int)sizeGranules < 0x29) {
-        sizeClass = (int)sizeGranules;
-        byteOffset = 2LL * (int)sizeGranules;
-        result = (unsigned long long*)this->BaseRowBlockAllocate((char*)&((Struct_bhkThreadMemorySource_rows_el*)(*(unsigned long long*)&this->rows))[*(unsigned short*)((char*)this->smallRowIndexes + byteOffset)], (int*)outSize, 0);
-        if (result)
-            return result;
-        listCursor = (unsigned long long**)this->lists + sizeClass;
-        for (;;) {
-            block = (Struct_1410e3660_block*)*listCursor++;
-            ++sizeClass;
-            if (block)
-                break;
-        LABEL_7:
-            if (sizeClass >= 0x29)
-                goto LABEL_11;
+    if (rowCount < 0x29) {
+        result = (unsigned long long*)this->BaseRowBlockAllocate(
+            RowAt_1410e3660(this->rows, ((unsigned short*)this->smallRowIndexes)[rowCount]), (int*)outSize, 0);
+        if (!result) {
+            Struct_1410e3660_block* block = 0;  // src: GUESS (medium) candidate free block
+            int sizeClass = rowCount;  // src: GUESS (medium) small size class index
+            do {
+                block = (Struct_1410e3660_block*)this->lists[sizeClass++];
+                while (block && (block->unk00 & 0x2000000000000000ULL) != 0)
+                    block = block->unk18;
+                if (block)
+                    break;
+            } while (sizeClass < 0x29);
+            if (block && this->TryUseBlockForAllocation((char*)block, numBytes, 0x40)) {
+                block->unk00 &= ~0x4000000000000000ULL;
+                unsigned long long blockHeader = block->unk00;  // src: GUESS (medium) header word of block
+                *outSize = (unsigned int)blockHeader;
+                this->totalAllocated += (int)blockHeader;
+                result = (unsigned long long*)block + 4;
+            } else {
+                result = (unsigned long long*)this->BaseRowBlockAllocate(
+                    RowAt_1410e3660(this->rows, ((unsigned short*)this->smallRowIndexes)[rowCount]), (int*)outSize, 1);
+            }
         }
-        while ((block->unk00 & 0x2000000000000000ULL) != 0) {
-            block = block->unk18;
-            if (!block)
-                goto LABEL_7;
+    } else {
+        int bin = (int)((numBytes - 1) >> 10);  // src: GUESS (medium) large bucket index
+        if (bin < 8) {
+            if ((unsigned int)numBytes == 0x400 || (unsigned int)numBytes == 0x800 ||
+                (unsigned int)numBytes == 0x1000 || (unsigned int)numBytes == 0x2000) {
+                result = (unsigned long long*)this->BaseRowBlockAllocate(
+                    RowAt_1410e3660(this->rows, ((unsigned short*)this->largeRowIndexes)[bin]), (int*)outSize, 0);
+            } else {
+                result = this->AllocLargeBlock(numBytes, outSize);
+            }
         }
-        if (this->TryUseBlockForAllocation((char*)block, numBytes, 0x40)) {
-            block->unk00 &= ~0x4000000000000000ULL;
-            blockHeader = block->unk00;
-            *v3 = blockHeader;
-            *(unsigned int*)&this->totalAllocated += (unsigned int)blockHeader;
-            result = (unsigned long long*)block + 4;
-            if (result)
-                return result;
-            return this->AllocLargeBlock(numBytes, v3);
-        }
-    LABEL_11:
-        flag = true;
-        outSize = v3;
-        rowIndex = *(unsigned short*)((char*)this->smallRowIndexes + byteOffset);
-        result = (unsigned long long*)this->BaseRowBlockAllocate((char*)&((Struct_bhkThreadMemorySource_rows_el*)(*(unsigned long long*)&this->rows))[rowIndex], (int*)outSize, flag);
-        if (result)
-            return result;
-        return this->AllocLargeBlock(numBytes, v3);
     }
-
-    largeClass = (numBytes - 1) >> 0xA;
-    if ((int)largeClass < 8) {
-        if ((unsigned int)numBytes != 0x400 && (unsigned int)numBytes != 0x800 &&
-            (unsigned int)numBytes != 0x1000 && (unsigned int)numBytes != 0x2000) {
-            result = this->AllocLargeBlock(numBytes, outSize);
-            if (result)
-                return result;
-            return this->AllocLargeBlock(numBytes, v3);
-        }
-        flag = false;
-        rowIndex = ((unsigned short*)this->largeRowIndexes)[(int)largeClass];
-        result = (unsigned long long*)this->BaseRowBlockAllocate((char*)&((Struct_bhkThreadMemorySource_rows_el*)(*(unsigned long long*)&this->rows))[rowIndex], (int*)outSize, flag);
-        if (result)
-            return result;
-    }
-    return this->AllocLargeBlock(numBytes, v3);
+    if (!result)
+        result = this->AllocLargeBlock(numBytes, outSize);
+    return result;
 }
 
 // sub_1410e37d0  name: bhkThreadMemorySource::BaseAllocate  // src: FO4_PDB (bhkThreadMemorySource::BaseAllocate, grow rv6 G3 (name deferred to rv8: file was claimed by another lane))
@@ -1091,17 +1071,16 @@ void bhkThreadMemorySource::BaseFree(void* ptr /* src: GUESS (low) */, size_t nu
 }
 
 // sub_1410e3b80  name: bhkThreadMemorySource::AddFreeBlock  // src: FO4_PDB (bhkThreadMemorySource::AddFreeBlock, Diaphora partial match (Local affinity, ratio 0.836), agrees with candidate rank 1)
+// body: MUDCRAB (unmapped/support/Owner10e3b80_10e3b80.cpp)
 char bhkThreadMemorySource::AddFreeBlock(void* block__p, size_t size /* src: GUESS (high) */) {
     SKD_FN(1410e3b80);
     N* block /* src: GUESS (medium) */ = (N*)block__p;
     Struct_1410e3b80_node* node = (Struct_1410e3b80_node*)block;  // src: GUESS (medium)
-    u64 sizeClass = (size + 0xF) >> 4;  // src: GUESS (medium) (16-byte granules)
+    int32_t sizeClass = (int32_t)((size + 0xF) >> 4);  // src: GUESS (medium) (16-byte granules)
     node->unk18 = 0;
     node->unk10 = 0;
-    if ((int)sizeClass < 0x29) {
-        Opaque_1410e3b80_bins* bins = (Opaque_1410e3b80_bins*)this->lists;  // src: GUESS (medium)
-        s64 binOffset = 8LL * (int)sizeClass;  // src: GUESS (medium)
-        Struct_1410e3b80_head* head = (Struct_1410e3b80_head*)*(unsigned long long*)((char*)bins + binOffset);  // src: GUESS (medium)
+    if (sizeClass < 0x29) {
+        Struct_1410e3b80_head* head = (Struct_1410e3b80_head*)this->lists[sizeClass];  // src: GUESS (medium)
         if (head) {
             node->unk18 = (unsigned long long)head;
             Struct_1410e3b80_next* next = head->unk10;  // src: GUESS (medium)
@@ -1109,9 +1088,8 @@ char bhkThreadMemorySource::AddFreeBlock(void* block__p, size_t size /* src: GUE
             if (next)
                 next->unk18 = block;
             *(N**)&head->unk10 = block;
-            bins = (Opaque_1410e3b80_bins*)this->lists;
         }
-        *(N**)((char*)bins + binOffset) = block;
+        *(N**)&this->lists[sizeClass] = block;
         ++this->totalFreeBlocks;
         return (char)(unsigned long long)head;
     } else {
@@ -1123,29 +1101,38 @@ char bhkThreadMemorySource::AddFreeBlock(void* block__p, size_t size /* src: GUE
     }
 }
 
+namespace {
+// free-list links of a free block: previous at 10, next at 18
+struct FreeBlockLinks_1410e3c20 {
+    unsigned char _pad_0[0x10];
+    FreeBlockLinks_1410e3c20* previous;  // 10
+    FreeBlockLinks_1410e3c20* next;      // 18
+};
+}
+
 // sub_1410e3c20  name: bhkThreadMemorySource::RemoveFreeBlock  // src: FO4_PDB (bhkThreadMemorySource::RemoveFreeBlock, exact hash of the masked bytes, unique on both sides)
-unsigned long long bhkThreadMemorySource::RemoveFreeBlock(HeapBlock* block /* src: GUESS (high) */, int numBytes /* src: GUESS (high) */) {
+// body: MUDCRAB (unmapped/support/BlockFreeLists_10e3c20.cpp)
+void bhkThreadMemorySource::RemoveFreeBlock(HeapBlock* block /* src: GUESS (high) */, int numBytes /* src: GUESS (high) */) {
     SKD_FN(1410e3c20);
-    unsigned long long sizeIndex = ((unsigned long long)(long long)numBytes + 0xF) >> 4;  // src: GUESS (medium) (16-byte size class index)
-    if ((int)sizeIndex >= 0x29) {
+    const int bucket = (int)(((unsigned long long)(long long)numBytes + 0xF) >> 4);  // src: GUESS (medium) (16-byte size class index)
+    if (bucket < 0x29) {
+        HeapBlock** head = &this->lists[bucket];  // src: GUESS (medium) (bucket head slot)
+        FreeBlockLinks_1410e3c20* link = (FreeBlockLinks_1410e3c20*)block;
+        if (*head == block)
+            *head = block->nextFree;
+        FreeBlockLinks_1410e3c20* previous = link->previous;
+        FreeBlockLinks_1410e3c20* next = link->next;
+        if (previous)
+            previous->next = next;
+        if (next)
+            next->previous = previous;
+        link->previous = nullptr;
+        link->next = nullptr;
+    } else {
         // Above the small-bucket limit: hand off to the generic free path.
-        unsigned long long result = HeapBlockFreeHead_TreeRemove((u64*)block);  // src: GUESS (medium) (return value of large-free path)
-        --this->totalFreeBlocks;
-        return result;
+        HeapBlockFreeHead_TreeRemove((u64*)block);  // src: GUESS (medium) (large-free path)
     }
-    u64* listHead = (unsigned long long*)this->lists + (int)sizeIndex;  // src: GUESS (medium) (bucket head slot)
-    if (*listHead == (unsigned long long)block)
-        *listHead = (unsigned long long)block->nextFree;
-    Struct_1410e2300_unlinkFree_prev* prev = (Struct_1410e2300_unlinkFree_prev*)*(unsigned long long*)block->freeOrUsed;  // src: GUESS (medium) (previous link)
-    HeapBlock* next = (HeapBlock*)block->nextFree;  // src: GUESS (medium) (next link)
-    if (prev)
-        prev->unk18 = (unsigned long long)next;
-    if (next)
-        *(unsigned long long*)next->freeOrUsed = (unsigned long long)prev;
-    *(unsigned long long*)block->freeOrUsed = 0;
-    block->nextFree = 0;
     --this->totalFreeBlocks;
-    return 0;
 }
 
 // sub_1410e3ca0  name: bhkThreadMemorySource::MergeBlocksAdjacentTo  // src: FO4_PDB (bhkThreadMemorySource::MergeBlocksAdjacentTo, obj order: same position between paired neighbours, sim 0.91)
@@ -1217,62 +1204,49 @@ unsigned long long* bhkThreadMemorySource::MergeBlocksAdjacentTo(unsigned long l
 
 // sub_1410e4100  name: bhkThreadMemorySource::CleanEndBlocks  // src: FO4_PDB (bhkThreadMemorySource::CleanEndBlocks, Diaphora partial match (Same nodes, edges, loops and strongly connected components, ratio 0.925), agrees with candidate rank 1)
 // Unlinks marked nodes from the heap list at +0x68 and conditionally VirtualFree's the tail region.
+// body: MUDCRAB (bshavok/bhkThreadMemorySource_10e4100.cpp)
 void bhkThreadMemorySource::CleanEndBlocks() {
     SKD_FN(1410e4100);
-    u64* node;  // src: GUESS (medium) list cursor, starts at lastBlock
-    u64* allocEndPtr;  // src: GUESS (low) starts at allocEnd, reset to unlinked node
-    u64 bucket;  // src: GUESS (medium) size class index
-    u64* slot;  // src: GUESS (medium) per-size-class list head slot
-    u64 prev;  // src: GUESS (low)
-    u64 next;  // src: GUESS (low)
-    u64 commitCap;  // src: GUESS (low)
-    u64 regionEnd;  // src: GUESS (low)
-    int freedBytes;  // src: GUESS (medium) bytes to release, 64K aligned
-    Opaque_1410e3050_commitCur* regionStart;  // src: GUESS (medium) new commit end after release
-    unsigned int spanBytes;  // src: GUESS (low) low 32 bits of the free span; only the 256K-aligned part is released
+    u64* node = (u64*)this->lastBlock;  // src: GUESS (medium) list cursor, starts at lastBlock
+    u64* allocEndPtr = (u64*)this->allocEnd;  // src: GUESS (low) starts at allocEnd, reset to unlinked node
 
-    node = (u64*)this->lastBlock;
-    allocEndPtr = (u64*)this->allocEnd;
-    if (node) {
-        // bit 62 of the node header marks the block for release
-        while (((*node >> 0x3e) & 1) != 0) {
-            bucket = (u64)((long long)(int)*node + 0xF) >> 4;
-            if ((int)bucket >= 0x29) {
-                HeapBlockFreeHead_TreeRemove(node);
-            } else {
-                slot = &((u64*)this->lists)[(long long)(int)bucket];
-                if (*slot == (u64)node)
-                    *slot = *(u64*)&((Struct_1410e4100_node*)node)->unk18;
-                prev = *(u64*)&((Struct_1410e4100_node*)node)->unk10;
-                next = *(u64*)&((Struct_1410e4100_node*)node)->unk18;
-                if (prev)
-                    ((Struct_1410e4100_prev*)prev)->unk18 = next;
-                if (next)
-                    ((Struct_1410e4100_next*)next)->unk10 = prev;
-                *(u64*)&((Struct_1410e4100_node*)node)->unk10 = 0;
-                *(u64*)&((Struct_1410e4100_node*)node)->unk18 = 0;
-            }
-            --this->totalFreeBlocks;
-            allocEndPtr = node;
-            --this->totalBlocks;
-            node = (u64*)*(u64*)&((Struct_1410e4100_node*)node)->unk08;
-            if (!node)
-                goto LABEL_13;
+    while (node) {
+        // read the header once: bit 62 marks the block for release, the low dword is the size
+        u64 header = *node;
+        if ((int)((header >> 0x3e) & 1) == 0)
+            break;
+        u64 bucket = ((u64)(long long)(int)header + 0xF) >> 4;  // src: GUESS (medium) size class index
+        if ((int)bucket < 0x29) {
+            u64* slot = &((u64*)this->lists)[(long long)(int)bucket];  // src: GUESS (medium) per-size-class list head slot
+            Struct_1410e4100_node* cur = (Struct_1410e4100_node*)node;
+            if (*slot == (u64)node)
+                *slot = cur->unk18;
+            u64 prev = cur->unk10;  // src: GUESS (low)
+            u64 next = cur->unk18;  // src: GUESS (low)
+            if (prev)
+                ((Struct_1410e4100_prev*)prev)->unk18 = next;
+            if (next)
+                ((Struct_1410e4100_next*)next)->unk10 = prev;
+            cur->unk10 = 0;
+            cur->unk18 = 0;
+        } else {
+            HeapBlockFreeHead_TreeRemove(node);
         }
-    } else {
-    LABEL_13:
-        this->firstBlock = 0;
+        --this->totalFreeBlocks;
+        allocEndPtr = node;
+        --this->totalBlocks;
+        node = (u64*)((Struct_1410e4100_node*)node)->unk08;
     }
+    if (!node)
+        this->firstBlock = 0;
     if (this->allowDecommits) {
-        regionEnd = (u64)this->blockPageCommit;
-        if ((u64)this->commitEnd <= regionEnd)
-            regionEnd = (u64)this->commitEnd;
-        spanBytes = (unsigned int)regionEnd - (unsigned int)(u64)allocEndPtr;
-        freedBytes = spanBytes & 0xFFFC0000u;
+        char* limit = (this->commitEnd <= this->blockPageCommit) ? this->commitEnd : this->blockPageCommit;
+        // the distance is computed on the low halves of the addresses, only whole 256K pieces are released
+        int freedBytes = (int)(((unsigned int)(u64)limit - (unsigned int)(u64)allocEndPtr) & 0xFFFC0000u);  // src: GUESS (medium) bytes to release, 256K aligned
         if (freedBytes) {
-            regionStart = (Opaque_1410e3050_commitCur*)(regionEnd - (u64)(long long)freedBytes);
-            VirtualFree(regionStart, (SIZE_T)(long long)freedBytes, 0x4000u);
-            this->commitEnd = (char*)regionStart;
+            limit -= freedBytes;
+            VirtualFree(limit, (SIZE_T)(long long)freedBytes, 0x4000u);
+            this->commitEnd = limit;
         }
     }
     this->lastBlock = (HeapBlock*)node;
@@ -1407,53 +1381,49 @@ char* bhkThreadMemorySource::AllocBlockPage(unsigned long long* outAddr /* src: 
 
 // sub_1410e4660  name: bhkThreadMemorySource::FreeBlockPage  // src: FO4_PDB (bhkThreadMemorySource::FreeBlockPage, Diaphora partial match (Same rare MD Index, ratio 0.947), agrees with candidate rank 1)
 // sub_1410e4660: intrusive block-list link/unlink with VirtualFree release of 2MB blocks.
-int bhkThreadMemorySource::FreeBlockPage(char* block /* src: GUESS (medium) */, char* megaPage /* src: GUESS (medium) */) {
+// body: MUDCRAB (unmapped/support/PagePool_10e4660.cpp)
+void bhkThreadMemorySource::FreeBlockPage(char* block /* src: GUESS (medium) */, char* megaPage /* src: GUESS (medium) */) {
     SKD_FN(1410e4660);
+    Struct_1410e4660_megaPage* page = (Struct_1410e4660_megaPage*)megaPage;
     // Push block onto the megaPage's intrusive list; bump its use count.
-    ((Struct_1410e4350_slot*)block)->right = ((Struct_1410e4660_megaPage*)megaPage)->freeBlockPages;
-    ++((Struct_1410e4660_megaPage*)megaPage)->unk1FFFF8;
-    ((Struct_1410e4660_megaPage*)megaPage)->freeBlockPages = block;
-    unsigned freeBlockPages = (unsigned)this->totalFreeBlockPages + 1;  // src: GUESS (medium)
-    this->totalFreeBlockPages = freeBlockPages;
-    long long result = ((Struct_1410e4660_megaPage*)megaPage)->unk1FFFF8;  // src: GUESS (low)
-    if ((unsigned short)result == 1) {
+    ((Struct_1410e4350_slot*)block)->right = page->freeBlockPages;
+    ++page->unk1FFFF8;
+    page->freeBlockPages = block;
+    ++this->totalFreeBlockPages;
+    unsigned short count = page->unk1FFFF8;
+    if (count == 1) {
         // First live block in this page: link the page into the global page list.
-        Struct_1410e4350_megaBlockPageList* prevPage = (Struct_1410e4350_megaBlockPageList*)((Struct_1410e4660_megaPage*)megaPage)->right;  // src: GUESS (medium)
+        Struct_1410e4350_megaBlockPageList* prevPage = (Struct_1410e4350_megaBlockPageList*)page->right;  // src: GUESS (medium)
         if ((char*)prevPage != megaPage && megaPage != (char*)this->megaBlockPageList) {
-            prevPage->left = ((Struct_1410e4660_megaPage*)megaPage)->left;
-            ((Struct_1410e4660_unk1FFFE0*)(((Struct_1410e4660_megaPage*)megaPage)->left))->right = (char*)prevPage;
-            ((Struct_1410e4660_megaPage*)megaPage)->right = (char*)this->megaBlockPageList;
-            ((Struct_1410e4660_megaPage*)megaPage)->left = ((Struct_1410e4350_megaBlockPageList*)this->megaBlockPageList)->left;
-            ((Struct_1410e4660_unk1FFFE0_b*)(((Struct_1410e4350_megaBlockPageList*)this->megaBlockPageList)->left))->unk1FFFE8 = megaPage;
-            result = (long long)this->megaBlockPageList;
-            ((Struct_1410e4350_megaBlockPageList*)result)->left = megaPage;
+            // the list head is re-read from the object at each use
+            prevPage->left = page->left;
+            ((Struct_1410e4660_unk1FFFE0*)page->left)->right = (char*)prevPage;
+            page->right = (char*)this->megaBlockPageList;
+            page->left = ((Struct_1410e4350_megaBlockPageList*)this->megaBlockPageList)->left;
+            ((Struct_1410e4660_unk1FFFE0_b*)((Struct_1410e4350_megaBlockPageList*)this->megaBlockPageList)->left)->unk1FFFE8 = megaPage;
+            ((Struct_1410e4350_megaBlockPageList*)this->megaBlockPageList)->left = megaPage;
             this->megaBlockPageList = megaPage;
         }
         if (!this->currMegaBlockPageAlloc)
             this->currMegaBlockPageAlloc = megaPage;
-    } else if ((unsigned short)result == 0xff) {
+        return;
+    }
+    if (count == 0xFF && this->allowDecommits) {
         // Page is fully free: decommit it if policy allows and it sits at the commit boundary.
-        if (*(unsigned char*)&this->allowDecommits) {
-            Struct_1410e4350_megaBlockPageList* nextPage = (Struct_1410e4350_megaBlockPageList*)((Struct_1410e4660_megaPage*)megaPage)->right;  // src: GUESS (medium)
-            if ((char*)nextPage != megaPage) {
-                int excess = (int)freeBlockPages - 0xff;  // src: GUESS (low)
-                result = excess;
-                if (excess > 0 && megaPage == this->blockPageCommit) {
-                    if (megaPage == (char*)this->currMegaBlockPageAlloc)
-                        this->currMegaBlockPageAlloc = nullptr;
-                    if (megaPage == (char*)this->megaBlockPageList)
-                        this->megaBlockPageList = nextPage;
-                    nextPage->left = ((Struct_1410e4660_megaPage*)megaPage)->left;
-                    ((Struct_1410e4660_unk1FFFE0*)(((Struct_1410e4660_megaPage*)megaPage)->left))->right = (char*)nextPage;
-                    *(unsigned long long*)&this->blockPageCommit += 0x200000ULL;
-                    result = VirtualFree(megaPage, 0x200000u, 0x4000u);  // release 2MB page
-                    this->totalFreeBlockPages -= 0xff;
-                    this->totalAllocated -= 0x200000;
-                }
-            }
+        Struct_1410e4350_megaBlockPageList* nextPage = (Struct_1410e4350_megaBlockPageList*)page->right;  // src: GUESS (medium)
+        if ((char*)nextPage != megaPage && this->totalFreeBlockPages - 0xff > 0 && megaPage == this->blockPageCommit) {
+            if (megaPage == (char*)this->currMegaBlockPageAlloc)
+                this->currMegaBlockPageAlloc = nullptr;
+            if (megaPage == (char*)this->megaBlockPageList)
+                this->megaBlockPageList = nextPage;
+            nextPage->left = page->left;
+            ((Struct_1410e4660_unk1FFFE0*)page->left)->right = (char*)nextPage;
+            *(unsigned long long*)&this->blockPageCommit += 0x200000ULL;
+            VirtualFree(megaPage, 0x200000u, 0x4000u);  // release 2MB page
+            this->totalFreeBlockPages -= 0xff;
+            this->totalAllocated -= 0x200000;
         }
     }
-    return result;
 }
 
 // sub_1410e4800  name: bhkThreadMemorySource::ClearFullPages  // src: FO4_PDB (bhkThreadMemorySource::ClearFullPages, exact hash of the masked bytes, unique on both sides)
@@ -1508,6 +1478,7 @@ void bhkThreadMemorySource::ClearFullPages(void* list__p) {
 // free count +0x10, used count +0x14, bytes +0x18); a fully free page beyond the class's spare budget is unlinked and
 // returned to the large-page source (sub_1410e4660), a page that just regained its first free slot moves to the
 // ring head.
+// body: MUDCRAB (bshavok/bhkThreadMemorySource_10e3910.cpp)
 void bhkThreadMemorySource::BaseRowBlockFree(void* sizeClass__p, void** block /* src: GUESS (high) */) {
     SKD_FN(1410e3910);
     Struct_1410e3910_sizeClass* sizeClass /* src: GUESS (high) */ = (Struct_1410e3910_sizeClass*)sizeClass__p;
@@ -1516,10 +1487,9 @@ void bhkThreadMemorySource::BaseRowBlockFree(void* sizeClass__p, void** block /*
     *block = pageDesc->unk10;
     ++pageDesc->unk1A;
     *(void***)&pageDesc->unk10 = block;
-    int freeCount = sizeClass->unk10;  // src: GUESS (medium)
+    sizeClass->unk10 += 1;
     --sizeClass->unk14;
-    int newFreeCount = freeCount + 1;  // src: GUESS (medium)
-    sizeClass->unk10 = newFreeCount;
+    int newFreeCount = sizeClass->unk10;  // src: GUESS (medium)
     unsigned short pageFreeCount = pageDesc->unk1A;  // src: GUESS (low)
     unsigned short pageCapacity = pageDesc->unk18;  // src: GUESS (low)
     if (pageFreeCount == pageCapacity && newFreeCount - (int)pageCapacity > 0) {

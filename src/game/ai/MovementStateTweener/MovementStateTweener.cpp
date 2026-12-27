@@ -341,13 +341,15 @@ float MovementStateTweener::GetTweenDistance() {
 
 // sub_141233a40  name: MovementStateTweener::DoGetRotationSpeed  // src: LE_MAP (by vtable slot, confidence: high: slot 0x6 of IMovementState; 2 of 2 other sourced functions in this slot have the name)
 // Thunk: optional vtbl[0x18] query on this->[+8]; if non-null, vtbl[0x10] fill and return vtbl[0x30](this-8)-out; else return vtbl[0x30](this-8).
+// body: MUDCRAB (skyrim/ai/movement/MovementStateTweener_12331d0.cpp)
 float MovementStateTweener::GetAdjustedValue() {
     SKD_FN(141233a40);
     // `this` is the IMovementState sub-object at +0x18 (retail: MovementStateTweener's vtable for IMovementState, slot 0x6); the object is `outer`
     MovementStateTweener* outer = reinterpret_cast<MovementStateTweener*>(reinterpret_cast<char*>(this) - 0x18);
-    IMovementControllerRegisterInterface* queryObj = outer->registerInterface;  // src: GUESS (medium) subobject stored at this+8
-    if (queryObj)
-        queryObj = (IMovementControllerRegisterInterface*)((void* (*)(void*, void*))(*(MovementControllerNPC_vtbl**)queryObj)->GetInterface_3)(queryObj, IMovementQueryTweener_TypeString);
+    IMovementControllerRegisterInterface* registry = outer->registerInterface;  // src: GUESS (medium) subobject stored at this+8
+    IMovementControllerRegisterInterface* queryObj = registry
+        ? (IMovementControllerRegisterInterface*)((void* (*)(void*, void*))(*(MovementControllerNPC_vtbl**)registry)->GetInterface_3)(registry, IMovementQueryTweener_TypeString)
+        : nullptr;
     if (queryObj) {
         float pos[3];  // src: GUESS (low) vector filled from globals
         pos[0] = NiPoint3_ZERO;

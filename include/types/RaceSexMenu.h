@@ -107,7 +107,7 @@ struct RaceSexMenu : public IMenu, public MenuEventHandler {
     static SKD_METHOD long long Create();               // sub_140973750
     static SKD_METHOD void RefreshHeadParts();          // sub_14096ab10
     SKD_METHOD long long ChangeName_140969430();        // sub_140969430
-    SKD_METHOD void* ChangeFaceDetails();               // sub_140969af0
+    SKD_METHOD void ChangeFaceDetails();                // sub_140969af0
     SKD_METHOD __int64 ChangeMorph();                   // sub_140969b80
     SKD_METHOD long long ChangeDoubleMorph();           // sub_140969c10
     SKD_METHOD void ChangeHeadPart();                   // sub_140969ca0

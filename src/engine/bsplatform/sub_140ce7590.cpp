@@ -13,28 +13,29 @@ static_assert(sizeof(Struct_140ce7590_block) == 0x108, "Struct_140ce7590_block l
 
 extern "C" void DeallocateFromScrapHeap(void* a, void* block);  // 140ce3f90
 
+// body: MUDCRAB (unmapped/support/Ownerce7590_ce7590.cpp)
 extern "C" void sub_140ce7590(Struct_140ce7470* self /* src: GUESS (medium) */, char selectPath /* src: GUESS (medium) */) {
-    Struct_140ce7590_block* head = (Struct_140ce7590_block*)self->unk08;  // src: GUESS (medium)
-    unsigned long long* headLink = &self->unk08;  // src: GUESS (medium)
-    unsigned long long headNext = head->unk100;  // src: GUESS (medium)
-    unsigned long long newCursor;  // src: GUESS (medium)
+    unsigned long long* current = &self->unk08;  // src: GUESS (medium)
+    Struct_140ce7590_block* head = (Struct_140ce7590_block*)*current;
+    unsigned long long next = head->unk100;  // src: GUESS (medium)
+    unsigned long long remembered;  // src: GUESS (medium)
     if ((unsigned long long)head == self->unk18) {
-        newCursor = 0;
-        self->unk10 = headLink;
+        self->unk10 = current;
         self->unk28 = 0;
         self->unk18 = 0;
+        remembered = 0;
     } else {
-        newCursor = head->unk100;
+        remembered = next;
     }
-    *(unsigned long long*)&self->unk30 = newCursor;
-    Struct_140ce7590_block* block = (Struct_140ce7590_block*)*headLink;  // src: GUESS (medium)
+    *(unsigned long long*)&self->unk30 = remembered;
+    Struct_140ce7590_block* first = (Struct_140ce7590_block*)*current;  // src: GUESS (medium)
     if (selectPath) {
-        DeallocateFromScrapHeap(self, block);  // retail rdx = *v3 (the block)
-        *headLink = headNext;
-    } else {
-        block->unk100 = self->unk20;
-        unsigned long long oldHead = *headLink;  // src: GUESS (medium)
-        *headLink = headNext;
-        self->unk20 = oldHead;
+        DeallocateFromScrapHeap(self, first);
+        *current = next;
+        return;
     }
+    first->unk100 = self->unk20;
+    unsigned long long old = *current;  // src: GUESS (medium)
+    *current = next;
+    self->unk20 = old;
 }

@@ -41,7 +41,7 @@ extern "C" unsigned int DAT_1433363c8;
 extern "C" long long sub_1415bb5f0(void*);
 
 }
-extern "C" void crt_global_delete(void* block, int size);  // 141177a80
+extern "C" void crt_global_delete(void* block, int size) throw(...);  // 141177a80
 extern "C" GMemoryHeap* DAT_143275ae0;
 struct UIButtonControl;
 namespace {
@@ -207,11 +207,23 @@ long long MarketplaceMenu::InitMovieDisplayInfo() {
     return returnValue;  // src: GUESS (low)
 }
 
+namespace {
+// the scope of the deleting destructor: its destructor runs the menu's cleanup when the scope ends
+struct MenuDtorScope_140582410 {
+    MarketplaceMenu* menu;
+    explicit MenuDtorScope_140582410(MarketplaceMenu* m) : menu(m) {}
+    ~MenuDtorScope_140582410() throw(...) { menu->Destruct(); }
+};
+}
+
 // sub_140582410  name: MarketplaceMenu::~MarketplaceMenu  // src: GUESS (confidence: medium) (calls a cleanup routine, then frees self size 0x58 when flag bit 0 is set; scalar deleting destructo)
 // sub_140582410: conditional release helper; calls sub_14057f050, then either a vtable slot 0x60 on the global or sub_141177a80(p,0x58); returns p.
-MarketplaceMenu* MarketplaceMenu::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
+// body: MUDCRAB (unmapped/support/Obj582410.cpp)
+MarketplaceMenu* MarketplaceMenu::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) noexcept {
     SKD_FN(140582410);
-    this->Destruct();
+    {
+        MenuDtorScope_140582410 scope(this);
+    }
     if ((flags & 1) != 0) {
         // bit 2 selects between handing this to a global's release slot and freeing it directly
         if ((flags & 4) == 0) {

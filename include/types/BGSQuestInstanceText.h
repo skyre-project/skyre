@@ -24,7 +24,7 @@ struct BGSQuestInstanceText {
     SKD_METHOD void LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (medium) */); // sub_140399070
     SKD_METHOD unsigned long long AddAlias(BGSBaseAlias* entry /* src: GUESS (medium) */, TESQuest* arg /* src: GUESS (medium) */); // sub_140399680
     SKD_METHOD void AddGlobal(TESGlobal* form /* src: GUESS (medium) (record source, value read at +0x34) */); // sub_140399740
-    SKD_METHOD unsigned char UpdateValueForGlobal(TESGlobal* obj); // sub_140399a90
+    SKD_METHOD bool UpdateValueForGlobal(TESGlobal* obj); // sub_140399a90
     SKD_METHOD void UpdateValueForAlias(BGSRefAlias* entry /* src: GUESS (low) */, TESQuest* context /* src: GUESS (low) */); // sub_140399ad0
     SKD_METHOD void GetJournalText(TESQuest* obj /* src: GUESS (medium) */, void* aux__p); // sub_140399b70
     static SKD_METHOD void ParseString(DialogueResponseEntry* out /* src: GUESS (low) */, TESQuest* quest /* src: GUESS (high) */, int aliasID /* src: GUESS (medium) */); // sub_140399c40

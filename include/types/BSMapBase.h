@@ -47,20 +47,20 @@ struct BSMapBase {
     SKD_METHOD BSMapBase* DeletingDtor_TESObjectREFR_Bool(unsigned int deleteFlags /* src: GUESS (low) */); // sub_1402d3420
     SKD_METHOD void** Destruct_140303f90();             // sub_140303f90
     SKD_METHOD void** sub_140303ff0();                  // sub_140303ff0
-    SKD_METHOD BSMapBase* DeletingDtor_UInt_Bool(unsigned int flags /* src: GUESS (medium) */); // sub_140304230
+    SKD_METHOD BSMapBase* DeletingDtor_UInt_Bool(unsigned int flags /* src: GUESS (medium) */) noexcept; // sub_140304230
     SKD_METHOD BSMapBase* DeletingDtor_TESObjectREFR(unsigned int flags /* src: GUESS (high) */); // sub_1403042c0
     SKD_METHOD void** Reset();                          // sub_14031f130
     SKD_METHOD void Destruct_14031f190();               // sub_14031f190
-    SKD_METHOD BSMapBase* DeletingDtor_BGSImpactData(unsigned int flag /* src: GUESS (medium) (bit 0 selects delete) */); // sub_14031f480
+    SKD_METHOD BSMapBase* DeletingDtor_BGSImpactData(unsigned int flag /* src: GUESS (medium) (bit 0 selects delete) */) noexcept; // sub_14031f480
     SKD_METHOD BSMapBase* DeletingDtor_BGSTextureSet(unsigned int shouldFree /* src: GUESS (medium) */); // sub_14031f510
     SKD_METHOD void** Destruct_TESGlobal();             // sub_14061e760
-    SKD_METHOD BSMapBase* DeletingDtor_TESGlobal(unsigned int freeSelf /* src: GUESS (high) */); // sub_14061e890
+    SKD_METHOD BSMapBase* DeletingDtor_TESGlobal(unsigned int freeSelf /* src: GUESS (high) */) noexcept; // sub_14061e890
     SKD_METHOD void Destruct_14086f000();               // sub_14086f000
-    SKD_METHOD BSMapBase* DeletingDtor_UInt_CombatBehaviorThread(unsigned int shouldFree /* src: GUESS (medium) */); // sub_14086f250
+    SKD_METHOD BSMapBase* DeletingDtor_UInt_CombatBehaviorThread(unsigned int shouldFree /* src: GUESS (medium) */) noexcept; // sub_14086f250
     SKD_METHOD void** Destruct_1409959e0();             // sub_1409959e0
-    SKD_METHOD BSMapBase* DeletingDtor(unsigned int freeSelf /* src: GUESS (medium) */);           // sub_140995dd0
+    SKD_METHOD BSMapBase* DeletingDtor(unsigned int freeSelf /* src: GUESS (medium) */) noexcept;           // sub_140995dd0
     SKD_METHOD void Destruct_141521a70();               // sub_141521a70
-    SKD_METHOD BSMapBase* DeletingDtor_BSFadeNode(unsigned int deleteFlags /* src: GUESS (high) (a2 & 1 gates the free) */); // sub_141521d20
+    SKD_METHOD BSMapBase* DeletingDtor_BSFadeNode(unsigned int deleteFlags /* src: GUESS (high) (a2 & 1 gates the free) */) noexcept; // sub_141521d20
 };
 
 static_assert(sizeof(BSMapBase) == 0x18, "BSMapBase layout");

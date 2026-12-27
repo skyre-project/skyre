@@ -37,9 +37,7 @@ struct Pkg {
     ~Pkg() { BSIStream_dtor(this); }
 };
 }
-struct Opaque_1415628c0_extraArg5;
-struct Opaque_1415628c0_extraArg6;
-struct Opaque_1415628c0_target;
+
 
 // sub_141562690  name: BSShaderPackageManager::LoadAllPackages  // src: LE_MAP (?LoadAllPackages@BSShaderPackageManager@@QAEXPBDIAAU?$MapType@PAVBSVertexShader@@@BSShaderTechniqueIDMap@@AAU?$MapType@PAVBSPixelShader@@@3@0@Z, matched by unique string "shadersfx?%s?%03d?P0%s.fxp")
 // sub_141562690: builds P0/V0 shader .fxp paths and forwards each to sub_141562920.
@@ -117,12 +115,10 @@ unsigned int BSShaderPackageManager::LoadPackage(const char* path /* src: GUESS 
 
 // sub_1415628c0  name: BSShaderPackageManager::LoadShaderFile  // src: GUESS (confidence: medium) (formats "shadersfx\%s/%03d/%s" path with variant index, then passes it to a loader)
 // Builds "shadersfx\<dir>/<index>/<name>" into a local buffer and passes it on.
-void BSShaderPackageManager::LoadShaderFile(const char* shaderDir /* src: GUESS (medium) */, const char* shaderName /* src: GUESS (medium) */, int variant /* src: GUESS (medium) */, void* extraArg5__p, void* extraArg6__p) {
+// body: MUDCRAB (unmapped/support/Obj15628c0.cpp)
+void BSShaderPackageManager::LoadShaderFile(const char* shaderDir /* src: GUESS (medium) */, const char* shaderName /* src: GUESS (medium) */, int variant /* src: GUESS (medium) */, __int64 arg4 /* src: GUESS (low) */, __int64 arg5 /* src: GUESS (low) */) {
     SKD_FN(1415628c0);
-    Opaque_1415628c0_target* target /* src: GUESS (low) */ = (Opaque_1415628c0_target*)this;
-    Opaque_1415628c0_extraArg5* extraArg5 /* src: GUESS (low) */ = (Opaque_1415628c0_extraArg5*)extraArg5__p;
-    Opaque_1415628c0_extraArg6* extraArg6 /* src: GUESS (low) */ = (Opaque_1415628c0_extraArg6*)extraArg6__p;
-    char path[280];  // src: GUESS (medium) (full shader path buffer)
-    crt_sprintf_s_18990(path, 0x104u, "shadersfx\\%s/%03d/%s", shaderDir, variant, shaderName);
-    ((void (*)(void* a1, const char* buf, void* a5, void* a6))BSShaderPackageManager_LoadPackage)(target, path, extraArg5, extraArg6);
+    char path[0x104];  // src: GUESS (medium) (full shader path buffer)
+    crt_sprintf_s_18990(path, 0x104, "shadersfx\\%s/%03d/%s", shaderDir, variant, shaderName);
+    BSShaderPackageManager_LoadPackage((__int64)this, path, arg4, arg5);
 }

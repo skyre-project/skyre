@@ -16,7 +16,7 @@
 struct Actor;
 struct MagicTarget;
 extern "C" char DAT_1418fb8a8[];
-extern "C" void VATS_SetMagicTimeSlowdown(void* self, float a, float b);  // 140808210
+extern "C" void VATS_SetMagicTimeSlowdown(void* self, float a, float b) throw(...);  // 140808210
 extern "C" char* DAT_1431a5720;
 extern "C" float DAT_141b5be28;
 extern "C" char DAT_1420a54c8[];
@@ -37,7 +37,7 @@ struct Tmp {
     int c;
 };
 }
-extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
+extern "C" void operator_delete_sized(void* block, unsigned long long size) throw(...);  // 1415a743c
 namespace {
 // Struct_1405e2500_threadCtx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405e2500_threadCtx {
@@ -128,20 +128,41 @@ void SlowTimeEffect::Finish() {
     this->ScriptEffect::Finish();
 }
 
-// sub_1405e2750  name: SlowTimeEffect::~SlowTimeEffect  // src: COMMONLIB (vtable slot 0x13: virtual ~SlowTimeEffect())
-// SlowTimeEffect dtor (vtable store, base teardown, optional sized delete on flag bit 0).
-SlowTimeEffect* SlowTimeEffect::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
-    SKD_FN(1405e2750);
-    try {
+namespace {
+// the teardown chain of SlowTimeEffect: this class resets the global slowdown, then the base teardown runs
+struct DtorBase1405e2750 {
+    ~DtorBase1405e2750() {
+        ((ScriptEffect*)this)->ScriptEffect::Destruct();
+    }
+};
+struct DtorBody1405e2750 : DtorBase1405e2750 {
+    ~DtorBody1405e2750() {
         *(void**)this = SlowTimeEffect_vftable;
         VATS_SetMagicTimeSlowdown(VATS_pInstance, 0.0f, kFloat_1_copy10);
-        this->ScriptEffect::Destruct();
-        if ((flags & 1) != 0)
-            operator_delete_sized(this, 0xb0u);
-        return this;
-    } catch (...) {
-        throw;
     }
+};
+}
+
+// sub_1405e2750  name: SlowTimeEffect::~SlowTimeEffect  // src: COMMONLIB (vtable slot 0x13: virtual ~SlowTimeEffect())
+namespace {
+// holds the object for the deleting destructor: after the teardown, flag bit 0 frees the block
+struct DeleteScope1405e2750 {
+    SlowTimeEffect* self;
+    unsigned int flags;
+    ~DeleteScope1405e2750() {
+        if ((flags & 1) != 0)
+            operator_delete_sized(self, 0xb0u);
+    }
+};
+}
+
+// SlowTimeEffect dtor (vtable store, base teardown, optional sized delete on flag bit 0).
+// body: MUDCRAB (unmapped/support/SlowTimeEffectBase_5e2750.cpp)
+SlowTimeEffect* SlowTimeEffect::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
+    SKD_FN(1405e2750);
+    DeleteScope1405e2750 scope{this, flags};
+    ((DtorBody1405e2750*)this)->~DtorBody1405e2750();
+    return this;
 }
 
 // sub_1405e2500  name: SlowTimeEffect::Instantiate  // src: FO4_PDB (?Instantiate@SlowTimeEffect@@SAPEAVActiveEffect@@PEAVActor@@PEAVMagicItem@@PEAVEffectItem@@@Z, matched within its source file (tools: small pool), confidence: medium: score 13.8, gap 13.2)

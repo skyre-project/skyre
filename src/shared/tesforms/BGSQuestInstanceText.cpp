@@ -653,23 +653,33 @@ void BGSQuestInstanceText::AddGlobal(TESGlobal* form /* src: GUESS (medium) (rec
 // sub_140399a90  name: BGSQuestInstanceText::UpdateValueForGlobal  // src: FO4_PDB (?UpdateValueForGlobal@BGSQuestInstanceText@@QEAA_NPEBVTESGlobal@@@Z, best candidate within its source file (tools: small pool), confidence: medium: score 11.9, 2.1 above the next one)
 // sub_140399a90 -- linear search of 16-byte entries {key, value} (count @+0x30, array @+0x20) for key == obj; on hit
 // store obj->0x34 (dword) into entry+8 and return true.
-unsigned char BGSQuestInstanceText::UpdateValueForGlobal(TESGlobal* obj) {
+namespace {
+// one entry of valueDatas: the global it was taken from (+0x00) and its cached value (+0x08)
+struct ValueEntry_140399a90 {
+    TESGlobal* global;
+    float value;
+    unsigned int pad0C;
+};
+}
+
+// body: MUDCRAB (skyrim_shared/quest/BGSQuestInstanceTextGlobalValueLayout.cpp)
+bool BGSQuestInstanceText::UpdateValueForGlobal(TESGlobal* obj) {
     SKD_FN(140399a90);
-    BGSQuestInstanceText* self = this;  // src: GUESS (confidence: medium) (read off the code: obj -> TESGlobal)
-    unsigned count = self->valueDatas.size;  // src: GUESS (high) count at +0x30
-    if (!count) return 0;
-    Struct_140399a90_entry* entry = (Struct_140399a90_entry*)self->valueDatas.data;  // src: GUESS (high) array base at +0x20
-    char* entryEnd = (char*)&((Struct_140399a90_entry_el*)entry)[(unsigned long long)count];  // src: GUESS (high) 16-byte stride
-    if ((char*)entry == entryEnd) return 0;
-    do {
-        if (*(char**)entry == (char*)obj) {
-            // copy the dword at obj+0x34 into the value slot of the matching entry
-            entry->unk08 = *(unsigned*)&obj->value;
-            return 1;
+    const unsigned count = valueDatas.size;  // src: GUESS (high) count at +0x30
+    bool updated = false;
+    if (count != 0) {
+        ValueEntry_140399a90* entry = (ValueEntry_140399a90*)valueDatas.data;  // src: GUESS (high) array base at +0x20
+        ValueEntry_140399a90* const end = entry + count;  // src: GUESS (high) 16-byte stride
+        while (entry != end) {
+            if (entry->global == obj) {
+                entry->value = obj->value;
+                updated = true;
+                break;
+            }
+            ++entry;
         }
-        ++entry;
-    } while ((char*)entry != entryEnd);
-    return 0;
+    }
+    return updated;
 }
 
 // sub_140399ad0  name: BGSQuestInstanceText::UpdateValueForAlias  // src: FO4_PDB (?UpdateValueForAlias@BGSQuestInstanceText@@QEAAXPEBVBGSBaseAlias@@PEBVTESQuest@@@Z, matched within its source file (tools: small pool), confidence: medium: score 10.0, gap 10.0)

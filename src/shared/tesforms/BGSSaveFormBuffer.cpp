@@ -12,21 +12,18 @@
 struct BGSSaveGameBuffer;
 
 namespace {
-// Struct_140639590_self_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140639590_self_2 {
-    unsigned char _pad_0[0x1B];
-    unsigned char unk1B[0x4];           // 1B  src: SHAPE (embedded object: address only)
-    unsigned char unk1F[0x1];           // 1F  src: SHAPE (embedded object: address only)
+// the header fields the constructor zeroes, in the order its member initialisers write them
+struct FormHeaderZero140639590 {
+    explicit FormHeaderZero140639590(BGSSaveFormBuffer* self) {
+        // the packed id at 18..1A is written byte by byte, then the dword at 1B and the word at 1F
+        unsigned char* id = (unsigned char*)&self->headerFormIDIndex;
+        id[0] = 0;
+        id[1] = 0;
+        id[2] = 0;
+        *(unsigned*)&self->headerChangeFlags = 0;
+        *(unsigned short*)&self->headerFormInfo = 0;
+    }
 };
-static_assert(sizeof(Struct_140639590_self_2) == 0x20, "Struct_140639590_self_2 layout");
-}
-
-namespace {
-// Struct_140639590_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140639590_self {
-    void* unk00;  // 00
-};
-static_assert(sizeof(Struct_140639590_self) == 0x8, "Struct_140639590_self layout");
 }
 extern "C" BGSSaveGameBuffer* BGSSaveGameBuffer_ctor(BGSSaveGameBuffer* self);  // 140639900
 extern "C" char vtbl_14190c358[];
@@ -94,19 +91,16 @@ struct ScrapBuffer {
 
 // sub_140639590  name: BGSSaveFormBuffer::BGSSaveFormBuffer  // src: GUESS (confidence: high) (ctor: base init, vtable store, field zeroing)
 // sub_140639590 -- BGSSaveFormBuffer ctor
+// body: MUDCRAB (skyrim_shared/saveload/BGSSaveFormBuffer_639590.cpp)
 BGSSaveFormBuffer* BGSSaveFormBuffer::Construct() {
     SKD_FN(140639590);
-    Struct_140639590_self* self = (Struct_140639590_self*)this;
     // base class init first, then the vtable pointer is set
-    BGSSaveGameBuffer_ctor((BGSSaveGameBuffer*)self);
-    self->unk00 = vtbl_14190c358;
-    // zero the trailing fields that the base init does not touch
-    this->headerFormIDIndex = 0;
-    this->headerData3 = 0;
-    *(unsigned*)((Struct_140639590_self_2*)self)->unk1B = 0;
-    *(unsigned short*)((Struct_140639590_self_2*)self)->unk1F = 0;
+    BGSSaveGameBuffer_ctor(this);
+    *(void**)this = vtbl_14190c358;
+    // the header starts zeroed, then the form slot
+    FormHeaderZero140639590 header(this);
     this->form = nullptr;
-    return (BGSSaveFormBuffer*)self;
+    return this;
 }
 
 // sub_140639830  name: BGSSaveFormBuffer::GetReference  // src: COMMONLIB (vtable slot 0x2: TESObjectREFR* GetReference() override)

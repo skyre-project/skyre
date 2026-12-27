@@ -694,22 +694,23 @@ float MovementAgentPathFollowerStandard::ComputePointOnGoalRadiusParameter() {
 
 // sub_1411d1bb0  name: MovementAgentPathFollowerStandard::GetCurrentNormalizedSpeedAtGoal  // src: FO4_PDB (?GetCurrentNormalizedSpeedAtGoal@MovementAgentPathFollowerStandard@@AEBAMXZ, matched within its source file (tools: small pool), confidence: medium: score 16.8, gap 13.5)
 // sub_1411d1bb0: state-gated tail call into sub_1411d6ac0 (returns 0.0 otherwise)
+// body: MUDCRAB (skyrim/ai/movement/MovementAgentPathFollowerStandard_11d1bb0.cpp)
 double MovementAgentPathFollowerStandard::GetPathEndThreshold() {
     SKD_FN(1411d1bb0);
     int state = this->state;  // src: GUESS (medium) compared against 1..8 and 0xD
     if ((unsigned)(state - 1) <= 7 || state == 0xD) {
         MovementPathRecord* pathData = this->path;  // src: GUESS (low) path-state block
-        if (pathData) {
-            int count = pathData->pathNodes.size;  // src: GUESS (low) element count
-            if (count) {
-                Struct_141204080* node = (Struct_141204080*)ARRAY_ELEMENT(Struct_1411d1bb0_unk90_el, pathData->pathNodes.data, (unsigned)(count - 1));  // src: GUESS (low) 0x48-byte entries
-                if (node == 0 ||
-                    (!pathData->unkA8 &&
-                     pathData->lastLoadedVirtualNodeIndex == pathData->virtualNodeCount - 1 &&
-                     !BSPathingNode_IsTeleportDoorNode(node))) {
-                    return ((double (*)(void* a, float b))IMovementState_DenormalizeSpeed)((void*)this->movementState,
-                                                                                           ((PathingRequest*)this->request)->goal.normalizeSpeedAtGoal);
-                }
+        if (pathData && pathData->pathNodes.size != 0) {
+            uint32_t count = pathData->pathNodes.size;  // src: GUESS (low) element count
+            // last node: 0x48-byte entries after the node array
+            Struct_1411d1bb0_unk90_el* last = (Struct_1411d1bb0_unk90_el*)pathData->pathNodes.data + (count - 1);
+            Struct_141204080* node = (Struct_141204080*)last;  // src: GUESS (low) 0x48-byte entries
+            if (node == 0 ||
+                (!pathData->unkA8 &&
+                 pathData->lastLoadedVirtualNodeIndex == pathData->virtualNodeCount - 1 &&
+                 !BSPathingNode_IsTeleportDoorNode(node))) {
+                return ((double (*)(void* a, float b))IMovementState_DenormalizeSpeed)((void*)this->movementState,
+                                                                                       ((PathingRequest*)this->request)->goal.normalizeSpeedAtGoal);
             }
         }
     }

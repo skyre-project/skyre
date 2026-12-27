@@ -23,7 +23,7 @@ extern "C" bool sub_14056ed10(char* a1, float* a2);
 extern "C" void SweptCapsule_OverlapsSweptSphere();  // 14056ed80
 extern "C" void sub_14056ee60();
 extern "C" void sub_14056ee70();
-extern "C" bool sub_14056ee80(float* a1, float* a2);
+extern "C" void sub_14056ee80(float* a1, float* a2);
 extern "C" bool sub_14056ef20(char* a1, float* a2);
 extern "C" bool sub_14056efa0(char* a1, float* a2);
 extern "C" bool sub_14056f020(void* pa, void* pb);
@@ -31,7 +31,7 @@ extern "C" void sub_14056f110();
 extern "C" void sub_14056f120();
 extern "C" bool sub_14056f130(float* a1, float* a2);
 extern "C" void SweptSphere_OverlapsSweptSphere();  // 14056f1d0
-extern "C" bool sub_14056f2b0(void* a1v, float* a2);
+extern "C" void sub_14056f2b0(void* a1v, float* a2);
 extern "C" bool sub_14056f350(char* a1, float* a2);
 extern "C" void sub_14056f3f0();
 extern "C" bool sub_14056f480(float* a1, Opaque_14056cbd0_shapeB* a2);

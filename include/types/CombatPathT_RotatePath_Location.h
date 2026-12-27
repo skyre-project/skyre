@@ -42,8 +42,8 @@ struct CombatPathT_RotatePath_Location : public CombatPathT {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void* SaveGame_1408eb730(BGSSaveGameBuffer* serializer /* src: GUESS (medium) */); // sub_1408eb730
-    SKD_METHOD void* LoadGame_1408eb770(BGSLoadGameBuffer* r /* src: GUESS (medium) */); // sub_1408eb770
-    SKD_METHOD long long Destruct_1408eb840(char freeSelf /* src: GUESS (medium) */); // sub_1408eb840
+    SKD_METHOD void LoadGame_1408eb770(BGSLoadGameBuffer* r /* src: GUESS (medium) */); // sub_1408eb770
+    SKD_METHOD long long Destruct_1408eb840(unsigned int flags /* src: GUESS (medium) */) noexcept; // sub_1408eb840
 };
 
 static_assert(sizeof(CombatPathT_RotatePath_Location) == 0x48, "CombatPathT_RotatePath_Location layout");

@@ -84,7 +84,7 @@ extern "C" void** BSAutoLock_BSSpinLock_ctor(void** guard, volatile unsigned lon
 extern "C" unsigned char BSTArrayBase_SetAllocSize(unsigned* minp, void* alloc, unsigned cur, unsigned req, int extra);  // 140ce0c10
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, void* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 extern "C" void BSScrapArrayAllocator_Deallocate(void* arr);  // 140ce11f0
-extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
+extern "C" void BSTArrayBase_dtor_e0ca0(void* self) throw(...);  // 140ce0ca0
 extern "C" void QuickSortRecordsByDistance(char* a1, void* a2, unsigned lo, unsigned hi);  // 140794060
 namespace {
 // BSScrapArray: {allocator +0, data +8, capacity +0x10, size +0x18}
@@ -136,9 +136,9 @@ extern "C" char DAT_14192e690[];
 extern "C" char DAT_14192e660[];
 extern "C" long long DAT_143230a08;
 extern "C" long long DAT_14324f0a8;
-extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
-extern "C" void BSTArrayHeapAllocator_dtor(void* self);  // 140ce0f30
-extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
+extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder) throw(...);  // 140ce0ed0
+extern "C" void BSTArrayHeapAllocator_dtor(void* self) throw(...);  // 140ce0f30
+extern "C" void operator_delete_sized(void* block, unsigned int size) throw(...);  // 1415a743c
 namespace {
 // Struct_1407934c0_self_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407934c0_self_2 {
@@ -327,18 +327,33 @@ bool MovementAvoidanceManager::CanActorDetectActorForAvoidance(unsigned aiThisAc
     return Actor_CanDetectActor(form, g_pPlayer);
 }
 
+namespace {
+// the array member at +0x18 is torn down when this guard leaves scope: free its storage if any, clear the count, destroy both base parts
+struct AvoidanceArrayScope_140794a90 {
+    MovementAvoidanceManager* owner;
+    explicit AvoidanceArrayScope_140794a90(MovementAvoidanceManager* m) : owner(m) {}
+    ~AvoidanceArrayScope_140794a90() throw(...) {
+        if (*(void**)&owner->trackedActors) {
+            BSTArrayHeapAllocator_Deallocate((void**)&owner->trackedActors);
+            owner->trackedActorCount = 0;
+        }
+        BSTArrayBase_dtor_e0ca0(&owner->trackedActorCount);
+        BSTArrayHeapAllocator_dtor(&owner->trackedActors);
+    }
+};
+}
+
 // sub_140794a90  name: MovementAvoidanceManager::`scalar deleting destructor'  // src: LE_MAP (??_GMovementAvoidanceManager@@UAEPAXI@Z, matched by vtable slot 0x0 of MovementAvoidanceManager)
 // Dtor-style teardown: resets vtables, releases members at +0x18/+0x28, clears two globals, optional delete (flag bit 0).
-MovementAvoidanceManager* MovementAvoidanceManager::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
+// body: MUDCRAB (unmapped/support/MovementAvoidanceManager_794a90.cpp)
+MovementAvoidanceManager* MovementAvoidanceManager::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) noexcept {
     SKD_FN(140794a90);
     // Base vtable is installed first; the derived one is restored before the delete path.
     (*(void**)this) = MovementAvoidanceManager_vftable;
-    if (*(void**)&this->trackedActors) {
-        BSTArrayHeapAllocator_Deallocate((void**)&this->trackedActors);
-        this->trackedActorCount = 0;
+    {
+        // the array member is destroyed when this scope ends
+        AvoidanceArrayScope_140794a90 trackedScope(this);
     }
-    BSTArrayBase_dtor_e0ca0(&this->trackedActorCount);
-    BSTArrayHeapAllocator_dtor(&this->trackedActors);
     g_pMovementAvoidanceManager = 0;
     (*(void**)this) = IMovementAvoidanceManager_vftable;
     IMovementAvoidanceManager_pInstance = 0;

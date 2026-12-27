@@ -31,7 +31,7 @@ struct BasicArrayImplementation {
     SKD_METHOD int64_t setSize_UChar(int newCount /* src: GUESS (medium) (requested element count) */);    // sub_140c63600
     SKD_METHOD __int64 setSize_float(int newSize /* src: GUESS (medium) */); // sub_140c63670
     SKD_METHOD long long setSize_char(int newCount /* src: GUESS (medium) */); // sub_140c636e0
-    SKD_METHOD long long setSize_hkDataObjectImpl(int newCount /* src: GUESS (medium) */); // sub_140c63750
+    SKD_METHOD void setSize_hkDataObjectImpl(int newCount /* src: GUESS (medium) */); // sub_140c63750
 };
 
 static_assert(sizeof(BasicArrayImplementation) == 0x28, "BasicArrayImplementation layout");

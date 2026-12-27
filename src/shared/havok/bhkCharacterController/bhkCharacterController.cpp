@@ -2026,18 +2026,23 @@ void* bhkCharacterController::SetSize(float a2) {
     return ((void* (*)(void*, void*, float))(*(bhkICharOrientationController_vtbl**)obj)->SetSizeImpl)(obj, this, a2);
 }
 
+namespace {
+// the 16 bytes GetPositionImpl writes before the shape switch
+struct Snapshot_1410647b0 {
+    unsigned char bytes[16];
+};
+}
+
 // sub_1410647b0  name: bhkCharacterController::SetShapeType  // src: FO4_PDB (order: between 141064670 and 141064ae0; bytes alike, no other candidate close, 1 direct neighbour paired; FO4 size 94, here 86)
 // sub_1410647b0: if index a2 (<2) differs from stored index and slot is set, store index, vcall slot 0x10 into local, then dispatch via sub_14106a2c0/sub_141067bd0.
+// body: MUDCRAB (unmapped/support/FreeFunction_10647b0.cpp)
 void bhkCharacterController::SetShapeType(int index /* src: GUESS (medium) */) {
     SKD_FN(1410647b0);
-    char buf[24];  // src: GUESS (low) scratch position buffer filled by GetPositionImpl
-    if (this->currentShapeIndex != index && index < 2) {
-        if (this->shapes[index]) {
-            this->currentShapeIndex = index;
-            this->GetPositionImpl(buf, false);
-            Opaque_1410647b0_entry* entry = (Opaque_1410647b0_entry*)bhkCharacterController_GetCurrentShape((char*)this);  // src: GUESS (medium) returned slot entry
-            sub_141067bd0((char*)this, (long long*)entry, buf);
-        }
+    Snapshot_1410647b0 snapshot;
+    if (this->currentShapeIndex != index && index < 2 && this->shapes[index]) {
+        this->currentShapeIndex = index;
+        this->GetPositionImpl(&snapshot, false);
+        sub_141067bd0((char*)this, bhkCharacterController_GetCurrentShape((char*)this), &snapshot);
     }
 }
 

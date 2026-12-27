@@ -59,8 +59,8 @@ struct Struct_1407b8300_link {
 static_assert(sizeof(Struct_1407b8300_link) == 0x10, "Struct_1407b8300_link layout");
 }
 extern "C" char vtbl_141935a20[];
-extern "C" void* FreeIntrusiveNodeList(void** a1);  // 14017b7e0
-extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
+extern "C" void* FreeIntrusiveNodeList(void** a1) throw(...);  // 14017b7e0
+extern "C" void operator_delete_sized(void* block, unsigned int size) throw(...);  // 1415a743c
 extern "C" char DAT_141935a20[];
 extern "C" void BSSimpleList_RemoveAll_7f600(char* self, void (*fn)(void*, void*), void* arg);  // 14017f600
 #include <stdint.h>
@@ -81,18 +81,18 @@ struct ListNode {
     ListNode* next;
 };
 }
-extern "C" void** TESPackage_dtor_96dd0(void** self);
+extern "C" void** TESPackage_dtor_96dd0(void** self) throw(...);
 namespace {
 
 struct ListNode_1407b8740 {
     void* item;
     ListNode_1407b8740* next;
 
-    ~ListNode_1407b8740() {
+    ~ListNode_1407b8740() throw(...) {
         FreeIntrusiveNodeList(&item);
     }
-    static void operator delete(void* p, size_t) noexcept {
-        ((void (*)(__int64 aw1))operator_delete_sized)((__int64)p);
+    static void operator delete(void* p, size_t size) {
+        operator_delete_sized(p, (unsigned int)size);
     }
 };
 
@@ -100,12 +100,12 @@ struct ListHead {
     void* item;
     ListNode_1407b8740* next;
 
-    ~ListHead() {
-        for (ListNode_1407b8740* i = next; i; next = i) {
-            ListNode_1407b8740** pNext = &i->next;
-            i = *pNext;
-            *pNext = nullptr;
+    ~ListHead() throw(...) {
+        while (next) {
+            ListNode_1407b8740* after = next->next;
+            next->next = nullptr;
             delete next;
+            next = after;
         }
         item = nullptr;
         FreeIntrusiveNodeList(&item);
@@ -116,7 +116,7 @@ struct BasePackage {
     void* vftable;
     char pad[0xd8];
 
-    ~BasePackage() {
+    ~BasePackage() throw(...) {
         TESPackage_dtor_96dd0(&vftable);
     }
 };
@@ -125,11 +125,8 @@ struct AlarmPackage_1407b8740 : BasePackage {
     ListHead list;
     char tail[0x8];
 
-    ~AlarmPackage_1407b8740() {
+    ~AlarmPackage_1407b8740() throw(...) {
         vftable = ((void**)vtbl_141935a20);
-    }
-    static void operator delete(void* p, size_t) noexcept {
-        ((void (*)(__int64 aw1))operator_delete_sized)((__int64)p);
     }
 };
 
@@ -324,12 +321,13 @@ bool AlarmPackage::IsCrimeInList(Struct_14074cec0* a2) {
 
 // sub_1407b8740  name: AlarmPackage::`scalar deleting destructor'  // src: LE_MAP (??_GAlarmPackage@@UAEPAXI@Z, matched by vtable slot 0x0 of AlarmPackage)
 // sub_1407b8740: AlarmPackage scalar deleting destructor
-void* AlarmPackage::sub_1407b8740(unsigned int flags) {
+// body: MUDCRAB (unmapped/support/AlarmPackage_7b8740.cpp)
+void* AlarmPackage::sub_1407b8740(unsigned int flags) noexcept {
     SKD_FN(1407b8740);
     AlarmPackage_1407b8740* self = (AlarmPackage_1407b8740*)this;
     self->AlarmPackage_1407b8740::~AlarmPackage_1407b8740();
-    if (flags & 1) {
-        AlarmPackage_1407b8740::operator delete(self, sizeof(AlarmPackage_1407b8740));
-    }
+    // bit 0 of flags: free the block (size 0xf8) after the destructor chain has run
+    if (flags & 1)
+        operator_delete_sized(self, 0xf8);
     return self;
 }

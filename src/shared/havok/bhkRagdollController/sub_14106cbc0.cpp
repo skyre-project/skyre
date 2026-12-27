@@ -32,7 +32,7 @@ struct Lifo {
 }
 
 extern "C" float* NiTransform_times(void* A, void* out, void* B);  // 1403059a0
-extern "C" unsigned int* hkaPose_setToReferencePose(Struct_14106fbe0* a1);  // 140aa0150
+extern "C" void hkaPose_setToReferencePose(Struct_14106fbe0* a1);  // 140aa0150
 extern "C" void* hkLifoAllocator_allocateFromNewSlab(void* self, int n0);  // 140aa31a0
 extern "C" void hkLifoAllocator_slowBlockFree(void* self, void* p, int n);  // 140aa3430
 extern "C" void bhkRagdollController_UpdateLook(void* a1, const void* a2, float a3);  // 14106e000

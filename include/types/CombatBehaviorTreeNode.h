@@ -57,7 +57,7 @@ struct CombatBehaviorTreeNode {
     SKD_METHOD void* FindChild(const unsigned long long* keyPtr /* src: GUESS (medium) */); // sub_1408754d0
     SKD_METHOD uint32_t FindChildIndex(const unsigned long long* key); // sub_140875510
     SKD_METHOD bool TestChildCount();                   // sub_14086d900
-    static SKD_METHOD CombatBehaviorTreeNodeObject* Create(); // sub_1408a5ed0
+    static __declspec(noinline) CombatBehaviorTreeNodeObject* Create(); // sub_1408a5ed0
     static __declspec(noinline) CombatBehaviorTreeNodeObject* Create_1408a5ff0(); // sub_1408a5ff0
 };
 

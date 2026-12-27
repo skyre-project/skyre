@@ -535,22 +535,28 @@ long long BGSZoneTargetListener::EmptyList() {
     return lastResult;  // src: GUESS (low)
 }
 
+namespace {
+// the first node of the list whose key is the given one, or null when there is none
+Struct_1403f7720* FindZoneNode_1403f7620(Struct_1403f7720* node, CollidableRefRecord* key) {
+    while (node && node->unk18 != key)
+        node = node->unk10;
+    return node;
+}
+}
+
 // sub_1403f7620  name: BGSZoneTargetListener::RemoveTargetFromZone  // src: FO4_PDB (order: between 1403f7290 and 1403f7890; bytes alike, no other candidate close, 2 direct neighbours paired; FO4 size 72, here 73)
 // sub_1403f7620: find node with key a2 in list at a1+8; on hit, call sub_1403f7720(a1,node,&*a3) and return node, else 0
+// body: MUDCRAB (skyrim_shared/forms/TESTrapListener_3f7620.cpp)
 long long BGSZoneTargetListener::RemoveTargetFromZone(CollidableRefRecord* key /* src: GUESS (medium) */, int* inValue /* src: GUESS (low) */) {
     SKD_FN(1403f7620);
     TESTrapListener* self /* src: GUESS (medium) */ = (TESTrapListener*)this;
-    Struct_1403f7720* node = ((Struct_1403f7720*)self->zones);  // src: GUESS (medium) list head at +8
-    if (!node)
-        return 0;
-    while (node->unk18 != key) {
-        node = node->unk10;  // src: GUESS (medium) next link
-        if (!node)
-            return 0;
+    Struct_1403f7720* node = FindZoneNode_1403f7620((Struct_1403f7720*)self->zones, key);  // src: GUESS (medium) list head at +8
+    if (node) {
+        int value = *inValue;  // src: GUESS (low) copied so the callee gets a local address
+        BGSZoneTargetListener_RemoveTargetFromZone_f7720(self, node, &value);
+        return (long long)node;
     }
-    int value = *inValue;  // src: GUESS (low) copied so the callee gets a local address
-    BGSZoneTargetListener_RemoveTargetFromZone_f7720(self, node, &value);
-    return (long long)node;
+    return 0;
 }
 
 // sub_1403f76c0  name: BGSZoneTargetListener::RemoveZoneEntry  // src: FO4_PDB (order: between 1403f7290 and 1403f7890; bytes alike, no other candidate close, 2 direct neighbours paired; FO4 size 81, here 80)

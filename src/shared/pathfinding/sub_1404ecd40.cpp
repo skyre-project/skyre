@@ -9,44 +9,58 @@ namespace {
 // Struct_1404ecd40_element: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404ecd40_element {
     unsigned char _pad_0[0xA000];
-    long long unkA000;  // A000
+    Struct_1404ecd40_element* next;  // A000
 };
 static_assert(sizeof(Struct_1404ecd40_element) == 0xA008, "Struct_1404ecd40_element layout");
 }
 
 namespace {
+// a singly linked list of pages that remembers where the next page is linked
+struct Struct_1404ecd40_list {
+    Struct_1404ecd40_element* head;       // 00
+    Struct_1404ecd40_element** tailLink;  // 08, where the next page is linked
+    void AppendPage(Struct_1404ecd40_element* page) {
+        page->next = nullptr;
+        *tailLink = page;
+        tailLink = &page->next;
+    }
+};
+static_assert(sizeof(Struct_1404ecd40_list) == 0x10, "Struct_1404ecd40_list layout");
+
 // Struct_1404ecd40_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1404ecd40_self {
-    unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    long long unk10;                    // 10
-    long long unk18;                    // 18
-    long long unk20;                    // 20
-    long long unk28;                    // 28
+    Struct_1404ecd40_list pages;        // 00
+    Struct_1404ecd40_element* unk10;    // 10, last page
+    Struct_1404ecd40_element* unk18;    // 18, emptied pages kept for reuse
+    unsigned char* unk20;               // 20, write position
+    unsigned char* unk28;               // 28, read position
     int unk30;                          // 30
     unsigned char _pad_34[0x4];
 };
 static_assert(sizeof(Struct_1404ecd40_self) == 0x38, "Struct_1404ecd40_self layout");
 }
 extern "C" long long DefaultAllocator_Allocate(Struct_14021fd70*, unsigned);  // 140ce3e60
+// body: MUDCRAB (unmapped/support/FreeFunction_4ecd40.cpp)
 extern "C" long long sub_1404ecd40(Struct_14021fd70* self /* src: GUESS (high) */) {
-    long long element;  // src: GUESS (medium) (cursor returned to caller)
+    Struct_1404ecd40_self* queue = (Struct_1404ecd40_self*)self;
     // Start a new page when none is current or the cursor hit the page end.
-    if (self->unk10 == nullptr || (element = (long long)self->unk20) == (long long)self->unk10 + 0xa000) {
-        element = (long long)self->unk18;
-        if (element == 0)
-            element = DefaultAllocator_Allocate(self, 0xa008);  // src: GUESS (low)
-        else
-            *(long long*)&self->unk18 = ((Struct_1404ecd40_element*)element)->unkA000;
-        ((Struct_1404ecd40_element*)element)->unkA000 = 0;
-        *(long long*)self->unk08 = element;
-        *(long long*)&self->unk08 = element + 0xa000;
-        *(long long*)&self->unk10 = element;
-        *(long long*)&self->unk20 = element;
-        if (self->unk28 == nullptr) *(long long*)&self->unk28 = element;
+    if (queue->unk10 == nullptr || queue->unk20 == (unsigned char*)queue->unk10 + 0xa000) {
+        // reuse an emptied page, or allocate one
+        Struct_1404ecd40_element* page = queue->unk18;
+        if (page) {
+            queue->unk18 = page->next;
+        } else {
+            page = (Struct_1404ecd40_element*)DefaultAllocator_Allocate(self, 0xa008);  // src: GUESS (low)
+        }
+        // link the page at the back of the chain
+        queue->pages.AppendPage(page);
+        queue->unk10 = page;
+        queue->unk20 = (unsigned char*)page;
+        if (queue->unk28 == nullptr) queue->unk28 = (unsigned char*)page;
     }
     // Count handed-out elements, then advance the cursor past this one.
-    self->unk30 = self->unk30 + 1;
-    *(long long*)&self->unk20 = element + 0x50;
-    return element;  // src: GUESS (low)
+    unsigned char* element = queue->unk20;  // src: GUESS (medium) (cursor returned to caller)
+    ++queue->unk30;
+    queue->unk20 = element + 0x50;
+    return (long long)element;  // src: GUESS (low)
 }

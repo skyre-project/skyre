@@ -277,10 +277,10 @@ BSPlatform__BSMarketplaceImage* BSPlatform__BSMarketplaceImage::Destruct_1412ebf
 
 // sub_1412ec2d0  name: BSPlatform__BSMarketplaceImage::HasNonEmptyBSString  // src: GUESS (confidence: low) (reads BSString at +0x30 with length at +0x38, returns whether nonzero; class unknown)
 // Checks if the BSString at this+0x30 is non-empty (length != 0, computing strlen if length is 0xFFFF).
-unsigned int BSPlatform__BSMarketplaceImage::HasNonEmptyBSString() {
+// body: MUDCRAB (leaves/DataOperations.cpp)
+bool BSPlatform__BSMarketplaceImage::HasNonEmptyBSString() {
     SKD_FN(1412ec2d0);
     uint16_t len = this->unk30.size;
-    if (len == 0xFFFF)
-        return (unsigned int)(bool)((uint32_t)strlen(this->unk30.data) != 0);
-    return (unsigned int)(bool)((uint32_t)len != 0);
+    unsigned int n = (len == 0xFFFF) ? (unsigned int)strlen(this->unk30.data) : (unsigned int)len;
+    return n != 0;
 }

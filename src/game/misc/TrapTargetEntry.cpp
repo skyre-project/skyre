@@ -94,7 +94,7 @@ static_assert(sizeof(Struct_1404060e0_owner) == 0x30, "Struct_1404060e0_owner la
 extern "C" char DAT_141863eb8[];
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
-extern "C" void crt_global_delete(void* block, unsigned int size);  // 141177a80
+extern "C" void crt_global_delete(void* block, unsigned int size) throw(...);  // 141177a80
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(unsigned* handle, char** out);  // 14017ed00
 struct BSTEventSource;
 struct TargetEntry;
@@ -158,29 +158,33 @@ struct alignas(16) EventPayload {
 };
 }
 
-// sub_1403f7990  name: TrapTargetEntry::`scalar deleting destructor'  // src: LE_MAP (??_GTrapTargetEntry@@UAEPAXI@Z, matched by vtable slot 0x0 of TrapTargetEntry)
-// bhkTTNode<BSPointerHandle<TESObjectREFR>> scalar dtor/free: set vptr, optional free(0x70), or release via mm.
-TrapTargetEntry* TrapTargetEntry::DeletingDtor(unsigned int flags) {
-    SKD_FN(1403f7990);
-    try {
-        // reset vtable pointer to this class before any free
-        *(void**)this = bhkTTNode_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_20_6_vftable;
-        // bit 1: free the storage; otherwise just return
-        if ((flags & 1) == 0)
-            return this;
-        // bit 4: sized free path, 0x70 bytes
-        if ((flags & 4) != 0) {
-            crt_global_delete(this, 0x70);
-            return this;
-        }
-        // lazily initialise the memory manager once
+namespace {
+// the block of the scalar deleting destructor: freed through the memory manager
+struct TrapTargetEntryBlock_1403f7990 {
+    static void operator delete(void* block) {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(this, true);
-        return this;
-    } catch (...) {
-        throw;
+        MemoryManager_Instance_cbuffer.Deallocate(block, true);
     }
+};
+}
+
+// sub_1403f7990  name: TrapTargetEntry::`scalar deleting destructor'  // src: LE_MAP (??_GTrapTargetEntry@@UAEPAXI@Z, matched by vtable slot 0x0 of TrapTargetEntry)
+// bhkTTNode<BSPointerHandle<TESObjectREFR>> scalar dtor/free: set vptr, optional free(0x70), or release via mm.
+// body: MUDCRAB (unmapped/support/Obj3f7990.cpp)
+TrapTargetEntry* TrapTargetEntry::DeletingDtor(unsigned int flags) noexcept {
+    SKD_FN(1403f7990);
+    // reset vtable pointer to this class before any free
+    *(void**)this = bhkTTNode_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_20_6_vftable;
+    // bit 1: free the storage; otherwise just return
+    if (flags & 1) {
+        // bit 4: sized free path, 0x70 bytes
+        if (!(flags & 4))
+            delete (TrapTargetEntryBlock_1403f7990*)this;
+        else
+            crt_global_delete(this, 0x70);
+    }
+    return this;
 }
 
 // sub_140405eb0  name: TrapTargetEntry::Run  // src: LE_MAP (?Run@TrapTargetEntry@@UAEXPAVZoneEntry@@AA_N@Z, matched by vtable slot 0x1 of TrapTargetEntry)

@@ -91,20 +91,27 @@ unsigned long long TESObjectREFR::MoveToEditorLocation(TESObjectCELL* editReques
     return 0;
 }
 
+namespace {
+// bit test of a flag word by bit index (flags >> bit & 1)
+inline bool TestFlagBit_1402e6250(unsigned int flags, unsigned int bit) {
+    return ((flags >> bit) & 1) != 0;
+}
+}
+
 // sub_1402e6250  name: TESObjectREFR::RemoveSounds  // src: FO4_PDB (order: between 1402e5fe0 and 1402e6300; same size, bytes alike, no other candidate close, 1 direct neighbour paired; FO4 size 164, here 164)
 // static
+// body: MUDCRAB (unmapped/support/FreeFunction_2e6250.cpp)
 char TESObjectREFR::RemoveSounds(NiNode* self) {
     SKD_FN(1402e6250);
     char notified = 0;  // src: GUESS (high) (set to 1 when the notify path runs)
     if (!self)
         return 0;
-    if ((self->flags & 0x20000) != 0) {
-        BSAudioManager* audioManager = (BSAudioManager*)BSAudioManager_GetSingleton_ca610();  // src: GUESS (high) (sub_140cca610 = BSAudioManager::GetSingleton)
-        audioManager->StopMovingSounds((BSFadeNode*)self, 0.0f, 0);
+    if (TestFlagBit_1402e6250(self->flags, 17)) {
+        ((BSAudioManager*)BSAudioManager_GetSingleton_ca610())->StopMovingSounds((BSFadeNode*)self, 0.0f, 0);  // src: GUESS (high) (sub_140cca610 = BSAudioManager::GetSingleton)
         notified = 1;
     }
-    for (unsigned i = 0; (unsigned short)i < self->children.freeIdx; i = i + 1) {  // src: GUESS (low) (loop index over children)
-        NiAVObject* child = *ARRAY_ELEMENT(NiAVObject*, self->children.data, i);  // src: GUESS (medium) (array entry, 8-byte stride)
+    for (unsigned i = 0; i < self->children.freeIdx; ++i) {  // src: GUESS (low) (loop index over children)
+        NiAVObject* child = ((NiAVObject**)self->children.data)[i];  // src: GUESS (medium) (array entry, 8-byte stride)
         if (child) {
             NiNode* childResult = child->AsNode();  // src: GUESS (medium) (vfunc +0x18 result)
             if (childResult)

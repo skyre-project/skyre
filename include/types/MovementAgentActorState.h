@@ -74,7 +74,7 @@ struct MovementAgentActorState : public MovementPlannerAgent, public IMovementSe
     // ---- class methods (classhdr.py) ----
     SKD_METHOD MovementAgentActorState* Construct_1411ca500();           // sub_1411ca500
     SKD_METHOD long long RegisterWithController(MovementControllerAI* controller /* src: GUESS (medium) */); // sub_1411ca720
-    SKD_METHOD __int64 ReleaseMovementController();     // sub_1411ca770
+    SKD_METHOD void ReleaseMovementController();        // sub_1411ca770
     SKD_METHOD int UpdateCachedState();                 // sub_1411ca7c0
     SKD_METHOD unsigned int Init(BSPathingStreamSimpleBufferRead* obj /* src: GUESS (medium) */);            // sub_1411ca7f0
     SKD_METHOD void UpdateSmallDelta(void* unused /* src: GUESS (high) */, Struct_1411ca920* out /* src: GUESS (medium) */);  // sub_1411ca920

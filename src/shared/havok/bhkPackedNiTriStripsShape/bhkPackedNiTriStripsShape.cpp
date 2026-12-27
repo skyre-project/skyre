@@ -348,12 +348,15 @@ long long bhkPackedNiTriStripsShape::DeletingDtor_14108be80(long long unusedArg 
 
 // sub_14108c0c0  name: bhkPackedNiTriStripsShape::CopyMembers  // src: LE_MAP (by vtable slot, confidence: high: slot 0x32 of bhkShape; 6 of 6 other sourced functions in this slot have the name)
 // Scales the __m128 at +0x20 of the object returned by vtbl[+0x178] by a3->float@0x68, then tail-calls sub_141082e70.
+// body: MUDCRAB (unmapped/support/FreeFunction_108c0c0.cpp)
 unsigned int bhkPackedNiTriStripsShape::ApplyScale(bhkShape* buf /* src: GUESS (low) */, void* params /* src: GUESS (low) */) {
     SKD_FN(14108c0c0);
-    char scratch;  // src: GUESS (low)  out-param for the vtbl call
-    __m128* vecs = (__m128*)this->CreateCinfo((bool*)&scratch);  // src: GUESS (low)
-    __m128 scale = _mm_load_ss(&((Struct_14108c0c0_params*)params)->unk68);  // src: GUESS (medium)  float at +0x68
-    vecs[2] = _mm_mul_ps(_mm_shuffle_ps(scale, scale, 0), vecs[2]);
+    {
+        char scratch;  // src: GUESS (low)  out-param for the vtbl call
+        __m128* vecs = (__m128*)this->CreateCinfo((bool*)&scratch);  // src: GUESS (low)
+        const __m128 scale = _mm_set1_ps(((Struct_14108c0c0_params*)params)->unk68);  // src: GUESS (medium)  float at +0x68
+        vecs[2] = _mm_mul_ps(scale, vecs[2]);
+    }
     return this->bhkShape::CopyMembers(buf, params);
 }
 

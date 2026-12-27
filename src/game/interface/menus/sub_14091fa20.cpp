@@ -1,5 +1,6 @@
 // name: CompareInventoryEntryNames  // src: GUESS (confidence: low) (strcmp-style loop over names from sub_1401e8460, ties broken by word at +0x50; a sort comparator for)
 // sub_14091fa20: compare two forms' names (via sub_1401e8460); on equal names return word[+0x50] difference
+#include <cstring>
 #include "types/TESForm.h"
 
 namespace {
@@ -22,28 +23,14 @@ struct Struct_14091fa20_lhs {
 static_assert(sizeof(Struct_14091fa20_lhs) == 0x8, "Struct_14091fa20_lhs layout");
 }
 
+// body: MUDCRAB (unmapped/support/FreeFunction_91fa20.cpp)
 extern "C" int sub_14091fa20(Struct_14091fa20_lhs* lhs /* src: GUESS (medium) */, Struct_14091fa20_lhs* rhs /* src: GUESS (medium) */) {
     TESForm* rhsForm = (TESForm*)rhs->unk00->unk40;  // src: GUESS (medium)
     TESForm* lhsForm = (TESForm*)lhs->unk00->unk40;  // src: GUESS (medium)
-    const unsigned char* rhsName = (const unsigned char*)rhsForm->GetFullName();  // src: GUESS (medium)
-    const unsigned char* lhsName = (const unsigned char*)lhsForm->GetFullName();  // src: GUESS (medium)
-    long long nameOffset = rhsName - lhsName;  // src: GUESS (low)
-    int cmp;  // src: GUESS (high)
-    for (;;) {
-        unsigned char ch = *lhsName;  // src: GUESS (medium)
-        if (ch != lhsName[nameOffset]) {
-            cmp = (ch < lhsName[nameOffset]) ? -1 : 1;
-            break;
-        }
-        ++lhsName;
-        if (!ch) {
-            cmp = 0;
-            break;
-        }
-    }
-    // equal names: fall back to the word at +0x50 of each object
-    if (cmp == 0) {
-        return (int)lhs->unk00->unk50 - (int)rhs->unk00->unk50;
-    }
-    return cmp;  // src: GUESS (low)
+    // compare the names, lhs against rhs; the intrinsic strcmp gives -1, 0 or 1
+    const int cmp = std::strcmp((const char*)lhsForm->GetFullName(), (const char*)rhsForm->GetFullName());  // src: GUESS (low)
+    if (cmp != 0)
+        return cmp;
+    // equal names: the word at +0x50 of each object decides
+    return (int)lhs->unk00->unk50 - (int)rhs->unk00->unk50;
 }

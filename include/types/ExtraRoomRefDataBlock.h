@@ -28,7 +28,7 @@ struct ExtraRoomRefDataBlock {
     void* imageSpace;                         // 30  // src: GUESS (confidence: high) (returned by GetRoomImageSpace as a TESImageSpace)
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD void BSSimpleList_ClearNodes();          // sub_14017b8e0
+    __declspec(noinline) void BSSimpleList_ClearNodes();          // sub_14017b8e0
 };
 
 static_assert(sizeof(ExtraRoomRefDataBlock) == 0x38, "ExtraRoomRefDataBlock layout");

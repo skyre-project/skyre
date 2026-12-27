@@ -757,49 +757,30 @@ char BSScript__Stack::PopFrame() {
 
 // sub_14149e660  name: BSScript::Stack::PushFrame  // src: LE_MAP (?PushFrame@Stack@BSScript@@QAE?AW4PushResult@12@ABV?$BSTSmartPointer@VIFunction@BSScript@@UBSTSmartPointerIntrusiveRefCount@@@@ABV?$BSTSmartPointer@VObjectTypeInfo@BSScript@@UBSTSmartPointerIntrusiveRefCount@@@@ABVVariable@2@ABV?$BSScrapArr..., LE matcher tufill candidate, its LE name = the FO4 name (exact key); FO4 side agrees: Diaphora SE-FO4 run 2)
 // Validates stream capacity, notifies listener at +0x10, and calls sub_14149ca70 (BSScript::Internal::BindVariantsAndNotify).
+// body: MUDCRAB (unmapped/support/BSScriptStack_149e660.cpp)
 unsigned int BSScript__Stack::PushFrame(Struct_14149ca70* apFunc /* name src: FO4_PDB */, volatile long** apObjType /* name src: FO4_PDB */, unsigned long long* akSelf /* name src: FO4_PDB */, void* akArguments__p) {
     SKD_FN(14149e660);
-    Struct_14149c7d0* self /* src: GUESS (low) */ = (Struct_14149c7d0*)this;
     Struct_14149e660_request* akArguments /* name src: FO4_PDB */ = (Struct_14149e660_request*)akArguments__p;
-    unsigned long long s = apFunc->ptr;  // src: GUESS (medium)
-    if (!s || !*apObjType)
-        return 1;
-
-    unsigned int req = akArguments->unk18;  // src: GUESS (low)
-    unsigned int cap = ((BSScript__IFunction*)s)->GetStackFrameSize();  // src: GUESS (medium) capacity query
-    if (req > cap)
-        return 1;
-
-    unsigned int sz = ((BSScript__IFunction*)apFunc->ptr)->GetStackFrameSize();  // src: GUESS (medium)
-    unsigned int res = BSScript_Stack_PushBlankFrame(self, sz, 0);  // src: GUESS (medium)
-    if (res == 0) {
-        unsigned long long ctx = (unsigned long long)self->unk60;  // src: GUESS (medium)
-        if (ctx) {
-            Struct_14149e420* cb = self->unk10;  // src: GUESS (medium) listener object
-            if (cb) {
-                Struct_14149e660* vtbl = cb->unk00;  // src: GUESS (medium)
-                BSScript__IFunction* obj = (BSScript__IFunction*)apFunc->ptr;  // src: GUESS (medium)
-                unsigned long long stateAt08 = (unsigned long long)obj->GetName();  // src: GUESS (low)
-                unsigned long long stateAt18 = (unsigned long long)obj->GetStateName();  // src: GUESS (low)
-                unsigned long long stateAt10 = (unsigned long long)obj->GetObjectTypeName();  // src: GUESS (low)
-                // notify listener vtable slot 0x10 with stream state
-                (((void (*)(void*, unsigned int, unsigned int, unsigned long long*, unsigned long long, unsigned long long, unsigned long long))((const BSScript__IProfilePolicy_vtbl*)vtbl)->StackFramePushed))(  // class: GUESS (confidence: medium) (read, not recorded)
-                    self->unk10,
-                    self->unk80,
-                    self->unk58 - 1,
-                    akSelf,
-                    stateAt10,
-                    stateAt18,
-                    stateAt08);
-                ctx = (unsigned long long)self->unk60;
-            }
-            if (!BSScript_StackFrame_InitFrame((BSScript__StackFrame*)ctx, apFunc, apObjType, akSelf, akArguments)) {
-                ((char (*)(void* stream /* src: GUESS (low) */))BSScript_Stack_PopFrame)(self);
-                return 1;
+    unsigned int result = 1;  // PR_FAILED
+    if (apFunc->ptr && *apObjType) {
+        unsigned int uiNumArgs = akArguments->unk18;  // src: GUESS (low)
+        if (uiNumArgs <= ((BSScript__IFunction*)apFunc->ptr)->GetStackFrameSize()) {  // src: GUESS (medium) capacity query
+            result = BSScript_Stack_PushBlankFrame(this, ((BSScript__IFunction*)apFunc->ptr)->GetStackFrameSize(), 0);  // src: GUESS (medium)
+            if (result == 0 && top) {
+                if (profilePolicy) {
+                    BSScript__IFunction* obj = (BSScript__IFunction*)apFunc->ptr;  // src: GUESS (medium)
+                    // notify listener vtable slot 0x10 with stream state
+                    ((void (*)(void*, unsigned int, unsigned int, unsigned long long*, void*, void*, void*))(*(const BSScript__IProfilePolicy_vtbl**)profilePolicy)->StackFramePushed)(  // class: GUESS (confidence: medium) (read, not recorded)
+                        profilePolicy, stackID, frames - 1, akSelf, obj->GetObjectTypeName(), obj->GetStateName(), obj->GetName());
+                }
+                if (!BSScript_StackFrame_InitFrame((BSScript__StackFrame*)top, apFunc, apObjType, akSelf, akArguments)) {
+                    BSScript_Stack_PopFrame(this);
+                    result = 1;
+                }
             }
         }
     }
-    return res;
+    return result;
 }
 
 // sub_14149e7f0  name: BSScript::Stack::GetPageForFrame  // src: LE_MAP (?GetPageForFrame@Stack@BSScript@@QBEIPBVStackFrame@2@@Z, LE matcher tufill candidate, its LE name = the FO4 name (exact key); FO4 side agrees: Diaphora SE-FO4 run 2, Diaphora SE-FO4 run 1)

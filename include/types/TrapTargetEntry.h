@@ -34,7 +34,7 @@ struct TrapTargetEntry : public TargetEntry {
     unsigned char _pad_68[0x8];
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD TrapTargetEntry* DeletingDtor(unsigned int flags);       // sub_1403f7990
+    TrapTargetEntry* DeletingDtor(unsigned int flags) noexcept;       // sub_1403f7990
     SKD_METHOD char Run(char* other /* src: GUESS (low) */, char* outFailed /* src: GUESS (low) */);    // sub_140405eb0
     SKD_METHOD void DataSetupFinished(char* apZone /* name src: FO4_PDB */, char abIsNewlyAdded /* name src: FO4_PDB */); // sub_1404060e0
 };

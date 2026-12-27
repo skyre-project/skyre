@@ -164,31 +164,32 @@ void BGShkPhonemeController::Sync(void** arOutput /* name src: FO4_PDB */) {
 
 // sub_140422400  name: BGShkPhonemeController::Init  // src: LE_MAP (?Init@BGShkPhonemeController@@UAE_NAAVConstructionInfo@BShkNonTransformController@@@Z, matched by vtable slot 0x1 of BGShkPhonemeController)
 // sub_140422400: init from a2 (dword copy, vcall +0x18), then try sub_14043aea0/ada0/ae20 in order, set tag at +0x22.
+// body: MUDCRAB (unmapped/support/Obj422400.cpp)
 char BGShkPhonemeController::Init(char* arCInfo /* name src: FO4_PDB */) {
     SKD_FN(140422400);
     this->source = ((Struct_140422400_arCInfo*)arCInfo)->unk10;
     ((void (*)(char*, char*, unsigned long long))(*(const BGShkPhonemeController_vtbl**)this)->FindTarget)((char*)this, arCInfo + 0x54, ((Struct_140422400_arCInfo*)arCInfo)->unk08);
     char* tagSrc = arCInfo + 0x34;  // src: GUESS (low)
-    // Try each lookup in order; the first hit sets the variant and its tag index.
     if (*tagSrc) {
+        // Try each lookup in order; the first one that finds the phoneme sets its tag index.
         char variant0 = BSFaceGenUtils_GetFaceGenPhonemeFromText(tagSrc);  // src: GUESS (low)
         this->morphIndex = variant0;
-        if (variant0 != (char)0xFF) {
-            this->morphCategory = 0;
-            return 1;
-        }
-        char variant1 = LookupNameIndexCaseInsensitive(tagSrc);  // src: GUESS (low)
-        this->morphIndex = variant1;
-        if (variant1 != (char)0xFF) {
+        if (variant0 == (char)0xFF) {
+            char variant1 = LookupNameIndexCaseInsensitive(tagSrc);  // src: GUESS (low)
+            this->morphIndex = variant1;
+            if (variant1 == (char)0xFF) {
+                char variant2 = sub_14043ae20(tagSrc);  // src: GUESS (low)
+                this->morphIndex = variant2;
+                if (variant2 == (char)0xFF)
+                    return 0;
+                this->morphCategory = 2;
+                return 1;
+            }
             this->morphCategory = 1;
             return 1;
         }
-        char variant2 = sub_14043ae20(tagSrc);  // src: GUESS (low)
-        this->morphIndex = variant2;
-        if (variant2 != (char)0xFF) {
-            this->morphCategory = 2;
-            return 1;
-        }
+        this->morphCategory = 0;
+        return 1;
     }
     return 0;
 }

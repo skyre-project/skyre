@@ -99,13 +99,13 @@ struct bhkThreadMemorySource : public hkMemoryAllocator, public IMemoryHeap {
     SKD_METHOD void BaseNonRowBlockFree(char* block /* src: GUESS (medium) */); // sub_1410e3850
     SKD_METHOD void BaseFree(void* ptr /* src: GUESS (low) */, size_t numBytes /* src: GUESS (medium) */);   // sub_1410e3ab0
     SKD_METHOD char AddFreeBlock(void* block__p, size_t size /* src: GUESS (high) */);    // sub_1410e3b80
-    SKD_METHOD unsigned long long RemoveFreeBlock(HeapBlock* block /* src: GUESS (high) */, int numBytes /* src: GUESS (high) */); // sub_1410e3c20
+    SKD_METHOD void RemoveFreeBlock(HeapBlock* block /* src: GUESS (high) */, int numBytes /* src: GUESS (high) */); // sub_1410e3c20
     SKD_METHOD unsigned long long* MergeBlocksAdjacentTo(unsigned long long* chunk /* src: GUESS (high) */); // sub_1410e3ca0
     SKD_METHOD void CleanEndBlocks();                   // sub_1410e4100
     SKD_METHOD long long DecommitPages(unsigned long long* blockRange /* src: GUESS (medium) */); // sub_1410e4220
     SKD_METHOD char TryCommitPages(HeapBlock* entry /* src: GUESS (low) */);    // sub_1410e4290
     SKD_METHOD char* AllocBlockPage(unsigned long long* outAddr /* src: GUESS (medium) */, bool allowCommit /* src: GUESS (medium) */); // sub_1410e4350
-    SKD_METHOD int FreeBlockPage(char* block /* src: GUESS (medium) */, char* megaPage /* src: GUESS (medium) */);         // sub_1410e4660
+    SKD_METHOD void FreeBlockPage(char* block /* src: GUESS (medium) */, char* megaPage /* src: GUESS (medium) */);         // sub_1410e4660
     SKD_METHOD void ClearFullPages(void* list__p);      // sub_1410e4800
     SKD_METHOD void BaseRowBlockFree(void* sizeClass__p, void** block /* src: GUESS (high) */); // sub_1410e3910
 };

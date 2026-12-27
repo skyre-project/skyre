@@ -9,19 +9,29 @@ extern "C" void hkReferencedObject_AddReference(hkReferencedObject* obj);  // 14
 extern "C" char DAT_1419e6bf8[];
 extern "C" char DAT_1419e6bb8[];
 
+namespace {
+// the holder at +0x28: its vtable, the held object at +0x30, and one reference on the held object
+void InitRefHolder_140b36b20(void** holder, hkReferencedObject* held) {
+    holder[0] = hkpSingleShapeContainer_vftable;
+    holder[1] = held;
+    hkReferencedObject_AddReference(held);
+}
+}
+
 // sub_140b36b20  name: hkpBvShape::hkpBvShape  // src: LE_MAP (??0hkpBvShape@@QAE@PBVhkpShape@@0@Z, matched by the vtables it references: hkpBvShape,hkpSingleShapeContainer)
 // sub_140b36b20: hkpBvShape ctor (vtbl at +0, container vtbl at +0x28), addrefs a3 and member +0x20.
+// body: MUDCRAB (unmapped/support/Ownerb36b20_b36b20.cpp)
 hkpBvShape* hkpBvShape::Construct(hkpShape* childShape /* src: GUESS (low) */, BGSWaterCollisionManager__bhkWaterfall* container /* src: GUESS (low) */) {
     SKD_FN(140b36b20);
-    (*(int*)&this->memSizeAndFlags) = 0x1ffff;
+    // no recorded allocation size, one reference
+    this->memSizeAndFlags = 0xffff;
+    this->referenceCount = 1;
     ((*(void**)this)) = hkpBvShape_vftable;
-    *(void**)&this->userData = 0;
+    this->userData = 0;
     this->type = 0x1c;
     this->boundingVolumeShape = childShape;
-    (*(void**)&this->childShape) = hkpSingleShapeContainer_vftable;
-    *(void**)&this->childShape.childShape = container;
-    // addref both stored pointers (container and child shape)
-    hkReferencedObject_AddReference((hkReferencedObject*)container);
+    InitRefHolder_140b36b20((void**)&this->childShape, (hkReferencedObject*)container);
+    // the bounding volume shape gets its own reference
     this->boundingVolumeShape->AddReference();  // src: GUESS (low)
     return this;  // src: GUESS (low)
 }

@@ -349,52 +349,41 @@ float CombatFormulas::GetDamageSkillMultiplier(void* self /* src: GUESS (medium)
     return (*(float*)fDamageSkillMax - lo) * (fraction * *(float*)kFloat_0p01_copy3) + lo;
 }
 
+namespace {
+// interpolates a bash multiplier between two bounds by the owner's block skill (actor value 9)
+float BashScale_14041f0a0(ActorValueOwner* owner, float low, float high) {
+    return owner->GetActorValue(9) * (high - low) * (*(float*)&kFloat_0p01_copy3) + low;
+}
+}
+
 // sub_14041f0a0  name: CombatFormulas::CalcBashDamage  // src: FO4_PDB (?CalcBashDamage@CombatFormulas@@SAMPEAVActorValueOwner@@AEBVBGSObjectInstance@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the LE pair found the same way)
 // sub_14041f0a0: computes a float scale from a1's vtable value and a per-object factor, stores product to *a2.
 // static
+// body: MUDCRAB (unmapped/support/ActorValueOwner_41f0a0.cpp)
 void CombatFormulas::CalcBashDamage(ActorValueOwner* hitRef /* src: GUESS (low) */, float* outScale /* src: GUESS (medium) */) {
     SKD_FN(14041f0a0);
-    Actor* weaponObj = (Actor*)(hitRef ? (char*)hitRef - 0xB8 : (char*)0);  // src: GUESS (low)
-    TESObjectARMO* equippedShield = weaponObj->GetEquippedShieldObject();  // src: GUESS (medium) (callee is GetEquippedShieldObject)
-    float damageMult;  // src: GUESS (low)
-    float rangeScale;  // src: GUESS (low)
+    Actor* actor = (Actor*)(hitRef ? (char*)hitRef - 0xB8 : (char*)0);  // src: GUESS (low)
+    TESObjectARMO* equippedShield = actor->GetEquippedShieldObject();  // src: GUESS (medium) (callee is GetEquippedShieldObject)
+    float scale;  // src: GUESS (low)
+    float base;  // src: GUESS (low)
     if (equippedShield) {
-        float rangeHi;  // src: GUESS (low)
-        float rangeLo;  // src: GUESS (low)
-        float rangeFactor;  // src: GUESS (low)
-        if (((char*)weaponObj) == (char*)TESObjectREFR_pPlayerRefr) {
-            rangeHi = fShieldBashPCMax;
-            rangeLo = fShieldBashPCMin;
-            rangeFactor = hitRef->GetActorValue(9);
-        } else {
-            rangeHi = fShieldBashMax;
-            rangeLo = fShieldBashMin;
-            rangeFactor = hitRef->GetActorValue(9);
-        }
-        float rangeSpan = rangeFactor * (rangeHi - rangeLo);  // src: GUESS (low)
-        damageMult = (float)*(unsigned short*)&equippedShield->armorRating * (*(float*)&kFloat_0p01_copy3);
-        rangeScale = rangeSpan * (*(float*)&kFloat_0p01_copy3) + rangeLo;
-    } else {
-        TESObjectWEAP* currentWeapon = weaponObj->GetCurrentWeapon(0);  // src: GUESS (medium) (callee is Actor::GetCurrentWeapon)
-        float rangeHi;  // src: GUESS (low)
-        float rangeLo;  // src: GUESS (low)
-        float rangeFactor;  // src: GUESS (low)
-        if (((char*)weaponObj) == (char*)TESObjectREFR_pPlayerRefr) {
-            rangeHi = fWeaponBashPCMax;
-            rangeLo = fWeaponBashPCMin;
-            rangeFactor = hitRef->GetActorValue(9);
-        } else {
-            rangeHi = fWeaponBashMax;
-            rangeLo = fWeaponBashMin;
-            rangeFactor = hitRef->GetActorValue(9);
-        }
-        rangeScale = (rangeFactor * (rangeHi - rangeLo)) * (*(float*)&kFloat_0p01_copy3) + rangeLo;
-        if (currentWeapon)
-            damageMult = static_cast<TESAttackDamageForm&>(*currentWeapon).GetAttackDamage();
+        if (((char*)actor) == (char*)TESObjectREFR_pPlayerRefr)
+            scale = BashScale_14041f0a0(hitRef, fShieldBashPCMin, fShieldBashPCMax);
         else
-            damageMult = (*(float*)&kFloat_1_copy10);
+            scale = BashScale_14041f0a0(hitRef, fShieldBashMin, fShieldBashMax);
+        base = (float)*(unsigned short*)&equippedShield->armorRating * (*(float*)&kFloat_0p01_copy3);
+    } else {
+        TESObjectWEAP* currentWeapon = actor->GetCurrentWeapon(0);  // src: GUESS (medium) (callee is Actor::GetCurrentWeapon)
+        if (((char*)actor) == (char*)TESObjectREFR_pPlayerRefr)
+            scale = BashScale_14041f0a0(hitRef, fWeaponBashPCMin, fWeaponBashPCMax);
+        else
+            scale = BashScale_14041f0a0(hitRef, fWeaponBashMin, fWeaponBashMax);
+        if (currentWeapon)
+            base = static_cast<TESAttackDamageForm&>(*currentWeapon).GetAttackDamage();
+        else
+            base = *(float*)&kFloat_1_copy10;
     }
-    *outScale = damageMult * rangeScale;
+    *outScale = base * scale;
 }
 
 // sub_14041f230  name: CombatFormulas::CalcBashStagger  // src: LE_MAP (?CalcBashStagger@CombatFormulas@@SAMPAVActorValueOwner@@0@Z, matched within its source file (tools: small pool), confidence: medium: score 16.1, gap 5.2)
@@ -645,15 +634,17 @@ float CombatFormulas::CalcExplosionPower(float value /* src: GUESS (medium) */, 
 // sub_140420770  name: CombatFormulas::GetScreenSplatterCount  // src: LE_MAP (?GetScreenSplatterCount@CombatFormulas@@SAHM@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // sub_140420770 -- biased random integer: a*x+b + (rand01 * (hi - lo)) + lo + c, clamped at 0.
 // static
+// body: MUDCRAB (unmapped/support/FreeFunction_420770.cpp)
 int CombatFormulas::GetScreenSplatterCount(float input /* src: GUESS (low) */) {
     SKD_FN(140420770);
-    float halfRange = fBloodSplatterCountRandomMargin;  // src: GUESS (medium) (symmetric range, lo = -hi)
-    float offset = fBloodSplatterCountBase;  // src: GUESS (low) (added term "c" in the comment)
-    float negHalfRange = -fBloodSplatterCountRandomMargin;  // src: GUESS (medium) (lower bound of the range)
-    float scaledInput = fBloodSplatterCountDamageMult * input + fBloodSplatterCountDamageBase;  // src: GUESS (medium) (a*x+b term)
+    const float offset = fBloodSplatterCountBase;  // src: GUESS (low) (added term "c" in the comment)
+    const float scaledInput = fBloodSplatterCountDamageMult * input + fBloodSplatterCountDamageBase;  // src: GUESS (medium) (a*x+b term)
+    const float halfRange = fBloodSplatterCountRandomMargin;  // src: GUESS (medium) (symmetric range, lo = -hi)
+    const float negHalfRange = -halfRange;  // src: GUESS (medium) (lower bound of the range)
     Opaque_140420770_rngState* rngState = (Opaque_140420770_rngState*)GetSharedRandomGenerator();  // src: GUESS (low) (RNG source handle)
-    unsigned rawRand = ((unsigned int (*)(void*, unsigned int))BSRandom_UnsignedInt)(rngState, 0xffffffff);  // src: GUESS (medium) (raw random draw)
-    int result = (float)rawRand * kFloat_2p328306em10 * (halfRange - negHalfRange) + negHalfRange + (scaledInput + offset);  // src: GUESS (medium) (biased random value)
+    const float fraction = (float)BSRandom_UnsignedInt(rngState, 0xffffffffu) * kFloat_2p328306em10;  // src: GUESS (medium) (raw random draw, scaled to [0, 1))
+    const float variation = fraction * (halfRange - negHalfRange) + negHalfRange;
+    const int result = (int)(variation + (scaledInput + offset));  // src: GUESS (medium) (biased random value)
     return result < 0 ? 0 : result;
 }
 

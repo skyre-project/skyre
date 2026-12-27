@@ -34,26 +34,24 @@ long long BGSProcedureTravelExecState::Init(BGSAIWorldLocationRefRadius* apDesti
 
 // sub_140488530  name: BGSProcedureTravelExecState::Process  // src: LE_MAP (matched by hand, confidence: medium: object order, body, callers; BGSProcedureTravelExecState::Process: in the exe before ProcessHigh as in the .obj; calls the part for the actor's process level)
 // sub_140488530: dispatch on *(**a2 + 0xF8) and sub_1406af250 result to one of three handlers.
-long long BGSProcedureTravelExecState::Process(Struct_1404696e0* arContext /* name src: FO4_PDB */, unsigned char abRideHorse /* name src: FO4_PDB */) {
+// body: MUDCRAB (unmapped/support/FreeFunction_488530.cpp)
+void BGSProcedureTravelExecState::Process(Struct_1404696e0* arContext /* name src: FO4_PDB */, unsigned char abRideHorse /* name src: FO4_PDB */) {
     SKD_FN(140488530);
-    long long result = (long long)arContext->params;  // src: GUESS (medium) value passed back when no dispatch happens
     Actor* actor = (Actor*)(*(long long*)arContext->params);  // src: GUESS (medium) actor pulled from holder
     // Only dispatch when the actor has an AI process attached.
     if (actor->currentProcess) {
-        int state = actor->GetProcessLevel();  // src: GUESS (medium) state returned by the helper
-        if (state) {
-            // state 1 -> Update, state 2/3 -> UpdateTravel, anything else falls through
-            if (state == 1) {
-                return BGSProcedureTravelExecState_ProcessMiddleHigh(this, (long long*)arContext, abRideHorse);
-            } else {
-                result = (unsigned int)(state - 2);
-                if ((unsigned int)result <= 1)
-                    return BGSProcedureTravelExecState_ProcessLow(this, (long long*)arContext, abRideHorse);
-            }
-        } else {
-            // state 0 -> pathing package update
-            return BGSProcedureTravelExecState_ProcessHigh(this, (long long*)arContext, abRideHorse);
+        int processLevel = actor->GetProcessLevel();  // src: GUESS (medium) state returned by the helper
+        switch (processLevel) {
+        case 0:
+            BGSProcedureTravelExecState_ProcessHigh(this, (long long*)arContext, abRideHorse);
+            break;
+        case 1:
+            BGSProcedureTravelExecState_ProcessMiddleHigh(this, (long long*)arContext, abRideHorse);
+            break;
+        case 2:
+        case 3:
+            BGSProcedureTravelExecState_ProcessLow(this, (long long*)arContext, abRideHorse);
+            break;
         }
     }
-    return result;
 }

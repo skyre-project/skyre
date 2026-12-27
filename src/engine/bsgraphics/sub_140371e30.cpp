@@ -8,12 +8,11 @@ extern "C" char DAT_1417e038c[];
 extern "C" char DAT_141841758[];
 extern "C" char DAT_141841760[];
 
-extern "C" char sub_140371e30() {
-    char prevFlag = BSShaderManager_bOcclusionQuery;  // src: GUESS (medium) (value before toggle)
-    const char* stateStr = str_off;  // src: GUESS (low) (default label string)
-    if (prevFlag == 0)
-        stateStr = str_on;  // label used when flag turns on
-    BSShaderManager_bOcclusionQuery = (char)(prevFlag == 0);  // flip the flag
+// body: MUDCRAB (unmapped/support/FreeFunction_371e30.cpp)
+extern "C" bool sub_140371e30() {
+    bool enabled = !BSShaderManager_bOcclusionQuery;  // src: GUESS (medium) (new flag value)
+    BSShaderManager_bOcclusionQuery = enabled;  // flip the flag
+    const char* stateStr = enabled ? str_on : str_off;  // label for the new state
     ConsoleLog_PrintLine(g_pConsoleLog, str_OcclusionQueryS, stateStr);
-    return 1;  // success result for the caller
+    return true;
 }

@@ -23,36 +23,68 @@ struct Struct_14044d210_self {
 };
 static_assert(sizeof(Struct_14044d210_self) == 0x1820, "Struct_14044d210_self layout");
 }
-extern "C" void EmptyFunction_4d3c0(void*, void*);  // 14044d3c0
+extern "C" void EmptyFunction_4d3c0(void*, void*) throw(...);  // 14044d3c0
 extern "C" void BSFixedString_Release(void*);  // 140eb1100
 
 namespace {
-struct Entry {
-    void* key;
+// the key of an entry; it owns a string that is released when the key goes away
+struct Key_14044d210 {
+    void* data;
+    ~Key_14044d210() noexcept { BSFixedString_Release(this); }
+};
+
+// one entry of the table: the key first, the value at +8, the chain link at +0x10
+struct Entry_14044d210 {
+    // An entry in use has a chain link; the link is cleared before the key goes away.
+    void Destroy() {
+        if (next) {
+            EmptyFunction_4d3c0(&key, &value);
+            next = nullptr;
+            key.~Key_14044d210();
+        }
+    }
+
+    Key_14044d210 key;
     void* value;
-    Entry* next;
+    Entry_14044d210* next;
 };
 }
 
-extern "C" void sub_14044d210(Struct_14044d210_self* self) noexcept {
-    Entry* buffer = (Entry*)self->unk1818;  // src: GUESS (medium) entry buffer at +0x1818
-    if (buffer) {
-        unsigned remaining = ((Struct_14044d210_self_2*)self)->unk04;  // src: GUESS (medium) capacity count at +0x04
-        while (remaining) {
-            --remaining;
-            // Only entries with a chain link are in use.
-            if (buffer->next) {
-                EmptyFunction_4d3c0(buffer, &buffer->value);
-                buffer->next = 0;
-                BSFixedString_Release(buffer);
+namespace {
+// StaticMap_14044d210: the table at self as the engine lays it out; Clear releases the entries, then zeroes the counts
+struct StaticMap_14044d210 {
+    void Clear() {
+        if (entries) {
+            Entry_14044d210* entry = entries;
+            unsigned int left = capacity;
+            while (left) {
+                --left;
+                entry->Destroy();
+                ++entry;
             }
-            ++buffer;
+            capacity = 0;
+            freeCount = 0;
+            entries = nullptr;
+            freeCursor = 0;
+        } else {
+            capacity = 0;
+            freeCount = 0;
+            freeCursor = 0;
         }
-        *(unsigned long long*)&((Struct_14044d210_self_2*)self)->unk04 = 0;
-        self->unk1818 = 0;
-        self->unk0C = 0;
-    } else {
-        *(unsigned long long*)&((Struct_14044d210_self_2*)self)->unk04 = 0;
-        self->unk0C = 0;
     }
+
+    unsigned int unk00;                                 // 00
+    unsigned int capacity;                              // 04
+    unsigned int freeCount;                             // 08
+    unsigned int freeCursor;                            // 0C
+    Entry_14044d210* sentinel;                          // 10
+    unsigned char storage[256 * sizeof(Entry_14044d210)];  // 18
+    Entry_14044d210* entries;                           // 1818
+};
+static_assert(sizeof(StaticMap_14044d210) == 0x1820, "StaticMap_14044d210 layout");
+}
+
+// body: MUDCRAB (bscore/StaticHashMap_3253b0.cpp)
+extern "C" void sub_14044d210(Struct_14044d210_self* self) noexcept {
+    ((StaticMap_14044d210*)self)->Clear();
 }

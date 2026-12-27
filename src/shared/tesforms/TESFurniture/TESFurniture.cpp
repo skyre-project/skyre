@@ -713,23 +713,16 @@ L20:
 
 // sub_14026f7c0  name: TESFurniture::CalculateDoFavor  // src: COMMONLIB (vtable slot 0x4d: bool CalculateDoFavor(Actor* a_activator, bool a_arg2, TESObjectREFR* a_toActivate, float a_arg3) override)
 // sub_14026f7c0: conditional dispatch on a1+0xE4 flag; falls back to probes, then sub_1406f45c0 report call
+// body: MUDCRAB (skyrim_shared/forms/TESFurniture_26f7c0.cpp)
 char TESFurniture::CalculateDoFavor(Actor* activator, char a3, TESObjectREFR* toActivate, float a5) {
     SKD_FN(14026f7c0);
-    TESFurniture* const self_ = this;
-    long long v6;
-    unsigned v7;
-    if (a3 && *(int*)&self_->furnFlags < 0) {
-        v6 = *(long long*)((char*)activator + 0xF8);
-        v7 = 0x13;
-    } else {
-        if (TESObjectACTI_GetCanInteract(this, activator)) {
-            if (TESObjectREFR_HasFreeMarker(toActivate, true))
-                return 1;
-        }
-        v6 = *(long long*)((char*)activator + 0xF8);
-        v7 = 0x11;
+    if (a3 && (furnFlags & 0x80000000) > 0) {
+        AIProcess_ProcessGreet_f45c0(*(long long*)((char*)activator + 0xF8), activator, 4, 0x13, (long long)g_pPlayer, 0, 0, 0, 1, 0);
+        return 0;
     }
-    AIProcess_ProcessGreet_f45c0(v6, activator, 4, v7, (long long)g_pPlayer, 0, 0, 0, 1, 0);
+    if (TESObjectACTI_GetCanInteract(this, activator) && TESObjectREFR_HasFreeMarker(toActivate, true))
+        return 1;
+    AIProcess_ProcessGreet_f45c0(*(long long*)((char*)activator + 0xF8), activator, 4, 0x11, (long long)g_pPlayer, 0, 0, 0, 1, 0);
     return 0;
 }
 

@@ -18,13 +18,13 @@ extern "C" char* DAT_1431fd0e8;
 extern "C" __int64 BGSBtrDB_OutputModelInfoFunctor_call(void* a, void* b);
 // 140511e10
 namespace {
-struct Frame140504d50 {
-    char pad0[0x20];
-    __int64 v3;
-    char pad1[0x184];
-    int v4;
-    char pad2[0x8];
+// the message the function builds: first argument at 00, int at 18C
+struct Message140510660 {
+    void* first;  // 00
+    unsigned int unk08[97];  // 08..18B, not touched by the compared function
+    int value18C;  // 18C
 };
+static_assert(sizeof(Message140510660) == 0x190, "Message140510660 layout");
 }
 extern "C" unsigned int BSResource_RemoveEntryByKey(unsigned int id, void* out);
 extern "C" char BSStripedWorkQueue_DrainLanes(void* obj, char drain);
@@ -71,13 +71,14 @@ struct Frame {
 // sub_140510660: cloned from sub_140504d50 (same instruction shape; address references re-pointed by shapeclone.py)
 // sub_140510660: spills (a1, a2) into a large stack frame and calls sub_140511e10(g_ctx+0x110, &v5) with v5=&v3.
 // static
-__int64 BGSBtrDB::OutputCache(__int64 value /* src: GUESS (low) */, int flags /* src: GUESS (low) */) {
+// body: MUDCRAB (unmapped/support/Owner510660_510660.cpp)
+void BGSBtrDB::OutputCache(__int64 value /* src: GUESS (low) */, int flags /* src: GUESS (low) */) {
     SKD_FN(140510660);
-    Frame140504d50 frame;  // src: GUESS (medium) (stack spill frame)
-    frame.v3 = value;
-    frame.v4 = flags;
-    Opaque_140510660_valuePtr* valuePtr = (Opaque_140510660_valuePtr*)&frame.v3;  // src: GUESS (medium) (points at spilled value)
-    return BGSBtrDB_OutputModelInfoFunctor_call(BSResource_EntryDB_BGSBtrDB_DB_pInstance + 0x110, &valuePtr);
+    Message140510660 message;
+    message.first = (void*)value;
+    message.value18C = flags;
+    void* pending = &message;
+    BGSBtrDB_OutputModelInfoFunctor_call(BSResource_EntryDB_BGSBtrDB_DB_pInstance + 0x110, &pending);
 }
 
 // sub_140510860  name: BGSBtrDB::InitSDM  // src: FO4_PDB (?InitSDM@BGSBtrDB@@YAXXZ, best candidate within its source file (tools: small pool), confidence: medium: score 8.7, 3.0 above the next one)

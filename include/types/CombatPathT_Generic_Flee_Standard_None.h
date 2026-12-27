@@ -51,7 +51,7 @@ struct CombatPathT_Generic_Flee_Standard_None : public CombatPathT {
     SKD_METHOD unsigned int IsDestinationValid_1408a4590(); // sub_1408a4590
     SKD_METHOD void* CreatePathingRequest_1408a4600();  // sub_1408a4600
     SKD_METHOD void* DetachRequest();                   // sub_1408a4710
-    SKD_METHOD CombatPathT_Generic_Flee_Standard_None* Destruct_1408a4850(char flags /* src: GUESS (medium) */); // sub_1408a4850
+    SKD_METHOD CombatPathT_Generic_Flee_Standard_None* Destruct_1408a4850(unsigned int flags /* src: GUESS (medium) */) noexcept; // sub_1408a4850
 };
 
 static_assert(sizeof(CombatPathT_Generic_Flee_Standard_None) == 0x58, "CombatPathT_Generic_Flee_Standard_None layout");

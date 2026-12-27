@@ -224,22 +224,30 @@ void ContainerMenu::UpdateDroppedItems() {
     }
 }
 
+namespace {
+// the class destructor body (sub_14090fdd0) as a scope guard: it runs when the scope ends, before the flags are tested
+struct DtorScope_140914e50 {
+    ContainerMenu* menu;
+    explicit DtorScope_140914e50(ContainerMenu* m) : menu(m) {}
+    ~DtorScope_140914e50() { menu->Destruct(); }
+};
+}
+
 // sub_140914e50  name: ContainerMenu::~ContainerMenu  // src: COMMONLIB (vtable slot 0x0: ~ContainerMenu() override)
 // sub_140914e50: calls sub_14090fdd0(a1); if (a2&1) { if (!(a2&4)) vcall[0x60](g_obj,a1) else sub_141177a80(a1,0xC0) }; returns a1
-ContainerMenu* ContainerMenu::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
+// body: MUDCRAB (unmapped/support/Obj914e50.cpp)
+ContainerMenu* ContainerMenu::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) noexcept {
     SKD_FN(140914e50);
-    try {
-        this->Destruct();
-        // bit 0: deferred release; bit 2 selects the global-object path
-        if (flags & 1) {
-            if (!(flags & 4)) {
-                GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, this);
-                return this;
-            }
-            crt_global_delete(this, 0xC0);
+    {
+        DtorScope_140914e50 body(this);
+    }
+    // bit 0: deferred release; bit 2 selects the global-object path
+    if (flags & 1) {
+        if (!(flags & 4)) {
+            GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, this);
+            return this;
         }
-    } catch (...) {
-        throw;
+        crt_global_delete(this, 0xC0);
     }
     return this;
 }

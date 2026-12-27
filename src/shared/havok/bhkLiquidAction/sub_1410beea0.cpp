@@ -27,7 +27,7 @@ struct Map {
 };
 }
 extern "C" void BSScatterTable_Resize_bf460(void*);  // 1410bf460
-extern "C" unsigned int sub_1410beea0(Map* table /* src: GUESS (medium) */, const u64* key, const Val* val) {
+extern "C" bool sub_1410beea0(Map* table /* src: GUESS (medium) */, const u64* key, const Val* val) {
     unsigned keyHash;  // src: GUESS (medium) hash of the key
     BSCRC32_CRC_8Bytes(&keyHash, *key);
     unsigned homeHash = keyHash;  // src: GUESS (medium) hash used for the home index

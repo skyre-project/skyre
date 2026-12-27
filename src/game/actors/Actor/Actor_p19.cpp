@@ -1300,11 +1300,22 @@ void Actor::SetMovementSpeedOverride(float value /* src: GUESS (medium) */) {
     }
 }
 
+namespace {
+// a single float returned by value; the default value is zero
+struct StampFloat_1406f71d0 {
+    float value;
+    StampFloat_1406f71d0() : value(0.0f) {}
+};
+}
+
 // sub_1406f71d0  name: Actor::GetProcessFloat3B0  // src: GUESS (confidence: low) (reads self+0x10 pointer, returns float at +0x3b0 or 0 when null)
+// body: MUDCRAB (skyrim/ai/ActorProcess_6e84a0.cpp)
 float* Actor::GetProcessFloat3B0(float* out /* src: GUESS (medium) */) {
     SKD_FN(1406f71d0);
     Struct_14014b780* inner = (Struct_14014b780*)*(char**)&this->formFlags;  // src: GUESS (low)
-    *out = inner ? inner->unk3B0 : 0.0f;
+    // the stamp is copied from the member in place; the empty case uses the default value
+    StampFloat_1406f71d0 stamp = inner ? *(StampFloat_1406f71d0*)&inner->unk3B0 : StampFloat_1406f71d0();
+    *out = stamp.value;
     return out;
 }
 

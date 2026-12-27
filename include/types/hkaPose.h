@@ -17,5 +17,5 @@ struct hkaPose {
     SKD_METHOD Struct_140a9f000* Construct_140a9f060(long long space /* name src: FO4_PDB */, __int64 skeleton /* name src: FO4_PDB */, long long pose /* name src: FO4_PDB */, int numBones /* name src: FO4_PDB */); // sub_140a9f060
     SKD_METHOD void syncModelSpace();                   // sub_140a9f4e0
     SKD_METHOD char* accessUnsyncedPoseModelSpace();    // sub_140aa0110
-    SKD_METHOD unsigned int* setToReferencePose();      // sub_140aa0150
+    SKD_METHOD void setToReferencePose();               // sub_140aa0150
 };

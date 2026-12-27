@@ -21,7 +21,7 @@ struct BSResource___A0xaea03715__DefaultLocationData {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BSResource___A0xaea03715__DefaultLocationData* GameRoots(); // sub_140ed7a90
-    SKD_METHOD BSResource___A0xaea03715__DefaultLocationData* Destruct_140ed7da0(char flags); // sub_140ed7da0
+    SKD_METHOD BSResource___A0xaea03715__DefaultLocationData* Destruct_140ed7da0(unsigned int flags); // sub_140ed7da0
 };
 
 static_assert(sizeof(BSResource___A0xaea03715__DefaultLocationData) == 0x28, "BSResource___A0xaea03715__DefaultLocationData layout");

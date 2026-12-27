@@ -287,14 +287,14 @@ void BGSLoadGameSubBuffer::SaveHavokData(TESForm* form /* src: GUESS (high) */) 
 
 // sub_140638580  name: BGSLoadGameSubBuffer::SaveGame  // src: FO4_PDB (BGSLoadGameSubBuffer::SaveGame, obj order: same position between paired neighbours, sim 0.61)
 // sub_140638580 -- decode a varint-prefixed record at *p+1 into obj: sub_140639cd0 ((BGSSaveGameBuffer*)size) then sub_140639ff0 ((BGSSaveGameBuffer*)payload)
+// body: MUDCRAB (unmapped/support/FreeFunction_638580.cpp)
 void BGSLoadGameSubBuffer::SaveGame(BGSSaveGameBuffer* obj /* src: GUESS (medium) */) {
     SKD_FN(140638580);
-    s64* readPos /* src: GUESS (medium) */ = (s64*)this;
-    long long cursor = *readPos + 1;  // src: GUESS (medium) first byte after the prefix
-    unsigned recordSize = 0;  // src: GUESS (medium) varint value, written via WriteVarInt
-    unsigned sizeBytes = LoadVariableSizedValueFromBuffer((void*)cursor, &recordSize);  // src: GUESS (low) bytes consumed by the varint
-    BGSSaveGameBuffer_SaveVariableSizedValue(obj, recordSize);
-    BGSSaveGameBuffer_SaveDataToBuffer(obj, cursor + sizeBytes, recordSize, obj->bufferPosition, 1);
+    s64 payload = *(s64*)this + 1;  // src: GUESS (medium) first byte after the tag
+    unsigned length = 0;  // src: GUESS (medium) varint value, the record size
+    payload += LoadVariableSizedValueFromBuffer((void*)payload, &length);  // src: GUESS (low) skips the varint bytes
+    BGSSaveGameBuffer_SaveVariableSizedValue(obj, length);
+    BGSSaveGameBuffer_SaveDataToBuffer(obj, payload, length, obj->bufferPosition, 1);
 }
 
 // sub_1406385f0  name: BGSLoadGameSubBuffer::LoadGame  // src: FO4_PDB (BGSLoadGameSubBuffer::LoadGame, obj order: same position between paired neighbours, sim 0.83)

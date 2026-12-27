@@ -127,7 +127,7 @@ struct TESTopic : public TESForm, public TESFullName {
     SKD_METHOD char* GetFullName_1403ee420();           // sub_1403ee420
     SKD_METHOD unsigned int SetFormEditorID_1403efd20(const char* str); // sub_1403efd20
     SKD_METHOD void Compact();                          // sub_1403f0100
-    SKD_METHOD TESTopic* DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */);       // sub_1403f0910
+    SKD_METHOD TESTopic* DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) noexcept;       // sub_1403f0910
     SKD_METHOD void ResetInfoIndexes();                 // sub_1403ee490
     SKD_METHOD bool InsertInfo(TESTopicInfo* child, unsigned int targetId);      // sub_1403ee4f0
     SKD_METHOD void RemoveTopicInfo(TESTopicInfo* item /* src: GUESS (medium) */); // sub_1403ee750

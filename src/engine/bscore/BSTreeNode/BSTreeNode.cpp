@@ -479,89 +479,56 @@ void BSTreeNode::OnVisible(BSCullingProcess* context /* src: GUESS (low) */, uns
     }
 }
 
+namespace {
+// finds the clone recorded for `key` in the clone map; false when the key has no entry
+bool FindClone_1414e9670(NiCloningProcess* arCloneData, const unsigned long long& key, unsigned long long& clone) {
+    unsigned int hash;
+    BSCRC32_CRC_8Bytes(&hash, key);
+    Struct_1414e9670_entry* table = (Struct_1414e9670_entry*)arCloneData->cloneMap.entries;  // src: GUESS (medium)
+    if (!table)
+        return false;
+    Struct_1414e9670_entry* entry = &table[hash & (arCloneData->cloneMap.capacity - 1)];  // src: GUESS (medium)
+    if (!entry->unk10)
+        return false;
+    do {
+        if (entry->unk00 == key) {
+            clone = entry->unk08;
+            return true;
+        }
+        entry = (Struct_1414e9670_entry*)entry->unk10;
+    } while (entry != (Struct_1414e9670_entry*)arCloneData->cloneMap.sentinel);
+    return false;
+}
+}
+
 // sub_1414e9670  name: BSTreeNode::ProcessClone  // src: LE_MAP (by vtable slot, confidence: high: slot 0x1d of NiObject; 49 of 49 other sourced functions in this slot have the name)
 // sub_1414e9670: clones/remaps BSTreeNode references through the pointer map in a2.
+// body: MUDCRAB (unmapped/support/BSTreeNode_14e9670.cpp)
 void BSTreeNode::ProcessClone(NiCloningProcess* arCloneData /* name src: FO4_PDB */) {
     SKD_FN(1414e9670);
-    BSTreeNode* const self_ = this;  // src: GUESS (medium)
-    unsigned int hash1;  // src: GUESS (medium)
-    unsigned int hash2;  // src: GUESS (medium)
-
     this->NiNode::ProcessClone((long long)arCloneData);
-    BSCRC32_CRC_8Bytes(&hash1, (unsigned long long)this);
 
-    uint64_t table = (uint64_t)arCloneData->cloneMap.entries;  // src: GUESS (medium)
-    if (!table)
+    unsigned long long clone;
+    if (!FindClone_1414e9670(arCloneData, (unsigned long long)this, clone))
         return;
+    BSTreeNode* target = (BSTreeNode*)clone;  // src: GUESS (medium)
 
-    Struct_1414e9670_entry* entry = &((Struct_1414e9670_entry*)table)[(hash1 & (arCloneData->cloneMap.capacity - 1))];  // src: GUESS (medium)
-    if (!entry->unk10)
-        return;
-
-    while ((char*)entry->unk00 != (char*)this) {
-        entry = (Struct_1414e9670_entry*)entry->unk10;
-        if ((uint64_t*)entry == (uint64_t*)arCloneData->cloneMap.sentinel)
-            return;
+    for (unsigned int i = 0; i < trunkBones.size; ++i) {
+        unsigned long long key = ((unsigned long long*)trunkBones.data)[i];
+        unsigned long long link;
+        if (FindClone_1414e9670(arCloneData, key, link))
+            ((unsigned long long*)target->trunkBones.data)[i] = link;
+    }
+    for (unsigned int i = 0; i < branchBones.size; ++i) {
+        unsigned long long key = ((unsigned long long*)branchBones.data)[i];
+        unsigned long long link;
+        if (FindClone_1414e9670(arCloneData, key, link))
+            ((unsigned long long*)target->branchBones.data)[i] = link;
     }
 
-    BSTreeNode* target = (BSTreeNode*)entry->unk08;  // src: GUESS (medium)
-    unsigned int j = 0;  // src: GUESS (medium)
-
-    for (unsigned int i = 0; i < self_->trunkBones.size; ++i) {  // src: GUESS (low)
-        uint64_t offset = 8ULL * i;  // src: GUESS (low)
-        unsigned long long key = *(uint64_t*)(offset + *(uint64_t*)&self_->trunkBones);  // src: GUESS (low)
-        BSCRC32_CRC_8Bytes(&hash2, key);
-        uint64_t tbl = (uint64_t)arCloneData->cloneMap.entries;  // src: GUESS (medium)
-        if (tbl) {
-            uint64_t* e = (uint64_t*)&((Struct_140f09490_unk10_el*)tbl)[(hash2 & (arCloneData->cloneMap.capacity - 1))];  // src: GUESS (medium)
-            if (((Struct_1414e9670_e*)e)->unk10) {
-                while (e[0] != key) {
-                    e = (uint64_t*)((Struct_1414e9670_e*)e)->unk10;
-                    if (e == (uint64_t*)arCloneData->cloneMap.sentinel)
-                        goto next_first;
-                }
-                *(uint64_t*)(offset + (uint64_t)target->trunkBones.data) = ((Struct_1414e9670_e*)e)->unk08;
-            }
-        }
-    next_first:;
-    }
-
-    if (self_->branchBones.size) {
-        do {
-            uint64_t offset = 8ULL * j;  // src: GUESS (low)
-            unsigned long long key = *(uint64_t*)(offset + *(uint64_t*)&self_->branchBones);  // src: GUESS (low)
-            BSCRC32_CRC_8Bytes(&hash2, key);
-            uint64_t tbl = (uint64_t)arCloneData->cloneMap.entries;  // src: GUESS (medium)
-            if (tbl) {
-                uint64_t* e = (uint64_t*)&((Struct_140f09490_unk10_el*)tbl)[(hash2 & (arCloneData->cloneMap.capacity - 1))];  // src: GUESS (medium)
-                if (((Struct_1414e9670_e*)e)->unk10) {
-                    while (e[0] != key) {
-                        e = (uint64_t*)((Struct_1414e9670_e*)e)->unk10;
-                        if (e == (uint64_t*)arCloneData->cloneMap.sentinel)
-                            goto next_second;
-                    }
-                    *(uint64_t*)(offset + (uint64_t)target->branchBones.data) = ((Struct_1414e9670_e*)e)->unk08;
-                }
-            }
-        next_second:
-            ++j;
-        } while (j < self_->branchBones.size);
-    }
-
-    unsigned long long keyLast = (uint64_t)self_->switchNode;  // src: GUESS (medium)
-    BSCRC32_CRC_8Bytes(&hash1, keyLast);
-    uint64_t tbl = (uint64_t)arCloneData->cloneMap.entries;  // src: GUESS (medium)
-    if (tbl) {
-        uint64_t* e = (uint64_t*)&((Struct_140f09490_unk10_el*)tbl)[(hash1 & (arCloneData->cloneMap.capacity - 1))];  // src: GUESS (medium)
-        if (((Struct_1414e9670_e*)e)->unk10) {
-            while (e[0] != keyLast) {
-                e = (uint64_t*)((Struct_1414e9670_e*)e)->unk10;
-                if (e == (uint64_t*)arCloneData->cloneMap.sentinel)
-                    return;
-            }
-            *(uint64_t*)&target->switchNode = ((Struct_1414e9670_e*)e)->unk08;
-        }
-    }
+    unsigned long long primaryLink;
+    if (FindClone_1414e9670(arCloneData, (unsigned long long)switchNode, primaryLink))
+        target->switchNode = (NiSwitchNode*)primaryLink;
 }
 
 // sub_1414e9d20  name: BSTreeNode::~BSTreeNode  // src: FNV_XBOX_PDB (vtable slot 0x0 of BSTreeNode, by order between named slots)

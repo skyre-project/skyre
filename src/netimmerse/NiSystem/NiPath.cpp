@@ -290,17 +290,20 @@ bool NiPath::IsRelative(char* path /* src: GUESS (high) */) {
 // sub_140ead950  name: NiPath::StripAbsoluteBase  // src: FO4_PDB (?StripAbsoluteBase@NiPath@@KAPEBDPEBD@Z, best candidate within its source file (tools: small pool), confidence: medium: score 13.4, 2.3 above the next one)
 // sub_140ead950: skip UNC / rooted / drive-letter prefix of a path, returning the remainder pointer.
 // static
+// body: MUDCRAB (unmapped/support/NiPath_ead950.cpp)
 char* NiPath::StripAbsoluteBase(char* path /* src: GUESS (high) */) {
     SKD_FN(140ead950);
-    char upper;  // src: GUESS (medium) uppercased first char, for drive-letter test
     if (!((int (*)(char*, const char*, unsigned))NiStrnicmp)(path, "\\\\", 2u))
         return crt_strchr_a97e0(path + 2, 0x5C) + 1;  // src: GUESS (low)
     if (!((int (*)(char*, const char*, unsigned))NiStrnicmp)(path, "\\", 1u))
         return path + 1;
-    upper = toupper(*path);
-    if (path[1] != 0x3A || (unsigned char)(upper - 0x41) > 0x19)
-        return path;  // src: GUESS (low)
-    if (path[2] == 0x5C)
-        return path + 3;
-    return path + 2;
+    // drive letter and colon, then one optional backslash
+    char drive = (char)toupper(path[0]);  // src: GUESS (medium) uppercased first char
+    if (path[1] == 0x3A && (unsigned char)(drive - 0x41) <= 0x19) {
+        path += 2;
+        if (*path == 0x5C)
+            return path + 1;
+        return path;
+    }
+    return path;  // src: GUESS (low)
 }

@@ -95,20 +95,21 @@ void* GFxValue::Construct_140575550() {
 
 // sub_1405b8130  name: GFxValue::SetNull  // src: GUESS (confidence: medium) (releases managed object via ObjectRelease when bit 6 set, then zeroes data and sets type to 2)
 // sub_1405b8130: if flag bit 6 of [a1+8] is set, release via sub_140cf6890; then reset [a1]=0, [a1+8]=2, [a1+0x10]=a2.
+namespace {
+// bit 6 of the flags word marks a managed payload that must be released first
+bool IsManaged_1405b8130(const GFxValue* value) {
+    return (value->Type & 0x40) != 0;
+}
+}
+// body: MUDCRAB (unmapped/support/FreeFunction_5b8130.cpp)
 void GFxValue::SetNull(char value /* src: GUESS (low) */) {
     SKD_FN(1405b8130);
-    unsigned flags = this->Type;  // src: GUESS (medium)
-    unsigned char releaseBit = (unsigned char)(flags >> 6) & 1;  // src: GUESS (medium)
-    if (releaseBit) {
-        // Bit 6 set: release the owned object before resetting the slot.
+    if (IsManaged_1405b8130(this)) {
         GFxValue_ObjectInterface_ObjectRelease(this->pObjectInterface, this, (*(int**)&this->Value));
         this->pObjectInterface = 0;
-        this->Type = 2;
-        *(char*)this->Value = value;
-    } else {
-        this->Type = 2;
-        *(char*)this->Value = value;
     }
+    this->Type = 2;
+    *(char*)this->Value = value;
 }
 
 // sub_14093cf80  name: GFxValue::SetString  // src: GUESS (confidence: medium) (releases managed payload via ObjectRelease when flag 0x40 set, then stores char* payload with type 4)

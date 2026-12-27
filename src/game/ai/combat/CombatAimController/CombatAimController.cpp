@@ -38,7 +38,7 @@ extern "C" float DAT_14331c45c;
 extern "C" float DAT_14331c460;
 extern "C" float DAT_14324430c;
 extern "C" char DAT_141944600[];
-extern "C" __int64 NiRefObject_dtor_54f30(NiRefObject*);  // 140854f30
+extern "C" __int64 NiRefObject_dtor_54f30(NiRefObject*) throw(...);  // 140854f30
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(unsigned* handle, char** out);  // 1402676c0
 extern "C" float Actor_GetAimHeading(char* self);  // 1406add10
 extern "C" float NiPoint3_GetUnclampedZAngleFromVector(float* p);  // 140edbe70
@@ -95,7 +95,7 @@ extern "C" float Actor_GetCachedScaledBoundExtent(char* self);  // 1406859f0
 extern "C" __m128 sincosf_a8050(float x);  // 1415a8050
 extern "C" float DAT_141b5be30;
 
-extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
+extern "C" void operator_delete_sized(void* block, unsigned int size) throw(...);  // 1415a743c
 namespace {
 struct Vec3 {
     uint32_t x;
@@ -337,19 +337,46 @@ void CombatAimController::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (medi
     AITimer_LoadGame(&this->updateTimer.startTime, stream);
 }
 
+namespace {
+// the base part of the destruction: the base vptr and the NiRefObject destructor
+struct DtorBase14080d490 {
+    ~DtorBase14080d490() {
+        *(void**)this = CombatAimControllerBase_vftable;
+        NiRefObject_dtor_54f30((NiRefObject*)this);
+    }
+};
+// the destructor body of CombatAimController; the base part runs after it
+struct DtorBody14080d490 : DtorBase14080d490 {
+    ~DtorBody14080d490() {
+        *(void**)this = CombatAimController_vftable;
+        CombatAimController* self = (CombatAimController*)this;
+        CombatController* owned = self->combatController;  // src: GUESS (low)
+        // Actor::RemoveCombatAimController detaches the controller before the base dtor runs
+        if (owned)
+            owned->RemoveAimController(self);  // src: GUESS (low)
+    }
+};
+}
+
+namespace {
+// frees the block of the object when the guard leaves scope; the destructor chain has already run
+struct BlockFree14080d490 {
+    CombatAimController* block;
+    ~BlockFree14080d490() {
+        operator_delete_sized(block, 0x48);
+    }
+};
+}
+
 // sub_14080d490  name: CombatAimController::`scalar deleting destructor'  // src: LE_MAP (??_GCombatAimController@@UAEPAXI@Z, matched by vtable slot 0x0 of CombatAimController)
 // CombatAimController deleting destructor: reset vptrs, release +0x28 member, base dtor, optional free(0x48).
+// body: MUDCRAB (skyrim/ai/combat/CombatAimController.cpp)
 CombatAimController* CombatAimController::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14080d490);
-    (*(void**)this) = CombatAimController_vftable;
-    CombatController* owned = this->combatController;  // src: GUESS (low)
-    // Actor::RemoveCombatAimController detaches the controller before the base dtor runs
-    if (owned)
-        owned->RemoveAimController(this);  // src: GUESS (low)
-    (*(void**)this) = CombatAimControllerBase_vftable;
-    NiRefObject_dtor_54f30(this);  // src: GUESS (low)
-    if (flags & 1)
-        operator_delete_sized(this, 0x48);
+    ((DtorBody14080d490*)this)->~DtorBody14080d490();
+    if (flags & 1) {
+        BlockFree14080d490 block = {this};
+    }
     return this;
 }
 

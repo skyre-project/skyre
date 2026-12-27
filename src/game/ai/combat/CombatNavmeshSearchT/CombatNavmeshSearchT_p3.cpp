@@ -943,40 +943,41 @@ long long CombatNavmeshSearchT::Destruct_140860940() {
     return self->Destruct_1404e91f0();
 }
 
+namespace {
+// takes the first node out of the first open bucket that is not empty (the buckets go from the cheapest nodes to the dearest)
+Struct_1404e8bd0_dequeued* TakeFirst_1404e8bd0(long long* buckets) {
+    Struct_1404e8bd0_dequeued* first = 0;
+    for (unsigned i = 0; i < 20; ++i) {
+        long long& bucket = buckets[i];
+        if (bucket) {
+            first = (Struct_1404e8bd0_dequeued*)bucket;
+            Struct_1404e8bd0_nextNode* next = (Struct_1404e8bd0_nextNode*)first->unk58;
+            if (next) {
+                next->unk50 = (long long)&bucket;
+                bucket = ((Struct_1404e8bd0_dequeued*)bucket)->unk58;
+            } else {
+                bucket = 0;
+            }
+            first->unk50 = 0;
+            first->unk58 = 0;
+            break;
+        }
+    }
+    return first;
+}
+}
+
 // sub_1404e8bd0  name: CombatNavmeshSearchT::ProcessNextSearch  // src: GUESS (confidence: low) (dequeues from 20 slot list heads, spins on sub_1404ea080 with Sleep1, then dispatches the node)
 // Thread-queue wait/dispatch: tags current thread, scans 20-slot list heads, spins with Sleep(1) until sub_1404ea080 completes, then dispatches.
+// body: MUDCRAB (skyrim_shared/pathfinding/PathSearch_4e5530.cpp)
 char CombatNavmeshSearchT::ProcessNextSearch(NavmeshPathResult* arg2 /* src: GUESS (low) */, Struct_1404f01e0* arg3 /* src: GUESS (low) */, char flag /* src: GUESS (low) */) {
     SKD_FN(1404e8bd0);
     CombatNavmeshSearch* self /* src: GUESS (low) */ = (CombatNavmeshSearch*)this;
     BSWin32TaskletManager* queueCtx = BSTaskletManager_QInstance();  // src: GUESS (low)
     DWORD threadId = GetCurrentThreadId();  // src: GUESS (medium)
-    char tagged = queueCtx->IsTaskletThread(threadId);  // src: GUESS (low)
-    Struct_1404e8bd0_dequeued* dequeued = 0;  // src: GUESS (medium)
-    self->isRunningInTasklet_158 = tagged;
-    unsigned slot = 0;  // src: GUESS (low)
-    long long* slotPtr = (long long*)&self->openNodeBuckets;  // src: GUESS (low)
-    while (!*slotPtr) {
-        ++slot;
-        ++slotPtr;
-        if (slot >= 0x14)
-            goto LABEL_9;
-    }
-    {
-        // unlink the first node from this slot's list
-        Struct_1404e8bd0_nextNode* nextNode = (Struct_1404e8bd0_nextNode*)((Struct_1404e8bd0_slotPtr*)(*slotPtr))->unk58;  // src: GUESS (medium)
-        dequeued = (Struct_1404e8bd0_dequeued*)*slotPtr;
-        long long newHead;  // src: GUESS (low)
-        if (nextNode) {
-            nextNode->unk50 = (long long)slotPtr;
-            newHead = ((Struct_1404e8bd0_slotPtr*)(*slotPtr))->unk58;
-        } else {
-            newHead = 0;
-        }
-        *slotPtr = newHead;
-        dequeued->unk50 = 0;
-        dequeued->unk58 = 0;
-    }
-LABEL_9:
+    self->isRunningInTasklet_158 = queueCtx->IsTaskletThread(threadId);
+
+    Struct_1404e8bd0_dequeued* dequeued = TakeFirst_1404e8bd0((long long*)&self->openNodeBuckets);
     self->lastSearchedNode = (long long)dequeued;
     unsigned spinCount = 0;  // src: GUESS (medium)
     self->bestNodeSoFar = (long long)dequeued;
@@ -991,19 +992,22 @@ LABEL_9:
             }
         }
     } while (!done);
-    NavMeshSearchNode* pending = (NavMeshSearchNode*)self->lastSearchedNode;  // src: GUESS (low) [retyped pending -> NavMeshSearchNode: GUESS (confidence: low), read off the code]
-    char result;  // src: GUESS (low)
-    if (pending) {
-        result = 1;
+
+    // the goal is the node taken from the open list; without one, the best node so far is used only when the caller accepts a partial path
+    NavMeshSearchNode* last;
+    char reachedGoal;  // src: GUESS (low)
+    if (self->lastSearchedNode) {
+        last = (NavMeshSearchNode*)self->lastSearchedNode;
+        reachedGoal = 1;
+    } else if (flag) {
+        last = (NavMeshSearchNode*)self->bestNodeSoFar;
+        reachedGoal = 0;
     } else {
-        if (!flag)
-            return 0;
-        pending = (NavMeshSearchNode*)self->bestNodeSoFar;
-        result = 0;
+        return 0;
     }
-    if (pending)
-        CombatNavmeshSearchT_FlattenHitList(self, pending, arg2, arg3);
-    return result;
+    if (last)
+        CombatNavmeshSearchT_FlattenHitList(self, last, arg2, arg3);
+    return reachedGoal;
 }
 
 // sub_1404e9880  name: CombatNavmeshSearchT::UpdateOrAddNode  // src: GUESS (confidence: medium) (hashes key, finds existing node and lowers priority if smaller, else allocates and inserts a new nod)

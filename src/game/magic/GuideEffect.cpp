@@ -156,10 +156,10 @@ struct RefGuard_1405c8160 {
     }
 };
 }
-extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
-extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
-extern "C" void BSTArrayHeapAllocator_dtor(void* self);  // 140ce0f30
-extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
+extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder) throw(...);  // 140ce0ed0
+extern "C" void BSTArrayBase_dtor_e0ca0(void* self) throw(...);  // 140ce0ca0
+extern "C" void BSTArrayHeapAllocator_dtor(void* self) throw(...);  // 140ce0f30
+extern "C" void operator_delete_sized(void* block, unsigned int size) throw(...);  // 1415a743c
 extern "C" char DAT_1417e1408[];
 extern "C" char DAT_1417e16e8[];
 extern "C" float DAT_1417e2820;
@@ -424,21 +424,30 @@ void GuideEffect::Finish() {
     }
 }
 
+namespace {
+// the hazard array's destructor, as BSTArray::~BSTArray: free the block if there is one, then the size and the heap part
+struct HazardArrayDtor_1405c8210 {
+    GuideEffect* owner;
+    ~HazardArrayDtor_1405c8210() {
+        if (owner->hazards.data) {
+            BSTArrayHeapAllocator_Deallocate((void**)&owner->hazards);
+            owner->hazards.size = 0;
+        }
+        BSTArrayBase_dtor_e0ca0(&owner->hazards.size);
+        BSTArrayHeapAllocator_dtor(&owner->hazards);
+    }
+};
+}
+
 // sub_1405c8210  name: GuideEffect::~GuideEffect  // src: COMMONLIB (vtable slot 0x13: virtual ~GuideEffect())
 // sub_1405c8210: reset sub-objects at +0xA0/+0xB0, call sub_1405bccd0, optionally free via sub_1415a743c(this,0xB8).
-GuideEffect* GuideEffect::DeletingDtor(unsigned int freeMemory /* src: GUESS (medium) */) {
+// body: MUDCRAB (skyrim/magic/GuideEffect_5c8210.cpp)
+GuideEffect* GuideEffect::DeletingDtor(unsigned int freeMemory /* src: GUESS (medium) */) noexcept {
     SKD_FN(1405c8210);
-    Opaque_1405c8210_subobjB0* subobjB0;  // src: GUESS (low)
-    // hazards array is released first; its size is zeroed before the B0 sub-object reset
-    if (this->hazards.data) {
-        BSTArrayHeapAllocator_Deallocate((void**)&this->hazards);
-        subobjB0 = (Opaque_1405c8210_subobjB0*)&this->hazards.size;
-        this->hazards.size = 0;
-    } else {
-        subobjB0 = (Opaque_1405c8210_subobjB0*)&this->hazards.size;
+    {
+        // the hazard array is torn down first, before the base destructor runs
+        HazardArrayDtor_1405c8210 hazardArray{this};
     }
-    BSTArrayBase_dtor_e0ca0(subobjB0);
-    BSTArrayHeapAllocator_dtor(&this->hazards);
     this->Destruct_1405bccd0();
     if (freeMemory & 1)
         operator_delete_sized(this, 0xb8);

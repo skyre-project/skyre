@@ -274,7 +274,7 @@ unsigned long long BSResource__CacheDrive__Task::WaitForFlag() {
 
 // sub_140edabc0  name: BSResource::CacheDrive::Task::`scalar deleting destructor'  // src: FO4_PDB (BSResource::CacheDrive::Task::`scalar deleting destructor', vtable sim 0.73)
 // sub_140edabc0: CacheDrive::Task ctor; sets vtable, inits base at +0x10, optional delete (flags&1, size 0x40)
-BSResource__CacheDrive__Task* BSResource__CacheDrive__Task::Destruct_140edabc0(char flags /* src: GUESS (high) */) {
+BSResource__CacheDrive__Task* BSResource__CacheDrive__Task::Destruct_140edabc0(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(140edabc0);
     *(void**)this = BSResource_CacheDrive_Task_vftable;
     BSTArray_dtor_da790(&this->ops);
@@ -433,33 +433,34 @@ void BSResource__CacheDrive__Task::OnValid(void* opRef__p, void* location__p) {
 // sub_140ed9b20  name: BSResource::CacheDrive::Task::SetDestStreamSize  // src: FO4_PDB (BSResource::CacheDrive::Task::SetDestStreamSize, tufill sim 0.95)
 // sub_140ed9b20: set flag 0x8 on object, run vfunc sequence, clear flags 0x0E on failure, release via vfunc +0x10.
 // static
+// body: MUDCRAB (unmapped/support/FreeFunction_ed9b20.cpp)
 int BSResource__CacheDrive__Task::SetDestStreamSize(void* objRef__p, long long arg /* src: GUESS (low) */) {
     SKD_FN(140ed9b20);
     Struct_140ed9b20_objRef* objRef /* src: GUESS (medium) */ = (Struct_140ed9b20_objRef*)objRef__p;
     long long outVal = 0;  // src: GUESS (medium) out-param for the vfunc calls
     Struct_140ed9b20_obj* obj = objRef->unk00;  // src: GUESS (medium) object whose flags word is at +0x10
-    _m_prefetchw(&obj->unk10);
-    long oldFlags;  // src: GUESS (medium) flags value read before the CAS
-    // Atomically set bit 0x8 in the flags word.
+
+    // Set the active bit (0x8) before beginning; preserve concurrent flag changes.
+    long previous;  // src: GUESS (medium) flags value read before the CAS
     do {
-        oldFlags = obj->unk10;
-    } while (oldFlags != _InterlockedCompareExchange((volatile long*)&obj->unk10, oldFlags | 8, oldFlags));
+        previous = obj->unk10;
+    } while (_InterlockedCompareExchange((volatile long*)&obj->unk10, previous | 8, previous) != previous);
+
     int status = (*(int (**)(void*))((Struct_140ed9b20_unk00*)obj->unk00)->unk08)(obj);  // src: GUESS (medium) initial vfunc check
     if (!status) {
-        int err = (*(int (**)(void*, long long, long long, long long*))(*(char**)objRef->unk00 + 0x40))(objRef->unk00, arg, 0, &outVal);  // src: GUESS (medium) first step
-        if (err ||
-            (err = (*(int (**)(void*))(*(char**)objRef->unk00 + 0x48))(objRef->unk00)) != 0 ||  // second step
-            (status = (*(int (**)(void*, long long, long long, long long*))(*(char**)objRef->unk00 + 0x40))(objRef->unk00, 0, 0, &outVal),  // third step
-             (err = status) != 0)) {
-            Struct_140ed9b20_obj* obj2 = objRef->unk00;  // src: GUESS (medium) same object, re-fetched for cleanup
-            _m_prefetchw(&obj2->unk10);
-            long newFlags;  // src: GUESS (medium) flags value read before the cleanup CAS
-            // On failure, clear flag bits 0x0E in the flags word.
+        status = (*(int (**)(void*, long long, long long, long long*))(*(char**)objRef->unk00 + 0x40))(objRef->unk00, arg, 0, &outVal);  // src: GUESS (medium) first step
+        if (!status)
+            status = (*(int (**)(void*))(*(char**)objRef->unk00 + 0x48))(objRef->unk00);  // second step
+        if (!status)
+            status = (*(int (**)(void*, long long, long long, long long*))(*(char**)objRef->unk00 + 0x40))(objRef->unk00, 0, 0, &outVal);  // third step
+        if (status) {
+            // On failure, clear flag bits 0x0E in the flags word; preserve unrelated concurrent updates.
+            Struct_140ed9b20_obj* cleanup = objRef->unk00;  // src: GUESS (medium) same object, re-fetched for cleanup
+            long current;
             do {
-                newFlags = obj2->unk10;
-            } while (newFlags != _InterlockedCompareExchange((volatile long*)&obj2->unk10, newFlags & 0xFFFFFFF1, newFlags));
-            (*(void (**)(void*))((Struct_140ed9b20_unk00_2*)obj2->unk00)->unk10)(obj2);  // release via vfunc +0x10
-            return err;  // src: GUESS (low)
+                current = cleanup->unk10;
+            } while (_InterlockedCompareExchange((volatile long*)&cleanup->unk10, current & ~14L, current) != current);
+            (*(void (**)(void*))((Struct_140ed9b20_unk00_2*)cleanup->unk00)->unk10)(cleanup);  // release via vfunc +0x10
         }
     }
     return status;  // src: GUESS (low)

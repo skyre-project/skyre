@@ -55,11 +55,11 @@ extern "C" float DAT_14331c458;
 extern "C" float DAT_14331c45c;
 extern "C" float DAT_14331c460;
 extern "C" char DAT_14324fe48[];
-extern "C" void IMovementInterface_dtor_15fa0(void** a);  // 141215fa0
+extern "C" void IMovementInterface_dtor_15fa0(void** a) throw(...);  // 141215fa0
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(unsigned* handle, char** out);  // 1402676c0
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned key);  // 1401e5860
 extern "C" unsigned* Actor_GetActorHandle(char* obj, unsigned* out);  // 140687400
-extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
+extern "C" void operator_delete_sized(void* block, unsigned int size) throw(...);  // 1415a743c
 namespace {
 // Struct_1407a8610_a1_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407a8610_a1_2 {
@@ -185,21 +185,33 @@ long long MovementPlannerAgentKeepOffset::LoadGame(PathingStreamLoadGame* reader
     return ((long long (*)(void*, char*))(*(PathingStreamLoadGame_vtbl**)(reader))->DoRead_1)(reader, (char*)&this->followRadius);
 }
 
-// sub_1407a8de0  name: MovementPlannerAgentKeepOffset::`scalar deleting destructor'  // src: LE_MAP (??_GMovementPlannerAgentKeepOffset@@UAEPAXI@Z, matched by vtable slot 0x0 of MovementPlannerAgentKeepOffset)
-// MovementPlannerAgentKeepOffset deleting dtor (vptrs, release +0x28, base dtors, optional delete 0x60)
-MovementPlannerAgentKeepOffset* MovementPlannerAgentKeepOffset::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) {
-    SKD_FN(1407a8de0);
-    // primary vptr, then the IMovementPlannerAgent and IMovementSetKeepOffsetFromActor vptrs
-    (*(void**)this) = MovementPlannerAgentKeepOffset_vftable;
-    this->__vftable_IMovementPlannerAgent_ = MovementPlannerAgentKeepOffset_vftable_IMovementPlannerAgent;
-    (*(void**)&static_cast<IMovementSetKeepOffsetFromActor&>(*this)) = MovementPlannerAgentKeepOffset_vftable_IMovementSetKeepOffsetFromActor;
-    MovementControllerAI* iface = (MovementControllerAI*)this->movementController;  // src: GUESS (low)
-    if (iface) {
-        ((void (*)(void*, void*))(*(MovementControllerAI_vtbl**)iface)->UnregisterInterface)(iface, IMovementSetKeepOffsetFromActor_TypeString);
-        this->movementController = 0;
+namespace {
+// the class destructor body, run by the deleting destructor on the object itself:
+// vptrs, interface unregister, interface dtor, base dtor
+struct DtorBody1407a8de0 {
+    ~DtorBody1407a8de0() {
+        MovementPlannerAgentKeepOffset* self = (MovementPlannerAgentKeepOffset*)this;
+        // primary vptr, then the IMovementPlannerAgent and IMovementSetKeepOffsetFromActor vptrs
+        (*(void**)self) = MovementPlannerAgentKeepOffset_vftable;
+        self->__vftable_IMovementPlannerAgent_ = MovementPlannerAgentKeepOffset_vftable_IMovementPlannerAgent;
+        (*(void**)&static_cast<IMovementSetKeepOffsetFromActor&>(*self)) = MovementPlannerAgentKeepOffset_vftable_IMovementSetKeepOffsetFromActor;
+        MovementControllerAI* iface = (MovementControllerAI*)self->movementController;  // src: GUESS (low)
+        if (iface) {
+            ((void (*)(void*, void*))(*(MovementControllerAI_vtbl**)iface)->UnregisterInterface)(iface, IMovementSetKeepOffsetFromActor_TypeString);
+            self->movementController = 0;
+        }
+        IMovementInterface_dtor_15fa0((void**)self + 4);
+        self->Destruct();
     }
-    IMovementInterface_dtor_15fa0((void**)this + 4);
-    this->Destruct();
+};
+}
+
+// sub_1407a8de0  name: MovementPlannerAgentKeepOffset::`scalar deleting destructor'  // src: LE_MAP (??_GMovementPlannerAgentKeepOffset@@UAEPAXI@Z, matched by vtable slot 0x0 of MovementPlannerAgentKeepOffset)
+// MovementPlannerAgentKeepOffset deleting dtor: the class destructor body on this, then optional sized delete 0x60.
+// body: MUDCRAB (unmapped/support/MovementPlannerAgentKeepOffset_7a8de0.cpp)
+MovementPlannerAgentKeepOffset* MovementPlannerAgentKeepOffset::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) noexcept {
+    SKD_FN(1407a8de0);
+    ((DtorBody1407a8de0*)this)->~DtorBody1407a8de0();
     if ((deleteFlags & 1) != 0)
         operator_delete_sized(this, 0x60);
     return this;

@@ -6,30 +6,57 @@ extern "C" void BSFixedString_Release(void*);  // 140eb1100: BSFixedString::Rele
 extern "C" void* BSFixedString_assign_b11e0(void*, void*);  // 140eb11e0: BSFixedString::operator=
 extern "C" void* BSFixedString_ctor_b1040(void*, void*);  // 140eb1040
 
-extern "C" unsigned* sub_1414a2080(unsigned* dst /* src: GUESS (high) */, unsigned* src /* src: GUESS (high) */) {
-    unsigned oldTag = *dst;  // src: GUESS (high) -- tag held before overwrite
-    s64 newTag = (int)*src;  // src: GUESS (high) -- tag being copied in [retyped newTag -> s64: GUESS (confidence: low), read off the code]
-    *dst = newTag;
-    switch (newTag) {
-    case 0:
-    case 3:
-    case 4:
-    case 5:
-    case 6:
-    case 7:
-        // plain payload; the old slot only needs release if it was a string tag
-        if (oldTag - 1 <= 1) BSFixedString_Release(dst + 1);
-        dst[1] = src[1];
-        break;
+namespace {
+// the 12-byte tagged value as the code sees it: a signed tag, then the payload (a BSFixedString for tags 1 and 2)
+struct UnlinkedValue_14a2080 {
+    int kind;
+    unsigned payload;
+};
+}
+
+// body: MUDCRAB (unmapped/support/FreeFunction_14a2080.cpp)
+extern "C" UnlinkedValue_14a2080* sub_1414a2080(UnlinkedValue_14a2080* dst /* src: GUESS (high) */, UnlinkedValue_14a2080* src /* src: GUESS (high) */) {
+    const int previous = dst->kind;  // src: GUESS (high) -- tag held before overwrite
+    dst->kind = src->kind;
+    switch (dst->kind) {
     case 1:
     case 2:
-        // string tags: assign-copy the refcounted BSFixedString
-        if (oldTag - 1 <= 1)
-            BSFixedString_assign_b11e0(dst + 1, src + 1);
+        // string tags: assign over a live string, otherwise copy-construct it
+        if (previous == 1 || previous == 2)
+            BSFixedString_assign_b11e0(&dst->payload, &src->payload);
         else
-            BSFixedString_ctor_b1040(dst + 1, src + 1);
+            BSFixedString_ctor_b1040(&dst->payload, &src->payload);
         break;
-    default:
+    case 0:
+        // plain payload: release the old string first if it held one
+        if (previous == 1 || previous == 2)
+            BSFixedString_Release(&dst->payload);
+        dst->payload = src->payload;
+        break;
+    case 3:
+        if (previous == 1 || previous == 2)
+            BSFixedString_Release(&dst->payload);
+        dst->payload = src->payload;
+        break;
+    case 4:
+        if (previous == 1 || previous == 2)
+            BSFixedString_Release(&dst->payload);
+        dst->payload = src->payload;
+        break;
+    case 5:
+        if (previous == 1 || previous == 2)
+            BSFixedString_Release(&dst->payload);
+        dst->payload = src->payload;
+        break;
+    case 6:
+        if (previous == 1 || previous == 2)
+            BSFixedString_Release(&dst->payload);
+        dst->payload = src->payload;
+        break;
+    case 7:
+        if (previous == 1 || previous == 2)
+            BSFixedString_Release(&dst->payload);
+        dst->payload = src->payload;
         break;
     }
     return dst;

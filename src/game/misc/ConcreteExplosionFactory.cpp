@@ -26,7 +26,7 @@ extern "C" void Explosion_ReleaseMembers(void*);  // 1407e4090
 extern "C" void sub_14064c650(void*);
 extern "C" void BSTArrayHeapAllocator_dtor(void*);  // 140ce0f30
 extern "C" void sub_1402855f0(void*);
-extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
+extern "C" void operator_delete_sized(void* block, unsigned int size) throw(...);  // 1415a743c
 // sized operator delete
 namespace {
 
@@ -150,8 +150,8 @@ struct ChainExplosionObj : BasePart {
 };
 
 }
-extern "C" void IExplosionFactory_UnregisterFactory(bool a);  // 1407e35d0
-extern "C" void IExplosionFactory_dtor_e3530(void** a);  // 1407e3530
+extern "C" void IExplosionFactory_UnregisterFactory(bool a) throw(...);  // 1407e35d0
+extern "C" void IExplosionFactory_dtor_e3530(void** a) throw(...);  // 1407e3530
 extern "C" char DAT_14190de90[];
 namespace {
 struct Guard {
@@ -171,20 +171,31 @@ void* ConcreteExplosionFactory::Create(char* arData /* name src: FO4_PDB */) {
     return new ChainExplosionObj(arData);
 }
 
-// sub_14064b310  name: ConcreteExplosionFactory<ChainExplosion,1>::`scalar deleting destructor'  // src: LE_MAP (??_G?$ConcreteExplosionFactory@VChainExplosion@@$00@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$ConcreteExplosionFactory@VChainExplosion@@$00)
-// ConcreteExplosionFactory<ChainExplosion,1> scalar deleting dtor: sets vptr, base dtor, optional delete(this,8).
-ConcreteExplosionFactory* ConcreteExplosionFactory::DeletingDtor_ChainExplosion(unsigned int deleteFlags /* src: GUESS (medium) */) {
-    SKD_FN(14064b310);
-    try {
-        *((void**)this) = ConcreteExplosionFactory_ChainExplosion_1_vftable;
-        IExplosionFactory_UnregisterFactory(true);
+namespace {
+// base part of the teardown: the IExplosionFactory base destructor on the same object
+struct DtorBase_14064b310 {
+    ~DtorBase_14064b310() throw(...) {
         IExplosionFactory_dtor_e3530((void**)this);
-        // bit 0 of the flags selects deleting (heap free) behaviour
-        if (deleteFlags & 1)
-            operator_delete_sized(this, 8);
-    } catch (...) {
-        throw;
     }
+};
+// derived part: unregisters the factory first, then the base part runs
+struct DtorBody_14064b310 : DtorBase_14064b310 {
+    ~DtorBody_14064b310() throw(...) {
+        IExplosionFactory_UnregisterFactory(true);
+    }
+};
+}
+
+// sub_14064b310  name: ConcreteExplosionFactory<ChainExplosion,1>::`scalar deleting destructor'  // src: LE_MAP (??_G?$ConcreteExplosionFactory@VChainExplosion@@$00@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$ConcreteExplosionFactory@VChainExplosion@@$00)
+// body: MUDCRAB (unmapped/support/ConcreteExplosionFactory_ChainExplosion_1__64b310.cpp)
+// ConcreteExplosionFactory<ChainExplosion,1> scalar deleting dtor: sets vptr, base dtor, optional delete(this,8).
+ConcreteExplosionFactory* ConcreteExplosionFactory::DeletingDtor_ChainExplosion(unsigned int deleteFlags /* src: GUESS (medium) */) noexcept {
+    SKD_FN(14064b310);
+    *((void**)this) = ConcreteExplosionFactory_ChainExplosion_1_vftable;
+    ((DtorBody_14064b310*)this)->~DtorBody_14064b310();
+    // bit 0 of the flags selects deleting (heap free) behaviour
+    if (deleteFlags & 1)
+        operator_delete_sized(this, 8);
     return this;
 }
 

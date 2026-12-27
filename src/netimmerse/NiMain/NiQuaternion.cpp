@@ -372,20 +372,17 @@ char* NiQuaternion::Exp(char* q /* src: GUESS (high) */, const float* v /* src: 
 
 // sub_140549fa0  name: NiQuaternion::operator*=  // src: LE_MAP (??XNiQuaternion@@QAEAAV0@ABV0@@Z, best candidate within its source file (tools: small pool), confidence: medium: score 9.5, 4.7 above the next one)
 // Quaternion multiply in place: a1 = a1 * a2 (4 floats each), returns a1.
-float* NiQuaternion::sub_140549fa0(float* rhs /* src: GUESS (high) */) {
+// body: MUDCRAB (unmapped/support/Rotation_549fa0.cpp)
+float* NiQuaternion::sub_140549fa0(const NiQuaternion& rhs /* src: GUESS (high) */) {
     SKD_FN(140549fa0);
-    float rhsZ = rhs[2];  // src: GUESS (medium)
-    float lhsW = ((float*)this)[3];  // src: GUESS (medium)
-    float lhsX = ((float*)this)[0];  // src: GUESS (medium)
-    float rhsX = rhs[0];  // src: GUESS (medium)
-    float lhsZ = ((float*)this)[2];  // src: GUESS (medium)
-    float rhsW = rhs[3];  // src: GUESS (medium)
-    float rhsY = rhs[1];  // src: GUESS (medium)
-    float lhsY = ((float*)this)[1];  // src: GUESS (medium)
-    float dotTerm = (lhsY * rhs[0]) + (rhsY * ((float*)this)[0]);  // src: GUESS (low)
-    ((float*)this)[0] = ((((((float*)this)[0] * rhs[0]) - (rhsY * lhsY)) - (rhsZ * lhsZ)) - (lhsW * rhsW));
-    ((float*)this)[1] = (dotTerm + (lhsZ * rhsW)) - (lhsW * rhsZ);
-    ((float*)this)[2] = (((lhsZ * rhsX) + (rhsZ * lhsX)) + (lhsW * rhsY)) - (lhsY * rhsW);
-    ((float*)this)[3] = (((rhsW * lhsX) + (lhsW * rhsX)) + (lhsY * rhsZ)) - (lhsZ * rhsY);
-    return ((float*)this);  // src: GUESS (low)
+    // all four parts are computed before any is stored
+    const float newW = w * rhs.w - x * rhs.x - y * rhs.y - z * rhs.z;
+    const float newX = w * rhs.x + rhs.w * x + y * rhs.z - z * rhs.y;
+    const float newY = w * rhs.y + y * rhs.w + z * rhs.x - rhs.z * x;
+    const float newZ = w * rhs.z + z * rhs.w + rhs.y * x - y * rhs.x;
+    w = newW;
+    x = newX;
+    y = newY;
+    z = newZ;
+    return (float*)this;  // src: GUESS (low)
 }

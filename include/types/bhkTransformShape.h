@@ -132,7 +132,7 @@ struct bhkTransformShape : public bhkShape {
     SKD_METHOD long long CopyMembers(bhkTransformShape* extra /* src: GUESS (low) */, char* scaleSource /* src: GUESS (medium) */); // sub_1410b3fa0
     SKD_METHOD char ForwardQueryToChildShape(float* query /* src: GUESS (low) */); // sub_1410b4050
     SKD_METHOD void UpdateReferencedObjectRef(bool acquire /* src: GUESS (medium) */); // sub_1410b4160
-    SKD_METHOD bhkTransformShape* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1410b4460
+    SKD_METHOD bhkTransformShape* DeletingDtor(unsigned int flags /* src: GUESS (medium) */) noexcept;       // sub_1410b4460
     static SKD_METHOD void** Create_1410b4330();        // sub_1410b4330
     SKD_METHOD void* GetTransform_1410b4230(Struct_1410b4230* out /* src: GUESS (medium) */); // sub_1410b4230
 };

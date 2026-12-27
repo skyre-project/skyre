@@ -72,28 +72,30 @@ void CombatPathT_WeightedMultiGoal_Refs::SaveGame_1408eb330(BGSSaveGameBuffer* b
 }
 // sub_1408eb370  name: CombatPathT<CombatPathRequestWeightedMultiGoal,CombatPathDestinationRefs>::LoadGame  // src: LE_MAP (?LoadGame@?$CombatPathT@VCombatPathRequestWeightedMultiGoal@@VCombatPathDestinationRefs@@@@UAEXPAVBGSLoadGameBuffer@@@Z, matched by vtable slot 0x4 of ?$CombatPathT@VCombatPathRequestWeightedMultiGoal@@VCombatPathDestinationRefs@@)
 // sub_1408eb370: calls 9df0, da930(a1+0x38), dc7e0(a1+0x58); if a1->+0x14 == 6 calls 8fd0(a1)
-long long CombatPathT_WeightedMultiGoal_Refs::LoadGame_1408eb370(BGSLoadGameBuffer* reader /* src: GUESS (low) */) {
+// body: MUDCRAB (unmapped/support/Function_8eb370.cpp)
+void CombatPathT_WeightedMultiGoal_Refs::LoadGame_1408eb370(BGSLoadGameBuffer* reader /* src: GUESS (low) */) {
     SKD_FN(1408eb370);
     ((CombatPath*)this)->CombatPath::LoadGame(reader);
     sub_1408da930(&this->request, reader);
-    s64 result = ((long long (*)(void* self, BGSLoadGameBuffer* r))CombatPathDestinationRefs_LoadGame)(&this->destination, reader);  // src: GUESS (high)
+    CombatPathDestinationRefs_LoadGame((char*)&this->destination, reader);
     if ((int)this->state == 6)
         CombatPath_Queue((CombatPath*)this);
-    return result;
 }
 // sub_1408eb3c0  name: CombatPathT<CombatPathRequestWeightedMultiGoal,CombatPathDestinationRefs>::UpdateDestination  // src: LE_MAP (?UpdateDestination@?$CombatPathT@VCombatPathRequestWeightedMultiGoal@@VCombatPathDestinationRefs@@@@MAEXXZ, matched by vtable slot 0x6 of ?$CombatPathT@VCombatPathRequestWeightedMultiGoal@@VCombatPathDestinationRefs@@)
 // sub_1408eb3c0: dispatch on sub_1408dc4d0 result; sets state=5 or runs cleanup/teardown
+// body: MUDCRAB (skyrim/ai/combat/TargetedPath_85e850.cpp)
 void CombatPathT_WeightedMultiGoal_Refs::UpdateState() {
     SKD_FN(1408eb3c0);
     int caseIndex = CombatPathDestinationRefs_Update((char*)this + 0x58, this) - 1;  // src: GUESS (medium)
-    if (caseIndex == 0) {
+    switch (caseIndex) {
+    case 0:
         *(int*)((char*)this + 0x14) = 5;
-        return;
-    }
-    if (caseIndex == 1) {
+        break;
+    case 1:
         // Cleanup, then CombatPath::Start per the known callee name.
         sub_1408da4d0(this);
         ((CombatPath*)this)->Start();
+        break;
     }
 }
 // sub_1408eb440  name: CombatPathT<CombatPathRequestWeightedMultiGoal,CombatPathDestinationRefs>::QueueRequest  // src: LE_MAP (by vtable slot, confidence: high: slot 0xa of CombatPath; the LE vtable of the same class and base has the same number of slots (13) and this function there)

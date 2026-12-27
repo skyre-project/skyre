@@ -20,21 +20,19 @@ extern "C" unsigned long long* MemoryManager_AutoScrapBuffer_ctor(void* out, uns
 }
 
 // sub_1414d7230  name: BSScript::UnlinkedTypes::InstructionStream::InstructionStream  // src: FO4_PDB (order: between 1414d71e0 and 1414d7400; bytes alike, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 152, here 154)
+// body: MUDCRAB (unmapped/support/Container_14d7230.cpp)
 char* BSScript__UnlinkedTypes__InstructionStream::InstructionStream(unsigned count /* src: GUESS (high) */) {
     SKD_FN(1414d7230);
-    BSScript__UnlinkedTypes__InstructionStream* self /* src: GUESS (high) */ = this;
-    u64 count64 = count;  // src: GUESS (medium) widened copy used for byte size
     if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    self->scrapHeap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, 0);
-    self->numInstructions = count64;
-    (*(unsigned long long*)&self->numArguments) = 0;
-    self->memberVarBitCount = 0;
-    MemoryManager_AutoScrapBuffer_ctor(&self->scrapBuffer, count64 * 12, 8);
-    char* slotBuf = (char*)self->scrapBuffer;  // src: GUESS (medium) slot buffer just allocated at +0x18
-    self->baseIntruction = slotBuf;
-    self->currentInstruction = slotBuf;
-    self->head = 0;
-    self->tail = &self->head;
-    self->current = 0;
-    return (char*)self;
+    scrapHeap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, 0);
+    numInstructions = count;
+    (*(unsigned long long*)&numArguments) = 0;
+    memberVarBitCount = 0;
+    MemoryManager_AutoScrapBuffer_ctor(&scrapBuffer, static_cast<unsigned long long>(count) * 12, 8);
+    baseIntruction = scrapBuffer;
+    currentInstruction = scrapBuffer;
+    head = 0;
+    tail = &head;
+    current = 0;
+    return (char*)this;
 }

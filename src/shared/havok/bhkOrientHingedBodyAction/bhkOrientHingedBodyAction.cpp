@@ -61,7 +61,7 @@ struct TagScope {
     ~TagScope() { *(int*)slot = old; }
 };
 }
-extern "C" void bhkUnaryAction_dtor_90bb0(bhkUnaryAction* self);  // 141090bb0
+extern "C" void bhkUnaryAction_dtor_90bb0(bhkUnaryAction* self) throw(...);  // 141090bb0
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
@@ -122,7 +122,7 @@ struct TagScope_1410c0570 {
 }
 extern "C" __int64 bhkUnaryAction_LoadBinary(bhkUnaryAction* a1, NiStream* a2);  // 141090a30
 extern "C" long long bhkUnaryAction_SaveBinary(bhkUnaryAction* self /* src: GUESS (medium) */, NiStream* ctx /* src: GUESS (low) */);  // 141090af0
-extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
+extern "C" void operator_delete_sized(void*, unsigned long long) throw(...);  // 1415a743c
 struct MemoryManager;
 // 140cde250
 namespace {
@@ -237,15 +237,14 @@ void bhkOrientHingedBodyAction::KillCinfo(bool doFree /* src: GUESS (medium) */)
 }
 
 // sub_1410c0710  name: bhkOrientHingedBodyAction::LoadBinary  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x18 of NiObject; 196 of 201 other sourced functions in this slot have the name)
-__int64 bhkOrientHingedBodyAction::LoadBinary_1410c0710(NiStream* stream /* src: GUESS (medium) */) {
+// body: MUDCRAB (unmapped/support/Obj10c0710.cpp)
+void bhkOrientHingedBodyAction::LoadBinary_1410c0710(NiStream* stream /* src: GUESS (medium) */) {
     SKD_FN(1410c0710);
-    __int64 ret;  // src: GUESS (medium)
-    unsigned int* words;  // src: GUESS (medium)
     char tmp;  // src: GUESS (low)
-    ret = bhkUnaryAction_LoadBinary(this, stream);  // src: GUESS (low)
+    bhkUnaryAction_LoadBinary(this, stream);
     // swap the big-endian words unless the stream flag at 0x20D is set to 1
     if (stream->sourceIsLittleEndian != 1) {
-        words = (unsigned int*)this->CreateCinfo((bool*)&tmp);
+        unsigned int* words = (unsigned int*)this->CreateCinfo((bool*)&tmp);
         words[4] = _byteswap_ulong(words[4]);
         words[5] = _byteswap_ulong(words[5]);
         words[6] = _byteswap_ulong(words[6]);
@@ -255,11 +254,8 @@ __int64 bhkOrientHingedBodyAction::LoadBinary_1410c0710(NiStream* stream /* src:
         words[10] = _byteswap_ulong(words[10]);
         words[11] = _byteswap_ulong(words[11]);
         words[12] = _byteswap_ulong(words[12]);
-        unsigned int w = _byteswap_ulong(words[13]);  // src: GUESS (low)
-        words[13] = w;
-        ret = w;
+        words[13] = _byteswap_ulong(words[13]);
     }
-    return ret;  // src: GUESS (low)
 }
 
 // sub_1410c07b0  name: bhkOrientHingedBodyAction::SaveBinary  // src: FNV_XBOX_PDB (vtable slot 0x1b of bhkOrientHingedBodyAction, by order between named slots)
@@ -301,15 +297,28 @@ long long bhkOrientHingedBodyAction::SaveBinary_1410c07b0(NiStream* ctx /* src: 
     return ret;  // src: GUESS (low)
 }
 
+namespace {
+// installs this class's vtable when the scope opens; the instance count drops when it closes, after Kill
+struct DtorScope1410c09e0 {
+    DtorScope1410c09e0(void* self) {
+        *(void**)self = bhkOrientHingedBodyAction_vftable;
+    }
+    ~DtorScope1410c09e0() {
+        --g_bhkOrientHingedBodyAction_count;
+    }
+};
+}
+
 // sub_1410c09e0  name: bhkOrientHingedBodyAction::~bhkOrientHingedBodyAction  // src: FNV_XBOX_PDB (vtable slot 0x0 of bhkOrientHingedBodyAction, by order between named slots)
 // sub_1410c09e0: bhkOrientHingedBodyAction scalar deleting dtor (vtable set, base dtor, counter--, optional delete of 0x20 bytes)
-bhkOrientHingedBodyAction* bhkOrientHingedBodyAction::DeletingDtor(int flags /* src: GUESS (medium) */) {
+// body: MUDCRAB (unmapped/support/BhkOrientHingedBodyAction_10c09e0.cpp)
+bhkOrientHingedBodyAction* bhkOrientHingedBodyAction::DeletingDtor(int flags /* src: GUESS (medium) */) noexcept {
     SKD_FN(1410c09e0);
-    // reset the vtable to this class before running the base dtor
-    (*(void**)this) = bhkOrientHingedBodyAction_vftable;
-    this->bhkSerializable::Kill();
-    --g_bhkOrientHingedBodyAction_count;
-    bhkUnaryAction_dtor_90bb0(this);
+    {
+        DtorScope1410c09e0 scope(this);
+        ((bhkSerializable*)this)->bhkSerializable::Kill();
+    }
+    bhkUnaryAction_dtor_90bb0((bhkUnaryAction*)this);
     // bit 0 of flags requests freeing the object (scalar deleting dtor)
     if ((flags & 1) != 0)
         operator_delete_sized(this, 0x20);

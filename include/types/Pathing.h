@@ -94,12 +94,12 @@ struct Pathing {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD bool FindClosestPointOnNavmesh(void* aspCell /* name src: FO4_PDB */, void* arLocation /* name src: FO4_PDB */, FindTriangleForLocationFilterCheckDeltaZ* arFilter /* name src: FO4_PDB */, float* arRetPt /* name src: FO4_PDB */); // sub_1404d79f0
     SKD_METHOD bool IsCloseTo(float* loc1 /* src: GUESS (high) COMMONLIB a_loc1 */, char** cell1 /* src: GUESS (high) COMMONLIB a_cell1 */, float* loc2 /* src: GUESS (high) COMMONLIB a_loc2 */, char** cell2 /* src: GUESS (high) COMMONLIB a_cell2 */, float tolerance /* src: GUESS (high) COMMONLIB a_tolerance */); // sub_1404da620
-    SKD_METHOD long long FindConnectedNavmeshesForLocation5(char* location /* src: GUESS (medium) */, float radius /* src: GUESS (medium) */, long long navMeshesOut /* src: GUESS (medium) */); // sub_1404da7d0
-    SKD_METHOD long long FindConnectedNavmeshesForLocation3(char* location /* src: GUESS (medium) */, float radius /* src: GUESS (high) */, long long navMeshesOut /* src: GUESS (medium) */); // sub_1404da8f0
+    SKD_METHOD void FindConnectedNavmeshesForLocation5(char* location /* src: GUESS (medium) */, float radius /* src: GUESS (medium) */, long long navMeshesOut /* src: GUESS (medium) */); // sub_1404da7d0
+    SKD_METHOD void FindConnectedNavmeshesForLocation3(char* location /* src: GUESS (medium) */, float radius /* src: GUESS (high) */, long long navMeshesOut /* src: GUESS (medium) */); // sub_1404da8f0
     SKD_METHOD float GetWaterHeight(void* location /* src: GUESS (medium) */); // sub_1404da980
     SKD_METHOD unsigned int GetPathingCell(float* location /* src: GUESS (high) */, long long* recordHandle /* src: GUESS (medium) */, long long* cellOut /* src: GUESS (medium) */);           // sub_1404dad80
     SKD_METHOD BSEventNotifyControl ProcessEvent(void* evt__p);          // sub_1404dbad0
-    SKD_METHOD Pathing* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1404df070
+    SKD_METHOD Pathing* DeletingDtor(unsigned int flags /* src: GUESS (medium) */) noexcept;       // sub_1404df070
     SKD_METHOD bool GetPathingCell(void* b, TESObjectCELL* cell /* src: GUESS (high) */, TESWorldSpace* worldSpace /* src: GUESS (high) */, void* e); // sub_1404db070
     SKD_METHOD void* MakePathingLocation(Struct_1411b6f20* result /* src: GUESS (medium) */, TESObjectREFR* owner /* src: GUESS (low) */); // sub_1404d7280
     SKD_METHOD void* MakePathingLocation(void* out /* src: GUESS (medium) */, void* locationData /* src: GUESS (low) */, TESForm* form /* src: GUESS (medium) */); // sub_1404d74c0
@@ -129,8 +129,8 @@ struct Pathing {
     SKD_METHOD long long GetPotentialNavMeshInfoForActorLocation(TESObjectREFR* pActor /* name src: FO4_PDB */); // sub_1404d7880
     SKD_METHOD Struct_1411b6600* FindClosestReachableLocation(Struct_1411b6600* outVec /* src: GUESS (high) */, char* ref1 /* src: GUESS (medium) */, Struct_1411b6f20* ref2 /* src: GUESS (medium) */, float radius /* src: GUESS (low) */); // sub_1404d8a20
     SKD_METHOD unsigned int GetCoverPoints(float** a2, clib::BSScrapArray<void>* a3); // sub_1404d8cc0
-    SKD_METHOD long long FindConnectedNavmeshesForLocation(void* location__p, float radius /* src: GUESS (high) */, long long navMeshesOut /* src: GUESS (medium) */); // sub_1404da740
-    SKD_METHOD long long FindConnectedNavmeshesForLocation_1404da860(void* location__p, float radius /* src: GUESS (high) */, long long a4); // sub_1404da860
+    SKD_METHOD void FindConnectedNavmeshesForLocation(void* location__p, float radius /* src: GUESS (high) */, void* navMeshesOut /* src: GUESS (medium) */); // sub_1404da740
+    SKD_METHOD void FindConnectedNavmeshesForLocation_1404da860(void* location__p, float radius /* src: GUESS (high) */, long long a4); // sub_1404da860
     SKD_METHOD bool FindConnectedNavmeshes_1404daa70(Struct_1404dd070* target /* src: GUESS (low) */, long long key /* src: GUESS (low) */); // sub_1404daa70
     SKD_METHOD char CheckNavmeshesConnected(Struct_1404dab30* lhs /* src: GUESS (medium) */, void* rhs /* src: GUESS (medium) */); // sub_1404dac70
     __declspec(noinline) bool GetPathingCell_1404dafd0(float* pos, void* unk3__p, long long* outParam); // sub_1404dafd0

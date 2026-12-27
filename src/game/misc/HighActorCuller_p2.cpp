@@ -99,15 +99,16 @@ void HighActorCuller::Init(NiCamera* apCamera /* name src: FO4_PDB */) {
 }
 
 // sub_14073c720  name: HighActorCuller::Run  // src: LE_MAP (?Run@HighActorCuller@@QAEXPAVNiCamera@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// sub_14073c720: if this->[+0x148] is set, store src at [+0x28] and call sub_140f04850(this+0x10, src+0x150); else call sub_14073c350((HighActorCuller*)this, src); then tail-call sub_14077ece0(global, this).
+// sub_14073c720: if this->[+0x148] is null, call sub_14073c350((HighActorCuller*)this, src); else store src at [+0x28] and call sub_140f04850(this+0x10, src+0x150); then tail-call sub_14077ece0(global, this).
+// body: MUDCRAB (skyrim/ai/HighActorCuller.cpp)
 long long HighActorCuller::Run(NiCamera* src /* src: GUESS (medium) */) {
     SKD_FN(14073c720);
-    if (this->multiBoundSphere) {
+    if (this->multiBoundSphere == nullptr) {
+        this->Init(src);
+    } else {
         // store the camera at this+0x28 (inside culler), then set the frustum from camera+0x150
         this->culler.unk18 = src;
         NiCullingProcess_SetFrustum((NiCullingProcess*)&this->culler, &src->viewFrustum);
-    } else {
-        this->Init(src);
     }
     return ProcessLists_IterateMobs(ProcessLists_pInstance, this);
 }

@@ -385,19 +385,18 @@ done_pop:
 
 // sub_1404f1090  name: NavMeshSearchMultipleGoals::IsGoalNode  // src: FO4_PDB (NavMeshSearchMultipleGoals::IsGoalNode, Diaphora partial match (Same nodes, edges, loops and strongly connected components, ratio 0.855), agrees with candidate rank 1)
 // sub_1404f1090: searches array at +0x1B8 for value at a2+0x40 and stores matching index to +0x1D0
-unsigned int NavMeshSearchMultipleGoals::IsGoalNode_1404f1090(void* query__p) {
+// body: MUDCRAB (leaves/RangeOperations.cpp)
+bool NavMeshSearchMultipleGoals::IsGoalNode_1404f1090(void* query__p) {
     SKD_FN(1404f1090);
     TargetObj* self = (TargetObj*)this;
     const QueryObj* query = (const QueryObj*)query__p;
-    uint32_t count = self->count;
     bool found = false;
-    for (uint32_t i = 0; i < count; ++i) {
-        if (found)
-            break;
+    const uint32_t count = self->count;
+    for (uint32_t i = 0; i < count && !found; ++i) {
         if (query->value == self->data[i]) {
             self->matchedIndex = i;
             found = true;
         }
     }
-    return (unsigned int)(bool)(found);
+    return found;
 }

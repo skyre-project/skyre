@@ -35,8 +35,8 @@ struct Struct_14091c9f0_paramsLater {
 };
 static_assert(sizeof(Struct_14091c9f0_paramsLater) == 0x28, "Struct_14091c9f0_paramsLater layout");
 }
-extern "C" void CraftingSubMenus_EnchantConstructMenu_CreateEffectFunctor_Reset(void*);  // 14091f720
-extern "C" void sub_14036d440(void*);
+extern "C" void CraftingSubMenus_EnchantConstructMenu_CreateEffectFunctor_Reset(void*) throw(...);  // 14091f720
+extern "C" void sub_14036d440(void*) throw(...);
 extern "C" char DAT_141973dd8[];
 extern "C" char DAT_1417e32a0[];
 struct Obj;
@@ -50,7 +50,7 @@ extern "C" void BGSEntryPoint_HandleEntryPoint(int id_, Obj* obj, ...);  // 1403
 extern "C" PlayerCharacter* DAT_143230778;
 extern "C" float DAT_141b5be28;
 extern "C" float DAT_141b5be14;
-extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
+extern "C" void operator_delete_sized(void* block, unsigned int size) throw(...);  // 1415a743c
 
 // sub_14091c470  name: CraftingSubMenus::EnchantConstructMenu::CreateEffectFunctor::~CreateEffectFunctor  // src: EXE (stores the vtables CraftingSubMenus::EnchantConstructMenu::CreateEffectFunctor -> MagicItemTraversalFunctor into its object in this order (RTTI))
 // sub_14091c470: ctor - vptr 141973dd8, base ctor sub_14091f720, member at +0x10 via sub_14036d440, final vptr 1417e32a0.
@@ -139,13 +139,24 @@ LABEL_20: {
     return 1;
 }
 
+namespace {
+// the vptr step at the end of the destructor's scope: the object is a MagicItemTraversalFunctor again
+struct VptrRestore_14091d490 {
+    void** slot;
+    ~VptrRestore_14091d490() { *slot = MagicItemTraversalFunctor_vftable; }
+};
+}
+
 // sub_14091d490  name: CraftingSubMenus::EnchantConstructMenu::CreateEffectFunctor::~CreateEffectFunctor  // src: EXE (stores the vtables CraftingSubMenus::EnchantConstructMenu::CreateEffectFunctor -> MagicItemTraversalFunctor into its object in this order (RTTI))
-CraftingSubMenus__EnchantConstructMenu__CreateEffectFunctor* CraftingSubMenus__EnchantConstructMenu__CreateEffectFunctor::Destruct_14091d490(char flags /* src: GUESS (high) */) {
+// body: MUDCRAB (unmapped/support/Obj91d490.cpp)
+CraftingSubMenus__EnchantConstructMenu__CreateEffectFunctor* CraftingSubMenus__EnchantConstructMenu__CreateEffectFunctor::Destruct_14091d490(unsigned int flags /* src: GUESS (high) */) noexcept {
     SKD_FN(14091d490);
     *(void**)this = CraftingSubMenus_EnchantConstructMenu_CreateEffectFunctor_vftable;
-    CraftingSubMenus_EnchantConstructMenu_CreateEffectFunctor_Reset(this);  // src: GUESS (low)
-    sub_14036d440(&this->createdEffects);  // src: GUESS (low)
-    *(void**)this = MagicItemTraversalFunctor_vftable;
+    {
+        VptrRestore_14091d490 restore{(void**)this};
+        CraftingSubMenus_EnchantConstructMenu_CreateEffectFunctor_Reset(this);  // src: GUESS (low)
+        sub_14036d440(&this->createdEffects);  // src: GUESS (low)
+    }
     if ((flags & 1) != 0)
         operator_delete_sized(this, 0x58);
     return this;  // src: GUESS (low)

@@ -3561,18 +3561,17 @@ void* TESObjectCELL::GetImageSpaceBaseData() {
 
 // sub_1402bf3e0  name: TESObjectCELL::GetWaterType  // src: FO4_PDB (TESObjectCELL::GetWaterType, Diaphora partial match (Same rare KOKA hash, ratio 0.849), agrees with candidate rank 1)
 // sub_1402bf3e0 -- resolve a linked object: direct lookup, else via +0x128 child, else the global default
+// body: MUDCRAB (unmapped/support/Owner2bf3e0.cpp)
 TESForm* TESObjectCELL::GetWaterType() {
     SKD_FN(1402bf3e0);
-    TESForm* result = (TESForm*)ExtraDataList_GetWaterType(&this->extraList);  // src: GUESS (medium) [retyped result -> TESForm: GUESS (confidence: low), read off the code]
-    if (result == 0) {
-        result = (TESForm*)pDefaultWater;
-        if ((*(char*)&this->cellFlags & 1) == 0 && this->worldSpace != nullptr) {
-            result = (TESForm*)TESWorldSpace_GetWaterType(this->worldSpace);
-            if (result != 0) return result;
-            result = (TESForm*)pDefaultWater;
-        }
+    if (TESForm* own = (TESForm*)ExtraDataList_GetWaterType(&this->extraList))  // src: GUESS (medium) [retyped result -> TESForm: GUESS (confidence: low), read off the code]
+        return own;
+    if ((*(char*)&this->cellFlags & 1) == 0 && this->worldSpace != nullptr) {
+        if (TESForm* shared = (TESForm*)TESWorldSpace_GetWaterType(this->worldSpace))
+            return shared;
     }
-    return result;
+    // the global default is read only on this fallback path
+    return (TESForm*)pDefaultWater;
 }
 
 // sub_1402bf490  name: TESObjectCELL::CheckSkyCellActorsProcessLevel  // src: LE_MAP (?CheckSkyCellActorsProcessLevel@TESObjectCELL@@QAEXXZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
@@ -5112,29 +5111,35 @@ void TESObjectCELL::UpdateSeenData(float* pos) {
     }
 }
 
+namespace {
+// a flag-word bit test by bit index, the word is taken by value
+bool TestBit_1402c9900(uint32_t flags, uint32_t bit) {
+    return ((flags >> bit) & 1u) != 0;
+}
+}
+
 // sub_1402c9900  name: TESObjectCELL::DecQueuedDistantRefCount  // src: FO4_PDB (TESObjectCELL::DecQueuedDistantRefCount, Diaphora partial match (Same nodes, edges, loops and strongly connected components, ratio 0.798), agrees with candidate rank 1)
 // sub_1402c9900 -- walk up the owner chain (while bit13 of +0x10 is set) to a type-7 object holding a +0x130 sub-object,
 // then atomically decrement its counter at +0x174, clamp at 0 and, when it reaches 0, stamp a timestamp at +0x178.
+// body: MUDCRAB (unmapped/support/TESObjectCELL2c9900.cpp)
 void TESObjectCELL::DecQueuedDistantRefCount(TESObjectREFR* other /* src: GUESS (low) */) {
     SKD_FN(1402c9900);
-    TESObjectCELL* self = this;
-    if (self->loadedData != nullptr) {
-        while (((self->formFlags >> 13) & 1) != 0) {
-            TESWorldSpace* owner = (TESWorldSpace*)((*(unsigned char*)&self->cellFlags & 1) == 0 ? (void*)self->worldSpace : 0);  // src: GUESS (medium)
-            self = (TESObjectCELL*)TESWorldSpace_GetCellFromWorldCoord(owner, &other->data.location);
-            if (self == 0) return;
-            if ((char)self->cellState != 7) return;
-            if (self->loadedData == nullptr) return;
+    TESObjectCELL* cell = this;
+    while (cell->loadedData != nullptr) {
+        if (!TestBit_1402c9900(cell->formFlags, 13)) {
+            // thread-safe queued distant reference counter decrement
+            _InterlockedDecrement((long*)&cell->loadedData->queuedDistantRefCount);
+            if (cell->loadedData->queuedDistantRefCount < 0) {
+                cell->loadedData->queuedDistantRefCount = 0;
+            }
+            if (cell->loadedData->queuedDistantRefCount == 0) {
+                cell->loadedData->fadeInEndTime = static_cast<uint32_t>(BSFadeNode_fFadeInTime * 1000.0f) + appTimer;
+            }
+            return;
         }
-        _InterlockedDecrement((long*)&self->loadedData->queuedDistantRefCount);
-        LOADED_CELL_DATA* sub = self->loadedData;  // src: GUESS (medium)
-        int counter = sub->queuedDistantRefCount;  // src: GUESS (high)
-        if (counter < 0) {
-            sub->queuedDistantRefCount = 0;
-            sub = self->loadedData;
-            counter = sub->queuedDistantRefCount;
-        }
-        if (counter == 0) sub->fadeInEndTime = (int)(long long)(BSFadeNode_fFadeInTime * 1000.0f) + (appTimer);
+        TESWorldSpace* owner = (cell->cellFlags & 1) ? nullptr : cell->worldSpace;  // src: GUESS (medium)
+        cell = (TESObjectCELL*)TESWorldSpace_GetCellFromWorldCoord(owner, &other->data.location);
+        if (cell == nullptr || cell->cellState != 7) return;
     }
 }
 

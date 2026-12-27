@@ -81,7 +81,7 @@ struct Opaque_140554990_entries;
 struct Opaque_140554990_loader;
 extern "C" char DAT_1418eb2b0[];
 extern "C" char DAT_1418eb360[];
-extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));  // 1415a7e5c
+extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*)) throw(...);  // 1415a7e5c
 extern "C" void QueueData_dtor(char* a);  // 14019aa10
 struct Loader;
 struct Source;
@@ -122,7 +122,7 @@ extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
 extern "C" void AnimationSystemUtils_QueueAnimationsForProject_46910(const char*, void*, void*, void*);  // 140546910
 extern "C" char* DAT_14219e5e8;
 extern "C" void BackgroundProcessThread_QueueObjectToBucket(char* self, void** obj);  // 1401951d0
-extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
+extern "C" void operator_delete_sized(void* block, unsigned int size) throw(...);  // 1415a743c
 
 // sub_140554780  name: IAnimationGraphManagerLoadingTask::~IAnimationGraphManagerLoadingTask  // src: GUESS (confidence: medium) (writes the vtable of this class and doesn't return this, so a destructor, goes on to the base's)
 // sub_140554780: IAnimationGraphManagerLoadingTask ctor (vtables, vector-ctor of 2 at +0x98, then base dtor tail-call)
@@ -373,15 +373,30 @@ void IAnimationGraphManagerLoadingTask::TryQueue() {
     }
 }
 
+namespace {
+// the base part of the destructor chain: the queued-handles destructor runs last
+struct DtorBase_140555dc0 {
+    ~DtorBase_140555dc0() {
+        ((BShkbHkxDB__QueuedHandles*)this)->QueuedHandles_140bc55e0();
+    }
+};
+// the class's own part: the 2-element array at +0x98 is destroyed first, then the base
+struct DtorBody_140555dc0 : DtorBase_140555dc0 {
+    ~DtorBody_140555dc0() {
+        CRT_EHVectorDestructorIterator(&((IAnimationGraphManagerLoadingTask*)this)->projectFilenames[0], 0x118, 2, (void (*)(void*))QueueData_dtor);
+    }
+};
+}
+
 // sub_140555dc0  name: IAnimationGraphManagerLoadingTask::`scalar deleting destructor'  // src: LE_MAP (??_GIAnimationGraphManagerLoadingTask@@UAEPAXI@Z, matched by vtable slot 0x0 of IAnimationGraphManagerLoadingTask)
 // sub_140555dc0: IAnimationGraphManagerLoadingTask scalar deleting dtor (array at +0x98, base dtor, optional free 0x2d0)
-IAnimationGraphManagerLoadingTask* IAnimationGraphManagerLoadingTask::DeletingDtor(unsigned int freeMemory /* src: GUESS (medium) */) {
+// body: MUDCRAB (gamebryo/nianimation/IAnimationGraphManagerLoadingTask_555dc0.cpp)
+IAnimationGraphManagerLoadingTask* IAnimationGraphManagerLoadingTask::DeletingDtor(unsigned int freeMemory /* src: GUESS (medium) */) noexcept {
     SKD_FN(140555dc0);
     (*(void**)this) = IAnimationGraphManagerLoadingTask_vftable;
     this->__vftable_BSResource__IEntryDB__PostFlushNotify_ = IAnimationGraphManagerLoadingTask_vftable_BSResource_IEntryDB_PostFlushNotify;
-    // destroy the 2-element array embedded at +0x98 (0x118-byte elements)
-    CRT_EHVectorDestructorIterator(&this->projectFilenames[0], 0x118, 2, (void (*)(void*))QueueData_dtor);
-    ((BShkbHkxDB__QueuedHandles*)this)->QueuedHandles_140bc55e0();
+    // array element destructors, then the base destructor, through the destructor chain
+    ((DtorBody_140555dc0*)this)->~DtorBody_140555dc0();
     // deleting-dtor variant: free the 0x2d0-byte object when bit 0 is set
     if ((freeMemory & 1) != 0)
         operator_delete_sized(this, 0x2d0);

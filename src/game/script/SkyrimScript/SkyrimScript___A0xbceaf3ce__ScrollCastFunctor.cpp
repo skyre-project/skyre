@@ -167,7 +167,8 @@ L11: {
 
 // sub_140a32160  name: SkyrimScript::`anonymous namespace'::ScrollCastFunctor::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of SkyrimScript::DelayFunctor; the LE vtable of the class has the same number of slots and this function there; 8 of 8 other sourced functions in this slot have the name)
 // sub_140a32160: release refcounted member at +0x20, run base teardown sub_1409b2650, optionally free (flag bit 0); returns this.
-SkyrimScript___A0xbceaf3ce__ScrollCastFunctor* SkyrimScript___A0xbceaf3ce__ScrollCastFunctor::Destruct_140a32160(char flags /* src: GUESS (medium) */) {
+// body: MUDCRAB (leaves/BaseSmartPtrDeletingDtor.cpp)
+SkyrimScript___A0xbceaf3ce__ScrollCastFunctor* SkyrimScript___A0xbceaf3ce__ScrollCastFunctor::Destruct_140a32160(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140a32160);
     BSScript__IVirtualMachine* refObj = (BSScript__IVirtualMachine*)this->vm;  // src: GUESS (medium)
     // Last reference dropped: call vtable slot 0 (destroy) on the member.

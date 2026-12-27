@@ -11,41 +11,33 @@ static __forceinline void relObj(long long* o) {
     }
 }
 
+namespace {
+// the first element: the inline block when the sign bit of the first dword is set, else the heap pointer
+long long* GetData_1408fc9b0(int* arr) {
+    return arr[0] < 0 ? (long long*)(arr + 2) : *(long long**)(arr + 2);
+}
+
+// gives back the references of a run of elements
+void ReleaseStates_1408fc9b0(long long* first, unsigned int count) {
+    for (unsigned int i = 0; i < count; ++i) {
+        relObj((long long*)*first);
+        ++first;
+    }
+}
+}
+
+// body: MUDCRAB (skyrim/camera/CameraStateList_8fc9b0.cpp)
 extern "C" void sub_1408fc9b0(int* arr /* src: GUESS (medium) */, unsigned int start /* src: GUESS (medium) */, unsigned int n /* src: GUESS (medium) */) {
-    unsigned int cnt = arr[0x1c];  // src: GUESS (medium)
-    long long* base = (long long*)(arr + 2);  // src: GUESS (medium)
-    int flags = *arr;  // src: GUESS (medium)
-    unsigned long long remaining = n;  // src: GUESS (high)
-    if (n == cnt) {
-        long long* p = base;  // src: GUESS (low)
-        if (-1 < flags) p = (long long*)*base;
-        if (p != 0) {
-            if (-1 < flags) base = (long long*)*base;
-            if (cnt != 0) {
-                unsigned long long k = cnt;  // src: GUESS (medium)
-                do {
-                    relObj((long long*)*base);
-                    base = base + 1;
-                    k = k - 1;
-                } while (k != 0);
-            }
+    unsigned int size = arr[0x1c];  // src: GUESS (medium)
+    if (n == size) {
+        if (GetData_1408fc9b0(arr)) {
+            ReleaseStates_1408fc9b0(GetData_1408fc9b0(arr), size);
             arr[0x1c] = 0;
         }
-    } else {
-        long long* p = base;  // src: GUESS (low)
-        if (-1 < flags) p = (long long*)*base;
-        p = p + start;
-        if (n != 0) {
-            do {
-                relObj((long long*)*p);
-                p = p + 1;
-                remaining = remaining - 1;
-            } while (remaining != 0);
-            cnt = arr[0x1c];
-            flags = *arr;
-        }
-        if (-1 < flags) base = (long long*)*base;
-        BSTArrayBase_MoveItems(arr + 0x1c, base, start, start + n, (cnt - start) - n, 8);
-        arr[0x1c] = arr[0x1c] - n;
+        return;
     }
+    ReleaseStates_1408fc9b0(GetData_1408fc9b0(arr) + start, n);
+    unsigned int moved = arr[0x1c] - start - n;
+    BSTArrayBase_MoveItems(arr + 0x1c, GetData_1408fc9b0(arr), start, start + n, moved, 8);
+    arr[0x1c] = arr[0x1c] - n;
 }

@@ -14,19 +14,18 @@ struct Struct_141490310_entry {
 };
 static_assert(sizeof(Struct_141490310_entry) == 0x70, "Struct_141490310_entry layout");
 }
-extern "C" void AllocateFromScrapHeap(void* a, void* b);  // 140ce3f70
+extern "C" void* AllocateFromScrapHeap(void* pool, unsigned long long size);  // 140ce3f70
 
+// body: MUDCRAB (unmapped/support/Obj1490310.cpp)
 extern "C" BSScriptPoolEntry* sub_141490310(Struct_141490200* pool /* src: GUESS (medium) */) {
     BSScriptPoolEntry* node = pool->unk18;  // src: GUESS (medium) free-list head
     if (node) {
         pool->unk18 = node->next;
-        node->next = 0;
-        node->keyCount = 0;
-        return node;  // src: GUESS (low)
+    } else {
+        node = (BSScriptPoolEntry*)AllocateFromScrapHeap(pool, 0x80);  // src: GUESS (medium) refilled block
+        pool->unk0C += 6;
     }
-    BSScriptPoolEntry* entry = (BSScriptPoolEntry*)((char* (*)(char*, char*))AllocateFromScrapHeap)((char*)pool, (char*)0x80);  // src: GUESS (medium) refilled block
-    *(unsigned int*)&pool->unk0C += 6;
-    entry->next = 0;
-    entry->keyCount = 0;
-    return entry;  // src: GUESS (low)
+    node->next = 0;
+    node->keyCount = 0;
+    return node;  // src: GUESS (low)
 }

@@ -21,9 +21,8 @@ extern "C" char* IProcedureTreeExecState_dtor_649b0(char* a);  // 1404649b0
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 extern "C" void AIProcess_SetEating(char* a, char* b);  // 1407235a0
 extern "C" void BGSSaveGameBuffer_SaveFormID_39b00(char* s, unsigned long long other);  // 140639b00
-extern "C" void BGSSaveGameBuffer_SaveDataEndian(char* buf, const void* src, unsigned n);  // 140639f00
+extern "C" void BGSSaveGameBuffer_SaveDataEndian(char* buf, const void* src, unsigned n, unsigned elementSize, unsigned options);  // 140639f00
 typedef void (*Fn3)(char*, unsigned long long, unsigned);
-typedef void (*Fn4)(char*, const void*, unsigned, int);
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned key);  // 1401e5860
 extern "C" void* RTDynamicCast_a97da(void* p, long from_off, void* from, void* to, int flags);  // 1415a97da
 extern "C" char DAT_1420db9f8[];
@@ -144,12 +143,13 @@ void BGSProcedureEatExecState::CleanUp(long long* arContext /* name src: FO4_PDB
 
 // sub_140464ba0  name: BGSProcedureEatExecState::SaveGame  // src: LE_MAP (?SaveGame@BGSProcedureEatExecState@@UAEXPAVBGSSaveFormBuffer@@PAVCustomActorPackageData@@@Z, matched by vtable slot 0x6 of BGSProcedureEatExecState)
 // sub_140464ba0: serializes a1's fields via sub_140639b00 / sub_140639f00 into a2.
+// body: MUDCRAB (skyrim/ai/BGSProcedureEatExecState_464ba0.cpp)
 void BGSProcedureEatExecState::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (medium) */) {
     SKD_FN(140464ba0);
     ((Fn3)BGSSaveGameBuffer_SaveFormID_39b00)((char*)buf, (unsigned long long)this->targetFoodObject, 0u);
-    ((Fn4)BGSSaveGameBuffer_SaveDataEndian)((char*)buf, &this->targetFoodType[0], 4u, 0);
-    ((Fn4)BGSSaveGameBuffer_SaveDataEndian)((char*)buf, &this->ateRealFood, 1u, 0);
-    ((Fn4)BGSSaveGameBuffer_SaveDataEndian)((char*)buf, &this->createFakeFood, 1u, 0);
+    BGSSaveGameBuffer_SaveDataEndian((char*)buf, &this->targetFoodType[0], 4u, 4u, 0u);
+    BGSSaveGameBuffer_SaveDataEndian((char*)buf, &this->ateRealFood, 1u, 1u, 0u);
+    BGSSaveGameBuffer_SaveDataEndian((char*)buf, &this->createFakeFood, 1u, 1u, 0u);
 }
 
 // sub_140464c30  name: BGSProcedureEatExecState::LoadGame  // src: LE_MAP (?LoadGame@BGSProcedureEatExecState@@UAEXPAVBGSLoadFormBuffer@@PAVCustomActorPackageData@@@Z, matched by vtable slot 0x7 of BGSProcedureEatExecState)

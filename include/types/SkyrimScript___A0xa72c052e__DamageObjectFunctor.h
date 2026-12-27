@@ -24,7 +24,7 @@ struct SkyrimScript___A0xa72c052e__DamageObjectFunctor {
     SKD_METHOD unsigned long long* DamageObject(unsigned long long* out /* src: GUESS (medium) */); // sub_140a42590
     SKD_METHOD bool Evaluate(void* other /* src: GUESS (medium) */); // sub_140a42690
     SKD_METHOD unsigned int Load(void* reader__p /* src: GUESS (low) */); // sub_140a426f0
-    SKD_METHOD SkyrimScript___A0xa72c052e__DamageObjectFunctor* Destruct_140a50160(char flags /* src: GUESS (low) */); // sub_140a50160
+    SKD_METHOD SkyrimScript___A0xa72c052e__DamageObjectFunctor* Destruct_140a50160(unsigned int flags /* src: GUESS (low) */); // sub_140a50160
 };
 
 static_assert(sizeof(SkyrimScript___A0xa72c052e__DamageObjectFunctor) == 0x20, "SkyrimScript___A0xa72c052e__DamageObjectFunctor layout");

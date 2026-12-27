@@ -84,12 +84,12 @@ extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
 extern "C" void** BSFixedString_ctor_b1040(void** dst, void* const* src);  // 140eb1040
 extern "C" bool SkyrimScript_ReadFormIDFromSave(BSMemStorage* a, char* b);  // 1409cfa00
 extern "C" bool sub_1409ae1c0(char* a, char* b, char* c);
-extern "C" BSTEventSource* sub_1409b1790(unsigned key);
+extern "C" BSTEventSource* sub_1409b1790(unsigned key) throw(...);
 struct Registry;
 extern "C" char DAT_1418277a8[];
-extern "C" void BSTEventSource_UnregisterSink_c2dd0(Registry* self, void* x);  // 1406c2dd0
-extern "C" void sub_1409b0ea0(void* p);
-extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
+extern "C" void BSTEventSource_UnregisterSink_c2dd0(Registry* self, void* x) throw(...);  // 1406c2dd0
+extern "C" void sub_1409b0ea0(void* p) throw(...);
+extern "C" void operator_delete_sized(void* block, unsigned int size) throw(...);  // 1415a743c
 struct MemoryManager;
 struct SkyrimScript__Internal__CallbackList;
 namespace {
@@ -381,19 +381,52 @@ bool SkyrimScript__Internal__AnimationCallbacks::ReadCallbacks(long long ctx /* 
     return hasRecords;  // src: GUESS (low)
 }
 
+namespace {
+// the scalar deleting part as a local object: it runs after the members are released
+struct AnimCallbacksFree1409b10d0 {
+    SkyrimScript__Internal__AnimationCallbacks* obj;
+    unsigned int flags;
+    AnimCallbacksFree1409b10d0(SkyrimScript__Internal__AnimationCallbacks* p, unsigned int f) : obj(p), flags(f) {}
+    ~AnimCallbacksFree1409b10d0() {
+        *(void**)obj = BSTEventSink_BSAnimationGraphEvent_vftable;
+        if (flags & 1)
+            operator_delete_sized(obj, 0x50);
+    }
+};
+// the handle lookup and the sink removal as a local object: the lookup runs on entry, the removal on scope end
+struct AnimCallbacksSink1409b10d0 {
+    SkyrimScript__Internal__AnimationCallbacks* obj;
+    BSTEventSource* handle;
+    explicit AnimCallbacksSink1409b10d0(SkyrimScript__Internal__AnimationCallbacks* p) : obj(p), handle(sub_1409b1790(p->targetFormID)) {}
+    ~AnimCallbacksSink1409b10d0() {
+        if (handle)
+            BSTEventSource_UnregisterSink_c2dd0((Registry*)handle, obj);
+    }
+};
+// the class's destructor body as a local object: the vtable is reset on entry, the members are released on scope end
+struct AnimCallbacksDtor1409b10d0 {
+    SkyrimScript__Internal__AnimationCallbacks* obj;
+    explicit AnimCallbacksDtor1409b10d0(SkyrimScript__Internal__AnimationCallbacks* p) : obj(p) {
+        // reset vtable to base class before releasing members
+        *(void**)obj = SkyrimScript_Internal_AnimationCallbacks_vftable;
+    }
+    ~AnimCallbacksDtor1409b10d0() {
+        {
+            // lookup and unregister both happen inside this scope, before the members are released
+            AnimCallbacksSink1409b10d0 sink(obj);
+        }
+        sub_1409b0ea0((char*)SCATTER_BODY(&obj->eventCallbacks));
+    }
+};
+}
+
 // sub_1409b10d0  name: SkyrimScript::Internal::AnimationCallbacks::`scalar deleting destructor'  // src: LE_MAP (??_GAnimationCallbacks@Internal@SkyrimScript@@UAEPAXI@Z, matched by vtable slot 0x0 of SkyrimScript::Internal::AnimationCallbacks)
 // sub_1409b10d0: AnimationCallbacks dtor (vtbl reset, release +0x18 handle, dtor +0x28, optional delete)
-SkyrimScript__Internal__AnimationCallbacks* SkyrimScript__Internal__AnimationCallbacks::Destruct_1409b10d0(char flags /* src: GUESS (medium) */) {
+// body: MUDCRAB (unmapped/support/Obj9b10d0.cpp)
+SkyrimScript__Internal__AnimationCallbacks* SkyrimScript__Internal__AnimationCallbacks::Destruct_1409b10d0(unsigned int flags /* src: GUESS (medium) */) noexcept {
     SKD_FN(1409b10d0);
-    // reset vtable to base class before releasing members
-    (*(void**)this) = SkyrimScript_Internal_AnimationCallbacks_vftable;
-    BSTEventSource* handle = sub_1409b1790(this->targetFormID);  // src: GUESS (medium)
-    if (handle)
-        BSTEventSource_UnregisterSink_c2dd0((Registry*)handle, this);
-    sub_1409b0ea0((char*)SCATTER_BODY(&this->eventCallbacks));
-    (*(void**)this) = BSTEventSink_BSAnimationGraphEvent_vftable;
-    if (flags & 1)
-        operator_delete_sized(this, 0x50);
+    AnimCallbacksFree1409b10d0 freeing(this, flags);
+    AnimCallbacksDtor1409b10d0 teardown(this);
     return this;
 }
 

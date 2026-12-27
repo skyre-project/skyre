@@ -103,7 +103,7 @@ struct CombatBehaviorTreeCreateContextNodeBase : public CombatBehaviorTreeNode {
     SKD_METHOD void** LoadGame_CombatBehaviorContextRangedMovement(void** owner /* src: GUESS (medium) */, void* stream /* src: GUESS (medium) */); // sub_1408c61d0
     SKD_METHOD CombatBehaviorTreeCreateContextNodeBase* DeletingDtor_CombatBehaviorContextSearch(unsigned int flags); // sub_1408ceaa0
     SKD_METHOD __int64 LoadGame_CombatBehaviorContextSearch(void* buf /* src: GUESS (medium) */, BGSLoadGameBuffer* stream /* src: GUESS (medium) */); // sub_1408d0130
-    SKD_METHOD void* SaveGame(Struct_1408d0680* owner /* src: GUESS (low) */, BGSSaveGameBuffer* buf /* src: GUESS (medium) */);      // sub_1408d0680
+    SKD_METHOD void SaveGame(Struct_1408d0680* owner /* src: GUESS (low) */, BGSSaveGameBuffer* buf /* src: GUESS (medium) */);      // sub_1408d0680
     SKD_METHOD CombatBehaviorTreeCreateContextNodeBase* DeletingDtor_CombatBehaviorContextShout(unsigned int flag); // sub_1408d1d00
     SKD_METHOD long long Exit(long long* a2 /* src: GUESS (low) */);                          // sub_1408d1f20
     SKD_METHOD void* GetType_1408d2000();               // sub_1408d2000

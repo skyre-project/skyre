@@ -26,7 +26,7 @@ static_assert(sizeof(Struct_1410b7370_blk) == 0x14, "Struct_1410b7370_blk layout
 }
 extern "C" char DAT_141a8e990[];
 extern "C" int DAT_143338980;
-extern "C" void** bhkConstraint_dtor_91830(bhkConstraint* self);  // 141091830
+extern "C" void** bhkConstraint_dtor_91830(bhkConstraint* self) throw(...);  // 141091830
 extern "C" unsigned DAT_14369a278;
 extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
@@ -75,7 +75,7 @@ struct TagScope_1410b7460 {
     ~TagScope_1410b7460() { *slot = old; }
 };
 }
-extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
+extern "C" void operator_delete_sized(void* block, unsigned int size) throw(...);  // 1415a743c
 namespace {
 // Struct_1410b7090_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410b7090_self {
@@ -202,22 +202,32 @@ void bhkGroupConstraint::KillCinfo(bool guard /* src: GUESS (medium) */) {
     }
 }
 
+namespace {
+// the destructor of the class and its base, inlined into the deleting destructor
+struct DtorBase1410b75f0 {
+    ~DtorBase1410b75f0() {
+        bhkConstraint_dtor_91830((bhkConstraint*)this);
+    }
+};
+struct DtorBody1410b75f0 : DtorBase1410b75f0 {
+    ~DtorBody1410b75f0() {
+        *(void**)this = bhkGroupConstraint_vftable;
+        ((bhkSerializable*)this)->bhkSerializable::Kill();
+        --g_bhkGroupConstraint_count;
+    }
+};
+}
+
 // sub_1410b75f0  name: bhkGroupConstraint::~bhkGroupConstraint  // src: GUESS (confidence: high) (sets vptr, calls base bhkConstraint::~bhkConstraint, optional sized delete of 0x28 bytes)
 // bhkGroupConstraint scalar deleting destructor (sub_1410b75f0): vptr set, base teardown, optional sized delete(0x28).
-bhkGroupConstraint* bhkGroupConstraint::DeletingDtor(int flags /* src: GUESS (medium) */) {
+// body: MUDCRAB (unmapped/support/BhkGroupConstraint_10b75f0.cpp)
+bhkGroupConstraint* bhkGroupConstraint::DeletingDtor(int flags /* src: GUESS (medium) */) noexcept {
     SKD_FN(1410b75f0);
-    try {
-        *(void**)this = bhkGroupConstraint_vftable;
-        this->bhkSerializable::Kill();
-        --g_bhkGroupConstraint_count;
-        bhkConstraint_dtor_91830(this);
-        // bit 0 requests the sized delete of the 0x28-byte object
-        if ((flags & 1) != 0)
-            operator_delete_sized(this, 0x28);
-        return this;
-    } catch (...) {
-        throw;
-    }
+    ((DtorBody1410b75f0*)this)->~DtorBody1410b75f0();
+    // bit 0 requests the sized delete of the 0x28-byte object
+    if ((flags & 1) != 0)
+        operator_delete_sized(this, 0x28);
+    return this;
 }
 
 // sub_1410b7090  name: bhkGroupConstraint::bhkGroupConstraint  // src: GUESS (confidence: medium) (calls base bhkRefObject ctor, sets two vtables, zeroes fields, bumps counters; the derived class is )

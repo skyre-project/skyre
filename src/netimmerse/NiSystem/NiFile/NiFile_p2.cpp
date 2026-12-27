@@ -67,7 +67,8 @@ NiFile* NiFile::Construct_140eadb20(const char* path /* src: GUESS (medium) */, 
 // sub_140eadbf0  name: NiFile::~NiFile  // src: LE_MAP (??1NiFile@@UAE@XZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // sub_140eadbf0 -- NiFile destructor body: set NiFile vtable, if open with a FILE* flush the buffer
 // (sub_140eade30) and fclose it, free the buffer (+0x30) and run the NiBinaryStream base dtor.
-void NiFile::Destruct() {
+// body: MUDCRAB (bssystem/NiFile_eadb20.cpp)
+void NiFile::Destruct() noexcept {
     SKD_FN(140eadbf0);
     (*(void**)(this)) = vtbl_141a41490;
     {

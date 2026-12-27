@@ -41,7 +41,7 @@ struct MovementAvoidanceManager : public IMovementAvoidanceManager {
     SKD_METHOD long long GetAvoidancePriority(unsigned formID /* src: GUESS (medium) */, int* out /* src: GUESS (medium) */); // sub_140793d10
     SKD_METHOD void* GetAvoidancePriority(unsigned key, float f3, float f4, unsigned int* out); // sub_140793dd0
     SKD_METHOD bool CanActorDetectActorForAvoidance(unsigned aiThisActor /* name src: FO4_PDB */, int aiOtherActor /* name src: FO4_PDB */); // sub_140793e60
-    SKD_METHOD MovementAvoidanceManager* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140794a90
+    SKD_METHOD MovementAvoidanceManager* DeletingDtor(unsigned int flags /* src: GUESS (medium) */) noexcept;       // sub_140794a90
     SKD_METHOD IMovementAvoidanceManager* Construct();                     // sub_1407934c0
     SKD_METHOD void** Destruct();                       // sub_140793560
     SKD_METHOD void Update();                           // sub_1407935f0

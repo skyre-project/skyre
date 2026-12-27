@@ -362,7 +362,7 @@ extern "C" long long RaceSexMenu_ChangeName_69430(void* a1);  // 140969430
 extern "C" void RaceSexMenu_ChangeRace(void* a1);  // 1409694c0
 extern "C" void RaceSexMenu_ChangeSex(void* a1);  // 140969710
 extern "C" void RaceSexMenu_ChangeWeight(void* a1);  // 140969860
-extern "C" void* RaceSexMenu_ChangeFaceDetails(char* a1);  // 140969af0
+extern "C" void RaceSexMenu_ChangeFaceDetails(char* a1);  // 140969af0
 extern "C" __int64 RaceSexMenu_ChangeMorph(char* a1);  // 140969b80
 extern "C" long long RaceSexMenu_ChangeDoubleMorph(char* a1);  // 140969c10
 extern "C" void RaceSexMenu_ChangePreset_69d80(void* a1);  // 140969d80
@@ -2618,56 +2618,83 @@ long long RaceSexMenu::Create() {
     return (long long)result;
 }
 
+namespace {
+// a name slot of the menu's entry: a managed name is reached through one more pointer
+struct NameValue_140969430 {
+    unsigned char _pad_0[0x8];
+    unsigned int unk08;  // 08
+    unsigned char _pad_C[0x4];
+    union {
+        const char* text;
+        const char* const* managed;
+    } unk10;  // 10
+    bool IsManaged() const { return (unk08 >> 6) & 1; }
+    const char* GetText() const { return IsManaged() ? *unk10.managed : unk10.text; }
+};
+}
+
 // sub_140969430  name: RaceSexMenu::ChangeName  // src: EXE (FxDelegate callback "ChangeName" registered by sub_140968c50, vtable slot of that class)
 // sub_140969430: conditional dispatch on a1 fields, then tail-call sub_140cefd60(qword_1431A5690, 0).
+// body: MUDCRAB (unmapped/support/FreeFunction_969430.cpp)
 long long RaceSexMenu::ChangeName_140969430() {
     SKD_FN(140969430);
-    Struct_140969430_self* menu /* src: GUESS (medium) */ = (Struct_140969430_self*)this;
-    Struct_140969430_self* self = menu;
+    Struct_140969430_self* self = (Struct_140969430_self*)this;
     RaceSexMenu* target = (RaceSexMenu*)self->unk18;  // src: GUESS (low)
     if (target && self->unk30 == 1) {
-        Struct_140969430_entry* entry = (Struct_140969430_entry*)self->unk28;  // src: GUESS (low)
-        Struct_140969430_nameArg* nameArg = (Struct_140969430_nameArg*)entry->unk10;  // src: GUESS (low)
-        // flag 0x40 means the name slot is indirect; follow one more pointer
-        if (entry->unk08 & 0x40)
-            nameArg = nameArg->unk00;
+        NameValue_140969430* entry = (NameValue_140969430*)self->unk28;  // src: GUESS (low)
         // IsValidName check before the rename
-        if (BSScaleformManager_pInstance->IsValidName((char*)nameArg)) {
-            Struct_140969430_entry* entry2 = (Struct_140969430_entry*)self->unk28;  // src: GUESS (low)
-            Struct_140969430_nameArg* newName = (Struct_140969430_nameArg*)entry2->unk10;  // src: GUESS (low)
-            // same indirect-name flag as above
-            if (entry2->unk08 & 0x40)
-                newName = newName->unk00;
-            // RaceSexMenu::ChangeName
-            target->ChangeName((const char*)newName);
+        if (BSScaleformManager_pInstance->IsValidName((char*)entry->GetText())) {
+            // the entry is read again after the check, as the original does
+            NameValue_140969430* entry2 = (NameValue_140969430*)self->unk28;  // src: GUESS (low)
+            target->ChangeName(entry2->GetText());
         }
     }
     return ((long long (*)(void* a, int b))ControlMap_SetTextEntryMode)(ControlMap_pInstance, 0);
 }
 
+namespace {
+// one 0x28-byte entry; the dirty flag is at +0x21
+struct FaceDetailsEntry_140969af0 {
+    unsigned char unk00[0x18];
+    unsigned int limit;       // 18
+    unsigned char _pad1C[0x5];
+    bool dirty;               // 21
+    unsigned char _pad22[0x6];
+};
+// one 0x18-byte group: pointer to its entries, then 16 bytes of other data
+struct FaceDetailsGroup_140969af0 {
+    FaceDetailsEntry_140969af0* entries;  // 00
+    unsigned char _pad08[0x10];
+};
+// the state the handler points to; groups at 140, selected at 188, active at 198
+struct FaceDetailsState_140969af0 {
+    unsigned char _pad000[0x140];
+    FaceDetailsGroup_140969af0 groups[3];  // 140
+    unsigned int selected;                 // 188
+    unsigned char _pad18C[0xC];
+    unsigned int active;                   // 198
+};
+// the entry picked by `active` (group) and `selected` (entry)
+FaceDetailsEntry_140969af0& FaceDetailsCurrent_140969af0(FaceDetailsState_140969af0* s) {
+    return s->groups[s->active].entries[s->selected];
+}
+}
+
 // sub_140969af0  name: RaceSexMenu::ChangeFaceDetails  // src: EXE (FxDelegate callback "ChangeFaceDetails" registered by sub_140968c50, vtable slot of that class)
 // sub_140969af0: conditional sub_14096cf10 call, then set byte flag at entry+0x21 in table selected by a1->v1 fields
-void* RaceSexMenu::ChangeFaceDetails() {
+// body: MUDCRAB (unmapped/support/FreeFunction_969af0.cpp)
+void RaceSexMenu::ChangeFaceDetails() {
     SKD_FN(140969af0);
     FxDelegateArgs* self /* src: GUESS (medium) */ = (FxDelegateArgs*)this;
-    Struct_140969af0_owner* owner = (Struct_140969af0_owner*)*(char**)&self->_handler;  // src: GUESS (medium) (event->+0x18 used as owner object)
-    Opaque_140969af0_result* result = 0;  // src: GUESS (medium) (entry pointer returned to caller)
-    if (owner && self->_numArgs == 2) {
-        size_t tableSel = owner->unk198;  // src: GUESS (low) (table selector index)
-        size_t entrySize = owner->unk188;  // src: GUESS (low) (per-entry stride index)
-        Struct_140969af0_src* src = (Struct_140969af0_src*)*(char**)&self->_args;  // src: GUESS (medium) (event payload)
-        unsigned int idx = src->unk28;  // src: GUESS (medium) (index from payload)
-        // Table entry count check; re-sync selectors if the helper runs.
-        if (idx < ((Struct_140969af0_x140_el*)(((Struct_140969af0_owner_el_b*)((Struct_140969af0_owner_hh*)owner)->unk140)[tableSel].unk00))[entrySize].unk18) {
-            float f = src->unk10;  // src: GUESS (medium) (value from payload)
-            RaceSexMenu_SetSliderValue_6cf10((RaceSexMenu*)owner, f, idx);  // RaceSexMenu::ChangePreset
-            tableSel = owner->unk198;
-            entrySize = owner->unk188;
-        }
-        result = (Opaque_140969af0_result*)*(void**)&((Struct_140969af0_owner_el*)((Struct_140969af0_owner_h*)owner)->unk140)[tableSel].unk00;
-        *((char*)((Struct_140969af0_result_el*)result)[entrySize].unk21) = 1;  // mark selected entry flag
+    FaceDetailsState_140969af0* state = (FaceDetailsState_140969af0*)self->_handler;  // src: GUESS (medium) (event->+0x18 used as owner object)
+    if (state && self->_numArgs == 2) {
+        Struct_140969af0_src* src = (Struct_140969af0_src*)self->_args;  // src: GUESS (medium) (event payload)
+        const unsigned int index = (unsigned int)src->unk28;  // src: GUESS (medium) (index from payload)
+        // the slider is only changed for a valid index; the callee may change active and selected
+        if (index < FaceDetailsCurrent_140969af0(state).limit)
+            RaceSexMenu_SetSliderValue_6cf10((RaceSexMenu*)state, (float)src->unk10, index);  // RaceSexMenu::ChangePreset
+        FaceDetailsCurrent_140969af0(state).dirty = true;  // mark the entry picked after the call
     }
-    return result;
 }
 
 // sub_140969b80  name: RaceSexMenu::ChangeMorph  // src: EXE (FxDelegate callback "ChangeMorph" registered by sub_140968c50, vtable slot of that class)

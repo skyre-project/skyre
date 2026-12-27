@@ -372,6 +372,7 @@ long long Hazard::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer /* name src: FO4_
 
 // sub_1407ee4b0  name: Hazard::LoadGame  // src: COMMONLIB (vtable slot 0xf: void LoadGame(BGSLoadFormBuffer* a_buf) override)
 // sub_1407ee4b0: reads a hazard/actor form record from a stream into object fields (+0xa8, +0xac..+0xdc, +0xc0)
+// body: MUDCRAB (unmapped/support/Hazard_7ee4b0.cpp)
 void Hazard::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer /* name src: FO4_PDB */) {
     SKD_FN(1407ee4b0);
     BGSLoadGameBuffer* buf = (BGSLoadGameBuffer*)apLoadGameBuffer;
@@ -381,20 +382,18 @@ void Hazard::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer /* name src: FO4_PDB *
     if (buf->GetVersion() >= 0xA)
         this->TESObjectREFR::LoadGame((BGSLoadFormBuffer*)buf);
     // self is treated as a byte-offset base: offsets below are raw bytes into the object
-    buf->LoadDataEndian(&this->age, 4u);
-    buf->LoadDataEndian(&this->lifetime, 4u);
-    buf->LoadDataEndian(&this->targetTimer, 4u);
-    buf->LoadDataEndian(&this->radius, 4u);
-    buf->LoadDataEndian(&this->magnitude, 4u);
-    buf->LoadDataEndian(&this->flags, 4u);
+    buf->LoadDataEndian(&this->age, 4u, 4u);
+    buf->LoadDataEndian(&this->lifetime, 4u, 4u);
+    buf->LoadDataEndian(&this->targetTimer, 4u, 4u);
+    buf->LoadDataEndian(&this->radius, 4u, 4u);
+    buf->LoadDataEndian(&this->magnitude, 4u, 4u);
+    buf->LoadDataEndian(&this->flags, 4u, 4u);
     formId = 0;
     buf->ReadTag3((int*)&formId);
-    TESForm* firstForm = TESForm_GetFormByNumericID(formId);  // src: GUESS (low)
-    *(void**)&this->hazard = RTDynamicCast_a97da(firstForm, 0, TESForm_TypeDescriptor, BGSHazard_TypeDescriptor, 0);  // src: GUESS (low)
+    *(void**)&this->hazard = RTDynamicCast_a97da(TESForm_GetFormByNumericID(formId), 0, TESForm_TypeDescriptor, BGSHazard_TypeDescriptor, 0);  // src: GUESS (low)
     formId = 0;
     buf->ReadTag3((int*)&formId);
-    TESForm* secondForm = TESForm_GetFormByNumericID(formId);  // src: GUESS (low)
-    Actor* ref = (Actor*)RTDynamicCast_a97da(secondForm, 0, TESForm_TypeDescriptor, Actor_TypeDescriptor, 0);  // src: GUESS (low)
+    Actor* ref = (Actor*)RTDynamicCast_a97da(TESForm_GetFormByNumericID(formId), 0, TESForm_TypeDescriptor, Actor_TypeDescriptor, 0);  // src: GUESS (low)
     unsigned int value;  // src: GUESS (medium)
     if (!ref || (ref->_refCount & 0x3FF) != 0) {
         BSPointerHandleManager_GetHandle(&refResult, ref);  // src: GUESS (low)

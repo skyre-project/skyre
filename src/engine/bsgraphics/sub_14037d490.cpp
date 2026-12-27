@@ -8,13 +8,11 @@ extern "C" char DAT_14184089c[];
 extern "C" char DAT_1418437d8[];
 extern "C" void* DAT_1431dfb70;
 
+// body: MUDCRAB (unmapped/support/FreeFunction_37d490.cpp)
 extern "C" char sub_14037d490() {
-    const char* stateText = str_OFF;  // src: GUESS (medium)
-    bool wasEnabled = g_ToggleFog_Execute_flag != 0;  // src: GUESS (high)
     // Flip the flag, then log the state it was switched to.
-    g_ToggleFog_Execute_flag = g_ToggleFog_Execute_flag == 0;
-    if (!wasEnabled)
-        stateText = str_ON;
-    ConsoleLog_PrintLine(g_pConsoleLog, str_FogS, stateText);
+    bool enabled = !g_ToggleFog_Execute_flag;  // src: GUESS (high)
+    g_ToggleFog_Execute_flag = enabled;
+    ConsoleLog_PrintLine(g_pConsoleLog, str_FogS, enabled ? str_ON : str_OFF);
     return 1;
 }

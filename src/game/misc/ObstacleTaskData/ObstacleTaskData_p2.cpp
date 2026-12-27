@@ -121,9 +121,9 @@ inline void relRef(char* ref /* src: GUESS (medium) */) {
 }
 }
 extern "C" void BSTArray_Clear_d6960(ObstacleTaskData* self, bool flag);  // 1404d6960
-extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
-extern "C" void BSTArrayHeapAllocator_dtor(void* self);  // 140ce0f30
-extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
+extern "C" void BSTArrayBase_dtor_e0ca0(void* self) throw(...);  // 140ce0ca0
+extern "C" void BSTArrayHeapAllocator_dtor(void* self) throw(...);  // 140ce0f30
+extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder) throw(...);  // 140ce0ed0
 typedef void (*FnVoidP)(void*);
 typedef long long (*FnRetP)(void*);
 
@@ -271,24 +271,39 @@ long long ObstacleTaskData::Destruct_1404d6730() {
     return ((long long (*)(void*))BSTArrayHeapAllocator_dtor)(this);
 }
 
+namespace {
+// the list layout released by ReleaseMembers: head at 00, link at 08, counter at 10 (the List of the original)
+struct ListRelease1404d67d0 {
+    void* head;        // 00
+    uint64_t unk08;    // 08
+    uint32_t counter;  // 10
+    ~ListRelease1404d67d0() throw(...) {
+        if (head) {
+            BSTArrayHeapAllocator_Deallocate((void**)this);
+            counter = 0;
+        }
+        BSTArrayBase_dtor_e0ca0(&counter);
+        BSTArrayHeapAllocator_dtor(this);
+    }
+};
+static_assert(sizeof(ListRelease1404d67d0) == 0x18, "ListRelease1404d67d0 layout");
+}
+
+namespace {
+// the list at +00, released when this scope ends (after the list at +18)
+struct FirstListScope1404d67d0 {
+    ListRelease1404d67d0* list;
+    explicit FirstListScope1404d67d0(ListRelease1404d67d0* first) : list(first) {}
+    ~FirstListScope1404d67d0() throw(...) { list->~ListRelease1404d67d0(); }
+};
+}
+
 // sub_1404d67d0  name: BSTArray<ObstacleTaskNavMeshOperation,BSTArrayHeapAllocator>::~BSTArray<ObstacleTaskNavMeshOperation,BSTArrayHeapAllocator>  // src: FO4_PDB (BSTArray<ObstacleTaskNavMeshOperation,BSTArrayHeapAllocator>::~BSTArray<ObstacleTaskNavMeshOperation,BSTArrayHeapAllocator>, confidence: medium; stands at the same place in 1 paired function; 6 neighbours of the same source file paired; size 0.9; callees same 3, other 0)
 // sub_1404d67d0: conditional-release teardown of two sub-objects at +0x18/+0x28 and +0x0/+0x10, returns f30(a1) result
-long long ObstacleTaskData::ReleaseMembers() {
+// body: MUDCRAB (unmapped/support/Obj4d67d0.cpp)
+void ObstacleTaskData::ReleaseMembers() noexcept {
     SKD_FN(1404d67d0);
-    try {
-        if (*(void**)&this->runOnStartup) {
-            BSTArrayHeapAllocator_Deallocate((void**)&this->runOnStartup);
-            *(int*)&this->info = 0;
-        }
-        BSTArrayBase_dtor_e0ca0(&this->info);
-        BSTArrayHeapAllocator_dtor(&this->runOnStartup);
-        if (*(void**)this) {
-            BSTArrayHeapAllocator_Deallocate((void**)this);
-            *(int*)&this->groupData = 0;
-        }
-        BSTArrayBase_dtor_e0ca0(&this->groupData);
-        return ((FnRetP)BSTArrayHeapAllocator_dtor)(this);
-    } catch (...) {
-        throw;
-    }
+    // the list at +00 is released when this scope ends, after the list at +18
+    FirstListScope1404d67d0 first((ListRelease1404d67d0*)this);
+    ((ListRelease1404d67d0*)&this->runOnStartup)->~ListRelease1404d67d0();
 }

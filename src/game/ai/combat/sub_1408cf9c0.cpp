@@ -9,31 +9,30 @@ extern "C" int DAT_1432556a8;
 extern "C" int DAT_1432556a4;
 extern "C" char DAT_141954428[];
 
-extern "C" int CombatPathingGoalPolicySearchWander_GetClassType();  // 1408cfb00
-extern "C" unsigned CombatNavmeshSearch_GetSearchPolicy(void);  // 140861130
-extern "C" int BSCRC32_GenerateCRC_e2240(void* out, const char* s, int mode);  // 140ce2240
+extern "C" int CombatPathingGoalPolicySearchWander_GetClassType() throw(...);  // 1408cfb00
+extern "C" unsigned CombatNavmeshSearch_GetSearchPolicy(void) throw(...);  // 140861130
+extern "C" int BSCRC32_GenerateCRC_e2240(void* out, const char* s, int mode) throw(...);  // 140ce2240
 extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
 extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
 
-extern "C" unsigned sub_1408cf9c0(void) {
-    try {
-        // Double-checked init: fast path reads the cached value once the guard is set.
-        unsigned tlsSlot = g_tls_index;  // src: GUESS (medium)
-        char** tlsBlock = (char**)__readgsqword(0x58);  // src: GUESS (medium)
-        unsigned threadDataOffset = 0x2a08;  // src: GUESS (low)
-        if (CombatPathingRequestGeneric_GetType_cf9c0_guard <= *(int*)(tlsBlock[tlsSlot] + threadDataOffset))
-            return CombatPathingRequestGeneric_GetType_cf9c0_static_int;
-        crt_Init_thread_header(&CombatPathingRequestGeneric_GetType_cf9c0_guard);
-        if (CombatPathingRequestGeneric_GetType_cf9c0_guard != -1)
-            return CombatPathingRequestGeneric_GetType_cf9c0_static_int;
-        unsigned stringHash = 0;  // src: GUESS (medium)
-        BSCRC32_GenerateCRC_e2240(&stringHash, str_CombatPathingRequestGeneric, 0);
-        unsigned firstHash = stringHash;  // src: GUESS (medium)
-        int secondHash = CombatPathingGoalPolicySearchWander_GetClassType();  // src: GUESS (medium)
-        CombatPathingRequestGeneric_GetType_cf9c0_static_int = firstHash ^ CombatNavmeshSearch_GetSearchPolicy() ^ (unsigned)secondHash;
-        crt_Init_thread_footer(&CombatPathingRequestGeneric_GetType_cf9c0_guard);
-        return CombatPathingRequestGeneric_GetType_cf9c0_static_int;
-    } catch (...) {
-        throw;
-    }
+namespace {
+// hashes a name string with the CRC helper
+unsigned HashName_1408cf9c0(const char* name) {
+    unsigned hash = 0;
+    BSCRC32_GenerateCRC_e2240(&hash, name, 0);
+    return hash;
+}
+
+// the key: the name's hash combined with the two other keys
+unsigned Key_1408cf9c0() {
+    const unsigned name = HashName_1408cf9c0(str_CombatPathingRequestGeneric);
+    return CombatPathingGoalPolicySearchWander_GetClassType() ^ CombatNavmeshSearch_GetSearchPolicy() ^ name;
+}
+}  // namespace
+
+// body: MUDCRAB (unmapped/support/Obj8cf9c0.cpp)
+extern "C" unsigned sub_1408cf9c0(void) throw(...) {
+    // guess: computed once, on first use
+    static const unsigned key = Key_1408cf9c0();
+    return key;
 }

@@ -22,7 +22,7 @@ extern "C" int CreateDirectorySafe(const char* path, void* sa);  // 140662760
 extern "C" __int64 ScreenShot_TakeScreenShot(char* Source, unsigned int a2);  // 140665c30
 extern "C" void sub_140665f80();
 extern "C" bool sub_140665fc0();
-extern "C" bool sub_140666010();
+extern "C" void sub_140666010();
 extern "C" void UIMessageQueue_CaptureSharedState(NiCamera* a1);  // 140935fb0
 extern "C" unsigned char MenuControls_IsScreenshotQueued(char* a);  // 14095f740
 extern "C" unsigned char MenuControls_IsMultiScreenshotQueued(char* a);  // 14095f760

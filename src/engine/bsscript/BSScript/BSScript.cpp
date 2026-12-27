@@ -846,18 +846,17 @@ uint64_t* BSScript::LoadVariant(uint64_t* out /* src: GUESS (medium) */, BGSKeyw
 
 // sub_140a13500  name: BSScript::DecRefAndFree  // src: GUESS (confidence: medium) (atomic decrement, destructor call and 0x38-byte free when count hits zero; called from ReleaseData)
 // static
-__int64 BSScript::DecRefAndFree(volatile long* refCount /* src: GUESS (medium) */) {
+// body: MUDCRAB (unmapped/support/Obja13500.cpp)
+void BSScript::DecRefAndFree(volatile long* refCount /* src: GUESS (medium) */) {
     SKD_FN(140a13500);
-    s64 newCount;  // src: GUESS (medium)
     if (refCount) {
-        newCount = (unsigned int)_InterlockedExchangeAdd(refCount, -1);
-        if ((unsigned int)newCount == 1) {
+        const long result = _InterlockedExchangeAdd(refCount, -1);
+        if (result == 1) {
             // Last reference released: run destructor, then free.
             BSScript_ObjectTypeInfo_dtor((BSScript__ObjectTypeInfo*)refCount);
-            return ((__int64 (*)(char*, unsigned int))operator_delete_sized)((char*)refCount, 0x38);
+            operator_delete_sized((void*)refCount, 0x38);
         }
     }
-    return newCount;  // src: GUESS (low)
 }
 
 // sub_140a18520  name: BSScript::ClearEntries  // src: GUESS (confidence: medium) (releases per-entry handles at +0x10, frees the array via MemoryManager::Deallocate, zeroes count and)

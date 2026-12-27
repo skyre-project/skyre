@@ -8,5 +8,5 @@
 #include "skd_ints.h"
 
 struct GHeapBitSet1 {
-    SKD_METHOD unsigned long long SetUsed(unsigned long long start /* src: GUESS (medium) */, size_t count /* src: GUESS (medium) */); // sub_1411854f0
+    SKD_METHOD void SetUsed(unsigned long long start /* src: GUESS (medium) */, size_t count /* src: GUESS (medium) */); // sub_1411854f0
 };

@@ -145,7 +145,7 @@ struct NiBlendInterpolator : public NiInterpolator {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD long long CopyMembers(char* dst__p /* src: GUESS (medium) */, char* ctx /* src: GUESS (low) */); // sub_140f5b7e0
     SKD_METHOD char UpdateInterpolatorItems(NiStream* updateArg /* src: GUESS (low) */); // sub_140f5bdd0
-    SKD_METHOD long long SaveBinary(char* stream);           // sub_140f5be50
+    SKD_METHOD void SaveBinary(char* stream);           // sub_140f5be50
     SKD_METHOD __int64 Collapse_140f5c6b0();            // sub_140f5c6b0
     SKD_METHOD void ComputeNormalizedWeights();         // sub_140f5c720
     SKD_METHOD long long PostProcessCloning(long long hashMap__p /* src: GUESS (low) */); // sub_140f5c9f0

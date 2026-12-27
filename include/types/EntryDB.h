@@ -85,7 +85,7 @@ struct EntryDB {
     SKD_METHOD void DoMergeLoadsFromTo_140fd7f40(unsigned int endIndex /* src: GUESS (low) */, unsigned int startIndex /* src: GUESS (low) */); // sub_140fd7f40
     __declspec(noinline) long long InsertEntry_140fd8740(void* key /* src: GUESS (medium) */, void* extra /* src: GUESS (low) */); // sub_140fd8740
     SKD_METHOD void* DeletingDtor_14050d9c0(unsigned int a2 /* src: GUESS (low) */); // sub_14050d9c0
-    SKD_METHOD long long AddEntryLocked(void* recordKey /* src: GUESS (low) */, void* recordData /* src: GUESS (low) */); // sub_140514d10
+    __declspec(noinline) long long AddEntryLocked(void* recordKey /* src: GUESS (low) */, void* recordData /* src: GUESS (low) */); // sub_140514d10
     SKD_METHOD void* DeletingDtor_140bc6b40(unsigned int runPostCleanup /* src: GUESS (low) */); // sub_140bc6b40
     SKD_METHOD void* DeletingDtor_140fcaaf0(unsigned int flags /* src: GUESS (medium) */); // sub_140fcaaf0
 };

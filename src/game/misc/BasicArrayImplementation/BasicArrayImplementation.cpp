@@ -66,6 +66,7 @@ struct ArrData_140c636e0;
 struct ArrData_140c63750 {
     void** data;
     int count;
+    int capacityAndFlags;
 };
 
 // sub_140c5dbb0  name: BasicArrayImplementation<unsigned char,1>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of hkDataRefCounted; the LE vtable of the class has the same number of slots and this function there; 19 of 19 other sourced functions in this slot have the name)
@@ -264,25 +265,25 @@ long long BasicArrayImplementation::setSize_char(int newCount /* src: GUESS (med
     return result;
 }
 
+namespace {
+// Clears count pointer-sized elements to null: the zeroing loop of the object-pointer array's setSize.
+inline void ClearPointers_140c63750(void** a_elements, int a_count) {
+    for (int i = 0; i < a_count; ++i)
+        a_elements[i] = nullptr;
+}
+}
+
 // sub_140c63750  name: BasicArrayImplementation<hkDataObjectImpl *,8>::setSize  // src: LE_MAP (by vtable slot, confidence: high: slot 0x4 of hkDataArrayImpl; 6 of 6 other sourced functions in this slot have the name)
 // Ensure array at a1+0x10 has count >= a2: grow via sub_140aa36f0 if capacity short, zero new tail, set count.
-long long BasicArrayImplementation::setSize_hkDataObjectImpl(int newCount /* src: GUESS (medium) */) {
+// body: MUDCRAB (bshavok/BasicArrayImplementation_c63600.cpp)
+void BasicArrayImplementation::setSize_hkDataObjectImpl(int newCount /* src: GUESS (medium) */) {
     SKD_FN(140c63750);
-    ArrData_140c63750* arr = (ArrData_140c63750*)&this->elements;  // src: GUESS (medium) array header at +0x10
-    int capacity = this->capacityAndFlags & 0x3fffffff;  // src: GUESS (medium) low 30 bits hold capacity
+    ArrData_140c63750& elements = *(ArrData_140c63750*)&this->elements;  // src: GUESS (medium) array header at +0x10
+    int capacity = elements.capacityAndFlags & 0x3fffffff;  // src: GUESS (medium) low 30 bits hold capacity
     if (capacity < newCount) {
-        void*** allocator = (void***)this->allocator;  // src: GUESS (low) allocator pointer
-        int doubled = 2 * capacity;  // src: GUESS (medium) growth doubles capacity
-        int grownCount = newCount;  // src: GUESS (medium) grow to at least doubled size
-        if (newCount < doubled) grownCount = doubled;
-        hkArrayUtil_reserve(allocator, arr, grownCount, 8);
+        int newCapacity = (newCount < capacity * 2) ? capacity * 2 : newCount;  // src: GUESS (medium) doubling growth
+        hkArrayUtil_reserve((void***)this->allocator, &elements, newCapacity, 8);
     }
-    int delta = newCount - arr->count;  // src: GUESS (high) number of new slots
-    long long result = (long long)arr->data;  // src: GUESS (medium) return value is the old data pointer
-    if (delta > 0) {
-        result = 0;
-        memset(arr->data + arr->count, 0, 8 * delta);  // zero the new tail
-    }
-    arr->count = newCount;
-    return result;
+    ClearPointers_140c63750(elements.data + elements.count, newCount - elements.count);  // zero the new tail
+    elements.count = newCount;
 }

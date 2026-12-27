@@ -1895,16 +1895,16 @@ char Actor::UpdateCombatController(Actor* ctx /* src: GUESS (low) */) {
 
 // sub_1408ae7d0  name: ShouldAttackerTakeOff  // src: LE_MAP (?ShouldAttackerTakeOff@@YA_NPAVActor@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // sub_1408ae7d0: predicate on self->flags(+0xc8) bits 0x1c0000, gated by sub_140673bb0.
-unsigned int Actor::IsFlagFieldInAllowedState() {
+// body: MUDCRAB (skyrim_shared/actors/Actor_8ae7d0.cpp)
+bool Actor::IsFlagFieldInAllowedState() {
     SKD_FN(1408ae7d0);
-    // Gate: only evaluate the flag mask when sub_140673bb0 passes.
-    if (Actor_CanFly(this)) {
-        unsigned flagBits = this->actorState1.lifeState & 0x1c0000;  // src: GUESS (medium) masked flag field at +0xc8
-        if (flagBits == 0 || flagBits == 0x140000)
-            return (unsigned int)(bool)(true);
-    }
-    unsigned adjusted = (this->actorState1.lifeState & 0x1c0000) - 0xc0000;  // src: GUESS (low) flag field minus 0xc0000
-    return (unsigned int)(bool)((adjusted & 0xfffbffff) == 0);
+    // the flag field is read after the CanFly call, not before it
+    if (Actor_CanFly(this) && ((this->actorState1.lifeState & 0x1c0000) == 0 || (this->actorState1.lifeState & 0x1c0000) == 0x140000))
+        return true;
+    unsigned state = (this->actorState1.lifeState >> 18) & 7;  // src: GUESS (medium) flag field at +0xc8
+    if (state == 3 || state == 4)
+        return true;
+    return false;
 }
 
 // sub_1408f2340  name: Actor::Combat_GetNormalizedValue  // src: GUESS (confidence: low) (resolves an object via sub_1406c8000, reads float +0x7c, clamps/scales with constants)

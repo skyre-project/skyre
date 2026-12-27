@@ -221,7 +221,8 @@ unsigned int SkyrimScript___A0xa72c052e__RemoveItemFunctor::Load(BSMemStorage* s
 }
 
 // sub_140a4fc00  name: SkyrimScript::`anonymous namespace'::RemoveItemFunctor::`scalar deleting destructor'  // src: GUESS (confidence: medium) (by vtable slot: slot 0x0 of SkyrimScript::DelayFunctor; 1 of 1 other functions with a known name in this slot have it)
-SkyrimScript___A0xa72c052e__RemoveItemFunctor* SkyrimScript___A0xa72c052e__RemoveItemFunctor::Destruct_140a4fc00(char deleteFlags /* src: GUESS (medium) */) {
+// body: MUDCRAB (leaves/BaseSmartPtrDeletingDtor.cpp)
+SkyrimScript___A0xa72c052e__RemoveItemFunctor* SkyrimScript___A0xa72c052e__RemoveItemFunctor::Destruct_140a4fc00(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(140a4fc00);
     BSScript__IVirtualMachine* refObj = (BSScript__IVirtualMachine*)this->vm;  // src: GUESS (medium)
     if (refObj && _InterlockedExchangeAdd((volatile long*)&refObj->_refCount, -1) == 1)

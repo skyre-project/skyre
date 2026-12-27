@@ -76,9 +76,9 @@ struct ScriptEffect : public ActiveEffect {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void* Construct(long long apCaster /* name src: FO4_PDB */, char* apSpell /* name src: FO4_PDB */, void* apEffect /* name src: FO4_PDB */);           // sub_1405dd2c0
-    SKD_METHOD void Destruct();                         // sub_1405dd320
+    __declspec(noinline) void Destruct();               // sub_1405dd320
     SKD_METHOD long long SaveGame_1405dd5f0(BGSSaveGameBuffer* buf /* src: GUESS (medium) */); // sub_1405dd5f0
-    SKD_METHOD ScriptEffect* DeletingDtor(unsigned int flags /* src: GUESS (medium) (bit 1 = free memory) */);       // sub_1405dda80
+    SKD_METHOD ScriptEffect* DeletingDtor(unsigned int flags /* src: GUESS (medium) (bit 1 = free memory) */) noexcept;       // sub_1405dda80
     static SKD_METHOD ScriptEffect* Instantiate(Actor* apCaster /* name src: FO4_PDB */, SpellItem* apSpell /* name src: FO4_PDB */, Effect* apEffect /* name src: FO4_PDB */); // sub_1405dd3b0
 };
 

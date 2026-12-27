@@ -20,12 +20,13 @@ extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
 extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0
 extern "C" void BSTArrayHeapAllocator_dtor(void* self);  // 140ce0f30
 
+// body: MUDCRAB (bscore/PairArray_173b9d0.cpp)
 extern "C" void sub_14173be60() {
     try {
         if (g_ReleaseMenuEntryTable_BSTArrayHeapAllocator) {
             if (g_ShutdownMenuGlobals_BSTArrayBase) {
                 char* entry = (char*)((Struct_14173be60_DAT_14369ae00*)g_ReleaseMenuEntryTable_BSTArrayHeapAllocator)->unk08;  // src: GUESS (medium) stride-16 entry cursor
-                unsigned int remaining = g_ShutdownMenuGlobals_BSTArrayBase;  // src: GUESS (medium) loop counter
+                unsigned long long remaining = g_ShutdownMenuGlobals_BSTArrayBase;  // src: GUESS (medium) loop counter
                 do {
                     Opaque_14173be60_payload* payload = (Opaque_14173be60_payload*)*(void**)entry;  // src: GUESS (medium) pointer stored in each entry
                     if (payload)

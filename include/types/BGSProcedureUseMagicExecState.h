@@ -73,7 +73,7 @@ struct BGSProcedureUseMagicExecState : public BGSTypedItem, public BSTEventSinkT
     SKD_METHOD void RecycleChildren();                  // sub_140490770
     SKD_METHOD void SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (medium) */, CustomActorPackageData* arg /* src: GUESS (low) */);  // sub_140490860
     SKD_METHOD void LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (medium) */, CustomActorPackageData* ctx /* src: GUESS (low) */); // sub_140490a60
-    SKD_METHOD char* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140491020
+    SKD_METHOD char* DeletingDtor(unsigned int flags /* src: GUESS (medium) */) noexcept;  // sub_140491020
     SKD_METHOD void** Destruct();                       // sub_1404904d0
 };
 

@@ -1552,27 +1552,58 @@ BSWin32SaveDataSystemUtility* BGSSaveLoadManager::SetCurrentCharacter(void* b__p
     return this->UpdateCurrentCharacter((char*)b);
 }
 
+namespace {
+// the save-directory event record: the two bytes the sinks read, type then finished
+struct DirEvent_140624a30 {
+    unsigned char type;      // 00
+    unsigned char finished;  // 01
+};
+// the context handed to the path builder
+struct ScanContext_140624a30 {
+    BGSSaveLoadManager* manager;  // 00
+};
+// the two counters sit at 0x7C and 0x80, inside characterIDNameMap, which has no member for them
+struct SaveCounts_140624a30 {
+    unsigned char _pad_0[0x7C];
+    unsigned int currentCount;   // 7C
+    unsigned int expectedCount;  // 80
+};
+// sends a save-directory event to the sinks of the manager and returns the notify result
+long long SendEvent_140624a30(BGSSaveLoadManager* self, DirEvent_140624a30* event) {
+    return ((long long (*)(void*, void*))BSTEventSource_BGSSaveLoadManagerEvent_Notify)(&self->sinks, event);
+}
+}
+
 // sub_140624a30  name: BGSSaveLoadManager::IsSaveFileNameModded  // src: FO4_PDB (?IsSaveFileNameModded@BGSSaveLoadManager@@SA_NPEBD@Z, best candidate within its source file (tools: small pool), confidence: medium: score 8.7, 2.4 above the next one)
-// sub_140624a30: conditional stack-path build ("<obj>*.ess") + sub_14062ac20 dispatch, bracketed by sub_14062f290 tag calls.
+// sub_140624a30: event (4, 0) to the sinks; if the two counters match, build "<dir>*.ess" and dispatch it; then event (4, 1) and return its result.
+// body: MUDCRAB (unmapped/support/BGSSaveLoadManager_624a30.cpp)
 long long BGSSaveLoadManager::IsSaveFileNameModded() {
     SKD_FN(140624a30);
-    char savePath[0x118];  // src: GUESS (medium) path buffer, 0x104 bytes used
-    BGSSaveLoadManager* pathTag;  // src: GUESS (low) tag passed to sub_14062f290
-    *(short*)&pathTag = 4;
-    ((long long (*)(void*, void*))BSTEventSource_BGSSaveLoadManagerEvent_Notify)(&this->sinks, &pathTag);
-    // 0x7c/0x80 fall inside characterIDNameMap, which has no member for them
-    if ((int)this->characterIDNameMap.unk04 == this->characterIDNameMap.unk08) {
-        crt_memset(savePath, 0, 0x104);
+    {
+        DirEvent_140624a30 startEvent;
+        startEvent.type = 4;
+        startEvent.finished = 0;
+        SendEvent_140624a30(this, &startEvent);
+    }
+    SaveCounts_140624a30* counts = (SaveCounts_140624a30*)this;
+    if (counts->currentCount - counts->expectedCount == 0) {
+        char savePath[0x104];  // src: GUESS (medium) path buffer
+        crt_memset(savePath, 0, sizeof(savePath));
         BSWin32SaveDataSystemUtility* saveUtility = BSWin32SaveDataSystemUtility::GetSingleton();  // src: GUESS (medium) singleton
         // slot 1 is CreateSaveDirectory, but the arg types differ, so the raw call stays
         saveUtility->CreateSaveDirectory(savePath, 0);
-        strcat_s(savePath, 0x104, str_Char2A);
-        strcat_s(savePath, 0x104, Pointer_Ess);
-        pathTag = this;
-        sub_14062ac20(savePath, &pathTag);
+        strcat_s(savePath, sizeof(savePath), str_Char2A);
+        strcat_s(savePath, sizeof(savePath), Pointer_Ess);
+        ScanContext_140624a30 context;
+        context.manager = this;
+        sub_14062ac20(savePath, &context);
     }
-    *(short*)&pathTag = 0x104;
-    return ((long long (*)(void*, void*))BSTEventSource_BGSSaveLoadManagerEvent_Notify)(&this->sinks, &pathTag);
+    {
+        DirEvent_140624a30 doneEvent;
+        doneEvent.type = 4;
+        doneEvent.finished = 1;
+        return SendEvent_140624a30(this, &doneEvent);
+    }
 }
 
 // sub_140624b10  name: BGSSaveLoadManager::GetDisplayPlayerName  // src: FO4_PDB (?GetDisplayPlayerName@BGSSaveLoadManager@@QEBAX_KAEAVBSFixedString@@@Z, best candidate within its source file (tools: small pool), confidence: low: score 6.2, 4.4 above the next one)
@@ -1887,11 +1918,19 @@ bool BGSSaveLoadManager::IsSaveFileNameAutosave() {
     return apSaveFileName && !_strnicmp(apSaveFileName, "Autosave", 8u);
 }
 
+namespace {
+// true when the name is present and starts with the prefix, ignoring case
+bool PrefixMatch_14159ac20(const char* name, const char* prefix, unsigned int length) {
+    return name && _strnicmp(name, prefix, length) == 0;
+}
+}
+
 // sub_14159ac20  name: BGSSaveLoadManager::IsSaveFileNameCustom  // src: FO4_PDB (BGSSaveLoadManager::IsSaveFileNameCustom, Diaphora partial match (Same constants related matches, ratio 0.828), agrees with candidate rank 1)
+// body: MUDCRAB (unmapped/support/FreeFunction_159ac20.cpp)
 bool BGSSaveLoadManager::IsSaveFileNameCustom() {
     SKD_FN(14159ac20);
     const char* saveName /* src: GUESS (high) */ = (const char*)this;
-    return (!saveName || _strnicmp(saveName, "Save", 4u)) && (!saveName || _strnicmp(saveName, "Autosave", 8u) && _strnicmp(saveName, "Quicksave", 9u));
+    return !PrefixMatch_14159ac20(saveName, "Save", 4u) && !PrefixMatch_14159ac20(saveName, "Autosave", 8u) && !PrefixMatch_14159ac20(saveName, "Quicksave", 9u);
 }
 
 // sub_14159aa60  name: BGSSaveLoadManager::GetFullFileName  // src: FO4_PDB (BGSSaveLoadManager::GetFullFileName, Diaphora partial match (Same nodes, edges, loops and strongly connected components, ratio 0.898), agrees with candidate rank 1)

@@ -122,8 +122,8 @@ struct bhkPlaneShape : public bhkHeightFieldShape {
     SKD_METHOD bhkSerializable* GetOrCreateSerializable(bool* wasNull /* src: GUESS (high) */); // sub_1410b1450
     SKD_METHOD void KillCinfo(bool freeSerializable /* src: GUESS (medium) */);             // sub_1410b1540
     SKD_METHOD void* LoadBinary_1410b1730(NiStream* record /* src: GUESS (low) */); // sub_1410b1730
-    SKD_METHOD __int64 SaveBinary_1410b1820(NiStream* stream /* src: GUESS (medium) */); // sub_1410b1820
-    SKD_METHOD bhkPlaneShape* DeletingDtor_1410b1b70(int flags /* src: GUESS (medium) */); // sub_1410b1b70
+    SKD_METHOD void SaveBinary_1410b1820(NiStream* stream /* src: GUESS (medium) */); // sub_1410b1820
+    SKD_METHOD bhkPlaneShape* DeletingDtor_1410b1b70(int flags /* src: GUESS (medium) */) noexcept; // sub_1410b1b70
     SKD_METHOD void* CreateClone_1410b12c0(NiCloningProcess* cloningProcess); // sub_1410b12c0
     SKD_METHOD int64_t Init_1410b15f0(float* a2);       // sub_1410b15f0
     static SKD_METHOD bhkPlaneShape* Create_1410b11d0(); // sub_1410b11d0

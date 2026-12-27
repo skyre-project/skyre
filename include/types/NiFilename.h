@@ -12,9 +12,10 @@ struct NiFilename {
     SKD_METHOD bool Makepath(char* apcStr /* name src: FO4_PDB */, size_t auiStrLen /* name src: FO4_PDB */); // sub_140eb0170
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
-    unsigned char _pad_0[0x100];
-    unsigned char drive[0x3];                // 100  // src: FO4_PDB (confidence: high) NiFilename::m_acDrive (drive buffer given to _splitpath_s with size 3 in both games)
-    unsigned char unk103[0x100];             // 103
-    unsigned char unk203[0x8];               // 203
+    char dir[0x100];                         // 00  // src: GUESS (high) directory part of the path record (Makepath)
+    char drive[0x3];                         // 100  // src: FO4_PDB (confidence: high) NiFilename::m_acDrive (drive buffer given to _splitpath_s with size 3 in both games)
+    char unk103[0x100];                      // 103
+    char unk203[0x100];                      // 203  file name part
+    char unk303[0x100];                      // 303  extra directory part
 };
 static_assert(offsetof(NiFilename, unk203) == 0x203, "NiFilename layout");

@@ -30,7 +30,7 @@ struct Struct_140671c80_handle {
 static_assert(sizeof(Struct_140671c80_handle) == 0x8, "Struct_140671c80_handle layout");
 }
 
-extern "C" void* sub_1406b77a0(void* a1p, void* a2p);  // Actor_TransferChunkedQueue
+extern "C" void sub_1406b77a0(void* a1p, void* a2p);  // Actor_TransferChunkedQueue
 extern "C" void Free_e3eb0(Struct_14021eab0* unused, Struct_140218000* p);  // 140ce3eb0: Free
 extern "C" void NiPointer_Release_9adc0(void* p);  // 14019adc0
 

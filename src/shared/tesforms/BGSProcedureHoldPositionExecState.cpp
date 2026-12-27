@@ -43,8 +43,8 @@ struct Struct_140474400_node {
 static_assert(sizeof(Struct_140474400_node) == 0x18, "Struct_140474400_node layout");
 }
 extern "C" void operator_delete_sized();  // 1415a743c
-extern "C" void* sub_140449860(void);
-extern "C" unsigned long long sub_140461a70(char* self, unsigned long long* pkey);
+extern "C" void* sub_140449860(void) throw(...);
+extern "C" unsigned long long sub_140461a70(char* self, unsigned long long* pkey) throw(...);
 extern "C" char DAT_1418c7650[];
 extern "C" char DAT_1418c6910[];
 extern "C" void BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
@@ -56,6 +56,8 @@ struct Guard {
     ~Guard() { BSFixedString_Release((clib::BSFixedString*)this); }
 };
 }
+
+
 
 // sub_140458df0  name: BGSProcedureHoldPositionExecState::`scalar deleting destructor'  // src: LE_MAP (??_GBGSProcedureHoldPositionExecState@@UAEPAXI@Z, matched by vtable slot 0x0 of BGSProcedureHoldPositionExecState)
 // sub_140458df0: call sub_140474240; if (a2 & 1) call sub_1415a743c(a1, 0x10); return a1.
@@ -70,20 +72,20 @@ BGSProcedureHoldPositionExecState* BGSProcedureHoldPositionExecState::DeletingDt
 
 // sub_140474240  name: BGSProcedureHoldPositionExecState::~BGSProcedureHoldPositionExecState  // src: LE_MAP (??1BGSProcedureHoldPositionExecState@@UAE@XZ, LE matcher callgraph_seq candidate, its LE name = the FO4 name (exact key); FO4 side agrees: FO4 candidate rank 1)
 // Teardown: resets vptrs of BGSProcedureHoldPositionExecState to IProcedureTreeExecState, releasing child at +8.
-void** BGSProcedureHoldPositionExecState::Destruct() {
+// body: MUDCRAB (skyrim/ai/Owner474240.cpp)
+void BGSProcedureHoldPositionExecState::Destruct() noexcept {
     SKD_FN(140474240);
     (*(void**)this) = BGSProcedureHoldPositionExecState_vftable;
     IAIWorldLocation* child = this->holdLocation;  // src: GUESS (medium) child object at +8
     if (child) {
         Opaque_140474240_childKey* childKey = (Opaque_140474240_childKey*)((unsigned long long (*)(char*))(*(IAIWorldLocation_vtbl**)child)->QType)((char*)child);  // src: GUESS (low) key returned by child vfunc +0x98
-        Opaque_140474240_mgr* mgr = (Opaque_140474240_mgr*)sub_140449860();  // src: GUESS (low) global manager lookup
-        BSTDerivedCreator* handler = (BSTDerivedCreator*)sub_140461a70((char*)mgr, (unsigned long long*)childKey);  // src: GUESS (low) handler lookup by key
+        // handler lookup by key; the global manager is passed straight in as the first argument
+        BSTDerivedCreator* handler = (BSTDerivedCreator*)sub_140461a70((char*)sub_140449860(), (unsigned long long*)childKey);  // src: GUESS (low)
         if (handler)
             handler->Destroy(child);
     }
     this->holdLocation = nullptr;
     (*(void**)this) = IProcedureTreeExecState_vftable;
-    return (void**)IProcedureTreeExecState_vftable;
 }
 
 // sub_140474300  name: BGSProcedureHoldPositionExecState::RecycleChildren  // src: LE_MAP (by vtable slot, confidence: high: slot 0x2 of IProcedureTreeExecState; the LE vtable of the class has the same number of slots and this function there; 23 of 23 other sourced functions in this slot have the name)

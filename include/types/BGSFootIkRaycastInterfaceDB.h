@@ -39,7 +39,7 @@ struct BGSFootIkRaycastInterfaceDB : public BSIFootIkRaycastInterfaceDB {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD char* RequestImpl(uint64_t apCharacterC /* name src: FO4_PDB */);          // sub_14054ac90
-    SKD_METHOD BGSFootIkRaycastInterfaceDB* DeletingDtor(bool freeSelf /* src: GUESS (medium) */);       // sub_14054c250
+    SKD_METHOD BGSFootIkRaycastInterfaceDB* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_14054c250
     SKD_METHOD unsigned long CallWithHavokLock(Actor* holder /* src: GUESS (low) */); // sub_14054a560
     SKD_METHOD BSIFootIkRaycastInterfaceDB* Construct();                     // sub_14054a170
     SKD_METHOD void RegisterFootIKData(BSAnimationGraphManager* const* manager); // sub_14054a420

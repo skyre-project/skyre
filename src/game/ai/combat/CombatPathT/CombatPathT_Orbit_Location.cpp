@@ -91,7 +91,8 @@ void* CombatPathT_Orbit_Location::SaveGame_1408eb8d0(BGSSaveGameBuffer* writer /
 }
 // sub_1408eb910  name: CombatPathT<CombatPathRequestOrbit,CombatPathDestinationLocation>::LoadGame  // src: LE_MAP (?LoadGame@?$CombatPathT@VCombatPathRequestOrbit@@VCombatPathDestinationLocation@@@@UAEXPAVBGSLoadGameBuffer@@@Z, matched by vtable slot 0x4 of ?$CombatPathT@VCombatPathRequestOrbit@@VCombatPathDestinationLocation@@)
 // sub_1408eb910: call three init/update helpers on the object; if state at +0x14 == 6, call sub_1408d8fd0.
-void* CombatPathT_Orbit_Location::LoadGame_1408eb910(BGSLoadGameBuffer* buf /* src: GUESS (medium) — load buffer passed to each sub-object LoadGame */) {
+// body: MUDCRAB (unmapped/support/Function_8eb910.cpp)
+void CombatPathT_Orbit_Location::LoadGame_1408eb910(BGSLoadGameBuffer* buf /* src: GUESS (medium) — load buffer passed to each sub-object LoadGame */) {
     SKD_FN(1408eb910);
     ((CombatPath*)this)->CombatPath::LoadGame(buf);
     CombatPathRequestOrbit_LoadGame(&this->request, buf);
@@ -100,7 +101,6 @@ void* CombatPathT_Orbit_Location::LoadGame_1408eb910(BGSLoadGameBuffer* buf /* s
     if ((int)this->state == 6) {
         CombatPath_Queue((CombatPath*)this);
     }
-    return nullptr;
 }
 // sub_1408eb9a0  name: CombatPathT<CombatPathRequestOrbit,CombatPathDestinationLocation>::QueueRequest  // src: LE_MAP (by vtable slot, confidence: high: slot 0xa of CombatPath; the LE vtable of the class has the same number of slots and this function there; 2 of 2 other sourced functions in this slot have the name)
 unsigned int CombatPathT_Orbit_Location::UpdatePathRequest() {
@@ -156,16 +156,29 @@ CombatPathingRequestAdapter* CombatPathT_Orbit_Location::SetPathingRequestAdapte
     }
     return chain;  // src: GUESS (low)
 }
+namespace {
+// the reference the object holds: released when the guard goes out of scope; the last release deletes the held object
+struct Guard_1408ebb80 {
+    CombatPathingRequestAdapter* p;
+    explicit Guard_1408ebb80(CombatPathingRequestAdapter* held) : p(held) {}
+    ~Guard_1408ebb80() {
+        if (p && _InterlockedExchangeAdd((volatile long*)&p->_refCount, -1) == 1)
+            ((PolymorphicObject*)p)->DeletingDtor(1);
+    }
+};
+}
+
 // sub_1408ebb80  name: CombatPathT<CombatPathRequestOrbit,CombatPathDestinationLocation>::`scalar deleting destructor'  // src: LE_MAP (??_G?$CombatPathT@VCombatPathRequestOrbit@@VCombatPathDestinationLocation@@@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$CombatPathT@VCombatPathRequestOrbit@@VCombatPathDestinationLocation@@)
-CombatPathT* CombatPathT_Orbit_Location::Destruct_1408ebb80(char flags /* src: GUESS (medium) */) {
+// body: MUDCRAB (leaves/RefPathDeletingDtor.cpp)
+CombatPathT* CombatPathT_Orbit_Location::Destruct_1408ebb80(unsigned int flags /* src: GUESS (medium) */) noexcept {
     SKD_FN(1408ebb80);
     // install this instance's vtable before running the base dtor
     (*(void**)this) = CombatPathT_CombatPathRequestOrbit_CombatPathDestinationLocation_vftable;
     ((CombatPath*)this)->Stop();
-    CombatPathingRequestAdapter* refObj = (CombatPathingRequestAdapter*)this->request;  // src: GUESS (medium) refcounted member at +0x38, not in header [retyped refObj -> CombatPathingRequestAdapter: GUESS (confidence: medium), read off the code]
-    // release the held reference; call its deleting dtor when the count drops to zero
-    if (refObj && _InterlockedExchangeAdd((volatile long*)&refObj->_refCount, -1) == 1)
-        ((PolymorphicObject*)refObj)->DeletingDtor(1);
+    {
+        // the guard releases the held reference and deletes the object when the count drops to zero
+        Guard_1408ebb80 held((CombatPathingRequestAdapter*)this->request);  // src: GUESS (medium) refcounted member at +0x38
+    }
     ((void (*)(void*))CombatPath_dtor_d8c20)(this);
     // bit 0 of flags requests freeing the 0x70-byte object
     if ((flags & 1) != 0)

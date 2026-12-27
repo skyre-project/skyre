@@ -24,7 +24,7 @@ struct SkyrimScript___A0xa72c052e__SetAngleFunctor {
     SKD_METHOD unsigned long long* RotateTo(unsigned long long* out /* src: GUESS (medium) */); // sub_140a43200
     SKD_METHOD bool EvaluateRangeCheck(void* other /* src: GUESS (low) */); // sub_140a43300
     SKD_METHOD unsigned int Load(char* stream /* src: GUESS (medium) */); // sub_140a43380
-    SKD_METHOD SkyrimScript___A0xa72c052e__SetAngleFunctor* Destruct_140a50c30(char freeFlag /* src: GUESS (medium) */); // sub_140a50c30
+    SKD_METHOD SkyrimScript___A0xa72c052e__SetAngleFunctor* Destruct_140a50c30(unsigned int freeFlag /* src: GUESS (medium) */); // sub_140a50c30
 };
 
 static_assert(sizeof(SkyrimScript___A0xa72c052e__SetAngleFunctor) == 0x28, "SkyrimScript___A0xa72c052e__SetAngleFunctor layout");

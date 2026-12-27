@@ -2,6 +2,7 @@
 // sub_14031afa0: BSTScatterTable grow and rehash (24-byte entries, 32-bit key)
 #include "types/MemoryManager.h"
 #include <stdint.h>
+#include <string.h>
 #include "global_names.h"  // global names
 struct MemoryManager;
 
@@ -35,101 +36,92 @@ struct Table {
 };
 }  // namespace
 
-extern "C" void sub_14031afa0(Table* self) {
-    uint32_t oldCap = self->capacity;
-    Entry* oldEntries = self->entries;
-    uint32_t newCap = oldCap ? (oldCap * 2) : 8;
-
-    // lazy one-time init guard on DAT_14369ac98 (2 = ready)
-    if (MemoryManager_Instance_uiinitFence != 2) {
+namespace {
+// the process allocator; its one-time setup runs first while the fence word is not yet 2
+MemoryManager& Allocator_14031afa0() {
+    if (*(int*)&MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
+    return MemoryManager_Instance_cbuffer;
+}
+
+// GetNewEntry: the free cursor walks down from the back of the table to the next empty slot (null if none)
+Entry* FreeSlot_14031afa0(Table* self, Entry* table) {
+    Entry* found = nullptr;
+    uint32_t freeCount = self->freeCount;
+    if (freeCount) {
+        uint32_t mask = self->capacity - 1;
+        do {
+            self->freeOffset = (self->freeOffset - 1) & mask;
+            Entry* candidate = &table[self->freeOffset];
+            if (!candidate->next)
+                found = candidate;
+        } while (!found);
+        self->freeCount = freeCount - 1;
     }
-    Entry* newEntries = (Entry*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18ULL * newCap, 0, false);
+    return found;
+}
+}  // namespace
+
+// body: MUDCRAB (unmapped/support/FreeFunction_31afa0.cpp)
+extern "C" void sub_14031afa0(Table* self) {
+    uint32_t oldSize = self->capacity;
+    Entry* oldEntries = self->entries;
+    uint32_t newSize = oldSize ? (oldSize * 2) : 8;
+
+    Entry* newEntries = (Entry*)MemoryManager_Allocate_size_align_aligned(&Allocator_14031afa0(), sizeof(Entry) * newSize, 0, false);
     self->entries = newEntries;
-    self->capacity = newCap;
-    self->freeCount = newCap;
-    self->freeOffset = newCap;
+    self->capacity = newSize;
+    self->freeCount = newSize;
+    self->freeOffset = newSize;
 
     // clear all next links in the new bucket array
-    if (newEntries && newCap) {
-        Entry** pNext = &newEntries[0].next;
-        uint32_t count = newCap;
-        do {
-            *pNext = nullptr;
-            pNext = (Entry**)((char*)pNext + sizeof(Entry));
-            --count;
-        } while (count);
+    if (newEntries) {
+        Entry* slot = newEntries;
+        for (uint32_t i = newSize; i != 0; --i) {
+            slot->next = nullptr;
+            ++slot;
+        }
     }
 
     // reinsert live entries from the old array
     if (oldEntries) {
-        Entry* cur = oldEntries;
-        while (oldCap) {
-            --oldCap;
-            if (cur->next) {
-                unsigned hash1;
-                BSCRC32_CRC_4Bytes(&hash1, cur->key);
+        Entry* entry = oldEntries;
+        while (oldSize--) {
+            if (entry->next) {
+                unsigned int hash;
+                BSCRC32_CRC_4Bytes(&hash, entry->key);
                 Entry* table = self->entries;
                 if (table) {
-                    uint32_t mask = self->capacity - 1;
-                    Entry* target = &table[hash1 & mask];
-                    if (target->next) {
-                        // home slot occupied: find a free slot from the back
-                        uint32_t freeCnt = self->freeCount;
-                        Entry* freeNode = nullptr;
-                        if (freeCnt) {
-                            uint32_t freeIdx = self->freeOffset;
-                            do {
-                                freeIdx = (freeIdx - 1) & mask;
-                                self->freeOffset = freeIdx;
-                                Entry* cand = &table[freeIdx];
-                                if (!cand->next) {
-                                    freeNode = cand;
-                                }
-                            } while (!freeNode);
-                            self->freeCount = freeCnt - 1;
-                        }
-
-                        unsigned hash2;
-                        BSCRC32_CRC_4Bytes(&hash2, target->key);
-                        Entry* head = &table[hash2 & (self->capacity - 1)];
-                        if (target == head) {
-                            if (freeNode) {
-                                *freeNode = *cur;
-                            } else {
-                                *_errno() = 0x16;
-                                _invalid_parameter_noinfo();
-                            }
-                            freeNode->next = target->next;
-                            target->next = freeNode;
-                        } else {
-                            for (Entry* j = head->next; j != target; j = j->next) {
-                                head = j;
-                            }
-                            if (freeNode) {
-                                *freeNode = *target;
-                            } else {
-                                *_errno() = 0x16;
-                                _invalid_parameter_noinfo();
-                            }
-                            head->next = freeNode;
-                            *target = *cur;
-                            target->next = self->sentinel;
-                        }
-                    } else {
-                        *target = *cur;
+                    Entry* target = &table[hash & (self->capacity - 1)];
+                    if (!target->next) {
+                        *target = *entry;
                         target->next = self->sentinel;
                         --self->freeCount;
+                    } else {
+                        // the home slot is taken: the displaced entry moves to a free slot
+                        Entry* fresh = FreeSlot_14031afa0(self, table);
+                        unsigned int homeHash;
+                        BSCRC32_CRC_4Bytes(&homeHash, target->key);
+                        Entry* home = &table[homeHash & (self->capacity - 1)];
+                        if (target == home) {
+                            memcpy_s(fresh, sizeof(Entry), entry, sizeof(Entry));
+                            fresh->next = target->next;
+                            target->next = fresh;
+                        } else {
+                            Entry* prev = home;
+                            while (prev->next != target)
+                                prev = prev->next;
+                            memcpy_s(fresh, sizeof(Entry), target, sizeof(Entry));
+                            prev->next = fresh;
+                            memcpy_s(target, sizeof(Entry), entry, sizeof(Entry));
+                            target->next = self->sentinel;
+                        }
                     }
                 }
             }
-            ++cur;
-        }
-
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
+            ++entry;
         }
         // free the old bucket array
-        MemoryManager_Instance_cbuffer.Deallocate(oldEntries, false);
+        Allocator_14031afa0().Deallocate(oldEntries, false);
     }
 }

@@ -394,22 +394,18 @@ void CraftingSubMenus__CraftingSubMenu::Destruct_14091c1f0() {
 
 // sub_14091d420  name: CraftingSubMenus::CraftingSubMenu::`scalar deleting destructor'  // src: LE_MAP (??_GCraftingSubMenu@CraftingSubMenus@@UAEPAXI@Z, matched by vtable slot 0x0 of CraftingSubMenus::CraftingSubMenu)
 // Flag-gated dispatch on flags: always calls the destructor, then either the vcall or sub_141177a80(self,0x100); returns self.
-CraftingSubMenus__CraftingSubMenu* CraftingSubMenus__CraftingSubMenu::Destruct_14091d420(char flags /* src: GUESS (medium) */) {
+// body: MUDCRAB (unmapped/support/Obj91d420.cpp)
+CraftingSubMenus__CraftingSubMenu* CraftingSubMenus__CraftingSubMenu::Destruct_14091d420(unsigned int flags /* src: GUESS (medium) */) noexcept {
     SKD_FN(14091d420);
-    try {
-        this->Destruct_14091c1f0();
-        if ((flags & 1) != 0) {
-            if ((flags & 4) == 0) {
-                GMemoryHeap* memMgr = GMemory_pGlobalHeap;  // src: GUESS (low) (global manager object)
-                GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, this);
-                return this;
-            }
+    this->Destruct_14091c1f0();
+    if (flags & 1) {
+        if (!(flags & 4)) {
+            GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, this);  // src: GUESS (low) (global manager object)
+        } else {
             crt_global_delete(this, 0x100);
         }
-        return this;
-    } catch (...) {
-        throw;
     }
+    return this;
 }
 
 // sub_140922000  name: CraftingSubMenus::CraftingSubMenu::UpdateCraftingInfo  // src: COMMONLIB (CommonLibSSE-po3)

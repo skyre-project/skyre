@@ -116,7 +116,7 @@ struct bhkFixedConstraint : public bhkGenericConstraint {
     SKD_METHOD void** CreateRefObject(void* init /* src: GUESS (low) */); // sub_1410b8510
     SKD_METHOD bhkSerializable* GetOrCreateSerializable(bool* wasNull /* src: GUESS (medium) */); // sub_1410b8930
     SKD_METHOD void KillCinfo(bool doRelease /* src: GUESS (medium) */);           // sub_1410b8a30
-    SKD_METHOD bhkFixedConstraint* DeletingDtor(int flags /* src: GUESS (high) */);       // sub_1410b8c60
+    SKD_METHOD bhkFixedConstraint* DeletingDtor(int flags /* src: GUESS (high) */) noexcept;       // sub_1410b8c60
     static SKD_METHOD bhkFixedConstraint* Create_1410b8430(); // sub_1410b8430
 };
 

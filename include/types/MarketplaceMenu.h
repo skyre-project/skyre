@@ -47,8 +47,8 @@ struct MarketplaceMenu : public IMenu {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void AdvanceMovie_14057f450(float interval /* src: GUESS (medium) */, unsigned long long currentTime /* src: GUESS (low) */); // sub_14057f450
     SKD_METHOD long long InitMovieDisplayInfo();        // sub_14057f550
-    SKD_METHOD MarketplaceMenu* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140582410
-    SKD_METHOD void Destruct();                         // sub_14057f050
+    SKD_METHOD MarketplaceMenu* DeletingDtor(unsigned int flags /* src: GUESS (medium) */) noexcept;       // sub_140582410
+    __declspec(noinline) void Destruct();                         // sub_14057f050
     static SKD_METHOD void HandleInput();               // sub_1415ef170
 };
 

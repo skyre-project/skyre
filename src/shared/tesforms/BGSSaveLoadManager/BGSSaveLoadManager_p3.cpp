@@ -983,16 +983,16 @@ struct BGSSaveLoadManager_14062dd90 {
 
 // sub_140623160  name: BGSSaveLoadManager::Autosave  // src: LE_MAP (?Autosave@BGSSaveLoadManager@@QAEXXZ, matched within its source file (tools: small pool), confidence: medium: score 13.6, gap 6.3)
 // sub_140623160: if byte_1420B54E8 clear, call sub_140411ec0 on the global's +0x100 object, set flag 0x100 at +0x1dc, then tail-call sub_1406227f0(a1,3,0,0).
-char BGSSaveLoadManager::Autosave() {
+// body: MUDCRAB (unmapped/support/Obj623160.cpp)
+void BGSSaveLoadManager::Autosave() {
     SKD_FN(140623160);
-    char result;
     if (!bDisableAutoSave_SaveGame) {
         // Sky is reached through the global TES singleton; flag set on its object at +0x1dc
         ((Sky*)*(void**)&g_tes->sky)->Update(Main_fFrameAnimTime);
         *(unsigned int*)((char*)*(void**)&g_tes->sky + 0x1dc) |= 0x100u;
-        return this->Save_Impl(3u, 0, nullptr);
+        this->Save_Impl(3u, 0, nullptr);
+        return;
     }
-    return result;
 }
 
 // sub_1406233c0  name: BGSSaveLoadManager::IsAutosaveTimerUp  // src: LE_MAP (?IsAutosaveTimerUp@BGSSaveLoadManager@@QBE_NXZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)

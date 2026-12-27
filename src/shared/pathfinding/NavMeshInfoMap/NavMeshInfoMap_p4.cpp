@@ -304,7 +304,7 @@ extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memory
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
-extern "C" __int64 BSScatterTable_Insert_c73e0(char* self, unsigned long long* key, unsigned long long* p, unsigned long long* q);  // 1404c73e0
+extern "C" bool BSScatterTable_Insert_c73e0(char* self, unsigned long long* key, unsigned long long* p, unsigned long long* q);  // 1404c73e0
 extern "C" char DAT_1417e16e8[];
 namespace {
 struct HeapFunctor {

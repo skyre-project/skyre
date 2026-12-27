@@ -68,28 +68,24 @@ void** NiBoolData::Destruct() {
 
 // sub_140f75200  name: NiBoolData::ReplaceAnim  // src: FO4_PDB (NiBoolData::ReplaceAnim, Diaphora partial match (Local affinity, ratio 0.799), agrees with candidate rank 1)
 // sub_140f75200: reset/assign typed buffer with deallocator dispatch
+// body: MUDCRAB (gamebryo/nianimation/NiBoolData_f75200.cpp)
 void NiBoolData::ReplaceAnim(void* buf /* src: GUESS (medium) */, int count /* src: GUESS (medium) */, int typeIdx /* src: GUESS (medium) */) {
     SKD_FN(140f75200);
-    s64 typeIndex = typeIdx;  // src: GUESS (medium)
     Struct_140f75d10* oldKeys = (Struct_140f75d10*)this->pkKeys;  // src: GUESS (medium)
     if (oldKeys) {
         g_NiBoolData_ReplaceAnim_data[this->type](oldKeys);
     }
-
-    uint8_t keySizeVal;  // src: GUESS (low)
     if (buf && count) {
-        keySizeVal = g_NiBoolData_data[typeIndex];
+        this->keySize = g_NiBoolData_data[typeIdx];
+        this->numKeys = count;
+        this->pkKeys = buf;
+        this->type = typeIdx;
     } else {
-        typeIndex = 0;
-        buf = nullptr;
-        count = 0;
-        keySizeVal = 0;
+        this->keySize = 0;
+        this->numKeys = 0;
+        this->pkKeys = nullptr;
+        this->type = 0;
     }
-
-    this->keySize = keySizeVal;
-    this->numKeys = count;  // numKeys is uint32_t; same 32-bit store as the old int32_t cast
-    this->pkKeys = buf;
-    this->type = typeIndex;
 }
 
 // sub_140f75330  name: NiBoolData::GetSequenceData  // src: FO4_PDB (NiBoolData::GetSequenceData, grow rv6 G1 (name deferred to rv8: file was claimed by another lane))

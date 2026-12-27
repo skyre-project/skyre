@@ -10,7 +10,7 @@ namespace {
 struct Struct_1403eb420_elements {
     unsigned char _pad_0[0x8];
     unsigned char unk08[0x8];  // +08
-    long long unk10;                    // 10
+    void* unk10;                        // 10
 };
 static_assert(sizeof(Struct_1403eb420_elements) == 0x18, "Struct_1403eb420_elements layout");
 }
@@ -23,31 +23,31 @@ struct Struct_1403eb420_self {
 };
 static_assert(sizeof(Struct_1403eb420_self) == 0x8, "Struct_1403eb420_self layout");
 }
-extern "C" void EmptyFunction_ebe90(void* e, void* p);  // 1403ebe90
-extern "C" void BSFixedString_Release(void* e);  // 140eb1100
-
-#define EH(x) try { x; } catch (...) { throw; }
+extern "C" void EmptyFunction_ebe90(void* e, void* p) throw(...);  // 1403ebe90
+extern "C" void BSFixedString_Release(void* e) throw(...);  // 140eb1100
 
 // sub_140cde6a0 = MemoryManager::Deallocate (known name, comment only)
-extern "C" void sub_1403eb420(clib::BSTScatterTableBody* self) {
-  char* elements = (char*)self->entries;  // src: GUESS (medium)
-  if (elements != 0) {
+// body: MUDCRAB (unmapped/support/ScatterTable_3eb420.cpp)
+extern "C" void sub_1403eb420(clib::BSTScatterTableBody* self) noexcept {
+  Struct_1403eb420_elements* entry = (Struct_1403eb420_elements*)self->entries;  // src: GUESS (medium)
+  if (entry != nullptr) {
     int count = self->capacity;  // src: GUESS (medium)
     if (count != 0) {
       do {
         count--;
-        // Only elements with a non-null owner at +0x10 need teardown.
-        if (((Struct_1403eb420_elements*)elements)->unk10 != 0) {
-          EH(EmptyFunction_ebe90(elements, (char*)&((Struct_1403eb420_elements*)elements)->unk08[0]));
-          ((Struct_1403eb420_elements*)elements)->unk10 = 0;
-          EH(BSFixedString_Release(elements));
+        // Only entries with a non-null chain link at +0x10 need teardown.
+        if (entry->unk10 != nullptr) {
+          EmptyFunction_ebe90(entry, entry->unk08);
+          entry->unk10 = nullptr;
+          BSFixedString_Release(entry);
         }
-        elements += 0x18;
+        ++entry;
       } while (count != 0);
-      elements = (char*)self->entries;
+      entry = (Struct_1403eb420_elements*)self->entries;
     }
-    if (MemoryManager_Instance_uiinitFence != 2) EH(MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence));
-    EH(MemoryManager_Instance_cbuffer.Deallocate(elements, 0));
+    if (MemoryManager_Instance_uiinitFence != 2)
+      MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
+    MemoryManager_Instance_cbuffer.Deallocate(entry, 0);
     *(long long*)((Struct_1403eb420_self*)self)->unk04 = 0;
     self->entries = 0;
     self->good = 0;

@@ -19,7 +19,7 @@ namespace {
 // Struct_14051da40_job: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14051da40_job {
     unsigned char _pad_0[0x18];
-    long long unk18;  // 18
+    Struct_14051da40_job* unk18;  // 18
 };
 static_assert(sizeof(Struct_14051da40_job) == 0x20, "Struct_14051da40_job layout");
 }
@@ -35,10 +35,18 @@ static_assert(sizeof(Struct_14051da40_mgr) == 0xC8, "Struct_14051da40_mgr layout
 }
 
 namespace {
+// Struct_14051da40_sub: the callback object at ctx+8; only virtual slots 0 and 1 exist as far as is known, slot 1 is called here; src: SHAPE (class not known)
+struct Struct_14051da40_sub {
+    virtual long long VFunc0();
+    virtual long long VFunc1();
+};
+}
+
+namespace {
 // Struct_14051da40_jobCtx: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14051da40_jobCtx {
     void* unk00;                        // 00
-    void* unk08;                        // 08
+    Struct_14051da40_sub* unk08;        // 08
     int unk10;                          // 10
     unsigned char _pad_14[0x4];
 };
@@ -50,91 +58,69 @@ namespace {
 struct Struct_14051da40_slot {
     int unk00;  // 00
     unsigned char _pad_4[0x4];
-    long long unk08;                    // 08
-    void* unk10;                        // 10
+    Struct_14051da40_job* unk08;        // 08
+    Struct_14051da40_job** unk10;       // 10
+
+    // takes the whole job list of this slot under its spin lock; false when the slot was empty
+    bool PopAll(Struct_14051da40_job*& head, Struct_14051da40_job**& tail) {
+        bool popped = false;
+        while (_InterlockedCompareExchange((long*)&unk00, 1, 0) != 0) {  // spin-lock word at +0
+            Sleep(0);
+        }
+        _mm_mfence();  // full fence: queue accesses stay inside the lock
+        Struct_14051da40_job* first = unk08;
+        if (first) {
+            tail = unk10;
+            unk10 = &unk08;
+            head = first;
+            unk08 = nullptr;
+            popped = true;
+        }
+        unk00 = 0;
+        _mm_mfence();  // full fence: publish the release to other threads
+        return popped;
+    }
 };
 static_assert(sizeof(Struct_14051da40_slot) == 0x18, "Struct_14051da40_slot layout");
 }
 
-extern "C" long long MergeSortLinkedList_1d8d0(char* slot, long long* outHead, long long a3);  // 14051d8d0
+extern "C" long long MergeSortLinkedList_1d8d0(Struct_14051da40_slot* slot, Struct_14051da40_job** outHead, long long a3);  // 14051d8d0
 extern "C" void sub_14051fc10(void* mgr, void* job);
 
-extern "C" long long sub_14051da40(Struct_14051da40_slot* mgr /* src: GUESS (medium) */, Struct_14051da40_jobCtx* ctx /* src: GUESS (low) */, long long a3) {
-    Struct_14051da40_jobCtx* jobCtx = ctx;  // src: GUESS (low) - copy of ctx, refreshed after the lock wait
-    _m_prefetchw(&(((Struct_14051da40_mgr_2*)mgr)->unkC0));
+// body: MUDCRAB (unmapped/support/FreeFunction_51da40.cpp)
+extern "C" void sub_14051da40(Struct_14051da40_slot* mgr /* src: GUESS (medium) */, Struct_14051da40_jobCtx* ctx /* src: GUESS (low) */, long long a3) {
+    Struct_14051da40_mgr_2* pool = (Struct_14051da40_mgr_2*)mgr;
     unsigned int slotIdx /* src: GUESS (medium) */;
-    long ringVal /* src: GUESS (low) */;
-    // advance the ring index at mgr+0xC0 (masked to 8 slots) with a CAS loop
+    unsigned int nextIdx;
+    // several threads claim ring slots: CAS the index at +0xC0 forward (masked to 8 slots)
     do {
-        slotIdx = (((Struct_14051da40_mgr_2*)mgr)->unkC0);
-        ringVal = ((Struct_14051da40_mgr_2*)mgr)->unkC0;
-    } while (ringVal != _InterlockedCompareExchange((long*)&(((Struct_14051da40_mgr_2*)mgr)->unkC0), (slotIdx + 1) & 7, ringVal));
+        slotIdx = pool->unkC0;
+        nextIdx = (slotIdx + 1) & 7;
+    } while (static_cast<unsigned int>(_InterlockedCompareExchange(reinterpret_cast<volatile long*>(&pool->unkC0),
+                                                                   static_cast<long>(nextIdx),
+                                                                   static_cast<long>(slotIdx))) != slotIdx);
 
-    unsigned char hasJobs /* src: GUESS (medium) */ = 0;
-    s64 jobListHead /* src: GUESS (medium) */ = 0;
-    Struct_14051da40_slot* slot /* src: GUESS (medium) */ = &mgr[(unsigned long long)slotIdx];
-    long long* prevJob /* src: GUESS (low) */ = nullptr;
-    // spin-lock the slot (lock word at +0)
-    if (_InterlockedCompareExchange((long*)slot, 1, 0)) {
-        do {
-            Sleep(0);
-        } while (_InterlockedCompareExchange((long*)slot, 1, 0));
-        jobCtx = ctx;
-    }
-    _mm_mfence();
-    long long result = slot->unk08;
-    long long* listSentinel /* src: GUESS (medium) */ = &slot->unk08;
-    if (result) {
-        prevJob = (long long*)slot->unk10;
-        hasJobs = 1;
-        slot->unk10 = listSentinel;
-        jobListHead = result;
-        *listSentinel = 0;
-    }
-    slot->unk00 = 0;
-    _mm_mfence();
-    if (hasJobs) {
-        long long batchTail /* src: GUESS (low) */ = 0;
-        long long* node /* src: GUESS (low) */ = nullptr;
-        // splice the remaining batches of the slot list onto prevJob
-        for (;; prevJob = node) {
-            unsigned char gotNode /* src: GUESS (low) */ = 0;
-            if (_InterlockedCompareExchange((long*)slot, 1, 0)) {
-                do {
-                    Sleep(0);
-                } while (_InterlockedCompareExchange((long*)slot, 1, 0));
-                listSentinel = &slot->unk08;
-            }
-            _mm_mfence();
-            if (*listSentinel) {
-                node = (long long*)slot->unk10;
-                batchTail = *listSentinel;
-                slot->unk10 = listSentinel;
-                gotNode = 1;
-                *listSentinel = 0;
-            }
-            slot->unk00 = 0;
-            _mm_mfence();
-            if (!gotNode)
-                break;
-            *prevJob = batchTail;
+    Struct_14051da40_slot* slot = &mgr[slotIdx];
+    Struct_14051da40_job* pList = nullptr;
+    Struct_14051da40_job** ppTail = nullptr;
+    if (slot->PopAll(pList, ppTail)) {
+        Struct_14051da40_job* pMoreHead = nullptr;
+        Struct_14051da40_job** ppMoreTail = nullptr;
+        while (slot->PopAll(pMoreHead, ppMoreTail)) {
+            *ppTail = pMoreHead;
+            ppTail = ppMoreTail;
         }
-        result = MergeSortLinkedList_1d8d0((char*)slot, &jobListHead, a3);
-        Struct_14051da40_job* job /* src: GUESS (medium) */ = (Struct_14051da40_job*)jobListHead;
-        long long nextJob /* src: GUESS (medium) */;
-        // run each queued job, then notify the callback at ctx+8 and bump the counter at ctx+0x10
-        if (job) {
-            do {
-                nextJob = job->unk18;
-                job->unk18 = 0;
-                sub_14051fc10(jobCtx->unk00, job);
-                char* notifier /* src: GUESS (low) */ = (char*)jobCtx->unk08;
-                if (notifier)
-                    result = ((long long (*)(char*))(*(const BSResource__IEntryDB__NotifyLoadDone_vtbl**)notifier)->operator_)(notifier);  // class: GUESS (confidence: medium) (read, not recorded)
-                ++*(long*)&jobCtx->unk10;
-                job = (Struct_14051da40_job*)nextJob;
-            } while (nextJob);
+        MergeSortLinkedList_1d8d0(slot, &pList, a3);
+        Struct_14051da40_job* pNode = pList;
+        while (pNode) {
+            Struct_14051da40_job* pNext = pNode->unk18;
+            pNode->unk18 = nullptr;
+            sub_14051fc10(ctx->unk00, pNode);
+            Struct_14051da40_sub* pSub = ctx->unk08;
+            if (pSub)
+                pSub->VFunc1();
+            ++ctx->unk10;
+            pNode = pNext;
         }
     }
-    return result;
 }

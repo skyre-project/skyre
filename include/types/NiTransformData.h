@@ -110,12 +110,12 @@ struct NiTransformData : public NiObject {
     SKD_METHOD NiTransformData* Construct();            // sub_140f70c10
     SKD_METHOD NiTransformData* DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_140f713e0
     SKD_METHOD void** Destruct();                       // sub_140f70c60
-    SKD_METHOD unsigned __int64 ReplaceRotAnim(__int64 slotPtr /* src: GUESS (medium) */, unsigned slotWord /* src: GUESS (medium) */, int slotTag /* src: GUESS (medium) */); // sub_140f70d00
+    SKD_METHOD void ReplaceRotAnim(__int64 slotPtr /* src: GUESS (medium) */, unsigned slotWord /* src: GUESS (medium) */, int slotTag /* src: GUESS (medium) */); // sub_140f70d00
     SKD_METHOD unsigned long long ReplacePosAnim(void* payload /* src: GUESS (medium) */, int count /* src: GUESS (medium) */, int type /* src: GUESS (medium) */); // sub_140f70df0
-    SKD_METHOD long long ReplaceScaleAnim(void* handler /* src: GUESS (low) */, int slot /* src: GUESS (low) */, int key /* src: GUESS (low) */); // sub_140f70ed0
+    SKD_METHOD void ReplaceScaleAnim(void* handler /* src: GUESS (low) */, int slot /* src: GUESS (low) */, int key /* src: GUESS (low) */); // sub_140f70ed0
     SKD_METHOD void GetSequenceData(float hi /* src: GUESS (medium) upper key time bound */, float lo /* src: GUESS (medium) lower key time bound */, void* outPtr__p);    // sub_140f710d0
     static SKD_METHOD NiObject* CreateObject();         // sub_140f70b30
-    SKD_METHOD unsigned long long GuaranteeKeysAtStartAndEnd(float timeA /* src: GUESS (low) */, float timeB /* src: GUESS (low) */); // sub_140f70fb0
+    SKD_METHOD void GuaranteeKeysAtStartAndEnd(float timeA /* src: GUESS (low) */, float timeB /* src: GUESS (low) */); // sub_140f70fb0
     SKD_METHOD __int64 CleanRotAnim(NiObject* object /* src: GUESS (medium) */, long long unused3 /* src: GUESS (low) */, int flag /* src: GUESS (low) */); // sub_140f712c0
     static SKD_METHOD void* Create();                   // sub_140f71310
     SKD_METHOD void SetPosAnim(void* buf__p, uint32_t len, int32_t idx); // sub_140f70e90
