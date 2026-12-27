@@ -189,7 +189,7 @@ namespace {
 struct HideNodeBase : GameHeapObject {
     void* vtable;
     u64 name, parent, children, childCount;
-    static void operator delete(void* node, size_t size);
+    static void operator delete(void* node, size_t size) { operator_delete_sized(node, size); }
     HideNodeBase() {
         CombatBehaviorTreeNode_ctor((CombatBehaviorTreeNode*)this);
         vtable = CombatBehaviorTreeNodeObject_CombatBehaviorHide_vftable;

@@ -67,11 +67,28 @@ void NiPSysAirFieldModifier::SetDirection(float* kDirection /* name src: FO4_PDB
     }
 }
 
-__forceinline void* NiPSysAirFieldModifier::operator new(unsigned long long size) {
+extern "C" void* sub_140fa5750(void* self) throw(...);  // NiPSysAirFieldModifier::NiPSysAirFieldModifier
+extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
+namespace {
+// The new-expression: memory from the MemoryManager singleton, then the constructor if there is memory; the block is
+// given back if the constructor throws.
+__forceinline NiPSysAirFieldModifier* NewAirFieldModifier() {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, size, 0, 0);
+    void* memory = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x88, 0, 0);
+    struct FreeOnThrow {
+        void* block;
+        ~FreeOnThrow() {
+            if (block)
+                operator_delete_sized(block, 0x88);
+        }
+    } guard = { memory };
+    NiPSysAirFieldModifier* object = memory ? (NiPSysAirFieldModifier*)sub_140fa5750(memory) : nullptr;
+    guard.block = nullptr;
+    return object;
 }
+}
+
 
 // sub_140fa5e40  name: NiPSysAirFieldModifier::Create  // src: GUESS (confidence: medium) (allocates 0x88 bytes via MemoryManager, then post-initializes the non-null result, as a factory)
 // Allocates 0x88 bytes from the MM singleton under a TLS tag scope; post-processes non-null result.
@@ -80,5 +97,5 @@ __forceinline void* NiPSysAirFieldModifier::operator new(unsigned long long size
 NiPSysAirFieldModifier* NiPSysAirFieldModifier::Create() {
     SKD_FN(140fa5e40);
     TagScope tag(0x42);  // thread-local allocation tag
-    return new NiPSysAirFieldModifier;
+    return NewAirFieldModifier();
 }

@@ -36,9 +36,6 @@ struct CombatMeleeAimController_vtbl {
 static_assert(sizeof(CombatMeleeAimController_vtbl) == 0x58, "CombatMeleeAimController vtable");
 
 struct CombatMeleeAimController : public CombatTrackTargetAimController {
-    CombatMeleeAimController(const CombatMeleeAimController& other);
-    static void* operator new(size_t bytes);  // from the game's memory manager
-    static void operator delete(void* block);
     // virtual functions in retail slot order (implicit vtable pointer at 00)
     virtual ~CombatMeleeAimController();         // slot 000
     virtual uint32_t GetObjectType() override;          // slot 002  retail: sub_14080b640

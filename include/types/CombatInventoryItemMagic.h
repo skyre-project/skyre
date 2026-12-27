@@ -55,14 +55,6 @@ struct Struct_14082d3c0;  // classhdr: method type
 struct CombatInventoryItemMagic : public CombatInventoryItem {
     // virtual functions in retail slot order (implicit vtable pointer at 00)
     virtual ~CombatInventoryItemMagic();         // slot 000
-    CombatInventoryItemMagic(const CombatInventoryItemMagic* source) : CombatInventoryItem(source) {
-        minRange = source->minRange;
-        maxRange = source->maxRange;
-        tacticalDuration = source->tacticalDuration;
-        power = source->power;
-        currentAV = source->currentAV;
-        effect = source->effect;
-    }
     virtual SKD_METHOD void SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (high) */) override; // slot 003  sub_14082eda0
     virtual void LoadGame(BGSLoadGameBuffer* buf) override; // slot 004  retail: sub_14082ee90
     virtual SKD_METHOD float GetMinRange() override;    // slot 005  sub_14082e920

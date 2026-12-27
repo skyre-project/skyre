@@ -289,11 +289,27 @@ BSGrassShaderProperty* BSGrassShaderProperty::DeletingDtor(unsigned int freeFlag
     return this;
 }
 
-__forceinline void* BSGrassShaderProperty::operator new(unsigned long long size) {
+extern "C" void* sub_14151d790(void* self) throw(...);  // BSGrassShaderProperty::BSGrassShaderProperty
+namespace {
+// The new-expression: memory from the MemoryManager singleton, then the constructor if there is memory; the block is
+// given back if the constructor throws.
+__forceinline BSGrassShaderProperty* NewGrassShaderProperty() {
     if (*(int*)&MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, size, 0, 0);
+    void* memory = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x1d0, 0, 0);
+    struct FreeOnThrow {
+        void* block;
+        ~FreeOnThrow() {
+            if (block)
+                ((void (*)(void*, unsigned long long))operator_delete_sized)(block, 0x1d0);
+        }
+    } guard = { memory };
+    BSGrassShaderProperty* object = memory ? (BSGrassShaderProperty*)sub_14151d790(memory) : nullptr;
+    guard.block = nullptr;
+    return object;
 }
+}
+
 
 // sub_14151d6e0  name: BSGrassShaderProperty::CreateObject  // src: FO4_PDB (order: between 14151d570 and 14151d790; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 135, here 142)
 // sub_14151d6e0: allocate a 0x1d0 byte object from the MemoryManager (alloc tag 0x3d) and run its ctor sub_14151d790.
@@ -302,7 +318,7 @@ __forceinline void* BSGrassShaderProperty::operator new(unsigned long long size)
 BSGrassShaderProperty* BSGrassShaderProperty::CreateObject_14151d6e0() {
     SKD_FN(14151d6e0);
     TagScope tag(0x3d);  // thread-local allocation tag
-    return new BSGrassShaderProperty;
+    return NewGrassShaderProperty();
 }
 
 // sub_14151de70  name: BSGrassShaderProperty::QClampMode  // src: FO4_PDB (order: between 14151d790 and 14151de80; same size, bytes alike, no other candidate close, 2 direct neighbours paired; FO4 size 7, here 7)

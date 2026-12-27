@@ -817,7 +817,7 @@ struct Actor : public TESObjectREFR, public MagicTarget, public ActorValueOwner,
     SKD_METHOD long long SetDelete_140690e50(bool a2);  // sub_140690e50
     SKD_METHOD unsigned long long UpdateCellPresence(); // sub_140691b20
     SKD_METHOD long long ResetAIProcessFlags();         // sub_140692580
-    SKD_METHOD void SetLooking(float pitch /* src: GUESS (medium) */); // sub_140692eb0
+    SKD_METHOD void SetLooking(float pitch /* src: GUESS (medium) */, unsigned long long arg3 /* src: GUESS (low) */, unsigned long long arg4 /* src: GUESS (low) */); // sub_140692eb0
     SKD_METHOD void SetLifeState(unsigned long long param_2_in /* src: GUESS (medium) */); // sub_140693200
     SKD_METHOD void ClearDeathState();                  // sub_1406936b0
     SKD_METHOD void SpawnExplosionSpecialDebris3D(unsigned transferFlags /* src: GUESS (low) */, NiNode* xferTarget /* src: GUESS (low) */, NiAVObject* transfer /* src: GUESS (low) */, char cheapFlag /* src: GUESS (medium) */); // sub_140697870

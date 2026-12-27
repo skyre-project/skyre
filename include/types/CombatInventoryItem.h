@@ -47,9 +47,6 @@ static_assert(sizeof(CombatInventoryItem_vtbl) == 0xA8, "CombatInventoryItem vta
 struct CombatInventoryItem : public CombatObject {
     // virtual functions in retail slot order (implicit vtable pointer at 00)
     virtual ~CombatInventoryItem();              // slot 000
-    CombatInventoryItem(const CombatInventoryItem* source);  // sub_14082cc90
-    static void* operator new(size_t bytes);    // from the game's memory manager
-    static void operator delete(void* block);
     virtual SKD_METHOD void SaveGame(BGSSaveGameBuffer* apSaveGameBuffer /* name src: FO4_PDB */) override; // slot 003  sub_14082cf00
     virtual SKD_METHOD void LoadGame(BGSLoadGameBuffer* buf) override; // slot 004  sub_14082cf80
     virtual float GetMinRange();                        // slot 005

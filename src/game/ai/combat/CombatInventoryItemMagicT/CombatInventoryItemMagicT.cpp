@@ -19,7 +19,6 @@
 #include <stdint.h>
 #include <stddef.h>
 #include "types/CombatInventoryItem.h"
-#include "types/CombatInventoryItemMagic.h"
 #include "types/Struct_14084caf0.h"
 #include "types/CombatMagicCasterArmor.h"
 #include <new>
@@ -2418,7 +2417,7 @@ struct NewPotionLightItem {
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, size, 0, 0);
     }
-    static void operator delete(void* p);
+    static void operator delete(void* p, unsigned long long size) { operator_delete_sized(p, size); }
     NewPotionLightItem(CombatInventoryItemMagicT* source) {
         ((CombatInventoryItem*)&item)->Construct_14082cc90(source);
         // Vtable is set before the trailing fields are copied.
@@ -2783,7 +2782,7 @@ struct ClonedItem {
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, bytes, 0, false);
     }
-    static void operator delete(void* p);
+    static void operator delete(void* p, unsigned long long size) { operator_delete_sized(p, size); }
 };
 struct Copy_CombatInventoryItemStaff_CombatMagicCasterCloak : ClonedItem {
     void* vtbl;            // 00
@@ -3526,24 +3525,36 @@ void* CombatInventoryItemMagicT::CreateCaster_CombatInventoryItemScroll_CombatMa
     }
 }
 
-__forceinline void* CombatInventoryItem::operator new(size_t bytes) {
-    if (*(int*)&MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit((int*)&MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, bytes, 0, 0);
-}
-
-// CombatInventoryItemMagicT<CombatInventoryItemScroll,CombatMagicCasterSummon> as far as copying needs it
-struct CombatInventoryItemScrollSummon : public CombatInventoryItemMagic {
-    CombatInventoryItemScrollSummon(const CombatInventoryItemMagic* source) : CombatInventoryItemMagic(source) {}
-    virtual ~CombatInventoryItemScrollSummon();
+namespace {
+struct Copy_CombatInventoryItemScroll_CombatMagicCasterSummon : ClonedItem {
+    void* vtbl;            // 00
+    char base[0x28];       // 08
+    unsigned minRange;     // 30
+    unsigned maxRange;     // 34
+    unsigned duration;     // 38
+    unsigned power;        // 3C
+    unsigned currentAV;    // 40
+    void* effect;          // 48
+    Copy_CombatInventoryItemScroll_CombatMagicCasterSummon(CombatInventoryItemMagicT* src) {
+        ((CombatInventoryItem*)this)->Construct_14082cc90(src);
+        vtbl = CombatInventoryItemMagic_vftable;
+        minRange = *(unsigned*)&src->minRange;
+        maxRange = *(unsigned*)&src->maxRange;
+        duration = *(unsigned*)&src->tacticalDuration;
+        power = *(unsigned*)&src->power;
+        currentAV = *(unsigned*)&src->currentAV;
+        effect = src->effect;
+        vtbl = CombatInventoryItemMagicT_CombatInventoryItemScroll_CombatMagicCasterSummon_vftable;
+    }
 };
+}
 
 // sub_140846180  name: CombatInventoryItemMagicT<CombatInventoryItemScroll,CombatMagicCasterSummon>::Clone  // src: LE_MAP (?Clone@?$CombatInventoryItemMagicT@VCombatInventoryItemScroll@@VCombatMagicCasterSummon@@@@UBEPAV1@XZ, matched by vtable slot 0xd of ?$CombatInventoryItemMagicT@VCombatInventoryItemScroll@@VCombatMagicCasterSummon@@)
 // sub_140846180: allocate and clone a CombatInventoryItemMagic from a1 (returns new object or 0)
 // body: MUDCRAB (leaves/EhCreateCopyDerived2.cpp)
 void* CombatInventoryItemMagicT::Clone_CombatInventoryItemScroll_CombatMagicCasterSummon() {
     SKD_FN(140846180);
-    return new CombatInventoryItemScrollSummon((const CombatInventoryItemMagic*)this);
+    return new Copy_CombatInventoryItemScroll_CombatMagicCasterSummon(this);
 }
 
 // sub_1408462c0  name: CombatInventoryItemMagicT<CombatInventoryItemScroll,CombatMagicCasterSummon>::CheckShouldEquip  // src: LE_MAP (by vtable slot, confidence: high: slot 0xf of CombatInventoryItem; the LE vtable of the class has the same number of slots and this function there; 26 of 26 other sourced functions in this slot have the name)

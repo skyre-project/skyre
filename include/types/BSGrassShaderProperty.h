@@ -149,10 +149,7 @@ struct BSGrassShaderProperty : public BSLightingShaderProperty {
     clib::BV_BSGrassShaderProperty_grassShadowPasses grassShadowPasses; // 1C0  RenderPassArray (view: our accesses)
 
     // ---- class methods (classhdr.py) ----
-    BSGrassShaderProperty() throw(...);           // sub_14151d790
-    static void* operator new(unsigned long long size);
-    static void operator delete(void* p);
-    BSGrassShaderProperty* Construct();  // sub_14151d790: the constructor body, still under its old name
+    SKD_METHOD BSGrassShaderProperty* Construct();           // sub_14151d790
     SKD_METHOD void Destruct();                         // sub_14151d8c0
     SKD_METHOD BSGrassShaderProperty* DeletingDtor(unsigned int freeFlags /* src: GUESS (medium) */);       // sub_14151dd60
     SKD_METHOD long long CopyMembers(BSGrassShaderProperty* dst /* src: GUESS (medium) */, Opaque_14151d650_a3* a3); // sub_14151d650

@@ -248,7 +248,7 @@ struct NewObject_1410ba720 {
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, size, 0, 0);
     }
-    static void operator delete(void* p);
+    static void operator delete(void* p, unsigned long long size) { operator_delete_sized(p, (unsigned int)size); }
     NewObject_1410ba720() { ((bhkConstraint*)this)->Construct(); ((void**)this)[3] = 0; *(void**)this = bhkConstraint_vftable; ++bhkConstraint_iCount; *(void**)this = bhkRagdollLimitsConstraint_vftable; ++g_bhkRagdollLimitsConstraint_count; }
 };
 }

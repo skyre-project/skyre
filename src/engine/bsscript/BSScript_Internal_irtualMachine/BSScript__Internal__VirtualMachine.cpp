@@ -4406,6 +4406,7 @@ unsigned int BSScript__Internal__VirtualMachine::ReleaseHandleAndRelookup(int lo
 }
 
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;  // module TLS +0x768
+extern "C" void* sub_1414ce5e0(void* self, void* stack, void* vm, void* owner) throw(...);  // CodeTasklet::CodeTasklet
 namespace {
 // marks the thread-local allocation tag for a scope
 struct MemTagScope_1414b8eb0 {
@@ -4415,17 +4416,26 @@ struct MemTagScope_1414b8eb0 {
 };
 // the tasklet, as far as this function needs it: memory from the MemoryManager singleton, ref count at +8
 struct CodeTasklet_1414b8eb0 {
-    virtual void DeletingDtor(unsigned int flags);
+    void** vtbl;               // 00  slot 0 is the deleting destructor
     volatile long refCount;    // 08
     unsigned char unk0C[0x44];
-    static void* operator new(unsigned long long size) {
-        if (*(int*)&MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_OneTimeInit(MemoryManager_Instance_cbuffer, (int*)&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, size, 0, false);
-    }
-    static void operator delete(void* p);
-    CodeTasklet_1414b8eb0(void* stack, void* vm, void* owner) throw(...);  // sub_1414ce5e0
 };
+// the new-expression: memory from the MemoryManager singleton, then the constructor if there is memory
+__forceinline CodeTasklet_1414b8eb0* NewCodeTasklet_1414b8eb0(void* stack, char* machine) {
+    if (*(int*)&MemoryManager_Instance_uiinitFence != 2)
+        MemoryManager_OneTimeInit(MemoryManager_Instance_cbuffer, (int*)&MemoryManager_Instance_uiinitFence);
+    void* memory = MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, sizeof(CodeTasklet_1414b8eb0), 0, false);
+    struct FreeOnThrow {
+        void* block;
+        ~FreeOnThrow() {
+            if (block)
+                operator_delete_sized(block, sizeof(CodeTasklet_1414b8eb0));
+        }
+    } guard = { memory };
+    CodeTasklet_1414b8eb0* made = memory ? (CodeTasklet_1414b8eb0*)sub_1414ce5e0(memory, stack, machine - 0x18, *(void**)(machine + 0x68)) : nullptr;
+    guard.block = nullptr;
+    return made;
+}
 struct CodeTaskletPointer_1414b8eb0 {
     CodeTasklet_1414b8eb0* ptr;
     __forceinline void operator=(CodeTasklet_1414b8eb0* object) {
@@ -4435,7 +4445,7 @@ struct CodeTaskletPointer_1414b8eb0 {
                 _InterlockedIncrement(&object->refCount);
             ptr = object;
             if (old && _InterlockedExchangeAdd(&old->refCount, -1) == 1)
-                old->DeletingDtor(1);
+                ((void (*)(void*, unsigned int))old->vtbl[0])(old, 1);
         }
     }
 };
@@ -4447,7 +4457,7 @@ struct CodeTaskletPointer_1414b8eb0 {
 bool BSScript__Internal__VirtualMachine::CreateCodeTasklet(char* src /* src: GUESS (low) */, void** outPtr /* src: GUESS (medium) */) {
     SKD_FN(1414b8eb0);
     MemTagScope_1414b8eb0 memTag(0x15);  // src: GUESS (low)
-    *(CodeTaskletPointer_1414b8eb0*)outPtr = new CodeTasklet_1414b8eb0(src, (char*)this - 0x18, *(void**)((char*)this + 0x68));
+    *(CodeTaskletPointer_1414b8eb0*)outPtr = NewCodeTasklet_1414b8eb0(src, (char*)this);
     return true;
 }
 

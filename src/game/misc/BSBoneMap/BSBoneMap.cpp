@@ -183,7 +183,7 @@ struct NewBoneMap {
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, bytes, 0, false);
     }
-    static void operator delete(void* p);
+    static void operator delete(void* p, unsigned long long size) { operator_delete_sized(p, (unsigned int)size); }
     NewBoneMap() {
         NiExtraData_ctor_f9aa0((char*)this, BSBoneMap_TagS);
         vtbl = BSBoneMap_vftable;

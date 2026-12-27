@@ -15,7 +15,7 @@ extern "C" char DAT_141a69fe0[];
 extern "C" char DAT_1417fffb8[];
 extern "C" volatile long DAT_14331c620;
 extern "C" void BSReference_SetName(BSReference* self, const char* s);  // 1410002a0
-extern "C" void operator_delete_sized();  // 1415a743c
+extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 extern "C" void NiObject_LoadBinary();  // 140edc790
 extern "C" NiObject* BSStream_GetObjectReference(void* a, void* b);  // 140fd2a70
 extern "C" void NiObject_SaveBinary();  // 140edc7d0
@@ -37,7 +37,7 @@ BSReference* BSReference::DeletingDtor(unsigned int flags /* src: GUESS (medium)
     *(void**)this = NiRefObject_vftable;
     _InterlockedDecrement(&NiRefObject_ms_uiObjects);
     if (flags & 1)
-        ((void (*)(void*, int))operator_delete_sized)(this, 0x18);
+        operator_delete_sized(this, 0x18);
     return this;
 }
 
@@ -128,7 +128,7 @@ struct NewObject_1410006b0 {
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, size, 0, 0);
     }
-    static void operator delete(void* p);
+    static void operator delete(void* p, unsigned long long size) { operator_delete_sized(p, (unsigned int)size); }
     NewObject_1410006b0() { NiObject_ctor((NiObject*)this); *(void**)this = BSReference_vftable; ((void**)this)[2] = 0; }
 };
 }

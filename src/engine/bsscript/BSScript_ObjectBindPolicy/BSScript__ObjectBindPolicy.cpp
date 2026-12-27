@@ -770,9 +770,8 @@ struct BoundHalf {
 struct BoundInfo {
     BoundHalf first;
     BoundHalf second;
-};
-struct BindPolicyView {
-    BoundInfo GetSingleBoundInfo(u64 handle, void* type);  // 141488570
+    // 141488570 fills both halves
+    __forceinline BoundInfo(void* policy, u64 handle, void* type) { BSScript_ObjectBindPolicy_GetSingleBoundInfo((char*)policy, this, handle, type); }
 };
 }
 
@@ -791,7 +790,7 @@ void BSScript__ObjectBindPolicy::GetInitialPropertyValues(unsigned long long req
     BSScript__IVirtualMachine* vmObj = this->vm;  // src: GUESS (high) IVirtualMachine*
     SkyrimScript__HandlePolicy* owner = (SkyrimScript__HandlePolicy*)vmObj->GetObjectHandlePolicy1();  // src: GUESS (medium) bind interface owner
     if (requestId != owner->EmptyHandle()) {
-        BoundInfo info = ((BindPolicyView*)this)->GetSingleBoundInfo(requestId, extra);
+        BoundInfo info(this, requestId, extra);
         if (info.first.data || info.second.data)
             ((void (*)(char*, u64, void*, char*, unsigned*))(*(BSScript__ObjectBindPolicy_vtbl**)(this))->Unk_0B)((char*)this, requestId, &info, (char*)entries, outFlag);  // vfunc
     }

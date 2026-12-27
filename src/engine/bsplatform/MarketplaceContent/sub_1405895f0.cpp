@@ -11,7 +11,7 @@ struct Opaque_1415bde20_arg3;
 struct BSStr;
 extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int reserve) throw(...);  // 14010d710
 extern "C" void MarketplaceContent_dtor_bdb80(MarketplaceContent* self) noexcept;  // 1415bdb80
-extern "C" void* MarketplaceContent_ctor_bde20(char* p1, long long* p2, Opaque_1415bde20_arg3* p3, Opaque_1415bde20_arg4* p4);
+extern "C" void FreeBlockAndNull(void** pp);  // 14010d6a0: the string's destructor
 extern "C" bool sub_1415bd060(void* self) throw(...);
 extern "C" char DAT_141b58020[];
 
@@ -23,15 +23,19 @@ struct Str {
     unsigned n;
     __forceinline Str() : p(nullptr), n(0) {}
     __forceinline Str(const char* text) : Str() { BSString_Set_0d710(this, text, 0); }
-    Str(const Str& other);
-    ~Str();
+    Str(const Str& other);  // declared only: never copied
+    ~Str() { FreeBlockAndNull(&p); }
 };
+}
+extern "C" void* sub_1415bde20(void* record, Str name) throw(...);  // 1415bde20: destroys name
+namespace {
 // the 0x168-byte record read from the content of that name
 struct Buf {
     char unk00[0xE5];
     bool flag;       // 0xE5
     char unkE6[0x168 - 0xE6];
-    __declspec(noinline) Buf(Str name) throw(...);  // sub_1415bde20
+    // the name is the object's own string when set, otherwise the global default
+    __forceinline Buf(MarketplaceContent* self) { sub_1415bde20(this, self->unk20 ? (const char*)self->unk20 : str_Empty_19); }
     ~Buf() { MarketplaceContent_dtor_bdb80((MarketplaceContent*)this); }
 };
 }
@@ -39,6 +43,6 @@ struct Buf {
 // body: MUDCRAB (skyrim/interface/MarketplaceFile_589440.cpp)
 extern "C" bool sub_1405895f0(MarketplaceContent* self /* src: GUESS (medium) */) throw(...) {
     // Use the per-object name string when set, otherwise the global default.
-    Buf record(self->unk20 ? (const char*)self->unk20 : str_Empty_19);  // src: GUESS (medium)
+    Buf record(self);  // src: GUESS (medium)
     return sub_1415bd060(&record) ? record.flag : false;
 }

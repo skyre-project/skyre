@@ -240,7 +240,7 @@ struct Hold {
   void* p;  // src: GUESS (medium)
   void* q;  // src: GUESS (low)
   unsigned n;  // src: GUESS (medium)
-  ~Hold() {
+  void Release() noexcept {
     if (p) {
       BSTArrayHeapAllocator_Deallocate((void**)this);
       n = 0;
@@ -640,11 +640,15 @@ unsigned int MovementAgentPathFollowerFlight::CalculateAnticipatedLocationAndDir
 }
 
 namespace {
-// The two arrays the flight path is copied into.
+// The two arrays the flight path is copied into; constructed and destroyed as one object.
 struct FlightSnapshot_141228880 {
     Hold a;
     Hold b;
-    FlightSnapshot_141228880() throw(...);  // sub_1415741d0
+    FlightSnapshot_141228880() { MovementAgentPathFollowerFlight_ctor_741d0(this); }  // sub_1415741d0
+    ~FlightSnapshot_141228880() {
+        b.Release();
+        a.Release();
+    }
 };
 }
 

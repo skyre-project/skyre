@@ -6,6 +6,8 @@
 using namespace ni_math;
 using namespace ni_collision;
 
+extern "C" Point3* NiTrigon_GetNormal(const Trigon* tri, Point3* normal);  // 140f46480
+
 namespace {
 // A point that is copied member by member.
 struct Vector {
@@ -19,10 +21,13 @@ struct Vector {
     __forceinline Vector& operator+=(const Vector& other) { x += other.x; y += other.y; z += other.z; return *this; }
     friend __forceinline Vector operator*(float s, const Vector& v) { return Vector(s * v.x, s * v.y, s * v.z); }
 };
-// NiTrigon::GetNormal at 140f46480
 struct TrigonMethods {
     Vector origin, edge0, edge1;
-    Vector GetNormal() const;
+    // NiTrigon::GetNormal at 140f46480, returning the point by value
+    __forceinline Vector GetNormal() const {
+        Point3 normal;  // src: GUESS (high)
+        return *(const Vector*)NiTrigon_GetNormal((const Trigon*)this, &normal);
+    }
 };
 __forceinline Vector& Members(Point3& point) { return *(Vector*)&point; }
 }

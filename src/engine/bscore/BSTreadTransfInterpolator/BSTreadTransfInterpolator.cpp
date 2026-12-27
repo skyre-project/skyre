@@ -125,20 +125,21 @@ struct TagScope_140f8d1c0 {
 }
 struct Opaque_140f8d090_a1;
 
+extern "C" void operator_delete_array_sized(void* block, unsigned long long size);  // 1415a7f50
 namespace {
 // one link of the interpolator: two transforms and the bone's name
 struct LinkInfo {
     char first[0x20];
     char second[0x20];
     void* name;
-    LinkInfo();   // 140f8d280
-    ~LinkInfo();  // 140f8d310
+    LinkInfo() { BSTreadTransfInterpolator_LinkInfo_ctor(this); }
+    ~LinkInfo() { BSFixedString_Release_AtOffset_0x40(this); }  // sub_140f8d310
     static __forceinline void* operator new[](size_t bytes) {
         if (*(int*)&MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit((int*)&MemoryManager_Instance_uiinitFence);
         return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, bytes, 0, 0);
     }
-    static void operator delete[](void* block, size_t bytes);
+    static __forceinline void operator delete[](void* block, size_t bytes) { operator_delete_array_sized(block, bytes); }
 };
 }
 

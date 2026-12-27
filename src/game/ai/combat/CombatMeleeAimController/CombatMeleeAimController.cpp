@@ -293,33 +293,40 @@ unsigned int CombatMeleeAimController::CheckAim(NiPoint3* arLocation /* name src
     return result;
 }
 
-__forceinline NiRefObject::NiRefObject() {
-    _refCount = 0;
-    _InterlockedIncrement(&NiRefObject_ms_uiObjects);
-}
-__forceinline CombatAimController::CombatAimController(const CombatAimController& other) {
-    unk10 = other.unk10;
-    targetLocation.x = other.targetLocation.x;
-    targetLocation.y = other.targetLocation.y;
-    targetLocation.z = other.targetLocation.z;
-    combatController = other.combatController;
-    targetHandle = other.targetHandle;
-    priority = other.priority;
-    currentPriority = other.currentPriority;
-    ownerID = other.ownerID;
-    updateTimer = other.updateTimer;
-}
-__forceinline CombatTrackTargetAimController::CombatTrackTargetAimController(const CombatTrackTargetAimController& other) : CombatAimController(other) {
-    maxDistance = other.maxDistance;
-    trackLastSeen = other.trackLastSeen;
-}
-__forceinline CombatMeleeAimController::CombatMeleeAimController(const CombatMeleeAimController& other) : CombatTrackTargetAimController(other) {
-    minDistance = other.minDistance;
-}
-__forceinline void* CombatMeleeAimController::operator new(size_t bytes) {
-    if (*(int*)&MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit((int*)&MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, bytes, 0, false);
+namespace {
+// The new-expression of Clone: memory from the MemoryManager singleton, then the copy: each class of the chain sets its
+// vtable and copies its own fields.
+struct Copy_CombatMeleeAimController {
+    unsigned char bytes[0x58];
+    static void* operator new(size_t size) {
+        if (*(int*)&MemoryManager_Instance_uiinitFence != 2)
+            MemoryManager_Instance_cbuffer.OneTimeInit((int*)&MemoryManager_Instance_uiinitFence);
+        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, size, 0, false);
+    }
+    static void operator delete(void* p, size_t size) { operator_delete_sized(p, size); }
+    Copy_CombatMeleeAimController(const CombatMeleeAimController& other) {
+        CombatMeleeAimController* self = (CombatMeleeAimController*)this;
+        *(void**)this = NiRefObject_vftable;
+        self->_refCount = 0;
+        _InterlockedIncrement(&NiRefObject_ms_uiObjects);
+        *(void**)this = CombatAimController_vftable;
+        self->unk10 = other.unk10;
+        self->targetLocation.x = other.targetLocation.x;
+        self->targetLocation.y = other.targetLocation.y;
+        self->targetLocation.z = other.targetLocation.z;
+        self->combatController = other.combatController;
+        self->targetHandle = other.targetHandle;
+        self->priority = other.priority;
+        self->currentPriority = other.currentPriority;
+        self->ownerID = other.ownerID;
+        self->updateTimer = other.updateTimer;
+        *(void**)this = CombatTrackTargetAimController_vftable;
+        self->maxDistance = other.maxDistance;
+        self->trackLastSeen = other.trackLastSeen;
+        *(void**)this = CombatMeleeAimController_vftable;
+        self->minDistance = other.minDistance;
+    }
+};
 }
 
 // sub_14080b440  name: CombatMeleeAimController::Clone  // src: LE_MAP (?Clone@CombatMeleeAimController@@UBEPAV1@XZ, matched by vtable slot 0x9 of CombatMeleeAimController)
@@ -327,7 +334,7 @@ __forceinline void* CombatMeleeAimController::operator new(size_t bytes) {
 // body: MUDCRAB (skyrim/ai/combat/CombatMeleeAimController_80b440.cpp)
 void* CombatMeleeAimController::Clone_14080b440() {
     SKD_FN(14080b440);
-    CombatMeleeAimController* clone = new CombatMeleeAimController(*this);
+    CombatMeleeAimController* clone = (CombatMeleeAimController*)new Copy_CombatMeleeAimController(*this);
     if (clone->combatController)
         clone->combatController->AddAimController(clone);
     return clone;

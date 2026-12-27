@@ -47,7 +47,6 @@ static_assert(sizeof(CombatInventoryItemComposite_vtbl) == 0xA8, "CombatInventor
 struct CombatInventoryItemComposite : public CombatInventoryItem {
     // virtual functions in retail slot order (implicit vtable pointer at 00)
     virtual ~CombatInventoryItemComposite();     // slot 000
-    CombatInventoryItemComposite(const CombatInventoryItemComposite* source) : CombatInventoryItem(source) { secondaryItem = source->secondaryItem; }
     virtual SKD_METHOD void SaveGame(BGSSaveGameBuffer* apSaveGameBuffer /* name src: FO4_PDB */) override; // slot 003  sub_14082d0a0
     virtual SKD_METHOD void LoadGame(BGSLoadGameBuffer* apLoadGameBuffer /* name src: FO4_PDB */) override; // slot 004  sub_14082d0e0
     virtual bool IsValid() override;                    // slot 013  retail: sub_14082d080

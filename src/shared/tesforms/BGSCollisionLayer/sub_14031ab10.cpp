@@ -17,10 +17,12 @@ struct Node {
 };
 }
 
+extern "C" void BSCRC32_CRC_4Bytes(unsigned* hash, unsigned key);  // 140ce2570
+
 namespace {
 // BSCRC32_CRC_4Bytes (140ce2570) seen as the constructor of the hash value object.
 struct KeyHash {
-    KeyHash(unsigned key);  // 140ce2570
+    __declspec(noinline) KeyHash(unsigned key) { BSCRC32_CRC_4Bytes(&value, key); }  // out of line: the frame needs it
     unsigned value;
 };
 
