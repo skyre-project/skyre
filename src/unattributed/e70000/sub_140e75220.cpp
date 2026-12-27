@@ -1,6 +1,7 @@
 // name: RGBToHSV  // src: GUESS (confidence: medium) (normalizes RGB bytes, computes avg/min saturation, acos-based hue, writes three int outputs)
 // sub_140e75220: RGB bytes (a1[0..2]) -> HSV ints stored to a2 (hue), a3 (sat), a4 (val).
 
+#pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 namespace {
 // Struct_140e75220_rgb: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e75220_rgb {

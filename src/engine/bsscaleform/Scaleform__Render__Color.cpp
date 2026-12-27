@@ -2,6 +2,7 @@
 // Layout: types/Scaleform__Render__Color.h
 #include "types/Scaleform__Render__Color.h"
 #include <stdint.h>
+#pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 namespace {
 // Struct_140e74cc0_a: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e74cc0_a {

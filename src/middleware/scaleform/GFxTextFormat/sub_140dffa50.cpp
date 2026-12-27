@@ -3,6 +3,7 @@
 #include "types/GString__DataDesc.h"
 #include "types/GFxTextFormat.h"
 #include <windows.h>
+#pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 
 namespace {
 // Struct_140dffa50_bytesA: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix

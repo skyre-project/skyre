@@ -1,6 +1,7 @@
 // name: BuildOrthographicProjectionMatrix  // src: GUESS (confidence: medium) (writes 2/w, 2/h scale, 1/near-far depth terms, zeroes the rest, sets m[15]=1)
 // sub_140d01ba0: constructs a 4x4 orthographic projection matrix
 #include <stdint.h>
+#pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 
 namespace {
 // Struct_140d01ba0_m: the part of an object this function uses; src: SHAPE (a view, class not known)

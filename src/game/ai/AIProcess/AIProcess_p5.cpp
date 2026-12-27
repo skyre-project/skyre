@@ -1213,7 +1213,7 @@ void AIProcess::Update(Actor* target /* src: GUESS (low) */, float value /* src:
             this->UpdateMiddleHigh(target, value);
             return;
         }
-        if ((float)iSecondsToSleepPerUpdate < value) this->UpdateMissedPackages(target, true);
+        if (value > (float)iSecondsToSleepPerUpdate) this->UpdateMissedPackages(target, true);
         target->Process(0.0f);
     }
 }

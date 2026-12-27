@@ -5,6 +5,7 @@
 // global heap, flags 0x86) is filled with (int)(pow(i / 255, a2) * 255 + 0.5) and a1[0x10] = 0x100.
 #include "types/GMemoryHeap.h"
 #include "global_names.h"  // global names
+#pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 
 namespace {
 // Struct_140e85ad0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix

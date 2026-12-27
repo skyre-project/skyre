@@ -3,6 +3,7 @@
 // scale applied) through the optional out pointers, and the entry's 32-bit id through the optional last one.
 #include "types/GFxMovieRoot.h"
 #include <cstddef>
+#pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 
 namespace {
 // One 0x30-byte entry of the table that starts at +0x9C0; src: SHAPE (class not known)

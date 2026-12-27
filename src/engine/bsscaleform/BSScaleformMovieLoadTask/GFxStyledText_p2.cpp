@@ -11,6 +11,7 @@
 #include "types/StyledTextContextRecord.h"
 #include <windows.h>
 #include <stddef.h>
+#pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 
 namespace {
 // Struct_140e3ea10_p: the fields this code uses; src: SHAPE (1 accesses, class not known)

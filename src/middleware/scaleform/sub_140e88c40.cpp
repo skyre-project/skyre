@@ -3,6 +3,7 @@
 // sub_140e88c40: computes up to four offset points from a1/a2/a3/a4/a5 and dispatches sub_140e87bf0/sub_140e87b80 calls, then stores four ints into a1+0x98..0xa4.
 #include "types/GStrokerAA__WidthsType.h"
 #include "types/GStrokerAA.h"
+#pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 
 namespace {
 // Struct_140e88c40_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix

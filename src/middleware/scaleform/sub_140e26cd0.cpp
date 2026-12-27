@@ -1,6 +1,7 @@
 // name: GFxShape_CheckMonotonicCurveCrossing  // src: GUESS (confidence: medium) (whether a ray from a point crosses a curve whose y only rises or falls)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140e26cd0: Scaleform shape tessellation helper; tests a point (a7,a8) against a quadratic bezier segment (a1,a2)-(a3,a4)-(a5,a6).
+#pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 extern "C" float crt_sqrtf(float x);  // 1415a9a7a: sqrtf
 
 extern "C" bool sub_140e26cd0(float startX /* src: GUESS (medium) */, float startY /* src: GUESS (medium) */, float controlX /* src: GUESS (medium) */, float controlY /* src: GUESS (medium) */,

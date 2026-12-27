@@ -1,6 +1,7 @@
 // name: GCompoundShape::ExpandPathBounds  // src: SCALEFORM_SDK (between matched neighbours of the same object 0.721; declared void GCompoundShape::ExpandPathBounds(GCompoundShape::SPath const &,float *,float *,float *,float *))
 // sub_140e62d40: min/max range accumulation over a block-indexed table of float pairs
 #include <windows.h>
+#pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 
 namespace {
 // Struct_140e62d40_a1_b: the fields this code uses; src: SHAPE (1 accesses, class not known)

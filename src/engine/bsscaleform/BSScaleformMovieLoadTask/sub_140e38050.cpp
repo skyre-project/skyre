@@ -19,6 +19,7 @@
 #include "types/Struct_140dfd750.h"
 #include "skd_ints.h"
 #include "global_names.h"  // global names
+#pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 
 namespace {
 // Struct_findEntry_table_el: the fields this code uses; src: SHAPE (1 accesses, class not known)

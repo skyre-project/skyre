@@ -3,6 +3,7 @@
 // that meets there, and fills the gaps between the triangles with narrow ones. Their vertices have the styles of both sides.
 #include <math.h>
 #include "gfx_edge_aa.h"
+#pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 
 // FindNeighbour: the triangle on the other side of an edge, or -1
 extern "C" unsigned GEdgeAA_findAdjacentTriangle(gfx::EdgeAA* self, unsigned edge);  // 140e9bbb0

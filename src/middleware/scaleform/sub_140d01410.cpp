@@ -3,6 +3,7 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
+#pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 // Opaque_140d01410_a1: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140d01410_a1;
 

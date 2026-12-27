@@ -3,6 +3,7 @@
 // +0x1f8 (1024 x {float x, y} per page); triangles are appended to the paged array at +0x2d8 (1024 x 12 bytes per
 // page, grown by sub_140e8f220). Degenerate triangles (two equal indices) are skipped.
 
+#pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 namespace {
 // Struct_AddTriangle_pages_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_AddTriangle_pages_el {

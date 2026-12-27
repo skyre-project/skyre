@@ -4,6 +4,7 @@
 #include "gfx_environment.h"
 #include "gfx_local.h"
 #include "gfx_value_set.h"
+#pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 
 extern "C" bool GASValue_IsEqual(const gfx::Value* self, gfx::Environment* environment, const gfx::Value* other);  // 140d0d0d0: IsEqual
 extern "C" gfx::Value* GASValue_ToPrimitive(const gfx::Value* self, gfx::Value* result, gfx::Environment* environment, int hint);  // 140d0e690: ToPrimitive

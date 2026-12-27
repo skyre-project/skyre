@@ -2,6 +2,7 @@
 // Makes the 256 colours of a gradient from its records. A gamma other than 1 means that the colours between two records are not mixed as
 // they are, but by the amount of light that they stand for.
 #include <stddef.h>
+#pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 
 extern "C" double crt_pow(double base, double exponent);  // 1415a9afe: pow
 extern "C" double crt_floor(double value);  // 1415a9a6e: floor

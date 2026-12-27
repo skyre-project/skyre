@@ -6,6 +6,7 @@
 // first use.
 #include "types/GFxCharacter.h"
 #include <string.h>
+#pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 
 namespace {
 // Struct_allocMatrix_a0: the fields this code uses; src: SHAPE (1 accesses, class not known)

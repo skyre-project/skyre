@@ -2,6 +2,7 @@
 // sub_140e83cf0: joins and tessellates sub-paths from a compound shape into a paged path buffer
 #include <stdint.h>
 #include <math.h>
+#pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 
 // Opaque_140e83cf0_a4: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140e83cf0_a4;

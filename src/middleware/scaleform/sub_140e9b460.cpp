@@ -1,5 +1,6 @@
 // name: GEdgeAA::computeMiter  // src: GUESS (confidence: low) (works out the points of the smooth edge at a corner from the two edge directions)
 #include <math.h>
+#pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 
 namespace {
 // Struct_140e9b460_i0_el: the fields this code uses; src: SHAPE (1 accesses, class not known)

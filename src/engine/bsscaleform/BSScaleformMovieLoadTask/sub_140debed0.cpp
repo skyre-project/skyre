@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include "skd_ints.h"
 #include "global_names.h"  // global names
+#pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 
 // Opaque_140debed0_allocCtx: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140debed0_allocCtx;

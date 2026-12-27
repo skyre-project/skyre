@@ -3,6 +3,7 @@
 // radix 10 -> integer fast path or snprintf with a precision-selected format and '.' fix-up;
 // radix 2/8/16 -> digits written right-to-left into the end of buf (returns pointer to first digit).
 // NaN / Infinity / -Infinity are spelled out.
+#pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 extern "C" const char* DAT_141a27b78;  // default "%.14g" format pointer
 extern "C" const char* DAT_141a27b10[];  // per-precision format pointers
 extern "C" char DAT_141a27bf0[];  // "NaN"

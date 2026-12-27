@@ -5,6 +5,7 @@
 #include "gfx_text.h"
 #include "types/Struct_140e52100.h"
 #include "types/Struct_140e77090.h"
+#pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 
 namespace {
 // Struct_140e515e0_FindCursor_composition: the fields this code uses; src: SHAPE (1 accesses, class not known)

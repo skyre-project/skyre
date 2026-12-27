@@ -1,6 +1,7 @@
 // name: TextStyleParserHandler<wchar_t>::HandleFontSize  // src: SCALEFORM_SDK (between matched neighbours of the same object 0.806; declared void TextStyleParserHandler<wchar_t>::HandleFontSize(GArray<GFxTextStyle *,2,GArrayDefaultPolicy> const &,GArray<CSSToken<wchar_t>,2,GArrayDefaultPolicy> const &))
 // sub_140e35950: validates a 2-entry record list, calls sub_140e36e10 for a float, then stamps 16-bit scaled values into each entry of a2's array.
 
+#pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 namespace {
 // Struct_140e35950_target: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e35950_target {

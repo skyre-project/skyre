@@ -5,6 +5,7 @@
 // tol; the final point also snaps its predecessor to itself when closer than tol.
 #include "types/GCompoundShape.h"
 #include <math.h>
+#pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 
 namespace {
 // Struct_ptAt_idx_el: the fields this code uses; src: SHAPE (1 accesses, class not known)

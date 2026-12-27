@@ -10,6 +10,7 @@
 #include "types/GASFnCall.h"
 #include "types/GASObject.h"
 #include "types/GASGlobalContext.h"
+#pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 
 namespace {
 // Struct_140d56e50_v2: a record only this function uses, as far as it is known; src: SHAPE (class not known)

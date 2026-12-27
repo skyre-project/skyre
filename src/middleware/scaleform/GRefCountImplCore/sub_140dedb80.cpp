@@ -3,6 +3,7 @@
 // sub_140dedb80 -- GFx 9-slice (scale-9) sprite: build the combined transforms and the nine sub-rectangle
 // matrices from the slice rect (+0x10..+0x1c), the source rect (+0x54..+0x60) and the transform (+0x20/+0x38).
 #include <math.h>
+#pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 
 namespace {
 // Struct_140dedb80_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix

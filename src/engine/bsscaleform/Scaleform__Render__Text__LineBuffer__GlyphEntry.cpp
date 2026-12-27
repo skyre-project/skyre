@@ -2,6 +2,7 @@
 // Layout: types/Scaleform__Render__Text__LineBuffer__GlyphEntry.h
 #include "types/Scaleform__Render__Text__LineBuffer__GlyphEntry.h"
 #include <stdint.h>
+#pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 namespace {
 struct PackedFloatField {
     uint32_t pad0;

@@ -5,6 +5,7 @@
 #include "gfx_compound_shape.h"
 #include "gfx_object.h"
 #include "global_names.h"  // global names
+#pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 
 namespace {
 using Point = gfx::ShapePoint;

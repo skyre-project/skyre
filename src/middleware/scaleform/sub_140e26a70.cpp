@@ -1,6 +1,7 @@
 // name: GFxShape_CheckCurveCrossing  // src: GUESS (confidence: medium) (cuts a quadratic curve where its y turns round and counts the crossings of each part)
 // sub_140e26a70: quadratic Bezier Y-monotonic subdivision wrapper for sub_140e26cd0
 #include <stdint.h>
+#pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 
 extern "C" unsigned char GFxShape_CheckMonotonicCurveCrossing(
     float x0, float y0,

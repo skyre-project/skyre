@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include "types/GMemoryHeap.h"
 #include "global_names.h"  // global names
+#pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 
 namespace {
 // Struct_140d84030_entries: the fields this code uses; src: SHAPE (7 accesses, class not known)

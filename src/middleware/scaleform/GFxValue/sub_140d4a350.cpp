@@ -2,6 +2,7 @@
 // sub_140d4a350: transforms normalized coords through view/stage matrices and hit-tests the display list
 #include "types/GFxMovieRoot.h"
 #include <stdint.h>
+#pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 
 namespace {
 // Struct_140d4a350_MovieLevels: the fields this code uses; src: SHAPE (1 accesses, class not known)

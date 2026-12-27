@@ -3,6 +3,7 @@
 // u16 count (+0x12), bytes +0x11 and +0x10, the float at +0x20, and every {u8, u32@+4} element of the +0x18 array.
 #include "types/GFxGradientData.h"
 #include "array_element.h"
+#pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 
 namespace {
 // Struct_GFxGradientData_pRecords_el: the fields this code uses; src: SHAPE (1 accesses, class not known)

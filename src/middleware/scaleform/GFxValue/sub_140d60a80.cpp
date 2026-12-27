@@ -3,6 +3,7 @@
 #include "types/GFxSprite.h"
 #include <stdint.h>
 #include <intrin.h>
+#pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 
 extern "C" void GMatrix3D_EncloseTransform(float* a1, float* a2, float* a3, char a4);  // 140d00cb0
 extern "C" void* MultiplyMatrix4x4(void* a1, const void* a2, const void* a3);  // 140d015b0

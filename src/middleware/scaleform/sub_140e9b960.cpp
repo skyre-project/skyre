@@ -3,6 +3,7 @@
 // the line between `from` and itself, a quarter of the way before that edge.
 #include <math.h>
 #include "gfx_edge_aa.h"
+#pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 
 static const unsigned kCorner[] = {0, 1, 2, 0, 1};
 

@@ -2,6 +2,7 @@
 // sub_140e21570: Do two shapes with packed path data have the same geometry? Equal numbers of shapes and paths, and path by path
 // the same styles, the same start point (scaled) and the same edges.
 #include <stddef.h>
+#pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 
 namespace {
 

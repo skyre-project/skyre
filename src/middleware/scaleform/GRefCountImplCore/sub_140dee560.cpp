@@ -5,6 +5,7 @@
 // rejected when outside bounds (l, t, r, b) or clamped to it; empty cells are skipped.
 #include "types/Struct_140dee560.h"
 #include <xmmintrin.h>
+#pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 
 namespace {
 // Struct_140dee560_o_el: the part of an object this function uses; src: SHAPE (a view, class not known)

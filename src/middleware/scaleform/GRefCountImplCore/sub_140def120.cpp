@@ -3,6 +3,7 @@
 // into the space of the movie (through the inverse of the projection and the inverse of world * view) and intersects the line
 // through both with the plane z = 0. Keeps x and y in LastX / LastY. Does nothing while one of the three matrices is missing.
 #include <stddef.h>
+#pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 
 namespace {
 

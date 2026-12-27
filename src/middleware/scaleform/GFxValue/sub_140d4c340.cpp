@@ -2,6 +2,7 @@
 // sub_140d4c340: stores the scaled position of one pointer (index 0..3 keep their position), then for each of the 16 button bits
 // whose state changed since the pointer's last stored buttons, appends a press or release event to a 100-entry ring.
 #include "global_names.h"  // global names
+#pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 
 extern "C" float DAT_1418e2960;  // reference x value: an event clears the pointer's position bit unless x equals it; src: GUESS (low)
 extern "C" float DAT_141b5be8c;  // scale applied to both coordinates (20.0 in retail); src: GUESS (medium)

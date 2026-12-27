@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // Probes vtable+0x2c8 with modes 3,2,1,0; on exact match calls vtable+0x68, else writes the last probe result into a2.
 #include "types/GFxButtonCharacter.h"
+#pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 extern "C" void GFxMatrix2D_SetIdentity(void* p);  // 140d03aa0
 
 extern "C" float* sub_140dd8120(GFxButtonCharacter* self, float* out /* src: GUESS (medium) */) {

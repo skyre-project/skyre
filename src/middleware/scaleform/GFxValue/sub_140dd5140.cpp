@@ -1,6 +1,7 @@
 // name: GFxIMEManager::IsCandidateListLoaded  // src: SCALEFORM_SDK (between matched neighbours of the same object 0.847, 2 matched callees agree; declared bool GFxIMEManager::IsCandidateListLoaded(void)const)
 // sub_140dd5140: checks GFx _global.gfx_ime_candidate_list_state via vtbl+0x88 and sub_140d48630; returns true if result is 2.0
 #include "types/GFxIMEManager.h"
+#pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 extern "C" void* sub_140d48630(void*, int);
 extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, char* t, int* p);  // 140cf6890
 

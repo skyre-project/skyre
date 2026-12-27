@@ -7,6 +7,7 @@
 #include "types/Struct_140e63760.h"
 #include "types/Struct_140e62780.h"
 #include <math.h>
+#pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 
 namespace {
 // Struct_140e63760_blk_el: the fields this code uses; src: SHAPE (1 accesses, class not known)

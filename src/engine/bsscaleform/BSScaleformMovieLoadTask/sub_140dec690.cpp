@@ -7,6 +7,7 @@
 #include <intrin.h>
 #include <math.h>
 #include "skd_ints.h"
+#pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 struct GString;
 
 namespace {

@@ -5,6 +5,7 @@
 // runs sub_140e90d90 over each contour record (+0x78 list of 16-byte records), then builds and sorts the edge pointer
 // list (+0xd8) keyed on the first vertex's y (record +8).
 #include "types/Struct_140e8db10.h"
+#pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 
 namespace {
 // Struct_140e92360_vertexPage_el: the fields this code uses; src: SHAPE (1 accesses, class not known)

@@ -6,6 +6,7 @@
 #include "gfx_object.h"
 #include "gfx_state.h"
 #include "types/GFxEditTextCharacter.h"
+#pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 
 namespace {
 constexpr float kTwipsPerPixel = 20.0f;  // src: GUESS (confidence: high)

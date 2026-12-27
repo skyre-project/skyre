@@ -2,6 +2,7 @@
 // sub_140e8a0f0: generates stroke cap/join arc vertices and triangles into paged buffers
 #include <math.h>
 #include <stdint.h>
+#pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 
 extern "C" unsigned int GStrokerAA_addVertex(void* a1, float a2, float a3, int a4);  // 140e87bf0
 extern "C" void* GArrayPaged_AllocPage_87c70(unsigned long long* a1, unsigned long long a2);  // 140e87c70

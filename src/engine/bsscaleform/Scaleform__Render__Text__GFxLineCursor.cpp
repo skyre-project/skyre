@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include "types/Struct_140e50360.h"
 #include "global_names.h"  // global names
+#pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 namespace {
 }
 extern "C" char DAT_141a3f418[];

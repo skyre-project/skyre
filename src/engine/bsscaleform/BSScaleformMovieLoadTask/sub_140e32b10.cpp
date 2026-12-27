@@ -1,5 +1,6 @@
 // name: FindRangeRecord  // src: GUESS (confidence: low) (binary search over sorted records keyed by float range, fills out-record with index and flag)
 #include "skd_ints.h"
+#pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 
 namespace {
 // Struct_140e32b10_rec: the part of an object this function uses; src: SHAPE (a view, class not known)

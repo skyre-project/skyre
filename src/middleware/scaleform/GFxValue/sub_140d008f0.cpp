@@ -1,6 +1,7 @@
 // name: GMatrix3D::Cofactor  // src: SCALEFORM_SDK (GMatrix3D.h declares Float Cofactor(const Float *pa, int i, int j) const; matched by what it does: sub_140d01410 inverts a matrix with it)
 // sub_140d008f0: The cofactor (i, j) of a 4x4 matrix of floats (row by row): the determinant of the 3x3 matrix without row i and
 // column j, negative when i + j is odd. The six products are added in the order of the retail code (rounding).
+#pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 namespace {
 
 // For each row (or column), the other three.

@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140e887f0: generates bevel/corner vertices and triangles along a 2D segment
 #include <stdint.h>
+#pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 
 namespace {
 // Struct_140e887f0_a5: a record only this function uses, as far as it is known; src: SHAPE (class not known)

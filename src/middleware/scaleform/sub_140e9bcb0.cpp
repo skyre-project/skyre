@@ -3,6 +3,7 @@
 // sub_140e9bcb0: search the paged entry table backwards from *a1 for (tag24, f0, f1); returns index or -1.
 #include <windows.h>
 #include <stdint.h>
+#pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 
 namespace {
 // Struct_140e9bcb0_vertexPage_el: the fields this code uses; src: SHAPE (1 accesses, class not known)

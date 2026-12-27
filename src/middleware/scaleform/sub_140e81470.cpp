@@ -2,6 +2,7 @@
 // sub_140e81470: computes integer bounding box of paged contour paths with quadratic Bezier segments
 #include <math.h>
 #include <stdint.h>
+#pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 
 namespace {
 

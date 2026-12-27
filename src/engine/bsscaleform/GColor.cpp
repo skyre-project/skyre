@@ -4,6 +4,7 @@
 #include <windows.h>
 #include "skd_ints.h"
 #include <stdint.h>
+#pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 // Computes min/max/range of three packed bytes, stores max to *value, a ratio to *saturation, and a signed-divided hue-like value to *hue.
 namespace {
 // Struct_140e75590_rgb: a record only this function uses, as far as it is known; src: SHAPE (class not known)

@@ -913,6 +913,7 @@ void BGSGrassManager::SetEnabled(char flag /* src: GUESS (medium) */) {
 
 // sub_140208c60  name: BGSGrassManager::UpdateGrassRadius  // src: FO4_PDB (order: between 140208c20 and 140208cc0; position, same number of functions between, no other candidate close, 2 direct neighbours paired; FO4 size 80, here 75)
 // sub_140208c60: clamps float field at +0x60 and tail-calls sub_14151dca0
+#pragma float_control(precise, on, push)  // /fp:fast swaps the minimum, the original does not
 void BGSGrassManager::UpdateGrassRadius() {
     SKD_FN(140208c60);
     Struct_140206b80* self /* src: GUESS (medium) */ = (Struct_140206b80*)this;
@@ -928,6 +929,7 @@ void BGSGrassManager::UpdateGrassRadius() {
     float lowerBound = clamped < fGrassStartFadeDistance_Grass ? clamped : fGrassStartFadeDistance_Grass;  // src: GUESS (low)
     sub_14151dca0(0.0f, 0.0f, lowerBound, clamped);
 }
+#pragma float_control(pop)
 
 // sub_140208cc0  name: BGSGrassManager::CreateCellGrassDirectory  // src: LE_MAP (?CreateCellGrassDirectory@BGSGrassManager@@AAEXXZ, matched by unique string "meshes?landscape?grass?")
 // sub_140208cc0: walks the resource directory "meshes\landscape\grass\" for ".nif" entries, collecting {name, ext, ptr} records in a

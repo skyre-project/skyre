@@ -9,6 +9,7 @@
 #include "gfx_gc.h"
 #include "gfx_invoke.h"
 #include "gfx_local.h"
+#pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 
 using gfx::ActionBuffer;
 using gfx::ActionStringNode;

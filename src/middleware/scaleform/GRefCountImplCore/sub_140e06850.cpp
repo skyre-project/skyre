@@ -2,6 +2,7 @@
 // Prepares the constants for a round color gradient with a focus. A focus right on the circle would give a division by zero, so it is
 // moved one unit towards the middle.
 
+#pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 namespace {
 struct RadialFocus {
     float radius;                       // 00

@@ -1,6 +1,7 @@
 // name: GFxGradientData_FocalRadialGradientCalc  // src: GUESS (confidence: low) (the place in a focal radial gradient for a point: a square root and a product, scaled)
 // sub_140e040f0: sqrt(|disc|) + dot term, scaled by a1[4] (2D helper, float math)
 #include <math.h>
+#pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 
 extern "C" float crt_sqrtf(float);  // 1415a9a7a
 

@@ -1,6 +1,7 @@
 // name: GFxScale9GridInfo::AdjustBounds_140deda30  // src: GUESS (confidence: medium) (moves the corners with the function that 140deea00 uses)
 // The rectangle around the four corners of `rect` after the nine-part scaling has moved them.
 #include "gfx_text.h"
+#pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 
 struct GFxScale9GridInfo;
 

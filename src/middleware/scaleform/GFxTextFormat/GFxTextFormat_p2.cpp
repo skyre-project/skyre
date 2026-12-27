@@ -4,6 +4,7 @@
 #include "types/GFxTextFormat.h"
 #include <stddef.h>
 #include "types/Struct_140dff030.h"
+#pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 struct TextFormat {
     char unk00[0x3E];
     unsigned short size;                // 3E  twips

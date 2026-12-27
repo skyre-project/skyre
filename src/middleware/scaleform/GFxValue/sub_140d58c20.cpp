@@ -7,6 +7,7 @@
 #include "gfx_drawing.h"
 #include "gfx_fn_call.h"
 #include "gfx_local.h"
+#pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 
 namespace {
 constexpr unsigned kAlphaMask = 0xFF000000;

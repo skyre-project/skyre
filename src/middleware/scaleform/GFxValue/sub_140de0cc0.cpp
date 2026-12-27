@@ -8,6 +8,7 @@
 #include <stdint.h>
 #include <stddef.h>
 #include "types/GASBitmapFilterObject.h"
+#pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 
 namespace {
 // Struct_UpdatePolar_a0: the fields this code uses; src: SHAPE (4 accesses, class not known)

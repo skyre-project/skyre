@@ -7,6 +7,7 @@
 #include <string.h>
 #include <math.h>
 #include <stdint.h>
+#pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 
 namespace {
 // Struct_140ddfc30_a1_2: the part of an object this function uses; src: SHAPE (a view, class not known)

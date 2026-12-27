@@ -1,6 +1,7 @@
 // name: GMatrix3D::PerspectiveFocalLengthLH  // src: SCALEFORM_SDK (declared in GMatrix3D.h; 2 * focal length by width and height, w row +1)
 // locals: src: GUESS (confidence: medium) (named from their use)
 #include "types/Struct_140d01c10.h"
+#pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 
 namespace {
 // Struct_140d01c10_a1: the part of an object this function uses; src: SHAPE (a view, class not known)

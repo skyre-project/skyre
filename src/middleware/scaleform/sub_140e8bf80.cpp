@@ -3,6 +3,7 @@
 // page) over [lo, hi), keyed on the y of the indexed vertex (a4: paged 8-byte (x,y) array, pages at +0x18).
 // Median-of-three style partition with an explicit range stack, insertion sort for ranges of <= 9 elements.
 
+#pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 namespace {
 // Struct_Ctx_vtx: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_Ctx_vtx {

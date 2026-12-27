@@ -5,6 +5,7 @@
 #include "types/GVClass_141a327d8.h"
 #include "types/GASFnCall.h"
 #include <windows.h>
+#pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 
 namespace {
 // Struct_140dad610_unk20: the part of an object this function uses; src: SHAPE (a view, class not known)

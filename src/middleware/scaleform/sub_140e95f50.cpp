@@ -2,6 +2,7 @@
 // Cuts one piece of a shape, whose left and right sides only go down, into triangles. The corners that could not be used yet wait on a
 // stack. At the end the triangles may be made once more in an order that is better for the renderer.
 #include "gfx_tessellator.h"
+#pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 
 using VertexStack = gfx::PagedArray<unsigned, 8>;
 

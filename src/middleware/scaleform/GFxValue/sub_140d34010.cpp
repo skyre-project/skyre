@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140d34010: walk +0x30 parent chain for nonzero +0x88 float (vfunc+0xA8 fallback), returns float
 #include "types/GFxCharacter.h"
+#pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 
 namespace {
 // Struct_140d34010_curSelf: the fields this code uses; src: SHAPE (1 accesses, class not known)

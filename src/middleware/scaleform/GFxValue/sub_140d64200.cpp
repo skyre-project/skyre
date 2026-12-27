@@ -4,6 +4,7 @@
 #include "types/GFxSprite.h"
 #include <stdint.h>
 #include "global_names.h"  // global names
+#pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 
 namespace {
 // Struct_140d64200_state2: a record only this function uses, as far as it is known; src: SHAPE (class not known)

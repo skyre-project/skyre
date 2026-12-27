@@ -2,6 +2,7 @@
 // sub_140d08720 -- resize/clear an open-addressed table (32-byte slots, key@+0x10, empty=-2); n==0 frees, else rehash into pow2 slots
 #include "mem_tag_smart_ptr_rwlock.h"
 #include "global_names.h"  // global names
+#pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 
 namespace {
 // Struct_140d08720_140d08720: the fields this code uses; src: SHAPE (2 accesses, class not known)

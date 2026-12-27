@@ -3,6 +3,7 @@
 #include <math.h>
 #include "gfx_character.h"
 #include "types/GMatrix2D.h"
+#pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 
 extern "C" GMatrix2D* GMatrix2D_Append(GMatrix2D* self, const GMatrix2D* next);  // 140d034f0: GMatrix2D::Append
 extern "C" GMatrix2D* GASMatrixObject_GetMatrixTwips(void* matrixObject, GMatrix2D* result, void* environment);  // 140da2a90: GASMatrixObject::GetMatrix

@@ -3,6 +3,7 @@
 // sub_140d01c90: fills a 0x40-byte projection-style record from two float ratios (zeroes fields, sets [0x2C]=-1.0f).
 #include "types/Struct_140d01c10.h"
 #include <stdint.h>
+#pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 
 namespace {
 // Struct_140d01c90_p: the part of an object this function uses; src: SHAPE (a view, class not known)

@@ -4,6 +4,7 @@
 #include "types/GFxDisplayContext.h"
 #include "types/Struct_140e708c0.h"
 #include "types/Struct_140e6f050.h"
+#pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 
 namespace {
 // Struct_140e708c0_self: the fields this code uses; src: SHAPE (1 accesses, class not known)

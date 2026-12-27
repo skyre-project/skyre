@@ -9,6 +9,7 @@
 #include "skd_ints.h"
 #include "global_names.h"  // global names
 #include "types/Struct_AllocFn_a0.h"
+#pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 
 namespace {
 // Struct_ReleaseNode_ull: the fields this code uses; src: SHAPE (1 accesses, class not known)

@@ -5,6 +5,7 @@
 #include "types/GVClass_141a3aaf0.h"
 #include <string.h>
 #include <stdint.h>
+#pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 
 namespace {
 // Struct_140de3650_a1: the part of an object this function uses; src: SHAPE (a view, class not known)

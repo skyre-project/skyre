@@ -2,6 +2,7 @@
 // Reads a tag of the newer kind: the character can also have filters and a blend mode.
 #include "gfx_filter.h"
 #include "gfx_place_object.h"
+#pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 
 namespace {
 // The second byte of the tag.

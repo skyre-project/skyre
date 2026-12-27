@@ -4,6 +4,7 @@
 #include "types/GFxSprite.h"
 #include <stdint.h>
 #include <string.h>
+#pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 
 extern "C" float* GMatrix2D_Prepend(float* a, const float* b);  // 140d039e0
 extern "C" void GFxMatrix2D_SetIdentity(void* p);  // 140d03aa0

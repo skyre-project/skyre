@@ -5,6 +5,7 @@
 // back through the object's virtual setters as _x/_y (value/20 twips -> pixels).
 #include "types/GFxASCharacter.h"
 #include "global_names.h"  // global names
+#pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 
 namespace {
 // Struct_140d321a0_ret: the fields this code uses; src: SHAPE (3 accesses, class not known)

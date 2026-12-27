@@ -2,6 +2,7 @@
 // sub_140e511a0: delegates to sub_140e50e80 and adjusts the output 2D rect by scroll/view offsets
 #include "types/BSTask.h"
 #include <stdint.h>
+#pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 struct BSTask;
 
 namespace {

@@ -4,6 +4,7 @@
 // inline strcmp'd string, optional second name at +0x18 and an auxiliary
 // record at +0x28 holding two strings plus scalars).
 #include "types/Struct_140d94ef0.h"
+#pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 
 namespace {
 // Struct_140dfd7a0_auxA: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix

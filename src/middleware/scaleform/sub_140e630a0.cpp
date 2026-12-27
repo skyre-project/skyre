@@ -1,6 +1,7 @@
 // name: GCompoundShape::PointInShape  // src: GUESS (confidence: medium) (counts the crossings of a ray from a point with all edges, by the non-zero or the even-odd rule)
 // sub_140e630a0: point-in-path test (non-zero winding or even-odd)
 #include <stdint.h>
+#pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 
 namespace {
 struct PointPageTable {

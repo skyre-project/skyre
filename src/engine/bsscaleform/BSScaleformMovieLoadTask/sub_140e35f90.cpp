@@ -2,6 +2,7 @@
 // Walks a 24-byte entry array; if entry[1] is type 3 and the callee yields nonzero, tags each object in a2 with flag 2 and a scaled short.
 #include <stddef.h>
 #include "skd_ints.h"
+#pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 
 namespace {
 // Struct_140e35f90_target: a record only this function uses, as far as it is known; src: SHAPE (class not known)

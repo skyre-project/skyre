@@ -3,6 +3,7 @@
 #include "types/GASValue.h"
 #include "types/GASFnCall.h"
 #include <math.h>
+#pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 struct Val;
 extern "C" char* GASFnCall_Arg(char* self, int idx);  // 140d0c7f0
 extern "C" double GASValue_ToNumber(Val* v, char* env);  // 140d0e090

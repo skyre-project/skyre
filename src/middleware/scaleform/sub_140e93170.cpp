@@ -3,6 +3,7 @@
 // list of those that go on above it are gone through together, from left to right: the pieces of the shape (monotones) on the right of
 // chains that end here are closed, those of chains that go on are continued, and for new chains new pieces are begun.
 #include "gfx_tessellator.h"
+#pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 
 extern "C" unsigned sub_140e8e3c0(gfx::Tessellator* self, const gfx::TessPoint* point);  // returns the number of an event vertex
 extern "C" void GArrayPagedBase_allocatePage_8edc0(gfx::PagedArray<gfx::TessPoint, 10>* array, size_t page);  // 140e8edc0: makes a new page

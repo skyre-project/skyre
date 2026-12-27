@@ -9,6 +9,7 @@
 #include "gfx_state.h"
 #include "gfx_matrix.h"
 #include "types/GFxTextFilter.h"
+#pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 
 extern "C" char DAT_141a3c9a0[];  // the vtable of GFxStaticTextCharacter
 extern "C" char DAT_141a3cb30[];  // and of its second base, at +18

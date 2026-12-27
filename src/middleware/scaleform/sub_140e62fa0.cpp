@@ -1,6 +1,7 @@
 // name: GCompoundShape::PerceiveBounds  // src: SCALEFORM_SDK (between matched neighbours of the same object 0.767; declared void GCompoundShape::PerceiveBounds(float *,float *,float *,float *)const)
 // sub_140e62fa0: compute bounding box of paged 2D float point array
 #include <stdint.h>
+#pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 
 namespace {
 struct PagedPointArray {

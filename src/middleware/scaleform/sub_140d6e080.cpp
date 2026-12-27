@@ -2,6 +2,7 @@
 // sub_140d6e080: viewport matrix transform calculation
 #include <math.h>
 #include <stdint.h>
+#pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 
 extern "C" long long NiMatrix4_SetIdentity(char* a1);  // 140d02350
 extern "C" void* GMatrix3D_MatrixInverse(void* a1, const void* a2, const void* a3);  // 140d01410

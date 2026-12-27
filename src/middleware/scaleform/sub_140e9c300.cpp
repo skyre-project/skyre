@@ -4,6 +4,7 @@
 #include <math.h>
 #include <string.h>
 #include <stdint.h>
+#pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 
 extern "C" void GArrayUnsafeBase_unsigned_char_Reserve(unsigned long long* a1, unsigned long long a2, unsigned long long a3);  // 140e9f630
 extern "C" void GArrayUnsafeBase_float_Reserve(void* a1, unsigned long long a2, unsigned long long a3);  // 140e9f6d0

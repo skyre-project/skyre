@@ -1,6 +1,7 @@
 // name: GFxCharacter_IsCachedPointTest  // src: GUESS (confidence: low) (whether a point equals the one kept with the last hit test)
 // Checks flag bits 0xC at +0x96 and compares two floats against +0x8C and +0x90.
 #include <stdint.h>
+#pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 
 namespace {
 // Struct_140d313e0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)

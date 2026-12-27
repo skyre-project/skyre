@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140d42770: conditional bit clear + 100-entry ring-buffer record push (20-byte records at a1+0).
 
+#pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 namespace {
 // Struct_140d42770_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d42770_a3 {

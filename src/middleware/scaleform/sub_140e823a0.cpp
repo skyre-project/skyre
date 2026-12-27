@@ -4,6 +4,7 @@
 // predecessor, recording each edge length in the previous vertex's .dist, and finally clears the
 // closed flag if fewer than 3 vertices survive.
 #include <math.h>
+#pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 
 struct Vtx {
     float x;

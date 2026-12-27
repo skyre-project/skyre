@@ -3,6 +3,7 @@
 // Resize/rehash a 0x18-byte-entry table at *a1 to capacity a3 (a3==0: free and clear).
 #include "types/GMemoryHeap.h"
 #include "global_names.h"  // global names
+#pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 
 namespace {
 // Struct_140e05a40_unk348: the fields this code uses; src: SHAPE (1 accesses, class not known)

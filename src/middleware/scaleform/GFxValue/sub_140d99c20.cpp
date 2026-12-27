@@ -15,6 +15,7 @@
 #include "global_names.h"  // global names
 #include "types/GFxCharacterHandle.h"
 #include "types/GString__DataDesc.h"
+#pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 
 namespace {
 // Struct_140d99c20_fmt: the fields this code uses; src: SHAPE (11 accesses, class not known)

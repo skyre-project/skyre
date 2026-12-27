@@ -3,6 +3,7 @@
 // the extreme points of each quadratic (control point) edge, storing the running box into the output rectangle.
 #include "types/GFxMorphCharacterDef.h"
 #include <cstddef>
+#pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 
 namespace {
 // one quadratic edge: control point then anchor point; src: SHAPE

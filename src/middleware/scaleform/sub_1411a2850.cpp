@@ -1,6 +1,7 @@
 // name: png_set_cHRM  // src: GUESS (confidence: medium) (libpng: stores the eight chromaticity numbers as floating point)
 // Notes what color the white, red, green and blue of a picture really are. libpng's png_set_cHRM. locals: src: GUESS (confidence: high) (named from their use)
 #include "types/Struct_1411a3740.h"
+#pragma float_control(precise, on)  // libpng was compiled with the default float setting
 extern "C" void png_warning_a16f0(unsigned long long log, const char* msg);  // 1411a16f0
 
 namespace {

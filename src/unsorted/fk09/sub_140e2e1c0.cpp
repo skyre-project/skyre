@@ -3,6 +3,7 @@
 #include <stdint.h>
 #include "skd_ints.h"
 #include "global_names.h"  // global names
+#pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 
 extern "C" long long GHashSetBase_Clear_2c8a0(long long* a1);  // 140e2c8a0
 extern "C" float crt_logf(float a0);  // 1415a993c

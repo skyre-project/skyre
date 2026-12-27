@@ -1,6 +1,7 @@
 // name: GMatrix2D::IsValid  // src: SCALEFORM_SDK (declared in GMatrix2D.h; whether all six numbers are finite)
 // Checks if all 6 floats at rcx[0..5] are finite (within [-FLT_MAX, FLT_MAX]).
 #include "global_names.h"  // global names
+#pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 extern "C" float DAT_1417f4248;
 extern "C" float DAT_1417ed6a8;
 

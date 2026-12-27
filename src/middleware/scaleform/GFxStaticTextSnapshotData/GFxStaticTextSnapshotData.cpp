@@ -5,6 +5,7 @@
 #include "gfx_text.h"
 #include "types/GFxTextLineBuffer__GlyphEntry.h"
 #include "types/GFxTextLineBuffer__GlyphIterator.h"
+#pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 namespace {
 using Glyph = GFxTextLineBuffer__GlyphEntry;
 

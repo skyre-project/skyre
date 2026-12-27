@@ -3,6 +3,7 @@
 // sub_140db6e40: max of two env-evaluated values, stored into tagged object at a1->+8 with tag 3
 #include "types/GASValue.h"
 #include "types/GASFnCall.h"
+#pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 struct Val;
 extern "C" void* GASFnCall_Arg(void* self, int idx);  // 140d0c7f0
 extern "C" double GASValue_ToNumber(Val* v, char* env);  // 140d0e090
