@@ -80,7 +80,7 @@ extern "C" char DAT_141a91540[];
 extern "C" int DAT_143338ac0;
 extern "C" void* bhkBinaryAction_dtor_eda80(bhkBinaryAction* self);  // 1410eda80
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" char DAT_141865328[];
 extern "C" char DAT_141a90450[];
 extern "C" int DAT_143337a98;
@@ -276,16 +276,16 @@ void* bhkSpringAction::GetOrCreateSpringData(bool* wasNull /* src: GUESS (high) 
 // sub_1410c0df0  name: bhkSpringAction::KillCinfo  // src: LE_MAP (by vtable slot, confidence: high: slot 0x2b of bhkSerializable; 4 of 4 other sourced functions in this slot have the name)
 // sub_1410c0df0: cloned from sub_1410c0570 (same instruction shape; address references re-pointed by shapeclone.py)
 // Under alloc-tag 0x31 scope: if flag set, free the object at +0x18 via the MemoryManager heap and clear it.
+// body: MUDCRAB (leaves/ScopedScrapFree.cpp)
 void bhkSpringAction::KillCinfo(bool doFree /* src: GUESS (medium) */) {
     SKD_FN(1410c0df0);
-    TagScope_1410c0df0 scope;  // src: GUESS (medium) -- RAII tag override for the call
+    TagScope_1410c0df0 tag;
     if (doFree) {
-        u64 p = (u64)this->serializable;  // src: GUESS (medium) -- object pointer stored at +0x18
+        void* p = this->serializable;
         if (p) {
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, 0);  // src: GUESS (high) -- returns the heap
-            heap->Deallocate(p);
+            MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr)->Deallocate((u64)p);
             this->serializable = nullptr;
         }
     }

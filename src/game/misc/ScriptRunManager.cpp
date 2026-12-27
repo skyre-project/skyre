@@ -127,20 +127,17 @@ __forceinline void init_rec60(char* rec /* src: GUESS (high) */) {
 }
 
 // sub_140386ea0  name: ScriptRunManager::Instance  // src: LE_MAP (?Instance@ScriptRunManager@@SAPAV1@XZ, grow rv6 G1)
+namespace {
+// registers the destructor of the manager with the runtime once
+struct Registration {
+    Registration() { crt_atexit(dtor_14174aa90); }
+};
+}
+
 // static
 long long* ScriptRunManager::Instance() {
     SKD_FN(140386ea0);
-    unsigned int tls_slot = g_tls_index;  // src: GUESS (medium) TLS index for this module
-    // per-thread block from the TEB TLS array
-    ModuleTlsBlock* tls_block = (ModuleTlsBlock*)((void**)__readgsqword(0x58))[tls_slot];  // src: GUESS (medium)
-    if (ScriptRunManager_Instance_guard <= tls_block->initThreadEpoch)
-        return &g_ShutdownCachedBuffer_data;
-    // slow path: take the guard lock and initialise once
-    crt_Init_thread_header(&ScriptRunManager_Instance_guard);
-    if (ScriptRunManager_Instance_guard != -1)
-        return &g_ShutdownCachedBuffer_data;
-    crt_atexit(dtor_14174aa90);
-    crt_Init_thread_footer(&ScriptRunManager_Instance_guard);
+    static Registration registration;
     return &g_ShutdownCachedBuffer_data;
 }
 

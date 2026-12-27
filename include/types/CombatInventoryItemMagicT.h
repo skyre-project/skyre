@@ -217,7 +217,7 @@ struct CombatInventoryItemMagicT {
     SKD_METHOD bool CheckShouldEquip_CombatInventoryItemScroll_CombatMagicCasterLight(CombatController* second /* src: GUESS (low) */); // sub_140842d20
     SKD_METHOD CombatInventoryItemMagicT* DeletingDtor_CombatInventoryItemScroll_CombatMagicCasterLight(unsigned int flags /* src: GUESS (medium) */); // sub_140842dd0
     SKD_METHOD __int64 CreateCaster_CombatInventoryItemPotion_CombatMagicCasterLight(); // sub_140842ee0
-    SKD_METHOD void* Clone_CombatInventoryItemPotion_CombatMagicCasterLight(); // sub_140842f60
+    __declspec(noinline) void* Clone_CombatInventoryItemPotion_CombatMagicCasterLight(); // sub_140842f60
     SKD_METHOD bool CheckShouldEquip_CombatInventoryItemPotion_CombatMagicCasterLight(CombatController* second /* src: GUESS (low) */); // sub_140843020
     SKD_METHOD long long CreateCaster_CombatInventoryItemStaff_CombatMagicCasterLight(); // sub_140843140
     SKD_METHOD void* Clone_CombatInventoryItemStaff_CombatMagicCasterLight(); // sub_1408431c0
@@ -240,11 +240,11 @@ struct CombatInventoryItemMagicT {
     SKD_METHOD bool CheckShouldEquip_CombatInventoryItemPotion_CombatMagicCasterCloak(CombatController* second /* src: GUESS (low) */); // sub_140843d10
     SKD_METHOD CombatInventoryItemMagicT* DeletingDtor_CombatInventoryItemPotion_CombatMagicCasterCloak(unsigned int flags /* src: GUESS (medium) */); // sub_140843dc0
     SKD_METHOD long long CreateCaster_CombatInventoryItemStaff_CombatMagicCasterCloak(); // sub_140843e30
-    SKD_METHOD void* Clone_CombatInventoryItemStaff_CombatMagicCasterCloak(); // sub_140843ec0
+    __declspec(noinline) void* Clone_CombatInventoryItemStaff_CombatMagicCasterCloak(); // sub_140843ec0
     SKD_METHOD bool CheckShouldEquip_CombatInventoryItemStaff_CombatMagicCasterCloak(CombatController* second /* src: GUESS (low) */); // sub_140843fb0
     SKD_METHOD CombatInventoryItemMagicT* DeletingDtor_CombatInventoryItemStaff_CombatMagicCasterCloak(unsigned int flags); // sub_140844060
     SKD_METHOD long long CreateCaster_CombatInventoryItemShout_CombatMagicCasterCloak(); // sub_140844140
-    SKD_METHOD void* Clone_CombatInventoryItemShout_CombatMagicCasterCloak(); // sub_1408441d0
+    __declspec(noinline) void* Clone_CombatInventoryItemShout_CombatMagicCasterCloak(); // sub_1408441d0
     SKD_METHOD bool CheckShouldEquip_CombatInventoryItemShout_CombatMagicCasterCloak(CombatController* target /* src: GUESS (low) */); // sub_140844290
     SKD_METHOD CombatInventoryItemMagicT* DeletingDtor_CombatInventoryItemShout_CombatMagicCasterCloak(unsigned int flags /* src: GUESS (medium) */); // sub_140844340
     SKD_METHOD void* CreateCaster_CombatInventoryItemMagic_CombatMagicCasterCloak(); // sub_1408443e0
@@ -287,7 +287,7 @@ struct CombatInventoryItemMagicT {
     SKD_METHOD bool CheckShouldEquip_CombatInventoryItemMagic_CombatMagicCasterStagger(CombatController* item /* src: GUESS (low) */); // sub_140845fc0
     SKD_METHOD CombatInventoryItemMagicT* DeletingDtor_CombatInventoryItemMagic_CombatMagicCasterStagger(unsigned int flags /* src: GUESS (high) */); // sub_140846050
     SKD_METHOD void* CreateCaster_CombatInventoryItemScroll_CombatMagicCasterSummon(); // sub_1408460f0
-    SKD_METHOD void* Clone_CombatInventoryItemScroll_CombatMagicCasterSummon(); // sub_140846180
+    __declspec(noinline) void* Clone_CombatInventoryItemScroll_CombatMagicCasterSummon(); // sub_140846180
     SKD_METHOD bool CheckShouldEquip_CombatInventoryItemScroll_CombatMagicCasterSummon(CombatController* second /* src: GUESS (low) */); // sub_1408462c0
     SKD_METHOD CombatInventoryItemMagicT* DeletingDtor_CombatInventoryItemScroll_CombatMagicCasterSummon(unsigned int flags /* src: GUESS (medium) */); // sub_140846390
     SKD_METHOD void* CreateCaster_CombatInventoryItemPotion_CombatMagicCasterSummon(); // sub_140846400

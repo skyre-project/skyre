@@ -325,11 +325,11 @@ void* bhkCylinderShape::LoadBinary(BSStream* buffer /* src: GUESS (medium) */) {
 
 // sub_1410afda0  name: bhkCylinderShape::SaveBinary  // src: FNV_XBOX_PDB (vtable slot 0x1b of bhkCylinderShape, by order between named slots)
 // Byte-swap 8 dwords (+0x10..+0x2c) of virtual-call result before and after sub_141083c90 when flag at a2+0x20c != 1.
-long long bhkCylinderShape::SaveBinary_1410afda0(NiStream* stream /* src: GUESS (low) */) {
+// body: MUDCRAB (unmapped/support/Obj10afda0.cpp)
+void bhkCylinderShape::SaveBinary_1410afda0(NiStream* stream /* src: GUESS (low) */) {
     SKD_FN(1410afda0);
     char scratch;  // src: GUESS (low) out-parameter passed to the virtual getter
     unsigned int* buffer = (unsigned int*)this->CreateCinfo((bool*)&scratch);  // src: GUESS (medium)
-    unsigned int* savedBuffer = buffer;  // src: GUESS (medium)
     // Swap to big-endian before saving, unless the stream flag at +0x20c is set to 1.
     if (stream->saveLittleEndian != 1) {
         buffer[4] = _byteswap_ulong(buffer[4]);
@@ -341,19 +341,17 @@ long long bhkCylinderShape::SaveBinary_1410afda0(NiStream* stream /* src: GUESS 
         buffer[0xA] = _byteswap_ulong(buffer[0xA]);
         buffer[0xB] = _byteswap_ulong(buffer[0xB]);
     }
-    s64 retVal = this->SaveBinary_141083c90(stream);  // src: GUESS (medium)
+    this->SaveBinary_141083c90(stream);  // src: GUESS (medium)
     if (stream->saveLittleEndian != 1) {
-        savedBuffer[4] = _byteswap_ulong(savedBuffer[4]);
-        savedBuffer[5] = _byteswap_ulong(savedBuffer[5]);
-        savedBuffer[6] = _byteswap_ulong(savedBuffer[6]);
-        savedBuffer[7] = _byteswap_ulong(savedBuffer[7]);
-        savedBuffer[8] = _byteswap_ulong(savedBuffer[8]);
-        savedBuffer[9] = _byteswap_ulong(savedBuffer[9]);
-        savedBuffer[0xA] = _byteswap_ulong(savedBuffer[0xA]);
-        retVal = _byteswap_ulong(savedBuffer[0xB]);
-        savedBuffer[0xB] = retVal;
+        buffer[4] = _byteswap_ulong(buffer[4]);
+        buffer[5] = _byteswap_ulong(buffer[5]);
+        buffer[6] = _byteswap_ulong(buffer[6]);
+        buffer[7] = _byteswap_ulong(buffer[7]);
+        buffer[8] = _byteswap_ulong(buffer[8]);
+        buffer[9] = _byteswap_ulong(buffer[9]);
+        buffer[0xA] = _byteswap_ulong(buffer[0xA]);
+        buffer[0xB] = _byteswap_ulong(buffer[0xB]);
     }
-    return retVal;  // src: GUESS (low)
 }
 
 // sub_1410b05a0  name: bhkCylinderShape::~bhkCylinderShape  // src: FNV_XBOX_PDB (vtable slot 0x0 of bhkCylinderShape, by order between named slots)

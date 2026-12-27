@@ -1332,9 +1332,11 @@ extern "C" void sub_14034c670(const char* fmt, ...);
 namespace {
 struct TagScope_14065d510 {
     unsigned old;
-    TagScope_14065d510() : old(core1_tlsAllocTag) { core1_tlsAllocTag = 0x69; }
+    TagScope_14065d510(unsigned tag) : old(core1_tlsAllocTag) { core1_tlsAllocTag = tag; }
     ~TagScope_14065d510() { core1_tlsAllocTag = old; }
 };
+
+inline auto PlayerSkillsOf(PlayerCharacter* player) -> decltype(player->skills) { return player->skills; }
 
 struct Vec3 {
     float x, y, z;
@@ -3012,24 +3014,25 @@ void Main::CleanUpWorld(void* param2__p) {
 
 // sub_14065d510  name: Main::InitTES  // src: LE_MAP (?InitTES@Main@@QAEXPAVNiNode@@@Z, matched by unique string "ERROR: Health value is 0 on the Player. Fix '%s'..."; was: BootInit::Main_InitTES (src: FNV_XBOX_PDB))
 // sub_14065d510: player initialization and health-check routine with TLS alloc-tag scope.
+// body: MUDCRAB (unmapped/support/Main_65d510.cpp)
 void Main::InitTES() {
     SKD_FN(14065d510);
-    TagScope_14065d510 tag;  // src: GUESS (low)
+    TagScope_14065d510 tag(0x69);  // src: GUESS (low)
 
-    TESForm* form = TESForm_GetFormByNumericID(7u);  // src: GUESS (medium)
-    TESNPC* boundObj = (TESNPC*)RTDynamicCast_a97da(form, 0, desc_1420db9f8, desc_1420df758, 0);  // src: GUESS (medium)
+    TESNPC* boundObj = (TESNPC*)RTDynamicCast_a97da(TESForm_GetFormByNumericID(7u), 0, desc_1420db9f8, desc_1420df758, 0);  // src: GUESS (medium)
 
     g_pPlayer->SetObjectReference(boundObj);
 
+    PlayerCharacter* player = (PlayerCharacter*)g_pPlayer;
     Vec3 pos;  // src: GUESS (medium)
     pos.x = 2048.0f;  // the middle of a cell
     pos.y = 2048.0f;
     pos.z = 0.0f;
-    g_pPlayer->SetPosition((unsigned int*)(&pos), true);
+    player->SetPosition((unsigned int*)(&pos), true);
 
     g_pPlayer->SetRotation(NiPoint3_ZERO);
     g_pPlayer->InitItemImpl();
-    ((long long (*)(void* a1))CharacterProgression_InitializeData)(g_pPlayer->skills);
+    ((long long (*)(void* a1))CharacterProgression_InitializeData)(PlayerSkillsOf((PlayerCharacter*)g_pPlayer));
 
     // Health check: if the value is 0 and the bound object's source file resolves, report it.
     if (((ActorValueOwner*)((Struct_14065d510_DAT_143230778*)g_pPlayer)->unkB8)->GetActorValue(0x18) == 0.0f && TESForm_GetFile(boundObj, 0)) {

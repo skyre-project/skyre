@@ -16,7 +16,7 @@ extern "C" char vtbl_141957700[];
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
+extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned) throw(...);  // 140cde250
 extern "C" char DAT_141957700[];
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 namespace {
@@ -40,7 +40,7 @@ struct Struct_1408a5ed0_node {
 static_assert(sizeof(Struct_1408a5ed0_node) == 0x8, "Struct_1408a5ed0_node layout");
 }
 extern "C" char DAT_14195f468[];
-extern "C" CombatBehaviorTreeNode* CombatBehaviorTreeNode_ctor(CombatBehaviorTreeNode* a);
+extern "C" CombatBehaviorTreeNode* CombatBehaviorTreeNode_ctor(CombatBehaviorTreeNode* a) throw(...);
 namespace {
 // Struct_1408a5ff0_obj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408a5ff0_obj {
@@ -183,30 +183,27 @@ CombatBehaviorTreeNodeObject* CombatBehaviorTreeNode::Create() {
     return node;  // src: GUESS (low)
 }
 
+#include "game_heap_new.h"
+namespace {
+// the base class state, then the node's own vtable
+struct HideNodeBase : GameHeapObject {
+    void* vtable;
+    u64 name, parent, children, childCount;
+    static void operator delete(void* node, size_t size);
+    HideNodeBase() {
+        CombatBehaviorTreeNode_ctor((CombatBehaviorTreeNode*)this);
+        vtable = CombatBehaviorTreeNodeObject_CombatBehaviorHide_vftable;
+    }
+};
+// no constructor of its own, so that `new HideNode()` zeroes the storage first
+struct HideNode : HideNodeBase {};
+}
+
 // sub_1408a5ff0  name: CombatBehaviorTreeNode::Create  // src: GUESS (confidence: medium) (allocates 0x28 bytes via MemoryManager, zeroes fields, calls the named CombatBehaviorTreeNode::Ctor,)
 // sub_1408a5ff0: lazy-init allocate 0x28-byte object, zero fields, call base ctor, set vtable; returns obj or null
 // static
+// body: MUDCRAB (leaves/ZeroInitFactory.cpp)
 CombatBehaviorTreeNodeObject* CombatBehaviorTreeNode::Create_1408a5ff0() {
     SKD_FN(1408a5ff0);
-    CombatBehaviorTreeNodeObject* obj;  // src: GUESS (medium) allocated 0x28-byte object
-    try {
-        // one-time init of the memory manager before the first allocation
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        obj = (CombatBehaviorTreeNodeObject*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28, 0, 0);  // src: GUESS (low)
-        if (!obj)
-            return nullptr;
-        ((Struct_1408a5ff0_obj*)obj)->unk00 = 0;
-        obj->name.data = 0;
-        obj->parent = 0;
-        obj->children = 0;
-        *(unsigned long long*)&obj->childCount = 0;
-        // base class constructor runs after the fields are zeroed
-        ((CombatBehaviorTreeNode * (*)(CombatBehaviorTreeNode * a /* src: GUESS (low) */)) CombatBehaviorTreeNode_ctor)(obj);  // src: GUESS (low)
-        // vtable pointer is written last, after the base ctor
-        *(void**)obj = CombatBehaviorTreeNodeObject_CombatBehaviorHide_vftable;
-        return obj;  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    return (CombatBehaviorTreeNodeObject*)new HideNode();
 }

@@ -418,19 +418,20 @@ void MovementUtils::ComputeDirectionVector(float* rotA /* src: GUESS (high) */, 
 // sub_14120f0d0: time/position to reach target a2 from a1 under accel a3 (a4 used when moving negative).
 // Writes *a6 = |d| / accel, *a5 = (0.5*d + a1) * *a6; accel <= 0 -> both FLT_MAX.  Returns a5.
 // static
-float* MovementUtils::EstimateTransitionDistance(float start /* src: GUESS (medium) */, float target /* src: GUESS (medium) */, float accel /* src: GUESS (medium) */, float decelAccel /* src: GUESS (medium) */, float* outPos /* src: GUESS (medium) */, float* outTime /* src: GUESS (medium) */) {
+// body: MUDCRAB (unmapped/support/FreeFunction_120f0d0.cpp)
+void MovementUtils::EstimateTransitionDistance(float start /* src: GUESS (medium) */, float target /* src: GUESS (medium) */, float accel /* src: GUESS (medium) */, float decelAccel /* src: GUESS (medium) */, float* outPos /* src: GUESS (medium) */, float* outTime /* src: GUESS (medium) */) {
     SKD_FN(14120f0d0);
-    float delta = target - start;  // src: GUESS (high)
+    const float delta = target - start;  // src: GUESS (high)
     if (delta < 0.0f)
         accel = decelAccel;
-    if (accel <= 0.0f) {
+    if (accel > 0.0f) {
+        *outTime = fabsf(delta) / accel;
+        const float time = *outTime;
+        *outPos = (delta * 0.5f + start) * time;
+    } else {
         *outTime = FLT_MAX;
         *outPos = FLT_MAX;
-        return outPos;  // src: GUESS (low)
     }
-    *outTime = fabsf(delta) / accel;
-    *outPos = (delta * 0.5f + start) * (fabsf(delta) / accel);
-    return outPos;  // src: GUESS (low)
 }
 
 // sub_14120f140  name: MovementUtils::ComputeSpeedForSlowDownDistance  // src: FO4_PDB (order: between 14120e620 and 141210df0; bytes alike, no other candidate close, 2 direct neighbours paired; FO4 size 98, here 93)

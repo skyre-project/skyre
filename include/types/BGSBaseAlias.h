@@ -44,7 +44,7 @@ struct BGSBaseAlias {
     SKD_METHOD BGSBaseAlias* DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_140392c60
     SKD_METHOD void ClearAliasedRef(unsigned* handle /* src: GUESS (medium) */); // sub_14039fde0
     SKD_METHOD unsigned int FindValue_1403dffb0();      // sub_1403dffb0
-    SKD_METHOD void* RemoveFromLinkedExternalMap();     // sub_140392e10
+    SKD_METHOD void RemoveFromLinkedExternalMap();     // sub_140392e10
 };
 
 static_assert(sizeof(BGSBaseAlias) == 0x28, "BGSBaseAlias layout");

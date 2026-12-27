@@ -90,7 +90,8 @@ unsigned SkyrimScript___A0x967a6c5b__FindAttachedObjectFunctor::sub_1409c0a40(ch
 
 // sub_1409c0bb0  name: SkyrimScript::`anonymous namespace'::FindAttachedObjectFunctor::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of BSScript::IForEachScriptObjectFunctor; the LE vtable of the class has the same number of slots and this function there; 1 of 1 other sourced functions in this slot have the name)
 // sub_1409c0bb0: calls init helpers on a1 (+0x10, +0x8, a1), optional release if (a2&1), returns a1.
-SkyrimScript___A0x967a6c5b__FindAttachedObjectFunctor* SkyrimScript___A0x967a6c5b__FindAttachedObjectFunctor::Destruct_1409c0bb0(char flags /* src: GUESS (low) */) {
+// body: MUDCRAB (unmapped/support/Obj9c0bb0.cpp)
+SkyrimScript___A0x967a6c5b__FindAttachedObjectFunctor* SkyrimScript___A0x967a6c5b__FindAttachedObjectFunctor::Destruct_1409c0bb0(unsigned int flags /* src: GUESS (low) */) {
     SKD_FN(1409c0bb0);
     BSScript_Object_ReleaseHeld(&this->foundObject);  // releases the held reference at +0x10 (BSScript::Object::ReleaseHeld)
     BSFixedString_Release(&this->scriptTypeName);  // BSFixedString::Release on +0x8

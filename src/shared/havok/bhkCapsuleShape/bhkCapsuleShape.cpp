@@ -267,12 +267,11 @@ void* bhkCapsuleShape::LoadBinary(BSStream* loadCtx /* src: GUESS (low) */) {
 }
 
 // sub_141088990  name: bhkCapsuleShape::SaveBinary  // src: FNV_XBOX_PDB (vtable slot 0x1b of bhkCapsuleShape, by order between named slots)
-long long bhkCapsuleShape::SaveBinary_141088990(NiStream* stream /* src: GUESS (medium) */) {
+// body: MUDCRAB (unmapped/support/Obj1088990.cpp)
+void bhkCapsuleShape::SaveBinary_141088990(NiStream* stream /* src: GUESS (medium) */) {
     SKD_FN(141088990);
     char recordArg;  // src: GUESS (low)
     unsigned int* record = (unsigned int*)this->CreateCinfo((bool*)&recordArg);  // src: GUESS (low)
-    unsigned int* recordAlias = record;  // src: GUESS (low)
-    long long saveResult;  // src: GUESS (low)
     // Flag at 0x20C == 1 means no byte-swap (native-endian stream).
     if (stream->saveLittleEndian != 1) {
         record[4] = _byteswap_ulong(record[4]);
@@ -284,19 +283,17 @@ long long bhkCapsuleShape::SaveBinary_141088990(NiStream* stream /* src: GUESS (
         record[0xA] = _byteswap_ulong(record[0xA]);
         record[0xB] = _byteswap_ulong(record[0xB]);
     }
-    saveResult = this->SaveBinary_141083c90(stream);  // src: GUESS (low)
+    this->SaveBinary_141083c90(stream);  // src: GUESS (low)
     if (stream->saveLittleEndian != 1) {
-        recordAlias[4] = _byteswap_ulong(recordAlias[4]);
-        recordAlias[5] = _byteswap_ulong(recordAlias[5]);
-        recordAlias[6] = _byteswap_ulong(recordAlias[6]);
-        recordAlias[7] = _byteswap_ulong(recordAlias[7]);
-        recordAlias[8] = _byteswap_ulong(recordAlias[8]);
-        recordAlias[9] = _byteswap_ulong(recordAlias[9]);
-        recordAlias[0xA] = _byteswap_ulong(recordAlias[0xA]);
-        saveResult = _byteswap_ulong(recordAlias[0xB]);
-        recordAlias[0xB] = saveResult;
+        record[4] = _byteswap_ulong(record[4]);
+        record[5] = _byteswap_ulong(record[5]);
+        record[6] = _byteswap_ulong(record[6]);
+        record[7] = _byteswap_ulong(record[7]);
+        record[8] = _byteswap_ulong(record[8]);
+        record[9] = _byteswap_ulong(record[9]);
+        record[0xA] = _byteswap_ulong(record[0xA]);
+        record[0xB] = _byteswap_ulong(record[0xB]);
     }
-    return saveResult;  // src: GUESS (low)
 }
 
 // sub_141089140  name: bhkCapsuleShape::~bhkCapsuleShape  // src: FNV_XBOX_PDB (vtable slot 0x0 of bhkCapsuleShape, by order between named slots)

@@ -24,12 +24,13 @@ struct MemoryManager;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
 // 140cde250
+extern "C" __declspec(thread) unsigned core1_tlsAllocTag;  // module TLS +0x768
 namespace {
+// marks the thread-local allocation tag for a scope
 struct TagScope {
-    unsigned* slot;
     unsigned old;
-    TagScope(unsigned* s) : slot(s), old(*s) { *s = 0x42; }  // marks the thread-local tag while allocating
-    ~TagScope() { *slot = old; }
+    TagScope(unsigned tag) : old(core1_tlsAllocTag) { core1_tlsAllocTag = tag; }
+    ~TagScope() { core1_tlsAllocTag = old; }
 };
 }
 
@@ -66,19 +67,18 @@ void NiPSysAirFieldModifier::SetDirection(float* kDirection /* name src: FO4_PDB
     }
 }
 
+__forceinline void* NiPSysAirFieldModifier::operator new(unsigned long long size) {
+    if (MemoryManager_Instance_uiinitFence != 2)
+        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
+    return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, size, 0, 0);
+}
+
 // sub_140fa5e40  name: NiPSysAirFieldModifier::Create  // src: GUESS (confidence: medium) (allocates 0x88 bytes via MemoryManager, then post-initializes the non-null result, as a factory)
 // Allocates 0x88 bytes from the MM singleton under a TLS tag scope; post-processes non-null result.
 // static
+// body: MUDCRAB (gamebryo/nimain/Ownerfa5e40.cpp)
 NiPSysAirFieldModifier* NiPSysAirFieldModifier::Create() {
     SKD_FN(140fa5e40);
-    ModuleTlsBlock** tlsp = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium)
-    unsigned idx = g_tls_index;  // src: GUESS (low)
-    unsigned* slot = &tlsp[idx]->allocTag;  // src: GUESS (medium)
-    TagScope tag(slot);  // src: GUESS (medium)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    NiPSysAirFieldModifier* object = (NiPSysAirFieldModifier*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x88, 0, 0);  // src: GUESS (medium)
-    if (object)
-        object = object->Construct_140fa5750();  // src: GUESS (low)
-    return object;  // src: GUESS (low)
+    TagScope tag(0x42);  // thread-local allocation tag
+    return new NiPSysAirFieldModifier;
 }

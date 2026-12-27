@@ -102,7 +102,7 @@ struct Main : public BSTEventSinkT<PositionPlayerEvent>, public BSTEventSinkT<BS
     static SKD_METHOD long long UpdateComplexCount();   // sub_14065c730
     SKD_METHOD int ProcessEvent_14065cdf0(void* a2__p); // sub_14065cdf0
     SKD_METHOD void CleanUpWorld(void* param2__p);      // sub_14065d070
-    SKD_METHOD void InitTES();                          // sub_14065d510
+    static __declspec(noinline) void InitTES();                          // sub_14065d510
     SKD_METHOD void OnIdle_UpdatePathingAndNavMesh(void* arg__p); // sub_140659a50
     static SKD_METHOD unsigned InitSky();               // sub_14065c0f0
     static SKD_METHOD int PumpMessages();               // sub_14065c3e0

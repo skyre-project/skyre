@@ -46,23 +46,21 @@ void BSTaskManager::Shutdown() {
 
 // sub_140fc30e0  name: IOManager::WaitForTask  // src: FO4_PDB (order: between 140fc2f60 and 140fc6660; same size, bytes alike, no other candidate close, 1 direct neighbour paired; FO4 size 114, here 114)
 // sub_140fc30e0: poll loop on a1+0x40 with event value 1, Sleep(0) up to 10000 times then Sleep(1); returns (a2->+0xC)-3 when it is outside 3..4.
-unsigned int BSTaskManager::WaitForTaskCompletion(BSTask* task /* src: GUESS (medium) */) {
+// body: MUDCRAB (bscore/IOManager_fc30e0.cpp)
+void BSTaskManager::WaitForTaskCompletion(BSTask* task /* src: GUESS (medium) */) {
     SKD_FN(140fc30e0);
     unsigned int spinCount = 0;  // src: GUESS (medium) counts Sleep(0) iterations
-    unsigned int state;  // src: GUESS (medium) task state read from +0xC
     for (;;) {
-        // state is offset by 3; values 3..4 mean the task is done
-        state = task->taskState - 3;
-        if (state > 1)
-            break;
+        // done in the task states 3 and 4
+        if (task->taskState != 3 && task->taskState != 4)
+            return;
         int eventValue = 1;  // src: GUESS (medium) event payload passed by pointer
         BSTEventSource_enum_BSTaskManagerWaitAction_Notify(&this->waitActionSource[0], &eventValue);
-        if (spinCount >= 0x2710) {
-            Sleep(1);
-        } else {
+        if (spinCount < 10000) {
             ++spinCount;
             Sleep(0);
+        } else {
+            Sleep(1);
         }
     }
-    return state;  // src: GUESS (low)
 }

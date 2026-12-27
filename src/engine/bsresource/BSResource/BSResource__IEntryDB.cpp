@@ -48,9 +48,9 @@ __forceinline void spin_lock(volatile long* lk) {
 }
 }
 extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
-extern "C" char* sub_140ec7ef0(void*);
+extern "C" char* sub_140ec7ef0(void*) throw(...);
 extern "C" void sub_140ec7f60(void*);
-extern "C" char sub_140ec8eb0(void*, void*);
+extern "C" char sub_140ec8eb0(void*, void*) throw(...);
 namespace {
 struct Helper {
     char b[0xc0];
@@ -138,6 +138,7 @@ BSResource__IEntryDB* BSResource__IEntryDB::Destruct_140ecddb0(unsigned flags /*
 // sub_140ecd760  name: BSResource::IEntryDB::ExistsIn  // src: FO4_PDB (BSResource::IEntryDB::ExistsIn, grow rv6 G1)
 // sub_140ecd760 -- construct a stack helper object (ctor sub_140ec7ef0 / dtor sub_140ec7f60), run its
 // member operation sub_140ec8eb0(helper+8, b) and return the result.
+// body: MUDCRAB (unmapped/support/EntryDBecd760.cpp)
 char BSResource__IEntryDB::ExistsIn(Struct_140ec9c20* b) {
     SKD_FN(140ecd760);
     void* a = (void*)this;

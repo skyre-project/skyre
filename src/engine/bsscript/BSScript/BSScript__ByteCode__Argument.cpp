@@ -437,61 +437,68 @@ LABEL_15:
     return retVal;  // src: GUESS (low)
 }
 
+namespace {
+struct BitStream {
+    const unsigned long long* words;
+    unsigned long long offset;
+};
+template <unsigned bits> inline unsigned long long ReadBits(BitStream& source) {
+    const unsigned long long end = source.offset + bits;
+    const unsigned long long* data = source.words;
+    unsigned long long result = *data >> source.offset;
+    if (end > 64)
+        result += data[1] << (64 - source.offset);
+    source.offset = end & 63;
+    source.words = data + (end >> 6);
+    return result & ((1ull << bits) - 1);
+}
+// 1414a3ab0
+inline unsigned long long ReadMore(BitStream& source, unsigned long long count) {
+    return ((unsigned long long (*)(BitStream*, unsigned long long))BitReader_ReadBits)(&source, count);
+}
+// moves the stream forward without reading
+inline void SkipBits(BitStream& source, long long bits) {
+    const long long end = source.offset + bits;
+    source.words += end >> 6;
+    source.offset = end & 63;
+}
+}
+
 // sub_1414a28c0  name: BSScript::ByteCode::Argument::SkipBitStream  // src: FO4_PDB (order: between 1414a1a00 and 1414a29f0; bytes alike, no other candidate close, 2 direct neighbours paired; FO4 size 296, here 288)
 // static
-__int64 BSScript__ByteCode__Argument::SkipBitStream(__int64* stream /* src: GUESS (medium) */, unsigned int fixedWidth /* src: GUESS (low) */, unsigned int altWidth /* src: GUESS (low) */) {
+// body: MUDCRAB (unmapped/support/Argument_14a28c0.cpp)
+void BSScript__ByteCode__Argument::SkipBitStream(__int64* stream /* src: GUESS (medium) */, unsigned int fixedWidth /* src: GUESS (low) */, unsigned int altWidth /* src: GUESS (low) */) {
     SKD_FN(1414a28c0);
-    u64 altWidthLong = altWidth;  // src: GUESS (low)
-    unsigned long long bitOffset = ((Struct_1414a23a0_a0*)stream)->unk08;  // src: GUESS (medium)
-    BSScriptBitStreamCursor* words = (BSScriptBitStreamCursor*)stream[0];  // src: GUESS (medium)
-    unsigned long long bitEnd = bitOffset + 3;  // src: GUESS (medium)
-    unsigned long long bits = words->data >> bitOffset;  // src: GUESS (low)
-    if (bitEnd > 0x40)
-        bits += words->bitOffset << (0x40 - (unsigned char)bitOffset);
-    int tag = bits & 7;  // src: GUESS (medium)
-    ((Struct_1414a23a0_a0*)stream)->unk08 = bitEnd & 0x3F;
-    unsigned long long* cursor = &((unsigned long long*)words)[bitEnd >> 6];  // src: GUESS (medium)
-    stream[0] = (__int64)cursor;
-    unsigned long long advance;  // src: GUESS (medium)
-    __int64 ret;  // src: GUESS (medium)
-    switch (tag) {
+    BitStream& source = *(BitStream*)stream;
+    // the low 3 bits are the kind of the operand
+    switch ((int)ReadBits<3>(source)) {
     case 1:
     case 2:
-        advance = (bitEnd & 0x3F) + 0x3E;
-        goto LABEL_12;
-    case 3:
-        ret = ((unsigned long long (*)(void* stream /* src: GUESS (medium) */, unsigned long long numBits /* src: GUESS (medium) */))BitReader_ReadBits)(stream, 6);  // src: GUESS (low)
-        if ((ret & 0x20) != 0)
-            return ret;  // src: GUESS (low)
-        ret = (unsigned int)ret + 0x20 * (unsigned int)((unsigned long long (*)(void* stream /* src: GUESS (medium) */, unsigned long long numBits /* src: GUESS (medium) */))BitReader_ReadBits)(stream, 9);  // src: GUESS (low)
-        if ((ret & 0x2000) != 0)
-            return ret;  // src: GUESS (low)
-        advance = (unsigned long long)stream[1] + 0x13;
-        ret = 8 * (__int64)(advance >> 6);
-        stream[0] += ret;
-        goto LABEL_13;
-    case 4:
-        advance = (bitEnd & 0x3F) + 0x20;
-        goto LABEL_12;
-    case 5:
-        advance = (bitEnd & 0x3F) + 1;
-        goto LABEL_12;
-    case 6:
-        advance = (bitEnd & 0x3F) + fixedWidth;
-        goto LABEL_12;
-    case 7:
-        advance = (bitEnd & 0x3F) + altWidthLong;
-    LABEL_12:
-        ret = (__int64)&cursor[advance >> 6];
-        stream[0] = ret;
-    LABEL_13:
-        stream[1] = advance & 0x3F;
+        SkipBits(source, 62);
         break;
-    default:
-        ret = (unsigned int)(tag - 1);
+    case 3: {
+        const unsigned low = (unsigned)ReadMore(source, 6);
+        if (low & 0x20)
+            break;
+        const unsigned value = (unsigned)((ReadMore(source, 9) << 5) + low);
+        if (value & 0x2000)
+            break;
+        SkipBits(source, 19);
         break;
     }
-    return ret;  // src: GUESS (low)
+    case 4:
+        SkipBits(source, 32);
+        break;
+    case 5:
+        SkipBits(source, 1);
+        break;
+    case 6:
+        SkipBits(source, fixedWidth);
+        break;
+    case 7:
+        SkipBits(source, altWidth);
+        break;
+    }
 }
 
 // sub_1414a29f0  name: BSScript::ByteCode::Argument::GetBitStreamSize  // src: LE_MAP (?GetBitStreamSize@Argument@ByteCode@BSScript@@QBEIII@Z, Diaphora SE-LE pick (sharded run), its LE name = the FO4 name (exact key); FO4 side agrees: Diaphora SE-FO4 run 2, Diaphora SE-FO4 run 1)

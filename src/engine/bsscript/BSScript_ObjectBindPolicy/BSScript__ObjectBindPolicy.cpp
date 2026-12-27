@@ -101,7 +101,7 @@ struct Opaque_14148a0c0_t9;
 extern "C" char* BSTArrayBase_ctor(char* self);  // 140ce0970
 struct BSStringPool__Entry;
 extern "C" void BSTArrayBase_dtor_e0ca0(void* p);  // 140ce0ca0
-extern "C" void sub_140630200(int* self);
+extern "C" void sub_140630200(int* self) throw(...);
 extern "C" void BSScrapArrayAllocator_Deallocate(void* arr);  // 140ce11f0
 extern "C" void SkyrimScript_ObjectBindPolicy_InitScriptsImpl(SkyrimScript__ObjectBindPolicy*, void*, void*);  // 1409bd960
 namespace {
@@ -123,8 +123,8 @@ typedef unsigned long long u64;
 struct Variant;
 extern "C" void ScrapHeap_Deallocate(void* heap, u64 p);  // 140cdfc60
 extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
-extern "C" void BSScript_Variable_Cleanup(Variant* v);  // 141491a00
-extern "C" void* BSScript_ObjectBindPolicy_GetSingleBoundInfo(char* a1, void* out, u64 a2, void* a3);  // 141488570
+extern "C" void BSScript_Variable_Cleanup(Variant* v) throw(...);  // 141491a00
+extern "C" void* BSScript_ObjectBindPolicy_GetSingleBoundInfo(char* a1, void* out, u64 a2, void* a3) throw(...);  // 141488570
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
 extern "C" void Variant_assign_const_Variant(void* dst, void* src);  // 14148d120
 extern "C" void ReleaseRefCountedArray_8d2d0(void* obj);  // 14148d2d0
@@ -720,58 +720,81 @@ BSScript__ObjectBindPolicy* BSScript__ObjectBindPolicy::Destruct_1409f0a60(unsig
     return this;
 }
 
+extern "C" void EmptyFunction_c1390(void* entry, void* variable);  // 1409c1390
+namespace {
+struct AllocTagScope {
+    unsigned old;
+    AllocTagScope(unsigned tag) : old(core1_tlsAllocTag) { core1_tlsAllocTag = tag; }
+    ~AllocTagScope() { core1_tlsAllocTag = old; }
+};
+// the two halves of a property entry, released member by member
+struct BindName {
+    void* text;
+    ~BindName() { BSFixedString_Release((clib::BSFixedString*)this); }
+};
+struct BindValue {
+    void* data[2];
+    ~BindValue() { BSScript_Variable_Cleanup((Variant*)this); }
+};
+struct BindPayload {
+    BindName name;
+    BindValue value;
+};
+// releases the entries and the storage of a property table
+inline void ClearBindTable(clib::BSTScatterTable* table) {
+    char* entry = (char*)table->entries;  // entries of 0x20 bytes: name, value at +8, next link at +0x18
+    if (entry) {
+        for (unsigned left = table->capacity; left; entry += 0x20) {
+            --left;
+            if (*(void**)(entry + 0x18)) {
+                EmptyFunction_c1390(entry, entry + 8);
+                *(void**)(entry + 0x18) = nullptr;
+                ((BindPayload*)entry)->~BindPayload();
+            }
+        }
+        ScrapHeap_Deallocate((void*)table->allocPad, (u64)table->entries);
+        table->capacity = 0;
+        table->entries = 0;
+    } else {
+        table->capacity = 0;
+    }
+    unsigned* counts = (unsigned*)((char*)table + 0x10);  // used and free counts
+    counts[0] = 0;
+    counts[1] = 0;
+}
+// a counted half of the bound info, released when it goes out of scope
+struct BoundHalf {
+    int* data;
+    ~BoundHalf() { sub_140630200(data); }
+};
+struct BoundInfo {
+    BoundHalf first;
+    BoundHalf second;
+};
+struct BindPolicyView {
+    BoundInfo GetSingleBoundInfo(u64 handle, void* type);  // 141488570
+};
+}
+
 // sub_141488850  name: BSScript::ObjectBindPolicy::GetInitialPropertyValues  // src: COMMONLIB (CommonLibSSE-po3)
 // sub_141488850: BSScript ObjectBindPolicy helper.  Under alloc tag 0x18: tears down the 0x20-byte
 // entry array hanging off a4 (+0x28 data, +0xc count, +0x20 allocator), clears a4+0x10 and *a5,
 // then -- unless a2 equals the id returned by a1->field8->vfunc(0x168)->vfunc(0x18) -- builds a
 // pair via sub_141488570 and, when non-empty, dispatches a1 vfunc +0x58 (a1, a2, &pair, a4, a5);
 // the pair's two refcounted halves are released afterwards.
-unsigned long long BSScript__ObjectBindPolicy::GetInitialPropertyValues(unsigned long long requestId /* src: GUESS (medium) */, void* extra /* src: GUESS (low) */, char* entries__p /* src: GUESS (medium) */, unsigned* outFlag /* src: GUESS (medium) */) {
+void BSScript__ObjectBindPolicy::GetInitialPropertyValues(unsigned long long requestId /* src: GUESS (medium) */, void* extra /* src: GUESS (low) */, char* entries__p /* src: GUESS (medium) */, unsigned* outFlag /* src: GUESS (medium) */) {
     clib::BSTScatterTable* entries = (clib::BSTScatterTable*)entries__p;
     SKD_FN(141488850);
-    unsigned savedTag = core1_tlsAllocTag;  // src: GUESS (high) restored on exit
-    core1_tlsAllocTag = 0x18;
-    char* entryPtr = (char*)entries->entries;  // src: GUESS (medium) entry array base
-    if (entryPtr) {
-        unsigned count = entries->capacity;  // src: GUESS (medium) entry count
-        if (count) {
-            Struct_141488850_entry* entry = (Struct_141488850_entry*)(entryPtr + 8);  // src: GUESS (medium) payload of current entry
-            do {
-                --count;
-                if (entry->unk10) {
-                    entry->unk10 = 0;
-                    BSScript_Variable_Cleanup((Variant*)entry);
-                    BSFixedString_Release((clib::BSFixedString*)entryPtr);
-                }
-                entryPtr += 0x20;
-                ++entry;
-            } while (count);
-            entryPtr = (char*)entries->entries;
-        }
-        ScrapHeap_Deallocate((void*)entries->allocPad, (u64)entryPtr);
-        entries->capacity = 0;
-        entries->entries = 0;
-    } else {
-        entries->capacity = 0;
-    }
-    ((Struct_141488850_entry*)entries)->unk10 = 0;
+    AllocTagScope tag(0x18);
+    ClearBindTable(entries);
     *outFlag = 0;
     BSScript__IVirtualMachine* vmObj = this->vm;  // src: GUESS (high) IVirtualMachine*
-    SkyrimScript__HandlePolicy* owner = (SkyrimScript__HandlePolicy*)vmObj->GetObjectHandlePolicy1();  // src: GUESS (medium) bind interface owner [retyped vcall SkyrimScript__HandlePolicy: GUESS (confidence: medium), read off the code]
-    u64 result = owner->EmptyHandle();  // src: GUESS (medium) expected id
-    if (requestId != result) {
-        u64 pair[2];  // src: GUESS (medium) two refcounted halves returned by sub_141488570
-        BSScript_ObjectBindPolicy_GetSingleBoundInfo((char*)this, pair, requestId, extra);
-        int* pairHigh = (int*)pair[1];  // src: GUESS (medium) second refcounted half
-        if (pair[0] || pairHigh) {
-            ((void (*)(char*, u64, void*, char*, unsigned*))(*(BSScript__ObjectBindPolicy_vtbl**)(this))->Unk_0B)((char*)this, requestId, pair, (char*)entries, outFlag);  // vfunc +0x58
-            pairHigh = (int*)pair[1];
-        }
-        sub_140630200(pairHigh);
-        sub_140630200((int*)pair[0]);
+    SkyrimScript__HandlePolicy* owner = (SkyrimScript__HandlePolicy*)vmObj->GetObjectHandlePolicy1();  // src: GUESS (medium) bind interface owner
+    if (requestId != owner->EmptyHandle()) {
+        BoundInfo info = ((BindPolicyView*)this)->GetSingleBoundInfo(requestId, extra);
+        if (info.first.data || info.second.data)
+            ((void (*)(char*, u64, void*, char*, unsigned*))(*(BSScript__ObjectBindPolicy_vtbl**)(this))->Unk_0B)((char*)this, requestId, &info, (char*)entries, outFlag);  // vfunc
     }
-    core1_tlsAllocTag = savedTag;
-    return result;
 }
 
 // sub_141489380  name: BSScript::ObjectBindPolicy::RemoveAttachedScript  // src: GUESS (confidence: medium) (hashes key into attachedScripts table under spinlock, unlinks and frees the matching node, releases )

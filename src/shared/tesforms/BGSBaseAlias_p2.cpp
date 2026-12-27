@@ -198,7 +198,7 @@ extern "C" __declspec(dllimport) int* __cdecl _errno(void);
 extern "C" __declspec(dllimport) void __cdecl _invalid_parameter_noinfo(void);
 extern "C" MemoryManager DAT_14369a810;
 struct MemoryManager;
-extern "C" char DAT_14369ac98[];
+extern "C" int DAT_14369ac98;
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void* MemoryManager_Deallocate_de6a0(char* mm /* src: GUESS (medium) */, void* p /* src: GUESS (medium) */, bool aligned /* src: GUESS (low) */);  // 140cde6a0
 // 140cde6a0
@@ -260,104 +260,90 @@ unsigned int BGSBaseAlias::FindValue_1403dffb0() {
     return notFound;  // src: GUESS (low)
 }
 
+namespace {
+// an unused entry, searched downwards from where the last search stopped
+inline Entry_140392e10* FreeEntry(clib::BSTScatterTableBody* self, Entry_140392e10* table) {
+    Entry_140392e10* result = nullptr;
+    if (self->free) {
+        do {
+            self->good = (self->good - 1) & (self->capacity - 1);
+            if (!table[self->good].next)
+                result = &table[self->good];
+        } while (!result);
+        --self->free;
+    }
+    return result;
+}
+}
+
 // sub_140392e10  name: BGSBaseAlias::RemoveFromLinkedExternalMap  // src: FO4_PDB (?RemoveFromLinkedExternalMap@BGSBaseAlias@@QEAAXXZ, matched within its source file (tools: small pool), confidence: medium: score 12.1, gap 6.4)
 // sub_140392e10 -- scatter-table grow/rehash (24-byte entries {key, value, next}, one of 9 identical instantiations).
 // self: +4 capacity, +8 free count, +0xC free cursor, +0x10 sentinel "next" value, +0x20 entries.
 // New capacity = 2 * old (8 when empty); allocates from the global MemoryManager, re-inserts every
 // occupied old entry (open scatter with collision chains) and releases the old block.
-void* BGSBaseAlias::RemoveFromLinkedExternalMap() {
+// body: MUDCRAB (unmapped/support/FreeFunction_392e10.cpp)
+void BGSBaseAlias::RemoveFromLinkedExternalMap() {
     SKD_FN(140392e10);
     clib::BSTScatterTableBody* self = (clib::BSTScatterTableBody*)this;
-    unsigned oldCap = self->capacity;  // src: GUESS (high) capacity at +4
-    Entry_140392e10* oldTable = (Entry_140392e10*)self->entries;  // src: GUESS (high) entries at +0x20
-    unsigned newCap = oldCap * 2;
-    if (!oldCap)
-        newCap = 8;  // empty table starts at 8 slots
-    if (*(volatile int*)MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit((volatile int*)MemoryManager_Instance_uiinitFence);
-    Entry_140392e10* newTable = (Entry_140392e10*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18ULL * newCap, 0, false);  // src: GUESS (medium) new block
-    self->entries = newTable;
-    self->capacity = newCap;
-    self->free = newCap;  // every slot starts free
-    self->good = newCap;  // free cursor starts at the end
-    if (newTable)
-        if (newCap) {
-            Entry_140392e10* e = newTable;  // src: GUESS (medium) cursor over new slots
-            do {
-                e->next = 0;  // mark slot empty
-                ++e;
-                --newCap;
-            } while (newCap);
-        }
-    if (!oldTable)
-        return newTable;  // src: GUESS (low)
+    unsigned oldSize = self->capacity;
+    Entry_140392e10* oldTable = (Entry_140392e10*)self->entries;
+    unsigned newSize = oldSize ? oldSize * 2 : 8;
 
-    for (Entry_140392e10* it = oldTable; oldCap; ++it) {  // src: GUESS (high) iterates old entries
-        --oldCap;
-        if (!it->next)
-            continue;  // skip empty old slots
-        unsigned hash;  // src: GUESS (medium) hash of old key
-        ((unsigned long long (*)(void* out /* src: GUESS (medium) */, unsigned long long key /* src: GUESS (medium) */))BSCRC32_CRC_8Bytes)(&hash, it->key);
-        Entry_140392e10* table = (Entry_140392e10*)self->entries;  // src: GUESS (medium) current table
-        if (!table)
-            continue;
-        unsigned mask = self->capacity - 1;  // src: GUESS (high) capacity - 1
-        Entry_140392e10* slot = table + (hash & mask);  // src: GUESS (medium) home slot candidate
-        if (!slot->next) {
-            slot->key = it->key;
-            slot->val = it->val;
-            slot->next = (unsigned long long)self->sentinel;
-            --*(int*)&self->free;
-            continue;
-        }
-        unsigned freeCount = self->free;  // src: GUESS (high) free count
-        Entry_140392e10* freeSlot = 0;  // src: GUESS (medium) free slot found by scanning down
-        if (freeCount) {
-            unsigned freeCursor = self->good;  // src: GUESS (high) free cursor
-            do {
-                freeCursor = mask & (freeCursor - 1);
-                self->good = freeCursor;
-                Entry_140392e10* c = table + freeCursor;  // src: GUESS (low) probe candidate
-                if (c->next)
-                    c = freeSlot;
-                freeSlot = c;
-            } while (!freeSlot);
-            self->free = freeCount - 1;
-        }
-        unsigned hash2;  // src: GUESS (medium) hash of the occupant's key
-        ((unsigned long long (*)(void* out /* src: GUESS (medium) */, unsigned long long key /* src: GUESS (medium) */))BSCRC32_CRC_8Bytes)(&hash2, slot->key);
-        Entry_140392e10* home = table + (hash2 & (self->capacity - 1));  // src: GUESS (medium) occupant's home slot
-        if (slot == home) {
-            if (freeSlot) {
-                freeSlot->key = it->key;
-                freeSlot->val = it->val;
-                freeSlot->next = slot->next;
-                slot->next = (unsigned long long)freeSlot;
-            } else {
-                *_errno() = 0x16;
-                _invalid_parameter_noinfo();
-                *(volatile unsigned long long*)0x10 = slot->next;
-                slot->next = 0;
-            }
-        } else {
-            Entry_140392e10* prev = home;  // src: GUESS (medium) predecessor in the occupant's chain
-            for (Entry_140392e10* j = (Entry_140392e10*)home->next; j != slot; j = (Entry_140392e10*)j->next)
-                prev = j;
-            if (freeSlot) {
-                freeSlot->key = slot->key;
-                freeSlot->val = slot->val;
-                freeSlot->next = slot->next;
-            } else {
-                *_errno() = 0x16;
-                _invalid_parameter_noinfo();
-            }
-            prev->next = (unsigned long long)freeSlot;
-            slot->key = it->key;
-            slot->val = it->val;
-            slot->next = (unsigned long long)self->sentinel;
+    if (MemoryManager_Instance_uiinitFence != 2)
+        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
+    Entry_140392e10* newTable = (Entry_140392e10*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sizeof(Entry_140392e10) * newSize, 0, false);
+
+    self->entries = newTable;
+    self->capacity = newSize;
+    self->free = newSize;
+    self->good = newSize;
+
+    if (newTable) {
+        Entry_140392e10* init = newTable;
+        for (unsigned i = newSize; i != 0; --i) {
+            init->next = 0;
+            ++init;
         }
     }
-    if (*(volatile int*)MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit((volatile int*)MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Deallocate_de6a0((char*)&MemoryManager_Instance_cbuffer, oldTable, false);
+
+    if (oldTable) {
+        Entry_140392e10* entry = oldTable;
+        while (oldSize--) {
+            if (entry->next) {
+                unsigned hash;
+                ((void (*)(void*, unsigned long long))BSCRC32_CRC_8Bytes)(&hash, entry->key);
+                Entry_140392e10* tab = (Entry_140392e10*)self->entries;
+                if (tab) {
+                    Entry_140392e10* dest = &tab[hash & (self->capacity - 1)];
+                    if (!dest->next) {
+                        memcpy_s(dest, sizeof(Entry_140392e10), entry, sizeof(Entry_140392e10));
+                        dest->next = (unsigned long long)self->sentinel;
+                        --self->free;
+                    } else {
+                        Entry_140392e10* slot = FreeEntry(self, tab);
+                        unsigned destHash;
+                        ((void (*)(void*, unsigned long long))BSCRC32_CRC_8Bytes)(&destHash, dest->key);
+                        Entry_140392e10* home = &tab[destHash & (self->capacity - 1)];
+                        if (dest == home) {
+                            memcpy_s(slot, sizeof(Entry_140392e10), entry, sizeof(Entry_140392e10));
+                            slot->next = dest->next;
+                            dest->next = (unsigned long long)slot;
+                        } else {
+                            Entry_140392e10* prev = home;
+                            while ((Entry_140392e10*)prev->next != dest)
+                                prev = (Entry_140392e10*)prev->next;
+                            memcpy_s(slot, sizeof(Entry_140392e10), dest, sizeof(Entry_140392e10));
+                            prev->next = (unsigned long long)slot;
+                            memcpy_s(dest, sizeof(Entry_140392e10), entry, sizeof(Entry_140392e10));
+                            dest->next = (unsigned long long)self->sentinel;
+                        }
+                    }
+                }
+            }
+            ++entry;
+        }
+        if (MemoryManager_Instance_uiinitFence != 2)
+            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
+        MemoryManager_Deallocate_de6a0((char*)&MemoryManager_Instance_cbuffer, oldTable, false);
+    }
 }

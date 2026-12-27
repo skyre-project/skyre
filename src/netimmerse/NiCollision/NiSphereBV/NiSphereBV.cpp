@@ -274,73 +274,101 @@ void NiSphereBV::UpdateWorldData_140f3c0c0(void* model__p, const clib::NiTransfo
     self->sphere.radius = model->sphere.radius * world->scale;
 }
 
+namespace {
+struct Vec3_140f3c2e0 {
+    float x, y, z;
+    __forceinline Vec3_140f3c2e0(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
+    __forceinline Vec3_140f3c2e0 operator-(const Vec3_140f3c2e0& o) const { return Vec3_140f3c2e0(x - o.x, y - o.y, z - o.z); }
+    __forceinline float Dot(const Vec3_140f3c2e0& o) const { return x * o.x + y * o.y + z * o.z; }
+};
+// A sphere bound as this test reads it.
+struct Sphere_140f3c2e0 {
+    const void* unk00;
+    Vec3_140f3c2e0 center;  // 08
+    float radius;           // 14
+};
+}
+
 // sub_140f3c2e0  name: NiSphereBV::SphereSphereTestIntersect  // src: FO4_PDB (NiSphereBV::SphereSphereTestIntersect, Diaphora partial match (Local affinity, ratio 0.774), agrees with candidate rank 1)
 // Sphere/cylinder-style sweep test: returns !(v11 < v13) after a discriminant-style branch on float vectors.
-// retwiden.py: returns a zero-extended 32-bit value like retail (it sets the whole eax on every return path and its
-// address is taken -- a callback / function-pointer table entry: the indirect caller may test eax). The value in al is unchanged.
 // static
-unsigned int NiSphereBV::SphereSphereTestIntersect(float fTime /* name src: FO4_PDB */, float* kABV0 /* name src: FO4_PDB */, float* kV0 /* name src: FO4_PDB */, float* kABV1 /* name src: FO4_PDB */, float* kV1 /* name src: FO4_PDB */) {
+// body: MUDCRAB (unmapped/support/MovingSpheres_f3c2e0.cpp)
+bool NiSphereBV::SphereSphereTestIntersect(float fTime /* name src: FO4_PDB */, float* kABV0 /* name src: FO4_PDB */, float* kV0 /* name src: FO4_PDB */, float* kABV1 /* name src: FO4_PDB */, float* kV1 /* name src: FO4_PDB */) {
     SKD_FN(140f3c2e0);
-    float d3 = kABV1[3] - kABV0[3];  // src: GUESS (low)
-    float d2 = kABV1[2] - kABV0[2];  // src: GUESS (low)
-    float d4 = kABV1[4] - kABV0[4];  // src: GUESS (low)
-    float vd0 = kV1[0] - kV0[0];  // src: GUESS (low)
-    float vd1 = kV1[1] - kV0[1];  // src: GUESS (low)
-    float vd2 = kV1[2] - kV0[2];  // src: GUESS (low)
-    float radiusSum2 = (kABV0[5] + kABV1[5]) * (kABV0[5] + kABV1[5]);  // src: GUESS (medium)
-    float relVel2 = ((vd1 * vd1) + (vd0 * vd0)) + (vd2 * vd2);  // src: GUESS (medium)
-    float dist2 = ((d3 * d3) + (d2 * d2)) + (d4 * d4);  // src: GUESS (medium)
-    if (relVel2 > 0.0f) {
-        float dot = ((d3 * vd1) + (d2 * vd0)) + (d4 * vd2);  // src: GUESS (medium)
-        if (dot <= 0.0f) {
-            if (-(relVel2 * fTime) > dot) {
-                bool separated = radiusSum2 < ((((dot + dot) + (relVel2 * fTime)) * fTime) + dist2);  // src: GUESS (low)
-                return (unsigned int)(bool)(!separated);
-            }
-            radiusSum2 = radiusSum2 * relVel2;
-            dist2 = (dist2 * relVel2) - (dot * dot);
+    const Sphere_140f3c2e0& first = *(const Sphere_140f3c2e0*)kABV0;
+    const Sphere_140f3c2e0& second = *(const Sphere_140f3c2e0*)kABV1;
+    const Vec3_140f3c2e0 velocity = *(const Vec3_140f3c2e0*)kV1 - *(const Vec3_140f3c2e0*)kV0;
+    const float speedSquared = velocity.Dot(velocity);
+    const Vec3_140f3c2e0 separation = second.center - first.center;
+    const float distanceSquared = separation.Dot(separation);
+    const float radiusSum = first.radius + second.radius;
+    const float radiusSquared = radiusSum * radiusSum;
+    if (speedSquared > 0.0f) {
+        const float projection = separation.Dot(velocity);
+        if (!(projection > 0.0f)) {
+            const float scaledTime = speedSquared * fTime;
+            if (!(-scaledTime > projection))
+                return distanceSquared * speedSquared - projection * projection <= radiusSquared * speedSquared;
+            return (projection * 2.0f + scaledTime) * fTime + distanceSquared <= radiusSquared;
         }
     }
-    bool separated = radiusSum2 < dist2;  // src: GUESS (low)
-    return (unsigned int)(bool)(!separated);
+    return radiusSquared >= distanceSquared;
+}
+
+namespace {
+struct Vec {
+    float x, y, z;
+    Vec() {}
+    Vec(float x, float y, float z) : x(x), y(y), z(z) {}
+    Vec(const Vec& o) : x(o.x), y(o.y), z(o.z) {}
+    Vec& operator=(const Vec& o) {
+        x = o.x;
+        y = o.y;
+        z = o.z;
+        return *this;
+    }
+    Vec operator-(const Vec& o) const { return Vec(x - o.x, y - o.y, z - o.z); }
+    bool operator!=(const Vec& o) const { return !(x == o.x && y == o.y && z == o.z); }
+};
+inline Vec operator*(float s, const Vec& v) { return Vec(v.x * s, v.y * s, v.z * s); }
+struct TriBall {
+    Vec center;
+    float radius;
+};
+// the sphere bounding volume: its sphere follows the vtable
+struct BallVolume {
+    void* vtable;
+    TriBall ball;
+};
+struct Triangle {
+    Vec origin, edge0, edge1;
+};
+struct Segment {
+    Vec origin, direction;
+};
 }
 
 // sub_140f3c440  name: NiSphereBV::SphereTriTestIntersect  // src: FO4_PDB (NiSphereBV::SphereTriTestIntersect, Diaphora partial match (Local affinity, ratio 0.800), agrees with candidate rank 1)
 // NiSphereBV vs triangle test: squared sphere radius >= swept distance term (triangle a4,a5,a6 vs velocity a3-a7).
 // static
+// body: MUDCRAB (gamebryo/nimain/NiSphereBV_f3c440.cpp)
 bool NiSphereBV::SphereTriTestIntersect(float dt /* src: GUESS (medium) */, clib::BSTArray<void>* sphere /* src: GUESS (medium) */, float* posA /* src: GUESS (low) */, float* triV0 /* src: GUESS (medium) */, float* triV1 /* src: GUESS (medium) */, float* triV2 /* src: GUESS (medium) */, float* posB /* src: GUESS (low) */) {
     SKD_FN(140f3c440);
-    float tri[6 + 3];  // src: GUESS (medium) triangle v0, v1-v0, v2-v0
-    float kSeg[6] /* name src: FO4_PDB */;  // name was: sweptSphere (GUESS low) sphere center + scaled relative velocity
-    float tri0x = triV0[0];  // src: GUESS (high)
-    float tri0y = triV0[1];  // src: GUESS (high)
-    float tri0z = triV0[2];  // src: GUESS (high)
-    tri[1] = tri0y;
-    tri[0] = tri0x;
-    tri[3] = triV1[0] - tri0x;
-    tri[4] = triV1[1] - tri0y;
-    tri[2] = tri0z;
-    tri[5] = triV1[2] - tri0z;
-    tri[6] = triV2[0] - tri0x;
-    tri[7] = triV2[1] - tri0y;
-    tri[8] = triV2[2] - tri0z;
-    float rel0 = posA[0] - posB[0];  // src: GUESS (medium) relative displacement
-    float rel1 = posA[1] - posB[1];  // src: GUESS (medium) relative displacement
-    float rel2 = posA[2] - posB[2];  // src: GUESS (medium) relative displacement
-    float sweptDist2;  // src: GUESS (low) squared swept distance term
-    // zero relative motion: plain point-triangle distance (NiCollision::PointTriangleDistanceSquared)
-    if (rel0 == NiPoint3_ZERO && rel1 == g_HighProcessData_ctor_float && rel2 == g_HighProcessData_ctor_float_2) {
-        sweptDist2 = NiSqrDistance_Compute_4a0d0((const NiPoint3*)&sphere->capacity, tri, &triV2, &triV1);
+    const BallVolume& volume = *(const BallVolume*)sphere;
+    float param0, param1, distSq;
+    Triangle tri;
+    tri.origin = *(const Vec*)triV0;
+    tri.edge0 = *(const Vec*)triV1 - *(const Vec*)triV0;
+    tri.edge1 = *(const Vec*)triV2 - *(const Vec*)triV0;
+    const Vec velocity(posA[0] - posB[0], posA[1] - posB[1], posA[2] - posB[2]);
+    if (velocity != *(const Vec*)&NiPoint3_ZERO) {
+        float segmentParam;
+        Segment segment;
+        segment.origin = volume.ball.center;
+        segment.direction = dt * velocity;
+        distSq = NiSqrDistance_Compute_47490(&segment, &tri, &segmentParam, &param0, &param1);
     } else {
-        // moving: sphere center plus velocity scaled by dt, swept against the triangle
-        kSeg[0] = *(float*)&sphere->capacity;
-        kSeg[1] = *(float*)&sphere->pad0C;
-        kSeg[2] = *(float*)&sphere->size;
-        kSeg[3] = rel0 * dt;
-        kSeg[4] = rel1 * dt;
-        kSeg[5] = rel2 * dt;
-        sweptDist2 = NiSqrDistance_Compute_47490(kSeg, tri, &posB, &triV2, &triV1);
+        distSq = NiSqrDistance_Compute_4a0d0((const NiPoint3*)&volume.ball.center, &tri, &param0, &param1);
     }
-    float radius = *(float*)&sphere->pad14;  // src: GUESS (medium) bounding sphere radius
-    return radius * radius >= sweptDist2;
+    return distSq <= volume.ball.radius * volume.ball.radius;
 }

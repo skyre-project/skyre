@@ -303,25 +303,32 @@ LABEL_16:
 // sub_1404b5070  name: BSTempEffectSPG::FadeOutSPG  // src: FO4_PDB (BSTempEffectSPG::FadeOutSPG, obj order: same position between paired neighbours, sim 0.71)
 // Hash-table lookup by 64-bit key; on hit, writes float a2 to value+0x40 and clears +0x44 (dword) and +0x48 (byte).
 // static
+// body: MUDCRAB (skyrim_shared/tempeffects/BSTempEffectSPG_4b5070.cpp)
 void BSTempEffectSPG::FadeOutSPG(unsigned long long key /* src: GUESS (medium) */, float value /* src: GUESS (medium) */) {
     SKD_FN(1404b5070);
     unsigned hash;  // src: GUESS (medium) hash output of sub_140ce25f0
-    ((unsigned long long (*)(void* out, unsigned long long key))BSCRC32_CRC_8Bytes)(&hash, key);
-    char* table = (char*)g_BSTempEffectSPG_pBSTempEffectBucketNode;  // src: GUESS (medium) bucket array base
-    if (!table) return;
-    unsigned long long bucket = hash & (g_BSTempEffectSPG_int - 1);  // src: GUESS (medium) bucket index, mask of table size
-    Struct_1404b5070_node* node = (Struct_1404b5070_node*)(table + bucket * 3 * 8);  // src: GUESS (medium) bucket node, 24-byte stride
-    if (!node->unk10) return;
-    Opaque_1404b5070_sentinel* sentinel = (Opaque_1404b5070_sentinel*)g_BSTempEffectSPG_ptr;  // src: GUESS (medium) end-of-chain marker
-    while (node->unk00 != key) {
-        node = (Struct_1404b5070_node*)node->unk10;
-        if ((void*)node == sentinel) return;
-    }
-    Struct_1404b5070_entry* entry = (Struct_1404b5070_entry*)node->unk08;  // src: GUESS (medium) stored object pointer
-    if (entry) {
-        entry->unk40 = value;
-        entry->unk44 = 0;
-        entry->unk48 = 0;
+    BSCRC32_CRC_8Bytes(&hash, key);
+    Struct_1404b5070_node* table = (Struct_1404b5070_node*)g_BSTempEffectSPG_pBSTempEffectBucketNode;  // src: GUESS (medium)
+    if (table) {
+        const Struct_1404b5070_node* node = &table[hash & (g_BSTempEffectSPG_int - 1)];
+        if (node->unk10) {
+            bool found = false;
+            do {
+                if (node->unk00 == key) {
+                    found = true;
+                } else {
+                    node = (const Struct_1404b5070_node*)node->unk10;
+                }
+            } while (!found && (void*)node != (void*)g_BSTempEffectSPG_ptr);
+            if (!found)
+                return;
+            Struct_1404b5070_entry* entry = (Struct_1404b5070_entry*)node->unk08;  // src: GUESS (medium)
+            if (entry) {
+                entry->unk40 = value;
+                entry->unk44 = 0;
+                entry->unk48 = 0;
+            }
+        }
     }
 }
 

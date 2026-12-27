@@ -599,7 +599,7 @@ struct Struct_14077e4e0_cur {
 static_assert(sizeof(Struct_14077e4e0_cur) == 0x10, "Struct_14077e4e0_cur layout");
 }
 struct L;
-extern "C" void BSSimpleList_RemoveAll_8c2b0(L* self, void (*cb)(void*, void*), Opaque_14078c2b0_arg* arg);
+extern "C" void BSSimpleList_RemoveAll_8c2b0(L* self, void (*cb)(void*, void*), Opaque_14078c2b0_arg* arg) throw(...);
 extern "C" void operator_delete_sized();  // 1415a743c
 namespace {
 // Struct_14077fb90_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -1672,41 +1672,50 @@ void ProcessLists::InsertAliveActor(int* entryId /* src: GUESS (medium) */) {
     }
 }
 
+namespace {
+// a node of the alive-actor list; the first node is stored inside ProcessLists
+struct AliveNode {
+    unsigned int item;
+    AliveNode* next;
+    ~AliveNode() { BSSimpleList_RemoveAll_8c2b0((L*)this, 0, 0); }
+    static void operator delete(void* node, size_t size) { ((void (*)(void*, size_t))operator_delete_sized)(node, size); }
+};
+}
+
 // sub_14077e4e0  name: ProcessLists::RemoveMoveToEntry  // src: GUESS (confidence: medium) (walks a linked list at this+0x170 by uint key, unlinks the matching 16-byte node, frees it; MoveTo c)
-long long ProcessLists::RemoveMoveToEntry(unsigned int* keyPtr /* src: GUESS (medium) */) {
+// body: MUDCRAB (skyrim/ai/ProcessLists_77e4e0.cpp)
+void ProcessLists::RemoveMoveToEntry(unsigned int* keyPtr /* src: GUESS (medium) */) throw(...) {
     SKD_FN(14077e4e0);
-    typedef long long (*FreeFn)(void*, unsigned int);
-    unsigned int* listHead = (unsigned int*)&this->aliveActorList;  // src: GUESS (medium)
-    unsigned int key = *keyPtr;  // src: GUESS (medium)
+    AliveNode* const head = (AliveNode*)&this->aliveActorList;
+    const unsigned int key = *keyPtr;
     if (key == 0)
-        return key;
-    Struct_14077e4e0_cur* firstNode = (Struct_14077e4e0_cur*)this->aliveActorList.next;  // src: GUESS (medium)
-    if (!firstNode && *listHead == 0)
-        return key;
-    Struct_14077e4e0_cur* cur = (Struct_14077e4e0_cur*)&this->aliveActorList;  // src: GUESS (medium)
-    Struct_14077e4e0_prev* prev = (Struct_14077e4e0_prev*)&this->aliveActorList;  // src: GUESS (medium)
-    while (cur->unk00 != key) {
-        prev = (Struct_14077e4e0_prev*)cur;
-        cur = (Struct_14077e4e0_cur*)cur->unk08;
-        if (!cur)
-            return key;
+        return;
+    AliveNode* const headNext = head->next;
+    if (!headNext && head->item == 0)
+        return;
+    AliveNode* cur = head;
+    AliveNode* prev = head;
+    while (cur && cur->item != key) {
+        prev = cur;
+        cur = cur->next;
     }
-    if ((char*)cur == (char*)listHead) {
-        // Matching entry is the head sentinel slot: pull the next node into it.
-        if (!firstNode) {
-            *listHead = 0;
-            return key;
+    if (cur) {
+        if (cur == head) {
+            // the match is the head slot itself: pull the next node into it
+            if (headNext) {
+                head->next = headNext->next;
+                head->item = headNext->item;
+                headNext->next = nullptr;
+                delete headNext;
+            } else {
+                head->item = 0;
+            }
+        } else {
+            prev->next = cur->next;
+            cur->next = nullptr;
+            delete cur;
         }
-        *(char**)&this->aliveActorList.next = (char*)firstNode->unk08;
-        *listHead = firstNode->unk00;
-        firstNode->unk08 = 0;
-        BSSimpleList_RemoveAll_8c2b0((L*)firstNode, 0, 0);
-        return ((FreeFn)operator_delete_sized)(firstNode, 0x10);
     }
-    prev->unk08 = (char*)cur->unk08;
-    cur->unk08 = 0;
-    BSSimpleList_RemoveAll_8c2b0((L*)cur, 0, 0);
-    return ((FreeFn)operator_delete_sized)(cur, 0x10);
 }
 
 // sub_14077fb90  name: ProcessLists::GetActorRefInHigh  // src: FO4_PDB (order: between 14077d080 and 140780ec0; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 288, here 229)

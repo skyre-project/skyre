@@ -36,6 +36,9 @@ struct CombatMeleeAimController_vtbl {
 static_assert(sizeof(CombatMeleeAimController_vtbl) == 0x58, "CombatMeleeAimController vtable");
 
 struct CombatMeleeAimController : public CombatTrackTargetAimController {
+    CombatMeleeAimController(const CombatMeleeAimController& other);
+    static void* operator new(size_t bytes);  // from the game's memory manager
+    static void operator delete(void* block);
     // virtual functions in retail slot order (implicit vtable pointer at 00)
     virtual ~CombatMeleeAimController();         // slot 000
     virtual uint32_t GetObjectType() override;          // slot 002  retail: sub_14080b640
@@ -56,7 +59,7 @@ struct CombatMeleeAimController : public CombatTrackTargetAimController {
     SKD_METHOD void UpdateAimRangeState();              // sub_14080b050
     SKD_METHOD unsigned int CheckAim(Opaque_14080b240_arg2* arLocation /* name src: FO4_PDB */);       // sub_14080b240
     SKD_METHOD unsigned int CheckAim(NiPoint3* arLocation /* name src: FO4_PDB */, const float* arTargetLocation /* name src: FO4_PDB */);                // sub_14080b330
-    SKD_METHOD void* Clone_14080b440();                 // sub_14080b440
+    __declspec(noinline) void* Clone_14080b440();                 // sub_14080b440
     SKD_METHOD void Load(BGSLoadGameBuffer* apLoadGameBuffer /* name src: FO4_PDB */); // sub_14080b5d0
     SKD_METHOD CombatMeleeAimController* Destruct_14080d570(char flags /* src: GUESS (medium) */); // sub_14080d570
     SKD_METHOD unsigned GetObjectType_14080db00();      // sub_14080db00

@@ -365,16 +365,14 @@ void* MovementPathManagerAgentStaticAvoider::RegisterWithController(MovementCont
 
 // sub_14121c7c0  name: MovementPathManagerAgentStaticAvoider::UnregisterWithController  // src: FO4_PDB (MovementPathManagerAgentStaticAvoider::UnregisterWithController, exact hash of the masked bytes, unique on both sides)
 // sub_14121c7c0: if this->+0x38 is set, call vfn+0x20 on it with DAT_143350b18, then again with DAT_143350b10, and clear the slot.
-long long MovementPathManagerAgentStaticAvoider::Shutdown() {
+// body: MUDCRAB (unmapped/support/Obj121c7c0.cpp)
+void MovementPathManagerAgentStaticAvoider::Shutdown() {
     SKD_FN(14121c7c0);
-    s64 result;
-    MovementControllerNPC* controller = this->registerInterface;  // src: GUESS (medium)
-    if (controller) {
-        ((void (*)(void*, void*))(*(const MovementControllerNPC_vtbl**)(controller))->UnregisterInterface)(controller, IMovementQueryStaticAvoider_TypeString);
-        result = ((long long (*)(void*, void*))(*(const MovementControllerNPC_vtbl**)(this->registerInterface))->UnregisterInterface)(this->registerInterface, IMovementSetStaticAvoider_TypeString);  // src: GUESS (medium)
+    if (this->registerInterface) {
+        ((void (*)(void*, void*))(*(const MovementControllerNPC_vtbl**)(this->registerInterface))->UnregisterInterface)(this->registerInterface, IMovementQueryStaticAvoider_TypeString);
+        ((void (*)(void*, void*))(*(const MovementControllerNPC_vtbl**)(this->registerInterface))->UnregisterInterface)(this->registerInterface, IMovementSetStaticAvoider_TypeString);
         this->registerInterface = 0;
     }
-    return result;
 }
 
 // sub_14121c810  name: MovementPathManagerAgentStaticAvoider::SetNewPath  // src: FO4_PDB (MovementPathManagerAgentStaticAvoider::SetNewPath, vtable sim 0.64)

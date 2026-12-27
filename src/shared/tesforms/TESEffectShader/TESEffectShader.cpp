@@ -1,3 +1,5 @@
+#include <cmath>
+#include <cstdlib>
 // TESEffectShader: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TESEffectShader.h
 #include "array_element.h"
@@ -1144,38 +1146,40 @@ void TESEffectShader::StopEffectShader(void* node__p, void* filter__p) {
 
 // sub_14026ce10  name: TESEffectShader::AnimateValue  // src: FO4_PDB (?AnimateValue@TESEffectShader@@QEAAMMMM_NMMMMMM@Z, best candidate within its source file (tools: small pool), confidence: medium: score 9.0, 8.5 above the next one)
 // Envelope value step function (attack/hold/decay/sustain/release curve evaluation)
+// body: MUDCRAB (unmapped/support/TESEffectShader_26ce10.cpp)
 float TESEffectShader::AnimateValue(float curVal, float dt, float elapsed, bool releaseFlag, float attackTime, float decayTime, float holdTime, float peakLevel, float sustainLevel, float minRate) {
     SKD_FN(14026ce10);
+    float value;
     if (releaseFlag && elapsed > attackTime + holdTime) {
-        if (decayTime > 0.0f) {
-            float level = sustainLevel;
-            if (sustainLevel == 0.0f)
-                level = peakLevel;
-            float rate = level / decayTime;
+        value = 0.0f;
+        if (decayTime > value) {
+            float rate = sustainLevel;
+            if (sustainLevel == value)
+                rate = peakLevel;
+            rate /= decayTime;
             rate = rate > minRate ? rate : minRate;
             const float res = curVal - rate * dt;
-            return res > 0.0f ? res : 0.0f;
+            value = res > value ? res : value;
         }
-        return 0.0f;
+    } else if (!(elapsed >= attackTime)) {
+        value = peakLevel;
+        const float res = (dt / attackTime) * value + curVal;
+        value = res < value ? res : value;
+    } else {
+        elapsed -= attackTime;
+        if (!(elapsed >= holdTime)) {
+            value = peakLevel;
+        } else {
+            elapsed -= holdTime;
+            if (!(elapsed >= decayTime)) {
+                const float res = curVal - std::abs(peakLevel - sustainLevel) * (dt / decayTime);
+                value = res > sustainLevel ? res : sustainLevel;
+            } else {
+                value = sustainLevel;
+            }
+        }
     }
-
-    if (elapsed < attackTime) {
-        float res = (dt / attackTime) * peakLevel + curVal;
-        return res < peakLevel ? res : peakLevel;
-    }
-
-    float t1 = elapsed - attackTime;
-    if (t1 < holdTime)
-        return peakLevel;
-
-    float t2 = t1 - holdTime;
-    if (t2 < decayTime) {
-        float diff = fabsf(peakLevel - sustainLevel);
-        float res = curVal - diff * (dt / decayTime);
-        return res > sustainLevel ? res : sustainLevel;
-    }
-
-    return sustainLevel;
+    return value;
 }
 
 // sub_14026d020  name: TESEffectShader::UpdateSharedParticleSystems  // src: LE_MAP (?UpdateSharedParticleSystems@TESEffectShader@@SAXXZ, matched within its source file (tools: small pool), confidence: medium: score 10.6, gap 9.5)

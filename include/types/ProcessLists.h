@@ -127,7 +127,7 @@ struct ProcessLists {
     static SKD_METHOD unsigned char UpdateLowProcessStaticGameTimeValues(); // sub_14077d080
     SKD_METHOD unsigned long ProcessInitPackageLocationsQueue(); // sub_14077e050
     SKD_METHOD void InsertAliveActor(int* entryId /* src: GUESS (medium) */);     // sub_14077e410
-    SKD_METHOD long long RemoveMoveToEntry(unsigned int* keyPtr /* src: GUESS (medium) */); // sub_14077e4e0
+    SKD_METHOD void RemoveMoveToEntry(unsigned int* keyPtr /* src: GUESS (medium) throw(...) */); // sub_14077e4e0
     SKD_METHOD unsigned* GetActorRefInHigh(unsigned* out /* src: GUESS (medium) receives the found id */, long long target /* src: GUESS (medium) form id or owner id to match */);          // sub_14077fb90
     SKD_METHOD bool IsCrimeinGlobalCrimeList(TESObjectREFR* victim /* src: GUESS (medium) */, TESObjectREFR* criminal /* src: GUESS (medium) */, TESObjectREFR* witness /* src: GUESS (medium) */, int type /* src: GUESS (high) */, void* /*unused*/, int unk48); // sub_1407820d0
     SKD_METHOD void RemoveAllCrimesforAnActor(char* owner /* src: GUESS (medium) */); // sub_140782350

@@ -51,6 +51,10 @@ static_assert(sizeof(CombatInventoryItemRanged_vtbl) == 0xA8, "CombatInventoryIt
 struct CombatInventoryItemRanged : public CombatInventoryItemComposite {
     // virtual functions in retail slot order (implicit vtable pointer at 00)
     virtual ~CombatInventoryItemRanged();        // slot 000
+    CombatInventoryItemRanged(const CombatInventoryItemRanged* source) : CombatInventoryItemComposite(source) {
+        range = source->range;
+        rangeMaxRange = source->rangeMaxRange;
+    }
     virtual uint32_t GetObjectType() override;          // slot 002  retail: sub_14082dc10
     virtual SKD_METHOD void SaveGame(BGSSaveGameBuffer* apSaveGameBuffer /* name src: FO4_PDB */) override; // slot 003  sub_14082db20
     virtual SKD_METHOD void LoadGame(BGSLoadGameBuffer* apLoadGameBuffer /* name src: FO4_PDB */) override; // slot 004  sub_14082db90
@@ -62,7 +66,7 @@ struct CombatInventoryItemRanged : public CombatInventoryItemComposite {
     virtual void GetEquipType() override;               // slot 00A  retail: sub_14082d750
     virtual void GetCategory() override;                // slot 00B  retail: sub_14082d780
     virtual float CalculateScore(void* controller) override; // slot 00C  retail: sub_14082d790
-    virtual SKD_METHOD CombatInventoryItemRanged* Clone() override; // slot 00D  sub_14082d9b0
+    virtual __declspec(noinline) CombatInventoryItemRanged* Clone() override; // slot 00D  sub_14082d9b0
     virtual bool CheckBusy(void* controller) override;  // slot 00E  retail: sub_14082da60
 
     // flat union member was: const CombatInventoryItemRanged_vtbl* vtbl;   // classhdr: vtable access

@@ -3,6 +3,7 @@
 #include "types/MemoryManager.h"
 #include <stddef.h>
 #include <stdint.h>
+#include <string.h>
 #include "global_names.h"  // global names
 struct MemoryManager;
 
@@ -36,102 +37,88 @@ struct ScatterTable {
 
 }  // namespace
 
-extern "C" void sub_1401fded0(ScatterTable* self) {
-    uint32_t oldSize = self->size;
-    Entry* oldTable = self->table;
-    uint32_t newSize = oldSize ? (oldSize * 2) : 8;
+static __forceinline void InitMemoryManager() {
+    if (*(int*)&MemoryManager_Instance_uiinitFence != 2)
+        MemoryManager_Instance_cbuffer.OneTimeInit((int*)&MemoryManager_Instance_uiinitFence);
+}
 
-    // one-time lazy init of the memory manager guard
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    }
-    Entry* newTable = (Entry*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sizeof(Entry) * (uint64_t)newSize, 0, false);
-
-    self->table = newTable;
-    self->size = newSize;
-    self->freeCount = newSize;
-    self->freeOffset = newSize;
-
-    // clear every new entry's next link
-    if (newTable && newSize) {
-        Entry** pNext = &newTable[0].next;
-        uint32_t count = newSize;
+// an empty slot, searched backwards from the last one taken
+static __forceinline Entry* GetNewEntry(ScatterTable* table, Entry* entries) {
+    Entry* entry = nullptr;
+    const unsigned freeCount = table->freeCount;
+    if (freeCount) {
+        const unsigned mask = table->size - 1;
         do {
-            *pNext = nullptr;
-            pNext = (Entry**)((char*)pNext + sizeof(Entry));
-            --count;
-        } while (count);
+            table->freeOffset = (table->freeOffset - 1) & mask;
+            Entry* candidate = &entries[table->freeOffset];
+            if (!candidate->next)
+                entry = candidate;
+        } while (!entry);
+        table->freeCount = freeCount - 1;
+    }
+    return entry;
+}
+
+// body: MUDCRAB (unmapped/support/FreeFunction_1fded0.cpp)
+extern "C" void sub_1401fded0(ScatterTable* self) {
+    unsigned oldCapacity = self->size;
+    Entry* oldEntries = (Entry*)self->table;
+    const unsigned newCapacity = oldCapacity ? (oldCapacity * 2) : 8;
+
+    InitMemoryManager();
+    Entry* newEntries = (Entry*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sizeof(Entry) * newCapacity, 0, false);
+
+    self->table = newEntries;
+    self->size = newCapacity;
+    self->freeCount = newCapacity;
+    self->freeOffset = newCapacity;
+
+    // every bucket starts empty
+    if (newEntries) {
+        Entry* entry = newEntries;
+        for (unsigned i = newCapacity; i != 0; --i) {
+            entry->next = nullptr;
+            ++entry;
+        }
     }
 
-    // reinsert live entries from the old table into the new one
-    if (oldTable) {
-        for (Entry* it = oldTable; oldSize; ++it) {
-            --oldSize;
-            if (it->next != nullptr) {
-                unsigned hash1;
-                BSCRC32_CRC_4Bytes(&hash1, it->key);
-                Entry* tbl = self->table;
-                if (tbl) {
-                    uint32_t mask = self->size - 1;
-                    Entry* target = &tbl[hash1 & mask];
-                    if (target->next == nullptr) {
-                        *target = *it;
-                        target->next = self->sentinel;
+    if (oldEntries) {
+        Entry* old = oldEntries;
+        while (oldCapacity--) {
+            if (old->next) {
+                unsigned hash;
+                BSCRC32_CRC_4Bytes(&hash, old->key);
+                Entry* entries = (Entry*)self->table;
+                if (entries) {
+                    Entry* target = &entries[hash & (self->size - 1)];
+                    if (!target->next) {
+                        memcpy_s(target, sizeof(Entry), old, sizeof(Entry));
+                        target->next = (Entry*)self->sentinel;
                         --self->freeCount;
                     } else {
-                        uint32_t freeCnt = self->freeCount;
-                        Entry* freeEntry = nullptr;
-                        // scan backwards from freeOffset for an unused slot
-                        if (freeCnt) {
-                            uint32_t offset = self->freeOffset;
-                            do {
-                                offset = (offset - 1) & mask;
-                                self->freeOffset = offset;
-                                Entry* cand = &tbl[offset];
-                                if (cand->next == nullptr) {
-                                    freeEntry = cand;
-                                }
-                            } while (!freeEntry);
-                            self->freeCount = freeCnt - 1;
-                        }
-
-                        unsigned hash2;
-                        BSCRC32_CRC_4Bytes(&hash2, target->key);
-                        Entry* head = &tbl[hash2 & (self->size - 1)];
-                        if (target == head) {
-                            if (freeEntry) {
-                                *freeEntry = *it;
-                                freeEntry->next = target->next;
-                                target->next = freeEntry;
-                            } else {
-                                *_errno() = 0x16;
-                                _invalid_parameter_noinfo();
-                                freeEntry->next = target->next;
-                                target->next = nullptr;
-                            }
+                        Entry* spare = GetNewEntry(self, entries);
+                        unsigned targetHash;
+                        BSCRC32_CRC_4Bytes(&targetHash, target->key);
+                        Entry* home = &entries[targetHash & (self->size - 1)];
+                        if (target == home) {
+                            memcpy_s(spare, sizeof(Entry), old, sizeof(Entry));
+                            spare->next = target->next;
+                            target->next = spare;
                         } else {
-                            for (Entry* cur = head->next; cur != target; cur = cur->next) {
-                                head = cur;
-                            }
-                            if (freeEntry) {
-                                *freeEntry = *target;
-                            } else {
-                                *_errno() = 0x16;
-                                _invalid_parameter_noinfo();
-                            }
-                            head->next = freeEntry;
-                            *target = *it;
-                            target->next = self->sentinel;
+                            Entry* previous = home;
+                            while (previous->next != target)
+                                previous = previous->next;
+                            memcpy_s(spare, sizeof(Entry), target, sizeof(Entry));
+                            previous->next = spare;
+                            memcpy_s(target, sizeof(Entry), old, sizeof(Entry));
+                            target->next = (Entry*)self->sentinel;
                         }
                     }
                 }
             }
+            ++old;
         }
-
-        // release the old table through the same guarded allocator
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(oldTable, false);
+        InitMemoryManager();
+        MemoryManager_Instance_cbuffer.Deallocate(oldEntries, false);
     }
 }

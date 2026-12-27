@@ -216,11 +216,12 @@ BSEventNotifyControl BGSProcedureUseMagicExecState::ProcessEvent(const TESSpellC
 
 // sub_1404906c0  name: BGSProcedureUseMagicExecState::CleanUp  // src: LE_MAP (?CleanUp@BGSProcedureUseMagicExecState@@UAEXAAVBGSProcedureCleanUpContext@@@Z, matched by vtable slot 0x1 of BGSProcedureUseMagicExecState)
 // sub_1404906c0: object state reset and component update
+// body: MUDCRAB (unmapped/support/BGSProcedureUseMagicExecState_4906c0.cpp)
 void BGSProcedureUseMagicExecState::CleanUp(Actor** arContext /* name src: FO4_PDB */) {
     SKD_FN(1404906c0);
     Actor* obj = *arContext;  // src: GUESS (medium)
     Actor_ClearLookAtTarget(obj);
-    obj->SetLooking(0.0f, 0, 0);  // Actor::SetLooking
+    obj->SetLooking(0.0f);  // Actor::SetLooking
     *(uint32_t*)&obj->actorState2 &= ~4u;  // clear flag bit in actorState2 (0xCC)
     if (this->magic != nullptr) {
         MagicCaster* caster = Actor_GetMagicCasterAt(obj, this->castingSource);  // src: GUESS (medium)

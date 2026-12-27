@@ -11,18 +11,16 @@ struct Blk {
     float f1, f2, f3;
     float n0, n1, n2;
     float s;
-    int e;
-    char pad[0x14];
+    float e;
 };
 }
 
-// retwiden.py: returns a zero-extended 32-bit value like retail (it sets the whole eax on every return path and its
-// address is taken -- a callback / function-pointer table entry: the indirect caller may test eax). The value in al is unchanged.
-extern "C" unsigned int sub_14056f510(float* rec /* src: GUESS (low) */, float* src /* src: GUESS (low) */) {
+// body: MUDCRAB (unmapped/support/Owner56f510_56f510.cpp)
+extern "C" void sub_14056f510(float* rec /* src: GUESS (low) */, float* src /* src: GUESS (low) */) {
+    const float n0 = -rec[6];  // src: GUESS (low) negated direction component
+    const float n1 = -rec[7];  // src: GUESS (low) negated direction component
+    const float n2 = -rec[8];  // src: GUESS (low) negated direction component
     Blk b;
-    float n0 = -rec[6];  // src: GUESS (low) negated direction component
-    float n1 = -rec[7];  // src: GUESS (low) negated direction component
-    float n2 = -rec[8];  // src: GUESS (low) negated direction component
     b.a = g_InitCollisionPairDispatchTable_index_2;
     b.f1 = src[1];
     b.f2 = src[2];
@@ -30,7 +28,7 @@ extern "C" unsigned int sub_14056f510(float* rec /* src: GUESS (low) */, float* 
     b.n0 = n0;
     b.n1 = n1;
     b.n2 = n2;
-    b.s = (float)((float)(n1 * n1) + (float)(n0 * n0)) + (float)(n2 * n2);
-    b.e = *((int*)src + 4);
-    return (unsigned int)(bool)(sub_14056e3c0(rec + 1, &b));
+    b.s = n1 * n1 + n0 * n0 + n2 * n2;
+    b.e = src[4];
+    sub_14056e3c0(rec + 1, &b);
 }

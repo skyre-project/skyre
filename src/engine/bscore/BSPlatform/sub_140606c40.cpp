@@ -9,12 +9,15 @@ extern "C" char DAT_1419051b8[];
 extern "C" char DAT_1432207e8[];
 extern "C" void* DAT_143220820;
 
-extern "C" Struct_140352f10* sub_140606c40(int reset /* src: GUESS (low) */) {
-    void* funcObj[9];  // src: GUESS (medium) - function object record on the stack
-    if (reset)
-        return (Struct_140352f10*)CreationsMenu_OnDownloadsFinished(0, 0);  // reset path: clean up with null arguments
-    funcObj[0] = std_BSPlatform_BNetResult_int_vftable_2;
-    funcObj[1] = reinterpret_cast<void*>(sub_140606890);
-    funcObj[7] = funcObj;  // self-reference used by the registration call
-    return (Struct_140352f10*)sub_140648f30(g_GlobalSingleton_ctor_ptr, g_CreationClubUpdate_Shutdown_BSTArrayHeapAllocator, funcObj);
+// body: MUDCRAB (unmapped/support/FreeFunction_606c40.cpp)
+extern "C" void sub_140606c40(int reset /* src: GUESS (low) */) {
+    if (!reset) {
+        void* funcObj[8];  // src: GUESS (medium) - function object record on the stack
+        funcObj[0] = std_BSPlatform_BNetResult_int_vftable_2;
+        funcObj[1] = reinterpret_cast<void*>(sub_140606890);
+        funcObj[7] = funcObj;  // self-reference used by the registration call
+        sub_140648f30(g_GlobalSingleton_ctor_ptr, g_CreationClubUpdate_Shutdown_BSTArrayHeapAllocator, funcObj);
+        return;
+    }
+    CreationsMenu_OnDownloadsFinished(0, 0);
 }

@@ -75,32 +75,29 @@ extern "C" long DAT_14331c620;
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 
 // sub_140fc1ae0  name: NiPSysCollider::CopyMembers  // src: FO4_PDB (NiPSysCollider::CopyMembers, Diaphora partial match (Local affinity, ratio 0.838), agrees with candidate rank 1)
-long long NiPSysCollider::CopyMembers(char* dst /* src: GUESS (medium) */, char* kCloning /* name src: FO4_PDB */ /* src: GUESS (low) */) {
+// body: MUDCRAB (unmapped/support/FreeFunction_fc1ae0.cpp)
+void NiPSysCollider::CopyMembers(char* dst /* src: GUESS (medium) */, char* kCloning /* name src: FO4_PDB */ /* src: GUESS (low) */) {
     SKD_FN(140fc1ae0);
-    long long retval;  // src: GUESS (low)
     NiCloningProcess_AddCloneMapping((long long)this, (long long)dst, kCloning);
-    ((NiPSysCollider*)dst)->bounce = this->bounce;
-    ((NiPSysCollider*)dst)->spawnOnCollide = this->spawnOnCollide;
-    retval = this->dieOnCollide;
-    ((NiPSysCollider*)dst)->dieOnCollide = retval;
-    NiPSysPlanarCollider* refPtr = this->next;  // src: GUESS (medium)
-    if (refPtr) {
-        // Clone the source's referenced object via its vtable (slot 0xB8), then swap it into dst.
-        retval = (long long)refPtr->CreateClone(kCloning);
-        volatile long* oldPtr = *(volatile long**)&((NiPSysCollider*)dst)->next;  // src: GUESS (medium)
-        if (oldPtr != (volatile long*)retval) {
-            // Take a reference on the new object before releasing the old one.
-            if (retval)
-                _InterlockedIncrement((volatile long*)&((NiObject*)retval)->_refCount);
-            *(long long*)&((NiPSysCollider*)dst)->next = retval;
-            if (oldPtr) {
-                retval = (unsigned int)_InterlockedExchangeAdd(oldPtr + 2, -1);
-                if ((int)retval == 1)
-                    return ((long long (*)(volatile long*))(*(const NiRefObject_vtbl**)oldPtr)->DeleteThis)(oldPtr);
+    NiPSysCollider* const copy = (NiPSysCollider*)dst;
+    copy->bounce = this->bounce;
+    copy->spawnOnCollide = this->spawnOnCollide;
+    copy->dieOnCollide = this->dieOnCollide;
+    if (this->next) {
+        // clone the next collider, then take a reference on it before releasing the old one
+        NiPSysPlanarCollider* const clone = (NiPSysPlanarCollider*)this->next->CreateClone(kCloning);
+        NiObject* const old = (NiObject*)copy->next;
+        if (old != (NiObject*)clone) {
+            if (clone)
+                _InterlockedIncrement((volatile long*)&((NiObject*)clone)->_refCount);
+            copy->next = clone;
+            if (old) {
+                const long count = _InterlockedDecrement((volatile long*)&old->_refCount);
+                if (!count)
+                    ((void (*)(NiObject*))(*(const NiRefObject_vtbl**)old)->DeleteThis)(old);
             }
         }
     }
-    return retval;  // src: GUESS (low)
 }
 
 // sub_140fc1b70  name: NiPSysCollider::LoadBinary  // src: FO4_PDB (NiPSysCollider::LoadBinary, vttail_end sim 0.73)

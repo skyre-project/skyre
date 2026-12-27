@@ -21,8 +21,8 @@ static_assert(sizeof(Struct_1414ab2f0_second) == 0x10, "Struct_1414ab2f0_second 
 }
 typedef unsigned long long u64;
 extern "C" void BSScript_Container_dtor(void* p, void* old);
-extern "C" void BSTScatterTable_Clear_ae2e0(void* p);
-extern "C" void ScrapHeap_Deallocate(ScrapHeap* heap, void* p);
+extern "C" void BSTScatterTable_Clear_ae2e0(void* p) throw(...);
+extern "C" void ScrapHeap_Deallocate(ScrapHeap* heap, void* p) throw(...);
 namespace {
 // Struct_1414ab550_map: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1414ab550_map {
@@ -135,26 +135,46 @@ struct MemoryManager;
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
 extern "C" void* MemoryManager_GetThreadScrapHeap_e3f00(void* out);
 
+namespace {
+struct ContainerPointer {
+    void* object;
+    __forceinline void Reset() {
+        void* old = object;
+        object = nullptr;
+        if (old)
+            BSScript_Container_dtor(this, old);  // known name: ~Container
+    }
+};
+// a table in scrap heap memory; the heap's address stands in front of it
+struct ScrapTable {
+    unsigned char _pad_0[0x8];
+    unsigned char table[0x8];  // 08
+    __forceinline ~ScrapTable() { BSTScatterTable_Clear_ae2e0(table); }
+    static __forceinline void operator delete(void* object) {
+        void* block = static_cast<char*>(object) - sizeof(ScrapHeap*);
+        ScrapHeap* heap = *static_cast<ScrapHeap**>(block);
+        ScrapHeap_Deallocate(heap, block);
+    }
+};
+struct ScrapTablePointer {
+    ScrapTable* object;
+    __forceinline void Reset() {
+        ScrapTable* old = object;
+        object = nullptr;
+        if (old)
+            delete old;
+    }
+};
+}
+
 // sub_1414ab2f0  name: BSScript::Internal::WritableStringTable::Clear  // src: FO4_PDB (?Clear@WritableStringTable@Internal@BSScript@@QEAAXXZ, matched within its source file (tools: small pool), confidence: medium: score 11.5, gap 4.4)
 // sub_1414ab2f0: clear two owned slots; release first via sub_1414ae630, second via sub_1414ae2e0 + sub_140cdfc60.
-void BSScript__Internal__WritableStringTable::Clear() {
+// body: MUDCRAB (bsscript/ScrapTableOwner_14ab2f0.cpp)
+void BSScript__Internal__WritableStringTable::Clear() throw(...) {
     SKD_FN(1414ab2f0);
-    u64* self /* src: GUESS (low) */ = (u64*)this;
-    try {
-        u64 first = *self;  // src: GUESS (medium) (value read from slot 0 before clearing)
-        *self = 0;
-        if (first)
-            BSScript_Container_dtor(self, (void*)first);  // known name: ~Container
-        Struct_1414ab2f0_second* second = (Struct_1414ab2f0_second*)self[1];  // src: GUESS (medium) (value read from slot 1, owns a block with header at -8)
-        self[1] = 0;
-        if (second) {
-            // The block header sits 8 bytes before the payload that is handed to sub_1414ae2e0.
-            BSTScatterTable_Clear_ae2e0(&second->unk08);  // known name: BSTScatterTable::Clear
-            ScrapHeap_Deallocate((ScrapHeap*)*(char**)((char*)second - 8), (char*)second - 8);  // known name: ScrapHeap::Deallocate
-        }
-    } catch (...) {
-        throw;
-    }
+    // the string container first, then the table
+    ((ContainerPointer*)this)->Reset();
+    ((ScrapTablePointer*)((u64*)this + 1))->Reset();
 }
 
 // sub_1414ab550  name: BSScript::Internal::WritableStringTable::WriteString  // src: FO4_PDB (?WriteString@WritableStringTable@Internal@BSScript@@QEBA_NAEAVBSStorage@@AEBVBSFixedString@@@Z, matched within its source file (tools: small pool), confidence: medium: score 10.6, gap 5.1)

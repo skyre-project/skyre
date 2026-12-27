@@ -44,7 +44,7 @@ namespace {
 // Struct_140526190_outer: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140526190_outer {
     unsigned char _pad_0[0x68];
-    int unk68;  // 68
+    unsigned unk68;  // 68
 };
 static_assert(sizeof(Struct_140526190_outer) == 0x6C, "Struct_140526190_outer layout");
 }
@@ -358,7 +358,7 @@ void BGSWaterCollisionManager__bhkPlaceableWater::Update(float timeStep /* src: 
     BGSWaterCollisionManager__bhkPlaceableWater* outer = reinterpret_cast<BGSWaterCollisionManager__bhkPlaceableWater*>(reinterpret_cast<char*>(this) - 0x20);
     BGSWaterCollisionManager__BGSWaterUpdateI* self = (BGSWaterCollisionManager__BGSWaterUpdateI*)this;
     // Pair update runs only when either guard field at +0x48 or +0x20 is nonzero.
-    if ((((Struct_140526190_outer*)outer)->unk68) != 0 || (int)self->unk10.size != 0)
+    if ((((Struct_140526190_outer*)outer)->unk68) > 0 || (int)self->unk10.size != 0)
         BGSWaterCollisionManager_BGSWaterUpdateI_CheckCollidablePenetrations(self, ((Struct_140526190_self*)self)->unk40);
     BGSWaterCollisionManager_ProcessWaterCollisions(self, timeStep);
 }

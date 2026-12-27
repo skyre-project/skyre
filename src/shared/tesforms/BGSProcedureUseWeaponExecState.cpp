@@ -213,8 +213,7 @@ void BGSProcedureUseWeaponExecState::RecycleChildren() {
     void* obj1 = this->location;  // src: GUESS (medium)
     if (obj1) {
         Opaque_140493980_key1* key1 = (Opaque_140493980_key1*)(*(void* (**)(void*))(*(char**)obj1 + 0x98))(obj1);  // src: GUESS (medium)
-        Opaque_140493980_mgr1* mgr1 = (Opaque_140493980_mgr1*)sub_140449860();  // src: GUESS (low)
-        unsigned long long res1 = sub_140461a70((char*)mgr1, (unsigned long long*)key1);  // src: GUESS (low)
+        unsigned long long res1 = sub_140461a70((char*)sub_140449860(), (unsigned long long*)key1);  // src: GUESS (low)
         if (res1)
             (*(void (**)(void*, void*))(*(char**)res1 + 0x10))((void*)res1, obj1);
     }
@@ -223,8 +222,7 @@ void BGSProcedureUseWeaponExecState::RecycleChildren() {
     this->location = 0;
     if (obj2) {
         Opaque_140493980_key2* key2 = (Opaque_140493980_key2*)(*(void* (**)(void*))(*(char**)obj2 + 0x98))(obj2);  // src: GUESS (medium)
-        Opaque_140493980_mgr2* mgr2 = (Opaque_140493980_mgr2*)sub_140449860();  // src: GUESS (low)
-        unsigned long long res2 = sub_140461a70((char*)mgr2, (unsigned long long*)key2);  // src: GUESS (low)
+        unsigned long long res2 = sub_140461a70((char*)sub_140449860(), (unsigned long long*)key2);  // src: GUESS (low)
         if (res2)
             (*(void (**)(void*, void*))(*(char**)res2 + 0x10))((void*)res2, obj2);
     }
@@ -233,8 +231,7 @@ void BGSProcedureUseWeaponExecState::RecycleChildren() {
     this->targetLocation = 0;
     if (obj3) {
         Opaque_140493980_key3* key3 = (Opaque_140493980_key3*)(*(void* (**)(void*))(*(char**)obj3 + 0x28))(obj3);  // src: GUESS (medium)
-        Opaque_140493980_mgr3* mgr3 = (Opaque_140493980_mgr3*)sub_14045adc0();  // src: GUESS (low)
-        u64 res3 = BSTScatterTable_Lookup_5d070((char*)mgr3, (u64*)key3);  // src: GUESS (low)
+        u64 res3 = BSTScatterTable_Lookup_5d070((char*)sub_14045adc0(), (u64*)key3);  // src: GUESS (low)
         if (res3)
             (*(void (**)(void*, void*))(*(char**)res3 + 0x10))((void*)res3, obj3);
     }

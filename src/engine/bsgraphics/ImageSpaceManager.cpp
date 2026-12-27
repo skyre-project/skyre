@@ -871,7 +871,7 @@ struct Struct_1414edb70_container {
 static_assert(sizeof(Struct_1414edb70_container) == 0x18, "Struct_1414edb70_container layout");
 }
 extern "C" long long ReleaseRefCountedSlot_54ed0(void* a1);  // 141554ed0
-extern "C" void sub_141554f40(void* self, int a2);
+extern "C" void sub_141554f40(void* self, int a2) throw(...);
 extern "C" __m128i DAT_141b3d490;
 namespace {
 struct TagScope_1414ee1c0 {
@@ -1064,7 +1064,7 @@ struct Entry {
 };
 }
 struct NiSourceTexture;
-extern "C" void BSTSmartPointer_Assign_54fe0(void* dst /* src: GUESS (low) */, NiSourceTexture* value /* src: GUESS (low) */);  // 141554fe0
+extern "C" void BSTSmartPointer_Assign_54fe0(void* dst /* src: GUESS (low) */, NiSourceTexture* value /* src: GUESS (low) */) throw(...);  // 141554fe0
 // 141554fe0
 namespace {
 struct TagScope_1414ee590 {
@@ -1079,10 +1079,13 @@ struct TagScope_1414ee590 {
 
 struct Entry_1414ee590 {
     volatile long* p;
-    __m128i xmm;
+    char data[16];  // not 16-byte aligned
     char flag;
 
-    __forceinline Entry_1414ee590() : p(nullptr), xmm(kMask_F000), flag(0) {}
+    __forceinline Entry_1414ee590() : p(nullptr) {
+        _mm_storeu_si128((__m128i*)data, kMask_F000);
+        flag = 0;
+    }
     __forceinline ~Entry_1414ee590() {
         ((long long (*)(void* slot /* src: GUESS (medium) */))ReleaseRefCountedSlot_54ed0)(&p);
     }
@@ -1847,6 +1850,7 @@ void ImageSpaceManager::BindSlotsAndInvokeTarget(ImageSpaceEffect* target /* src
 
 // sub_1414ee590  name: ImageSpaceManager::BSGraphics_BindTargetAndRender  // src: GUESS (confidence: low) (indexes self+0x28 table for a target, binds two slots, calls vtable+8, unbinds; caller is UI code)
 // Looks up a target object by index, binds two temporary entries (pointer and int), and invokes virtual method +0x8.
+// body: MUDCRAB (unmapped/support/FreeFunction_14ee870.cpp)
 void ImageSpaceManager::BSGraphics_BindTargetAndRender(unsigned int index /* src: GUESS (medium) */, NiSourceTexture* value /* src: GUESS (low) */, int flag /* src: GUESS (low) */, __int64 extra /* src: GUESS (low) */) {
     SKD_FN(1414ee590);
     Struct_14043c9d0* self /* src: GUESS (medium) */ = (Struct_14043c9d0*)this;
@@ -1860,7 +1864,7 @@ void ImageSpaceManager::BSGraphics_BindTargetAndRender(unsigned int index /* src
     if (target) {
         target->SetEffectTexture(0, reinterpret_cast<char*>(&e0), 0);
         target->SetEffectTexture(1, reinterpret_cast<char*>(&e1), 0);
-        __int64 ctx = *reinterpret_cast<__int64*>((char*)self + (self->unk58 ? 0x50 : 0x48));  // src: GUESS (low)
+        __int64 ctx = *reinterpret_cast<__int64*>((char*)self + (self->unk58 == 0 ? 0x48 : 0x50));  // src: GUESS (low)
         target->Render((BSTriShape*)ctx, (ImageSpaceEffectParam*)extra);
         target->SetEffectTexture(0, nullptr, 0);
         target->SetEffectTexture(1, nullptr, 0);

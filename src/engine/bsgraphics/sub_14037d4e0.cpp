@@ -7,13 +7,10 @@ extern "C" char DAT_14184089c[];
 extern "C" char DAT_1418437e8[];
 extern "C" void* DAT_1431dfb70;
 
-extern "C" char sub_14037d4e0() {
-    const char* label = str_OFF;  // src: GUESS (low)
-    char toggled = (g_ToggleHDR_Execute_flag == 0);  // src: GUESS (medium)
+// body: MUDCRAB (unmapped/support/FreeFunction_37d4e0.cpp)
+extern "C" bool sub_14037d4e0() {
+    bool toggled = !g_ToggleHDR_Execute_flag;  // src: GUESS (medium)
     g_ToggleHDR_Execute_flag = toggled;
-    // pick the alternate string when the flag was just turned on
-    if (toggled)
-        label = str_ON;
-    ConsoleLog_PrintLine(g_pConsoleLog, str_HDRS, label);
-    return 1;
+    ConsoleLog_PrintLine(g_pConsoleLog, str_HDRS, toggled ? str_ON : str_OFF);
+    return true;
 }

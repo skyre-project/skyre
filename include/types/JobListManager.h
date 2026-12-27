@@ -15,7 +15,7 @@ struct JobListManager {
     static SKD_METHOD int TESAnimations();              // sub_1406e4f20
     static SKD_METHOD int RagdollAnim();                // sub_1406e53f0
     static SKD_METHOD long long Garbage();              // sub_1406e59c0
-    static SKD_METHOD __int64 PathUpdates();            // sub_1406e5ab0
+    __declspec(noinline) void PathUpdates() throw(...);            // sub_1406e5ab0
     static SKD_METHOD long long AvoidanceManager();     // sub_1406e5b70
     static SKD_METHOD void IO();                        // sub_1406e5c00
     static SKD_METHOD void SkyUD(Opaque_1406e5d20_unusedArg* /*unused rcx*/, void* a2__p); // sub_1406e5d20

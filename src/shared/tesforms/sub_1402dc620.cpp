@@ -47,7 +47,7 @@ struct GarbageCollector;
 struct TESObjectREFR;
 extern "C" bool TESObjectREFR_GetRefPersists(char* a);  // 1402e4ac0
 extern "C" void BSReadWriteLock_LockForWrite(volatile unsigned long* lock);  // 140ce32d0: name: BSReadWriteLock::LockForWrite
-extern "C" void BSReadWriteLock_UnlockForWrite(char* lock);  // 140ce3520: name: BSReadWriteLock::UnlockForWrite
+extern "C" void BSReadWriteLock_UnlockForWrite(char* lock) throw(...);  // 140ce3520: name: BSReadWriteLock::UnlockForWrite
 
 extern "C" long long DAT_1431df300;
 extern "C" char* DAT_14219ded8;
@@ -60,41 +60,22 @@ extern "C" unsigned DAT_1421a426c;
 namespace {
 struct LockGuard {
     char* lock;
-    LockGuard(char* l) : lock(l) {}
+    LockGuard(char* l) : lock(l) { BSReadWriteLock_LockForWrite((volatile unsigned long*)l); }
     __forceinline ~LockGuard() { BSReadWriteLock_UnlockForWrite(lock); }
 };
 }
 
-extern "C" long long sub_1402dc620(s64* owner /* src: GUESS (low) */, s64* slotRef /* src: GUESS (low) */, Struct_1402dc620_outFlag* outFlag /* src: GUESS (low) */) {
-    outFlag->unk00 = 1;
-    TESObjectREFR* target = (TESObjectREFR*)*slotRef;  // src: GUESS (medium)
-    if (!target)
-        return 1;
-    if ((long long)target == TESObjectREFR_pPlayerRefr) {
-        target->SetParentCell(nullptr);
-        return 1;
-    }
-    bool cacheMiss = false;  // src: GUESS (medium)
-    if (TESObjectCELL_GetPersistentCell((char*)(*owner)) && g_pTESDataHandler)
-        cacheMiss = (TESDataHandler_GetClearingData(g_pTESDataHandler) == 0);
-    if (!TESObjectREFR_GetRefPersists((char*)(*slotRef)) || (((unsigned char*)(*owner))[0x40] & 1) || cacheMiss) {
-        ((TESObjectREFR*)(*slotRef))->SetParentCell(nullptr);
-        g_pGarbageCollector->Add((TESObjectREFR*)*slotRef, 0);
-        return 1;
-    }
-    if (!TESObjectCELL_GetPersistentCell((char*)(*owner))) {
-        ((TESObjectREFR*)(*slotRef))->SetParentCell(nullptr);
-        return 1;
-    }
-    Opaque_1402dc620_outPtr* outPtr = 0;  // src: GUESS (low)
-    unsigned* entryFlags = ((TESObjectREFR*)*slotRef)->GetHandle((unsigned*)&outPtr);  // src: GUESS (medium)
-    if (!*entryFlags)
-        return 1;
-    char* tableLock = BSPointerHandleManager_5_HandleManagerLock;  // src: GUESS (medium)
-    BSReadWriteLock_LockForWrite((volatile unsigned long*)tableLock);
-    LockGuard guard(tableLock);  // src: GUESS (low)
-    unsigned slotIndex = *entryFlags & 0xFFFFF;  // src: GUESS (medium)
-    unsigned ownerBits = *entryFlags & 0x3F00000;  // src: GUESS (low)
+static __forceinline void SetNextFree(unsigned int& bits, unsigned int next) {
+    bits &= 0xFFF00000;
+    bits |= next & 0xFFFFF;
+}
+// releases the handle of a reference and puts its table entry at the end of the free list
+static __forceinline void FreeHandle(const unsigned int& handle) {
+    if (!handle)
+        return;
+    LockGuard guard(BSPointerHandleManager_5_HandleManagerLock);  // src: GUESS (low)
+    unsigned slotIndex = handle & 0xFFFFF;  // src: GUESS (medium)
+    unsigned ownerBits = handle & 0x3F00000;  // src: GUESS (low)
     Struct_1402dc620_slot* slot = (Struct_1402dc620_slot*)&((Struct_BSPointerHandleManager_5_HandleEntries_el*)BSPointerHandleManager_5_HandleEntries)[(size_t)slotIndex];  // src: GUESS (medium)
     unsigned slotWord = slot->unk00;  // src: GUESS (medium)
     if ((slotWord & 0x4000000) != 0 && (slotWord & 0x3F00000) == ownerBits) {
@@ -107,19 +88,40 @@ extern "C" long long sub_1402dc620(s64* owner /* src: GUESS (low) */, s64* slotR
             if (((prevCount - 1) & 0x3FF) == 0)
                 refCounted->DeleteThis();
         }
-        unsigned newIndex;  // src: GUESS (low)
-        if (g_BSPointerHandleManager_GetHandle_int_2 == 0xFFFFFFFF) {
+        if (*(const volatile unsigned*)&g_BSPointerHandleManager_GetHandle_int_2 == 0xFFFFFFFF) {  // read atomically
             g_BSPointerHandleManager_GetHandle_int = slotIndex;
-            newIndex = slotIndex & 0xFFFFF;
         } else {
-            unsigned* prevSlot = (unsigned*)&((Struct_BSPointerHandleManager_5_HandleEntries_el*)BSPointerHandleManager_5_HandleEntries)[(size_t)g_BSPointerHandleManager_GetHandle_int_2];  // src: GUESS (medium)
-            newIndex = slotIndex & 0xFFFFF;
-            *prevSlot &= 0xFFF00000;
-            *prevSlot |= newIndex;
+            unsigned* prevSlot = (unsigned*)&((Struct_BSPointerHandleManager_5_HandleEntries_el*)BSPointerHandleManager_5_HandleEntries)[(size_t)*(const volatile unsigned*)&g_BSPointerHandleManager_GetHandle_int_2];  // src: GUESS (medium)
+            SetNextFree(*prevSlot, slotIndex);
         }
-        slot->unk00 &= 0xFFF00000;
-        slot->unk00 |= newIndex;
+        SetNextFree(slot->unk00, slotIndex);
         g_BSPointerHandleManager_GetHandle_int_2 = slotIndex;
+    }
+}
+
+// body: MUDCRAB (unmapped/support/TESObjectCELL_2dc620.cpp)
+extern "C" unsigned int sub_1402dc620(s64* owner /* src: GUESS (low) */, s64* slotRef /* src: GUESS (low) */, Struct_1402dc620_outFlag* outFlag /* src: GUESS (low) */) throw(...) {
+    outFlag->unk00 = 1;
+    TESObjectREFR*& ref = *(TESObjectREFR**)slotRef;  // src: GUESS (medium)
+    if (ref) {
+        if ((long long)ref != TESObjectREFR_pPlayerRefr) {
+            bool keep = false;  // src: GUESS (medium)
+            if (TESObjectCELL_GetPersistentCell((char*)(*owner)) && g_pTESDataHandler && !((bool (*)(char*))TESDataHandler_GetClearingData)(g_pTESDataHandler))
+                keep = true;
+            if (TESObjectREFR_GetRefPersists((char*)ref) && !(((unsigned char*)(*owner))[0x40] & 1) && !keep) {
+                if (TESObjectCELL_GetPersistentCell((char*)(*owner))) {
+                    unsigned handle;
+                    FreeHandle(*ref->GetHandle(&handle));
+                } else {
+                    ref->SetParentCell(nullptr);
+                }
+            } else {
+                ref->SetParentCell(nullptr);
+                g_pGarbageCollector->Add(ref, 0);
+            }
+        } else {
+            ref->SetParentCell(nullptr);
+        }
     }
     return 1;
 }

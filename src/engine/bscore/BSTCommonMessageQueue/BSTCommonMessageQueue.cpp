@@ -449,18 +449,27 @@ BSTCommonMessageQueue* BSTCommonMessageQueue::DeletingDtor_SuspendedStack(unsign
     return this;  // src: GUESS (low)
 }
 
+// The lock word at +0x08 lets one thread at a time into the virtual call.
+static __forceinline bool TryLockQueue(BSTCommonMessageQueue* queue) {
+    return _InterlockedCompareExchange((volatile long*)&queue->lock, 1, 0) == 0;
+}
+static __forceinline void UnlockQueue(BSTCommonMessageQueue* queue) {
+    _InterlockedCompareExchange((volatile long*)&queue->lock, 0, 1);
+}
+
 // sub_1414cabc0  name: BSTCommonMessageQueue<BSScript::Internal::FunctionMessage>::Pop  // src: FO4_PDB (BSTCommonMessageQueue<BSScript::Internal::FunctionMessage>::Pop, vtable sim 0.96)
 // sub_1414cabc0: spin-lock acquire at this+8, virtual call [vtbl+0x30](this) under mfence, release, return its bool.
-unsigned int BSTCommonMessageQueue::Pop_FunctionMessage(void* out /* src: GUESS (low) */) {
+// body: MUDCRAB (unmapped/support/Guarded14cabc0.cpp)
+bool BSTCommonMessageQueue::Pop_FunctionMessage(void* out /* src: GUESS (low) */) {
     SKD_FN(1414cabc0);  // out (rdx) passes through to PopInternal: retail never loads rdx
-    volatile long* spinLock = (volatile long*)&this->lock;  // src: GUESS (medium) lock word at +0x08
-    while (_InterlockedCompareExchange(spinLock, 1, 0)) {
-    }
+    bool locked = false;
+    while (!locked)
+        locked = TryLockQueue(this);
     _mm_mfence();
     bool popResult = this->PopInternal(out);  // src: GUESS (medium) virtual pop result
     _mm_mfence();
-    _InterlockedCompareExchange(spinLock, 0, 1);
-    return (unsigned int)(bool)(popResult);
+    UnlockQueue(this);
+    return popResult;
 }
 
 // sub_1414cac10  name: BSTCommonMessageQueue<BSScript::Internal::SuspendedStack>::Pop  // src: LE_MAP (by vtable slot, confidence: high: slot 0x3 of BSTMessageQueue<BSScript::Internal::SuspendedStack>; the LE vtable of the class has the same number of slots and this function there)
@@ -506,17 +515,19 @@ unsigned int BSTCommonMessageQueue::Push_SuspendedStack(void* msg /* src: GUESS 
 }
 
 // sub_1414cd890  name: BSTCommonMessageQueue<BSScript::Internal::FunctionMessage>::TryPop  // src: FO4_PDB (BSTCommonMessageQueue<BSScript::Internal::FunctionMessage>::TryPop, vtable sim 0.96)
-unsigned int BSTCommonMessageQueue::TryPop_FunctionMessage(void* msg /* src: GUESS (medium) */) {
+// body: MUDCRAB (unmapped/support/Guarded14cd890.cpp)
+bool BSTCommonMessageQueue::TryPop_FunctionMessage(void* msg /* src: GUESS (medium) */) {
     SKD_FN(1414cd890);  // msg (rdx) passes through to the vfunc: retail never loads rdx
-    volatile long* busyFlag = (volatile long*)(&this->lock);  // src: GUESS (medium) re-entrancy guard at +8
-    char handlerResult;  // src: GUESS (medium) result of the vfunc at slot 6 (PopInternal in the header)
-    if (_InterlockedCompareExchange(busyFlag, 1, 0))
-        return 0;
-    _mm_mfence();
-    handlerResult = this->PopInternal(msg);
-    _mm_mfence();
-    _InterlockedCompareExchange((volatile long*)(&this->lock), 0, 1);
-    return (unsigned int)(unsigned char)(handlerResult);
+    volatile long* const busyFlag = (volatile long*)(&this->lock);  // src: GUESS (medium) re-entrancy guard at +8
+    bool result = false;
+    const bool locked = _InterlockedCompareExchange(busyFlag, 1, 0) == 0;
+    if (locked) {
+        _mm_mfence();
+        result = this->PopInternal(msg);
+        _mm_mfence();
+        _InterlockedCompareExchange(busyFlag, 0, 1);
+    }
+    return result;
 }
 
 // sub_1414cd8f0  name: BSTCommonMessageQueue<BSScript::Internal::SuspendedStack>::TryPop  // src: LE_MAP (by vtable slot, confidence: high: slot 0x4 of BSTMessageQueue<BSScript::Internal::SuspendedStack>; the LE vtable of the same class and base has the same number of slots (7) and this function there)
@@ -536,18 +547,18 @@ unsigned int BSTCommonMessageQueue::TryPop_SuspendedStack(void* msg /* src: GUES
 // sub_1414cd950  name: BSTCommonMessageQueue<BSScript::Internal::FunctionMessage>::TryPush  // src: FO4_PDB (BSTCommonMessageQueue<BSScript::Internal::FunctionMessage>::TryPush, vtable sim 0.96)
 // sub_1414cd950: cloned from sub_140630940 (same instruction shape; address references re-pointed by shapeclone.py)
 // sub_1414cd950: CAS-guarded reentrancy flag around virtual call vtbl[0x28]; returns its char result or 0 if already held.
-unsigned int BSTCommonMessageQueue::TryPush_FunctionMessage(void* msg /* src: GUESS (low) */) {
+// body: MUDCRAB (unmapped/support/Guarded14cd950.cpp)
+bool BSTCommonMessageQueue::TryPush_FunctionMessage(void* msg /* src: GUESS (low) */) {
     SKD_FN(1414cd950);  // msg (rdx) passes through to the vfunc: retail never loads rdx
-    char result;  // src: GUESS (medium)
-    // The lock word at +0x08 (this+2 longs) is the reentrancy guard; a nonzero CAS result means it is already held.
-    if (_InterlockedCompareExchange((volatile long*)&this->lock, 1, 0))
-        return 0;
-    _mm_mfence();
-    // vtbl slot 0x28 (index 5 in BSTCommonMessageQueue_vtbl); called through the raw pointer to keep the char return.
-    result = this->PushInternal(msg);
-    _mm_mfence();
-    _InterlockedCompareExchange((volatile long*)&this->lock, 0, 1);
-    return (unsigned int)(unsigned char)(result);
+    bool result = false;
+    bool locked = TryLockQueue(this);
+    if (locked) {
+        _mm_mfence();
+        result = this->PushInternal(msg);
+        _mm_mfence();
+        UnlockQueue(this);
+    }
+    return result;
 }
 
 // sub_1414cd9b0  name: BSTCommonMessageQueue<BSScript::Internal::SuspendedStack>::TryPush  // src: LE_MAP (by vtable slot, confidence: high: slot 0x2 of BSTMessageQueue<BSScript::Internal::SuspendedStack>; the LE vtable of the class has the same number of slots and this function there)

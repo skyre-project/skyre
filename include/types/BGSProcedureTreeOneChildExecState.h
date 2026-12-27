@@ -56,7 +56,7 @@ struct BGSProcedureTreeOneChildExecState : public IProcedureTreeExecState {
     SKD_METHOD void ResetChild();                       // sub_14045b070
     SKD_METHOD void SetChildState(unsigned long long apChildState /* name src: FO4_PDB */, unsigned long long** arContext /* name src: FO4_PDB */);  // sub_14048b140
     SKD_METHOD void SaveGame(BGSSaveGameBuffer* apSaveGameBuffer /* name src: FO4_PDB */, CustomActorPackageData* apCustomData /* name src: FO4_PDB */);  // sub_14048b1e0
-    SKD_METHOD void LoadGame(BGSLoadGameBuffer* buf /* src: GUESS (medium) */, CustomActorPackageData* extra /* src: GUESS (low) */);  // sub_14048b260
+    __declspec(noinline) void LoadGame(BGSLoadGameBuffer* buf /* src: GUESS (medium) */, CustomActorPackageData* extra /* src: GUESS (low) */);  // sub_14048b260
     SKD_METHOD void* GetDialogueTopicSelection_14045ac20(); // sub_14045ac20
     SKD_METHOD uint64_t GetHoldPositionLocation_14045ace0(); // sub_14045ace0
 };

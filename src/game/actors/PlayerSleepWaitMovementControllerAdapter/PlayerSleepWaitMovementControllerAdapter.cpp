@@ -12,7 +12,7 @@ struct Opaque_140650e90_functor;
 
 // Opaque_140650f70_functor: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140650f70_functor;
-extern "C" void ProcessLists_ForEachMovementController(void* a, void** b);  // 1407881b0
+extern "C" void ProcessLists_ForEachMovementController(void* a, void** b) throw(...);  // 1407881b0
 extern "C" void IMovementControllerNPCFunctor_dtor(void** a);  // 14077a070
 extern "C" char DAT_14190f9d0[];
 extern "C" ProcessLists* DAT_14219e570;
@@ -74,28 +74,31 @@ BSEventNotifyControl PlayerSleepWaitMovementControllerAdapter::ProcessEvent_1406
     return BSEventNotifyControl::kContinue;
 }
 
+// the functor on the stack: its vtable alone, put back before the base destructor runs
+struct SwitchToUnloadedSetControllerFunctor {
+    void* vtbl;
+    __forceinline SwitchToUnloadedSetControllerFunctor() : vtbl(PlayerSleepWaitMovementControllerAdapter_SwitchToUnloadedSetControllerFunctor_vftable) {}
+    __forceinline ~SwitchToUnloadedSetControllerFunctor() {
+        vtbl = PlayerSleepWaitMovementControllerAdapter_SwitchToUnloadedSetControllerFunctor_vftable;
+        IMovementControllerNPCFunctor_dtor(&vtbl);
+    }
+};
+
 // sub_140650f70  name: PlayerSleepWaitMovementControllerAdapter::ProcessEvent  // src: LE_MAP (?ProcessEvent@PlayerSleepWaitMovementControllerAdapter@@UAE?AW4NotifyControl@BSEvent@@ABUPositionPlayerEvent@@PAV?$BSTEventSource@UPositionPlayerEvent@@@@@Z, matched by vtable slot 0x1 of PlayerSleepWaitMovementControllerAdapter (+0x20))
 // sub_140650f70: dispatch on *a2 (1 = set unloaded-controller functor, 2 = call sub_140664190(a1-0x20)); returns 0.
+// body: MUDCRAB (unmapped/support/FreeFunction_650f70.cpp)
 BSEventNotifyControl PlayerSleepWaitMovementControllerAdapter::ProcessEvent(PositionPlayerEvent* eventCode /* src: GUESS (medium) */) {
     SKD_FN(140650f70);
-    BSTEventSink* self /* src: GUESS (low) */ = (BSTEventSink*)this;
-    try {
-        int code = *((int*)eventCode);  // src: GUESS (high)
-        if (code == 1) {
-            // Install the unloaded-controller functor into the global holder, then reset the local copy.
-            Opaque_140650f70_functor* functor = (Opaque_140650f70_functor*)PlayerSleepWaitMovementControllerAdapter_SwitchToUnloadedSetControllerFunctor_vftable;  // src: GUESS (medium)
-            ProcessLists_ForEachMovementController(ProcessLists_pInstance, (void**)&functor);
-            functor = (Opaque_140650f70_functor*)PlayerSleepWaitMovementControllerAdapter_SwitchToUnloadedSetControllerFunctor_vftable;
-            IMovementControllerNPCFunctor_dtor((void**)&functor);
-            return BSEventNotifyControl::kContinue;
-        }
-        if (code == 2)
-            // Recover the adapter from the sub-object pointer (-0x20) and forward it to ForEachSwitchToLoadedSetController.
-            PlayerSleepWaitMovementControllerAdapter_SwitchToLoadedSet((void*)((__int64)self - 0x20));
-        return BSEventNotifyControl::kContinue;
-    } catch (...) {
-        throw;
+    const int code = *((int*)eventCode);  // src: GUESS (high)
+    if (code == 1) {
+        // Run the unloaded-controller functor over all movement controllers.
+        SwitchToUnloadedSetControllerFunctor functor;
+        ProcessLists_ForEachMovementController(ProcessLists_pInstance, &functor.vtbl);
+    } else if (code == 2) {
+        // Recover the adapter from the sub-object pointer (-0x20) and forward it to ForEachSwitchToLoadedSetController.
+        PlayerSleepWaitMovementControllerAdapter_SwitchToLoadedSet((char*)this - 0x20);
     }
+    return BSEventNotifyControl::kContinue;
 }
 
 // sub_140650fe0  name: PlayerSleepWaitMovementControllerAdapter::`scalar deleting destructor'  // src: LE_MAP (??_GPlayerSleepWaitMovementControllerAdapter@@UAEPAXI@Z, matched by vtable slot 0x0 of PlayerSleepWaitMovementControllerAdapter)

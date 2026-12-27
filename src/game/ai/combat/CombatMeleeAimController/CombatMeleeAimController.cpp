@@ -293,45 +293,44 @@ unsigned int CombatMeleeAimController::CheckAim(NiPoint3* arLocation /* name src
     return result;
 }
 
+__forceinline NiRefObject::NiRefObject() {
+    _refCount = 0;
+    _InterlockedIncrement(&NiRefObject_ms_uiObjects);
+}
+__forceinline CombatAimController::CombatAimController(const CombatAimController& other) {
+    unk10 = other.unk10;
+    targetLocation.x = other.targetLocation.x;
+    targetLocation.y = other.targetLocation.y;
+    targetLocation.z = other.targetLocation.z;
+    combatController = other.combatController;
+    targetHandle = other.targetHandle;
+    priority = other.priority;
+    currentPriority = other.currentPriority;
+    ownerID = other.ownerID;
+    updateTimer = other.updateTimer;
+}
+__forceinline CombatTrackTargetAimController::CombatTrackTargetAimController(const CombatTrackTargetAimController& other) : CombatAimController(other) {
+    maxDistance = other.maxDistance;
+    trackLastSeen = other.trackLastSeen;
+}
+__forceinline CombatMeleeAimController::CombatMeleeAimController(const CombatMeleeAimController& other) : CombatTrackTargetAimController(other) {
+    minDistance = other.minDistance;
+}
+__forceinline void* CombatMeleeAimController::operator new(size_t bytes) {
+    if (*(int*)&MemoryManager_Instance_uiinitFence != 2)
+        MemoryManager_Instance_cbuffer.OneTimeInit((int*)&MemoryManager_Instance_uiinitFence);
+    return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, bytes, 0, false);
+}
+
 // sub_14080b440  name: CombatMeleeAimController::Clone  // src: LE_MAP (?Clone@CombatMeleeAimController@@UBEPAV1@XZ, matched by vtable slot 0x9 of CombatMeleeAimController)
 // sub_14080b440: allocate and clone a CombatTrackTargetAimController-family object from a1; returns the new object.
+// body: MUDCRAB (skyrim/ai/combat/CombatMeleeAimController_80b440.cpp)
 void* CombatMeleeAimController::Clone_14080b440() {
     SKD_FN(14080b440);
-    CombatMeleeAimController* obj;  // src: GUESS (medium)
-    // lazily initialise the memory manager once (state 2 == ready)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    CombatMeleeAimController* clone = (CombatMeleeAimController*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x58, 0, false);  // src: GUESS (medium)
-    obj = clone;
-    if (clone) {
-        clone->_refCount = 0;
-        *(void**)clone = NiRefObject_vftable;
-        _InterlockedIncrement(&NiRefObject_ms_uiObjects);
-        // vtable is rewritten several times: the final value is set per sub-object
-        *(void**)clone = CombatAimController_vftable;
-        clone->unk10 = this->unk10;
-        clone->targetLocation.x = this->targetLocation.x;
-        clone->targetLocation.y = this->targetLocation.y;
-        clone->targetLocation.z = this->targetLocation.z;
-        clone->combatController = this->combatController;
-        clone->targetHandle = this->targetHandle;
-        clone->priority = (unsigned)this->priority;
-        clone->currentPriority = (unsigned)this->currentPriority;
-        clone->ownerID = (unsigned)this->ownerID;
-        double unk40Value = *(double*)&this->updateTimer.startTime;  // src: GUESS (low)
-        *(void**)clone = CombatTrackTargetAimController_vftable;
-        *(double*)&clone->updateTimer.startTime = unk40Value;
-        clone->maxDistance = this->maxDistance;
-        clone->trackLastSeen = this->trackLastSeen;
-        *(void**)clone = CombatMeleeAimController_vftable;
-        clone->minDistance = this->minDistance;
-    } else {
-        obj = 0;
-    }
-    CombatController* ownedChild = obj->combatController;  // src: GUESS (low)
-    if (ownedChild)
-        ownedChild->AddAimController(obj);  // src: GUESS (low)
-    return obj;  // src: GUESS (low)
+    CombatMeleeAimController* clone = new CombatMeleeAimController(*this);
+    if (clone->combatController)
+        clone->combatController->AddAimController(clone);
+    return clone;
 }
 
 // sub_14080b550  name: CombatMeleeAimController::SaveGame  // src: LE_MAP (?SaveGame@CombatMeleeAimController@@UBEXPAVBGSSaveGameBuffer@@@Z, matched by vtable slot 0x3 of CombatMeleeAimController)

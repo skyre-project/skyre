@@ -186,21 +186,28 @@ int BSSystemFile::DoWriteAsync(void* apvBuffer__p, unsigned auiBytes /* name src
     return 7;
 }
 
+namespace {
+inline int QueryFileSize(HANDLE file, long long& size) {
+    LARGE_INTEGER fileSize;
+    if (GetFileSizeEx(file, &fileSize)) {
+        size = fileSize.QuadPart;
+        return 0;
+    }
+    size = 0;
+    return 7;
+}
+}
+
 // sub_140ec08f0  name: BSSystemFile::DoGetInfo  // src: FO4_PDB (BSSystemFile::DoGetInfo, Diaphora partial match (Local affinity, ratio 0.882), agrees with candidate rank 1)
 // sub_140ec08f0 -- stat the file handle at self+8 into out: +0 last-access, +8 last-write, +0x10 creation
 // FILETIMEs (GetFileTime) and +0x18 the file size (GetFileSizeEx; 0 if that fails). 0 on success, 7 on failure.
+// body: MUDCRAB (unmapped/support/FreeFunction_ec08f0.cpp)
 int BSSystemFile::DoGetInfo(void* out__p) {
     SKD_FN(140ec08f0);
     Struct_140ec01e0* self = (Struct_140ec01e0*)this;
     Struct_140ec08f0_out* out = (Struct_140ec08f0_out*)out__p;
-    if (GetFileTime((HANDLE)self->fileHandle, (LPFILETIME)&out->createTime, (LPFILETIME)out, (LPFILETIME)&out->unk08)) {
-        LARGE_INTEGER sz;  // src: GUESS (medium) file size from GetFileSizeEx
-        if (GetFileSizeEx((HANDLE)self->fileHandle, &sz)) {
-            out->fileSize = sz.QuadPart;
-            return 0;
-        }
-        out->fileSize = 0;
-    }
+    if (GetFileTime((HANDLE)self->fileHandle, (LPFILETIME)&out->createTime, (LPFILETIME)out, (LPFILETIME)&out->unk08))
+        return QueryFileSize((HANDLE)self->fileHandle, out->fileSize);
     return 7;
 }
 

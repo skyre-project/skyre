@@ -15,18 +15,16 @@ static_assert(sizeof(Struct_141499b90_pool) == 0x20, "Struct_141499b90_pool layo
 }
 extern "C" void AllocateFromScrapHeap(void* a, void* b);  // 140ce3f70
 
+// body: MUDCRAB (unmapped/support/Obj1499b90.cpp)
 extern "C" char* sub_141499b90(Struct_141499b90_pool* pool /* src: GUESS (medium) */) {
     Struct_1414991b0* node = (Struct_1414991b0*)pool->availNodes;  // src: GUESS (medium) freelist head
-    Struct_1414997e0* fresh;  // src: GUESS (medium) newly allocated node when freelist is empty
     if (node) {
         pool->availNodes = node->unk30;
-        node->unk30 = 0;
-        node->unk68 = 0;
-        return (char*)node;  // src: GUESS (low)
+    } else {
+        node = (Struct_1414991b0*)((char* (*)(char*, unsigned long long))AllocateFromScrapHeap)((char*)pool, 0x80);
+        pool->unk0C += 6;  // src: GUESS (low) usage counter bump on allocation
     }
-    fresh = (Struct_1414997e0*)((char* (*)(char*, char*))AllocateFromScrapHeap)((char*)pool, (char*)0x80);
-    pool->unk0C += 6;  // src: GUESS (low) usage counter bump on allocation
-    fresh->unk30 = 0;
-    fresh->unk68 = 0;
-    return (char*)fresh;  // src: GUESS (low)
+    node->unk30 = 0;
+    node->unk68 = 0;
+    return (char*)node;  // src: GUESS (low)
 }

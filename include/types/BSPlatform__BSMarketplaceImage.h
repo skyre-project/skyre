@@ -7,6 +7,7 @@
 // virtual slots are inherited, not repeated here.
 // inherit.py: bases at BSPlatform__BSBNETImage=0
 #pragma once
+#include <functional>
 #include <stddef.h>
 #include <stdint.h>
 #include "types/_nested.h"
@@ -23,7 +24,7 @@ struct BSPlatform__BSMarketplaceImage : public BSPlatform__BSBNETImage {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD __int64 MediaImageDownload(uint64_t payload /* src: GUESS (low) */, uint64_t payloadSize /* src: GUESS (low) */, void* doneCallback__p); // sub_1412ea910
-    SKD_METHOD void* sub_1412eac20(char* owner /* src: GUESS (low) */); // sub_1412eac20
+    __declspec(noinline) void* sub_1412eac20(std::function<void()> callback); // sub_1412eac20
     SKD_METHOD BSPlatform__BSMarketplaceImage* Destruct_1412ebfa0(char freeFlag /* src: GUESS (medium) */); // sub_1412ebfa0
     SKD_METHOD char MatchesMarketplaceImage(char* obj /* src: GUESS (low) */); // sub_1412ebc50
     SKD_METHOD bool ResetPathToDefault();               // sub_1412ec090

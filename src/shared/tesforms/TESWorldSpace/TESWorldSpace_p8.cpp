@@ -56,11 +56,14 @@ inline int gridOf_14030d9b0(float f /* src: GUESS (medium) */) {
 }
 extern "C" int DAT_142079eb0;
 namespace {
-inline int gridOf_14030da20(float f /* src: GUESS (medium) */) {
+inline float floorOf_14030da20(float f) {
     float fi = (float)(int)f;  // src: GUESS (medium) truncated toward zero
-    if (f - fi < 0.0f)
-        fi -= kFloat_1_copy10;
-    return (int)fi >> 12;
+    if (f - fi >= 0.0f)
+        return fi;
+    return fi - kFloat_1_copy10;
+}
+inline int gridOf_14030da20(float f /* src: GUESS (medium) */) {
+    return (int)floorOf_14030da20(f) >> 12;
 }
 inline int absi(int v /* src: GUESS (medium) */) { return v < 0 ? -v : v; }
 }
@@ -219,17 +222,18 @@ void TESWorldSpace::GetMaximumCellCoords(int* outX /* src: GUESS (high) */, int*
 // sub_14030da20 -- (self, float pos[2]): when flag 0x40 of the byte at +0xa0 is set, returns whether the
 // cell-grid coordinates floor(pos)>>12 lie within DAT_142079eb0/2 (arithmetic shift) of the signed
 // shorts at +0xa4 (x) and +0xa6 (y); otherwise returns 1.
+// body: MUDCRAB (unmapped/support/TESWorldSpace_30da20.cpp)
 char TESWorldSpace::IsCoordValidForFixedWorld(const float* pos /* src: GUESS (medium) */) {
     SKD_FN(14030da20);
-    if (!(this->flags & 0x40))
-        return 1;
-    int gx = gridOf_14030da20(pos[0]);  // src: GUESS (medium) grid x
-    // half-extent of the window; header's fixedCenter is an untyped byte array (ShortPoint), so raw short reads stay
-    int half = uGridsToLoad_General >> 1;  // src: GUESS (medium) half window size
-    if (absi(gx - *(short*)&this->fixedCenter) > half)
-        return 0;
-    int gy = gridOf_14030da20(pos[1]);  // src: GUESS (medium) grid y
-    return absi(gy - ((Struct_14030da20_this*)this)->unkA6) <= half;
+    bool valid = true;
+    if (this->flags & 0x40) {
+        const int gx = gridOf_14030da20(pos[0]);  // src: GUESS (medium) grid x
+        const int gy = gridOf_14030da20(pos[1]);  // src: GUESS (medium) grid y
+        const int half = (int)uGridsToLoad_General >> 1;  // src: GUESS (medium) half window size
+        const short* center = (const short*)&this->fixedCenter;  // a ShortPoint in the header's 4 bytes
+        valid = abs(gx - center[0]) <= half && abs(gy - center[1]) <= half;
+    }
+    return valid;
 }
 
 // sub_140311fb0  name: TESWorldSpace::LoadLowResMaxHeightData  // src: FO4_PDB (TESWorldSpace::LoadLowResMaxHeightData, Diaphora partial match (Same rare constant, ratio 0.435) below 0.7, agrees with candidate rank 1+Haiku, and the LE name triangle closes (SE -> LE -> FO4 by Bethesda name))

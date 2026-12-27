@@ -35,7 +35,8 @@ extern "C" void* DAT_143220a78;
 
 // sub_14060f130  name: JobListManager::ServingThread::`scalar deleting destructor'  // src: GUESS (confidence: high) (by vtable slot: slot 0x0 of BSThread; 4 of 4 other functions with a known name in this slot have it)
 // sub_14060f130: object teardown; sets vtbl, closes two handles, clears global, runs base dtor, optionally frees (size 0x78).
-JobListManager__ServingThread* JobListManager__ServingThread::Destruct_14060f130(char freeFlag /* src: GUESS (medium) */) {
+// body: MUDCRAB (unmapped/support/Obj60f130.cpp)
+JobListManager__ServingThread* JobListManager__ServingThread::Destruct_14060f130(unsigned int freeFlag /* src: GUESS (medium) */) {
     SKD_FN(14060f130);
     // reset vtbl and release both handles before the base dtor runs
     (*(void**)this) = JobListManager_ServingThread_vftable;

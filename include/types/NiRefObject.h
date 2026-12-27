@@ -18,6 +18,7 @@ struct NiRefObject_vtbl {
 static_assert(sizeof(NiRefObject_vtbl) == 0x10, "NiRefObject vtable");
 
 struct NiRefObject {
+    NiRefObject();
     // virtual functions in retail slot order (implicit vtable pointer at 00)
     virtual ~NiRefObject();                      // slot 000
     virtual void DeleteThis();                          // slot 001

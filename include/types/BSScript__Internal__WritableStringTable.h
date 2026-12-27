@@ -9,7 +9,7 @@
 
 struct SaveStorageWrapper;  // classhdr: method type
 struct BSScript__Internal__WritableStringTable {
-    SKD_METHOD void Clear();                            // sub_1414ab2f0
+    __declspec(noinline) void Clear();                            // sub_1414ab2f0
     SKD_METHOD unsigned WriteString(SaveStorageWrapper* target /* src: GUESS (low) */, unsigned long long* key /* src: GUESS (high) */); // sub_1414ab550
     SKD_METHOD bool WriteStringCI(SaveStorageWrapper* context /* src: GUESS (low) */, void* const* source /* src: GUESS (medium) */); // sub_1414ab680
     SKD_METHOD unsigned long long* GetReferenceMap();                  // sub_1414ab7b0

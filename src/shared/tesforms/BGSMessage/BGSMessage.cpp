@@ -240,15 +240,13 @@ enum State {
     kWidth,
     kPrecisionStart,  // behind '.'
     kPrecision,
+    kConversion,  // at the letter
 };
 
 constexpr unsigned kMaxValues = 10;
 
 }
 // namespace
-static __forceinline bool IsFlag(char character) {
-    return character == ' ' || character == '#' || character == '+' || character == '-' || character == '0';
-}
 namespace {
 // Struct_1403241f0_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403241f0_node {
@@ -616,53 +614,62 @@ void BGSMessage::AddButton(void* node__p) {
 // Checks the text of a message before it is used as a printf format: it may only print floats, at most 10 of them, and may not
 // take a width or a precision from the arguments.
 // static
+// body: MUDCRAB (unmapped/support/FreeFunction_324370.cpp)
 bool BGSMessage::IsValidMessageText(const char* text) {
     SKD_FN(140324370);
-    if (!text)
-        return true;
-    State state = kText;
     unsigned numValues = 0;
-    for (; *text; ++text) {
-        const char character = *text;
-        switch (state) {
-        case kText:
+    bool valid = true;
+    State state = kText;
+    for (const char* at = text; valid && at && *at; ++at) {
+        const char character = *at;
+        if (state == kText) {
             if (character == '%')
                 state = kFlags;
             continue;
-        case kFlags:
+        }
+        if (state == kFlags) {
             if (character == '%') {
                 state = kText;
                 continue;
             }
-            if (IsFlag(character))
+            switch (character) {
+            case ' ':
+            case '#':
+            case '+':
+            case '-':
+            case '0':
                 continue;
+            }
             state = kWidth;
-            // fall through
-        case kWidth:
+        }
+        if (state == kWidth) {
             if (isdigit(character))
                 continue;
             if (character == '.') {
                 state = kPrecisionStart;
                 continue;
             }
-            break;
-        case kPrecisionStart:
-        case kPrecision:
+            if (character == '*')
+                valid = false;
+            else
+                state = kConversion;
+        }
+        if (valid && (state == kPrecisionStart || state == kPrecision)) {
             if (isdigit(character)) {
                 state = kPrecision;
                 continue;
             }
-            if (state == kPrecisionStart)
+            if (character == '*' || state == kPrecisionStart)
                 return false;
-            break;
+            state = kConversion;
         }
-        // The letter that ends the value.
-        if (character != 'f')
-            return false;
-        state = kText;
-        ++numValues;
+        if (valid && state == kConversion) {
+            valid = character == 'f';  // the letter that ends the value
+            state = kText;
+            ++numValues;
+        }
     }
-    return state == kText && numValues <= kMaxValues;
+    return valid && state == kText && numValues <= kMaxValues;
 }
 
 // sub_1403241f0  name: BGSMessage::RemoveMenuButton  // src: GUESS (confidence: medium) (intrusive list at +0x50 matches BGSMessage::menuButtons)

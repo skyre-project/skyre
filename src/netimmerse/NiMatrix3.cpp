@@ -502,40 +502,44 @@ void NiMatrix3::TransformVerticesAndNormals(float* matrix /* src: GUESS (medium)
     }
 }
 
+namespace {
+// the angle with this sine; values at or past either end of the range give a quarter turn
+inline float ClampedAsin_edf800(float sine) {
+    if (sine > -1.0f) {
+        if (sine < 1.0f)
+            return asinf_a9900(sine);
+        return 1.5707964f;
+    }
+    return -1.5707964f;
+}
+}
+
 // sub_140edf800  name: NiMatrix3::ToEulerAnglesZXY  // src: LE_MAP (?ToEulerAnglesZXY@NiMatrix3@@QBE_NAAM00@Z, matched by call graph: the one unmatched callee of a matched caller)
 // sub_140edf800 -- extract Euler angles from a rotation matrix m (row-major floats): s = m[7] clamped to +/-pi/2 via
 // asinf -> *b = -asin(m[7]). If |pitch| < pi/2: *a = -atan2(-m[1], m[4]), *c = -atan2(-m[6], m[8]) and return true.
 // Gimbal-locked: *c = 0, *a = +/-atan2(m[2], m[0]) by the sign of the pole, return false.
+// body: MUDCRAB (gamebryo/nimain/NiMatrix3_edf800.cpp)
 bool NiMatrix3::ToEulerAnglesZXY(float* a, float* b, float* rfYAngle /* name src: FO4_PDB */) {
     SKD_FN(140edf800);
-    float* rotMatrix /* src: GUESS (high) */ = (float*)this;
-    float sinPitch = rotMatrix[7];  // src: GUESS (medium) -- m[7] is the sine-like pitch term
-    float asinPitch;  // src: GUESS (medium) -- asin of sinPitch, clamped
-    if (sinPitch > -1.0f) {
-        if (sinPitch >= 1.0f)
-            asinPitch = 1.5707964f;
-        else
-            asinPitch = asinf_a9900(sinPitch);  // src: GUESS (low)
+    const float* m = (const float*)this;
+    const float x = -ClampedAsin_edf800(m[7]);
+    *b = x;
+
+    float turn;
+    if (x < 1.5707964f) {
+        if (x > -1.5707964f) {
+            *a = -FastATan2Approx(-m[1], m[4]);
+            *rfYAngle = -FastATan2Approx(-m[6], m[8]);
+            return true;
+        }
+        turn = FastATan2Approx(m[2], m[0]);  // gimbal lock at -pi/2
     } else {
-        asinPitch = -1.5707964f;
+        turn = -FastATan2Approx(m[2], m[0]);  // gimbal lock at +pi/2
     }
-    float pitch = -asinPitch;  // src: GUESS (medium) -- negated so *b holds the pitch
-    *b = pitch;
-    if (pitch >= 1.5707964f) {
-        // gimbal lock at +pi/2
-        *a = -FastATan2Approx(rotMatrix[2], rotMatrix[0]);
-        *rfYAngle = 0.0f;
-        return false;
-    }
-    if (asinPitch >= 1.5707964f) {
-        // gimbal lock at -pi/2
-        *rfYAngle = 0.0f;
-        *a = FastATan2Approx(rotMatrix[2], rotMatrix[0]);
-        return false;
-    }
-    *a = -FastATan2Approx(-rotMatrix[1], rotMatrix[4]);
-    *rfYAngle = -FastATan2Approx(-rotMatrix[6], rotMatrix[8]);
-    return true;
+
+    *rfYAngle = 0.0f;
+    *a = turn;
+    return false;
 }
 
 // sub_140edfae0  name: NiMatrix3::LoadBinary  // src: LE_MAP (?LoadBinary@NiMatrix3@@QAEXAAVNiStream@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)

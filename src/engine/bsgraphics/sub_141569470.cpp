@@ -32,34 +32,36 @@ static_assert(sizeof(Struct_141569470_self) == 0x20, "Struct_141569470_self layo
 }
 extern "C" void sub_141569cc0(void*, BSGeometry*, void*);
 extern "C" void BSTArrayBase_MoveItems(void*, void*, unsigned long long, unsigned, unsigned, int);  // 140ce0980
-extern "C" void sub_141569470(Struct_141569470_self* self /* src: GUESS (low) */, BSTriShape* context /* src: GUESS (low) */) {
-    unsigned count = *(unsigned int*)&self->unk10;  // src: GUESS (medium) element count at +0x10
-    ((Struct_141569470_self_b*)((long long*)self))->unk20 = (int)self->unk18 != -1;
-    unsigned cursor = count;  // src: GUESS (medium) walks backwards from count
-    if (count == 0) {
-        *(int*)&self->unk18 = -1;
-    } else {
-        // Walk backwards over pending entries; stop at the watermark or on wrap-around.
-        do {
-            unsigned index = cursor - 1;  // src: GUESS (medium) index of current element
-            if (index < *(unsigned int*)&self->unk18 || index == 0xffffffffu) break;
-            Struct_141569470_entry* entry = (Struct_141569470_entry*)((long long*)self->unk00)[(unsigned long long)index];  // src: GUESS (medium) element pointer
-            if (entry->unk46 == 0) {
-                sub_141569cc0((void*)&entry->unk18[0], context, 0);
-                if ((int)self->unk10 == 1) {
-                    count = 1;
-                    if (self->unk00 != 0) {
-                        *(int*)&self->unk10 = 0;
-                        count = 0;
-                    }
-                } else {
-                    BSTArrayBase_MoveItems(&self->unk10, (void*)self->unk00, index, cursor, ((int)self->unk10 - index) + -1, 8);
-                    *(int*)&self->unk10 = (int)self->unk10 + -1;
-                    count = *(unsigned int*)&self->unk10;
-                }
-            }
-            cursor = index;
-        } while (count != 0);
-        *(int*)&self->unk18 = -1;
+namespace {
+// the light array of this object: entries, and the count in the block at +0x10
+struct LightArray_141569470 {
+    Struct_141569470_entry** data;  // 00
+    unsigned char unk08[8];
+    unsigned int size;              // 10
+    __forceinline void Erase(unsigned int index) {
+        Struct_141569470_entry** const entries = data;
+        if (size == 1) {
+            if (entries)
+                size = 0;
+        } else {
+            ((void (*)(void*, void*, unsigned int, unsigned int, unsigned int, int))BSTArrayBase_MoveItems)(&size, entries, index, index + 1, size - index - 1, 8);
+            --size;
+        }
     }
+};
+}
+
+// body: MUDCRAB (unmapped/support/BSShaderPropertyLightData_1569470.cpp)
+extern "C" void sub_141569470(Struct_141569470_self* self /* src: GUESS (low) */, BSTriShape* context /* src: GUESS (low) */) {
+    LightArray_141569470& lights = *(LightArray_141569470*)self;
+    ((Struct_141569470_self_b*)self)->unk20 = (int)self->unk18 != -1;
+    // walk back over the pending entries down to the fence
+    for (unsigned int i = lights.size - 1; lights.size != 0 && i >= *(unsigned int*)&self->unk18 && i != 0xffffffffu; --i) {
+        Struct_141569470_entry* const entry = lights.data[i];  // src: GUESS (medium)
+        if (entry->unk46 == 0) {
+            sub_141569cc0((void*)&entry->unk18[0], context, 0);
+            lights.Erase(i);
+        }
+    }
+    *(int*)&self->unk18 = -1;
 }

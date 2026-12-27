@@ -47,7 +47,7 @@ struct PackageLocation : public IAIWorldLocationHandle {
     unsigned char data[0x8];                          // 10  Data
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD char* GetLocReference();                 // sub_1404a3550
+    __declspec(noinline) char* GetLocReference() throw(...);                 // sub_1404a3550
     SKD_METHOD void SetLocReference(TESObjectREFR* owner /* src: GUESS (medium) */); // sub_1404a36b0
     SKD_METHOD void Copy(PackageLocation* src /* src: GUESS (high) */, char force);   // sub_1404a37a0
     SKD_METHOD void* AllocateLocation(Struct_1404a3f00* a2);           // sub_1404a3f00

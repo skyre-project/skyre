@@ -427,35 +427,31 @@ char Pathing::GetAllLoadedNavmeshes2(long long retNavMeshes /* src: GUESS (mediu
     return 1;
 }
 
-// sub_1404d7080  name: Pathing::GetAllLoadedNavmeshes1  // src: COMMONLIB (vtable slot 0x2: virtual bool GetAllLoadedNavmeshes1(BSTScrapHashMap<std::uint32_t, BSTSmartPointer<BSNavmesh>>& a_retNavMeshes) = 0)
-// sub_1404d7080: if g->+0xC0 is set, dispatch once via sub_1404de010; else walk the +0xD0 pointer array and dispatch each non-null entry.
-char Pathing::GetAllLoadedNavmeshes1(unsigned long long retNavMeshesArg /* src: GUESS (medium) */) {
-    SKD_FN(1404d7080);
-    u64 retNavMeshes = retNavMeshesArg;  // copy whose address is passed on; src: GUESS (medium)
+namespace {
+// Runs the callable on the nav mesh array of every loaded cell that has one.
+template <class Function>
+__forceinline void ForEachNavMeshArray(Function function) {
     if (g_tes->interiorCell) {
-        unsigned long long interiorNavMeshInfo = TESObjectCELL_GetNavMeshArray((char*)g_tes->interiorCell);  // src: GUESS (medium)
-        if (interiorNavMeshInfo) {
-            sub_1404de010((void*)interiorNavMeshInfo, &retNavMeshes);
-            return 1;
-        }
+        if (unsigned long long navMeshes = TESObjectCELL_GetNavMeshArray((char*)g_tes->interiorCell))
+            function(navMeshes);
     } else {
-        unsigned int cellCount = GetSetting_uExterior_Cell_Buffer_General();  // src: GUESS (medium)
-        if (cellCount) {
-            u64 offset = 0;  // byte offset into exteriorBuffer; src: GUESS (high)
-            u64 remaining = cellCount;  // src: GUESS (medium)
-            do {
-                TESObjectCELL** exteriorArray = g_tes->exteriorBuffer;  // src: GUESS (medium)
-                TESObjectCELL* cell = *(TESObjectCELL**)((char*)exteriorArray + offset);  // src: GUESS (medium)
-                if (cell) {
-                    unsigned long long cellNavMeshInfo = TESObjectCELL_GetNavMeshArray((char*)cell);  // src: GUESS (medium)
-                    if (cellNavMeshInfo)
-                        sub_1404de010((void*)cellNavMeshInfo, &retNavMeshes);
-                }
-                offset += 8;
-                --remaining;
-            } while (remaining);
+        const unsigned int count = ((unsigned int (*)(void*))GetSetting_uExterior_Cell_Buffer_General)(g_tes);
+        for (unsigned int i = 0; i < count; ++i) {
+            if (TESObjectCELL* cell = g_tes->exteriorBuffer[i]) {
+                if (unsigned long long navMeshes = TESObjectCELL_GetNavMeshArray((char*)cell))
+                    function(navMeshes);
+            }
         }
     }
+}
+}
+
+// sub_1404d7080  name: Pathing::GetAllLoadedNavmeshes1  // src: COMMONLIB (vtable slot 0x2: virtual bool GetAllLoadedNavmeshes1(BSTScrapHashMap<std::uint32_t, BSTSmartPointer<BSNavmesh>>& a_retNavMeshes) = 0)
+// sub_1404d7080: if g->+0xC0 is set, dispatch once via sub_1404de010; else walk the +0xD0 pointer array and dispatch each non-null entry.
+// body: MUDCRAB (skyrim/ai/Pathing_4d6dc0.cpp)
+char Pathing::GetAllLoadedNavmeshes1(unsigned long long retNavMeshesArg /* src: GUESS (medium) */) {
+    SKD_FN(1404d7080);
+    ForEachNavMeshArray([retNavMeshesArg](unsigned long long navMeshes) { sub_1404de010((void*)navMeshes, (void*)&retNavMeshesArg); });
     return 1;
 }
 

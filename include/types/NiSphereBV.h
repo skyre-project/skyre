@@ -63,7 +63,7 @@ struct NiSphereBV : public NiBoundingVolume {
     static SKD_METHOD NiSphereBV* CreateFromStream(void* kStream__p); // sub_140f3bd60
     static SKD_METHOD NiSphereBV* ConvertLozengeToSphereBoundingVolume(NiStream* self); // sub_140f3bf20
     SKD_METHOD void UpdateWorldData_140f3c0c0(void* model__p, const clib::NiTransform* world /* src: GUESS (high) */); // sub_140f3c0c0
-    static SKD_METHOD unsigned int SphereSphereTestIntersect(float fTime /* name src: FO4_PDB */, float* kABV0 /* name src: FO4_PDB */, float* kV0 /* name src: FO4_PDB */, float* kABV1 /* name src: FO4_PDB */, float* kV1 /* name src: FO4_PDB */); // sub_140f3c2e0
+    static SKD_METHOD bool SphereSphereTestIntersect(float fTime /* name src: FO4_PDB */, float* kABV0 /* name src: FO4_PDB */, float* kV0 /* name src: FO4_PDB */, float* kABV1 /* name src: FO4_PDB */, float* kV1 /* name src: FO4_PDB */); // sub_140f3c2e0
     static SKD_METHOD bool SphereTriTestIntersect(float dt /* src: GUESS (medium) */, clib::BSTArray<void>* sphere /* src: GUESS (medium) */, float* posA /* src: GUESS (low) */, float* triV0 /* src: GUESS (medium) */, float* triV1 /* src: GUESS (medium) */, float* triV2 /* src: GUESS (medium) */, float* posB /* src: GUESS (low) */); // sub_140f3c440
     static SKD_METHOD unsigned int SphereSphereFindIntersect(float timeLimit /* src: GUESS (medium) */, float* sphereA /* src: GUESS (medium) */, float* velA /* src: GUESS (medium) */, float* sphereB /* src: GUESS (medium) */, float* velB /* src: GUESS (medium) */, float* outTime /* src: GUESS (medium) */, float* outContact /* src: GUESS (medium) */, char wantNormals /* src: GUESS (medium) */, float* normalA /* src: GUESS (medium) */, float* normalB /* src: GUESS (medium) */); // sub_140f3c5d0
 };

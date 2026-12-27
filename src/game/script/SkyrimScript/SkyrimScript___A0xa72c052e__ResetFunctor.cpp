@@ -144,7 +144,8 @@ bool SkyrimScript___A0xa72c052e__ResetFunctor::sub_140a443e0(void* other /* src:
 }
 
 // sub_140a44440  name: SkyrimScript::`anonymous namespace'::ResetFunctor::Load  // src: LE_MAP (order: between 140a44130 and 140a446e0, callees or strings agree)
-unsigned int SkyrimScript___A0xa72c052e__ResetFunctor::Matches(void* a2) {
+// body: MUDCRAB (unmapped/support/FreeFunction_a44440.cpp)
+bool SkyrimScript___A0xa72c052e__ResetFunctor::Matches(void* a2) {
     SKD_FN(140a44440);
     bool matched = ((SkyrimScript__DelayFunctor*)this)->ReadFormID((BSStorage*)a2) && SkyrimScript_LoadObjectReferenceHandle(a2, &this->objectToResetHandle[0]) && SkyrimScript_LoadObjectReferenceHandle(a2, &this->targetObjectHandle[0]);  // src: GUESS (medium)
     // Swap the cached debug interface at +0x18 for the VM's current one, keeping refcounts balanced.
@@ -154,10 +155,13 @@ unsigned int SkyrimScript___A0xa72c052e__ResetFunctor::Matches(void* a2) {
         if (currentInterface)
             _InterlockedIncrement((volatile long*)&currentInterface->_refCount);
         this->vm = currentInterface;
-        if (cachedInterface && _InterlockedExchangeAdd((volatile long*)&cachedInterface->_refCount, -1) == 1)
-            ((PolymorphicObject*)cachedInterface)->DeletingDtor(1);
+        if (cachedInterface) {
+            const long previous = _InterlockedExchangeAdd((volatile long*)&cachedInterface->_refCount, -1);
+            if (previous == 1)
+                ((PolymorphicObject*)cachedInterface)->DeletingDtor(previous);
+        }
     }
-    return (unsigned int)(bool)(matched);
+    return matched;
 }
 
 // sub_140a51360  name: SkyrimScript::`anonymous namespace'::ResetFunctor::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of SkyrimScript::DelayFunctor; the LE vtable of the class has the same number of slots and this function there; 8 of 8 other sourced functions in this slot have the name)

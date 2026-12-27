@@ -23,7 +23,8 @@ extern "C" TESModelDB__TESQueuedHandles* TESModelDB_TESQueuedHandles_dtor_528e0(
 
 // sub_1401528e0  name: TESModelDB::TESQueuedHandles::~TESQueuedHandles  // src: EXE (RTTI TESModelDB::TESQueuedHandles; scalar deleting destructor slot 0 of vtbl_1417e2dc8)
 // TESModelDB::TESQueuedHandles scalar deleting destructor (vtables at +0 and +0x38)
-TESModelDB__TESQueuedHandles* TESModelDB__TESQueuedHandles::Destruct_1401528e0(char flags /* src: GUESS (medium) */) {
+// body: MUDCRAB (unmapped/support/Obj1528e0.cpp)
+TESModelDB__TESQueuedHandles* TESModelDB__TESQueuedHandles::Destruct_1401528e0(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1401528e0);
     (*(void**)this) = TESModelDB_TESQueuedHandles_vftable;
     this->BSModelDB__QueuedHandles::__vftable_BSResource__IEntryDB__PostFlushNotify_ = TESModelDB_TESQueuedHandles_vftable_BSResource_IEntryDB_PostFlushNotify;

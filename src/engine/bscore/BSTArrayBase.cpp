@@ -31,6 +31,13 @@ struct Opaque_140ce0ab0_dst;
 struct Opaque_140ce0ab0_src;
 typedef bool (*GrowFirst)(void* self, unsigned newCap, int elem);
 typedef bool (*GrowGap)(void* self, unsigned newCap, unsigned front, unsigned gap, unsigned tail, int elem);
+// the allocator-policy object of the array
+namespace {
+struct ArrayAllocator {
+    virtual bool Allocate(unsigned newCap, unsigned elem) const;
+    virtual bool Reallocate(unsigned newCap, unsigned front, unsigned gap, unsigned tail, unsigned elem) const;
+};
+}
 namespace {
 // Struct_1404086e0_mem: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404086e0_mem {
@@ -85,46 +92,41 @@ unsigned BSTArrayBase::AddUninitialized(void* arFunctor__p, unsigned auiAllocSiz
 //   - index == count (append): in-place if count<cap; else grow via vt[0] (cap==0) or vt[1].
 //   - index != count: if full (count==cap) grow-with-gap via vt[1]; else memmove_s the tail up by one.
 //   Bumps *count on success; returns false (count unchanged) if a grow failed.
+// body: MUDCRAB (unmapped/support/ArrayTail_ce0ab0.cpp)
 bool BSTArrayBase::InsertUninitialized(void* alloc__p, char* data /* src: GUESS (high) */, unsigned cap /* src: GUESS (high) */, unsigned index /* src: GUESS (high) */, int elem /* src: GUESS (high) */) {
     SKD_FN(140ce0ab0);
-    unsigned* count /* src: GUESS (high) */ = (unsigned*)this;
-    Struct_140ce0ab0_alloc* alloc /* src: GUESS (high) */ = (Struct_140ce0ab0_alloc*)alloc__p;
-    unsigned n = *count;  // src: GUESS (high) current item count
-    bool ok;  // src: GUESS (high) success flag for the non-append paths
-    if (index == n) {
-        if (n < cap) {
-            *count = n + 1;
-            return n != 0xffffffffu;
-        }
-        unsigned r = 0xffffffffu;  // src: GUESS (medium) sentinel meaning "grow failed"
-        if (cap == 0) {
-            if (((GrowFirst)(*(const BSTArrayBase__IAllocatorFunctor_vtbl**)alloc)->Allocate)(alloc, cap + 1, elem)) {  // class: RECORDED (receiver seen in the original game)
-                r = 0;
-                *count = 1;
-            }
+    unsigned& count = *(unsigned*)this;
+    const ArrayAllocator& alloc = *(const ArrayAllocator*)alloc__p;
+    bool inserted;
+    if (index == count) {
+        unsigned at = count;
+        if (count < cap) {
+            ++count;
         } else {
-            if (((GrowGap)(*(const BSTArrayBase__IAllocatorFunctor_vtbl**)alloc)->Reallocate)(alloc, n + 1, n, 0, 0, elem)) {  // class: RECORDED (receiver seen in the original game)
-                r = *count;
-                *count = r + 1;
+            at = 0xffffffffu;
+            if (cap == 0) {
+                if (alloc.Allocate(1, elem)) {
+                    at = 0;
+                    count = 1;
+                }
+            } else if (alloc.Reallocate(count + 1, count, 0, 0, elem)) {
+                at = count++;
             }
         }
-        return r != 0xffffffffu;
-    }
-    if (n == cap) {
-        if (!((GrowGap)(*(const BSTArrayBase__IAllocatorFunctor_vtbl**)alloc)->Reallocate)(alloc, n + 1, index, 1, n - index, elem))  // class: RECORDED (receiver seen in the original game)
-            return false;
-        ok = true;
+        inserted = at != 0xffffffffu;
     } else {
-        unsigned bytes = (n - index) * elem;  // src: GUESS (high) tail size in bytes
-        Opaque_140ce0ab0_src* src = (Opaque_140ce0ab0_src*)(data + (unsigned long long)(index * elem));  // src: GUESS (medium) source of tail move
-        Opaque_140ce0ab0_dst* dst = (Opaque_140ce0ab0_dst*)(data + (unsigned long long)((index + 1) * elem));  // src: GUESS (medium) destination one slot up
-        if (bytes != 0) {
-            memmove_s(dst, bytes, src, bytes);
+        if (count == cap) {
+            inserted = alloc.Reallocate(count + 1, index, 1, count - index, elem);
+            if (!inserted)
+                return inserted;
+        } else {
+            const unsigned bytes = (count - index) * elem;
+            memmove_s(data + (index + 1) * elem, bytes, data + index * elem, bytes);
+            inserted = true;
         }
-        ok = true;
+        ++count;
     }
-    *count = *count + 1;
-    return ok;
+    return inserted;
 }
 
 // sub_140ce0c10  name: BSTArrayBase::SetAllocSize  // src: FO4_PDB (BSTArrayBase::SetAllocSize, Diaphora partial match (Same rare KOKA hash, ratio 0.769), agrees with candidate rank 1)

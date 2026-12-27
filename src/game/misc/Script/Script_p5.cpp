@@ -903,29 +903,28 @@ char Script::GetInFactionConditionFunction(TESForm* self_1403339f0, TESFaction* 
     return 1;
 }
 
+extern "C" __declspec(thread) char api1_tls600;  // "executing console script" flag (TLS +0x600)
+static __forceinline bool IsWeaponDrawn(Actor* actor) { return (actor->actorState2.weaponState & 0xe0) >= 0x60; }  // src: GUESS (low) name
+static __forceinline bool IsWeaponDrawing(Actor* actor) { return (unsigned char)(actor->actorState2.weaponState & 0xe0) == 0x40; }  // src: GUESS (low) name
+
 // sub_140334930  name: Script::IsWeaponMagicOutConditionFunction  // src: EXE (script command table entry 142080a20 "IsWeaponMagicOut": its condition function)
 // static
-char Script::IsWeaponMagicOutConditionFunction(TESForm* self_140334930, void* unused1__p, void* unused2__p, double* outBits /* src: GUESS (medium) */) {
+// body: MUDCRAB (bsscript/Script_334930.cpp)
+bool Script::IsWeaponMagicOutConditionFunction(TESForm* self_140334930, void* unused1__p, void* unused2__p, double* outBits /* src: GUESS (medium) */) {
     SKD_FN(140334930);
-    Opaque_140334930_unused1* unused1 /* src: GUESS (low) */ = (Opaque_140334930_unused1*)unused1__p;
-    Opaque_140334930_unused2* unused2 /* src: GUESS (low) */ = (Opaque_140334930_unused2*)unused2__p;
-    Actor* self /* src: GUESS (low) */ = (Actor*)self_140334930;
-    Actor* validRef = 0;  // src: GUESS (medium)
-    *((unsigned long long*)outBits) = 0;
-    if (self && self->formType == 0x3e)  // formType check: only form type 0x3e is considered
-        validRef = self;
+    *(unsigned long long*)outBits = 0;
+    Actor* actor = nullptr;  // src: GUESS (medium)
+    if (self_140334930 && self_140334930->formType == 0x3e)  // formType check: only form type 0x3e is considered
+        actor = (Actor*)self_140334930;
     double isOut = 0.0;  // src: GUESS (medium)
-    if (validRef) {
-        unsigned int flags = validRef->actorState2.weaponState;  // src: GUESS (low)
-        if ((flags & 0xe0) >= 0x60 || (flags & 0xe0) == 0x40) {
-            isOut = 1.0;
-            *((unsigned long long*)outBits) = 0x3ff0000000000000ULL;
-        }
+    if (actor && (IsWeaponDrawn(actor) || IsWeaponDrawing(actor))) {
+        isOut = 1.0;
+        *outBits = isOut;
     }
     // Debug log gated on the per-thread debug flag
-    if (((char*)((char**)__readgsqword(0x58))[(g_tls_index)])[0x600])
+    if (api1_tls600)
         ((ConsoleLog*)g_pConsoleLog)->PrintLine("Is Weapon/Magic Out >> %0.2f", isOut);
-    return 1;
+    return true;
 }
 
 // sub_140334ee0  name: Script::GetKnockStateEnumConditionFunction  // src: EXE (script command table entry 14208cd20 "GetKnockStateEnum": its condition function)

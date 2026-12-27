@@ -1,5 +1,6 @@
 // BGSPrimitivePlane: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSPrimitivePlane.h
+#include <cmath>
 #include "types/BSOcclusionPlane.h"
 #include "types/BSPortalSharedNode.h"
 #include "types/BSPortal.h"
@@ -56,6 +57,7 @@ struct Vec3 {
     float y;
     float z;
 };
+inline void MakePositive(float& value) { value = std::fabs(value); }
 }
 
 // sub_140213020  name: BGSPrimitivePlane::IsInside  // src: LE_MAP (by vtable slot, confidence: high: slot 0x3 of BGSPrimitive; the LE vtable of the class has the same number of slots and this function there; 1 of 1 other sourced functions in this slot have the name)
@@ -138,13 +140,15 @@ BGSPrimitivePlane* BGSPrimitivePlane::DeletingDtor(unsigned int flags) {
 
 // sub_140212fe0  name: BGSPrimitivePlane::SetRadii  // src: LE_MAP (?SetRadii@BGSPrimitivePlane@@UAEXAAVNiPoint3@@@Z, matched by vtable slot 0x2 of BGSPrimitivePlane)
 // Sets a 3D extent vector on the object after taking abs(x), y=0, abs(z) on the input vector.
+// body: MUDCRAB (unmapped/support/ExtentHolder_212fe0.cpp)
 void BGSPrimitivePlane::SetRadii_140212fe0(void* v__p) {
     SKD_FN(140212fe0);
-    Struct_140212fe0_self* self = (Struct_140212fe0_self*)this;
-    Vec3* v = (Vec3*)v__p;
-    v->x = fabsf(v->x);
-    v->y = 0.0f;
-    v->z = fabsf(v->z);
-    _ReadWriteBarrier();
-    *(Vec3*)self->unk0C = *v;
+    Vec3& v = *(Vec3*)v__p;
+    MakePositive(v.x);
+    v.y = 0.0f;
+    MakePositive(v.z);
+    Vec3& radii = *(Vec3*)((Struct_140212fe0_self*)this)->unk0C;
+    radii.x = v.x;
+    radii.y = v.y;
+    radii.z = v.z;
 }

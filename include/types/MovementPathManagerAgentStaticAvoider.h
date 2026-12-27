@@ -78,7 +78,7 @@ struct MovementPathManagerAgentStaticAvoider : public MovementPathManagerAgent, 
     SKD_METHOD MovementPathManagerAgentStaticAvoider* Construct_14121c470();           // sub_14121c470
     SKD_METHOD int UpdateCachedStatus();                // sub_14121c720
     SKD_METHOD void* RegisterWithController(MovementControllerAI* controller /* src: GUESS (medium) */); // sub_14121c770
-    SKD_METHOD long long Shutdown();                    // sub_14121c7c0
+    SKD_METHOD void Shutdown();                    // sub_14121c7c0
     SKD_METHOD long long SetNewPath(long long* newRef /* src: GUESS (medium) */);            // sub_14121c810
     SKD_METHOD void PathManagerUpdate(char* input /* src: GUESS (medium) */, unsigned* outResult /* src: GUESS (medium) */); // sub_14121c9e0
     SKD_METHOD void AddRestrictionsForRepath(void** ownerSlot /* src: GUESS (low) */); // sub_14121cd50

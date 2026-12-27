@@ -103,7 +103,7 @@ struct ActiveEffect {
     uint32_t pad8C;                           // 8C  std::uint32_t
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD ActiveEffect* Construct(TESObjectREFR* apCaster /* name src: FO4_PDB */, MagicItem* apSpell /* name src: FO4_PDB */, void* source /* src: GUESS (medium) */);           // sub_1405baa30
+    __declspec(noinline) ActiveEffect* Construct(TESObjectREFR* apCaster /* name src: FO4_PDB */, MagicItem* apSpell /* name src: FO4_PDB */, void* source /* src: GUESS (medium) */);           // sub_1405baa30
     SKD_METHOD void StopHitEffects();                   // sub_1405bac30
     SKD_METHOD unsigned SetSourceAndFlag100(TESObjectARMO* source /* src: GUESS (medium) */, char enable /* src: GUESS (medium) */); // sub_1405bb320
     SKD_METHOD void Destruct_1405bccd0() noexcept;      // sub_1405bccd0

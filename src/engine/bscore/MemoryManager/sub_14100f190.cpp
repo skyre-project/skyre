@@ -25,18 +25,40 @@ __forceinline void rel(char* obj /* src: GUESS (medium) */) {
 }
 }
 
-extern "C" long long sub_14100f190(s64 ctx /* src: GUESS (low) */, Struct_14100f190_obj* obj /* src: GUESS (medium) */) {
-    unsigned remaining = _InterlockedExchangeAdd((volatile long*)&obj->unk20, -1);  // src: GUESS (high)
-    if (remaining == 1) {
-        rel((char*)obj->unk10);
-        rel((char*)obj->unk00);
-        rel((char*)obj->unk08);
-        // bug of the original: every object is released a second time, although each has only one reference (measured in
-        // the original: the first Release returns 0). It rarely matters, but it can crash when the memory is in use again.
-        rel((char*)obj->unk00);
-        rel((char*)obj->unk08);
-        rel((char*)obj->unk10);
-        return ((long long (*)(char*, unsigned))operator_delete_sized)((char*)obj, 0x28);
+namespace {
+struct DeviceObject {
+    virtual void QueryInterface();
+    virtual void AddRef();
+    virtual void Release();
+};
+inline void Release(DeviceObject* object) {
+    if (object)
+        object->Release();
+}
+// three counted device objects and the number of owners of the set
+struct DeviceObjects {
+    DeviceObject* objects[3];
+    void* unk18;
+    volatile long owners;
+    static void operator delete(void* set, size_t size) { ((void (*)(void*, size_t))operator_delete_sized)(set, size); }
+    ~DeviceObjects() {
+        Release(objects[0]);
+        Release(objects[1]);
+        Release(objects[2]);
     }
-    return remaining;
+};
+}
+
+// body: MUDCRAB (unmapped/support/TextureSet_100f190.cpp)
+extern "C" void sub_14100f190(s64 ctx /* src: GUESS (low) */, Struct_14100f190_obj* obj /* src: GUESS (medium) */) {
+    if (_InterlockedDecrement((volatile long*)&obj->unk20) == 0) {
+        DeviceObjects* set = (DeviceObjects*)obj;
+        Release(set->objects[2]);
+        Release(set->objects[0]);
+        Release(set->objects[1]);
+        // bug of the original: every object is released a second time (by the destructor), although each has only one
+        // reference (measured in the original: the first Release returns 0). It rarely matters, but it can crash when
+        // the memory is in use again.
+        delete set;
+    }
 }

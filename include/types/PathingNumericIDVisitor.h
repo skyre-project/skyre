@@ -31,7 +31,7 @@ struct PathingNumericIDVisitor : public BSPathingNumericIDVisitor {
     void* checkinIDRemap;                     // 08  // src: FO4_PDB +0x8 (old: unk08)
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD long long LookupMappedID(unsigned int* arInOutID /* name src: FO4_PDB */); // sub_1404e2fd0
+    SKD_METHOD void LookupMappedID(unsigned int* arInOutID /* name src: FO4_PDB */); // sub_1404e2fd0
     SKD_METHOD PathingNumericIDVisitor* DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_1404e30a0
 };
 

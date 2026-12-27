@@ -6,7 +6,6 @@
 #include <windows.h>
 #include "skd_ints.h"
 
-extern "C" void BSCRC32_CRC_4Bytes(void* out, unsigned long long key);  // 140ce2570
 extern "C" void BSTScatterTable_Resize_1afa0(void* self);  // 14031afa0
 
 namespace {
@@ -18,88 +17,78 @@ struct Node {
 };
 }
 
-extern "C" char sub_14031ab10(clib::BSTScatterTableBody* map /* src: GUESS (medium) */, unsigned* key /* src: GUESS (medium) */, u64* val /* src: GUESS (medium) */) {
-    unsigned hashOut;  // src: GUESS (low)
-    unsigned oldHash;  // src: GUESS (low)
-    unsigned hash;  // src: GUESS (medium)
-    unsigned freeIdx;  // src: GUESS (low)
-    unsigned mask;  // src: GUESS (medium)
-    int count;  // src: GUESS (medium)
-    Node* buckets;  // src: GUESS (medium)
-    Node* bucket;  // src: GUESS (medium)
-    Node* it;  // src: GUESS (medium)
-    Node* freeSlot;  // src: GUESS (medium)
-    Node* cand;  // src: GUESS (low)
-    Node* homeBucket;  // src: GUESS (medium)
-    Node* nextNode;  // src: GUESS (low)
-    Node* walk;  // src: GUESS (low)
-    Node* oldHead;  // src: GUESS (low)
-    Node* head;  // src: GUESS (medium)
+namespace {
+// BSCRC32_CRC_4Bytes (140ce2570) seen as the constructor of the hash value object.
+struct KeyHash {
+    KeyHash(unsigned key);  // 140ce2570
+    unsigned value;
+};
 
-    BSCRC32_CRC_4Bytes(&hashOut, *key);
-    hash = hashOut;
+inline void SetEntry(Node* slot, const unsigned& key, const u64& val, Node* next) {
+    slot->key = key;
+    slot->val = val;
+    slot->next = next;
+}
 
-top:
-    buckets = (Node*)map->entries;
-    if (!buckets) {
-        BSTScatterTable_Resize_1afa0(map);
-        goto top;
-    }
-    mask = map->capacity - 1;
-    bucket = buckets + (hash & mask);
-    if (bucket->next) {
-        it = buckets + (hash & mask);
+inline Node* GetNewEntry(clib::BSTScatterTableBody* map, Node* table) {
+    Node* result = nullptr;
+    const unsigned available = map->free;
+    if (available != 0) {
+        const unsigned mask = map->capacity - 1;
         do {
-            if (it->key == *key) {
-                it->val = *val;
+            map->good = (map->good - 1) & mask;
+            Node* candidate = &table[map->good];
+            if (!candidate->next)
+                result = candidate;
+        } while (!result);
+        map->free = available - 1;
+    }
+    return result;
+}
+}
+
+// body: MUDCRAB (unmapped/support/Function_31ab10.cpp)
+extern "C" char sub_14031ab10(clib::BSTScatterTableBody* map /* src: GUESS (medium) */, unsigned* key /* src: GUESS (medium) */, u64* val /* src: GUESS (medium) */, bool* replaced) {
+    const KeyHash keyHash(*key);
+    const unsigned hash = keyHash.value;
+    for (;;) {
+        Node* table = (Node*)map->entries;
+        if (table) {
+            Node* bucket = &table[hash & (map->capacity - 1)];
+            if (!bucket->next) {
+                SetEntry(bucket, *key, *val, (Node*)map->sentinel);
+                --*(int*)&map->free;
                 return 1;
             }
-            it = it->next;
-        } while (it != (Node*)map->sentinel);
-        count = map->free;
-        freeSlot = 0;
-        if (!count) {
-            BSTScatterTable_Resize_1afa0(map);
-            goto top;
+
+            Node* cursor = bucket;
+            do {
+                if (cursor->key == *key) {
+                    cursor->val = *val;
+                    return 1;
+                }
+                cursor = cursor->next;
+            } while (cursor != (Node*)map->sentinel);
+
+            Node* freeSlot = GetNewEntry(map, table);
+            if (freeSlot) {
+                const KeyHash bucketHash(bucket->key);
+                const unsigned existingHash = bucketHash.value;
+                Node* home = &table[existingHash & (map->capacity - 1)];
+                if (bucket == home) {
+                    SetEntry(freeSlot, *key, *val, bucket->next);
+                    bucket->next = freeSlot;
+                } else {
+                    Node* prev = home;
+                    while (prev->next != bucket)
+                        prev = prev->next;
+                    *freeSlot = *bucket;
+                    prev->next = freeSlot;
+                    SetEntry(bucket, *key, *val, (Node*)map->sentinel);
+                }
+                return 1;
+            }
         }
-        freeIdx = map->good;
-        do {
-            freeIdx = mask & (freeIdx - 1);
-            map->good = freeIdx;
-            cand = buckets + freeIdx;
-            if (cand->next)
-                cand = freeSlot;
-            freeSlot = cand;
-        } while (!cand);
-        map->free = count - 1;
-        if (!freeSlot) {
-            BSTScatterTable_Resize_1afa0(map);
-            goto top;
-        }
-        BSCRC32_CRC_4Bytes(&oldHash, bucket->key);
-        homeBucket = buckets + (oldHash & (unsigned)(map->capacity - 1));
-        if (bucket == homeBucket) {
-            nextNode = bucket->next;
-            freeSlot->key = *key;
-            freeSlot->val = *val;
-            freeSlot->next = nextNode;
-            bucket->next = freeSlot;
-        } else {
-            for (walk = homeBucket->next; walk != bucket; walk = walk->next)
-                homeBucket = walk;
-            *freeSlot = *bucket;
-            homeBucket->next = freeSlot;
-            oldHead = (Node*)map->sentinel;
-            bucket->key = *key;
-            bucket->val = *val;
-            bucket->next = oldHead;
-        }
-    } else {
-        head = (Node*)map->sentinel;
-        bucket->key = *key;
-        bucket->val = *val;
-        bucket->next = head;
-        --*(int*)&map->free;
+        BSTScatterTable_Resize_1afa0(map);
     }
-    return 1;
 }

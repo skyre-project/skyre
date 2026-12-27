@@ -117,12 +117,14 @@ struct NiPSysAirFieldModifier : public NiPSysFieldModifier {
     SKD_METHOD NiPSysAirFieldModifier* CreateClone(__int64 kCloning /* name src: FO4_PDB */ /* src: GUESS (low) */); // sub_140fa49a0
     SKD_METHOD NiPSysAirFieldModifier* Construct_140fa4ef0(const char* name /* src: GUESS (low) */, void* node /* src: GUESS (low) */, float minRange /* src: GUESS (low) */, float maxRange /* src: GUESS (low) */, char flagA /* src: GUESS (low) */, float weight /* src: GUESS (low) */, void* particleSystem /* src: GUESS (low) */, float strength /* src: GUESS (low) */, float falloff /* src: GUESS (low) */, char mode /* src: GUESS (low) */, char flagB /* src: GUESS (low) */, char flagC /* src: GUESS (low) */, float drag /* src: GUESS (low) */); // sub_140fa4ef0
     SKD_METHOD unsigned long long ProcessClone(NiCloningProcess* table /* src: GUESS (low) */);  // sub_140fa5670
-    SKD_METHOD NiPSysAirFieldModifier* Construct_140fa5750(); // sub_140fa5750
+    NiPSysAirFieldModifier() throw(...); // sub_140fa5750
+    static void* operator new(unsigned long long size);
+    static void operator delete(void* p);
     SKD_METHOD NiPSysAirFieldModifier* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140fa5ed0
     SKD_METHOD long long CopyMembers(NiPSysAirFieldModifier* pkDest /* name src: FO4_PDB */, long long kCloning /* name src: FO4_PDB */);          // sub_140fa4a70
     SKD_METHOD void SetDirection(float* kDirection /* name src: FO4_PDB */); // sub_140fa5f20
-    static SKD_METHOD NiPSysAirFieldModifier* CreateObject(); // sub_140fa4e50
-    static SKD_METHOD NiPSysAirFieldModifier* Create(); // sub_140fa5e40
+    static __declspec(noinline) NiPSysAirFieldModifier* CreateObject(); // sub_140fa4e50
+    static __declspec(noinline) NiPSysAirFieldModifier* Create(); // sub_140fa5e40
 };
 
 static_assert(sizeof(NiPSysAirFieldModifier) == 0x88, "NiPSysAirFieldModifier layout");

@@ -99,7 +99,7 @@ struct BSReference : public NiObject {
     SKD_METHOD bool IsEqual(BSReference* apObject /* name src: FO4_PDB */);    // sub_1410001c0
     static SKD_METHOD BSReference* CreateObject();      // sub_141000220
     SKD_METHOD void SetName(const char* apName /* name src: FO4_PDB */); // sub_1410002a0
-    static SKD_METHOD BSReference* Create();            // sub_1410006b0
+    static __declspec(noinline) BSReference* Create();            // sub_1410006b0
 };
 
 static_assert(sizeof(BSReference) == 0x18, "BSReference layout");

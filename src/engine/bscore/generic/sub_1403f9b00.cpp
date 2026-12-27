@@ -26,25 +26,27 @@ struct TagScope {
 };
 }
 
-extern "C" void* sub_1403f9b00(_A0x57720bd5__bhkWheelAction* self, bool* wasNull /* src: GUESS (medium) */) {
-    TagScope tagScope;  // src: GUESS (low)
-    bhkSerializable* node;  // src: GUESS (medium)
-    bhkSerializable* existing = self->serializable;  // src: GUESS (high)
-    *wasNull = (existing == 0);
-    if (existing) {
-        node = existing;
-    } else {
-        // one-time init of the allocator (state 2 means ready)
+namespace {
+// the data of the wheel action, allocated by the game's memory manager
+struct WheelCinfo {
+    void* unk00;
+    void* unk08;
+    WheelCinfo() : unk00(nullptr), unk08(nullptr) {}
+    static void operator delete(void* block);
+    static __forceinline void* operator new(size_t bytes) {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        node = (bhkSerializable*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);  // src: GUESS (low)
-        if (node) {
-            ((void**)node)[0] = 0;
-            ((void**)node)[1] = 0;
-            self->serializable = node;
-        } else {
-            self->serializable = nullptr;
-        }
+        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, bytes, 0, 0);
     }
-    return node;  // src: GUESS (low)
+};
+}
+
+// body: MUDCRAB (bshavok/bhkWheelAction_3f9b00.cpp)
+extern "C" void* sub_1403f9b00(_A0x57720bd5__bhkWheelAction* self, bool* wasNull /* src: GUESS (medium) */) throw(...) {
+    TagScope tagScope;  // src: GUESS (low)
+    const bool isNew = self->serializable == nullptr;
+    *wasNull = isNew;
+    if (isNew)
+        self->serializable = (bhkSerializable*)new WheelCinfo();
+    return self->serializable;
 }

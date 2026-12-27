@@ -124,7 +124,7 @@ struct bhkTriangleShape : public bhkConvexShape {
     SKD_METHOD void KillCinfo(bool teardown /* src: GUESS (low) */);           // sub_1410b1f80
     SKD_METHOD __int64 Init(uint32_t* srcData /* src: GUESS (low) */);           // sub_1410b2030
     SKD_METHOD void* LoadBinary(BSStream* stream /* src: GUESS (low) */);           // sub_1410b21a0
-    SKD_METHOD long long SaveBinary_1410b22a0(NiStream* stream /* src: GUESS (medium) */); // sub_1410b22a0
+    SKD_METHOD void SaveBinary_1410b22a0(NiStream* stream /* src: GUESS (medium) */); // sub_1410b22a0
     SKD_METHOD bhkTriangleShape* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1410b2590
     SKD_METHOD bhkSerializable* GetOrCreateSerializable(bool* isNew /* src: GUESS (medium) */); // sub_1410b1e80
     SKD_METHOD void CopyCinfo(void* record__p);         // sub_1410b23c0

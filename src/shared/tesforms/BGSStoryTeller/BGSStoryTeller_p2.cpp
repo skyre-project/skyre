@@ -17,9 +17,9 @@ struct Struct_14053a2a0_entry {
 static_assert(sizeof(Struct_14053a2a0_entry) == 0x21, "Struct_14053a2a0_entry layout");
 }
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
-extern "C" void* BGSStoryEventManager_func();  // 14036dc90
-extern "C" char* BGSStoryEventManager_GetEventData(BGSStoryEventManager* mgr, void* id);  // 1405331e0
-extern "C" unsigned int sub_14053d230(void* a1, void* a2);
+extern "C" void* BGSStoryEventManager_func() throw(...);  // 14036dc90
+extern "C" char* BGSStoryEventManager_GetEventData(BGSStoryEventManager* mgr, void* id) throw(...);  // 1405331e0
+extern "C" unsigned int sub_14053d230(void* a1, void* a2) throw(...);
 namespace {
 struct TagScope {
     unsigned old;
@@ -39,15 +39,16 @@ extern "C" void TESQuest_ClearPartialQuestData();  // 1403d2ec0
 // sub_14053a2a0  name: BGSStoryTeller::AddStoryEvent  // src: FO4_PDB (BGSStoryTeller::AddStoryEvent, obj order: same position between paired neighbours, sim 0.72)
 // sub_14053a2a0: under alloc-tag scope 0x6f, look up the entry for a2->+4 in the manager (sub_14036dc90());
 // dispatch a2 to the sub-object at self+0x10 if the entry's flag byte (+0x20) is set, else to self+0x28.
-unsigned int BGSStoryTeller::AddStoryEvent(Struct_14053a2a0* aStoryEvent /* name src: FO4_PDB */) {
+// body: MUDCRAB (unmapped/support/BGSStoryTeller_53a2a0.cpp)
+void BGSStoryTeller::AddStoryEvent(Struct_14053a2a0* aStoryEvent /* name src: FO4_PDB */) {
     SKD_FN(14053a2a0);
     TagScope tag(0x6f);  // src: GUESS (low) -- RAII restore of the alloc tag on return
     unsigned id = aStoryEvent->index;  // src: GUESS (medium)
     Struct_14053a2a0_entry* entry = (Struct_14053a2a0_entry*)BGSStoryEventManager_GetEventData((BGSStoryEventManager*)BGSStoryEventManager_func(), (void*)id);  // src: GUESS (medium)
-    char* target = (char*)&this->runningQuests;  // src: GUESS (medium)
     if (entry && entry->unk20)
-        target = (char*)&this->queuedStartQuests;
-    return sub_14053d230(target, aStoryEvent);
+        sub_14053d230(&this->queuedStartQuests, aStoryEvent);
+    else
+        sub_14053d230(&this->runningQuests, aStoryEvent);
 }
 
 // sub_14053a340  name: BGSStoryTeller::FindQuestsForEventsAndUpdate  // src: FO4_PDB (BGSStoryTeller::FindQuestsForEventsAndUpdate, obj order: same position between paired neighbours, sim 1.00)

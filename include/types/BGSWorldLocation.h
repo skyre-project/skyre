@@ -17,7 +17,7 @@ struct BGSWorldLocation {
     SKD_METHOD float GetDistanceSquared(const float* pos2 /* src: GUESS (medium) */); // sub_1402a0ef0
     SKD_METHOD float GetDistance(void* b__p);           // sub_1402a0f40
     SKD_METHOD float GetModifiedDistanceSquared(void* a2__p, const float* scale); // sub_1402a0fa0
-    SKD_METHOD TESObjectCELL* FindCellAtPosition();     // sub_1402a0cf0
+    __declspec(noinline) TESObjectCELL* FindCellAtPosition();     // sub_1402a0cf0
     SKD_METHOD unsigned char IsLocationLoaded();        // sub_1402a0e90
     SKD_METHOD void SaveGame(BGSSaveGameBuffer* dst /* src: GUESS (medium) */); // sub_1402a1070
 };

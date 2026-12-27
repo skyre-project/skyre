@@ -515,6 +515,7 @@ void TaskQueueInterface::QueueScriptFunctionCall(int id /* src: GUESS (medium) *
 
 // sub_1406676b0  name: TaskQueueInterface::QueueWeaponFire  // src: LE_MAP (?QueueWeaponFire@TaskQueueInterface@@QAEXPAVTESObjectWEAP@@PAVTESObjectREFR@@PAVTESBoundObject@@@Z, matched within its source file (tools: small pool), confidence: medium: score 12.2, gap 9.8)
 // sub_1406676b0: builds a {0x1f, a2, a3, a4} record on the stack, AddRefs a3 if non-null, calls sub_14066bfc0(a1, &rec).
+// body: MUDCRAB (unmapped/support/Obj6676b0.cpp)
 void TaskQueueInterface::QueueWeaponFire(TESObjectWEAP* data /* src: GUESS (low) */, TESObjectREFR* refObj /* src: GUESS (medium) */, TESAmmo* extra /* src: GUESS (low) */) {
     SKD_FN(1406676b0);
     char* self /* src: GUESS (medium) */ = (char*)this;
@@ -523,6 +524,7 @@ void TaskQueueInterface::QueueWeaponFire(TESObjectWEAP* data /* src: GUESS (low)
         void* f1;
         void* f2;
         void* f3;
+        unsigned char rest[0x60];  // a task record is 0x80 bytes; this task uses no more of it
     };
     Rec rec;  // src: GUESS (medium)
     rec.tag = 0x1f;

@@ -337,29 +337,44 @@ bhkCachingShapePhantom* bhkCachingShapePhantom::Create_141096440() {
     return result;
 }
 
+namespace {
+struct core1_tlsScope {
+    unsigned old;
+    __forceinline core1_tlsScope(unsigned tag) : old(core1_tlsAllocTag) { core1_tlsAllocTag = tag; }
+    __forceinline ~core1_tlsScope() { core1_tlsAllocTag = old; }
+};
+}
+// the constructor chain the factory inlines; the game's own vtables are stored by hand
+namespace phantom_create {
+struct __declspec(novtable) WorldObject {
+    unsigned char _pad_8[0x20];
+    __forceinline WorldObject() { ((bhkCachingShapePhantom*)this)->Construct(); }
+    virtual ~WorldObject() {}
+};
+struct __declspec(novtable) Phantom : WorldObject {
+    __forceinline Phantom() { *(void**)this = bhkPhantom_vftable; ++bhkPhantom_iCount; }
+};
+struct __declspec(novtable) ShapePhantom : Phantom {
+    unsigned char flag;  // 28
+    __forceinline ShapePhantom() { *(void**)this = bhkShapePhantom_vftable; ++bhkShapePhantom_iCount; flag = 0; }
+};
+struct __declspec(novtable) CachingShapePhantom : ShapePhantom {
+    __forceinline CachingShapePhantom() { *(void**)this = bhkCachingShapePhantom_vftable; ++g_bhkCachingShapePhantom_count; flag = 0; }
+    static __forceinline void* operator new(size_t bytes) {
+        if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
+            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
+        return ((void* (*)(MemoryManager*, unsigned long long, unsigned int, bool))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, bytes, 0, 0);
+    }
+    static void operator delete(void* block) { MemoryManager_Instance_cbuffer.Deallocate(block, 0); }
+};
+}
+
 // sub_141096ee0  name: bhkCachingShapePhantom::Create  // src: GUESS (confidence: medium) (allocates 0x30 bytes via MemoryManager, chains vtable stores, returns the new object or null)
 // sub_141096ee0: TLS-tagged allocation of a 0x30-byte bhkCachingShapePhantom-style object (returns null on failure)
 // static
+// body: MUDCRAB (unmapped/support/Owner1096ee0_1096ee0.cpp)
 bhkWorldObject* bhkCachingShapePhantom::Create_141096ee0() {
     SKD_FN(141096ee0);
-    TagScope_141096ee0 tg;  // src: GUESS (medium)
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    bhkCachingShapePhantom* obj = (bhkCachingShapePhantom*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x30, 0, 0);  // src: GUESS (medium)
-    bhkCachingShapePhantom* result;  // src: GUESS (medium)
-    if (obj) {
-        obj->Construct();
-        *(void**)obj = bhkPhantom_vftable;
-        ++bhkPhantom_iCount;
-        *(void**)obj = bhkShapePhantom_vftable;
-        ++bhkShapePhantom_iCount;
-        ((char*)obj)[0x28] = 0;
-        *(void**)obj = bhkCachingShapePhantom_vftable;
-        ++g_bhkCachingShapePhantom_count;
-        ((char*)obj)[0x28] = 0;
-        result = obj;
-    } else {
-        result = 0;
-    }
-    return result;
+    core1_tlsScope scope(0x34);
+    return (bhkWorldObject*)new phantom_create::CachingShapePhantom();
 }

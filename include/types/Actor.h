@@ -817,7 +817,7 @@ struct Actor : public TESObjectREFR, public MagicTarget, public ActorValueOwner,
     SKD_METHOD long long SetDelete_140690e50(bool a2);  // sub_140690e50
     SKD_METHOD unsigned long long UpdateCellPresence(); // sub_140691b20
     SKD_METHOD long long ResetAIProcessFlags();         // sub_140692580
-    SKD_METHOD void SetLooking(float pitch /* src: GUESS (medium) */, unsigned long long arg3 /* src: GUESS (low) */, unsigned long long arg4 /* src: GUESS (low) */); // sub_140692eb0
+    SKD_METHOD void SetLooking(float pitch /* src: GUESS (medium) */); // sub_140692eb0
     SKD_METHOD void SetLifeState(unsigned long long param_2_in /* src: GUESS (medium) */); // sub_140693200
     SKD_METHOD void ClearDeathState();                  // sub_1406936b0
     SKD_METHOD void SpawnExplosionSpecialDebris3D(unsigned transferFlags /* src: GUESS (low) */, NiNode* xferTarget /* src: GUESS (low) */, NiAVObject* transfer /* src: GUESS (low) */, char cheapFlag /* src: GUESS (medium) */); // sub_140697870
@@ -1611,7 +1611,7 @@ struct Actor : public TESObjectREFR, public MagicTarget, public ActorValueOwner,
     SKD_METHOD void AddDeferredKill();                  // sub_1406cc930
     SKD_METHOD void UpdateBleedout(float x /* src: GUESS (low) */);   // sub_1406cf240
     SKD_METHOD void CheckCastWhenStrikesEnchantment(InventoryEntryData* handle /* src: GUESS (medium) */, unsigned char forceFlag /* src: GUESS (low) */, Actor* targetRef /* src: GUESS (low) */); // sub_1406d5ab0
-    SKD_METHOD char VisitMagicTargetEffects(TESObjectARMO* a, BaseExtraList* b); // sub_1406d5d50
+    __declspec(noinline) char VisitMagicTargetEffects(TESObjectARMO* a, BaseExtraList* b); // sub_1406d5d50
     SKD_METHOD void HandleCastingAudioVisuals(int idx /* src: GUESS (medium) */, unsigned char equip /* src: GUESS (low) */, unsigned char withAVEffect /* src: GUESS (low) */); // sub_1406d7770
     SKD_METHOD bool RefreshChargeExtra(TESObjectWEAP* owner /* src: GUESS (low) */, BaseExtraList* extraList /* src: GUESS (medium) (passed to ExtraDataList::SetCurrentCharge) */);      // sub_1406d9400
     SKD_METHOD void SetPackageInterruptFlag(char on);   // sub_1406ea020

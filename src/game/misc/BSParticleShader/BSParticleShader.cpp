@@ -106,22 +106,20 @@ void** BSParticleShader::Destruct() {
 
 // sub_1415798b0  name: BSParticleShader::RestoreTechnique  // src: LE_MAP (by vtable slot, confidence: high: slot 0x3 of BSShader; 2 of 2 other functions with a known name in this slot have it)
 // sub_1415798b0: classify a2 via sub_14157a6e0; update FC88/FC00 mode flags or emit a notify; tail-call sub_141579240(a1).
+// body: MUDCRAB (unmapped/support/FreeFunction_15798b0.cpp)
 void BSParticleShader::UpdateRenderMode(unsigned category /* src: GUESS (low) */) {
     SKD_FN(1415798b0);
-    // classifier result in {-4,-3} is the "flag update" path; other results emit a notify
-    if ((unsigned)(BSParticleShader_GetSlotIndexForId(category) + -4) > 1) {
-        if (g_BSGraphics_RenderLocalMap_index != 3) {
-            g_BSGraphics_RenderLocalMap_index = 3;
-            if (g_BSWaterShader_SetupGeometry_int == 3)
-                g_BSGraphics_RenderLocalMap_pStateCache &= ~4u;
-            else
-                g_BSGraphics_RenderLocalMap_pStateCache |= 4u;
-        }
-        ((void (*)(void*))EmptyFunction_79240)(this);
-    } else {
+    const unsigned kind = BSParticleShader_GetSlotIndexForId(category);
+    if (kind == 4 || kind == 5) {
         BSGraphics_Renderer_SetRenderTarget(BSGraphics_gRenderTargetManager, 1u, 0x55, 3, 1);  // SetRenderTarget
-        ((void (*)(void*))EmptyFunction_79240)(this);
+    } else if (g_BSGraphics_RenderLocalMap_index != 3) {
+        g_BSGraphics_RenderLocalMap_index = 3;
+        if (g_BSWaterShader_SetupGeometry_int != 3)
+            g_BSGraphics_RenderLocalMap_pStateCache |= 4u;
+        else
+            g_BSGraphics_RenderLocalMap_pStateCache &= ~4u;
     }
+    ((void (*)(void*))EmptyFunction_79240)(this);
 }
 
 // sub_141579970  name: BSParticleShader::SetupTechnique  // src: LE_MAP (by vtable slot, confidence: high: slot 0x2 of BSShader; 2 of 2 other functions with a known name in this slot have it)

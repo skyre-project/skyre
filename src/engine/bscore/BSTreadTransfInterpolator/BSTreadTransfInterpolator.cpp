@@ -125,58 +125,48 @@ struct TagScope_140f8d1c0 {
 }
 struct Opaque_140f8d090_a1;
 
+namespace {
+// one link of the interpolator: two transforms and the bone's name
+struct LinkInfo {
+    char first[0x20];
+    char second[0x20];
+    void* name;
+    LinkInfo();   // 140f8d280
+    ~LinkInfo();  // 140f8d310
+    static __forceinline void* operator new[](size_t bytes) {
+        if (*(int*)&MemoryManager_Instance_uiinitFence != 2)
+            MemoryManager_Instance_cbuffer.OneTimeInit((int*)&MemoryManager_Instance_uiinitFence);
+        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, bytes, 0, 0);
+    }
+    static void operator delete[](void* block, size_t bytes);
+};
+}
+
 // sub_140f8c820  name: BSTreadTransfInterpolator::LoadBinary  // src: FO4_PDB (BSTreadTransfInterpolator::LoadBinary, vttail_end sim 0.72)
 // sub_140f8c820: init per-entry 0x48-byte record table from a1->count and refresh shared-ptr at a1+0x30.
 // locals: src: GUESS (confidence: medium) (named from their use)
-NiObject* BSTreadTransfInterpolator::LoadBinary_140f8c820(NiStream* stream) {
+// body: MUDCRAB (unmapped/support/BSTreadTransfInterpolator_f8c820.cpp)
+void BSTreadTransfInterpolator::LoadBinary_140f8c820(NiStream* stream) {
     SKD_FN(140f8c820);
-    NiStream* a2 = stream;
     NiKeyBasedInterpolator_LoadBinary();
-    NiBinaryStream* obj = a2->iStr;
-    int componentSize = 4;
-    *(int*)&obj->_absoluteCurrentPos += (((int (*)(void*, void*, unsigned int, int*, int))obj->_readFn))(obj, &this->numLinks, 4, &componentSize, 1);
-    unsigned long long numLinks = this->numLinks;
-    u64 savedNumLinks = numLinks;
-    u64 byteCount = 0x48ULL * numLinks;
-    if (numLinks > 0xFFFFFFFFFFFFFFFFULL / 0x48ULL)
-        byteCount = 0xFFFFFFFFFFFFFFFFULL;
-    u64 v8 = byteCount + 8;
-    if (v8 < byteCount)
-        v8 = 0xFFFFFFFFFFFFFFFFULL;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Struct_140f8c820_v9* linkBlock = (Struct_140f8c820_v9*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, v8, 0, 0);
-    unsigned int index = 0;
-    char* linkArray;
-    if (linkBlock) {
-        linkBlock->unk00 = numLinks;
-        linkArray = (char*)&linkBlock->unk08;
-        EHVectorConstructorIterator(linkArray, 0x48, numLinks, BSTreadTransfInterpolator_LinkInfo_ctor, BSFixedString_Release_AtOffset_0x40);
-    } else {
-        linkArray = nullptr;
+    NiBinaryStream* obj = stream->iStr;
+    const int componentSize = 4;
+    *(int*)&obj->_absoluteCurrentPos += (((int (*)(void*, void*, unsigned int, const int*, int))obj->_readFn))(obj, &this->numLinks, componentSize, &componentSize, 1);
+    this->links = new LinkInfo[this->numLinks];
+    for (unsigned int i = 0; i < this->numLinks; ++i) {
+        stream->LoadFixedString((long long*)&((LinkInfo*)this->links)[i].name);
+        NiQuatTransform_LoadBinary(((LinkInfo*)this->links)[i].first, stream);
+        NiQuatTransform_LoadBinary(((LinkInfo*)this->links)[i].second, stream);
     }
-    this->links = linkArray;
-    if (this->numLinks) {
-        do {
-            u64 linkOffset = 0x48ULL * index;
-            a2->LoadFixedString((long long*)((char*)this->links + linkOffset + 0x40));
-            NiQuatTransform_LoadBinary((char*)this->links + linkOffset, a2);
-            NiQuatTransform_LoadBinary((char*)this->links + linkOffset + 0x20, a2);
-            ++index;
-        } while (index < this->numLinks);
-    }
-    NiObject* result = NiStream_ResolveLinkID(a2);
-    NiFloatData* lerpData = this->lerpData;
-    if ((void*)lerpData != (void*)result) {
+    NiObject* result = NiStream_ResolveLinkID(stream);
+    NiFloatData* previous = this->lerpData;
+    if ((void*)previous != (void*)result) {
         if (result)
             _InterlockedIncrement((volatile long*)(&result->_refCount));
         this->lerpData = (NiFloatData*)(result);
-        if (lerpData) {
-            if (_InterlockedExchangeAdd((volatile long*)&lerpData->_refCount, -1) == 1)
-                ((NiRefObject*)lerpData)->DeleteThis();
-        }
+        if (previous && _InterlockedDecrement((volatile long*)&previous->_refCount) == 0)
+            ((NiRefObject*)previous)->DeleteThis();
     }
-    return result;
 }
 
 // sub_140f8c9d0  name: BSTreadTransfInterpolator::RegisterStreamables  // src: FO4_PDB (BSTreadTransfInterpolator::RegisterStreamables, exact hash of the masked bytes, unique on both sides)

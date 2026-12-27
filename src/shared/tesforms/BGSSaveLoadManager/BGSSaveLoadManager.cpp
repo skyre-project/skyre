@@ -325,7 +325,7 @@ struct GuardDummy {
     ~GuardDummy() {}
 };
 }
-extern "C" char sub_14159b440(__int64 obj, char flag);
+extern "C" char sub_14159b440(__int64 obj, bool flag);
 extern "C" char DAT_1420b5500;
 namespace {
 struct BSStr {
@@ -1018,21 +1018,32 @@ char BGSSaveLoadManager::Save_Impl(unsigned int saveKind /* src: GUESS (medium) 
 
 // sub_140622f30  name: BGSSaveLoadManager::Load_Impl  // src: COMMONLIB (CommonLibSSE-po3)
 // sub_140622f30: builds a 0x118-byte request via vcall, sets up a 32-byte helper state, then issues a second vcall.
+namespace {
+struct SaveEvent {
+    unsigned char type;
+    unsigned char unk01;
+};
+}
+
+// body: MUDCRAB (unmapped/support/BGSSaveLoadManager_622f30.cpp)
 char BGSSaveLoadManager::Load_Impl(char* fileName /* src: GUESS (low) */, Opaque_140622f30_reserved* reserved /* src: GUESS (low) */, unsigned int flags /* src: GUESS (low) */, char forceFlag /* src: GUESS (low) */) {
     SKD_FN(140622f30);
-    short requestType = 2;  // src: GUESS (low)
-    char helper[32];  // src: GUESS (low)
-    char buffer[280];  // src: GUESS (low)
-    BSTEventSource_BGSSaveLoadManagerEvent_Notify((BGSSaveLoadManager*)&this->sinks, &requestType);
-    BSWin32SaveDataSystemUtility* util = BSWin32SaveDataSystemUtility::GetSingleton();  // src: GUESS (medium)
+    SaveEvent event;
+    event.type = 2;
+    event.unk01 = 0;
+    BSTEventSource_BGSSaveLoadManagerEvent_Notify((BGSSaveLoadManager*)&this->sinks, (short*)&event);
+
+    char pathBuffer[0x110];
+    BSWin32SaveDataSystemUtility* device = BSWin32SaveDataSystemUtility::GetSingleton();
     // vtbl slots PrepareFileSavePath/vf17 are typed void* in the header, so they are cast at the call site
-    ((void (*)(void*, char*, char*, unsigned int, char))(*(const BSWin32SaveDataSystemUtility_vtbl**)(util))->PrepareFileSavePath)(util, fileName, buffer, 0, 0);
-    BSSaveDataRequest_Ctor(helper, 0, 0, 0);
-    char flag = (forceFlag || !bDisplayMissingContentDialogue_SaveGame) ? 1 : 0;  // src: GUESS (low)
-    sub_14159b440((__int64)helper, flag);
-    BSSaveDataRequest_SetField8(helper, flags);
-    BSWin32SaveDataSystemUtility* util2 = BSWin32SaveDataSystemUtility::GetSingleton();  // src: GUESS (medium)
-    ((void (*)(void*, char*, char*))(*(const BSWin32SaveDataSystemUtility_vtbl**)(util2))->vf17)(util2, buffer, helper);
+    ((void (*)(void*, char*, char*, unsigned int, bool))(*(const BSWin32SaveDataSystemUtility_vtbl**)(device))->PrepareFileSavePath)(device, fileName, pathBuffer, 0, false);
+
+    char request[32];
+    ((void (*)(char*, unsigned short, unsigned short, u64))BSSaveDataRequest_Ctor)(request, 0, 0, 0);
+    sub_14159b440((__int64)request, forceFlag || !bDisplayMissingContentDialogue_SaveGame);
+    BSSaveDataRequest_SetField8(request, flags);
+    device = BSWin32SaveDataSystemUtility::GetSingleton();
+    ((void (*)(void*, char*, char*))(*(const BSWin32SaveDataSystemUtility_vtbl**)(device))->vf17)(device, pathBuffer, request);
     return 1;
 }
 

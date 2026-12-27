@@ -60,7 +60,7 @@ struct BGSStoryTeller : public BSTSingletonSDM, public BSTEventSink {
     SKD_METHOD BGSStoryTeller* DeletingDtor(unsigned int a2);       // sub_14053d110
     SKD_METHOD void LoadGame(BGSLoadGameBuffer* buf /* src: GUESS (high) */);     // sub_14053b7b0
     static SKD_METHOD void* StartUpQuests();            // sub_14053bcf0
-    SKD_METHOD unsigned int AddStoryEvent(Struct_14053a2a0* aStoryEvent /* name src: FO4_PDB */);      // sub_14053a2a0
+    __declspec(noinline) void AddStoryEvent(Struct_14053a2a0* aStoryEvent /* name src: FO4_PDB */);      // sub_14053a2a0
     SKD_METHOD long long FindQuestsForEventsAndUpdate(long long apJobList /* name src: FO4_PDB */); // sub_14053a340
     SKD_METHOD void RefreshQuests();                    // sub_14053a9f0
     SKD_METHOD bool IsQuestQueued(TESQuest* quest /* src: GUESS (high) */); // sub_140539830

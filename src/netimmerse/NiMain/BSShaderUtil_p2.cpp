@@ -180,50 +180,43 @@ char** BSShaderUtil::InitSDM() {
 // sub_141514e70  name: BSShaderUtil::GetMultiBoundVisibleAgainstActiveOccluders  // src: LE_MAP (?GetMultiBoundVisibleAgainstActiveOccluders@BSShaderUtil@@SA_NABVNiPoint3@@AAVNiCullingProcess@@PAVBSMultiBoundShape@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // sub_141514e70: walks the linked list at [[DAT_1420d68b0]+0x228]+0x10, updating per-node state and clearing v6 on success.
 // static
-int BSShaderUtil::GetMultiBoundVisibleAgainstActiveOccluders(void* eye__p, NiCullingProcess* process /* src: GUESS (medium) */, BSMultiBoundAABB* bound /* src: GUESS (medium) */) {
+// body: MUDCRAB (bsshader/FreeFunction_1514e70.cpp)
+bool BSShaderUtil::GetMultiBoundVisibleAgainstActiveOccluders(void* eye__p, NiCullingProcess* process /* src: GUESS (medium) */, BSMultiBoundAABB* bound /* src: GUESS (medium) */) {
     SKD_FN(141514e70);
     const Pt* eye /* src: GUESS (medium) */ = (const Pt*)eye__p;
-    unsigned char needMore = 1;  // src: GUESS (low) -- cleared once bound is completely inside frustum
-    ShadowSceneNode* sceneNode = g_pMainShadowSceneNode;  // src: GUESS (medium)
-    BSSimpleDListNode* node = (BSSimpleDListNode*)((BSPortalGraph*)sceneNode->portalGraph)->occlusionShapes.head;  // src: GUESS (medium) -- list head
-    if (!node)
-        return 1;
-    do {
-        if (!needMore)
-            break;
-        char** slot = (char**)&node->item;  // src: GUESS (medium)
+    bool visible = true;  // src: GUESS (low) -- cleared once bound is completely inside frustum
+    BSSimpleDListNode* node = (BSSimpleDListNode*)((BSPortalGraph*)g_pMainShadowSceneNode->portalGraph)->occlusionShapes.head;  // src: GUESS (medium) -- list head
+    while (node && visible) {
+        Struct_141514e70_entry*& item = *(Struct_141514e70_entry**)&node->item;  // src: GUESS (medium)
         node = node->next;
-        Struct_141514e70_entry* entry = (Struct_141514e70_entry*)*slot;  // src: GUESS (medium)
-        if (entry) {
-            unsigned char isVisible = ((BSOcclusionShape*)entry)->IsOcclusionPlane();  // src: GUESS (low)
-            int state = entry->unk40;  // src: GUESS (low)
-            if (isVisible) {
-                unsigned char passed = state != 2;  // src: GUESS (low)
-                if (!state) {
-                    const Pt& p = *(const Pt*)&process->camera->world.translate.x;
-                    bool fitsPlanes = BSOcclusionPlane_WithinAdjustedFrustum((char*)entry, p);  // src: GUESS (low)
-                    passed = BSOcclusionPlane_ViewerOnCorrectSide((BSOcclusionPlane*)entry, (const NiPoint3*)eye) & fitsPlanes;
-                    entry->unk40 = (passed ^ 1) + 1;
-                }
-                if (passed) {
-                    BSOcclusionPlane_UpdateFrustumPlanes((BSOcclusionPlane*)entry, (void*)eye);
-                    if (bound->CompletelyWithinFrustum(&entry->unk50))
-                        needMore = 0;
-                }
-            } else {
-                unsigned char passedBox = state != 2;  // src: GUESS (low)
-                if (!state) {
-                    passedBox = BSOcclusionBox_WithinFrustum(entry, process->camera, &process->planes);
-                    if (passedBox)
-                        passedBox = BSOcclusionBox_UpdateFrustumPlanes(entry, process->camera);
-                    entry->unk40 = (passedBox ^ 1) + 1;
-                }
-                if (passedBox && bound->CompletelyWithinFrustum(&entry->unk54) && bound->CompletelyWithinFrustum(&entry->unkC4))
-                    needMore = 0;
+        Struct_141514e70_entry* entry = item;  // src: GUESS (medium)
+        if (!entry)
+            continue;
+        if (((BSOcclusionShape*)entry)->IsOcclusionPlane()) {
+            bool active = entry->unk40 != 2;  // src: GUESS (low)
+            if (entry->unk40 == 0) {
+                active = BSOcclusionPlane_WithinAdjustedFrustum((char*)entry, *(const Pt*)&process->camera->world.translate.x);
+                active &= BSOcclusionPlane_ViewerOnCorrectSide((BSOcclusionPlane*)entry, (const NiPoint3*)eye);
+                entry->unk40 = active ? 1 : 2;
             }
+            if (active) {
+                BSOcclusionPlane_UpdateFrustumPlanes((BSOcclusionPlane*)entry, (void*)eye);
+                if (bound->CompletelyWithinFrustum(&entry->unk50))
+                    visible = false;
+            }
+        } else {
+            bool active = entry->unk40 != 2;  // src: GUESS (low)
+            if (entry->unk40 == 0) {
+                active = BSOcclusionBox_WithinFrustum(entry, process->camera, &process->planes);
+                if (active)
+                    active = BSOcclusionBox_UpdateFrustumPlanes(entry, process->camera);
+                entry->unk40 = active ? 1 : 2;
+            }
+            if (active && bound->CompletelyWithinFrustum(&entry->unk54) && bound->CompletelyWithinFrustum(&entry->unkC4))
+                visible = false;
         }
-    } while (node);
-    return needMore;  // src: GUESS (low)
+    }
+    return visible;
 }
 
 // sub_1415153b0  name: BSShaderUtil::FindBloodDecalGeometry  // src: FO4_PDB (order: between 141514b00 and 1415153e0; same size, bytes alike, no other candidate close, 2 direct neighbours paired; FO4 size 33, here 33)

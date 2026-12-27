@@ -54,7 +54,7 @@ struct BGSLoadGameBuffer {
     SKD_METHOD __int64 SetBufferSize(unsigned int capacity /* src: GUESS (medium) */); // sub_140637a10
     SKD_METHOD bool ReadTag3(int* out /* src: GUESS (high) */); // sub_140637ab0
     SKD_METHOD char* ReadString(char* out /* src: GUESS (medium) (written as NUL-terminated string, allocated if null) */); // sub_140637b30
-    SKD_METHOD void LoadStringA_140637c30(void* out /* src: GUESS (high) */);          // sub_140637c30
+    __declspec(noinline) void LoadStringA_140637c30(void* out /* src: GUESS (high) */);          // sub_140637c30
     SKD_METHOD void LoadStringA_140637d20(char** dst /* src: GUESS (medium) */);          // sub_140637d20
     SKD_METHOD void LoadData(float* out /* src: GUESS (medium) */);    // sub_140637eb0
     SKD_METHOD void ReadHalfFloats(float* apData /* name src: FO4_PDB */, unsigned int auiSize /* name src: FO4_PDB */); // sub_140637ef0

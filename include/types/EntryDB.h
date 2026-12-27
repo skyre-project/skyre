@@ -49,7 +49,7 @@ struct EntryDB {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD EntryDB* DeletingDtor_1402454a0(unsigned int flags /* src: GUESS (low) */); // sub_1402454a0
-    SKD_METHOD unsigned int DrainDeferredReleaseBuckets(); // sub_140245b00
+    SKD_METHOD void DrainDeferredReleaseBuckets(); // sub_140245b00
     SKD_METHOD unsigned int GetEntryCount(void* arg /* src: GUESS (medium) */);          // sub_1402460f0
     SKD_METHOD void RebalanceFreeLists(unsigned int endIdx /* src: GUESS (low) */, unsigned int startIdx /* src: GUESS (low) */);           // sub_140246130
     SKD_METHOD EntryDB* DeletingDtor_14042b4e0(unsigned int flags /* src: GUESS (low) */); // sub_14042b4e0
@@ -73,7 +73,7 @@ struct EntryDB {
     SKD_METHOD unsigned int ProcessPendingNodes();      // sub_14051ec40
     SKD_METHOD unsigned int DoFlushLoads_14051f270(void* arg /* src: GUESS (low) */); // sub_14051f270
     SKD_METHOD long long InsertEntry_14051fef0(void* key /* src: GUESS (low) */, void* value /* src: GUESS (low) */); // sub_14051fef0
-    SKD_METHOD unsigned int ProcessBucketedReleaseQueue(); // sub_140bc7600
+    SKD_METHOD void ProcessBucketedReleaseQueue(); // sub_140bc7600
     SKD_METHOD unsigned int DoFlushLoads_140bc7ca0(void* ctx /* src: GUESS (low) */); // sub_140bc7ca0
     SKD_METHOD void TransferSlotNodes(unsigned int endIndex /* src: GUESS (low) */, unsigned int startIndex /* src: GUESS (low) */);            // sub_140bc7ce0
     SKD_METHOD unsigned int DrainSlottedFreeLists();    // sub_140fcac80

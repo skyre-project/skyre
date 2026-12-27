@@ -34,6 +34,7 @@ struct CombatTrackTargetAimController_vtbl {
 static_assert(sizeof(CombatTrackTargetAimController_vtbl) == 0x58, "CombatTrackTargetAimController vtable");
 
 struct CombatTrackTargetAimController : public CombatAimController {
+    CombatTrackTargetAimController(const CombatTrackTargetAimController& other);
     // virtual functions in retail slot order (implicit vtable pointer at 00)
     virtual ~CombatTrackTargetAimController();   // slot 000
     virtual uint32_t GetObjectType() override;          // slot 002  retail: sub_14080aff0

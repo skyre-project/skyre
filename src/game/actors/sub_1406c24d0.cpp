@@ -29,6 +29,7 @@ struct Entry {
 };
 }
 
+// body: MUDCRAB (unmapped/support/FreeFunction_6c24d0.cpp)
 extern "C" bool sub_1406c24d0(Struct_1406c24d0_self* self /* src: GUESS (medium) */, const unsigned* keyPtr /* src: GUESS (high) */, u64* outValue /* src: GUESS (high) */) {
     unsigned hash;  // src: GUESS (medium)
     BSCRC32_CRC_4Bytes(&hash, *keyPtr);
@@ -36,34 +37,33 @@ extern "C" bool sub_1406c24d0(Struct_1406c24d0_self* self /* src: GUESS (medium)
     Entry* table = (Entry*)self->unk1A0;  // src: GUESS (medium)
     bool found = false;  // src: GUESS (high)
     if (table) {
-        u64 idx = hash & (self->unk0C - 1);  // src: GUESS (medium)
-        Entry* cur = &table[idx];  // src: GUESS (medium)
+        Entry* cur = &table[hash & (self->unk0C - 1)];  // src: GUESS (medium)
         if (cur->next != nullptr) {
-            unsigned key = *keyPtr;  // src: GUESS (medium)
             Entry* prev = nullptr;  // src: GUESS (medium)
+            unsigned key = *keyPtr;  // src: GUESS (medium)
             // walk the chain; stop at the sentinel without removing anything
-            while (cur->key != key) {
-                prev = cur;
-                cur = cur->next;
-                if (cur == (Entry*)self->unk18)
-                    return found;
-            }
-            found = true;
-            *outValue = cur->value;
-            Entry* next = cur->next;  // src: GUESS (medium)
-            Entry* sentinel = (Entry*)self->unk18;  // src: GUESS (low)
-            // unlink cur; if the successor is the sentinel, just splice it out
-            if (next == sentinel) {
-                if (prev)
-                    prev->next = sentinel;
-                cur->next = nullptr;
-            } else {
-                // move the successor's entry into cur's slot so the chain stays compact
-                cur->next = nullptr;
-                memcpy_s(cur, sizeof(Entry), next, sizeof(Entry));
-                next->next = nullptr;
-            }
-            ++self->unk10;  // src: GUESS (medium)
+            do {
+                if (cur->key == key) {
+                    *outValue = cur->value;
+                    found = true;
+                    Entry* next = cur->next;  // src: GUESS (medium)
+                    // unlink cur; if the successor is the sentinel, just splice it out
+                    if (next == (Entry*)self->unk18) {
+                        if (prev)
+                            prev->next = (Entry*)self->unk18;
+                        cur->next = nullptr;
+                    } else {
+                        // move the successor's entry into cur's slot so the chain stays compact
+                        cur->next = nullptr;
+                        memcpy_s(cur, sizeof(Entry), next, sizeof(Entry));
+                        next->next = nullptr;
+                    }
+                    ++self->unk10;  // src: GUESS (medium)
+                } else {
+                    prev = cur;
+                    cur = cur->next;
+                }
+            } while (!found && cur != (Entry*)self->unk18);
         }
     }
     return found;

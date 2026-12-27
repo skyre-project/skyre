@@ -19,6 +19,7 @@
 #include <stdint.h>
 #include <stddef.h>
 #include "types/CombatInventoryItem.h"
+#include "types/CombatInventoryItemMagic.h"
 #include "types/Struct_14084caf0.h"
 #include "types/CombatMagicCasterArmor.h"
 #include <new>
@@ -1489,11 +1490,11 @@ CombatInventoryItemMagicT* CombatInventoryItemMagicT::Clone_CombatInventoryItemM
 
 // sub_14083ff00  name: CombatInventoryItemMagicT<CombatInventoryItemMagic,CombatMagicCasterTargetEffect>::CheckShouldEquip  // src: LE_MAP (by vtable slot, confidence: high: slot 0xf of CombatInventoryItem; the LE vtable of the class has the same number of slots and this function there; 26 of 26 other sourced functions in this slot have the name)
 // sub_14083ff00: returns sub_14082e880() && sub_140837440(a2, a1)
+// body: MUDCRAB (skyrim/ai/combat/CombatInventoryItemMagicT_83ff00.cpp)
 bool CombatInventoryItemMagicT::CheckShouldEquip_CombatInventoryItemMagic_CombatMagicCasterTargetEffect(CombatController* second /* src: GUESS (low) */) {
     SKD_FN(14083ff00);
-    if (!CombatInventoryItemMagic_CheckShouldEquip())
-        return false;
-    return CombatMagicCasterTargetEffect_CheckShouldEquip((char*)second, this) != 0;
+    // Base check first (it gets this item and the caster); the per-caster check only runs if it passes.
+    return ((bool (*)(void*, void*))CombatInventoryItemMagic_CheckShouldEquip)(this, second) && CombatMagicCasterTargetEffect_CheckShouldEquip((char*)second, this);
 }
 
 // sub_140840160  name: CombatInventoryItemMagicT<CombatInventoryItemScroll,CombatMagicCasterArmor>::CreateCaster  // src: FO4_PDB (CombatInventoryItemMagicT<CombatInventoryItemScroll,CombatMagicCasterArmor>::CreateCaster, vtable sim 0.60)
@@ -2408,31 +2409,37 @@ __int64 CombatInventoryItemMagicT::CreateCaster_CombatInventoryItemPotion_Combat
     }
 }
 
+namespace {
+// The new-expression of this function: memory from the MemoryManager singleton, then a copy of the source item.
+struct NewPotionLightItem {
+    Struct_14083ca40_obj item;
+    static void* operator new(unsigned long long size) {
+        if (*(int*)&MemoryManager_Instance_uiinitFence != 2)
+            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
+        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, size, 0, 0);
+    }
+    static void operator delete(void* p);
+    NewPotionLightItem(CombatInventoryItemMagicT* source) {
+        ((CombatInventoryItem*)&item)->Construct_14082cc90(source);
+        // Vtable is set before the trailing fields are copied.
+        item.unk00 = CombatInventoryItemMagic_vftable;
+        item.unk30 = *(unsigned*)(&source->minRange);
+        item.unk34 = *(unsigned*)(&source->maxRange);
+        item.unk38 = *(unsigned*)(&source->tacticalDuration);
+        item.unk3C = *(unsigned*)(&source->power);
+        item.unk40 = *(unsigned*)(&source->currentAV);
+        item.unk48 = (unsigned long long)source->effect;
+        item.unk00 = CombatInventoryItemMagicT_CombatInventoryItemPotion_CombatMagicCasterLight_vftable;
+    }
+};
+}
+
 // sub_140842f60  name: CombatInventoryItemMagicT<CombatInventoryItemPotion,CombatMagicCasterLight>::Clone  // src: LE_MAP (?Clone@?$CombatInventoryItemMagicT@VCombatInventoryItemPotion@@VCombatMagicCasterLight@@@@UBEPAV1@XZ, matched by vtable slot 0xd of ?$CombatInventoryItemMagicT@VCombatInventoryItemPotion@@VCombatMagicCasterLight@@)
 // Clone a CombatInventoryItemMagic from a source item: MM alloc 0x50, copy-ctor, copy trailing fields, set vtable.
+// body: MUDCRAB (leaves/EhCreateCopyDerived2.cpp)
 void* CombatInventoryItemMagicT::Clone_CombatInventoryItemPotion_CombatMagicCasterLight() {
     SKD_FN(140842f60);
-    try {
-        // One-time MM init guard before first allocation.
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        Struct_14083ca40_obj* clone = (Struct_14083ca40_obj*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x50, 0, 0);  // this: GUESS (high)
-        if (!clone)
-            return 0;
-        ((CombatInventoryItem*)clone)->Construct_14082cc90(this);  // this: GUESS (low)
-        // Vtable is set before the trailing fields are copied.
-        clone->unk00 = CombatInventoryItemMagic_vftable;
-        clone->unk30 = *(unsigned*)(&this->minRange);
-        clone->unk34 = *(unsigned*)(&this->maxRange);
-        clone->unk38 = *(unsigned*)(&this->tacticalDuration);
-        clone->unk3C = *(unsigned*)(&this->power);
-        clone->unk40 = *(unsigned*)(&this->currentAV);
-        clone->unk48 = (unsigned long long)this->effect;
-        clone->unk00 = CombatInventoryItemMagicT_CombatInventoryItemPotion_CombatMagicCasterLight_vftable;
-        return clone;  // this: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    return new NewPotionLightItem(this);
 }
 
 // sub_140843020  name: CombatInventoryItemMagicT<CombatInventoryItemPotion,CombatMagicCasterLight>::CheckShouldEquip  // src: LE_MAP (by vtable slot, confidence: high: slot 0xf of CombatInventoryItem; the LE vtable of the class has the same number of slots and this function there; 26 of 26 other sourced functions in this slot have the name)
@@ -2672,9 +2679,9 @@ CombatInventoryItemMagicT* CombatInventoryItemMagicT::Clone_CombatInventoryItemS
 bool CombatInventoryItemMagicT::CheckShouldEquip_CombatInventoryItemScroll_CombatMagicCasterCloak(CombatController* source /* src: GUESS (low) */) {
     SKD_FN(140843a00);
     // Gate on the global check first; the pair is passed to the helper in reverse order.
-    if (!CombatInventoryItemMagic_CheckShouldEquip())
-        return false;
-    return CombatMagicCasterCloak_CheckShouldEquip(source, this);
+    if (CombatInventoryItemMagic_CheckShouldEquip() && CombatMagicCasterCloak_CheckShouldEquip(source, this))
+        return true;
+    return false;
 }
 
 // sub_140843ab0  name: CombatInventoryItemMagicT<CombatInventoryItemScroll,CombatMagicCasterCloak>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of NiRefObject; the LE vtable of the class has the same number of slots and this function there; 480 of 480 other sourced functions in this slot have the name)
@@ -2768,29 +2775,44 @@ long long CombatInventoryItemMagicT::CreateCaster_CombatInventoryItemStaff_Comba
     }
 }
 
+namespace {
+// storage of the items the Clone functions build
+struct ClonedItem {
+    static void* operator new(size_t bytes) {
+        if (MemoryManager_Instance_uiinitFence != 2)
+            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
+        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, bytes, 0, false);
+    }
+    static void operator delete(void* p);
+};
+struct Copy_CombatInventoryItemStaff_CombatMagicCasterCloak : ClonedItem {
+    void* vtbl;            // 00
+    char base[0x28];       // 08
+    unsigned minRange;     // 30
+    unsigned maxRange;     // 34
+    unsigned duration;     // 38
+    unsigned power;        // 3C
+    unsigned currentAV;    // 40
+    void* effect;          // 48
+    Copy_CombatInventoryItemStaff_CombatMagicCasterCloak(CombatInventoryItemMagicT* src) {
+        ((CombatInventoryItem*)this)->Construct_14082cc90(src);
+        vtbl = CombatInventoryItemMagic_vftable;
+        minRange = *(unsigned*)&src->minRange;
+        maxRange = *(unsigned*)&src->maxRange;
+        duration = *(unsigned*)&src->tacticalDuration;
+        power = *(unsigned*)&src->power;
+        currentAV = *(unsigned*)&src->currentAV;
+        effect = src->effect;
+        vtbl = CombatInventoryItemMagicT_CombatInventoryItemStaff_CombatMagicCasterCloak_vftable;
+    }
+};
+}
 // sub_140843ec0  name: CombatInventoryItemMagicT<CombatInventoryItemStaff,CombatMagicCasterCloak>::Clone  // src: LE_MAP (?Clone@?$CombatInventoryItemMagicT@VCombatInventoryItemStaff@@VCombatMagicCasterCloak@@@@UBEPAV1@XZ, matched by vtable slot 0xd of ?$CombatInventoryItemMagicT@VCombatInventoryItemStaff@@VCombatMagicCasterCloak@@)
 // sub_140843ec0: lazy-init MM, allocate 0x50-byte CombatInventoryItemMagic, base-copy from a1, set vtables, return it (or 0).
+// body: MUDCRAB (leaves/EhCreateCopyDerived2.cpp)
 void* CombatInventoryItemMagicT::Clone_CombatInventoryItemStaff_CombatMagicCasterCloak() {
     SKD_FN(140843ec0);
-    try {
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        Struct_140843ec0_item* item = (Struct_140843ec0_item*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x50ull, 0u, false);  // this: GUESS (medium)
-        if (!item)
-            return 0;
-        ((CombatInventoryItem*)item)->Construct_14082cc90(this);  // this: GUESS (low)
-        item->unk00 = CombatInventoryItemMagic_vftable;
-        item->unk30 = *(unsigned*)(&this->minRange);
-        item->unk34 = *(unsigned*)(&this->maxRange);
-        item->unk38 = *(unsigned*)(&this->tacticalDuration);
-        item->unk3C = *(unsigned*)(&this->power);
-        item->unk40 = *(unsigned*)(&this->currentAV);
-        item->unk48 = this->effect;
-        item->unk00 = CombatInventoryItemMagicT_CombatInventoryItemStaff_CombatMagicCasterCloak_vftable;
-        return item;  // this: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    return new Copy_CombatInventoryItemStaff_CombatMagicCasterCloak(this);
 }
 
 // sub_140843fb0  name: CombatInventoryItemMagicT<CombatInventoryItemStaff,CombatMagicCasterCloak>::CheckShouldEquip  // src: LE_MAP (by vtable slot, confidence: high: slot 0xf of CombatInventoryItem; the LE vtable of the class has the same number of slots and this function there; 26 of 26 other sourced functions in this slot have the name)
@@ -2827,25 +2849,35 @@ long long CombatInventoryItemMagicT::CreateCaster_CombatInventoryItemShout_Comba
     }
 }
 
+namespace {
+struct Copy_CombatInventoryItemShout_CombatMagicCasterCloak : ClonedItem {
+    void* vtbl;            // 00
+    char base[0x28];       // 08
+    unsigned minRange;     // 30
+    unsigned maxRange;     // 34
+    unsigned duration;     // 38
+    unsigned power;        // 3C
+    unsigned currentAV;    // 40
+    void* effect;          // 48
+    Copy_CombatInventoryItemShout_CombatMagicCasterCloak(CombatInventoryItemMagicT* src) {
+        ((CombatInventoryItem*)this)->Construct_14082cc90(src);
+        vtbl = CombatInventoryItemMagic_vftable;
+        minRange = *(unsigned*)&src->minRange;
+        maxRange = *(unsigned*)&src->maxRange;
+        duration = *(unsigned*)&src->tacticalDuration;
+        power = *(unsigned*)&src->power;
+        currentAV = *(unsigned*)&src->currentAV;
+        effect = src->effect;
+        vtbl = CombatInventoryItemMagicT_CombatInventoryItemShout_CombatMagicCasterCloak_vftable;
+    }
+};
+}
 // sub_1408441d0  name: CombatInventoryItemMagicT<CombatInventoryItemShout,CombatMagicCasterCloak>::Clone  // src: LE_MAP (?Clone@?$CombatInventoryItemMagicT@VCombatInventoryItemShout@@VCombatMagicCasterCloak@@@@UBEPAV1@XZ, matched by vtable slot 0xd of ?$CombatInventoryItemMagicT@VCombatInventoryItemShout@@VCombatMagicCasterCloak@@)
 // sub_1408441d0: allocate 0x50-byte CombatInventoryItemMagic clone of src (MM allocator), return it or null
+// body: MUDCRAB (leaves/EhCreateCopyDerived2.cpp)
 void* CombatInventoryItemMagicT::Clone_CombatInventoryItemShout_CombatMagicCasterCloak() {
     SKD_FN(1408441d0);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Struct_14083ca40_obj* clone = (Struct_14083ca40_obj*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x50, 0, false);  // this: GUESS (medium)
-    if (!clone)
-        return 0;
-    ((CombatInventoryItem*)clone)->Construct_14082cc90(this);  // this: GUESS (low)
-    clone->unk00 = CombatInventoryItemMagic_vftable;  // temporary vtable, overwritten below
-    clone->unk30 = *(unsigned int*)&this->minRange;
-    clone->unk34 = *(unsigned int*)&this->maxRange;
-    clone->unk38 = *(unsigned int*)&this->tacticalDuration;
-    clone->unk3C = *(unsigned int*)&this->power;
-    clone->unk40 = *(unsigned int*)&this->currentAV;
-    clone->unk48 = (unsigned long long)this->effect;
-    clone->unk00 = CombatInventoryItemMagicT_CombatInventoryItemShout_CombatMagicCasterCloak_vftable;  // final vtable for the clone
-    return clone;  // this: GUESS (low)
+    return new Copy_CombatInventoryItemShout_CombatMagicCasterCloak(this);
 }
 
 // sub_140844290  name: CombatInventoryItemMagicT<CombatInventoryItemShout,CombatMagicCasterCloak>::CheckShouldEquip  // src: LE_MAP (?CheckShouldEquip@?$CombatInventoryItemMagicT@VCombatInventoryItemShout@@VCombatMagicCasterCloak@@@@UBE_NPAVCombatController@@@Z, matched by vtable slot 0xf of ?$CombatInventoryItemMagicT@VCombatInventoryItemShout@@VCombatMagicCasterCloak@@)
@@ -3012,12 +3044,11 @@ void* CombatInventoryItemMagicT::Clone_CombatInventoryItemPotion_CombatMagicCast
 
 // sub_140844ac0  name: CombatInventoryItemMagicT<CombatInventoryItemPotion,CombatMagicCasterDisarm>::CheckShouldEquip  // src: LE_MAP (by vtable slot, confidence: high: slot 0xf of CombatInventoryItem; the LE vtable of the class has the same number of slots and this function there; 26 of 26 other sourced functions in this slot have the name)
 // sub_140844ac0: returns sub_14082e880() && sub_140835d50(a2, a1)
+// body: MUDCRAB (skyrim/ai/combat/CombatInventoryItemMagicT_844ac0.cpp)
 bool CombatInventoryItemMagicT::CheckShouldEquip_CombatInventoryItemPotion_CombatMagicCasterDisarm(CombatInventoryItemMagicT* actor /* src: GUESS (low) */) {
     SKD_FN(140844ac0);
-    // Global gate first; the per-item check (known as CanCastOnTarget) only runs if it passes.
-    if (!CombatInventoryItemMagic_CheckShouldEquip())
-        return false;
-    return CombatMagicCasterDisarm_CheckShouldEquip(actor, this);
+    // Base check first (it gets this item and the caster); the per-caster check only runs if it passes.
+    return ((bool (*)(void*, void*))CombatInventoryItemMagic_CheckShouldEquip)(this, actor) && CombatMagicCasterDisarm_CheckShouldEquip(actor, this);
 }
 
 // sub_140844c80  name: CombatInventoryItemMagicT<CombatInventoryItemStaff,CombatMagicCasterDisarm>::CreateCaster  // src: FO4_PDB (CombatInventoryItemMagicT<CombatInventoryItemStaff,CombatMagicCasterDisarm>::CreateCaster, vtable sim 0.60)
@@ -3495,31 +3526,24 @@ void* CombatInventoryItemMagicT::CreateCaster_CombatInventoryItemScroll_CombatMa
     }
 }
 
+__forceinline void* CombatInventoryItem::operator new(size_t bytes) {
+    if (*(int*)&MemoryManager_Instance_uiinitFence != 2)
+        MemoryManager_Instance_cbuffer.OneTimeInit((int*)&MemoryManager_Instance_uiinitFence);
+    return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, bytes, 0, 0);
+}
+
+// CombatInventoryItemMagicT<CombatInventoryItemScroll,CombatMagicCasterSummon> as far as copying needs it
+struct CombatInventoryItemScrollSummon : public CombatInventoryItemMagic {
+    CombatInventoryItemScrollSummon(const CombatInventoryItemMagic* source) : CombatInventoryItemMagic(source) {}
+    virtual ~CombatInventoryItemScrollSummon();
+};
+
 // sub_140846180  name: CombatInventoryItemMagicT<CombatInventoryItemScroll,CombatMagicCasterSummon>::Clone  // src: LE_MAP (?Clone@?$CombatInventoryItemMagicT@VCombatInventoryItemScroll@@VCombatMagicCasterSummon@@@@UBEPAV1@XZ, matched by vtable slot 0xd of ?$CombatInventoryItemMagicT@VCombatInventoryItemScroll@@VCombatMagicCasterSummon@@)
 // sub_140846180: allocate and clone a CombatInventoryItemMagic from a1 (returns new object or 0)
+// body: MUDCRAB (leaves/EhCreateCopyDerived2.cpp)
 void* CombatInventoryItemMagicT::Clone_CombatInventoryItemScroll_CombatMagicCasterSummon() {
     SKD_FN(140846180);
-    try {
-        // one-time init of the memory manager guard before allocating
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        Struct_14083d060_item* obj = (Struct_14083d060_item*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x50, 0, 0);  // this: GUESS (medium)
-        if (!obj)
-            return 0;
-        ((CombatInventoryItem*)obj)->Construct_14082cc90(this);  // this: GUESS (low)
-        obj->unk00 = CombatInventoryItemMagic_vftable;
-        // copy the trailing scalar fields from the source object
-        obj->unk30 = *(int*)(&this->minRange);
-        obj->unk34 = *(int*)(&this->maxRange);
-        obj->unk38 = *(int*)(&this->tacticalDuration);
-        obj->unk3C = *(int*)(&this->power);
-        obj->unk40 = *(int*)(&this->currentAV);
-        obj->unk48 = (long long)this->effect;
-        obj->unk00 = CombatInventoryItemMagicT_CombatInventoryItemScroll_CombatMagicCasterSummon_vftable;
-        return obj;  // this: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    return new CombatInventoryItemScrollSummon((const CombatInventoryItemMagic*)this);
 }
 
 // sub_1408462c0  name: CombatInventoryItemMagicT<CombatInventoryItemScroll,CombatMagicCasterSummon>::CheckShouldEquip  // src: LE_MAP (by vtable slot, confidence: high: slot 0xf of CombatInventoryItem; the LE vtable of the class has the same number of slots and this function there; 26 of 26 other sourced functions in this slot have the name)

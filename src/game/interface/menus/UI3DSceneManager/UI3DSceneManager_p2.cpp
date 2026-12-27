@@ -946,34 +946,42 @@ char* UI3DSceneManager::UpdateShadowLights(float* cam /* src: GUESS (medium) */)
     return (char*)res;
 }
 
-// sub_14098aa30  name: UI3DSceneManager::AdvanceSlotMovie  // src: GUESS (confidence: medium) (called by AdvanceMovie; locks self+0x28, dispatches vfunc+0x1A8 on slot object at self+0x38+slot*8, )
-// Guarded virtual dispatch on slot (self->+0x90) with recursive-lock release by owner thread.
-unsigned int UI3DSceneManager::AdvanceSlotMovie(NiNode* flags /* src: GUESS (low) */) {
-    SKD_FN(14098aa30);
-    long long slotIndex = (int)this->currentlightScheme;  // src: GUESS (medium)
-    Struct_14098aa30_guardPtr* guardPtr;  // src: GUESS (medium)
-    ((void* (*)(void* guard, void* lock))BSAutoLock_BSSpinLock_ctor)(&guardPtr, &this->lock);
-    unsigned int retval = slotIndex - 1;  // src: GUESS (low)
-    if ((unsigned int)(slotIndex - 1) <= 6) {
-        char* slotObj = ((char**)((Struct_14098aa30_self_h*)this)->unk38)[slotIndex];  // src: GUESS (medium)
-        retval = ((unsigned int (*)(void*, long long, bool))(*(const NiNode_vtbl**)slotObj)->AttachChild)(slotObj, (long long)flags, true);
-    }
-    Struct_14098aa30_guardPtr* lockRec = guardPtr;  // src: GUESS (medium)
-    if (lockRec) {
-        _mm_lfence();
-        retval = GetCurrentThreadId();
-        // lockRec+0 holds the owner thread id, lockRec+4 the recursion count
-        if (*(volatile long*)&lockRec->unk00 == (long)retval) {
-            if (*(volatile long*)&lockRec->unk04 == 1) {
-                lockRec->unk00 = 0;
-                _mm_mfence();
-                return _InterlockedCompareExchange((volatile long*)&lockRec->unk04, 0, 1);
-            } else {
-                _InterlockedDecrement((volatile long*)&lockRec->unk04);
+namespace {
+// Holds the recursive spin lock for a scope; released only by the owning thread.
+struct SpinLockGuard_14098aa30 {
+    Struct_14098aa30_guardPtr* lock;
+    __forceinline explicit SpinLockGuard_14098aa30(void* l) throw(...) { BSAutoLock_BSSpinLock_ctor((void**)&lock, (volatile unsigned long*)l); }
+    __forceinline ~SpinLockGuard_14098aa30() {
+        Struct_14098aa30_guardPtr* held = lock;
+        if (held) {
+            _mm_lfence();
+            const DWORD thread = GetCurrentThreadId();
+            // lock+0 holds the owner thread id, lock+4 the recursion count
+            if (held->unk00 == (int)thread) {
+                if (held->unk04 == 1) {
+                    held->unk00 = 0;
+                    _mm_mfence();
+                    _InterlockedCompareExchange((volatile long*)&held->unk04, 0, 1);
+                } else {
+                    _InterlockedDecrement((volatile long*)&held->unk04);
+                }
             }
         }
     }
-    return retval;  // src: GUESS (low)
+};
+}
+
+// sub_14098aa30  name: UI3DSceneManager::AdvanceSlotMovie  // src: GUESS (confidence: medium) (called by AdvanceMovie; locks self+0x28, dispatches vfunc+0x1A8 on slot object at self+0x38+slot*8, )
+// Guarded virtual dispatch on slot (self->+0x90) with recursive-lock release by owner thread.
+// body: MUDCRAB (skyrim/interface/UI3DSceneManager_98aa30.cpp)
+void UI3DSceneManager::AdvanceSlotMovie(NiNode* flags /* src: GUESS (low) */) {
+    SKD_FN(14098aa30);
+    const int slotIndex = (int)this->currentlightScheme;  // src: GUESS (medium)
+    SpinLockGuard_14098aa30 guard(&this->lock);
+    if ((unsigned int)(slotIndex - 1) <= 6) {
+        char* slotObj = ((char**)((Struct_14098aa30_self_h*)this)->unk38)[slotIndex];  // src: GUESS (medium)
+        ((void (*)(void*, NiNode*, bool))(*(const NiNode_vtbl**)slotObj)->AttachChild)(slotObj, flags, true);
+    }
 }
 
 // sub_14098af00  name: UI3DSceneManager::SyncTransformFromNode  // src: GUESS (confidence: low) (copies node+0x6C..0x150 transform and state into self, else writes identity matrix)

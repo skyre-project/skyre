@@ -410,12 +410,14 @@ extern "C" void sub_140228cf0(InventoryEntryData* p);
 extern "C" char vtbl_14191dee8[];
 extern "C" TESForm* TESEnchantableForm_GetFormEnchanting(TESBoundObject*, BaseExtraList*);  // 1401e1fd0
 extern "C" char sub_140151480(void*, unsigned);
-extern "C" void MagicTarget_VisitEffects(void*, void*);  // 1405d2ed0
+extern "C" void MagicTarget_VisitEffects(void*, void*) throw(...);  // 1405d2ed0
 namespace {
 struct V {
     void* vtbl;
     void* p;
-    char ok;
+    bool ok;
+    V(void* effect) : vtbl(vtbl_14191dee8), p(effect), ok(true) {}
+    ~V() { vtbl = vtbl_14191dee8; }
 };
 }
 extern "C" void ActorMagicCaster_AttachCastingArt_c08b0(void*, void*);  // 1405c08b0
@@ -1192,26 +1194,21 @@ release: {
 }
 
 // sub_1406d5d50  name: Actor::VisitMagicTargetEffects  // src: GUESS (confidence: low) (forwards effects to MagicTarget::VisitEffects at +0xA0)
+// body: MUDCRAB (skyrim_shared/actors/Character_6d5d50.cpp)
 char Actor::VisitMagicTargetEffects(TESObjectARMO* a, BaseExtraList* b) {
     SKD_FN(1406d5d50);
-    char ok = 1;  // src: GUESS (medium) (returned flag, cleared by visitor)
+    bool ok = true;  // cleared by the visitor
     MagicItem* holder = (MagicItem*)TESEnchantableForm_GetFormEnchanting(a, b);  // src: GUESS (low)
-    if (holder && (int)holder->GetCastingType() == 0 && sub_140151480(holder, 0x40000) != 0 &&
-        holder->effects.size > 0u) {
-        u64 index = 0;  // src: GUESS (medium) [retyped index -> u64: GUESS (confidence: low), read off the code]
-        do {
-            if (ok == 0) return 0;
-            void* effect = ((void**)holder->effects.data)[index];  // src: GUESS (medium)
+    if (holder && (int)holder->GetCastingType() == 0 && sub_140151480(holder, 0x40000)) {
+        for (unsigned i = 0; i < holder->effects.size && ok; ++i) {
+            void** effects = (void**)holder->effects.data;
+            void* effect = effects[i];  // src: GUESS (medium)
             if (effect) {
-                V visitor;  // src: GUESS (medium)
-                visitor.vtbl = vtbl_14191dee8;
-                visitor.p = effect;
-                visitor.ok = 1;
+                V visitor(effect);  // src: GUESS (medium)
                 MagicTarget_VisitEffects(&static_cast<MagicTarget&>(*this), &visitor);
                 ok = visitor.ok;
             }
-            index = (unsigned)index + 1;
-        } while ((unsigned)index < holder->effects.size);
+        }
     }
     return ok;
 }
