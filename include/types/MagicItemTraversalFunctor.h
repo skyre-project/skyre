@@ -28,7 +28,7 @@ struct MagicItemTraversalFunctor {
     uint32_t pad0C;                           // 0C  std::uint32_t
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD MagicItemTraversalFunctor* DeletingDtor(char deleteFlags /* src: GUESS (medium) */);       // sub_1401527c0
+    SKD_METHOD MagicItemTraversalFunctor* DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */);       // sub_1401527c0
 };
 
 static_assert(sizeof(MagicItemTraversalFunctor) == 0x10, "MagicItemTraversalFunctor layout");

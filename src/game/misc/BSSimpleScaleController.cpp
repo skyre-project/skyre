@@ -99,7 +99,7 @@ bool BSSimpleScaleController::TargetIsRequiredType() {
 
 // sub_140738520  name: BSSimpleScaleController::~BSSimpleScaleController  // src: COMMONLIB (vtable slot 0x0: ~BSSimpleScaleController() override)
 // BSSimpleScaleController scalar deleting destructor: reset vptr, base dtor, optional free (size 0x58).
-void** BSSimpleScaleController::DeletingDtor(char freeMemory /* src: GUESS (high) */) {
+void** BSSimpleScaleController::DeletingDtor(unsigned int freeMemory /* src: GUESS (high) */) {
     SKD_FN(140738520);
     NiTimeController* self /* src: GUESS (high) */ = this;
     *((void**)self) = BSSimpleScaleController_vftable;

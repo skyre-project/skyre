@@ -64,7 +64,7 @@ struct BGSProcedureTreeSimultaneous : public BGSTypedItem {
     unsigned char _pad_38[0x8];
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BGSProcedureTreeSimultaneous* DeletingDtor(char freeSelf /* src: GUESS (medium) */);       // sub_140459120
+    SKD_METHOD BGSProcedureTreeSimultaneous* DeletingDtor(unsigned int freeSelf /* src: GUESS (medium) */);       // sub_140459120
     SKD_METHOD char Process(long long** arContext /* name src: FO4_PDB */);  // sub_14048b9c0
     SKD_METHOD long long SetFlagOverrides(long long newValue /* src: GUESS (medium) */); // sub_14048bd60
     SKD_METHOD void Load(TESFile* apFile /* name src: FO4_PDB */); // sub_14048bda0

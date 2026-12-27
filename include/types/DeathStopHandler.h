@@ -30,7 +30,7 @@ struct DeathStopHandler : public IHandlerFunctor {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD bool executeHandler(void* obj /* src: GUESS (medium) */);     // sub_1407ce160
-    SKD_METHOD DeathStopHandler* DeletingDtor(char flags /* src: GUESS (low) */);  // sub_1407d3c70
+    SKD_METHOD DeathStopHandler* DeletingDtor(unsigned int flags /* src: GUESS (low) */);  // sub_1407d3c70
 };
 
 static_assert(sizeof(DeathStopHandler) == 0x10, "DeathStopHandler layout");

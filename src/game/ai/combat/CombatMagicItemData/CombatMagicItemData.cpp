@@ -460,7 +460,7 @@ float CombatMagicItemData::CalcScaledMagnitude(char* ref /* src: GUESS (low) */,
 }
 
 // sub_14084da40  name: CombatMagicItemData::`scalar deleting destructor'  // src: LE_MAP (??_GCombatMagicItemData@@UAEPAXI@Z, matched by vtable slot 0x0 of CombatMagicItemData)
-CombatMagicItemData* CombatMagicItemData::DeletingDtor(char flags /* src: GUESS (medium) */) {
+CombatMagicItemData* CombatMagicItemData::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14084da40);
     Struct_14084da40_sharedRef* sharedRef = (Struct_14084da40_sharedRef*)this->target;  // src: GUESS (medium)
     if (sharedRef) {

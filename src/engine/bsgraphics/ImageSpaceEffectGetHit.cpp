@@ -363,7 +363,7 @@ bool ImageSpaceEffectGetHit::UpdateParams(void* param) {
 
 // sub_1415832a0  name: ImageSpaceEffectGetHit::~ImageSpaceEffectGetHit  // src: FNV_XBOX_PDB (vtable slot 0x0 of ImageSpaceEffectGetHit, by order between named slots)
 // Calls sub_141582a80((ImageSpaceEffectGetHit*)a1); if (a2 & 1) calls sub_1415a743c(a1, 0xf8); returns a1.
-ImageSpaceEffectGetHit* ImageSpaceEffectGetHit::DeletingDtor(char a2) {
+ImageSpaceEffectGetHit* ImageSpaceEffectGetHit::DeletingDtor(unsigned int a2) {
     SKD_FN(1415832a0);
     this->ReleaseMembers();
     if (a2 & 1)

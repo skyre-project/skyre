@@ -49,7 +49,7 @@ struct TESFollowPackageData : public TESPackageData {
     SKD_METHOD TESFollowPackageData* Copy(TESPackageData* pkg /* src: GUESS (high) */);     // sub_1404a0d70
     SKD_METHOD char Compare(void* apCompare /* name src: FO4_PDB */);         // sub_1404a0e50
     SKD_METHOD void LoadGame(BGSLoadGameBuffer* loadBuffer /* src: GUESS (medium) */); // sub_1404a0f50
-    SKD_METHOD TESFollowPackageData* DeletingDtor(char deleteFlags /* src: GUESS (high) */);       // sub_1404a1000
+    SKD_METHOD TESFollowPackageData* DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */);       // sub_1404a1000
 };
 
 static_assert(sizeof(TESFollowPackageData) == 0x18, "TESFollowPackageData layout");

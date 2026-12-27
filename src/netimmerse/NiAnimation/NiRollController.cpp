@@ -156,7 +156,7 @@ void NiRollController::Update(float* timeIn /* src: GUESS (high) */) {
 
 // sub_140f86510  name: NiRollController::~NiRollController  // src: FNV_XBOX_PDB (vtable slot 0x0 of NiRollController, by order between named slots)
 // sub_140f86510: calls sub_140f98370(a1); if (a2 & 1) sub_1415a743c(a1, 0x58); returns a1.
-NiRollController* NiRollController::DeletingDtor(char a2) {
+NiRollController* NiRollController::DeletingDtor(unsigned int a2) {
     SKD_FN(140f86510);
     this->Destruct();
     if ((a2 & 1) != 0)

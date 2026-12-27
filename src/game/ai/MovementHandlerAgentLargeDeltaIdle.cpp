@@ -128,7 +128,7 @@ unsigned int MovementHandlerAgentLargeDeltaIdle::LoadGame(PathingStreamLoadGame*
 }
 
 // sub_14122d1c0  name: MovementHandlerAgentLargeDeltaIdle::~MovementHandlerAgentLargeDeltaIdle (scalar deleting)  // src: GUESS (confidence: medium) (runs base teardown, then frees 0x30 bytes when bit 0 is set)
-MovementHandlerAgentLargeDeltaIdle* MovementHandlerAgentLargeDeltaIdle::DeletingDtor(char freeFlags /* src: GUESS (medium) */) {
+MovementHandlerAgentLargeDeltaIdle* MovementHandlerAgentLargeDeltaIdle::DeletingDtor(unsigned int freeFlags /* src: GUESS (medium) */) {
     SKD_FN(14122d1c0);
     this->Destruct();
     if ((freeFlags & 1) != 0)

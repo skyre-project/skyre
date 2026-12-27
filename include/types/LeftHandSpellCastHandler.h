@@ -31,7 +31,7 @@ struct LeftHandSpellCastHandler : public IHandlerFunctor {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD bool executeHandler(TESObjectREFR* refr /* src: GUESS (medium) */);     // sub_1407cc870
-    SKD_METHOD LeftHandSpellCastHandler* DeletingDtor(char flags /* src: GUESS (high) */);       // sub_1407d42d0
+    SKD_METHOD LeftHandSpellCastHandler* DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_1407d42d0
 };
 
 static_assert(sizeof(LeftHandSpellCastHandler) == 0x10, "LeftHandSpellCastHandler layout");

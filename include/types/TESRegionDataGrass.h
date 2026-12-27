@@ -58,7 +58,7 @@ struct TESRegionDataGrass : public TESRegionData {
     SKD_METHOD TESRegionDataGrass* Copy();              // sub_1402502f0
     SKD_METHOD TESRegionDataGrass* Blend_140250390(TESRegionData* apRegionData /* name src: FO4_PDB */); // sub_140250390
     SKD_METHOD void BlendInto(TESRegionData* src__p /* src: GUESS (medium) */, int doMerge /* src: GUESS (low) */); // sub_1402503d0
-    SKD_METHOD TESRegionDataGrass* DeletingDtor(char flags /* src: GUESS (high) */);       // sub_1402505b0
+    SKD_METHOD TESRegionDataGrass* DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_1402505b0
 };
 
 static_assert(sizeof(TESRegionDataGrass) == 0x18, "TESRegionDataGrass layout");

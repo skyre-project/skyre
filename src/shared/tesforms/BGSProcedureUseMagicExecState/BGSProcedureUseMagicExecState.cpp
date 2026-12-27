@@ -385,7 +385,7 @@ void BGSProcedureUseMagicExecState::LoadGame(BGSLoadGameBuffer* stream /* src: G
 
 // sub_140491020  name: BGSProcedureUseMagicExecState::`scalar deleting destructor'  // src: LE_MAP (??_GBGSProcedureUseMagicExecState@@UAEPAXI@Z, matched by vtable slot 0x0 of BGSProcedureUseMagicExecState)
 // sub_140491020: BGSProcedureUseMagicExecState ctor/dtor body; releases held refs, registers event sink, optional delete (size 0x60).
-char* BGSProcedureUseMagicExecState::DeletingDtor(unsigned char flags /* src: GUESS (medium) */) {
+char* BGSProcedureUseMagicExecState::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140491020);
     ProcGuard g;
     g.p = this;

@@ -151,7 +151,7 @@ uint32_t SaveStorageWrapper::Write(unsigned int numBytes /* src: GUESS (high) */
 
 // sub_14063a700  name: SaveStorageWrapper::~SaveStorageWrapper  // src: COMMONLIB (vtable slot 0x0: ~SaveStorageWrapper() override)
 // SaveStorageWrapper-style reset: set vtable, copy buffer via indirect fn ptr, finalize, optional free(0x30).
-void* SaveStorageWrapper::DeletingDtor(char freeFlags /* src: GUESS (medium) */) {
+void* SaveStorageWrapper::DeletingDtor(unsigned int freeFlags /* src: GUESS (medium) */) {
     SKD_FN(14063a700);
     try {
         SaveStorageWrapper* base = this;  // byte-level view for raw offsets below (src: GUESS (low))

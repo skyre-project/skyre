@@ -94,7 +94,7 @@ struct TagScope_1410b9bc0 {
 
 // sub_14109e620  name: bhkRagdollConstraint::~bhkRagdollConstraint  // src: FNV_XBOX_PDB (vtable slot 0x0 of bhkRagdollConstraint, by order between named slots)
 // sub_14109e620: calls sub_1410b9800; if (a2 & 1) sub_1415a743c(a1, 0x20); returns a1.
-bhkRagdollConstraint* bhkRagdollConstraint::DeletingDtor(char a2) {
+bhkRagdollConstraint* bhkRagdollConstraint::DeletingDtor(unsigned int a2) {
     SKD_FN(14109e620);
     this->Destruct();
     if (a2 & 1)

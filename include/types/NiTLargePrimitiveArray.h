@@ -23,7 +23,7 @@ struct NiTLargePrimitiveArray {
     uint32_t _growthSize;                     // 1C  std::uint32_t
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD NiTLargePrimitiveArray* DeletingDtor_TESForm(char deleteFlags /* src: GUESS (medium) */); // sub_140317c90
+    SKD_METHOD NiTLargePrimitiveArray* DeletingDtor_TESForm(unsigned int deleteFlags /* src: GUESS (medium) */); // sub_140317c90
     SKD_METHOD NiTLargePrimitiveArray* DeletingDtor_UInt(int flags);  // sub_140ee9100
 };
 

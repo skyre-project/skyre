@@ -7,7 +7,7 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 
 // sub_1404e2000  name: BSPathingDoor::`scalar deleting destructor'  // src: LE_MAP (??_GBSPathingDoor@@UAEPAXI@Z, matched by vtable slot 0x0 of BSPathingDoor)
 // BSPathingDoor scalar deleting destructor: set vtable, optionally free 0x10-byte object, return this.
-BSPathingDoor* BSPathingDoor::DeletingDtor(char flags /* src: GUESS (medium) */) {
+BSPathingDoor* BSPathingDoor::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1404e2000);
     *(void**)this = BSPathingDoor_vftable;
     // bit 0 of flags requests freeing the object

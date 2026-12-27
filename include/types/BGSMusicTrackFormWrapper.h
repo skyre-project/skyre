@@ -102,7 +102,7 @@ struct BGSMusicTrackFormWrapper : public TESForm, public BSIMusicTrack {
     SKD_METHOD long long* Construct();                  // sub_1403270f0
     SKD_METHOD long long Load_140327210(TESFile* mod /* src: GUESS (high) */); // sub_140327210
     SKD_METHOD unsigned int InitItemImpl_140327430();   // sub_140327430
-    SKD_METHOD BGSMusicTrackFormWrapper* DeletingDtor(char deleteFlag /* src: GUESS (high) */);       // sub_140327560
+    SKD_METHOD BGSMusicTrackFormWrapper* DeletingDtor(unsigned int deleteFlag /* src: GUESS (high) */);       // sub_140327560
     static SKD_METHOD BGSMusicTrackManager* GetSingleton(); // sub_1403276e0
     SKD_METHOD void Destruct();                         // sub_140327130
     SKD_METHOD void DoClearDucking_140327650();         // sub_140327650

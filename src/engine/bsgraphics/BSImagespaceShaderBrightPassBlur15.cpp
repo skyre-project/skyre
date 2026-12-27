@@ -98,7 +98,7 @@ BSImagespaceShaderBrightPassBlur15* BSImagespaceShaderBrightPassBlur15::Construc
 
 // sub_141507f80  name: BSImagespaceShaderBrightPassBlur15::`scalar deleting destructor'  // src: FO4_PDB (BSImagespaceShaderBrightPassBlur15::`scalar deleting destructor', vtinherit sim 0.74)
 // sub_141507f80: base-dtor call, then conditional free (size 0x1a8) when a2 bit0 set; returns this.
-BSImagespaceShaderBrightPassBlur15* BSImagespaceShaderBrightPassBlur15::DeletingDtor(char flags /* src: GUESS (high) */) {
+BSImagespaceShaderBrightPassBlur15* BSImagespaceShaderBrightPassBlur15::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(141507f80);
     this->Destruct_1415647f0();
     if ((flags & 1) != 0)

@@ -59,7 +59,7 @@ unsigned int CombatMagicItemSkillChecker::operator()(Effect* apEffect /* name sr
 }
 
 // sub_14084dae0  name: CombatMagicItemSkillChecker::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of MagicItemTraversalFunctor; the LE vtable of the class has the same number of slots and this function there; 14 of 14 other sourced functions in this slot have the name)
-CombatMagicItemSkillChecker* CombatMagicItemSkillChecker::DeletingDtor(char flags /* src: GUESS (high) */) {
+CombatMagicItemSkillChecker* CombatMagicItemSkillChecker::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(14084dae0);
     *(void**)this = MagicItemTraversalFunctor_vftable;
     if (flags & 1)

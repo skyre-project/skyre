@@ -411,7 +411,7 @@ void BGSSaveGameBuffer::SaveDataEndian(const void* src /* src: GUESS (medium) */
 
 // sub_14063a250  name: BGSSaveGameBuffer::`scalar deleting destructor'  // src: LE_MAP (??_GBGSSaveGameBuffer@@UAEPAXI@Z, matched by vtable slot 0x0 of BGSSaveGameBuffer)
 // BGSSaveGameBuffer scalar/deleting dtor: release buffer via MM, optional free (flags&1).
-BGSSaveGameBuffer* BGSSaveGameBuffer::DeletingDtor(char flags /* src: GUESS (medium) */) {
+BGSSaveGameBuffer* BGSSaveGameBuffer::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14063a250);
     try {
         // restore the vtable of the base before releasing the buffer

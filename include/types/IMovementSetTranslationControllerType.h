@@ -29,7 +29,7 @@ struct IMovementSetTranslationControllerType : public IMovementInterface {
     // flat union member was: const IMovementSetTranslationControllerType_vtbl* vtbl; // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD IMovementSetTranslationControllerType* DeletingDtor(char freeFlag /* src: GUESS (medium) */);       // sub_141221be0
+    SKD_METHOD IMovementSetTranslationControllerType* DeletingDtor(unsigned int freeFlag /* src: GUESS (medium) */);       // sub_141221be0
 };
 
 static_assert(sizeof(IMovementSetTranslationControllerType) == 0x8, "IMovementSetTranslationControllerType layout");

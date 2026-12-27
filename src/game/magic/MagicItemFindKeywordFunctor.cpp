@@ -11,7 +11,7 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 
 // sub_140152790  name: MagicItemFindKeywordFunctor::~MagicItemFindKeywordFunctor  // src: COMMONLIB (vtable slot 0x0: ~MagicItemFindKeywordFunctor() override)
 // MagicItemTraversalFunctor scalar deleting dtor: set vtable; if (flags & 1) free(this, 0x20); return this.
-MagicItemFindKeywordFunctor* MagicItemFindKeywordFunctor::DeletingDtor(unsigned char flags) {
+MagicItemFindKeywordFunctor* MagicItemFindKeywordFunctor::DeletingDtor(unsigned int flags) {
     SKD_FN(140152790);
     *(void**)this = MagicItemTraversalFunctor_vftable;
     if (flags & 1)

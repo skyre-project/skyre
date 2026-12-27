@@ -77,7 +77,7 @@ struct BSAnimationGraphManager : public BSTEventSinkT<BSAnimationGraphEvent>, pu
     SKD_METHOD unsigned char QueryAnimations(float f /* src: GUESS (low) */, void* other /* src: GUESS (low) */, void* arg4 /* src: GUESS (low) */, int slot /* src: GUESS (low) */); // sub_140bc1770
     SKD_METHOD bool RegisterSubGraph(volatile int** handleSlot /* src: GUESS (medium) */, unsigned char doNotify /* src: GUESS (low) */, void* arg4 /* src: GUESS (low) */); // sub_140bc1c10
     SKD_METHOD BSAnimationGraphManager* Construct_140bc00b0(void* ctx /* src: GUESS (low) */, unsigned flags /* src: GUESS (low) */); // sub_140bc00b0
-    SKD_METHOD void* DeletingDtor(char a2);             // sub_140bc3c30
+    SKD_METHOD void* DeletingDtor(unsigned int a2);             // sub_140bc3c30
     SKD_METHOD void ForEachGraph(void* visitor);        // sub_1405dac30
     SKD_METHOD void ForEachAnimationGraph(void* args__p);      // sub_140765350
     SKD_METHOD bool IsChannelRegistered(void* key__p);  // sub_140bc0bf0

@@ -301,7 +301,7 @@ bool TESRegionDataLandscape::IsLoaded() {
 
 // sub_140250e00  name: TESRegionDataLandscape::~TESRegionDataLandscape  // src: COMMONLIB (vtable slot 0x0: ~TESRegionDataLandscape() override)
 // TESRegionDataLandscape scalar deleting dtor: reset vptr, release +0x10 member, base dtor, optional free(0x18).
-TESRegionDataLandscape* TESRegionDataLandscape::DeletingDtor(char flags /* src: GUESS (medium) */) {
+TESRegionDataLandscape* TESRegionDataLandscape::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140250e00);
     (*(const TESRegionDataLandscape_vtbl**)this) = (const TESRegionDataLandscape_vtbl*)TESRegionDataLandscape_vftable;
     TESTexture* icon = this->canopyShadowTexture;

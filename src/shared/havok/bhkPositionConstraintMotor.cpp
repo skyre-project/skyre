@@ -9,7 +9,7 @@ extern "C" void crt_global_delete(void* block, int size);  // 141177a80
 
 // sub_1410cff20  name: bhkPositionConstraintMotor::~bhkPositionConstraintMotor  // src: FNV_XBOX_PDB (vtable slot 0x0 of bhkPositionConstraintMotor, by order between named slots)
 // hkBaseObject-style dtor: set vptr, then free inline or hand off to the TLS allocator by flags/size.
-bhkPositionConstraintMotor* bhkPositionConstraintMotor::DeletingDtor(char flags /* src: GUESS (medium) */) {
+bhkPositionConstraintMotor* bhkPositionConstraintMotor::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1410cff20);
     try {
         (*(void**)this) = hkBaseObject_vftable;

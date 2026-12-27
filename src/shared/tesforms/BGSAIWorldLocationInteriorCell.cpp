@@ -97,7 +97,7 @@ void BGSAIWorldLocationInteriorCell::LoadGame(BGSLoadGameBuffer* apLoadGameBuffe
 }
 
 // sub_1404496f0  name: BGSAIWorldLocationInteriorCell::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IAIWorldLocation; the LE vtable of the class has the same number of slots and this function there; 2 of 2 other sourced functions in this slot have the name)
-BGSAIWorldLocationInteriorCell* BGSAIWorldLocationInteriorCell::DeletingDtor(char flags) {
+BGSAIWorldLocationInteriorCell* BGSAIWorldLocationInteriorCell::DeletingDtor(unsigned int flags) {
     SKD_FN(1404496f0);
     *(void**)this = IAIWorldLocation_vftable;
     if ((flags & 1) != 0)

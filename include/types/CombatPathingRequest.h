@@ -62,7 +62,7 @@ struct CombatPathingRequest : public PathingRequest {
     void* updatingPath;                       // 110  // src: FO4_PDB (confidence: high) CombatPathingRequest::spUpdatingPath (old: unk110)
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD CombatPathingRequest* DeletingDtor(char freeMemory /* src: GUESS (high) */);       // sub_1408582e0
+    SKD_METHOD CombatPathingRequest* DeletingDtor(unsigned int freeMemory /* src: GUESS (high) */);       // sub_1408582e0
     SKD_METHOD CombatPathingRequest* Construct_140887c50(CombatPathingRequest* other /* src: GUESS (high) */); // sub_140887c50
     SKD_METHOD CombatPathingRequest* Construct();           // sub_1408e4d90
     SKD_METHOD void Destruct();                         // sub_1408e4de0

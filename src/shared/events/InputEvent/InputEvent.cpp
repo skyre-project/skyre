@@ -87,7 +87,7 @@ void** InputEvent::Construct_1407b1740() {
 
 // sub_1407b1b60  name: InputEvent::~InputEvent  // src: COMMONLIB (vtable slot 0x0: virtual ~InputEvent())
 // InputEvent scalar deleting destructor: set vtable, optionally free (size 0x18), return this.
-InputEvent* InputEvent::DeletingDtor(char flags /* src: GUESS (medium) */) {
+InputEvent* InputEvent::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1407b1b60);
     // Install the InputEvent vtable before anything else runs.
     *(void**)this = InputEvent_vftable;

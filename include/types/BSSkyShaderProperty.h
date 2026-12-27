@@ -145,7 +145,7 @@ struct BSSkyShaderProperty : public BSShaderProperty {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BSSkyShaderProperty* Construct_141553390();           // sub_141553390
     SKD_METHOD void** Destruct();                       // sub_141553470
-    SKD_METHOD BSSkyShaderProperty* DeletingDtor(char freeFlag /* src: GUESS (medium) */);       // sub_141553840
+    SKD_METHOD BSSkyShaderProperty* DeletingDtor(unsigned int freeFlag /* src: GUESS (medium) */);       // sub_141553840
     SKD_METHOD long long CopyMembers_141553050(Struct_1414e72d0* pDest /* name src: FO4_PDB */, NiCloningProcess* arCloneData /* name src: FO4_PDB */); // sub_141553050
     static SKD_METHOD BSSkyShaderProperty* CreateObject(); // sub_141553260
     static SKD_METHOD BSSkyShaderProperty* Create();    // sub_1415537b0

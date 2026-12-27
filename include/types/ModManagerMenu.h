@@ -55,7 +55,7 @@ struct ModManagerMenu : public IMenu, public MenuEventHandler {
     SKD_METHOD void Call(void* params__p);              // sub_1405b01f0
     SKD_METHOD char AdvanceMovie_1405b0cc0(float interval, unsigned int currentTime);                     // sub_1405b0cc0
     SKD_METHOD char ProcessThumbstick(ButtonEvent* event /* src: GUESS (high) */);       // sub_1405b1170
-    SKD_METHOD ModManagerMenu* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_1405b7c80
+    SKD_METHOD ModManagerMenu* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1405b7c80
     SKD_METHOD ModManagerMenu* Construct_1405aef50();   // sub_1405aef50
     static SKD_METHOD void ProcessInitDataEvents();     // sub_1405b6be0
 };

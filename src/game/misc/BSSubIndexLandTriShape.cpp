@@ -98,7 +98,7 @@ void* BSSubIndexLandTriShape::Destruct() {
 
 // sub_14158e0b0  name: BSSubIndexLandTriShape::~BSSubIndexLandTriShape  // src: GUESS (confidence: high) (resets vtable, frees buffer, calls base BSSubIndexTriShape dtor, then frees self when flag bit 0 is )
 // BSSubIndexLandTriShape scalar deleting dtor (sub_14158e0b0)
-BSSubIndexLandTriShape* BSSubIndexLandTriShape::DeletingDtor(char freeFlags /* src: GUESS (medium) */) {
+BSSubIndexLandTriShape* BSSubIndexLandTriShape::DeletingDtor(unsigned int freeFlags /* src: GUESS (medium) */) {
     SKD_FN(14158e0b0);
     (*(void**)this) = BSSubIndexLandTriShape_vftable;
     Opaque_14158dfd0_block* buffer = (Opaque_14158dfd0_block*)this->unk178;  // src: GUESS (low) buffer owned at +0x178, released below

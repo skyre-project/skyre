@@ -31,7 +31,7 @@ struct MTStateHandler : public IHandlerFunctor {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD char executeHandler(Actor* actor /* src: GUESS (high) */);        // sub_1407cf450
-    SKD_METHOD MTStateHandler* DeletingDtor(char flags /* src: GUESS (high) */);       // sub_1407d4330
+    SKD_METHOD MTStateHandler* DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_1407d4330
 };
 
 static_assert(sizeof(MTStateHandler) == 0x10, "MTStateHandler layout");

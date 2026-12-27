@@ -37,7 +37,7 @@ struct NiTStringPointerMap : public NiTStringTemplateMap {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD NiTStringPointerMap* DeletingDtor_UShort(int flag); // sub_140ee9410
     SKD_METHOD NiTStringPointerMap* DeletingDtor_NiObject__cdeclvoid(int flags); // sub_140ee9450
-    SKD_METHOD NiTStringPointerMap* DeletingDtor_NiPointer(char flags /* src: GUESS (medium) */); // sub_140f7df20
+    SKD_METHOD NiTStringPointerMap* DeletingDtor_NiPointer(unsigned int flags /* src: GUESS (medium) */); // sub_140f7df20
 };
 
 static_assert(sizeof(NiTStringPointerMap) == 0x28, "NiTStringPointerMap layout");

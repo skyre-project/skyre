@@ -2446,7 +2446,7 @@ void Sky::UpdateSkyStaticReferences() {
 
 // sub_140419860  name: Sky::~Sky  // src: COMMONLIB (vtable slot 0x0: virtual ~Sky())
 // sub_140419860: run base cleanup on object; if flag bit0 set, free it with size 0x2c8; return object.
-Sky* Sky::DeletingDtor(unsigned char a2) {
+Sky* Sky::DeletingDtor(unsigned int a2) {
     SKD_FN(140419860);
     this->Destruct();
     if (a2 & 1)

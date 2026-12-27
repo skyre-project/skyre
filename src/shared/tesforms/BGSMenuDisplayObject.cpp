@@ -63,7 +63,7 @@ void BGSMenuDisplayObject::InitComponent(EffectSetting* key /* src: GUESS (low) 
 
 // sub_1401d9120  name: BGSMenuDisplayObject::~BGSMenuDisplayObject  // src: COMMONLIB (vtable slot 0x0: ~BGSMenuDisplayObject() override)
 // sub_1401d9120: BaseFormComponent scalar deleting dtor (vptr store, conditional sized free of 0x10 bytes)
-BGSMenuDisplayObject* BGSMenuDisplayObject::DeletingDtor(unsigned char deleteFlags /* src: GUESS (medium) */) {
+BGSMenuDisplayObject* BGSMenuDisplayObject::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(1401d9120);
     *(void**)this = BaseFormComponent_vftable;
     if ((deleteFlags & 1) != 0)

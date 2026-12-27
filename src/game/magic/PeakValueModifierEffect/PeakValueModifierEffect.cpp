@@ -267,7 +267,7 @@ void PeakValueModifierEffect::EvaluateConditions_1405da260(float afTimeDelta /* 
 
 // sub_1405da550  name: PeakValueModifierEffect::~PeakValueModifierEffect  // src: COMMONLIB (vtable slot 0x13: virtual ~PeakValueModifierEffect())
 // PeakValueModifierEffect scalar deleting dtor: vtable set, base/member dtors, optional sized free (0xa0).
-PeakValueModifierEffect* PeakValueModifierEffect::DeletingDtor(char flag /* src: GUESS (high) */) {
+PeakValueModifierEffect* PeakValueModifierEffect::DeletingDtor(unsigned int flag /* src: GUESS (high) */) {
     SKD_FN(1405da550);
     try {
         // install the PeakValueModifierEffect vtable before running base/member dtors

@@ -65,7 +65,7 @@ struct BGSProcedureShoutExecState : public BGSTypedItem, public BSTEventSinkT<TE
     SKD_METHOD long long CleanUp(unsigned long long* holder /* src: GUESS (medium) */);   // sub_140484b00
     SKD_METHOD void RecycleChildren();                  // sub_140484b80
     SKD_METHOD void LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (high) save stream */, Opaque_140484e30_ctx* ctx /* src: GUESS (low) passed through to sub-loader */); // sub_140484e30
-    SKD_METHOD unsigned long long* DeletingDtor(char deleteFlags /* src: GUESS (medium) */);        // sub_140485330
+    SKD_METHOD unsigned long long* DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */);        // sub_140485330
     SKD_METHOD void** Destruct();                       // sub_140484930
     SKD_METHOD void SaveGame(BGSSaveGameBuffer* buf, CustomActorPackageData* a3 /* src: GUESS (low) */); // sub_140484c30
 };

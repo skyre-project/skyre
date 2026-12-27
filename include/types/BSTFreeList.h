@@ -27,9 +27,9 @@ struct BSTFreeList {
     void* free;                               // 10  BSTFreeListElem<T>*
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BSTFreeList* DeletingDtor_ActorMovementMessageMap(char flags /* src: GUESS (high) */); // sub_1406bc1a0
-    SKD_METHOD BSTFreeList* DeletingDtor_BSTSmartPointer(char flags /* src: GUESS (medium) */); // sub_1409f0290
-    SKD_METHOD BSTFreeList* DeletingDtor_FunctionMessage(char freeFlag /* src: GUESS (medium) */); // sub_1414c8860
+    SKD_METHOD BSTFreeList* DeletingDtor_ActorMovementMessageMap(unsigned int flags /* src: GUESS (high) */); // sub_1406bc1a0
+    SKD_METHOD BSTFreeList* DeletingDtor_BSTSmartPointer(unsigned int flags /* src: GUESS (medium) */); // sub_1409f0290
+    SKD_METHOD BSTFreeList* DeletingDtor_FunctionMessage(unsigned int freeFlag /* src: GUESS (medium) */); // sub_1414c8860
 };
 
 static_assert(sizeof(BSTFreeList) == 0x18, "BSTFreeList layout");

@@ -39,7 +39,7 @@ struct BGSBipedObjectForm : public BaseFormComponent {
     SKD_METHOD BGSBipedObjectForm* Construct();           // sub_1401d20a0
     SKD_METHOD void* CopyComponent_1401d2110(BaseFormComponent* rhs); // sub_1401d2110
     SKD_METHOD unsigned char FillsBipedSlot(int bitIndex /* src: GUESS (high) */); // sub_1401d2170
-    SKD_METHOD BGSBipedObjectForm* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_1401d21f0
+    SKD_METHOD BGSBipedObjectForm* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1401d21f0
 };
 
 static_assert(sizeof(BGSBipedObjectForm) == 0x10, "BGSBipedObjectForm layout");

@@ -32,7 +32,7 @@ struct IMovementControllerRegisterInterface {
     // flat union member was: const IMovementControllerRegisterInterface_vtbl* vtbl; // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD IMovementControllerRegisterInterface* DeletingDtor(char flag);       // sub_141216c40
+    SKD_METHOD IMovementControllerRegisterInterface* DeletingDtor(unsigned int flag);       // sub_141216c40
 };
 
 static_assert(sizeof(IMovementControllerRegisterInterface) == 0x8, "IMovementControllerRegisterInterface layout");

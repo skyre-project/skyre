@@ -7,7 +7,7 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 
 // sub_1411fdb80  name: MovementArbitrationAverageFloat::`scalar deleting destructor'  // src: FO4_PDB (MovementArbitrationAverageFloat::`scalar deleting destructor', vtable sim 0.73)
 // MovementArbitrationScheme<float> scalar deleting dtor
-MovementArbitrationAverageFloat* MovementArbitrationAverageFloat::DeletingDtor(char deleteFlags /* src: GUESS (medium) */) {
+MovementArbitrationAverageFloat* MovementArbitrationAverageFloat::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(1411fdb80);
     *(void**)this = MovementArbitrationScheme_float_vftable;
     // bit 0 requests freeing the object, passing its 0x10-byte size

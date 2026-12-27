@@ -151,7 +151,7 @@ struct NiGeometry : public NiAVObject {
     SKD_METHOD NiGeometry* Construct_140f0c430();       // sub_140f0c430
     SKD_METHOD NiGeometry* Construct_140f0c510(NiSkinInstance* skinInstance /* src: GUESS (medium) */); // sub_140f0c510
     SKD_METHOD __int64 UpdateWorldBound_140f0c600();    // sub_140f0c600
-    SKD_METHOD NiGeometry* DeletingDtor(char freeFlags /* src: GUESS (medium) */);       // sub_140f0cab0
+    SKD_METHOD NiGeometry* DeletingDtor(unsigned int freeFlags /* src: GUESS (medium) */);       // sub_140f0cab0
     SKD_METHOD long long AttachProperty_140f0cb90(NiAlphaProperty* property); // sub_140f0cb90
     SKD_METHOD BSGeometry* sub_14101b640(char* triData /* src: GUESS (low) (output object created when null) */, void* pairs__p, unsigned int pairCount /* src: GUESS (medium) */); // sub_14101b640
     SKD_METHOD long long UpdatePropertyControllers(NiUpdateData* arg2 /* src: GUESS (low) */);  // sub_140f0b0d0

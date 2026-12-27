@@ -418,7 +418,7 @@ LABEL_7: {
 }
 
 // sub_140f7fc20  name: NiLookAtController::`scalar deleting destructor'  // src: LE_MAP (??_GNiLookAtController@@UAEPAXI@Z, API3 amb_w1 Haiku 5.5 pick c1 (vtinherit, matcher candidates, single-name LE address; class precision on held-out truth 588/588 with truth among candidates, 625/625 counting CommonLib-vs-LE naming differences); was: NiLookAtController::~NiLookAtController (src: FNV_XBOX_PDB))
-NiLookAtController* NiLookAtController::DeletingDtor(char flags /* src: GUESS (medium) */) {
+NiLookAtController* NiLookAtController::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140f7fc20);
     this->dtor();
     if ((flags & 1) != 0)

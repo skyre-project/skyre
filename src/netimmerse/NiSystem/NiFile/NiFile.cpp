@@ -167,7 +167,7 @@ NiFile* NiFile::Construct_140eaddf0() {
 // sub_140eae0b0 -- file stream (vftable 0x141a41490) scalar-deleting destructor: when the file is
 // open flush the pending write buffer and fclose it, free the buffer (+0x30), run the base stream
 // destructor (sub_140eae160), and free the 0x48-byte object when bit 0 of `flags` is set.
-NiFile* NiFile::DeletingDtor(unsigned char flags) {
+NiFile* NiFile::DeletingDtor(unsigned int flags) {
     SKD_FN(140eae0b0);
     FileStream* self = (FileStream*)this;
     self->~FileStream();

@@ -51,7 +51,7 @@ struct BSImagespaceShaderISCompositeVolumetricLighting : public BSImagespaceShad
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BSImagespaceShaderISCompositeVolumetricLighting* Construct(); // sub_1414fc5d0
-    SKD_METHOD BSImagespaceShaderISCompositeVolumetricLighting* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_1415087d0
+    SKD_METHOD BSImagespaceShaderISCompositeVolumetricLighting* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1415087d0
 };
 
 static_assert(sizeof(BSImagespaceShaderISCompositeVolumetricLighting) == 0x1A8, "BSImagespaceShaderISCompositeVolumetricLighting layout");

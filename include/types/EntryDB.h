@@ -48,25 +48,25 @@ struct EntryDB {
     unsigned char _pad_1F4[0x4];
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD EntryDB* DeletingDtor_1402454a0(char flags /* src: GUESS (low) */); // sub_1402454a0
+    SKD_METHOD EntryDB* DeletingDtor_1402454a0(unsigned int flags /* src: GUESS (low) */); // sub_1402454a0
     SKD_METHOD unsigned int DrainDeferredReleaseBuckets(); // sub_140245b00
     SKD_METHOD unsigned int GetEntryCount(void* arg /* src: GUESS (medium) */);          // sub_1402460f0
     SKD_METHOD void RebalanceFreeLists(unsigned int endIdx /* src: GUESS (low) */, unsigned int startIdx /* src: GUESS (low) */);           // sub_140246130
-    SKD_METHOD EntryDB* DeletingDtor_14042b4e0(char flags /* src: GUESS (low) */); // sub_14042b4e0
-    SKD_METHOD EntryDB* DeletingDtor_14042b680(char deleteFlags /* src: GUESS (medium) */); // sub_14042b680
+    SKD_METHOD EntryDB* DeletingDtor_14042b4e0(unsigned int flags /* src: GUESS (low) */); // sub_14042b4e0
+    SKD_METHOD EntryDB* DeletingDtor_14042b680(unsigned int deleteFlags /* src: GUESS (medium) */); // sub_14042b680
     SKD_METHOD unsigned int ProcessPendingReleases();   // sub_14042c220
     SKD_METHOD unsigned int ProcessDeferredReleases();  // sub_14042c360
     SKD_METHOD unsigned int DoFlushLoads_14042d040(void* arg /* src: GUESS (low) */); // sub_14042d040
     SKD_METHOD unsigned int CountMatchingEntries(void* arg /* src: GUESS (low) */);   // sub_14042d080
     SKD_METHOD void FlushReleases_DBTraits();           // sub_14042d470
-    SKD_METHOD long long* DeletingDtor_140507350(char flags /* src: GUESS (medium) */); // sub_140507350
+    SKD_METHOD long long* DeletingDtor_140507350(unsigned int flags /* src: GUESS (medium) */); // sub_140507350
     SKD_METHOD unsigned int CancelLoads_1405079f0();                 // sub_1405079f0
     SKD_METHOD unsigned int DispatchToSubobject(void* arg2 /* src: GUESS (low) */);    // sub_140508150
     SKD_METHOD __int64 InsertEntry(void* key /* src: GUESS (medium) */, void* value /* src: GUESS (medium) */); // sub_140509890
     SKD_METHOD unsigned int DrainBucketQueue();         // sub_14050dfb0
     SKD_METHOD unsigned int DoFlushLoads_14050e2b0(void* ctx /* src: GUESS (low) */); // sub_14050e2b0
     SKD_METHOD long long Remove(void* key /* src: GUESS (medium) */, void* a3 /* src: GUESS (low) */); // sub_14050f180
-    SKD_METHOD long long* DeletingDtor_140512df0(char flags /* src: GUESS (medium) */); // sub_140512df0
+    SKD_METHOD long long* DeletingDtor_140512df0(unsigned int flags /* src: GUESS (medium) */); // sub_140512df0
     SKD_METHOD unsigned int PopBucketNode();            // sub_1405134d0
     SKD_METHOD int DoFlushLoads(long long value /* src: GUESS (low) */);                   // sub_140513c60
     SKD_METHOD unsigned long long* DeletingDtor_14051e710(unsigned int flags /* src: GUESS (low) */); // sub_14051e710
@@ -84,10 +84,10 @@ struct EntryDB {
     SKD_METHOD unsigned int DoFlushLoads_140fd7ea0(void* value /* src: GUESS (low) */);         // sub_140fd7ea0
     SKD_METHOD void DoMergeLoadsFromTo_140fd7f40(unsigned int endIndex /* src: GUESS (low) */, unsigned int startIndex /* src: GUESS (low) */); // sub_140fd7f40
     SKD_METHOD long long InsertEntry_140fd8740(void* key /* src: GUESS (medium) */, void* extra /* src: GUESS (low) */); // sub_140fd8740
-    SKD_METHOD void* DeletingDtor_14050d9c0(char a2 /* src: GUESS (low) */); // sub_14050d9c0
+    SKD_METHOD void* DeletingDtor_14050d9c0(unsigned int a2 /* src: GUESS (low) */); // sub_14050d9c0
     SKD_METHOD long long AddEntryLocked(void* recordKey /* src: GUESS (low) */, void* recordData /* src: GUESS (low) */); // sub_140514d10
-    SKD_METHOD void* DeletingDtor_140bc6b40(char runPostCleanup /* src: GUESS (low) */); // sub_140bc6b40
-    SKD_METHOD void* DeletingDtor_140fcaaf0(char flags /* src: GUESS (medium) */); // sub_140fcaaf0
+    SKD_METHOD void* DeletingDtor_140bc6b40(unsigned int runPostCleanup /* src: GUESS (low) */); // sub_140bc6b40
+    SKD_METHOD void* DeletingDtor_140fcaaf0(unsigned int flags /* src: GUESS (medium) */); // sub_140fcaaf0
 };
 
 static_assert(sizeof(EntryDB) == 0x1F8, "EntryDB layout");

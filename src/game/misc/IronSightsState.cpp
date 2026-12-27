@@ -133,7 +133,7 @@ void IronSightsState::Update() {
 
 // sub_1408fc630  name: IronSightsState::`scalar deleting destructor'  // src: LE_MAP (??_GIronSightsState@@UAEPAXI@Z, matched by vtable slot 0x0 of IronSightsState)
 // sub_1408fc630: scalar deleting-dtor shape; base teardown, then sized free(this, 0x28) when flag bit 0 is set.
-IronSightsState* IronSightsState::DeletingDtor(char flags /* src: GUESS (medium) */) {
+IronSightsState* IronSightsState::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1408fc630);
     TESCameraState_dtor_f76c0((void**)this);  // src: GUESS (low)
     // bit 0 of flags is the "free storage" request from the deleting-dtor entry

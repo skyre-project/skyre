@@ -41,7 +41,7 @@ struct PathFollowerStateTurnToAngle : public IPathFollowerState {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD PathFollowerStateTurnToAngle* Construct();           // sub_141246880
     SKD_METHOD int Update(Struct_141246930* input /* src: GUESS (low) */, char* output /* src: GUESS (low) */);           // sub_141246930
-    SKD_METHOD PathFollowerStateTurnToAngle* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_141246ab0
+    SKD_METHOD PathFollowerStateTurnToAngle* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_141246ab0
 };
 
 static_assert(sizeof(PathFollowerStateTurnToAngle) == 0x20, "PathFollowerStateTurnToAngle layout");

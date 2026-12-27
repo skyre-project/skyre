@@ -45,7 +45,7 @@ struct CombatCoverSearchResult : public CombatObject {
     SKD_METHOD long long Destruct();                    // sub_140814640
     SKD_METHOD void SaveGame(Opaque_140814810_stream* apSaveGameBuffer /* name src: FO4_PDB */); // sub_140814810
     SKD_METHOD __int64 Load(BGSLoadGameBuffer* stream /* src: FO4_PDB */ /* src: GUESS (high) */); // sub_140814850
-    SKD_METHOD CombatCoverSearchResult* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_140816150
+    SKD_METHOD CombatCoverSearchResult* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140816150
     SKD_METHOD char GetResult(volatile long** refSlot /* src: GUESS (medium) */);        // sub_140814710
     SKD_METHOD CombatCoverSearchResult* Construct_1408145f0(CombatCoverSearch* search); // sub_1408145f0
     SKD_METHOD unsigned GetObjectType_140816e00();      // sub_140816e00

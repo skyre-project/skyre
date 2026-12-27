@@ -122,7 +122,7 @@ struct BSMultiBoundShape : public NiObject {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BSMultiBoundShape* Construct();                  // sub_140fe4fb0
-    SKD_METHOD BSMultiBoundShape* DeletingDtor(char flags /* src: GUESS (medium) (bit 0 = free memory after dtor) */);       // sub_140fe5140
+    SKD_METHOD BSMultiBoundShape* DeletingDtor(unsigned int flags /* src: GUESS (medium) (bit 0 = free memory after dtor) */);       // sub_140fe5140
     SKD_METHOD long long CopyMembers(BSMultiBoundAABB* pDest /* name src: FO4_PDB */, NiCloningProcess* arCloneData /* name src: FO4_PDB */); // sub_140fe4f80
     SKD_METHOD bool VisibleAgainstActiveOccluders(void* akViewPoint__p, BSCullingProcess* akCuller /* name src: FO4_PDB */, Struct_140fe5010* apOccluder /* name src: FO4_PDB */); // sub_140fe5010
     static SKD_METHOD void* __RTTI_init();              // sub_1400e8460

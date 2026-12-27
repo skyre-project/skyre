@@ -63,7 +63,7 @@ struct BGSProcedureUseWeaponExecState : public BGSTypedItem {
     SKD_METHOD void RecycleChildren();                  // sub_140493980
     SKD_METHOD void SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (high) */, CustomActorPackageData* ctx /* src: GUESS (low) */); // sub_140493a70
     SKD_METHOD void LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (high) */, CustomActorPackageData* ctx /* src: GUESS (low) */); // sub_140493c80
-    SKD_METHOD BGSProcedureUseWeaponExecState* DeletingDtor(unsigned char freeFlags /* src: GUESS (medium) */);       // sub_140494230
+    SKD_METHOD BGSProcedureUseWeaponExecState* DeletingDtor(unsigned int freeFlags /* src: GUESS (medium) */);       // sub_140494230
 };
 
 static_assert(sizeof(BGSProcedureUseWeaponExecState) == 0x40, "BGSProcedureUseWeaponExecState layout");

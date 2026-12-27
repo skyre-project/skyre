@@ -77,7 +77,7 @@ struct AttackBlockHandler : public HeldStateHandler {
     uint8_t unkBF;                            // BF  std::uint8_t
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD void* DeletingDtor(char freeFlag /* src: GUESS (medium) */);       // sub_1407b19c0
+    SKD_METHOD void* DeletingDtor(unsigned int freeFlag /* src: GUESS (medium) */);       // sub_1407b19c0
     SKD_METHOD char HandleDualAttackEvent(ButtonEvent* a2 /* src: GUESS (low) */); // sub_1407b24e0
     SKD_METHOD void ProcessButton(float* buttonEvent /* src: GUESS (medium) */);                // sub_1407b28d0
     SKD_METHOD void ProcessMotionGesture(char* source);    // sub_1407b2b90

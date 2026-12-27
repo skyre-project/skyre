@@ -105,7 +105,7 @@ BSOcclusionShape* BSOcclusionShape::Construct() {
 }
 
 // sub_140fdc610  name: BSOcclusionShape::~BSOcclusionShape  // src: COMMONLIB (vtable slot 0x0: ~BSOcclusionShape() override)
-BSOcclusionShape* BSOcclusionShape::DeletingDtor(char freeFlag /* src: GUESS (medium) */) {
+BSOcclusionShape* BSOcclusionShape::DeletingDtor(unsigned int freeFlag /* src: GUESS (medium) */) {
     SKD_FN(140fdc610);
     *((void**)this) = NiRefObject_vftable;
     _InterlockedDecrement(&NiRefObject_ms_uiObjects);

@@ -113,7 +113,7 @@ extern "C" unsigned long long sub_141082fb0(bhkRefObject* self /* src: GUESS (hi
 
 // sub_1403fb790  name: bhkBvTreeShape::~bhkBvTreeShape  // src: FNV_XBOX_PDB (vtable slot 0x0 of bhkBvTreeShape, by order between named slots)
 // Scalar deleting destructor wrapper: runs dtor sub_14108a0a0((bhkBvTreeShape*)this); if (flags & 1) frees via sub_1415a743c; returns this.
-bhkBvTreeShape* bhkBvTreeShape::DeletingDtor(char a2) {
+bhkBvTreeShape* bhkBvTreeShape::DeletingDtor(unsigned int a2) {
     SKD_FN(1403fb790);
     this->Destruct();
     if (a2 & 1)

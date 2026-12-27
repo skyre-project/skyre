@@ -14,7 +14,7 @@ struct RcObj {
 extern "C" char vtbl_1417ed490[];
 
 // sub_14018f770  name: ExtraPortal::~ExtraPortal  // src: COMMONLIB (vtable slot 0x0: ~ExtraPortal() override)
-ExtraPortal* ExtraPortal::DeletingDtor(char flags /* src: GUESS (medium) */) {
+ExtraPortal* ExtraPortal::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14018f770);
     try {
         // Field at +0x10 is a ref-counted object; drop our reference and release it at zero.

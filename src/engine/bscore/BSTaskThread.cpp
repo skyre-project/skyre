@@ -29,7 +29,7 @@ void BSTaskThread::Destruct() {
 }
 
 // sub_140fc47b0  name: BSTaskThread::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of BSThread; 4 of 4 other sourced functions in this slot have the name)
-BSTaskThread* BSTaskThread::DeletingDtor(char flags /* src: GUESS (medium) */) {
+BSTaskThread* BSTaskThread::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140fc47b0);
     // reset vtable to the base class before releasing members
     (*(void**)this) = BSTaskThread_vftable;

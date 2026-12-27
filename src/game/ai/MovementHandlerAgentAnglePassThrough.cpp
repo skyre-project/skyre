@@ -75,7 +75,7 @@ void* MovementHandlerAgentAnglePassThrough::UpdateSmallDelta(Struct_14122c2a0* d
 }
 
 // sub_14122c360  name: MovementHandlerAgentAnglePassThrough::~MovementHandlerAgentAnglePassThrough  // src: GUESS (confidence: medium) (base dtor call, then sized delete when bit 0 set)
-MovementHandlerAgentAnglePassThrough* MovementHandlerAgentAnglePassThrough::DeletingDtor(char flags /* src: GUESS (medium) */) {
+MovementHandlerAgentAnglePassThrough* MovementHandlerAgentAnglePassThrough::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14122c360);
     this->Destruct();
     // bit 0 requests freeing the object (size 0x20)

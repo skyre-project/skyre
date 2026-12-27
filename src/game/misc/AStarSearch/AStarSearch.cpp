@@ -263,7 +263,7 @@ void AStarSearch::Destruct_1404ebaa0() {
 
 // sub_1404ebe90  name: AStarSearch<BSFastNavmeshTriLocation,void * __ptr64,3>::`scalar deleting destructor'  // src: FO4_PDB (AStarSearch<BSFastNavmeshTriLocation,void * __ptr64,3>::`scalar deleting destructor', vtable sim 0.74)
 // sub_1404ebe90: deleting-dtor style wrapper: run dtor sub_1404ebaa0, then sized free (0x160) if flag bit0 set; returns this.
-AStarSearch* AStarSearch::DeletingDtor_BSFastNavmeshTriLocation_Void(char flags /* src: GUESS (medium) */) {
+AStarSearch* AStarSearch::DeletingDtor_BSFastNavmeshTriLocation_Void(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1404ebe90);
     // bit0 of flags requests the sized free after the destructor
     this->Destruct_1404ebaa0();  // src: GUESS (low)

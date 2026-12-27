@@ -20,7 +20,7 @@ char DeathEmoteHandler::executeHandler(Actor* owner /* src: GUESS (low) */) {
 
 // sub_1407d3c40  name: DeathEmoteHandler::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IHandlerFunctor<Actor,BSFixedStringCI>; the LE vtable of the class has the same number of slots and this function there; 21 of 21 other sourced functions in this slot have the name)
 // sub_1407d3c40: scalar deleting dtor for IHandlerFunctor<Actor,BSFixedStringCI>; frees 0x10-byte object when flag bit0 set.
-DeathEmoteHandler* DeathEmoteHandler::DeletingDtor(char flags /* src: GUESS (high) */) {
+DeathEmoteHandler* DeathEmoteHandler::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(1407d3c40);
     // reset the vtable pointer to the base functor vtable before freeing
     *((void**)this) = IHandlerFunctor_Actor_BSFixedStringCI_vftable;

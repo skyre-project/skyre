@@ -8,7 +8,7 @@ extern "C" void NiRefObject_dtor_54f30(NiRefObject*);  // 140854f30
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 
 // sub_14080d980  name: CombatAimControllerBase::`scalar deleting destructor'  // src: LE_MAP (??_GCombatAimControllerBase@@UAEPAXI@Z, matched by vtable slot 0x0 of CombatAimControllerBase)
-CombatAimControllerBase* CombatAimControllerBase::DeletingDtor(char flags /* src: GUESS (medium) */) {
+CombatAimControllerBase* CombatAimControllerBase::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14080d980);
     // Install this class's vtable before the base teardown runs.
     *(void**)this = CombatAimControllerBase_vftable;

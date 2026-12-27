@@ -66,7 +66,7 @@ struct BGSMusicSingleTrack : public BGSMusicTrack {
     SKD_METHOD long long Destruct_140326010();                    // sub_140326010
     SKD_METHOD bool Load_140326090(TESFile* mod);       // sub_140326090
     SKD_METHOD long long DoUpdate_1403264b0();          // sub_1403264b0
-    SKD_METHOD BGSMusicSingleTrack* DeletingDtor(char deleteFlags /* src: GUESS (medium) */);       // sub_140326bb0
+    SKD_METHOD BGSMusicSingleTrack* DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */);       // sub_140326bb0
     static SKD_METHOD unsigned GetTrackTypeS();         // sub_140325f10
 };
 

@@ -202,7 +202,7 @@ __int64 NiParticleMeshesData::RemoveParticle_140f15710(unsigned short idx /* src
 }
 
 // sub_140f15a20  name: NiParticleMeshesData::`scalar deleting destructor'  // src: LE_MAP (??_GNiParticleMeshesData@@UAEPAXI@Z, matched by vtable slot 0x0 of NiParticleMeshesData; was: NiParticleMeshesData::~NiParticleMeshesData (src: FNV_XBOX_PDB))
-NiParticleMeshesData* NiParticleMeshesData::DeletingDtor(char flags /* src: GUESS (medium) */) {
+NiParticleMeshesData* NiParticleMeshesData::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140f15a20);
     (*(void**)this) = NiParticleMeshesData_vftable;
     NiNode* rc = this->particleMeshes;  // src: GUESS (medium) refcounted member at 0x90

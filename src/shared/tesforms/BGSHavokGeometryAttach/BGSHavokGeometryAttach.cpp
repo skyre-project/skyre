@@ -42,7 +42,7 @@ __int64 BGSHavokGeometryAttach::Detach_1401f6c60() {
 
 // sub_1401f7ce0  name: BGSHavokGeometryAttach::~BGSHavokGeometryAttach  // src: GUESS (confidence: high) (calls base-dtor sub_140fe0250 on self, then conditionally frees 8-byte object when flags&1 deleting )
 // sub_1401f7ce0: calls sub_140fe0250(this); if (flags & 1) sub_1415a743c(this, 8); returns this.
-BGSHavokGeometryAttach* BGSHavokGeometryAttach::DeletingDtor(char flags /* src: GUESS (medium) */) {
+BGSHavokGeometryAttach* BGSHavokGeometryAttach::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1401f7ce0);
     BSAttachTechniques_BSAttachTechnique_dtor(this);
     if ((flags & 1) != 0)

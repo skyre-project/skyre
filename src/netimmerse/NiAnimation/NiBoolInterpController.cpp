@@ -102,7 +102,7 @@ NiBoolInterpController* NiBoolInterpController::Construct() {
 
 // sub_140f98990  name: NiBoolInterpController::~NiBoolInterpController  // src: FNV_XBOX_PDB (vtable slot 0x0 of NiBoolInterpController, by order between named slots)
 // Deleting-style teardown: release shared ptr at +0x48, base dtor sub_140ef82c0, optional sized free (0x50).
-NiBoolInterpController* NiBoolInterpController::DeletingDtor(char freeMemory /* src: GUESS (medium) */) {
+NiBoolInterpController* NiBoolInterpController::DeletingDtor(unsigned int freeMemory /* src: GUESS (medium) */) {
     SKD_FN(140f98990);
     try {
         // release the interpolator's shared reference count (+0x48); +8 inside it is the refcount

@@ -6,7 +6,7 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 extern "C" char DAT_1417e5f20[];
 
 // sub_14017d920  name: ExtraRefractionProperty::~ExtraRefractionProperty  // src: COMMONLIB (vtable slot 0x0: ~ExtraRefractionProperty() override)
-ExtraRefractionProperty* ExtraRefractionProperty::DeletingDtor(char flags /* src: GUESS (high) */) {
+ExtraRefractionProperty* ExtraRefractionProperty::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(14017d920);
     // reset the vtable pointer to this class's vtable
     *((void**)this) = BSExtraData_vftable;

@@ -50,7 +50,7 @@ struct BSImagespaceShaderISSAOBlurH : public BSImagespaceShader {
     // flat union member was: const BSImagespaceShaderISSAOBlurH_vtbl* vtbl; // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BSImagespaceShaderISSAOBlurH* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_141508d10
+    SKD_METHOD BSImagespaceShaderISSAOBlurH* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_141508d10
 };
 
 static_assert(sizeof(BSImagespaceShaderISSAOBlurH) == 0x1A8, "BSImagespaceShaderISSAOBlurH layout");

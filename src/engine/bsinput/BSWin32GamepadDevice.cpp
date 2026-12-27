@@ -39,7 +39,7 @@ struct GamepadState {
 
 // sub_140e12430  name: BSWin32GamepadDevice::~BSWin32GamepadDevice  // src: COMMONLIB (vtable slot 0x0: ~BSWin32GamepadDevice() override)
 // sub_140e12430: calls sub_140e12230(p); if (flags & 1) sub_1415a743c(p, 0x128); returns p.
-BSWin32GamepadDevice* BSWin32GamepadDevice::DeletingDtor(char flags /* src: GUESS (medium) */) {
+BSWin32GamepadDevice* BSWin32GamepadDevice::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140e12430);
     this->Destruct_140e12230();  // src: GUESS (low)
     // bit 0 of flags is the "free storage" request from the deleting destructor

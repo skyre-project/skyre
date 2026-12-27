@@ -64,7 +64,7 @@ struct TESLeveledList : public BaseFormComponent {
     SKD_METHOD void AddScriptAddedLeveledObject(TESForm* form /* src: GUESS (high) */, unsigned short arg3 /* src: GUESS (low) */, unsigned short arg4 /* src: GUESS (low) */, TESForm* arg5 /* src: GUESS (low) */); // sub_1401ea230
     SKD_METHOD void SaveGame(char* stream /* src: GUESS (medium) */);    // sub_1401ea3a0
     SKD_METHOD void LoadGame(char* stream__p /* src: GUESS (medium) */);              // sub_1401ea490
-    SKD_METHOD TESLeveledList* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_1401ea760
+    SKD_METHOD TESLeveledList* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1401ea760
     SKD_METHOD char* AddLeveledObject(unsigned short key /* src: GUESS (medium) */, unsigned short aux /* src: GUESS (low) */, TESBoundObject* value /* src: GUESS (medium) */, long long extra /* src: GUESS (medium) */); // sub_1401e8a60
     SKD_METHOD void CalculateCurrentForm(unsigned short level, long long* out_item, short* out_n, long long* out_aux, char recurse, int mode, char clampToPlayer); // sub_1401e8d20
     SKD_METHOD void CalculateCurrentFormList(unsigned short reqLevel /* src: GUESS (medium) */, unsigned short count /* src: GUESS (medium) */, long long outList /* src: GUESS (medium) */, int mode /* src: GUESS (low) */, unsigned char flag /* src: GUESS (low) */); // sub_1401e90f0

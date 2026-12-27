@@ -9,7 +9,7 @@ extern "C" char DAT_1417e5f20[];
 
 // sub_14017c610  name: ExtraCollisionData::~ExtraCollisionData  // src: COMMONLIB (vtable slot 0x0: ~ExtraCollisionData() override)
 // sub_14017c610: calls sub_140186630, then if (a2 & 1) calls sub_1415a743c(a1, 0x18); returns a1.
-void* ExtraCollisionData::DeletingDtor(char freeFlags /* src: GUESS (medium) */) {
+void* ExtraCollisionData::DeletingDtor(unsigned int freeFlags /* src: GUESS (medium) */) {
     SKD_FN(14017c610);
     ExtraCollisionData* self /* src: GUESS (high) */ = this;
     self->Destruct();  // src: GUESS (low)

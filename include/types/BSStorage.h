@@ -45,7 +45,7 @@ struct BSStorage : public BSIntrusiveRefCounted {
     unsigned char _pad_19[0x7];
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BSStorage* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_1401e7740
+    SKD_METHOD BSStorage* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1401e7740
     SKD_METHOD void Destruct();                         // sub_140ec1680
     SKD_METHOD int PrepareStreamBuffer(unsigned long long needed /* src: GUESS (medium) */); // sub_1402fec00
 };

@@ -106,7 +106,7 @@ struct BSMultiBound : public NiObject {
     SKD_METHOD __int64 LinkObject_140fcd6e0(NiStream* stream); // sub_140fcd6e0
     SKD_METHOD unsigned int IsEqual_140fcd7d0(NiObject* object); // sub_140fcd7d0
     SKD_METHOD BSMultiBound* Construct();               // sub_140fcd890
-    SKD_METHOD BSMultiBound* DeletingDtor(char flags /* src: GUESS (high) */);       // sub_140fcda50
+    SKD_METHOD BSMultiBound* DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_140fcda50
     SKD_METHOD void Destruct();                         // sub_140fcd900
     SKD_METHOD long long CopyMembers(NiObjectNET* pDest /* name src: FO4_PDB */, NiCloningProcess* arCloneData /* name src: FO4_PDB */); // sub_140fcd630
     static SKD_METHOD BSMultiBound* CreateObject();     // sub_140fcd820

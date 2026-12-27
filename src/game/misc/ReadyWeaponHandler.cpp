@@ -25,7 +25,7 @@ extern "C" PlayerControls* DAT_1431a5698;
 extern "C" PlayerCharacter* DAT_143230778;
 
 // sub_1407b1c80  name: ReadyWeaponHandler::~ReadyWeaponHandler  // src: COMMONLIB (vtable slot 0x0: ~ReadyWeaponHandler() override)
-ReadyWeaponHandler* ReadyWeaponHandler::DeletingDtor(char flags /* src: GUESS (medium) */) {
+ReadyWeaponHandler* ReadyWeaponHandler::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1407b1c80);
     *(void**)this = PlayerInputHandler_vftable;
     // bit 0 of flags requests freeing the object after destruction

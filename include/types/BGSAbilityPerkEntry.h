@@ -50,7 +50,7 @@ struct BGSAbilityPerkEntry : public BGSPerkEntry {
     SpellItem* ability;                       // 10
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BGSAbilityPerkEntry* DeletingDtor(char deleteFlags /* src: GUESS (medium) */);       // sub_1403980f0
+    SKD_METHOD BGSAbilityPerkEntry* DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */);       // sub_1403980f0
 };
 
 static_assert(sizeof(BGSAbilityPerkEntry) == 0x18, "BGSAbilityPerkEntry layout");

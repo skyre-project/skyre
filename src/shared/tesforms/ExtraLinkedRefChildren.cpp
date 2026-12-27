@@ -16,7 +16,7 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 extern "C" char DAT_1417e5f20[];
 
 // sub_14017d010  name: ExtraLinkedRefChildren::~ExtraLinkedRefChildren  // src: COMMONLIB (vtable slot 0x0: virtual ~ExtraLinkedRefChildren())
-ExtraLinkedRefChildren* ExtraLinkedRefChildren::DeletingDtor(char freeFlag /* src: GUESS (medium) */) {
+ExtraLinkedRefChildren* ExtraLinkedRefChildren::DeletingDtor(unsigned int freeFlag /* src: GUESS (medium) */) {
     SKD_FN(14017d010);
     char* entry = ((char*)this) + 0x18;  // src: GUESS (low)
     if (*(int*)&this->linkedChildren >= 0)

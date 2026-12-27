@@ -69,7 +69,7 @@ void BSLines::Destruct() {
 
 // sub_141570cb0  name: BSLines::`scalar deleting destructor'  // src: FO4_PDB (BSLines::`scalar deleting destructor', vtinherit sim 0.62)
 // BSLines scalar deleting destructor (sub_141570cb0): vtable store, release +0x138, base dtor, optional sized delete.
-BSLines* BSLines::DeletingDtor(char deleteFlags /* src: GUESS (medium) */) {
+BSLines* BSLines::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(141570cb0);
     (*(void**)this) = BSLines_vftable;
     if (this->rendererData) {

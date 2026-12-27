@@ -57,7 +57,7 @@ struct Guard_1408e51e0 {
 
 // sub_1408582e0  name: CombatPathingRequest::`scalar deleting destructor'  // src: LE_MAP (??_GCombatPathingRequest@@UAEPAXI@Z, matched by vtable slot 0x0 of CombatPathingRequest)
 // sub_1408582e0: deleting-dtor style wrapper: run dtor body, optionally free (size 0x118), return this
-CombatPathingRequest* CombatPathingRequest::DeletingDtor(char freeMemory /* src: GUESS (high) */) {
+CombatPathingRequest* CombatPathingRequest::DeletingDtor(unsigned int freeMemory /* src: GUESS (high) */) {
     SKD_FN(1408582e0);
     this->Destruct();
     // bit 0 of the flag selects whether the object storage is freed (0x118 bytes)

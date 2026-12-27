@@ -6,7 +6,7 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 
 // sub_1401e7870  name: BSScript::IHandleReaderWriter::`scalar deleting destructor'  // src: LE_MAP (??_GIHandleReaderWriter@BSScript@@UAEPAXI@Z, matched by vtable slot 0x0 of BSScript::IHandleReaderWriter)
 // sub_1401e7870: calls sub_14148fc10(this); if (flags & 1) sub_1415a743c(this, 8); returns this.
-BSScript__IHandleReaderWriter* BSScript__IHandleReaderWriter::Destruct_1401e7870(char flags /* src: GUESS (medium) */) {
+BSScript__IHandleReaderWriter* BSScript__IHandleReaderWriter::Destruct_1401e7870(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1401e7870);
     BSScript_IHandleReaderWriter_dtor(this);  // src: GUESS (low)
     // bit 0 of flags requests the extra call with argument 8

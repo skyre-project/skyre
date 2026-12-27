@@ -29,7 +29,7 @@ extern "C" char CombatBehaviorAcquireResource_Enter(char* p);  // 140872020
 
 // sub_140878b00  name: CombatBehaviorTreeNodeObject3<CombatBehaviorAcquireResource,BSFixedString,int,CombatBehaviorAcquireResource::FLAG>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of CombatBehaviorTreeNode; the LE vtable of the class has the same number of slots and this function there; 199 of 199 other sourced functions in this slot have the name)
 // sub_140878b00: teardown of object at self (+0x28 sub-object, base cleanup, optional sized free of 0x38 bytes); returns self.
-CombatBehaviorTreeNodeObject3* CombatBehaviorTreeNodeObject3::DeletingDtor(char flags) {
+CombatBehaviorTreeNodeObject3* CombatBehaviorTreeNodeObject3::DeletingDtor(unsigned int flags) {
     SKD_FN(140878b00);
     // +0x28 is not the header's name member (+0x08); it is released via BSFixedString::Release (sub_140eb1100).
     BSFixedString_Release(((Struct_140878b00_this*)this)->unk28);

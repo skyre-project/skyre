@@ -34,7 +34,7 @@ struct ButtonEvent : public IDEvent {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD ButtonEvent* Construct();                // sub_1407b1350
-    SKD_METHOD ButtonEvent* DeletingDtor(unsigned char flags /* src: GUESS (high) */);       // sub_1407b1a90
+    SKD_METHOD ButtonEvent* DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_1407b1a90
     SKD_METHOD ButtonEvent* HeldStateEvent(unsigned* init /* src: GUESS (low) */); // sub_140cfafe0
 };
 

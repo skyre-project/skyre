@@ -29,7 +29,7 @@ struct EnableCharacterBumperHandler : public IHandlerFunctor {
     // flat union member was: const EnableCharacterBumperHandler_vtbl* vtbl; // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD EnableCharacterBumperHandler* DeletingDtor(char flags /* src: GUESS (high) */);       // sub_1407d3d30
+    SKD_METHOD EnableCharacterBumperHandler* DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_1407d3d30
 };
 
 static_assert(sizeof(EnableCharacterBumperHandler) == 0x10, "EnableCharacterBumperHandler layout");

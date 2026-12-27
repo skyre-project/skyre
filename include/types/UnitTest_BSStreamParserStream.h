@@ -19,7 +19,7 @@ struct UnitTest_BSStreamParserStream : public NiBinaryStream {
     virtual ~UnitTest_BSStreamParserStream();    // slot 000 (no vtable struct)
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD UnitTest_BSStreamParserStream* DeletingDtor(char flags /* src: GUESS (medium) */);  // sub_1415721e0
+    SKD_METHOD UnitTest_BSStreamParserStream* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);  // sub_1415721e0
 };
 
 static_assert(sizeof(UnitTest_BSStreamParserStream) == 0x20, "UnitTest_BSStreamParserStream layout");

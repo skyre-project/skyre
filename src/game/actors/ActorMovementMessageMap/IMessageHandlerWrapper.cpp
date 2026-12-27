@@ -7,7 +7,7 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 
 // sub_1406bc750  name: ActorMovementMessageMap<16>::IMessageHandlerWrapper::`scalar deleting destructor'  // src: LE_MAP (??_GIMessageHandlerWrapper@?$ActorMovementMessageMap@$0BA@@@UAEPAXI@Z, matched by vtable slot 0x0 of IMessageHandlerWrapper@?$ActorMovementMessageMap@$0BA@)
 // sub_1406bc750: IMessageHandlerWrapper scalar deleting dtor (vptr store, optional delete of size 8, return this)
-IMessageHandlerWrapper* IMessageHandlerWrapper::DeletingDtor(char flags /* src: GUESS (medium) */) {
+IMessageHandlerWrapper* IMessageHandlerWrapper::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1406bc750);
     IMessageHandlerWrapper* self /* src: GUESS (high) */ = this;
     *(void**)self = ActorMovementMessageMap_16_IMessageHandlerWrapper_vftable;

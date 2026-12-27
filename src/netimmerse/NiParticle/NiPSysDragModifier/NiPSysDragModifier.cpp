@@ -349,7 +349,7 @@ NiPSysDragModifier* NiPSysDragModifier::Construct_140fad1e0() {
 
 // sub_140fad2e0  name: NiPSysDragModifier::`scalar deleting destructor'  // src: LE_MAP (??_GNiPSysDragModifier@@UAEPAXI@Z, API3 amb_w1 Haiku 5.5 pick c1 (vtinherit, matcher candidates, single-name LE address; class precision on held-out truth 588/588 with truth among candidates, 625/625 counting CommonLib-vs-LE naming differences); was: NiPSysDragModifier::~NiPSysDragModifier (src: FNV_XBOX_PDB))
 // Scalar deleting destructor: base dtor, optional sized free (0x50) when flag bit0 set, returns this.
-NiPSysDragModifier* NiPSysDragModifier::DeletingDtor(char flags) {
+NiPSysDragModifier* NiPSysDragModifier::DeletingDtor(unsigned int flags) {
     SKD_FN(140fad2e0);
     this->Destruct();
     if ((flags & 1) != 0)

@@ -60,7 +60,7 @@ struct BSXAudio2DataSrc : public BSAudioDataSrc {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD bool DoQueuedSyncOpen(uint32_t* reqIn);  // sub_140cdb780
     SKD_METHOD char InitWithExternalData(char* src);    // sub_140cdbff0
-    SKD_METHOD BSXAudio2DataSrc* DeletingDtor(char a2);       // sub_140cdc8e0
+    SKD_METHOD BSXAudio2DataSrc* DeletingDtor(unsigned int a2);       // sub_140cdc8e0
     SKD_METHOD BSXAudio2DataSrc* Construct();           // sub_140cdb520
     SKD_METHOD void Destruct();                         // sub_140cdb5a0
     SKD_METHOD void GetLoopRange(unsigned* outLoopStart /* src: GUESS (medium) */, unsigned* outLoopEnd /* src: GUESS (medium) */); // sub_140cdc0f0

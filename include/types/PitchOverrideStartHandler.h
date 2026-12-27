@@ -30,7 +30,7 @@ struct PitchOverrideStartHandler : public IHandlerFunctor {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD char RefreshFirstPersonState();          // sub_1407cf3f0
-    SKD_METHOD PitchOverrideStartHandler* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_1407d44b0
+    SKD_METHOD PitchOverrideStartHandler* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1407d44b0
 };
 
 static_assert(sizeof(PitchOverrideStartHandler) == 0x10, "PitchOverrideStartHandler layout");

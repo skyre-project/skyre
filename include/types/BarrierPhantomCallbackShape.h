@@ -43,7 +43,7 @@ struct BarrierPhantomCallbackShape : public hkpPhantomCallbackShape {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void phantomEnterEvent(char* collidable /* src: GUESS (medium) */, char* targetCollidable /* src: GUESS (medium) */);      // sub_1407de820
     SKD_METHOD long long phantomLeaveEvent(void* collidable /* src: GUESS (medium) (passed to FindCollidableRef) */, void* keyRef /* src: GUESS (medium) (second ref whose key is looked up) */);    // sub_1407de9e0
-    SKD_METHOD BarrierPhantomCallbackShape* DeletingDtor(char flags);       // sub_1407dfb80
+    SKD_METHOD BarrierPhantomCallbackShape* DeletingDtor(unsigned int flags);       // sub_1407dfb80
 };
 
 static_assert(sizeof(BarrierPhantomCallbackShape) == 0x20, "BarrierPhantomCallbackShape layout");

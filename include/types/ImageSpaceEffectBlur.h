@@ -58,7 +58,7 @@ struct ImageSpaceEffectBlur : public ImageSpaceEffect {
     SKD_METHOD ImageSpaceEffectBlur* Construct();           // sub_1415832e0
     SKD_METHOD __int64 Destruct();                      // sub_141583340
     SKD_METHOD char UpdateParams();                     // sub_1415836d0
-    SKD_METHOD ImageSpaceEffectBlur* DeletingDtor(char freeFlags /* src: GUESS (low) */);       // sub_141584af0
+    SKD_METHOD ImageSpaceEffectBlur* DeletingDtor(unsigned int freeFlags /* src: GUESS (low) */);       // sub_141584af0
     SKD_METHOD void SetField94(unsigned char b);        // sub_141584cc0
     SKD_METHOD void SetField95(unsigned char b);        // sub_141584cd0
     SKD_METHOD void SetField90(unsigned int b);         // sub_141584ce0

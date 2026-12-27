@@ -135,7 +135,7 @@ unsigned int bhkBipedOrientationController::CalculatePitchAndRollImpl(bhkCharact
 
 // sub_1410a0b70  name: bhkBipedOrientationController::`scalar deleting destructor'  // src: FO4_PDB (bhkBipedOrientationController::`scalar deleting destructor', vtref sim 0.73)
 // sub_1410a0b70: sets vtable, clears DAT_143336e28, runs base teardown, optional sub_1415a743c(this,16); returns this
-bhkBipedOrientationController* bhkBipedOrientationController::DeletingDtor(char flags /* src: GUESS (medium) */) {
+bhkBipedOrientationController* bhkBipedOrientationController::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1410a0b70);
     *((void**)this) = bhkBipedOrientationController_vftable;
     g_pbhkBipedOrientationController = 0;

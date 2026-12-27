@@ -8,7 +8,7 @@ extern "C" char DAT_1417e5f20[];
 
 // sub_14017c3a0  name: ExtraCachedScale::~ExtraCachedScale  // src: COMMONLIB (vtable slot 0x0: ~ExtraCachedScale() override)
 // BSExtraData scalar deleting destructor: set vtable; if (flags & 1) free(this, 0x18); return this.
-void* ExtraCachedScale::DeletingDtor(unsigned char flags /* src: GUESS (high) */) {
+void* ExtraCachedScale::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(14017c3a0);
     ExtraCachedScale* self /* src: GUESS (high) */ = this;
     *((void**)self) = BSExtraData_vftable;

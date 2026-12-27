@@ -7,7 +7,7 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 
 // sub_14098d930  name: LoadingMenuData::~LoadingMenuData  // src: COMMONLIB (vtable slot 0x0: ~LoadingMenuData() override)
 // IUIMessageData scalar deleting destructor: reset vftable, optionally free (size 0x20), return this.
-LoadingMenuData* LoadingMenuData::DeletingDtor(char flags /* src: GUESS (medium) */) {
+LoadingMenuData* LoadingMenuData::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14098d930);
     *((void**)this) = IUIMessageData_vftable;
     if ((flags & 1) != 0)

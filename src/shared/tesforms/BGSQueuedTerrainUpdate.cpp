@@ -8,7 +8,7 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 
 // sub_14051c480  name: BGSQueuedTerrainUpdate::`scalar deleting destructor'  // src: LE_MAP (??_GBGSQueuedTerrainUpdate@@UAEPAXI@Z, matched by vtable slot 0x0 of BGSQueuedTerrainUpdate)
 // BGSQueuedTerrainUpdate scalar deleting dtor: set vtable, optionally sized-free (size 0x18), return this.
-BGSQueuedTerrainUpdate* BGSQueuedTerrainUpdate::DeletingDtor(char freeFlags /* src: GUESS (medium) */) {
+BGSQueuedTerrainUpdate* BGSQueuedTerrainUpdate::DeletingDtor(unsigned int freeFlags /* src: GUESS (medium) */) {
     SKD_FN(14051c480);
     *((void**)this) = BGSQueuedTerrainUpdate_vftable;
     if ((freeFlags & 1) != 0)

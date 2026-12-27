@@ -498,7 +498,7 @@ __int64 BSPathingSearchRayCast::ComputeBounds(Opaque_141240f30_elems__p* elems__
 }
 
 // sub_141241310  name: BSPathingSearchRayCast::`scalar deleting destructor'  // src: FO4_PDB (BSPathingSearchRayCast::`scalar deleting destructor', vtable sim 0.79)
-BSPathingSearchRayCast* BSPathingSearchRayCast::DeletingDtor(char freeMemory /* src: GUESS (medium) */) {
+BSPathingSearchRayCast* BSPathingSearchRayCast::DeletingDtor(unsigned int freeMemory /* src: GUESS (medium) */) {
     SKD_FN(141241310);
     (*(void**)this) = BSPathingSearchRayCast_vftable;
     Struct_141241310_refHolder* refHolder = (Struct_141241310_refHolder*)this->request;  // src: GUESS (medium) ref-counted object at +0x68

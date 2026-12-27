@@ -117,7 +117,7 @@ struct BSTempNode : public NiNode {
     // flat union member was: const BSTempNode_vtbl* vtbl;                  // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BSTempNode* DeletingDtor(char deleteFlags /* src: GUESS (medium) */);       // sub_140fd9270
+    SKD_METHOD BSTempNode* DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */);       // sub_140fd9270
 };
 
 static_assert(sizeof(BSTempNode) == 0x128, "BSTempNode layout");

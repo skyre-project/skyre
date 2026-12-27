@@ -954,7 +954,7 @@ __int64 NiGeometry::UpdateWorldBound_140f0c600() {
 }
 
 // sub_140f0cab0  name: NiGeometry::~NiGeometry  // src: COMMONLIB (vtable slot 0x0: ~NiGeometry() override)
-NiGeometry* NiGeometry::DeletingDtor(char freeFlags /* src: GUESS (medium) */) {
+NiGeometry* NiGeometry::DeletingDtor(unsigned int freeFlags /* src: GUESS (medium) */) {
     SKD_FN(140f0cab0);
     NiObject* obj;  // src: GUESS (medium)
     (*(void**)this) = NiGeometry_vftable;

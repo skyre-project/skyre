@@ -189,7 +189,7 @@ __forceinline float varF(long long varAddr /* src: GUESS (medium) */) {
 
 // sub_140a0d230  name: BSScript::NativeFunction3<Actor,void,bool,bool,bool>::`scalar deleting destructor'  // src: FO4_PDB (BSScript::NativeFunction3<Actor,void,bool,bool,bool>::`scalar deleting destructor', vtable sim 0.74)
 // Scalar deleting-dtor shape: base teardown, optional sized free (0x58) when flag bit0 set, returns this.
-NativeFunction3* NativeFunction3::DeletingDtor_Actor_BoolBoolBool(char flags /* src: GUESS (high) */) {
+NativeFunction3* NativeFunction3::DeletingDtor_Actor_BoolBoolBool(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(140a0d230);
     BSScript_NF_util_NativeFunctionBase_dtor((BSScript__NF_util__NativeFunctionBase*)this);
     if ((flags & 1) != 0)
@@ -251,7 +251,7 @@ unsigned int NativeFunction3::CallFunction(unsigned* vm /* src: GUESS (low) */, 
 
 // sub_140a2a970  name: BSScript::NativeFunction3<BSScript::StaticFunctionTag,void,float,float,float>::`scalar deleting destructor'  // src: FO4_PDB (BSScript::NativeFunction3<BSScript::StaticFunctionTag,void,float,float,float>::`scalar deleting destructor', vtable sim 0.74)
 // sub_140a2a970: calls sub_1414aa340(this); if (flag & 1) sub_1415a743c(this, 0x58); returns this.
-NativeFunction3* NativeFunction3::DeletingDtor_Global_FloatFloatFloat(char flags /* src: GUESS (low) */) {
+NativeFunction3* NativeFunction3::DeletingDtor_Global_FloatFloatFloat(unsigned int flags /* src: GUESS (low) */) {
     SKD_FN(140a2a970);
     BSScript_NF_util_NativeFunctionBase_dtor((BSScript__NF_util__NativeFunctionBase*)this);
     // bit 0 requests the extra call with size 0x58
@@ -262,7 +262,7 @@ NativeFunction3* NativeFunction3::DeletingDtor_Global_FloatFloatFloat(char flags
 
 // sub_140a2a9f0  name: BSScript::NativeFunction3<BSScript::StaticFunctionTag,void,bool,bool,bool>::`scalar deleting destructor'  // src: FO4_PDB (BSScript::NativeFunction3<BSScript::StaticFunctionTag,void,bool,bool,bool>::`scalar deleting destructor', vtable sim 0.74)
 // sub_140a2a9f0: call sub_1414aa340(this); if (flag & 1) sub_1415a743c(this, 0x58); return this
-NativeFunction3* NativeFunction3::DeletingDtor_Global_BoolBoolBool(char deleteFlag /* src: GUESS (medium) */) {
+NativeFunction3* NativeFunction3::DeletingDtor_Global_BoolBoolBool(unsigned int deleteFlag /* src: GUESS (medium) */) {
     SKD_FN(140a2a9f0);
     BSScript_NF_util_NativeFunctionBase_dtor((BSScript__NF_util__NativeFunctionBase*)this);
     if ((deleteFlag & 1) != 0)
@@ -378,7 +378,7 @@ bool NativeFunction3::MarshallAndDispatch_Global_BoolBoolBool(void* arSelf /* na
 
 // sub_140a55b10  name: BSScript::NativeFunction3<TESObjectREFR,bool,float,float,float>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of BSScript::IFunction; the LE vtable of the class has the same number of slots and this function there; 295 of 295 other sourced functions in this slot have the name)
 // Deleting dtor: base dtor, optional sized delete (0x58) when flag bit0 set, returns this.
-long long NativeFunction3::DeletingDtor_TESObjectREFR_FloatFloatFloat_ToBool(char flags /* src: GUESS (high) */) {
+long long NativeFunction3::DeletingDtor_TESObjectREFR_FloatFloatFloat_ToBool(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(140a55b10);
     BSScript_NF_util_NativeFunctionBase_dtor((BSScript__NF_util__NativeFunctionBase*)this);
     if ((flags & 1) != 0)
@@ -421,7 +421,7 @@ char NativeFunction3::MarshallAndDispatch(unsigned* target /* src: GUESS (low) *
 
 // sub_140a61650  name: BSScript::NativeFunction3<TESQuest,void,unsigned int,bool,bool>::`scalar deleting destructor'  // src: FO4_PDB (BSScript::NativeFunction3<TESQuest,void,unsigned int,bool,bool>::`scalar deleting destructor', vtable sim 0.74)
 // sub_140a61650: calls sub_1414aa340(self); if (flag & 1) sub_1415a743c(self, 0x58); returns self.
-NativeFunction3* NativeFunction3::DeletingDtor_TESQuest(char flag) {
+NativeFunction3* NativeFunction3::DeletingDtor_TESQuest(unsigned int flag) {
     SKD_FN(140a61650);
     BSScript_NF_util_NativeFunctionBase_dtor((BSScript__NF_util__NativeFunctionBase*)this);
     if (flag & 1)

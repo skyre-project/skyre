@@ -47,7 +47,7 @@ struct VATSCameraState : public TESCameraState {
     SKD_METHOD VATSCameraState* Construct(PlayerCamera* camera /* src: GUESS (medium) */, int id /* src: GUESS (low) */);           // sub_1408ffa20
     SKD_METHOD void Update();                           // sub_1408ffac0
     SKD_METHOD void GetRotation(float* out /* src: GUESS (high) */);           // sub_1408ffd40
-    SKD_METHOD VATSCameraState* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_1409002c0
+    SKD_METHOD VATSCameraState* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1409002c0
 };
 
 static_assert(sizeof(VATSCameraState) == 0x38, "VATSCameraState layout");

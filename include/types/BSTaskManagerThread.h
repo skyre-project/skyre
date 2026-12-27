@@ -33,7 +33,7 @@ struct BSTaskManagerThread : public BSTaskThread {
     BSTaskManager* askManager;                // 68  (run time: BSTaskManager)  // src: GUESS (confidence: medium) +0x68 (old: unk68)
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BSTaskManagerThread* DeletingDtor(char freeFlag /* src: GUESS (medium) */);       // sub_140fc4750
+    SKD_METHOD BSTaskManagerThread* DeletingDtor(unsigned int freeFlag /* src: GUESS (medium) */);       // sub_140fc4750
 };
 
 static_assert(sizeof(BSTaskManagerThread) == 0x70, "BSTaskManagerThread layout");

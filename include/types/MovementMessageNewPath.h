@@ -34,7 +34,7 @@ struct MovementMessageNewPath : public MovementMessagePathEvent {
     // flat union member was: const MovementMessageNewPath_vtbl* vtbl;      // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD MovementMessageNewPath* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_1411d5a80
+    SKD_METHOD MovementMessageNewPath* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1411d5a80
     SKD_METHOD unsigned GetType_1411d5d30();            // sub_1411d5d30
 };
 

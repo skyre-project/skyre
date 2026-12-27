@@ -127,7 +127,7 @@ float NiBoxCapsuleIntersector::Pseudodistance(const float* boxVel /* src: GUESS 
 
 // sub_140f45990  name: NiBoxCapsuleIntersector::`scalar deleting destructor'  // src: FO4_PDB (NiBoxCapsuleIntersector::`scalar deleting destructor', vtable sim 0.74)
 // sub_140f45990: calls sub_140f436e0(this); if (flags & 1) sub_1415a743c(this, 0x60); returns this.
-NiBoxCapsuleIntersector* NiBoxCapsuleIntersector::DeletingDtor(char flags /* src: GUESS (medium) */) {
+NiBoxCapsuleIntersector* NiBoxCapsuleIntersector::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140f45990);
     NiIntersector_dtor(this);  // src: GUESS (low)
     // flag bit 0 selects the extra call with argument 0x60

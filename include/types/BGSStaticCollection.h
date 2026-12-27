@@ -128,7 +128,7 @@ struct BGSStaticCollection : public TESBoundObject, public TESModelTextureSwap {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BGSStaticCollection* Construct();           // sub_140266a20
     SKD_METHOD void Destruct();                         // sub_140266a80
-    SKD_METHOD BGSStaticCollection* DeletingDtor(char flag);       // sub_140266e30
+    SKD_METHOD BGSStaticCollection* DeletingDtor(unsigned int flag);       // sub_140266e30
 };
 
 static_assert(sizeof(BGSStaticCollection) == 0x68, "BGSStaticCollection layout");

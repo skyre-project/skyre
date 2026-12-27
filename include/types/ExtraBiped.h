@@ -34,7 +34,7 @@ struct ExtraBiped : public BSExtraData {
     BipedAnim* biped;                         // 10  BSTSmartPointer<BipedAnim>
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD ExtraBiped* DeletingDtor(char freeFlags /* src: GUESS (medium) */);       // sub_14018ee40
+    SKD_METHOD ExtraBiped* DeletingDtor(unsigned int freeFlags /* src: GUESS (medium) */);       // sub_14018ee40
 };
 
 static_assert(sizeof(ExtraBiped) == 0x18, "ExtraBiped layout");

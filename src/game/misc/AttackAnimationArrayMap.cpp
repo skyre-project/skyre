@@ -9,7 +9,7 @@ extern "C" void AttackAnimationArrayMap_Clear(void*);  // 1403eb360
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 
 // sub_1403eb770  name: AttackAnimationArrayMap::~AttackAnimationArrayMap  // src: COMMONLIB (vtable slot 0x0: virtual ~AttackAnimationArrayMap())
-AttackAnimationArrayMap* AttackAnimationArrayMap::DeletingDtor(char flags /* src: GUESS (low) */) {
+AttackAnimationArrayMap* AttackAnimationArrayMap::DeletingDtor(unsigned int flags /* src: GUESS (low) */) {
     SKD_FN(1403eb770);
     *(void**)this = NiRefObject_vftable;
     _InterlockedDecrement(&NiRefObject_ms_uiObjects);

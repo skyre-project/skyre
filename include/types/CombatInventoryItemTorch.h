@@ -75,7 +75,7 @@ struct CombatInventoryItemTorch : public CombatInventoryItem {
     SKD_METHOD unsigned int CheckBusy(CombatController* obj__p /* src: GUESS (medium) */);        // sub_14082e580
     SKD_METHOD bool CheckShouldEquip(CombatController* a2__p);     // sub_14082e640
     SKD_METHOD void* LoadGame_14082e780(BGSLoadGameBuffer* buf /* src: GUESS (high) */); // sub_14082e780
-    SKD_METHOD CombatInventoryItemTorch* DeletingDtor(char flags /* src: GUESS (high) */);       // sub_14082f320
+    SKD_METHOD CombatInventoryItemTorch* DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_14082f320
     static SKD_METHOD float CalculateScore_14082e420(CombatController* self); // sub_14082e420
     SKD_METHOD unsigned GetObjectType_14082fcd0();      // sub_14082fcd0
 };

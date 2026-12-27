@@ -130,7 +130,7 @@ __forceinline bool unit(float v) { return fabsf(v - -1.0f) <= 0.001f || fabsf(v 
 }
 
 // sub_140213af0  name: BSMultiBoundOBB::~BSMultiBoundOBB  // src: COMMONLIB (vtable slot 0x0: ~BSMultiBoundOBB() override)
-BSMultiBoundOBB* BSMultiBoundOBB::DeletingDtor(char flags) {
+BSMultiBoundOBB* BSMultiBoundOBB::DeletingDtor(unsigned int flags) {
     SKD_FN(140213af0);
     (*(void**)this) = vtbl_1417fffb8;
     _InterlockedDecrement(&NiRefObject_ms_uiObjects);

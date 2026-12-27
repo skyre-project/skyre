@@ -542,7 +542,7 @@ void BSFaceGenNiNode::UpdateAllChildrenMorphData(bool a2) {
 }
 
 // sub_14043aba0  name: BSFaceGenNiNode::~BSFaceGenNiNode  // src: COMMONLIB (vtable slot 0x0: ~BSFaceGenNiNode() override)
-BSFaceGenNiNode* BSFaceGenNiNode::DeletingDtor(char deleteFlags /* src: GUESS (medium) */) {
+BSFaceGenNiNode* BSFaceGenNiNode::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(14043aba0);
     (*(void**)this) = BSFaceGenNiNode_vftable;
     this->refHandle = BSUntypedPointerHandle_16_10_hNull;

@@ -36,7 +36,7 @@ struct BGSVisitProceduresCheckGuardWarnTarget : public IVisitProcedures {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void Visit(IProcedure* visitor /* src: FO4_PDB */ /* src: GUESS (low) */, Opaque_1404965a0_arg* arContext /* name src: FO4_PDB */);           // sub_1404965a0
-    SKD_METHOD BGSVisitProceduresCheckGuardWarnTarget* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_140496650
+    SKD_METHOD BGSVisitProceduresCheckGuardWarnTarget* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140496650
     SKD_METHOD char* Construct_140496580(char* b);      // sub_140496580
 };
 

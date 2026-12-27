@@ -136,7 +136,7 @@ struct NiControllerManager : public NiTimeController {
     SKD_METHOD char AddSequence(NiControllerSequence* controllerSequence /* src: GUESS (medium) */, char** other /* src: GUESS (medium) */, bool storeTargets /* src: GUESS (medium) */); // sub_140f501f0
     SKD_METHOD long long ProcessClone(NiCloningProcess* cloning /* src: GUESS (medium) */);           // sub_140f523e0
     SKD_METHOD void* CreateTempBlendSequence(NiControllerSequence* seq /* src: GUESS (high) */, long long ctx /* src: GUESS (low) */);  // sub_140f52bc0
-    SKD_METHOD NiControllerManager* DeletingDtor(char deleteFlags /* src: GUESS (medium) */);       // sub_140f53380
+    SKD_METHOD NiControllerManager* DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */);       // sub_140f53380
     SKD_METHOD NiControllerManager* Construct(NiObjectNET* target /* src: GUESS (medium) */, bool cumulative /* src: GUESS (high) */);           // sub_140f4fa80
     SKD_METHOD void Destruct();                         // sub_140f4fce0
     SKD_METHOD bool AddAllSequencesFromFile(char* ctx /* src: GUESS (low) */); // sub_140f50050

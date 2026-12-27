@@ -38,7 +38,7 @@ struct bhkTelekinesisListener : public bhkContactListener, public BSTSingletonSD
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void contactPointCallback(void* eventData /* src: GUESS (low) (payload read at +0x8, +0x10, +0x28) */); // sub_1405c3280
-    SKD_METHOD bhkTelekinesisListener* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_140661fb0
+    SKD_METHOD bhkTelekinesisListener* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140661fb0
 };
 
 static_assert(sizeof(bhkTelekinesisListener) == 0x10, "bhkTelekinesisListener layout");

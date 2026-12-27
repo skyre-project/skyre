@@ -199,7 +199,7 @@ long long BGSParticleArrayAttach::ParseDelimitedNameList() {
 
 // sub_1401f7de0  name: BGSParticleArrayAttach::~BGSParticleArrayAttach  // src: GUESS (confidence: medium) (calls a base teardown, then frees self when flag bit 0 is set; scalar deleting destructor pattern)
 // sub_1401f7de0: if (a2 & 1) call sub_1415a743c(a1, 8) after sub_140fe0250(a1); returns a1.
-long long BGSParticleArrayAttach::DeletingDtor(char flags /* src: GUESS (medium) */) {
+long long BGSParticleArrayAttach::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1401f7de0);
     BSAttachTechniques_BSAttachTechnique_dtor((void**)this);
     if ((flags & 1) != 0)

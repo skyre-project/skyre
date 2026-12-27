@@ -605,7 +605,7 @@ void MapCamera::SetMapCameraRoot(void* newRoot__p, const float* mapPos /* src: G
 
 // sub_140997240  name: MapCamera::~MapCamera  // src: COMMONLIB (vtable slot 0x0: ~MapCamera() override)
 // MapCamera dtor: vptr reset, release +0x80/+0x78 refs, array dtor at +0x68, base dtor, optional delete (0x90).
-MapCamera* MapCamera::DeletingDtor(char flags /* src: GUESS (medium) */) {
+MapCamera* MapCamera::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140997240);
     (*(void**)this) = MapCamera_vftable;
 

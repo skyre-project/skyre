@@ -45,7 +45,7 @@ struct BSWin32AwardsSystemUtility : public BSAwardsSystemUtility {
     SKD_METHOD BSWin32AwardsSystemUtility* BSInputEventUser(); // sub_14159f1b0
     SKD_METHOD void* DoClearAward(int achievementId /* src: GUESS (medium) */);          // sub_14159f200
     SKD_METHOD void* ClearNewAchievement(int achievementIndex /* src: GUESS (high) (%d in NEW_ACHIEVEMENT_%d_0 format) */);     // sub_14159f2a0
-    SKD_METHOD BSWin32AwardsSystemUtility* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_14159f390
+    SKD_METHOD BSWin32AwardsSystemUtility* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_14159f390
 };
 
 static_assert(sizeof(BSWin32AwardsSystemUtility) == 0x10, "BSWin32AwardsSystemUtility layout");

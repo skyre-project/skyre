@@ -98,7 +98,7 @@ __int64 AutoRegisterPathBuilderFactory::BuildPath_PathingRequestFlee(void** objH
 
 // sub_1404fa320  name: AutoRegisterPathBuilderFactory<PathingRequestFlee,PathBuilderFlee::PathBuilderFleePath>::`scalar deleting destructor'  // src: FO4_PDB (AutoRegisterPathBuilderFactory<PathingRequestFlee,PathBuilderFlee::PathBuilderFleePath>::`scalar deleting destructor', vtable sim 0.73)
 // sub_1404fa320: scalar deleting dtor for IPathBuilderFactoryBase (vptr store, optional free)
-AutoRegisterPathBuilderFactory* AutoRegisterPathBuilderFactory::DeletingDtor_PathingRequestFlee(char flags /* src: GUESS (medium) */) {
+AutoRegisterPathBuilderFactory* AutoRegisterPathBuilderFactory::DeletingDtor_PathingRequestFlee(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1404fa320);
     *(void**)this = IPathBuilderFactoryBase_vftable;
     if ((flags & 1) != 0)
@@ -140,7 +140,7 @@ unsigned int AutoRegisterPathBuilderFactory::BuildPath_PathingRequestHide(void**
 }
 
 // sub_140502cb0  name: AutoRegisterPathBuilderFactory<PathingRequestHide,PathBuilderHide::PathBuilderHidePath>::`scalar deleting destructor'  // src: FO4_PDB (AutoRegisterPathBuilderFactory<PathingRequestHide,PathBuilderHide::PathBuilderHidePath>::`scalar deleting destructor', vtable sim 0.73)
-AutoRegisterPathBuilderFactory* AutoRegisterPathBuilderFactory::DeletingDtor_PathingRequestHide(char flags /* src: GUESS (medium) */) {
+AutoRegisterPathBuilderFactory* AutoRegisterPathBuilderFactory::DeletingDtor_PathingRequestHide(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140502cb0);
     *((void**)this) = IPathBuilderFactoryBase_vftable;
     if (flags & 1)
@@ -174,7 +174,7 @@ unsigned int AutoRegisterPathBuilderFactory::BuildPath_PathingRequestLOS(char** 
 
 // sub_140503200  name: AutoRegisterPathBuilderFactory<PathingRequestLOS,PathBuilderLOS::PathBuilderLOSPath>::`scalar deleting destructor'  // src: FO4_PDB (AutoRegisterPathBuilderFactory<PathingRequestLOS,PathBuilderLOS::PathBuilderLOSPath>::`scalar deleting destructor', vtable sim 0.73)
 // sub_140503200: scalar deleting destructor for IPathBuilderFactoryBase (sets vptr; if flag&1 frees this, size 8)
-AutoRegisterPathBuilderFactory* AutoRegisterPathBuilderFactory::DeletingDtor_PathingRequestLOS(char flags /* src: GUESS (medium) */) {
+AutoRegisterPathBuilderFactory* AutoRegisterPathBuilderFactory::DeletingDtor_PathingRequestLOS(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140503200);
     *((void**)this) = IPathBuilderFactoryBase_vftable;
     // bit 0 requests freeing the object (deleting destructor)
@@ -212,7 +212,7 @@ unsigned int AutoRegisterPathBuilderFactory::BuildPath_PathingRequestOptimalLoca
 
 // sub_140503a00  name: AutoRegisterPathBuilderFactory<PathingRequestOptimalLocation,PathBuilderOptimalLocation::PathBuilderOptimalLocationPath>::`scalar deleting destructor'  // src: FO4_PDB (AutoRegisterPathBuilderFactory<PathingRequestOptimalLocation,PathBuilderOptimalLocation::PathBuilderOptimalLocationPath>::`scalar deleting destructor', vtable sim 0.73)
 // sub_140503a00: IPathBuilderFactoryBase scalar deleting dtor (vtbl store; if (flags&1) free(this, 8)); returns this
-AutoRegisterPathBuilderFactory* AutoRegisterPathBuilderFactory::DeletingDtor_PathingRequestOptimalLocation(char flags /* src: GUESS (high) */) {
+AutoRegisterPathBuilderFactory* AutoRegisterPathBuilderFactory::DeletingDtor_PathingRequestOptimalLocation(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(140503a00);
     *(void**)this = IPathBuilderFactoryBase_vftable;
     if ((flags & 1) != 0)
@@ -243,7 +243,7 @@ unsigned int AutoRegisterPathBuilderFactory::BuildPath_PathingRequestSafeStraigh
 
 // sub_140504200  name: AutoRegisterPathBuilderFactory<PathingRequestSafeStraightLine,PathBuilderSafeStraightLine::PathBuilderSafeStraightLinePath>::`scalar deleting destructor'  // src: FO4_PDB (AutoRegisterPathBuilderFactory<PathingRequestSafeStraightLine,PathBuilderSafeStraightLine::PathBuilderSafeStraightLinePath>::`scalar deleting destructor', vtable sim 0.73)
 // sub_140504200: IPathBuilderFactoryBase scalar deleting dtor (set vptr; if (flags&1) delete this, size 8); returns this.
-AutoRegisterPathBuilderFactory* AutoRegisterPathBuilderFactory::DeletingDtor_PathingRequestSafeStraightLine(char flags /* src: GUESS (high) */) {
+AutoRegisterPathBuilderFactory* AutoRegisterPathBuilderFactory::DeletingDtor_PathingRequestSafeStraightLine(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(140504200);
     // Store the factory vtable pointer into the first field of the object.
     *((void**)this) = IPathBuilderFactoryBase_vftable;

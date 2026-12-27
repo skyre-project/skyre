@@ -35,7 +35,7 @@ struct ExtraPatrolRefData : public BSExtraData {
     PatrolRefData* patrolData;                // 10
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD long long DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_14017d550
+    SKD_METHOD long long DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_14017d550
     SKD_METHOD void** Destruct();                       // sub_1401860c0
     SKD_METHOD bool IsNotEqual(const ExtraPatrolRefData* other);           // sub_140186180
 };

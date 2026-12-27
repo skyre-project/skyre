@@ -323,7 +323,7 @@ void LoadGameUnrecognizedContentCallBack::Run(bool confirmed /* src: GUESS (medi
 
 // sub_14062e180  name: LoadGameUnrecognizedContentCallBack::~LoadGameUnrecognizedContentCallBack  // src: GUESS (confidence: high) (Scalar deleting dtor: resets vtable, destroys members, frees 0x68-byte object when flags bit 0 set)
 // LoadGameUnrecognizedContentCallBack scalar deleting dtor (sub_14062e180).
-LoadGameUnrecognizedContentCallBack* LoadGameUnrecognizedContentCallBack::DeletingDtor(char flags /* src: GUESS (low) */) {
+LoadGameUnrecognizedContentCallBack* LoadGameUnrecognizedContentCallBack::DeletingDtor(unsigned int flags /* src: GUESS (low) */) {
     SKD_FN(14062e180);
     *(void**)this = LoadGameUnrecognizedContentCallBack_vftable;
     BSTArray_BSFixedString_dtor((char**)&this->unrecognizedContent);

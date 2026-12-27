@@ -69,7 +69,7 @@ BSImagespaceShaderISDownsample* BSImagespaceShaderISDownsample::Construct() {
 
 // sub_141508950  name: BSImagespaceShaderISDownsample::~BSImagespaceShaderISDownsample  // src: GUESS (confidence: high) (calls base dtor, then conditionally frees 0x1a8-byte object on flag bit 0 scalar deleting dtor)
 // sub_141508950: calls sub_1415647f0(this); if (flags & 1) sub_1415a743c(this, 0x1a8); returns this.
-BSImagespaceShaderISDownsample* BSImagespaceShaderISDownsample::DeletingDtor(char flags /* src: GUESS (medium) */) {
+BSImagespaceShaderISDownsample* BSImagespaceShaderISDownsample::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(141508950);
     this->Destruct_1415647f0();
     if ((flags & 1) != 0)

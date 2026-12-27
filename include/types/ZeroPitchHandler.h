@@ -30,7 +30,7 @@ struct ZeroPitchHandler : public IHandlerFunctor {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD char executeHandler_1407cf480();         // sub_1407cf480
-    SKD_METHOD ZeroPitchHandler* DeletingDtor(char deleteFlags /* src: GUESS (medium) */);       // sub_1407d4870
+    SKD_METHOD ZeroPitchHandler* DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */);       // sub_1407d4870
 };
 
 static_assert(sizeof(ZeroPitchHandler) == 0x10, "ZeroPitchHandler layout");

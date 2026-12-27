@@ -177,7 +177,7 @@ L11:
 }
 
 // sub_1402520c0  name: TESRegionDataMap::~TESRegionDataMap  // src: COMMONLIB (vtable slot 0x0: ~TESRegionDataMap() override)
-TESRegionDataMap* TESRegionDataMap::DeletingDtor(char flags) {
+TESRegionDataMap* TESRegionDataMap::DeletingDtor(unsigned int flags) {
     SKD_FN(1402520c0);
     *(void**)this = TESRegionDataMap_vftable;
     BSFixedString_Release(&this->mapName);

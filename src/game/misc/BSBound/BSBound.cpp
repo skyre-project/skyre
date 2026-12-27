@@ -107,7 +107,7 @@ bool BSBound::IsEqual(NiObject* object) {
 
 // sub_140ff1b50  name: BSBound::~BSBound  // src: COMMONLIB (vtable slot 0x0: ~BSBound() override)
 // sub_140ff1b50 -- BSBound scalar deleting destructor (size 0x30).
-BSBound* BSBound::DeletingDtor(unsigned char flags) {
+BSBound* BSBound::DeletingDtor(unsigned int flags) {
     SKD_FN(140ff1b50);
     this->Destruct_140ef9b00();
     if (flags & 1) operator_delete_sized(this, 0x30);

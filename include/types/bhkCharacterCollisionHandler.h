@@ -26,7 +26,7 @@ struct bhkCharacterCollisionHandler {
     // flat union member was: const bhkCharacterCollisionHandler_vtbl* vtbl; // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD bhkCharacterCollisionHandler* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_140793480
+    SKD_METHOD bhkCharacterCollisionHandler* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140793480
 };
 
 static_assert(sizeof(bhkCharacterCollisionHandler) == 0x8, "bhkCharacterCollisionHandler layout");

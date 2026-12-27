@@ -50,7 +50,7 @@ struct BSImagespaceShaderLocalMap : public BSImagespaceShader {
     // flat union member was: const BSImagespaceShaderLocalMap_vtbl* vtbl;  // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BSImagespaceShaderLocalMap* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_141509310
+    SKD_METHOD BSImagespaceShaderLocalMap* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_141509310
 };
 
 static_assert(sizeof(BSImagespaceShaderLocalMap) == 0x1A8, "BSImagespaceShaderLocalMap layout");

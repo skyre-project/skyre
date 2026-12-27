@@ -98,7 +98,7 @@ struct BSBehaviorGraphExtraData : public NiExtraData {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD unsigned int RegisterStreamables_140feb0d0(NiStream* stream__p); // sub_140feb0d0
     SKD_METHOD void Destruct();                         // sub_140feb230
-    SKD_METHOD BSBehaviorGraphExtraData* DeletingDtor(char flags);       // sub_140feb310
+    SKD_METHOD BSBehaviorGraphExtraData* DeletingDtor(unsigned int flags);       // sub_140feb310
     static SKD_METHOD BSBehaviorGraphExtraData* CreateObject(); // sub_140feb1a0
     static __declspec(noinline) void* Create();                   // sub_140feb280
 };

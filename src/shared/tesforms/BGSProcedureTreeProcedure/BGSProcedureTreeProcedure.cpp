@@ -239,7 +239,7 @@ void BGSProcedureTreeProcedure::SetProcedure(void* apProcedure /* name src: FO4_
 }
 
 // sub_14048cf60  name: BGSProcedureTreeProcedure::~BGSProcedureTreeProcedure  // src: COMMONLIB (vtable slot 0x0: ~BGSProcedureTreeProcedure() override)
-BGSProcedureTreeProcedure* BGSProcedureTreeProcedure::DeletingDtor(char deleteFlag /* src: GUESS (high) */) {
+BGSProcedureTreeProcedure* BGSProcedureTreeProcedure::DeletingDtor(unsigned int deleteFlag /* src: GUESS (high) */) {
     SKD_FN(14048cf60);
     *((void**)this) = BGSProcedureTreeProcedure_vftable;
     BGSProcedureBase* procedure = this->procedure;  // member at 0x10

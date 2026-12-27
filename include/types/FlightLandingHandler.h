@@ -31,7 +31,7 @@ struct FlightLandingHandler : public IHandlerFunctor {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD char executeHandler(Actor* queueArg /* src: GUESS (low) */);    // sub_1407cd6c0
-    SKD_METHOD FlightLandingHandler* DeletingDtor(char flags /* src: GUESS (high) */);  // sub_1407d4000
+    SKD_METHOD FlightLandingHandler* DeletingDtor(unsigned int flags /* src: GUESS (high) */);  // sub_1407d4000
 };
 
 static_assert(sizeof(FlightLandingHandler) == 0x10, "FlightLandingHandler layout");

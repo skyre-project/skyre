@@ -74,7 +74,7 @@ void CombatFlankingSearchData::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (hi
 
 // sub_14089b710  name: CombatFlankingSearchData::~CombatFlankingSearchData  // src: GUESS (confidence: medium) (deleting-dtor shape: calls base dtor sub_140854f30, frees 0x60-byte object when flag bit 0 set)
 // sub_14089b710: deleting-dtor style wrapper; runs base dtor sub_140854f30, frees 0x60-byte object if flag bit 0 set, returns this.
-CombatFlankingSearchData* CombatFlankingSearchData::DeletingDtor(char flags /* src: GUESS (high) */) {
+CombatFlankingSearchData* CombatFlankingSearchData::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(14089b710);
     NiRefObject_dtor_54f30(this);
     if ((flags & 1) != 0)

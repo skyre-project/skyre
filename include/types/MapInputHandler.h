@@ -40,7 +40,7 @@ struct MapInputHandler : public MenuEventHandler {
     MapMenu* mapMenu;                         // 10
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD MapInputHandler* DeletingDtor(char deleteFlags /* src: GUESS (medium) */);       // sub_14099f8f0
+    SKD_METHOD MapInputHandler* DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */);       // sub_14099f8f0
 };
 
 static_assert(sizeof(MapInputHandler) == 0x18, "MapInputHandler layout");

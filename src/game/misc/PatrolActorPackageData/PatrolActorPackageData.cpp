@@ -736,7 +736,7 @@ void PatrolActorPackageData::StartAtNearestPoint(float* pos /* src: GUESS (mediu
 
 // sub_1407bd2b0  name: PatrolActorPackageData::`scalar deleting destructor'  // src: LE_MAP (??_GPatrolActorPackageData@@UAEPAXI@Z, matched by vtable slot 0x0 of PatrolActorPackageData)
 // sub_1407bd2b0: PatrolActorPackageData ctor (vptr init, field setup, optional delete-flag call).
-PatrolActorPackageData* PatrolActorPackageData::DeletingDtor(char deleteFlags /* src: GUESS (medium) bit 0 requests free of 0x40 bytes */) {
+PatrolActorPackageData* PatrolActorPackageData::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) bit 0 requests free of 0x40 bytes */) {
     SKD_FN(1407bd2b0);
     (*(void**)this) = PatrolActorPackageData_vftable;
     if (!(unsigned char)TESDataHandler_GetClearingData((char*)(*(void**)&g_pTESDataHandler)))

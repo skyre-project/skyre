@@ -50,7 +50,7 @@ struct BSImagespaceShaderWaterDisplacementClearSimulation : public BSImagespaceS
     // flat union member was: const BSImagespaceShaderWaterDisplacementClearSimulation_vtbl* vtbl; // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BSImagespaceShaderWaterDisplacementClearSimulation* DeletingDtor(char flags /* src: GUESS (medium) */);  // sub_141509890
+    SKD_METHOD BSImagespaceShaderWaterDisplacementClearSimulation* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);  // sub_141509890
 };
 
 static_assert(sizeof(BSImagespaceShaderWaterDisplacementClearSimulation) == 0x1A8, "BSImagespaceShaderWaterDisplacementClearSimulation layout");

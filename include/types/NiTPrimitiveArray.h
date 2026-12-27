@@ -16,27 +16,27 @@ struct NiTPrimitiveArray {
     virtual ~NiTPrimitiveArray();                // slot 000 (no vtable struct)
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD NiTPrimitiveArray* DeletingDtor_BGSAddonNode(char flags /* src: GUESS (medium) */); // sub_1401c7090
-    SKD_METHOD NiTPrimitiveArray* DeletingDtor_TESObjectCELL(char freeFlag /* src: GUESS (medium) */); // sub_1401c70e0
-    SKD_METHOD void* DeletingDtor_BSAnimNoteReceiverType(char flags /* src: GUESS (medium) */); // sub_1402f8de0
-    SKD_METHOD void* DeletingDtor_BGSCameraPath(char freeFlag /* src: GUESS (medium) */); // sub_1403184f0
-    SKD_METHOD NiTPrimitiveArray* DeletingDtor_NiAVObject(char freeMemory /* src: GUESS (high) */); // sub_1404b02e0
-    SKD_METHOD NiTPrimitiveArray* DeletingDtor_CombatGroup(char flags /* src: GUESS (medium) */); // sub_140854a10
-    SKD_METHOD NiTPrimitiveArray* DeletingDtor_UShort(char flags /* src: GUESS (medium) (bit 0 selects delete-this) */); // sub_140eebb50
-    SKD_METHOD NiTPrimitiveArray* DeletingDtor_UInt(unsigned char flags /* src: GUESS (medium) */);  // sub_140eee2c0
-    SKD_METHOD NiTPrimitiveArray* DeletingDtor_Char(char flag /* src: GUESS (medium) (bit0 selects whether to free the object) */);  // sub_140f1af80
-    SKD_METHOD void* DeletingDtor_NiBoundingVolume(char flags /* src: GUESS (medium) */); // sub_140f3e2a0
-    SKD_METHOD NiTPrimitiveArray* DeletingDtor_BSAnimReceiverType(char freeFlag /* src: GUESS (medium) */); // sub_140f6a740
-    SKD_METHOD NiTPrimitiveArray* DeletingDtor_NiTObjectArray(char flags /* src: GUESS (high) */); // sub_140fa3cd0
-    SKD_METHOD NiTPrimitiveArray* DeletingDtor_NiPointer(char deleteFlags /* src: GUESS (medium) */); // sub_140fe1b90
+    SKD_METHOD NiTPrimitiveArray* DeletingDtor_BGSAddonNode(unsigned int flags /* src: GUESS (medium) */); // sub_1401c7090
+    SKD_METHOD NiTPrimitiveArray* DeletingDtor_TESObjectCELL(unsigned int freeFlag /* src: GUESS (medium) */); // sub_1401c70e0
+    SKD_METHOD void* DeletingDtor_BSAnimNoteReceiverType(unsigned int flags /* src: GUESS (medium) */); // sub_1402f8de0
+    SKD_METHOD void* DeletingDtor_BGSCameraPath(unsigned int freeFlag /* src: GUESS (medium) */); // sub_1403184f0
+    SKD_METHOD NiTPrimitiveArray* DeletingDtor_NiAVObject(unsigned int freeMemory /* src: GUESS (high) */); // sub_1404b02e0
+    SKD_METHOD NiTPrimitiveArray* DeletingDtor_CombatGroup(unsigned int flags /* src: GUESS (medium) */); // sub_140854a10
+    SKD_METHOD NiTPrimitiveArray* DeletingDtor_UShort(unsigned int flags /* src: GUESS (medium) (bit 0 selects delete-this) */); // sub_140eebb50
+    SKD_METHOD NiTPrimitiveArray* DeletingDtor_UInt(unsigned int flags /* src: GUESS (medium) */);  // sub_140eee2c0
+    SKD_METHOD NiTPrimitiveArray* DeletingDtor_Char(unsigned int flag /* src: GUESS (medium) (bit0 selects whether to free the object) */);  // sub_140f1af80
+    SKD_METHOD void* DeletingDtor_NiBoundingVolume(unsigned int flags /* src: GUESS (medium) */); // sub_140f3e2a0
+    SKD_METHOD NiTPrimitiveArray* DeletingDtor_BSAnimReceiverType(unsigned int freeFlag /* src: GUESS (medium) */); // sub_140f6a740
+    SKD_METHOD NiTPrimitiveArray* DeletingDtor_NiTObjectArray(unsigned int flags /* src: GUESS (high) */); // sub_140fa3cd0
+    SKD_METHOD NiTPrimitiveArray* DeletingDtor_NiPointer(unsigned int deleteFlags /* src: GUESS (medium) */); // sub_140fe1b90
     SKD_METHOD NiTPrimitiveArray* Destruct_140fed070(char freeSelf /* src: GUESS (medium) */); // sub_140fed070
-    SKD_METHOD NiTPrimitiveArray* DeletingDtor_ImageSpaceEffect(char freeMemory /* src: GUESS (medium) */); // sub_141507c70
-    SKD_METHOD NiTPrimitiveArray* DeletingDtor_TextureFilterMode(char freeFlags /* src: GUESS (medium) */); // sub_14152b510
-    SKD_METHOD NiTPrimitiveArray* DeletingDtor_bool(char freeFlag /* src: GUESS (medium) */);  // sub_141551ec0
-    SKD_METHOD NiTPrimitiveArray* DeletingDtor_Int(char freeSelf /* src: GUESS (medium) */);   // sub_141554be0
+    SKD_METHOD NiTPrimitiveArray* DeletingDtor_ImageSpaceEffect(unsigned int freeMemory /* src: GUESS (medium) */); // sub_141507c70
+    SKD_METHOD NiTPrimitiveArray* DeletingDtor_TextureFilterMode(unsigned int freeFlags /* src: GUESS (medium) */); // sub_14152b510
+    SKD_METHOD NiTPrimitiveArray* DeletingDtor_bool(unsigned int freeFlag /* src: GUESS (medium) */);  // sub_141551ec0
+    SKD_METHOD NiTPrimitiveArray* DeletingDtor_Int(unsigned int freeSelf /* src: GUESS (medium) */);   // sub_141554be0
     SKD_METHOD NiTPrimitiveArray* DeletingDtor_EffectInput(unsigned int flags /* src: GUESS (medium) */); // sub_141554c30
-    SKD_METHOD NiTPrimitiveArray* DeletingDtor_ImageSpaceEffectParam(char freeSelf /* src: GUESS (medium) */); // sub_141554c80
-    SKD_METHOD NiTPrimitiveArray* DeletingDtor_ImageSpaceTexture(char deleteFlag /* src: GUESS (high) */); // sub_141554cd0
+    SKD_METHOD NiTPrimitiveArray* DeletingDtor_ImageSpaceEffectParam(unsigned int freeSelf /* src: GUESS (medium) */); // sub_141554c80
+    SKD_METHOD NiTPrimitiveArray* DeletingDtor_ImageSpaceTexture(unsigned int deleteFlag /* src: GUESS (high) */); // sub_141554cd0
     SKD_METHOD NiTPrimitiveArray* DeletingDtor_void__cdeclNiStream(int flags); // sub_140ee93c0
 };
 

@@ -544,7 +544,7 @@ void BGSExplosion::QueueModelsImpl(void* p2, unsigned int p3, Opaque_140261490_p
 
 // sub_140261660  name: BGSExplosion::~BGSExplosion  // src: COMMONLIB (vtable slot 0x0: ~BGSExplosion() override)
 // BGSExplosion ctor (multi-vtable sub-objects); optional delete of size 0xe8 when a2&1.
-BGSExplosion* BGSExplosion::DeletingDtor(char a2) {
+BGSExplosion* BGSExplosion::DeletingDtor(unsigned int a2) {
     SKD_FN(140261660);
     ((void**)this)[0] = BGSExplosion_vftable;
     *(void**)&static_cast<TESFullName&>(*this) = BGSExplosion_vftable_TESFullName;

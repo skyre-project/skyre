@@ -325,7 +325,7 @@ void GrabActorEffect::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (medium) */)
 }
 
 // sub_1405c74a0  name: GrabActorEffect::~GrabActorEffect  // src: COMMONLIB (vtable slot 0x13: ~GrabActorEffect() override)
-GrabActorEffect* GrabActorEffect::DeletingDtor(char flags /* src: GUESS (high) */) {
+GrabActorEffect* GrabActorEffect::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(1405c74a0);
     GrabActorEffect* const grab = this;  // src: GUESS (medium)
     NiRefObject* refCount = (NiRefObject*)grab->unk98;  // src: GUESS (medium)

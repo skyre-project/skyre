@@ -94,7 +94,7 @@ struct BSNodeReferences : public NiObject {
     clib::NiTArray<void> refNodeA;            // 10  NiTArray<void>  // src: FNV_XBOX_PDB +0x10 (old: unk10)
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BSNodeReferences* DeletingDtor(unsigned char freeMemory /* src: GUESS (medium) */);       // sub_140fd2970
+    SKD_METHOD BSNodeReferences* DeletingDtor(unsigned int freeMemory /* src: GUESS (medium) */);       // sub_140fd2970
     SKD_METHOD unsigned LoadBinary_141000380(NiStream* target /* src: GUESS (low) (forwarded to sub_140ee51a0) */); // sub_141000380
     SKD_METHOD __int64 LinkObject_1410003b0(NiStream* stream /* src: GUESS (medium) */); // sub_1410003b0
     SKD_METHOD void ProcessNodeReferences(NiStream* ctx /* src: FO4_PDB */ /* src: GUESS (low) */); // sub_141000450

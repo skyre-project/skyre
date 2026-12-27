@@ -142,7 +142,7 @@ void SlowTimeEffect::Finish() {
 
 // sub_1405e2750  name: SlowTimeEffect::~SlowTimeEffect  // src: COMMONLIB (vtable slot 0x13: virtual ~SlowTimeEffect())
 // SlowTimeEffect dtor (vtable store, base teardown, optional sized delete on flag bit 0).
-SlowTimeEffect* SlowTimeEffect::DeletingDtor(char flags /* src: GUESS (medium) */) {
+SlowTimeEffect* SlowTimeEffect::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1405e2750);
     try {
         *(void**)this = SlowTimeEffect_vftable;

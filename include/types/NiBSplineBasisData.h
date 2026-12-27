@@ -101,7 +101,7 @@ struct NiBSplineBasisData : public NiObject {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD int SaveBinary_140f76670(void* owner__p /* src: GUESS (low) */); // sub_140f76670
     SKD_METHOD NiBSplineBasisData* Construct();           // sub_140f769a0
-    SKD_METHOD NiBSplineBasisData* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_140f76af0
+    SKD_METHOD NiBSplineBasisData* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140f76af0
     static SKD_METHOD void* CreateObject();             // sub_140f76790
     static SKD_METHOD void* Create();                   // sub_140f76a30
     SKD_METHOD long long CopyMembers(NiAVObject* dst /* src: GUESS (medium) */, NiCloningProcess* context /* src: GUESS (low) */); // sub_140f76960

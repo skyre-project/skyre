@@ -113,7 +113,7 @@ struct BGSImpactData : public TESForm, public TESModel {
     SKD_METHOD BGSImpactData* Construct();              // sub_14031d6b0
     SKD_METHOD void Destruct();                         // sub_14031d760
     SKD_METHOD unsigned int InitItemImpl_14031dcf0();   // sub_14031dcf0
-    SKD_METHOD BGSImpactData* DeletingDtor(char freeFlags /* src: GUESS (medium) */);       // sub_14031df40
+    SKD_METHOD BGSImpactData* DeletingDtor(unsigned int freeFlags /* src: GUESS (medium) */);       // sub_14031df40
     SKD_METHOD void GetSoundLevelValue();               // sub_14031def0
 };
 

@@ -59,7 +59,7 @@ struct CombatMagicCasterOffensive : public CombatMagicCaster {
     clib::AITimer stopCastTimer;              // 28  AITimer
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD CombatMagicCasterOffensive* DeletingDtor(unsigned char flags /* src: GUESS (high) */);       // sub_14083def0
+    SKD_METHOD CombatMagicCasterOffensive* DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_14083def0
     SKD_METHOD CombatMagicCasterOffensive* Construct(volatile long* apMagicItem /* name src: FO4_PDB */);           // sub_14084ca70
     SKD_METHOD float CalcMagicHoldTime_140833de0(CombatController* data); // sub_140833de0
     SKD_METHOD unsigned GetObjectType_140850af0();      // sub_140850af0

@@ -164,7 +164,7 @@ bool BSPlayerDistanceCheckController::TargetIsRequiredType() {
 
 // sub_1407382b0  name: BSPlayerDistanceCheckController::`scalar deleting destructor'  // src: LE_MAP (??_GBSPlayerDistanceCheckController@@UAEPAXI@Z, matched by vtable slot 0x0 of BSPlayerDistanceCheckController; was: BSPlayerDistanceCheckController::~BSPlayerDistanceCheckController (src: FNV_XBOX_PDB))
 // BSPlayerDistanceCheckController scalar deleting destructor (vtable store, base dtor, optional sized delete).
-BSPlayerDistanceCheckController* BSPlayerDistanceCheckController::DeletingDtor(char deleteFlags /* src: GUESS (high) */) {
+BSPlayerDistanceCheckController* BSPlayerDistanceCheckController::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(1407382b0);
     *((void**)this) = BSPlayerDistanceCheckController_vftable;
     this->dtor();

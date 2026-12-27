@@ -23,7 +23,7 @@ void NiBSPNode::CopyMembers(NiBSPNode* dst /* src: GUESS (high) */, NiCloningPro
 
 // sub_140f108a0  name: NiBSPNode::`scalar deleting destructor'  // src: LE_MAP (??_GNiBSPNode@@UAEPAXI@Z, matched by vtable slot 0x0 of NiBSPNode; was: NiBSPNode::~NiBSPNode (src: FNV_XBOX_PDB))
 // sub_140f108a0: destructor-tail helper; runs member cleanup, optionally sized-frees self (0x148), returns self.
-NiBSPNode* NiBSPNode::DeletingDtor(char flags) {
+NiBSPNode* NiBSPNode::DeletingDtor(unsigned int flags) {
     SKD_FN(140f108a0);
     Node* self = (Node*)this;
     NiNode_dtor_e19d0((NiNode*)self);

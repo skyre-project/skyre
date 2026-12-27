@@ -586,7 +586,7 @@ bool BSTempEffectParticle::Update(float arg1 /* src: GUESS (medium) */) {
 }
 
 // sub_1404b03b0  name: BSTempEffectParticle::~BSTempEffectParticle  // src: COMMONLIB (vtable slot 0x0: ~BSTempEffectParticle() override)
-BSTempEffectParticle* BSTempEffectParticle::DeletingDtor(char flags /* src: GUESS (medium) */) {
+BSTempEffectParticle* BSTempEffectParticle::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1404b03b0);
     (*(void**)this) = BSTempEffectParticle_vftable;
     this->StopSounds();

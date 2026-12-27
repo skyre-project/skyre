@@ -42,7 +42,7 @@ struct StandardItemData {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void* Construct(void* movieRef__p, uint64_t id /* src: GUESS (low) */, const uint32_t* value /* src: GUESS (low) */);           // sub_140903e60
     SKD_METHOD void** Destruct();                       // sub_140904500
-    SKD_METHOD StandardItemData* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_140904d50
+    SKD_METHOD StandardItemData* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140904d50
     SKD_METHOD void* GetName_14093fd20();               // sub_14093fd20
 };
 

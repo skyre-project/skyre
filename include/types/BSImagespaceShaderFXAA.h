@@ -54,7 +54,7 @@ struct BSImagespaceShaderFXAA : public BSImagespaceShader {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BSImagespaceShaderFXAA* Construct();           // sub_1414f9440
-    SKD_METHOD BSImagespaceShaderFXAA* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_141508380
+    SKD_METHOD BSImagespaceShaderFXAA* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_141508380
     SKD_METHOD long long Render(BSTriShape* param /* src: GUESS (low) */);           // sub_14150b5b0
 };
 

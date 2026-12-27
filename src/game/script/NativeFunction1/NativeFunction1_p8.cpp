@@ -67,7 +67,7 @@ struct Holder {
 
 // sub_140a0c8b0  name: BSScript::NativeFunction1<Actor,TESObjectWEAP *,bool>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of BSScript::IFunction; 295 of 295 other sourced functions in this slot have the name)
 // sub_140a0c8b0: scalar deleting dtor wrapper (base dtor, then sized delete of 0x58 bytes if flags&1)
-NativeFunction1* NativeFunction1::DeletingDtor_Actor_Bool_ToTESObjectWEAP(char flags /* src: GUESS (high) */) {
+NativeFunction1* NativeFunction1::DeletingDtor_Actor_Bool_ToTESObjectWEAP(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(140a0c8b0);
     BSScript_NF_util_NativeFunctionBase_dtor((BSScript__NF_util__NativeFunctionBase*)this);
     if (flags & 1)
@@ -113,7 +113,7 @@ bool NativeFunction1::MarshallAndDispatch_Actor_Bool_ToTESObjectWEAP(unsigned* t
 
 // sub_140a552d0  name: BSScript::NativeFunction1<TESObjectREFR,float,ActorValueInfo const * __ptr64>::`scalar deleting destructor'  // src: FO4_PDB (BSScript::NativeFunction1<TESObjectREFR,float,ActorValueInfo const * __ptr64>::`scalar deleting destructor', tufill sim 0.74)
 // sub_140a552d0: call sub_1414aa340(self); if (flags & 1) sub_1415a743c(self, 0x58); return self.
-NativeFunction1* NativeFunction1::DeletingDtor_TESObjectREFR_Int_ToTESObjectREFR(char flags) {
+NativeFunction1* NativeFunction1::DeletingDtor_TESObjectREFR_Int_ToTESObjectREFR(unsigned int flags) {
     SKD_FN(140a552d0);
     BSScript_NF_util_NativeFunctionBase_dtor((BSScript__NF_util__NativeFunctionBase*)this);
     if (flags & 1)
@@ -123,7 +123,7 @@ NativeFunction1* NativeFunction1::DeletingDtor_TESObjectREFR_Int_ToTESObjectREFR
 
 // sub_140a55310  name: BSScript::NativeFunction1<TESObjectREFR,TESObjectREFR * __ptr64,BGSKeyword * __ptr64>::`scalar deleting destructor'  // src: FO4_PDB (BSScript::NativeFunction1<TESObjectREFR,TESObjectREFR * __ptr64,BGSKeyword * __ptr64>::`scalar deleting destructor', vtable sim 0.74)
 // Deleting destructor thunk: runs base dtor sub_1414aa340, frees 0x58-byte object via sub_1415a743c when flags&1, returns this.
-NativeFunction1* NativeFunction1::DeletingDtor_TESObjectREFR_BGSKeyword_ToTESObjectREFR(unsigned char flags) {
+NativeFunction1* NativeFunction1::DeletingDtor_TESObjectREFR_BGSKeyword_ToTESObjectREFR(unsigned int flags) {
     SKD_FN(140a55310);
     BSScript_NF_util_NativeFunctionBase_dtor((BSScript__NF_util__NativeFunctionBase*)this);
     if ((flags & 1) != 0)

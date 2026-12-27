@@ -9,7 +9,7 @@ extern "C" char DAT_1417e5f20[];
 
 // sub_14017dab0  name: ExtraScale::~ExtraScale  // src: COMMONLIB (vtable slot 0x0: ~ExtraScale() override)
 // BSExtraData scalar deleting destructor: set vtable, optionally free(this, 0x18), return this.
-ExtraScale* ExtraScale::DeletingDtor(char flags /* src: GUESS (medium) */) {
+ExtraScale* ExtraScale::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14017dab0);
     // Reset the vtable to the base ExtraScale table before any free.
     *(void**)this = BSExtraData_vftable;

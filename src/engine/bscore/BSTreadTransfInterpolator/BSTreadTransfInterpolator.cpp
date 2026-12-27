@@ -313,7 +313,7 @@ unsigned int BSTreadTransfInterpolator::Update1(float time /* src: GUESS (high) 
 }
 
 // sub_140f8d3c0  name: BSTreadTransfInterpolator::`scalar deleting destructor'  // src: LE_MAP (??_GBSTreadTransfInterpolator@@UAEPAXI@Z, matched by vtable slot 0x0 of BSTreadTransfInterpolator; was: BSTreadTransfInterpolator::~BSTreadTransfInterpolator (src: FNV_XBOX_PDB))
-BSTreadTransfInterpolator* BSTreadTransfInterpolator::DeletingDtor(char shouldFree /* src: GUESS (high) */) {
+BSTreadTransfInterpolator* BSTreadTransfInterpolator::DeletingDtor(unsigned int shouldFree /* src: GUESS (high) */) {
     SKD_FN(140f8d3c0);
     // reset the vtable to the base-class one before tearing down members
     (*(void**)this) = BSTreadTransfInterpolator_vftable;

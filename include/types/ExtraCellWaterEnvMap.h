@@ -34,7 +34,7 @@ struct ExtraCellWaterEnvMap : public BSExtraData {
     clib::TESTexture waterEnvMap;             // 10  TESTexture
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD void* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_14017c560
+    SKD_METHOD void* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_14017c560
 };
 
 static_assert(sizeof(ExtraCellWaterEnvMap) == 0x20, "ExtraCellWaterEnvMap layout");

@@ -97,7 +97,7 @@ struct BSNonUniformScaleExtraData : public NiExtraData {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD unsigned int IsEqual_141004cf0(NiObject* apObject /* name src: FO4_PDB */); // sub_141004cf0
-    SKD_METHOD BSNonUniformScaleExtraData* DeletingDtor(char freeFlag /* src: GUESS (medium) */);       // sub_141004f30
+    SKD_METHOD BSNonUniformScaleExtraData* DeletingDtor(unsigned int freeFlag /* src: GUESS (medium) */);       // sub_141004f30
     SKD_METHOD unsigned int CopyMembers_141004c10(void* pDest__p, long long arCloneData /* name src: FO4_PDB */); // sub_141004c10
     static SKD_METHOD BSNonUniformScaleExtraData* Create(); // sub_141004d80
     static SKD_METHOD BSNonUniformScaleExtraData* Create_141004e60(); // sub_141004e60

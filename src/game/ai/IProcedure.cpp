@@ -7,7 +7,7 @@ extern "C" char DAT_1418c89f8[];
 
 // sub_14045cee0  name: IProcedure::`scalar deleting destructor'  // src: LE_MAP (??_GIProcedure@@UAEPAXI@Z, matched by vtable slot 0x0 of IProcedure)
 // sub_14045cee0: IProcedure scalar deleting destructor (sets vtable, frees 8-byte object if bit 0 of flags is set)
-IProcedure* IProcedure::DeletingDtor(char flags /* src: GUESS (high) */) {
+IProcedure* IProcedure::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(14045cee0);
     *((void**)this) = IProcedure_vftable;
     if ((flags & 1) != 0)

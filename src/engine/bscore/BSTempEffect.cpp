@@ -74,7 +74,7 @@ void BSTempEffect::LoadGame(BGSLoadGameBuffer* buf) {
 }
 
 // sub_1404a9f20  name: BSTempEffect::~BSTempEffect  // src: COMMONLIB (vtable slot 0x0: ~BSTempEffect() override)
-BSTempEffect* BSTempEffect::DeletingDtor(char flags /* src: GUESS (medium) */) {
+BSTempEffect* BSTempEffect::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1404a9f20);
     this->cell = nullptr;
     this->lifetime = 0;

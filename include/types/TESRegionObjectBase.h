@@ -27,7 +27,7 @@ struct TESRegionObjectBase {
     // flat union member was: const TESRegionObjectBase_vtbl* vtbl;         // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD TESRegionObjectBase* DeletingDtor(char deleteFlags /* src: GUESS (medium) */);       // sub_140254540
+    SKD_METHOD TESRegionObjectBase* DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */);       // sub_140254540
 };
 
 static_assert(sizeof(TESRegionObjectBase) == 0x8, "TESRegionObjectBase layout");

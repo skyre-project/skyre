@@ -35,7 +35,7 @@ struct ExtraSceneData : public BSExtraData {
     BGSScene* scene;                          // 10
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD void* DeletingDtor(char flags /* src: GUESS (low) */);       // sub_14017dae0
+    SKD_METHOD void* DeletingDtor(unsigned int flags /* src: GUESS (low) */);       // sub_14017dae0
 };
 
 static_assert(sizeof(ExtraSceneData) == 0x18, "ExtraSceneData layout");

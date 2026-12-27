@@ -27,7 +27,7 @@ struct bhkIWorldStepListener {
     // flat union member was: const bhkIWorldStepListener_vtbl* vtbl;       // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD bhkIWorldStepListener* DeletingDtor(char flags /* src: GUESS (high) */);       // sub_140bc9700
+    SKD_METHOD bhkIWorldStepListener* DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_140bc9700
 };
 
 static_assert(sizeof(bhkIWorldStepListener) == 0x8, "bhkIWorldStepListener layout");

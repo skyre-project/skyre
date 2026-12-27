@@ -37,7 +37,7 @@ struct TESQualityForm : public BaseFormComponent {
     uint32_t pad0C;                           // 0C  std::uint32_t
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD TESQualityForm* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_1401ef6e0
+    SKD_METHOD TESQualityForm* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1401ef6e0
 };
 
 static_assert(sizeof(TESQualityForm) == 0x10, "TESQualityForm layout");

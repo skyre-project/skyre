@@ -120,7 +120,7 @@ MarketplaceBundleContent* MarketplaceBundleContent::Construct_14058d1c0(void* sr
 
 // sub_14058f060  name: MarketplaceBundleContent::~MarketplaceBundleContent  // src: GUESS (confidence: medium) (scalar deleting dtor pattern)
 // MarketplaceBundleContent scalar deleting dtor: set vptr, base dtor, delete(this,0x100) if flag bit0.
-MarketplaceBundleContent* MarketplaceBundleContent::DeletingDtor(char flags /* src: GUESS (medium) */) {
+MarketplaceBundleContent* MarketplaceBundleContent::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14058f060);
     *(void**)this = MarketplaceBundleContent_vftable;
     ((MarketplaceContent*)this)->Destruct();

@@ -32,7 +32,7 @@ struct BGSAttackData : public NiRefObject {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BGSAttackData* Construct();              // sub_140449d80
-    SKD_METHOD BGSAttackData* DeletingDtor(char flag /* src: GUESS (high) */);       // sub_14044afe0
+    SKD_METHOD BGSAttackData* DeletingDtor(unsigned int flag /* src: GUESS (high) */);       // sub_14044afe0
     SKD_METHOD bool Compare(void* rhs__p);              // sub_140449ed0
     static SKD_METHOD bool GetAttackClipData(void* name /* src: GUESS (low) */, long long* key /* src: GUESS (low) */, float* scale /* src: GUESS (low) */, void* extra__p, uint32_t* outVec /* src: GUESS (medium) */); // sub_140449f20
 };

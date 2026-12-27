@@ -426,7 +426,7 @@ int BSWaterShader::RestoreGeometry() {
 }
 
 // sub_14154f9d0  name: BSWaterShader::`scalar deleting destructor'  // src: FO4_PDB (BSWaterShader::`scalar deleting destructor', vtinherit sim 0.76)
-BSWaterShader* BSWaterShader::DeletingDtor(char deleteSelf /* src: GUESS (medium) */) {
+BSWaterShader* BSWaterShader::DeletingDtor(unsigned int deleteSelf /* src: GUESS (medium) */) {
     SKD_FN(14154f9d0);
     (*(void**)this) = BSWaterShader_vftable;
     (*(void**)&static_cast<NiBoneMatrixSetterI&>(*this)) = BSWaterShader_vftable_NiBoneMatrixSetterI;

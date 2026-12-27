@@ -111,7 +111,7 @@ struct bhkCollisionObject : public bhkNiCollisionObject {
     // flat union member was: const bhkCollisionObject_vtbl* vtbl;          // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD bhkCollisionObject* DeletingDtor(char a2);       // sub_1402f9300
+    SKD_METHOD bhkCollisionObject* DeletingDtor(unsigned int a2);       // sub_1402f9300
     SKD_METHOD void sub_1403f9650(bhkCollisionObject* ownerB /* src: GUESS (medium) */); // sub_1403f9650
     SKD_METHOD void UpdateReferenceStatistics(void* counters__p); // sub_1402e2150
     SKD_METHOD bhkRigidBody* func();                    // sub_1402fa190

@@ -271,7 +271,7 @@ void CombatInventoryItemShield::LoadGame(BGSLoadGameBuffer* buf /* src: GUESS (h
 
 // sub_14082f2a0  name: CombatInventoryItemShield::~CombatInventoryItemShield  // src: GUESS (confidence: high) (scalar deleting dtor; calls base dtor sub_14082cd30, conditionally frees 0x38 bytes)
 // sub_14082f2a0: scalar deleting destructor (dtor; if (flags & 1) delete(this, 0x38); return this)
-CombatInventoryItemShield* CombatInventoryItemShield::DeletingDtor(char flags /* src: GUESS (medium) */) {
+CombatInventoryItemShield* CombatInventoryItemShield::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14082f2a0);
     CombatInventoryItem_dtor_2cd30((CII*)this);
     // flags bit 0 selects freeing the 0x38-byte object

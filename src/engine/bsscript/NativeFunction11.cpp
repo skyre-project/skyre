@@ -66,7 +66,7 @@ __forceinline unsigned GetRawType(RawVar* v) {
 
 // sub_140a55150  name: BSScript::NativeFunction11<TESObjectREFR,void,TESObjectREFR * __ptr64,float,float,float,float,float,float,float,float,int,float>::`scalar deleting destructor'  // src: FO4_PDB (BSScript::NativeFunction11<TESObjectREFR,void,TESObjectREFR * __ptr64,float,float,float,float,float,float,float,float,int,float>::`scalar deleting destructor', vtable sim 0.74)
 // Calls sub_1414aa340(self); if (flags & 1) releases self with size 0x58 via sub_1415a743c; returns self.
-NativeFunction11* NativeFunction11::DeletingDtor(char flags /* src: GUESS (medium) */) {
+NativeFunction11* NativeFunction11::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140a55150);
     BSScript_NF_util_NativeFunctionBase_dtor(this);
     if (flags & 1)

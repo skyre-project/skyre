@@ -62,7 +62,7 @@ struct BSLightingShaderMaterialEnvmap : public BSLightingShaderMaterialBase {
     SKD_METHOD BSLightingShaderMaterialEnvmap* Construct(); // sub_141524a60
     SKD_METHOD void Destruct();                         // sub_141524ab0
     SKD_METHOD long long OnLoadTextureSet(void* arg1 /* src: COMMONLIB (a_arg1, std::uint64_t) */, volatile long* textureSet /* src: COMMONLIB (a_textureSet, BSTextureSet*) */, void* extra /* src: GUESS (low) */);           // sub_141524d90
-    SKD_METHOD BSLightingShaderMaterialEnvmap* DeletingDtor(char deleteFlags /* src: GUESS (medium) */);       // sub_141528ca0
+    SKD_METHOD BSLightingShaderMaterialEnvmap* DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */);       // sub_141528ca0
 };
 
 static_assert(sizeof(BSLightingShaderMaterialEnvmap) == 0xB8, "BSLightingShaderMaterialEnvmap layout");

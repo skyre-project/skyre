@@ -46,7 +46,7 @@ struct BGSProcedureHoldPositionExecState : public BGSTypedItem {
     IAIWorldLocation* holdLocation;           // 08  (run time: IAIWorldLocation)  // src: FO4_PDB (confidence: high) BGSProcedureHoldPositionExecState::pHoldLocation (returned by GetHoldPositionLocation in both games)
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BGSProcedureHoldPositionExecState* DeletingDtor(char releaseStorage /* src: GUESS (medium) */);       // sub_140458df0
+    SKD_METHOD BGSProcedureHoldPositionExecState* DeletingDtor(unsigned int releaseStorage /* src: GUESS (medium) */);       // sub_140458df0
     SKD_METHOD void** Destruct();                       // sub_140474240
     SKD_METHOD void RecycleChildren();                  // sub_140474300
     SKD_METHOD __int64 SaveGame(BGSSaveGameBuffer* buffer /* src: GUESS (medium) */); // sub_140474380

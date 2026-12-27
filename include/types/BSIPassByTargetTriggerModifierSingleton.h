@@ -29,7 +29,7 @@ struct BSIPassByTargetTriggerModifierSingleton {
     // flat union member was: const BSIPassByTargetTriggerModifierSingleton_vtbl* vtbl; // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BSIPassByTargetTriggerModifierSingleton* DeletingDtor(char flags /* src: GUESS (medium) */); // sub_140bb1c10
+    SKD_METHOD BSIPassByTargetTriggerModifierSingleton* DeletingDtor(unsigned int flags /* src: GUESS (medium) */); // sub_140bb1c10
 };
 
 static_assert(sizeof(BSIPassByTargetTriggerModifierSingleton) == 0x8, "BSIPassByTargetTriggerModifierSingleton layout");

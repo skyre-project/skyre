@@ -373,7 +373,7 @@ void TESModelTextureSwap::SwapTextures(NiNode* dst /* src: GUESS (medium) */) {
 
 // sub_1401edef0  name: TESModelTextureSwap::~TESModelTextureSwap  // src: COMMONLIB (vtable slot 0x0: ~TESModelTextureSwap() override)
 // sub_1401edef0: TESModelTextureSwap scalar deleting destructor (vtable set, dtor chain, optional free of 0x38 bytes)
-TESModelTextureSwap* TESModelTextureSwap::DeletingDtor(char freeSelf /* src: GUESS (medium) */) {
+TESModelTextureSwap* TESModelTextureSwap::DeletingDtor(unsigned int freeSelf /* src: GUESS (medium) */) {
     SKD_FN(1401edef0);
     // install the TESModelTextureSwap vtable before running the base-class teardown
     *(void**)this = TESModelTextureSwap_vftable;

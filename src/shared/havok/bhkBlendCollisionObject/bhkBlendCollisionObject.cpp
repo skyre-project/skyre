@@ -727,7 +727,7 @@ char bhkBlendCollisionObject::SetMotionType(int state /* src: GUESS (low) */, ch
 
 // sub_14108d930  name: bhkBlendCollisionObject::~bhkBlendCollisionObject  // src: FNV_XBOX_PDB (vtable slot 0x0 of bhkBlendCollisionObject, by order between named slots)
 // bhkBlendCollisionObject scalar deleting dtor: reset vptr, --counter, base dtor, optional free(this, 0x48).
-bhkBlendCollisionObject* bhkBlendCollisionObject::DeletingDtor(char shouldFree /* src: GUESS (medium) */) {
+bhkBlendCollisionObject* bhkBlendCollisionObject::DeletingDtor(unsigned int shouldFree /* src: GUESS (medium) */) {
     SKD_FN(14108d930);
     (*(void**)this) = bhkBlendCollisionObject_vftable;
     --g_bhkBlendCollisionObject_count;

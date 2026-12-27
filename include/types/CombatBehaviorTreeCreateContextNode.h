@@ -40,26 +40,26 @@ struct CombatBehaviorTreeCreateContextNode : public CombatBehaviorTreeCreateCont
     // flat union member was: const CombatBehaviorTreeCreateContextNode_vtbl* vtbl; // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD CombatBehaviorTreeCreateContextNode* DeletingDtor_CombatBehaviorContextAcquireWeapon(char flags); // sub_140878980
+    SKD_METHOD CombatBehaviorTreeCreateContextNode* DeletingDtor_CombatBehaviorContextAcquireWeapon(unsigned int flags); // sub_140878980
     SKD_METHOD void Enter_CombatBehaviorContextAcquireWeapon(char* self /* src: GUESS (high) */); // sub_140878fa0
-    SKD_METHOD CombatBehaviorTreeCreateContextNode* DeletingDtor_CombatBehaviorContextDodgeThreat(char flags /* src: GUESS (medium) */); // sub_14087f100
+    SKD_METHOD CombatBehaviorTreeCreateContextNode* DeletingDtor_CombatBehaviorContextDodgeThreat(unsigned int flags /* src: GUESS (medium) */); // sub_14087f100
     SKD_METHOD void Enter_CombatBehaviorContextDodgeThreat(char* self); // sub_14087f2c0
-    SKD_METHOD CombatBehaviorTreeCreateContextNode* DeletingDtor_CombatBehaviorContextCloseMovement(char flags); // sub_140887ee0
+    SKD_METHOD CombatBehaviorTreeCreateContextNode* DeletingDtor_CombatBehaviorContextCloseMovement(unsigned int flags); // sub_140887ee0
     SKD_METHOD void Enter_CombatBehaviorContextCloseMovement(char* apThread /* name src: FO4_PDB */); // sub_140889210
-    SKD_METHOD CombatBehaviorTreeCreateContextNode* DeletingDtor_CombatBehaviorContextFindAttackLocation(char flags); // sub_140891ea0
+    SKD_METHOD CombatBehaviorTreeCreateContextNode* DeletingDtor_CombatBehaviorContextFindAttackLocation(unsigned int flags); // sub_140891ea0
     SKD_METHOD long long Enter_CombatBehaviorContextFindAttackLocation(void* apThread /* name src: FO4_PDB */); // sub_140892220
     SKD_METHOD char ExchangeTransform(char* self /* src: GUESS (high) */, Opaque_140892440_xform__p* xform__p); // sub_140892440
-    SKD_METHOD CombatBehaviorTreeCreateContextNode* DeletingDtor_CombatBehaviorContextFlankingMovement(char flags /* src: GUESS (medium) */); // sub_14089ca90
+    SKD_METHOD CombatBehaviorTreeCreateContextNode* DeletingDtor_CombatBehaviorContextFlankingMovement(unsigned int flags /* src: GUESS (medium) */); // sub_14089ca90
     SKD_METHOD void Enter_CombatBehaviorContextFlankingMovement(char* apThread /* name src: FO4_PDB */); // sub_14089cf10
-    SKD_METHOD CombatBehaviorTreeCreateContextNode* DeletingDtor_CombatBehaviorContextFlee(char flags); // sub_1408a67b0
-    SKD_METHOD CombatBehaviorTreeCreateContextNode* DeletingDtor_CombatBehaviorContextHide(char flags); // sub_1408a67f0
+    SKD_METHOD CombatBehaviorTreeCreateContextNode* DeletingDtor_CombatBehaviorContextFlee(unsigned int flags); // sub_1408a67b0
+    SKD_METHOD CombatBehaviorTreeCreateContextNode* DeletingDtor_CombatBehaviorContextHide(unsigned int flags); // sub_1408a67f0
     SKD_METHOD void Enter_CombatBehaviorContextFlee(void* apThread /* name src: FO4_PDB */); // sub_1408a7070
     SKD_METHOD void Enter_CombatBehaviorContextHide(char* apThread /* name src: FO4_PDB */); // sub_1408a7150
-    SKD_METHOD CombatBehaviorTreeCreateContextNode* DeletingDtor_CombatBehaviorContextRangedMovement(char flags /* src: GUESS (medium) */); // sub_1408c5a10
+    SKD_METHOD CombatBehaviorTreeCreateContextNode* DeletingDtor_CombatBehaviorContextRangedMovement(unsigned int flags /* src: GUESS (medium) */); // sub_1408c5a10
     SKD_METHOD long long Enter_CombatBehaviorContextRangedMovement(char* apThread /* name src: FO4_PDB */); // sub_1408c5c70
-    SKD_METHOD CombatBehaviorTreeCreateContextNode* DeletingDtor_CombatBehaviorContextSearch(char flags); // sub_1408cea60
+    SKD_METHOD CombatBehaviorTreeCreateContextNode* DeletingDtor_CombatBehaviorContextSearch(unsigned int flags); // sub_1408cea60
     SKD_METHOD long long Enter_CombatBehaviorContextSearch(char* self); // sub_1408cf090
-    SKD_METHOD CombatBehaviorTreeCreateContextNode* DeletingDtor_CombatBehaviorContextCover(char flags); // sub_1408d67a0
+    SKD_METHOD CombatBehaviorTreeCreateContextNode* DeletingDtor_CombatBehaviorContextCover(unsigned int flags); // sub_1408d67a0
     SKD_METHOD long long Enter_CombatBehaviorContextCover(char* apThread /* name src: FO4_PDB */); // sub_1408d6ab0
 };
 

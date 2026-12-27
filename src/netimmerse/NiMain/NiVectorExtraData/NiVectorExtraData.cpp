@@ -194,7 +194,7 @@ NiVectorExtraData* NiVectorExtraData::Construct_140f1a3c0() {
 
 // sub_140f1a4b0  name: NiVectorExtraData::`scalar deleting destructor'  // src: LE_MAP (??_GNiVectorExtraData@@UAEPAXI@Z, matched by vtable slot 0x0 of NiVectorExtraData; was: NiVectorExtraData::~NiVectorExtraData (src: FNV_XBOX_PDB))
 // NiVectorExtraData scalar deleting destructor (vtable set, base dtor, sized delete if flags&1).
-NiVectorExtraData* NiVectorExtraData::DeletingDtor(char flags) {
+NiVectorExtraData* NiVectorExtraData::DeletingDtor(unsigned int flags) {
     SKD_FN(140f1a4b0);
     (*(void**)this) = NiVectorExtraData_vftable;
     this->Destruct_140ef9b00();

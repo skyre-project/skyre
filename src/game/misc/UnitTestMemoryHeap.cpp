@@ -50,7 +50,7 @@ struct CsGuard {
 // sub_140ce8af0  name: UnitTestMemoryHeap::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IMemoryStoreBase; the LE vtable of the class has the same number of slots and this function there; 11 of 11 other sourced functions in this slot have the name)
 // sub_140ce8af0 -- MemoryHeap scalar deleting destructor (0x2b0-byte object): vtable reset, heap
 // teardown sub_140cec1c0, mark +0x2a8 = 1, base teardown sub_140cebf40, free if flags&1.
-UnitTestMemoryHeap* UnitTestMemoryHeap::DeletingDtor(unsigned char flags /* src: GUESS (medium) */) {
+UnitTestMemoryHeap* UnitTestMemoryHeap::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140ce8af0);
     Struct_140ce8af0_self* self = (Struct_140ce8af0_self*)this;
     self->unk00 = vtbl_141a22590;

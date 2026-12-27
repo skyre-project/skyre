@@ -31,7 +31,7 @@ struct IMemoryManagerFile {
     // flat union member was: const IMemoryManagerFile_vtbl* vtbl;          // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD IMemoryManagerFile* DeletingDtor(unsigned char flags /* src: GUESS (medium) */);       // sub_1406653d0
+    SKD_METHOD IMemoryManagerFile* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1406653d0
 };
 
 static_assert(sizeof(IMemoryManagerFile) == 0x8, "IMemoryManagerFile layout");

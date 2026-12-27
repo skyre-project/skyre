@@ -202,7 +202,7 @@ void ScriptEffect::LoadGame(BGSLoadGameBuffer* buf /* src: GUESS (medium) */) {
 
 // sub_1405dda80  name: ScriptEffect::~ScriptEffect  // src: COMMONLIB (vtable slot 0x13: virtual ~ScriptEffect())
 // sub_1405dda80: ScriptEffect scalar deleting dtor (vtbl store, base dtors, optional sized delete 0xa0)
-ScriptEffect* ScriptEffect::DeletingDtor(char flags /* src: GUESS (medium) (bit 1 = free memory) */) {
+ScriptEffect* ScriptEffect::DeletingDtor(unsigned int flags /* src: GUESS (medium) (bit 1 = free memory) */) {
     SKD_FN(1405dda80);
     try {
         (*(void**)this) = ScriptEffect_vftable;  // reset vtable to ScriptEffect before base dtors

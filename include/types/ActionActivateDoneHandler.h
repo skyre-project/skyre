@@ -31,7 +31,7 @@ struct ActionActivateDoneHandler : public IHandlerFunctor {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD char executeHandler(Actor* actor /* src: GUESS (high) */); // sub_1407ce180
-    SKD_METHOD ActionActivateDoneHandler* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_1407d3730
+    SKD_METHOD ActionActivateDoneHandler* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1407d3730
 };
 
 static_assert(sizeof(ActionActivateDoneHandler) == 0x10, "ActionActivateDoneHandler layout");

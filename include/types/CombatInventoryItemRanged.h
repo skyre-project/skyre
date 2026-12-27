@@ -74,7 +74,7 @@ struct CombatInventoryItemRanged : public CombatInventoryItemComposite {
     SKD_METHOD CombatInventoryItemRanged* Construct(TESObjectWEAP* owner /* src: GUESS (low) */, TESAmmo* target /* src: GUESS (medium) */, float initValue /* src: GUESS (low) */, float field38 /* src: GUESS (low) */, float field3C /* src: GUESS (low) */);           // sub_14082d690
     SKD_METHOD __int64 GetEquipType(BGSEquipSlot* auiSlotIndex /* name src: FO4_PDB */);   // sub_14082d750
     SKD_METHOD unsigned int CheckBusy(CombatController* apCombatController /* name src: FO4_PDB */);                      // sub_14082da60
-    SKD_METHOD CombatInventoryItemRanged* DeletingDtor(unsigned char flags /* src: GUESS (high) */);       // sub_14082f260
+    SKD_METHOD CombatInventoryItemRanged* DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_14082f260
     static SKD_METHOD float CalculateScore(CombatController* self, TESObjectWEAP* context /* src: GUESS (low) */, TESAmmo* extra /* src: GUESS (low) */);           // sub_14082d7b0
     SKD_METHOD void* QAmmo();                           // sub_14082d6e0
     SKD_METHOD unsigned GetObjectType_14082fbd0();      // sub_14082fbd0

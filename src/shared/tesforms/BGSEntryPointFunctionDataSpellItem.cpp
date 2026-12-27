@@ -40,7 +40,7 @@ void BGSEntryPointFunctionDataSpellItem::InitItem(TESForm* form /* src: GUESS (m
 
 // sub_14038ece0  name: BGSEntryPointFunctionDataSpellItem::~BGSEntryPointFunctionDataSpellItem  // src: COMMONLIB (vtable slot 0x0: virtual ~BGSEntryPointFunctionData())
 // BGSEntryPointFunctionData scalar deleting dtor: set vptr; if (flags & 1) free(this, 0x10); return this.
-BGSEntryPointFunctionDataSpellItem* BGSEntryPointFunctionDataSpellItem::DeletingDtor(char flags /* src: GUESS (medium) */) {
+BGSEntryPointFunctionDataSpellItem* BGSEntryPointFunctionDataSpellItem::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14038ece0);
     // Reset the vptr to the base BGSEntryPointFunctionData vtable before the optional free.
     *(char**)this = BGSEntryPointFunctionData_vftable;

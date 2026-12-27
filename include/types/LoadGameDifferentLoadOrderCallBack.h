@@ -34,7 +34,7 @@ struct LoadGameDifferentLoadOrderCallBack : public IMessageBoxCallback {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void* Destruct();                        // sub_14062c1f0
-    SKD_METHOD LoadGameDifferentLoadOrderCallBack* DeletingDtor(char freeMemory /* src: GUESS (high) */);       // sub_14062dfc0
+    SKD_METHOD LoadGameDifferentLoadOrderCallBack* DeletingDtor(unsigned int freeMemory /* src: GUESS (high) */);       // sub_14062dfc0
 };
 
 static_assert(sizeof(LoadGameDifferentLoadOrderCallBack) == 0x20, "LoadGameDifferentLoadOrderCallBack layout");

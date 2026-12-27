@@ -94,7 +94,7 @@ struct BSPortal : public BSOcclusionPlane {
     BSPortalSharedNode* sharedGeometry;       // 128  NiPointer<BSPortalSharedNode>
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BSPortal* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_140213b70
+    SKD_METHOD BSPortal* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140213b70
 };
 
 static_assert(sizeof(BSPortal) == 0x130, "BSPortal layout");

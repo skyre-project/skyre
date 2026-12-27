@@ -31,7 +31,7 @@ struct ExtraBadPosition : public BSExtraData {
     // flat union member was: const ExtraBadPosition_vtbl* vtbl;            // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD void** DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_14017c370
+    SKD_METHOD void** DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_14017c370
 };
 
 static_assert(sizeof(ExtraBadPosition) == 0x10, "ExtraBadPosition layout");

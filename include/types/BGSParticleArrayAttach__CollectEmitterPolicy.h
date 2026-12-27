@@ -33,7 +33,7 @@ struct BGSParticleArrayAttach__CollectEmitterPolicy : public BGSParticleArrayAtt
     clib::BSTArray<void> emittersA;           // 08  BSTArray<void>  // src: FO4_PDB +0x8 (old: unk08)
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BGSParticleArrayAttach__CollectEmitterPolicy* Destruct_1401f7e90(char flag /* src: GUESS (medium) */); // sub_1401f7e90
+    SKD_METHOD BGSParticleArrayAttach__CollectEmitterPolicy* Destruct_1401f7e90(unsigned int flag /* src: GUESS (medium) */); // sub_1401f7e90
     SKD_METHOD void ClearSlots();                       // sub_1401f8b50
     SKD_METHOD void Destruct_1401f7a00();               // sub_1401f7a00
     SKD_METHOD void Process_1401f85d0(unsigned long long val);         // sub_1401f85d0

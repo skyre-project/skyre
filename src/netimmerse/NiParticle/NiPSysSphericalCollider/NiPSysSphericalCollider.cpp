@@ -499,7 +499,7 @@ LABEL_7:
 }
 
 // sub_140fbaf10  name: NiPSysSphericalCollider::~NiPSysSphericalCollider  // src: FNV_XBOX_PDB (vtable slot 0x0 of NiPSysSphericalCollider, by order between named slots)
-NiPSysSphericalCollider* NiPSysSphericalCollider::DeletingDtor(char flags /* src: GUESS (medium) */) {
+NiPSysSphericalCollider* NiPSysSphericalCollider::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140fbaf10);
     try {
         // Release the shared object at +0x38 (refcount at +8) if this was the last reference.

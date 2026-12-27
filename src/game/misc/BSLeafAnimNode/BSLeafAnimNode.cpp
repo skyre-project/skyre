@@ -127,7 +127,7 @@ void BSLeafAnimNode::OnVisible(NiCullingProcess* context /* src: GUESS (medium) 
 
 // sub_1414e8af0  name: BSLeafAnimNode::`scalar deleting destructor'  // src: FO4_PDB (BSLeafAnimNode::`scalar deleting destructor', vtinherit sim 0.76)
 // sub_1414e8af0 -- BSLeafAnimNode scalar deleting destructor (size 0x170).
-BSLeafAnimNode* BSLeafAnimNode::DeletingDtor(unsigned char flags /* src: GUESS (medium) (bit 0 selects free) */) {
+BSLeafAnimNode* BSLeafAnimNode::DeletingDtor(unsigned int flags /* src: GUESS (medium) (bit 0 selects free) */) {
     SKD_FN(1414e8af0);
     // reset vtable to BSLeafAnimNode before running the base destructor
     (*(void**)this) = vtbl_141b2f5d0;

@@ -85,16 +85,16 @@ struct NativeFunction4 {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD NativeFunction4* Construct(const char* name /* src: GUESS (high) */, const char* cls /* src: GUESS (high) */, void* target /* src: GUESS (medium) */, void** argsSlot /* src: GUESS (low) */);           // sub_140a29ca0
-    SKD_METHOD NativeFunction4* DeletingDtor_Actor(char flags /* src: GUESS (high) */); // sub_140a0d270
-    SKD_METHOD NativeFunction4* Destruct_140a1a540(unsigned char flags); // sub_140a1a540
+    SKD_METHOD NativeFunction4* DeletingDtor_Actor(unsigned int flags /* src: GUESS (high) */); // sub_140a0d270
+    SKD_METHOD NativeFunction4* Destruct_140a1a540(unsigned int flags); // sub_140a1a540
     SKD_METHOD unsigned int Invoke(int* selfHandle /* src: GUESS (medium) handle passed to sub_140a1a660 */, void* boundObj /* src: GUESS (medium) first argument of the callback */, unsigned int callId /* src: GUESS (low) forwarded to the callback */, unsigned long long* outResult /* src: GUESS (medium) destination of the copied result */, char** frame /* src: GUESS (medium) stack frame; *frame is the self object */);           // sub_140a1a8a0
-    SKD_METHOD NativeFunction4* DeletingDtor_Global_FloatFloatFloatFloat_ToActor(char deleteFlags /* src: GUESS (medium) */); // sub_140a2aa30
-    SKD_METHOD NativeFunction4* DeletingDtor_Global_BoolBoolFloatFloat(char freeFlag /* src: GUESS (medium) */); // sub_140a2aa70
-    SKD_METHOD NativeFunction4* DeletingDtor_Global_TESObjectREFRStringTESObjectREFRString_ToBool(char flags /* src: GUESS (medium) */); // sub_140a2aab0
+    SKD_METHOD NativeFunction4* DeletingDtor_Global_FloatFloatFloatFloat_ToActor(unsigned int deleteFlags /* src: GUESS (medium) */); // sub_140a2aa30
+    SKD_METHOD NativeFunction4* DeletingDtor_Global_BoolBoolFloatFloat(unsigned int freeFlag /* src: GUESS (medium) */); // sub_140a2aa70
+    SKD_METHOD NativeFunction4* DeletingDtor_Global_TESObjectREFRStringTESObjectREFRString_ToBool(unsigned int flags /* src: GUESS (medium) */); // sub_140a2aab0
     SKD_METHOD bool InvokeFloat4(void* unusedArg /* src: GUESS (low) */, void* vm /* src: GUESS (medium) */, unsigned int stackID /* src: GUESS (medium) */, unsigned long long* result /* src: GUESS (medium) */, char** frame /* src: GUESS (medium) */);           // sub_140a2d540
-    SKD_METHOD NativeFunction4* DeletingDtor_TESObjectREFR_TESFormUIntBoolBool_ToTESObjectREFR(char flags /* src: GUESS (medium) */); // sub_140a55b90
-    SKD_METHOD NativeFunction4* DeletingDtor_TESObjectREFR_FloatFloatFloatFloat_ToBool(char flags /* src: GUESS (medium) */); // sub_140a55bd0
-    SKD_METHOD NativeFunction4* DeletingDtor_TESObjectREFR_TESFormUIntBoolTESObjectREFR_ToBool(unsigned char flags); // sub_140a55c10
+    SKD_METHOD NativeFunction4* DeletingDtor_TESObjectREFR_TESFormUIntBoolBool_ToTESObjectREFR(unsigned int flags /* src: GUESS (medium) */); // sub_140a55b90
+    SKD_METHOD NativeFunction4* DeletingDtor_TESObjectREFR_FloatFloatFloatFloat_ToBool(unsigned int flags /* src: GUESS (medium) */); // sub_140a55bd0
+    SKD_METHOD NativeFunction4* DeletingDtor_TESObjectREFR_TESFormUIntBoolTESObjectREFR_ToBool(unsigned int flags); // sub_140a55c10
     SKD_METHOD char MarshallAndDispatch_TESObjectREFR(void* a2 /* src: GUESS (medium) */, void* a3 /* src: GUESS (medium) */, unsigned a4 /* src: GUESS (medium) */, unsigned long long* result /* src: GUESS (medium) */, char* args__p /* src: GUESS (high) */); // sub_140a5b840
     SKD_METHOD bool MarshallAndDispatch_140a5ba40(unsigned* arSelf /* name src: FO4_PDB */, long long arVM /* name src: FO4_PDB */, unsigned auiStackID /* name src: FO4_PDB */, unsigned long long* arRetVal /* name src: FO4_PDB */, char** arStackFrame /* name src: FO4_PDB */);           // sub_140a5ba40
     SKD_METHOD char DispatchNativeCall(int* primary /* src: GUESS (low) */, long long vmCtx /* src: GUESS (medium) */, unsigned flags /* src: GUESS (low) */, long long outResult /* src: GUESS (medium) */, unsigned long long* args__p /* src: GUESS (medium) */);           // sub_140a5bcd0

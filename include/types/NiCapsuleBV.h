@@ -63,7 +63,7 @@ struct NiCapsuleBV : public NiBoundingVolume {
     SKD_METHOD NiCapsuleBV* CreateCopy();               // sub_140f38a30
     SKD_METHOD bool operator==(char* other /* src: GUESS (medium) */); // sub_140f38b40
     SKD_METHOD bool operator!=(NiCapsuleBV* other /* src: GUESS (medium) */); // sub_140f38b90
-    SKD_METHOD NiCapsuleBV* DeletingDtor(char freeMemory /* src: GUESS (medium) */);       // sub_140f39b10
+    SKD_METHOD NiCapsuleBV* DeletingDtor(unsigned int freeMemory /* src: GUESS (medium) */);       // sub_140f39b10
     SKD_METHOD NiCapsuleBV* Create_140f39bf0();         // sub_140f39bf0
     static SKD_METHOD NiCapsuleBV* CreateFromStream(char* vslotArg /* src: GUESS (low) */); // sub_140f38550
     SKD_METHOD void UpdateWorldData_140f38860(void* model__p, const clib::NiTransform* world /* src: GUESS (high) */); // sub_140f38860

@@ -233,7 +233,7 @@ char* TESBipedModelForm::GetWorldTESModel(int index /* src: GUESS (medium) */) {
 
 // sub_1401dfc30  name: TESBipedModelForm::~TESBipedModelForm  // src: COMMONLIB (vtable slot 0x0: ~TESBipedModelForm() override)
 // sub_1401dfc30: TESBipedModelForm ctor (member init + optional sized delete when a2&1)
-TESBipedModelForm* TESBipedModelForm::DeletingDtor(char flags /* src: GUESS (medium) */) {
+TESBipedModelForm* TESBipedModelForm::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1401dfc30);
     TESBipedModelForm* self = this;  // this object, same address as obj  // src: GUESS (high)
     *(void**)self = TESBipedModelForm_vftable;  // first vtable pointer (ctor stage 1)

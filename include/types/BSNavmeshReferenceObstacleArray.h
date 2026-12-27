@@ -34,7 +34,7 @@ struct BSNavmeshReferenceObstacleArray : public NiRefObject {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BSNavmeshReferenceObstacleArray* Construct();           // sub_1404d2980
     SKD_METHOD void** Destruct();                       // sub_1404d3110
-    SKD_METHOD BSNavmeshReferenceObstacleArray* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_1404d38a0
+    SKD_METHOD BSNavmeshReferenceObstacleArray* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1404d38a0
 };
 
 static_assert(sizeof(BSNavmeshReferenceObstacleArray) == 0x30, "BSNavmeshReferenceObstacleArray layout");

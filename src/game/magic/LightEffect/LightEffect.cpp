@@ -190,7 +190,7 @@ void LightEffect::Revert(BGSLoadGameBuffer* buf) {
 }
 
 // sub_1405c9c40  name: LightEffect::~LightEffect  // src: COMMONLIB (vtable slot 0x13: ~LightEffect() override)
-LightEffect* LightEffect::DeletingDtor(char flags /* src: GUESS (high) */) {
+LightEffect* LightEffect::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(1405c9c40);
     try {
         NiPointLight* light = this->light;

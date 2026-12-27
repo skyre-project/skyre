@@ -261,7 +261,7 @@ void CustomActorPackageData::ProcessPendingEntry() {
 
 // sub_1407b8cb0  name: CustomActorPackageData::`scalar deleting destructor'  // src: LE_MAP (??_GCustomActorPackageData@@UAEPAXI@Z, matched by vtable slot 0x0 of CustomActorPackageData)
 // CustomActorPackageData deleting-style teardown: reset vptr, release held object, cleanup, optional free.
-CustomActorPackageData* CustomActorPackageData::DeletingDtor(char freeFlag /* src: GUESS (medium) */) {
+CustomActorPackageData* CustomActorPackageData::DeletingDtor(unsigned int freeFlag /* src: GUESS (medium) */) {
     SKD_FN(1407b8cb0);
     CustomActorPackageData* self = this;
     *(void**)self = CustomActorPackageData_vftable;

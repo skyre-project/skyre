@@ -127,7 +127,7 @@ struct BSInstanceTriShape : public BSTriShape {
     // flat union member was: const BSInstanceTriShape_vtbl* vtbl;          // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BSInstanceTriShape* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_140fe4240
+    SKD_METHOD BSInstanceTriShape* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140fe4240
 };
 
 static_assert(sizeof(BSInstanceTriShape) == 0x160, "BSInstanceTriShape layout");

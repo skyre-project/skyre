@@ -144,7 +144,7 @@ BSParentVelocityModifier* BSParentVelocityModifier::Construct_141001ac0(const ch
 }
 
 // sub_141001f40  name: BSParentVelocityModifier::`scalar deleting destructor'  // src: LE_MAP (??_GBSParentVelocityModifier@@UAEPAXI@Z, API3 amb_w1 Haiku 5.5 pick c1 (vtinherit, matcher candidates, single-name LE address; class precision on held-out truth 588/588 with truth among candidates, 625/625 counting CommonLib-vs-LE naming differences); was: BSParentVelocityModifier::~BSParentVelocityModifier (src: FNV_XBOX_PDB))
-BSParentVelocityModifier* BSParentVelocityModifier::DeletingDtor(char deleteFlags /* src: GUESS (medium) */) {
+BSParentVelocityModifier* BSParentVelocityModifier::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(141001f40);
     this->Destruct();
     // bit 0 = free the storage; 0x58 is the object's allocation size

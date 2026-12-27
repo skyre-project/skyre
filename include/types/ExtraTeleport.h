@@ -35,7 +35,7 @@ struct ExtraTeleport : public BSExtraData {
     DoorTeleportData* teleportData;           // 10
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD long long DeletingDtor(char deleteFlags /* src: GUESS (medium) */);       // sub_14017dc50
+    SKD_METHOD long long DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */);       // sub_14017dc50
     SKD_METHOD void** Destruct();                       // sub_140181060
 };
 

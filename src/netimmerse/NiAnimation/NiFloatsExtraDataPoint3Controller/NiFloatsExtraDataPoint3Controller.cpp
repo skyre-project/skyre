@@ -320,7 +320,7 @@ NiFloatsExtraDataPoint3Controller* NiFloatsExtraDataPoint3Controller::Construct_
 }
 
 // sub_140f7d630  name: NiFloatsExtraDataPoint3Controller::`scalar deleting destructor'  // src: LE_MAP (??_GNiFloatsExtraDataPoint3Controller@@UAEPAXI@Z, matched by vtable slot 0x0 of NiFloatsExtraDataPoint3Controller; was: NiFloatsExtraDataPoint3Controller::~NiFloatsExtraDataPoint3Controller (src: FNV_XBOX_PDB))
-NiFloatsExtraDataPoint3Controller* NiFloatsExtraDataPoint3Controller::DeletingDtor(char freeFlags /* src: GUESS (medium) */) {
+NiFloatsExtraDataPoint3Controller* NiFloatsExtraDataPoint3Controller::DeletingDtor(unsigned int freeFlags /* src: GUESS (medium) */) {
     SKD_FN(140f7d630);
     (*(void**)this) = NiFloatsExtraDataPoint3Controller_vftable;
     BSFixedString_Release(&this->ctlrID);

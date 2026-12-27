@@ -33,7 +33,7 @@ struct BGSQueuedTerrainUpdate {
     // flat union member was: const BGSQueuedTerrainUpdate_vtbl* vtbl;      // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BGSQueuedTerrainUpdate* DeletingDtor(char freeFlags /* src: GUESS (medium) */);       // sub_14051c480
+    SKD_METHOD BGSQueuedTerrainUpdate* DeletingDtor(unsigned int freeFlags /* src: GUESS (medium) */);       // sub_14051c480
 };
 
 static_assert(sizeof(BGSQueuedTerrainUpdate) == 0x8, "BGSQueuedTerrainUpdate layout");

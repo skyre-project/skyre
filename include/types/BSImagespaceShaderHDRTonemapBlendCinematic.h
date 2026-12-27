@@ -51,7 +51,7 @@ struct BSImagespaceShaderHDRTonemapBlendCinematic : public BSImagespaceShader {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BSImagespaceShaderHDRTonemapBlendCinematic* Construct();                    // sub_1414fb7f0
-    SKD_METHOD BSImagespaceShaderHDRTonemapBlendCinematic* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_141508610
+    SKD_METHOD BSImagespaceShaderHDRTonemapBlendCinematic* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_141508610
 };
 
 static_assert(sizeof(BSImagespaceShaderHDRTonemapBlendCinematic) == 0x1A8, "BSImagespaceShaderHDRTonemapBlendCinematic layout");

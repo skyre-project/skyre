@@ -36,7 +36,7 @@ struct IMovementFormIDManager : public BSTSingletonExplicit {
     // flat union member was: const IMovementFormIDManager_vtbl* vtbl;      // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD IMovementFormIDManager* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_140779d90
+    SKD_METHOD IMovementFormIDManager* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140779d90
 };
 
 static_assert(sizeof(IMovementFormIDManager) == 0x8, "IMovementFormIDManager layout");

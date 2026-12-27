@@ -1388,7 +1388,7 @@ void bhkWorld::AdjustRefCount(char increment /* src: GUESS (high) */) {
 
 // sub_141051590  name: bhkWorld::~bhkWorld  // src: COMMONLIB (vtable slot 0x0: ~bhkWorld() override)
 // sub_141051590: calls sub_141048e80((bhkWorld*)a1), then dispatches on a2 bits (0x1 / 0x4) to a1-based helpers; returns a1.
-bhkWorld* bhkWorld::DeletingDtor(char a2) {
+bhkWorld* bhkWorld::DeletingDtor(unsigned int a2) {
     SKD_FN(141051590);
     try {
         this->Destruct();

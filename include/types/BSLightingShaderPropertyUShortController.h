@@ -131,7 +131,7 @@ struct BSLightingShaderPropertyUShortController : public NiFloatInterpController
     SKD_METHOD int LoadBinary_14157b270(NiStream* ctx /* src: GUESS (low) */); // sub_14157b270
     SKD_METHOD BSLightingShaderPropertyUShortController* Construct();           // sub_14157b390
     SKD_METHOD char InterpTargetIsCorrectType(void* obj /* src: GUESS (low) */); // sub_14157b3f0
-    SKD_METHOD BSLightingShaderPropertyUShortController* DeletingDtor(char deleteFlags /* src: GUESS (medium) */);       // sub_14157b520
+    SKD_METHOD BSLightingShaderPropertyUShortController* DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */);       // sub_14157b520
     SKD_METHOD unsigned int CopyMembers(char* pkDest /* name src: FO4_PDB */, void* kCloning /* name src: FO4_PDB */); // sub_14157b170
     SKD_METHOD void* CreateClone_14157b090(__int64 cloningProcess); // sub_14157b090
     static SKD_METHOD BSLightingShaderPropertyUShortController* CreateObject(); // sub_14157b2e0

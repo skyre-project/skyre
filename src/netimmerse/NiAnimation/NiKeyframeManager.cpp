@@ -229,7 +229,7 @@ bool NiKeyframeManager::TargetIsRequiredType() {
 }
 
 // sub_140f7dfa0  name: NiKeyframeManager::`scalar deleting destructor'  // src: LE_MAP (??_GNiKeyframeManager@@UAEPAXI@Z, matched by vtable slot 0x0 of NiKeyframeManager; was: NiKeyframeManager::~NiKeyframeManager (src: FNV_XBOX_PDB))
-NiKeyframeManager* NiKeyframeManager::DeletingDtor(char flags /* src: GUESS (medium) */) {
+NiKeyframeManager* NiKeyframeManager::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140f7dfa0);
     NiTStringTemplateMap_NiTPointerMap_NiPointer_dtor((void**)this + 9);
     this->dtor();

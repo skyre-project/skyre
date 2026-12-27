@@ -10,7 +10,7 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 
 // sub_14098d9b0  name: KinectUserEventData::~KinectUserEventData  // src: COMMONLIB (vtable slot 0x0: ~KinectUserEventData() override)
 // sub_14098d9b0: KinectUserEventData scalar deleting dtor (vptr fixups, member dtors, optional sized delete 0x20)
-KinectUserEventData* KinectUserEventData::DeletingDtor(char flags /* src: GUESS (high) */) {
+KinectUserEventData* KinectUserEventData::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(14098d9b0);
     // Reset the primary vtable first, then destroy the embedded members in order.
     *((void**)this) = KinectUserEventData_vftable;

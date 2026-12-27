@@ -291,7 +291,7 @@ struct BeamProjectile : public Projectile {
     SKD_METHOD void* LoadGame(BGSLoadGameBuffer* buf /* src: GUESS (high) */);           // sub_1407e0370
     SKD_METHOD BSEventNotifyControl ProcessEvent();           // sub_1407e0420
     SKD_METHOD unsigned int ShouldUseDesiredTarget_1407e0630(); // sub_1407e0630
-    SKD_METHOD BeamProjectile* DeletingDtor(char freeFlags /* src: GUESS (medium) */);       // sub_1407e10b0
+    SKD_METHOD BeamProjectile* DeletingDtor(unsigned int freeFlags /* src: GUESS (medium) */);       // sub_1407e10b0
     SKD_METHOD void FindBeamLength(NiAVObject* scaleNode /* src: GUESS (low) */); // sub_1407e0700
 };
 

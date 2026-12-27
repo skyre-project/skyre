@@ -40,7 +40,7 @@ struct RefAttachTechniqueInput : public BSAttachTechniques__AttachTechniqueInput
     clib::BSFixedString nodeName;             // 40  BSFixedString
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD RefAttachTechniqueInput* DeletingDtor(char a2);       // sub_1405c2ac0
+    SKD_METHOD RefAttachTechniqueInput* DeletingDtor(unsigned int a2);       // sub_1405c2ac0
     SKD_METHOD void* Init();                            // sub_1405c2b40
 };
 

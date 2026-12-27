@@ -29,7 +29,7 @@ struct allCreationsDownloadedCallback : public IMessageBoxCallback {
     // flat union member was: const allCreationsDownloadedCallback_vtbl* vtbl; // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD allCreationsDownloadedCallback* DeletingDtor(char flags /* src: GUESS (high) */);       // sub_140607230
+    SKD_METHOD allCreationsDownloadedCallback* DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_140607230
 };
 
 static_assert(sizeof(allCreationsDownloadedCallback) == 0x10, "allCreationsDownloadedCallback layout");

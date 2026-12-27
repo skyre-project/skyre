@@ -49,7 +49,7 @@ bhkCharRigidBodyControllerCinfo* bhkCharRigidBodyControllerCinfo::Construct() {
 
 // sub_14109c280  name: bhkCharRigidBodyControllerCinfo::`scalar deleting destructor'  // src: FO4_PDB (bhkCharRigidBodyControllerCinfo::`scalar deleting destructor', vtref sim 0.69)
 // bhkCharRigidBodyControllerCinfo ctor (flag-driven free / release), EH-framed
-bhkCharRigidBodyControllerCinfo* bhkCharRigidBodyControllerCinfo::DeletingDtor(char flags /* src: GUESS (medium) */) {
+bhkCharRigidBodyControllerCinfo* bhkCharRigidBodyControllerCinfo::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14109c280);
     try {
         // primary vtable pointer at offset 0

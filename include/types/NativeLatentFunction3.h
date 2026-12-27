@@ -86,9 +86,9 @@ struct NativeLatentFunction3 {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD NativeLatentFunction3* LatentNativeFunction3(const char* name /* src: GUESS (medium) entry name passed to base ctor */, const char* cls /* src: GUESS (medium) class name passed to base ctor */, Opaque_140a54760_a4* a4 /* src: GUESS (low) owner pointer stored at +0x50 */); // sub_140a54760
-    SKD_METHOD NativeLatentFunction3* DeletingDtor_SpellItem(unsigned char flag); // sub_140a33960
-    SKD_METHOD NativeLatentFunction3* DeletingDtor_TESObjectREFR_FloatFloatFloat(char flags /* src: GUESS (high) */); // sub_140a56010
-    SKD_METHOD NativeLatentFunction3* DeletingDtor_TESObjectREFR_TESFormUIntBool(char flags); // sub_140a56050
+    SKD_METHOD NativeLatentFunction3* DeletingDtor_SpellItem(unsigned int flag); // sub_140a33960
+    SKD_METHOD NativeLatentFunction3* DeletingDtor_TESObjectREFR_FloatFloatFloat(unsigned int flags /* src: GUESS (high) */); // sub_140a56010
+    SKD_METHOD NativeLatentFunction3* DeletingDtor_TESObjectREFR_TESFormUIntBool(unsigned int flags); // sub_140a56050
 };
 
 static_assert(sizeof(NativeLatentFunction3) == 0x58, "NativeLatentFunction3 layout");

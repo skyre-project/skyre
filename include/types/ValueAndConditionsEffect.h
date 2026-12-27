@@ -78,7 +78,7 @@ struct ValueAndConditionsEffect : public ValueModifierEffect {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD ValueAndConditionsEffect* Construct(Actor* ctorArg2 /* src: GUESS (low) */, MagicItem* ctorArg3 /* src: GUESS (low) */, void* ctorArg4 /* src: GUESS (low) */);           // sub_1405e6b20
     SKD_METHOD void ModifyActorValue(Actor* actor /* src: GUESS (high) */, float value /* src: GUESS (medium) */);           // sub_1405e6ce0
-    SKD_METHOD ValueAndConditionsEffect* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_1405e6d90
+    SKD_METHOD ValueAndConditionsEffect* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1405e6d90
 };
 
 static_assert(sizeof(ValueAndConditionsEffect) == 0xA0, "ValueAndConditionsEffect layout");

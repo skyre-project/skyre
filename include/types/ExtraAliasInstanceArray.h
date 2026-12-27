@@ -42,7 +42,7 @@ struct ExtraAliasInstanceArray : public BSExtraData {
     clib::BSReadWriteLock lock;               // 28  mutable BSReadWriteLock
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD ExtraAliasInstanceArray* DeletingDtor(char flag);       // sub_14017c1e0
+    SKD_METHOD ExtraAliasInstanceArray* DeletingDtor(unsigned int flag);       // sub_14017c1e0
     SKD_METHOD void** Destruct();                       // sub_140187560
     SKD_METHOD __int64 RemoveAlias(BGSRefAlias* key /* src: GUESS (medium) */);         // sub_140187820
     SKD_METHOD void ForEachAlias(long long* arkFunctor /* name src: FO4_PDB */);         // sub_140187920

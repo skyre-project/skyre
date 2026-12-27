@@ -25,7 +25,7 @@ extern "C" char DAT_141832728[];
 
 // sub_14025b6b0  name: ConcreteObjectFormFactory<BGSAddonNode,94,41,6>::`scalar deleting destructor'  // src: GUESS (confidence: high) (by vtable slot: slot 0x0 of IFormFactory; 67 of 67 other sourced functions in this slot have the name)
 // Deleting destructor for ConcreteFormFactory<BGSAddonNode,94> (sub_14025b6b0): resets vptrs, unregisters factory 0x5e, frees if bit0 set.
-ConcreteObjectFormFactory* ConcreteObjectFormFactory::DeletingDtor_BGSAddonNode(char flags /* src: GUESS (medium) */) {
+ConcreteObjectFormFactory* ConcreteObjectFormFactory::DeletingDtor_BGSAddonNode(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14025b6b0);
     try {
         // First vptr is the base-class vtable while unregistering.
@@ -43,7 +43,7 @@ ConcreteObjectFormFactory* ConcreteObjectFormFactory::DeletingDtor_BGSAddonNode(
 
 // sub_14025e9b0  name: ConcreteObjectFormFactory<BGSDebris,88,36,6>::`scalar deleting destructor'  // src: GUESS (confidence: high) (by vtable slot: slot 0x0 of IFormFactory; 67 of 67 other sourced functions in this slot have the name)
 // sub_14025e9b0: ConcreteFormFactory<BGSDebris,88> ctor/scalar-delete step (sets vptrs, alloc 0x58, optional free 0x10)
-ConcreteObjectFormFactory* ConcreteObjectFormFactory::DeletingDtor_BGSDebris(char flags /* src: GUESS (medium) */) {
+ConcreteObjectFormFactory* ConcreteObjectFormFactory::DeletingDtor_BGSDebris(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14025e9b0);
     try {
         *(void**)this = ConcreteFormFactory_BGSDebris_88_vftable;
@@ -60,7 +60,7 @@ ConcreteObjectFormFactory* ConcreteObjectFormFactory::DeletingDtor_BGSDebris(cha
 
 // sub_1402604d0  name: ConcreteObjectFormFactory<BGSExplosion,87,34,6>::`scalar deleting destructor'  // src: GUESS (confidence: high) (by vtable slot: slot 0x0 of IFormFactory; 67 of 67 other sourced functions in this slot have the name)
 // Scalar deleting dtor: ConcreteFormFactory<BGSExplosion,87> -> IFormFactory; frees (size 0x10) if flag bit0.
-ConcreteObjectFormFactory* ConcreteObjectFormFactory::DeletingDtor_BGSExplosion(char flags /* src: GUESS (medium) */) {
+ConcreteObjectFormFactory* ConcreteObjectFormFactory::DeletingDtor_BGSExplosion(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1402604d0);
     try {
         // Each step rewrites the vtable pointer, leaving the most-derived one last.
@@ -77,7 +77,7 @@ ConcreteObjectFormFactory* ConcreteObjectFormFactory::DeletingDtor_BGSExplosion(
 
 // sub_140261d10  name: ConcreteObjectFormFactory<BGSHazard,51,92,6>::`scalar deleting destructor'  // src: GUESS (confidence: high) (by vtable slot: slot 0x0 of IFormFactory; 67 of 67 other sourced functions in this slot have the name)
 // sub_140261d10: scalar deleting dtor for ConcreteFormFactory<BGSHazard,51>; frees this if (a2 & 1).
-ConcreteObjectFormFactory* ConcreteObjectFormFactory::DeletingDtor_BGSHazard(char deleteFlags /* src: GUESS (high) */) {
+ConcreteObjectFormFactory* ConcreteObjectFormFactory::DeletingDtor_BGSHazard(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(140261d10);
     try {
         *(char**)this = ConcreteFormFactory_BGSHazard_51_vftable;
@@ -93,7 +93,7 @@ ConcreteObjectFormFactory* ConcreteObjectFormFactory::DeletingDtor_BGSHazard(cha
 
 // sub_140262960  name: ConcreteObjectFormFactory<BGSLensFlare,135,103,6>::`scalar deleting destructor'  // src: GUESS (confidence: high) (by vtable slot: slot 0x0 of IFormFactory; 67 of 67 other sourced functions in this slot have the name)
 // Scalar deleting dtor for ConcreteFormFactory<BGSLensFlare,135>; frees with size 0x10 when flag bit0 set.
-ConcreteObjectFormFactory* ConcreteObjectFormFactory::DeletingDtor_BGSLensFlare(char flags /* src: GUESS (medium) */) {
+ConcreteObjectFormFactory* ConcreteObjectFormFactory::DeletingDtor_BGSLensFlare(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140262960);
     try {
         *(void**)this = ConcreteFormFactory_BGSLensFlare_135_vftable;
@@ -125,7 +125,7 @@ ConcreteObjectFormFactory* ConcreteObjectFormFactory::Destruct_1402637f0(char fl
 
 // sub_140265180  name: ConcreteObjectFormFactory<BGSProjectile,50,32,6>::`scalar deleting destructor'  // src: GUESS (confidence: high) (by vtable slot: slot 0x0 of IFormFactory; 67 of 67 other sourced functions in this slot have the name)
 // sub_140265180: ConcreteFormFactory<BGSProjectile,50> scalar deleting dtor (vptr reset, optional free of size 0x10)
-ConcreteObjectFormFactory* ConcreteObjectFormFactory::DeletingDtor_BGSProjectile(char flags /* src: GUESS (medium) */) {
+ConcreteObjectFormFactory* ConcreteObjectFormFactory::DeletingDtor_BGSProjectile(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140265180);
     try {
         *((void**)this) = ConcreteFormFactory_BGSProjectile_50_vftable;
@@ -142,7 +142,7 @@ ConcreteObjectFormFactory* ConcreteObjectFormFactory::DeletingDtor_BGSProjectile
 
 // sub_14026aaa0  name: ConcreteObjectFormFactory<TESEffectShader,85,31,6>::`scalar deleting destructor'  // src: GUESS (confidence: high) (by vtable slot: slot 0x0 of IFormFactory; 67 of 67 other sourced functions in this slot have the name)
 // sub_14026aaa0: scalar deleting dtor for ConcreteFormFactory<TESEffectShader,85>
-ConcreteObjectFormFactory* ConcreteObjectFormFactory::DeletingDtor_TESEffectShader(char flags /* src: GUESS (medium) */) {
+ConcreteObjectFormFactory* ConcreteObjectFormFactory::DeletingDtor_TESEffectShader(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14026aaa0);
     *(void**)this = ConcreteFormFactory_TESEffectShader_85_vftable;
     IFormFactory_UnregisterFormFactory(0x55);
@@ -155,7 +155,7 @@ ConcreteObjectFormFactory* ConcreteObjectFormFactory::DeletingDtor_TESEffectShad
 
 // sub_1402a6160  name: ConcreteObjectFormFactory<TESImageSpace,89,59,6>::`scalar deleting destructor'  // src: GUESS (confidence: high) (by vtable slot: slot 0x0 of IFormFactory; 67 of 67 other sourced functions in this slot have the name)
 // sub_1402a6160: ConcreteFormFactory<TESImageSpace,89> ctor; optional delete (flags&1) of 0x10-byte object.
-ConcreteObjectFormFactory* ConcreteObjectFormFactory::DeletingDtor_TESImageSpace(char flags /* src: GUESS (high) */) {
+ConcreteObjectFormFactory* ConcreteObjectFormFactory::DeletingDtor_TESImageSpace(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(1402a6160);
     try {
         // this is the factory object; its first slot is set to the vtable before and after the registration call
@@ -172,7 +172,7 @@ ConcreteObjectFormFactory* ConcreteObjectFormFactory::DeletingDtor_TESImageSpace
 
 // sub_1402a6950  name: ConcreteObjectFormFactory<TESImageSpaceModifier,90,60,6>::`scalar deleting destructor'  // src: GUESS (confidence: high) (by vtable slot: slot 0x0 of IFormFactory; 67 of 67 other sourced functions in this slot have the name)
 // ConcreteFormFactory<TESImageSpaceModifier,90> scalar deleting dtor: reset vptrs, release slot 0x5a, optional sized delete.
-ConcreteObjectFormFactory* ConcreteObjectFormFactory::DeletingDtor_TESImageSpaceModifier(unsigned char flags /* src: GUESS (medium) */) {
+ConcreteObjectFormFactory* ConcreteObjectFormFactory::DeletingDtor_TESImageSpaceModifier(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1402a6950);
     try {
         *(char**)this = ConcreteFormFactory_TESImageSpaceModifier_90_vftable;
@@ -216,7 +216,7 @@ ConcreteObjectFormFactory* ConcreteObjectFormFactory::DeletingDtor_BGSFootstep(u
 
 // sub_14031cc10  name: ConcreteObjectFormFactory<BGSFootstepSet,111,74,6>::`scalar deleting destructor'  // src: GUESS (confidence: high) (by vtable slot: slot 0x0 of IFormFactory; 67 of 67 other sourced functions in this slot have the name)
 // sub_14031cc10: ConcreteFormFactory<BGSFootstepSet,111> scalar dtor (vptr reset, optional sized free)
-ConcreteObjectFormFactory* ConcreteObjectFormFactory::DeletingDtor_BGSFootstepSet(char flags /* src: GUESS (medium) */) {
+ConcreteObjectFormFactory* ConcreteObjectFormFactory::DeletingDtor_BGSFootstepSet(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14031cc10);
     try {
         // vptr is reset to the base vtable first, then to the final one
@@ -234,7 +234,7 @@ ConcreteObjectFormFactory* ConcreteObjectFormFactory::DeletingDtor_BGSFootstepSe
 
 // sub_14031d650  name: ConcreteObjectFormFactory<BGSImpactData,100,44,6>::`scalar deleting destructor'  // src: GUESS (confidence: high) (by vtable slot: slot 0x0 of IFormFactory; 67 of 67 other sourced functions in this slot have the name)
 // sub_14031d650: scalar deleting dtor for ConcreteFormFactory<BGSImpactData,100> (vptr reset to IFormFactory, optional free of 0x10 bytes).
-ConcreteObjectFormFactory* ConcreteObjectFormFactory::DeletingDtor_BGSImpactData(char flags /* src: GUESS (medium) */) {
+ConcreteObjectFormFactory* ConcreteObjectFormFactory::DeletingDtor_BGSImpactData(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14031d650);
     try {
         // vptr is reset to the base-class table before teardown
@@ -252,7 +252,7 @@ ConcreteObjectFormFactory* ConcreteObjectFormFactory::DeletingDtor_BGSImpactData
 
 // sub_14031e0c0  name: ConcreteObjectFormFactory<BGSImpactDataSet,101,45,6>::`scalar deleting destructor'  // src: GUESS (confidence: high) (by vtable slot: slot 0x0 of IFormFactory; 67 of 67 other sourced functions in this slot have the name)
 // sub_14031e0c0: deleting dtor for ConcreteFormFactory<BGSImpactDataSet,101>; frees this (size 16) when bit0 of flag is set.
-ConcreteObjectFormFactory* ConcreteObjectFormFactory::DeletingDtor_BGSImpactDataSet(unsigned char flags /* src: GUESS (medium) */) {
+ConcreteObjectFormFactory* ConcreteObjectFormFactory::DeletingDtor_BGSImpactDataSet(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14031e0c0);
     try {
         *(void**)this = ConcreteFormFactory_BGSImpactDataSet_101_vftable;

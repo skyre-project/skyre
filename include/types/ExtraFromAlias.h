@@ -36,7 +36,7 @@ struct ExtraFromAlias : public BSExtraData {
     uint32_t pad1C;                           // 1C  std::uint32_t
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD void* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_14017cb00
+    SKD_METHOD void* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_14017cb00
 };
 
 static_assert(sizeof(ExtraFromAlias) == 0x20, "ExtraFromAlias layout");

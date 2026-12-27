@@ -95,7 +95,7 @@ struct BGSAction : public BGSKeyword {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BGSAction* Construct();                  // sub_140388fb0
     SKD_METHOD long long Destruct();                    // sub_140389010
-    SKD_METHOD BGSAction* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_140389080
+    SKD_METHOD BGSAction* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140389080
 };
 
 static_assert(sizeof(BGSAction) == 0x30, "BGSAction layout");

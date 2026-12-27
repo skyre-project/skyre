@@ -105,7 +105,7 @@ __int64 CombatCoverSearch::LoadFromBuffer(BGSLoadGameBuffer* stream /* src: GUES
 
 // sub_140816100  name: CombatCoverSearch::`scalar deleting destructor'  // src: LE_MAP (??_GCombatCoverSearch@@UAEPAXI@Z, matched by vtable slot 0x0 of CombatCoverSearch)
 // CombatCoverSearch scalar deleting dtor: vtbl set, member/base dtors, optional free (size 0x88).
-CombatCoverSearch* CombatCoverSearch::DeletingDtor(char deleteFlags /* src: GUESS (high) */) {
+CombatCoverSearch* CombatCoverSearch::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(140816100);
     (*(void**)this) = CombatCoverSearch_vftable;
     CombatCoverSearch_dtor_13af0(&this->searchDataActorHandle);  // Reset on the searchDataActorHandle subobject (CombatCoverSearch::Reset)

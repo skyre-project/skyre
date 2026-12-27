@@ -31,7 +31,7 @@ BSImagespaceShaderRadialBlurHigh* BSImagespaceShaderRadialBlurHigh::Construct() 
 
 // sub_141509610  name: BSImagespaceShaderRadialBlurHigh::`scalar deleting destructor'  // src: FO4_PDB (BSImagespaceShaderRadialBlurHigh::`scalar deleting destructor', vtinherit sim 0.74)
 // sub_141509610: init/teardown helper; calls sub_1415647f0(this), conditionally sub_1415a743c(this,0x1a8), returns this
-BSImagespaceShaderRadialBlurHigh* BSImagespaceShaderRadialBlurHigh::DeletingDtor(char flags /* src: GUESS (low) (bit 0 gates the second call) */) {
+BSImagespaceShaderRadialBlurHigh* BSImagespaceShaderRadialBlurHigh::DeletingDtor(unsigned int flags /* src: GUESS (low) (bit 0 gates the second call) */) {
     SKD_FN(141509610);
     this->Destruct_1415647f0();
     // bit 0 of the flag byte selects the extra call with size 0x1a8

@@ -50,7 +50,7 @@ struct PathingCoverLocation {
     unsigned char _pad_63[0x5];
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD PathingCoverLocation* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_1404df130
+    SKD_METHOD PathingCoverLocation* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1404df130
     SKD_METHOD PathingCoverLocation* Construct_1404f4460(__int64 a2); // sub_1404f4460
     SKD_METHOD PathingCoverLocation* Construct_1404f4520(__int64 initArg /* src: GUESS (low) */, TESObjectCELL* navArg /* src: GUESS (low) */); // sub_1404f4520
     SKD_METHOD PathingCoverLocation* Construct_1404f45e0(float* position /* src: GUESS (low) */, long long unk3 /* src: GUESS (low) */); // sub_1404f45e0

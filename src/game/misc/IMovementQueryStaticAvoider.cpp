@@ -8,7 +8,7 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 
 // sub_14121d2f0  name: IMovementQueryStaticAvoider::`scalar deleting destructor'  // src: FO4_PDB (IMovementQueryStaticAvoider::`scalar deleting destructor', vtable sim 0.71)
 // sub_14121d2f0: IMovementQueryStaticAvoider scalar deleting dtor (vtbl store, base dtor, optional delete of 8-byte object)
-IMovementQueryStaticAvoider* IMovementQueryStaticAvoider::DeletingDtor(char flags /* src: GUESS (medium) bit0 = free memory */) {
+IMovementQueryStaticAvoider* IMovementQueryStaticAvoider::DeletingDtor(unsigned int flags /* src: GUESS (medium) bit0 = free memory */) {
     SKD_FN(14121d2f0);
     *((void**)this) = IMovementQueryStaticAvoider_vftable;
     IMovementInterface_dtor_15fa0(this);  // src: GUESS (low)

@@ -484,7 +484,7 @@ void BoundItemEffect::ClearTargetImpl() {
 }
 
 // sub_1405c3fb0  name: BoundItemEffect::~BoundItemEffect  // src: COMMONLIB (vtable slot 0x13: virtual ~BoundItemEffect())
-BoundItemEffect* BoundItemEffect::DeletingDtor(char flag) {
+BoundItemEffect* BoundItemEffect::DeletingDtor(unsigned int flag) {
     SKD_FN(1405c3fb0);
     (*(void**)this) = BoundItemEffect_vftable;
     (*(void**)&static_cast<BSTEventSinkT<ActorInventoryEvent>&>(*this)) = BoundItemEffect_vftable_BSTEventSink;

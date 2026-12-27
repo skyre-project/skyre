@@ -326,7 +326,7 @@ int BSSkyShaderProperty::ForEachTexture(void* arVisitor /* name src: FO4_PDB */)
 }
 
 // sub_141553840  name: BSSkyShaderProperty::~BSSkyShaderProperty  // src: COMMONLIB (vtable slot 0x0: ~BSSkyShaderProperty() override)
-BSSkyShaderProperty* BSSkyShaderProperty::DeletingDtor(char freeFlag /* src: GUESS (medium) */) {
+BSSkyShaderProperty* BSSkyShaderProperty::DeletingDtor(unsigned int freeFlag /* src: GUESS (medium) */) {
     SKD_FN(141553840);
     // install this class's vtable first
     (*(void**)this) = BSSkyShaderProperty_vftable;

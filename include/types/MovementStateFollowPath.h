@@ -62,7 +62,7 @@ struct MovementStateFollowPath : public MovementAgent, public IMovementState {
     SKD_METHOD float GetDistanceToPathTarget();         // sub_141234530
     SKD_METHOD float GetTargetHeightOffset();           // sub_141234700
     SKD_METHOD void DoGetMovementRotation(Opaque_1412347a0_outAngles__p* outAngles__p);  // sub_1412347a0
-    SKD_METHOD MovementStateFollowPath* DeletingDtor(char flags /* src: GUESS (high) */);       // sub_141234a80
+    SKD_METHOD MovementStateFollowPath* DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_141234a80
     SKD_METHOD void Destruct();                         // sub_141234020
     SKD_METHOD long long MakeActorXform(Struct_141233d50* target /* src: GUESS (low) */); // sub_141234a10
     SKD_METHOD void DoGetNumericID_141234230();         // sub_141234230

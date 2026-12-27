@@ -67,7 +67,7 @@ char ArrowReleaseHandler::executeHandler(Actor* actor /* src: GUESS (medium) */)
 
 // sub_1407d3970  name: ArrowReleaseHandler::~ArrowReleaseHandler  // src: GUESS (confidence: medium) (slot 0 of ArrowReleaseHandler vtable; flag bit0 frees 0x10-byte object; resets vptr to IHandlerFunctor)
 // Scalar deleting destructor: sets vptr to IHandlerFunctor<Actor,BSFixedStringCI> vftable, frees (sized 0x10) if flag bit0 set, returns this.
-ArrowReleaseHandler* ArrowReleaseHandler::DeletingDtor(char flags /* src: GUESS (medium) */) {
+ArrowReleaseHandler* ArrowReleaseHandler::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1407d3970);
     (*(void**)(this)) = IHandlerFunctor_Actor_BSFixedStringCI_vftable;
     // bit 0 requests freeing the object (sized delete, 0x10 bytes)

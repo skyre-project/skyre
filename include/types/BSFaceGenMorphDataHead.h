@@ -73,7 +73,7 @@ struct BSFaceGenMorphDataHead : public BSFaceGenMorphData {
     SKD_METHOD BSFaceGenMorphDataHead* Construct(char* morphSrc /* src: GUESS (medium) */);           // sub_140437ed0
     SKD_METHOD void* Destruct();                        // sub_1404382f0
     SKD_METHOD long long* GetDynamicMorph(long long key /* src: GUESS (medium) */, long long* cmp /* src: GUESS (medium) */);   // sub_140438730
-    SKD_METHOD BSFaceGenMorphDataHead* DeletingDtor(char flags /* src: GUESS (medium) free-memory bit of the deleting dtor */);       // sub_140438fc0
+    SKD_METHOD BSFaceGenMorphDataHead* DeletingDtor(unsigned int flags /* src: GUESS (medium) free-memory bit of the deleting dtor */);       // sub_140438fc0
     SKD_METHOD void ApplyMorph(int kind /* src: GUESS (high) */, unsigned idx /* src: GUESS (high) */, BSDynamicTriShape* p /* src: GUESS (medium) */, float f /* src: GUESS (medium) */);    // sub_140438370
     SKD_METHOD bool ApplyDynamicMorph(Struct_140ef51b0* key /* src: GUESS (medium) */, BSDynamicTriShape* value /* src: GUESS (low) */, float scale /* src: GUESS (low) */, char useAlt /* src: GUESS (medium) */); // sub_1404384a0
     SKD_METHOD long long HasMatchingEntry(Struct_140ef51b0* cmp /* src: GUESS (low) */); // sub_140438550

@@ -368,7 +368,7 @@ NiPSysRotationModifier* NiPSysRotationModifier::Construct_140fb8f90() {
 
 // sub_140fb9080  name: NiPSysRotationModifier::`scalar deleting destructor'  // src: LE_MAP (??_GNiPSysRotationModifier@@UAEPAXI@Z, API3 amb_w1 Haiku 5.5 pick c1 (vtinherit, matcher candidates, single-name LE address; class precision on held-out truth 588/588 with truth among candidates, 625/625 counting CommonLib-vs-LE naming differences); was: NiPSysRotationModifier::~NiPSysRotationModifier (src: FNV_XBOX_PDB))
 // sub_140fb9080: scalar deleting destructor (base dtor, then sized delete of 0x50 bytes if flag bit 0 set); returns this.
-NiPSysRotationModifier* NiPSysRotationModifier::DeletingDtor(char flags) {
+NiPSysRotationModifier* NiPSysRotationModifier::DeletingDtor(unsigned int flags) {
     SKD_FN(140fb9080);
     this->Destruct();
     if ((flags & 1) != 0)

@@ -35,7 +35,7 @@ struct BSAwardsSystemUtility {
     // flat union member was: const BSAwardsSystemUtility_vtbl* vtbl;       // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BSAwardsSystemUtility* DeletingDtor(char deleteFlags /* src: GUESS (high) */);       // sub_14159f180
+    SKD_METHOD BSAwardsSystemUtility* DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */);       // sub_14159f180
 };
 
 static_assert(sizeof(BSAwardsSystemUtility) == 0x8, "BSAwardsSystemUtility layout");

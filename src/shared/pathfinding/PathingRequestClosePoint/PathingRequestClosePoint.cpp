@@ -156,7 +156,7 @@ long long PathingRequestClosePoint::Read(PathingStreamLoadGame* arStream /* name
 
 // sub_1404f2580  name: PathingRequestClosePoint::~PathingRequestClosePoint  // src: GUESS (confidence: high) (tears down the +0x100 subobject, runs base cleanup, and frees 0x140 bytes when flag bit0 is set scal)
 // sub_1404f2580: teardown of object at this (+0x100 sub-object, base cleanup, optional sized free when flag bit0 set); returns this
-PathingRequestClosePoint* PathingRequestClosePoint::DeletingDtor(unsigned char flags /* src: GUESS (high) */) {
+PathingRequestClosePoint* PathingRequestClosePoint::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(1404f2580);
     BSPathingLocation_dtor_b6ab0(&this->minDistLoc[0]);
     PathingRequest_dtor(this);

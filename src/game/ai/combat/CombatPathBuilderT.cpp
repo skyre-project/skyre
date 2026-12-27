@@ -121,7 +121,7 @@ void* CombatPathBuilderT::CreateSearch_CombatPathBuilderStandard_CombatPathingGo
 
 // sub_140894a40  name: CombatPathBuilderT<CombatPathBuilderStandard,CombatPathingGoalPolicyFlank,CombatPathingSearchPolicyFlank>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IPathBuilder; the LE vtable of the class has the same number of slots and this function there; 4 of 4 other sourced functions in this slot have the name)
 // Scalar deleting destructor for the object at a1 (array-dtor +0x90, member +0x50, base, optional free).
-CombatPathBuilderT* CombatPathBuilderT::DeletingDtor_CombatPathBuilderStandard_CombatPathingGoalPolicyFlank(char flags /* src: GUESS (medium) */) {
+CombatPathBuilderT* CombatPathBuilderT::DeletingDtor_CombatPathBuilderStandard_CombatPathingGoalPolicyFlank(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140894a40);
     CRT_EHVectorDestructorIterator(((Struct_140894a40_this*)this)->unk90, 0x88, 2, (void (*)(void*))CombatRayCastPath_dtor);  // src: GUESS (low)
     BSPathingLocation_dtor_b6ab0(((Struct_140894a40_this*)this)->unk50);  // src: GUESS (low)

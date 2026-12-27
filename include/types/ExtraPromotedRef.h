@@ -35,7 +35,7 @@ struct ExtraPromotedRef : public BSExtraData {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD ExtraPromotedRef* Construct();           // sub_14017b380
-    SKD_METHOD ExtraPromotedRef* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_14017d670
+    SKD_METHOD ExtraPromotedRef* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_14017d670
     SKD_METHOD void RemoveOwner(TESForm* item /* src: GUESS (medium) */);   // sub_140188fd0
     SKD_METHOD bool sub_140188c70(TESForm* item /* src: GUESS (medium) */); // sub_140188c70
     SKD_METHOD void sub_140188e00(TESForm* item /* src: GUESS (medium) */); // sub_140188e00

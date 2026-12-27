@@ -48,7 +48,7 @@ struct BSPCGamepadDeviceHandler : public BSIInputDevice {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void* Destruct();                        // sub_140e11e70
     SKD_METHOD void** InitializeDelegate();             // sub_140e12020
-    SKD_METHOD BSPCGamepadDeviceHandler* DeletingDtor(char flags /* src: GUESS (high) */);       // sub_140e12390
+    SKD_METHOD BSPCGamepadDeviceHandler* DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_140e12390
     SKD_METHOD unsigned int GetMappingKey_140e11f70(void* mapping__p); // sub_140e11f70
     SKD_METHOD bool GetKeyCodeFromID_140e11f90(int id, unsigned int* keyCode); // sub_140e11f90
     SKD_METHOD long long Shutdown_140e11fd0();          // sub_140e11fd0

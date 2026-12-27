@@ -39,7 +39,7 @@ struct Precipitation {
     SKD_METHOD __int64 Destruct();                      // sub_14040ee10
     SKD_METHOD void SetupMask();                        // sub_14040f530
     SKD_METHOD __int64 RenderMask(void* transformBlock /* src: GUESS (medium) written at +0xED0..+0xF00 */); // sub_14040f6f0
-    SKD_METHOD Precipitation* DeletingDtor(char freeFlags /* src: GUESS (medium) */);       // sub_1404102d0
+    SKD_METHOD Precipitation* DeletingDtor(unsigned int freeFlags /* src: GUESS (medium) */);       // sub_1404102d0
     SKD_METHOD void Update(float a2 /* src: GUESS (low) */); // sub_14040eed0
     SKD_METHOD void FlushAll();                         // sub_14040f3c0
     SKD_METHOD void UpdateProjection(Opaque_14040f890_camHolder__p* camHolder__p); // sub_14040f890

@@ -15,7 +15,7 @@ struct SynchronizedMapIterator {
     virtual ~SynchronizedMapIterator();          // slot 000 (no vtable struct)
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD void* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_140fc4810
+    SKD_METHOD void* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140fc4810
 };
 
 static_assert(sizeof(SynchronizedMapIterator) == 0x8, "SynchronizedMapIterator layout");

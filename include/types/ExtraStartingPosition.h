@@ -37,7 +37,7 @@ struct ExtraStartingPosition : public BSExtraData {
     BGSLocation* location;                    // 28
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD ExtraStartingPosition* DeletingDtor(char flags /* src: GUESS (high) */);       // sub_14017dbf0
+    SKD_METHOD ExtraStartingPosition* DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_14017dbf0
     SKD_METHOD ExtraStartingPosition* Construct(TESObjectREFR* src /* src: GUESS (medium) */);           // sub_140181250
     SKD_METHOD unsigned int IsNotEqual_1401812d0(BSExtraData* rhs); // sub_1401812d0
 };

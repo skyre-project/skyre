@@ -321,7 +321,7 @@ NiPSysAirFieldModifier* NiPSysAirFieldModifier::Construct_140fa5750() {
 
 // sub_140fa5ed0  name: NiPSysAirFieldModifier::~NiPSysAirFieldModifier  // src: FNV_XBOX_PDB (vtable slot 0x0 of NiPSysAirFieldModifier, by order between named slots)
 // sub_140fa5ed0: scalar deleting dtor (base dtor, then sized free of 0x88 bytes if flag bit 0 set), returns this
-NiPSysAirFieldModifier* NiPSysAirFieldModifier::DeletingDtor(char flags /* src: GUESS (medium) */) {
+NiPSysAirFieldModifier* NiPSysAirFieldModifier::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140fa5ed0);
     this->Destruct();
     // bit 0 of flags requests the sized delete of the 0x88-byte object

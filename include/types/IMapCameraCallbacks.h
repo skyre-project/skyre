@@ -27,7 +27,7 @@ struct IMapCameraCallbacks {
     // flat union member was: const IMapCameraCallbacks_vtbl* vtbl;         // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD IMapCameraCallbacks* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_140997210
+    SKD_METHOD IMapCameraCallbacks* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140997210
 };
 
 static_assert(sizeof(IMapCameraCallbacks) == 0x8, "IMapCameraCallbacks layout");

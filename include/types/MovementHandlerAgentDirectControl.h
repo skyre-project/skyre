@@ -63,7 +63,7 @@ struct MovementHandlerAgentDirectControl : public MovementHandlerAgent {
     SKD_METHOD MovementHandlerAgentDirectControl* Construct_1407a2900();           // sub_1407a2900
     SKD_METHOD void RefreshCachedAgentState();          // sub_1407a2a70
     SKD_METHOD void UpdateSmallDelta(Struct_1407a2bc0* io /* src: GUESS (medium) */);        // sub_1407a2bc0
-    SKD_METHOD MovementHandlerAgentDirectControl* DeletingDtor(char freeMemory /* src: GUESS (medium) */);       // sub_1407a3750
+    SKD_METHOD MovementHandlerAgentDirectControl* DeletingDtor(unsigned int freeMemory /* src: GUESS (medium) */);       // sub_1407a3750
     SKD_METHOD void SetMovementDirection(unsigned int* point /* src: GUESS (medium) */); // sub_1407a2ec0
     SKD_METHOD void SetRotationSpeed(uint32_t* vec /* src: GUESS (medium) vec3 source */); // sub_1407a2fa0
     SKD_METHOD void RegisterWithController_1407a2a40(unsigned long long b); // sub_1407a2a40

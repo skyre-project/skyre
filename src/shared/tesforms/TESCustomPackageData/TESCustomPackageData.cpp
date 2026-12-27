@@ -694,7 +694,7 @@ void TESCustomPackageData::CreateEscortFollowerPackage(char* sourceRef /* src: G
 }
 
 // sub_14049fec0  name: TESCustomPackageData::~TESCustomPackageData  // src: COMMONLIB (vtable slot 0x0: ~TESCustomPackageData() override)
-TESCustomPackageData* TESCustomPackageData::DeletingDtor(char deleteFlags /* src: GUESS (high) */) {
+TESCustomPackageData* TESCustomPackageData::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(14049fec0);
     // no template parent: the procedure tree is released below
     bool noTemplateParent = this->templateParent == nullptr;  // src: GUESS (medium)

@@ -25,7 +25,7 @@ struct IPathBuilder {
     // flat union member was: const IPathBuilder_vtbl* vtbl;                // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD IPathBuilder* DeletingDtor(char flags /* src: GUESS (low) */);       // sub_1408e3980
+    SKD_METHOD IPathBuilder* DeletingDtor(unsigned int flags /* src: GUESS (low) */);       // sub_1408e3980
 };
 
 static_assert(sizeof(IPathBuilder) == 0x8, "IPathBuilder layout");

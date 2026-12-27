@@ -8,7 +8,7 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 
 // sub_1411d2bd0  name: IMovementHandlerAgent::`scalar deleting destructor'  // src: FO4_PDB (IMovementHandlerAgent::`scalar deleting destructor', vtable sim 0.74)
 // sub_1411d2bd0: call sub_141215fc0(a1); if (a2 & 1) sub_1415a743c(a1, 8); return a1.
-IMovementHandlerAgent* IMovementHandlerAgent::DeletingDtor(char flags /* src: GUESS (low) */) {
+IMovementHandlerAgent* IMovementHandlerAgent::DeletingDtor(unsigned int flags /* src: GUESS (low) */) {
     SKD_FN(1411d2bd0);
     IPipelineStageInterface_dtor(this);
     if (flags & 1)

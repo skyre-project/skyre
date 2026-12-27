@@ -436,7 +436,7 @@ struct Struct_140188c40_rhs {
 
 // sub_14017c1e0  name: ExtraAliasInstanceArray::~ExtraAliasInstanceArray  // src: COMMONLIB (vtable slot 0x0: virtual ~ExtraAliasInstanceArray())
 // sub_14017c1e0: calls sub_140187560, conditionally calls sub_1415a743c(self, 0x30), returns self.
-ExtraAliasInstanceArray* ExtraAliasInstanceArray::DeletingDtor(char flag) {
+ExtraAliasInstanceArray* ExtraAliasInstanceArray::DeletingDtor(unsigned int flag) {
     SKD_FN(14017c1e0);
     this->Destruct();
     if ((flag & 1) != 0)

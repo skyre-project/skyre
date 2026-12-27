@@ -16,7 +16,7 @@ TESIcon* TESIcon::Construct() {
 
 // sub_1401e85f0  name: TESIcon::~TESIcon  // src: COMMONLIB (vtable slot 0x0: ~TESIcon() override)
 // sub_1401e85f0: scalar deleting destructor wrapper (dtor, then sized delete if flag bit 0 set); returns this.
-TESIcon* TESIcon::DeletingDtor(char deleteFlags /* src: GUESS (high) */) {
+TESIcon* TESIcon::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(1401e85f0);
     this->Destruct();
     // bit 0 requests sized delete of the object

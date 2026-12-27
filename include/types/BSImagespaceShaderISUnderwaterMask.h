@@ -50,7 +50,7 @@ struct BSImagespaceShaderISUnderwaterMask : public BSImagespaceShader {
     // flat union member was: const BSImagespaceShaderISUnderwaterMask_vtbl* vtbl; // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BSImagespaceShaderISUnderwaterMask* DeletingDtor(char freeFlag /* src: GUESS (low) */);       // sub_1415091d0
+    SKD_METHOD BSImagespaceShaderISUnderwaterMask* DeletingDtor(unsigned int freeFlag /* src: GUESS (low) */);       // sub_1415091d0
 };
 
 static_assert(sizeof(BSImagespaceShaderISUnderwaterMask) == 0x1A8, "BSImagespaceShaderISUnderwaterMask layout");

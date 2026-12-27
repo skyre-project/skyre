@@ -59,7 +59,7 @@ extern "C" void dtor_140575960(void* p);
 
 // sub_140904a30  name: FxResponseArgs<1>::`scalar deleting destructor'  // src: LE_MAP (??_G?$FxResponseArgs@$00@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$FxResponseArgs@$00)
 // sub_140904a30: FxResponseArgsBase-style ctor (2x0x18 array at +8, vtable at +0), optional delete when a2&1; returns this.
-FxResponseArgs* FxResponseArgs::DeletingDtor_140904a30(char deleteFlag /* src: GUESS (medium) */) {
+FxResponseArgs* FxResponseArgs::DeletingDtor_140904a30(unsigned int deleteFlag /* src: GUESS (medium) */) {
     SKD_FN(140904a30);
     FxResponseArgs* self /* src: GUESS (medium) */ = this;
     Struct_140904a30_selfBytes* selfBytes = (Struct_140904a30_selfBytes*)self;  // src: GUESS (medium) byte view for field offsets
@@ -76,7 +76,7 @@ FxResponseArgs* FxResponseArgs::DeletingDtor_140904a30(char deleteFlag /* src: G
 
 // sub_140904a90  name: FxResponseArgs<2>::`scalar deleting destructor'  // src: LE_MAP (??_G?$FxResponseArgs@$01@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$FxResponseArgs@$01)
 // FxResponseArgsBase-style ctor: vector-construct at +8, set vptr, optional scalar delete (size 0x58).
-void* FxResponseArgs::DeletingDtor_140904a90(char freeSelf /* src: GUESS (medium) */) {
+void* FxResponseArgs::DeletingDtor_140904a90(unsigned int freeSelf /* src: GUESS (medium) */) {
     SKD_FN(140904a90);
     FxResponseArgs* self /* src: GUESS (high) */ = this;
     try {
@@ -94,7 +94,7 @@ void* FxResponseArgs::DeletingDtor_140904a90(char freeSelf /* src: GUESS (medium
 
 // sub_140904af0  name: FxResponseArgs<4>::`scalar deleting destructor'  // src: LE_MAP (??_G?$FxResponseArgs@$03@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$FxResponseArgs@$03)
 // FxResponseArgsBase scalar deleting dtor: array ctor at +8, vptr set, optional free (size 0x88).
-void* FxResponseArgs::DeletingDtor_140904af0(unsigned char deleteFlags /* src: GUESS (medium) */) {
+void* FxResponseArgs::DeletingDtor_140904af0(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(140904af0);
     FxResponseArgs* self = this;
     // destroy the 5 GFxValue elements (0x18 bytes each) at +8 via GFxValue::Release
@@ -108,7 +108,7 @@ void* FxResponseArgs::DeletingDtor_140904af0(unsigned char deleteFlags /* src: G
 
 // sub_140904b50  name: FxResponseArgs<0>::`scalar deleting destructor'  // src: LE_MAP (??_G?$FxResponseArgs@$0A@@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$FxResponseArgs@$0A@)
 // Ctor for FxResponseArgsBase-style object: init 1-elem array at +8, set vtable, optional sized delete when flags&1.
-void* FxResponseArgs::DeletingDtor_140904b50(char flags /* src: GUESS (medium) */) {
+void* FxResponseArgs::DeletingDtor_140904b50(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140904b50);
     FxResponseArgs* self /* src: GUESS (high) */ = this;
     try {
@@ -124,7 +124,7 @@ void* FxResponseArgs::DeletingDtor_140904b50(char flags /* src: GUESS (medium) *
 
 // sub_14094ca60  name: FxResponseArgs<3>::`scalar deleting destructor'  // src: LE_MAP (??_G?$FxResponseArgs@$02@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$FxResponseArgs@$02)
 // sub_14094ca60: FxResponseArgsBase-style scalar deleting ctor/dtor; array at +8, vftable at +0, optional sized delete (0x70).
-void* FxResponseArgs::DeletingDtor_14094ca60(char flags /* src: GUESS (medium) */) {
+void* FxResponseArgs::DeletingDtor_14094ca60(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14094ca60);
     FxResponseArgs* self /* src: GUESS (medium) */ = this;
     try {
@@ -158,7 +158,7 @@ void* FxResponseArgs::DeletingDtor_1409506e0(int flags /* src: GUESS (low) */) {
 }
 
 // sub_14095e370  name: FxResponseArgs<15>::`scalar deleting destructor'  // src: GUESS (confidence: high) (by vtable slot: slot 0x0 of FxResponseArgsBase; 10 of 10 other sourced functions in this slot have the name)
-void* FxResponseArgs::DeletingDtor_14095e370(char flags /* src: GUESS (medium) */) {
+void* FxResponseArgs::DeletingDtor_14095e370(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14095e370);
     FxResponseArgs* self /* src: GUESS (high) */ = this;
     try {
@@ -174,7 +174,7 @@ void* FxResponseArgs::DeletingDtor_14095e370(char flags /* src: GUESS (medium) *
 
 // sub_140983670  name: FxResponseArgs<8>::`scalar deleting destructor'  // src: GUESS (confidence: high) (by vtable slot: slot 0x0 of FxResponseArgsBase; 10 of 10 other sourced functions in this slot have the name)
 // Scalar deleting destructor: clears the array at +8, resets the vtable, and frees the object when bit 0 of freeFlag is set.
-FxResponseArgs* FxResponseArgs::DeletingDtor_140983670(char freeFlag /* src: GUESS (medium) */) {
+FxResponseArgs* FxResponseArgs::DeletingDtor_140983670(unsigned int freeFlag /* src: GUESS (medium) */) {
     SKD_FN(140983670);
     Struct_140983670_self* self /* src: GUESS (high) */ = (Struct_140983670_self*)this;
     CRT_EHVectorDestructorIterator(&self->unk08, 0x18, 9, GFxValue_Release);  // src: GUESS (low)
@@ -186,7 +186,7 @@ FxResponseArgs* FxResponseArgs::DeletingDtor_140983670(char freeFlag /* src: GUE
 
 // sub_1409836d0  name: FxResponseArgs<13>::`scalar deleting destructor'  // src: LE_MAP (??_G?$FxResponseArgs@$0N@@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$FxResponseArgs@$0N@)
 // FxResponseArgsBase scalar deleting dtor: vector-dtor array at +8, vtable, optional sized delete(0x160)
-void* FxResponseArgs::DeletingDtor_1409836d0(char deleteFlags /* src: GUESS (medium) */) {
+void* FxResponseArgs::DeletingDtor_1409836d0(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(1409836d0);
     Struct_1409836d0_base* base = (Struct_1409836d0_base*)this;  // src: GUESS (medium)
     try {
@@ -204,7 +204,7 @@ void* FxResponseArgs::DeletingDtor_1409836d0(char deleteFlags /* src: GUESS (med
 
 // sub_1409a3120  name: FxResponseArgs<5>::`scalar deleting destructor'  // src: LE_MAP (??_G?$FxResponseArgs@$04@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$FxResponseArgs@$04)
 // FxResponseArgsBase ctor (array member at +8, optional sized delete when flag bit0 set)
-void* FxResponseArgs::DeletingDtor_1409a3120(char flags /* src: GUESS (medium) */) {
+void* FxResponseArgs::DeletingDtor_1409a3120(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1409a3120);
     FxResponseArgs* self /* src: GUESS (high) */ = this;
     try {

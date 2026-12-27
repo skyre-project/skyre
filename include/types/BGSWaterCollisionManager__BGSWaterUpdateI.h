@@ -44,7 +44,7 @@ struct BGSWaterCollisionManager__BGSWaterUpdateI {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BGSWaterCollisionManager__BGSWaterUpdateI* BGSWaterCollisionManager(); // sub_1402f7af0
-    SKD_METHOD BGSWaterCollisionManager__BGSWaterUpdateI* Destruct_1402f8e60(char flags /* src: GUESS (medium) */); // sub_1402f8e60
+    SKD_METHOD BGSWaterCollisionManager__BGSWaterUpdateI* Destruct_1402f8e60(unsigned int flags /* src: GUESS (medium) */); // sub_1402f8e60
     SKD_METHOD void Destruct_140524ee0();               // sub_140524ee0
     SKD_METHOD void SetDisabledInternal(char set /* src: GUESS (medium) */); // sub_140525010
     SKD_METHOD void RemoveNodeFromList();               // sub_140525040

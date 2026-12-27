@@ -36,7 +36,7 @@ struct ExtraCanTalkToPlayer : public BSExtraData {
     uint32_t pad14;                           // 14  std::uint32_t
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD ExtraCanTalkToPlayer* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_14017c3d0
+    SKD_METHOD ExtraCanTalkToPlayer* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_14017c3d0
 };
 
 static_assert(sizeof(ExtraCanTalkToPlayer) == 0x18, "ExtraCanTalkToPlayer layout");

@@ -270,7 +270,7 @@ __forceinline unsigned long long ObjKey(void* o) {
 }
 
 // sub_140960c20  name: MenuOpenHandler::~MenuOpenHandler  // src: COMMONLIB (vtable slot 0x0: ~MenuOpenHandler() override)
-MenuOpenHandler* MenuOpenHandler::DeletingDtor(char flags /* src: GUESS (medium) */) {
+MenuOpenHandler* MenuOpenHandler::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140960c20);
     *(void**)this = MenuEventHandler_vftable;
     if ((flags & 1) != 0)

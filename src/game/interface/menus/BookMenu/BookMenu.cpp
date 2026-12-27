@@ -671,7 +671,7 @@ char BookMenu::SetupAnimEventSinks(long long* animGraphRef /* src: GUESS (medium
 
 // sub_140908a10  name: BookMenu::~BookMenu  // src: COMMONLIB (vtable slot 0x0: ~BookMenu() override)
 // Conditional dispatch on flags (bit0 gates, bit2 selects vtable +0x60 vs sub_141177a80(a1,0xA8)); returns a1.
-BookMenu* BookMenu::DeletingDtor(char flags /* src: GUESS (medium) */) {
+BookMenu* BookMenu::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140908a10);
     this->Destruct();
     if (flags & 1) {

@@ -31,7 +31,7 @@ struct ExtraIgnoredBySandbox : public BSExtraData {
     // flat union member was: const ExtraIgnoredBySandbox_vtbl* vtbl;       // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD void* DeletingDtor(char flags /* src: GUESS (high) */);       // sub_14017cd90
+    SKD_METHOD void* DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_14017cd90
 };
 
 static_assert(sizeof(ExtraIgnoredBySandbox) == 0x10, "ExtraIgnoredBySandbox layout");

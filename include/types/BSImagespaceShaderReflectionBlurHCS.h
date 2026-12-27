@@ -51,7 +51,7 @@ struct BSImagespaceShaderReflectionBlurHCS : public BSImagespaceShader {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BSImagespaceShaderReflectionBlurHCS* Construct();           // sub_141504a70
-    SKD_METHOD BSImagespaceShaderReflectionBlurHCS* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_141509690
+    SKD_METHOD BSImagespaceShaderReflectionBlurHCS* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_141509690
     SKD_METHOD const char** GetShaderMacros(const char** defines /* src: GUESS (medium) */); // sub_14150b0a0
 };
 

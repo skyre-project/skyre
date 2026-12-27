@@ -205,7 +205,7 @@ bool StatsNode::SetupAnimEventSinks(void* animGraphRef__p /* src: GUESS (high) *
 }
 
 // sub_140983870  name: StatsNode::~StatsNode  // src: COMMONLIB (vtable slot 0x0: ~StatsNode() override)
-StatsNode* StatsNode::DeletingDtor(char freeFlags /* src: GUESS (low) */) {
+StatsNode* StatsNode::DeletingDtor(unsigned int freeFlags /* src: GUESS (low) */) {
     SKD_FN(140983870);
     // reset vtables to this class's before releasing members
     (*(void**)this) = StatsNode_vftable;

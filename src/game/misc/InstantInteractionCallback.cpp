@@ -56,7 +56,7 @@ void InstantInteractionCallback::DoAnimationSetLoadedCallback(unsigned int idx /
 
 // sub_14071d1d0  name: InstantInteractionCallback::`scalar deleting destructor'  // src: LE_MAP (??_GInstantInteractionCallback@@UAEPAXI@Z, matched by vtable slot 0x0 of InstantInteractionCallback)
 // sub_14071d1d0: scalar deleting dtor for IAnimationSetCallbackFunctor (member dtor at +0x18, vptr, optional sized free)
-void* InstantInteractionCallback::DeletingDtor(char a2) {
+void* InstantInteractionCallback::DeletingDtor(unsigned int a2) {
     SKD_FN(14071d1d0);
     Struct_14071d1d0_p* p = (Struct_14071d1d0_p*)this;
     BSFixedString_Release(&p->unk18);

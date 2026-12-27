@@ -124,7 +124,7 @@ void TESFollowPackageData::LoadGame(BGSLoadGameBuffer* loadBuffer /* src: GUESS 
 }
 
 // sub_1404a1000  name: TESFollowPackageData::`scalar deleting destructor'  // src: LE_MAP (??_GTESFollowPackageData@@UAEPAXI@Z, matched by vtable slot 0x0 of TESFollowPackageData)
-TESFollowPackageData* TESFollowPackageData::DeletingDtor(char deleteFlags /* src: GUESS (high) */) {
+TESFollowPackageData* TESFollowPackageData::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(1404a1000);
     (*(void**)this) = TESFollowPackageData_vftable;
     PackageLocation* member = this->startLocation;  // src: GUESS (medium) (object at +8, released below)

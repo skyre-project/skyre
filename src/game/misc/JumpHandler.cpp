@@ -39,7 +39,7 @@ extern "C" UserEvents* DAT_1432048d0;
 
 // sub_1407b1b90  name: JumpHandler::~JumpHandler  // src: COMMONLIB (vtable slot 0x0: ~JumpHandler() override)
 // PlayerInputHandler scalar deleting destructor (sub_1407b1b90)
-JumpHandler* JumpHandler::DeletingDtor(char deleteFlags /* src: GUESS (medium) */) {
+JumpHandler* JumpHandler::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(1407b1b90);
     *(void**)this = PlayerInputHandler_vftable;
     // bit 0 requests the memory be freed (scalar deleting destructor)

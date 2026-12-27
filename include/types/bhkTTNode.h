@@ -17,7 +17,7 @@ struct bhkTTNode {
     virtual ~bhkTTNode();                        // slot 000 (no vtable struct)
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD unsigned long long* DeletingDtor(char flags /* src: GUESS (high) */);       // sub_1403f7860
+    SKD_METHOD unsigned long long* DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_1403f7860
 };
 
 static_assert(sizeof(bhkTTNode) == 0x8, "bhkTTNode layout");

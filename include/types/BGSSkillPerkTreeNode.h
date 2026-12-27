@@ -48,7 +48,7 @@ struct BGSSkillPerkTreeNode {
     SKD_METHOD unsigned WalkDependencyGraph(Struct_140446550* walker /* src: GUESS (high) */); // sub_140446550
     SKD_METHOD unsigned int TraverseTree(Struct_1404466b0* set /* src: GUESS (low) */); // sub_1404466b0
     SKD_METHOD BGSSkillPerkTreeNode* Construct(int id /* src: GUESS (medium) */, ActorValueInfo* owner /* src: GUESS (medium) */);           // sub_140446920
-    SKD_METHOD BGSSkillPerkTreeNode* DeletingDtor(char a2);       // sub_140446e50
+    SKD_METHOD BGSSkillPerkTreeNode* DeletingDtor(unsigned int a2);       // sub_140446e50
     SKD_METHOD void Destruct();                         // sub_140645320
     SKD_METHOD void LinkChildren(Struct_140645710* formArray /* src: GUESS (low) */); // sub_140645710
     SKD_METHOD BGSPerk* InitItem(TESForm* form /* src: GUESS (high) */);              // sub_140645aa0

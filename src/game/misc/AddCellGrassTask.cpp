@@ -77,7 +77,7 @@ void AddCellGrassTask::CreateGrassLoadTaskForCell() {
 
 // sub_1401b4530  name: AddCellGrassTask::~AddCellGrassTask  // src: COMMONLIB (vtable slot 0x0: ~AddCellGrassTask() override)
 // sub_1401b4530: call sub_140fc79a0(self); if (flag & 1) sub_1415a743c(self, 0x50); return self. (src: GUESS (low))
-void* AddCellGrassTask::DeletingDtor(char flags /* src: GUESS (medium) */) {
+void* AddCellGrassTask::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1401b4530);
     AddCellGrassTask* self /* src: GUESS (high) */ = this;
     QueuedFile_dtor_c79a0(self);  // src: GUESS (low)

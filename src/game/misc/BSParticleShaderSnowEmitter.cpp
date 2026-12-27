@@ -8,7 +8,7 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 
 // sub_1402a0c20  name: BSParticleShaderSnowEmitter::~BSParticleShaderSnowEmitter  // src: COMMONLIB (vtable slot 0x0: ~BSParticleShaderSnowEmitter() override)
 // sub_1402a0c20: calls sub_1415355b0, then if (a2 & 1) calls sub_1415a743c(a1, 0xfe0); returns a1.
-void* BSParticleShaderSnowEmitter::DeletingDtor(char flags /* src: GUESS (medium) */) {
+void* BSParticleShaderSnowEmitter::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1402a0c20);
     NiRefObject* self /* src: GUESS (high) */ = (NiRefObject*)this;
     BSParticleShaderEmitter_dtor_355b0((BSParticleShaderEmitter*)self);  // src: GUESS (low)

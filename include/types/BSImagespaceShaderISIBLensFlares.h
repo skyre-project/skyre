@@ -51,7 +51,7 @@ struct BSImagespaceShaderISIBLensFlares : public BSImagespaceShader {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BSImagespaceShaderISIBLensFlares* Construct();           // sub_1414fdae0
-    SKD_METHOD BSImagespaceShaderISIBLensFlares* DeletingDtor(char freeMemory /* src: GUESS (medium) */);       // sub_141508a90
+    SKD_METHOD BSImagespaceShaderISIBLensFlares* DeletingDtor(unsigned int freeMemory /* src: GUESS (medium) */);       // sub_141508a90
 };
 
 static_assert(sizeof(BSImagespaceShaderISIBLensFlares) == 0x1A8, "BSImagespaceShaderISIBLensFlares layout");

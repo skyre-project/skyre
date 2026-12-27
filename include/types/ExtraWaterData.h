@@ -36,7 +36,7 @@ struct ExtraWaterData : public BSExtraData {
     void* currentArray;                       // 20  BSCurrent::ActionArray*
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD void* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_14017de30
+    SKD_METHOD void* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_14017de30
     SKD_METHOD void** Destruct();                       // sub_14018c3a0
     SKD_METHOD char IsNotEqual_14018c420(BSExtraData* rhs /* src: GUESS (high) */); // sub_14018c420
 };

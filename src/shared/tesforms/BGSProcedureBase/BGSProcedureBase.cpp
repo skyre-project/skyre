@@ -362,7 +362,7 @@ void BGSProcedureBase::Destruct() {
 }
 
 // sub_14045ce60  name: BGSProcedureBase::`scalar deleting destructor'  // src: LE_MAP (??_GBGSProcedureBase@@UAEPAXI@Z, matched by vtable slot 0x0 of BGSProcedureBase)
-BGSProcedureBase* BGSProcedureBase::DeletingDtor(char flags /* src: GUESS (medium) */) {
+BGSProcedureBase* BGSProcedureBase::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14045ce60);
     this->Destruct();
     if ((flags & 1) != 0)

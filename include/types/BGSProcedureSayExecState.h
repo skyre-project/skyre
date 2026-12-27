@@ -41,7 +41,7 @@ struct BGSProcedureSayExecState : public BGSTypedItem {
     uint8_t beganSpeaking[8];                 // 08  std::uint8_t [0x8]  // src: FO4_PDB (confidence: high) BGSProcedureSayExecState::bBeganSpeaking (the one byte written by SaveGame in both games)
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BGSProcedureSayExecState* DeletingDtor(char flag /* src: GUESS (low) */);       // sub_140458e70
+    SKD_METHOD BGSProcedureSayExecState* DeletingDtor(unsigned int flag /* src: GUESS (low) */);       // sub_140458e70
     SKD_METHOD long long SaveGame(char* buffer /* src: GUESS (medium) */);      // sub_140483490
 };
 

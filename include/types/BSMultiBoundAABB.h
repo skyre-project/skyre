@@ -124,7 +124,7 @@ struct BSMultiBoundAABB : public BSMultiBoundShape {
     uint32_t pad3C;                           // 3C  std::uint32_t
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BSMultiBoundAABB* DeletingDtor(char flags /* src: GUESS (high) (deleting-dtor flag bit 0 = free) */);       // sub_140213ab0
+    SKD_METHOD BSMultiBoundAABB* DeletingDtor(unsigned int flags /* src: GUESS (high) (deleting-dtor flag bit 0 = free) */);       // sub_140213ab0
     SKD_METHOD BSMultiBoundAABB* Construct_140fcea20(); // sub_140fcea20
     SKD_METHOD unsigned CheckBound(float* aTargetBound /* name src: FO4_PDB */);           // sub_140fceba0
     SKD_METHOD int CheckBound_140fcecc0(BSMultiBound* aTargetBound /* name src: FO4_PDB */); // sub_140fcecc0

@@ -36,7 +36,7 @@ struct ConsoleData : public IUIMessageData {
     uint32_t pad2C;                           // 2C  std::uint32_t
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD ConsoleData* DeletingDtor(char flags /* src: GUESS (high) */);       // sub_14098d520
+    SKD_METHOD ConsoleData* DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_14098d520
     SKD_METHOD void* Destruct();                        // sub_14098dc90
 };
 

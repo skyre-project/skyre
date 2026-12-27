@@ -73,7 +73,7 @@ long long LockEffect::Start_1405c9e10() {
 
 // sub_1405c9f10  name: LockEffect::~LockEffect  // src: COMMONLIB (vtable slot 0x13: virtual ~LockEffect())
 // Scalar deleting dtor: base dtor, conditional sized free (size 0x90), returns this.
-LockEffect* LockEffect::DeletingDtor(char flags) {
+LockEffect* LockEffect::DeletingDtor(unsigned int flags) {
     SKD_FN(1405c9f10);
     this->Destruct_1405bccd0();
     if ((flags & 1) != 0)

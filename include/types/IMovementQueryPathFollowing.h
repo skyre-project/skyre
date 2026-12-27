@@ -67,7 +67,7 @@ struct IMovementQueryPathFollowing : public IMovementInterface {
     // flat union member was: const IMovementQueryPathFollowing_vtbl* vtbl; // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD IMovementQueryPathFollowing* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_1411d2cd0
+    SKD_METHOD IMovementQueryPathFollowing* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1411d2cd0
 };
 
 static_assert(sizeof(IMovementQueryPathFollowing) == 0x8, "IMovementQueryPathFollowing layout");

@@ -7,7 +7,7 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 extern "C" char DAT_14192fa38[];
 
 // sub_1407a1fe0  name: BSPathingStreamWrite::`scalar deleting destructor'  // src: FO4_PDB (BSPathingStreamWrite::`scalar deleting destructor', vtable sim 0.73)
-BSPathingStreamWrite* BSPathingStreamWrite::DeletingDtor(char flags /* src: GUESS (medium) */) {
+BSPathingStreamWrite* BSPathingStreamWrite::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1407a1fe0);
     // Store the vtable pointer at offset 0.
     *(void**)this = BSPathingStreamWrite_vftable;

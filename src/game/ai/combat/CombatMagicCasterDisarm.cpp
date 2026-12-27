@@ -241,7 +241,7 @@ void CombatMagicCasterDisarm::NotifyStopCast(CombatController* apCombatControlle
 
 // sub_14083efd0  name: CombatMagicCasterDisarm::~CombatMagicCasterDisarm  // src: COMMONLIB (vtable slot 0x0: ~CombatMagicCasterDisarm() override)
 // sub_14083efd0: CombatMagicCaster scalar deleting dtor (vptr set, release +0x10 ctrl block, base dtor, optional sized delete 0x20)
-CombatMagicCasterDisarm* CombatMagicCasterDisarm::DeletingDtor(char flags) {
+CombatMagicCasterDisarm* CombatMagicCasterDisarm::DeletingDtor(unsigned int flags) {
     SKD_FN(14083efd0);
     *(void**)this = CombatMagicCaster_vftable;
     volatile CombatInventoryItemMagic* ctrlBlock = this->inventoryItem;  // src: GUESS (medium) (refcounted block at +0x10, released below)

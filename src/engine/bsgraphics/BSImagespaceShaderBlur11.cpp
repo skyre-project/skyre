@@ -45,7 +45,7 @@ BSImagespaceShaderBlur11* BSImagespaceShaderBlur11::Construct() {
 
 // sub_141507d40  name: BSImagespaceShaderBlur11::`scalar deleting destructor'  // src: FO4_PDB (BSImagespaceShaderBlur11::`scalar deleting destructor', vtinherit sim 0.74)
 // sub_141507d40: deleting destructor thunk; runs base dtor, frees object (size 0x1a8) when bit0 of flags set, returns this.
-BSImagespaceShaderBlur11* BSImagespaceShaderBlur11::DeletingDtor(char flags /* src: GUESS (high) */) {
+BSImagespaceShaderBlur11* BSImagespaceShaderBlur11::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(141507d40);
     this->Destruct_1415647f0();
     if ((flags & 1) != 0)

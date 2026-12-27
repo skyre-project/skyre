@@ -23,7 +23,7 @@ struct BSLimbIKModifierCastInfo {
     // flat union member was: const BSLimbIKModifierCastInfo_vtbl* vtbl;    // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BSLimbIKModifierCastInfo* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_140baf170
+    SKD_METHOD BSLimbIKModifierCastInfo* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140baf170
 };
 
 static_assert(sizeof(BSLimbIKModifierCastInfo) == 0x8, "BSLimbIKModifierCastInfo layout");

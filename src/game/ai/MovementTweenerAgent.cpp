@@ -44,7 +44,7 @@ void MovementTweenerAgent::Destruct() {
 
 // sub_141232e30  name: MovementTweenerAgent::~MovementTweenerAgent  // src: GUESS (confidence: high) (resets vtables, tears down subobject, conditionally frees 0x20-byte block via bit 0)
 // MovementTweenerAgent scalar deleting dtor (sub_141232e30)
-MovementTweenerAgent* MovementTweenerAgent::DeletingDtor(char deleteFlags /* src: GUESS (medium) */) {
+MovementTweenerAgent* MovementTweenerAgent::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(141232e30);
     (*(void**)this) = MovementTweenerAgent_vftable;
     void** subobject = &this->__vftable_IMovementTweenerAgent_;  // src: GUESS (low) member block at offset 0x18

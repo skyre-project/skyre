@@ -51,7 +51,7 @@ struct BSImagespaceShaderISDownsample : public BSImagespaceShader {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BSImagespaceShaderISDownsample* Construct();                     // sub_1414fcf90
-    SKD_METHOD BSImagespaceShaderISDownsample* DeletingDtor(char flags /* src: GUESS (medium) */);                 // sub_141508950
+    SKD_METHOD BSImagespaceShaderISDownsample* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);                 // sub_141508950
     SKD_METHOD void* GetShaderMacros_14150a6b0(void** out /* src: GUESS (medium) */); // sub_14150a6b0
 };
 

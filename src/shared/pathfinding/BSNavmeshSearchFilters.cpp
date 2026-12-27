@@ -432,7 +432,7 @@ unsigned char BSNavmeshSearchFilters::CanCrossEdge(char* arTraversalData /* name
 
 // sub_1411ff560  name: BSNavmeshSearchFilters::~BSNavmeshSearchFilters  // src: GUESS (confidence: high) (scalar deleting dtor pattern; resets vftable, releases members, frees 0x1c0-byte object when bit 0 s)
 // Scalar deleting dtor for INavmeshSearchFilterSet-derived object (size 0x1c0); frees self when a2&1.
-long long BSNavmeshSearchFilters::DeletingDtor(char freeMemory /* src: GUESS (high) */) {
+long long BSNavmeshSearchFilters::DeletingDtor(unsigned int freeMemory /* src: GUESS (high) */) {
     SKD_FN(1411ff560);
     sub_1404ee980(&this->avoidNodeFilterAvoidNodes, (long long*)this->avoidNodeFilterAvoidNodes);
     char* ownerPtr = (char*)&this->triangleCostStorage;  // src: GUESS (low) slot address, replaced by pointer value when triangleCostCapacity >= 0

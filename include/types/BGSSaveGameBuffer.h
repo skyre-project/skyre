@@ -43,7 +43,7 @@ struct BGSSaveGameBuffer {
     SKD_METHOD void WriteEntryTable();                  // sub_14061dda0
     SKD_METHOD void Destruct();                         // sub_140639920
     SKD_METHOD void SaveDataEndian(const void* src /* src: GUESS (medium) */, unsigned n /* src: GUESS (medium) */); // sub_140639f00
-    SKD_METHOD BGSSaveGameBuffer* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_14063a250
+    SKD_METHOD BGSSaveGameBuffer* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_14063a250
     SKD_METHOD void SaveFormID(unsigned* handle /* src: GUESS (medium) */, unsigned flags /* src: GUESS (low) */);     // sub_14064c5d0
     SKD_METHOD long long sub_14078bf40(Opaque_14078bf40_container__p* container__p /* src: GUESS (low) */); // sub_14078bf40
     SKD_METHOD void* sub_1407d9c60();                   // sub_1407d9c60

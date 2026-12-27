@@ -60,7 +60,7 @@ void NiMorphData::ReplaceMorphTargets(void* keys /* src: GUESS (medium) */, unsi
 }
 
 // sub_140f81fb0  name: NiMorphData::`scalar deleting destructor'  // src: LE_MAP (??_GNiMorphData@@UAEPAXI@Z, matched by vtable slot 0x0 of NiMorphData; was: NiMorphData::~NiMorphData (src: FNV_XBOX_PDB))
-NiMorphData* NiMorphData::DeletingDtor(char flags /* src: GUESS (high) */) {
+NiMorphData* NiMorphData::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(140f81fb0);
     (*(void**)this) = NiMorphData_vftable;
     char* arr = (char*)this->morphTargets;  // src: GUESS (high)

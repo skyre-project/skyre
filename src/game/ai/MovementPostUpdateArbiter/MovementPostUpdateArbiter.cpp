@@ -233,7 +233,7 @@ void MovementPostUpdateArbiter::GetPredictedLocation(float* dst /* src: GUESS (l
 
 // sub_14121c1c0  name: MovementPostUpdateArbiter::~MovementPostUpdateArbiter  // src: GUESS (confidence: high) (resets vtables, releases unk58 via vslot 0x20, deletes self when a2&1)
 // MovementPostUpdateArbiter ctor/dtor body (scalar deleting variant), sub_14121c1c0
-MovementPostUpdateArbiter* MovementPostUpdateArbiter::DeletingDtor(char freeSelf /* src: GUESS (medium) */) {
+MovementPostUpdateArbiter* MovementPostUpdateArbiter::DeletingDtor(unsigned int freeSelf /* src: GUESS (medium) */) {
     SKD_FN(14121c1c0);
     (*(void**)this) = MovementPostUpdateArbiter_vftable;
     (*(void**)&static_cast<IMovementQueryDeltas&>(*this)) = MovementPostUpdateArbiter_vftable_IMovementQueryDeltas;

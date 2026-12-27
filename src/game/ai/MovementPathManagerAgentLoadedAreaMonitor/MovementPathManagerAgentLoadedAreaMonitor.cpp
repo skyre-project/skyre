@@ -269,7 +269,7 @@ long long MovementPathManagerAgentLoadedAreaMonitor::ClearPath() {
 
 // sub_141227a70  name: MovementPathManagerAgentLoadedAreaMonitor::~MovementPathManagerAgentLoadedAreaMonitor  // src: GUESS (confidence: high) (resets vtables, releases refcounted member at +0x28, calls base dtor, conditionally frees self scala)
 // Scalar deleting dtor for MovementPathManagerAgentLoadedAreaMonitor: resets vptrs, releases refcounted member at +0x28, base dtor, optional free.
-MovementPathManagerAgentLoadedAreaMonitor* MovementPathManagerAgentLoadedAreaMonitor::DeletingDtor(char freeSelf /* src: GUESS (medium) */) {
+MovementPathManagerAgentLoadedAreaMonitor* MovementPathManagerAgentLoadedAreaMonitor::DeletingDtor(unsigned int freeSelf /* src: GUESS (medium) */) {
     SKD_FN(141227a70);
     volatile long* refCount = (volatile long*)this->unk28;  // src: GUESS (medium) +0x28 is not in the header
     (*(void**)this) = MovementPathManagerAgentLoadedAreaMonitor_vftable;

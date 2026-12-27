@@ -29,7 +29,7 @@ struct BowDrawnHandler : public IHandlerFunctor {
     // flat union member was: const BowDrawnHandler_vtbl* vtbl;             // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BowDrawnHandler* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_1407d3a90
+    SKD_METHOD BowDrawnHandler* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1407d3a90
 };
 
 static_assert(sizeof(BowDrawnHandler) == 0x10, "BowDrawnHandler layout");

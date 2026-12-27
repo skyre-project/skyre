@@ -307,7 +307,7 @@ BSGeometry* NiPoint3Interpolator::GetSequenceInterpolator(float startTime /* src
 }
 
 // sub_140f852a0  name: NiPoint3Interpolator::`scalar deleting destructor'  // src: LE_MAP (??_GNiPoint3Interpolator@@UAEPAXI@Z, matched by vtable slot 0x0 of NiPoint3Interpolator; was: NiPoint3Interpolator::~NiPoint3Interpolator (src: FNV_XBOX_PDB))
-NiPoint3Interpolator* NiPoint3Interpolator::DeletingDtor(char a2) {
+NiPoint3Interpolator* NiPoint3Interpolator::DeletingDtor(unsigned int a2) {
     SKD_FN(140f852a0);
     NiPosData* p = this->point3Data;
     if (p && _InterlockedExchangeAdd((volatile long*)(&p->_refCount), -1) == 1)

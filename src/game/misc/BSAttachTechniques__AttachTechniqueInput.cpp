@@ -50,7 +50,7 @@ void BSAttachTechniques__AttachTechniqueInput::SetAttachedArt(volatile long* new
 
 // sub_1405c2a40  name: BSAttachTechniques::AttachTechniqueInput::`scalar deleting destructor'  // src: LE_MAP (??_GAttachTechniqueInput@BSAttachTechniques@@UAEPAXI@Z, matched by vtable slot 0x0 of BSAttachTechniques::AttachTechniqueInput)
 // sub_1405c2a40: calls sub_140fe0170(this); if (a2 & 1) sub_1415a743c(this, 0x20); returns this
-BSAttachTechniques__AttachTechniqueInput* BSAttachTechniques__AttachTechniqueInput::Destruct_1405c2a40(char freeFlag /* src: GUESS (medium) */) {
+BSAttachTechniques__AttachTechniqueInput* BSAttachTechniques__AttachTechniqueInput::Destruct_1405c2a40(unsigned int freeFlag /* src: GUESS (medium) */) {
     SKD_FN(1405c2a40);
     this->Destruct_140fe0170();
     if ((freeFlag & 1) != 0)

@@ -149,7 +149,7 @@ struct ReferenceEffect : public BSTempEffect {
     SKD_METHOD void* Destruct();                        // sub_1405db120
     SKD_METHOD unsigned int Update_1405db4e0(float deltaTime /* src: GUESS (medium) */); // sub_1405db4e0
     SKD_METHOD long long LoadGame_1405db910(BGSLoadGameBuffer* buf); // sub_1405db910
-    SKD_METHOD ReferenceEffect* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_1405dbd90
+    SKD_METHOD ReferenceEffect* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1405dbd90
     SKD_METHOD void ClearController();                  // sub_1405dbd00
     static SKD_METHOD void InstantiateHitEffects(ReferenceEffectController* self_1405db1a0, void* list__p); // sub_1405db1a0
     static SKD_METHOD void InitializeTransientHitEffect(BSTempEffect* self, float lifetime /* src: GUESS (high) */, unsigned char set /* src: GUESS (medium) */); // sub_1405db480

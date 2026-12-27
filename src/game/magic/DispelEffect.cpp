@@ -82,7 +82,7 @@ void DispelEffect::Start() {
 
 // sub_1405c67e0  name: DispelEffect::~DispelEffect  // src: COMMONLIB (vtable slot 0x13: virtual ~DispelEffect())
 // Scalar deleting destructor: run dtor, optionally free 0x90-byte object, return this.
-DispelEffect* DispelEffect::DeletingDtor(char flags /* src: GUESS (high) */) {
+DispelEffect* DispelEffect::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(1405c67e0);
     this->Destruct_1405bccd0();
     // bit 0 set: the caller asked for the object to be freed (0x90 bytes)

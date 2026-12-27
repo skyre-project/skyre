@@ -37,7 +37,7 @@ long long SumHostileEffectsFunctor::operator()(char* source__p /* src: GUESS (lo
 }
 
 // sub_1406dac60  name: SumHostileEffectsFunctor::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of MagicItemTraversalFunctor; the LE vtable of the class has the same number of slots and this function there; 14 of 14 other sourced functions in this slot have the name)
-SumHostileEffectsFunctor* SumHostileEffectsFunctor::DeletingDtor(char flags /* src: GUESS (high) */) {
+SumHostileEffectsFunctor* SumHostileEffectsFunctor::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(1406dac60);
     *(void**)this = MagicItemTraversalFunctor_vftable;
     if ((flags & 1) != 0)

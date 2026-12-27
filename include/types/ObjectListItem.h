@@ -72,7 +72,7 @@ struct ObjectListItem : public IAITarget {
     SKD_METHOD ObjectListItem* Construct();             // sub_1404511d0
     SKD_METHOD void SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (medium) */); // sub_140451420
     SKD_METHOD void LoadBuffer(BGSLoadGameBuffer* apLoadGameBuffer /* name src: FO4_PDB */); // sub_140451520
-    SKD_METHOD ObjectListItem* DeletingDtor(char flags /* src: GUESS (medium) */);        // sub_1404532a0
+    SKD_METHOD ObjectListItem* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);        // sub_1404532a0
     SKD_METHOD bool operator==(ObjectListItem* other /* src: GUESS (medium) */); // sub_1404512e0
     SKD_METHOD unsigned int IsValidTarget_140451100();  // sub_140451100
     SKD_METHOD unsigned int GetCount_140451160();       // sub_140451160

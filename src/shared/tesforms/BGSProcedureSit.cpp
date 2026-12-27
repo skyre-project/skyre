@@ -404,7 +404,7 @@ __int64 BGSProcedureSit::Process(__int64* arContext /* name src: FO4_PDB */) {
 
 // sub_140487bd0  name: BGSProcedureSit::`scalar deleting destructor'  // src: LE_MAP (??_GBGSProcedureSit@@UAEPAXI@Z, matched by vtable slot 0x0 of BGSProcedureSit)
 // sub_140487bd0: BGSProcedureSit scalar deleting dtor (vptr set, base dtor, optional sized free 0x38)
-BGSProcedureSit* BGSProcedureSit::DeletingDtor(char flags /* src: GUESS (high) */) {
+BGSProcedureSit* BGSProcedureSit::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(140487bd0);
     *((void**)this) = BGSProcedureSit_vftable;
     this->Destruct();

@@ -18,7 +18,7 @@ char NPCDetachHandler::executeHandler(TESObjectREFR* detachTarget /* src: GUESS 
 
 // sub_1407d43f0  name: NPCDetachHandler::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IHandlerFunctor<Actor,BSFixedStringCI>; the LE vtable of the class has the same number of slots and this function there; 21 of 21 other sourced functions in this slot have the name)
 // sub_1407d43f0: scalar deleting dtor - set vptr, conditional sized delete(this, 0x10), return this
-NPCDetachHandler* NPCDetachHandler::DeletingDtor(char flags /* src: GUESS (medium) */) {
+NPCDetachHandler* NPCDetachHandler::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1407d43f0);
     *((void**)this) = IHandlerFunctor_Actor_BSFixedStringCI_vftable;
     // bit 0 of flags requests freeing the object (sized delete of 0x10 bytes)

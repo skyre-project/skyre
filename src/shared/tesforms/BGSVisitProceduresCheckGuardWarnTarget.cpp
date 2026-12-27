@@ -23,7 +23,7 @@ void BGSVisitProceduresCheckGuardWarnTarget::Visit(IProcedure* visitor /* src: F
 
 // sub_140496650  name: BGSVisitProceduresCheckGuardWarnTarget::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IVisitProcedures; the LE vtable of the class has the same number of slots and this function there; 4 of 4 other sourced functions in this slot have the name)
 // IVisitProcedures scalar deleting dtor: set vptr, optionally sized-free (0x18), return this
-BGSVisitProceduresCheckGuardWarnTarget* BGSVisitProceduresCheckGuardWarnTarget::DeletingDtor(char flags /* src: GUESS (medium) */) {
+BGSVisitProceduresCheckGuardWarnTarget* BGSVisitProceduresCheckGuardWarnTarget::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140496650);
     // Bit 0 of flags requests freeing the object (sized delete, 0x18 bytes).
     *(void**)this = IVisitProcedures_vftable;

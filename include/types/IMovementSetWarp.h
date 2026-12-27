@@ -33,7 +33,7 @@ struct IMovementSetWarp : public IMovementInterface {
     // flat union member was: const IMovementSetWarp_vtbl* vtbl;            // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD IMovementSetWarp* DeletingDtor(char flags /* src: GUESS (high) */);       // sub_1407aa830
+    SKD_METHOD IMovementSetWarp* DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_1407aa830
 };
 
 static_assert(sizeof(IMovementSetWarp) == 0x8, "IMovementSetWarp layout");

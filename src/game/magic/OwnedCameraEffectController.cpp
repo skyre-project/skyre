@@ -82,7 +82,7 @@ extern "C" char DAT_1420dbd58[];
 extern "C" char DAT_1420dbd30[];
 
 // sub_1402f8fc0  name: OwnedCameraEffectController::`scalar deleting destructor'  // src: LE_MAP (??_GOwnedCameraEffectController@@UAEPAXI@Z, matched by vtable slot 0x0 of OwnedCameraEffectController)
-OwnedCameraEffectController* OwnedCameraEffectController::DeletingDtor(char flags /* src: GUESS (medium) */) {
+OwnedCameraEffectController* OwnedCameraEffectController::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1402f8fc0);
     NiRefObject* refObj = (NiRefObject*)this->attachRootOverride;  // src: GUESS (medium) (refcounted member at +0x28)
     if (refObj && _InterlockedExchangeAdd((volatile long*)&refObj->_refCount, 0xFFFFFFFF) == 1)

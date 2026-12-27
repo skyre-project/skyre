@@ -7,7 +7,7 @@ extern "C" char DAT_1418eec28[];
 
 // sub_140575ad0  name: IMessageBoxCallback::~IMessageBoxCallback  // src: COMMONLIB (vtable slot 0x0: virtual ~IMessageBoxCallback() = default)
 // sub_140575ad0: IMessageBoxCallback scalar deleting dtor (vtable store, conditional free of 0x10 bytes)
-IMessageBoxCallback* IMessageBoxCallback::DeletingDtor(char flags /* src: GUESS (high) */) {
+IMessageBoxCallback* IMessageBoxCallback::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(140575ad0);
     *(char**)this = IMessageBoxCallback_vftable;
     // bit 0 of flags is the deleting-destructor flag: free the 0x10-byte object

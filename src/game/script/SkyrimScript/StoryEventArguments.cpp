@@ -1383,7 +1383,7 @@ char StoryEventArguments::sub_1409d4cc0(void* out__p) {
 }
 
 // sub_1409d4e20  name: SkyrimScript::`anonymous namespace'::StoryEventArguments<SkyrimScript::`anonymous namespace'::ActorValueStoryEventArgConverter,SkyrimScript::A0x946ba6a1::EmptyStoryEventArgConverter,SkyrimScript::A0x946ba6a1::EmptyStoryEventArgConverter,SkyrimScript::A0x946ba6a1::EmptyStoryEventArgConverter,SkyrimScript::A0x946ba6a1::EmptyStoryEventArgConverter,SkyrimScript::A0x946ba6a1::EmptyStoryEventArgConverter>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of BSScript::IFunctionArguments; the LE vtable of the class has the same number of slots and this function there; 2 of 2 other sourced functions in this slot have the name)
-StoryEventArguments* StoryEventArguments::DeletingDtor_ActorValueStoryEventArgConverter(char flags /* src: GUESS (high) */) {
+StoryEventArguments* StoryEventArguments::DeletingDtor_ActorValueStoryEventArgConverter(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(1409d4e20);
     BSScript_IFunctionArguments_dtor((void**)this);  // src: GUESS (low)
     if ((flags & 1) != 0)
@@ -1393,7 +1393,7 @@ StoryEventArguments* StoryEventArguments::DeletingDtor_ActorValueStoryEventArgCo
 
 // sub_1409d4e60  name: SkyrimScript::`anonymous namespace'::StoryEventArguments<SkyrimScript::`anonymous namespace'::FormStoryEventArgConverter,SkyrimScript::A0x946ba6a1::EmptyStoryEventArgConverter,SkyrimScript::A0x946ba6a1::EmptyStoryEventArgConverter,SkyrimScript::A0x946ba6a1::EmptyStoryEventArgConverter,SkyrimScript::A0x946ba6a1::EmptyStoryEventArgConverter,SkyrimScript::A0x946ba6a1::EmptyStoryEventArgConverter>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of BSScript::IFunctionArguments; the LE vtable of the class has the same number of slots and this function there; 2 of 2 other sourced functions in this slot have the name)
 // sub_1409d4e60: call sub_141496cd0(a1); if (a2 & 1) call sub_1415a743c(a1, 0x30); return a1.
-StoryEventArguments* StoryEventArguments::DeletingDtor_FormStoryEventArgConverter(char flags /* src: GUESS (low) */) {
+StoryEventArguments* StoryEventArguments::DeletingDtor_FormStoryEventArgConverter(unsigned int flags /* src: GUESS (low) */) {
     SKD_FN(1409d4e60);
     BSScript_IFunctionArguments_dtor((void**)this);  // src: GUESS (low)
     // bit 0 of flags selects the extra call with argument 0x30
@@ -1404,7 +1404,7 @@ StoryEventArguments* StoryEventArguments::DeletingDtor_FormStoryEventArgConverte
 
 // sub_1409d4ea0  name: SkyrimScript::`anonymous namespace'::StoryEventArguments<SkyrimScript::`anonymous namespace'::KeywordStoryEventArgConverter,SkyrimScript::A0x946ba6a1::LocationStoryEventArgConverter,SkyrimScript::A0x946ba6a1::RefStoryEventArgConverter,SkyrimScript::A0x946ba6a1::RefStoryEventArgConverter,SkyrimScript::A0x946ba6a1::UIntStoryEventArgConverter,SkyrimScript::A0x946ba6a1::UIntStoryEventArgConverter>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of BSScript::IFunctionArguments; the LE vtable of the class has the same number of slots and this function there; 2 of 2 other sourced functions in this slot have the name)
 // sub_1409d4ea0: calls sub_141496cd0(a1); if (a2 & 1) sub_1415a743c(a1, 0x38); returns a1.
-StoryEventArguments* StoryEventArguments::DeletingDtor_KeywordStoryEventArgConverter(char flags /* src: GUESS (low) */) {
+StoryEventArguments* StoryEventArguments::DeletingDtor_KeywordStoryEventArgConverter(unsigned int flags /* src: GUESS (low) */) {
     SKD_FN(1409d4ea0);
     BSScript_IFunctionArguments_dtor((void**)this);  // src: GUESS (low)
     if (flags & 1)
@@ -1413,7 +1413,7 @@ StoryEventArguments* StoryEventArguments::DeletingDtor_KeywordStoryEventArgConve
 }
 
 // sub_1409d4ee0  name: SkyrimScript::`anonymous namespace'::StoryEventArguments<SkyrimScript::`anonymous namespace'::LocationStoryEventArgConverter,SkyrimScript::A0x946ba6a1::FormStoryEventArgConverter,SkyrimScript::A0x946ba6a1::EmptyStoryEventArgConverter,SkyrimScript::A0x946ba6a1::EmptyStoryEventArgConverter,SkyrimScript::A0x946ba6a1::EmptyStoryEventArgConverter,SkyrimScript::A0x946ba6a1::EmptyStoryEventArgConverter>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of BSScript::IFunctionArguments; the LE vtable of the class has the same number of slots and this function there; 2 of 2 other sourced functions in this slot have the name)
-StoryEventArguments* StoryEventArguments::DeletingDtor_1409d4ee0(char deleteFlags /* src: GUESS (medium) */) {
+StoryEventArguments* StoryEventArguments::DeletingDtor_1409d4ee0(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(1409d4ee0);
     BSScript_IFunctionArguments_dtor((void**)this);  // src: GUESS (low)
     if ((deleteFlags & 1) != 0)
@@ -1423,7 +1423,7 @@ StoryEventArguments* StoryEventArguments::DeletingDtor_1409d4ee0(char deleteFlag
 
 // sub_1409d4f20  name: SkyrimScript::`anonymous namespace'::StoryEventArguments<SkyrimScript::`anonymous namespace'::LocationStoryEventArgConverter,SkyrimScript::A0x946ba6a1::FormStoryEventArgConverter,SkyrimScript::A0x946ba6a1::UIntStoryEventArgConverter,SkyrimScript::A0x946ba6a1::UIntStoryEventArgConverter,SkyrimScript::A0x946ba6a1::EmptyStoryEventArgConverter,SkyrimScript::A0x946ba6a1::EmptyStoryEventArgConverter>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of BSScript::IFunctionArguments; the LE vtable of the class has the same number of slots and this function there; 2 of 2 other sourced functions in this slot have the name)
 // sub_1409d4f20: call sub_141496cd0(a1); if (a2 & 1) sub_1415a743c(a1, 0x38); return a1
-StoryEventArguments* StoryEventArguments::DeletingDtor_1409d4f20(char flags /* src: GUESS (low) */) {
+StoryEventArguments* StoryEventArguments::DeletingDtor_1409d4f20(unsigned int flags /* src: GUESS (low) */) {
     SKD_FN(1409d4f20);
     BSScript_IFunctionArguments_dtor((void**)this);  // src: GUESS (low)
     if (flags & 1)
@@ -1433,7 +1433,7 @@ StoryEventArguments* StoryEventArguments::DeletingDtor_1409d4f20(char flags /* s
 
 // sub_1409d4f60  name: SkyrimScript::`anonymous namespace'::StoryEventArguments<SkyrimScript::`anonymous namespace'::LocationStoryEventArgConverter,SkyrimScript::A0x946ba6a1::RefStoryEventArgConverter,SkyrimScript::A0x946ba6a1::RefStoryEventArgConverter,SkyrimScript::A0x946ba6a1::EmptyStoryEventArgConverter,SkyrimScript::A0x946ba6a1::EmptyStoryEventArgConverter,SkyrimScript::A0x946ba6a1::EmptyStoryEventArgConverter>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of BSScript::IFunctionArguments; the LE vtable of the class has the same number of slots and this function there; 2 of 2 other sourced functions in this slot have the name)
 // sub_1409d4f60: calls sub_141496cd0(a1); if (a2 & 1) sub_1415a743c(a1, 0x30); returns a1.
-StoryEventArguments* StoryEventArguments::DeletingDtor_1409d4f60(char releaseFlag /* src: GUESS (low) */) {
+StoryEventArguments* StoryEventArguments::DeletingDtor_1409d4f60(unsigned int releaseFlag /* src: GUESS (low) */) {
     SKD_FN(1409d4f60);
     BSScript_IFunctionArguments_dtor((void**)this);  // src: GUESS (low)
     if ((releaseFlag & 1) != 0)
@@ -1443,7 +1443,7 @@ StoryEventArguments* StoryEventArguments::DeletingDtor_1409d4f60(char releaseFla
 
 // sub_1409d4fa0  name: SkyrimScript::`anonymous namespace'::StoryEventArguments<SkyrimScript::`anonymous namespace'::LocationStoryEventArgConverter,SkyrimScript::A0x946ba6a1::RefStoryEventArgConverter,SkyrimScript::A0x946ba6a1::EmptyStoryEventArgConverter,SkyrimScript::A0x946ba6a1::EmptyStoryEventArgConverter,SkyrimScript::A0x946ba6a1::EmptyStoryEventArgConverter,SkyrimScript::A0x946ba6a1::EmptyStoryEventArgConverter>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of BSScript::IFunctionArguments; the LE vtable of the class has the same number of slots and this function there; 2 of 2 other sourced functions in this slot have the name)
 // sub_1409d4fa0: call sub_141496cd0(a1); if (a2 & 1) sub_1415a743c(a1, 0x30); return a1.
-StoryEventArguments* StoryEventArguments::DeletingDtor_1409d4fa0(char flags /* src: GUESS (low) */) {
+StoryEventArguments* StoryEventArguments::DeletingDtor_1409d4fa0(unsigned int flags /* src: GUESS (low) */) {
     SKD_FN(1409d4fa0);
     BSScript_IFunctionArguments_dtor((void**)this);  // src: GUESS (low)
     // only bit 0 of flags is tested
@@ -1454,7 +1454,7 @@ StoryEventArguments* StoryEventArguments::DeletingDtor_1409d4fa0(char flags /* s
 
 // sub_1409d4fe0  name: SkyrimScript::`anonymous namespace'::StoryEventArguments<SkyrimScript::`anonymous namespace'::RefStoryEventArgConverter,SkyrimScript::A0x946ba6a1::RefStoryEventArgConverter,SkyrimScript::A0x946ba6a1::EmptyStoryEventArgConverter,SkyrimScript::A0x946ba6a1::EmptyStoryEventArgConverter,SkyrimScript::A0x946ba6a1::EmptyStoryEventArgConverter,SkyrimScript::A0x946ba6a1::EmptyStoryEventArgConverter>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of BSScript::IFunctionArguments; the LE vtable of the class has the same number of slots and this function there; 2 of 2 other sourced functions in this slot have the name)
 // sub_1409d4fe0: call sub_141496cd0(this); if (flag & 1) sub_1415a743c(this, 0x30); return this.
-StoryEventArguments* StoryEventArguments::DeletingDtor_1409d4fe0(char flags /* src: GUESS (medium) */) {
+StoryEventArguments* StoryEventArguments::DeletingDtor_1409d4fe0(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1409d4fe0);
     BSScript_IFunctionArguments_dtor((void**)this);  // src: GUESS (low)
     if ((flags & 1) != 0)
@@ -1464,7 +1464,7 @@ StoryEventArguments* StoryEventArguments::DeletingDtor_1409d4fe0(char flags /* s
 
 // sub_1409d5020  name: SkyrimScript::`anonymous namespace'::StoryEventArguments<SkyrimScript::`anonymous namespace'::RefStoryEventArgConverter,SkyrimScript::A0x946ba6a1::RefStoryEventArgConverter,SkyrimScript::A0x946ba6a1::FormStoryEventArgConverter,SkyrimScript::A0x946ba6a1::UIntStoryEventArgConverter,SkyrimScript::A0x946ba6a1::UIntStoryEventArgConverter,SkyrimScript::A0x946ba6a1::EmptyStoryEventArgConverter>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of BSScript::IFunctionArguments; the LE vtable of the class has the same number of slots and this function there; 2 of 2 other sourced functions in this slot have the name)
 // Calls sub_141496cd0(this); if (flag & 1) sub_1415a743c(this, 0x38); returns this.
-StoryEventArguments* StoryEventArguments::DeletingDtor_1409d5020(char flags /* src: GUESS (low) */) {
+StoryEventArguments* StoryEventArguments::DeletingDtor_1409d5020(unsigned int flags /* src: GUESS (low) */) {
     SKD_FN(1409d5020);
     BSScript_IFunctionArguments_dtor((void**)this);  // src: GUESS (low)
     if ((flags & 1) != 0)
@@ -1474,7 +1474,7 @@ StoryEventArguments* StoryEventArguments::DeletingDtor_1409d5020(char flags /* s
 
 // sub_1409d5060  name: SkyrimScript::`anonymous namespace'::StoryEventArguments<SkyrimScript::`anonymous namespace'::RefStoryEventArgConverter,SkyrimScript::A0x946ba6a1::RefStoryEventArgConverter,SkyrimScript::A0x946ba6a1::FormStoryEventArgConverter,SkyrimScript::A0x946ba6a1::UIntStoryEventArgConverter,SkyrimScript::A0x946ba6a1::EmptyStoryEventArgConverter,SkyrimScript::A0x946ba6a1::EmptyStoryEventArgConverter>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of BSScript::IFunctionArguments; the LE vtable of the class has the same number of slots and this function there; 2 of 2 other sourced functions in this slot have the name)
 // sub_1409d5060: call sub_141496cd0(this); if (flags & 1) sub_1415a743c(); return this.
-StoryEventArguments* StoryEventArguments::DeletingDtor_1409d5060(char flags /* src: GUESS (medium) */) {
+StoryEventArguments* StoryEventArguments::DeletingDtor_1409d5060(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1409d5060);
     BSScript_IFunctionArguments_dtor((void**)this);  // src: GUESS (low)
     // bit 0 of flags requests the follow-up call
@@ -1485,7 +1485,7 @@ StoryEventArguments* StoryEventArguments::DeletingDtor_1409d5060(char flags /* s
 
 // sub_1409d50a0  name: SkyrimScript::`anonymous namespace'::StoryEventArguments<SkyrimScript::`anonymous namespace'::RefStoryEventArgConverter,SkyrimScript::A0x946ba6a1::RefStoryEventArgConverter,SkyrimScript::A0x946ba6a1::LocationStoryEventArgConverter,SkyrimScript::A0x946ba6a1::EmptyStoryEventArgConverter,SkyrimScript::A0x946ba6a1::EmptyStoryEventArgConverter,SkyrimScript::A0x946ba6a1::EmptyStoryEventArgConverter>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of BSScript::IFunctionArguments; the LE vtable of the class has the same number of slots and this function there; 2 of 2 other sourced functions in this slot have the name)
 // sub_1409d50a0: calls sub_141496cd0(a1); if (a2 & 1) sub_1415a743c(a1, 0x30); returns a1.
-StoryEventArguments* StoryEventArguments::DeletingDtor_1409d50a0(char flags /* src: GUESS (low) */) {
+StoryEventArguments* StoryEventArguments::DeletingDtor_1409d50a0(unsigned int flags /* src: GUESS (low) */) {
     SKD_FN(1409d50a0);
     BSScript_IFunctionArguments_dtor((void**)this);  // src: GUESS (low)
     // bit 0 of flags requests the extra call with 0x30
@@ -1496,7 +1496,7 @@ StoryEventArguments* StoryEventArguments::DeletingDtor_1409d50a0(char flags /* s
 
 // sub_1409d50e0  name: SkyrimScript::`anonymous namespace'::StoryEventArguments<SkyrimScript::`anonymous namespace'::RefStoryEventArgConverter,SkyrimScript::A0x946ba6a1::RefStoryEventArgConverter,SkyrimScript::A0x946ba6a1::LocationStoryEventArgConverter,SkyrimScript::A0x946ba6a1::FormStoryEventArgConverter,SkyrimScript::A0x946ba6a1::EmptyStoryEventArgConverter,SkyrimScript::A0x946ba6a1::EmptyStoryEventArgConverter>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of BSScript::IFunctionArguments; the LE vtable of the class has the same number of slots and this function there; 2 of 2 other sourced functions in this slot have the name)
 // sub_1409d50e0: calls sub_141496cd0(a1); if (a2 & 1) calls thunk sub_1415a743c(a1, 0x38); returns a1.
-StoryEventArguments* StoryEventArguments::DeletingDtor_1409d50e0(char flags /* src: GUESS (low) */) {
+StoryEventArguments* StoryEventArguments::DeletingDtor_1409d50e0(unsigned int flags /* src: GUESS (low) */) {
     SKD_FN(1409d50e0);
     BSScript_IFunctionArguments_dtor((void**)this);  // src: GUESS (low)
     // bit 0 requests the extra 0x38-sized call on the same object
@@ -1507,7 +1507,7 @@ StoryEventArguments* StoryEventArguments::DeletingDtor_1409d50e0(char flags /* s
 
 // sub_1409d5120  name: SkyrimScript::`anonymous namespace'::StoryEventArguments<SkyrimScript::`anonymous namespace'::RefStoryEventArgConverter,SkyrimScript::A0x946ba6a1::RefStoryEventArgConverter,SkyrimScript::A0x946ba6a1::LocationStoryEventArgConverter,SkyrimScript::A0x946ba6a1::FormStoryEventArgConverter,SkyrimScript::A0x946ba6a1::UIntStoryEventArgConverter,SkyrimScript::A0x946ba6a1::EmptyStoryEventArgConverter>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of BSScript::IFunctionArguments; the LE vtable of the class has the same number of slots and this function there; 2 of 2 other sourced functions in this slot have the name)
 // sub_1409d5120: call sub_141496cd0(a1); if (a2 & 1) sub_1415a743c(a1, 0x38); return a1
-StoryEventArguments* StoryEventArguments::DeletingDtor_1409d5120(char flags /* src: GUESS (medium) */) {
+StoryEventArguments* StoryEventArguments::DeletingDtor_1409d5120(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1409d5120);
     BSScript_IFunctionArguments_dtor((void**)this);  // src: GUESS (low)
     // bit 0 of flags requests freeing the object (size 0x38)
@@ -1518,7 +1518,7 @@ StoryEventArguments* StoryEventArguments::DeletingDtor_1409d5120(char flags /* s
 
 // sub_1409d5160  name: SkyrimScript::`anonymous namespace'::StoryEventArguments<SkyrimScript::`anonymous namespace'::RefStoryEventArgConverter,SkyrimScript::A0x946ba6a1::RefStoryEventArgConverter,SkyrimScript::A0x946ba6a1::LocationStoryEventArgConverter,SkyrimScript::A0x946ba6a1::UIntStoryEventArgConverter,SkyrimScript::A0x946ba6a1::UIntStoryEventArgConverter,SkyrimScript::A0x946ba6a1::EmptyStoryEventArgConverter>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of BSScript::IFunctionArguments; the LE vtable of the class has the same number of slots and this function there; 2 of 2 other sourced functions in this slot have the name)
 // sub_1409d5160: call sub_141496cd0(a1); if (a2 & 1) sub_1415a743c(a1, 0x38); return a1.
-StoryEventArguments* StoryEventArguments::DeletingDtor_1409d5160(char flags /* src: GUESS (low) */) {
+StoryEventArguments* StoryEventArguments::DeletingDtor_1409d5160(unsigned int flags /* src: GUESS (low) */) {
     SKD_FN(1409d5160);
     BSScript_IFunctionArguments_dtor((void**)this);  // src: GUESS (low)
     if ((flags & 1) != 0)
@@ -1528,7 +1528,7 @@ StoryEventArguments* StoryEventArguments::DeletingDtor_1409d5160(char flags /* s
 
 // sub_1409d51a0  name: SkyrimScript::`anonymous namespace'::StoryEventArguments<SkyrimScript::`anonymous namespace'::RefStoryEventArgConverter,SkyrimScript::A0x946ba6a1::RefStoryEventArgConverter,SkyrimScript::A0x946ba6a1::LocationStoryEventArgConverter,SkyrimScript::A0x946ba6a1::UIntStoryEventArgConverter,SkyrimScript::A0x946ba6a1::EmptyStoryEventArgConverter,SkyrimScript::A0x946ba6a1::EmptyStoryEventArgConverter>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of BSScript::IFunctionArguments; the LE vtable of the class has the same number of slots and this function there; 2 of 2 other sourced functions in this slot have the name)
 // sub_1409d51a0: scalar deleting dtor; runs base dtor, then sized delete when flag bit 0 is set
-StoryEventArguments* StoryEventArguments::DeletingDtor_1409d51a0(char flags /* src: GUESS (medium) */) {
+StoryEventArguments* StoryEventArguments::DeletingDtor_1409d51a0(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1409d51a0);
     BSScript_IFunctionArguments_dtor((void**)this);  // src: GUESS (low)
     // bit 0 of flags requests freeing the object itself (0x38 bytes)
@@ -1538,7 +1538,7 @@ StoryEventArguments* StoryEventArguments::DeletingDtor_1409d51a0(char flags /* s
 }
 
 // sub_1409d51e0  name: SkyrimScript::`anonymous namespace'::StoryEventArguments<SkyrimScript::`anonymous namespace'::RefStoryEventArgConverter,SkyrimScript::A0x946ba6a1::RefStoryEventArgConverter,SkyrimScript::A0x946ba6a1::UIntStoryEventArgConverter,SkyrimScript::A0x946ba6a1::UIntStoryEventArgConverter,SkyrimScript::A0x946ba6a1::EmptyStoryEventArgConverter,SkyrimScript::A0x946ba6a1::EmptyStoryEventArgConverter>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of BSScript::IFunctionArguments; the LE vtable of the class has the same number of slots and this function there; 2 of 2 other sourced functions in this slot have the name)
-StoryEventArguments* StoryEventArguments::DeletingDtor_1409d51e0(char flags /* src: GUESS (low) */) {
+StoryEventArguments* StoryEventArguments::DeletingDtor_1409d51e0(unsigned int flags /* src: GUESS (low) */) {
     SKD_FN(1409d51e0);
     BSScript_IFunctionArguments_dtor((void**)this);  // src: GUESS (low)
     if ((flags & 1) != 0)
@@ -1548,7 +1548,7 @@ StoryEventArguments* StoryEventArguments::DeletingDtor_1409d51e0(char flags /* s
 
 // sub_1409d5220  name: SkyrimScript::`anonymous namespace'::StoryEventArguments<SkyrimScript::`anonymous namespace'::RefStoryEventArgConverter,SkyrimScript::A0x946ba6a1::EmptyStoryEventArgConverter,SkyrimScript::A0x946ba6a1::EmptyStoryEventArgConverter,SkyrimScript::A0x946ba6a1::EmptyStoryEventArgConverter,SkyrimScript::A0x946ba6a1::EmptyStoryEventArgConverter,SkyrimScript::A0x946ba6a1::EmptyStoryEventArgConverter>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of BSScript::IFunctionArguments; the LE vtable of the class has the same number of slots and this function there; 2 of 2 other sourced functions in this slot have the name)
 // sub_1409d5220: run sub_141496cd0(this); if (flag & 1) sub_1415a743c(this, 0x30); return this.
-StoryEventArguments* StoryEventArguments::DeletingDtor_RefStoryEventArgConverter_EmptyStoryEventArgConverter(char flags /* src: GUESS (medium) */) {
+StoryEventArguments* StoryEventArguments::DeletingDtor_RefStoryEventArgConverter_EmptyStoryEventArgConverter(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1409d5220);
     BSScript_IFunctionArguments_dtor((void**)this);  // src: GUESS (low)
     if ((flags & 1) != 0)
@@ -1558,7 +1558,7 @@ StoryEventArguments* StoryEventArguments::DeletingDtor_RefStoryEventArgConverter
 
 // sub_1409d5260  name: SkyrimScript::`anonymous namespace'::StoryEventArguments<SkyrimScript::`anonymous namespace'::RefStoryEventArgConverter,SkyrimScript::A0x946ba6a1::FormStoryEventArgConverter,SkyrimScript::A0x946ba6a1::EmptyStoryEventArgConverter,SkyrimScript::A0x946ba6a1::EmptyStoryEventArgConverter,SkyrimScript::A0x946ba6a1::EmptyStoryEventArgConverter,SkyrimScript::A0x946ba6a1::EmptyStoryEventArgConverter>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of BSScript::IFunctionArguments; the LE vtable of the class has the same number of slots and this function there; 2 of 2 other sourced functions in this slot have the name)
 // sub_1409d5260: call sub_141496cd0(a1); if (a2 & 1) sub_1415a743c(a1, 0x30); return a1
-StoryEventArguments* StoryEventArguments::DeletingDtor(char flags /* src: GUESS (low) */) {
+StoryEventArguments* StoryEventArguments::DeletingDtor(unsigned int flags /* src: GUESS (low) */) {
     SKD_FN(1409d5260);
     BSScript_IFunctionArguments_dtor((void**)this);  // src: GUESS (low)
     // bit 0 of flags requests the extra call with argument 0x30
@@ -1568,7 +1568,7 @@ StoryEventArguments* StoryEventArguments::DeletingDtor(char flags /* src: GUESS 
 
 // sub_1409d52a0  name: SkyrimScript::`anonymous namespace'::StoryEventArguments<SkyrimScript::`anonymous namespace'::RefStoryEventArgConverter,SkyrimScript::A0x946ba6a1::FormStoryEventArgConverter,SkyrimScript::A0x946ba6a1::LocationStoryEventArgConverter,SkyrimScript::A0x946ba6a1::UIntStoryEventArgConverter,SkyrimScript::A0x946ba6a1::EmptyStoryEventArgConverter,SkyrimScript::A0x946ba6a1::EmptyStoryEventArgConverter>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of BSScript::IFunctionArguments; the LE vtable of the class has the same number of slots and this function there; 2 of 2 other sourced functions in this slot have the name)
 // sub_1409d52a0: run sub_141496cd0 on obj; if (flags & 1) call sub_1415a743c(obj, 0x38) (sized delete); return obj. (src: GUESS (low))
-StoryEventArguments* StoryEventArguments::DeletingDtor_1409d52a0(char flags /* src: GUESS (medium) */) {
+StoryEventArguments* StoryEventArguments::DeletingDtor_1409d52a0(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1409d52a0);
     BSScript_IFunctionArguments_dtor((void**)this);  // src: GUESS (low)
     // bit 0 requests freeing the object with its 0x38-byte size
@@ -1579,7 +1579,7 @@ StoryEventArguments* StoryEventArguments::DeletingDtor_1409d52a0(char flags /* s
 
 // sub_1409d52e0  name: SkyrimScript::`anonymous namespace'::StoryEventArguments<SkyrimScript::`anonymous namespace'::RefStoryEventArgConverter,SkyrimScript::A0x946ba6a1::LocationStoryEventArgConverter,SkyrimScript::A0x946ba6a1::LocationStoryEventArgConverter,SkyrimScript::A0x946ba6a1::EmptyStoryEventArgConverter,SkyrimScript::A0x946ba6a1::EmptyStoryEventArgConverter,SkyrimScript::A0x946ba6a1::EmptyStoryEventArgConverter>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of BSScript::IFunctionArguments; the LE vtable of the class has the same number of slots and this function there; 2 of 2 other sourced functions in this slot have the name)
 // sub_1409d52e0: calls sub_141496cd0(a1); if (a2 & 1) sub_1415a743c(a1, 0x30); returns a1
-StoryEventArguments* StoryEventArguments::DeletingDtor_1409d52e0(char flags /* src: GUESS (low) */) {
+StoryEventArguments* StoryEventArguments::DeletingDtor_1409d52e0(unsigned int flags /* src: GUESS (low) */) {
     SKD_FN(1409d52e0);
     BSScript_IFunctionArguments_dtor((void**)this);  // src: GUESS (low)
     if ((flags & 1) != 0)
@@ -1589,7 +1589,7 @@ StoryEventArguments* StoryEventArguments::DeletingDtor_1409d52e0(char flags /* s
 
 // sub_1409d5320  name: SkyrimScript::`anonymous namespace'::StoryEventArguments<SkyrimScript::`anonymous namespace'::RefStoryEventArgConverter,SkyrimScript::A0x946ba6a1::LocationStoryEventArgConverter,SkyrimScript::A0x946ba6a1::FormStoryEventArgConverter,SkyrimScript::A0x946ba6a1::EmptyStoryEventArgConverter,SkyrimScript::A0x946ba6a1::EmptyStoryEventArgConverter,SkyrimScript::A0x946ba6a1::EmptyStoryEventArgConverter>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of BSScript::IFunctionArguments; the LE vtable of the class has the same number of slots and this function there; 2 of 2 other sourced functions in this slot have the name)
 // Calls sub_141496cd0(a1); if (a2 & 1) releases a1 via sub_1415a743c(a1, 0x30); returns a1.
-StoryEventArguments* StoryEventArguments::DeletingDtor_1409d5320(char flags /* src: GUESS (medium) */) {
+StoryEventArguments* StoryEventArguments::DeletingDtor_1409d5320(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1409d5320);
     BSScript_IFunctionArguments_dtor((void**)this);  // src: GUESS (low)
     // bit 0 of flags requests freeing the 0x30-byte object
@@ -1600,7 +1600,7 @@ StoryEventArguments* StoryEventArguments::DeletingDtor_1409d5320(char flags /* s
 
 // sub_1409d5360  name: SkyrimScript::`anonymous namespace'::StoryEventArguments<SkyrimScript::`anonymous namespace'::RefStoryEventArgConverter,SkyrimScript::A0x946ba6a1::UIntStoryEventArgConverter,SkyrimScript::A0x946ba6a1::EmptyStoryEventArgConverter,SkyrimScript::A0x946ba6a1::EmptyStoryEventArgConverter,SkyrimScript::A0x946ba6a1::EmptyStoryEventArgConverter,SkyrimScript::A0x946ba6a1::EmptyStoryEventArgConverter>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of BSScript::IFunctionArguments; the LE vtable of the class has the same number of slots and this function there; 2 of 2 other sourced functions in this slot have the name)
 // sub_1409d5360: calls sub_141496cd0(a); if (flags & 1) sub_1415a743c(a, 0x30); returns a.
-StoryEventArguments* StoryEventArguments::DeletingDtor_RefStoryEventArgConverter_UIntStoryEventArgConverter(char flags /* src: GUESS (medium) */) {
+StoryEventArguments* StoryEventArguments::DeletingDtor_RefStoryEventArgConverter_UIntStoryEventArgConverter(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1409d5360);
     BSScript_IFunctionArguments_dtor((void**)this);  // src: GUESS (low)
     // bit 0 of flags selects the extra call with 0x30
@@ -1611,7 +1611,7 @@ StoryEventArguments* StoryEventArguments::DeletingDtor_RefStoryEventArgConverter
 
 // sub_1409d53a0  name: SkyrimScript::`anonymous namespace'::StoryEventArguments<SkyrimScript::`anonymous namespace'::UIntStoryEventArgConverter,SkyrimScript::A0x946ba6a1::EmptyStoryEventArgConverter,SkyrimScript::A0x946ba6a1::EmptyStoryEventArgConverter,SkyrimScript::A0x946ba6a1::EmptyStoryEventArgConverter,SkyrimScript::A0x946ba6a1::EmptyStoryEventArgConverter,SkyrimScript::A0x946ba6a1::EmptyStoryEventArgConverter>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of BSScript::IFunctionArguments; the LE vtable of the class has the same number of slots and this function there; 2 of 2 other sourced functions in this slot have the name)
 // sub_1409d53a0: calls sub_141496cd0(a1); if (a2 & 1) calls sub_1415a743c(a1, 0x30); returns a1.
-StoryEventArguments* StoryEventArguments::DeletingDtor_UIntStoryEventArgConverter(char flags /* src: GUESS (medium) */) {
+StoryEventArguments* StoryEventArguments::DeletingDtor_UIntStoryEventArgConverter(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1409d53a0);
     // teardown first; bit 0 of flags requests the 0x30-byte free
     BSScript_IFunctionArguments_dtor((void**)this);  // src: GUESS (low)

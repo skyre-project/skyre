@@ -78,7 +78,7 @@ struct BSNavmesh {
     SKD_METHOD char RemoveClosedDoor(int wantedResult /* src: GUESS (low) */);        // sub_1411e6bc0
     SKD_METHOD unsigned char GetClosedDoorInfoForTriangle(unsigned short key /* src: GUESS (medium) */, char* list__p /* src: GUESS (medium) */); // sub_1411e6ed0
     SKD_METHOD void CompactEdgeRecords();               // sub_1411e75a0
-    SKD_METHOD BSNavmesh* DeletingDtor(char a2);        // sub_1411e99f0
+    SKD_METHOD BSNavmesh* DeletingDtor(unsigned int a2);        // sub_1411e99f0
     SKD_METHOD unsigned AppendRecord(unsigned* record /* src: GUESS (medium) */); // sub_1411df2c0
     SKD_METHOD bool GetEdgeVertices(unsigned short triangleIndex /* src: GUESS (medium) */, unsigned cornerIndex /* src: GUESS (medium) */, unsigned short* outCorner /* src: GUESS (medium) */, unsigned short* outNextCorner /* src: GUESS (medium) */);         // sub_1411df6e0
     SKD_METHOD unsigned short* GetEdge(unsigned short* out /* src: GUESS (medium) */, unsigned short recordIndex /* src: GUESS (medium) */, unsigned cornerIndex /* src: GUESS (medium) */);                           // sub_1411df730

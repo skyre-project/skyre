@@ -35,7 +35,7 @@ struct ExtraCellWaterType : public BSExtraData {
     TESWaterForm* water;                      // 10
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD void** DeletingDtor(char freeFlags /* src: GUESS (medium) */);       // sub_14017c5b0
+    SKD_METHOD void** DeletingDtor(unsigned int freeFlags /* src: GUESS (medium) */);       // sub_14017c5b0
 };
 
 static_assert(sizeof(ExtraCellWaterType) == 0x18, "ExtraCellWaterType layout");

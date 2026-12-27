@@ -119,7 +119,7 @@ void VampireLordEffect::Finish() {
 
 // sub_1405c7c30  name: VampireLordEffect::~VampireLordEffect  // src: COMMONLIB (vtable slot 0x13: virtual ~VampireLordEffect())
 // sub_1405c7c30: scalar deleting dtor for a 0x90-byte object (dtor, then optional sized free)
-VampireLordEffect* VampireLordEffect::DeletingDtor(char flags /* src: GUESS (medium) */) {
+VampireLordEffect* VampireLordEffect::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1405c7c30);
     this->Destruct_1405bccd0();
     // bit 0 set: free the object with its known size (0x90)

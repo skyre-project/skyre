@@ -36,7 +36,7 @@ struct BSAnimationGraphChannel : public BSIntrusiveRefCounted {
     uint32_t pad1C;                           // 1C  std::uint32_t
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BSAnimationGraphChannel* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_14021f0c0
+    SKD_METHOD BSAnimationGraphChannel* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_14021f0c0
 };
 
 static_assert(sizeof(BSAnimationGraphChannel) == 0x20, "BSAnimationGraphChannel layout");

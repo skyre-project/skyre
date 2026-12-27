@@ -139,7 +139,7 @@ NiSingleInterpController* NiSingleInterpController::Construct() {
 
 // sub_140f63150  name: NiSingleInterpController::~NiSingleInterpController  // src: FNV_XBOX_PDB (vtable slot 0x0 of NiSingleInterpController, by order between named slots)
 // sub_140f63150: release refcounted member at +0x48, base dtor, optional sized delete (flags&1)
-NiSingleInterpController* NiSingleInterpController::DeletingDtor(char flags /* src: GUESS (high) */) {
+NiSingleInterpController* NiSingleInterpController::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(140f63150);
     // drop the reference held on the interpolator at +0x48; the last release frees it
     volatile NiInterpolator* interp = this->interpolator;  // src: GUESS (high)

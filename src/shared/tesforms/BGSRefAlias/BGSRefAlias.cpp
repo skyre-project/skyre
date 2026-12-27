@@ -1345,7 +1345,7 @@ void BGSRefAlias::InitItem(TESForm* quest /* src: GUESS (high) */) {
 
 // sub_1403a2e60  name: BGSRefAlias::~BGSRefAlias  // src: COMMONLIB (vtable slot 0x0: ~BGSRefAlias() override)
 // sub_1403a2e60: deleting-dtor style wrapper; runs body, frees 0x48-byte object if flag bit0 set, returns this.
-BGSRefAlias* BGSRefAlias::DeletingDtor(char a2) {
+BGSRefAlias* BGSRefAlias::DeletingDtor(unsigned int a2) {
     SKD_FN(1403a2e60);
     this->Destruct();
     if ((a2 & 1) != 0)

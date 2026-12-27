@@ -52,7 +52,7 @@ struct INISettingCollection : public SettingCollectionList {
     clib::BSSimpleList<T*> settings;          // 118  BSSimpleList<T*>
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD INISettingCollection* DeletingDtor(char a2);       // sub_1401925a0
+    SKD_METHOD INISettingCollection* DeletingDtor(unsigned int a2);       // sub_1401925a0
     SKD_METHOD unsigned int WriteSetting(void* src /* src: GUESS (medium) */);     // sub_140fd0c20
     static SKD_METHOD long long ProcessSettingTable();  // sub_1402158e0
     static SKD_METHOD void MainKey(SettingT* arSetting /* name src: FO4_PDB */, char* apMainKey /* name src: FO4_PDB */); // sub_140fd11f0

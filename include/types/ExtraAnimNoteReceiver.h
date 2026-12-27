@@ -36,7 +36,7 @@ struct ExtraAnimNoteReceiver : public BSExtraData {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void** Destruct();                       // sub_140186070
-    SKD_METHOD ExtraAnimNoteReceiver* DeletingDtor(char freeFlags /* src: GUESS (medium) */);       // sub_14018ed70
+    SKD_METHOD ExtraAnimNoteReceiver* DeletingDtor(unsigned int freeFlags /* src: GUESS (medium) */);       // sub_14018ed70
 };
 
 static_assert(sizeof(ExtraAnimNoteReceiver) == 0x18, "ExtraAnimNoteReceiver layout");

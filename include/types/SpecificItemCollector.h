@@ -39,7 +39,7 @@ struct SpecificItemCollector : public hkpClosestRayHitCollector {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD long long* Construct(int category /* src: GUESS (low) */, Actor* filter /* src: GUESS (medium) */);           // sub_140404230
     SKD_METHOD long long addRayHit(char* body /* src: GUESS (medium) */, char* hitInfo /* src: GUESS (medium) */);          // sub_1404042f0
-    SKD_METHOD SpecificItemCollector* DeletingDtor(char flags /* src: GUESS (medium) */); // sub_1404043a0
+    SKD_METHOD SpecificItemCollector* DeletingDtor(unsigned int flags /* src: GUESS (medium) */); // sub_1404043a0
     SKD_METHOD char* Init(int layer /* src: GUESS (medium) */, const unsigned int* filterInfoPtr /* src: GUESS (medium) */); // sub_140404350
 };
 

@@ -1117,7 +1117,7 @@ void Sun::CalculateSunGlare(unsigned int queryFlags /* src: GUESS (low) */, BSSh
 
 // sub_14041cca0  name: Sun::~Sun  // src: COMMONLIB (vtable slot 0x0: ~Sun() override)
 // sub_14041cca0: scalar deleting destructor (base dtor, then sized free of 0x58 bytes if flag bit 0 set), returns this
-Sun* Sun::DeletingDtor(char a2) {
+Sun* Sun::DeletingDtor(unsigned int a2) {
     SKD_FN(14041cca0);
     this->ReleaseMembers();
     if ((a2 & 1) != 0)

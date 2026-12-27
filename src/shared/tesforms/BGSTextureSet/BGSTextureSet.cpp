@@ -144,7 +144,7 @@ void BGSTextureSet::SetTexture(Opaque_14032d910_texture* texture /* src: GUESS (
 // sub_14032ddf0  name: BGSTextureSet::~BGSTextureSet  // src: COMMONLIB (vtable slot 0x0: ~BGSTextureSet() override)
 // sub_14032ddf0 -- BGSTextureSet destructor body: restore vptrs, run the 8 texture-path members' vfunc +0x10 under
 // alloc tag 0x65, free the extra block at +0xc0, destroy the array, release the instance count, optional delete.
-BGSTextureSet* BGSTextureSet::DeletingDtor(char freeSelf /* src: GUESS (medium) */) {
+BGSTextureSet* BGSTextureSet::DeletingDtor(unsigned int freeSelf /* src: GUESS (medium) */) {
     SKD_FN(14032ddf0);
     *(void**)this = vtbl_1418363a0;
     *(void**)&static_cast<BSTextureSet&>(*this) = vtbl_141836640;

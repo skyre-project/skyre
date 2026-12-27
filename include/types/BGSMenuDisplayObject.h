@@ -41,7 +41,7 @@ struct BGSMenuDisplayObject : public BaseFormComponent {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void InitComponent(EffectSetting* key /* src: GUESS (low) */); // sub_1401d8ff0
-    SKD_METHOD BGSMenuDisplayObject* DeletingDtor(unsigned char deleteFlags /* src: GUESS (medium) */);       // sub_1401d9120
+    SKD_METHOD BGSMenuDisplayObject* DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */);       // sub_1401d9120
 };
 
 static_assert(sizeof(BGSMenuDisplayObject) == 0x10, "BGSMenuDisplayObject layout");

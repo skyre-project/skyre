@@ -35,7 +35,7 @@ struct BSMemStorageAllocated : public BSMemStorage {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void Destruct();                         // sub_1409ec120
-    SKD_METHOD BSMemStorageAllocated* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_1409ef950
+    SKD_METHOD BSMemStorageAllocated* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1409ef950
 };
 
 static_assert(sizeof(BSMemStorageAllocated) == 0x30, "BSMemStorageAllocated layout");

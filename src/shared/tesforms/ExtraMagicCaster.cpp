@@ -18,7 +18,7 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 extern "C" char DAT_1417e5f20[];
 
 // sub_1405d97d0  name: ExtraMagicCaster::~ExtraMagicCaster  // src: COMMONLIB (vtable slot 0x0: ~ExtraMagicCaster() override)
-ExtraMagicCaster* ExtraMagicCaster::DeletingDtor(char flags /* src: GUESS (medium) */) {
+ExtraMagicCaster* ExtraMagicCaster::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1405d97d0);
     Struct_1405d97d0_self* self = (Struct_1405d97d0_self*)this;  // src: GUESS (high) (object the dtor operates on)
     MagicCaster_dtor_ca050((MagicCaster*)&self->unk10);

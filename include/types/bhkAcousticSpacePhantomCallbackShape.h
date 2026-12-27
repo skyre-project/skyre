@@ -50,7 +50,7 @@ struct bhkAcousticSpacePhantomCallbackShape {
     unsigned char _pad_A[0x6];
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD bhkAcousticSpacePhantomCallbackShape* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_1402f9230
+    SKD_METHOD bhkAcousticSpacePhantomCallbackShape* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1402f9230
 };
 
 static_assert(sizeof(bhkAcousticSpacePhantomCallbackShape) == 0x10, "bhkAcousticSpacePhantomCallbackShape layout");

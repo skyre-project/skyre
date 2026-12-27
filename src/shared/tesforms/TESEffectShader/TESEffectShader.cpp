@@ -951,7 +951,7 @@ float TESEffectShader::AnimateEdgeEffectAlpha(float x /* src: GUESS (low) */, fl
 
 // sub_14026d350  name: TESEffectShader::~TESEffectShader  // src: COMMONLIB (vtable slot 0x0: ~TESEffectShader() override)
 // sub_14026d350: TESEffectShader-style scalar dtor (vptr, 2 refcount releases, 5 member dtors, base dtor, optional free of 0x220 bytes).
-TESEffectShader* TESEffectShader::DeletingDtor(char flags /* src: GUESS (medium) */) {
+TESEffectShader* TESEffectShader::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14026d350);
     *((void**)this) = vtbl_141810b78;
     // Drop the refcounted handle at +0x218; free it when the last reference goes.

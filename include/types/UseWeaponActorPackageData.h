@@ -19,7 +19,7 @@ struct UseWeaponActorPackageData : public ActorPackageData {
     virtual ~UseWeaponActorPackageData();        // slot 000 (no vtable struct)
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD UseWeaponActorPackageData* DeletingDtor(char freeFlag /* src: GUESS (low) */);       // sub_1404a22b0
+    SKD_METHOD UseWeaponActorPackageData* DeletingDtor(unsigned int freeFlag /* src: GUESS (low) */);       // sub_1404a22b0
 };
 
 static_assert(sizeof(UseWeaponActorPackageData) == 0x8, "UseWeaponActorPackageData layout");

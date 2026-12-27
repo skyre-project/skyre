@@ -73,7 +73,7 @@ void TESImageSpaceModifiableForm::CopyComponent(BaseFormComponent* rhs) {
 
 // sub_1401e8760  name: TESImageSpaceModifiableForm::~TESImageSpaceModifiableForm  // src: COMMONLIB (vtable slot 0x0: ~TESImageSpaceModifiableForm() override)
 // BaseFormComponent scalar deleting destructor: set vptr, optionally free (size 0x10), return this.
-TESImageSpaceModifiableForm* TESImageSpaceModifiableForm::DeletingDtor(char freeFlag /* src: GUESS (medium) */) {
+TESImageSpaceModifiableForm* TESImageSpaceModifiableForm::DeletingDtor(unsigned int freeFlag /* src: GUESS (medium) */) {
     SKD_FN(1401e8760);
     *((void**)this) = BaseFormComponent_vftable;
     if ((freeFlag & 1) != 0)

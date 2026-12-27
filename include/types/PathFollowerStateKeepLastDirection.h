@@ -45,7 +45,7 @@ struct PathFollowerStateKeepLastDirection : public IPathFollowerState {
     SKD_METHOD long long Update(Struct_141246ba0* owner /* src: GUESS (medium) */, char* outState /* src: GUESS (medium) */);             // sub_141246ba0
     SKD_METHOD long long SaveGame(PathingStreamSaveGame* arStream /* name src: FO4_PDB */, void* arFunctorMapper /* name src: FO4_PDB */);   // sub_141246c80
     SKD_METHOD void* LoadGame(PathingStreamLoadGame* stream /* src: GUESS (high) */, void* ctx /* src: GUESS (low) */); // sub_141246d00
-    SKD_METHOD PathFollowerStateKeepLastDirection* DeletingDtor(char flags);       // sub_141246d90
+    SKD_METHOD PathFollowerStateKeepLastDirection* DeletingDtor(unsigned int flags);       // sub_141246d90
 };
 
 static_assert(sizeof(PathFollowerStateKeepLastDirection) == 0x20, "PathFollowerStateKeepLastDirection layout");

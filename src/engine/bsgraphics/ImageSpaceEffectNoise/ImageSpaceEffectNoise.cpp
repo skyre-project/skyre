@@ -348,7 +348,7 @@ char ImageSpaceEffectNoise::UpdateParams() {
 }
 
 // sub_141586580  name: ImageSpaceEffectNoise::~ImageSpaceEffectNoise  // src: FNV_XBOX_PDB (vtable slot 0x0 of ImageSpaceEffectNoise, by order between named slots)
-long long ImageSpaceEffectNoise::DeletingDtor(char freeFlag /* src: GUESS (medium) */) {
+long long ImageSpaceEffectNoise::DeletingDtor(unsigned int freeFlag /* src: GUESS (medium) */) {
     SKD_FN(141586580);
     (*(void**)this) = ImageSpaceEffectNoise_vftable;
     Struct_14153d860* holder = (Struct_14153d860*)this->effectParams.data;  // src: GUESS (low)

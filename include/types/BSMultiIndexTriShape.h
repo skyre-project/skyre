@@ -132,7 +132,7 @@ struct BSMultiIndexTriShape : public BSTriShape {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD char* Construct();                       // sub_141575190
     SKD_METHOD void* Destruct();                        // sub_1415751f0
-    SKD_METHOD BSMultiIndexTriShape* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_141575500
+    SKD_METHOD BSMultiIndexTriShape* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_141575500
     SKD_METHOD __int64 CopyMembers(BSMultiIndexTriShape* pkDest /* name src: FO4_PDB */, NiCloningProcess* kCloning /* name src: FO4_PDB */); // sub_141574f90
     SKD_METHOD void AddAdditionalTriList(int aiPrimitiveCount /* name src: FO4_PDB */, void* apIndexBuffer /* name src: FO4_PDB */); // sub_141575270
     SKD_METHOD void RemoveAdditionalTriList();          // sub_1415752e0

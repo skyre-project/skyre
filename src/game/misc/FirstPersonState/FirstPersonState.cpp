@@ -807,7 +807,7 @@ void FirstPersonState::InterpolateSmoothedValue() {
 
 // sub_1408fc570  name: FirstPersonState::~FirstPersonState  // src: COMMONLIB (vtable slot 0x0: ~FirstPersonState() override)
 // sub_1408fc570: scalar deleting dtor thunk - base dtor, then sized free (0x90) if flag bit0 set; returns this
-FirstPersonState* FirstPersonState::DeletingDtor(char a2) {
+FirstPersonState* FirstPersonState::DeletingDtor(unsigned int a2) {
     SKD_FN(1408fc570);
     PlayerInputHandler_dtor_f46b0((char*)this);
     if (a2 & 1)

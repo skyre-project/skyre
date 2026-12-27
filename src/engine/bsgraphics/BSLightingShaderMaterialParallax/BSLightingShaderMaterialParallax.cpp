@@ -218,7 +218,7 @@ void BSLightingShaderMaterialParallax::ReceiveValuesFromRootMaterial(bool skinne
 }
 
 // sub_1415290b0  name: BSLightingShaderMaterialParallax::~BSLightingShaderMaterialParallax  // src: COMMONLIB (vtable slot 0x0: ~BSLightingShaderMaterialParallax() override)
-BSLightingShaderMaterialParallax* BSLightingShaderMaterialParallax::DeletingDtor(char deleteFlags /* src: GUESS (medium) */) {
+BSLightingShaderMaterialParallax* BSLightingShaderMaterialParallax::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(1415290b0);
     // reset vtable to the base class before releasing members
     *(void**)this = BSLightingShaderMaterialParallax_vftable;

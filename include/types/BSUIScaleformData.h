@@ -30,7 +30,7 @@ struct BSUIScaleformData : public IUIMessageData {
     GFxEvent* scaleformEvent;                 // 10
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BSUIScaleformData* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_141169040
+    SKD_METHOD BSUIScaleformData* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_141169040
 };
 
 static_assert(sizeof(BSUIScaleformData) == 0x18, "BSUIScaleformData layout");

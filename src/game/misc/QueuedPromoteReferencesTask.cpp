@@ -103,7 +103,7 @@ unsigned QueuedPromoteReferencesTask::Append(Opaque_1402041d0_elem__p* elem__p /
 
 // sub_140205e30  name: QueuedPromoteReferencesTask::`scalar deleting destructor'  // src: LE_MAP (??_GQueuedPromoteReferencesTask@@UAEPAXI@Z, matched by vtable slot 0x0 of QueuedPromoteReferencesTask)
 // sub_140205e30: QueuedPromoteReferencesTask scalar dtor body (release two members, optional free of 0x50 bytes).
-QueuedPromoteReferencesTask* QueuedPromoteReferencesTask::DeletingDtor(char freeAfter /* src: GUESS (low) */) {
+QueuedPromoteReferencesTask* QueuedPromoteReferencesTask::DeletingDtor(unsigned int freeAfter /* src: GUESS (low) */) {
     SKD_FN(140205e30);
     // reset vtable to the base class, then release members
     (*(void**)this) = QueuedPromoteReferencesTask_vftable;

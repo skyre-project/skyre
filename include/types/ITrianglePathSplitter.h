@@ -27,7 +27,7 @@ struct ITrianglePathSplitter {
     // flat union member was: const ITrianglePathSplitter_vtbl* vtbl;       // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD ITrianglePathSplitter* DeletingDtor(char deleteFlags /* src: GUESS (medium) */);       // sub_1411c5430
+    SKD_METHOD ITrianglePathSplitter* DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */);       // sub_1411c5430
 };
 
 static_assert(sizeof(ITrianglePathSplitter) == 0x8, "ITrianglePathSplitter layout");

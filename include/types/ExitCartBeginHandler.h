@@ -31,7 +31,7 @@ struct ExitCartBeginHandler : public IHandlerFunctor {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD char executeHandler(Actor* target /* src: GUESS (low) */); // sub_1407cede0
-    SKD_METHOD ExitCartBeginHandler* DeletingDtor(char flags);       // sub_1407d3dc0
+    SKD_METHOD ExitCartBeginHandler* DeletingDtor(unsigned int flags);       // sub_1407d3dc0
 };
 
 static_assert(sizeof(ExitCartBeginHandler) == 0x10, "ExitCartBeginHandler layout");

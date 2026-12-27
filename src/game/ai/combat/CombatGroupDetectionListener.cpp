@@ -64,7 +64,7 @@ unsigned CombatGroupDetectionListener::DetectionUpdated(ActorKnowledge* apKnowle
 }
 
 // sub_140822b60  name: CombatGroupDetectionListener::~CombatGroupDetectionListener  // src: COMMONLIB (vtable slot 0x0: ~CombatGroupDetectionListener() override)
-void* CombatGroupDetectionListener::DeletingDtor(char flags /* src: GUESS (medium) */) {
+void* CombatGroupDetectionListener::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140822b60);
     CombatGroupDetectionListener* self /* src: GUESS (high) */ = this;
     *(void**)self = NiRefObject_vftable;

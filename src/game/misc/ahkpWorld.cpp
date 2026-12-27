@@ -20,7 +20,7 @@ bhkSerializable* ahkpWorld::GetUserData() {
 
 // sub_141051470  name: ahkpWorld::~ahkpWorld  // src: COMMONLIB (vtable slot 0x0: ~ahkpWorld() override)
 // ahkpWorld scalar deleting dtor: set vtable, base dtor, optional free via TLS allocator.
-ahkpWorld* ahkpWorld::DeletingDtor(char flags /* src: GUESS (medium) */) {
+ahkpWorld* ahkpWorld::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(141051470);
     try {
         (*(void**)this) = ahkpWorld_vftable;

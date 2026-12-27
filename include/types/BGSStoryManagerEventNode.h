@@ -105,7 +105,7 @@ struct BGSStoryManagerEventNode : public BGSStoryManagerBranchNode {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD unsigned int InitItemImpl_140535ce0();   // sub_140535ce0
-    SKD_METHOD BGSStoryManagerEventNode* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_140535d90
+    SKD_METHOD BGSStoryManagerEventNode* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140535d90
     SKD_METHOD void** Destruct();                       // sub_1405360c0
 };
 

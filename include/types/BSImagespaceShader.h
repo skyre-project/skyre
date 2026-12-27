@@ -86,7 +86,7 @@ struct BSImagespaceShader : public BSShader, public ImageSpaceEffect {
     SKD_METHOD void* ReloadShaders();                   // sub_141564df0
     SKD_METHOD long long Render(BSTriShape* shape, ImageSpaceShaderParam* param /* src: GUESS (medium) */);           // sub_141564e30
     SKD_METHOD long long ShutDown_1415652a0();          // sub_1415652a0
-    SKD_METHOD BSImagespaceShader* DeletingDtor(char flags /* src: GUESS (high) */);       // sub_141565310
+    SKD_METHOD BSImagespaceShader* DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_141565310
     SKD_METHOD void UpdateConstantBuffer(void* record /* src: GUESS (medium) */); // sub_14158c1a0
     SKD_METHOD int RenderSnowSSS(int techniqueIndex /* src: GUESS (low) */, unsigned refreshArg /* src: GUESS (low) */); // sub_141544ab0
     SKD_METHOD long long Render(BSTriShape* fallbackTarget /* src: GUESS (low) (fallback target, replaced from global when null) */); // sub_141565090

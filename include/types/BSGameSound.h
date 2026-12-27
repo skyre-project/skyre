@@ -113,7 +113,7 @@ struct BSGameSound {
     SKD_METHOD char* Construct(unsigned int* resourceID /* src: GUESS (high) */); // sub_140cd56b0
     SKD_METHOD void Destruct();                         // sub_140cd57b0
     SKD_METHOD void SetOutputModel(BSISoundOutputModel* model /* src: GUESS (medium) */); // sub_140cd5e10
-    SKD_METHOD BSGameSound* DeletingDtor(char deleteFlags /* src: GUESS (medium) */);       // sub_140cd5fe0
+    SKD_METHOD BSGameSound* DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */);       // sub_140cd5fe0
     SKD_METHOD unsigned short CalcEffectiveVolumeMillibels(); // sub_140cd5550
     SKD_METHOD unsigned char AddToSoundTable();         // sub_140cd35f0
     SKD_METHOD bool Is3DSound();                        // sub_140cd5830

@@ -35,7 +35,7 @@ BSImagespaceShaderISDisplayDepth* BSImagespaceShaderISDisplayDepth::BSImagespace
 }
 
 // sub_141508910  name: BSImagespaceShaderISDisplayDepth::~BSImagespaceShaderISDisplayDepth  // src: GUESS (confidence: medium) (base cleanup call, then frees 0x1a8-byte object when bit 0 set)
-BSImagespaceShaderISDisplayDepth* BSImagespaceShaderISDisplayDepth::DeletingDtor(char deleteFlags /* src: GUESS (high) */) {
+BSImagespaceShaderISDisplayDepth* BSImagespaceShaderISDisplayDepth::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(141508910);
     this->Destruct_1415647f0();
     // bit 0 requests freeing the object itself (scalar deleting destructor)

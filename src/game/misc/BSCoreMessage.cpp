@@ -17,7 +17,7 @@ extern "C" void crt_Init_thread_header(void* guard);
 
 // sub_140ce1ce0  name: BSCoreMessage::~BSCoreMessage  // src: GUESS (confidence: medium) (scalar deleting dtor, vptr only)
 // sub_140ce1ce0 -- BSCoreMessage scalar deleting destructor (8-byte object, vptr only).
-BSCoreMessage* BSCoreMessage::DeletingDtor(unsigned char flags) {
+BSCoreMessage* BSCoreMessage::DeletingDtor(unsigned int flags) {
     SKD_FN(140ce1ce0);
     *((void**)this) = vtbl_141a21bb0;
     if (flags & 1) operator_delete_sized(this, 8);

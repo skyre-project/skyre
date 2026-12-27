@@ -22,7 +22,7 @@ void** ExtraAnimNoteReceiver::Destruct() {
 
 // sub_14018ed70  name: ExtraAnimNoteReceiver::~ExtraAnimNoteReceiver  // src: COMMONLIB (vtable slot 0x0: ~ExtraAnimNoteReceiver() override)
 // sub_14018ed70: ExtraAnimNoteReceiver deleting destructor (vtbl reset, release +0x10, conditional sized free)
-ExtraAnimNoteReceiver* ExtraAnimNoteReceiver::DeletingDtor(char freeFlags /* src: GUESS (medium) */) {
+ExtraAnimNoteReceiver* ExtraAnimNoteReceiver::DeletingDtor(unsigned int freeFlags /* src: GUESS (medium) */) {
     SKD_FN(14018ed70);
     // first vtbl write: base-class vtable while the member is released
     *((void**)this) = ExtraAnimNoteReceiver_vftable;

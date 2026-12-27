@@ -18,7 +18,7 @@ extern "C" void BSScript_Variable_Cleanup(Variant* v);  // 141491a00
 
 // sub_140384d40  name: BSScript::ZeroFunctionArguments::`scalar deleting destructor'  // src: LE_MAP (??_GZeroFunctionArguments@BSScript@@UAEPAXI@Z, matched by vtable slot 0x0 of BSScript::ZeroFunctionArguments)
 // sub_140384d40: calls sub_141496cf0(this); if (flags & 1) sub_1415a743c(this, 8); returns this.
-BSScript__ZeroFunctionArguments* BSScript__ZeroFunctionArguments::DeletingDtor(char flags /* src: GUESS (medium) */) {
+BSScript__ZeroFunctionArguments* BSScript__ZeroFunctionArguments::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140384d40);
     BSScript_ZeroFunctionArguments_dtor((void**)this);  // src: GUESS (low)
     // bit 0 requests the extra call with argument 8

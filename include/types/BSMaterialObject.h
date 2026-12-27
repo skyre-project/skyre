@@ -29,7 +29,7 @@ struct BSMaterialObject {
     clib::BSTArray<NiProperty*> properties;   // 40  BSTArray<NiPointer<NiProperty>>
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BSMaterialObject* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_140321da0
+    SKD_METHOD BSMaterialObject* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140321da0
     SKD_METHOD void Destruct();                         // sub_141534110
 };
 

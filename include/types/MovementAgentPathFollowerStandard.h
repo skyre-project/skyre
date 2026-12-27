@@ -152,7 +152,7 @@ struct MovementAgentPathFollowerStandard {
     SKD_METHOD unsigned int StopMoving(int checkOnly /* src: GUESS (medium) */);   // sub_1411cf510
     SKD_METHOD void SaveGame(PathingStreamSaveGame* archive /* src: GUESS (medium) */);  // sub_1411cf840
     SKD_METHOD void UpdateSmallDelta(void** agentState /* src: GUESS (low) */);  // sub_1411cfe00
-    SKD_METHOD MovementAgentPathFollowerStandard* DeletingDtor(unsigned char flags /* src: GUESS (medium) */);       // sub_1411d2e30
+    SKD_METHOD MovementAgentPathFollowerStandard* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1411d2e30
     SKD_METHOD bool FindCapsuleHitOnPath(float* capsule /* src: GUESS (medium) */, float path_param /* src: GUESS (medium) */, float radius_a /* src: GUESS (low) */, char forward /* src: GUESS (high) */, float* out_param /* src: GUESS (medium) */, float* out_point /* src: GUESS (medium) */, float radius_b /* src: GUESS (low) */); // sub_1411db230
     SKD_METHOD char AdvanceAlongPathByDistance(float* state /* src: GUESS (medium) */, float t /* src: GUESS (medium) */, float maxLen /* src: GUESS (high) */); // sub_1411dbca0
     SKD_METHOD char GetMinTurningRadius(float* minRadius /* src: GUESS (high) */, float pathT /* src: GUESS (medium) */, float maxLen); // sub_1411dc040

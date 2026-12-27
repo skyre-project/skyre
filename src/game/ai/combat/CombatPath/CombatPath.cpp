@@ -865,7 +865,7 @@ extern "C" void CombatPath_SetNormalizedSpeed(void* a1, float a2);
 
 // sub_14085e100  name: CombatPath::~CombatPath  // src: COMMONLIB (vtable slot 0x0: ~CombatPath() override)
 // sub_14085e100: calls sub_1408d8c20(a1); if (a2 & 1) sub_1415a743c(a1, 0x38); returns a1.
-CombatPath* CombatPath::DeletingDtor(char a2) {
+CombatPath* CombatPath::DeletingDtor(unsigned int a2) {
     SKD_FN(14085e100);
     ((void (*)(void*))CombatPath_dtor_d8c20)(this);
     if ((a2 & 1) != 0)

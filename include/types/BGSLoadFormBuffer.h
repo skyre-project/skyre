@@ -43,7 +43,7 @@ struct BGSLoadFormBuffer : public BGSLoadGameBuffer {
     unsigned char _pad_4C[0x4];
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BGSLoadFormBuffer* DeletingDtor(char flags /* src: GUESS (low) */);       // sub_1401c7160
+    SKD_METHOD BGSLoadFormBuffer* DeletingDtor(unsigned int flags /* src: GUESS (low) */);       // sub_1401c7160
     SKD_METHOD long long sub_140621060(TESForm* self /* src: GUESS (medium) */, unsigned flags /* src: GUESS (medium) */); // sub_140621060
     SKD_METHOD void LoadDataFromFile(NiBinaryStream* source /* src: GUESS (low) */); // sub_140637590
     SKD_METHOD unsigned int GetVersion_140637580();     // sub_140637580

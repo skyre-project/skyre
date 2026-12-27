@@ -36,7 +36,7 @@ struct ExtraUniqueID : public BSExtraData {
     uint16_t pad16;                           // 16  std::uint16_t
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD void* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_14017ddb0
+    SKD_METHOD void* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_14017ddb0
     SKD_METHOD unsigned int IsNotEqual_14018b1c0(BSExtraData* rhs); // sub_14018b1c0
 };
 

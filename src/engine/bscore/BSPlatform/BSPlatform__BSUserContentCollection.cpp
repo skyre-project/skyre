@@ -137,7 +137,7 @@ char* BSPlatform__BSUserContentCollection::BSUserContentCollection(char* a2) {
 
 // sub_1405ad950  name: BSPlatform_ScalarDeletingDtor  // src: GUESS (confidence: medium) (calls a destructor on self, then conditionally frees 0x198-byte object when flags bit 0 is set)
 // sub_1405ad950: calls sub_141275170(this); if (flags & 1) sized-frees this (size 0x198); returns this.
-BSPlatform__BSUserContentCollection* BSPlatform__BSUserContentCollection::sub_1405ad950(char flags /* src: GUESS (medium) */) {
+BSPlatform__BSUserContentCollection* BSPlatform__BSUserContentCollection::sub_1405ad950(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1405ad950);
     BSPlatform__BSUserContentCollection* self /* src: GUESS (medium) */ = this;
   sub_141275170(self);  // BSPlatform::~BSPlatform (known name); src: GUESS (medium)

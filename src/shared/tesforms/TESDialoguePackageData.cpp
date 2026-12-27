@@ -185,7 +185,7 @@ void TESDialoguePackageData::LoadGame(BGSLoadGameBuffer* loadBuf /* src: GUESS (
 }
 
 // sub_1404a05b0  name: TESDialoguePackageData::~TESDialoguePackageData  // src: EXE (stores the vtables TESDialoguePackageData -> TESPackageData into its object in this order (RTTI))
-TESDialoguePackageData* TESDialoguePackageData::DeletingDtor(char flags /* src: GUESS (medium) */) {
+TESDialoguePackageData* TESDialoguePackageData::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1404a05b0);
     (*(void**)this) = TESDialoguePackageData_vftable;
     PackageLocation* targetLocation = this->targetLocation;  // src: GUESS (low)

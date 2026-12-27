@@ -7,7 +7,7 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 
 // sub_14017c400  name: ExtraCannotWear::~ExtraCannotWear  // src: COMMONLIB (vtable slot 0x0: virtual ~ExtraCannotWear() = default)
 // BSExtraData scalar deleting dtor: set vtable; if (flags & 1) free(this, 16); return this.
-ExtraCannotWear* ExtraCannotWear::DeletingDtor(char flags /* src: GUESS (medium) */) {
+ExtraCannotWear* ExtraCannotWear::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14017c400);
     *(void**)this = BSExtraData_vftable;
     if ((flags & 1) != 0)

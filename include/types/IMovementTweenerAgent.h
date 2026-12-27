@@ -34,7 +34,7 @@ struct IMovementTweenerAgent : public IPipelineStageInterface {
     // flat union member was: const IMovementTweenerAgent_vtbl* vtbl;       // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD IMovementTweenerAgent* DeletingDtor(char flags /* src: GUESS (high) */);       // sub_141232df0
+    SKD_METHOD IMovementTweenerAgent* DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_141232df0
 };
 
 static_assert(sizeof(IMovementTweenerAgent) == 0x8, "IMovementTweenerAgent layout");

@@ -102,7 +102,7 @@ struct NiTextKeyExtraData : public NiExtraData {
     SKD_METHOD unsigned long long LoadBinary_140f88ad0(NiStream* stream /* src: GUESS (high) */); // sub_140f88ad0
     SKD_METHOD bool RegisterStreamables_140f88c20(NiStream* stream /* name src: FO4_PDB */); // sub_140f88c20
     SKD_METHOD void Destruct();                         // sub_140f88f50
-    SKD_METHOD NiTextKeyExtraData* DeletingDtor(char freeSelf /* src: GUESS (high) */);       // sub_140f89060
+    SKD_METHOD NiTextKeyExtraData* DeletingDtor(unsigned int freeSelf /* src: GUESS (high) */);       // sub_140f89060
     SKD_METHOD void CopyMembers(NiTextKeyExtraData* dst /* src: GUESS (medium) */, NiCloningProcess* userData /* src: GUESS (low) */); // sub_140f88980
     static SKD_METHOD NiTextKeyExtraData* Create();     // sub_140f88dc0
     static SKD_METHOD NiTextKeyExtraData* Create_140f88e80(); // sub_140f88e80

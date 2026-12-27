@@ -51,7 +51,7 @@ struct BSImagespaceShaderISCompositeLensFlareVolumetricLighting : public BSImage
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BSImagespaceShaderISCompositeLensFlareVolumetricLighting* Ctor(); // sub_1414fc420
-    SKD_METHOD BSImagespaceShaderISCompositeLensFlareVolumetricLighting* DeletingDtor(char flags /* src: GUESS (medium) */); // sub_141508790
+    SKD_METHOD BSImagespaceShaderISCompositeLensFlareVolumetricLighting* DeletingDtor(unsigned int flags /* src: GUESS (medium) */); // sub_141508790
     SKD_METHOD const char** GetShaderMacros(const char** out /* src: GUESS (medium) */);           // sub_14150a4d0
 };
 

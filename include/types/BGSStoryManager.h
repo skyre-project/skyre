@@ -39,7 +39,7 @@ struct BGSStoryManager : public BSTSingletonSDM {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BGSStoryManager* BGSStoryEventManager_140533f40(); // sub_140533f40
-    SKD_METHOD BGSStoryManager* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_140535200
+    SKD_METHOD BGSStoryManager* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140535200
     SKD_METHOD long long AddLogEntry(int aeType /* name src: FO4_PDB */, int* apEvent /* name src: FO4_PDB */, TESForm* apForm /* name src: FO4_PDB */, long long apParentForm /* name src: FO4_PDB */, char abConsumedEvent /* name src: FO4_PDB */, float afTimePassed /* name src: FO4_PDB */, float afTimeUntilReset /* name src: FO4_PDB */);     // sub_1405346c0
     SKD_METHOD long long AddEventNode(long long registeredEvent /* src: GUESS (medium) */, BGSStoryManagerEventNode* eventNode /* src: GUESS (medium) */);      // sub_140534ae0
     SKD_METHOD void Destruct_1405340e0();               // sub_1405340e0

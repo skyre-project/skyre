@@ -38,7 +38,7 @@ struct ReadyWeaponHandler : public PlayerInputHandler {
     // flat union member was: const ReadyWeaponHandler_vtbl* vtbl;          // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD ReadyWeaponHandler* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_1407b1c80
+    SKD_METHOD ReadyWeaponHandler* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1407b1c80
     SKD_METHOD void ProcessButton_1407b38d0(void* a2__p); // sub_1407b38d0
 };
 

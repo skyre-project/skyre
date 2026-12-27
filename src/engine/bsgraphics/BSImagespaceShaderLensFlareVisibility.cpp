@@ -97,7 +97,7 @@ BSImagespaceShaderLensFlareVisibility* BSImagespaceShaderLensFlareVisibility::BS
 // sub_141530820  name: BSImagespaceShaderLensFlareVisibility::`scalar deleting destructor'  // src: FO4_PDB (BSImagespaceShaderLensFlareVisibility::`scalar deleting destructor', vtinherit sim 0.65)
 // Scalar deleting-dtor shape for a 0x1e8-byte object: member dtors at +0x1c8/+0x1a8, base dtor, optional sized free.
 // Member slots at +0x1c8/+0x1a8 are released via ReleaseRefCountedSlot before the base dtor runs.
-BSImagespaceShaderLensFlareVisibility* BSImagespaceShaderLensFlareVisibility::DeletingDtor(char flags) {
+BSImagespaceShaderLensFlareVisibility* BSImagespaceShaderLensFlareVisibility::DeletingDtor(unsigned int flags) {
     SKD_FN(141530820);
     ReleaseRefCountedSlot_54ed0(&this->unk1C8);
     ReleaseRefCountedSlot_54ed0(&this->depthTexture);

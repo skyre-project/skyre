@@ -110,7 +110,7 @@ void BGSAbilityPerkEntry::RemovePerkEntry(Actor* actor /* src: COMMONLIB (high) 
 }
 
 // sub_1403980f0  name: BGSAbilityPerkEntry::~BGSAbilityPerkEntry  // src: COMMONLIB (vtable slot 0x3: ~BGSAbilityPerkEntry() override)
-BGSAbilityPerkEntry* BGSAbilityPerkEntry::DeletingDtor(char deleteFlags /* src: GUESS (medium) */) {
+BGSAbilityPerkEntry* BGSAbilityPerkEntry::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(1403980f0);
     *(void**)this = BGSPerkEntry_vftable;
     if ((deleteFlags & 1) != 0)

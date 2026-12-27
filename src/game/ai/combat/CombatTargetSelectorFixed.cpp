@@ -106,7 +106,7 @@ int CombatTargetSelectorFixed::ResolveAndValidateTarget() {
 
 // sub_140862c30  name: CombatTargetSelectorFixed::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of NiRefObject; the LE vtable of the class has the same number of slots and this function there; 480 of 480 other sourced functions in this slot have the name)
 // CombatTargetSelector scalar deleting destructor (sub_140862c30)
-CombatTargetSelectorFixed* CombatTargetSelectorFixed::DeletingDtor(unsigned char flags /* src: GUESS (medium) */) {
+CombatTargetSelectorFixed* CombatTargetSelectorFixed::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140862c30);
     // bit 0 of flags: also free this object's memory (0x28 bytes)
     (*(void**)(this)) = CombatTargetSelector_vftable;

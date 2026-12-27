@@ -37,7 +37,7 @@ struct ExtraEditorRef3DData : public BSExtraData {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void** Destruct();                       // sub_140185420
-    SKD_METHOD ExtraEditorRef3DData* DeletingDtor(char freeSelf /* src: GUESS (medium) */);       // sub_14018f100
+    SKD_METHOD ExtraEditorRef3DData* DeletingDtor(unsigned int freeSelf /* src: GUESS (medium) */);       // sub_14018f100
 };
 
 static_assert(sizeof(ExtraEditorRef3DData) == 0x20, "ExtraEditorRef3DData layout");

@@ -40,7 +40,7 @@ struct TESRaceForm : public BaseFormComponent {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD TESRace* InitComponent(TESForm* form /* src: GUESS (medium) */); // sub_1401ef7a0
-    SKD_METHOD TESRaceForm* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_1401ef910
+    SKD_METHOD TESRaceForm* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1401ef910
     static SKD_METHOD TESRace* GetFormRace(TESNPC* self); // sub_1401ef880
     static SKD_METHOD const char* GetFormRaceEditorID(TESForm* apForm /* name src: FO4_PDB */); // sub_1401ef8c0
 };

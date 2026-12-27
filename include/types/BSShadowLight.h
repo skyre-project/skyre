@@ -84,7 +84,7 @@ struct BSShadowLight : public BSLight {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void* Construct();                       // sub_14155c4b0
     SKD_METHOD void* Destruct_14155c590();              // sub_14155c590
-    SKD_METHOD BSShadowLight* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_14155d890
+    SKD_METHOD BSShadowLight* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_14155d890
     SKD_METHOD void ClearShadowMapData(unsigned idx /* src: GUESS (medium) */);    // sub_14155c750
     SKD_METHOD void UpdateShadowMapCameras(float* target /* src: GUESS (low) */); // sub_14155ca00
     SKD_METHOD void ProcessCullingPasses(void* ctxSrc__p, uint32_t* counter /* src: GUESS (medium) */, void* passArgs__p, int32_t extraFlags /* src: GUESS (low) */); // sub_14155cea0

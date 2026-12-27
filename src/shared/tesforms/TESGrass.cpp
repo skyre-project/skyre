@@ -165,7 +165,7 @@ void TESGrass::InitItemImpl() {
 
 // sub_140270890  name: TESGrass::~TESGrass  // src: COMMONLIB (vtable slot 0x0: ~TESGrass() override)
 // TESGrass scalar deleting destructor: reset vptrs, run member/base dtors, free (size 0x78) if flag bit0.
-TESGrass* TESGrass::DeletingDtor(char deleteFlags /* src: GUESS (medium) */) {
+TESGrass* TESGrass::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(140270890);
     (*(void**)this) = TESGrass_vftable;
     void** tesModelBase = &(*(void**)&static_cast<TESModel&>(*this));  // TESModel base subobject at 0x30 (src: GUESS (low))

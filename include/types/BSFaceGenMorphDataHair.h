@@ -51,7 +51,7 @@ struct BSFaceGenMorphDataHair : public BSFaceGenMorphData {
     // flat union member was: const BSFaceGenMorphDataHair_vtbl* vtbl;      // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BSFaceGenMorphDataHair* DeletingDtor(char deleteFlags /* src: GUESS (medium) */);       // sub_140438f80
+    SKD_METHOD BSFaceGenMorphDataHair* DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */);       // sub_140438f80
     SKD_METHOD BSFaceGenMorphDataHair* Construct_1404387f0(void* morphData__p); // sub_1404387f0
     SKD_METHOD void* ApplyMorph(BSDynamicTriShape* target /* src: GUESS (medium) */, float scale /* src: GUESS (low) */); // sub_140438850
 };

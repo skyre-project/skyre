@@ -129,7 +129,7 @@ struct NiLightDimmerController : public NiFloatInterpController {
     SKD_METHOD NiLightDimmerController* Destruct();           // sub_140f7eed0
     SKD_METHOD char Update(float* time /* src: GUESS (high) */);           // sub_140f7ef20
     SKD_METHOD char InterpTargetIsCorrectType(void* pkTarget /* name src: FO4_PDB */);           // sub_140f7f040
-    SKD_METHOD NiLightDimmerController* DeletingDtor(char freeMemory /* src: GUESS (medium) */);       // sub_140f7f160
+    SKD_METHOD NiLightDimmerController* DeletingDtor(unsigned int freeMemory /* src: GUESS (medium) */);       // sub_140f7f160
     static SKD_METHOD NiLightDimmerController* CreateObject(); // sub_140f7edf0
     static SKD_METHOD NiLightDimmerController* Create(); // sub_140f7f0b0
 };

@@ -51,7 +51,7 @@ struct TESContainer : public BaseFormComponent {
     SKD_METHOD void* AddObject(unsigned int* record /* src: GUESS (medium) */);     // sub_1401e0610
     SKD_METHOD float GetContainerWeight();              // sub_1401e0a80
     SKD_METHOD void CollectUniqueInventoryObjects(Opaque_1401e0f90_scrap__p* scrap__p /* src: GUESS (medium) */); // sub_1401e0f90
-    SKD_METHOD TESContainer* DeletingDtor(char deleteFlags /* src: GUESS (medium) */);       // sub_1401e1160
+    SKD_METHOD TESContainer* DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */);       // sub_1401e1160
     SKD_METHOD void* AddObject_1401e0450(char* key /* src: GUESS (medium) */, int delta /* src: GUESS (medium) */, ContainerEntryRecord* subKey /* src: GUESS (medium) */); // sub_1401e0450
     SKD_METHOD void AddDuplicateObject(void* initArg__p); // sub_1401e07e0
     static SKD_METHOD bool ContainerCanHoldType(char type); // sub_1401e0bf0

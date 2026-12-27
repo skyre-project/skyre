@@ -144,7 +144,7 @@ struct BSMasterParticleSystem : public NiNode {
     SKD_METHOD char LinkObject_140ffb260(NiStream* kStream /* name src: FO4_PDB */); // sub_140ffb260
     SKD_METHOD BSMasterParticleSystem* Construct();           // sub_140ffb520
     SKD_METHOD void Destruct();                         // sub_140ffb5d0
-    SKD_METHOD BSMasterParticleSystem* DeletingDtor(char deleteFlags /* src: GUESS (low) */);       // sub_140ffc390
+    SKD_METHOD BSMasterParticleSystem* DeletingDtor(unsigned int deleteFlags /* src: GUESS (low) */);       // sub_140ffc390
     SKD_METHOD long long CopyMembers(BSMasterParticleSystem* apDest /* name src: FO4_PDB */, NiCloningProcess* arCloneData /* name src: FO4_PDB */); // sub_140ffb1b0
     SKD_METHOD void* CreateClone_140ffb0e0(NiCloningProcess* ctx); // sub_140ffb0e0
     static SKD_METHOD BSMasterParticleSystem* CreateObject(); // sub_140ffb480

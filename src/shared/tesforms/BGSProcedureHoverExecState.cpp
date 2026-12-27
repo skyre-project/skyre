@@ -242,7 +242,7 @@ void BGSProcedureHoverExecState::InitLoadGame(char* src /* src: GUESS (low) */) 
 }
 
 // sub_140475b60  name: BGSProcedureHoverExecState::`scalar deleting destructor'  // src: LE_MAP (??_GBGSProcedureHoverExecState@@UAEPAXI@Z, matched by vtable slot 0x0 of BGSProcedureHoverExecState)
-BGSProcedureHoverExecState* BGSProcedureHoverExecState::DeletingDtor(char flags /* src: GUESS (high) bit 0 requests sized delete */) {
+BGSProcedureHoverExecState* BGSProcedureHoverExecState::DeletingDtor(unsigned int flags /* src: GUESS (high) bit 0 requests sized delete */) {
     SKD_FN(140475b60);
     (*(void**)this) = BGSProcedureHoverExecState_vftable;
     void* owner = this->targetLocation;  // src: GUESS (medium) object at +8 with vtable slot 0x98

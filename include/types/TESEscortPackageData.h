@@ -49,7 +49,7 @@ struct TESEscortPackageData : public TESPackageData {
     SKD_METHOD unsigned long long Copy(TESForm* form /* src: GUESS (high) */);     // sub_1404a09e0
     SKD_METHOD bool IsDifferentFrom(TESPackageData* apCompare /* name src: FO4_PDB */); // sub_1404a0ac0
     SKD_METHOD __int64 SaveGame(BGSSaveGameBuffer* stream /* src: GUESS (medium) */);           // sub_1404a0b50
-    SKD_METHOD TESEscortPackageData* DeletingDtor(char freeFlag /* src: GUESS (medium) */);       // sub_1404a0c80
+    SKD_METHOD TESEscortPackageData* DeletingDtor(unsigned int freeFlag /* src: GUESS (medium) */);       // sub_1404a0c80
 };
 
 static_assert(sizeof(TESEscortPackageData) == 0x18, "TESEscortPackageData layout");

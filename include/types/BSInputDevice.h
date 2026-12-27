@@ -45,7 +45,7 @@ struct BSInputDevice : public BSIInputDevice {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void** Destruct();                       // sub_140cfbfe0
-    SKD_METHOD BSInputDevice* DeletingDtor(char freeMemory /* src: GUESS (medium) */);       // sub_140cfc0e0
+    SKD_METHOD BSInputDevice* DeletingDtor(unsigned int freeMemory /* src: GUESS (medium) */);       // sub_140cfc0e0
     SKD_METHOD unsigned char LoadControlsDefinitionFile(char* apFilenameA /* name src: FO4_PDB */); // sub_140d6efd0
     SKD_METHOD void SetButtonState(unsigned long long key, float step, bool setMode, bool val); // sub_140d6f410
     SKD_METHOD void ClearButtonMaps();                  // sub_140d6f320

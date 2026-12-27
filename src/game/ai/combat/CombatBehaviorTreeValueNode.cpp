@@ -46,7 +46,7 @@ struct Tmp {
 
 // sub_14087c4f0  name: CombatBehaviorTreeValueNode<unsigned int>::`scalar deleting destructor'  // src: FO4_PDB (CombatBehaviorTreeValueNode<unsigned int>::`scalar deleting destructor', vtable sim 0.74)
 // sub_14087c4f0: calls sub_140875320((CombatBehaviorTreeNode*)self); if (flag & 1) releases self with size 0x30; returns self.
-CombatBehaviorTreeValueNode* CombatBehaviorTreeValueNode::DeletingDtor_UInt(char deleteFlag /* src: GUESS (medium) */) {
+CombatBehaviorTreeValueNode* CombatBehaviorTreeValueNode::DeletingDtor_UInt(unsigned int deleteFlag /* src: GUESS (medium) */) {
     SKD_FN(14087c4f0);
     this->Destruct();
     // bit 0 requests that the object be freed with its 0x30-byte size
@@ -81,7 +81,7 @@ char* CombatBehaviorTreeValueNode::GetType_UInt() {
 
 // sub_140888460  name: CombatBehaviorTreeValueNode<float>::`scalar deleting destructor'  // src: FO4_PDB (CombatBehaviorTreeValueNode<float>::`scalar deleting destructor', vtable sim 0.74)
 // sub_140888460: call sub_140875320((CombatBehaviorTreeNode*)self); if (flag & 1) release self with size 0x30; return self.
-CombatBehaviorTreeValueNode* CombatBehaviorTreeValueNode::DeletingDtor_float(char flag) {
+CombatBehaviorTreeValueNode* CombatBehaviorTreeValueNode::DeletingDtor_float(unsigned int flag) {
     SKD_FN(140888460);
     this->Destruct();
     if (flag & 1) operator_delete_sized(this, 0x30);

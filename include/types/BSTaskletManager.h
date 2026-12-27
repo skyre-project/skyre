@@ -50,7 +50,7 @@ struct BSTaskletManager {
     void* instanceSema;                       // 10  // src: FNV_XBOX_PDB +0x10 (old: unk10)
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BSTaskletManager* DeletingDtor(unsigned char flags /* src: GUESS (medium) */);       // sub_140ec3d80
+    SKD_METHOD BSTaskletManager* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140ec3d80
     static SKD_METHOD BSWin32TaskletManager* QInstance(); // sub_140ec3870
     SKD_METHOD char CreateTaskGroup(Struct_140ec39f0* out /* src: GUESS (medium) handle out-pointer */); // sub_140ec39f0
     SKD_METHOD BSWin32TaskletManager* DestroyTaskGroup(Struct_140ec3aa0* aGroup /* name src: FO4_PDB */, unsigned char abPoll /* name src: FO4_PDB */); // sub_140ec3aa0

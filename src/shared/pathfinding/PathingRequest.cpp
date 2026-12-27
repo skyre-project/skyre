@@ -48,7 +48,7 @@ unsigned PathingRequest::DeleteThis() {
 
 // sub_1404e35f0  name: PathingRequest::`scalar deleting destructor'  // src: LE_MAP (??_GPathingRequest@@UAEPAXI@Z, matched by vtable slot 0x0 of PathingRequest; was: PathingRequest::~PathingRequest (src: FNV_XBOX_PDB))
 // sub_1404e35f0: PathingRequest scalar deleting destructor (vptr store, base dtor, optional free(this,0x100)).
-PathingRequest* PathingRequest::DeletingDtor(char flags /* src: GUESS (medium) */) {
+PathingRequest* PathingRequest::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1404e35f0);
     // Store the PathingRequest vtable pointer before running the base destructor.
     *(void**)this = PathingRequest_vftable;

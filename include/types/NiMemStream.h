@@ -48,7 +48,7 @@ struct NiMemStream : public NiBinaryStream {
     SKD_METHOD NiMemStream* Construct_14156a900(long long buf /* src: GUESS (medium) */, unsigned n /* src: GUESS (medium) */); // sub_14156a900
     SKD_METHOD void* Construct_14156a970();             // sub_14156a970
     SKD_METHOD void Destruct();                         // sub_14156a9e0
-    SKD_METHOD NiMemStream* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_14156ac10
+    SKD_METHOD NiMemStream* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_14156ac10
     SKD_METHOD unsigned int Read(BSTArrayAllocatorFunctor* dst, unsigned int n); // sub_14156a770
     SKD_METHOD unsigned int DoRead(void* dst /* src: GUESS (medium) */, unsigned int maxCount /* src: GUESS (medium) */); // sub_14156aaf0
     SKD_METHOD unsigned int DoWrite(const void* src /* src: GUESS (medium) */, unsigned int size /* src: GUESS (medium) */); // sub_14156ab40

@@ -33,7 +33,7 @@ struct HealthDamageFunctor : public MagicItemTraversalFunctor {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD int operator()(char* apItem /* name src: FO4_PDB */);    // sub_140803c50
-    SKD_METHOD HealthDamageFunctor* DeletingDtor(char freeMemory /* src: GUESS (medium) */);       // sub_140804ca0
+    SKD_METHOD HealthDamageFunctor* DeletingDtor(unsigned int freeMemory /* src: GUESS (medium) */);       // sub_140804ca0
 };
 
 static_assert(sizeof(HealthDamageFunctor) == 0x20, "HealthDamageFunctor layout");

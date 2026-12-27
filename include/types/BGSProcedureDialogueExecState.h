@@ -50,7 +50,7 @@ struct BGSProcedureDialogueExecState : public BGSTypedItem {
     uint8_t completed[8];                     // 28  std::uint8_t [0x8]  // src: FO4_PDB (confidence: high) BGSProcedureDialogueExecState::bCompleted (old: unk28)
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BGSProcedureDialogueExecState* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_140458cc0
+    SKD_METHOD BGSProcedureDialogueExecState* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140458cc0
     SKD_METHOD void** Destruct();                       // sub_140461e10
     SKD_METHOD void SaveGame(BGSSaveGameBuffer* stream /* src: GUESS (medium) */); // sub_140461f90
     SKD_METHOD void LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (medium) */);  // sub_140462030

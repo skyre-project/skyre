@@ -52,7 +52,7 @@ struct AnimationStreamSaveGame : public IAnimationStreamWrite {
     BGSSaveGameBuffer* saveGameBuffer;        // 08  (retail code: BGSSaveGameBuffer)  // src: FO4_PDB (confidence: high) AnimationStreamSaveGame::apSaveGameBuffer
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD AnimationStreamSaveGame* DeletingDtor(char flags /* src: GUESS (high) */);       // sub_1402fe2b0
+    SKD_METHOD AnimationStreamSaveGame* DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_1402fe2b0
     SKD_METHOD char WriteName(char** apString /* name src: FO4_PDB */); // sub_1407d95e0
     SKD_METHOD char WriteDword(const void* src);          // sub_1407d9600
     SKD_METHOD char SaveUInt32(const void* src /* src: GUESS (medium) */);          // sub_1407d9630

@@ -52,7 +52,7 @@ struct CombatBehaviorTreeNode {
     SKD_METHOD void Destruct();                         // sub_140875320
     SKD_METHOD void* AddChild(CombatBehaviorTreeNode* apChild /* name src: FO4_PDB */); // sub_140875390
     SKD_METHOD long long AddChildren(char* arChildArray /* name src: FO4_PDB */); // sub_140875400
-    SKD_METHOD CombatBehaviorTreeNode* DeletingDtor(char freeFlag /* src: GUESS (medium) */);       // sub_140875b00
+    SKD_METHOD CombatBehaviorTreeNode* DeletingDtor(unsigned int freeFlag /* src: GUESS (medium) */);       // sub_140875b00
     SKD_METHOD char* GetName_140875380();               // sub_140875380
     SKD_METHOD void* FindChild(const unsigned long long* keyPtr /* src: GUESS (medium) */); // sub_1408754d0
     SKD_METHOD uint32_t FindChildIndex(const unsigned long long* key); // sub_140875510

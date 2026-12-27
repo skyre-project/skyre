@@ -59,7 +59,7 @@ struct MovementAgent : public BSIntrusiveRefCounted {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD bool sub_1412160b0(unsigned long long* expected /* src: GUESS (low) */); // sub_1412160b0
     SKD_METHOD MovementAgent* Construct();              // sub_141220020
-    SKD_METHOD MovementAgent* DeletingDtor(char freeFlags /* src: GUESS (medium) */);       // sub_1412204c0
+    SKD_METHOD MovementAgent* DeletingDtor(unsigned int freeFlags /* src: GUESS (medium) */);       // sub_1412204c0
     SKD_METHOD void* Construct_14079beb0();             // sub_14079beb0
 };
 

@@ -7,7 +7,7 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 
 // sub_14032ac50  name: BSISoundDescriptor::~BSISoundDescriptor  // src: COMMONLIB (vtable slot 0x0: virtual ~BSISoundDescriptor())
 // sub_14032ac50: BSISoundDescriptor scalar deleting dtor (sets vptr; if (flags&1) free(this, 8)).
-BSISoundDescriptor* BSISoundDescriptor::DeletingDtor(char flags /* src: GUESS (medium) */) {
+BSISoundDescriptor* BSISoundDescriptor::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14032ac50);
     *(void**)this = BSISoundDescriptor_vftable;
     if ((flags & 1) != 0)

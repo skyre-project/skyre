@@ -46,7 +46,7 @@ struct PathingRequestFlyTakeOff : public PathingRequestFly {
     SKD_METHOD PathingRequestFlyTakeOff* Construct_1404f7880();      // sub_1404f7880
     SKD_METHOD PathingRequestFlyTakeOff* Construct_1404f78b0(PathingRequestFlyOrbit* arRequest /* name src: FO4_PDB */); // sub_1404f78b0
     SKD_METHOD unsigned int GetType_1404f7920();        // sub_1404f7920
-    SKD_METHOD PathingRequestFlyTakeOff* DeletingDtor(char flags /* src: GUESS (medium) */);           // sub_1404f79d0
+    SKD_METHOD PathingRequestFlyTakeOff* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);           // sub_1404f79d0
     SKD_METHOD void* sub_1404f78e0(PathingRequestFlyTakeOff* self /* src: FO4_PDB */ /* src: GUESS (medium) */); // sub_1404f78e0
     static SKD_METHOD int GetClassType_1404f7960();     // sub_1404f7960
 };

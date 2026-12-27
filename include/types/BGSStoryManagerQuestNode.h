@@ -118,7 +118,7 @@ struct BGSStoryManagerQuestNode : public BGSStoryManagerNodeBase {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD float GetPerQuestHoursUntilReset(TESQuest* key /* src: GUESS (medium) */); // sub_1405382a0
     SKD_METHOD unsigned InitItemImpl_140538710();       // sub_140538710
-    SKD_METHOD BGSStoryManagerQuestNode* DeletingDtor(unsigned char deleteFlags /* src: GUESS (high) */);       // sub_140539190
+    SKD_METHOD BGSStoryManagerQuestNode* DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */);       // sub_140539190
     SKD_METHOD unsigned GetQuestsStarted();             // sub_140538c40
     SKD_METHOD unsigned int ResetRunStateForAllChildren(int a2); // sub_140538d70
     SKD_METHOD bool ShouldRunQuest(int matchId /* src: GUESS (medium) */, unsigned int slot /* src: GUESS (medium) */); // sub_140538e50

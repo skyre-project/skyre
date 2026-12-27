@@ -21,7 +21,7 @@ struct VoiceSpellCastHandler : public IHandlerFunctor {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD bool executeHandler(Actor* self /* src: GUESS (high) */);              // sub_1407cc910
-    SKD_METHOD void* DeletingDtor(char flags);          // sub_1407d4750
+    SKD_METHOD void* DeletingDtor(unsigned int flags);          // sub_1407d4750
 };
 
 static_assert(sizeof(VoiceSpellCastHandler) == 0x10, "VoiceSpellCastHandler layout");

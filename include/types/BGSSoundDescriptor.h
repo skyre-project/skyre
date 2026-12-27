@@ -44,7 +44,7 @@ struct BGSSoundDescriptor : public BSISoundDescriptor {
     uint32_t pad14;                           // 14  std::uint32_t
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BGSSoundDescriptor* DeletingDtor(char freeMemory /* src: GUESS (medium) */);       // sub_14032c8a0
+    SKD_METHOD BGSSoundDescriptor* DeletingDtor(unsigned int freeMemory /* src: GUESS (medium) */);       // sub_14032c8a0
 };
 
 static_assert(sizeof(BGSSoundDescriptor) == 0x18, "BGSSoundDescriptor layout");

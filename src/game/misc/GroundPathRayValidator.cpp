@@ -37,7 +37,7 @@ static_assert(sizeof(Struct_141241490_a3) == 0x28, "Struct_141241490_a3 layout")
 
 // sub_141243ba0  name: GroundPathRayValidator::`scalar deleting destructor'  // src: FO4_PDB (GroundPathRayValidator::`scalar deleting destructor', vtable sim 0.73)
 // sub_141243ba0: ISmoothingRayValidator scalar deleting dtor (vptr store, optional sized delete 0x10)
-GroundPathRayValidator* GroundPathRayValidator::DeletingDtor(char deleteFlags /* src: GUESS (medium) */) {
+GroundPathRayValidator* GroundPathRayValidator::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(141243ba0);
     *((void**)this) = ISmoothingRayValidator_vftable;
     if ((deleteFlags & 1) != 0)

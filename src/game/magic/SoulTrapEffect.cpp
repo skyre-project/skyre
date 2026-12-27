@@ -166,7 +166,7 @@ void SoulTrapEffect::Finish() {
 
 // sub_1405e2b80  name: SoulTrapEffect::~SoulTrapEffect  // src: COMMONLIB (vtable slot 0x13: virtual ~SoulTrapEffect())
 // sub_1405e2b80: call base-dtor helper on this; if (flag & 1) call sized free(this, 0x90); return this.
-SoulTrapEffect* SoulTrapEffect::DeletingDtor(char a2) {
+SoulTrapEffect* SoulTrapEffect::DeletingDtor(unsigned int a2) {
     SKD_FN(1405e2b80);
     this->Destruct_1405bccd0();
     if ((a2 & 1) != 0)

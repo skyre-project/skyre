@@ -38,7 +38,7 @@ struct BSTaskThread : public BSThread {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD int Signal();                            // sub_14019e7c0
     SKD_METHOD void Destruct();                         // sub_140fc2770
-    SKD_METHOD BSTaskThread* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_140fc47b0
+    SKD_METHOD BSTaskThread* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140fc47b0
     SKD_METHOD BSTaskThread* Construct();               // sub_140fc2710
 };
 

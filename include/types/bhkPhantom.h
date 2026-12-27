@@ -108,7 +108,7 @@ struct bhkPhantom : public bhkWorldObject {
     unsigned char _pad_29[0x7];
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD bhkPhantom* DeletingDtor_1402f9400(char flags /* src: GUESS (medium) */); // sub_1402f9400
+    SKD_METHOD bhkPhantom* DeletingDtor_1402f9400(unsigned int flags /* src: GUESS (medium) */); // sub_1402f9400
     SKD_METHOD long long DeletingDtor_141083220(long long flags /* src: GUESS (low) */); // sub_141083220
     SKD_METHOD unsigned char RemoveFromCurrentWorld_141083260(); // sub_141083260
 };

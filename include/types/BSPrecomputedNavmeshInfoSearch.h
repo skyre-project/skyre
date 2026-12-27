@@ -31,7 +31,7 @@ struct BSPrecomputedNavmeshInfoSearch : public BSNavmeshInfoSearch {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD long long* Construct();                  // sub_1411c8a20
-    SKD_METHOD BSPrecomputedNavmeshInfoSearch* DeletingDtor(unsigned char flags /* src: GUESS (medium) */);       // sub_1411c95d0
+    SKD_METHOD BSPrecomputedNavmeshInfoSearch* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1411c95d0
 };
 
 static_assert(sizeof(BSPrecomputedNavmeshInfoSearch) == 0x238, "BSPrecomputedNavmeshInfoSearch layout");

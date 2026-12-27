@@ -7,7 +7,7 @@ extern "C" char DAT_1417e5f20[];
 
 // sub_14018fbf0  name: ExtraShouldWear::~ExtraShouldWear  // src: COMMONLIB (vtable slot 0x0: ~ExtraShouldWear() override)
 // BSExtraData scalar deleting destructor: set vtable, optionally free (size 0x18), return this.
-ExtraShouldWear* ExtraShouldWear::DeletingDtor(char deleteFlags /* src: GUESS (medium) */) {
+ExtraShouldWear* ExtraShouldWear::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(14018fbf0);
     *((void**)this) = BSExtraData_vftable;
     // bit 0 requests freeing the 0x18-byte object after the vtable is set

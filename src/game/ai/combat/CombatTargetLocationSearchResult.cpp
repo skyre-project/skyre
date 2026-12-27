@@ -164,7 +164,7 @@ long long CombatTargetLocationSearchResult::LoadBinary(BGSLoadGameBuffer* stream
 
 // sub_14085d380  name: CombatTargetLocationSearchResult::~CombatTargetLocationSearchResult  // src: EXE (RTTI CombatTargetLocationSearchResult; destructor slot 0 of vtbl_141954728)
 // CombatTargetLocationSearchResult::~CombatTargetLocationSearchResult (deleting variant when a2&1)
-CombatTargetLocationSearchResult* CombatTargetLocationSearchResult::DeletingDtor(char deleteFlag /* src: GUESS (high) */) {
+CombatTargetLocationSearchResult* CombatTargetLocationSearchResult::DeletingDtor(unsigned int deleteFlag /* src: GUESS (high) */) {
     SKD_FN(14085d380);
     *((void**)this) = CombatTargetLocationSearchResult_vftable;
     Struct_14085d380_lockOwner* lockOwner = (Struct_14085d380_lockOwner*)this->targetLocationSearch;  // src: GUESS (low)

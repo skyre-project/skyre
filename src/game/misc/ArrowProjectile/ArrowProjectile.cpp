@@ -618,7 +618,7 @@ char* ArrowProjectile::AddImpact(TESObjectREFR* ref, long long targetLoc /* src:
 
 // sub_1407de750  name: ArrowProjectile::~ArrowProjectile  // src: COMMONLIB (vtable slot 0x0: ~ArrowProjectile() override)
 // ArrowProjectile ctor (deleting variant when a2&1): sets vtables, releases 0x1F0 handle, optional sized delete.
-void* ArrowProjectile::DeletingDtor(char deleteFlag /* src: GUESS (high) */) {
+void* ArrowProjectile::DeletingDtor(unsigned int deleteFlag /* src: GUESS (high) */) {
     SKD_FN(1407de750);
     ArrowProjectile* objPtr /* src: GUESS (medium) */ = this;
     ArrowProjectile* self = objPtr;  // src: GUESS (low)

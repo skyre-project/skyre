@@ -48,7 +48,7 @@ struct BGSParticleObjectCloneTask : public IOTask {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD __int64 Destruct();                      // sub_1404b01e0
-    SKD_METHOD BGSParticleObjectCloneTask* DeletingDtor(char deleteFlags /* src: GUESS (medium) */);       // sub_1404b0330
+    SKD_METHOD BGSParticleObjectCloneTask* DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */);       // sub_1404b0330
     SKD_METHOD char UpdateClonedObject();               // sub_1404b0500
 };
 

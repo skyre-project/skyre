@@ -35,7 +35,7 @@ struct DetectionListener : public NiRefObject {
     // flat union member was: const DetectionListener_vtbl* vtbl;           // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD DetectionListener* DeletingDtor(char freeFlags /* src: GUESS (high) */);       // sub_14071d190
+    SKD_METHOD DetectionListener* DeletingDtor(unsigned int freeFlags /* src: GUESS (high) */);       // sub_14071d190
 };
 
 static_assert(sizeof(DetectionListener) == 0x10, "DetectionListener layout");

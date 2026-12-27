@@ -258,7 +258,7 @@ bool TrianglePathWaterAndLedgeSplitter::GetRayValidatorAndNodeGeneratorForSegmen
 
 // sub_1411c5560  name: TrianglePathWaterAndLedgeSplitter::`scalar deleting destructor'  // src: FO4_PDB (TrianglePathWaterAndLedgeSplitter::`scalar deleting destructor', vtable sim 0.74)
 // Scalar deleting destructor wrapper: runs sub_1411c0890(this), frees with size 0x68 if (flags & 1), returns this.
-TrianglePathWaterAndLedgeSplitter* TrianglePathWaterAndLedgeSplitter::DeletingDtor(unsigned char flags /* src: GUESS (high) */) {
+TrianglePathWaterAndLedgeSplitter* TrianglePathWaterAndLedgeSplitter::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(1411c5560);
     this->Destruct();
     // bit 0 of flags requests the object be freed (deleting variant)

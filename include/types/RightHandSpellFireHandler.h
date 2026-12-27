@@ -30,7 +30,7 @@ struct RightHandSpellFireHandler : public IHandlerFunctor {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD bool executeHandler(char* owner /* src: GUESS (low) */); // sub_1407cc700
-    SKD_METHOD RightHandSpellFireHandler* DeletingDtor(char flag);       // sub_1407d4630
+    SKD_METHOD RightHandSpellFireHandler* DeletingDtor(unsigned int flag);       // sub_1407d4630
 };
 
 static_assert(sizeof(RightHandSpellFireHandler) == 0x10, "RightHandSpellFireHandler layout");

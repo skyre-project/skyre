@@ -33,7 +33,7 @@ struct FxDelegate {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD __int64 UnregisterHandler(IMenu* menu /* src: GUESS (medium) */); // sub_14117a990
-    SKD_METHOD FxDelegate* DeletingDtor(char flags /* src: GUESS (low) */);       // sub_14117b270
+    SKD_METHOD FxDelegate* DeletingDtor(unsigned int flags /* src: GUESS (low) */);       // sub_14117b270
     SKD_METHOD long long RegisterHandler(IMenu* menu /* src: GUESS (medium) */); // sub_14117a940
 };
 

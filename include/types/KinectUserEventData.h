@@ -30,7 +30,7 @@ struct KinectUserEventData : public IUIMessageData {
     clib::BSFixedString unk18;                // 18  BSFixedString
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD KinectUserEventData* DeletingDtor(char flags /* src: GUESS (high) */);       // sub_14098d9b0
+    SKD_METHOD KinectUserEventData* DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_14098d9b0
     SKD_METHOD void** Destruct();                       // sub_14098eaf0
 };
 

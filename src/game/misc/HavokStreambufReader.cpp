@@ -9,7 +9,7 @@ extern "C" unsigned long DAT_14325a844;
 
 // sub_1403fe740  name: HavokStreambufReader::~HavokStreambufReader  // src: FNV_XBOX_PDB (vtable slot 0x0 of HavokStreambufReader, by order between named slots)
 // hkBaseObject scalar deleting destructor (sub_1403fe740): vptr store, conditional free via TLS allocator vtbl+0x10.
-HavokStreambufReader* HavokStreambufReader::DeletingDtor(char flags /* src: GUESS (medium) */) {
+HavokStreambufReader* HavokStreambufReader::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1403fe740);
     try {
         (*(void**)this) = hkBaseObject_vftable;

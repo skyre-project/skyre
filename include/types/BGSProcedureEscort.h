@@ -77,7 +77,7 @@ struct BGSProcedureEscort : public BGSProcedureTyped {
     SKD_METHOD char InitActorAnimPose(void** arContext /* name src: FO4_PDB */);   // sub_140465660
     SKD_METHOD long long Process(void** arContext /* name src: FO4_PDB */);                // sub_1404656c0
     SKD_METHOD void InitFollowers(char*** pkgData /* src: GUESS (low) */);         // sub_140466c20
-    SKD_METHOD BGSProcedureEscort* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_140467d30
+    SKD_METHOD BGSProcedureEscort* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140467d30
     static SKD_METHOD void InitSDM();                   // sub_140465730
     SKD_METHOD void CreateFollower(Actor* obj /* src: GUESS (medium) */, TESForm* arg3 /* src: GUESS (low) */, BGSPackageDataLocation* arg4 /* src: GUESS (low) */, TESPackage* arg5 /* src: GUESS (low) */, float floatArg0 /* src: GUESS (low) */, float floatArg1 /* src: GUESS (low) */, unsigned char flag /* src: GUESS (low) */); // sub_140467090
     SKD_METHOD void ProcessHigh(char*** targets /* src: GUESS (medium) */); // sub_140465810

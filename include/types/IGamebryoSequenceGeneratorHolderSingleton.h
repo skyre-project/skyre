@@ -29,7 +29,7 @@ struct IGamebryoSequenceGeneratorHolderSingleton {
     // flat union member was: const IGamebryoSequenceGeneratorHolderSingleton_vtbl* vtbl; // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD IGamebryoSequenceGeneratorHolderSingleton* DeletingDtor(char deleteFlags /* src: GUESS (high) */);       // sub_14054ceb0
+    SKD_METHOD IGamebryoSequenceGeneratorHolderSingleton* DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */);       // sub_14054ceb0
 };
 
 static_assert(sizeof(IGamebryoSequenceGeneratorHolderSingleton) == 0x8, "IGamebryoSequenceGeneratorHolderSingleton layout");

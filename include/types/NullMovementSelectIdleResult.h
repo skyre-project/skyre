@@ -31,7 +31,7 @@ struct NullMovementSelectIdleResult : public IMovementPlayIdleResult {
     // flat union member was: const NullMovementSelectIdleResult_vtbl* vtbl; // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD NullMovementSelectIdleResult* DeletingDtor(char freeMemory /* src: GUESS (medium) */);       // sub_1411fdc10
+    SKD_METHOD NullMovementSelectIdleResult* DeletingDtor(unsigned int freeMemory /* src: GUESS (medium) */);       // sub_1411fdc10
 };
 
 static_assert(sizeof(NullMovementSelectIdleResult) == 0x8, "NullMovementSelectIdleResult layout");

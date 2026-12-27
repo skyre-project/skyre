@@ -37,7 +37,7 @@ int PathingRequestStopMoving::GetType_1404f9670() {
 
 // sub_1404f96f0  name: PathingRequestStopMoving::~PathingRequestStopMoving  // src: GUESS (confidence: high) (vtable slot 0 of PathingRequestStopMoving; calls base destructor then frees self when flags&1)
 // sub_1404f96f0: calls sub_1404e3290(this); if (flags & 1) sub_1415a743c(this, 0x100); returns this.
-PathingRequestStopMoving* PathingRequestStopMoving::DeletingDtor(char flags /* src: GUESS (high) */) {
+PathingRequestStopMoving* PathingRequestStopMoving::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(1404f96f0);
     PathingRequest_dtor(this);  // src: GUESS (low)
     if ((flags & 1) != 0)

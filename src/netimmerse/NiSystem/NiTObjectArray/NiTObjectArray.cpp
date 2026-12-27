@@ -378,7 +378,7 @@ void NiTObjectArray::Resize(unsigned int newCount) {
 
 // sub_1403fb5a0  name: NiTObjectArray<NiPointer<bhkRigidBody> >::`scalar deleting destructor'  // src: LE_MAP (??_G?$NiTObjectArray@V?$NiPointer@VbhkRigidBody@@@@@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$NiTObjectArray@V?$NiPointer@VbhkRigidBody@@@@)
 // NiTArray<NiPointer<bhkRigidBody>> scalar deleting destructor (sub_1403fb5a0)
-NiTObjectArray* NiTObjectArray::DeletingDtor_bhkRigidBody(char deleteFlag /* src: GUESS (medium) */) {
+NiTObjectArray* NiTObjectArray::DeletingDtor_bhkRigidBody(unsigned int deleteFlag /* src: GUESS (medium) */) {
     SKD_FN(1403fb5a0);
     (*(void**)this) = NiTArray_NiPointer_bhkRigidBody_NiTNewInterface_NiPointer_bhkRigidBody_vftable;
     T* data = this->_data;  // src: GUESS (medium) array element storage
@@ -482,7 +482,7 @@ long long NiTObjectArray::Resize_1403fb9e0(unsigned int newCount /* src: GUESS (
 
 // sub_1405e1d90  name: NiTObjectArray<NiPointer<NiNode> >::`scalar deleting destructor'  // src: LE_MAP (??_G?$NiTObjectArray@V?$NiPointer@VNiNode@@@@@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$NiTObjectArray@V?$NiPointer@VNiNode@@@@)
 // NiTArray<NiPointer<NiNode>> scalar deleting destructor (sub_1405e1d90)
-NiTObjectArray* NiTObjectArray::DeletingDtor_NiNode(char deleteFlags /* src: GUESS (medium) */) {
+NiTObjectArray* NiTObjectArray::DeletingDtor_NiNode(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(1405e1d90);
     try {
         (*(void**)this) = NiTArray_NiPointer_NiNode_NiTNewInterface_NiPointer_NiNode_vftable;  // vtable pointer lives at offset 0
@@ -503,7 +503,7 @@ NiTObjectArray* NiTObjectArray::DeletingDtor_NiNode(char deleteFlags /* src: GUE
 // sub_140ee32a0  name: NiTObjectArray<NiPointer<NiAVObject> >::`scalar deleting destructor'  // src: FO4_PDB (NiTObjectArray<NiPointer<NiAVObject> >::`scalar deleting destructor', vtable sim 0.60)
 // sub_140ee32a0 -- second copy of the scalar deleting destructor of
 // NiTObjectArray<NiPointer<NiAVObject>> (identical body to sub_140ee3210, separate COMDAT).
-NiTObjectArray* NiTObjectArray::DeletingDtor_NiAVObject(char flags /* src: GUESS (medium) */) {
+NiTObjectArray* NiTObjectArray::DeletingDtor_NiAVObject(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140ee32a0);
     try {
         ((void**)this)[0] = vtbl_141a46520;
@@ -584,7 +584,7 @@ NiTObjectArray* NiTObjectArray::DeletingDtor_NiRefObject(unsigned flags) {
 
 // sub_140f12bf0  name: NiTObjectArray<NiPointer<NiMetricsOutputModule> >::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of NiTArray<NiPointer<NiMetricsOutputModule>,NiTNewInterface<NiPointer<NiMetricsOutputModule> > >; the LE vtable of the class has the same number of slots and this function there)
 // NiTArray<NiPointer<NiMetricsOutputModule>> scalar deleting destructor
-NiTObjectArray* NiTObjectArray::DeletingDtor_NiMetricsOutputModule(char flags /* src: GUESS (medium) */) {
+NiTObjectArray* NiTObjectArray::DeletingDtor_NiMetricsOutputModule(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140f12bf0);
     void** self = (void**)this;  // src: GUESS (low)
     *self = NiTArray_NiTNewInterface_NiPointer_NiMetricsOutputModule_vftable;
@@ -601,7 +601,7 @@ NiTObjectArray* NiTObjectArray::DeletingDtor_NiMetricsOutputModule(char flags /*
 
 // sub_140f532f0  name: NiTObjectArray<NiPointer<NiControllerSequence> >::`scalar deleting destructor'  // src: FO4_PDB (NiTObjectArray<NiPointer<NiControllerSequence> >::`scalar deleting destructor', vtable sim 0.60)
 // NiTArray<NiPointer<NiControllerSequence>> scalar deleting destructor
-NiTObjectArray* NiTObjectArray::DeletingDtor_NiControllerSequence(char flags /* src: GUESS (low) */) {
+NiTObjectArray* NiTObjectArray::DeletingDtor_NiControllerSequence(unsigned int flags /* src: GUESS (low) */) {
     SKD_FN(140f532f0);
     (*(void**)this) = NiTArray_NiTNewInterface_NiPointer_NiControllerSequence_vftable;
     char* buffer = (char*)this->_data;  // src: GUESS (medium)
@@ -800,7 +800,7 @@ void NiTObjectArray::Resize_140f53d80(unsigned int newCount /* src: GUESS (high)
 
 // sub_140f87c00  name: NiTObjectArray<NiPointer<NiTransformController> >::`scalar deleting destructor'  // src: FO4_PDB (NiTObjectArray<NiPointer<NiTransformController> >::`scalar deleting destructor', vtable sim 0.60)
 // NiTArray<NiPointer<NiTransformController>> scalar deleting dtor: clear elems, free header, optional sized delete.
-NiTObjectArray* NiTObjectArray::DeletingDtor_NiTransformController(char freeFlag /* src: GUESS (medium) */) {
+NiTObjectArray* NiTObjectArray::DeletingDtor_NiTransformController(unsigned int freeFlag /* src: GUESS (medium) */) {
     SKD_FN(140f87c00);
     (*(void**)this) = NiTArray_NiTNewInterface_NiPointer_NiTransformController_vftable;
     // elems is the NiTArray data pointer; a count sits 8 bytes before it
@@ -817,7 +817,7 @@ NiTObjectArray* NiTObjectArray::DeletingDtor_NiTransformController(char freeFlag
 
 // sub_140fb4b30  name: NiTObjectArray<NiPointer<BSTriShape> >::`scalar deleting destructor'  // src: FO4_PDB (NiTObjectArray<NiPointer<BSTriShape> >::`scalar deleting destructor', vtable sim 0.60)
 // NiTArray<NiPointer<BSTriShape>> scalar deleting destructor (vtable reset, element release, optional free).
-NiTObjectArray* NiTObjectArray::DeletingDtor_BSTriShape(char freeSelf /* src: GUESS (medium) */) {
+NiTObjectArray* NiTObjectArray::DeletingDtor_BSTriShape(unsigned int freeSelf /* src: GUESS (medium) */) {
     SKD_FN(140fb4b30);
     (*(void**)this) = NiTArray_NiPointer_BSTriShape_NiTNewInterface_NiPointer_BSTriShape_vftable;
     char* elements = (char*)this->_data;  // src: GUESS (medium)
@@ -834,7 +834,7 @@ NiTObjectArray* NiTObjectArray::DeletingDtor_BSTriShape(char freeSelf /* src: GU
 
 // sub_140fb4bc0  name: NiTObjectArray<NiPointer<NiGeometry> >::`scalar deleting destructor'  // src: FO4_PDB (NiTObjectArray<NiPointer<NiGeometry> >::`scalar deleting destructor', vtable sim 0.60)
 // NiTArray<NiPointer<NiGeometry>> scalar deleting destructor (sub_140fb4bc0)
-NiTObjectArray* NiTObjectArray::DeletingDtor_NiGeometry(char flags /* src: GUESS (high) */) {
+NiTObjectArray* NiTObjectArray::DeletingDtor_NiGeometry(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(140fb4bc0);
     try {
         (*(void**)this) = NiTArray_NiPointer_NiGeometry_NiTNewInterface_NiPointer_NiGeometry_vftable;
@@ -856,7 +856,7 @@ NiTObjectArray* NiTObjectArray::DeletingDtor_NiGeometry(char flags /* src: GUESS
 
 // sub_14152b480  name: NiTObjectArray<NiPointer<NiTexture> >::`scalar deleting destructor'  // src: FO4_PDB (NiTObjectArray<NiPointer<NiTexture> >::`scalar deleting destructor', vtable sim 0.60)
 // NiTArray<NiPointer<NiTexture>> destructor body (vtable store, element teardown, conditional free)
-NiTObjectArray* NiTObjectArray::DeletingDtor_NiTexture(char freeSelf /* src: GUESS (medium) */) {
+NiTObjectArray* NiTObjectArray::DeletingDtor_NiTexture(unsigned int freeSelf /* src: GUESS (medium) */) {
     SKD_FN(14152b480);
     try {
         (*(void**)this) = NiTArray_NiPointer_NiTexture_NiTNewInterface_NiPointer_NiTexture_vftable;

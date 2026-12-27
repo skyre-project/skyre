@@ -276,7 +276,7 @@ long long* BSFaceGenMorphDataHead::GetDynamicMorph(long long key /* src: GUESS (
 }
 
 // sub_140438fc0  name: BSFaceGenMorphDataHead::`scalar deleting destructor'  // src: LE_MAP (??_GBSFaceGenMorphDataHead@@UAEPAXI@Z, matched by vtable slot 0x0 of BSFaceGenMorphDataHead; was: BSFaceGenMorphDataHead::~BSFaceGenMorphDataHead (src: FNV_XBOX_PDB))
-BSFaceGenMorphDataHead* BSFaceGenMorphDataHead::DeletingDtor(char flags /* src: GUESS (medium) free-memory bit of the deleting dtor */) {
+BSFaceGenMorphDataHead* BSFaceGenMorphDataHead::DeletingDtor(unsigned int flags /* src: GUESS (medium) free-memory bit of the deleting dtor */) {
     SKD_FN(140438fc0);
     try {
         *(void**)this = BSFaceGenMorphDataHead_vftable;

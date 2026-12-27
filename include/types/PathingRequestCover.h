@@ -61,7 +61,7 @@ struct PathingRequestCover : public PathingRequest {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD PathingRequestCover* Construct();           // sub_1404f41c0
     SKD_METHOD unsigned int GetType_1404f4300();        // sub_1404f4300
-    SKD_METHOD PathingRequestCover* DeletingDtor(char freeFlag /* src: GUESS (medium) (bit0 selects free) */); // sub_1404f4ce0
+    SKD_METHOD PathingRequestCover* DeletingDtor(unsigned int freeFlag /* src: GUESS (medium) (bit0 selects free) */); // sub_1404f4ce0
     static SKD_METHOD unsigned int GetClassType_1404f4340(); // sub_1404f4340
 };
 

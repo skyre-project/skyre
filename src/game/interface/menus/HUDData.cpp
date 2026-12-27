@@ -49,7 +49,7 @@ __int64 HUDData::GenerateHUDMessage(char showFlag /* src: GUESS (medium) */) {
 
 // sub_14098d420  name: HUDData::~HUDData  // src: COMMONLIB (vtable slot 0x0: ~HUDData() override)
 // HUDData scalar deleting destructor: vptr fixups, base dtor at +0x18, optional delete (size 0x48).
-HUDData* HUDData::DeletingDtor(char flags /* src: GUESS (high) */) {
+HUDData* HUDData::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(14098d420);
     *((void**)this) = HUDData_vftable;
     FreeBlockAndNull((char*)this + 0x18);

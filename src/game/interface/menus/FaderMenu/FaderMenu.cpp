@@ -188,7 +188,7 @@ void FaderMenu::Destruct() {
 }
 
 // sub_14092c4f0  name: FaderMenu::~FaderMenu  // src: COMMONLIB (vtable slot 0x0: virtual ~FaderMenu())
-FaderMenu* FaderMenu::DeletingDtor(char flags /* src: GUESS (medium) */) {
+FaderMenu* FaderMenu::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14092c4f0);
     void** self /* src: GUESS (high) */ = (void**)this;
     *self = FaderMenu_vftable;

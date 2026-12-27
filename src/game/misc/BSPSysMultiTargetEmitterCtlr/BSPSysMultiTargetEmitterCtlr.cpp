@@ -342,7 +342,7 @@ BSPSysMultiTargetEmitterCtlr* BSPSysMultiTargetEmitterCtlr::Construct_140ff5670(
 }
 
 // sub_140ff5a30  name: BSPSysMultiTargetEmitterCtlr::`scalar deleting destructor'  // src: LE_MAP (??_GBSPSysMultiTargetEmitterCtlr@@UAEPAXI@Z, matched by vtable slot 0x0 of BSPSysMultiTargetEmitterCtlr; was: BSPSysMultiTargetEmitterCtlr::~BSPSysMultiTargetEmitterCtlr (src: FNV_XBOX_PDB))
-BSPSysMultiTargetEmitterCtlr* BSPSysMultiTargetEmitterCtlr::DeletingDtor(char freeMemory /* src: GUESS (medium) */) {
+BSPSysMultiTargetEmitterCtlr* BSPSysMultiTargetEmitterCtlr::DeletingDtor(unsigned int freeMemory /* src: GUESS (medium) */) {
     SKD_FN(140ff5a30);
     (*(void**)this) = BSPSysMultiTargetEmitterCtlr_vftable;
     this->masterParticleSystem = nullptr;

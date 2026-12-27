@@ -43,7 +43,7 @@ struct BSTCommonScrapHeapMessageQueue {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void** Destruct();                       // sub_140660360
-    SKD_METHOD volatile signed __int32* DeletingDtor(char flags /* src: GUESS (medium) */);  // sub_140661ad0
+    SKD_METHOD volatile signed __int32* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);  // sub_140661ad0
     SKD_METHOD unsigned int PushInternal(__m128i* aMessage /* name src: FO4_PDB */); // sub_140662920
 };
 

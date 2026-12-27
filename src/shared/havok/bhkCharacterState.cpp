@@ -10,7 +10,7 @@ extern "C" __declspec(dllimport) void* TlsGetValue(unsigned long);
 
 // sub_141069860  name: bhkCharacterState::~bhkCharacterState  // src: COMMONLIB (vtable slot 0x0: ~bhkCharacterState() override)
 // hkBaseObject dtor/free: sets vptr, optional free via TLS allocator (sub_141069860)
-bhkCharacterState* bhkCharacterState::DeletingDtor(char flags /* src: GUESS (medium) */) {
+bhkCharacterState* bhkCharacterState::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(141069860);
     try {
         // reset vptr to the base class vtable before any free path

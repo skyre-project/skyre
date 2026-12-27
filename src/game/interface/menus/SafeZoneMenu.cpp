@@ -46,7 +46,7 @@ SafeZoneMenu* SafeZoneMenu::Construct() {
 }
 
 // sub_140974af0  name: SafeZoneMenu::~SafeZoneMenu  // src: COMMONLIB (vtable slot 0x0: ~SafeZoneMenu() override)
-SafeZoneMenu* SafeZoneMenu::DeletingDtor(char flags /* src: GUESS (medium) */) {
+SafeZoneMenu* SafeZoneMenu::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140974af0);
     *((void**)this) = SafeZoneMenu_vftable;
     this->Destruct();

@@ -40,7 +40,7 @@ NiTMapBase* NiTMapBase::Destruct_1402d36b0(char flags /* src: GUESS (medium) */)
 
 // sub_1402d3710  name: NiTMapBase::~NiTMapBase  // src: GUESS (confidence: medium) (sets vtable, calls base dtor, frees owned member at self[2], conditionally frees the object flags bi)
 // sub_1402d3710: NiTMapBase<DFALL<...TESForm*...>> scalar-deleting-style dtor: set vtbl, base dtor, free member, optional delete(0x20)
-NiTMapBase* NiTMapBase::DeletingDtor_TESForm(char flags /* src: GUESS (low) */) {
+NiTMapBase* NiTMapBase::DeletingDtor_TESForm(unsigned int flags /* src: GUESS (low) */) {
     SKD_FN(1402d3710);
     void** self /* src: GUESS (high) */ = (void**)this;
     *self = NiTMapBase_BSUntypedPointerHandle_20_6_vftable;
@@ -54,7 +54,7 @@ NiTMapBase* NiTMapBase::DeletingDtor_TESForm(char flags /* src: GUESS (low) */) 
 
 // sub_1402d37d0  name: NiTMapBase::~NiTMapBase  // src: GUESS (confidence: medium) (vtable store, base dtor call, member release, and flag-bit-0 conditional free scalar deleting dtor)
 // Scalar deleting dtor for NiTMapBase<...BSMultiBoundNode> map: vtbl store, base dtor, release member +0x10, optional free(this,0x20).
-NiTMapBase* NiTMapBase::DeletingDtor_TESObjectREFR_BSMultiBoundNode(char flags /* src: GUESS (medium) */) {
+NiTMapBase* NiTMapBase::DeletingDtor_TESObjectREFR_BSMultiBoundNode(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1402d37d0);
     void** self /* src: GUESS (high) */ = (void**)this;
     try {

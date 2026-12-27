@@ -170,7 +170,7 @@ char CellLoaderTask::GetDescription(char* dest /* src: GUESS (high) */, unsigned
 
 // sub_1402a2d20  name: CellLoaderTask::~CellLoaderTask  // src: COMMONLIB (vtable slot 0x0: ~CellLoaderTask() override)
 // CellLoaderTask scalar deleting destructor: set vtable, base dtor, optional free(this, 0x40).
-CellLoaderTask* CellLoaderTask::DeletingDtor(char flags /* src: GUESS (medium) */) {
+CellLoaderTask* CellLoaderTask::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1402a2d20);
     // Vtable pointer is written first, as in the original constructor/destructor sequence.
     *(void**)this = CellLoaderTask_vftable;

@@ -138,7 +138,7 @@ struct NiSingleInterpController : public NiInterpController {
     SKD_METHOD long long SaveBinary(char** kStream /* name src: FO4_PDB */);          // sub_140f62f20
     SKD_METHOD char ResetTimeExtrema_140f63060();       // sub_140f63060
     SKD_METHOD NiSingleInterpController* Construct();           // sub_140f63110
-    SKD_METHOD NiSingleInterpController* DeletingDtor(char flags /* src: GUESS (high) */);       // sub_140f63150
+    SKD_METHOD NiSingleInterpController* DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_140f63150
     SKD_METHOD long long CopyMembers_140f62de0(NiSingleInterpController* pkDest /* name src: FO4_PDB */, NiCloningProcess* ctx /* src: FO4_PDB */ /* src: GUESS (low) */); // sub_140f62de0
     SKD_METHOD uint16_t GetInterpolatorIndexFx_140f62ff0(const unsigned long long* a2); // sub_140f62ff0
     SKD_METHOD NiInterpolator* GetInterpolator_140f63010(); // sub_140f63010

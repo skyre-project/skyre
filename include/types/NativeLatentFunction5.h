@@ -83,9 +83,9 @@ struct NativeLatentFunction5 {
     clib::BSFixedString _docString;           // 48  BSFixedString
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD NativeLatentFunction5* DeletingDtor_BGSKeyword(char flags /* src: GUESS (medium) */); // sub_140a164a0
-    SKD_METHOD NativeLatentFunction5* DeletingDtor_TESObjectREFR_TESObjectREFRFloatFloatFloatBool(char releaseFlag /* src: GUESS (low) */); // sub_140a56110
-    SKD_METHOD NativeLatentFunction5* DeletingDtor_TESObjectREFR_StringStringTESObjectREFRStringString_ToBool(char flags); // sub_140a56150
+    SKD_METHOD NativeLatentFunction5* DeletingDtor_BGSKeyword(unsigned int flags /* src: GUESS (medium) */); // sub_140a164a0
+    SKD_METHOD NativeLatentFunction5* DeletingDtor_TESObjectREFR_TESObjectREFRFloatFloatFloatBool(unsigned int releaseFlag /* src: GUESS (low) */); // sub_140a56110
+    SKD_METHOD NativeLatentFunction5* DeletingDtor_TESObjectREFR_StringStringTESObjectREFRStringString_ToBool(unsigned int flags); // sub_140a56150
 };
 
 static_assert(sizeof(NativeLatentFunction5) == 0x50, "NativeLatentFunction5 layout");

@@ -36,7 +36,7 @@ char MultiBoundMarkerData::Load(TESFile* apFile /* name src: FO4_PDB */) {
 }
 
 // sub_140191750  name: MultiBoundMarkerData::~MultiBoundMarkerData  // src: COMMONLIB (vtable slot 0x0: ~MultiBoundMarkerData() override)
-MultiBoundMarkerData* MultiBoundMarkerData::DeletingDtor(char flags /* src: GUESS (high) */) {
+MultiBoundMarkerData* MultiBoundMarkerData::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(140191750);
     *((void**)this) = BSExtraData_vftable;
     if ((flags & 1) != 0)

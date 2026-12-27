@@ -1564,7 +1564,7 @@ long long BSImagespaceShader::ShutDown_1415652a0() {
 
 // sub_141565310  name: BSImagespaceShader::~BSImagespaceShader  // src: COMMONLIB (vtable slot 0x0: ~BSImagespaceShader() override)
 // BSImagespaceShader ctor body (vtable setup, member teardown, base init, optional delete on flag bit 0).
-BSImagespaceShader* BSImagespaceShader::DeletingDtor(char flags /* src: GUESS (high) */) {
+BSImagespaceShader* BSImagespaceShader::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(141565310);
     // Reset vtable slots to this class's tables (set before member teardown).
     (*(void**)this) = BSImagespaceShader_vftable;

@@ -36,7 +36,7 @@ struct FindEffectKeywordOnTargetFunctor : public MagicTarget__ForEachActiveEffec
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD __int64 Visit(ActiveEffect* activeEffect /* src: GUESS (medium) */); // sub_1405d4440
-    SKD_METHOD FindEffectKeywordOnTargetFunctor* DeletingDtor(char freeFlag /* src: GUESS (medium) */);       // sub_1405d48b0
+    SKD_METHOD FindEffectKeywordOnTargetFunctor* DeletingDtor(unsigned int freeFlag /* src: GUESS (medium) */);       // sub_1405d48b0
 };
 
 static_assert(sizeof(FindEffectKeywordOnTargetFunctor) == 0x30, "FindEffectKeywordOnTargetFunctor layout");

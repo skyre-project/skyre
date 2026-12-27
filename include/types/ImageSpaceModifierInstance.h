@@ -103,7 +103,7 @@ struct ImageSpaceModifierInstance : public NiObject {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void** Destruct();                       // sub_1402a52d0
-    SKD_METHOD ImageSpaceModifierInstance* DeletingDtor(unsigned char freeFlags /* src: GUESS (medium) */);       // sub_1402a5520
+    SKD_METHOD ImageSpaceModifierInstance* DeletingDtor(unsigned int freeFlags /* src: GUESS (medium) */);       // sub_1402a5520
 };
 
 static_assert(sizeof(ImageSpaceModifierInstance) == 0x28, "ImageSpaceModifierInstance layout");

@@ -260,7 +260,7 @@ long long MovementTweenerAgentFixedDelta::SetCorrectionData(MovementTweenerAgent
 
 // sub_141223300  name: MovementTweenerAgentFixedDelta::~MovementTweenerAgentFixedDelta  // src: GUESS (confidence: high) (resets vtables, releases +0xa8 controller, calls base dtor, conditional sized delete 0xb0 on flags&1)
 // sub_141223300: MovementTweenerAgentFixedDelta vtable setup, +0xa8 release, callees, optional sized free (a2&1).
-MovementTweenerAgentFixedDelta* MovementTweenerAgentFixedDelta::DeletingDtor(unsigned char flags /* src: GUESS (medium) */) {
+MovementTweenerAgentFixedDelta* MovementTweenerAgentFixedDelta::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(141223300);
     try {
         // Install this class's vtables, then drop the controller reference held at +0xa8.

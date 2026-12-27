@@ -6,7 +6,7 @@ extern "C" char DAT_141b256e0[];
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 
 // sub_1414a3a80  name: BSScript::ByteCode::PackedInstructionStream::InstructionFunctor::`scalar deleting destructor'  // src: FO4_PDB (BSScript::ByteCode::PackedInstructionStream::InstructionFunctor::`scalar deleting destructor', vtable sim 0.73)
-BSScript__ByteCode__PackedInstructionStream__InstructionFunctor* BSScript__ByteCode__PackedInstructionStream__InstructionFunctor::DeletingDtor(char flags /* src: GUESS (medium) */) {
+BSScript__ByteCode__PackedInstructionStream__InstructionFunctor* BSScript__ByteCode__PackedInstructionStream__InstructionFunctor::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1414a3a80);
     // Install this class's vtable in the first slot.
     (*(void**)this) = BSScript_ByteCode_PackedInstructionStream_InstructionFunctor_vftable;

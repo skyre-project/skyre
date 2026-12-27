@@ -50,7 +50,7 @@ struct BSImagespaceShaderISApplyVolumetricLighting : public BSImagespaceShader {
     // flat union member was: const BSImagespaceShaderISApplyVolumetricLighting_vtbl* vtbl; // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BSImagespaceShaderISApplyVolumetricLighting* DeletingDtor(char flags /* src: GUESS (high) (bit 0 gates the sized free) */);       // sub_141508690
+    SKD_METHOD BSImagespaceShaderISApplyVolumetricLighting* DeletingDtor(unsigned int flags /* src: GUESS (high) (bit 0 gates the sized free) */);       // sub_141508690
 };
 
 static_assert(sizeof(BSImagespaceShaderISApplyVolumetricLighting) == 0x1A8, "BSImagespaceShaderISApplyVolumetricLighting layout");

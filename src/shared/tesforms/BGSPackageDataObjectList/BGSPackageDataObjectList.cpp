@@ -521,7 +521,7 @@ long long BGSPackageDataObjectList::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer
 }
 
 // sub_140452610  name: BGSPackageDataObjectList::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IAIWorldLocationHandle; 10 of 10 other sourced functions in this slot have the name)
-BGSPackageDataObjectList* BGSPackageDataObjectList::DeletingDtor(char flags /* src: GUESS (low) */) {
+BGSPackageDataObjectList* BGSPackageDataObjectList::DeletingDtor(unsigned int flags /* src: GUESS (low) */) {
     SKD_FN(140452610);
     (*(const BGSPackageDataObjectList_vtbl**)this) = (const BGSPackageDataObjectList_vtbl*)BGSPackageDataObjectList_vftable;
     this->unk08 = (int64_t)BGSPackageDataObjectList_vftable_IPackageData;

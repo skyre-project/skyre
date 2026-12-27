@@ -41,7 +41,7 @@ struct ExtraPackage : public BSExtraData {
     uint32_t unk24;                           // 24  std::uint32_t
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD void* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_14018f610
+    SKD_METHOD void* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_14018f610
     SKD_METHOD void* Construct(TESPackage* package /* src: GUESS (medium) */, unsigned short actionIndex /* src: GUESS (medium) */, const unsigned* target /* src: GUESS (medium) */, bool flagBit0 /* src: GUESS (low) */, bool flagBit1 /* src: GUESS (low) */, bool flagBit2 /* src: GUESS (low) */);           // sub_140181a20
     SKD_METHOD void* Construct_1401819e0();             // sub_1401819e0
 };

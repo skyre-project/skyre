@@ -255,7 +255,7 @@ char BGShkPhonemeController::FindTarget(const char* apName /* name src: FO4_PDB 
 }
 
 // sub_140422790  name: BGShkPhonemeController::`scalar deleting destructor'  // src: LE_MAP (??_GBGShkPhonemeController@@UAEPAXI@Z, matched by vtable slot 0x0 of BGShkPhonemeController)
-BGShkPhonemeController* BGShkPhonemeController::DeletingDtor(char deleteFlags /* src: GUESS (medium) */) {
+BGShkPhonemeController* BGShkPhonemeController::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(140422790);
     BSFixedString_Release(&this->targetName);
     (*(void**)this) = BShkNonTransformController_vftable;

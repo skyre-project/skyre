@@ -203,7 +203,7 @@ void AbstractHeap::GetHeapStats(HeapStats* stats /* src: GUESS (medium) */, bool
 // sub_140ced240  name: AbstractHeap::~AbstractHeap  // src: COMMONLIB (vtable slot 0x0: virtual ~AbstractHeap())
 // sub_140ced240 -- AbstractHeap scalar deleting destructor: delete the heap's critical section
 // (+8), run the base destructor, free the 0x2a8-byte object when flags&1.
-AbstractHeap* AbstractHeap::DeletingDtor(char flags) {
+AbstractHeap* AbstractHeap::DeletingDtor(unsigned int flags) {
     SKD_FN(140ced240);
     *(char**)this = vtbl_141a22bb0;
     DeleteCriticalSection((CRITICAL_SECTION*)((void**)this + 1));

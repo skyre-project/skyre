@@ -78,7 +78,7 @@ TESWaterObject* TESWaterObject::Construct(char* newObj /* src: GUESS (medium) */
 }
 
 // sub_14052f0b0  name: TESWaterObject::~TESWaterObject  // src: COMMONLIB (vtable slot 0x0: virtual ~TESWaterObject())
-TESWaterObject* TESWaterObject::DeletingDtor(char deleteFlags /* src: GUESS (medium) */) {
+TESWaterObject* TESWaterObject::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(14052f0b0);
     (*(void**)this) = TESWaterObject_vftable;
     RefCountedArray_Release(&this->multiBounds);

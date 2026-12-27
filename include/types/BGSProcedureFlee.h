@@ -65,7 +65,7 @@ struct BGSProcedureFlee : public BGSProcedureTyped {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void Process(char** arContext /* name src: FO4_PDB */); // sub_1404696e0
-    SKD_METHOD BGSProcedureFlee* DeletingDtor(char flags);       // sub_14046d150
+    SKD_METHOD BGSProcedureFlee* DeletingDtor(unsigned int flags);       // sub_14046d150
     static SKD_METHOD void InitSDM();                       // sub_140469890
     SKD_METHOD void* ProcessHigh(Struct_1404696e0* ctx /* src: GUESS (medium) */);           // sub_140469c20
     SKD_METHOD void UpdateExecState(Struct_1404696e0* params /* src: GUESS (medium) */); // sub_140469970

@@ -135,7 +135,7 @@ TESModelPSA* TESModelPSA::BodyPartModels() {
 
 // sub_14038af60  name: TESModelPSA::~TESModelPSA  // src: COMMONLIB (vtable slot 0x0: ~TESModelPSA() override)
 // sub_14038af60: deleting-dtor style wrapper; calls sub_1401ea9e0(self), frees self (size 0x28) if flag&1, returns self.
-TESModelPSA* TESModelPSA::DeletingDtor(char freeSelf /* src: GUESS (medium) */) {
+TESModelPSA* TESModelPSA::DeletingDtor(unsigned int freeSelf /* src: GUESS (medium) */) {
     SKD_FN(14038af60);
     TESModelPSA* self = this;
     self->Destruct();

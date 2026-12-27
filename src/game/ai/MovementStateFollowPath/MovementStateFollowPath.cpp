@@ -445,7 +445,7 @@ void MovementStateFollowPath::DoGetMovementRotation(Opaque_1412347a0_outAngles__
 
 // sub_141234a80  name: MovementStateFollowPath::~MovementStateFollowPath  // src: GUESS (confidence: high) (resets vtables, releases held object at 0x20, calls base dtor, conditionally frees 0x28 bytes)
 // MovementStateFollowPath scalar deleting dtor: reset vtables, release held state, base dtor, optional free (0x28).
-MovementStateFollowPath* MovementStateFollowPath::DeletingDtor(char flags /* src: GUESS (high) */) {
+MovementStateFollowPath* MovementStateFollowPath::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(141234a80);
     (*(void**)this) = MovementStateFollowPath_vftable;
     (*(void**)&static_cast<IMovementState&>(*this)) = MovementStateFollowPath_vftable_IMovementState;

@@ -87,7 +87,7 @@ int MemoryManagerFile::Seek(int offset /* src: GUESS (medium) */) {
 }
 
 // sub_140665410  name: MemoryManagerFile::`scalar deleting destructor'  // src: LE_MAP (??_GMemoryManagerFile@@UAEPAXI@Z, matched by vtable slot 0x0 of MemoryManagerFile)
-MemoryManagerFile* MemoryManagerFile::DeletingDtor(char freeFlag /* src: GUESS (high) */) {
+MemoryManagerFile* MemoryManagerFile::DeletingDtor(unsigned int freeFlag /* src: GUESS (high) */) {
     SKD_FN(140665410);
     *((void**)this) = MemoryManagerFile_vftable;
     BSSystemFile_dtor((char*)this + 8);

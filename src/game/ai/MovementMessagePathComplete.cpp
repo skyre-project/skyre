@@ -54,7 +54,7 @@ void** MovementMessagePathComplete::Destruct() {
 }
 
 // sub_141237680  name: MovementMessagePathComplete::~MovementMessagePathComplete  // src: GUESS (confidence: medium) (scalar deleting dtor: resets vtable, releases two refcounted members at +0x18 and +0x10, frees self )
-MovementMessagePathComplete* MovementMessagePathComplete::DeletingDtor(char flags /* src: GUESS (medium) */) {
+MovementMessagePathComplete* MovementMessagePathComplete::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(141237680);
     volatile long* ownedPtr = (volatile long*)this->path;  // src: GUESS (medium)
     *(void**)this = MovementMessagePathComplete_vftable;

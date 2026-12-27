@@ -121,7 +121,7 @@ struct TESBoundAnimObject : public TESBoundObject {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD TESBoundAnimObject* Construct();           // sub_1402790a0
-    SKD_METHOD TESBoundAnimObject* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_140279140
+    SKD_METHOD TESBoundAnimObject* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140279140
 };
 
 static_assert(sizeof(TESBoundAnimObject) == 0x30, "TESBoundAnimObject layout");

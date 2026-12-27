@@ -28,7 +28,7 @@ BSImagespaceShaderNoiseNormalmap* BSImagespaceShaderNoiseNormalmap::Construct() 
 }
 
 // sub_141509390  name: BSImagespaceShaderNoiseNormalmap::`scalar deleting destructor'  // src: FO4_PDB (BSImagespaceShaderNoiseNormalmap::`scalar deleting destructor', vtinherit sim 0.74)
-BSImagespaceShaderNoiseNormalmap* BSImagespaceShaderNoiseNormalmap::DeletingDtor(char flag /* src: GUESS (medium) */) {
+BSImagespaceShaderNoiseNormalmap* BSImagespaceShaderNoiseNormalmap::DeletingDtor(unsigned int flag /* src: GUESS (medium) */) {
     SKD_FN(141509390);
     this->Destruct_1415647f0();
     // flag bit 0 requests freeing the object; 0x1A8 is sizeof(BSImagespaceShaderNoiseNormalmap)

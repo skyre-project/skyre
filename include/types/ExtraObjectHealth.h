@@ -34,7 +34,7 @@ struct ExtraObjectHealth : public BSExtraData {
     uint32_t pad14;                           // 14  std::uint32_t
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD ExtraObjectHealth* DeletingDtor(char flags /* src: GUESS (high) */);       // sub_14017d3b0
+    SKD_METHOD ExtraObjectHealth* DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_14017d3b0
 };
 
 static_assert(sizeof(ExtraObjectHealth) == 0x18, "ExtraObjectHealth layout");

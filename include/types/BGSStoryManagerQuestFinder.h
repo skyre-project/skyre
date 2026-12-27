@@ -48,7 +48,7 @@ struct BGSStoryManagerQuestFinder : public BGSStoryManagerTreeVisitor {
     clib::BSTScatterTable knownFailures;      // 90  BSTScatterTable  // src: FO4_PDB (confidence: high) BGSStoryManagerQuestFinder::KnownFailures (second table, reset after the started counts in Revert)
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD void* DeletingDtor(char deleteFlags /* src: GUESS (medium) */);       // sub_140535290
+    SKD_METHOD void* DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */);       // sub_140535290
     SKD_METHOD unsigned int VisitBranchNode(BGSStoryManagerEventNode* aNode /* name src: FO4_PDB */); // sub_140536570
     SKD_METHOD unsigned VisitQuestNode(BGSStoryManagerQuestNode* aNode /* name src: FO4_PDB */, char abCanReset /* name src: FO4_PDB */);   // sub_1405367f0
     SKD_METHOD unsigned VisitQuest(TESQuest* a2);       // sub_1405371c0

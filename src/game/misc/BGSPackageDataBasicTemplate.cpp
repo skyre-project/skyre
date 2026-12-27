@@ -182,7 +182,7 @@ long long BGSPackageDataBasicTemplate::LoadPackage_IPackageData_Float(TESFile* d
 }
 
 // sub_14044e7f0  name: BGSPackageDataBasicTemplate<IPackageData,float,&BSFixedString const kPackageDataFloatTypeName,&float const fPackageDataFloatDefault>::`scalar deleting destructor'  // src: GUESS (confidence: high) (by vtable slot: slot 0x0 of IPackageData; 18 of 18 other sourced functions in this slot have the name)
-BGSPackageDataBasicTemplate* BGSPackageDataBasicTemplate::DeletingDtor_IPackageData_Float(char deleteFlag /* src: GUESS (medium) */) {
+BGSPackageDataBasicTemplate* BGSPackageDataBasicTemplate::DeletingDtor_IPackageData_Float(unsigned int deleteFlag /* src: GUESS (medium) */) {
     SKD_FN(14044e7f0);
     ((unsigned long long*)this)[1] &= 0xFFFFFFFFFFFFFFFCULL;  // clear low flag bits of the word at +8
     (*(void**)this) = BGSNamedPackageData_IPackageData_vftable;  // derived vtable
@@ -234,7 +234,7 @@ long long BGSPackageDataBasicTemplate::LoadPackage_IPackageData_Int(TESFile* str
 }
 
 // sub_14044eae0  name: BGSPackageDataBasicTemplate<IPackageData,int,&BSFixedString const kPackageDataIntTypeName,&int const iPackageDataIntDefault>::`scalar deleting destructor'  // src: GUESS (confidence: high) (by vtable slot: slot 0x0 of IPackageData; 18 of 18 other sourced functions in this slot have the name)
-BGSPackageDataBasicTemplate* BGSPackageDataBasicTemplate::DeletingDtor_IPackageData_Int(char flag) {
+BGSPackageDataBasicTemplate* BGSPackageDataBasicTemplate::DeletingDtor_IPackageData_Int(unsigned int flag) {
     SKD_FN(14044eae0);
     ((unsigned long long*)this)[1] &= 0xFFFFFFFFFFFFFFFCULL;
     *(void**)this = BGSNamedPackageData_IPackageData_vftable;
@@ -321,7 +321,7 @@ long long BGSPackageDataBasicTemplate::LoadPackage_IAITarget(TESFile* file /* sr
 
 // sub_14044f040  name: BGSPackageDataBasicTemplate<IAITarget,BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<20,6> >,&BSFixedString const kPackageDataRefTypeName,0>::`scalar deleting destructor'  // src: GUESS (confidence: high) (by vtable slot: slot 0x0 of IAIWorldLocationHandle; 10 of 10 other sourced functions in this slot have the name)
 // sub_14044f040: BGSNamedPackageData<IAITarget>/IAIWorldLocationHandle ctor with optional delete (size 0x20)
-BGSPackageDataBasicTemplate* BGSPackageDataBasicTemplate::DeletingDtor_IAITarget(char freeMemory /* src: GUESS (medium) */) {
+BGSPackageDataBasicTemplate* BGSPackageDataBasicTemplate::DeletingDtor_IAITarget(unsigned int freeMemory /* src: GUESS (medium) */) {
     SKD_FN(14044f040);
     Struct_14044f040_self* self = (Struct_14044f040_self*)this;  // src: GUESS (high)
     // clear the low tag bits of the field at +0x10 before the base vtables are installed

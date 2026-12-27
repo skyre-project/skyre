@@ -35,7 +35,7 @@ struct CharacterCollisionHandler : public bhkCharacterCollisionHandler {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void ProcessCollisionPair(bhkCharacterController* arFirstController /* name src: FO4_PDB */, bhkCharacterController* arSecondController /* name src: FO4_PDB */);               // sub_1407931d0
-    SKD_METHOD CharacterCollisionHandler* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_140793440
+    SKD_METHOD CharacterCollisionHandler* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140793440
     SKD_METHOD void* Construct();                       // sub_140793140
 };
 

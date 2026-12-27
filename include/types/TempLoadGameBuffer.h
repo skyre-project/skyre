@@ -29,7 +29,7 @@ struct TempLoadGameBuffer : public BGSLoadGameBuffer {
     // flat union member was: const TempLoadGameBuffer_vtbl* vtbl;          // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD TempLoadGameBuffer* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_1404198e0
+    SKD_METHOD TempLoadGameBuffer* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1404198e0
 };
 
 static_assert(sizeof(TempLoadGameBuffer) == 0x28, "TempLoadGameBuffer layout");

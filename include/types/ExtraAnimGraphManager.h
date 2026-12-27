@@ -36,7 +36,7 @@ struct ExtraAnimGraphManager : public BSExtraData {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD ExtraAnimGraphManager* Construct(void** src /* src: GUESS (medium) */);             // sub_140180430
     SKD_METHOD bool QAnimationGraphManager(void** arReturnedAnimGraphMgr /* name src: FO4_PDB */); // sub_140180460
-    SKD_METHOD ExtraAnimGraphManager* DeletingDtor(char freeSelf /* src: GUESS (medium) */);       // sub_14018ed10
+    SKD_METHOD ExtraAnimGraphManager* DeletingDtor(unsigned int freeSelf /* src: GUESS (medium) */);       // sub_14018ed10
     SKD_METHOD void SetAnimationGraphManager(void* rhs__p); // sub_1401804c0
 };
 

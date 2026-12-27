@@ -51,7 +51,7 @@ struct Clouds : public SkyObject {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD Clouds* Construct_14040bc90();                     // sub_14040bc90
     SKD_METHOD void Destruct_14040bef0();                         // sub_14040bef0
-    SKD_METHOD Clouds* DeletingDtor(char freeMemory /* src: GUESS (medium) */);       // sub_14040d270
+    SKD_METHOD Clouds* DeletingDtor(unsigned int freeMemory /* src: GUESS (medium) */);       // sub_14040d270
     SKD_METHOD void RemoveTextures();                   // sub_14040cc30
     SKD_METHOD void ClearTransTextures();               // sub_14040cce0
     SKD_METHOD void SetBaseTexturesFromWeather(TESWeather* weather /* src: GUESS (medium) */); // sub_14040cdc0

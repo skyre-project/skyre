@@ -35,7 +35,7 @@ struct ExtraCellMusicType : public BSExtraData {
     BGSMusicType* type;                       // 10
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD void* DeletingDtor(char deleteFlag /* src: GUESS (high) */);       // sub_14017c500
+    SKD_METHOD void* DeletingDtor(unsigned int deleteFlag /* src: GUESS (high) */);       // sub_14017c500
 };
 
 static_assert(sizeof(ExtraCellMusicType) == 0x18, "ExtraCellMusicType layout");

@@ -41,7 +41,7 @@ struct bhkWindListener : public bhkEntityListener {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD bhkWindListener* Construct();            // sub_14105d830
-    SKD_METHOD bhkWindListener* DeletingDtor(char flags /* src: GUESS (high) */);       // sub_14105db60
+    SKD_METHOD bhkWindListener* DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_14105db60
 };
 
 static_assert(sizeof(bhkWindListener) == 0x18, "bhkWindListener layout");

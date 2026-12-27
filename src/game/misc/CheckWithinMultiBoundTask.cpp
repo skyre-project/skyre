@@ -258,7 +258,7 @@ __forceinline char* Get3D(char* ref) {
 
 // sub_1402d3830  name: CheckWithinMultiBoundTask::`scalar deleting destructor'  // src: LE_MAP (??_GCheckWithinMultiBoundTask@@UAEPAXI@Z, matched by vtable slot 0x0 of CheckWithinMultiBoundTask; was: CheckWithinMultiBoundTask::~CheckWithinMultiBoundTask (src: FNV_XBOX_PDB))
 // sub_1402d3830: release refcounted members at +0x28/+0x20, call sub_140fc26b0, optional sub_1415a743c(this,0x38), return this.
-CheckWithinMultiBoundTask* CheckWithinMultiBoundTask::DeletingDtor(char freeSelf /* src: GUESS (medium) */) {
+CheckWithinMultiBoundTask* CheckWithinMultiBoundTask::DeletingDtor(unsigned int freeSelf /* src: GUESS (medium) */) {
     SKD_FN(1402d3830);
     // Release the refcounted object at +0x28; the last reference destroys it via vtable slot 1.
     NiRefObject* refObj28 = (NiRefObject*)this->bound;  // src: GUESS (medium)

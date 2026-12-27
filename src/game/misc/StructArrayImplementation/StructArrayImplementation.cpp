@@ -256,7 +256,7 @@ LABEL_12:
 
 // sub_140c5e2b0  name: StructArrayImplementation::`scalar deleting destructor'  // src: LE_MAP (??_GStructArrayImplementation@@UAEPAXI@Z, matched by vtable slot 0x0 of StructArrayImplementation)
 // sub_140c5e2b0: flag-driven dispatch on flags (pre-call sub_140c5d9e0(self); flag 0x4 -> sub_141177a80; else TLS vtable slot +0x10).
-StructArrayImplementation* StructArrayImplementation::DeletingDtor(char flags /* src: GUESS (medium) */) {
+StructArrayImplementation* StructArrayImplementation::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140c5e2b0);
     this->Destruct();
     if ((flags & 1) == 0)

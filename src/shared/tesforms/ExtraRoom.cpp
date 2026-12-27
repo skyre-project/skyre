@@ -9,7 +9,7 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 
 // sub_14017d980  name: ExtraRoom::~ExtraRoom  // src: COMMONLIB (vtable slot 0x0: ~ExtraRoom() override)
 // sub_14017d980: destructor body for a BSExtraData-like object (release +0x10 refcounted ptr, set vptr, optional free of 0x18 bytes)
-ExtraRoom* ExtraRoom::DeletingDtor(char freeMemory /* src: GUESS (medium) */) {
+ExtraRoom* ExtraRoom::DeletingDtor(unsigned int freeMemory /* src: GUESS (medium) */) {
     SKD_FN(14017d980);
     try {
         BSMultiBoundRoom* refCounted = this->room;  // src: GUESS (medium) (refcounted ptr at +0x10)

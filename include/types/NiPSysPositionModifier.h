@@ -103,7 +103,7 @@ struct NiPSysPositionModifier : public NiPSysModifier {
     SKD_METHOD NiPSysPositionModifier* NiPSysModifierSubclass(const char* str /* src: GUESS (high) */); // sub_140fb7460
     SKD_METHOD char Update(float time /* src: GUESS (medium) */, NiPSysData* particleData /* src: GUESS (medium) */, char* position /* src: GUESS (medium) */);                  // sub_140fb74c0
     SKD_METHOD NiPSysPositionModifier* Construct_140fb7580(); // sub_140fb7580
-    SKD_METHOD NiPSysPositionModifier* DeletingDtor(char freeFlag /* src: GUESS (medium) */);       // sub_140fb7660
+    SKD_METHOD NiPSysPositionModifier* DeletingDtor(unsigned int freeFlag /* src: GUESS (medium) */);       // sub_140fb7660
     static SKD_METHOD NiPSysPositionModifier* CreateObject(); // sub_140fb73b0
 };
 

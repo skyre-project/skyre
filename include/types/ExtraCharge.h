@@ -35,7 +35,7 @@ struct ExtraCharge : public BSExtraData {
     uint32_t pad14;                           // 14  std::uint32_t
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD ExtraCharge* DeletingDtor(char deleteFlags /* src: GUESS (medium) */);       // sub_14017c5e0
+    SKD_METHOD ExtraCharge* DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */);       // sub_14017c5e0
 };
 
 static_assert(sizeof(ExtraCharge) == 0x18, "ExtraCharge layout");

@@ -88,7 +88,7 @@ struct QueuedHelmet {
     SKD_METHOD void DoRequestHandles();                 // sub_140192900
     SKD_METHOD void DoOnCollectionFinished();           // sub_140192b90
     SKD_METHOD void DoOnCanceled();                     // sub_140192e10
-    SKD_METHOD QueuedHelmet* DeletingDtor(char freeFlag /* src: GUESS (medium) */);       // sub_14019c130
+    SKD_METHOD QueuedHelmet* DeletingDtor(unsigned int freeFlag /* src: GUESS (medium) */);       // sub_14019c130
     SKD_METHOD void PostProcess();                      // sub_140192880
 };
 

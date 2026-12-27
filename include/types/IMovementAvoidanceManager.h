@@ -38,7 +38,7 @@ struct IMovementAvoidanceManager {
     unsigned char _pad_2C[0x4];
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD IMovementAvoidanceManager* DeletingDtor(char freeFlag /* src: GUESS (medium) */);       // sub_140794a50
+    SKD_METHOD IMovementAvoidanceManager* DeletingDtor(unsigned int freeFlag /* src: GUESS (medium) */);       // sub_140794a50
 };
 
 static_assert(sizeof(IMovementAvoidanceManager) == 0x30, "IMovementAvoidanceManager layout");

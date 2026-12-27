@@ -186,7 +186,7 @@ long long NiCullingProcess::Process1(NiAVObject* object, int alphaGroupIndex) {
 }
 
 // sub_140f04c80  name: NiCullingProcess::~NiCullingProcess  // src: COMMONLIB (vtable slot 0x15: virtual ~NiCullingProcess())
-NiCullingProcess* NiCullingProcess::DeletingDtor(char freeMemory /* src: GUESS (medium) */) {
+NiCullingProcess* NiCullingProcess::DeletingDtor(unsigned int freeMemory /* src: GUESS (medium) */) {
     SKD_FN(140f04c80);
     (*(void**)this) = NiCullingProcess_vftable;
     if ((freeMemory & 1) != 0)

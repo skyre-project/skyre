@@ -511,7 +511,7 @@ void NiBSBoneLODController::Destruct() {
 
 // sub_140fed0c0  name: NiBSBoneLODController::`scalar deleting destructor'  // src: LE_MAP (??_GNiBSBoneLODController@@UAEPAXI@Z, matched by vtable slot 0x0 of NiBSBoneLODController; was: NiBSBoneLODController::~NiBSBoneLODController (src: FNV_XBOX_PDB))
 // sub_140fed0c0: NiBSBoneLODController ctor body with optional delete (flag bit0, size 0x68)
-NiBSBoneLODController* NiBSBoneLODController::DeletingDtor(char freeFlag /* src: GUESS (medium) */) {
+NiBSBoneLODController* NiBSBoneLODController::DeletingDtor(unsigned int freeFlag /* src: GUESS (medium) */) {
     SKD_FN(140fed0c0);
     (*(void**)this) = NiBSBoneLODController_vftable;
     this->ClearBoneLODEntries();

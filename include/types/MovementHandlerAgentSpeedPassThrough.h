@@ -42,7 +42,7 @@ struct MovementHandlerAgentSpeedPassThrough : public MovementHandlerAgent {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD MovementHandlerAgentSpeedPassThrough* Construct();           // sub_14122be80
-    SKD_METHOD MovementHandlerAgentSpeedPassThrough* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_14122bff0
+    SKD_METHOD MovementHandlerAgentSpeedPassThrough* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_14122bff0
 };
 
 static_assert(sizeof(MovementHandlerAgentSpeedPassThrough) == 0x20, "MovementHandlerAgentSpeedPassThrough layout");

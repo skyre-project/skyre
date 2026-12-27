@@ -102,7 +102,7 @@ void NiMemStream::Destruct() {
 
 // sub_14156ac10  name: NiMemStream::`scalar deleting destructor'  // src: LE_MAP (??_GNiMemStream@@UAEPAXI@Z, matched by vtable slot 0x0 of NiMemStream)
 // NiMemStream vtable-set destructor body: release member at +0x20, base dtor, optional free (size 0x38).
-NiMemStream* NiMemStream::DeletingDtor(char flags /* src: GUESS (medium) */) {
+NiMemStream* NiMemStream::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14156ac10);
     try {
         (*(void**)this) = NiMemStream_vftable;

@@ -50,7 +50,7 @@ struct BGSPackageDataLocation : public BGSPackageDataPointerTemplate {
     SKD_METHOD int RemapInterruptData(Opaque_14044dfd0_ctx* ctx /* src: GUESS (low) */, int aeLocationData /* name src: FO4_PDB */, unsigned* ahRef /* name src: FO4_PDB */); // sub_14044dfd0
     SKD_METHOD bool QIsCurrLoc();                       // sub_14044e080
     SKD_METHOD long long InternalLoad(TESFile* apFile /* name src: FO4_PDB */); // sub_14044e0d0
-    SKD_METHOD BGSPackageDataLocation* DeletingDtor_14044f5f0(char a2); // sub_14044f5f0
+    SKD_METHOD BGSPackageDataLocation* DeletingDtor_14044f5f0(unsigned int a2); // sub_14044f5f0
     SKD_METHOD long long Assign(IPackageData* other /* src: GUESS (high) */); // sub_14044f310
     SKD_METHOD char IsNotEqual(IPackageData* other);    // sub_14044f3e0
     SKD_METHOD long long LoadPackage(TESFile* mod /* src: GUESS (high) */); // sub_14044f490

@@ -53,7 +53,7 @@ struct BSImagespaceShaderNoiseNormalmap : public BSImagespaceShader {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BSImagespaceShaderNoiseNormalmap* Construct();           // sub_141502920
-    SKD_METHOD BSImagespaceShaderNoiseNormalmap* DeletingDtor(char flag /* src: GUESS (medium) */);       // sub_141509390
+    SKD_METHOD BSImagespaceShaderNoiseNormalmap* DeletingDtor(unsigned int flag /* src: GUESS (medium) */);       // sub_141509390
 };
 
 static_assert(sizeof(BSImagespaceShaderNoiseNormalmap) == 0x1A8, "BSImagespaceShaderNoiseNormalmap layout");

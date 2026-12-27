@@ -6,7 +6,7 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 
 // sub_1411d2db0  name: IPipelineStageInterface::`scalar deleting destructor'  // src: FO4_PDB (IPipelineStageInterface::`scalar deleting destructor', vtable sim 0.74)
 // sub_1411d2db0: calls sub_141215fc0(a1); if (a2 & 1) sub_1415a743c(a1, 8); returns a1.
-IPipelineStageInterface* IPipelineStageInterface::DeletingDtor(char flags /* src: GUESS (low) */) {
+IPipelineStageInterface* IPipelineStageInterface::DeletingDtor(unsigned int flags /* src: GUESS (low) */) {
     SKD_FN(1411d2db0);
     IPipelineStageInterface_dtor(this);
     // bit 0 of flags gates the extra call with argument 8

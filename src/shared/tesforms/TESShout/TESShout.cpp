@@ -308,7 +308,7 @@ unsigned int TESShout::InitItemImpl_140387c90() {
 }
 
 // sub_1403883a0  name: TESShout::~TESShout  // src: COMMONLIB (vtable slot 0x0: ~TESShout() override)
-TESShout* TESShout::DeletingDtor(char flags /* src: GUESS (high) */) {
+TESShout* TESShout::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(1403883a0);
     void** menuDispSlot;  // src: GUESS (low) sub-object slot at +0x30 passed to sub_1401d8f60
     (*(void**)this) = TESShout_vftable;

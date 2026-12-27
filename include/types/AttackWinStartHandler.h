@@ -29,7 +29,7 @@ struct AttackWinStartHandler : public IHandlerFunctor {
     // flat union member was: const AttackWinStartHandler_vtbl* vtbl;       // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD AttackWinStartHandler* DeletingDtor(char deleteFlags /* src: GUESS (medium) */);       // sub_1407d3a00
+    SKD_METHOD AttackWinStartHandler* DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */);       // sub_1407d3a00
 };
 
 static_assert(sizeof(AttackWinStartHandler) == 0x10, "AttackWinStartHandler layout");

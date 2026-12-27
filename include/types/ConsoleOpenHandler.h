@@ -40,7 +40,7 @@ struct ConsoleOpenHandler : public MenuEventHandler {
     // flat union member was: const ConsoleOpenHandler_vtbl* vtbl;          // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD ConsoleOpenHandler* DeletingDtor(char flags /* src: GUESS (high) */);       // sub_140960b50
+    SKD_METHOD ConsoleOpenHandler* DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_140960b50
     SKD_METHOD char ProcessButton_140960e20(ButtonEvent* obj__p /* src: GUESS (low) */); // sub_140960e20
 };
 

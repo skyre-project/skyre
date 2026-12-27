@@ -282,7 +282,7 @@ long long BSWin32TaskletManager::CloseTaskGroupData(BSWin32TaskletGroupData* tas
 // sub_140ec59e0 -- BSWin32TaskletManager scalar-deleting destructor: reset vtable, close the work
 // semaphore (+0x4a8), delete the list lock (+0x80), run the base-class dtor (sub_140ec39d0), and
 // free the 0xab0-byte object when bit 0 of the flags is set.
-BSWin32TaskletManager* BSWin32TaskletManager::DeletingDtor(unsigned char flags /* src: GUESS (medium) */) {
+BSWin32TaskletManager* BSWin32TaskletManager::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140ec59e0);
     (*(void**)this) = vtbl_141a430d8;
     CloseHandle(*(HANDLE*)((char*)this + 0x4a8));

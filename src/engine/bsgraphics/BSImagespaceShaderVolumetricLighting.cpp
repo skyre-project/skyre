@@ -30,7 +30,7 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 
 // sub_141509810  name: BSImagespaceShaderVolumetricLighting::`scalar deleting destructor'  // src: GUESS (confidence: high) (by vtable slot: slot 0x0 of NiRefObject; 480 of 480 other sourced functions in this slot have the name)
 // Reconstructed sub_141509810: call sub_1415647f0(p); if (flag & 1) release p with size 0x1a8; return p.
-BSImagespaceShaderVolumetricLighting* BSImagespaceShaderVolumetricLighting::DeletingDtor(char a2) {
+BSImagespaceShaderVolumetricLighting* BSImagespaceShaderVolumetricLighting::DeletingDtor(unsigned int a2) {
     SKD_FN(141509810);
     this->Destruct_1415647f0();
     if ((a2 & 1) != 0)

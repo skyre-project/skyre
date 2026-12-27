@@ -63,7 +63,7 @@ __forceinline unsigned UnpackUInt(unsigned* var /* src: GUESS (medium) */) {
 
 // sub_140a3ff20  name: BSScript::NativeFunction6<TESObjectCELL,void,unsigned int,unsigned int,unsigned int,unsigned int,unsigned int,unsigned int>::`scalar deleting destructor'  // src: FO4_PDB (BSScript::NativeFunction6<TESObjectCELL,void,unsigned int,unsigned int,unsigned int,unsigned int,unsigned int,unsigned int>::`scalar deleting destructor', vtable sim 0.74)
 // sub_140a3ff20: calls sub_1414aa340(self); if (flags & 1) releases self via sub_1415a743c(self, 0x58); returns self.
-NativeFunction6* NativeFunction6::DeletingDtor(char flags /* src: GUESS (medium) */) {
+NativeFunction6* NativeFunction6::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140a3ff20);
     BSScript_NF_util_NativeFunctionBase_dtor(this);
     // bit 0 requests freeing the object (size 0x58)

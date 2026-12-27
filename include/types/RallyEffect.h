@@ -71,7 +71,7 @@ struct RallyEffect : public TargetValueModifierEffect {
     // flat union member was: const RallyEffect_vtbl* vtbl;                 // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD RallyEffect* DeletingDtor(char flags);       // sub_1405e5b30
+    SKD_METHOD RallyEffect* DeletingDtor(unsigned int flags);       // sub_1405e5b30
 };
 
 static_assert(sizeof(RallyEffect) == 0x98, "RallyEffect layout");

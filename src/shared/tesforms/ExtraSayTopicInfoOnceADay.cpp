@@ -138,7 +138,7 @@ void** ExtraSayTopicInfoOnceADay::Destruct() {
 
 // sub_14018fac0  name: ExtraSayTopicInfoOnceADay::~ExtraSayTopicInfoOnceADay  // src: COMMONLIB (vtable slot 0x0: virtual ~ExtraSayTopicInfoOnceADay())
 // sub_14018fac0: ExtraSayTopicInfoOnceADay dtor body (frees topic list, resets vtables, optional delete).
-ExtraSayTopicInfoOnceADay* ExtraSayTopicInfoOnceADay::DeletingDtor(char freeSelf /* src: GUESS (medium) */) {
+ExtraSayTopicInfoOnceADay* ExtraSayTopicInfoOnceADay::DeletingDtor(unsigned int freeSelf /* src: GUESS (medium) */) {
     SKD_FN(14018fac0);
     SayTopicOnceADayListNode* listHead;  // src: GUESS (medium) (this[2] list head)
     void** entry;  // src: GUESS (medium) (first node's payload)

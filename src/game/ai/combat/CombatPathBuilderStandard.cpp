@@ -817,7 +817,7 @@ CombatPathBuilderStandard* CombatPathBuilderStandard::Construct(void* arspReques
 
 // sub_1408e3910  name: CombatPathBuilderStandard::`scalar deleting destructor'  // src: LE_MAP (??_GCombatPathBuilderStandard@@UAEPAXI@Z, matched by vtable slot 0x0 of CombatPathBuilderStandard)
 // sub_1408e3910: ctor-style init of object (vec array at +0x90, member at +0x50); optional scalar delete (size 0x1a0) when a2 bit0 set.
-unsigned long long* CombatPathBuilderStandard::DeletingDtor(char flags /* src: GUESS (medium) */) {
+unsigned long long* CombatPathBuilderStandard::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1408e3910);
     try {
         CRT_EHVectorDestructorIterator((unsigned long long*)this + 0x12, 0x88, 2, (void (*)(void*))CombatRayCastPath_dtor);  // src: GUESS (low)

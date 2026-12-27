@@ -59,7 +59,7 @@ struct Guard {
 
 // sub_140a0cff0  name: BSScript::NativeFunction2<Actor,void,SpellItem * __ptr64,unsigned int>::`scalar deleting destructor'  // src: FO4_PDB (BSScript::NativeFunction2<Actor,void,SpellItem * __ptr64,unsigned int>::`scalar deleting destructor', vtable sim 0.74)
 // sub_140a0cff0: scalar deleting destructor (base dtor, conditional sized delete of 0x58-byte object), returns this
-NativeFunction2* NativeFunction2::DeletingDtor_Actor_SpellItemUInt(char flags /* src: GUESS (medium) */) {
+NativeFunction2* NativeFunction2::DeletingDtor_Actor_SpellItemUInt(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140a0cff0);
     BSScript_NF_util_NativeFunctionBase_dtor((BSScript__NF_util__NativeFunctionBase*)this);
     // bit 0 requests freeing the 0x58-byte object after the base dtor runs
@@ -126,7 +126,7 @@ long long NativeFunction2::MarshallAndDispatch_Actor_SpellItemUInt(int* lookup /
 }
 
 // sub_140a216f0  name: BSScript::NativeFunction2<BSScript::StaticFunctionTag,void,BSFixedString const & __ptr64,unsigned int>::`scalar deleting destructor'  // src: FO4_PDB (BSScript::NativeFunction2<BSScript::StaticFunctionTag,void,BSFixedString const & __ptr64,unsigned int>::`scalar deleting destructor', vtable sim 0.74)
-NativeFunction2* NativeFunction2::DeletingDtor_Global_StringUInt(char freeFlags /* src: GUESS (medium) */) {
+NativeFunction2* NativeFunction2::DeletingDtor_Global_StringUInt(unsigned int freeFlags /* src: GUESS (medium) */) {
     SKD_FN(140a216f0);
     BSScript_NF_util_NativeFunctionBase_dtor((BSScript__NF_util__NativeFunctionBase*)this);
     if ((freeFlags & 1) != 0)
@@ -188,7 +188,7 @@ char NativeFunction2::Execute(long long reserved /* src: GUESS (low) */, void* o
 }
 
 // sub_140a3b420  name: BSScript::NativeFunction2<TESLevCharacter,void,TESForm * __ptr64,unsigned int>::`scalar deleting destructor'  // src: FO4_PDB (BSScript::NativeFunction2<TESLevCharacter,void,TESForm * __ptr64,unsigned int>::`scalar deleting destructor', vtable sim 0.74)
-NativeFunction2* NativeFunction2::DeletingDtor_TESLevCharacter(char freeMemory /* src: GUESS (medium) */) {
+NativeFunction2* NativeFunction2::DeletingDtor_TESLevCharacter(unsigned int freeMemory /* src: GUESS (medium) */) {
     SKD_FN(140a3b420);
     BSScript_NF_util_NativeFunctionBase_dtor((BSScript__NF_util__NativeFunctionBase*)this);
     // bit 0 set: free the object (size 0x58)
@@ -199,7 +199,7 @@ NativeFunction2* NativeFunction2::DeletingDtor_TESLevCharacter(char freeMemory /
 
 // sub_140a3c5b0  name: BSScript::NativeFunction2<TESLevSpell,void,TESForm * __ptr64,unsigned int>::`scalar deleting destructor'  // src: FO4_PDB (BSScript::NativeFunction2<TESLevSpell,void,TESForm * __ptr64,unsigned int>::`scalar deleting destructor', vtable sim 0.74)
 // sub_140a3c5b0: scalar deleting dtor wrapper (base dtor, then sized free of 0x58 bytes if flag bit0 set); returns this.
-NativeFunction2* NativeFunction2::DeletingDtor_TESLevSpell(char flags /* src: GUESS (high) */) {
+NativeFunction2* NativeFunction2::DeletingDtor_TESLevSpell(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(140a3c5b0);
     BSScript_NF_util_NativeFunctionBase_dtor((BSScript__NF_util__NativeFunctionBase*)this);
     // bit0 requests freeing the object's storage after the base dtor runs
@@ -209,7 +209,7 @@ NativeFunction2* NativeFunction2::DeletingDtor_TESLevSpell(char flags /* src: GU
 
 // sub_140a557d0  name: BSScript::NativeFunction2<TESObjectREFR,void,Actor * __ptr64,unsigned int>::`scalar deleting destructor'  // src: FO4_PDB (BSScript::NativeFunction2<TESObjectREFR,void,Actor * __ptr64,unsigned int>::`scalar deleting destructor', vtable sim 0.74)
 // sub_140a557d0: scalar deleting dtor thunk; calls base dtor, frees 0x58-byte object if flags&1, returns this.
-NativeFunction2* NativeFunction2::DeletingDtor_TESObjectREFR_ActorUInt(char flags /* src: GUESS (high) */) {
+NativeFunction2* NativeFunction2::DeletingDtor_TESObjectREFR_ActorUInt(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(140a557d0);
     BSScript_NF_util_NativeFunctionBase_dtor((BSScript__NF_util__NativeFunctionBase*)this);
     if ((flags & 1) != 0)
@@ -219,7 +219,7 @@ NativeFunction2* NativeFunction2::DeletingDtor_TESObjectREFR_ActorUInt(char flag
 
 // sub_140a55990  name: BSScript::NativeFunction2<TESObjectREFR,bool,TESForm * __ptr64,unsigned int>::`scalar deleting destructor'  // src: FO4_PDB (BSScript::NativeFunction2<TESObjectREFR,bool,TESForm * __ptr64,unsigned int>::`scalar deleting destructor', vtable sim 0.74)
 // sub_140a55990: scalar deleting destructor thunk (base dtor, then sized delete of 0x58 bytes if flags&1), returns this
-NativeFunction2* NativeFunction2::DeletingDtor_TESObjectREFR_TESFormUInt_ToBool(char flags) {
+NativeFunction2* NativeFunction2::DeletingDtor_TESObjectREFR_TESFormUInt_ToBool(unsigned int flags) {
     SKD_FN(140a55990);
     BSScript_NF_util_NativeFunctionBase_dtor((BSScript__NF_util__NativeFunctionBase*)this);
     if ((flags & 1) != 0)

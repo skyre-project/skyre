@@ -108,7 +108,7 @@ struct StructArrayImplementation {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD StructArrayImplementation* Construct(Opaque_140c5d6c0_source* source /* src: GUESS (medium) */, char* owner /* src: GUESS (medium) */, int flags /* src: GUESS (medium) */);           // sub_140c5d6c0
     SKD_METHOD void** Destruct();                       // sub_140c5d9e0
-    SKD_METHOD StructArrayImplementation* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_140c5e2b0
+    SKD_METHOD StructArrayImplementation* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140c5e2b0
     SKD_METHOD void* asObject(int a2);                  // sub_140c5f920
     SKD_METHOD __int64 clear();                         // sub_140c603e0
     SKD_METHOD long long reserve(unsigned int arg /* src: GUESS (low) */);         // sub_140c62610

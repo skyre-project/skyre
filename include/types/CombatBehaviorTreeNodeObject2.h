@@ -39,14 +39,14 @@ struct CombatBehaviorTreeNodeObject2 : public CombatBehaviorTreeNodeObjectBase {
     // flat union member was: const CombatBehaviorTreeNodeObject2_vtbl* vtbl; // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD CombatBehaviorTreeNodeObject2* DeletingDtor_CombatBehaviorSpawnParallel(char flags /* src: GUESS (high) */); // sub_14087c0f0
-    SKD_METHOD CombatBehaviorTreeNodeObject2* DeletingDtor_CombatBehaviorFaceAngle(char flags /* src: GUESS (medium) bit 0 selects the release path */); // sub_1408a69f0
+    SKD_METHOD CombatBehaviorTreeNodeObject2* DeletingDtor_CombatBehaviorSpawnParallel(unsigned int flags /* src: GUESS (high) */); // sub_14087c0f0
+    SKD_METHOD CombatBehaviorTreeNodeObject2* DeletingDtor_CombatBehaviorFaceAngle(unsigned int flags /* src: GUESS (medium) bit 0 selects the release path */); // sub_1408a69f0
     SKD_METHOD long long Enter_CombatBehaviorFaceAngle(void** srcPtr /* src: GUESS (medium) */); // sub_1408a7280
-    SKD_METHOD CombatBehaviorTreeNodeObject2* DeletingDtor_CombatBehaviorAcquireResource(char flags /* src: GUESS (medium) */); // sub_14087c0b0
+    SKD_METHOD CombatBehaviorTreeNodeObject2* DeletingDtor_CombatBehaviorAcquireResource(unsigned int flags /* src: GUESS (medium) */); // sub_14087c0b0
     SKD_METHOD char Enter(char* src /* src: GUESS (medium) */);         // sub_14087c930
-    SKD_METHOD CombatBehaviorTreeNodeObject2* DeletingDtor_CombatBehaviorSetBlackboardData(unsigned char flags); // sub_140891f20
+    SKD_METHOD CombatBehaviorTreeNodeObject2* DeletingDtor_CombatBehaviorSetBlackboardData(unsigned int flags); // sub_140891f20
     SKD_METHOD long long Enter_CombatBehaviorSetBlackboardData(void** owner /* src: GUESS (low) */); // sub_140892270
-    SKD_METHOD CombatBehaviorTreeNodeObject2* DeletingDtor_CombatBehaviorRepeat(unsigned char flag /* src: GUESS (medium) */); // sub_1408d6860
+    SKD_METHOD CombatBehaviorTreeNodeObject2* DeletingDtor_CombatBehaviorRepeat(unsigned int flag /* src: GUESS (medium) */); // sub_1408d6860
     SKD_METHOD void Enter_CombatBehaviorRepeat(void** buf /* src: GUESS (low) */); // sub_1408d6c50
 };
 

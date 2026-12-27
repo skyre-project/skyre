@@ -48,7 +48,7 @@ struct IPackageData {
     // flat union member was: const IPackageData_vtbl* vtbl;                // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD IPackageData* DeletingDtor(char shouldFree /* src: GUESS (high) */);       // sub_140450880
+    SKD_METHOD IPackageData* DeletingDtor(unsigned int shouldFree /* src: GUESS (high) */);       // sub_140450880
 };
 
 static_assert(sizeof(IPackageData) == 0x8, "IPackageData layout");

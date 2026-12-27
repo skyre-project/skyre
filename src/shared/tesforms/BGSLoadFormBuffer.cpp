@@ -10,7 +10,7 @@ extern "C" long long BGSSaveLoadInitialData_LoadInitialData(char* a1, char* a2, 
 
 // sub_1401c7160  name: BGSLoadFormBuffer::`scalar deleting destructor'  // src: FO4_PDB (BGSLoadFormBuffer::`scalar deleting destructor', vtable sim 0.74)
 // sub_1401c7160: calls sub_140637850(self); if (flag & 1) sub_1415a743c(self, 0x50); returns self.
-BGSLoadFormBuffer* BGSLoadFormBuffer::DeletingDtor(char flags /* src: GUESS (low) */) {
+BGSLoadFormBuffer* BGSLoadFormBuffer::DeletingDtor(unsigned int flags /* src: GUESS (low) */) {
     SKD_FN(1401c7160);
     this->Destruct();
     if ((flags & 1) != 0)

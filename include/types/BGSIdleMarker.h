@@ -138,7 +138,7 @@ struct BGSIdleMarker : public TESBoundObject, public TESModel, public BGSIdleCol
     SKD_METHOD void Destruct();                         // sub_1403915a0
     SKD_METHOD long long InitItemImpl_140391910();      // sub_140391910
     SKD_METHOD long long Clone3D();                     // sub_140391980
-    SKD_METHOD BGSIdleMarker* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_140391b00
+    SKD_METHOD BGSIdleMarker* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140391b00
 };
 
 static_assert(sizeof(BGSIdleMarker) == 0x78, "BGSIdleMarker layout");

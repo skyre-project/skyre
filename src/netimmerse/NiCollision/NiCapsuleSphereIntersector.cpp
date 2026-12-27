@@ -82,7 +82,7 @@ float NiCapsuleSphereIntersector::Pseudodistance(float* dirA /* src: GUESS (low)
 
 // sub_140f463e0  name: NiCapsuleSphereIntersector::`scalar deleting destructor'  // src: FO4_PDB (NiCapsuleSphereIntersector::`scalar deleting destructor', vtable sim 0.74)
 // Scalar deleting thunk: base dtor, then conditional free of 0x58-byte object when flag bit0 set; returns this.
-NiCapsuleSphereIntersector* NiCapsuleSphereIntersector::DeletingDtor(char deleteFlags /* src: GUESS (medium) */) {
+NiCapsuleSphereIntersector* NiCapsuleSphereIntersector::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(140f463e0);
     NiIntersector_dtor(this);  // src: GUESS (low)
     // bit0 requests freeing the 0x58-byte storage after the base dtor

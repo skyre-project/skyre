@@ -100,7 +100,7 @@ long long TitleSequenceMenu::ProcessMessage(UIMessage* msg /* src: GUESS (medium
 }
 
 // sub_140985200  name: TitleSequenceMenu::~TitleSequenceMenu  // src: COMMONLIB (vtable slot 0x0: ~TitleSequenceMenu() override)
-TitleSequenceMenu* TitleSequenceMenu::DeletingDtor(char flags /* src: GUESS (medium) */) {
+TitleSequenceMenu* TitleSequenceMenu::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140985200);
     *(void**)this = TitleSequenceMenu_vftable;
     this->Destruct();

@@ -40,7 +40,7 @@ struct CheckParameterReachedFunctor : public ICheckEndReachedFunctor {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD CheckParameterReachedFunctor* Construct();     // sub_1411cc6e0
     SKD_METHOD bool IsEndReached(Struct_1411cc740* ctx /* src: GUESS (low) */); // sub_1411cc740
-    SKD_METHOD CheckParameterReachedFunctor* DeletingDtor(char deleteFlags /* src: GUESS (medium) */);       // sub_1411d2b10
+    SKD_METHOD CheckParameterReachedFunctor* DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */);       // sub_1411d2b10
     SKD_METHOD uint64_t LoadGame_1411cc850(PathingStreamLoadGame* a2); // sub_1411cc850
 };
 

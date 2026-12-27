@@ -174,7 +174,7 @@ fail:
 
 // sub_140faf790  name: NiPSysEmitterSpeedCtlr::~NiPSysEmitterSpeedCtlr  // src: FNV_XBOX_PDB (vtable slot 0x0 of NiPSysEmitterSpeedCtlr, by order between named slots)
 // sub_140faf790: scalar deleting destructor (dtor; if (flags&1) sized delete(this,0x60); return this)
-NiPSysEmitterSpeedCtlr* NiPSysEmitterSpeedCtlr::DeletingDtor(char a2) {
+NiPSysEmitterSpeedCtlr* NiPSysEmitterSpeedCtlr::DeletingDtor(unsigned int a2) {
     SKD_FN(140faf790);
     ((NiPSysModifierCtlr*)this)->Destruct();
     if (a2 & 1)

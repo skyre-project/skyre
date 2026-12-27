@@ -34,7 +34,7 @@ struct SkyrimScript__SaveFileHandleReaderWriter : public SkyrimScript__BaseHandl
     // flat union member was: const SkyrimScript__SaveFileHandleReaderWriter_vtbl* vtbl; // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD SkyrimScript__SaveFileHandleReaderWriter* sub_1409f0ba0(char flags /* src: GUESS (low) */); // sub_1409f0ba0
+    SKD_METHOD SkyrimScript__SaveFileHandleReaderWriter* sub_1409f0ba0(unsigned int flags /* src: GUESS (low) */); // sub_1409f0ba0
 };
 
 static_assert(sizeof(SkyrimScript__SaveFileHandleReaderWriter) == 0x8, "SkyrimScript__SaveFileHandleReaderWriter layout");

@@ -114,7 +114,7 @@ struct bhkSphereShape : public bhkConvexShape {
     // flat union member was: const bhkSphereShape_vtbl* vtbl;              // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD bhkSphereShape* DeletingDtor(char a2);       // sub_1402f9660
+    SKD_METHOD bhkSphereShape* DeletingDtor(unsigned int a2);       // sub_1402f9660
     SKD_METHOD void** Destruct(void* flags /* src: GUESS (medium) */);           // sub_141089970
     SKD_METHOD void* Clone(void* cloning /* src: GUESS (low) */); // sub_141089a50
     SKD_METHOD void GetScaledBounds(bhkSphereShape* a2 /* src: GUESS (low) */, void* a3 /* src: GUESS (low) */);     // sub_141089b20

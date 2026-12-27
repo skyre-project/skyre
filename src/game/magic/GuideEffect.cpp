@@ -426,7 +426,7 @@ void GuideEffect::Finish() {
 
 // sub_1405c8210  name: GuideEffect::~GuideEffect  // src: COMMONLIB (vtable slot 0x13: virtual ~GuideEffect())
 // sub_1405c8210: reset sub-objects at +0xA0/+0xB0, call sub_1405bccd0, optionally free via sub_1415a743c(this,0xB8).
-GuideEffect* GuideEffect::DeletingDtor(unsigned char freeMemory /* src: GUESS (medium) */) {
+GuideEffect* GuideEffect::DeletingDtor(unsigned int freeMemory /* src: GUESS (medium) */) {
     SKD_FN(1405c8210);
     Opaque_1405c8210_subobjB0* subobjB0;  // src: GUESS (low)
     // hazards array is released first; its size is zeroed before the B0 sub-object reset

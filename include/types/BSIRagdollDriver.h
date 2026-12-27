@@ -50,7 +50,7 @@ struct BSIRagdollDriver {
     // flat union member was: const BSIRagdollDriver_vtbl* vtbl;            // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BSIRagdollDriver* DeletingDtor(char deleteFlags /* src: GUESS (medium) */);       // sub_140bd9940
+    SKD_METHOD BSIRagdollDriver* DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */);       // sub_140bd9940
 };
 
 static_assert(sizeof(BSIRagdollDriver) == 0x8, "BSIRagdollDriver layout");

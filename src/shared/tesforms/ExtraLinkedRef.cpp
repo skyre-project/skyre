@@ -37,7 +37,7 @@ inline char* e27b_elems(char* hdr /* src: GUESS (medium) */) {
 
 // sub_14017cf80  name: ExtraLinkedRef::~ExtraLinkedRef  // src: COMMONLIB (vtable slot 0x0: ~ExtraLinkedRef() override = default)
 // BSExtraData-style init: optional release of +0x10 handle, zero +0x28, set vftable, conditional free if (flags & 1).
-ExtraLinkedRef* ExtraLinkedRef::DeletingDtor(char flags /* src: GUESS (medium) */) {
+ExtraLinkedRef* ExtraLinkedRef::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14017cf80);
     void* handle;  // src: GUESS (medium) - +0x18 pointer or inline buffer address
     char* field28;  // src: GUESS (medium) - address of the +0x28 member

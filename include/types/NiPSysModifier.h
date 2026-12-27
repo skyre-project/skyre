@@ -114,7 +114,7 @@ struct NiPSysModifier : public NiObject {
     SKD_METHOD void CopyMembers(NiPSysModifier* dst /* src: GUESS (high) */, void* context /* src: GUESS (low) */); // sub_140fa0f00
     SKD_METHOD NiPSysModifier* Construct_140fa12b0();   // sub_140fa12b0
     SKD_METHOD NiPSysModifier* Construct_140fa12f0(char** src /* src: GUESS (medium) */, int value /* src: GUESS (low) */); // sub_140fa12f0
-    SKD_METHOD NiPSysModifier* DeletingDtor(char flags /* src: GUESS (high) */);       // sub_140fa13a0
+    SKD_METHOD NiPSysModifier* DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_140fa13a0
     SKD_METHOD void Destruct();                         // sub_140fa1360
     SKD_METHOD void SetActive_140f9d7b0(unsigned char b); // sub_140f9d7b0
     SKD_METHOD void SetSystemPointer_140fa11c0(unsigned long long b); // sub_140fa11c0

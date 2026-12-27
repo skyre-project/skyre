@@ -30,7 +30,7 @@ struct IMemoryStoreBase {
     // flat union member was: const IMemoryStoreBase_vtbl* vtbl;            // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD IMemoryStoreBase* DeletingDtor(char flags /* src: GUESS (high) */);       // sub_140cebde0
+    SKD_METHOD IMemoryStoreBase* DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_140cebde0
 };
 
 static_assert(sizeof(IMemoryStoreBase) == 0x8, "IMemoryStoreBase layout");

@@ -159,7 +159,7 @@ MovementArbiter* MovementArbiter::Construct() {
 
 // sub_141220cc0  name: MovementArbiter::`scalar deleting destructor'  // src: FO4_PDB (MovementArbiter::`scalar deleting destructor', vtable sim 0.73)
 // MovementArbiter scalar deleting dtor: set vptr, optionally free(this, 0x18), return this.
-MovementArbiter* MovementArbiter::DeletingDtor(char flags /* src: GUESS (medium) */) {
+MovementArbiter* MovementArbiter::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(141220cc0);
     *((void**)this) = MovementArbiter_vftable;
     if ((flags & 1) != 0)

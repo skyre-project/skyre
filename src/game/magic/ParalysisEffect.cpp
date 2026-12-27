@@ -119,7 +119,7 @@ void ParalysisEffect::Finish() {
 
 // sub_1405d9e00  name: ParalysisEffect::~ParalysisEffect  // src: COMMONLIB (vtable slot 0x13: ~ParalysisEffect() override)
 // sub_1405d9e00: deleting-dtor thunk for a 0x98-byte object; runs base dtor, frees if flag bit 0 set, returns this.
-ParalysisEffect* ParalysisEffect::DeletingDtor(char a2) {
+ParalysisEffect* ParalysisEffect::DeletingDtor(unsigned int a2) {
     SKD_FN(1405d9e00);
     this->Destruct_1405bccd0();
     if ((a2 & 1) != 0)

@@ -58,7 +58,7 @@ struct CombatMagicItemData : public MagicItemTraversalFunctor {
     SKD_METHOD void AddEffect(char* target /* src: GUESS (medium) */, char* scorer /* src: GUESS (medium) */, float scale /* src: GUESS (medium) */);     // sub_140833090
     SKD_METHOD float GetScaledValue(char* ref /* src: GUESS (low) */, Opaque_1408385f0_extra* extra /* src: GUESS (low) */, float scale /* src: GUESS (medium) */); // sub_1408385f0
     SKD_METHOD float CalcScaledMagnitude(char* ref /* src: GUESS (low) */, Struct_140838670* record /* src: GUESS (low) */, float scale /* src: GUESS (medium) */); // sub_140838670
-    SKD_METHOD CombatMagicItemData* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_14084da40
+    SKD_METHOD CombatMagicItemData* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_14084da40
     SKD_METHOD bool GatherData();                       // sub_140832b20
     SKD_METHOD void Destruct();                         // sub_14082b7c0
 };

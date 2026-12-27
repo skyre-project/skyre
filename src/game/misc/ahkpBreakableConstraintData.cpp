@@ -10,7 +10,7 @@ extern "C" unsigned int DAT_14325a844;
 
 // sub_1410bc700  name: ahkpBreakableConstraintData::~ahkpBreakableConstraintData  // src: FNV_XBOX_PDB (vtable slot 0x0 of ahkpBreakableConstraintData, by order between named slots)
 // Conditional release/dispatch thunk: flag-driven teardown via TLS-held manager vtable (returns self).
-ahkpBreakableConstraintData* ahkpBreakableConstraintData::DeletingDtor(unsigned char flags /* src: GUESS (medium) */) {
+ahkpBreakableConstraintData* ahkpBreakableConstraintData::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1410bc700);
     try {
         hkpBreakableConstraintData_dtor_76080(this);

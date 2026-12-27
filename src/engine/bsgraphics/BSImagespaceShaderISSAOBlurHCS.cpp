@@ -47,7 +47,7 @@ BSImagespaceShaderISSAOBlurHCS* BSImagespaceShaderISSAOBlurHCS::ISSAOBlurHCS() {
 
 // sub_141508d50  name: BSImagespaceShaderISSAOBlurHCS::~BSImagespaceShaderISSAOBlurHCS  // src: GUESS (confidence: medium) (deleting-dtor shape, frees 0x1a8 bytes)
 // sub_141508d50: deleting-dtor shape; calls base teardown, conditionally sized-frees 0x1a8 bytes, returns this.
-BSImagespaceShaderISSAOBlurHCS* BSImagespaceShaderISSAOBlurHCS::DeletingDtor(char shouldFree /* src: GUESS (medium) */) {
+BSImagespaceShaderISSAOBlurHCS* BSImagespaceShaderISSAOBlurHCS::DeletingDtor(unsigned int shouldFree /* src: GUESS (medium) */) {
     SKD_FN(141508d50);
     this->Destruct_1415647f0();
     // bit 0 of the deleting flag selects whether the object memory is freed

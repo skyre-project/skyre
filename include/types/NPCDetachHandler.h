@@ -31,7 +31,7 @@ struct NPCDetachHandler : public IHandlerFunctor {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD char executeHandler(TESObjectREFR* detachTarget /* src: GUESS (low) */); // sub_1407cef10
-    SKD_METHOD NPCDetachHandler* DeletingDtor(char flags /* src: GUESS (medium) */);  // sub_1407d43f0
+    SKD_METHOD NPCDetachHandler* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);  // sub_1407d43f0
 };
 
 static_assert(sizeof(NPCDetachHandler) == 0x10, "NPCDetachHandler layout");

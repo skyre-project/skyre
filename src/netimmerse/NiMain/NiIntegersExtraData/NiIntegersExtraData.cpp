@@ -81,7 +81,7 @@ void NiIntegersExtraData::SaveBinary(NiStream* kStream /* name src: FO4_PDB */) 
 
 // sub_140f12af0  name: NiIntegersExtraData::~NiIntegersExtraData  // src: COMMONLIB (vtable slot 0x0: ~NiIntegersExtraData() override)
 // NiIntegersExtraData scalar deleting dtor: vtbl set, release +0x20, base dtor, optional free(this, 0x28).
-NiIntegersExtraData* NiIntegersExtraData::DeletingDtor(char flags /* src: GUESS (high) */) {
+NiIntegersExtraData* NiIntegersExtraData::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(140f12af0);
     try {
         (*(void**)this) = NiIntegersExtraData_vftable;

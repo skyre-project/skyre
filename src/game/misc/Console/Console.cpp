@@ -1071,7 +1071,7 @@ long long Console::SetSelectedRef_Impl(int* a2 /* src: GUESS (low) */) {
 
 // sub_14090cf00  name: Console::~Console  // src: COMMONLIB (vtable slot 0x0: ~Console() override)
 // sub_14090cf00: init/teardown of object at +0x30/+0x40, then optional vtable[0x60] dispatch or sub_141177a80(self,0x50).
-void* Console::DeletingDtor(char flags /* src: GUESS (medium) */) {
+void* Console::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14090cf00);
     Console* obj /* src: GUESS (high) */ = this;  // src: GUESS (confidence: low) (read off the code: obj -> Console)
     Console* self = obj;  // src: GUESS (high)

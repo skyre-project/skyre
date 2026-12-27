@@ -109,7 +109,7 @@ struct BGSSoundDescriptorForm : public TESForm, public BSISoundDescriptor {
     SKD_METHOD float GetMaxAudibleDistance();           // sub_14032a7a0
     SKD_METHOD bool DoAudibilityTest_14032a800(float distance); // sub_14032a800
     SKD_METHOD char DoResolve(Struct_14032a830* resolution /* src: GUESS (medium) */);           // sub_14032a830
-    SKD_METHOD BGSSoundDescriptorForm* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_14032ab60
+    SKD_METHOD BGSSoundDescriptorForm* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_14032ab60
     static SKD_METHOD Struct_14032a3e0* GetStaticTable(); // sub_14032ac90
     SKD_METHOD void Destruct();                         // sub_14032a1c0
     SKD_METHOD void GetDescriptorType_14032a7e0();      // sub_14032a7e0

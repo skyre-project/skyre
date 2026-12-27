@@ -106,7 +106,7 @@ unsigned __int64 BGSOverridePackCollection::LoadOverridePack(TESFile* file__p /*
 
 // sub_1401db070  name: BGSOverridePackCollection::~BGSOverridePackCollection  // src: COMMONLIB (vtable slot 0x0: ~BGSOverridePackCollection() override)
 // sub_1401db070: BaseFormComponent scalar deleting dtor (sets vtable, frees with size 0x28 if bit0 of flags)
-BGSOverridePackCollection* BGSOverridePackCollection::DeletingDtor(unsigned char flags /* src: GUESS (medium) */) {
+BGSOverridePackCollection* BGSOverridePackCollection::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1401db070);
     *(void**)this = BaseFormComponent_vftable;
     // bit0 of flags is the delete-this flag of the scalar deleting destructor

@@ -56,7 +56,7 @@ struct BGSAIWorldLocation : public IAIWorldLocation {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD bool IsInSameSpaceAs(void** apThatRef /* name src: FO4_PDB */); // sub_140447a40
     SKD_METHOD char HasAnyLocationData();               // sub_140447af0
-    SKD_METHOD BGSAIWorldLocation* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_1404496c0
+    SKD_METHOD BGSAIWorldLocation* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1404496c0
 };
 
 static_assert(sizeof(BGSAIWorldLocation) == 0x8, "BGSAIWorldLocation layout");

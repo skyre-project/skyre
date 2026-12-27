@@ -31,7 +31,7 @@ struct BSScript__IProfilePolicy {
     // flat union member was: const BSScript__IProfilePolicy_vtbl* vtbl;    // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BSScript__IProfilePolicy* sub_1409f08a0(char flags /* src: GUESS (high) */); // sub_1409f08a0
+    SKD_METHOD BSScript__IProfilePolicy* sub_1409f08a0(unsigned int flags /* src: GUESS (high) */); // sub_1409f08a0
 };
 
 static_assert(sizeof(BSScript__IProfilePolicy) == 0x8, "BSScript__IProfilePolicy layout");

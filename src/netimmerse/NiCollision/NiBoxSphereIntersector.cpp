@@ -117,7 +117,7 @@ float NiBoxSphereIntersector::Pseudodistance(float* boxDelta /* src: GUESS (medi
 
 // sub_140f44300  name: NiBoxSphereIntersector::`scalar deleting destructor'  // src: FO4_PDB (NiBoxSphereIntersector::`scalar deleting destructor', vtable sim 0.74)
 // sub_140f44300: scalar deleting destructor thunk (base dtor, optional free of 0x60-byte object, return this)
-NiBoxSphereIntersector* NiBoxSphereIntersector::DeletingDtor(char flags /* src: GUESS (medium) */) {
+NiBoxSphereIntersector* NiBoxSphereIntersector::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140f44300);
     NiIntersector_dtor(this);  // src: GUESS (low)
     // bit 0 of the deleting flag requests freeing the 0x60-byte object

@@ -20,7 +20,7 @@ struct WeaponRightSwingHandler : public IHandlerFunctor {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD char executeHandler(unsigned int* self /* src: GUESS (medium) */);    // sub_1407cc4b0
-    SKD_METHOD void* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_1407d4840
+    SKD_METHOD void* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1407d4840
 };
 
 static_assert(sizeof(WeaponRightSwingHandler) == 0x10, "WeaponRightSwingHandler layout");

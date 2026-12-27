@@ -45,7 +45,7 @@ struct MovementMessageActivateDoor : public MovementMessageDoor, public IPathFol
     SKD_METHOD unsigned GetType_141217530();            // sub_141217530
     SKD_METHOD unsigned int Init(Struct_1412175d0* ctx /* src: GUESS (low) */, float dt /* src: GUESS (low) */, float* outValue /* src: GUESS (medium) */);             // sub_1412175d0
     SKD_METHOD char Prepare(Struct_1412176b0* ctx /* src: GUESS (low) */, unsigned* outResult /* src: GUESS (medium) */);           // sub_1412176b0
-    SKD_METHOD MovementMessageActivateDoor* DeletingDtor(char freeFlag /* src: GUESS (medium) */);       // sub_1412178a0
+    SKD_METHOD MovementMessageActivateDoor* DeletingDtor(unsigned int freeFlag /* src: GUESS (medium) */);       // sub_1412178a0
     static SKD_METHOD int GetClassType();               // sub_141217570
 };
 

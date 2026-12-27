@@ -676,7 +676,7 @@ void MovementAgentPathFollowerFlight::SaveGame(PathingStreamSaveGame* visitor /*
 }
 
 // sub_1412296e0  name: MovementAgentPathFollowerFlight::~MovementAgentPathFollowerFlight  // src: GUESS (confidence: high) (dtor body: vtable resets, member releases, optional delete of 0xa8 bytes)
-void** MovementAgentPathFollowerFlight::DeletingDtor(char flags /* src: GUESS (medium) */) {
+void** MovementAgentPathFollowerFlight::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1412296e0);
     void** obj /* src: GUESS (high) */ = (void**)this;
     MovementAgentPathFollowerFlight* const self_ = (MovementAgentPathFollowerFlight*)obj;  // src: GUESS (low)

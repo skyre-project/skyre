@@ -105,7 +105,7 @@ void BGSQueuedTerrainDowngrade::Reset() {
 
 // sub_14051c340  name: BGSQueuedTerrainDowngrade::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of BGSQueuedTerrainUpdate; the LE vtable of the class has the same number of slots and this function there; 5 of 5 other sourced functions in this slot have the name)
 // Refcount release for BGSQueuedTerrainUpdate-like object at +0x18; sets vtable, optionally frees (size 0x20).
-BGSQueuedTerrainDowngrade* BGSQueuedTerrainDowngrade::DeletingDtor(char flags /* src: GUESS (medium) */) {
+BGSQueuedTerrainDowngrade* BGSQueuedTerrainDowngrade::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14051c340);
     QueuedTerrainDowngradeLink* refObj = this->newChunk;  // src: GUESS (medium)
     if (refObj) {

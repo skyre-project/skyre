@@ -47,7 +47,7 @@ struct CombatApproachTargetSpeedController : public CombatPathSpeedController {
     uint32_t isSlowingDown;                   // 2C  std::uint32_t  // src: GUESS (confidence: high) (bit 0 set while the actor uses the slowdown deceleration)
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD CombatApproachTargetSpeedController* DeletingDtor(char deleteFlags /* src: GUESS (medium) */);       // sub_140888750
+    SKD_METHOD CombatApproachTargetSpeedController* DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */);       // sub_140888750
     SKD_METHOD void Update(int* moveData /* src: GUESS (low) */);           // sub_1408edf60
     SKD_METHOD unsigned GetObjectType_1408f07b0();      // sub_1408f07b0
 };

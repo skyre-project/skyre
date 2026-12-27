@@ -65,7 +65,7 @@ struct FloatingQuestMarker : public HUDObject {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD long long* RegisterHUDComponent(Struct_14093a090* ctx /* src: GUESS (low) */); // sub_14093a090
-    SKD_METHOD FloatingQuestMarker* DeletingDtor(char freeSelf /* src: GUESS (medium) */);       // sub_14093bda0
+    SKD_METHOD FloatingQuestMarker* DeletingDtor(unsigned int freeSelf /* src: GUESS (medium) */);       // sub_14093bda0
 };
 
 static_assert(sizeof(FloatingQuestMarker) == 0xB8, "FloatingQuestMarker layout");

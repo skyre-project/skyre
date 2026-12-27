@@ -27,7 +27,7 @@ struct IUIMessageData {
     uint32_t pad0C;                           // 0C  std::uint32_t
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD IUIMessageData* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_140575b00
+    SKD_METHOD IUIMessageData* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140575b00
     SKD_METHOD void SendConditionalMenuMessage();       // sub_14098ee00
 };
 

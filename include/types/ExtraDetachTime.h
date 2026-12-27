@@ -34,7 +34,7 @@ struct ExtraDetachTime : public BSExtraData {
     uint32_t pad14;                           // 14  std::uint32_t
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD void** DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_14017c750
+    SKD_METHOD void** DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_14017c750
 };
 
 static_assert(sizeof(ExtraDetachTime) == 0x18, "ExtraDetachTime layout");

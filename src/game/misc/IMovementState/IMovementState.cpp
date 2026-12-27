@@ -155,7 +155,7 @@ struct Blk {
 
 // sub_1406bc780  name: IMovementState::~IMovementState  // src: COMMONLIB (vtable slot 0x0: ~IMovementState() override)
 // IMovementState deleting-dtor thunk: set vptr, base dtor, optional sized delete.
-IMovementState* IMovementState::DeletingDtor(unsigned char flags /* src: GUESS (medium) */) {
+IMovementState* IMovementState::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1406bc780);
     *((void**)this) = IMovementState_vftable;
     IMovementInterface_dtor_15fa0((void**)this);  // src: GUESS (low)

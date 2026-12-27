@@ -234,7 +234,7 @@ bool NiPSysUpdateCtlr::TargetIsRequiredType() {
 
 // sub_140fa2b20  name: NiPSysUpdateCtlr::`scalar deleting destructor'  // src: LE_MAP (??_GNiPSysUpdateCtlr@@UAEPAXI@Z, API3 amb_w1 Haiku 5.5 pick c1 (vtinherit, matcher candidates, single-name LE address; class precision on held-out truth 588/588 with truth among candidates, 625/625 counting CommonLib-vs-LE naming differences); was: NiPSysUpdateCtlr::~NiPSysUpdateCtlr (src: FNV_XBOX_PDB))
 // Scalar deleting destructor: base dtor, then operator delete(this, 0x48) if flag bit 0 set; returns this.
-NiPSysUpdateCtlr* NiPSysUpdateCtlr::DeletingDtor(char a2) {
+NiPSysUpdateCtlr* NiPSysUpdateCtlr::DeletingDtor(unsigned int a2) {
     SKD_FN(140fa2b20);
     this->dtor();
     if ((a2 & 1) != 0)

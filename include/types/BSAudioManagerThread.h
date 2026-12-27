@@ -38,7 +38,7 @@ struct BSAudioManagerThread : public BSThread {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void Destruct_140cd2710();               // sub_140cd2710
-    SKD_METHOD BSAudioManagerThread* DeletingDtor(char flags /* src: GUESS (high) */);       // sub_140cd2b10
+    SKD_METHOD BSAudioManagerThread* DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_140cd2b10
 };
 
 static_assert(sizeof(BSAudioManagerThread) == 0x68, "BSAudioManagerThread layout");

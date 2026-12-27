@@ -14,7 +14,7 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 
 // sub_140661c80  name: DetectSignOut::~DetectSignOut  // src: GUESS (confidence: medium) (scalar deleting dtor, vtable rebinds, bit 0 frees)
 // DetectSignOut scalar deleting dtor: rebind vtables, unregister sink from event source, optional free(this,0x10).
-DetectSignOut* DetectSignOut::DeletingDtor(char freeMemory /* src: GUESS (medium) */) {
+DetectSignOut* DetectSignOut::DeletingDtor(unsigned int freeMemory /* src: GUESS (medium) */) {
     SKD_FN(140661c80);
     BSWin32SystemUtility* sysUtility;  // src: GUESS (medium) singleton returned by sub_141598ef0
     try {

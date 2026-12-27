@@ -315,7 +315,7 @@ void BSTriShape::Destruct_140ef24d0() {
 // sub_140efc5d0; frees 0x160 bytes when (flags & 1).
 // FIX (class 1/2): the renderer release call dropped its second argument (retail rdx = this->+0x138); the callee
 // sub_14100c010 then decremented a refcount at <garbage>+0x18 (MoviePlayer thread fault writing 0x19).
-BSTriShape* BSTriShape::DeletingDtor(char deleteFlags /* src: GUESS (medium) */) {
+BSTriShape* BSTriShape::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(140ef25a0);
     try {
         (*(void**)this) = vtbl_141a48890;

@@ -7,7 +7,7 @@ extern "C" char DAT_141acaf08[];
 
 // sub_141243c00  name: ISmoothingRayValidator::`scalar deleting destructor'  // src: FO4_PDB (ISmoothingRayValidator::`scalar deleting destructor', vtable sim 0.73)
 // ISmoothingRayValidator scalar deleting dtor: set vptr, conditionally free(this, 8)
-ISmoothingRayValidator* ISmoothingRayValidator::DeletingDtor(char flags /* src: GUESS (medium) */) {
+ISmoothingRayValidator* ISmoothingRayValidator::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(141243c00);
     *(void**)this = ISmoothingRayValidator_vftable;
     // bit 0 of flags requests freeing the object (delete-with-free semantics)

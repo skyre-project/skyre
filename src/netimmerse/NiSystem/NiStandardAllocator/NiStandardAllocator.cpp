@@ -76,7 +76,7 @@ extern "C" void FreeSmallBlock_b0b90(void* a1, void* a2, unsigned long long a3);
 
 // sub_140eaea50  name: NiStandardAllocator::`scalar deleting destructor'  // src: FO4_PDB (NiStandardAllocator::`scalar deleting destructor', vtable sim 0.73)
 // sub_140eaea50: NiAllocator scalar deleting dtor (set vftable; if (flags&1) free(this, 8); return this)
-NiStandardAllocator* NiStandardAllocator::DeletingDtor(char flags /* src: GUESS (high) */) {
+NiStandardAllocator* NiStandardAllocator::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(140eaea50);
     (*(void**)this) = NiAllocator_vftable;
     if ((flags & 1) != 0)

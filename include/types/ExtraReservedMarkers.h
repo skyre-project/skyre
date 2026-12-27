@@ -37,7 +37,7 @@ struct ExtraReservedMarkers : public BSExtraData {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD unsigned* sub_1401824d0(unsigned* out /* src: GUESS (high) */, int key /* src: GUESS (high) */); // sub_1401824d0
     SKD_METHOD void* Construct();                       // sub_140303f20
-    SKD_METHOD ExtraReservedMarkers* DeletingDtor(char flag);       // sub_1403043d0
+    SKD_METHOD ExtraReservedMarkers* DeletingDtor(unsigned int flag);       // sub_1403043d0
     SKD_METHOD void SetMarkerReserved(int key /* src: GUESS (medium) */, TESObjectREFR* ref /* src: GUESS (medium) */, bool far /* src: GUESS (medium) */); // sub_140182280
     SKD_METHOD bool GetMarkerReserved(int key /* src: GUESS (medium) */); // sub_1401821a0
 };

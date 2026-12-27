@@ -35,7 +35,7 @@ struct ExtraCombatStyle : public BSExtraData {
     TESCombatStyle* combatStyle;              // 10
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD ExtraCombatStyle* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_14017c650
+    SKD_METHOD ExtraCombatStyle* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_14017c650
 };
 
 static_assert(sizeof(ExtraCombatStyle) == 0x18, "ExtraCombatStyle layout");

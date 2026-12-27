@@ -82,7 +82,7 @@ long long PathingRequestFlee::Read(long long arStream /* name src: FO4_PDB */) {
 
 // sub_1404f5070  name: PathingRequestFlee::~PathingRequestFlee  // src: GUESS (confidence: high) (calls base dtor sub_1404e3290, conditionally frees 0x108-byte object on flag bit0, returns this)
 // Scalar deleting destructor: runs base dtor sub_1404e3290, frees 0x108-byte object if flag bit0 set, returns this.
-PathingRequestFlee* PathingRequestFlee::DeletingDtor(char flags /* src: GUESS (medium) */) {
+PathingRequestFlee* PathingRequestFlee::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1404f5070);
     PathingRequest_dtor(this);
     if (flags & 1)

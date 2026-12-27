@@ -13,7 +13,7 @@ extern "C" void* BSFixedString_assign_b11e0(void* self, void* other);  // 140eb1
 
 // sub_140f5b560  name: NiTextKeyMatch::~NiTextKeyMatch  // src: FNV_XBOX_PDB (vtable slot 0x0 of NiTextKeyMatch, by order between named slots)
 // NiTextKeyMatch scalar deleting destructor: vtbl reset, member dtors, refcount dec, optional free(this, 0x20).
-NiTextKeyMatch* NiTextKeyMatch::DeletingDtor(char freeMemory /* src: GUESS (medium) */) {
+NiTextKeyMatch* NiTextKeyMatch::DeletingDtor(unsigned int freeMemory /* src: GUESS (medium) */) {
     SKD_FN(140f5b560);
     (*(void**)(this)) = NiTextKeyMatch_vftable;
     BSFixedString_Release(&this->matchKey);

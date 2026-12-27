@@ -30,7 +30,7 @@ struct CameraShakeHandler : public IHandlerFunctor {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD char executeHandler(char* owner /* src: GUESS (low) */, char* const* text /* src: GUESS (medium) */);     // sub_1407ce3c0
-    SKD_METHOD CameraShakeHandler* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_1407d3bb0
+    SKD_METHOD CameraShakeHandler* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1407d3bb0
 };
 
 static_assert(sizeof(CameraShakeHandler) == 0x10, "CameraShakeHandler layout");

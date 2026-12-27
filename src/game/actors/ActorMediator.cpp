@@ -97,7 +97,7 @@ BSEventNotifyControl ActorMediator::ProcessEvent(BSAnimationGraphEvent* key /* s
 }
 
 // sub_1406e0160  name: ActorMediator::`scalar deleting destructor'  // src: LE_MAP (??_GActorMediator@@UAEPAXI@Z, matched by vtable slot 0x0 of ActorMediator)
-ActorMediator* ActorMediator::DeletingDtor(char flags /* src: GUESS (medium) */) {
+ActorMediator* ActorMediator::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1406e0160);
     *((void**)this) = BSTEventSink_BSAnimationGraphEvent_vftable;
     ActorMediator_pInstance = 0;

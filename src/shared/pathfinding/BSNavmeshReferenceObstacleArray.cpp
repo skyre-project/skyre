@@ -56,7 +56,7 @@ void** BSNavmeshReferenceObstacleArray::Destruct() {
 
 // sub_1404d38a0  name: BSNavmeshReferenceObstacleArray::`scalar deleting destructor'  // src: LE_MAP (??_GBSNavmeshReferenceObstacleArray@@UAEPAXI@Z, matched by vtable slot 0x0 of BSNavmeshReferenceObstacleArray)
 // sub_1404d38a0: BSNavmeshReferenceObstacleArray scalar deleting dtor (size 0x30 free)
-BSNavmeshReferenceObstacleArray* BSNavmeshReferenceObstacleArray::DeletingDtor(char flags /* src: GUESS (medium) */) {
+BSNavmeshReferenceObstacleArray* BSNavmeshReferenceObstacleArray::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1404d38a0);
     this->sourceFormID = 0;
     (*(void**)(this)) = BSNavmeshReferenceObstacleArray_vftable;

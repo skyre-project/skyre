@@ -138,7 +138,7 @@ struct TESLevCharacter : public TESBoundAnimObject, public TESLeveledList, publi
     SKD_METHOD TESLevCharacter* Construct_140271210();            // sub_140271210
     SKD_METHOD void Destruct();                         // sub_1402712a0
     SKD_METHOD unsigned int InitItemImpl_1402717b0();   // sub_1402717b0
-    SKD_METHOD TESLevCharacter* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_140271940
+    SKD_METHOD TESLevCharacter* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140271940
 };
 
 static_assert(sizeof(TESLevCharacter) == 0x90, "TESLevCharacter layout");

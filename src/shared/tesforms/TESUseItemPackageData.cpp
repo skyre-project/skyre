@@ -125,7 +125,7 @@ void TESUseItemPackageData::LoadGame(BGSLoadGameBuffer* buf /* src: GUESS (mediu
 
 // sub_1404a1640  name: TESUseItemPackageData::`scalar deleting destructor'  // src: LE_MAP (??_GTESUseItemPackageData@@UAEPAXI@Z, matched by vtable slot 0x0 of TESUseItemPackageData)
 // sub_1404a1640: TESUseItemPackageData deleting-dtor body (vtbl reset, release +8 member, optional free)
-TESUseItemPackageData* TESUseItemPackageData::DeletingDtor(char freeFlag /* src: GUESS (medium) */) {
+TESUseItemPackageData* TESUseItemPackageData::DeletingDtor(unsigned int freeFlag /* src: GUESS (medium) */) {
     SKD_FN(1404a1640);
     // First vtbl store: object is in its base-class state while the member is released.
     (*(void**)this) = TESUseItemPackageData_vftable;

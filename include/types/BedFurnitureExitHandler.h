@@ -31,7 +31,7 @@ struct BedFurnitureExitHandler : public IHandlerFunctor {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD char executeHandler(Actor* self /* src: GUESS (medium) */); // sub_1407cd2c0
-    SKD_METHOD BedFurnitureExitHandler* DeletingDtor(char deleteFlags /* src: GUESS (medium) */);       // sub_1407d3a60
+    SKD_METHOD BedFurnitureExitHandler* DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */);       // sub_1407d3a60
 };
 
 static_assert(sizeof(BedFurnitureExitHandler) == 0x10, "BedFurnitureExitHandler layout");

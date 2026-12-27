@@ -67,7 +67,7 @@ struct QueuedTree : public QueuedReference {
     SKD_METHOD void QueueModels(Opaque_1401982d0_param_2* param_2, Opaque_1401982d0_param_3* param_3, Opaque_1401982d0_param_4* param_4); // sub_1401982d0
     SKD_METHOD long long UpdateLeafAnimNode();          // sub_140198410
     SKD_METHOD int ProcessLeafAndFinish();              // sub_140198480
-    SKD_METHOD QueuedTree* DeletingDtor(char flags /* src: GUESS (high) */);       // sub_14019c360
+    SKD_METHOD QueuedTree* DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_14019c360
     SKD_METHOD unsigned char InitializeSkinnedTree(BSTreeNode* self /* src: GUESS (medium) */); // sub_14043e4f0
     SKD_METHOD void AddTreeToManager(NiObject* ap3D /* name src: FO4_PDB */); // sub_1401985c0
 };

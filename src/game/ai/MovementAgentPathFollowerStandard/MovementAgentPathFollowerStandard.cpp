@@ -2089,7 +2089,7 @@ void MovementAgentPathFollowerStandard::UpdateSmallDelta(void** agentState /* sr
 
 // sub_1411d2e30  name: MovementAgentPathFollowerStandard::`scalar deleting destructor'  // src: FO4_PDB (MovementAgentPathFollowerStandard::`scalar deleting destructor', callerprop (fixpoint) sim 0.74)
 // sub_1411d2e30: calls sub_1411ccbf0(this); if (flags & 1) sub_1415a743c(this, 0x168); returns this.
-MovementAgentPathFollowerStandard* MovementAgentPathFollowerStandard::DeletingDtor(unsigned char flags /* src: GUESS (medium) */) {
+MovementAgentPathFollowerStandard* MovementAgentPathFollowerStandard::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1411d2e30);
     this->Destruct();
     // bit 0 of flags requests the extra call with 0x168

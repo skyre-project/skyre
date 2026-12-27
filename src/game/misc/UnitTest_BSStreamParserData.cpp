@@ -46,7 +46,7 @@ UnitTest_BSStreamParserData* UnitTest_BSStreamParserData::Construct() {
 
 // sub_141572180  name: UnitTest_BSStreamParserData::~UnitTest_BSStreamParserData  // src: GUESS (confidence: medium) (resets vtable twice, releases owned object at +8, conditional sized freethis,16 on flag bit 1)
 // BSStreamParserData-derived scalar deleting dtor (UnitTest_BSStreamParserData): releases owned object at +8, optional free(this,16).
-UnitTest_BSStreamParserData* UnitTest_BSStreamParserData::DeletingDtor(char flags /* src: GUESS (medium) */) {
+UnitTest_BSStreamParserData* UnitTest_BSStreamParserData::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(141572180);
     void** self /* src: GUESS (high) */ = (void**)this;
     *self = UnitTest_BSStreamParserData_vftable;

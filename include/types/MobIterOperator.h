@@ -20,7 +20,7 @@ struct MobIterOperator {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD MobIterOperator* Destruct_140384b10(unsigned char deleteFlags /* src: GUESS (medium) */); // sub_140384b10
-    SKD_METHOD MobIterOperator* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_140384b40
+    SKD_METHOD MobIterOperator* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140384b40
 };
 
 static_assert(sizeof(MobIterOperator) == 0x10, "MobIterOperator layout");

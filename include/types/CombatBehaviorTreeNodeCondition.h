@@ -45,7 +45,7 @@ struct CombatBehaviorTreeNodeCondition : public CombatBehaviorTreeNode {
     unsigned char _pad_34[0x4];
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD CombatBehaviorTreeNodeCondition* DeletingDtor(char flags);       // sub_1408af480
+    SKD_METHOD CombatBehaviorTreeNodeCondition* DeletingDtor(unsigned int flags);       // sub_1408af480
     SKD_METHOD void Enter(Struct_1408b01e0* thread /* src: GUESS (medium) */);                 // sub_1408b01e0
 };
 

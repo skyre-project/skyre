@@ -228,7 +228,7 @@ unsigned BSEffectShaderMaterial::ComputeCRC32(int flags /* src: GUESS (low) */) 
 
 // sub_141556630  name: BSEffectShaderMaterial::~BSEffectShaderMaterial  // src: COMMONLIB (vtable slot 0x0: ~BSEffectShaderMaterial() override)
 // Scalar deleting dtor wrapper: base teardown, optional sized free (size 0x88), returns this.
-BSEffectShaderMaterial* BSEffectShaderMaterial::DeletingDtor(char a2) {
+BSEffectShaderMaterial* BSEffectShaderMaterial::DeletingDtor(unsigned int a2) {
     SKD_FN(141556630);
     this->Destruct();
     if ((a2 & 1) != 0)

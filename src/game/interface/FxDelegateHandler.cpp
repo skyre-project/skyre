@@ -10,7 +10,7 @@ extern "C" void* DAT_143275ae0;
 
 // sub_14091d8c0  name: FxDelegateHandler::~FxDelegateHandler  // src: COMMONLIB (vtable slot 0x0: ~FxDelegateHandler() override = default)
 // FxDelegateHandler scalar deleting dtor: vptr set, base dtor, optional free (flags&1), MM free or sized delete (flags&4).
-FxDelegateHandler* FxDelegateHandler::DeletingDtor(char flags /* src: GUESS (medium) */) {
+FxDelegateHandler* FxDelegateHandler::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14091d8c0);
     try {
         *(void**)this = FxDelegateHandler_vftable;

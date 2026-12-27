@@ -128,7 +128,7 @@ struct NiParticlesData : public NiObject {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD unsigned int RemoveParticle_140f14e40(unsigned short particleIndex /* src: GUESS (high) */);           // sub_140f14e40
     SKD_METHOD NiParticlesData* Construct();            // sub_140f145f0
-    SKD_METHOD NiParticlesData* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_140f150a0
+    SKD_METHOD NiParticlesData* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140f150a0
     SKD_METHOD void** Destruct();                       // sub_140f146a0
     SKD_METHOD void SetRadii(void* radii /* src: GUESS (medium) */); // sub_140f14c40
     SKD_METHOD void SetSizes(float* newSizes /* src: GUESS (high) */); // sub_140f14c70

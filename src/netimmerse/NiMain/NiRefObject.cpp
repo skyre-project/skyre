@@ -65,7 +65,7 @@ extern "C" void BSFixedString_Release(void* str);  // 140eb1100
 extern "C" char vtbl_1417fffb8[];
 
 // sub_140213be0  name: NiRefObject::~NiRefObject  // src: COMMONLIB (vtable slot 0x0: virtual ~NiRefObject())
-NiRefObject* NiRefObject::DeletingDtor(char freeFlags /* src: GUESS (medium) */) {
+NiRefObject* NiRefObject::DeletingDtor(unsigned int freeFlags /* src: GUESS (medium) */) {
     SKD_FN(140213be0);
     *((void**)this) = NiRefObject_vftable;
     _InterlockedDecrement(&NiRefObject_ms_uiObjects);

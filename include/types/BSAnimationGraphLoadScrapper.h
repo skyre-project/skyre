@@ -25,7 +25,7 @@ struct BSAnimationGraphLoadScrapper {
     // flat union member was: const BSAnimationGraphLoadScrapper_vtbl* vtbl; // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BSAnimationGraphLoadScrapper* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_140bc97b0
+    SKD_METHOD BSAnimationGraphLoadScrapper* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140bc97b0
 };
 
 static_assert(sizeof(BSAnimationGraphLoadScrapper) == 0x8, "BSAnimationGraphLoadScrapper layout");

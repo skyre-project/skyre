@@ -142,7 +142,7 @@ NiFogProperty* NiFogProperty::Construct() {
 
 // sub_140f11f90  name: NiFogProperty::~NiFogProperty  // src: COMMONLIB (vtable slot 0x0: ~NiProperty() override)
 // sub_140f11f90: call sub_140eeabc0(self); if (flag & 1) sub_1415a743c(self, 0x50); return self.
-NiFogProperty* NiFogProperty::DeletingDtor(char flag) {
+NiFogProperty* NiFogProperty::DeletingDtor(unsigned int flag) {
     SKD_FN(140f11f90);
     NiObjectNET_dtor_eabc0((Node*)this);
     if ((flag & 1) != 0)

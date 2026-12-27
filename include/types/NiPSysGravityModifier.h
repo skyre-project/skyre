@@ -116,7 +116,7 @@ struct NiPSysGravityModifier : public NiPSysModifier {
     SKD_METHOD NiPSysGravityModifier* Construct_140f9c720(const char* str /* src: GUESS (medium) */, void* gravityObj /* src: GUESS (medium) */, unsigned int* axis /* src: GUESS (low) */, float decay /* src: GUESS (medium) */, float strength /* src: GUESS (medium) */, int forceType /* src: GUESS (medium) */, float turbulence /* src: GUESS (medium) */, float scale /* src: GUESS (medium) */); // sub_140f9c720
     SKD_METHOD char Update(float time /* src: COMMONLIB (high) */, NiPSysData* particleData, float* positions /* src: COMMONLIB (high) */);           // sub_140f9c7e0
     SKD_METHOD NiPSysGravityModifier* Construct_140f9d550(); // sub_140f9d550
-    SKD_METHOD NiPSysGravityModifier* DeletingDtor(char a2);       // sub_140f9d760
+    SKD_METHOD NiPSysGravityModifier* DeletingDtor(unsigned int a2);       // sub_140f9d760
     SKD_METHOD unsigned char CopyFrom(NiPSysGravityModifier* pkDest /* name src: FO4_PDB */, void* kCloning /* name src: FO4_PDB */); // sub_140f9c220
     static SKD_METHOD NiPSysGravityModifier* CreateObject(); // sub_140f9c680
 };

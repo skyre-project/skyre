@@ -106,7 +106,7 @@ long long CombatBehaviorTreeNode::AddChildren(char* arChildArray /* name src: FO
 }
 
 // sub_140875b00  name: CombatBehaviorTreeNode::~CombatBehaviorTreeNode  // src: COMMONLIB (vtable slot 0x0: virtual ~CombatBehaviorTreeNode() = default)
-CombatBehaviorTreeNode* CombatBehaviorTreeNode::DeletingDtor(char freeFlag /* src: GUESS (medium) */) {
+CombatBehaviorTreeNode* CombatBehaviorTreeNode::DeletingDtor(unsigned int freeFlag /* src: GUESS (medium) */) {
     SKD_FN(140875b00);
     unsigned index = 0;  // src: GUESS (high)
     (*(void**)this) = CombatBehaviorTreeNode_vftable;

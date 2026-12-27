@@ -49,7 +49,7 @@ struct BSWin32MouseDevice : public BSMouseDevice {
     unsigned char _pad_B4[0x4];
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BSWin32MouseDevice* DeletingDtor(unsigned char deleteFlag /* src: GUESS (medium) */);       // sub_140d6edb0
+    SKD_METHOD BSWin32MouseDevice* DeletingDtor(unsigned int deleteFlag /* src: GUESS (medium) */);       // sub_140d6edb0
 };
 
 static_assert(sizeof(BSWin32MouseDevice) == 0xB8, "BSWin32MouseDevice layout");

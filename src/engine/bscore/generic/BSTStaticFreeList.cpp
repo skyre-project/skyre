@@ -20,7 +20,7 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 
 // sub_1409f02f0  name: BSTStaticFreeList<BSTSmartPointer<SkyrimScript::DelayFunctor,BSTSmartPointerIntrusiveRefCount>,512>::~DelayFunctor,BSTSmartPointerIntrusiveRefCount>,512>  // src: EXE (stores the vtables BSTStaticFreeList<BSTSmartPointer<SkyrimScript::DelayFunctor,BSTSmartPointerIntrusiveRefCount>,512> -> BSTFreeList<BSTSmartPointer<SkyrimScript::DelayFunctor,BSTSmartPointerIntrusiveRefCount> > into its object in this order (RTTI))
 // sub_1409f02f0: BSTFreeList<DelayFunctor> ctor (static pool at +0x18), optional delete when bit0 of flags set
-BSTStaticFreeList* BSTStaticFreeList::DeletingDtor_BSTSmartPointer(char flags /* src: GUESS (high) */) {
+BSTStaticFreeList* BSTStaticFreeList::DeletingDtor_BSTSmartPointer(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(1409f02f0);
     BSTStaticFreeList* self /* src: GUESS (high) */ = this;
     try {

@@ -31,7 +31,7 @@ void NiPick__Results::Destruct_140f1fe70() {
 
 // sub_140f1ffb0  name: NiPick::Results::`scalar deleting destructor'  // src: LE_MAP (??_GResults@NiPick@@UAEPAXI@Z, matched by vtable slot 0x0 of NiPick::Results)
 // sub_140f1ffb0: calls sub_140f1fe70(self); if (flag & 1) thunk(self, 0x20); returns self.
-NiPick__Results* NiPick__Results::Destruct_140f1ffb0(char flag) {
+NiPick__Results* NiPick__Results::Destruct_140f1ffb0(unsigned int flag) {
     SKD_FN(140f1ffb0);
     this->Destruct_140f1fe70();
     if (flag & 1)

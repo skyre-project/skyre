@@ -133,7 +133,7 @@ struct TESLevItem : public TESBoundObject, public TESLeveledList {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD TESLevItem* Construct();                 // sub_140271b80
     SKD_METHOD void Destruct();                         // sub_140271bf0
-    SKD_METHOD void** DeletingDtor(char deleteFlags /* src: GUESS (medium) */);       // sub_140272220
+    SKD_METHOD void** DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */);       // sub_140272220
     SKD_METHOD char AreAllEntriesOfType(unsigned int kind /* src: GUESS (medium) */); // sub_140272070
 };
 

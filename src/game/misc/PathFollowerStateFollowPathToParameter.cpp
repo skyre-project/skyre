@@ -203,7 +203,7 @@ long long PathFollowerStateFollowPathToParameter::LoadGame(PathingStreamLoadGame
 
 // sub_141246840  name: PathFollowerStateFollowPathToParameter::`scalar deleting destructor'  // src: FO4_PDB (PathFollowerStateFollowPathToParameter::`scalar deleting destructor', vtable sim 0.70)
 // sub_141246840: PathFollowerStateFollowPathToParameter scalar deleting dtor (vptr set, base dtor, optional free of 0x20 bytes)
-PathFollowerStateFollowPathToParameter* PathFollowerStateFollowPathToParameter::DeletingDtor(char freeMemory /* src: GUESS (medium) */) {
+PathFollowerStateFollowPathToParameter* PathFollowerStateFollowPathToParameter::DeletingDtor(unsigned int freeMemory /* src: GUESS (medium) */) {
     SKD_FN(141246840);
     *(void**)this = PathFollowerStateFollowPathToParameter_vftable;
     IPathFollowerState_dtor((void**)this);  // src: GUESS (low)

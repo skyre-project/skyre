@@ -16,7 +16,7 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 
 // sub_14098d520  name: ConsoleData::~ConsoleData  // src: COMMONLIB (vtable slot 0x0: ~ConsoleData() override)
 // sub_14098d520: scalar deleting dtor for ConsoleData/IUIMessageData; frees 0x30-byte object when a2&1.
-ConsoleData* ConsoleData::DeletingDtor(char flags /* src: GUESS (high) */) {
+ConsoleData* ConsoleData::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(14098d520);
     BSString* child = this->str;  // src: GUESS (medium) (field at 0x10, destroyed first)
     (*(void**)(this)) = ConsoleData_vftable;  // reset vtable to base during teardown

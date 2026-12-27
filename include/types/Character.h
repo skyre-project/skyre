@@ -406,7 +406,7 @@ struct Character : public Actor {
     SKD_METHOD unsigned int CalcUnarmedDamage_1407397a0(); // sub_1407397a0
     SKD_METHOD void* InitiateVampireFeedPackage_14073a320(Actor* actor /* src: GUESS (medium) */, TESObjectREFR* sourceRef /* src: GUESS (low) */); // sub_14073a320
     SKD_METHOD __int64 SetBiped(__int64* biped /* src: GUESS (high) */);           // sub_14073a770
-    SKD_METHOD void* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_14073abc0
+    SKD_METHOD void* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_14073abc0
     SKD_METHOD void TESObject_RegisterIfVirtualTrue();  // sub_1402e6740
     SKD_METHOD float GetClothingValue();                // sub_14073a7f0
     SKD_METHOD char FindRagDoll(NiAVObject* node /* src: GUESS (medium) */);                 // sub_14073a8f0

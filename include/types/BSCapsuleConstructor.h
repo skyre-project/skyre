@@ -35,7 +35,7 @@ struct BSCapsuleConstructor : public BSShapeConstructor {
     unsigned char _pad_14[0x4];
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BSCapsuleConstructor* DeletingDtor(char flag /* src: GUESS (medium) */);       // sub_141573e90
+    SKD_METHOD BSCapsuleConstructor* DeletingDtor(unsigned int flag /* src: GUESS (medium) */);       // sub_141573e90
 };
 
 static_assert(sizeof(BSCapsuleConstructor) == 0x18, "BSCapsuleConstructor layout");

@@ -49,7 +49,7 @@ struct BSPCGamepadDeviceDelegate : public BSGamepadDevice {
     BSPCGamepadDeviceHandler* gamepadDeviceHandler; // D0
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BSPCGamepadDeviceDelegate* DeletingDtor(char deleteFlags /* src: GUESS (medium) */);       // sub_140e12350
+    SKD_METHOD BSPCGamepadDeviceDelegate* DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */);       // sub_140e12350
 };
 
 static_assert(sizeof(BSPCGamepadDeviceDelegate) == 0xD8, "BSPCGamepadDeviceDelegate layout");

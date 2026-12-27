@@ -51,7 +51,7 @@ struct BSImagespaceShaderISDownsampleIgnoreBrightest : public BSImagespaceShader
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BSImagespaceShaderISDownsampleIgnoreBrightest* Construct(); // sub_1414fd530
-    SKD_METHOD BSImagespaceShaderISDownsampleIgnoreBrightest* DeletingDtor(char flags /* src: GUESS (high) */);       // sub_1415089d0
+    SKD_METHOD BSImagespaceShaderISDownsampleIgnoreBrightest* DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_1415089d0
 };
 
 static_assert(sizeof(BSImagespaceShaderISDownsampleIgnoreBrightest) == 0x1A8, "BSImagespaceShaderISDownsampleIgnoreBrightest layout");

@@ -197,7 +197,7 @@ unsigned long long BackgroundProcessThread::ThreadProc_140194e00() {
 }
 
 // sub_14019be90  name: BackgroundProcessThread::~BackgroundProcessThread  // src: GUESS (confidence: high) (sets vtable, releases owned member, calls base dtor, then conditionally frees self via deleteFlag)
-BackgroundProcessThread* BackgroundProcessThread::DeletingDtor(char deleteFlag /* src: GUESS (high) */) {
+BackgroundProcessThread* BackgroundProcessThread::DeletingDtor(unsigned int deleteFlag /* src: GUESS (high) */) {
     SKD_FN(14019be90);
     (*(void**)this) = BackgroundProcessThread_vftable;
     ModuleTlsBlock* tls = (ModuleTlsBlock*)*(char**)((char*)__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);  // src: GUESS (medium)

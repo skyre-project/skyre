@@ -80,7 +80,7 @@ BSImagespaceShaderISDepthOfFieldBlurVCS* BSImagespaceShaderISDepthOfFieldBlurVCS
 
 // sub_1415088d0  name: BSImagespaceShaderISDepthOfFieldBlurVCS::~BSImagespaceShaderISDepthOfFieldBlurVCS  // src: GUESS (confidence: medium) (dtor-like call, then sized free of 0x1a8 bytes when flag bit 0 is set)
 // sub_1415088d0: call dtor-like sub_1415647f0 on object; if (a2&1) sized-free it (size 0x1a8); return object.
-BSImagespaceShaderISDepthOfFieldBlurVCS* BSImagespaceShaderISDepthOfFieldBlurVCS::DeletingDtor(char freeMemory /* src: GUESS (medium) */) {
+BSImagespaceShaderISDepthOfFieldBlurVCS* BSImagespaceShaderISDepthOfFieldBlurVCS::DeletingDtor(unsigned int freeMemory /* src: GUESS (medium) */) {
     SKD_FN(1415088d0);
     // Destroy the object; bit 0 of the flag requests freeing its storage.
     this->Destruct_1415647f0();

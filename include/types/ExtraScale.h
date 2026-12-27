@@ -35,7 +35,7 @@ struct ExtraScale : public BSExtraData {
     uint32_t pad14;                           // 14  std::uint32_t
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD ExtraScale* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_14017dab0
+    SKD_METHOD ExtraScale* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_14017dab0
 };
 
 static_assert(sizeof(ExtraScale) == 0x18, "ExtraScale layout");

@@ -77,7 +77,7 @@ struct IAnimationGraphManagerHolder {
     SKD_METHOD unsigned char UpdateAnimationGraphManager(AnimationUpdateData* ctx__p /* src: GUESS (low) */); // sub_140553fc0
     SKD_METHOD unsigned char SetGraphVariableIntLocked(void* const* srcName /* src: GUESS (medium) */, int* valPtr /* src: GUESS (medium) */); // sub_1405554f0
     SKD_METHOD unsigned char SetGraphVariableBoolLocked(void* const* keyIn /* src: GUESS (medium) */, unsigned char* valIn /* src: GUESS (medium) */); // sub_140555ac0
-    SKD_METHOD IAnimationGraphManagerHolder* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_140555d90
+    SKD_METHOD IAnimationGraphManagerHolder* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140555d90
     SKD_METHOD __int64 VisitLockedArrayEntries(unsigned int* target /* src: GUESS (low) */); // sub_1406b7b30
     SKD_METHOD void VisitCollisionObjects(void* arg);   // sub_1406b7c40
     SKD_METHOD __int64 VisitChildRefs(void* ctx /* src: GUESS (low) */); // sub_1406b7f70

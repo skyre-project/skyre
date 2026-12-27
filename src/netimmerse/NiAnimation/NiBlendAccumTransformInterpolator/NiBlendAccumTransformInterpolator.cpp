@@ -304,7 +304,7 @@ struct TagScope_140f6caa0 {
 
 // sub_140f6a130  name: NiBlendAccumTransformInterpolator::`scalar deleting destructor'  // src: LE_MAP (??_GNiBlendAccumTransformInterpolator@@UAEPAXI@Z, matched by vtable slot 0x0 of NiBlendAccumTransformInterpolator; was: NiBlendAccumTransformInterpolator::~NiBlendAccumTransformInterpolator (src: FNV_XBOX_PDB))
 // Deleting-dtor thunk: runs sub_140f6b010 on this, then frees 0x78-byte object via sub_1415a743c if (flags & 1).
-NiBlendAccumTransformInterpolator* NiBlendAccumTransformInterpolator::DeletingDtor(char a2) {
+NiBlendAccumTransformInterpolator* NiBlendAccumTransformInterpolator::DeletingDtor(unsigned int a2) {
     SKD_FN(140f6a130);
     this->Destruct();
     if ((a2 & 1) != 0)

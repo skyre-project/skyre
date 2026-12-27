@@ -237,7 +237,7 @@ void BSValueNode::UpdateWorldData(NiUpdateData* data /* src: GUESS (medium) */) 
 
 // sub_140fd37c0  name: BSValueNode::~BSValueNode  // src: COMMONLIB (vtable slot 0x0: ~BSValueNode() override)
 // sub_140fd37c0: release refcounted member at +0x130, run base cleanup, optionally free 0x138-byte object.
-BSValueNode* BSValueNode::DeletingDtor(char flags) {
+BSValueNode* BSValueNode::DeletingDtor(unsigned int flags) {
     SKD_FN(140fd37c0);
     BSMasterParticleSystem* associatedObject = this->associatedObject;
     if (associatedObject && _InterlockedExchangeAdd((volatile long*)associatedObject + 2, -1) == 1)

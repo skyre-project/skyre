@@ -86,7 +86,7 @@ struct BoundItemEffect : public ActiveEffect, public BSTEventSinkT<ActorInventor
     virtual SKD_METHOD BSEventNotifyControl ProcessEvent(const ActorInventoryEvent* event_ /* src: GUESS (medium) */, BSTEventSourceT<ActorInventoryEvent>* a_eventSource) override; // base BSTEventSink<ActorInventoryEvent> at 90, slot 001  sub_1405c35d0
     SKD_METHOD long long Start_1405c37e0();             // sub_1405c37e0
     SKD_METHOD void Update();                           // sub_1405c39e0
-    SKD_METHOD BoundItemEffect* DeletingDtor(char flag);       // sub_1405c3fb0
+    SKD_METHOD BoundItemEffect* DeletingDtor(unsigned int flag);       // sub_1405c3fb0
     SKD_METHOD void Destruct();                         // sub_1405c3450
     SKD_METHOD void SetUpWeapon(Actor* ctx /* src: GUESS (low) */);     // sub_1405c3eb0
     SKD_METHOD long long DoSummon(void** handler /* src: GUESS (low) */); // sub_1405c3d60

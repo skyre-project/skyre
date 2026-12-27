@@ -8,7 +8,7 @@ extern "C" long DAT_14331c620;
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 
 // sub_14032df90  name: BSTextureSet::~BSTextureSet  // src: COMMONLIB (vtable slot 0x0: ~BSTextureSet() override)
-BSTextureSet* BSTextureSet::DeletingDtor(char flags /* src: GUESS (medium) */) {
+BSTextureSet* BSTextureSet::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14032df90);
     *(void**)this = NiRefObject_vftable;
     _InterlockedDecrement(&NiRefObject_ms_uiObjects);

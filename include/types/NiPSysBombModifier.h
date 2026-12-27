@@ -113,7 +113,7 @@ struct NiPSysBombModifier : public NiPSysModifier {
     SKD_METHOD NiPSysBombModifier* Construct_140fa7100(const char* name /* src: GUESS (medium) */, long long nodeRef /* src: GUESS (low) */, unsigned int* triple /* src: GUESS (medium) */, int bits44 /* src: GUESS (low) */, int bits48 /* src: GUESS (low) */, int unk4C /* src: GUESS (low) */, int unk50 /* src: GUESS (low) */); // sub_140fa7100
     SKD_METHOD char Update(float time /* src: GUESS (medium) */, NiPSysData* particleData /* src: GUESS (medium) */, float* positions /* src: GUESS (medium) */);           // sub_140fa71b0
     SKD_METHOD NiPSysBombModifier* Construct_140fa78d0(); // sub_140fa78d0
-    SKD_METHOD NiPSysBombModifier* DeletingDtor(char flags /* src: GUESS (high) */);       // sub_140fa7c30
+    SKD_METHOD NiPSysBombModifier* DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_140fa7c30
     SKD_METHOD unsigned int CopyMembers_140fa6cb0(NiPSysModifier* pkDest /* name src: FO4_PDB */, NiCloningProcess* kCloning /* name src: FO4_PDB */); // sub_140fa6cb0
     static SKD_METHOD NiPSysBombModifier* CreateObject(); // sub_140fa7020
     static SKD_METHOD NiPSysBombModifier* Create();     // sub_140fa7930

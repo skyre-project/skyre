@@ -723,7 +723,7 @@ char BGSImpactManager::PlayImpactDataSounds(long long* desc /* src: GUESS (mediu
 
 // sub_140661bd0  name: BGSImpactManager::~BGSImpactManager  // src: COMMONLIB (vtable slot 0x0: virtual ~BSTEventSink() = default)
 // Destructor: releases the held sink, resets the state, reinstalls the three BSTEventSink vtables, and frees the object (size 0x58) when freeFlag&1.
-BGSImpactManager* BGSImpactManager::DeletingDtor(char freeFlag /* src: GUESS (medium) */) {
+BGSImpactManager* BGSImpactManager::DeletingDtor(unsigned int freeFlag /* src: GUESS (medium) */) {
     SKD_FN(140661bd0);
     // Release the held sink first, but only if it was set up.
     if (*(void**)&this->unk28) {

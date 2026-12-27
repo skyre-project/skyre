@@ -54,7 +54,7 @@ struct CombatMagicCasterScript : public CombatMagicCaster {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD unsigned int CheckStartCast_140838500(CombatController* a_combatController /* src: GUESS (high) */); // sub_140838500
     SKD_METHOD long long NotifyStopCast_140838570(CombatController* a_combatController /* src: COMMONLIB (vtable prototype) */); // sub_140838570
-    SKD_METHOD CombatMagicCasterScript* DeletingDtor(char deleteFlags /* src: GUESS (medium) */);       // sub_140840fe0
+    SKD_METHOD CombatMagicCasterScript* DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */);       // sub_140840fe0
     SKD_METHOD uint32_t GetCategory_140838310();        // sub_140838310
     static SKD_METHOD bool CheckShouldEquip(CombatInventoryItemMagicT* apCombatController /* name src: FO4_PDB */, char** apMagicItem /* name src: FO4_PDB */); // sub_140838340
     SKD_METHOD unsigned int GetObjectType_140850cf0();  // sub_140850cf0

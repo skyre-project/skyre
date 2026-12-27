@@ -120,7 +120,7 @@ struct NiBSBoneLODController : public NiTimeController {
     SKD_METHOD unsigned int PostLinkObject();           // sub_140fecbd0
     SKD_METHOD NiBSBoneLODController* Construct();           // sub_140fecc60
     SKD_METHOD void Destruct();                         // sub_140fece30
-    SKD_METHOD NiBSBoneLODController* DeletingDtor(char freeFlag /* src: GUESS (medium) */);       // sub_140fed0c0
+    SKD_METHOD NiBSBoneLODController* DeletingDtor(unsigned int freeFlag /* src: GUESS (medium) */);       // sub_140fed0c0
     SKD_METHOD unsigned int ProcessClone(NiCloningProcess* a2__p);           // sub_140fec7b0
     SKD_METHOD unsigned int CopyMembers(NiBSBoneLODController* dst /* src: GUESS (medium) */, void* cloning /* src: GUESS (low) */); // sub_140feb410
     SKD_METHOD char SetBoneLOD(int a2 /* src: GUESS (medium) */); // sub_140febae0

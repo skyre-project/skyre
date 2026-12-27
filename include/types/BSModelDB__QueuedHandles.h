@@ -49,7 +49,7 @@ struct BSModelDB__QueuedHandles : public BSQueuedResourceCollection {
     // flat union member was: const BSModelDB__QueuedHandles_vtbl* vtbl;    // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BSModelDB__QueuedHandles* Destruct_1401527f0(char freeSelf /* src: GUESS (medium) */); // sub_1401527f0
+    SKD_METHOD BSModelDB__QueuedHandles* Destruct_1401527f0(unsigned int freeSelf /* src: GUESS (medium) */); // sub_1401527f0
     SKD_METHOD void** Destruct_140fc9870();             // sub_140fc9870
     SKD_METHOD BSModelDB__QueuedHandles* sub_140152448(char a2); // sub_140152448
     SKD_METHOD void AddRequestList(void* arModelList__p, const char* apBasePath /* name src: FO4_PDB */, void* arArgs__p); // sub_140fc9cb0

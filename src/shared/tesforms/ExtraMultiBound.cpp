@@ -8,7 +8,7 @@ extern "C" char DAT_1417e5f20[];
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 
 // sub_14017d2b0  name: ExtraMultiBound::~ExtraMultiBound  // src: COMMONLIB (vtable slot 0x0: ~ExtraMultiBound() override)
-ExtraMultiBound* ExtraMultiBound::DeletingDtor(char freeMemory /* src: GUESS (medium) */) {
+ExtraMultiBound* ExtraMultiBound::DeletingDtor(unsigned int freeMemory /* src: GUESS (medium) */) {
     SKD_FN(14017d2b0);
     // Drop the shared reference held at +0x10; release it when this was the last one.
     BSMultiBound* sharedRef = this->bound;  // src: GUESS (medium)

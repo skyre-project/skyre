@@ -100,7 +100,7 @@ NiFloatData* NiFloatData::Construct() {
 
 // sub_1402a8db0  name: NiFloatData::`scalar deleting destructor'  // src: FO4_PDB (order: between 1402a8ab0 and 1402a8e70; bytes partly alike, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 85, here 52)
 // sub_1402a8db0: calls sub_140f60ca0((NiFloatData*)this); if (a2 & 1) sub_1415a743c(this, 0x28); returns this.
-NiFloatData* NiFloatData::DeletingDtor(char a2) {
+NiFloatData* NiFloatData::DeletingDtor(unsigned int a2) {
     SKD_FN(1402a8db0);
     this->Destruct();
     if (a2 & 1)

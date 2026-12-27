@@ -101,7 +101,7 @@ struct TESCombatStyle : public TESForm {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD long long Construct();                   // sub_140269bd0
-    SKD_METHOD TESCombatStyle* DeletingDtor(char deleteFlags /* src: GUESS (medium) */);       // sub_14026a890
+    SKD_METHOD TESCombatStyle* DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */);       // sub_14026a890
     SKD_METHOD void DisplayDebugText(void* apDebugText__p); // sub_14026a180
 };
 

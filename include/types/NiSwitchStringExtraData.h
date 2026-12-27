@@ -101,7 +101,7 @@ struct NiSwitchStringExtraData : public NiExtraData {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD NiSwitchStringExtraData* Construct(unsigned int count /* src: GUESS (medium) */, char* strings /* src: GUESS (medium) */, int index /* src: GUESS (medium) */);           // sub_140f16c80
-    SKD_METHOD NiSwitchStringExtraData* DeletingDtor(char deleteFlag /* src: GUESS (medium) */);       // sub_140f16fb0
+    SKD_METHOD NiSwitchStringExtraData* DeletingDtor(unsigned int deleteFlag /* src: GUESS (medium) */);       // sub_140f16fb0
     SKD_METHOD void CopyMembers(NiSwitchStringExtraData* pDest /* name src: FO4_PDB */, NiCloningProcess* kCloning /* name src: FO4_PDB */); // sub_140f16820
     SKD_METHOD long long SetValue(unsigned int auiSize /* name src: FO4_PDB */, char* appcValue /* name src: FO4_PDB */, int index /* src: GUESS (medium) */);       // sub_140f16dd0
     static SKD_METHOD NiSwitchStringExtraData* CreateObject_140f16bb0(); // sub_140f16bb0

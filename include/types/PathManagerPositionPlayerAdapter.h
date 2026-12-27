@@ -48,7 +48,7 @@ struct PathManagerPositionPlayerAdapter : public BSTEventSinkT<PositionPlayerEve
     SKD_METHOD BSEventNotifyControl HandleEvent();      // sub_140650af0
     SKD_METHOD BSEventNotifyControl ProcessTESWaitStartEvent(); // sub_140650b50
     SKD_METHOD BSEventNotifyControl ProcessEvent_140650bb0(); // sub_140650bb0
-    SKD_METHOD PathManagerPositionPlayerAdapter* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_140650c10
+    SKD_METHOD PathManagerPositionPlayerAdapter* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140650c10
 };
 
 static_assert(sizeof(PathManagerPositionPlayerAdapter) == 0x28, "PathManagerPositionPlayerAdapter layout");

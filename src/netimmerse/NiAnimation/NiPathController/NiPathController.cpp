@@ -718,7 +718,7 @@ NiPathController* NiPathController::Construct(char* pkPathData /* name src: FO4_
 
 // sub_140f84690  name: NiPathController::`scalar deleting destructor'  // src: LE_MAP (??_GNiPathController@@UAEPAXI@Z, matched by vtable slot 0x0 of NiPathController; was: NiPathController::~NiPathController (src: FNV_XBOX_PDB))
 // NiPathController scalar deleting destructor: release members, base dtor, optional delete(0x88).
-NiPathController* NiPathController::DeletingDtor(char deleteFlags /* src: GUESS (medium) */) {
+NiPathController* NiPathController::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(140f84690);
     NiTimeController* self = this;  // src: GUESS (high) same object viewed as raw bytes for offset access
     *(void**)self = NiPathController_vftable;

@@ -31,7 +31,7 @@ struct IHandlerFunctor : public BSIntrusiveRefCounted {
     uint32_t pad0C;                           // 0C  std::uint32_t
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD IHandlerFunctor* DeletingDtor(char flags /* src: GUESS (high) */);       // sub_1407d3700
+    SKD_METHOD IHandlerFunctor* DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_1407d3700
 };
 
 static_assert(sizeof(IHandlerFunctor) == 0x10, "IHandlerFunctor layout");

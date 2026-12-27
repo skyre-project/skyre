@@ -81,7 +81,7 @@ struct CommandEffect : public ActiveEffect {
     SKD_METHOD void Update();                           // sub_1405c4970
     SKD_METHOD char Start_1405c4c90();                  // sub_1405c4c90
     SKD_METHOD char Finish_1405c4d80();                 // sub_1405c4d80
-    SKD_METHOD CommandEffect* DeletingDtor(char deleteFlags /* src: GUESS (high) */);       // sub_1405c4e40
+    SKD_METHOD CommandEffect* DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */);       // sub_1405c4e40
 };
 
 static_assert(sizeof(CommandEffect) == 0x98, "CommandEffect layout");

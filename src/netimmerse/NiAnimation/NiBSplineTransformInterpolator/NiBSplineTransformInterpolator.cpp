@@ -440,7 +440,7 @@ void NiBSplineTransformInterpolator::SetControlHandle(uint32_t value, uint16_t i
 
 // sub_140f7be60  name: NiBSplineTransformInterpolator::~NiBSplineTransformInterpolator  // src: FNV_XBOX_PDB (vtable slot 0x0 of NiBSplineTransformInterpolator, by order between named slots)
 // sub_140f7be60: calls sub_140f977d0(a1); if (a2 & 1) sub_1415a743c(a1, 0x60); returns a1.
-NiBSplineTransformInterpolator* NiBSplineTransformInterpolator::Destruct_140f7be60(char a2) {
+NiBSplineTransformInterpolator* NiBSplineTransformInterpolator::Destruct_140f7be60(unsigned int a2) {
     SKD_FN(140f7be60);
     NiBSplineInterpolator_dtor((NiBSplineInterpolator*)this);
     if ((a2 & 1) != 0)

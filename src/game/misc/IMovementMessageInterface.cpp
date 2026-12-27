@@ -8,7 +8,7 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 
 // sub_14079a6b0  name: IMovementMessageInterface::~IMovementMessageInterface  // src: COMMONLIB (vtable slot 0x0: ~IMovementMessageInterface() override)
 // sub_14079a6b0: IMovementMessageInterface ctor/deleting-dtor thunk (vtable store, base call, optional free of 8 bytes)
-IMovementMessageInterface* IMovementMessageInterface::DeletingDtor(char deleteFlags /* src: GUESS (medium) */) {
+IMovementMessageInterface* IMovementMessageInterface::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(14079a6b0);
     *((void**)this) = IMovementMessageInterface_vftable;
     IMovementInterface_dtor_15fa0(this);  // src: GUESS (low)

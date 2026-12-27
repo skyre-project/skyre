@@ -305,7 +305,7 @@ float BSSpeedSamplerDBManager::QuerySpeedImpl(void** objRef /* src: GUESS (mediu
 
 // sub_140bdde60  name: BSSpeedSamplerDBManager::~BSSpeedSamplerDBManager  // src: GUESS (confidence: medium) (resets vftable, tears down sub-object at +0x18, conditionally frees 0x48 bytes on flag&1)
 // BSISpeedSamplerDB ctor (optional scalar delete when flag&1); returns this.
-void* BSSpeedSamplerDBManager::DeletingDtor(char flag /* src: GUESS (medium) */) {
+void* BSSpeedSamplerDBManager::DeletingDtor(unsigned int flag /* src: GUESS (medium) */) {
     SKD_FN(140bdde60);
     Struct_140bdde60_base* base = (Struct_140bdde60_base*)this;  // src: GUESS (high) byte view for the sub-object at +0x18
     (*(void**)this) = BSSpeedSamplerDBManager_vftable;

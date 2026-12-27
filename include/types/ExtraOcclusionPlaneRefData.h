@@ -35,7 +35,7 @@ struct ExtraOcclusionPlaneRefData : public BSExtraData {
     OcclusionPlaneLinkedRefData* data;        // 10
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD ExtraOcclusionPlaneRefData* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_14017d3e0
+    SKD_METHOD ExtraOcclusionPlaneRefData* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_14017d3e0
     SKD_METHOD void** Destruct();                       // sub_140186320
     SKD_METHOD unsigned int IsNotEqual_140186370(void* a2__p); // sub_140186370
 };

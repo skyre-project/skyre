@@ -44,7 +44,7 @@ struct ActorValueOwner {
     // flat union member was: const ActorValueOwner_vtbl* vtbl;             // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD ActorValueOwner* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_1403cbb40
+    SKD_METHOD ActorValueOwner* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1403cbb40
     SKD_METHOD float sub_14041ec50(TESObjectWEAP* owner__p /* src: GUESS (medium) */, TESAmmo* p3 /* src: GUESS (low) */); // sub_14041ec50
     SKD_METHOD float GetAttackScaleFactor(TESObjectWEAP* weapon /* src: GUESS (medium) */, char useAltAttr /* src: GUESS (low) */); // sub_14041ef20
     SKD_METHOD float ComputeAnimationSpeedMultiplier(char* actorB /* src: GUESS (low) */, TESObjectWEAP* actorC /* src: GUESS (low) */, float input /* src: GUESS (low) */); // sub_14041f5e0

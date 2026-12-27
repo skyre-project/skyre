@@ -20,7 +20,7 @@ struct FxResponseArgsBase {
     SKD_METHOD void** Construct_140904440();            // sub_140904440
     SKD_METHOD void** Construct_140904480();            // sub_140904480
     SKD_METHOD void** Destruct_140904680();             // sub_140904680
-    SKD_METHOD FxResponseArgsBase* DeletingDtor(char flags);       // sub_140904cb0
+    SKD_METHOD FxResponseArgsBase* DeletingDtor(unsigned int flags);       // sub_140904cb0
     SKD_METHOD void** Construct_14094c990();            // sub_14094c990
     SKD_METHOD void** Construct_140950650();            // sub_140950650
     SKD_METHOD void** Construct_14095e140();            // sub_14095e140

@@ -59,7 +59,7 @@ struct ImageSpaceEffectDepthOfField : public ImageSpaceEffectOption {
     SKD_METHOD ImageSpaceEffectDepthOfField* Construct();           // sub_1415504c0
     SKD_METHOD bool UpdateParams();                     // sub_1415512f0
     SKD_METHOD void Destruct();                         // sub_141550840
-    SKD_METHOD ImageSpaceEffectDepthOfField* DeletingDtor(char deleteFlag /* src: GUESS (medium) */);       // sub_141551f10
+    SKD_METHOD ImageSpaceEffectDepthOfField* DeletingDtor(unsigned int deleteFlag /* src: GUESS (medium) */);       // sub_141551f10
     SKD_METHOD unsigned int IsActive_141551270();       // sub_141551270
     SKD_METHOD __int64 SetShaderParams();               // sub_141551b90
 };

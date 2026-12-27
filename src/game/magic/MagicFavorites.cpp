@@ -234,7 +234,7 @@ struct Arr {
 
 // sub_140661d60  name: MagicFavorites::~MagicFavorites  // src: COMMONLIB (vtable slot 0x0: virtual ~MagicFavorites())
 // sub_140661d60: vtable store, release two member pairs, clear DAT_143223e50, optional delete(this,0x40) on flag bit 0.
-MagicFavorites* MagicFavorites::DeletingDtor(char flags /* src: GUESS (medium) */) {
+MagicFavorites* MagicFavorites::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140661d60);
     FrameGuard g;  // src: GUESS (low) -- scope guard, no visible effect beyond its destructor
     g.p = (char*)this;

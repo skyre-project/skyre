@@ -51,7 +51,7 @@ struct BSImagespaceShaderDepthOfField : public BSImagespaceShader {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BSImagespaceShaderDepthOfField* Construct();                     // sub_1414f7f20
-    SKD_METHOD BSImagespaceShaderDepthOfField* DeletingDtor(char deleteObject /* src: GUESS (medium) */);                 // sub_1415081c0
+    SKD_METHOD BSImagespaceShaderDepthOfField* DeletingDtor(unsigned int deleteObject /* src: GUESS (medium) */);                 // sub_1415081c0
 };
 
 static_assert(sizeof(BSImagespaceShaderDepthOfField) == 0x1A8, "BSImagespaceShaderDepthOfField layout");

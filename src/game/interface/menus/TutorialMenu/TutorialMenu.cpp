@@ -134,7 +134,7 @@ long long TutorialMenu::Accept_140987140(FxDelegateHandler__CallbackProcessor* p
 
 // sub_140987820  name: TutorialMenu::~TutorialMenu  // src: COMMONLIB (vtable slot 0x0: ~TutorialMenu() override)
 // TutorialMenu ctor/dtor-style thunk: set vptr, cleanup, conditional free/vcall; returns this.
-TutorialMenu* TutorialMenu::DeletingDtor(char flags /* src: GUESS (low) */) {
+TutorialMenu* TutorialMenu::DeletingDtor(unsigned int flags /* src: GUESS (low) */) {
     SKD_FN(140987820);
     try {
         *(char**)this = TutorialMenu_vftable;

@@ -77,7 +77,7 @@ struct SkyEffectController : public ReferenceEffectController {
     // flat union member was: const SkyEffectController_vtbl* vtbl;         // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD SkyEffectController* DeletingDtor(char flags /* src: GUESS (low) */);       // sub_1404198a0
+    SKD_METHOD SkyEffectController* DeletingDtor(unsigned int flags /* src: GUESS (low) */);       // sub_1404198a0
 };
 
 static_assert(sizeof(SkyEffectController) == 0x8, "SkyEffectController layout");

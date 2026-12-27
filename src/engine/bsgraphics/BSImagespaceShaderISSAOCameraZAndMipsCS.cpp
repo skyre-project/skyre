@@ -37,7 +37,7 @@ BSImagespaceShaderISSAOCameraZAndMipsCS* BSImagespaceShaderISSAOCameraZAndMipsCS
 
 // sub_141508e50  name: BSImagespaceShaderISSAOCameraZAndMipsCS::~BSImagespaceShaderISSAOCameraZAndMipsCS  // src: GUESS (confidence: high) (calls base destructor sub_1415647f0, then frees self with size 0x1A8 when flags bit 0 set)
 // sub_141508e50: calls sub_1415647f0(this); if (flags & 1) sub_1415a743c(this, 0x1a8); returns this.
-BSImagespaceShaderISSAOCameraZAndMipsCS* BSImagespaceShaderISSAOCameraZAndMipsCS::DeletingDtor(char flags /* src: GUESS (medium) */) {
+BSImagespaceShaderISSAOCameraZAndMipsCS* BSImagespaceShaderISSAOCameraZAndMipsCS::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(141508e50);
     this->Destruct_1415647f0();
     // bit 0 requests freeing the object's storage (size 0x1A8)

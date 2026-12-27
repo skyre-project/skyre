@@ -17,7 +17,7 @@ struct AllocatorFunctor {
     void* allocator;                          // 08  // src: GUESS (confidence: high) (receiver of BSTAlignedHeapArrayAllocatorBase_Reallocate)
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD void* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_1410ddf00
+    SKD_METHOD void* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1410ddf00
     SKD_METHOD bool Reallocate(unsigned value /* src: GUESS (low) */, int first /* src: GUESS (low) */, int second /* src: GUESS (low) */, int third /* src: GUESS (low) */, int fourth /* src: GUESS (low) */);    // sub_1410de0f0
 };
 

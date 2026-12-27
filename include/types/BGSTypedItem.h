@@ -39,46 +39,46 @@ struct BGSTypedItem {
     // flat union member was: const BGSTypedItem_vtbl* vtbl;                // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BGSTypedItem* DeletingDtor_BGSAIWorldLocationInteriorCell(char flags /* src: GUESS (medium) */); // sub_140449630
-    SKD_METHOD BGSTypedItem* DeletingDtor_BGSAIWorldLocationPointRadius(char deleteFlags /* src: GUESS (medium) */); // sub_140449660
-    SKD_METHOD BGSTypedItem* DeletingDtor_BGSAIWorldLocationRefRadius(char flags /* src: GUESS (medium) */); // sub_140449690
-    SKD_METHOD BGSTypedItem* DeletingDtor_BGSProcedureDialogueExecState(char flags /* src: GUESS (medium) */); // sub_1404580b0
-    SKD_METHOD BGSTypedItem* DeletingDtor_BGSProcedureDoneExecState(char flags /* src: GUESS (high) */); // sub_1404580e0
-    SKD_METHOD BGSTypedItem* DeletingDtor_BGSProcedureEatExecState(char deleteFlags /* src: GUESS (medium) */); // sub_140458110
-    SKD_METHOD BGSTypedItem* DeletingDtor_BGSProcedureFindExecState(char flags /* src: GUESS (high) */); // sub_140458140
-    SKD_METHOD BGSTypedItem* DeletingDtor_BGSProcedureGuardExecState(char flags /* src: GUESS (medium) */); // sub_140458170
-    SKD_METHOD BGSTypedItem* DeletingDtor_BGSProcedureHoldPositionExecState(char deleteFlags /* src: GUESS (medium) */); // sub_1404581a0
-    SKD_METHOD BGSTypedItem* DeletingDtor_BGSProcedureKeepAnEyeOnExecState(char freeFlags /* src: GUESS (medium) */); // sub_1404581d0
-    SKD_METHOD BGSTypedItem* DeletingDtor_BGSProcedureSayExecState(char flags /* src: GUESS (medium) */); // sub_140458200
-    SKD_METHOD BGSTypedItem* DeletingDtor_BGSProcedureTreeRandom(char flags /* src: GUESS (medium) */); // sub_140458230
-    SKD_METHOD BGSTypedItem* DeletingDtor_BGSProcedureTreeRandomExecState(char flags /* src: GUESS (medium) */); // sub_140458270
+    SKD_METHOD BGSTypedItem* DeletingDtor_BGSAIWorldLocationInteriorCell(unsigned int flags /* src: GUESS (medium) */); // sub_140449630
+    SKD_METHOD BGSTypedItem* DeletingDtor_BGSAIWorldLocationPointRadius(unsigned int deleteFlags /* src: GUESS (medium) */); // sub_140449660
+    SKD_METHOD BGSTypedItem* DeletingDtor_BGSAIWorldLocationRefRadius(unsigned int flags /* src: GUESS (medium) */); // sub_140449690
+    SKD_METHOD BGSTypedItem* DeletingDtor_BGSProcedureDialogueExecState(unsigned int flags /* src: GUESS (medium) */); // sub_1404580b0
+    SKD_METHOD BGSTypedItem* DeletingDtor_BGSProcedureDoneExecState(unsigned int flags /* src: GUESS (high) */); // sub_1404580e0
+    SKD_METHOD BGSTypedItem* DeletingDtor_BGSProcedureEatExecState(unsigned int deleteFlags /* src: GUESS (medium) */); // sub_140458110
+    SKD_METHOD BGSTypedItem* DeletingDtor_BGSProcedureFindExecState(unsigned int flags /* src: GUESS (high) */); // sub_140458140
+    SKD_METHOD BGSTypedItem* DeletingDtor_BGSProcedureGuardExecState(unsigned int flags /* src: GUESS (medium) */); // sub_140458170
+    SKD_METHOD BGSTypedItem* DeletingDtor_BGSProcedureHoldPositionExecState(unsigned int deleteFlags /* src: GUESS (medium) */); // sub_1404581a0
+    SKD_METHOD BGSTypedItem* DeletingDtor_BGSProcedureKeepAnEyeOnExecState(unsigned int freeFlags /* src: GUESS (medium) */); // sub_1404581d0
+    SKD_METHOD BGSTypedItem* DeletingDtor_BGSProcedureSayExecState(unsigned int flags /* src: GUESS (medium) */); // sub_140458200
+    SKD_METHOD BGSTypedItem* DeletingDtor_BGSProcedureTreeRandom(unsigned int flags /* src: GUESS (medium) */); // sub_140458230
+    SKD_METHOD BGSTypedItem* DeletingDtor_BGSProcedureTreeRandomExecState(unsigned int flags /* src: GUESS (medium) */); // sub_140458270
     SKD_METHOD BGSTypedItem* DeletingDtor_BGSProcedureTreeSequence(unsigned int flags /* src: GUESS (medium) */); // sub_1404582d0
-    SKD_METHOD BGSTypedItem* DeletingDtor_BGSProcedureTreeSequenceExecState(char deleteFlag /* src: GUESS (medium) */); // sub_140458310
-    SKD_METHOD BGSTypedItem* DeletingDtor_BGSProcedureTreeSimultaneous(char flags /* src: GUESS (medium) */); // sub_140458370
-    SKD_METHOD BGSTypedItem* DeletingDtor_BGSProcedureTreeSimultaneousExecState(char deleteFlags /* src: GUESS (medium) */); // sub_1404583b0
-    SKD_METHOD BGSTypedItem* DeletingDtor_BGSProcedureTreeStacked(char deleteFlags /* src: GUESS (high) */); // sub_1404583e0
-    SKD_METHOD BGSTypedItem* DeletingDtor_BGSProcedureTreeStackedExecState(char flags /* src: GUESS (medium) */); // sub_140458420
-    SKD_METHOD BGSTypedItem* DeletingDtor_BGSProcedureWaitExecState(char flags /* src: GUESS (medium) */); // sub_140458480
-    SKD_METHOD BGSTypedItem* DeletingDtor_BGSProcedureAcquireExecState(char deleteFlag /* src: GUESS (medium) */); // sub_14045ebf0
-    SKD_METHOD BGSTypedItem* DeletingDtor_BGSProcedureActivateExecState(char flags /* src: GUESS (high) */); // sub_140461850
-    SKD_METHOD BGSTypedItem* DeletingDtor_BGSProcedureDialogueActivateExecState(char flags /* src: GUESS (medium) */); // sub_140464370
-    SKD_METHOD BGSTypedItem* DeletingDtor_BGSProcedureEscortExecState(char deleteFlags /* src: GUESS (medium) */); // sub_140467cd0
-    SKD_METHOD BGSTypedItem* DeletingDtor_BGSProcedureFleeExecState(char flags /* src: GUESS (high) */); // sub_14046d0f0
-    SKD_METHOD BGSTypedItem* DeletingDtor_BGSProcedureFlightGrabExecState(char flags /* src: GUESS (low) */); // sub_14046e6e0
-    SKD_METHOD BGSTypedItem* DeletingDtor_BGSProcedureFollowExecState(char flags /* src: GUESS (high) */); // sub_140472430
-    SKD_METHOD BGSTypedItem* DeletingDtor_BGSProcedureHoverExecState(char flags /* src: GUESS (medium) */); // sub_140475ac0
-    SKD_METHOD BGSTypedItem* DeletingDtor_BGSProcedureLockUnlockExecState(char flags /* src: GUESS (medium) */); // sub_140477870
-    SKD_METHOD BGSTypedItem* DeletingDtor_BGSProcedureOrbitExecState(char flags); // sub_140479000
-    SKD_METHOD BGSTypedItem* DeletingDtor_BGSProcedurePatrolExecState(char deleteFlag /* src: GUESS (medium) */); // sub_14047c910
-    SKD_METHOD BGSTypedItem* DeletingDtor_BGSProcedureSandboxExecState(char flags /* src: GUESS (medium) (bit 0 = free flag) */); // sub_140482b20
-    SKD_METHOD BGSTypedItem* DeletingDtor_BGSProcedureShoutExecState(char flags /* src: GUESS (medium) */); // sub_140485260
-    SKD_METHOD BGSTypedItem* DeletingDtor_BGSProcedureSitSleepExecState(char flags /* src: GUESS (medium) */); // sub_140487b40
-    SKD_METHOD BGSTypedItem* DeletingDtor_BGSProcedureTravelExecState(char flags /* src: GUESS (medium) */); // sub_140489f40
+    SKD_METHOD BGSTypedItem* DeletingDtor_BGSProcedureTreeSequenceExecState(unsigned int deleteFlag /* src: GUESS (medium) */); // sub_140458310
+    SKD_METHOD BGSTypedItem* DeletingDtor_BGSProcedureTreeSimultaneous(unsigned int flags /* src: GUESS (medium) */); // sub_140458370
+    SKD_METHOD BGSTypedItem* DeletingDtor_BGSProcedureTreeSimultaneousExecState(unsigned int deleteFlags /* src: GUESS (medium) */); // sub_1404583b0
+    SKD_METHOD BGSTypedItem* DeletingDtor_BGSProcedureTreeStacked(unsigned int deleteFlags /* src: GUESS (high) */); // sub_1404583e0
+    SKD_METHOD BGSTypedItem* DeletingDtor_BGSProcedureTreeStackedExecState(unsigned int flags /* src: GUESS (medium) */); // sub_140458420
+    SKD_METHOD BGSTypedItem* DeletingDtor_BGSProcedureWaitExecState(unsigned int flags /* src: GUESS (medium) */); // sub_140458480
+    SKD_METHOD BGSTypedItem* DeletingDtor_BGSProcedureAcquireExecState(unsigned int deleteFlag /* src: GUESS (medium) */); // sub_14045ebf0
+    SKD_METHOD BGSTypedItem* DeletingDtor_BGSProcedureActivateExecState(unsigned int flags /* src: GUESS (high) */); // sub_140461850
+    SKD_METHOD BGSTypedItem* DeletingDtor_BGSProcedureDialogueActivateExecState(unsigned int flags /* src: GUESS (medium) */); // sub_140464370
+    SKD_METHOD BGSTypedItem* DeletingDtor_BGSProcedureEscortExecState(unsigned int deleteFlags /* src: GUESS (medium) */); // sub_140467cd0
+    SKD_METHOD BGSTypedItem* DeletingDtor_BGSProcedureFleeExecState(unsigned int flags /* src: GUESS (high) */); // sub_14046d0f0
+    SKD_METHOD BGSTypedItem* DeletingDtor_BGSProcedureFlightGrabExecState(unsigned int flags /* src: GUESS (low) */); // sub_14046e6e0
+    SKD_METHOD BGSTypedItem* DeletingDtor_BGSProcedureFollowExecState(unsigned int flags /* src: GUESS (high) */); // sub_140472430
+    SKD_METHOD BGSTypedItem* DeletingDtor_BGSProcedureHoverExecState(unsigned int flags /* src: GUESS (medium) */); // sub_140475ac0
+    SKD_METHOD BGSTypedItem* DeletingDtor_BGSProcedureLockUnlockExecState(unsigned int flags /* src: GUESS (medium) */); // sub_140477870
+    SKD_METHOD BGSTypedItem* DeletingDtor_BGSProcedureOrbitExecState(unsigned int flags); // sub_140479000
+    SKD_METHOD BGSTypedItem* DeletingDtor_BGSProcedurePatrolExecState(unsigned int deleteFlag /* src: GUESS (medium) */); // sub_14047c910
+    SKD_METHOD BGSTypedItem* DeletingDtor_BGSProcedureSandboxExecState(unsigned int flags /* src: GUESS (medium) (bit 0 = free flag) */); // sub_140482b20
+    SKD_METHOD BGSTypedItem* DeletingDtor_BGSProcedureShoutExecState(unsigned int flags /* src: GUESS (medium) */); // sub_140485260
+    SKD_METHOD BGSTypedItem* DeletingDtor_BGSProcedureSitSleepExecState(unsigned int flags /* src: GUESS (medium) */); // sub_140487b40
+    SKD_METHOD BGSTypedItem* DeletingDtor_BGSProcedureTravelExecState(unsigned int flags /* src: GUESS (medium) */); // sub_140489f40
     SKD_METHOD BGSTypedItem* Destruct_14048cf10(char flags /* src: GUESS (low) */); // sub_14048cf10
-    SKD_METHOD BGSTypedItem* DeletingDtor_BGSProcedureUseIdleMarkerExecState(char deleteFlag /* src: GUESS (high) */); // sub_14048eb90
-    SKD_METHOD BGSTypedItem* DeletingDtor_BGSProcedureUseMagicExecState(char flags); // sub_140490f80
-    SKD_METHOD BGSTypedItem* DeletingDtor_BGSProcedureUseWeaponExecState(char flags /* src: GUESS (medium) */); // sub_140494190
-    SKD_METHOD BGSTypedItem* DeletingDtor_BGSProcedureWanderExecState(char flags /* src: GUESS (medium) */); // sub_140496110
+    SKD_METHOD BGSTypedItem* DeletingDtor_BGSProcedureUseIdleMarkerExecState(unsigned int deleteFlag /* src: GUESS (high) */); // sub_14048eb90
+    SKD_METHOD BGSTypedItem* DeletingDtor_BGSProcedureUseMagicExecState(unsigned int flags); // sub_140490f80
+    SKD_METHOD BGSTypedItem* DeletingDtor_BGSProcedureUseWeaponExecState(unsigned int flags /* src: GUESS (medium) */); // sub_140494190
+    SKD_METHOD BGSTypedItem* DeletingDtor_BGSProcedureWanderExecState(unsigned int flags /* src: GUESS (medium) */); // sub_140496110
 };
 
 static_assert(sizeof(BGSTypedItem) == 0x8, "BGSTypedItem layout");

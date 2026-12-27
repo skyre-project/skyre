@@ -310,7 +310,7 @@ void TESObjectREFRSync__REFRSyncController::Destruct_140305930() {
 
 // sub_140305cc0  name: TESObjectREFRSync::REFRSyncController::`scalar deleting destructor'  // src: LE_MAP (??_GREFRSyncController@TESObjectREFRSync@@UAEPAXI@Z, matched by vtable slot 0x0 of TESObjectREFRSync::REFRSyncController)
 // REFRSyncController scalar deleting dtor: vtbl store, release +0x58/+0x50, base dtor, optional delete(0x98)
-TESObjectREFRSync__REFRSyncController* TESObjectREFRSync__REFRSyncController::ScalarDeletingDtor(char freeFlag /* src: GUESS (medium) */) {
+TESObjectREFRSync__REFRSyncController* TESObjectREFRSync__REFRSyncController::ScalarDeletingDtor(unsigned int freeFlag /* src: GUESS (medium) */) {
     SKD_FN(140305cc0);
     (*(void**)this) = TESObjectREFRSync_REFRSyncController_vftable;
     // unk58/unk50 hold refcounted objects; release each, destroy at refcount 0

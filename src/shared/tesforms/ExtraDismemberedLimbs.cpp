@@ -203,7 +203,7 @@ void** ExtraDismemberedLimbs::Destruct_1401805a0() {
 
 // sub_14018efd0  name: ExtraDismemberedLimbs::~ExtraDismemberedLimbs  // src: COMMONLIB (vtable slot 0x0: ~ExtraDismemberedLimbs() override)
 // sub_14018efd0: ExtraDismemberedLimbs scalar deleting destructor
-ExtraDismemberedLimbs* ExtraDismemberedLimbs::DeletingDtor(char flags) {
+ExtraDismemberedLimbs* ExtraDismemberedLimbs::DeletingDtor(unsigned int flags) {
     SKD_FN(14018efd0);
     ExtraDismemberedLimbs_14018efd0* self = (ExtraDismemberedLimbs_14018efd0*)this;
     self->ExtraDismemberedLimbs_14018efd0::~ExtraDismemberedLimbs_14018efd0();

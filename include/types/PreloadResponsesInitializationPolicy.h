@@ -23,7 +23,7 @@ struct PreloadResponsesInitializationPolicy {
     // flat union member was: const PreloadResponsesInitializationPolicy_vtbl* vtbl; // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD PreloadResponsesInitializationPolicy* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_1407db160
+    SKD_METHOD PreloadResponsesInitializationPolicy* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1407db160
 };
 
 static_assert(sizeof(PreloadResponsesInitializationPolicy) == 0x8, "PreloadResponsesInitializationPolicy layout");

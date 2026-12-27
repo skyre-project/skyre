@@ -6,7 +6,7 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 extern "C" char DAT_1417e32a0[];
 
 // sub_1402405f0  name: FindByEffectSettingFunctor::`scalar deleting destructor'  // src: GUESS (confidence: high) (by vtable slot: slot 0x0 of MagicItemTraversalFunctor; 14 of 14 other sourced functions in this slot have the name)
-FindByEffectSettingFunctor* FindByEffectSettingFunctor::DeletingDtor(char flags /* src: GUESS (low) */) {
+FindByEffectSettingFunctor* FindByEffectSettingFunctor::DeletingDtor(unsigned int flags /* src: GUESS (low) */) {
     SKD_FN(1402405f0);
     *((void**)this) = MagicItemTraversalFunctor_vftable;  // installs the vtable
     if (flags & 1)  // bit 0 set: release the 0x20-byte object

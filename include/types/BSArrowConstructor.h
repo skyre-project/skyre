@@ -33,7 +33,7 @@ struct BSArrowConstructor : public BSShapeConstructor {
     clib::NiPoint3 vector;                    // 0C  NiPoint3  // src: FO4_PDB +0xC (old: unk0C, unk10, unk14)
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BSArrowConstructor* DeletingDtor(char deleteFlags /* src: GUESS (high) */);       // sub_141573e10
+    SKD_METHOD BSArrowConstructor* DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */);       // sub_141573e10
 };
 
 static_assert(sizeof(BSArrowConstructor) == 0x18, "BSArrowConstructor layout");

@@ -23,7 +23,7 @@ struct BSPlatform__BSBNETFile__marketplaceDownload : public BSPlatform__BSBNETFi
     clib::BSString downloadUrl;               // A0  BSString  // src: GUESS (confidence: medium) (Record string passed as the address to the network DownloadFile call)
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BSPlatform__BSBNETFile__marketplaceDownload* Destruct_1412945b0(char flags /* src: GUESS (medium) */); // sub_1412945b0
+    SKD_METHOD BSPlatform__BSBNETFile__marketplaceDownload* Destruct_1412945b0(unsigned int flags /* src: GUESS (medium) */); // sub_1412945b0
     SKD_METHOD void sub_141295180(char* record /* src: GUESS (medium) */); // sub_141295180
     SKD_METHOD uint64_t DownloadFile(const char* basePath /* src: GUESS (medium) */, void* callback__p); // sub_141295360
     SKD_METHOD uint64_t RequestMarketplaceModDownload(uint64_t dataA /* src: GUESS (low) */, uint64_t dataB /* src: GUESS (low) */, void* fnArg__p); // sub_141296270

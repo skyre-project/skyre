@@ -62,7 +62,7 @@ bool ShoutMeter::ProcessMessage(UIMessage* message__p /* src: GUESS (medium) */)
 
 // sub_14093c1c0  name: ShoutMeter::~ShoutMeter  // src: COMMONLIB (vtable slot 0x0: ~ShoutMeter() override)
 // sub_14093c1c0: destroy subobjects at +0x38/+0x30/+0x28 and this; if (flags&1) free with size 0x50; return this.
-ShoutMeter* ShoutMeter::DeletingDtor(char flags /* src: GUESS (high) */) {
+ShoutMeter* ShoutMeter::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(14093c1c0);
     typedef void (*fn_obj)(void*);
     typedef void (*fn_free)(void*, unsigned int);

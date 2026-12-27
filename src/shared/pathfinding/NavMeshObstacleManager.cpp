@@ -427,7 +427,7 @@ BSEventNotifyControl NavMeshObstacleManager::ProcessEvent(char* evt__p /* src: G
 
 // sub_1404d3900  name: NavMeshObstacleManager::`scalar deleting destructor'  // src: LE_MAP (??_GNavMeshObstacleManager@@UAEPAXI@Z, matched by vtable slot 0x0 of NavMeshObstacleManager)
 // sub_1404d3900: call sub_1404c8fd0(this); if (flag & 1) sub_1415a743c(this, 0x250); return this
-NavMeshObstacleManager* NavMeshObstacleManager::DeletingDtor(char flags /* src: GUESS (medium) */) {
+NavMeshObstacleManager* NavMeshObstacleManager::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1404d3900);
     this->Destruct_1404c8fd0();
     if ((flags & 1) != 0)

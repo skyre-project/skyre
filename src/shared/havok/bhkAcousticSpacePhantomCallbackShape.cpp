@@ -72,7 +72,7 @@ extern "C" char DAT_141820b98[];
 
 // sub_1402f9230  name: bhkAcousticSpacePhantomCallbackShape::~bhkAcousticSpacePhantomCallbackShape  // src: FNV_XBOX_PDB (vtable slot 0x0 of bhkAcousticSpacePhantomCallbackShape, by order between named slots)
 // sub_1402f9230: hkBaseObject scalar deleting dtor; frees via TLS allocator (vfunc +0x10) or sub_141177a80
-bhkAcousticSpacePhantomCallbackShape* bhkAcousticSpacePhantomCallbackShape::DeletingDtor(char flags /* src: GUESS (medium) */) {
+bhkAcousticSpacePhantomCallbackShape* bhkAcousticSpacePhantomCallbackShape::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1402f9230);
     try {
         (*(void**)(this)) = hkBaseObject_vftable;  // reset vtable to this class before freeing

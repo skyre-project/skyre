@@ -51,7 +51,7 @@ struct BGSImpactManager : public BSTEventSinkT<BGSFootstepEvent>, public BSTEven
     SKD_METHOD BSEventNotifyControl ProcessEvent(void** event /* src: GUESS (high) */);           // sub_140642140
     SKD_METHOD BSEventNotifyControl ProcessEvent(unsigned int* keyPair /* src: GUESS (medium) */);        // sub_140642420
     SKD_METHOD char PlayImpactDataSounds(long long* desc /* src: GUESS (medium) */); // sub_140642610
-    SKD_METHOD BGSImpactManager* DeletingDtor(char freeFlag /* src: GUESS (medium) */);       // sub_140661bd0
+    SKD_METHOD BGSImpactManager* DeletingDtor(unsigned int freeFlag /* src: GUESS (medium) */);       // sub_140661bd0
     SKD_METHOD unsigned int Unlock(char increment /* src: GUESS (medium) */); // sub_1406438b0
     SKD_METHOD bool PlayImpactEffect(TESObjectREFR* ref, BGSImpactDataSet* impactSet, const char* nodeName, float* dir, float length, char rotate, char localRotate); // sub_140642960
     SKD_METHOD long long CleanCollisionSoundHistory(int now /* src: GUESS (low) */); // sub_140642750

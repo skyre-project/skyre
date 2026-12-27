@@ -24,7 +24,7 @@ int32_t IsSpellTypeTargetFunctor::Accept(ActiveEffect* obj /* src: GUESS (low) (
 
 // sub_1405d4950  name: IsSpellTypeTargetFunctor::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of MagicTarget::ForEachActiveEffectVisitor; the LE vtable of the class has the same number of slots and this function there; 7 of 7 other sourced functions in this slot have the name)
 // sub_1405d4950: ForEachActiveEffectVisitor scalar deleting dtor (vtbl store, conditional sized delete(0x10), return this)
-IsSpellTypeTargetFunctor* IsSpellTypeTargetFunctor::DeletingDtor(char flags /* src: GUESS (medium) */) {
+IsSpellTypeTargetFunctor* IsSpellTypeTargetFunctor::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1405d4950);
     *(void**)this = MagicTarget_ForEachActiveEffectVisitor_vftable;
     if ((flags & 1) != 0)

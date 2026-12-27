@@ -541,7 +541,7 @@ char FavoritesMenu::ProcessKinect_14092ce30(void* a_event /* src: GUESS (high) *
 
 // sub_14092e930  name: FavoritesMenu::~FavoritesMenu  // src: COMMONLIB (vtable slot 0x0: ~FavoritesMenu() override)
 // FavoritesMenu teardown: resets vtables, frees owned members, then optionally frees self by flags.
-FavoritesMenu* FavoritesMenu::DeletingDtor(char flags /* src: GUESS (medium) */) {
+FavoritesMenu* FavoritesMenu::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14092e930);
     Struct_14092e930_self* self /* src: GUESS (high) */ = (Struct_14092e930_self*)this;
     try {

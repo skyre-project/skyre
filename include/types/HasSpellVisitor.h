@@ -30,7 +30,7 @@ struct HasSpellVisitor : public Actor__ForEachSpellVisitor {
     // flat union member was: const HasSpellVisitor_vtbl* vtbl;             // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD HasSpellVisitor* DeletingDtor(char deleteFlags /* src: GUESS (high) */);       // sub_1406dac00
+    SKD_METHOD HasSpellVisitor* DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */);       // sub_1406dac00
     SKD_METHOD unsigned int Visit_1406da950(SpellItem* value /* src: GUESS (medium) */); // sub_1406da950
 };
 

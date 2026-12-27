@@ -51,7 +51,7 @@ struct BSImagespaceShaderHDRDownSample16Lum : public BSImagespaceShader {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BSImagespaceShaderHDRDownSample16Lum* Construct();           // sub_1414fa2d0
-    SKD_METHOD BSImagespaceShaderHDRDownSample16Lum* DeletingDtor(char flags /* src: GUESS (high) */);       // sub_141508490
+    SKD_METHOD BSImagespaceShaderHDRDownSample16Lum* DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_141508490
 };
 
 static_assert(sizeof(BSImagespaceShaderHDRDownSample16Lum) == 0x1A8, "BSImagespaceShaderHDRDownSample16Lum layout");

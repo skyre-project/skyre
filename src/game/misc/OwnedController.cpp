@@ -40,7 +40,7 @@ extern "C" char DAT_1420dbd58[];
 extern "C" char DAT_1420dbd30[];
 
 // sub_1402f9030  name: OwnedController::`scalar deleting destructor'  // src: LE_MAP (??_GOwnedController@@UAEPAXI@Z, matched by vtable slot 0x0 of OwnedController)
-OwnedController* OwnedController::DeletingDtor(char flags /* src: GUESS (medium) (bit 0 = delete after destruction) */) {
+OwnedController* OwnedController::DeletingDtor(unsigned int flags /* src: GUESS (medium) (bit 0 = delete after destruction) */) {
     SKD_FN(1402f9030);
     // unk28 holds a refcounted helper object; refcount at +8, vtable at +0
     NiRefObject* refObject = (NiRefObject*)this->attachRootOverride;  // src: GUESS (medium)

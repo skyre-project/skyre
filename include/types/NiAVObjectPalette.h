@@ -97,7 +97,7 @@ struct NiAVObjectPalette : public NiObject {
     // flat union member was: const NiAVObjectPalette_vtbl* vtbl;           // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD NiAVObjectPalette* DeletingDtor(char freeFlags /* src: GUESS (medium) */);       // sub_140f009d0
+    SKD_METHOD NiAVObjectPalette* DeletingDtor(unsigned int freeFlags /* src: GUESS (medium) */);       // sub_140f009d0
 };
 
 static_assert(sizeof(NiAVObjectPalette) == 0x10, "NiAVObjectPalette layout");

@@ -45,7 +45,7 @@ struct BGSProcedureFindExecState : public BGSTypedItem {
     uint8_t unk10[8];                         // 10  std::uint8_t [0x8]
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BGSProcedureFindExecState* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_140458d70
+    SKD_METHOD BGSProcedureFindExecState* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140458d70
     SKD_METHOD void** Destruct();                       // sub_1404690f0
     SKD_METHOD void RecycleChildren();                  // sub_140469180
     SKD_METHOD void SaveGame(BGSSaveGameBuffer* buf);   // sub_140469200

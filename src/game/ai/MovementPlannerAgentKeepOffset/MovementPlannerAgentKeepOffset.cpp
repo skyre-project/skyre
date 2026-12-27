@@ -187,7 +187,7 @@ long long MovementPlannerAgentKeepOffset::LoadGame(PathingStreamLoadGame* reader
 
 // sub_1407a8de0  name: MovementPlannerAgentKeepOffset::`scalar deleting destructor'  // src: LE_MAP (??_GMovementPlannerAgentKeepOffset@@UAEPAXI@Z, matched by vtable slot 0x0 of MovementPlannerAgentKeepOffset)
 // MovementPlannerAgentKeepOffset deleting dtor (vptrs, release +0x28, base dtors, optional delete 0x60)
-MovementPlannerAgentKeepOffset* MovementPlannerAgentKeepOffset::DeletingDtor(char deleteFlags /* src: GUESS (medium) */) {
+MovementPlannerAgentKeepOffset* MovementPlannerAgentKeepOffset::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(1407a8de0);
     // primary vptr, then the IMovementPlannerAgent and IMovementSetKeepOffsetFromActor vptrs
     (*(void**)this) = MovementPlannerAgentKeepOffset_vftable;

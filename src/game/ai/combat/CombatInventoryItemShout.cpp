@@ -137,7 +137,7 @@ unsigned int CombatInventoryItemShout::CheckBusy(CombatController* item /* src: 
 // sub_14083bc10  name: CombatInventoryItemShout::~CombatInventoryItemShout  // src: COMMONLIB (vtable slot 0x0: ~CombatInventoryItemShout() override)
 // sub_14083bc10: scalar deleting dtor for CII (runs sub_14082cd30; if flags&1, sized free of 0x50 bytes), returns self
 // locals: src: GUESS (confidence: medium) (named from their use)
-void* CombatInventoryItemShout::DeletingDtor(char flags) {
+void* CombatInventoryItemShout::DeletingDtor(unsigned int flags) {
     SKD_FN(14083bc10);
     CII* cii = (CII*)this;
     CombatInventoryItem_dtor_2cd30(cii);

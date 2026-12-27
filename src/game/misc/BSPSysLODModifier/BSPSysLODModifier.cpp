@@ -245,7 +245,7 @@ BSPSysLODModifier* BSPSysLODModifier::Construct_14157e330() {
 
 // sub_14157e440  name: BSPSysLODModifier::`scalar deleting destructor'  // src: FO4_PDB (BSPSysLODModifier::`scalar deleting destructor', vtinherit sim 0.74)
 // Scalar deleting dtor: base dtor sub_140fa1360(this); if (flags&1) sized-free(this, 0x40); return this.
-BSPSysLODModifier* BSPSysLODModifier::DeletingDtor(char flags /* src: GUESS (medium) */) {
+BSPSysLODModifier* BSPSysLODModifier::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14157e440);
     this->Destruct();
     // bit 0 of flags requests the sized operator delete path

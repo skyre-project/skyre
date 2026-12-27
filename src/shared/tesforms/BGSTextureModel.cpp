@@ -44,7 +44,7 @@ BGSTextureModel* BGSTextureModel::Construct() {
 
 // sub_1403eb800  name: BGSTextureModel::~BGSTextureModel  // src: COMMONLIB (vtable slot 0x0: ~BGSTextureModel() override)
 // sub_1403eb800: teardown of self via sub_1401ea9e0; if (flags & 1) sized-free(self, 0x28); return self.
-BGSTextureModel* BGSTextureModel::DeletingDtor(char flags /* src: GUESS (medium) */) {
+BGSTextureModel* BGSTextureModel::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1403eb800);
     this->Destruct();
     // bit 0 of flags is the "free storage" request (deleting destructor)

@@ -68,7 +68,7 @@ unsigned int CombatMagicCasterTargetEffect::CheckStartCast_140837590(CombatContr
 }
 
 // sub_1408403d0  name: CombatMagicCasterTargetEffect::~CombatMagicCasterTargetEffect  // src: COMMONLIB (vtable slot 0x0: ~CombatMagicCasterTargetEffect() override)
-CombatMagicCasterTargetEffect* CombatMagicCasterTargetEffect::DeletingDtor(char deleteFlags /* src: GUESS (medium) */) {
+CombatMagicCasterTargetEffect* CombatMagicCasterTargetEffect::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(1408403d0);
     // Install this class's vtable before releasing members.
     *(char**)this = CombatMagicCaster_vftable;

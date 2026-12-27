@@ -173,7 +173,7 @@ bool NiPSysFieldMaxDistanceCtlr::InterpTargetIsCorrectType(NiObjectNET* owner__p
 
 // sub_140fb03a0  name: NiPSysFieldMaxDistanceCtlr::~NiPSysFieldMaxDistanceCtlr  // src: FNV_XBOX_PDB (vtable slot 0x0 of NiPSysFieldMaxDistanceCtlr, by order between named slots)
 // sub_140fb03a0: calls sub_140fa0ab0(this); if (flag & 1) releases this with size 0x60; returns this.
-NiPSysFieldMaxDistanceCtlr* NiPSysFieldMaxDistanceCtlr::DeletingDtor(char flag) {
+NiPSysFieldMaxDistanceCtlr* NiPSysFieldMaxDistanceCtlr::DeletingDtor(unsigned int flag) {
     SKD_FN(140fb03a0);
     ((NiPSysModifierCtlr*)this)->Destruct();
     if ((flag & 1) != 0)

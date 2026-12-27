@@ -176,7 +176,7 @@ unsigned int BGSVolumetricLighting::InitItemImpl_140263c80() {
 
 // sub_140263d40  name: BGSVolumetricLighting::~BGSVolumetricLighting  // src: COMMONLIB (vtable slot 0x0: ~BGSVolumetricLighting() override)
 // sub_140263d40: BGSVolumetricLighting scalar deleting dtor (vftable set, base dtor, optional free of 0x50 bytes)
-BGSVolumetricLighting* BGSVolumetricLighting::DeletingDtor(char flags /* src: GUESS (high) */) {
+BGSVolumetricLighting* BGSVolumetricLighting::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(140263d40);
     *((void**)this) = BGSVolumetricLighting_vftable;
     this->Destruct();

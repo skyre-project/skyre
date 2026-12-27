@@ -33,7 +33,7 @@ struct bhkObstacleDeactivationListener : public hkpEntityActivationListener {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void entityDeactivatedCallback(hkpWorldObject* worldObj /* src: GUESS (medium) */);       // sub_1404d11e0
-    SKD_METHOD bhkObstacleDeactivationListener* DeletingDtor(char flags);       // sub_1404d3940
+    SKD_METHOD bhkObstacleDeactivationListener* DeletingDtor(unsigned int flags);       // sub_1404d3940
 };
 
 static_assert(sizeof(bhkObstacleDeactivationListener) == 0x8, "bhkObstacleDeactivationListener layout");

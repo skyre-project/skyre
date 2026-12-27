@@ -62,7 +62,7 @@ struct WerewolfFeedEffect : public ActiveEffect {
     // flat union member was: const WerewolfFeedEffect_vtbl* vtbl;          // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD WerewolfFeedEffect* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_1405e7d70
+    SKD_METHOD WerewolfFeedEffect* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1405e7d70
 };
 
 static_assert(sizeof(WerewolfFeedEffect) == 0x90, "WerewolfFeedEffect layout");

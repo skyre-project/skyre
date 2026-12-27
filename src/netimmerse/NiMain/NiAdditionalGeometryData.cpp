@@ -415,7 +415,7 @@ void** NiAdditionalGeometryData::Destruct() {
 
 // sub_140f1d5e0  name: NiAdditionalGeometryData::`scalar deleting destructor'  // src: LE_MAP (??_GNiAdditionalGeometryData@@UAEPAXI@Z, matched by vtable slot 0x0 of NiAdditionalGeometryData; was: NiAdditionalGeometryData::~NiAdditionalGeometryData (src: FNV_XBOX_PDB))
 // NiAdditionalGeometryData destructor: clears records, frees array via MM, resets vtable, optional delete (flags&1).
-NiAdditionalGeometryData* NiAdditionalGeometryData::DeletingDtor(char flags /* src: GUESS (medium) */) {
+NiAdditionalGeometryData* NiAdditionalGeometryData::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140f1d5e0);
     *(void**)this = NiAdditionalGeometryData_vftable;
     char* ownedBuf = (char*)this->dataBlockPucDataBlock;  // src: GUESS (medium)

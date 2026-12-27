@@ -76,7 +76,7 @@ struct BSWin32SystemUtility : public BSSystemUtility {
     static SKD_METHOD BSWin32SystemUtility* func();     // sub_141598ef0
     SKD_METHOD BSWin32SystemUtility* Construct();           // sub_14159e300
     SKD_METHOD char EnumerateActiveControllers();       // sub_14159ea40
-    SKD_METHOD BSWin32SystemUtility* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_14159ec40
+    SKD_METHOD BSWin32SystemUtility* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_14159ec40
     SKD_METHOD void UpdateSteamRegionAndDlc(int* requestFlag /* src: GUESS (low) */, bool suppressDlc /* src: GUESS (low) */); // sub_14159e520
     SKD_METHOD long long DispatchGatedRequest(unsigned requestId /* src: GUESS (low) */, long long dispatchArg3 /* src: GUESS (low) */, long long dispatchArg4 /* src: GUESS (low) */, long long dispatchArg5 /* src: GUESS (low) */, unsigned requestFlags /* src: GUESS (low) */); // sub_1405f58a0
     SKD_METHOD void ReadByteAndForward();               // sub_14159f540

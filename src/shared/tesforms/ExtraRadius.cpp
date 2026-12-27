@@ -8,7 +8,7 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 
 // sub_14017d6f0  name: ExtraRadius::~ExtraRadius  // src: COMMONLIB (vtable slot 0x0: ~ExtraRadius() override)
 // BSExtraData scalar deleting destructor (vftable store, optional sized free, return this)
-void** ExtraRadius::DeletingDtor(char flags /* src: GUESS (medium) */) {
+void** ExtraRadius::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14017d6f0);
     ExtraRadius* self /* src: GUESS (high) */ = this;
     // reset the vftable pointer to ~ExtraRadius's class vtable

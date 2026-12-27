@@ -43,7 +43,7 @@ static_assert(sizeof(Struct_140f983f0_outC) == 0x8, "Struct_140f983f0_outC layou
 
 // sub_140f864d0  name: NiFloatController::~NiFloatController  // src: FNV_XBOX_PDB (vtable slot 0x0 of NiFloatController, by order between named slots)
 // sub_140f864d0: deleting-dtor shape; calls base routine on this, frees this (size 0x58) if flag bit0 set, returns this.
-NiFloatController* NiFloatController::DeletingDtor(char flag) {
+NiFloatController* NiFloatController::DeletingDtor(unsigned int flag) {
     SKD_FN(140f864d0);
     this->Destruct();
     if ((flag & 1) != 0)

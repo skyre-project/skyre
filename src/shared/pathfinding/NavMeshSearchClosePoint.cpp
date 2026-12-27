@@ -557,7 +557,7 @@ unsigned int NavMeshSearchClosePoint::IsGoalNode(char* apNode /* name src: FO4_P
 }
 
 // sub_1404e96f0  name: NavMeshSearchClosePoint::`scalar deleting destructor'  // src: LE_MAP (??_GNavMeshSearchClosePoint@@UAEPAXI@Z, matched by vtable slot 0x0 of NavMeshSearchClosePoint)
-NavMeshSearchClosePoint* NavMeshSearchClosePoint::DeletingDtor(char flag /* src: GUESS (medium) */) {
+NavMeshSearchClosePoint* NavMeshSearchClosePoint::DeletingDtor(unsigned int flag /* src: GUESS (medium) */) {
     SKD_FN(1404e96f0);
     (*(void**)this) = NavMeshSearchClosePoint_vftable;
     Struct_1404e96f0_refObj* refObj = (Struct_1404e96f0_refObj*)this->currentRequest;  // src: GUESS (medium) (ref-counted member at +0x160)

@@ -51,7 +51,7 @@ struct BGSDestructibleObjectForm : public BaseFormComponent {
     SKD_METHOD void LoadChunk(TESFile* rec);            // sub_1401d2790
     SKD_METHOD void ResolveDestructionStages(ScrollItem* form /* src: GUESS (medium) */); // sub_1401d2dc0
     SKD_METHOD char UpdateCurrentDamageStage(TESObjectREFR* ref /* src: GUESS (high) */, bool fallback /* src: GUESS (medium) */); // sub_1401d4cb0
-    SKD_METHOD BGSDestructibleObjectForm* DeletingDtor(char deleteFlags /* src: GUESS (high) */);       // sub_1401d67f0
+    SKD_METHOD BGSDestructibleObjectForm* DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */);       // sub_1401d67f0
     SKD_METHOD void* PreloadReplacementModels(TESObjectACTI* owner /* src: GUESS (low) */); // sub_1401d5ac0
     SKD_METHOD void* AllocateStages(unsigned char count /* src: GUESS (high) */);     // sub_1401d2fc0
     static SKD_METHOD long long GetModelSwapIndex(TESForm* self, void* target__p); // sub_1401d35c0

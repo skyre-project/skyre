@@ -64,7 +64,7 @@ struct bhkCharacterControllerCinfo {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD bhkCharacterControllerCinfo* Construct(char createSharedState /* src: GUESS (medium) */, char flag /* src: GUESS (low) */);           // sub_141062510
     SKD_METHOD void Destruct();                         // sub_1410628a0
-    SKD_METHOD bhkCharacterControllerCinfo* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_141069710
+    SKD_METHOD bhkCharacterControllerCinfo* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_141069710
     SKD_METHOD unsigned Init();                         // sub_1410629a0
 };
 

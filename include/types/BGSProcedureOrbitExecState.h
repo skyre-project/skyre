@@ -54,7 +54,7 @@ struct BGSProcedureOrbitExecState : public BGSTypedItem {
     SKD_METHOD void LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (medium) */); // sub_140478cb0
     SKD_METHOD char InitLoadGame(char* owner /* src: GUESS (low) */);         // sub_140478e00
     SKD_METHOD long long CleanUp(void** arCleanUpContext /* name src: FO4_PDB */);      // sub_140478e90
-    SKD_METHOD unsigned long long* DeletingDtor(char freeFlags /* src: GUESS (low) */);       // sub_1404790a0
+    SKD_METHOD unsigned long long* DeletingDtor(unsigned int freeFlags /* src: GUESS (low) */);       // sub_1404790a0
 };
 
 static_assert(sizeof(BGSProcedureOrbitExecState) == 0x20, "BGSProcedureOrbitExecState layout");

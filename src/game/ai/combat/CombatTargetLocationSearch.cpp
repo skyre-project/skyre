@@ -815,7 +815,7 @@ void CombatTargetLocationSearch::LoadGame_14085a3c0(BGSLoadGameBuffer* stream /*
 
 // sub_14085d2d0  name: CombatTargetLocationSearch::`scalar deleting destructor'  // src: LE_MAP (??_GCombatTargetLocationSearch@@UAEPAXI@Z, matched by vtable slot 0x0 of CombatTargetLocationSearch)
 // sub_14085d2d0: release two (ptr,dword) slots at +0x30/+0x40 and +0x18/+0x28, run base release, optional free(0x78) when a2&1; returns this.
-CombatTargetLocationSearch* CombatTargetLocationSearch::DeletingDtor(char flags /* src: GUESS (medium) */) {
+CombatTargetLocationSearch* CombatTargetLocationSearch::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14085d2d0);
     if (*(void**)&this->goalLocationArray) {
         BSTArrayHeapAllocator_Deallocate((void**)&this->goalLocationArray);

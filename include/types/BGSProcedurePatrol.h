@@ -78,7 +78,7 @@ struct BGSProcedurePatrol : public BGSProcedureTyped {
     SKD_METHOD void TravelingToNextRef(__int64** pkgData /* src: GUESS (low) */, bool forceFlag /* src: GUESS (low) */); // sub_14047a550
     SKD_METHOD void StartTravelToRefLow(char** ctx /* src: GUESS (low) */, char flag /* src: GUESS (low) */); // sub_14047ae70
     SKD_METHOD float TravelingToNextRefLow(char** a2 /* src: GUESS (low) */, unsigned char mode /* src: GUESS (low) */, float timeBudget /* src: GUESS (medium) */); // sub_14047b250
-    SKD_METHOD BGSProcedurePatrol* DeletingDtor(char flag /* src: GUESS (high) */);       // sub_14047c970
+    SKD_METHOD BGSProcedurePatrol* DeletingDtor(unsigned int flag /* src: GUESS (high) */);       // sub_14047c970
     SKD_METHOD void ProcessHigh(void*** arContext /* name src: FO4_PDB */); // sub_1404799e0
     SKD_METHOD void StartTravelToRef(Struct_1404797c0* pathCtx /* src: GUESS (medium) */, bool allowPartial /* src: GUESS (low) */, bool forceCheck /* src: GUESS (low) */); // sub_140479f20
     SKD_METHOD __int64 StartAtRefBehavior(Struct_1404797c0* args /* src: GUESS (medium) */);     // sub_14047a480

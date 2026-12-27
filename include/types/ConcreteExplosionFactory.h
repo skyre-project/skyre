@@ -28,10 +28,10 @@ struct ConcreteExplosionFactory {
     // flat union member was: const ConcreteExplosionFactory_vtbl* vtbl;    // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD ConcreteExplosionFactory* DeletingDtor_ChainExplosion(char deleteFlags /* src: GUESS (medium) */); // sub_14064b310
+    SKD_METHOD ConcreteExplosionFactory* DeletingDtor_ChainExplosion(unsigned int deleteFlags /* src: GUESS (medium) */); // sub_14064b310
     SKD_METHOD void Destruct();                         // sub_14064c660
     SKD_METHOD __int64 Create(__int64 arData /* name src: FO4_PDB */ /* src: GUESS (low) */);        // sub_1407e3470
-    SKD_METHOD ConcreteExplosionFactory* DeletingDtor_Explosion(char flags /* src: GUESS (medium) */); // sub_1407e34e0
+    SKD_METHOD ConcreteExplosionFactory* DeletingDtor_Explosion(unsigned int flags /* src: GUESS (medium) */); // sub_1407e34e0
 };
 
 static_assert(sizeof(ConcreteExplosionFactory) == 0x8, "ConcreteExplosionFactory layout");

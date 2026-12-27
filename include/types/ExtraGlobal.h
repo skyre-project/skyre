@@ -35,7 +35,7 @@ struct ExtraGlobal : public BSExtraData {
     TESGlobal* global;                        // 10
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD ExtraGlobal* DeletingDtor(char flags);       // sub_14017cb90
+    SKD_METHOD ExtraGlobal* DeletingDtor(unsigned int flags);       // sub_14017cb90
 };
 
 static_assert(sizeof(ExtraGlobal) == 0x18, "ExtraGlobal layout");

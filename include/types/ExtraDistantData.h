@@ -35,7 +35,7 @@ struct ExtraDistantData : public BSExtraData {
     uint32_t pad1C;                           // 1C  std::uint32_t
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD ExtraDistantData* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_14018f0d0
+    SKD_METHOD ExtraDistantData* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_14018f0d0
     SKD_METHOD void* Construct_140182920();             // sub_140182920
     SKD_METHOD void UpdateFromLand(TESObjectLAND* obj /* src: GUESS (low) */, void* ctx__p); // sub_140182950
 };

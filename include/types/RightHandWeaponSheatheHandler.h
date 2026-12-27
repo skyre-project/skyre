@@ -31,7 +31,7 @@ struct RightHandWeaponSheatheHandler : public IHandlerFunctor {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD char executeHandler(Actor* context /* src: GUESS (low) */); // sub_1407ccc20
-    SKD_METHOD RightHandWeaponSheatheHandler* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_1407d4690
+    SKD_METHOD RightHandWeaponSheatheHandler* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1407d4690
 };
 
 static_assert(sizeof(RightHandWeaponSheatheHandler) == 0x10, "RightHandWeaponSheatheHandler layout");

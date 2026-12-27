@@ -43,7 +43,7 @@ struct ExtraGroupConstraint : public BSExtraData {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD ExtraGroupConstraint* Construct(unsigned kind /* src: GUESS (low) */, unsigned* srcId /* src: GUESS (low) */, void* nameA /* src: GUESS (low) */, void* nameB /* src: GUESS (low) */, unsigned* vecA /* src: GUESS (low) */, unsigned* vecB /* src: GUESS (low) */, unsigned minValue /* src: GUESS (low) */, unsigned maxValue /* src: GUESS (low) */);           // sub_14018c5c0
-    SKD_METHOD ExtraGroupConstraint* DeletingDtor(char deleteFlags /* src: GUESS (medium) */);       // sub_14018f310
+    SKD_METHOD ExtraGroupConstraint* DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */);       // sub_14018f310
     SKD_METHOD void LoadGame(BGSLoadGameBuffer* buf /* src: GUESS (medium) */); // sub_14018c660
     SKD_METHOD void ConfigureConstraint(TESObjectREFR* rec /* src: GUESS (low) */, char inverse /* src: GUESS (medium) */); // sub_14018c870
     SKD_METHOD void* Construct_14018c530();             // sub_14018c530

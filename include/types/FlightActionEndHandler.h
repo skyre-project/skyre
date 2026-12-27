@@ -31,7 +31,7 @@ struct FlightActionEndHandler : public IHandlerFunctor {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD char executeHandler(Actor* request /* src: GUESS (low) */);  // sub_1407cd870
-    SKD_METHOD FlightActionEndHandler* DeletingDtor(char flags);       // sub_1407d3e20
+    SKD_METHOD FlightActionEndHandler* DeletingDtor(unsigned int flags);       // sub_1407d3e20
 };
 
 static_assert(sizeof(FlightActionEndHandler) == 0x10, "FlightActionEndHandler layout");

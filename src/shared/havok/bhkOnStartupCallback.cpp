@@ -73,7 +73,7 @@ void bhkOnStartupCallback::operator()() {
 
 // sub_1410487b0  name: bhkOnStartupCallback::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of BSTaskletManagerCallback; the LE vtable of the class has the same number of slots and this function there; 1 of 1 other sourced functions in this slot have the name)
 // bhkTaskletManagerCallback scalar deleting dtor: set vptr, base dtor, optional free(size 8).
-bhkOnStartupCallback* bhkOnStartupCallback::DeletingDtor(char flags /* src: GUESS (medium) */) {
+bhkOnStartupCallback* bhkOnStartupCallback::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1410487b0);
     // Install the bhkTaskletManagerCallback vtable before the base dtor runs.
     *((void**)this) = bhkTaskletManagerCallback_vftable;

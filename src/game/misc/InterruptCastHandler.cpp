@@ -18,7 +18,7 @@ char InterruptCastHandler::executeHandler(Actor* self) {
 }
 
 // sub_1407d41e0  name: InterruptCastHandler::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IHandlerFunctor<Actor,BSFixedStringCI>; the LE vtable of the class has the same number of slots and this function there; 21 of 21 other sourced functions in this slot have the name)
-InterruptCastHandler* InterruptCastHandler::DeletingDtor(char flags /* src: GUESS (low) */) {
+InterruptCastHandler* InterruptCastHandler::DeletingDtor(unsigned int flags /* src: GUESS (low) */) {
     SKD_FN(1407d41e0);
     *(char**)this = IHandlerFunctor_Actor_BSFixedStringCI_vftable;
     // bit 0 requests freeing the 0x10-byte object

@@ -91,7 +91,7 @@ struct BSFaceGenModelExtraData : public NiExtraData {
     clib::BSFixedString bones[8];             // 20  BSFixedString [8]
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BSFaceGenModelExtraData* DeletingDtor(char deleteFlags /* src: GUESS (medium) */);       // sub_1403cbb70
+    SKD_METHOD BSFaceGenModelExtraData* DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */);       // sub_1403cbb70
 };
 
 static_assert(sizeof(BSFaceGenModelExtraData) == 0x60, "BSFaceGenModelExtraData layout");

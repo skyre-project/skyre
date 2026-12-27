@@ -8,7 +8,7 @@ extern "C" char DAT_1417e5f20[];
 
 // sub_14017c500  name: ExtraCellMusicType::~ExtraCellMusicType  // src: COMMONLIB (vtable slot 0x0: ~ExtraCellMusicType() override)
 // BSExtraData scalar deleting dtor: set vtable, conditionally free (sub_14017c500)
-void* ExtraCellMusicType::DeletingDtor(char deleteFlag /* src: GUESS (high) */) {
+void* ExtraCellMusicType::DeletingDtor(unsigned int deleteFlag /* src: GUESS (high) */) {
     SKD_FN(14017c500);
     ExtraCellMusicType* self /* src: GUESS (medium) */ = this;
     *((void**)self) = BSExtraData_vftable;

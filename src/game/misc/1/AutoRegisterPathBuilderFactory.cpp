@@ -63,7 +63,7 @@ unsigned int AutoRegisterPathBuilderFactory::BuildPath_PathingRequestClosestGoal
 }
 
 // sub_1404f2880  name: AutoRegisterPathBuilderFactory<PathingRequestClosestGoal,PathingRequestClosestGoal::PathBuilder>::`scalar deleting destructor'  // src: FO4_PDB (AutoRegisterPathBuilderFactory<PathingRequestClosestGoal,PathingRequestClosestGoal::PathBuilder>::`scalar deleting destructor', vtable sim 0.73)
-AutoRegisterPathBuilderFactory* AutoRegisterPathBuilderFactory::DeletingDtor_PathingRequestClosestGoal(char flags /* src: GUESS (medium) */) {
+AutoRegisterPathBuilderFactory* AutoRegisterPathBuilderFactory::DeletingDtor_PathingRequestClosestGoal(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1404f2880);
     *(void**)this = IPathBuilderFactoryBase_vftable;
     if ((flags & 1) != 0)

@@ -131,7 +131,7 @@ struct NiPSysEmitterSpeedCtlr : public NiPSysModifierFloatCtlr {
     SKD_METHOD NiPSysEmitterSpeedCtlr* Construct_140faf5c0(const char* name /* src: GUESS (low) */); // sub_140faf5c0
     SKD_METHOD NiPSysEmitterSpeedCtlr* Construct_140faf5f0(); // sub_140faf5f0
     SKD_METHOD bool InterpTargetIsCorrectType(NiObjectNET* owner__p /* src: FO4_PDB */ /* src: GUESS (medium) */);           // sub_140faf620
-    SKD_METHOD NiPSysEmitterSpeedCtlr* DeletingDtor(char a2);       // sub_140faf790
+    SKD_METHOD NiPSysEmitterSpeedCtlr* DeletingDtor(unsigned int a2);       // sub_140faf790
     static SKD_METHOD NiPSysEmitterSpeedCtlr* CreateObject(); // sub_140faf510
     static SKD_METHOD NiPSysEmitterSpeedCtlr* CreateObject_140faf6e0(); // sub_140faf6e0
 };

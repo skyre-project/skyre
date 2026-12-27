@@ -39,7 +39,7 @@ struct bhkTrapListener : public bhkEntityListener {
     void* __vftable_hkpPhantomListener_;      // 18
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD bhkTrapListener* DeletingDtor(char deleteFlags /* src: GUESS (medium) */);       // sub_140408a80
+    SKD_METHOD bhkTrapListener* DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */);       // sub_140408a80
 };
 
 static_assert(sizeof(bhkTrapListener) == 0x20, "bhkTrapListener layout");

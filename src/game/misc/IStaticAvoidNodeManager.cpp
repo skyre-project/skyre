@@ -6,7 +6,7 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 
 // sub_1407b67b0  name: IStaticAvoidNodeManager::`scalar deleting destructor'  // src: LE_MAP (??_GIStaticAvoidNodeManager@@UAEPAXI@Z, matched by vtable slot 0x0 of IStaticAvoidNodeManager)
 // sub_1407b67b0: calls sub_1411d54c0(a1); if (a2 & 1) calls sub_1415a743c(a1, 8); returns a1.
-IStaticAvoidNodeManager* IStaticAvoidNodeManager::DeletingDtor(char flags /* src: GUESS (low) */) {
+IStaticAvoidNodeManager* IStaticAvoidNodeManager::DeletingDtor(unsigned int flags /* src: GUESS (low) */) {
     SKD_FN(1407b67b0);
     IStaticAvoidNodeManager_dtor(this);
     if ((flags & 1) != 0)

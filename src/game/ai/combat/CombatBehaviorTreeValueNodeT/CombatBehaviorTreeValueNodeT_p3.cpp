@@ -18,7 +18,7 @@ extern "C" void operator_delete_sized(void*);  // 1415a743c
 extern "C" void* CombatBehaviorController_GetCurrentAttacker(void);  // 14086ec30
 
 // sub_1408afb40  name: CombatBehaviorTreeValueNodeT<unsigned int,CombatBehaviorExpression<CombatBehaviorBinaryExpression<CombatBehaviorMemberFunc<Actor,FLY_STATE (__cdecl ActorState::*)(void)const __ptr64>,FLY_STATE,OpEquals> > >::`scalar deleting destructor'  // src: FO4_PDB (CombatBehaviorTreeValueNodeT<unsigned int,CombatBehaviorExpression<CombatBehaviorBinaryExpression<CombatBehaviorMemberFunc<Actor,FLY_STATE (__cdecl ActorState::*)(void)const __ptr64>,FLY_STATE,OpEquals> > >::`scalar deleting destructor', vtable sim 0.74)
-CombatBehaviorTreeValueNodeT* CombatBehaviorTreeValueNodeT::DeletingDtor_UInt_Actor_void_FLY_STATE(char flags) {
+CombatBehaviorTreeValueNodeT* CombatBehaviorTreeValueNodeT::DeletingDtor_UInt_Actor_void_FLY_STATE(unsigned int flags) {
     SKD_FN(1408afb40);
     this->Destruct();
     // flags bit 0 requests the storage be freed (deleting-destructor behaviour)

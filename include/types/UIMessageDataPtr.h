@@ -31,7 +31,7 @@ struct UIMessageDataPtr : public IUIMessageData {
     void* actor;                              // 10  // src: GUESS (confidence: medium) (actor held with an added reference by the message, released on delete)
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD void* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_1409925d0
+    SKD_METHOD void* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1409925d0
 };
 
 static_assert(sizeof(UIMessageDataPtr) == 0x18, "UIMessageDataPtr layout");

@@ -47,7 +47,7 @@ void CalmEffect::Start() {
 
 // sub_1405e5a70  name: CalmEffect::~CalmEffect  // src: COMMONLIB (vtable slot 0x13: ~CalmEffect() override)
 // sub_1405e5a70: scalar deleting destructor wrapper; runs base dtor, then sized delete (0x98) if flags&1; returns this.
-CalmEffect* CalmEffect::DeletingDtor(char flags) {
+CalmEffect* CalmEffect::DeletingDtor(unsigned int flags) {
     SKD_FN(1405e5a70);
     this->Destruct_1405bccd0();
     if ((flags & 1) != 0)

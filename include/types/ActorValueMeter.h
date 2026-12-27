@@ -40,7 +40,7 @@ struct ActorValueMeter : public HUDMeter {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD ActorValueMeter* Construct(void* baseArg /* src: GUESS (low) */, int storedValue /* src: GUESS (medium) */);           // sub_140937d80
     SKD_METHOD unsigned int ProcessMessage_140937e70(UIMessage* message /* src: GUESS (low) */); // sub_140937e70
-    SKD_METHOD ActorValueMeter* DeletingDtor(char a2);       // sub_14093bc00
+    SKD_METHOD ActorValueMeter* DeletingDtor(unsigned int a2);       // sub_14093bc00
 };
 
 static_assert(sizeof(ActorValueMeter) == 0x50, "ActorValueMeter layout");

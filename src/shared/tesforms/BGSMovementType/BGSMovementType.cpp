@@ -254,7 +254,7 @@ unsigned BGSMovementType::InitItemImpl_140393700() {
 
 // sub_140393c20  name: BGSMovementType::~BGSMovementType  // src: COMMONLIB (vtable slot 0x0: ~BGSMovementType() override)
 // Takes the movement type out of the map from type names to movement types, and destroys the form.
-void* BGSMovementType::DeletingDtor(char freeMemory) {
+void* BGSMovementType::DeletingDtor(unsigned int freeMemory) {
     SKD_FN(140393c20);
     *(char**)this = BGSMovementType_vftable;
     clib::BSFixedString& typeName = this->movementTypeData.typeName;

@@ -8,7 +8,7 @@ extern "C" char DAT_1417e5f20[];
 
 // sub_14017c970  name: ExtraFlags::~ExtraFlags  // src: COMMONLIB (vtable slot 0x0: ~ExtraFlags() override)
 // BSExtraData scalar deleting dtor: set vtable, optionally free (size 0x18), return this.
-void* ExtraFlags::DeletingDtor(char flags /* src: GUESS (medium) */) {
+void* ExtraFlags::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14017c970);
     ExtraFlags* self /* src: GUESS (high) */ = this;
     *((void**)self) = BSExtraData_vftable;

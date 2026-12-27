@@ -82,7 +82,7 @@ struct MenuTopicManager {
     SKD_METHOD bool GetSpeakerAsActor(void** outObj /* src: GUESS (medium) */); // sub_1405f0a50
     SKD_METHOD long long SetTargetFromHandle(TESTopic* other /* src: GUESS (low) */); // sub_1405f1110
     SKD_METHOD void* CreateMenuTopic(TESTopic* topic /* src: GUESS (medium) */, Opaque_1405f1560_extra* extra /* src: GUESS (low) */, char tailFlag /* src: GUESS (low) */); // sub_1405f1560
-    SKD_METHOD MenuTopicManager* DeletingDtor(char deleteFlag /* src: GUESS (medium) */);       // sub_1405f2520
+    SKD_METHOD MenuTopicManager* DeletingDtor(unsigned int deleteFlag /* src: GUESS (medium) */);       // sub_1405f2520
     SKD_METHOD void Destruct_1405ee4d0();               // sub_1405ee4d0
     SKD_METHOD long long TESForm_FindFirstMatchingRegisteredForm(Actor* filterCtx /* src: GUESS (medium) */); // sub_1405f0250
     SKD_METHOD void SetLastSpeaker(TESObjectREFR* src /* src: GUESS (medium) */); // sub_1405f09d0

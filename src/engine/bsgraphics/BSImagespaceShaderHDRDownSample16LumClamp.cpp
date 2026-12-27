@@ -58,7 +58,7 @@ BSImagespaceShaderHDRDownSample16LumClamp* BSImagespaceShaderHDRDownSample16LumC
 
 // sub_1415084d0  name: BSImagespaceShaderHDRDownSample16LumClamp::`scalar deleting destructor'  // src: FO4_PDB (BSImagespaceShaderHDRDownSample16LumClamp::`scalar deleting destructor', vtinherit sim 0.74)
 // sub_1415084d0: call base ctor/dtor helper on this; if (flags&1) call sized free helper (size 0x1a8); return this
-BSImagespaceShaderHDRDownSample16LumClamp* BSImagespaceShaderHDRDownSample16LumClamp::DeletingDtor(char flags /* src: GUESS (high) */) {
+BSImagespaceShaderHDRDownSample16LumClamp* BSImagespaceShaderHDRDownSample16LumClamp::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(1415084d0);
     this->Destruct_1415647f0();
     if ((flags & 1) != 0)

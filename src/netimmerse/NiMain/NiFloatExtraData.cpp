@@ -161,7 +161,7 @@ void NiFloatExtraData::SaveBinary(NiStream* stream) {
 // sub_140f11120  name: NiFloatExtraData::~NiFloatExtraData  // src: COMMONLIB (vtable slot 0x0: ~NiFloatExtraData() override)
 // sub_140f11120 -- NiFloatExtraData scalar-deleting destructor: reset the vtable, run the NiExtraData base
 // destructor, and free the 0x20-byte block when bit 0 of the flags argument is set.
-void* NiFloatExtraData::DeletingDtor(unsigned char flags /* src: GUESS (medium) */) {
+void* NiFloatExtraData::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140f11120);
     NiFloatExtraData* self = this;
     *((void**)self) = vtbl_141a4d440;

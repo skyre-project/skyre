@@ -234,7 +234,7 @@ NiPSysRadialFieldModifier* NiPSysRadialFieldModifier::Construct_140fb7ef0() {
 
 // sub_140fb8180  name: NiPSysRadialFieldModifier::~NiPSysRadialFieldModifier  // src: FNV_XBOX_PDB (vtable slot 0x0 of NiPSysRadialFieldModifier, by order between named slots)
 // sub_140fb8180: scalar deleting destructor wrapper (base dtor, then free 0x58 bytes if flag bit0 set); returns this.
-NiPSysRadialFieldModifier* NiPSysRadialFieldModifier::DeletingDtor(char flags /* src: GUESS (medium) */) {
+NiPSysRadialFieldModifier* NiPSysRadialFieldModifier::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140fb8180);
     this->Destruct();
     // bit0 of flags requests freeing the object (scalar deleting dtor)

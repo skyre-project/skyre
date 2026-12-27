@@ -180,7 +180,7 @@ void MovementTweenerAgentAnimationDriven::LoadGame(PathingStreamLoadGame* query 
 
 // sub_1407ab220  name: MovementTweenerAgentAnimationDriven::`scalar deleting destructor'  // src: LE_MAP (??_GMovementTweenerAgentAnimationDriven@@UAEPAXI@Z, matched by vtable slot 0x0 of MovementTweenerAgentAnimationDriven)
 // sub_1407ab220: MovementTweenerAgentAnimationDriven deleting-dtor body (vptr set, base dtor, optional sized free).
-MovementTweenerAgentAnimationDriven* MovementTweenerAgentAnimationDriven::DeletingDtor(char freeMemory /* src: GUESS (medium) */) {
+MovementTweenerAgentAnimationDriven* MovementTweenerAgentAnimationDriven::DeletingDtor(unsigned int freeMemory /* src: GUESS (medium) */) {
     SKD_FN(1407ab220);
     bool unk28WasNull = this->movementControllerNPC == 0;  // src: GUESS (medium)
     (*(void**)this) = MovementTweenerAgentAnimationDriven_vftable;

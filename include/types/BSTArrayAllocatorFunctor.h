@@ -42,11 +42,11 @@ struct BSTArrayAllocatorFunctor : public BSTArrayBase__IAllocatorFunctor {
     SKD_METHOD bool Reallocate_1401de660(unsigned newCount /* src: GUESS (medium) */, unsigned nFront /* src: GUESS (medium) */, unsigned gap /* src: GUESS (medium) */, unsigned elemSize /* src: GUESS (medium) */, unsigned unusedArg /* src: GUESS (low) */); // sub_1401de660
     SKD_METHOD BSTArrayAllocatorFunctor* Destruct_14020b280(char flags /* src: GUESS (medium) */); // sub_14020b280
     SKD_METHOD bool Reallocate_14020c3a0(unsigned newCount /* src: GUESS (medium) */, unsigned nFront /* src: GUESS (medium) */, unsigned gap /* src: GUESS (medium) */, unsigned nBack /* src: GUESS (medium) */, unsigned elemSize /* src: GUESS (medium) */); // sub_14020c3a0
-    SKD_METHOD BSTArrayAllocatorFunctor* DeletingDtor_14032c870(char flags /* src: GUESS (medium) */); // sub_14032c870
+    SKD_METHOD BSTArrayAllocatorFunctor* DeletingDtor_14032c870(unsigned int flags /* src: GUESS (medium) */); // sub_14032c870
     SKD_METHOD bool Reallocate_14032ca90(unsigned newCount /* src: GUESS (medium) */, unsigned nFront /* src: GUESS (medium) */, unsigned gap /* src: GUESS (medium) */, unsigned nBack /* src: GUESS (medium) */, unsigned elemSize /* src: GUESS (medium) */); // sub_14032ca90
-    SKD_METHOD BSTArrayAllocatorFunctor* DeletingDtor_140438e70(char flags /* src: GUESS (medium) */); // sub_140438e70
+    SKD_METHOD BSTArrayAllocatorFunctor* DeletingDtor_140438e70(unsigned int flags /* src: GUESS (medium) */); // sub_140438e70
     SKD_METHOD bool InsertGap(unsigned newCount /* src: GUESS (low) */, unsigned nFront /* src: GUESS (low) */, unsigned gap /* src: GUESS (low) */, unsigned nBack /* src: GUESS (low) */, unsigned elemSize /* src: GUESS (low) */);            // sub_140439240
-    SKD_METHOD BSTArrayAllocatorFunctor* DeletingDtor_1404e9690(char freeFlag /* src: GUESS (medium) */); // sub_1404e9690
+    SKD_METHOD BSTArrayAllocatorFunctor* DeletingDtor_1404e9690(unsigned int freeFlag /* src: GUESS (medium) */); // sub_1404e9690
     SKD_METHOD BSTArrayAllocatorFunctor* Destruct_1404e96c0(char freeFlag /* src: GUESS (medium) */); // sub_1404e96c0
     SKD_METHOD bool Reallocate_1404ea500(unsigned newCount /* src: GUESS (medium) */, unsigned nFront /* src: GUESS (low) */, unsigned gap /* src: GUESS (low) */, unsigned nBack /* src: GUESS (low) */, unsigned elemSize /* src: GUESS (medium) */); // sub_1404ea500
     SKD_METHOD bool Reallocate_1404ea530(unsigned newCount /* src: GUESS (medium) */, unsigned nFront /* src: GUESS (low) */, unsigned gap /* src: GUESS (low) */, unsigned nBack /* src: GUESS (low) */, unsigned elemSize /* src: GUESS (low) */); // sub_1404ea530
@@ -54,40 +54,40 @@ struct BSTArrayAllocatorFunctor : public BSTArrayBase__IAllocatorFunctor {
     SKD_METHOD bool Reallocate_1404f3ba0(unsigned newCount /* src: GUESS (medium) */, unsigned nFront /* src: GUESS (medium) */, unsigned gap /* src: GUESS (medium) */, unsigned nBack /* src: GUESS (medium) */, unsigned elemSize /* src: GUESS (medium) */); // sub_1404f3ba0
     SKD_METHOD BSTArrayAllocatorFunctor* Destruct_1405244d0(char deleteFlags /* src: GUESS (medium) */); // sub_1405244d0
     SKD_METHOD bool AppendElements(unsigned newCount /* src: GUESS (medium) */, unsigned nFront /* src: GUESS (medium) */, unsigned gap /* src: GUESS (medium) */, unsigned nBack /* src: GUESS (medium) */, unsigned elemSize /* src: GUESS (medium) */);       // sub_1405245e0
-    SKD_METHOD BSTArrayAllocatorFunctor* DeletingDtor_140551820(char flags /* src: GUESS (medium) */); // sub_140551820
+    SKD_METHOD BSTArrayAllocatorFunctor* DeletingDtor_140551820(unsigned int flags /* src: GUESS (medium) */); // sub_140551820
     SKD_METHOD bool Realloc(unsigned newCount /* src: GUESS (medium) */, unsigned nFront /* src: GUESS (medium) */, unsigned gap /* src: GUESS (medium) */, unsigned nBack /* src: GUESS (medium) */, unsigned elemSize /* src: GUESS (medium) */); // sub_140551f10
     SKD_METHOD BSTArrayAllocatorFunctor* Destruct_1406bc110(char flags /* src: GUESS (medium) */); // sub_1406bc110
     SKD_METHOD bool Resize_1406c11c0(unsigned newCount /* src: GUESS (medium) */, unsigned nFront /* src: GUESS (medium) */, unsigned gap /* src: GUESS (medium) */, unsigned nBack /* src: GUESS (medium) */, unsigned elemSize /* src: GUESS (medium) */); // sub_1406c11c0
     SKD_METHOD BSTArrayAllocatorFunctor* scalar_deleting_dtor(char flags /* src: GUESS (medium) */);   // sub_1407a1ef0
-    SKD_METHOD BSTArrayAllocatorFunctor* DeletingDtor_1407a1f20(char flags /* src: GUESS (medium) */); // sub_1407a1f20
+    SKD_METHOD BSTArrayAllocatorFunctor* DeletingDtor_1407a1f20(unsigned int flags /* src: GUESS (medium) */); // sub_1407a1f20
     SKD_METHOD BSTArrayAllocatorFunctor* Destruct_1407a1f50(char freeFlags /* src: GUESS (medium) */); // sub_1407a1f50
     SKD_METHOD BSTArrayAllocatorFunctor* Destruct_1407a1f80(char flags /* src: GUESS (medium) */); // sub_1407a1f80
     SKD_METHOD bool Reallocate_1407a25e0(unsigned newCount /* src: GUESS (medium) */, unsigned nFront /* src: GUESS (low) */, unsigned gap /* src: GUESS (low) */, unsigned inlineBytes /* src: GUESS (low) */, unsigned nBack /* src: GUESS (low) */); // sub_1407a25e0
     SKD_METHOD bool ResizeWithGap(unsigned newCount /* src: GUESS (medium) */, unsigned nFront /* src: GUESS (low) */, unsigned gap /* src: GUESS (low) */, unsigned nBack /* src: GUESS (low) */, unsigned elemSize /* src: GUESS (medium) */);        // sub_1407a2610
     SKD_METHOD bool Reallocate_1407a2640(unsigned newCount /* src: GUESS (medium) */, unsigned nFront /* src: GUESS (low) */, unsigned gap /* src: GUESS (low) */, unsigned nBack /* src: GUESS (low) */, unsigned elemSize /* src: GUESS (low) */); // sub_1407a2640
     SKD_METHOD bool Resize_1407a2670(unsigned newCount /* src: GUESS (medium) */, unsigned nFront /* src: GUESS (low) */, unsigned gap /* src: GUESS (low) */, unsigned nBack /* src: GUESS (low) */, unsigned elemSize /* src: GUESS (medium) */); // sub_1407a2670
-    SKD_METHOD BSTArrayAllocatorFunctor* DeletingDtor_1407dc720(char flags /* src: GUESS (medium) */); // sub_1407dc720
+    SKD_METHOD BSTArrayAllocatorFunctor* DeletingDtor_1407dc720(unsigned int flags /* src: GUESS (medium) */); // sub_1407dc720
     SKD_METHOD bool GrowArray(unsigned newCount /* src: GUESS (medium) */, unsigned nFront /* src: GUESS (low) */, unsigned gap /* src: GUESS (low) */, unsigned nBack /* src: GUESS (low) */, unsigned elemSize /* src: GUESS (low) */);            // sub_1407dc900
     SKD_METHOD BSTArrayAllocatorFunctor* Destruct_1407dcf60(char flags /* src: GUESS (medium) */); // sub_1407dcf60
     SKD_METHOD bool Reallocate_1407dd0c0(unsigned newCount /* src: GUESS (medium) */, unsigned nFront /* src: GUESS (low) */, unsigned gap /* src: GUESS (low) */, unsigned nBack /* src: GUESS (low) */, unsigned elemSize /* src: GUESS (medium) */); // sub_1407dd0c0
-    SKD_METHOD BSTArrayAllocatorFunctor* DeletingDtor_14082b9b0(char flags /* src: GUESS (medium) */); // sub_14082b9b0
+    SKD_METHOD BSTArrayAllocatorFunctor* DeletingDtor_14082b9b0(unsigned int flags /* src: GUESS (medium) */); // sub_14082b9b0
     SKD_METHOD bool Reallocate_14082c000(unsigned newCount /* src: GUESS (medium) */, unsigned nFront /* src: GUESS (medium) */, unsigned gap /* src: GUESS (medium) */, unsigned nBack /* src: GUESS (medium) */, unsigned elemSize /* src: GUESS (medium) */); // sub_14082c000
     SKD_METHOD char* sub_140860ba0(char* src__p /* src: GUESS (high) */); // sub_140860ba0
-    SKD_METHOD BSTArrayAllocatorFunctor* DeletingDtor_1408fc480(char freeMemory /* src: GUESS (medium) */); // sub_1408fc480
+    SKD_METHOD BSTArrayAllocatorFunctor* DeletingDtor_1408fc480(unsigned int freeMemory /* src: GUESS (medium) */); // sub_1408fc480
     SKD_METHOD bool Reallocate_1408fc980(unsigned newCount /* src: GUESS (medium) */, unsigned nFront /* src: GUESS (low) */, unsigned gap /* src: GUESS (low) */, unsigned nBack /* src: GUESS (low) */, unsigned elemSize /* src: GUESS (medium) */); // sub_1408fc980
-    SKD_METHOD BSTArrayAllocatorFunctor* DeletingDtor_14091d0e0(char deleteFlags /* src: GUESS (high) */); // sub_14091d0e0
+    SKD_METHOD BSTArrayAllocatorFunctor* DeletingDtor_14091d0e0(unsigned int deleteFlags /* src: GUESS (high) */); // sub_14091d0e0
     SKD_METHOD bool Reallocate_140924a10(unsigned newCount /* src: GUESS (low) */, unsigned nFront /* src: GUESS (low) */, unsigned gap /* src: GUESS (low) */, unsigned nBack /* src: GUESS (low) */, unsigned elemSize /* src: GUESS (low) */); // sub_140924a10
-    SKD_METHOD BSTArrayAllocatorFunctor* DeletingDtor_14093f700(char flags /* src: GUESS (high) */); // sub_14093f700
+    SKD_METHOD BSTArrayAllocatorFunctor* DeletingDtor_14093f700(unsigned int flags /* src: GUESS (high) */); // sub_14093f700
     SKD_METHOD bool Resize_14093faf0(unsigned newCount /* src: GUESS (medium) */, unsigned nFront /* src: GUESS (low) */, unsigned gap /* src: GUESS (low) */, unsigned nBack /* src: GUESS (low) */, unsigned elemSize /* src: GUESS (medium) */); // sub_14093faf0
     SKD_METHOD BSTArrayAllocatorFunctor* IAllocatorFunctor(char freeFlag /* src: GUESS (medium) */);      // sub_140956580
     SKD_METHOD bool ReallocateWithGap(unsigned newCount /* src: GUESS (medium) */, unsigned nFront /* src: GUESS (low) */, unsigned gap /* src: GUESS (low) */, unsigned nBack /* src: GUESS (low) */, unsigned elemSize /* src: GUESS (low) */);    // sub_140956f50
-    SKD_METHOD BSTArrayAllocatorFunctor* DeletingDtor_140cd8550(char flags /* src: GUESS (medium) */); // sub_140cd8550
+    SKD_METHOD BSTArrayAllocatorFunctor* DeletingDtor_140cd8550(unsigned int flags /* src: GUESS (medium) */); // sub_140cd8550
     SKD_METHOD bool Reallocate_140cd8980(unsigned newCount /* src: GUESS (medium) */, unsigned nFront /* src: GUESS (medium) */, unsigned gap /* src: GUESS (medium) */, unsigned nBack /* src: GUESS (medium) */, unsigned elemSize /* src: GUESS (medium) */); // sub_140cd8980
-    SKD_METHOD BSTArrayAllocatorFunctor* DeletingDtor_1411c9560(char flags /* src: GUESS (medium) */); // sub_1411c9560
+    SKD_METHOD BSTArrayAllocatorFunctor* DeletingDtor_1411c9560(unsigned int flags /* src: GUESS (medium) */); // sub_1411c9560
     SKD_METHOD bool Reallocate_1411c9f40(unsigned newCount /* src: GUESS (medium) */, unsigned nFront /* src: GUESS (medium) */, unsigned gap /* src: GUESS (medium) */, unsigned nBack /* src: GUESS (medium) */, unsigned elemSize /* src: GUESS (medium) */); // sub_1411c9f40
     SKD_METHOD BSTArrayAllocatorFunctor* Destruct_141226ac0(char flags /* src: GUESS (high) */); // sub_141226ac0
     SKD_METHOD bool Reallocate_1412273b0(unsigned newCount /* src: GUESS (medium) */, unsigned nFront /* src: GUESS (low) */, unsigned gap /* src: GUESS (low) */, unsigned nBack /* src: GUESS (low) */, unsigned elemSize /* src: GUESS (low) */); // sub_1412273b0
-    SKD_METHOD BSTArrayAllocatorFunctor* DeletingDtor_14123e080(char flags /* src: GUESS (medium) */); // sub_14123e080
+    SKD_METHOD BSTArrayAllocatorFunctor* DeletingDtor_14123e080(unsigned int flags /* src: GUESS (medium) */); // sub_14123e080
     SKD_METHOD bool Reallocate_14123f9e0(unsigned newCount /* src: GUESS (medium) */, unsigned nFront /* src: GUESS (low) */, unsigned gap /* src: GUESS (low) */, unsigned nBack /* src: GUESS (low) */, unsigned elemSize /* src: GUESS (low) */); // sub_14123f9e0
     SKD_METHOD void Deallocate_14017e7d0();             // sub_14017e7d0
     SKD_METHOD void Deallocate_14019c7f0();             // sub_14019c7f0

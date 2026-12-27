@@ -127,7 +127,7 @@ struct NiTriStripsData : public NiTriBasedGeomData {
     SKD_METHOD void Destruct();                         // sub_140f18e50
     SKD_METHOD unsigned short* GetTriangleIndices(unsigned short index /* src: GUESS (medium) */, short* outA /* src: GUESS (low) */, unsigned short* outB /* src: GUESS (low) */, unsigned short* outC /* src: GUESS (low) */);           // sub_140f18f10
     SKD_METHOD int GetMemoryUsage();                    // sub_140f19190
-    SKD_METHOD NiTriStripsData* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_140f19280
+    SKD_METHOD NiTriStripsData* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140f19280
     SKD_METHOD unsigned long long RecalcVertexNormals(); // sub_140f1f4d0
     SKD_METHOD long long SetData(uint16_t stripCount /* src: GUESS (high) */, void* stripLengths /* src: GUESS (high) */, void* stripLists /* src: GUESS (high) */);      // sub_140f18fc0
     SKD_METHOD short Replace(unsigned short stripCount /* src: GUESS (high) */, short* stripLengths /* src: GUESS (medium) */, char* stripLists /* src: GUESS (medium) */);         // sub_140f19030

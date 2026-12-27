@@ -71,7 +71,7 @@ struct BookMenu : public IMenu, public SimpleAnimationGraphManagerHolder, public
     SKD_METHOD void* InitBook();                        // sub_140907d90
     virtual SKD_METHOD BSEventNotifyControl ProcessEvent(const BSAnimationGraphEvent* event_ /* src: COMMONLIB (ProcessEvent a_event) */, BSTEventSourceT<BSAnimationGraphEvent>* a_eventSource) override; // base BSTEventSink<BSAnimationGraphEvent> at 48, slot 001  sub_140908800
     SKD_METHOD char SetupAnimEventSinks(long long* animGraphRef /* src: GUESS (medium) */);           // sub_140908840
-    SKD_METHOD BookMenu* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_140908a10
+    SKD_METHOD BookMenu* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140908a10
     SKD_METHOD void Destruct();                         // sub_140906110
     SKD_METHOD void SetBookText();                      // sub_140907520
     SKD_METHOD void GetIMGTagFilename(char* attrText /* src: GUESS (medium) */, unsigned int bufLen /* src: GUESS (medium) */, unsigned int attrOffset /* src: GUESS (medium) */, char* outPath /* src: GUESS (medium) */);           // sub_140907b60

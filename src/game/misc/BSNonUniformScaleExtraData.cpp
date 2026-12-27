@@ -74,7 +74,7 @@ unsigned int BSNonUniformScaleExtraData::IsEqual_141004cf0(NiObject* apObject /*
 
 // sub_141004f30  name: BSNonUniformScaleExtraData::`scalar deleting destructor'  // src: LE_MAP (??_GBSNonUniformScaleExtraData@@UAEPAXI@Z, matched by vtable slot 0x0 of BSNonUniformScaleExtraData)
 // sub_141004f30: BSNonUniformScaleExtraData scalar deleting dtor (vtbl store, base dtor, optional free of 0x28 bytes).
-BSNonUniformScaleExtraData* BSNonUniformScaleExtraData::DeletingDtor(char freeFlag /* src: GUESS (medium) */) {
+BSNonUniformScaleExtraData* BSNonUniformScaleExtraData::DeletingDtor(unsigned int freeFlag /* src: GUESS (medium) */) {
     SKD_FN(141004f30);
     *((void**)this) = BSNonUniformScaleExtraData_vftable;
     this->Destruct_140ef9b00();

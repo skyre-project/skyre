@@ -211,7 +211,7 @@ NiBSplineBasisData* NiBSplineBasisData::Construct() {
 }
 
 // sub_140f76af0  name: NiBSplineBasisData::`scalar deleting destructor'  // src: LE_MAP (??_GNiBSplineBasisData@@UAEPAXI@Z, API3 amb_w1 Haiku 5.5 pick c1 (vtinherit, matcher candidates, single-name LE address; class precision on held-out truth 588/588 with truth among candidates, 625/625 counting CommonLib-vs-LE naming differences); was: NiBSplineBasisData::~NiBSplineBasisData (src: FNV_XBOX_PDB))
-NiBSplineBasisData* NiBSplineBasisData::DeletingDtor(char flags /* src: GUESS (medium) */) {
+NiBSplineBasisData* NiBSplineBasisData::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140f76af0);
     (*(void**)this) = NiRefObject_vftable;
     _InterlockedDecrement(&NiRefObject_ms_uiObjects);

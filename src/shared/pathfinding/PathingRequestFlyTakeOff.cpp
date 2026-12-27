@@ -46,7 +46,7 @@ unsigned int PathingRequestFlyTakeOff::GetType_1404f7920() {
 
 // sub_1404f79d0  name: PathingRequestFlyTakeOff::~PathingRequestFlyTakeOff  // src: GUESS (confidence: high) (vtable slot 0 of PathingRequestFlyTakeOff; calls base dtor then frees 0x128 bytes when flags&1)
 // sub_1404f79d0: calls sub_1404e3290(this); if (flags & 1) releases 0x128 bytes via sub_1415a743c; returns this.
-PathingRequestFlyTakeOff* PathingRequestFlyTakeOff::DeletingDtor(char flags /* src: GUESS (medium) */) {
+PathingRequestFlyTakeOff* PathingRequestFlyTakeOff::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1404f79d0);
     PathingRequest_dtor(this);  // src: GUESS (low)
     if ((flags & 1) != 0)

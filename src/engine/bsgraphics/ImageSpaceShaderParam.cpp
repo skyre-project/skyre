@@ -198,7 +198,7 @@ void ImageSpaceShaderParam::SetPixelConstant(int index /* src: GUESS (medium) */
 // sub_14152b590  name: ImageSpaceShaderParam::~ImageSpaceShaderParam  // src: COMMONLIB (vtable slot 0x0: ~ImageSpaceShaderParam() override)
 // Resets ImageSpaceShaderParam fields/vtables; optionally frees the object (flags & 1).
 // sub_140cde6a0 is MemoryManager::Deallocate; the DAT_14369ac98 guard is a one-time init check.
-ImageSpaceShaderParam* ImageSpaceShaderParam::DeletingDtor(char flags /* src: GUESS (medium) */) {
+ImageSpaceShaderParam* ImageSpaceShaderParam::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14152b590);
     *(void**)this = ImageSpaceShaderParam_vftable;
     Opaque_14150b630_oldVertexGroup* ownedAt30 = (Opaque_14150b630_oldVertexGroup*)this->vertexConstantGroup;  // src: GUESS (low)

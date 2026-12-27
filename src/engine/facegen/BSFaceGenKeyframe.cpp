@@ -7,7 +7,7 @@ extern "C" char DAT_1418bec10[];
 
 // sub_140432340  name: BSFaceGenKeyframe::~BSFaceGenKeyframe  // src: COMMONLIB (vtable slot 0x0: virtual ~BSFaceGenKeyframe())
 // BSFaceGenKeyframe scalar deleting dtor: set vtable, optionally sized-delete (0x10).
-BSFaceGenKeyframe* BSFaceGenKeyframe::DeletingDtor(char deleteFlags /* src: GUESS (high) */) {
+BSFaceGenKeyframe* BSFaceGenKeyframe::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(140432340);
     *((void**)this) = BSFaceGenKeyframe_vftable;
     if ((deleteFlags & 1) != 0)

@@ -23,7 +23,7 @@ struct NoInitializationPolicy {
     // flat union member was: const NoInitializationPolicy_vtbl* vtbl;      // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD NoInitializationPolicy* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_1407db130
+    SKD_METHOD NoInitializationPolicy* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1407db130
 };
 
 static_assert(sizeof(NoInitializationPolicy) == 0x8, "NoInitializationPolicy layout");

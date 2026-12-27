@@ -153,7 +153,7 @@ struct NiPoint3Interpolator : public NiKeyBasedInterpolator {
     SKD_METHOD NiPoint3Interpolator* Construct_140f84c30(NiPosData* posData /* src: GUESS (medium) */); // sub_140f84c30
     SKD_METHOD NiPoint3Interpolator* Construct_140f84ca0(unsigned int* point /* src: GUESS (medium) */); // sub_140f84ca0
     SKD_METHOD unsigned int Update3(float time /* src: GUESS (medium) */, BSShaderProperty* reserved /* src: GUESS (low) */, unsigned int* out /* src: GUESS (medium) */); // sub_140f84cf0
-    SKD_METHOD NiPoint3Interpolator* DeletingDtor(char a2);       // sub_140f852a0
+    SKD_METHOD NiPoint3Interpolator* DeletingDtor(unsigned int a2);       // sub_140f852a0
     SKD_METHOD unsigned int CopyMembers(NiPoint3Interpolator* pkDest /* name src: FO4_PDB */, void* kCloning /* name src: FO4_PDB */); // sub_140f84940
     SKD_METHOD unsigned long long SetPoseValue(unsigned int* kPoseValue /* name src: FO4_PDB */); // sub_140f84e30
     SKD_METHOD uint32_t GetKeyCount_140f84ea0();        // sub_140f84ea0

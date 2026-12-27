@@ -33,9 +33,9 @@ struct VisitReturnData : public WeightedModifierVisitor {
     // flat union member was: const VisitReturnData_vtbl* vtbl;             // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD VisitReturnData* DeletingDtor_BSTSmartPointer(char flags /* src: GUESS (medium) */); // sub_141226b50
-    SKD_METHOD VisitReturnData* DeletingDtor_MovementVector(char flags /* src: GUESS (medium) */); // sub_141226b80
-    SKD_METHOD VisitReturnData* DeletingDtor_NiPoint3(unsigned char flags /* src: GUESS (medium) */); // sub_141226bb0
+    SKD_METHOD VisitReturnData* DeletingDtor_BSTSmartPointer(unsigned int flags /* src: GUESS (medium) */); // sub_141226b50
+    SKD_METHOD VisitReturnData* DeletingDtor_MovementVector(unsigned int flags /* src: GUESS (medium) */); // sub_141226b80
+    SKD_METHOD VisitReturnData* DeletingDtor_NiPoint3(unsigned int flags /* src: GUESS (medium) */); // sub_141226bb0
     SKD_METHOD bool GetFirst(Struct_141227190* out /* src: GUESS (medium) */); // sub_141227190
     SKD_METHOD unsigned int GetFirst_MovementVector(unsigned* out /* src: GUESS (medium) */); // sub_141227200
     SKD_METHOD unsigned int GetFirst_NiPoint3(unsigned* out /* src: GUESS (medium) */); // sub_141227240

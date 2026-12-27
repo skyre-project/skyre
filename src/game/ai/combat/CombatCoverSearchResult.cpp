@@ -146,7 +146,7 @@ __int64 CombatCoverSearchResult::Load(BGSLoadGameBuffer* stream /* src: FO4_PDB 
 
 // sub_140816150  name: CombatCoverSearchResult::`scalar deleting destructor'  // src: LE_MAP (??_GCombatCoverSearchResult@@UAEPAXI@Z, matched by vtable slot 0x0 of CombatCoverSearchResult)
 // CombatCoverSearchResult dtor: reset vtable, release guard lock and two refcounted members, optional delete (a2&1).
-CombatCoverSearchResult* CombatCoverSearchResult::DeletingDtor(char flags /* src: GUESS (medium) */) {
+CombatCoverSearchResult* CombatCoverSearchResult::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140816150);
     Struct_140816150_guardState* guardState;  // src: GUESS (medium)
     *((void**)this) = CombatCoverSearchResult_vftable;

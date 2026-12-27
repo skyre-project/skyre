@@ -173,7 +173,7 @@ NiPSysEmitterCtlrData* NiPSysEmitterCtlrData::Construct() {
 
 // sub_140fadb30  name: NiPSysEmitterCtlrData::`scalar deleting destructor'  // src: LE_MAP (??_GNiPSysEmitterCtlrData@@UAEPAXI@Z, matched by vtable slot 0x0 of NiPSysEmitterCtlrData; was: NiPSysEmitterCtlrData::~NiPSysEmitterCtlrData (src: FNV_XBOX_PDB))
 // Scalar deleting destructor: reset vtables, release children via table, decrement global count, optional free.
-NiPSysEmitterCtlrData* NiPSysEmitterCtlrData::DeletingDtor(unsigned char flags) {
+NiPSysEmitterCtlrData* NiPSysEmitterCtlrData::DeletingDtor(unsigned int flags) {
     SKD_FN(140fadb30);
     try {
         (*(void**)this) = NiPSysEmitterCtlrData_vftable;

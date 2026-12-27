@@ -23,7 +23,7 @@ ExtraLeveledCreature* ExtraLeveledCreature::Construct() {
 
 // sub_14018f440  name: ExtraLeveledCreature::~ExtraLeveledCreature  // src: COMMONLIB (vtable slot 0x0: virtual ~ExtraLeveledCreature())
 // BSExtraData scalar deleting destructor: set vtable, conditionally free, return this.
-void* ExtraLeveledCreature::DeletingDtor(char flags /* src: GUESS (medium) */) {
+void* ExtraLeveledCreature::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14018f440);
     ExtraLeveledCreature* self /* src: GUESS (high) */ = this;
     *((void**)self) = BSExtraData_vftable;

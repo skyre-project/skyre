@@ -58,7 +58,7 @@ struct LineNode : public SimpleAnimationGraphManagerHolder {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD int ProcessMatchedEntry();               // sub_140980460
-    SKD_METHOD LineNode* DeletingDtor(char deleteSelf /* src: GUESS (medium) */);       // sub_140983760
+    SKD_METHOD LineNode* DeletingDtor(unsigned int deleteSelf /* src: GUESS (medium) */);       // sub_140983760
 };
 
 static_assert(sizeof(LineNode) == 0x38, "LineNode layout");

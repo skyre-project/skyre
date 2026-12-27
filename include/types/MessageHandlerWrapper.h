@@ -15,20 +15,20 @@ struct MessageHandlerWrapper {
     virtual ~MessageHandlerWrapper();            // slot 000 (no vtable struct)
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD MessageHandlerWrapper* DeletingDtor_1406bc240(char flags /* src: GUESS (high) */); // sub_1406bc240
-    SKD_METHOD MessageHandlerWrapper* DeletingDtor_1406bc270(char flags /* src: GUESS (high) */); // sub_1406bc270
-    SKD_METHOD MessageHandlerWrapper* DeletingDtor_1406bc2a0(char flags /* src: GUESS (high) */); // sub_1406bc2a0
+    SKD_METHOD MessageHandlerWrapper* DeletingDtor_1406bc240(unsigned int flags /* src: GUESS (high) */); // sub_1406bc240
+    SKD_METHOD MessageHandlerWrapper* DeletingDtor_1406bc270(unsigned int flags /* src: GUESS (high) */); // sub_1406bc270
+    SKD_METHOD MessageHandlerWrapper* DeletingDtor_1406bc2a0(unsigned int flags /* src: GUESS (high) */); // sub_1406bc2a0
     SKD_METHOD MessageHandlerWrapper* Destruct_1406bc2d0(char flags /* src: GUESS (medium) */); // sub_1406bc2d0
-    SKD_METHOD MessageHandlerWrapper* DeletingDtor_1406bc300(char flags /* src: GUESS (high) */); // sub_1406bc300
-    SKD_METHOD MessageHandlerWrapper* DeletingDtor_1406bc330(char flags /* src: GUESS (medium) */); // sub_1406bc330
-    SKD_METHOD MessageHandlerWrapper* DeletingDtor_1406bc360(char flags /* src: GUESS (medium) */); // sub_1406bc360
-    SKD_METHOD MessageHandlerWrapper* DeletingDtor_1406bc390(char flags /* src: GUESS (medium) */); // sub_1406bc390
-    SKD_METHOD MessageHandlerWrapper* DeletingDtor_1406bc3c0(char flags /* src: GUESS (low) */); // sub_1406bc3c0
-    SKD_METHOD MessageHandlerWrapper* DeletingDtor_1406bc3f0(char deleteFlags /* src: GUESS (medium) */); // sub_1406bc3f0
-    SKD_METHOD MessageHandlerWrapper* DeletingDtor_1406bc420(char flags /* src: GUESS (medium) */); // sub_1406bc420
-    SKD_METHOD MessageHandlerWrapper* DeletingDtor_1406bc450(char flags /* src: GUESS (high) */); // sub_1406bc450
-    SKD_METHOD MessageHandlerWrapper* DeletingDtor_1406bc480(char flags /* src: GUESS (medium) */); // sub_1406bc480
-    SKD_METHOD MessageHandlerWrapper* DeletingDtor_1406bc4b0(char flags /* src: GUESS (medium) */); // sub_1406bc4b0
+    SKD_METHOD MessageHandlerWrapper* DeletingDtor_1406bc300(unsigned int flags /* src: GUESS (high) */); // sub_1406bc300
+    SKD_METHOD MessageHandlerWrapper* DeletingDtor_1406bc330(unsigned int flags /* src: GUESS (medium) */); // sub_1406bc330
+    SKD_METHOD MessageHandlerWrapper* DeletingDtor_1406bc360(unsigned int flags /* src: GUESS (medium) */); // sub_1406bc360
+    SKD_METHOD MessageHandlerWrapper* DeletingDtor_1406bc390(unsigned int flags /* src: GUESS (medium) */); // sub_1406bc390
+    SKD_METHOD MessageHandlerWrapper* DeletingDtor_1406bc3c0(unsigned int flags /* src: GUESS (low) */); // sub_1406bc3c0
+    SKD_METHOD MessageHandlerWrapper* DeletingDtor_1406bc3f0(unsigned int deleteFlags /* src: GUESS (medium) */); // sub_1406bc3f0
+    SKD_METHOD MessageHandlerWrapper* DeletingDtor_1406bc420(unsigned int flags /* src: GUESS (medium) */); // sub_1406bc420
+    SKD_METHOD MessageHandlerWrapper* DeletingDtor_1406bc450(unsigned int flags /* src: GUESS (high) */); // sub_1406bc450
+    SKD_METHOD MessageHandlerWrapper* DeletingDtor_1406bc480(unsigned int flags /* src: GUESS (medium) */); // sub_1406bc480
+    SKD_METHOD MessageHandlerWrapper* DeletingDtor_1406bc4b0(unsigned int flags /* src: GUESS (medium) */); // sub_1406bc4b0
 };
 
 static_assert(sizeof(MessageHandlerWrapper) == 0x8, "MessageHandlerWrapper layout");

@@ -29,7 +29,7 @@ struct ITweenerNodeFollowerSetup : public IMovementInterface {
     // flat union member was: const ITweenerNodeFollowerSetup_vtbl* vtbl;   // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD ITweenerNodeFollowerSetup* DeletingDtor(char deleteFlags /* src: GUESS (medium) */);       // sub_1407ab9d0
+    SKD_METHOD ITweenerNodeFollowerSetup* DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */);       // sub_1407ab9d0
 };
 
 static_assert(sizeof(ITweenerNodeFollowerSetup) == 0x8, "ITweenerNodeFollowerSetup layout");

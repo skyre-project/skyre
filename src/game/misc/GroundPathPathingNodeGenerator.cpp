@@ -218,7 +218,7 @@ bool GroundPathPathingNodeGenerator::GenerateNodesForSegment(float* startLoc /* 
 
 // sub_141243b70  name: GroundPathPathingNodeGenerator::`scalar deleting destructor'  // src: FO4_PDB (GroundPathPathingNodeGenerator::`scalar deleting destructor', vtable sim 0.73)
 // sub_141243b70: IPathingNodeGenerator scalar deleting dtor (set vtbl; if (flags&1) delete this, size 0x20; return this)
-GroundPathPathingNodeGenerator* GroundPathPathingNodeGenerator::DeletingDtor(char flags /* src: GUESS (medium) */) {
+GroundPathPathingNodeGenerator* GroundPathPathingNodeGenerator::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(141243b70);
     *(void**)this = IPathingNodeGenerator_vftable;  // set IPathingNodeGenerator vtable
     if ((flags & 1) != 0)  // bit 0 = free the object (scalar deleting dtor)

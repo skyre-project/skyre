@@ -66,7 +66,7 @@ void** ExtraResourcesPreload::Destruct() {
 
 // sub_14018f850  name: ExtraResourcesPreload::~ExtraResourcesPreload  // src: COMMONLIB (vtable slot 0x0: virtual ~ExtraResourcesPreload())
 // ExtraResourcesPreload scalar-deleting dtor: releases +0x10 ref, resets vptr to BSExtraData, optional free.
-ExtraResourcesPreload* ExtraResourcesPreload::DeletingDtor(char deleteFlag /* src: GUESS (high) */) {
+ExtraResourcesPreload* ExtraResourcesPreload::DeletingDtor(unsigned int deleteFlag /* src: GUESS (high) */) {
     SKD_FN(14018f850);
     *(void**)this = ExtraResourcesPreload_vftable;
     RefObj* refCounted = (RefObj*)this->unk10;  // src: GUESS (medium)

@@ -94,7 +94,7 @@ struct NiStringPalette : public NiObject {
     uint32_t endOfBuffer;                     // 1C  std::uint32_t  // src: FNV_XBOX_PDB
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD NiStringPalette* DeletingDtor(char deleteFlags /* src: GUESS (medium) */);       // sub_140f88720
+    SKD_METHOD NiStringPalette* DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */);       // sub_140f88720
     static SKD_METHOD NiStringPalette* Create();        // sub_140f885a0
 };
 

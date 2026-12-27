@@ -44,7 +44,7 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 
 // sub_140794a50  name: IMovementAvoidanceManager::`scalar deleting destructor'  // src: LE_MAP (??_GIMovementAvoidanceManager@@UAEPAXI@Z, matched by vtable slot 0x0 of IMovementAvoidanceManager)
 // sub_140794a50: IMovementAvoidanceManager ctor/deleting-dtor stub; sets vptr, clears global, optionally frees (size 8).
-IMovementAvoidanceManager* IMovementAvoidanceManager::DeletingDtor(char freeFlag /* src: GUESS (medium) */) {
+IMovementAvoidanceManager* IMovementAvoidanceManager::DeletingDtor(unsigned int freeFlag /* src: GUESS (medium) */) {
     SKD_FN(140794a50);
     *((void**)this) = IMovementAvoidanceManager_vftable;
     IMovementAvoidanceManager_pInstance = 0;

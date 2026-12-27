@@ -391,7 +391,7 @@ unsigned int MovementHandlerAgentTranslationController::LoadGame(PathingStreamLo
 
 // sub_141221c20  name: MovementHandlerAgentTranslationController::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of MovementAgent; the LE vtable of the class has the same number of slots and this function there; 13 of 13 other sourced functions in this slot have the name)
 // Ctor for MovementHandlerAgentTranslationController; optional scalar-deleting dtor when (a2&1).
-MovementHandlerAgentTranslationController* MovementHandlerAgentTranslationController::DeletingDtor(char flags /* src: GUESS (medium) */) {
+MovementHandlerAgentTranslationController* MovementHandlerAgentTranslationController::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(141221c20);
     // Install the primary vtable, then the vtables of the two embedded interface bases.
     (*(void**)this) = MovementHandlerAgentTranslationController_vftable;

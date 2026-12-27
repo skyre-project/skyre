@@ -78,7 +78,7 @@ struct PlayerCamera : public TESCamera {
     SKD_METHOD char TryQueueFeedTarget(char* unusedArg /* src: GUESS (low) */, bool unusedFlag /* src: GUESS (low) */); // sub_1408fa1e0
     SKD_METHOD bool ApplyCameraCaster(float* a2, bool a3); // sub_1408fa5d0
     SKD_METHOD __int64 UpdateThirdPerson(unsigned char arg /* src: GUESS (low) */); // sub_1408fb5a0
-    SKD_METHOD PlayerCamera* DeletingDtor(char a2);       // sub_1408fc670
+    SKD_METHOD PlayerCamera* DeletingDtor(unsigned int a2);       // sub_1408fc670
     SKD_METHOD long long PushState(unsigned stateIndex /* src: GUESS (medium) */);       // sub_1408fc920
     SKD_METHOD bool QFreeRotationMode();                // sub_1408f8ff0
     SKD_METHOD long long ModFreeRotation(float* delta /* src: GUESS (medium) */); // sub_1408f9070

@@ -95,7 +95,7 @@ unsigned int CombatMagicCasterInvisibility::CheckStartCast_140836b40(CombatContr
 }
 
 // sub_14083f9a0  name: CombatMagicCasterInvisibility::~CombatMagicCasterInvisibility  // src: COMMONLIB (vtable slot 0x0: ~CombatMagicCasterInvisibility() override)
-CombatMagicCasterInvisibility* CombatMagicCasterInvisibility::DeletingDtor(char flags /* src: GUESS (medium) */) {
+CombatMagicCasterInvisibility* CombatMagicCasterInvisibility::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14083f9a0);
     *(void**)this = CombatMagicCaster_vftable;
     // Refcounted member at +0x10; drop one reference and release it when the count hits zero.

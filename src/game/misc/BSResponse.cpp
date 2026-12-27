@@ -53,7 +53,7 @@ void** BSResponse::Destruct() {
 
 // sub_1407c8250  name: BSResponse<BSFixedStringCI,Actor,BSFixedStringCI,DoNothingUnhandledPolicy>::`scalar deleting destructor'  // src: LE_MAP (??_G?$BSResponse@VBSFixedStringCI@@VActor@@V1@VDoNothingUnhandledPolicy@@@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$BSResponse@VBSFixedStringCI@@VActor@@V1@VDoNothingUnhandledPolicy@@)
 // sub_1407c8250: BSResponse<BSFixedStringCI,Actor,...> deleting-capable dtor (size 0x48 free)
-BSResponse* BSResponse::DeletingDtor(char freeFlag /* src: GUESS (medium) */) {
+BSResponse* BSResponse::DeletingDtor(unsigned int freeFlag /* src: GUESS (medium) */) {
     SKD_FN(1407c8250);
     Struct_1407c8250_self* self = (Struct_1407c8250_self*)this;  // src: GUESS (high)
     self->unk00 = BSResponse_BSFixedStringCI_Actor_BSFixedStringCI_DoNothingUnhandledPolicy_vftable;

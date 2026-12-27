@@ -8,7 +8,7 @@ extern "C" char DAT_1417e5f20[];
 
 // sub_14017c750  name: ExtraDetachTime::~ExtraDetachTime  // src: COMMONLIB (vtable slot 0x0: ~ExtraDetachTime() override)
 // BSExtraData scalar deleting dtor: set vtable, optionally free (size 0x18), return this.
-void** ExtraDetachTime::DeletingDtor(char flags /* src: GUESS (medium) */) {
+void** ExtraDetachTime::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14017c750);
     ExtraDetachTime* self /* src: GUESS (high) */ = this;
     *((void**)self) = BSExtraData_vftable;

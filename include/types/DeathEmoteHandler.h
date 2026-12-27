@@ -31,7 +31,7 @@ struct DeathEmoteHandler : public IHandlerFunctor {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD char executeHandler(Actor* owner /* src: GUESS (low) */);    // sub_1407ce440
-    SKD_METHOD DeathEmoteHandler* DeletingDtor(char flags /* src: GUESS (high) */);       // sub_1407d3c40
+    SKD_METHOD DeathEmoteHandler* DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_1407d3c40
 };
 
 static_assert(sizeof(DeathEmoteHandler) == 0x10, "DeathEmoteHandler layout");

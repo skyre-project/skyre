@@ -58,7 +58,7 @@ int PathingRequestSafeStraightLine::GetType_1404f93a0() {
 
 // sub_1404f9450  name: PathingRequestSafeStraightLine::`scalar deleting destructor'  // src: LE_MAP (??_GPathingRequestSafeStraightLine@@UAEPAXI@Z, matched by vtable slot 0x0 of PathingRequestSafeStraightLine)
 // sub_1404f9450: init sub-object at +0x100, call sub_1404e3290(this), conditionally call thunk(this, 0x148); returns this
-PathingRequestSafeStraightLine* PathingRequestSafeStraightLine::DeletingDtor(char flags /* src: GUESS (medium) */) {
+PathingRequestSafeStraightLine* PathingRequestSafeStraightLine::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1404f9450);
     BSPathingLocation_dtor_b6ab0(&this->minDistLoc[0]);
     PathingRequest_dtor(this);

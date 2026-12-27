@@ -40,22 +40,22 @@ struct BSScrapMap : public BSMapBase {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void Destruct_1401edcb0();               // sub_1401edcb0
-    SKD_METHOD long long* DeletingDtor_Int(char flag);   // sub_1401edeb0
+    SKD_METHOD long long* DeletingDtor_Int(unsigned int flag);   // sub_1401edeb0
     SKD_METHOD void Destruct_1402d0cf0();               // sub_1402d0cf0
-    SKD_METHOD BSScrapMap* DeletingDtor_1402d34b0(char flags); // sub_1402d34b0
+    SKD_METHOD BSScrapMap* DeletingDtor_1402d34b0(unsigned int flags); // sub_1402d34b0
     SKD_METHOD void** Destruct_140304050();             // sub_140304050
     SKD_METHOD void** Destruct_TESObjectREFR();         // sub_140304110
-    SKD_METHOD BSScrapMap* DeletingDtor_UInt_Bool(char flags /* src: GUESS (low) */); // sub_140304350
-    SKD_METHOD long long DeletingDtor_140304390(char flags /* src: GUESS (medium) */); // sub_140304390
+    SKD_METHOD BSScrapMap* DeletingDtor_UInt_Bool(unsigned int flags /* src: GUESS (low) */); // sub_140304350
+    SKD_METHOD long long DeletingDtor_140304390(unsigned int flags /* src: GUESS (medium) */); // sub_140304390
     SKD_METHOD void** Destruct_BGSImpactData();         // sub_14031f1f0
     SKD_METHOD void** Destruct_BGSTextureSet();         // sub_14031f2b0
-    SKD_METHOD BSScrapMap* DeletingDtor_BGSImpactData(char deleteFlags /* src: GUESS (medium) */); // sub_14031f5a0
-    SKD_METHOD BSScrapMap* DeletingDtor_BGSTextureSet(char flags /* src: GUESS (medium) */); // sub_14031f5e0
+    SKD_METHOD BSScrapMap* DeletingDtor_BGSImpactData(unsigned int deleteFlags /* src: GUESS (medium) */); // sub_14031f5a0
+    SKD_METHOD BSScrapMap* DeletingDtor_BGSTextureSet(unsigned int flags /* src: GUESS (medium) */); // sub_14031f5e0
     SKD_METHOD void** Destruct_TESGlobal();             // sub_14061e7c0
-    SKD_METHOD BSScrapMap* DeletingDtor_TESGlobal(char deleteFlags /* src: GUESS (medium) */); // sub_14061e920
+    SKD_METHOD BSScrapMap* DeletingDtor_TESGlobal(unsigned int deleteFlags /* src: GUESS (medium) */); // sub_14061e920
     SKD_METHOD void** Destruct_14086f060();             // sub_14086f060
-    SKD_METHOD BSScrapMap* DeletingDtor_UInt_CombatBehaviorThread(char flags /* src: GUESS (medium) */); // sub_14086f2e0
-    SKD_METHOD BSScrapMap* DeletingDtor_UInt(char flags /* src: GUESS (medium) */);      // sub_140995e60
+    SKD_METHOD BSScrapMap* DeletingDtor_UInt_CombatBehaviorThread(unsigned int flags /* src: GUESS (medium) */); // sub_14086f2e0
+    SKD_METHOD BSScrapMap* DeletingDtor_UInt(unsigned int flags /* src: GUESS (medium) */);      // sub_140995e60
 };
 
 static_assert(sizeof(BSScrapMap) == 0x28, "BSScrapMap layout");

@@ -58,29 +58,29 @@ struct StoryEventArguments {
     __declspec(noinline) bool sub_1409d4840(void* out__p);        // sub_1409d4840
     SKD_METHOD bool sub_1409d4b60(void* out__p);        // sub_1409d4b60
     SKD_METHOD char sub_1409d4cc0(void* out__p);        // sub_1409d4cc0
-    SKD_METHOD StoryEventArguments* DeletingDtor_ActorValueStoryEventArgConverter(char flags /* src: GUESS (high) */); // sub_1409d4e20
-    SKD_METHOD StoryEventArguments* DeletingDtor_FormStoryEventArgConverter(char flags /* src: GUESS (low) */); // sub_1409d4e60
-    SKD_METHOD StoryEventArguments* DeletingDtor_KeywordStoryEventArgConverter(char flags /* src: GUESS (low) */); // sub_1409d4ea0
-    SKD_METHOD StoryEventArguments* DeletingDtor_1409d4ee0(char deleteFlags /* src: GUESS (medium) */); // sub_1409d4ee0
-    SKD_METHOD StoryEventArguments* DeletingDtor_1409d4f20(char flags /* src: GUESS (low) */); // sub_1409d4f20
-    SKD_METHOD StoryEventArguments* DeletingDtor_1409d4f60(char releaseFlag /* src: GUESS (low) */); // sub_1409d4f60
-    SKD_METHOD StoryEventArguments* DeletingDtor_1409d4fa0(char flags /* src: GUESS (low) */); // sub_1409d4fa0
-    SKD_METHOD StoryEventArguments* DeletingDtor_1409d4fe0(char flags /* src: GUESS (medium) */); // sub_1409d4fe0
-    SKD_METHOD StoryEventArguments* DeletingDtor_1409d5020(char flags /* src: GUESS (low) */); // sub_1409d5020
-    SKD_METHOD StoryEventArguments* DeletingDtor_1409d5060(char flags /* src: GUESS (medium) */); // sub_1409d5060
-    SKD_METHOD StoryEventArguments* DeletingDtor_1409d50a0(char flags /* src: GUESS (low) */); // sub_1409d50a0
-    SKD_METHOD StoryEventArguments* DeletingDtor_1409d50e0(char flags /* src: GUESS (low) */); // sub_1409d50e0
-    SKD_METHOD StoryEventArguments* DeletingDtor_1409d5120(char flags /* src: GUESS (medium) */); // sub_1409d5120
-    SKD_METHOD StoryEventArguments* DeletingDtor_1409d5160(char flags /* src: GUESS (low) */); // sub_1409d5160
-    SKD_METHOD StoryEventArguments* DeletingDtor_1409d51a0(char flags /* src: GUESS (medium) */); // sub_1409d51a0
-    SKD_METHOD StoryEventArguments* DeletingDtor_1409d51e0(char flags /* src: GUESS (low) */); // sub_1409d51e0
-    SKD_METHOD StoryEventArguments* DeletingDtor_RefStoryEventArgConverter_EmptyStoryEventArgConverter(char flags /* src: GUESS (medium) */); // sub_1409d5220
-    SKD_METHOD StoryEventArguments* DeletingDtor(char flags /* src: GUESS (low) */); // sub_1409d5260
-    SKD_METHOD StoryEventArguments* DeletingDtor_1409d52a0(char flags /* src: GUESS (medium) */); // sub_1409d52a0
-    SKD_METHOD StoryEventArguments* DeletingDtor_1409d52e0(char flags /* src: GUESS (low) */); // sub_1409d52e0
-    SKD_METHOD StoryEventArguments* DeletingDtor_1409d5320(char flags /* src: GUESS (medium) */); // sub_1409d5320
-    SKD_METHOD StoryEventArguments* DeletingDtor_RefStoryEventArgConverter_UIntStoryEventArgConverter(char flags /* src: GUESS (medium) */); // sub_1409d5360
-    SKD_METHOD StoryEventArguments* DeletingDtor_UIntStoryEventArgConverter(char flags /* src: GUESS (medium) */); // sub_1409d53a0
+    SKD_METHOD StoryEventArguments* DeletingDtor_ActorValueStoryEventArgConverter(unsigned int flags /* src: GUESS (high) */); // sub_1409d4e20
+    SKD_METHOD StoryEventArguments* DeletingDtor_FormStoryEventArgConverter(unsigned int flags /* src: GUESS (low) */); // sub_1409d4e60
+    SKD_METHOD StoryEventArguments* DeletingDtor_KeywordStoryEventArgConverter(unsigned int flags /* src: GUESS (low) */); // sub_1409d4ea0
+    SKD_METHOD StoryEventArguments* DeletingDtor_1409d4ee0(unsigned int deleteFlags /* src: GUESS (medium) */); // sub_1409d4ee0
+    SKD_METHOD StoryEventArguments* DeletingDtor_1409d4f20(unsigned int flags /* src: GUESS (low) */); // sub_1409d4f20
+    SKD_METHOD StoryEventArguments* DeletingDtor_1409d4f60(unsigned int releaseFlag /* src: GUESS (low) */); // sub_1409d4f60
+    SKD_METHOD StoryEventArguments* DeletingDtor_1409d4fa0(unsigned int flags /* src: GUESS (low) */); // sub_1409d4fa0
+    SKD_METHOD StoryEventArguments* DeletingDtor_1409d4fe0(unsigned int flags /* src: GUESS (medium) */); // sub_1409d4fe0
+    SKD_METHOD StoryEventArguments* DeletingDtor_1409d5020(unsigned int flags /* src: GUESS (low) */); // sub_1409d5020
+    SKD_METHOD StoryEventArguments* DeletingDtor_1409d5060(unsigned int flags /* src: GUESS (medium) */); // sub_1409d5060
+    SKD_METHOD StoryEventArguments* DeletingDtor_1409d50a0(unsigned int flags /* src: GUESS (low) */); // sub_1409d50a0
+    SKD_METHOD StoryEventArguments* DeletingDtor_1409d50e0(unsigned int flags /* src: GUESS (low) */); // sub_1409d50e0
+    SKD_METHOD StoryEventArguments* DeletingDtor_1409d5120(unsigned int flags /* src: GUESS (medium) */); // sub_1409d5120
+    SKD_METHOD StoryEventArguments* DeletingDtor_1409d5160(unsigned int flags /* src: GUESS (low) */); // sub_1409d5160
+    SKD_METHOD StoryEventArguments* DeletingDtor_1409d51a0(unsigned int flags /* src: GUESS (medium) */); // sub_1409d51a0
+    SKD_METHOD StoryEventArguments* DeletingDtor_1409d51e0(unsigned int flags /* src: GUESS (low) */); // sub_1409d51e0
+    SKD_METHOD StoryEventArguments* DeletingDtor_RefStoryEventArgConverter_EmptyStoryEventArgConverter(unsigned int flags /* src: GUESS (medium) */); // sub_1409d5220
+    SKD_METHOD StoryEventArguments* DeletingDtor(unsigned int flags /* src: GUESS (low) */); // sub_1409d5260
+    SKD_METHOD StoryEventArguments* DeletingDtor_1409d52a0(unsigned int flags /* src: GUESS (medium) */); // sub_1409d52a0
+    SKD_METHOD StoryEventArguments* DeletingDtor_1409d52e0(unsigned int flags /* src: GUESS (low) */); // sub_1409d52e0
+    SKD_METHOD StoryEventArguments* DeletingDtor_1409d5320(unsigned int flags /* src: GUESS (medium) */); // sub_1409d5320
+    SKD_METHOD StoryEventArguments* DeletingDtor_RefStoryEventArgConverter_UIntStoryEventArgConverter(unsigned int flags /* src: GUESS (medium) */); // sub_1409d5360
+    SKD_METHOD StoryEventArguments* DeletingDtor_UIntStoryEventArgConverter(unsigned int flags /* src: GUESS (medium) */); // sub_1409d53a0
     SKD_METHOD void* Construct_1409d26f0(StoryEventPayload* eventInfo /* src: GUESS (low) */, void** extra /* src: GUESS (low) */, char* key1 /* src: GUESS (low) */, char* key2 /* src: GUESS (low) */, char* key3 /* src: GUESS (low) */, char* key4 /* src: GUESS (low) */); // sub_1409d26f0
 };
 

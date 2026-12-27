@@ -875,7 +875,7 @@ void BGSProcedureTravelExecState::UpdateActorSpeed(long long** refHandle /* src:
 }
 
 // sub_140489fe0  name: BGSProcedureTravelExecState::`scalar deleting destructor'  // src: LE_MAP (??_GBGSProcedureTravelExecState@@UAEPAXI@Z, matched by vtable slot 0x0 of BGSProcedureTravelExecState)
-BGSProcedureTravelExecState* BGSProcedureTravelExecState::DeletingDtor(char freeFlags /* src: GUESS (medium) */) {
+BGSProcedureTravelExecState* BGSProcedureTravelExecState::DeletingDtor(unsigned int freeFlags /* src: GUESS (medium) */) {
     SKD_FN(140489fe0);
     *(void**)this = BGSProcedureTravelExecState_vftable;
     IAIWorldLocation* ownedObj = this->destination;  // src: GUESS (medium)

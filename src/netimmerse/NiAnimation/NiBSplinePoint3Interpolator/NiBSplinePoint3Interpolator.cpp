@@ -215,7 +215,7 @@ bool NiBSplinePoint3Interpolator::GetChannelPosed(short a2) {
 
 // sub_140f7b120  name: NiBSplinePoint3Interpolator::~NiBSplinePoint3Interpolator  // src: FNV_XBOX_PDB (vtable slot 0x0 of NiBSplinePoint3Interpolator, by order between named slots)
 // sub_140f7b120: call sub_140f977d0; if (a2 & 1) sub_1415a743c(a1, 0x40); return a1
-NiBSplinePoint3Interpolator* NiBSplinePoint3Interpolator::DeletingDtor(char a2) {
+NiBSplinePoint3Interpolator* NiBSplinePoint3Interpolator::DeletingDtor(unsigned int a2) {
     SKD_FN(140f7b120);
     this->NiBSplineInterpolator::Destruct();
     if ((a2 & 1) != 0)

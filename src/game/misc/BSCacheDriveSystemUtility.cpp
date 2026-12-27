@@ -38,7 +38,7 @@ struct BSCacheDriveSystemUtility_14159ef30 {
 }
 
 // sub_14159ef50  name: BSCacheDriveSystemUtility::`scalar deleting destructor'  // src: FO4_PDB (BSCacheDriveSystemUtility::`scalar deleting destructor', vtable sim 0.73)
-BSCacheDriveSystemUtility* BSCacheDriveSystemUtility::DeletingDtor(char flags /* src: GUESS (medium) */) {
+BSCacheDriveSystemUtility* BSCacheDriveSystemUtility::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14159ef50);
     *(void**)this = BSCacheDriveSystemUtility_vftable;
     // bit 0 of flags requests freeing the 0x20-byte object

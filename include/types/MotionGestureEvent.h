@@ -37,7 +37,7 @@ struct MotionGestureEvent : public IDEvent {
     int32_t acceleration;                     // 34  std::int32_t  // src: GUESS (confidence: medium) (read as float and compared with the gesture power attack acceleration threshold)
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD MotionGestureEvent* DeletingDtor(char deleteFlags /* src: GUESS (medium) */);       // sub_140cfa5b0
+    SKD_METHOD MotionGestureEvent* DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */);       // sub_140cfa5b0
     SKD_METHOD MotionGestureEvent* Construct(char* src /* src: GUESS (medium) */); // sub_140cfb230
 };
 

@@ -8,7 +8,7 @@ extern "C" char DAT_1417e5f20[];
 
 // sub_14017dd40  name: ExtraTimeLeft::~ExtraTimeLeft  // src: COMMONLIB (vtable slot 0x0: ~ExtraTimeLeft() override)
 // sub_14017dd40: BSExtraData scalar deleting dtor (set vtable; if (flags&1) free(this, 0x18)); returns this.
-ExtraTimeLeft* ExtraTimeLeft::DeletingDtor(char deleteFlags /* src: GUESS (high) */) {
+ExtraTimeLeft* ExtraTimeLeft::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(14017dd40);
     // reset vtable to ExtraTimeLeft before the optional free
     *(void**)this = BSExtraData_vftable;

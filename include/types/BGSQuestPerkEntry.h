@@ -55,7 +55,7 @@ struct BGSQuestPerkEntry : public BGSPerkEntry {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD TESQuest* InitItem(TESForm* form /* src: GUESS (medium) */); // sub_140395b60
     SKD_METHOD void ApplyPerkEntry();                   // sub_140395d90
-    SKD_METHOD BGSQuestPerkEntry* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_140398380
+    SKD_METHOD BGSQuestPerkEntry* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140398380
 };
 
 static_assert(sizeof(BGSQuestPerkEntry) == 0x20, "BGSQuestPerkEntry layout");

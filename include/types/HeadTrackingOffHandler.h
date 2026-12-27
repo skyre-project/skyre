@@ -31,7 +31,7 @@ struct HeadTrackingOffHandler : public IHandlerFunctor {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD char executeHandler(Actor* payload /* src: GUESS (low) */); // sub_1407cd5b0
-    SKD_METHOD HeadTrackingOffHandler* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_1407d40f0
+    SKD_METHOD HeadTrackingOffHandler* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1407d40f0
 };
 
 static_assert(sizeof(HeadTrackingOffHandler) == 0x10, "HeadTrackingOffHandler layout");

@@ -78,7 +78,7 @@ struct InventoryMenu {
     SKD_METHOD void RefreshBottomBar();                 // sub_1409451e0
     SKD_METHOD void RefreshItemList();                  // sub_1409452b0
     SKD_METHOD void FlushPendingUpdates();              // sub_1409458f0
-    SKD_METHOD InventoryMenu* DeletingDtor(char freeFlags /* src: GUESS (medium) */);       // sub_140946460
+    SKD_METHOD InventoryMenu* DeletingDtor(unsigned int freeFlags /* src: GUESS (medium) */);       // sub_140946460
     SKD_METHOD long long PerformPartialUpdate();        // sub_1409457b0
     SKD_METHOD void DoItemSelect(long long a2);         // sub_140945bf0
     SKD_METHOD void RefreshItemList_140945fe0(InventoryChanges* changes /* src: GUESS (medium) */); // sub_140945fe0

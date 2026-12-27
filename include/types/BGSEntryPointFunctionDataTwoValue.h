@@ -43,7 +43,7 @@ struct BGSEntryPointFunctionDataTwoValue : public BGSEntryPointFunctionData {
     float value2;                             // 0C  // src: FNV_XBOX_PDB
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BGSEntryPointFunctionDataTwoValue* DeletingDtor(char freeFlag /* src: GUESS (medium) */);       // sub_14038ed60
+    SKD_METHOD BGSEntryPointFunctionDataTwoValue* DeletingDtor(unsigned int freeFlag /* src: GUESS (medium) */);       // sub_14038ed60
 };
 
 static_assert(sizeof(BGSEntryPointFunctionDataTwoValue) == 0x10, "BGSEntryPointFunctionDataTwoValue layout");

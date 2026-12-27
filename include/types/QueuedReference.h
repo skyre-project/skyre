@@ -101,7 +101,7 @@ struct QueuedReference : public QueuedModel {
     SKD_METHOD void DoOnCollectionFinished(Opaque_140194180_arg2* arg2 /* src: GUESS (low) -- not read */, Opaque_140194180_arg3* arg3 /* src: GUESS (low) -- forwarded to resolver */, QueuedCharacter* charCtx /* src: GUESS (low) -- forwarded to resolver as void* */); // sub_140194180
     SKD_METHOD void QueueAnimationData(long long* owner /* src: GUESS (medium) */, char applyNow /* src: GUESS (medium) */); // sub_1401944d0
     SKD_METHOD void CreateAnimationGraph(long long* param_2 /* src: GUESS (low) */); // sub_140194880
-    SKD_METHOD QueuedReference* DeletingDtor(char flag);       // sub_14019c2b0
+    SKD_METHOD QueuedReference* DeletingDtor(unsigned int flag);       // sub_14019c2b0
     SKD_METHOD void Destruct();                         // sub_1401930e0
     SKD_METHOD unsigned long long PopulateProjectToLoadArray(long long* srcRef /* src: GUESS (medium) */, BSFadeNode* ctx /* src: GUESS (low) */); // sub_1401942d0
     static SKD_METHOD long long DoTaskFinishedWork(QueuedReference* self); // sub_140194050

@@ -73,7 +73,7 @@ struct FrenzyEffect : public TargetValueModifierEffect {
     // flat union member was: const FrenzyEffect_vtbl* vtbl;                // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD FrenzyEffect* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_1405e5af0
+    SKD_METHOD FrenzyEffect* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1405e5af0
 };
 
 static_assert(sizeof(FrenzyEffect) == 0x98, "FrenzyEffect layout");

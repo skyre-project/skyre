@@ -63,7 +63,7 @@ BSImagespaceShaderWaterDisplacementNormals* BSImagespaceShaderWaterDisplacementN
 
 // sub_1415098d0  name: BSImagespaceShaderWaterDisplacementNormals::`scalar deleting destructor'  // src: FO4_PDB (BSImagespaceShaderWaterDisplacementNormals::`scalar deleting destructor', vtinherit sim 0.74)
 // sub_1415098d0: destroy object at a1; if (a2 & 1) also release it with size 0x1a8; return a1.
-BSImagespaceShaderWaterDisplacementNormals* BSImagespaceShaderWaterDisplacementNormals::DeletingDtor(char flags /* src: GUESS (medium) (bit 0 selects the free path) */) {
+BSImagespaceShaderWaterDisplacementNormals* BSImagespaceShaderWaterDisplacementNormals::DeletingDtor(unsigned int flags /* src: GUESS (medium) (bit 0 selects the free path) */) {
     SKD_FN(1415098d0);
     this->Destruct_1415647f0();
     if ((flags & 1) != 0)

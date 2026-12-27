@@ -30,7 +30,7 @@ struct BSScript__IHandleReaderWriter {
     // flat union member was: const BSScript__IHandleReaderWriter_vtbl* vtbl; // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BSScript__IHandleReaderWriter* Destruct_1401e7870(char flags /* src: GUESS (medium) */); // sub_1401e7870
+    SKD_METHOD BSScript__IHandleReaderWriter* Destruct_1401e7870(unsigned int flags /* src: GUESS (medium) */); // sub_1401e7870
 };
 
 static_assert(sizeof(BSScript__IHandleReaderWriter) == 0x8, "BSScript__IHandleReaderWriter layout");

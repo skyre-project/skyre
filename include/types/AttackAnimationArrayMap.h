@@ -30,7 +30,7 @@ struct AttackAnimationArrayMap {
     uint8_t animationArrays[40];              // 18  std::uint8_t [0x28]  // src: GUESS (confidence: medium) (hash table body cleared by AttackAnimationArrayMap Clear)
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD AttackAnimationArrayMap* DeletingDtor(char flags /* src: GUESS (low) */);       // sub_1403eb770
+    SKD_METHOD AttackAnimationArrayMap* DeletingDtor(unsigned int flags /* src: GUESS (low) */);       // sub_1403eb770
 };
 
 static_assert(sizeof(AttackAnimationArrayMap) == 0x40, "AttackAnimationArrayMap layout");

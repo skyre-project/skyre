@@ -48,7 +48,7 @@ struct ActorKnowledge : public NiRefObject {
     SKD_METHOD void AddDetectionListener(char* listener /* src: GUESS (high) */, int hookLevel /* src: GUESS (low) */);      // sub_1407c3c10
     SKD_METHOD void sub_1407c3dc0(long long* obj /* src: GUESS (medium) */); // sub_1407c3dc0
     SKD_METHOD void SetFloatAtF44IfUnsetAndNotifyProcess(unsigned newValue /* src: GUESS (medium) */); // sub_1407c4580
-    SKD_METHOD ActorKnowledge* DeletingDtor(char freeMemory /* src: GUESS (medium) */);       // sub_1407c49d0
+    SKD_METHOD ActorKnowledge* DeletingDtor(unsigned int freeMemory /* src: GUESS (medium) */);       // sub_1407c49d0
     SKD_METHOD DetectionState* GetValidDetectionTarget(int kind /* src: GUESS (medium) */); // sub_1407c3eb0
     SKD_METHOD long long SetDetectionState(volatile long* newState /* src: GUESS (medium) */); // sub_1407c3fc0
     SKD_METHOD void SetDetectionState(long long* newObj /* src: GUESS (medium) */);           // sub_1407c4030

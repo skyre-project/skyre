@@ -49,7 +49,7 @@ char SkyrimVM__SleepStartEventFunctor::BuildArguments(char* variantArr /* src: G
 }
 
 // sub_1409f0dd0  name: SkyrimVM::SleepStartEventFunctor::~SleepStartEventFunctor  // src: GUESS (confidence: high) (scalar deleting dtor, frees 0x18 when bit 0 set)
-SkyrimVM__SleepStartEventFunctor* SkyrimVM__SleepStartEventFunctor::Destruct_1409f0dd0(char flags /* src: GUESS (high) */) {
+SkyrimVM__SleepStartEventFunctor* SkyrimVM__SleepStartEventFunctor::Destruct_1409f0dd0(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(1409f0dd0);
     BSScript_IFunctionArguments_dtor(this);
     // bit 0 requests freeing the object's storage (0x18 bytes)

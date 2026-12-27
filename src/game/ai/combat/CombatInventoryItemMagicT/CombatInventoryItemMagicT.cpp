@@ -488,7 +488,7 @@ bool CombatInventoryItemMagicT::CheckShouldEquip_CombatInventoryItemScroll_Comba
 }
 
 // sub_14083c760  name: CombatInventoryItemMagicT<CombatInventoryItemScroll,CombatMagicCasterScript>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of NiRefObject; the LE vtable of the class has the same number of slots and this function there; 480 of 480 other sourced functions in this slot have the name)
-CombatInventoryItemMagicT* CombatInventoryItemMagicT::DeletingDtor_CombatInventoryItemScroll_CombatMagicCasterScript(char flags /* src: GUESS (low) */) {
+CombatInventoryItemMagicT* CombatInventoryItemMagicT::DeletingDtor_CombatInventoryItemScroll_CombatMagicCasterScript(unsigned int flags /* src: GUESS (low) */) {
     SKD_FN(14083c760);
     CII* self /* src: GUESS (medium) */ = (CII*)this;
     CombatInventoryItem_dtor_2cd30(self);
@@ -703,7 +703,7 @@ bool CombatInventoryItemMagicT::CheckShouldEquip_CombatInventoryItemMagic_Combat
 
 // sub_14083d1d0  name: CombatInventoryItemMagicT<CombatInventoryItemMagic,CombatMagicCasterScript>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of NiRefObject; the LE vtable of the class has the same number of slots and this function there; 480 of 480 other sourced functions in this slot have the name)
 // sub_14083d1d0: run CII base teardown on self; if (flag & 1) release with size 0x50; return self.
-CombatInventoryItemMagicT* CombatInventoryItemMagicT::DeletingDtor_CombatInventoryItemMagic_CombatMagicCasterScript(char flags /* src: GUESS (medium) */) {
+CombatInventoryItemMagicT* CombatInventoryItemMagicT::DeletingDtor_CombatInventoryItemMagic_CombatMagicCasterScript(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14083d1d0);
     CII* self /* src: GUESS (high) */ = (CII*)this;
     CombatInventoryItem_dtor_2cd30(self);
@@ -761,7 +761,7 @@ bool CombatInventoryItemMagicT::CheckShouldEquip_CombatInventoryItemScroll_Comba
 
 // sub_14083d510  name: CombatInventoryItemMagicT<CombatInventoryItemScroll,CombatMagicCasterParalyze>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of NiRefObject; the LE vtable of the class has the same number of slots and this function there; 480 of 480 other sourced functions in this slot have the name)
 // sub_14083d510: deleting-dtor style wrapper; runs sub_14082cd30(self), then if (flags & 1) frees self with size 0x50 via sub_1415a743c; returns self.
-CombatInventoryItemMagicT* CombatInventoryItemMagicT::DeletingDtor_CombatInventoryItemScroll_CombatMagicCasterParalyze(char flags /* src: GUESS (medium) */) {
+CombatInventoryItemMagicT* CombatInventoryItemMagicT::DeletingDtor_CombatInventoryItemScroll_CombatMagicCasterParalyze(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14083d510);
     CII* self /* src: GUESS (high) */ = (CII*)this;
     CombatInventoryItem_dtor_2cd30(self);
@@ -865,7 +865,7 @@ bool CombatInventoryItemMagicT::CheckShouldEquip_CombatInventoryItemStaff_Combat
 
 // sub_14083da90  name: CombatInventoryItemMagicT<CombatInventoryItemStaff,CombatMagicCasterParalyze>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of NiRefObject; the LE vtable of the class has the same number of slots and this function there; 480 of 480 other sourced functions in this slot have the name)
 // sub_14083da90: calls sub_14082cd30(this); if (flags & 1) sub_1415a743c(this, 0x50); returns this
-CombatInventoryItemMagicT* CombatInventoryItemMagicT::DeletingDtor_CombatInventoryItemStaff_CombatMagicCasterParalyze(char flags /* src: GUESS (medium) */) {
+CombatInventoryItemMagicT* CombatInventoryItemMagicT::DeletingDtor_CombatInventoryItemStaff_CombatMagicCasterParalyze(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14083da90);
     CII* self /* src: GUESS (medium) */ = (CII*)this;
     CombatInventoryItem_dtor_2cd30(self);
@@ -929,7 +929,7 @@ bool CombatInventoryItemMagicT::CheckShouldEquip_CombatInventoryItemShout_Combat
 }
 
 // sub_14083dd30  name: CombatInventoryItemMagicT<CombatInventoryItemShout,CombatMagicCasterParalyze>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of NiRefObject; the LE vtable of the class has the same number of slots and this function there; 480 of 480 other sourced functions in this slot have the name)
-CombatInventoryItemMagicT* CombatInventoryItemMagicT::DeletingDtor_CombatInventoryItemShout_CombatMagicCasterParalyze(char flags /* src: GUESS (low) */) {
+CombatInventoryItemMagicT* CombatInventoryItemMagicT::DeletingDtor_CombatInventoryItemShout_CombatMagicCasterParalyze(unsigned int flags /* src: GUESS (low) */) {
     SKD_FN(14083dd30);
     CII* self /* src: GUESS (medium) */ = (CII*)this;
     CombatInventoryItem_dtor_2cd30(self);
@@ -988,7 +988,7 @@ bool CombatInventoryItemMagicT::CheckShouldEquip_CombatInventoryItemMagic_Combat
 
 // sub_14083e0b0  name: CombatInventoryItemMagicT<CombatInventoryItemMagic,CombatMagicCasterParalyze>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of NiRefObject; the LE vtable of the class has the same number of slots and this function there; 480 of 480 other sourced functions in this slot have the name)
 // Deleting dtor: sub_14082cd30(this); if (flags & 1) free(this, 0x50); return this.
-CombatInventoryItemMagicT* CombatInventoryItemMagicT::DeletingDtor_CombatInventoryItemMagic_CombatMagicCasterParalyze(char flags /* src: GUESS (medium) */) {
+CombatInventoryItemMagicT* CombatInventoryItemMagicT::DeletingDtor_CombatInventoryItemMagic_CombatMagicCasterParalyze(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14083e0b0);
     CII* self /* src: GUESS (high) */ = (CII*)this;
     CombatInventoryItem_dtor_2cd30(self);
@@ -1072,7 +1072,7 @@ bool CombatInventoryItemMagicT::CheckShouldEquip_CombatInventoryItemPotion_Comba
 
 // sub_14083e6d0  name: CombatInventoryItemMagicT<CombatInventoryItemPotion,CombatMagicCasterReanimate>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of NiRefObject; the LE vtable of the class has the same number of slots and this function there; 480 of 480 other sourced functions in this slot have the name)
 // sub_14083e6d0: scalar deleting destructor thunk for a 0x50-byte object (dtor, then optional free when flags&1).
-CombatInventoryItemMagicT* CombatInventoryItemMagicT::DeletingDtor_CombatInventoryItemPotion_CombatMagicCasterReanimate(char flags /* src: GUESS (high) */) {
+CombatInventoryItemMagicT* CombatInventoryItemMagicT::DeletingDtor_CombatInventoryItemPotion_CombatMagicCasterReanimate(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(14083e6d0);
     CombatInventoryItem_dtor_2cd30((CII*)this);
     if (flags & 1)
@@ -1130,7 +1130,7 @@ bool CombatInventoryItemMagicT::CheckShouldEquip_CombatInventoryItemStaff_Combat
 
 // sub_14083e9b0  name: CombatInventoryItemMagicT<CombatInventoryItemStaff,CombatMagicCasterReanimate>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of NiRefObject; the LE vtable of the class has the same number of slots and this function there; 480 of 480 other sourced functions in this slot have the name)
 // sub_14083e9b0: calls sub_14082cd30(self); if (flags & 1) sub_1415a743c(self, 0x50); returns self.
-CombatInventoryItemMagicT* CombatInventoryItemMagicT::DeletingDtor_CombatInventoryItemStaff_CombatMagicCasterReanimate(char flags) {
+CombatInventoryItemMagicT* CombatInventoryItemMagicT::DeletingDtor_CombatInventoryItemStaff_CombatMagicCasterReanimate(unsigned int flags) {
     SKD_FN(14083e9b0);
     CII* self = (CII*)this;
     CombatInventoryItem_dtor_2cd30(self);
@@ -1231,7 +1231,7 @@ bool CombatInventoryItemMagicT::CheckShouldEquip_CombatInventoryItemMagic_Combat
 
 // sub_14083eef0  name: CombatInventoryItemMagicT<CombatInventoryItemMagic,CombatMagicCasterReanimate>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of NiRefObject; the LE vtable of the class has the same number of slots and this function there; 480 of 480 other sourced functions in this slot have the name)
 // sub_14083eef0: scalar deleting-dtor shape; base cleanup, optional sized free (0x50) when flag bit0 set, returns self.
-CombatInventoryItemMagicT* CombatInventoryItemMagicT::DeletingDtor_CombatInventoryItemMagic_CombatMagicCasterReanimate(char flags /* src: GUESS (low) */) {
+CombatInventoryItemMagicT* CombatInventoryItemMagicT::DeletingDtor_CombatInventoryItemMagic_CombatMagicCasterReanimate(unsigned int flags /* src: GUESS (low) */) {
     SKD_FN(14083eef0);
     CII* self /* src: GUESS (high) */ = (CII*)this;
     CombatInventoryItem_dtor_2cd30(self);
@@ -1298,7 +1298,7 @@ bool CombatInventoryItemMagicT::CheckShouldEquip_CombatInventoryItemScroll_Comba
 
 // sub_14083f2b0  name: CombatInventoryItemMagicT<CombatInventoryItemScroll,CombatMagicCasterTargetEffect>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of NiRefObject; the LE vtable of the class has the same number of slots and this function there; 480 of 480 other sourced functions in this slot have the name)
 // sub_14083f2b0: scalar deleting destructor for CII (dtor, then sized free of 0x50 bytes if flag bit0 set)
-CombatInventoryItemMagicT* CombatInventoryItemMagicT::DeletingDtor_CombatInventoryItemScroll_CombatMagicCasterTargetEffect(char flags /* src: GUESS (medium) */) {
+CombatInventoryItemMagicT* CombatInventoryItemMagicT::DeletingDtor_CombatInventoryItemScroll_CombatMagicCasterTargetEffect(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14083f2b0);
     CII* self /* src: GUESS (high) */ = (CII*)this;
     CombatInventoryItem_dtor_2cd30(self);
@@ -1361,7 +1361,7 @@ bool CombatInventoryItemMagicT::CheckShouldEquip_CombatInventoryItemPotion_Comba
 
 // sub_14083f640  name: CombatInventoryItemMagicT<CombatInventoryItemPotion,CombatMagicCasterTargetEffect>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of NiRefObject; the LE vtable of the class has the same number of slots and this function there; 480 of 480 other sourced functions in this slot have the name)
 // sub_14083f640: CII reset on self; if (flags & 1) sized-free self (size 0x50); return self.
-CombatInventoryItemMagicT* CombatInventoryItemMagicT::DeletingDtor_CombatInventoryItemPotion_CombatMagicCasterTargetEffect(char flags /* src: GUESS (medium) */) {
+CombatInventoryItemMagicT* CombatInventoryItemMagicT::DeletingDtor_CombatInventoryItemPotion_CombatMagicCasterTargetEffect(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14083f640);
     CII* self /* src: GUESS (high) */ = (CII*)this;
     CombatInventoryItem_dtor_2cd30(self);
@@ -1422,7 +1422,7 @@ bool CombatInventoryItemMagicT::CheckShouldEquip_CombatInventoryItemStaff_Combat
 }
 
 // sub_14083f930  name: CombatInventoryItemMagicT<CombatInventoryItemStaff,CombatMagicCasterTargetEffect>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of NiRefObject; the LE vtable of the class has the same number of slots and this function there; 480 of 480 other sourced functions in this slot have the name)
-CombatInventoryItemMagicT* CombatInventoryItemMagicT::DeletingDtor_CombatInventoryItemStaff_CombatMagicCasterTargetEffect(char flags /* src: GUESS (medium) */) {
+CombatInventoryItemMagicT* CombatInventoryItemMagicT::DeletingDtor_CombatInventoryItemStaff_CombatMagicCasterTargetEffect(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14083f930);
     CII* self /* src: GUESS (high) */ = (CII*)this;
     CombatInventoryItem_dtor_2cd30(self);
@@ -1608,7 +1608,7 @@ bool CombatInventoryItemMagicT::CheckShouldEquip_CombatInventoryItemPotion_Comba
 
 // sub_1408406e0  name: CombatInventoryItemMagicT<CombatInventoryItemPotion,CombatMagicCasterArmor>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of NiRefObject; the LE vtable of the class has the same number of slots and this function there; 480 of 480 other sourced functions in this slot have the name)
 // Scalar deleting destructor: run dtor sub_14082cd30; if (flags & 1) free 0x50-byte object; return self.
-CombatInventoryItemMagicT* CombatInventoryItemMagicT::DeletingDtor_CombatInventoryItemPotion_CombatMagicCasterArmor(char flags /* src: GUESS (high) */) {
+CombatInventoryItemMagicT* CombatInventoryItemMagicT::DeletingDtor_CombatInventoryItemPotion_CombatMagicCasterArmor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(1408406e0);
     CombatInventoryItem_dtor_2cd30((CII*)this);
     // bit 0 of flags requests the delete path; the object is 0x50 bytes
@@ -1721,7 +1721,7 @@ bool CombatInventoryItemMagicT::CheckShouldEquip_CombatInventoryItemShout_Combat
 
 // sub_140840c60  name: CombatInventoryItemMagicT<CombatInventoryItemShout,CombatMagicCasterArmor>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of NiRefObject; the LE vtable of the class has the same number of slots and this function there; 480 of 480 other sourced functions in this slot have the name)
 // sub_140840c60: teardown wrapper; calls base dtor, conditionally frees 0x50-byte object (scalar deleting dtor), returns this.
-CombatInventoryItemMagicT* CombatInventoryItemMagicT::DeletingDtor_CombatInventoryItemShout_CombatMagicCasterArmor(char freeFlags /* src: GUESS (medium) */) {
+CombatInventoryItemMagicT* CombatInventoryItemMagicT::DeletingDtor_CombatInventoryItemShout_CombatMagicCasterArmor(unsigned int freeFlags /* src: GUESS (medium) */) {
     SKD_FN(140840c60);
     CombatInventoryItem_dtor_2cd30((CII*)this);
     // bit 0 set: the caller wants this object freed after the base dtor runs
@@ -1789,7 +1789,7 @@ bool CombatInventoryItemMagicT::CheckShouldEquip_CombatInventoryItemMagic_Combat
 
 // sub_140840f70  name: CombatInventoryItemMagicT<CombatInventoryItemMagic,CombatMagicCasterArmor>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of NiRefObject; the LE vtable of the class has the same number of slots and this function there; 480 of 480 other sourced functions in this slot have the name)
 // sub_140840f70: scalar deleting dtor wrapper for CII (runs dtor body, optionally frees 0x50-byte block, returns self)
-CombatInventoryItemMagicT* CombatInventoryItemMagicT::DeletingDtor_CombatInventoryItemMagic_CombatMagicCasterArmor(char flags) {
+CombatInventoryItemMagicT* CombatInventoryItemMagicT::DeletingDtor_CombatInventoryItemMagic_CombatMagicCasterArmor(unsigned int flags) {
     SKD_FN(140840f70);
     CombatInventoryItem_dtor_2cd30((CII*)this);
     if (flags & 1)
@@ -1834,7 +1834,7 @@ bool CombatInventoryItemMagicT::CheckShouldEquip_CombatInventoryItemScroll_Comba
 
 // sub_140841260  name: CombatInventoryItemMagicT<CombatInventoryItemScroll,CombatMagicCasterBoundItem>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of NiRefObject; the LE vtable of the class has the same number of slots and this function there; 480 of 480 other sourced functions in this slot have the name)
 // sub_140841260: run CII init on a1; if (a2 & 1), release a1 with size 0x50; return a1.
-unsigned long long* CombatInventoryItemMagicT::DeletingDtor_CombatInventoryItemScroll_CombatMagicCasterBoundItem(char freeFlag /* src: GUESS (medium) */) {
+unsigned long long* CombatInventoryItemMagicT::DeletingDtor_CombatInventoryItemScroll_CombatMagicCasterBoundItem(unsigned int freeFlag /* src: GUESS (medium) */) {
     SKD_FN(140841260);
     CombatInventoryItem_dtor_2cd30((CII*)this);  // src: GUESS (low)
     // bit 0 of the flag requests freeing the 0x50-byte block
@@ -1896,7 +1896,7 @@ bool CombatInventoryItemMagicT::CheckShouldEquip_CombatInventoryItemPotion_Comba
 
 // sub_140841470  name: CombatInventoryItemMagicT<CombatInventoryItemPotion,CombatMagicCasterBoundItem>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of NiRefObject; the LE vtable of the class has the same number of slots and this function there; 480 of 480 other sourced functions in this slot have the name)
 // sub_140841470: deleting-dtor style wrapper; dtor body, then optional free of 0x50-byte object, returns self
-CombatInventoryItemMagicT* CombatInventoryItemMagicT::DeletingDtor_CombatInventoryItemPotion_CombatMagicCasterBoundItem(unsigned char freeMemory /* src: GUESS (medium) */) {
+CombatInventoryItemMagicT* CombatInventoryItemMagicT::DeletingDtor_CombatInventoryItemPotion_CombatMagicCasterBoundItem(unsigned int freeMemory /* src: GUESS (medium) */) {
     SKD_FN(140841470);
     CII* self /* src: GUESS (medium) */ = (CII*)this;
     CombatInventoryItem_dtor_2cd30(self);
@@ -1953,7 +1953,7 @@ bool CombatInventoryItemMagicT::CheckShouldEquip_CombatInventoryItemStaff_Combat
 }
 
 // sub_140841750  name: CombatInventoryItemMagicT<CombatInventoryItemStaff,CombatMagicCasterBoundItem>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of NiRefObject; the LE vtable of the class has the same number of slots and this function there; 480 of 480 other sourced functions in this slot have the name)
-CombatInventoryItemMagicT* CombatInventoryItemMagicT::DeletingDtor_CombatInventoryItemStaff_CombatMagicCasterBoundItem(char freeOnDestroy /* src: GUESS (medium) */) {
+CombatInventoryItemMagicT* CombatInventoryItemMagicT::DeletingDtor_CombatInventoryItemStaff_CombatMagicCasterBoundItem(unsigned int freeOnDestroy /* src: GUESS (medium) */) {
     SKD_FN(140841750);
     CII* self /* src: GUESS (high) */ = (CII*)this;
     CombatInventoryItem_dtor_2cd30(self);
@@ -2008,7 +2008,7 @@ bool CombatInventoryItemMagicT::CheckShouldEquip_CombatInventoryItemShout_Combat
 
 // sub_1408419f0  name: CombatInventoryItemMagicT<CombatInventoryItemShout,CombatMagicCasterBoundItem>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of NiRefObject; the LE vtable of the class has the same number of slots and this function there; 480 of 480 other sourced functions in this slot have the name)
 // sub_1408419f0: scalar deleting destructor wrapper (dtor, then sized free of 0x50 bytes when flags&1).
-CombatInventoryItemMagicT* CombatInventoryItemMagicT::DeletingDtor_CombatInventoryItemShout_CombatMagicCasterBoundItem(char flags /* src: GUESS (medium) */) {
+CombatInventoryItemMagicT* CombatInventoryItemMagicT::DeletingDtor_CombatInventoryItemShout_CombatMagicCasterBoundItem(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1408419f0);
     CII* self /* src: GUESS (high) */ = (CII*)this;
     CombatInventoryItem_dtor_2cd30(self);
@@ -2118,7 +2118,7 @@ bool CombatInventoryItemMagicT::CheckShouldEquip_CombatInventoryItemScroll_Comba
 }
 
 // sub_140842010  name: CombatInventoryItemMagicT<CombatInventoryItemScroll,CombatMagicCasterInvisibility>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of NiRefObject; the LE vtable of the class has the same number of slots and this function there; 480 of 480 other sourced functions in this slot have the name)
-CombatInventoryItemMagicT* CombatInventoryItemMagicT::DeletingDtor_CombatInventoryItemScroll_CombatMagicCasterInvisibility(char flags /* src: GUESS (medium) */) {
+CombatInventoryItemMagicT* CombatInventoryItemMagicT::DeletingDtor_CombatInventoryItemScroll_CombatMagicCasterInvisibility(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140842010);
     CombatInventoryItem_dtor_2cd30((CII*)this);
     // bit 0 of flags requests freeing the 0x50-byte object
@@ -2177,7 +2177,7 @@ bool CombatInventoryItemMagicT::CheckShouldEquip_CombatInventoryItemPotion_Comba
 }
 
 // sub_1408422b0  name: CombatInventoryItemMagicT<CombatInventoryItemPotion,CombatMagicCasterInvisibility>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of NiRefObject; the LE vtable of the class has the same number of slots and this function there; 480 of 480 other sourced functions in this slot have the name)
-CombatInventoryItemMagicT* CombatInventoryItemMagicT::DeletingDtor_CombatInventoryItemPotion_CombatMagicCasterInvisibility(char flags /* src: GUESS (medium) */) {
+CombatInventoryItemMagicT* CombatInventoryItemMagicT::DeletingDtor_CombatInventoryItemPotion_CombatMagicCasterInvisibility(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1408422b0);
     CII* self /* src: GUESS (high) */ = (CII*)this;
     CombatInventoryItem_dtor_2cd30(self);
@@ -2292,7 +2292,7 @@ bool CombatInventoryItemMagicT::CheckShouldEquip_CombatInventoryItemShout_Combat
 }
 
 // sub_140842830  name: CombatInventoryItemMagicT<CombatInventoryItemShout,CombatMagicCasterInvisibility>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of NiRefObject; the LE vtable of the class has the same number of slots and this function there; 480 of 480 other sourced functions in this slot have the name)
-CombatInventoryItemMagicT* CombatInventoryItemMagicT::DeletingDtor_CombatInventoryItemShout_CombatMagicCasterInvisibility(char flags /* src: GUESS (low) */) {
+CombatInventoryItemMagicT* CombatInventoryItemMagicT::DeletingDtor_CombatInventoryItemShout_CombatMagicCasterInvisibility(unsigned int flags /* src: GUESS (low) */) {
     SKD_FN(140842830);
     CII* self /* src: GUESS (medium) */ = (CII*)this;
     CombatInventoryItem_dtor_2cd30(self);
@@ -2351,7 +2351,7 @@ bool CombatInventoryItemMagicT::CheckShouldEquip_CombatInventoryItemMagic_Combat
 
 // sub_140842b40  name: CombatInventoryItemMagicT<CombatInventoryItemMagic,CombatMagicCasterInvisibility>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of NiRefObject; the LE vtable of the class has the same number of slots and this function there; 480 of 480 other sourced functions in this slot have the name)
 // sub_140842b40: CII teardown helper; calls sub_14082cd30(self), then if (flags & 1) releases self with size 0x50; returns self.
-CombatInventoryItemMagicT* CombatInventoryItemMagicT::DeletingDtor_CombatInventoryItemMagic_CombatMagicCasterInvisibility(char flags /* src: GUESS (medium) */) {
+CombatInventoryItemMagicT* CombatInventoryItemMagicT::DeletingDtor_CombatInventoryItemMagic_CombatMagicCasterInvisibility(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140842b40);
     CII* self /* src: GUESS (high) */ = (CII*)this;
     CombatInventoryItem_dtor_2cd30(self);
@@ -2410,7 +2410,7 @@ bool CombatInventoryItemMagicT::CheckShouldEquip_CombatInventoryItemScroll_Comba
 
 // sub_140842dd0  name: CombatInventoryItemMagicT<CombatInventoryItemScroll,CombatMagicCasterLight>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of NiRefObject; the LE vtable of the class has the same number of slots and this function there; 480 of 480 other sourced functions in this slot have the name)
 // sub_140842dd0: scalar deleting-dtor thunk (dtor, then sized delete of 0x50 bytes if flag bit0), returns this
-CombatInventoryItemMagicT* CombatInventoryItemMagicT::DeletingDtor_CombatInventoryItemScroll_CombatMagicCasterLight(char flags /* src: GUESS (medium) */) {
+CombatInventoryItemMagicT* CombatInventoryItemMagicT::DeletingDtor_CombatInventoryItemScroll_CombatMagicCasterLight(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140842dd0);
     CII* self /* src: GUESS (high) */ = (CII*)this;
     CombatInventoryItem_dtor_2cd30(self);
@@ -2526,7 +2526,7 @@ bool CombatInventoryItemMagicT::CheckShouldEquip_CombatInventoryItemStaff_Combat
 
 // sub_140843330  name: CombatInventoryItemMagicT<CombatInventoryItemStaff,CombatMagicCasterLight>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of NiRefObject; the LE vtable of the class has the same number of slots and this function there; 480 of 480 other sourced functions in this slot have the name)
 // Scalar deleting destructor: run dtor on this; if (flags & 1) free(this, 0x50); return this.
-CombatInventoryItemMagicT* CombatInventoryItemMagicT::DeletingDtor_CombatInventoryItemStaff_CombatMagicCasterLight(char flags /* src: GUESS (medium) */) {
+CombatInventoryItemMagicT* CombatInventoryItemMagicT::DeletingDtor_CombatInventoryItemStaff_CombatMagicCasterLight(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140843330);
     CII* self /* src: GUESS (high) */ = (CII*)this;
     CombatInventoryItem_dtor_2cd30(self);
@@ -2589,7 +2589,7 @@ bool CombatInventoryItemMagicT::CheckShouldEquip_CombatInventoryItemShout_Combat
 
 // sub_140843570  name: CombatInventoryItemMagicT<CombatInventoryItemShout,CombatMagicCasterLight>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of NiRefObject; the LE vtable of the class has the same number of slots and this function there; 480 of 480 other sourced functions in this slot have the name)
 // Scalar deleting destructor: base dtor, then sized delete (0x50) if flag bit 0 set; returns this.
-uint64_t* CombatInventoryItemMagicT::DeletingDtor_CombatInventoryItemShout_CombatMagicCasterLight(char deleteFlags /* src: GUESS (medium) */) {
+uint64_t* CombatInventoryItemMagicT::DeletingDtor_CombatInventoryItemShout_CombatMagicCasterLight(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(140843570);
     CombatInventoryItem_dtor_2cd30((CII*)this);
     if ((deleteFlags & 1) != 0)
@@ -2647,7 +2647,7 @@ bool CombatInventoryItemMagicT::CheckShouldEquip_CombatInventoryItemMagic_Combat
 }
 
 // sub_140843810  name: CombatInventoryItemMagicT<CombatInventoryItemMagic,CombatMagicCasterLight>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of NiRefObject; the LE vtable of the class has the same number of slots and this function there; 480 of 480 other sourced functions in this slot have the name)
-CombatInventoryItemMagicT* CombatInventoryItemMagicT::DeletingDtor_CombatInventoryItemMagic_CombatMagicCasterLight(char flags /* src: GUESS (medium) */) {
+CombatInventoryItemMagicT* CombatInventoryItemMagicT::DeletingDtor_CombatInventoryItemMagic_CombatMagicCasterLight(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140843810);
     CII* self /* src: GUESS (high) */ = (CII*)this;
     CombatInventoryItem_dtor_2cd30(self);
@@ -2709,7 +2709,7 @@ bool CombatInventoryItemMagicT::CheckShouldEquip_CombatInventoryItemScroll_Comba
 
 // sub_140843ab0  name: CombatInventoryItemMagicT<CombatInventoryItemScroll,CombatMagicCasterCloak>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of NiRefObject; the LE vtable of the class has the same number of slots and this function there; 480 of 480 other sourced functions in this slot have the name)
 // sub_140843ab0: CII scalar deleting dtor (dtor, then free 0x50-byte block if flag bit0 set); returns self.
-CombatInventoryItemMagicT* CombatInventoryItemMagicT::DeletingDtor_CombatInventoryItemScroll_CombatMagicCasterCloak(char flags /* src: GUESS (medium) */) {
+CombatInventoryItemMagicT* CombatInventoryItemMagicT::DeletingDtor_CombatInventoryItemScroll_CombatMagicCasterCloak(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140843ab0);
     CombatInventoryItem_dtor_2cd30((CII*)this);
     if (flags & 1)  // bit0 = "free storage" flag of scalar deleting dtor
@@ -2771,7 +2771,7 @@ bool CombatInventoryItemMagicT::CheckShouldEquip_CombatInventoryItemPotion_Comba
 
 // sub_140843dc0  name: CombatInventoryItemMagicT<CombatInventoryItemPotion,CombatMagicCasterCloak>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of NiRefObject; the LE vtable of the class has the same number of slots and this function there; 480 of 480 other sourced functions in this slot have the name)
 // sub_140843dc0: deleting-dtor style wrapper; runs sub_14082cd30(self), frees self (size 0x50) if flag bit0 set, returns self.
-CombatInventoryItemMagicT* CombatInventoryItemMagicT::DeletingDtor_CombatInventoryItemPotion_CombatMagicCasterCloak(char flags /* src: GUESS (medium) */) {
+CombatInventoryItemMagicT* CombatInventoryItemMagicT::DeletingDtor_CombatInventoryItemPotion_CombatMagicCasterCloak(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140843dc0);
     CII* self /* src: GUESS (high) */ = (CII*)this;
     CombatInventoryItem_dtor_2cd30(self);
@@ -2832,7 +2832,7 @@ bool CombatInventoryItemMagicT::CheckShouldEquip_CombatInventoryItemStaff_Combat
 
 // sub_140844060  name: CombatInventoryItemMagicT<CombatInventoryItemStaff,CombatMagicCasterCloak>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of NiRefObject; the LE vtable of the class has the same number of slots and this function there; 480 of 480 other sourced functions in this slot have the name)
 // sub_140844060: call base teardown on self; if (flags & 1) free self with size 0x50; return self.
-CombatInventoryItemMagicT* CombatInventoryItemMagicT::DeletingDtor_CombatInventoryItemStaff_CombatMagicCasterCloak(char flags) {
+CombatInventoryItemMagicT* CombatInventoryItemMagicT::DeletingDtor_CombatInventoryItemStaff_CombatMagicCasterCloak(unsigned int flags) {
     SKD_FN(140844060);
     CII* self = (CII*)this;
     CombatInventoryItem_dtor_2cd30(self);
@@ -2887,7 +2887,7 @@ bool CombatInventoryItemMagicT::CheckShouldEquip_CombatInventoryItemShout_Combat
 }
 
 // sub_140844340  name: CombatInventoryItemMagicT<CombatInventoryItemShout,CombatMagicCasterCloak>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of NiRefObject; the LE vtable of the class has the same number of slots and this function there; 480 of 480 other sourced functions in this slot have the name)
-CombatInventoryItemMagicT* CombatInventoryItemMagicT::DeletingDtor_CombatInventoryItemShout_CombatMagicCasterCloak(char flags /* src: GUESS (medium) */) {
+CombatInventoryItemMagicT* CombatInventoryItemMagicT::DeletingDtor_CombatInventoryItemShout_CombatMagicCasterCloak(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140844340);
     CII* self /* src: GUESS (high) */ = (CII*)this;
     CombatInventoryItem_dtor_2cd30(self);
@@ -3100,7 +3100,7 @@ bool CombatInventoryItemMagicT::CheckShouldEquip_CombatInventoryItemStaff_Combat
 
 // sub_140844e70  name: CombatInventoryItemMagicT<CombatInventoryItemStaff,CombatMagicCasterDisarm>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of NiRefObject; the LE vtable of the class has the same number of slots and this function there; 480 of 480 other sourced functions in this slot have the name)
 // sub_140844e70: run CII teardown on self; if (flags & 1), release it via sub_1415a743c(self, 0x50); return self.
-CombatInventoryItemMagicT* CombatInventoryItemMagicT::DeletingDtor_CombatInventoryItemStaff_CombatMagicCasterDisarm(char flags /* src: GUESS (medium) */) {
+CombatInventoryItemMagicT* CombatInventoryItemMagicT::DeletingDtor_CombatInventoryItemStaff_CombatMagicCasterDisarm(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140844e70);
     CombatInventoryItem_dtor_2cd30((CII*)this);
     // bit 0 requests freeing the object itself
@@ -3156,7 +3156,7 @@ bool CombatInventoryItemMagicT::CheckShouldEquip_CombatInventoryItemShout_Combat
 
 // sub_140845170  name: CombatInventoryItemMagicT<CombatInventoryItemShout,CombatMagicCasterDisarm>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of NiRefObject; the LE vtable of the class has the same number of slots and this function there; 480 of 480 other sourced functions in this slot have the name)
 // Scalar deleting-dtor thunk: base dtor, conditional sized free (0x50), returns this.
-CombatInventoryItemMagicT* CombatInventoryItemMagicT::DeletingDtor_CombatInventoryItemShout_CombatMagicCasterDisarm(char freeMemory /* src: GUESS (high) */) {
+CombatInventoryItemMagicT* CombatInventoryItemMagicT::DeletingDtor_CombatInventoryItemShout_CombatMagicCasterDisarm(unsigned int freeMemory /* src: GUESS (high) */) {
     SKD_FN(140845170);
     CII* self /* src: GUESS (high) */ = (CII*)this;
     CombatInventoryItem_dtor_2cd30(self);
@@ -3215,7 +3215,7 @@ bool CombatInventoryItemMagicT::CheckShouldEquip_CombatInventoryItemMagic_Combat
 
 // sub_1408453d0  name: CombatInventoryItemMagicT<CombatInventoryItemMagic,CombatMagicCasterDisarm>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of NiRefObject; the LE vtable of the class has the same number of slots and this function there; 480 of 480 other sourced functions in this slot have the name)
 // Scalar deleting dtor wrapper: run dtor (sub_14082cd30); if flag&1, free 0x50-byte block; return self.
-CombatInventoryItemMagicT* CombatInventoryItemMagicT::DeletingDtor_CombatInventoryItemMagic_CombatMagicCasterDisarm(char flags /* src: GUESS (high) */) {
+CombatInventoryItemMagicT* CombatInventoryItemMagicT::DeletingDtor_CombatInventoryItemMagic_CombatMagicCasterDisarm(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(1408453d0);
     CII* self /* src: GUESS (high) */ = (CII*)this;
     CombatInventoryItem_dtor_2cd30(self);
@@ -3276,7 +3276,7 @@ bool CombatInventoryItemMagicT::CheckShouldEquip_CombatInventoryItemScroll_Comba
 
 // sub_140845630  name: CombatInventoryItemMagicT<CombatInventoryItemScroll,CombatMagicCasterStagger>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of NiRefObject; the LE vtable of the class has the same number of slots and this function there; 480 of 480 other sourced functions in this slot have the name)
 // Deleting-dtor style wrapper: run base teardown on self, free 0x50-byte object if (flags & 1), return self.
-CombatInventoryItemMagicT* CombatInventoryItemMagicT::DeletingDtor_CombatInventoryItemScroll_CombatMagicCasterStagger(char flags /* src: GUESS (medium) */) {
+CombatInventoryItemMagicT* CombatInventoryItemMagicT::DeletingDtor_CombatInventoryItemScroll_CombatMagicCasterStagger(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140845630);
     CII* self /* src: GUESS (high) */ = (CII*)this;
     CombatInventoryItem_dtor_2cd30(self);
@@ -3387,7 +3387,7 @@ bool CombatInventoryItemMagicT::CheckShouldEquip_CombatInventoryItemStaff_Combat
 
 // sub_140845b10  name: CombatInventoryItemMagicT<CombatInventoryItemStaff,CombatMagicCasterStagger>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of NiRefObject; the LE vtable of the class has the same number of slots and this function there; 480 of 480 other sourced functions in this slot have the name)
 // sub_140845b10: CII deleting destructor; runs dtor, then frees 0x50-byte block if flag bit0 set; returns this.
-CombatInventoryItemMagicT* CombatInventoryItemMagicT::DeletingDtor_CombatInventoryItemStaff_CombatMagicCasterStagger(char flag) {
+CombatInventoryItemMagicT* CombatInventoryItemMagicT::DeletingDtor_CombatInventoryItemStaff_CombatMagicCasterStagger(unsigned int flag) {
     SKD_FN(140845b10);
     CombatInventoryItem_dtor_2cd30((CII*)this);
     if ((flag & 1) != 0)
@@ -3437,7 +3437,7 @@ void* CombatInventoryItemMagicT::Clone_CombatInventoryItemShout_CombatMagicCaste
 
 // sub_140845de0  name: CombatInventoryItemMagicT<CombatInventoryItemShout,CombatMagicCasterStagger>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of NiRefObject; the LE vtable of the class has the same number of slots and this function there; 480 of 480 other sourced functions in this slot have the name)
 // sub_140845de0: CII-style scalar deleting destructor thunk (dtor body, then sized free of 0x50 bytes if flags&1), returns self.
-CombatInventoryItemMagicT* CombatInventoryItemMagicT::DeletingDtor_CombatInventoryItemShout_CombatMagicCasterStagger(char flags) {
+CombatInventoryItemMagicT* CombatInventoryItemMagicT::DeletingDtor_CombatInventoryItemShout_CombatMagicCasterStagger(unsigned int flags) {
     SKD_FN(140845de0);
     CombatInventoryItem_dtor_2cd30((CII*)this);
     if ((flags & 1) != 0)
@@ -3566,7 +3566,7 @@ bool CombatInventoryItemMagicT::CheckShouldEquip_CombatInventoryItemScroll_Comba
 
 // sub_140846390  name: CombatInventoryItemMagicT<CombatInventoryItemScroll,CombatMagicCasterSummon>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of NiRefObject; the LE vtable of the class has the same number of slots and this function there; 480 of 480 other sourced functions in this slot have the name)
 // sub_140846390: deleting-dtor style wrapper; runs sub_14082cd30(this), frees 0x50-byte block if (flags&1), returns this.
-CombatInventoryItemMagicT* CombatInventoryItemMagicT::DeletingDtor_CombatInventoryItemScroll_CombatMagicCasterSummon(char flags /* src: GUESS (medium) */) {
+CombatInventoryItemMagicT* CombatInventoryItemMagicT::DeletingDtor_CombatInventoryItemScroll_CombatMagicCasterSummon(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140846390);
     CII* self /* src: GUESS (high) */ = (CII*)this;
     CombatInventoryItem_dtor_2cd30(self);
@@ -3705,7 +3705,7 @@ bool CombatInventoryItemMagicT::CheckShouldEquip_CombatInventoryItemShout_Combat
 
 // sub_140846bb0  name: CombatInventoryItemMagicT<CombatInventoryItemShout,CombatMagicCasterSummon>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of NiRefObject; the LE vtable of the class has the same number of slots and this function there; 480 of 480 other sourced functions in this slot have the name)
 // Deleting destructor for a 0x50-byte object: runs dtor, optionally frees, returns this.
-CombatInventoryItemMagicT* CombatInventoryItemMagicT::DeletingDtor_CombatInventoryItemShout_CombatMagicCasterSummon(char flags /* src: GUESS (medium) */) {
+CombatInventoryItemMagicT* CombatInventoryItemMagicT::DeletingDtor_CombatInventoryItemShout_CombatMagicCasterSummon(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140846bb0);
     CII* self /* src: GUESS (high) */ = (CII*)this;
     CombatInventoryItem_dtor_2cd30(self);
@@ -3769,7 +3769,7 @@ bool CombatInventoryItemMagicT::CheckShouldEquip_CombatInventoryItemMagic_Combat
 }
 
 // sub_140846ec0  name: CombatInventoryItemMagicT<CombatInventoryItemMagic,CombatMagicCasterSummon>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of NiRefObject; the LE vtable of the class has the same number of slots and this function there; 480 of 480 other sourced functions in this slot have the name)
-CombatInventoryItemMagicT* CombatInventoryItemMagicT::DeletingDtor_CombatInventoryItemMagic_CombatMagicCasterSummon(unsigned char flags /* src: GUESS (medium) */) {
+CombatInventoryItemMagicT* CombatInventoryItemMagicT::DeletingDtor_CombatInventoryItemMagic_CombatMagicCasterSummon(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140846ec0);
     CII* self /* src: GUESS (high) */ = (CII*)this;
     CombatInventoryItem_dtor_2cd30(self);
@@ -3846,7 +3846,7 @@ long long CombatInventoryItemMagicT::Unequip_CombatInventoryItemScroll(CombatCon
 
 // sub_140847200  name: CombatInventoryItemMagicT<CombatInventoryItemScroll,CombatMagicCasterRestore>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of NiRefObject; the LE vtable of the class has the same number of slots and this function there; 480 of 480 other sourced functions in this slot have the name)
 // sub_140847200: scalar deleting destructor for a 0x50-byte object (dtor, then free if flag bit 0 set)
-CombatInventoryItemMagicT* CombatInventoryItemMagicT::DeletingDtor_CombatInventoryItemScroll_CombatMagicCasterRestore(char freeFlags /* src: GUESS (medium) */) {
+CombatInventoryItemMagicT* CombatInventoryItemMagicT::DeletingDtor_CombatInventoryItemScroll_CombatMagicCasterRestore(unsigned int freeFlags /* src: GUESS (medium) */) {
     SKD_FN(140847200);
     CombatInventoryItem_dtor_2cd30((CII*)this);
     if (freeFlags & 1)
@@ -4054,7 +4054,7 @@ long long CombatInventoryItemMagicT::Unequip_CombatInventoryItemShout(CombatCont
 
 // sub_1408479c0  name: CombatInventoryItemMagicT<CombatInventoryItemShout,CombatMagicCasterRestore>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of NiRefObject; the LE vtable of the class has the same number of slots and this function there; 480 of 480 other sourced functions in this slot have the name)
 // sub_1408479c0: call CII teardown on self; if (flags & 1) free self (size 0x50); return self.
-CombatInventoryItemMagicT* CombatInventoryItemMagicT::DeletingDtor_CombatInventoryItemShout_CombatMagicCasterRestore(char flags) {
+CombatInventoryItemMagicT* CombatInventoryItemMagicT::DeletingDtor_CombatInventoryItemShout_CombatMagicCasterRestore(unsigned int flags) {
     SKD_FN(1408479c0);
     CombatInventoryItem_dtor_2cd30((CII*)this);
     if ((flags & 1) != 0)
@@ -4189,7 +4189,7 @@ bool CombatInventoryItemMagicT::CheckShouldEquip_CombatInventoryItemScroll_Comba
 }
 
 // sub_140847f70  name: CombatInventoryItemMagicT<CombatInventoryItemScroll,CombatMagicCasterWard>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of NiRefObject; the LE vtable of the class has the same number of slots and this function there; 480 of 480 other sourced functions in this slot have the name)
-CombatInventoryItemMagicT* CombatInventoryItemMagicT::DeletingDtor_CombatInventoryItemScroll_CombatMagicCasterWard(char flags /* src: GUESS (medium) */) {
+CombatInventoryItemMagicT* CombatInventoryItemMagicT::DeletingDtor_CombatInventoryItemScroll_CombatMagicCasterWard(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140847f70);
     CII* self /* src: GUESS (high) */ = (CII*)this;
     CombatInventoryItem_dtor_2cd30(self);
@@ -4248,7 +4248,7 @@ bool CombatInventoryItemMagicT::CheckShouldEquip_CombatInventoryItemPotion_Comba
 
 // sub_140848280  name: CombatInventoryItemMagicT<CombatInventoryItemPotion,CombatMagicCasterWard>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of NiRefObject; the LE vtable of the class has the same number of slots and this function there; 480 of 480 other sourced functions in this slot have the name)
 // Scalar deleting destructor: run dtor sub_14082cd30; if (flags & 1) free 0x50-byte object via sub_1415a743c; return this.
-CombatInventoryItemMagicT* CombatInventoryItemMagicT::DeletingDtor_CombatInventoryItemPotion_CombatMagicCasterWard(char flags /* src: GUESS (medium) */) {
+CombatInventoryItemMagicT* CombatInventoryItemMagicT::DeletingDtor_CombatInventoryItemPotion_CombatMagicCasterWard(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140848280);
     CII* self /* src: GUESS (high) */ = (CII*)this;
     CombatInventoryItem_dtor_2cd30(self);
@@ -4313,7 +4313,7 @@ bool CombatInventoryItemMagicT::CheckShouldEquip_CombatInventoryItemStaff_Combat
 
 // sub_1408484f0  name: CombatInventoryItemMagicT<CombatInventoryItemStaff,CombatMagicCasterWard>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of NiRefObject; the LE vtable of the class has the same number of slots and this function there; 480 of 480 other sourced functions in this slot have the name)
 // sub_1408484f0: calls sub_14082cd30(self); if (flags & 1) sub_1415a743c(self, 0x50) (sized free); returns self.
-CombatInventoryItemMagicT* CombatInventoryItemMagicT::DeletingDtor_CombatInventoryItemStaff_CombatMagicCasterWard(char freeFlags /* src: GUESS (medium) */) {
+CombatInventoryItemMagicT* CombatInventoryItemMagicT::DeletingDtor_CombatInventoryItemStaff_CombatMagicCasterWard(unsigned int freeFlags /* src: GUESS (medium) */) {
     SKD_FN(1408484f0);
     CombatInventoryItem_dtor_2cd30((CII*)this);
     if ((freeFlags & 1) != 0)
@@ -4378,7 +4378,7 @@ bool CombatInventoryItemMagicT::CheckShouldEquip_CombatInventoryItemShout_Combat
 
 // sub_140848800  name: CombatInventoryItemMagicT<CombatInventoryItemShout,CombatMagicCasterWard>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of NiRefObject; the LE vtable of the class has the same number of slots and this function there; 480 of 480 other sourced functions in this slot have the name)
 // sub_140848800: calls sub_14082cd30(self); if (flags & 1) sub_1415a743c(self, 0x50); returns self.
-CombatInventoryItemMagicT* CombatInventoryItemMagicT::DeletingDtor_CombatInventoryItemShout_CombatMagicCasterWard(unsigned char flags /* src: GUESS (medium) */) {
+CombatInventoryItemMagicT* CombatInventoryItemMagicT::DeletingDtor_CombatInventoryItemShout_CombatMagicCasterWard(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140848800);
     CII* self /* src: GUESS (high) */ = (CII*)this;
     CombatInventoryItem_dtor_2cd30(self);
@@ -4462,7 +4462,7 @@ bool CombatInventoryItemMagicT::CheckShouldEquip_CombatInventoryItemScroll_Comba
 
 // sub_140848d80  name: CombatInventoryItemMagicT<CombatInventoryItemScroll,CombatMagicCasterOffensive>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of NiRefObject; the LE vtable of the class has the same number of slots and this function there; 480 of 480 other sourced functions in this slot have the name)
 // sub_140848d80: call CII teardown on self; if flags&1, release self (size 0x50); return self.
-CombatInventoryItemMagicT* CombatInventoryItemMagicT::DeletingDtor_CombatInventoryItemScroll_CombatMagicCasterOffensive(char flags /* src: GUESS (medium) */) {
+CombatInventoryItemMagicT* CombatInventoryItemMagicT::DeletingDtor_CombatInventoryItemScroll_CombatMagicCasterOffensive(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140848d80);
     CombatInventoryItem_dtor_2cd30((CII*)this);
     if ((flags & 1) != 0)
@@ -4521,7 +4521,7 @@ bool CombatInventoryItemMagicT::CheckShouldEquip_CombatInventoryItemPotion_Comba
 
 // sub_140849060  name: CombatInventoryItemMagicT<CombatInventoryItemPotion,CombatMagicCasterOffensive>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of NiRefObject; the LE vtable of the class has the same number of slots and this function there; 480 of 480 other sourced functions in this slot have the name)
 // sub_140849060: run CII teardown on a1; if (a2&1) sized-free a1 (0x50 bytes); return a1.
-CombatInventoryItemMagicT* CombatInventoryItemMagicT::DeletingDtor_CombatInventoryItemPotion_CombatMagicCasterOffensive(char shouldFree /* src: GUESS (high) */) {
+CombatInventoryItemMagicT* CombatInventoryItemMagicT::DeletingDtor_CombatInventoryItemPotion_CombatMagicCasterOffensive(unsigned int shouldFree /* src: GUESS (high) */) {
     SKD_FN(140849060);
     CombatInventoryItem_dtor_2cd30((CII*)this);  // src: GUESS (low)
     if (shouldFree & 1)
@@ -4583,7 +4583,7 @@ bool CombatInventoryItemMagicT::CheckShouldEquip_CombatInventoryItemStaff_Combat
 
 // sub_1408492a0  name: CombatInventoryItemMagicT<CombatInventoryItemStaff,CombatMagicCasterOffensive>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of NiRefObject; the LE vtable of the class has the same number of slots and this function there; 480 of 480 other sourced functions in this slot have the name)
 // sub_1408492a0: deleting-dtor wrapper; runs CII dtor, frees 0x50-byte block if flag bit0 set, returns self.
-CombatInventoryItemMagicT* CombatInventoryItemMagicT::DeletingDtor_CombatInventoryItemStaff_CombatMagicCasterOffensive(char flags /* src: GUESS (medium) */) {
+CombatInventoryItemMagicT* CombatInventoryItemMagicT::DeletingDtor_CombatInventoryItemStaff_CombatMagicCasterOffensive(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1408492a0);
     CII* self /* src: GUESS (high) */ = (CII*)this;
     CombatInventoryItem_dtor_2cd30(self);
@@ -4641,7 +4641,7 @@ void* CombatInventoryItemMagicT::Clone_CombatInventoryItemShout_CombatMagicCaste
 
 // sub_140849580  name: CombatInventoryItemMagicT<CombatInventoryItemShout,CombatMagicCasterOffensive>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of NiRefObject; the LE vtable of the class has the same number of slots and this function there; 480 of 480 other sourced functions in this slot have the name)
 // Scalar deleting destructor: runs dtor sub_14082cd30; if (flags & 1) frees 0x50-byte block; returns this.
-CombatInventoryItemMagicT* CombatInventoryItemMagicT::DeletingDtor_CombatInventoryItemShout_CombatMagicCasterOffensive(char flags /* src: GUESS (high) */) {
+CombatInventoryItemMagicT* CombatInventoryItemMagicT::DeletingDtor_CombatInventoryItemShout_CombatMagicCasterOffensive(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(140849580);
     CombatInventoryItem_dtor_2cd30((CII*)this);
     if ((flags & 1) != 0)
@@ -4697,7 +4697,7 @@ bool CombatInventoryItemMagicT::CheckShouldEquip_CombatInventoryItemMagic_Combat
 
 // sub_1408497f0  name: CombatInventoryItemMagicT<CombatInventoryItemMagic,CombatMagicCasterOffensive>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of NiRefObject; the LE vtable of the class has the same number of slots and this function there; 480 of 480 other sourced functions in this slot have the name)
 // sub_1408497f0: CII-style wrapper; calls sub_14082cd30(self), then if (flag&1) sub_1415a743c(self, 0x50) (sized free), returns self.
-CombatInventoryItemMagicT* CombatInventoryItemMagicT::DeletingDtor_CombatInventoryItemMagic_CombatMagicCasterOffensive(char flags /* src: GUESS (medium) */) {
+CombatInventoryItemMagicT* CombatInventoryItemMagicT::DeletingDtor_CombatInventoryItemMagic_CombatMagicCasterOffensive(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1408497f0);
     CombatInventoryItem_dtor_2cd30((CII*)this);
     // bit 0 requests freeing this with its 0x50-byte size

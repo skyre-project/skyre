@@ -50,7 +50,7 @@ struct Journal_SystemTab : public JournalTab, public BSTEventSinkT<BSSaveDataEve
     SKD_METHOD void Destruct();                         // sub_1409a5e10
     SKD_METHOD BSEventNotifyControl sub_1409a7b20(unsigned char* eventType /* src: GUESS (medium) */); // sub_1409a7b20
     SKD_METHOD BSEventNotifyControl ProcessEvent();     // sub_1409a7b60
-    SKD_METHOD Journal_SystemTab* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_1409a7f90
+    SKD_METHOD Journal_SystemTab* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1409a7f90
     static SKD_METHOD void BackOutFromLoadGame();       // sub_1409a77c0
     SKD_METHOD BSEventNotifyControl ProcessEvent_1409a78d0(void* a2__p); // sub_1409a78d0
     SKD_METHOD BSEventNotifyControl ProcessEvent_1409a7a90(void* ref__p); // sub_1409a7a90

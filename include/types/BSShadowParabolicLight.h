@@ -63,7 +63,7 @@ struct BSShadowParabolicLight : public BSShadowLight {
     SKD_METHOD void* Construct(unsigned char extraMaps /* src: GUESS (medium) */);           // sub_141587f90
     SKD_METHOD unsigned int UpdateCamerasI(NiCamera* viewCamera);         // sub_141588590
     SKD_METHOD void Accumulate(unsigned int* globalShadowLightCount /* src: GUESS (high) */, int shadowMaskChannel /* src: GUESS (medium) */, NiAVObject* cullingScene);           // sub_1415888d0
-    SKD_METHOD BSShadowParabolicLight* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_141588dc0
+    SKD_METHOD BSShadowParabolicLight* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_141588dc0
 };
 
 static_assert(sizeof(BSShadowParabolicLight) == 0x560, "BSShadowParabolicLight layout");

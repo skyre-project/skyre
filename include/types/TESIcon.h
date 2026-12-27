@@ -36,7 +36,7 @@ struct TESIcon : public TESTexture {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD TESIcon* Construct();                    // sub_1401e85b0
-    SKD_METHOD TESIcon* DeletingDtor(char deleteFlags /* src: GUESS (high) */);       // sub_1401e85f0
+    SKD_METHOD TESIcon* DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */);       // sub_1401e85f0
 };
 
 static_assert(sizeof(TESIcon) == 0x10, "TESIcon layout");

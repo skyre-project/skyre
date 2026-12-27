@@ -35,7 +35,7 @@ struct IConvexOverlapImpl : public hkgpMesh__IConvexOverlap {
     // flat union member was: const IConvexOverlapImpl_vtbl* vtbl;          // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD IConvexOverlapImpl* DeletingDtor(char freeFlag /* src: GUESS (medium) */);       // sub_141151590
+    SKD_METHOD IConvexOverlapImpl* DeletingDtor(unsigned int freeFlag /* src: GUESS (medium) */);       // sub_141151590
     SKD_METHOD bool checkOverlap(Opaque_1411525b0_ctx* ctx /* src: GUESS (low) */, Opaque_1411525b0_ctxExtra* ctxExtra /* src: GUESS (low) */, float threshold /* src: GUESS (medium) */);      // sub_1411525b0
     SKD_METHOD float distance(Opaque_141153430_shapeA* shapeA /* src: GUESS (medium) */, Opaque_141153430_shapeB* shapeB /* src: GUESS (medium) */, bool skipFlag /* src: GUESS (low) */);           // sub_141153430
 };

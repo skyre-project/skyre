@@ -43,7 +43,7 @@ struct MovementHandlerAgentStrafing : public MovementHandlerAgent {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD MovementHandlerAgentStrafing* Construct(); // sub_14122ca70
     SKD_METHOD void UpdateSmallDelta(float** owner /* src: GUESS (medium) */);  // sub_14122cb80
-    SKD_METHOD MovementHandlerAgentStrafing* DeletingDtor(char freeSelf /* src: GUESS (medium) */);       // sub_14122cce0
+    SKD_METHOD MovementHandlerAgentStrafing* DeletingDtor(unsigned int freeSelf /* src: GUESS (medium) */);       // sub_14122cce0
     SKD_METHOD MovementHandlerAgentStrafing* Destruct_14122cccc(char a2); // sub_14122cccc
 };
 

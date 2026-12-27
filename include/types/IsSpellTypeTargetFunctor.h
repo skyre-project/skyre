@@ -34,7 +34,7 @@ struct IsSpellTypeTargetFunctor : public MagicTarget__ForEachActiveEffectVisitor
     unsigned char _pad_D[0x3];
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD IsSpellTypeTargetFunctor* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_1405d4950
+    SKD_METHOD IsSpellTypeTargetFunctor* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1405d4950
 };
 
 static_assert(sizeof(IsSpellTypeTargetFunctor) == 0x10, "IsSpellTypeTargetFunctor layout");

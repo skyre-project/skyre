@@ -374,7 +374,7 @@ char BSPathingLOSGridMap::Setup(Struct_1412010e0* refs /* src: GUESS (medium) */
 
 // sub_1412027a0  name: BSPathingLOSGridMap::`scalar deleting destructor'  // src: FO4_PDB (BSPathingLOSGridMap::`scalar deleting destructor', vtable sim 0.69)
 // BSPathingLOSGridMap scalar deleting destructor: vtable store, member teardown, optional free(this, 0x88).
-BSPathingLOSGridMap* BSPathingLOSGridMap::DeletingDtor(char flags /* src: GUESS (medium) */) {
+BSPathingLOSGridMap* BSPathingLOSGridMap::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1412027a0);
     // Install this class's vtable before tearing down members.
     (*(void**)this) = BSPathingLOSGridMap_vftable;

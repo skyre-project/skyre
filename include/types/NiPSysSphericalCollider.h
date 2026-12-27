@@ -127,7 +127,7 @@ struct NiPSysSphericalCollider : public NiPSysCollider {
     SKD_METHOD long long Update(float extraFloat /* src: GUESS (low) */, NiPSysData* particleData /* src: GUESS (medium) */, unsigned short index /* src: GUESS (medium) */, int* ctx /* src: GUESS (low) */, int ctxFlags /* src: GUESS (low) */, void* extra /* src: GUESS (low) */);            // sub_140fba870
     SKD_METHOD char UpdateCachedTransforms();           // sub_140fba980
     SKD_METHOD unsigned long long ProcessClone(char* kCloning /* name src: FO4_PDB */);     // sub_140fbad70
-    SKD_METHOD NiPSysSphericalCollider* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_140fbaf10
+    SKD_METHOD NiPSysSphericalCollider* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140fbaf10
     SKD_METHOD unsigned int CopyMembers(NiPSysSphericalCollider* pkDest /* name src: FO4_PDB */, __int64 kCloning /* name src: FO4_PDB */); // sub_140fba230
     static SKD_METHOD NiPSysSphericalCollider* CreateObject(); // sub_140fba400
     static SKD_METHOD void* Create();                   // sub_140fbae50

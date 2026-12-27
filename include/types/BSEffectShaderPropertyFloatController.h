@@ -137,7 +137,7 @@ struct BSEffectShaderPropertyFloatController : public NiFloatInterpController {
     SKD_METHOD BSEffectShaderPropertyFloatController* Construct();           // sub_14157bea0
     SKD_METHOD void Update(float* time /* src: GUESS (high) */);           // sub_14157bed0
     SKD_METHOD char InterpTargetIsCorrectType(void* source /* src: GUESS (medium) */); // sub_14157c0a0
-    SKD_METHOD BSEffectShaderPropertyFloatController* DeletingDtor(char freeMemory /* src: GUESS (medium) */);       // sub_14157c1d0
+    SKD_METHOD BSEffectShaderPropertyFloatController* DeletingDtor(unsigned int freeMemory /* src: GUESS (medium) */);       // sub_14157c1d0
     SKD_METHOD unsigned int CopyMembers(BSEffectShaderPropertyFloatController* pkDest /* name src: FO4_PDB */, char* kCloning /* name src: FO4_PDB */ /* src: GUESS (low) */); // sub_14157bc80
     static SKD_METHOD BSEffectShaderPropertyFloatController* CreateObject(); // sub_14157bdf0
     static SKD_METHOD BSEffectShaderPropertyFloatController* Create(); // sub_14157c120

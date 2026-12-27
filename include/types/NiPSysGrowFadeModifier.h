@@ -112,7 +112,7 @@ struct NiPSysGrowFadeModifier : public NiPSysModifier {
     SKD_METHOD NiPSysGrowFadeModifier* Construct_140fb1910(const char* name /* src: GUESS (medium) */, float growTime /* src: GUESS (medium) */, short growGeneration /* src: GUESS (medium) */, int fadeTimeBits /* src: GUESS (low) */, short fadeGeneration /* src: GUESS (medium) */, int baseScaleBits /* src: GUESS (low) */); // sub_140fb1910
     SKD_METHOD char Update(char* unused /* src: GUESS (low) */, char* particleData /* src: GUESS (medium) */);              // sub_140fb19b0
     SKD_METHOD NiPSysGrowFadeModifier* Construct_140fb1a90(); // sub_140fb1a90
-    SKD_METHOD NiPSysGrowFadeModifier* DeletingDtor(char flags);       // sub_140fb1b90
+    SKD_METHOD NiPSysGrowFadeModifier* DeletingDtor(unsigned int flags);       // sub_140fb1b90
     SKD_METHOD void* CreateClone_140fb1420(void* a2__p); // sub_140fb1420
     SKD_METHOD void CopyMembers_140fb1530(NiPSysGrowFadeModifier* pkDest /* name src: FO4_PDB */, NiCloningProcess* kCloning /* name src: FO4_PDB */); // sub_140fb1530
     static SKD_METHOD NiPSysGrowFadeModifier* CreateObject(); // sub_140fb1850

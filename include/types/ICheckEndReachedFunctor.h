@@ -29,7 +29,7 @@ struct ICheckEndReachedFunctor {
     // flat union member was: const ICheckEndReachedFunctor_vtbl* vtbl;     // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD ICheckEndReachedFunctor* DeletingDtor(char flags /* src: GUESS (medium) */);  // sub_1412456d0
+    SKD_METHOD ICheckEndReachedFunctor* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);  // sub_1412456d0
 };
 
 static_assert(sizeof(ICheckEndReachedFunctor) == 0x8, "ICheckEndReachedFunctor layout");

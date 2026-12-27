@@ -651,7 +651,7 @@ void bhkNiCollisionObject::UpdateWorldData(long long flagSource /* src: GUESS (l
 }
 
 // sub_14106ba20  name: bhkNiCollisionObject::~bhkNiCollisionObject  // src: COMMONLIB (vtable slot 0x0: ~bhkNiCollisionObject() override)
-bhkNiCollisionObject* bhkNiCollisionObject::DeletingDtor(char flags) {
+bhkNiCollisionObject* bhkNiCollisionObject::DeletingDtor(unsigned int flags) {
     SKD_FN(14106ba20);
     (*(void**)this) = bhkNiCollisionObject_vftable;
     --g_bhkNiCollisionObject_count;

@@ -515,7 +515,7 @@ int BGSProcedureEscortExecState::CleanUp(void** owner /* src: GUESS (low) */) {
 }
 
 // sub_140467d70  name: BGSProcedureEscortExecState::`scalar deleting destructor'  // src: LE_MAP (??_GBGSProcedureEscortExecState@@UAEPAXI@Z, matched by vtable slot 0x0 of BGSProcedureEscortExecState)
-BGSProcedureEscortExecState* BGSProcedureEscortExecState::DeletingDtor(char flags /* src: GUESS (high) */) {
+BGSProcedureEscortExecState* BGSProcedureEscortExecState::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(140467d70);
     (*(void**)this) = BGSProcedureEscortExecState_vftable;
     IAIWorldLocation* escortTarget = this->destination;  // src: GUESS (low)

@@ -18,7 +18,7 @@ extern "C" void sub_14018fe30(void* hdr);
 
 // sub_14017d220  name: ExtraMissingRefIDs::~ExtraMissingRefIDs  // src: COMMONLIB (vtable slot 0x0: ~ExtraMissingRefIDs() override)
 // BSExtraData scalar deleting-destructor body: reset fields, set vtable, optional sized free (0x28).
-ExtraMissingRefIDs* ExtraMissingRefIDs::DeletingDtor(char flags /* src: GUESS (medium) */) {
+ExtraMissingRefIDs* ExtraMissingRefIDs::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14017d220);
     // Release the owned buffer only when its capacity exceeds the inline limit.
     if (this->numIDs > 1u)

@@ -117,7 +117,7 @@ unsigned long long BGSNamedPackageData::LoadPackage_IPackageData(TESFile* reader
 
 // sub_14044d730  name: BGSNamedPackageData<IPackageData>::`scalar deleting destructor'  // src: LE_MAP (??_G?$BGSNamedPackageData@VIPackageData@@@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$BGSNamedPackageData@VIPackageData@@)
 // sub_14044d730: BGSNamedPackageData<IPackageData> dtor-deleting-style body; returns this.
-BGSNamedPackageData* BGSNamedPackageData::DeletingDtor_IPackageData(char flags /* src: GUESS (medium) */) {
+BGSNamedPackageData* BGSNamedPackageData::DeletingDtor_IPackageData(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14044d730);
     *(unsigned long long*)(((char*)this) + 8) &= ~3ULL;
     (*(void**)this) = BGSNamedPackageData_IPackageData_vftable;
@@ -250,7 +250,7 @@ unsigned long long BGSNamedPackageData::LoadPackage_IPackageDataAIWorldLocationH
 
 // sub_14044f2a0  name: BGSNamedPackageData<IPackageDataAIWorldLocationHandle>::`scalar deleting destructor'  // src: FO4_PDB (BGSNamedPackageData<IPackageDataAIWorldLocationHandle>::`scalar deleting destructor', vtable sim 0.69)
 // sub_14044f2a0: BGSNamedPackageData<IPackageDataAIWorldLocationHandle> ctor; optional delete (size 0x18) when flag bit0 set.
-BGSNamedPackageData* BGSNamedPackageData::DeletingDtor_IPackageDataAIWorldLocationHandle(char flags /* src: GUESS (medium) */) {
+BGSNamedPackageData* BGSNamedPackageData::DeletingDtor_IPackageDataAIWorldLocationHandle(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14044f2a0);
     // clear low tag bits of the BSFixedString at +0x10
     ((Struct_14044ec90_outer*)this)->unk10 &= 0xFFFFFFFFFFFFFFFCULL;

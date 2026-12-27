@@ -249,7 +249,7 @@ BSDecalPlacementVectorExtraData* BSDecalPlacementVectorExtraData::Construct(int 
 
 // sub_1410016e0  name: BSDecalPlacementVectorExtraData::`scalar deleting destructor'  // src: LE_MAP (??_GBSDecalPlacementVectorExtraData@@UAEPAXI@Z, matched by vtable slot 0x0 of BSDecalPlacementVectorExtraData; was: BSDecalPlacementVectorExtraData::~BSDecalPlacementVectorExtraData (src: FNV_XBOX_PDB))
 // Extra-data dtor (BSDecalPlacementVectorExtraData -> NiIntegerExtraData): clears owned slots/list, base dtor, optional delete.
-void* BSDecalPlacementVectorExtraData::DeletingDtor(char flags /* src: GUESS (medium) */) {
+void* BSDecalPlacementVectorExtraData::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1410016e0);
     BSDecalPlacementVectorExtraData* bytes = this;  // byte-offset view for the slot array at 0x28 (src: GUESS (low))
     (*(void**)this) = BSDecalPlacementVectorExtraData_vftable;

@@ -42,7 +42,7 @@ struct RcGuard {
 }
 
 // sub_140263640  name: BSLensFlareSpriteRenderData::`scalar deleting destructor'  // src: GUESS (confidence: high) (by vtable slot: slot 0x0 of NiRefObject; 480 of 480 other sourced functions in this slot have the name)
-BSLensFlareSpriteRenderData* BSLensFlareSpriteRenderData::DeletingDtor(char freeSelf /* src: GUESS (medium) */) {
+BSLensFlareSpriteRenderData* BSLensFlareSpriteRenderData::DeletingDtor(unsigned int freeSelf /* src: GUESS (medium) */) {
     SKD_FN(140263640);
     BSLensFlareSpriteRenderData* self /* src: GUESS (high) */ = this;
     NiRefObject* refObj = (NiRefObject*)self->loadedTexture;  // src: GUESS (medium) ref-counted member at +0x38

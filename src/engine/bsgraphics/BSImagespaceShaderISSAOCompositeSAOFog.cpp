@@ -43,7 +43,7 @@ BSImagespaceShaderISSAOCompositeSAOFog* BSImagespaceShaderISSAOCompositeSAOFog::
 
 // sub_141508f10  name: BSImagespaceShaderISSAOCompositeSAOFog::`scalar deleting destructor'  // src: GUESS (confidence: high) (by vtable slot: slot 0x0 of NiRefObject; 480 of 480 other sourced functions in this slot have the name)
 // Scalar deleting thunk: base teardown sub_1415647f0(this); if (flags&1) free(this, 0x1a8); return this.
-BSImagespaceShaderISSAOCompositeSAOFog* BSImagespaceShaderISSAOCompositeSAOFog::DeletingDtor(char flags /* src: GUESS (high) */) {
+BSImagespaceShaderISSAOCompositeSAOFog* BSImagespaceShaderISSAOCompositeSAOFog::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(141508f10);
     this->Destruct_1415647f0();
     if (flags & 1)

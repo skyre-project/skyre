@@ -85,7 +85,7 @@ struct MovementAgentActorAvoider : public MovementAgent {
     SKD_METHOD long long SaveGame(PathingStreamSaveGame* visitor /* src: GUESS (medium) */); // sub_14121e820
     SKD_METHOD unsigned int LoadGame(PathingStreamLoadGame* other /* src: GUESS (low) */);   // sub_14121e9a0
     SKD_METHOD bool IsActorOverlappingPath(float* point /* src: GUESS (medium) */); // sub_14121ef10
-    SKD_METHOD MovementAgentActorAvoider* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_14121f980
+    SKD_METHOD MovementAgentActorAvoider* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_14121f980
     SKD_METHOD MovementAgentActorAvoider* Destruct();           // sub_14121da40
     SKD_METHOD void UpdateAvoidActors(float deltaTime /* src: GUESS (medium) */);      // sub_14121ea00
 };

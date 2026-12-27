@@ -41,7 +41,7 @@ struct BSAnimNoteReceiver : public IBSAnimNoteReceiver {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void** Destruct();                       // sub_140220f10
     SKD_METHOD void Update(Struct_1402212d0* anim /* src: GUESS (low) */);      // sub_1402212d0
-    SKD_METHOD BSAnimNoteReceiver* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_140221470
+    SKD_METHOD BSAnimNoteReceiver* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140221470
 };
 
 static_assert(sizeof(BSAnimNoteReceiver) == 0x28, "BSAnimNoteReceiver layout");

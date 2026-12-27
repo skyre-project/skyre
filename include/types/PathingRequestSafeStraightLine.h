@@ -48,7 +48,7 @@ struct PathingRequestSafeStraightLine : public PathingRequestClosePoint {
     SKD_METHOD PathingRequestSafeStraightLine* Construct_1404f92a0(); // sub_1404f92a0
     SKD_METHOD PathingRequestSafeStraightLine* Construct_1404f92e0(PathingRequestSafeStraightLine* other /* src: GUESS (high) */); // sub_1404f92e0
     SKD_METHOD int GetType_1404f93a0();                 // sub_1404f93a0
-    SKD_METHOD PathingRequestSafeStraightLine* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_1404f9450
+    SKD_METHOD PathingRequestSafeStraightLine* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1404f9450
     static SKD_METHOD int GetClassType_1404f93e0();     // sub_1404f93e0
     SKD_METHOD void* sub_1404f9330(void* target /* src: GUESS (low) */); // sub_1404f9330
 };

@@ -31,7 +31,7 @@ struct ExitCartEndHandler : public IHandlerFunctor {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD char executeHandler(TESObjectREFR* ctx /* src: GUESS (low) */); // sub_1407cee10
-    SKD_METHOD ExitCartEndHandler* DeletingDtor(char deleteFlags /* src: GUESS (medium) */);       // sub_1407d3df0
+    SKD_METHOD ExitCartEndHandler* DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */);       // sub_1407d3df0
 };
 
 static_assert(sizeof(ExitCartEndHandler) == 0x10, "ExitCartEndHandler layout");

@@ -207,7 +207,7 @@ NiPSysGravityFieldModifier* NiPSysGravityFieldModifier::Construct_140fb0b70() {
 
 // sub_140fb0f30  name: NiPSysGravityFieldModifier::~NiPSysGravityFieldModifier  // src: FNV_XBOX_PDB (vtable slot 0x0 of NiPSysGravityFieldModifier, by order between named slots)
 // sub_140fb0f30: run base cleanup on this; if (flags & 1) release with size 0x68; return this.
-NiPSysGravityFieldModifier* NiPSysGravityFieldModifier::DeletingDtor(char flags) {
+NiPSysGravityFieldModifier* NiPSysGravityFieldModifier::DeletingDtor(unsigned int flags) {
     SKD_FN(140fb0f30);
     this->Destruct();
     if (flags & 1)

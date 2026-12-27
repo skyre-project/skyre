@@ -797,7 +797,7 @@ void BGSProcedureSitSleepExecState::ProcessActivate(void*** context) {
 }
 
 // sub_140487c10  name: BGSProcedureSitSleepExecState::`scalar deleting destructor'  // src: LE_MAP (??_GBGSProcedureSitSleepExecState@@UAEPAXI@Z, matched by vtable slot 0x0 of BGSProcedureSitSleepExecState)
-BGSProcedureSitSleepExecState* BGSProcedureSitSleepExecState::DeletingDtor(char flags /* src: GUESS (medium) */) {
+BGSProcedureSitSleepExecState* BGSProcedureSitSleepExecState::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140487c10);
     BGSProcedureActivateExecState* heldRef;  // src: GUESS (medium)
     u64* key;  // src: GUESS (medium)

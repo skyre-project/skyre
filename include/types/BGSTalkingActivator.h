@@ -150,7 +150,7 @@ struct BGSTalkingActivator : public TESObjectACTI {
     SKD_METHOD unsigned long long SaveGame(BGSSaveGameBuffer* apSaveGameBuffer /* name src: FO4_PDB */);           // sub_140267460
     SKD_METHOD TESObjectREFR* LoadGame(BGSLoadGameBuffer* apLoadGameBuffer /* name src: FO4_PDB */);           // sub_1402674b0
     SKD_METHOD long long Revert(BGSLoadGameBuffer* apLoadGameBuffer /* name src: FO4_PDB */);           // sub_140267530
-    SKD_METHOD BGSTalkingActivator* DeletingDtor(char deleteFlags /* src: GUESS (medium) */);       // sub_1402675e0
+    SKD_METHOD BGSTalkingActivator* DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */);       // sub_1402675e0
     SKD_METHOD void SetTempRef(void* a2__p);            // sub_140267410
     SKD_METHOD void SetObjectVoiceType_140267810(unsigned long long b); // sub_140267810
 };

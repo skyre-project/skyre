@@ -34,7 +34,7 @@ static_assert(sizeof(Struct_141082fb0_refObj) == 0x14, "Struct_141082fb0_refObj 
 
 // sub_1402f9560  name: bhkShape::~bhkShape  // src: COMMONLIB (vtable slot 0x0: ~bhkShape() override)
 // sub_1402f9560: calls sub_141082e30; if (a2 & 1) calls sub_1415a743c(a1, 0x28); returns a1.
-bhkShape* bhkShape::DeletingDtor_1402f9560(char a2) {
+bhkShape* bhkShape::DeletingDtor_1402f9560(unsigned int a2) {
     SKD_FN(1402f9560);
     bhkShape_dtor_82e30(this);
     if ((a2 & 1) != 0)

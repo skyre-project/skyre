@@ -48,7 +48,7 @@ BSImagespaceShaderWorldMap* BSImagespaceShaderWorldMap::Construct() {
 
 // sub_141509ad0  name: BSImagespaceShaderWorldMap::~BSImagespaceShaderWorldMap  // src: GUESS (confidence: medium) (calls base teardown, then conditionally frees 0x1a8-byte object when flags bit 0 set; scalar deletin)
 // sub_141509ad0: init helper via sub_1415647f0; if (flags & 1) sub_1415a743c(this, 0x1a8); returns this.
-BSImagespaceShaderWorldMap* BSImagespaceShaderWorldMap::DeletingDtor(char flags /* src: GUESS (high) (flags & 1 test in code) */) {
+BSImagespaceShaderWorldMap* BSImagespaceShaderWorldMap::DeletingDtor(unsigned int flags /* src: GUESS (high) (flags & 1 test in code) */) {
     SKD_FN(141509ad0);
     this->Destruct_1415647f0();
     if (flags & 1)

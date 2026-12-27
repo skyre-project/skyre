@@ -6,7 +6,7 @@ extern "C" void BSPointerListBase_dtor(void*, unsigned char);  // 1404aad90
 
 // sub_140408890  name: BSList<TriggerEntry::TriggerEvent *>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x0 of BSListBase<TriggerEntry::TriggerEvent *>; 1 of 1 other sourced functions in this slot have the name)
 // sub_140408890: calls sub_140408490(this); if (flags & 1) sub_1415a743c(this, 0x20); returns this.
-BSList* BSList::DeletingDtor_TriggerEvent(char flags /* src: GUESS (medium) */) {
+BSList* BSList::DeletingDtor_TriggerEvent(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140408890);
     this->Destruct_TriggerEvent();  // src: GUESS (low)
     if ((flags & 1) != 0)

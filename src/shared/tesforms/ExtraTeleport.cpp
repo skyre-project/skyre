@@ -11,7 +11,7 @@ extern "C" void DoorTeleportData_dtor(void*);  // 1401917c0
 
 // sub_14017dc50  name: ExtraTeleport::~ExtraTeleport  // src: COMMONLIB (vtable slot 0x0: ~ExtraTeleport() override)
 // sub_14017dc50: call sub_140181060, conditionally call sub_1415a743c(a1, 0x18) when a2 bit0 set, return a1
-long long ExtraTeleport::DeletingDtor(char deleteFlags /* src: GUESS (medium) */) {
+long long ExtraTeleport::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(14017dc50);
     ExtraTeleport* self /* src: GUESS (medium) */ = this;
     self->Destruct();  // src: GUESS (low)

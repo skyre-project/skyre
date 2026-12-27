@@ -38,7 +38,7 @@ struct JumpHandler : public PlayerInputHandler {
     // flat union member was: const JumpHandler_vtbl* vtbl;                 // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD JumpHandler* DeletingDtor(char deleteFlags /* src: GUESS (medium) */);       // sub_1407b1b90
+    SKD_METHOD JumpHandler* DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */);       // sub_1407b1b90
     SKD_METHOD char ProcessButton(ButtonEvent* event /* src: GUESS (medium) */);          // sub_1407b3150
 };
 

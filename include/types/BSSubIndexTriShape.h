@@ -136,7 +136,7 @@ struct BSSubIndexTriShape : public BSTriShape {
     SKD_METHOD BSSubIndexTriShape* Construct_140ff6550(BSGraphicsBufferPairRecord* baseArg2 /* src: GUESS (low) */, void* baseArg3 /* src: GUESS (low) */, short baseArg4 /* src: GUESS (low) */, int baseArg5 /* src: GUESS (low) */, unsigned int count /* src: GUESS (medium) */); // sub_140ff6550
     SKD_METHOD void Destruct();                         // sub_140ff6610
     SKD_METHOD BSSubIndexTriShape* Construct_140ff69f0(); // sub_140ff69f0
-    SKD_METHOD BSSubIndexTriShape* DeletingDtor(char deleteFlag /* src: GUESS (medium) */);       // sub_140ff6b10
+    SKD_METHOD BSSubIndexTriShape* DeletingDtor(unsigned int deleteFlag /* src: GUESS (medium) */);       // sub_140ff6b10
     SKD_METHOD unsigned ResetSegmentTable();            // sub_140ff6780
     SKD_METHOD bool UpdateSegmentActiveFlag(unsigned idx /* src: GUESS (medium) */); // sub_140ff6800
     SKD_METHOD void UpdateSegmentFlags();               // sub_140ff6850

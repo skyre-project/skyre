@@ -40,7 +40,7 @@ void BGSAddonNodeSoundHandleExtra::Destruct() {
 
 // sub_14025c170  name: BGSAddonNodeSoundHandleExtra::`scalar deleting destructor'  // src: LE_MAP (??_GBGSAddonNodeSoundHandleExtra@@UAEPAXI@Z, matched by vtable slot 0x0 of BGSAddonNodeSoundHandleExtra; was: BGSAddonNodeSoundHandleExtra::~BGSAddonNodeSoundHandleExtra (src: FNV_XBOX_PDB))
 // BGSAddonNodeSoundHandleExtra scalar dtor: set vptr, member/base dtors, optional delete(0x28).
-BGSAddonNodeSoundHandleExtra* BGSAddonNodeSoundHandleExtra::DeletingDtor(unsigned char freeFlags /* src: GUESS (medium) */) {
+BGSAddonNodeSoundHandleExtra* BGSAddonNodeSoundHandleExtra::DeletingDtor(unsigned int freeFlags /* src: GUESS (medium) */) {
     SKD_FN(14025c170);
     try {
         // reset vptr to this class's vtable before destroying members

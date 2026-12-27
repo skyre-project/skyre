@@ -39,10 +39,10 @@ struct BSTCommonLLMessageQueue : public BSTCommonMessageQueue {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void** Destruct();                       // sub_1409ec440
-    SKD_METHOD BSTCommonLLMessageQueue* DeletingDtor_BSTSmartPointer(char flags /* src: GUESS (medium) */); // sub_1409ef9e0
+    SKD_METHOD BSTCommonLLMessageQueue* DeletingDtor_BSTSmartPointer(unsigned int flags /* src: GUESS (medium) */); // sub_1409ef9e0
     SKD_METHOD char DoTryPop(long long* outRef /* src: GUESS (medium) */);          // sub_1409f11e0
     SKD_METHOD char PushInternal_BSTSmartPointer(void* itemSlot__p); // sub_1409f12c0
-    SKD_METHOD BSTCommonLLMessageQueue* DeletingDtor_FunctionMessage(char flags /* src: GUESS (medium) */); // sub_1414c8790
+    SKD_METHOD BSTCommonLLMessageQueue* DeletingDtor_FunctionMessage(unsigned int flags /* src: GUESS (medium) */); // sub_1414c8790
     SKD_METHOD char PushInternal(int* srcIn /* src: GUESS (medium) */);  // sub_1414c9d60
     SKD_METHOD unsigned int PopInternal_FunctionMessage(void* dst /* src: GUESS (low) */); // sub_1414c9c40
     SKD_METHOD unsigned int SerializeLockedNodeList(void* outCtx__p); // sub_1414c39f0

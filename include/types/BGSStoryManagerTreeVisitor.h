@@ -42,7 +42,7 @@ struct BGSStoryManagerTreeVisitor {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void Destruct();                         // sub_1405351a0
-    SKD_METHOD BGSStoryManagerTreeVisitor* DeletingDtor(char freeSelf /* src: GUESS (medium) */);       // sub_140535330
+    SKD_METHOD BGSStoryManagerTreeVisitor* DeletingDtor(unsigned int freeSelf /* src: GUESS (medium) */);       // sub_140535330
 };
 
 static_assert(sizeof(BGSStoryManagerTreeVisitor) == 0x40, "BGSStoryManagerTreeVisitor layout");

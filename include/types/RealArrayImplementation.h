@@ -99,7 +99,7 @@ struct RealArrayImplementation : public BasicArrayImplementation {
     // flat union member was: const RealArrayImplementation_vtbl* vtbl;     // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD RealArrayImplementation* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_140c5e1e0
+    SKD_METHOD RealArrayImplementation* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140c5e1e0
     SKD_METHOD void setAll(char* src /* src: GUESS (high) */, int count /* src: GUESS (medium) */);           // sub_140c62da0
 };
 

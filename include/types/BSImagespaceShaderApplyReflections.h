@@ -51,7 +51,7 @@ struct BSImagespaceShaderApplyReflections : public BSImagespaceShader {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BSImagespaceShaderApplyReflections* Construct_1414f4b90(); // sub_1414f4b90
-    SKD_METHOD BSImagespaceShaderApplyReflections* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_141507d00
+    SKD_METHOD BSImagespaceShaderApplyReflections* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_141507d00
 };
 
 static_assert(sizeof(BSImagespaceShaderApplyReflections) == 0x1A8, "BSImagespaceShaderApplyReflections layout");

@@ -64,7 +64,7 @@ struct MovementArbiter {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD bool sub_141216030(unsigned long long* expected /* src: GUESS (medium) */); // sub_141216030
     SKD_METHOD MovementArbiter* Construct();            // sub_1412207f0
-    SKD_METHOD MovementArbiter* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_141220cc0
+    SKD_METHOD MovementArbiter* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_141220cc0
     SKD_METHOD unsigned* Construct_14079caa0();         // sub_14079caa0
 };
 

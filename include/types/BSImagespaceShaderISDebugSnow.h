@@ -50,7 +50,7 @@ struct BSImagespaceShaderISDebugSnow : public BSImagespaceShader {
     // flat union member was: const BSImagespaceShaderISDebugSnow_vtbl* vtbl; // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BSImagespaceShaderISDebugSnow* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_141508850
+    SKD_METHOD BSImagespaceShaderISDebugSnow* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_141508850
 };
 
 static_assert(sizeof(BSImagespaceShaderISDebugSnow) == 0x1A8, "BSImagespaceShaderISDebugSnow layout");

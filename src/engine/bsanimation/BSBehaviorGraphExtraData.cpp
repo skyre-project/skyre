@@ -102,7 +102,7 @@ void BSBehaviorGraphExtraData::Destruct() {
 // sub_140feb310 - BSBehaviorGraphExtraData deleting destructor: release the behavior graph
 // name (BSFixedString at +0x18), run the NiExtraData base dtor and free the 0x28-byte block
 // when bit 0 of the flags argument is set. Returns the object.
-BSBehaviorGraphExtraData* BSBehaviorGraphExtraData::DeletingDtor(char flags) {
+BSBehaviorGraphExtraData* BSBehaviorGraphExtraData::DeletingDtor(unsigned int flags) {
     SKD_FN(140feb310);
     *((void**)this) = vtbl_141a6e4f0;
     BSFixedString_Release((void**)this + 3);

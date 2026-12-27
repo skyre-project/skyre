@@ -37,7 +37,7 @@ struct BGSProcedureDoneExecState : public BGSTypedItem {
     // flat union member was: const BGSProcedureDoneExecState_vtbl* vtbl;   // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BGSProcedureDoneExecState* DeletingDtor(char flags);       // sub_140458d00
+    SKD_METHOD BGSProcedureDoneExecState* DeletingDtor(unsigned int flags);       // sub_140458d00
 };
 
 static_assert(sizeof(BGSProcedureDoneExecState) == 0x8, "BGSProcedureDoneExecState layout");

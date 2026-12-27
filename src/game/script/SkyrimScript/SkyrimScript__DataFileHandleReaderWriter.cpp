@@ -46,7 +46,7 @@ extern "C" void TESForm_AddCompileIndex(TESForm* hdr, TESFile* ctx);  // 1401e6d
 
 // sub_1401e7800  name: SkyrimScript::DataFileHandleReaderWriter::~DataFileHandleReaderWriter  // src: GUESS (confidence: medium) (scalar deleting dtor; runs base dtor, frees 0x10-byte block when bit 0 set, returns this)
 // sub_1401e7800: scalar deleting-dtor wrapper: run dtor, optionally free 0x10-byte block, return this.
-SkyrimScript__DataFileHandleReaderWriter* SkyrimScript__DataFileHandleReaderWriter::Destruct_1401e7800(char deleteFlags /* src: GUESS (medium) */) {
+SkyrimScript__DataFileHandleReaderWriter* SkyrimScript__DataFileHandleReaderWriter::Destruct_1401e7800(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(1401e7800);
     BSScript_IHandleReaderWriter_dtor(this);
     if ((deleteFlags & 1) != 0)

@@ -52,7 +52,7 @@ extern "C" short bhkWorldObject_SaveBinary(bhkWorldObject* object /* src: GUESS 
 
 // sub_1402f9380  name: bhkEntity::~bhkEntity  // src: COMMONLIB (vtable slot 0x0: ~bhkEntity() override)
 // Calls sub_141082fd0, then sub_1415a743c(a1, 0x28) if (a2 & 1); returns a1.
-bhkEntity* bhkEntity::DeletingDtor_1402f9380(char a2) {
+bhkEntity* bhkEntity::DeletingDtor_1402f9380(unsigned int a2) {
     SKD_FN(1402f9380);
     bhkEntity_dtor_82fd0(this);
     if ((a2 & 1) != 0)

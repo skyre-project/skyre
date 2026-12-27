@@ -80,7 +80,7 @@ struct OutSlot {
 
 // sub_140891f20  name: CombatBehaviorTreeNodeObject2<CombatBehaviorSetBlackboardData,CombatBlackboardKey<AITimeStamp> * __ptr64,CombatBehaviorExpression<CombatBehaviorFunc<float (__cdecl*)(void)> > >::`scalar deleting destructor'  // src: FO4_PDB (CombatBehaviorTreeNodeObject2<CombatBehaviorSetBlackboardData,CombatBlackboardKey<AITimeStamp> * __ptr64,CombatBehaviorExpression<CombatBehaviorFunc<float (__cdecl*)(void)> > >::`scalar deleting destructor', vtable sim 0.74)
 // sub_140891f20: scalar deleting destructor (base dtor, then sized delete of 0x38 bytes if flags & 1); returns this.
-CombatBehaviorTreeNodeObject2* CombatBehaviorTreeNodeObject2::DeletingDtor_CombatBehaviorSetBlackboardData(unsigned char flags) {
+CombatBehaviorTreeNodeObject2* CombatBehaviorTreeNodeObject2::DeletingDtor_CombatBehaviorSetBlackboardData(unsigned int flags) {
     SKD_FN(140891f20);
     this->Destruct();
     if ((flags & 1) != 0)

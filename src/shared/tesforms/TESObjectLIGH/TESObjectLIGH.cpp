@@ -911,7 +911,7 @@ long long TESObjectLIGH::GetEquipSlot_140275290() {
 
 // sub_140275990  name: TESObjectLIGH::~TESObjectLIGH  // src: COMMONLIB (vtable slot 0x0: ~TESObjectLIGH() override)
 // sub_140275990: TESObjectLIGH constructor (multi-base vtable setup), optional delete when a2&1
-TESObjectLIGH* TESObjectLIGH::DeletingDtor(char flags /* src: GUESS (high) */) {
+TESObjectLIGH* TESObjectLIGH::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(140275990);
     void** destructibleVtblSlot;  // src: GUESS (medium) (slot at +0xC0, BGSDestructibleObjectForm vtable)
     ((void**)this)[0] = TESObjectLIGH_vftable;

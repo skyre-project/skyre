@@ -965,7 +965,7 @@ long long BSShaderAccumulator::RenderFirstPersonView_End(bool forced /* src: GUE
 
 // sub_141521db0  name: BSShaderAccumulator::~BSShaderAccumulator  // src: COMMONLIB (vtable slot 0x0: ~BSShaderAccumulator() override = default)
 // sub_141521db0: deleting-dtor shape; runs dtor body sub_14151e180, then sized free (0x180) if flag bit 0 is set.
-BSShaderAccumulator* BSShaderAccumulator::DeletingDtor(char a2) {
+BSShaderAccumulator* BSShaderAccumulator::DeletingDtor(unsigned int a2) {
     SKD_FN(141521db0);
     this->Destruct();
     if ((a2 & 1) != 0)

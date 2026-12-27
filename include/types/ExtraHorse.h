@@ -35,7 +35,7 @@ struct ExtraHorse : public BSExtraData {
     uint32_t pad14;                           // 14  std::uint32_t
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD ExtraHorse* DeletingDtor(char deleteFlags /* src: GUESS (medium) */);       // sub_14017cd30
+    SKD_METHOD ExtraHorse* DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */);       // sub_14017cd30
 };
 
 static_assert(sizeof(ExtraHorse) == 0x18, "ExtraHorse layout");

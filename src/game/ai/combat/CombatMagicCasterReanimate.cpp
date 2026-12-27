@@ -335,7 +335,7 @@ void CombatMagicCasterReanimate::LoadGame(BGSLoadGameBuffer* buf /* src: GUESS (
 }
 
 // sub_14084d9a0  name: CombatMagicCasterReanimate::~CombatMagicCasterReanimate  // src: COMMONLIB (vtable slot 0x0: ~CombatMagicCasterReanimate() override)
-CombatMagicCasterReanimate* CombatMagicCasterReanimate::DeletingDtor(char deleteFlags /* src: GUESS (medium) */) {
+CombatMagicCasterReanimate* CombatMagicCasterReanimate::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(14084d9a0);
     // derived vtable first, so the release below runs with derived dispatch
     (*(void**)this) = CombatMagicCasterReanimate_vftable;

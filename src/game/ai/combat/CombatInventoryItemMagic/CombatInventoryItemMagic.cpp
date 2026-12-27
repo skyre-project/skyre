@@ -334,7 +334,7 @@ long long CombatInventoryItemMagic::LoadGame_14082ee90(BGSLoadGameBuffer* buf /*
 
 // sub_14082fa90  name: CombatInventoryItemMagic::~CombatInventoryItemMagic  // src: COMMONLIB (vtable slot 0x0: ~CombatInventoryItemMagic() override)
 // sub_14082fa90: scalar-deleting dtor thunk for CII (base dtor, then optional sized free of 0x50 bytes)
-CombatInventoryItemMagic* CombatInventoryItemMagic::DeletingDtor(char flags /* src: GUESS (high) */) {
+CombatInventoryItemMagic* CombatInventoryItemMagic::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(14082fa90);
     CII* self /* src: GUESS (high) */ = (CII*)this;
     CombatInventoryItem_dtor_2cd30(self);

@@ -30,7 +30,7 @@ struct HitFrameHandler : public IHandlerFunctor {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD unsigned int executeHandler(unsigned* obj /* src: GUESS (medium) */, unsigned long long* expectedKey /* src: GUESS (low) */);      // sub_1407cccc0
-    SKD_METHOD HitFrameHandler* DeletingDtor(char deleteFlags /* src: GUESS (high) */);       // sub_1407d4150
+    SKD_METHOD HitFrameHandler* DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */);       // sub_1407d4150
 };
 
 static_assert(sizeof(HitFrameHandler) == 0x10, "HitFrameHandler layout");

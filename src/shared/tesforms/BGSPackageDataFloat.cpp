@@ -32,7 +32,7 @@ void BGSPackageDataFloat::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (high) *
 
 // sub_14044e920  name: BGSPackageDataFloat::`scalar deleting destructor'  // src: LE_MAP (??_GBGSPackageDataFloat@@UAEPAXI@Z, matched by vtable slot 0x0 of BGSPackageDataFloat)
 // sub_14044e920: BGSNamedPackageData ctor (vptr swap, member base ctor at +8, optional sized free when flag bit0 set)
-BGSPackageDataFloat* BGSPackageDataFloat::DeletingDtor(char flag /* src: GUESS (medium) */) {
+BGSPackageDataFloat* BGSPackageDataFloat::DeletingDtor(unsigned int flag /* src: GUESS (medium) */) {
     SKD_FN(14044e920);
     // clear low two bits of unk08 before the base ctor runs
     this->unk08 &= 0xFFFFFFFFFFFFFFFCULL;

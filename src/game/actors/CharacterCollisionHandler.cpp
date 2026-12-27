@@ -160,7 +160,7 @@ void CharacterCollisionHandler::ProcessCollisionPair(bhkCharacterController* arF
 
 // sub_140793440  name: CharacterCollisionHandler::`scalar deleting destructor'  // src: LE_MAP (??_GCharacterCollisionHandler@@UAEPAXI@Z, matched by vtable slot 0x0 of CharacterCollisionHandler)
 // sub_140793440: bhkCharacterCollisionHandler-style ctor; zero two globals, set vptr, optional sub_1415a743c(this,0x10), return this.
-CharacterCollisionHandler* CharacterCollisionHandler::DeletingDtor(char flags /* src: GUESS (medium) */) {
+CharacterCollisionHandler* CharacterCollisionHandler::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140793440);
     CharacterCollisionHandler_pInstance = 0;
     *(void**)this = bhkCharacterCollisionHandler_vftable;

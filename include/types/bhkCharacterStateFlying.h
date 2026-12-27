@@ -38,7 +38,7 @@ struct bhkCharacterStateFlying : public bhkCharacterState {
     // flat union member was: const bhkCharacterStateFlying_vtbl* vtbl;     // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD bhkCharacterStateFlying* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_141069980
+    SKD_METHOD bhkCharacterStateFlying* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_141069980
 };
 
 static_assert(sizeof(bhkCharacterStateFlying) == 0x10, "bhkCharacterStateFlying layout");

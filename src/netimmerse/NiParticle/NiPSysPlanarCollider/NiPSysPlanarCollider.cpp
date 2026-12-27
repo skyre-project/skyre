@@ -565,7 +565,7 @@ LABEL_7:
 }
 
 // sub_140fb7200  name: NiPSysPlanarCollider::~NiPSysPlanarCollider  // src: FNV_XBOX_PDB (vtable slot 0x0 of NiPSysPlanarCollider, by order between named slots)
-NiPSysPlanarCollider* NiPSysPlanarCollider::DeletingDtor(char freeMemory /* src: GUESS (high) */) {
+NiPSysPlanarCollider* NiPSysPlanarCollider::DeletingDtor(unsigned int freeMemory /* src: GUESS (high) */) {
     SKD_FN(140fb7200);
     NiPSysPlanarCollider* refPtr = this->next;  // src: GUESS (medium)
     if (refPtr && _InterlockedExchangeAdd((volatile long*)refPtr + 2, -1) == 1)

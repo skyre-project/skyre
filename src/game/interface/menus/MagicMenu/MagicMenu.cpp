@@ -1043,7 +1043,7 @@ void MagicMenu::SelectCategory(double categoryIndex /* src: GUESS (low) */, void
 
 // sub_140956600  name: MagicMenu::~MagicMenu  // src: COMMONLIB (vtable slot 0x0: ~MagicMenu() override)
 // sub_140956600: MagicMenu::~MagicMenu (scalar deleting variant, flag bit 1 = delete, bit 4 = sized free)
-MagicMenu* MagicMenu::DeletingDtor(char flags /* src: GUESS (high) */) {
+MagicMenu* MagicMenu::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(140956600);
     try {
         // Install this class's vtable as the object's first pointer.

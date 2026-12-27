@@ -15,7 +15,7 @@ struct BSScript__Internal___A0x16aab8a9__ZeroArguments {
     virtual ~BSScript__Internal___A0x16aab8a9__ZeroArguments(); // slot 000 (no vtable struct)
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BSScript__Internal___A0x16aab8a9__ZeroArguments* sub_1414c8af0(char flags /* src: GUESS (medium) */); // sub_1414c8af0
+    SKD_METHOD BSScript__Internal___A0x16aab8a9__ZeroArguments* sub_1414c8af0(unsigned int flags /* src: GUESS (medium) */); // sub_1414c8af0
 };
 
 static_assert(sizeof(BSScript__Internal___A0x16aab8a9__ZeroArguments) == 0x8, "BSScript__Internal___A0x16aab8a9__ZeroArguments layout");

@@ -31,7 +31,7 @@ struct NPCAttachHandler : public IHandlerFunctor {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD char executeHandler(Struct_1407cee40* refr /* src: GUESS (medium) */, void* key /* src: GUESS (low) */);        // sub_1407cee40
-    SKD_METHOD NPCAttachHandler* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_1407d43c0
+    SKD_METHOD NPCAttachHandler* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1407d43c0
 };
 
 static_assert(sizeof(NPCAttachHandler) == 0x10, "NPCAttachHandler layout");

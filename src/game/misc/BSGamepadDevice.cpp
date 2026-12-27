@@ -135,7 +135,7 @@ BSGamepadDevice* BSGamepadDevice::Construct() {
 
 // sub_140cfc030  name: BSGamepadDevice::~BSGamepadDevice  // src: COMMONLIB (vtable slot 0x0: ~BSGamepadDevice() override)
 // sub_140cfc030: BSIInputDevice-derived scalar deleting dtor (member dtors, vptr resets, optional free)
-BSGamepadDevice* BSGamepadDevice::DeletingDtor(char deleteFlags /* src: GUESS (medium) */) {
+BSGamepadDevice* BSGamepadDevice::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(140cfc030);
     BSGamepadDevice_ReleaseHandles((char*)this + 0x70);  // src: GUESS (low)
     *((void**)this) = BSInputDevice_vftable;

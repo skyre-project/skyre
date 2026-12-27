@@ -47,7 +47,7 @@ struct CombatPathingRequestStandard : public CombatPathingRequest {
     // flat union member was: const CombatPathingRequestStandard_vtbl* vtbl; // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD CombatPathingRequestStandard* DeletingDtor(char freeSelf /* src: GUESS (high) */);       // sub_1408e66c0
+    SKD_METHOD CombatPathingRequestStandard* DeletingDtor(unsigned int freeSelf /* src: GUESS (high) */);       // sub_1408e66c0
     SKD_METHOD CombatPathBuilderT* CreateBuilder(volatile int** arspSolution /* name src: FO4_PDB */);           // sub_1408e7090
     static SKD_METHOD int GetType_1408e7cf0();          // sub_1408e7cf0
 };

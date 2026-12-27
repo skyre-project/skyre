@@ -27,7 +27,7 @@ struct BSScript__ByteCode__PackedInstructionStream__InstructionFunctor {
     // flat union member was: const BSScript__ByteCode__PackedInstructionStream__InstructionFunctor_vtbl* vtbl; // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BSScript__ByteCode__PackedInstructionStream__InstructionFunctor* DeletingDtor(char flags /* src: GUESS (medium) */); // sub_1414a3a80
+    SKD_METHOD BSScript__ByteCode__PackedInstructionStream__InstructionFunctor* DeletingDtor(unsigned int flags /* src: GUESS (medium) */); // sub_1414a3a80
 };
 
 static_assert(sizeof(BSScript__ByteCode__PackedInstructionStream__InstructionFunctor) == 0x8, "BSScript__ByteCode__PackedInstructionStream__InstructionFunctor layout");

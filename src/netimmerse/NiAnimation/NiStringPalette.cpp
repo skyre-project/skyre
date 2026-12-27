@@ -113,7 +113,7 @@ bool NiStringPalette::IsEqual(NiObject* rhs__p /* src: GUESS (high) */) {
 }
 
 // sub_140f88720  name: NiStringPalette::`scalar deleting destructor'  // src: LE_MAP (??_GNiStringPalette@@UAEPAXI@Z, matched by vtable slot 0x0 of NiStringPalette; was: NiStringPalette::~NiStringPalette (src: FNV_XBOX_PDB))
-NiStringPalette* NiStringPalette::DeletingDtor(char deleteFlags /* src: GUESS (medium) */) {
+NiStringPalette* NiStringPalette::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(140f88720);
     *(void**)this = NiStringPalette_vftable;
     crt_NiFree((char*)this->pcBuffer);  // src: GUESS (low)

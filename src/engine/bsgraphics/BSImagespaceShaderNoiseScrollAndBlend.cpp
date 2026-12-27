@@ -29,7 +29,7 @@ BSImagespaceShaderNoiseScrollAndBlend* BSImagespaceShaderNoiseScrollAndBlend::Co
 
 // sub_1415093d0  name: BSImagespaceShaderNoiseScrollAndBlend::`scalar deleting destructor'  // src: FO4_PDB (BSImagespaceShaderNoiseScrollAndBlend::`scalar deleting destructor', vtinherit sim 0.74)
 // sub_1415093d0: call sub_1415647f0(o); if (flags & 1) sub_1415a743c(o, 0x1a8); return o;
-BSImagespaceShaderNoiseScrollAndBlend* BSImagespaceShaderNoiseScrollAndBlend::DeletingDtor(char flags /* src: GUESS (high) */) {
+BSImagespaceShaderNoiseScrollAndBlend* BSImagespaceShaderNoiseScrollAndBlend::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(1415093d0);
     this->Destruct_1415647f0();
     if ((flags & 1) != 0)

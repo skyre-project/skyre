@@ -202,7 +202,7 @@ long long BGSAttackDataForm::InitItem(TESRace* race /* src: GUESS (medium) */) {
 }
 
 // sub_1401d1e10  name: BGSAttackDataForm::~BGSAttackDataForm  // src: COMMONLIB (vtable slot 0x0: ~BGSAttackDataForm() override)
-BGSAttackDataForm* BGSAttackDataForm::DeletingDtor(char flags /* src: GUESS (medium) */) {
+BGSAttackDataForm* BGSAttackDataForm::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1401d1e10);
     (*(void**)this) = BGSAttackDataForm_vftable;
     BGSAttackDataMap* dataMap = this->attackDataMap;  // src: GUESS (medium)

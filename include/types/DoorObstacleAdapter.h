@@ -31,7 +31,7 @@ struct DoorObstacleAdapter : public BSTEventSinkT<TESOpenCloseEvent> {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BSEventNotifyControl ProcessEvent(TESOpenCloseEvent* ref /* src: GUESS (medium) */);    // sub_140651040
-    SKD_METHOD DoorObstacleAdapter* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_1406510e0
+    SKD_METHOD DoorObstacleAdapter* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1406510e0
 };
 
 static_assert(sizeof(DoorObstacleAdapter) == 0x8, "DoorObstacleAdapter layout");

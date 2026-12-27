@@ -33,7 +33,7 @@ struct CharEvent : public InputEvent {
     uint32_t pad1C;                           // 1C  std::uint32_t
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD CharEvent* DeletingDtor(char deleteFlags /* src: GUESS (high) */);       // sub_140cfa500
+    SKD_METHOD CharEvent* DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */);       // sub_140cfa500
     SKD_METHOD CharEvent* Construct_140cf9f70();        // sub_140cf9f70
 };
 

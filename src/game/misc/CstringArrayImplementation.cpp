@@ -55,7 +55,7 @@ void** CstringArrayImplementation::Destruct() {
 }
 
 // sub_140c5e060  name: CstringArrayImplementation::`scalar deleting destructor'  // src: LE_MAP (??_GCstringArrayImplementation@@UAEPAXI@Z, matched by vtable slot 0x0 of CstringArrayImplementation)
-CstringArrayImplementation* CstringArrayImplementation::DeletingDtor(char flags /* src: GUESS (medium) */) {
+CstringArrayImplementation* CstringArrayImplementation::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140c5e060);
     this->Destruct();
     if ((flags & 1) == 0)

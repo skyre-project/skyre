@@ -30,7 +30,7 @@ struct ConfirmResetCallback : public IMessageBoxCallback {
     // flat union member was: const ConfirmResetCallback_vtbl* vtbl;        // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD ConfirmResetCallback* DeletingDtor(char deleteFlags /* src: GUESS (high) */);       // sub_140582340
+    SKD_METHOD ConfirmResetCallback* DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */);       // sub_140582340
     SKD_METHOD Main* Run_140582300();                   // sub_140582300
 };
 

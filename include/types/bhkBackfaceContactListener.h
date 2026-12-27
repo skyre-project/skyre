@@ -35,7 +35,7 @@ struct bhkBackfaceContactListener : public bhkContactListener {
     // flat union member was: const bhkBackfaceContactListener_vtbl* vtbl;  // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD bhkBackfaceContactListener* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_1403fc870
+    SKD_METHOD bhkBackfaceContactListener* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1403fc870
     SKD_METHOD __int64 contactPointCallback(void** pair /* src: GUESS (medium) */, __int64 extra /* src: GUESS (low) */); // sub_1410942c0
     static SKD_METHOD bool CheckBackface(Struct_141051cc0* ref /* src: GUESS (medium) */, void* vec__p, char wantGreater /* src: GUESS (low) */, unsigned* lookupKey /* src: GUESS (low) */); // sub_141094350
 };

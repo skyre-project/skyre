@@ -46,7 +46,7 @@ struct BGSRefAlias : public BGSBaseAlias {
     SKD_METHOD BGSRefAlias* Construct_14039ef90(TESQuest* quest /* src: GUESS (low) (stored at +0x10) */, int aliasFlags /* src: GUESS (low) (stored at +0x18) */); // sub_14039ef90
     SKD_METHOD BGSRefAlias* Construct_14039f040(Opaque_14039f040_owner* owner /* src: GUESS (low) */, int aliasFlags /* src: GUESS (low) */, Opaque_14039f040_src* src /* src: GUESS (medium) */); // sub_14039f040
     SKD_METHOD void Destruct();                         // sub_14039f0c0
-    SKD_METHOD BGSRefAlias* DeletingDtor(char a2);       // sub_1403a2e60
+    SKD_METHOD BGSRefAlias* DeletingDtor(unsigned int a2);       // sub_1403a2e60
     SKD_METHOD unsigned long long Find();               // sub_1406db560
     SKD_METHOD uint32_t GetSpecificRefFormID();         // sub_1403a2fe0
     SKD_METHOD uint32_t sub_1403a3000();                // sub_1403a3000

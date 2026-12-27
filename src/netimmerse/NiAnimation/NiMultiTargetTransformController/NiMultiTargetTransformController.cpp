@@ -177,7 +177,7 @@ struct TagScope_140f5d9a0 {
 
 // sub_140f5b520  name: NiMultiTargetTransformController::~NiMultiTargetTransformController  // src: COMMONLIB (vtable slot 0x0: ~NiMultiTargetTransformController() override)
 // sub_140f5b520: flag-gated cleanup call on this, returns this
-NiMultiTargetTransformController* NiMultiTargetTransformController::DeletingDtor(char flag) {
+NiMultiTargetTransformController* NiMultiTargetTransformController::DeletingDtor(unsigned int flag) {
     SKD_FN(140f5b520);
     this->DestructImpl();
     if (flag & 1)

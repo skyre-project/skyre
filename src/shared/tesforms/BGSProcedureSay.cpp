@@ -232,7 +232,7 @@ void BGSProcedureSay::Process(char* dataPtr /* src: GUESS (low) */) {
 
 // sub_140483670  name: BGSProcedureSay::`scalar deleting destructor'  // src: LE_MAP (??_GBGSProcedureSay@@UAEPAXI@Z, matched by vtable slot 0x0 of BGSProcedureSay)
 // BGSProcedureSay scalar deleting destructor: set vtable, base dtor, optional sized delete(0x38).
-BGSProcedureSay* BGSProcedureSay::DeletingDtor(char shouldFree /* src: GUESS (medium) */) {
+BGSProcedureSay* BGSProcedureSay::DeletingDtor(unsigned int shouldFree /* src: GUESS (medium) */) {
     SKD_FN(140483670);
     *((void**)this) = BGSProcedureSay_vftable;
     this->Destruct();

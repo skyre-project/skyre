@@ -124,7 +124,7 @@ NiRotData* NiRotData::Construct() {
 }
 
 // sub_140f86cf0  name: NiRotData::`scalar deleting destructor'  // src: LE_MAP (??_GNiRotData@@UAEPAXI@Z, matched by vtable slot 0x0 of NiRotData; was: NiRotData::~NiRotData (src: FNV_XBOX_PDB))
-NiRotData* NiRotData::DeletingDtor(char flags /* src: GUESS (medium) */) {
+NiRotData* NiRotData::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140f86cf0);
     // first store sets NiRotData's own vtable
     (*(const NiRotData_vtbl**)this) = (const NiRotData_vtbl*)NiRotData_vftable;

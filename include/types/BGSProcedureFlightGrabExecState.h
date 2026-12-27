@@ -53,7 +53,7 @@ struct BGSProcedureFlightGrabExecState : public BGSTypedItem {
     SKD_METHOD void CleanUp(void** arContext /* name src: FO4_PDB */); // sub_14046e2c0
     SKD_METHOD void SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (medium) */); // sub_14046e340
     SKD_METHOD void LoadGame(BGSLoadGameBuffer* src /* src: GUESS (low) */); // sub_14046e460
-    SKD_METHOD BGSProcedureFlightGrabExecState* DeletingDtor(char flags /* src: GUESS (high) */);       // sub_14046e780
+    SKD_METHOD BGSProcedureFlightGrabExecState* DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_14046e780
 };
 
 static_assert(sizeof(BGSProcedureFlightGrabExecState) == 0x20, "BGSProcedureFlightGrabExecState layout");

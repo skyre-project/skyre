@@ -44,7 +44,7 @@ struct ExtraDismemberedLimbs : public BSExtraData {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void* Construct();                       // sub_140180520
     SKD_METHOD void** Destruct_1401805a0();             // sub_1401805a0
-    SKD_METHOD ExtraDismemberedLimbs* DeletingDtor(char flags);       // sub_14018efd0
+    SKD_METHOD ExtraDismemberedLimbs* DeletingDtor(unsigned int flags);       // sub_14018efd0
     SKD_METHOD void RemoveLimb(unsigned aeLimb /* name src: FO4_PDB */, unsigned char abRemoved /* name src: FO4_PDB */); // sub_140180880
     SKD_METHOD char CheckDismemberedLimbsIdentical(ExtraDismemberedLimbs* rhs /* src: GUESS (medium) */); // sub_1401808d0
     SKD_METHOD void Dismember(void* graph__p, unsigned long long sinkId /* src: GUESS (medium) */, unsigned long long flagByte /* src: GUESS (medium) */); // sub_1401806a0

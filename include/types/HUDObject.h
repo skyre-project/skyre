@@ -37,7 +37,7 @@ struct HUDObject {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD long long Teardown();                    // sub_14093ba60
-    SKD_METHOD HUDObject* DeletingDtor(char a2);        // sub_14093c120
+    SKD_METHOD HUDObject* DeletingDtor(unsigned int a2);        // sub_14093c120
 };
 
 static_assert(sizeof(HUDObject) == 0x28, "HUDObject layout");

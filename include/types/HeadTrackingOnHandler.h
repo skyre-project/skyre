@@ -29,7 +29,7 @@ struct HeadTrackingOnHandler : public IHandlerFunctor {
     // flat union member was: const HeadTrackingOnHandler_vtbl* vtbl;       // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD HeadTrackingOnHandler* DeletingDtor(char flags /* src: GUESS (medium) */);  // sub_1407d4120
+    SKD_METHOD HeadTrackingOnHandler* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);  // sub_1407d4120
 };
 
 static_assert(sizeof(HeadTrackingOnHandler) == 0x10, "HeadTrackingOnHandler layout");

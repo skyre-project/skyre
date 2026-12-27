@@ -146,7 +146,7 @@ RefrInteraction* RefrInteraction::Construct(TESObjectREFR* arActor /* name src: 
 
 // sub_14078d9e0  name: RefrInteraction::~RefrInteraction  // src: COMMONLIB (vtable slot 0x0: ~RefrInteraction() override)
 // SyncQueueObj scalar deleting dtor (sub_14078d9e0): set vtable, optionally free 0x20 bytes.
-RefrInteraction* RefrInteraction::DeletingDtor(char flags /* src: GUESS (medium) */) {
+RefrInteraction* RefrInteraction::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14078d9e0);
     void** self /* src: GUESS (high) */ = (void**)this;
     // Install this class's vtable before the optional free.

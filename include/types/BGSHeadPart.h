@@ -124,7 +124,7 @@ struct BGSHeadPart : public TESForm, public TESFullName, public TESModelTextureS
     SKD_METHOD void sub_14096a860();                    // sub_14096a860
     SKD_METHOD void sub_140972500(long long* ctx /* src: GUESS (low) */); // sub_140972500
     SKD_METHOD bool GetIsValidForRace(TESForm* arg /* src: GUESS (low) */); // sub_140390a20
-    SKD_METHOD BGSHeadPart* DeletingDtor(char freeFlags /* src: GUESS (medium) */);       // sub_140390e30
+    SKD_METHOD BGSHeadPart* DeletingDtor(unsigned int freeFlags /* src: GUESS (medium) */);       // sub_140390e30
     SKD_METHOD bool TestFlags();                        // sub_1403909e0
     static SKD_METHOD bool GetMustHeadPartBeUnique(int value /* src: GUESS (low) */); // sub_140390a50
 };

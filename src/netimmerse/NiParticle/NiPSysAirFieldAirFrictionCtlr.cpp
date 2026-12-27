@@ -178,7 +178,7 @@ bool NiPSysAirFieldAirFrictionCtlr::InterpTargetIsCorrectType(NiObjectNET* owner
 
 // sub_140fa4540  name: NiPSysAirFieldAirFrictionCtlr::~NiPSysAirFieldAirFrictionCtlr  // src: FNV_XBOX_PDB (vtable slot 0x0 of NiPSysAirFieldAirFrictionCtlr, by order between named slots)
 // sub_140fa4540: call sub_140fa0ab0(this); if (flag & 1) sub_1415a743c(this, 0x60); return this.
-NiPSysAirFieldAirFrictionCtlr* NiPSysAirFieldAirFrictionCtlr::DeletingDtor(char a2) {
+NiPSysAirFieldAirFrictionCtlr* NiPSysAirFieldAirFrictionCtlr::DeletingDtor(unsigned int a2) {
     SKD_FN(140fa4540);
     ((NiPSysModifierCtlr*)this)->Destruct();
     if ((a2 & 1) != 0)

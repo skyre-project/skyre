@@ -35,7 +35,7 @@ struct BSTCommonStaticMessageQueue : public BSTCommonMessageQueue {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BSTCommonStaticMessageQueue* Destruct_14116cb30(char flags /* src: GUESS (medium) */); // sub_14116cb30
     SKD_METHOD BSTCommonStaticMessageQueue* BSTaskQueue(); // sub_1411f5390
-    SKD_METHOD BSTCommonStaticMessageQueue* DeletingDtor_NiPointer(char flags /* src: GUESS (medium) */); // sub_1411f78f0
+    SKD_METHOD BSTCommonStaticMessageQueue* DeletingDtor_NiPointer(unsigned int flags /* src: GUESS (medium) */); // sub_1411f78f0
     SKD_METHOD unsigned int PopInternal_NiPointer(void** outRef /* src: GUESS (medium) */); // sub_1411f7d70
     SKD_METHOD BSTCommonStaticMessageQueue* Destruct_1414c8830(char flags /* src: GUESS (medium) */); // sub_1414c8830
     SKD_METHOD unsigned int PopInternal_1414c9ce0(char* out /* src: GUESS (low) destination for popped entry */);             // sub_1414c9ce0
@@ -43,7 +43,7 @@ struct BSTCommonStaticMessageQueue : public BSTCommonMessageQueue {
     SKD_METHOD BSTCommonStaticMessageQueue* Destruct_14062dcd0(char flags /* src: GUESS (high) */); // sub_14062dcd0
     SKD_METHOD unsigned int PopInternal_Request(void** outRef /* src: GUESS (medium) */);   // sub_14062e850
     SKD_METHOD unsigned int PushInternal(char** newRef /* src: GUESS (medium) */); // sub_14062e920
-    SKD_METHOD BSTCommonStaticMessageQueue* DeletingDtor_BSTSmartPointer(char deleteFlags /* src: GUESS (medium) */); // sub_140bc3bd0
+    SKD_METHOD BSTCommonStaticMessageQueue* DeletingDtor_BSTSmartPointer(unsigned int deleteFlags /* src: GUESS (medium) */); // sub_140bc3bd0
     SKD_METHOD unsigned int PopInternal_BSAnimationGraphManager(void** outRef /* src: GUESS (medium) */); // sub_140bc3dc0
     SKD_METHOD bool PushInternal_140bc3ea0(void* item__p); // sub_140bc3ea0
 };

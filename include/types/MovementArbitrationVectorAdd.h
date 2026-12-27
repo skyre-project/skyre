@@ -32,7 +32,7 @@ struct MovementArbitrationVectorAdd : public MovementArbitrationScheme {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD char Arbitrate(VisitReturnData* arVisitor /* name src: FO4_PDB */, Struct_1412509b0* arRetValue /* name src: FO4_PDB */);             // sub_1412509b0
-    SKD_METHOD MovementArbitrationVectorAdd* DeletingDtor(char deleteFlags /* src: GUESS (high) */);       // sub_141250bc0
+    SKD_METHOD MovementArbitrationVectorAdd* DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */);       // sub_141250bc0
 };
 
 static_assert(sizeof(MovementArbitrationVectorAdd) == 0x10, "MovementArbitrationVectorAdd layout");

@@ -95,7 +95,7 @@ struct BGSAIWorldLocationRefRadius : public BGSTypedItem {
     SKD_METHOD unsigned int GetWorldLocation(Struct_1404485f0* out /* src: GUESS (medium) */);  // sub_1404485f0
     SKD_METHOD void SaveGame(BGSSaveGameBuffer* apSaveGameBuffer /* name src: FO4_PDB */); // sub_140448760
     SKD_METHOD void LoadGame(BGSLoadGameBuffer* apLoadGameBuffer /* name src: FO4_PDB */); // sub_140448850
-    SKD_METHOD BGSAIWorldLocationRefRadius* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_140449750
+    SKD_METHOD BGSAIWorldLocationRefRadius* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140449750
     SKD_METHOD char* Construct_140447c90();             // sub_140447c90
     SKD_METHOD float GetPathingOrientAtEndTolerance();  // sub_1404485e0
     SKD_METHOD unsigned int GetPreferSoftPathing();     // sub_140448750

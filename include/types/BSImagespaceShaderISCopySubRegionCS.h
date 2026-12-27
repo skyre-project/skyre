@@ -51,7 +51,7 @@ struct BSImagespaceShaderISCopySubRegionCS : public BSImagespaceShader {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BSImagespaceShaderISCopySubRegionCS* Construct();           // sub_1414fc780
-    SKD_METHOD BSImagespaceShaderISCopySubRegionCS* DeletingDtor(char flags /* src: GUESS (high) */);       // sub_141508810
+    SKD_METHOD BSImagespaceShaderISCopySubRegionCS* DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_141508810
 };
 
 static_assert(sizeof(BSImagespaceShaderISCopySubRegionCS) == 0x1A8, "BSImagespaceShaderISCopySubRegionCS layout");

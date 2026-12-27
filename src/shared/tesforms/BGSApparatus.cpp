@@ -182,7 +182,7 @@ bool BGSApparatus::Load(TESFile* mod) {
 
 // sub_14025caa0  name: BGSApparatus::~BGSApparatus  // src: COMMONLIB (vtable slot 0x0: ~BGSApparatus() override)
 // BGSApparatus-style ctor: installs vtables at fixed offsets, runs base/member init, optional sub_1415a743c(this,0x120) when flag bit0 set.
-BGSApparatus* BGSApparatus::DeletingDtor(char flags /* src: GUESS (medium) */) {
+BGSApparatus* BGSApparatus::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14025caa0);
     try {
         // vtable pointers for each embedded base, written in ctor order

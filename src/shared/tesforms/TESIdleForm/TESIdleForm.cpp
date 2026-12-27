@@ -633,7 +633,7 @@ bool TESIdleForm::SetFormEditorID(const char* str /* src: GUESS (high) */) {
 
 // sub_1403b8200  name: TESIdleForm::~TESIdleForm  // src: COMMONLIB (vtable slot 0x0: ~TESIdleForm() override)
 // sub_1403b8200: calls sub_1403b6a20(this); if (flags & 1) sub_1415a743c(this, 0x68); returns this.
-TESIdleForm* TESIdleForm::DeletingDtor(char a2) {
+TESIdleForm* TESIdleForm::DeletingDtor(unsigned int a2) {
     SKD_FN(1403b8200);
     this->ReleaseMembers();
     if (a2 & 1)

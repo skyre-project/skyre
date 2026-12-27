@@ -24,7 +24,7 @@ static_assert(sizeof(Struct_1401812d0_a1) == 0x30, "Struct_1401812d0_a1 layout")
 
 // sub_14017dbf0  name: ExtraStartingPosition::~ExtraStartingPosition  // src: COMMONLIB (vtable slot 0x0: virtual ~ExtraStartingPosition())
 // BSExtraData scalar deleting dtor: set vtable, conditionally free (size 0x30), return this.
-ExtraStartingPosition* ExtraStartingPosition::DeletingDtor(char flags /* src: GUESS (high) */) {
+ExtraStartingPosition* ExtraStartingPosition::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(14017dbf0);
     *(void**)this = BSExtraData_vftable;
     // bit 0 of flags requests freeing the object (deleting dtor)

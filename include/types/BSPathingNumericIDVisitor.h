@@ -25,7 +25,7 @@ struct BSPathingNumericIDVisitor {
     // flat union member was: const BSPathingNumericIDVisitor_vtbl* vtbl;   // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BSPathingNumericIDVisitor* DeletingDtor(char deleteFlags /* src: GUESS (medium) */);       // sub_1404e3070
+    SKD_METHOD BSPathingNumericIDVisitor* DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */);       // sub_1404e3070
 };
 
 static_assert(sizeof(BSPathingNumericIDVisitor) == 0x8, "BSPathingNumericIDVisitor layout");

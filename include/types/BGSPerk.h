@@ -116,7 +116,7 @@ struct BGSPerk : public TESForm, public TESFullName, public TESDescription, publ
     SKD_METHOD long long InitItemImpl_140396bf0();      // sub_140396bf0
     SKD_METHOD void ApplyPerk(Actor* arg /* src: GUESS (medium) */, unsigned char p3 /* src: GUESS (low) */, unsigned char p4 /* src: GUESS (low) */);             // sub_140397640
     SKD_METHOD int BuildDescriptionString(char* dst /* src: GUESS (medium) */, unsigned int dstCap /* src: GUESS (medium) */, __int64 label /* src: GUESS (low) */, __int64 suffix /* src: GUESS (low) */); // sub_140397900
-    SKD_METHOD void* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_1403981e0
+    SKD_METHOD void* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1403981e0
     SKD_METHOD bool IsPerkAttainable(TESObjectREFR* ctx /* src: GUESS (low) */); // sub_1403974c0
     SKD_METHOD void RemovePerk(PlayerCharacter* arg /* src: GUESS (low) */);   // sub_140397810
     SKD_METHOD unsigned char GetIsPlayable();           // sub_140397470

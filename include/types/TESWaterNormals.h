@@ -44,7 +44,7 @@ struct TESWaterNormals : public NiRefObject {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void* Destruct();                        // sub_140528c30
     SKD_METHOD void Update();                           // sub_140528cd0
-    SKD_METHOD TESWaterNormals* DeletingDtor(char flags /* src: GUESS (high) (vector deleting-dtor flag bit 0 frees memory) */);       // sub_14052eff0
+    SKD_METHOD TESWaterNormals* DeletingDtor(unsigned int flags /* src: GUESS (high) (vector deleting-dtor flag bit 0 frees memory) */);       // sub_14052eff0
 };
 
 static_assert(sizeof(TESWaterNormals) == 0x50, "TESWaterNormals layout");

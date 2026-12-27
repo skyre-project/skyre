@@ -1084,7 +1084,7 @@ void QueuedReference::CreateAnimationGraph(long long* param_2 /* src: GUESS (low
 
 // sub_14019c2b0  name: QueuedReference::~QueuedReference  // src: FNV_XBOX_PDB (vtable slot 0x0 of QueuedReference, by order between named slots)
 // sub_14019c2b0: call sub_1401930e0(self); if (flag & 1) sub_1415a743c(self, 0x2e0); return self.
-QueuedReference* QueuedReference::DeletingDtor(char flag) {
+QueuedReference* QueuedReference::DeletingDtor(unsigned int flag) {
     SKD_FN(14019c2b0);
     this->Destruct();
     if ((flag & 1) != 0)

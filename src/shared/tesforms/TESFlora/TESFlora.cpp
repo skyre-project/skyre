@@ -161,7 +161,7 @@ char TESFlora::CalculateDoFavor(Actor* activator, char isFavor, TESObjectREFR* t
 
 // sub_14026dc90  name: TESFlora::~TESFlora  // src: COMMONLIB (vtable slot 0x0: ~TESFlora() override)
 // TESFlora ctor: sets vtables at +0x00/+0x30/+0x40/+0x78/+0x88/+0x90/+0xC8, calls base inits, optional deleting-free via flag bit 0.
-TESFlora* TESFlora::DeletingDtor(char flags /* src: GUESS (medium) */) {
+TESFlora* TESFlora::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14026dc90);
     (*(void**)this) = TESFlora_vftable;
     (*(void**)&static_cast<TESFullName&>(*this)) = TESFlora_vftable_TESFullName;

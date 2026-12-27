@@ -133,7 +133,7 @@ struct NiParticles : public BSGeometry {
     SKD_METHOD NiParticles* Construct_140f05470(volatile signed __int32* newData /* src: GUESS (medium) */); // sub_140f05470
     SKD_METHOD void Destruct();                         // sub_140f05520
     SKD_METHOD NiParticles* Construct_140f05720();      // sub_140f05720
-    SKD_METHOD NiParticles* DeletingDtor(char freeMemory /* src: GUESS (medium) */);       // sub_140f05890
+    SKD_METHOD NiParticles* DeletingDtor(unsigned int freeMemory /* src: GUESS (medium) */);       // sub_140f05890
     SKD_METHOD void* CreateClone_140f04cc0(NiCloningProcess* a2); // sub_140f04cc0
     static SKD_METHOD NiParticles* CreateObject();      // sub_140f05380
     static SKD_METHOD void UpdateGlobalEmissionScale(unsigned int a1 /* src: GUESS (low) */); // sub_140f055e0

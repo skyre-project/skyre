@@ -44,7 +44,7 @@ struct BSParticleShaderGeometryEmitter : public BSParticleShaderObjectEmitter {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BSParticleShaderGeometryEmitter* Construct();           // sub_1405e1910
-    SKD_METHOD BSParticleShaderGeometryEmitter* DeletingDtor(unsigned char flags /* src: GUESS (medium) */);       // sub_1405e1f80
+    SKD_METHOD BSParticleShaderGeometryEmitter* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1405e1f80
     SKD_METHOD void CollectObjects(NiObject* sceneObj /* src: GUESS (medium) */, uint16_t maxDepth /* src: GUESS (low) */, uint16_t depth /* src: GUESS (low) */, bool (*filter)(void*) /* src: GUESS (low) */);         // sub_141535650
 };
 

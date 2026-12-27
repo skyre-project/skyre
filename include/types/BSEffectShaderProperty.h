@@ -148,7 +148,7 @@ struct BSEffectShaderProperty : public BSShaderProperty {
     SKD_METHOD void** Destruct();                       // sub_141529a80
     SKD_METHOD unsigned int SetupGeometry_141529b40(BSGeometry* geometry); // sub_141529b40
     SKD_METHOD __int64* GetRenderPasses_ShadowMapOrMask(BSGeometry* geometry /* src: GUESS (medium) */, int renderMode /* src: GUESS (high) */);           // sub_14152a0a0
-    SKD_METHOD BSEffectShaderProperty* DeletingDtor(char deleteFlags /* src: GUESS (medium) */);       // sub_14152acd0
+    SKD_METHOD BSEffectShaderProperty* DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */);       // sub_14152acd0
     SKD_METHOD __int64 CountShaderPermutations();       // sub_14152a620
     static SKD_METHOD BSEffectShaderProperty* CreateObject(); // sub_141529900
     static SKD_METHOD int SetBaseColorAlphaRecurse(BSFadeNode* self /* src: GUESS (low) */, float value /* src: GUESS (medium) */); // sub_14152a290

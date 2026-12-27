@@ -183,7 +183,7 @@ bool BSTempEffectWeaponBlood::Update(float dt /* src: GUESS (medium) */) {
 }
 
 // sub_1404b64c0  name: BSTempEffectWeaponBlood::~BSTempEffectWeaponBlood  // src: COMMONLIB (vtable slot 0x0: ~BSTempEffectWeaponBlood() override)
-BSTempEffectWeaponBlood* BSTempEffectWeaponBlood::DeletingDtor(char flags /* src: GUESS (medium) */) {
+BSTempEffectWeaponBlood* BSTempEffectWeaponBlood::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1404b64c0);
     (*(void**)this) = BSTempEffectWeaponBlood_vftable;
     BSShaderUtil_EnableBloodDecalGeometry(this->weapon3D, 0);

@@ -233,7 +233,7 @@ BSEventNotifyControl PlayerRegionState::ProcessEvent(BGSActorCellEvent* event_) 
 
 // sub_140779c00  name: PlayerRegionState::`scalar deleting destructor'  // src: LE_MAP (??_GPlayerRegionState@@UAEPAXI@Z, matched by vtable slot 0x0 of PlayerRegionState)
 // sub_140779c00: BSTEventSink<BGSActorCellEvent>-style teardown; releases holders at +0x10/+0x28, optional free(0x60) when flags&1.
-PlayerRegionState* PlayerRegionState::DeletingDtor(char flags) {
+PlayerRegionState* PlayerRegionState::DeletingDtor(unsigned int flags) {
     SKD_FN(140779c00);
     (*(void**)this) = PlayerRegionState_vftable;
     BSTEventSource* eventSource = (BSTEventSource*)this->eventSource;

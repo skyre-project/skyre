@@ -49,7 +49,7 @@ struct ThumbstickEvent {
 }
 
 // sub_140960b80  name: DirectionHandler::~DirectionHandler  // src: COMMONLIB (vtable slot 0x0: ~DirectionHandler() override)
-DirectionHandler* DirectionHandler::DeletingDtor(char flags /* src: GUESS (medium) */) {
+DirectionHandler* DirectionHandler::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140960b80);
     *(char**)this = MenuEventHandler_vftable;
     if (flags & 1)

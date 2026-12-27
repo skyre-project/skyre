@@ -97,7 +97,7 @@ struct BGSLightingTemplate : public TESForm {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BGSLightingTemplate* Construct();           // sub_140295500
-    SKD_METHOD BGSLightingTemplate* DeletingDtor(char freeSelf /* src: GUESS (high) */);       // sub_140295bf0
+    SKD_METHOD BGSLightingTemplate* DeletingDtor(unsigned int freeSelf /* src: GUESS (high) */);       // sub_140295bf0
     SKD_METHOD float GetDataAmbientFresnel();           // sub_140295980
     SKD_METHOD unsigned int GetDirectionalXY();         // sub_140295700
     SKD_METHOD unsigned int GetDirectionalZ();          // sub_140295730

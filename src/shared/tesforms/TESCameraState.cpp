@@ -15,7 +15,7 @@ struct RefObj {
 
 // sub_140249fd0  name: TESCameraState::~TESCameraState  // src: COMMONLIB (vtable slot 0x0: virtual ~TESCameraState())
 // TESCameraState scalar deleting dtor: set vptr; if (flags & 1) sized-free(this, 0x20); return this.
-TESCameraState* TESCameraState::DeletingDtor(char flags /* src: GUESS (high) */) {
+TESCameraState* TESCameraState::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(140249fd0);
     *((void**)this) = TESCameraState_vftable;
     if ((flags & 1) != 0)

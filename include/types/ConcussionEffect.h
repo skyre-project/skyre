@@ -61,7 +61,7 @@ struct ConcussionEffect : public ActiveEffect {
     // flat union member was: const ConcussionEffect_vtbl* vtbl;            // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD ConcussionEffect* DeletingDtor(unsigned char flags /* src: GUESS (high) */);       // sub_1405c7d70
+    SKD_METHOD ConcussionEffect* DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_1405c7d70
 };
 
 static_assert(sizeof(ConcussionEffect) == 0x90, "ConcussionEffect layout");

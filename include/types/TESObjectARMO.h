@@ -181,7 +181,7 @@ struct TESObjectARMO : public TESBoundObject, public TESFullName, public TESRace
     SKD_METHOD long long Copy(TESObjectARMO* apCopy /* name src: FO4_PDB */);           // sub_14027e4f0
     SKD_METHOD void* GetDefaultKeyword_14027ed60();     // sub_14027ed60
     SKD_METHOD int GetArmorSkillActorValue();           // sub_14027edf0
-    SKD_METHOD TESObjectARMO* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_14027ef80
+    SKD_METHOD TESObjectARMO* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_14027ef80
     SKD_METHOD void CopyFromTemplate();                 // sub_14027e620
     SKD_METHOD unsigned int CopyHelper(TESObjectARMO* src /* src: GUESS (high) */);      // sub_14027e540
     SKD_METHOD void AddToBiped(TESRace* filterRace /* src: GUESS (low) */, void** handlerArg /* src: GUESS (low) */, int handlerFlag /* src: GUESS (low) */);                 // sub_14027eae0

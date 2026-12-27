@@ -111,7 +111,7 @@ struct bhkAabbPhantom : public bhkPhantom {
     // flat union member was: const bhkAabbPhantom_vtbl* vtbl;              // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD bhkAabbPhantom* DeletingDtor(char a2);       // sub_1402f91f0
+    SKD_METHOD bhkAabbPhantom* DeletingDtor(unsigned int a2);       // sub_1402f91f0
     SKD_METHOD void Destruct();                         // sub_1410832a0
     SKD_METHOD void* Create(void* extra /* src: GUESS (low) */); // sub_1410833b0
     SKD_METHOD unsigned int* LoadBinary_1410834a0(NiStream* data /* src: GUESS (low) */); // sub_1410834a0

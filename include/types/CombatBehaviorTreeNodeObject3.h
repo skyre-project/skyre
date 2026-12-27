@@ -43,7 +43,7 @@ struct CombatBehaviorTreeNodeObject3 : public CombatBehaviorTreeNodeObjectBase {
     uint32_t data3;                           // 34  std::uint32_t  // src: FO4_PDB +0x34 (old: unk34)
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD CombatBehaviorTreeNodeObject3* DeletingDtor(char flags);       // sub_140878b00
+    SKD_METHOD CombatBehaviorTreeNodeObject3* DeletingDtor(unsigned int flags);       // sub_140878b00
     SKD_METHOD char Enter(char* src /* src: GUESS (medium) */);         // sub_140879220
 };
 

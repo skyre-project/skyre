@@ -280,7 +280,7 @@ void NiTriShapeData::Destruct() {
 
 // sub_140f17a10  name: NiTriShapeData::`scalar deleting destructor'  // src: LE_MAP (??_GNiTriShapeData@@UAEPAXI@Z, matched by vtable slot 0x0 of NiTriShapeData; was: NiTriShapeData::~NiTriShapeData (src: FNV_XBOX_PDB))
 // NiTriShapeData destructor (scalar deleting form): vtable set, member release, base cleanup, optional free(this,0x80).
-NiTriShapeData* NiTriShapeData::DeletingDtor(char flags /* src: GUESS (medium) */) {
+NiTriShapeData* NiTriShapeData::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140f17a10);
     (*(const NiTriShapeData_vtbl**)this) = (const NiTriShapeData_vtbl*)NiTriShapeData_vftable;
     char* triList = (char*)this->pusTriList;  // src: GUESS (medium)

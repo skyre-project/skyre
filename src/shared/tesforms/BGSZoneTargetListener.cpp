@@ -332,7 +332,7 @@ void** BGSZoneTargetListener::Destruct() {
 
 // sub_1403f7890  name: BGSZoneTargetListener::`scalar deleting destructor'  // src: LE_MAP (??_GBGSZoneTargetListener@@UAEPAXI@Z, matched by vtable slot 0x0 of BGSZoneTargetListener)
 // BGSZoneTargetListener scalar deleting dtor: unlink/delete list nodes, optional free(this,0x10).
-BGSZoneTargetListener* BGSZoneTargetListener::DeletingDtor(char flags /* src: GUESS (medium) */) {
+BGSZoneTargetListener* BGSZoneTargetListener::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1403f7890);
     (*(void**)this) = BGSZoneTargetListener_vftable;
     Struct_1403f7090_node* node = (Struct_1403f7090_node*)this->zones;  // src: GUESS (medium) (head of the owned node list)

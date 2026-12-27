@@ -516,7 +516,7 @@ void BGSAcousticSpaceListener::ClearAcousticSpaceHandles() {
 
 // sub_1403f6970  name: BGSAcousticSpaceListener::~BGSAcousticSpaceListener  // src: COMMONLIB (vtable slot 0x0: ~BGSAcousticSpaceListener() override)
 // Scalar deleting dtor (vtbl 141863d98 -> 141823fe8): two member dtors, then delete(this,0x50) if a2&1.
-BGSAcousticSpaceListener* BGSAcousticSpaceListener::DeletingDtor(char deleteFlags /* src: GUESS (medium) */) {
+BGSAcousticSpaceListener* BGSAcousticSpaceListener::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(1403f6970);
     (*(void**)this) = BGSAcousticSpaceListener_vftable;
     sub_1403f68b0((uint64_t*)((char*)SCATTER_BODY(&this->pendingRemovals)));

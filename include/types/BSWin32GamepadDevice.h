@@ -62,7 +62,7 @@ struct BSWin32GamepadDevice : public BSPCGamepadDeviceDelegate {
     float currentRY;                          // 124
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BSWin32GamepadDevice* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_140e12430
+    SKD_METHOD BSWin32GamepadDevice* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140e12430
 };
 
 static_assert(sizeof(BSWin32GamepadDevice) == 0x128, "BSWin32GamepadDevice layout");

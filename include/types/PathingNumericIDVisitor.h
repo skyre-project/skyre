@@ -32,7 +32,7 @@ struct PathingNumericIDVisitor : public BSPathingNumericIDVisitor {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD long long LookupMappedID(unsigned int* arInOutID /* name src: FO4_PDB */); // sub_1404e2fd0
-    SKD_METHOD PathingNumericIDVisitor* DeletingDtor(char flags /* src: GUESS (high) */);       // sub_1404e30a0
+    SKD_METHOD PathingNumericIDVisitor* DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_1404e30a0
 };
 
 static_assert(sizeof(PathingNumericIDVisitor) == 0x10, "PathingNumericIDVisitor layout");

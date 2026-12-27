@@ -268,7 +268,7 @@ NiPSysTurbulenceFieldModifier* NiPSysTurbulenceFieldModifier::Construct_140fbba0
 }
 
 // sub_140fbbeb0  name: NiPSysTurbulenceFieldModifier::~NiPSysTurbulenceFieldModifier  // src: FNV_XBOX_PDB (vtable slot 0x0 of NiPSysTurbulenceFieldModifier, by order between named slots)
-NiPSysTurbulenceFieldModifier* NiPSysTurbulenceFieldModifier::DeletingDtor(char a2) {
+NiPSysTurbulenceFieldModifier* NiPSysTurbulenceFieldModifier::DeletingDtor(unsigned int a2) {
     SKD_FN(140fbbeb0);
     this->Destruct();
     if ((a2 & 1) != 0)

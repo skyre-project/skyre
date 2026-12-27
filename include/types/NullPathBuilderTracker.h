@@ -32,7 +32,7 @@ struct NullPathBuilderTracker : public IPathBuilderTracker, public BSTSingletonI
     // flat union member was: const NullPathBuilderTracker_vtbl* vtbl;      // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD NullPathBuilderTracker* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_1411cc270
+    SKD_METHOD NullPathBuilderTracker* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1411cc270
 };
 
 static_assert(sizeof(NullPathBuilderTracker) == 0x8, "NullPathBuilderTracker layout");

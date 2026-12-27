@@ -50,7 +50,7 @@ struct BGSActionData : public ActionInput {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void Destruct_1402401f0();               // sub_1402401f0
     SKD_METHOD void Destruct_1402402e0();               // sub_1402402e0
-    SKD_METHOD BGSActionData* DeletingDtor(char deleteFlag /* src: GUESS (high) */);       // sub_140240510
+    SKD_METHOD BGSActionData* DeletingDtor(unsigned int deleteFlag /* src: GUESS (high) */);       // sub_140240510
     SKD_METHOD void Destruct_14055ec90();               // sub_14055ec90
     SKD_METHOD void* Ctor();                            // sub_14078db90
 };

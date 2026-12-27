@@ -30,7 +30,7 @@ char SaveGameMagicCasterVisitor::operator()(long long aeCastingSource /* name sr
 
 // sub_1406bc890  name: SaveGameMagicCasterVisitor::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of SaveLoadMagicCasterVisitor; the LE vtable of the class has the same number of slots and this function there; 1 of 1 other sourced functions in this slot have the name)
 // sub_1406bc890: scalar deleting dtor for SaveLoadMagicCasterVisitor (vtable store, conditional free of 0x28 bytes)
-SaveGameMagicCasterVisitor* SaveGameMagicCasterVisitor::DeletingDtor(char flags /* src: GUESS (medium) */) {
+SaveGameMagicCasterVisitor* SaveGameMagicCasterVisitor::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1406bc890);
     // Reset the vtable pointer to the base class vtable before any free.
     *(char**)this = SaveLoadMagicCasterVisitor_vftable;

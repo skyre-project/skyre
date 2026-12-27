@@ -141,7 +141,7 @@ bool NiSphereBV::operator!=(void* other /* src: GUESS (medium) */) {
 
 // sub_140f3d210  name: NiSphereBV::`scalar deleting destructor'  // src: FO4_PDB (NiSphereBV::`scalar deleting destructor', vtable sim 0.73)
 // NiBoundingVolume scalar deleting destructor: set vptr, optionally free (flag bit 0).
-NiSphereBV* NiSphereBV::DeletingDtor(char flags /* src: GUESS (medium) */) {
+NiSphereBV* NiSphereBV::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140f3d210);
     // Reset the vptr to this class's vtable before any optional free.
     (*(void**)this) = NiBoundingVolume_vftable;

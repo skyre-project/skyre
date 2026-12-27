@@ -56,7 +56,7 @@ struct Sun : public SkyObject {
     SKD_METHOD void ReleaseMembers();                   // sub_14041afe0
     SKD_METHOD unsigned Update_14041bd90(Sky* sky, float afSecondsPassed /* name src: FO4_PDB */); // sub_14041bd90
     SKD_METHOD void CalculateSunGlare(unsigned int queryFlags /* src: GUESS (low) */, BSShaderAccumulator* newAccumulator__p, NiCamera* extra /* src: GUESS (low) */);    // sub_14041c960
-    SKD_METHOD Sun* DeletingDtor(char a2);              // sub_14041cca0
+    SKD_METHOD Sun* DeletingDtor(unsigned int a2);              // sub_14041cca0
     SKD_METHOD float GetIntensity();                    // sub_14041b230
     SKD_METHOD float GetSunOcclusionPercent();          // sub_14041ad30
     SKD_METHOD void StopSunOcclusion();                 // sub_14041ca40

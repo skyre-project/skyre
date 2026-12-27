@@ -77,7 +77,7 @@ struct basic_filebuf {
     void* savedGetEnd;                        // 90  // src: GUESS (confidence: high) (get area end saved by pbackfail, restored by _Reset_back)
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD basic_filebuf* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_140a74970
+    SKD_METHOD basic_filebuf* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140a74970
     SKD_METHOD char _Endwrite();                        // sub_140a74c80
     SKD_METHOD long long Construct(void* file /* src: GUESS (medium) */, int mode /* src: GUESS (medium) */);           // sub_140a74d40
     SKD_METHOD char imbue(Opaque_140a74f70_loc* loc /* src: GUESS (medium) */);   // sub_140a74f70

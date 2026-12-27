@@ -8,7 +8,7 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 extern "C" char DAT_1418c5518[];
 
 // sub_140450880  name: IPackageData::~IPackageData  // src: COMMONLIB (vtable slot 0x0: virtual ~IPackageData())
-IPackageData* IPackageData::DeletingDtor(char shouldFree /* src: GUESS (high) */) {
+IPackageData* IPackageData::DeletingDtor(unsigned int shouldFree /* src: GUESS (high) */) {
     SKD_FN(140450880);
     *(void**)this = IPackageData_vftable;
     if ((shouldFree & 1) != 0)

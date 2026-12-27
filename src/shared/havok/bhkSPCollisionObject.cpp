@@ -60,7 +60,7 @@ struct TagScope_14109efc0 {
 
 // sub_1407dfcf0  name: bhkSPCollisionObject::~bhkSPCollisionObject  // src: COMMONLIB (vtable slot 0x0: ~bhkSPCollisionObject() override)
 // sub_1407dfcf0: calls sub_14106ae50((bhkNiCollisionObject*)this); if (flags & 1) sub_1415a743c(this, 0x28); returns this.
-bhkSPCollisionObject* bhkSPCollisionObject::DeletingDtor(char a2) {
+bhkSPCollisionObject* bhkSPCollisionObject::DeletingDtor(unsigned int a2) {
     SKD_FN(1407dfcf0);
     this->Destruct();
     if ((a2 & 1) != 0)

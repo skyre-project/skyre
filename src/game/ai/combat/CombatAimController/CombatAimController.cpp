@@ -339,7 +339,7 @@ void CombatAimController::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (medi
 
 // sub_14080d490  name: CombatAimController::`scalar deleting destructor'  // src: LE_MAP (??_GCombatAimController@@UAEPAXI@Z, matched by vtable slot 0x0 of CombatAimController)
 // CombatAimController deleting destructor: reset vptrs, release +0x28 member, base dtor, optional free(0x48).
-CombatAimController* CombatAimController::DeletingDtor(char flags /* src: GUESS (medium) */) {
+CombatAimController* CombatAimController::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14080d490);
     (*(void**)this) = CombatAimController_vftable;
     CombatController* owned = this->combatController;  // src: GUESS (low)

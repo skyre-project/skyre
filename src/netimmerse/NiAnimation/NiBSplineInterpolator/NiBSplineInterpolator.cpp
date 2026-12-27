@@ -270,7 +270,7 @@ NiBSplineInterpolator* NiBSplineInterpolator::Construct_140f97aa0(NiObject* targ
 
 // sub_140f97b10  name: NiBSplineInterpolator::`scalar deleting destructor'  // src: LE_MAP (??_GNiBSplineInterpolator@@UAEPAXI@Z, API3 amb_w1 Haiku 5.5 pick c1 (vtinherit, matcher candidates, single-name LE address; class precision on held-out truth 588/588 with truth among candidates, 625/625 counting CommonLib-vs-LE naming differences); was: NiBSplineInterpolator::~NiBSplineInterpolator (src: FNV_XBOX_PDB))
 // NiBSplineInterpolator scalar deleting dtor: release refs at +0x28/+0x20, base dtor, optional free.
-NiBSplineInterpolator* NiBSplineInterpolator::DeletingDtor(char deleteFlags /* src: GUESS (medium) */) {
+NiBSplineInterpolator* NiBSplineInterpolator::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(140f97b10);
     (*(void**)this) = NiBSplineInterpolator_vftable;
     // release the ref held at +0x28; the last release destroys it

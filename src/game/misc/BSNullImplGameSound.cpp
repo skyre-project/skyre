@@ -40,7 +40,7 @@ char BSNullImplGameSound::Update() {
 
 // sub_140cd6c10  name: BSNullImplGameSound::~BSNullImplGameSound  // src: GUESS (confidence: medium) (runs base cleanup, then frees 0xd8-byte self when flag bit 0 set, returns this)
 // sub_140cd6c10: scalar-deleting-style teardown; runs base cleanup, frees object (size 0xd8) if a2&1, returns this.
-BSNullImplGameSound* BSNullImplGameSound::DeletingDtor(char freeMemory /* src: GUESS (medium) */) {
+BSNullImplGameSound* BSNullImplGameSound::DeletingDtor(unsigned int freeMemory /* src: GUESS (medium) */) {
     SKD_FN(140cd6c10);
     this->Destruct();
     // bit 0 of the flag requests freeing the object (sizeof 0xd8)

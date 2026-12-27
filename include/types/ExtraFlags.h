@@ -34,7 +34,7 @@ struct ExtraFlags : public BSExtraData {
     uint32_t pad14;                           // 14  std::uint32_t
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD void* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_14017c970
+    SKD_METHOD void* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_14017c970
 };
 
 static_assert(sizeof(ExtraFlags) == 0x18, "ExtraFlags layout");

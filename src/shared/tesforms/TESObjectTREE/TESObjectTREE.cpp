@@ -236,7 +236,7 @@ char TESObjectTREE::ReplaceModel() {
 
 // sub_140288530  name: TESObjectTREE::~TESObjectTREE  // src: COMMONLIB (vtable slot 0x0: ~TESObjectTREE() override)
 // sub_140288530: TESObjectTREE ctor body with member teardown; frees this if (a2&1).
-TESObjectTREE* TESObjectTREE::DeletingDtor(char deleteFlags /* src: GUESS (medium) */) {
+TESObjectTREE* TESObjectTREE::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(140288530);
     (*(void**)this) = TESObjectTREE_vftable;
     (*(void**)&static_cast<TESModel&>(*this)) = TESObjectTREE_vftable_TESModel;

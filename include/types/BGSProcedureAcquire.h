@@ -69,7 +69,7 @@ struct BGSProcedureAcquire : public BGSProcedureTyped {
     SKD_METHOD void InitExecState(void*** request /* src: GUESS (low) */);  // sub_14045d7e0
     SKD_METHOD long long Process(char** arContext /* name src: FO4_PDB */);  // sub_14045da00
     SKD_METHOD void ProcessHigh(unsigned long long* actionData /* src: GUESS (low) */);        // sub_14045db50
-    SKD_METHOD BGSProcedureAcquire* DeletingDtor(unsigned char flags /* src: GUESS (medium) */);       // sub_14045ec50
+    SKD_METHOD BGSProcedureAcquire* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_14045ec50
     static SKD_METHOD void InitSDM();                   // sub_14045da70
     SKD_METHOD void SubProcessActivate(Struct_14045df30* args /* src: GUESS (medium) */);               // sub_14045dd80
     SKD_METHOD void SubProcedureComplete(unsigned long long* arContext /* name src: FO4_PDB */, bool abAcquired /* name src: FO4_PDB */); // sub_14045e000

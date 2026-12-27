@@ -680,7 +680,7 @@ void bhkMoppBvTreeShape::PostInit(bhkMoppBvTreeShape* self /* src: GUESS (medium
 
 // sub_1410b34b0  name: bhkMoppBvTreeShape::~bhkMoppBvTreeShape  // src: FNV_XBOX_PDB (vtable slot 0x0 of bhkMoppBvTreeShape, by order between named slots)
 // bhkMoppBvTreeShape scalar deleting destructor: vtable reset, base/member cleanup, optional free(0x28).
-bhkMoppBvTreeShape* bhkMoppBvTreeShape::DeletingDtor_1410b34b0(unsigned char deleteFlags /* src: GUESS (medium) */) {
+bhkMoppBvTreeShape* bhkMoppBvTreeShape::DeletingDtor_1410b34b0(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(1410b34b0);
     (*(void**)this) = vtbl_141a8d9c0;
     this->bhkSerializable::Kill();

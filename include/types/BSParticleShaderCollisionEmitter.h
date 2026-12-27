@@ -42,7 +42,7 @@ struct BSParticleShaderCollisionEmitter : public BSParticleShaderObjectEmitter {
     unsigned char _pad_EF8[0x8];
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BSParticleShaderCollisionEmitter* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_1405e1ec0
+    SKD_METHOD BSParticleShaderCollisionEmitter* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1405e1ec0
     SKD_METHOD void CollectObjects(NiAVObject* node /* src: GUESS (medium) */, unsigned short maxDepth /* src: GUESS (medium) */, unsigned short depth /* src: GUESS (medium) */, unsigned char (*filter)(char*) /* src: GUESS (medium) */);        // sub_141535e70
     SKD_METHOD unsigned short GetObjectCount_141535f80(); // sub_141535f80
     SKD_METHOD bool Generate_141535fb0(void* unused, clib::NiPoint3* outPos__p, clib::NiPoint3* outDir__p); // sub_141535fb0

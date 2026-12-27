@@ -128,7 +128,7 @@ void TESEscortPackageData::LoadGame(void* buf__p /* src: GUESS (medium) */) {
 
 // sub_1404a0c80  name: TESEscortPackageData::`scalar deleting destructor'  // src: LE_MAP (??_GTESEscortPackageData@@UAEPAXI@Z, matched by vtable slot 0x0 of TESEscortPackageData)
 // sub_1404a0c80: TESEscortPackageData dtor (scalar deleting variant); releases member at +8, optionally frees.
-TESEscortPackageData* TESEscortPackageData::DeletingDtor(char freeFlag /* src: GUESS (medium) */) {
+TESEscortPackageData* TESEscortPackageData::DeletingDtor(unsigned int freeFlag /* src: GUESS (medium) */) {
     SKD_FN(1404a0c80);
     *(void**)this = TESEscortPackageData_vftable;
     PackageLocation* member = this->searchLocation;  // src: GUESS (low) member at +8 released below

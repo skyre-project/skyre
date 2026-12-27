@@ -135,7 +135,7 @@ struct BSTempEffectGeometryDecal : public BSTempEffect {
     SKD_METHOD void** ReleaseResources();               // sub_1404ab230
     SKD_METHOD long long Initialize_1404acb00();        // sub_1404acb00
     SKD_METHOD unsigned int Attach_1404acd50();         // sub_1404acd50
-    SKD_METHOD BSTempEffectGeometryDecal* DeletingDtor(char a2);       // sub_1404adc40
+    SKD_METHOD BSTempEffectGeometryDecal* DeletingDtor(unsigned int a2);       // sub_1404adc40
     SKD_METHOD void GetXMProjection(void* outRows__p, void* outMax__p, void* outMin__p); // sub_1404acf60
     SKD_METHOD void DecalProjection();                  // sub_1404ab410
     SKD_METHOD BSGeometry* Get3D_1404acd40();           // sub_1404acd40

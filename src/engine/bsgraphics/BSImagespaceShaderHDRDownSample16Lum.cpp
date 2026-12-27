@@ -96,7 +96,7 @@ BSImagespaceShaderHDRDownSample16Lum* BSImagespaceShaderHDRDownSample16Lum::Cons
 
 // sub_141508490  name: BSImagespaceShaderHDRDownSample16Lum::`scalar deleting destructor'  // src: FO4_PDB (BSImagespaceShaderHDRDownSample16Lum::`scalar deleting destructor', vtinherit sim 0.74)
 // sub_141508490: call sub_1415647f0(this); if (flags & 1) sub_1415a743c(this, 0x1a8); return this;
-BSImagespaceShaderHDRDownSample16Lum* BSImagespaceShaderHDRDownSample16Lum::DeletingDtor(char flags /* src: GUESS (high) */) {
+BSImagespaceShaderHDRDownSample16Lum* BSImagespaceShaderHDRDownSample16Lum::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(141508490);
     this->Destruct_1415647f0();
     // bit 0 selects the extra call with size 0x1a8

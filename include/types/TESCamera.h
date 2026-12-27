@@ -41,7 +41,7 @@ struct TESCamera {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void Destruct();                         // sub_140558cf0
     SKD_METHOD void SetState(TESCameraState* apState /* name src: FO4_PDB */); // sub_140558f90
-    SKD_METHOD TESCamera* DeletingDtor(char freeFlags /* src: GUESS (medium) */);       // sub_140559060
+    SKD_METHOD TESCamera* DeletingDtor(unsigned int freeFlags /* src: GUESS (medium) */);       // sub_140559060
     SKD_METHOD TESCamera* ActorMover_1408f79f0();       // sub_1408f79f0
     SKD_METHOD bool GetCameraRoot(NiNode** aspRoot /* name src: FO4_PDB */);       // sub_140558e10
     SKD_METHOD void SetCameraRoot_140558dd0(void* ptr__p); // sub_140558dd0

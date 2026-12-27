@@ -178,7 +178,7 @@ struct TESRace : public TESForm, public TESFullName, public TESDescription, publ
     SKD_METHOD void LoadArmorAddonMorphNodes(int slotIndex /* src: GUESS (medium) */); // sub_1403e7930
     SKD_METHOD void sub_1403e7bd0(void* node /* src: GUESS (medium) */); // sub_1403e7bd0
     SKD_METHOD long long LookupSlotHashValue(int slot /* src: GUESS (medium) */, unsigned int key /* src: GUESS (medium) */); // sub_1403e8b50
-    SKD_METHOD TESRace* DeletingDtor(char a2);          // sub_1403eb840
+    SKD_METHOD TESRace* DeletingDtor(unsigned int a2);          // sub_1403eb840
     SKD_METHOD long long GetModel(int a2);                 // sub_1403e3650
     SKD_METHOD int GetBipedObjectCount();               // sub_1403e85c0
     SKD_METHOD bool GetHasDefaultHeadPart(int sex /* src: GUESS (high) */, const BGSHeadPart* headPart /* src: GUESS (high) */); // sub_1403e6c80

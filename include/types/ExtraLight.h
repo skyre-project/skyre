@@ -35,7 +35,7 @@ struct ExtraLight : public BSExtraData {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void** Destruct();                       // sub_1401809e0
-    SKD_METHOD unsigned long long* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_14018f470
+    SKD_METHOD unsigned long long* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_14018f470
 };
 
 static_assert(sizeof(ExtraLight) == 0x18, "ExtraLight layout");

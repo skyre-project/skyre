@@ -31,7 +31,7 @@ struct JumpAnimEventHandler : public IHandlerFunctor {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD char executeHandler(Actor* actor /* src: GUESS (high) */);   // sub_1407cf1e0
-    SKD_METHOD JumpAnimEventHandler* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_1407d4210
+    SKD_METHOD JumpAnimEventHandler* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1407d4210
 };
 
 static_assert(sizeof(JumpAnimEventHandler) == 0x10, "JumpAnimEventHandler layout");

@@ -65,7 +65,7 @@ struct TagScope_141082a20 {
 
 // sub_1402f9520  name: bhkSerializable::~bhkSerializable  // src: COMMONLIB (vtable slot 0x0: ~bhkSerializable() override)
 // sub_1402f9520: call sub_1410828c0; if (a2 & 1) call sub_1415a743c(a1, 0x20); return a1.
-long long bhkSerializable::DeletingDtor(char a2) {
+long long bhkSerializable::DeletingDtor(unsigned int a2) {
     SKD_FN(1402f9520);
     this->Destruct();
     if ((a2 & 1) != 0)

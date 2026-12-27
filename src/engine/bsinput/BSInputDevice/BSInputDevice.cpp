@@ -155,7 +155,7 @@ void** BSInputDevice::Destruct() {
 
 // sub_140cfc0e0  name: BSInputDevice::~BSInputDevice  // src: COMMONLIB (vtable slot 0x0: ~BSInputDevice() override)
 // sub_140cfc0e0: BSIInputDevice-derived dtor (base/member teardown, vptr reset, optional sized free)
-BSInputDevice* BSInputDevice::DeletingDtor(char freeMemory /* src: GUESS (medium) */) {
+BSInputDevice* BSInputDevice::DeletingDtor(unsigned int freeMemory /* src: GUESS (medium) */) {
     SKD_FN(140cfc0e0);
     try {
         // vptr reset to the BSInputDevice vtable before member teardown

@@ -310,7 +310,7 @@ void QueuedHelmet::DoOnCanceled() {
 }
 
 // sub_14019c130  name: QueuedHelmet::~QueuedHelmet  // src: FNV_XBOX_PDB (vtable slot 0x0 of QueuedHelmet, by order between named slots)
-QueuedHelmet* QueuedHelmet::DeletingDtor(char freeFlag /* src: GUESS (medium) */) {
+QueuedHelmet* QueuedHelmet::DeletingDtor(unsigned int freeFlag /* src: GUESS (medium) */) {
     SKD_FN(14019c130);
     // primary vtable at offset 0, secondary vtable at +0x38
     (*(void**)this) = QueuedHelmet_vftable;

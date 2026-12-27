@@ -38,7 +38,7 @@ extern "C" void sub_140436ff0(void* p, BSDynamicTriShape* a2, float a3);
 
 // sub_140438f80  name: BSFaceGenMorphDataHair::`scalar deleting destructor'  // src: LE_MAP (??_GBSFaceGenMorphDataHair@@UAEPAXI@Z, matched by vtable slot 0x0 of BSFaceGenMorphDataHair; was: BSFaceGenMorphDataHair::~BSFaceGenMorphDataHair (src: FNV_XBOX_PDB))
 // NiRefObject scalar deleting dtor: set vptr, _InterlockedDecrement global, conditional free(this, 0x20), return this.
-BSFaceGenMorphDataHair* BSFaceGenMorphDataHair::DeletingDtor(char deleteFlags /* src: GUESS (medium) */) {
+BSFaceGenMorphDataHair* BSFaceGenMorphDataHair::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(140438f80);
     // Reset vptr to the base class vtable before releasing the shared refcount.
     *((void**)this) = NiRefObject_vftable;

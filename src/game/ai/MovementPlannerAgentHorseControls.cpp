@@ -52,7 +52,7 @@ MovementPlannerAgentHorseControls* MovementPlannerAgentHorseControls::Construct_
 
 // sub_1407a8220  name: MovementPlannerAgentHorseControls::`scalar deleting destructor'  // src: LE_MAP (??_GMovementPlannerAgentHorseControls@@UAEPAXI@Z, matched by vtable slot 0x0 of MovementPlannerAgentHorseControls)
 // MovementPlannerAgentHorseControls ctor: vptrs at +0 and +0x18, clear +0x20, base init, optional delete(size 0x28).
-MovementPlannerAgentHorseControls* MovementPlannerAgentHorseControls::DeletingDtor(unsigned char deleteFlags /* src: GUESS (low) */) {
+MovementPlannerAgentHorseControls* MovementPlannerAgentHorseControls::DeletingDtor(unsigned int deleteFlags /* src: GUESS (low) */) {
     SKD_FN(1407a8220);
     bool slot4Empty = this->movementController == 0;  // src: GUESS (medium)
     *((void**)this) = MovementPlannerAgentHorseControls_vftable;

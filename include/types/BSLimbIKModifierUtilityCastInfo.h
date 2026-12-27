@@ -36,7 +36,7 @@ struct BSLimbIKModifierUtilityCastInfo : public BSLimbIKModifierCastInfo {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BSLimbIKModifierUtilityCastInfo* Construct();           // sub_1405525c0
     SKD_METHOD void Destruct();                         // sub_140552600
-    SKD_METHOD BSLimbIKModifierUtilityCastInfo* DeletingDtor(char freeMemory /* src: GUESS (medium) */);       // sub_140552df0
+    SKD_METHOD BSLimbIKModifierUtilityCastInfo* DeletingDtor(unsigned int freeMemory /* src: GUESS (medium) */);       // sub_140552df0
     SKD_METHOD bool SetCastInfo(void* refHandle__p);    // sub_1405526a0
 };
 

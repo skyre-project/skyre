@@ -33,7 +33,7 @@ struct ExtraAttachRefChildren : public BSExtraData {
     clib::BSSimpleList<uint32_t> children;    // 10  BSSimpleList<ObjectRefHandle>
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD ExtraAttachRefChildren* DeletingDtor(char deleteFlags /* src: GUESS (medium) */);       // sub_14017c2e0
+    SKD_METHOD ExtraAttachRefChildren* DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */);       // sub_14017c2e0
 };
 
 static_assert(sizeof(ExtraAttachRefChildren) == 0x20, "ExtraAttachRefChildren layout");

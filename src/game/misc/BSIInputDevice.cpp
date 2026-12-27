@@ -7,7 +7,7 @@ extern "C" char DAT_141a24140[];
 
 // sub_140cfc0b0  name: BSIInputDevice::~BSIInputDevice  // src: COMMONLIB (vtable slot 0x0: virtual ~BSIInputDevice())
 // sub_140cfc0b0: BSIInputDevice scalar deleting dtor (sets vtable; if flag&1, sized delete of 8 bytes); returns this.
-BSIInputDevice* BSIInputDevice::DeletingDtor(char deleteFlags /* src: GUESS (medium) */) {
+BSIInputDevice* BSIInputDevice::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(140cfc0b0);
     *(void**)this = BSIInputDevice_vftable;
     if ((deleteFlags & 1) != 0)

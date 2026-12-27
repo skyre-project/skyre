@@ -7,7 +7,7 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 
 // sub_1403405b0  name: BSScript::IForEachScriptObjectFunctor::`scalar deleting destructor'  // src: LE_MAP (??_GIForEachScriptObjectFunctor@BSScript@@UAEPAXI@Z, matched by vtable slot 0x0 of BSScript::IForEachScriptObjectFunctor)
 // sub_1403405b0: scalar deleting destructor (dtor, then optional free of 8-byte object, returns this)
-BSScript__IForEachScriptObjectFunctor* BSScript__IForEachScriptObjectFunctor::Destruct_1403405b0(char shouldFree /* src: GUESS (high) */) {
+BSScript__IForEachScriptObjectFunctor* BSScript__IForEachScriptObjectFunctor::Destruct_1403405b0(unsigned int shouldFree /* src: GUESS (high) */) {
     SKD_FN(1403405b0);
     BSScript_IForEachScriptObjectFunctor_dtor(this);
     // bit 0 of the flags argument selects whether the object's memory is freed

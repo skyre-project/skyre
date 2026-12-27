@@ -40,7 +40,7 @@ extern "C" void crt_global_delete(void* block, int size);  // 141177a80
 
 // sub_141151380  name: hkgpTriangulatorType<hkContainerHeapAllocator,hkgpTriangulatorBase::VertexBase,hkgpTriangulatorBase::TriangleBase,hkgpTriangulatorBase::DefaultEdgeData<hkContainerHeapAllocator>,hkgpTriangulatorBase::SparseEdgeDataPolicy<hkgpTriangulatorBase::DefaultEdgeData<hkContainerHeapAllocator>,hkContainerHeapAllocator>,-1,4,15,0>::`scalar deleting destructor'  // src: FO4_PDB (hkgpTriangulatorType<hkContainerHeapAllocator,hkgpTriangulatorBase::VertexBase,hkgpTriangulatorBase::TriangleBase,hkgpTriangulatorBase::DefaultEdgeData<hkContainerHeapAllocator>,hkgpTriangulatorBase::SparseEdgeDataPolicy<hkgpTriangulatorBas, Diaphora partial match (Same constants, ratio 0.757), agrees with candidate rank 1)
 // Constructs hkgpTriangulator object; optional free based on flag bits (ctor with flags).
-hkgpTriangulatorType* hkgpTriangulatorType::DeletingDtor(char flags /* src: GUESS (high) */) {
+hkgpTriangulatorType* hkgpTriangulatorType::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(141151380);
     hkgpTriangulatorType* self /* src: GUESS (high) */ = this;
     hkgpTriangulatorType* base = self;  // raw view of the object for field offsets (src: GUESS (low))

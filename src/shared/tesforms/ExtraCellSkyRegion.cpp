@@ -8,7 +8,7 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 
 // sub_14017c530  name: ExtraCellSkyRegion::~ExtraCellSkyRegion  // src: COMMONLIB (vtable slot 0x0: ~ExtraCellSkyRegion() override)
 // BSExtraData scalar deleting dtor: set vtable, conditionally free (size 0x18).
-void* ExtraCellSkyRegion::DeletingDtor(char freeSelf /* src: GUESS (high) */) {
+void* ExtraCellSkyRegion::DeletingDtor(unsigned int freeSelf /* src: GUESS (high) */) {
     SKD_FN(14017c530);
     ExtraCellSkyRegion* self /* src: GUESS (high) */ = this;
     *(void**)self = BSExtraData_vftable;

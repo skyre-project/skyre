@@ -116,7 +116,7 @@ struct NiPSysMeshEmitter : public NiPSysEmitter {
     SKD_METHOD void ProcessClone(NiCloningProcess* mapRaw /* src: GUESS (medium) clone map */);             // sub_140fb3670
     SKD_METHOD NiPSysMeshEmitter* Construct();           // sub_140fb3780
     SKD_METHOD void ComputeInitialPositionAndVelocity(void* arg2 /* src: GUESS (low) */, void* arg3 /* src: GUESS (low) */); // sub_140fb3860
-    SKD_METHOD NiPSysMeshEmitter* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_140fb4c50
+    SKD_METHOD NiPSysMeshEmitter* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140fb4c50
     SKD_METHOD char SampleMeshTriangle(BSTriShape* triShape /* src: GUESS (medium) */, float* positionOut /* src: GUESS (medium) */, float* normalOut /* src: GUESS (medium) */); // sub_140fb3920
     SKD_METHOD unsigned int CopyMembers(NiPSysMeshEmitter* dst /* src: GUESS (medium) */, long long kCloning /* name src: FO4_PDB */ /* src: GUESS (low) */); // sub_140fb2cf0
     SKD_METHOD void AddGeometryEmitter(volatile long* entry /* src: GUESS (medium) */); // sub_140fb3540

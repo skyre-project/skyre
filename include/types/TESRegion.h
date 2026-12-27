@@ -112,7 +112,7 @@ struct TESRegion : public TESForm {
     SKD_METHOD __int64* ClearData_14024f5f0();          // sub_14024f5f0
     SKD_METHOD void SetCurrentWeather(TESWeather* apWeather /* name src: FO4_PDB */); // sub_14024f820
     SKD_METHOD long long SelectWeather();               // sub_14024f8a0
-    SKD_METHOD TESRegion* DeletingDtor(char freeSelf /* src: GUESS (high) */);       // sub_14024fc50
+    SKD_METHOD TESRegion* DeletingDtor(unsigned int freeSelf /* src: GUESS (high) */);       // sub_14024fc50
     SKD_METHOD float GetRegionMinX();                   // sub_14024f920
     SKD_METHOD long long GetWeatherOfType(unsigned int auiFlagNum /* name src: FO4_PDB */);  // sub_14024f7c0
     SKD_METHOD char UsesWeather(TESWeather* apWeather /* name src: FO4_PDB */);          // sub_14024f8e0

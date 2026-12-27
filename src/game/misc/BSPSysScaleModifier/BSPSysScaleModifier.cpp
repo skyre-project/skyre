@@ -280,7 +280,7 @@ BSPSysScaleModifier* BSPSysScaleModifier::Construct_141003c80() {
 
 // sub_141003d70  name: BSPSysScaleModifier::`scalar deleting destructor'  // src: LE_MAP (??_GBSPSysScaleModifier@@UAEPAXI@Z, matched by vtable slot 0x0 of BSPSysScaleModifier)
 // BSPSysScaleModifier scalar deleting dtor: release +0x30 refcount, base dtor, optional free(0x38).
-BSPSysScaleModifier* BSPSysScaleModifier::DeletingDtor_141003d70(char shouldFree /* src: GUESS (high) */) {
+BSPSysScaleModifier* BSPSysScaleModifier::DeletingDtor_141003d70(unsigned int shouldFree /* src: GUESS (high) */) {
     SKD_FN(141003d70);
     BSPSysScaleModifier_141003d70* self = (BSPSysScaleModifier_141003d70*)this;
     self->BSPSysScaleModifier_141003d70::~BSPSysScaleModifier_141003d70();

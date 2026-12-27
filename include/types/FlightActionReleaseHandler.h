@@ -29,7 +29,7 @@ struct FlightActionReleaseHandler : public IHandlerFunctor {
     // flat union member was: const FlightActionReleaseHandler_vtbl* vtbl;  // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD FlightActionReleaseHandler* DeletingDtor(char freeFlag /* src: GUESS (medium) */);       // sub_1407d3ee0
+    SKD_METHOD FlightActionReleaseHandler* DeletingDtor(unsigned int freeFlag /* src: GUESS (medium) */);       // sub_1407d3ee0
 };
 
 static_assert(sizeof(FlightActionReleaseHandler) == 0x10, "FlightActionReleaseHandler layout");

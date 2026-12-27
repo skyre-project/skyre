@@ -49,11 +49,11 @@ struct NiTStringTemplateMap {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void Destruct_140ee8c40();               // sub_140ee8c40
     SKD_METHOD void Destruct_140ee8ce0();               // sub_140ee8ce0
-    SKD_METHOD NiTStringTemplateMap* DeletingDtor_Char_UShort(char flags); // sub_140ee9490
+    SKD_METHOD NiTStringTemplateMap* DeletingDtor_Char_UShort(unsigned int flags); // sub_140ee9490
     SKD_METHOD bool key_eq_Char_UShort(const char* pcKey1 /* name src: FO4_PDB */, const char* pcKey2 /* name src: FO4_PDB */); // sub_140ee9a20
     SKD_METHOD void SetValue(char* record__p /* src: GUESS (medium) */, const char* str /* src: GUESS (medium) */, short word /* src: GUESS (medium) */);      // sub_140eea2c0
     SKD_METHOD void Destruct_140f7ddb0();               // sub_140f7ddb0
-    SKD_METHOD NiTStringTemplateMap* DeletingDtor_Char_NiSequence(char flag); // sub_140f7df60
+    SKD_METHOD NiTStringTemplateMap* DeletingDtor_Char_NiSequence(unsigned int flag); // sub_140f7df60
     SKD_METHOD bool key_eq_Char_NiSequence(const char* pcKey1 /* name src: FO4_PDB */, const char* pcKey2 /* name src: FO4_PDB */); // sub_140f7e070
     SKD_METHOD long long SetValue(void* pkItem /* name src: FO4_PDB */, const char* pcKey /* name src: FO4_PDB */, void** val /* name src: FO4_PDB */); // sub_140f7e3e0
     SKD_METHOD NiTStringTemplateMap* DeletingDtor_Char_NiObject__cdeclvoid(int flags); // sub_140ee94d0

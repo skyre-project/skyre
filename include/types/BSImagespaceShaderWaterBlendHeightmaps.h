@@ -51,7 +51,7 @@ struct BSImagespaceShaderWaterBlendHeightmaps : public BSImagespaceShader {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BSImagespaceShaderWaterBlendHeightmaps* Construct();           // sub_1415059c0
-    SKD_METHOD BSImagespaceShaderWaterBlendHeightmaps* DeletingDtor(char flags /* src: GUESS (high) */);       // sub_141509850
+    SKD_METHOD BSImagespaceShaderWaterBlendHeightmaps* DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_141509850
 };
 
 static_assert(sizeof(BSImagespaceShaderWaterBlendHeightmaps) == 0x1A8, "BSImagespaceShaderWaterBlendHeightmaps layout");

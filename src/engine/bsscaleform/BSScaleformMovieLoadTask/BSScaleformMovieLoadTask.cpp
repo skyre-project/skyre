@@ -96,7 +96,7 @@ unsigned int BSScaleformMovieLoadTask::Run_14117f5b0() {
 
 // sub_14117f600  name: BSScaleformMovieLoadTask::`scalar deleting destructor'  // src: LE_MAP (??_GBSScaleformMovieLoadTask@@UAEPAXI@Z, matched by vtable slot 0x0 of BSScaleformMovieLoadTask)
 // Scalar deleting dtor for BSScaleformMovieLoadTask: release member, base dtor, optional sized delete(0x38).
-BSScaleformMovieLoadTask* BSScaleformMovieLoadTask::DeletingDtor(char deleteFlags /* src: GUESS (high) */) {
+BSScaleformMovieLoadTask* BSScaleformMovieLoadTask::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(14117f600);
     (*(void**)this) = BSScaleformMovieLoadTask_vftable;
     Opaque_14117f600_held* held = (Opaque_14117f600_held*)(this->menu);  // src: GUESS (low) member released before base dtor

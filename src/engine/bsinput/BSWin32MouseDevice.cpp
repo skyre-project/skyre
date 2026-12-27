@@ -137,7 +137,7 @@ struct SpinLockGuard {
 
 // sub_140d6edb0  name: BSWin32MouseDevice::~BSWin32MouseDevice  // src: COMMONLIB (vtable slot 0x0: ~BSWin32MouseDevice() override)
 // sub_140d6edb0: scalar deleting destructor for BSInputDevice (size 0xb8); frees when a2 & 1.
-BSWin32MouseDevice* BSWin32MouseDevice::DeletingDtor(unsigned char deleteFlag /* src: GUESS (medium) */) {
+BSWin32MouseDevice* BSWin32MouseDevice::DeletingDtor(unsigned int deleteFlag /* src: GUESS (medium) */) {
     SKD_FN(140d6edb0);
     (*(void**)this) = BSInputDevice_vftable;
     this->ClearButtonMaps();  // src: GUESS (low)

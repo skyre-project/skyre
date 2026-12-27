@@ -20,7 +20,7 @@ extern "C" void BSFixedString_Release_On_a2510(void);  // 1417a2510
 
 // sub_1408af480  name: CombatBehaviorTreeNodeCondition<CombatBehaviorExpression<CombatBehaviorBinaryExpression<CombatBehaviorMemberFunc<Actor,FLY_STATE (__cdecl ActorState::*)(void)const __ptr64>,FLY_STATE,OpEquals> > >::`scalar deleting destructor'  // src: FO4_PDB (CombatBehaviorTreeNodeCondition<CombatBehaviorExpression<CombatBehaviorBinaryExpression<CombatBehaviorMemberFunc<Actor,FLY_STATE (__cdecl ActorState::*)(void)const __ptr64>,FLY_STATE,OpEquals> > >::`scalar deleting destructor', vtable sim 0.74)
 // sub_1408af480: scalar deleting destructor (base dtor, then sized free if flags&1), returns this
-CombatBehaviorTreeNodeCondition* CombatBehaviorTreeNodeCondition::DeletingDtor(char flags) {
+CombatBehaviorTreeNodeCondition* CombatBehaviorTreeNodeCondition::DeletingDtor(unsigned int flags) {
     SKD_FN(1408af480);
     this->Destruct();
     if (flags & 1)

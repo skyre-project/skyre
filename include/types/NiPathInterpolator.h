@@ -166,7 +166,7 @@ struct NiPathInterpolator : public NiKeyBasedInterpolator {
     SKD_METHOD bool Update(float time /* src: GUESS (medium) */, NiNode* unusedArg /* src: GUESS (low) */, char* outBuf /* src: GUESS (medium) */); // sub_140f650e0
     SKD_METHOD float* GetActiveTimeRange(float* beginTime, float* endTime);           // sub_140f658c0
     SKD_METHOD long long ProcessClone_140f65a90(long long cloning /* src: GUESS (high) */); // sub_140f65a90
-    SKD_METHOD NiPathInterpolator* DeletingDtor(char deleteFlags /* src: GUESS (high) */);       // sub_140f67050
+    SKD_METHOD NiPathInterpolator* DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */);       // sub_140f67050
     SKD_METHOD long long CopyMembers(NiPathInterpolator* pkDest /* name src: FO4_PDB */, long long kCloning /* name src: FO4_PDB */); // sub_140f64680
     SKD_METHOD float GetTotalPathLength();              // sub_140f656c0
     SKD_METHOD void* GenPathInterp(void* out__p, int key0 /* src: GUESS (low) */, int key1 /* src: GUESS (low) */, float t /* src: GUESS (medium) */);      // sub_140f65ae0

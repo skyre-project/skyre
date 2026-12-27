@@ -31,7 +31,7 @@ struct LongestDurationFunctor : public MagicItemTraversalFunctor {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD int operator()(Opaque_140152310_other* apItem /* name src: FO4_PDB */); // sub_140152310
-    SKD_METHOD LongestDurationFunctor* DeletingDtor(char flags /* src: GUESS (high) */);       // sub_140152630
+    SKD_METHOD LongestDurationFunctor* DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_140152630
 };
 
 static_assert(sizeof(LongestDurationFunctor) == 0x10, "LongestDurationFunctor layout");

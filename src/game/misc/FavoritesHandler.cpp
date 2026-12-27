@@ -167,7 +167,7 @@ __forceinline void* UserEvent(void* ev) {
 extern "C" unsigned char DAT_1432583c8;
 
 // sub_140960bb0  name: FavoritesHandler::~FavoritesHandler  // src: COMMONLIB (vtable slot 0x0: ~FavoritesHandler() override)
-FavoritesHandler* FavoritesHandler::DeletingDtor(char flags /* src: GUESS (medium) */) {
+FavoritesHandler* FavoritesHandler::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140960bb0);
     *((void**)this) = MenuEventHandler_vftable;
     if ((flags & 1) != 0)  // bit 0: delete-this flag

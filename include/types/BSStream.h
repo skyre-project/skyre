@@ -69,7 +69,7 @@ struct BSStream : public NiStream {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void Destruct_14019b3a0();                         // sub_14019b3a0
-    SKD_METHOD BSStream* DeletingDtor_14019be10(char flags);       // sub_14019be10
+    SKD_METHOD BSStream* DeletingDtor_14019be10(unsigned int flags);       // sub_14019be10
     SKD_METHOD unsigned int Save3_140fd16b0(const char* path); // sub_140fd16b0
     SKD_METHOD char LoadStream_140fd2050();             // sub_140fd2050
     SKD_METHOD unsigned long long* sub_140f93010(unsigned int count /* src: GUESS (medium) */); // sub_140f93010

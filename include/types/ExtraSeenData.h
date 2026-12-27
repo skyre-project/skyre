@@ -35,7 +35,7 @@ struct ExtraSeenData : public BSExtraData {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void* Destruct();                        // sub_140156370
-    SKD_METHOD ExtraSeenData* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_140156510
+    SKD_METHOD ExtraSeenData* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140156510
 };
 
 static_assert(sizeof(ExtraSeenData) == 0x18, "ExtraSeenData layout");

@@ -93,7 +93,7 @@ void CombatPathBuilderOpen::Update() {
 
 // sub_1408e3890  name: CombatPathBuilderOpen::`scalar deleting destructor'  // src: LE_MAP (??_GCombatPathBuilderOpen@@UAEPAXI@Z, matched by vtable slot 0x0 of CombatPathBuilderOpen)
 // sub_1408e3890: deleting-dtor shape for a 0xd8-byte object; releases +0x50 refcount, then frees if flag&1.
-void* CombatPathBuilderOpen::DeletingDtor(char flag) {
+void* CombatPathBuilderOpen::DeletingDtor(unsigned int flag) {
     SKD_FN(1408e3890);
     CombatPathBuilderOpen* base = this;  // src: GUESS (low) byte view of the object for +offset subobjects
     PathingRequestClosestGoal_dtor(&base->knownPlaces);  // src: GUESS (low)

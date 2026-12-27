@@ -559,7 +559,7 @@ unsigned int ObstacleTaskData::Process_1404d5d20() {
 }
 
 // sub_1404d6860  name: ObstacleTaskData::`scalar deleting destructor'  // src: LE_MAP (??_GObstacleTaskData@@UAEPAXI@Z, matched by vtable slot 0x0 of ObstacleTaskData; was: ObstacleTaskData::~ObstacleTaskData (src: FNV_XBOX_PDB))
-ObstacleTaskData* ObstacleTaskData::DeletingDtor(char flags /* src: GUESS (medium) */) {
+ObstacleTaskData* ObstacleTaskData::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1404d6860);
     (*(void**)this) = ObstacleTaskData_vftable;
     ((ObstacleTaskData*)&this->portalSwaps)->ReleaseMembers();

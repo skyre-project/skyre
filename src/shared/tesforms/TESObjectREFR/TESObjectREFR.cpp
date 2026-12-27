@@ -7700,7 +7700,7 @@ long long TESObjectREFR::GetProjectileLaunchAngles(NiNode* p2, void* a3, void* a
 
 // sub_1402f90e0  name: TESObjectREFR::~TESObjectREFR  // src: COMMONLIB (vtable slot 0x0: ~TESObjectREFR() override)
 // sub_1402f90e0: TESObjectREFR-derived object destructor (vtable reset, cleanup, optional free when a2&1).
-TESObjectREFR* TESObjectREFR::DeletingDtor(char flags /* src: GUESS (high) */) {
+TESObjectREFR* TESObjectREFR::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(1402f90e0);
     *(void**)this = TESObjectREFR_vftable;
     (*(void**)&static_cast<BSHandleRefObject&>(*this)) = TESObjectREFR_vftable_BSHandleRefObject;

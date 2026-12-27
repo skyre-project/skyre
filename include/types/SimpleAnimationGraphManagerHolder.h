@@ -58,7 +58,7 @@ struct SimpleAnimationGraphManagerHolder : public IAnimationGraphManagerHolder {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD SimpleAnimationGraphManagerHolder* Construct();           // sub_140556200
     SKD_METHOD void Destruct();                         // sub_140556240
-    SKD_METHOD SimpleAnimationGraphManagerHolder* DeletingDtor(char freeMemory /* src: GUESS (medium) */);       // sub_1405567d0
+    SKD_METHOD SimpleAnimationGraphManagerHolder* DeletingDtor(unsigned int freeMemory /* src: GUESS (medium) */);       // sub_1405567d0
     SKD_METHOD bool CreateBackgroundSimpleManager(void* unused /* src: GUESS (low) */, BSFadeNode* node /* src: GUESS (low) */, unsigned int priority /* src: GUESS (low) */); // sub_140556360
     SKD_METHOD void ClearAnimationLoadingTask();        // sub_140556500
     SKD_METHOD void WaitForLoadingTask();               // sub_140556560

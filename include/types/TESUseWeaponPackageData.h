@@ -65,7 +65,7 @@ struct TESUseWeaponPackageData : public TESPackageData {
     SKD_METHOD void LinkForm(TESForm* apOwner /* name src: FO4_PDB */); // sub_1404a1bf0
     SKD_METHOD long long SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (high) */); // sub_1404a1d00
     SKD_METHOD void LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (high) */); // sub_1404a1ec0
-    SKD_METHOD TESUseWeaponPackageData* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_1404a2220
+    SKD_METHOD TESUseWeaponPackageData* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1404a2220
     SKD_METHOD void* SetAttackTarget(unsigned char* apTarg /* name src: FO4_PDB */); // sub_1404a1c40
     SKD_METHOD char* Construct_1404a1720();             // sub_1404a1720
 };

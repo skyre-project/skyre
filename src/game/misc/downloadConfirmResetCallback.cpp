@@ -17,7 +17,7 @@ static_assert(sizeof(Struct_140606eb0_p) == 0x18, "Struct_140606eb0_p layout");
 extern "C" char* DAT_143230530;
 
 // sub_140607260  name: downloadConfirmResetCallback::`scalar deleting destructor'  // src: GUESS (confidence: high) (by vtable slot: slot 0x0 of IMessageBoxCallback; 17 of 17 other sourced functions in this slot have the name)
-downloadConfirmResetCallback* downloadConfirmResetCallback::DeletingDtor(char freeFlag /* src: GUESS (medium) */) {
+downloadConfirmResetCallback* downloadConfirmResetCallback::DeletingDtor(unsigned int freeFlag /* src: GUESS (medium) */) {
     SKD_FN(140607260);
     *(void**)this = IMessageBoxCallback_vftable;
     if ((freeFlag & 1) != 0)

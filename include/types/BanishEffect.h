@@ -71,7 +71,7 @@ struct BanishEffect : public DemoralizeEffect {
     // flat union member was: const BanishEffect_vtbl* vtbl;                // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BanishEffect* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_1405e5a30
+    SKD_METHOD BanishEffect* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1405e5a30
 };
 
 static_assert(sizeof(BanishEffect) == 0x98, "BanishEffect layout");

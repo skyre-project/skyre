@@ -164,7 +164,7 @@ void* ZeroOverheadHeap::AllocateAlignImpl(size_t a_size /* src: GUESS (high) */,
 // sub_140ce9140  name: ZeroOverheadHeap::~ZeroOverheadHeap  // src: COMMONLIB (vtable slot 0x0: ~ZeroOverheadHeap() override)
 // sub_140ce9140 -- ZeroOverheadHeap scalar deleting destructor: release the reserved arena
 // (VirtualFree MEM_RELEASE), run the base destructor, free the 0x38-byte object if flags&1.
-ZeroOverheadHeap* ZeroOverheadHeap::DeletingDtor(char flags) {
+ZeroOverheadHeap* ZeroOverheadHeap::DeletingDtor(unsigned int flags) {
     SKD_FN(140ce9140);
     (*(void**)this) = vtbl_141a22770;
     Opaque_140ce9140_arena* arena = (Opaque_140ce9140_arena*)(this->memoryBase);  // src: GUESS (medium) reserved arena at +0x18

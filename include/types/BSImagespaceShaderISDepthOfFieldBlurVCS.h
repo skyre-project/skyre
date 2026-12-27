@@ -51,7 +51,7 @@ struct BSImagespaceShaderISDepthOfFieldBlurVCS : public BSImagespaceShader {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BSImagespaceShaderISDepthOfFieldBlurVCS* Construct();           // sub_1414fcbc0
-    SKD_METHOD BSImagespaceShaderISDepthOfFieldBlurVCS* DeletingDtor(char freeMemory /* src: GUESS (medium) */);       // sub_1415088d0
+    SKD_METHOD BSImagespaceShaderISDepthOfFieldBlurVCS* DeletingDtor(unsigned int freeMemory /* src: GUESS (medium) */);       // sub_1415088d0
     SKD_METHOD const char** GetShaderMacros(const char** defines /* src: GUESS (high) (writes name/value pairs into the caller's table) */); // sub_14150a5f0
 };
 

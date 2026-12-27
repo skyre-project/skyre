@@ -98,7 +98,7 @@ void ImageSpaceEffectDepthOfField::Destruct() {
 
 // sub_141551f10  name: ImageSpaceEffectDepthOfField::~ImageSpaceEffectDepthOfField  // src: COMMONLIB (vtable slot 0x0: ~ImageSpaceEffectDepthOfField() override)
 // ImageSpaceEffectDepthOfField dtor body: release slots, teardown members, optional delete
-ImageSpaceEffectDepthOfField* ImageSpaceEffectDepthOfField::DeletingDtor(char deleteFlag /* src: GUESS (medium) */) {
+ImageSpaceEffectDepthOfField* ImageSpaceEffectDepthOfField::DeletingDtor(unsigned int deleteFlag /* src: GUESS (medium) */) {
     SKD_FN(141551f10);
     *(void**)this = ImageSpaceEffectDepthOfField_vftable;
     Struct_14153d860* owner = (Struct_14153d860*)this->effectParams.data;  // src: GUESS (low)

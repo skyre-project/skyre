@@ -55,7 +55,7 @@ struct PathingRequestLOS : public PathingRequest {
     SKD_METHOD unsigned int GetSingleton();             // sub_1404f82b0
     SKD_METHOD void Save(BSPathingStreamWrite* stream /* src: FO4_PDB */ /* src: GUESS (medium) */); // sub_1404f8330
     SKD_METHOD __int64 Load(BSPathingStreamRead* ser /* src: FO4_PDB */ /* src: GUESS (medium) */); // sub_1404f8430
-    SKD_METHOD PathingRequestLOS* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_1404f8790
+    SKD_METHOD PathingRequestLOS* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1404f8790
     SKD_METHOD PathingRequestLOS* operator=(void* aRequest /* name src: FO4_PDB */); // sub_1404f81b0
     static SKD_METHOD unsigned GetClassType_1404f82f0(); // sub_1404f82f0
     SKD_METHOD void Destruct_1404f86b0();               // sub_1404f86b0

@@ -38,19 +38,19 @@ struct ConcreteEventCallbackFactory {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void Create_SceneResultsCallBack(void** slot /* src: GUESS (medium) */); // sub_1403a5e40
     SKD_METHOD void SetNext_SceneResultsCallBack(void* obj /* src: GUESS (medium) */); // sub_1403a5f30
-    SKD_METHOD ConcreteEventCallbackFactory* DeletingDtor_SceneResultsCallBack(char flags /* src: GUESS (medium) */); // sub_1403a5f70
+    SKD_METHOD ConcreteEventCallbackFactory* DeletingDtor_SceneResultsCallBack(unsigned int flags /* src: GUESS (medium) */); // sub_1403a5f70
     SKD_METHOD long long Create_SceneActionResultsCallBack(void** slot /* src: GUESS (medium) */); // sub_1403acca0
     SKD_METHOD long long SetNext(char* obj /* src: GUESS (low) */);           // sub_1403acd90
-    SKD_METHOD ConcreteEventCallbackFactory* DeletingDtor_SceneActionResultsCallBack(char flags /* src: GUESS (medium) */); // sub_1403acdd0
+    SKD_METHOD ConcreteEventCallbackFactory* DeletingDtor_SceneActionResultsCallBack(unsigned int flags /* src: GUESS (medium) */); // sub_1403acdd0
     SKD_METHOD long long Create(long long* out /* src: GUESS (medium) */);                            // sub_1403ad9a0
     SKD_METHOD void SetNext_SceneActionResultsCallBack(void* obj /* src: GUESS (low) */); // sub_1403ada90
-    SKD_METHOD ConcreteEventCallbackFactory* DeletingDtor_ScenePhaseResultsCallBack(char freeSelf /* src: GUESS (medium) */); // sub_1403adad0
+    SKD_METHOD ConcreteEventCallbackFactory* DeletingDtor_ScenePhaseResultsCallBack(unsigned int freeSelf /* src: GUESS (medium) */); // sub_1403adad0
     SKD_METHOD void Create_StageItemFinishedCallback(void** slot /* src: GUESS (medium) */); // sub_1403e13b0
     SKD_METHOD void* SetNext_StageItemFinishedCallback(void* obj /* src: GUESS (medium) */); // sub_1403e14a0
-    SKD_METHOD ConcreteEventCallbackFactory* DeletingDtor_StageItemFinishedCallback(unsigned char flags /* src: GUESS (medium) */); // sub_1403e14e0
+    SKD_METHOD ConcreteEventCallbackFactory* DeletingDtor_StageItemFinishedCallback(unsigned int flags /* src: GUESS (medium) */); // sub_1403e14e0
     SKD_METHOD long long Create_TopicResultCallBack(void** outSlot /* src: GUESS (medium) */); // sub_1403f0e80
     SKD_METHOD long long SetNext_TopicResultCallBack(void* replacement /* src: GUESS (low) */); // sub_1403f0f70
-    SKD_METHOD ConcreteEventCallbackFactory* DeletingDtor_TopicResultCallBack(unsigned char flags /* src: GUESS (medium) */); // sub_1403f0fb0
+    SKD_METHOD ConcreteEventCallbackFactory* DeletingDtor_TopicResultCallBack(unsigned int flags /* src: GUESS (medium) */); // sub_1403f0fb0
 };
 
 static_assert(sizeof(ConcreteEventCallbackFactory) == 0x60, "ConcreteEventCallbackFactory layout");

@@ -15,7 +15,7 @@ struct BSResource___A0x5f811faa__LooseFileSBTraits__AsyncFunctor {
     virtual ~BSResource___A0x5f811faa__LooseFileSBTraits__AsyncFunctor(); // slot 000 (no vtable struct)
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BSResource___A0x5f811faa__LooseFileSBTraits__AsyncFunctor* Destruct_140ed56b0(unsigned char flags /* src: GUESS (high) */); // sub_140ed56b0
+    SKD_METHOD BSResource___A0x5f811faa__LooseFileSBTraits__AsyncFunctor* Destruct_140ed56b0(unsigned int flags /* src: GUESS (high) */); // sub_140ed56b0
 };
 
 static_assert(sizeof(BSResource___A0x5f811faa__LooseFileSBTraits__AsyncFunctor) == 0x8, "BSResource___A0x5f811faa__LooseFileSBTraits__AsyncFunctor layout");

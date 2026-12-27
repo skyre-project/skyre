@@ -33,7 +33,7 @@ ConsoleNativeUIMenu* ConsoleNativeUIMenu::Construct() {
 
 // sub_14090f650  name: ConsoleNativeUIMenu::~ConsoleNativeUIMenu  // src: COMMONLIB (vtable slot 0x0: ~ConsoleNativeUIMenu() override)
 // ConsoleNativeUIMenu scalar deleting destructor (sub_14090f650)
-ConsoleNativeUIMenu* ConsoleNativeUIMenu::DeletingDtor(char flags /* src: GUESS (high) */) {
+ConsoleNativeUIMenu* ConsoleNativeUIMenu::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(14090f650);
     *((void**)this) = ConsoleNativeUIMenu_vftable;
     this->Destruct();

@@ -89,7 +89,7 @@ void** ExtraSayToTopicInfo::Destruct() {
 
 // sub_14018fa50  name: ExtraSayToTopicInfo::~ExtraSayToTopicInfo  // src: COMMONLIB (vtable slot 0x0: virtual ~ExtraSayToTopicInfo())
 // sub_14018fa50: scalar deleting dtor for ExtraSayToTopicInfo (size 0x40); frees when flag&1.
-ExtraSayToTopicInfo* ExtraSayToTopicInfo::DeletingDtor(char flag /* src: GUESS (medium) */) {
+ExtraSayToTopicInfo* ExtraSayToTopicInfo::DeletingDtor(unsigned int flag /* src: GUESS (medium) */) {
     SKD_FN(14018fa50);
     (*(void**)this) = ExtraSayToTopicInfo_vftable;
     DialogueItem* item = this->item;

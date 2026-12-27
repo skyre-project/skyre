@@ -198,7 +198,7 @@ void CombatAreaStandard::UpdateWatchedPosition() {
 
 // sub_14080f930  name: CombatAreaStandard::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of NiRefObject; the LE vtable of the class has the same number of slots and this function there; 480 of 480 other sourced functions in this slot have the name)
 // sub_14080f930: CombatArea scalar deleting destructor (vftable store, base dtor, optional free of 0x50 bytes)
-CombatAreaStandard* CombatAreaStandard::DeletingDtor(char deleteFlags /* src: GUESS (high) */) {
+CombatAreaStandard* CombatAreaStandard::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(14080f930);
     *(void**)this = CombatArea_vftable;
     NiRefObject_dtor_54f30(this);  // src: GUESS (low)

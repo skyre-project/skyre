@@ -51,7 +51,7 @@ struct BGSQueuedObjectUpgrade : public BGSQueuedTerrainUpdate {
     SKD_METHOD void* Construct(char* apNode /* name src: FO4_PDB */);           // sub_14051ae70
     SKD_METHOD char* Apply();                           // sub_14051b040
     SKD_METHOD void ReleaseReferences();                // sub_14051b180
-    SKD_METHOD BGSQueuedObjectUpgrade* DeletingDtor(unsigned char flags /* src: GUESS (medium) */);       // sub_14051c2e0
+    SKD_METHOD BGSQueuedObjectUpgrade* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_14051c2e0
     SKD_METHOD bool QReady_14051afa0();                 // sub_14051afa0
     SKD_METHOD unsigned int CheckValid_14051c600();     // sub_14051c600
 };

@@ -28,7 +28,7 @@ int NiStream__BackgroundLoadProcedure::ThreadProc() {
 
 // sub_140ee9510  name: NiStream::BackgroundLoadProcedure::~BackgroundLoadProcedure  // src: GUESS (confidence: high) (calls a destructor helper on self, then frees 0x10 bytes when flag bit 0 is set scalar deleting dtor)
 // sub_140ee9510: call sub_14156a710(this); if (flag & 1) sub_1415a743c(this, 0x10); return this.
-NiStream__BackgroundLoadProcedure* NiStream__BackgroundLoadProcedure::Destruct_140ee9510(char flag /* src: GUESS (medium) */) {
+NiStream__BackgroundLoadProcedure* NiStream__BackgroundLoadProcedure::Destruct_140ee9510(unsigned int flag /* src: GUESS (medium) */) {
     SKD_FN(140ee9510);
     NiThreadProcedure_dtor_6a710(this);
     if ((flag & 1) != 0)

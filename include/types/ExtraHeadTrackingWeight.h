@@ -35,7 +35,7 @@ struct ExtraHeadTrackingWeight : public BSExtraData {
     uint32_t pad14;                           // 14  std::uint32_t
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD void** DeletingDtor(char deleteFlags /* src: GUESS (medium) */);       // sub_14017cc70
+    SKD_METHOD void** DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */);       // sub_14017cc70
 };
 
 static_assert(sizeof(ExtraHeadTrackingWeight) == 0x18, "ExtraHeadTrackingWeight layout");

@@ -40,17 +40,17 @@ struct CombatBehaviorTreeNodeEvaluateFunction : public CombatBehaviorTreeNode {
     // flat union member was: const CombatBehaviorTreeNodeEvaluateFunction_vtbl* vtbl; // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD CombatBehaviorTreeNodeEvaluateFunction* DeletingDtor_CombatBehaviorEquipContext(char flags /* src: GUESS (medium) */); // sub_14087c070
+    SKD_METHOD CombatBehaviorTreeNodeEvaluateFunction* DeletingDtor_CombatBehaviorEquipContext(unsigned int flags /* src: GUESS (medium) */); // sub_14087c070
     SKD_METHOD void* GetTypeName();                     // sub_14087cea0
     SKD_METHOD void Update_CombatBehaviorEquipContext(CombatBehaviorThread* apThread /* name src: FO4_PDB */); // sub_14087d8f0
-    SKD_METHOD CombatBehaviorTreeNodeEvaluateFunction* DeletingDtor_CombatBehaviorContextFlee(char flag); // sub_1408a68b0
-    SKD_METHOD CombatBehaviorTreeNodeEvaluateFunction* DeletingDtor_1408a68f0(char flag); // sub_1408a68f0
-    SKD_METHOD CombatBehaviorTreeNodeEvaluateFunction* DeletingDtor_CombatState_void_OpNot(char flags /* src: GUESS (low) */); // sub_1408a6930
+    SKD_METHOD CombatBehaviorTreeNodeEvaluateFunction* DeletingDtor_CombatBehaviorContextFlee(unsigned int flag); // sub_1408a68b0
+    SKD_METHOD CombatBehaviorTreeNodeEvaluateFunction* DeletingDtor_1408a68f0(unsigned int flag); // sub_1408a68f0
+    SKD_METHOD CombatBehaviorTreeNodeEvaluateFunction* DeletingDtor_CombatState_void_OpNot(unsigned int flags /* src: GUESS (low) */); // sub_1408a6930
     SKD_METHOD void* GetStaticName();                   // sub_1408a80f0
     SKD_METHOD void Update_CombatBehaviorContextFlee(CombatBehaviorThread* apThread /* name src: FO4_PDB */); // sub_1408a8f50
     SKD_METHOD long long Update_1408a8fe0(CombatBehaviorThread* apThread /* name src: FO4_PDB */);   // sub_1408a8fe0
     SKD_METHOD long long Update_CombatState_void_OpNot(CombatBehaviorThread* apThread /* name src: FO4_PDB */); // sub_1408a9040
-    SKD_METHOD CombatBehaviorTreeNodeEvaluateFunction* DeletingDtor_CombatBehaviorContextCover(char flags /* src: GUESS (medium) */); // sub_1408d6820
+    SKD_METHOD CombatBehaviorTreeNodeEvaluateFunction* DeletingDtor_CombatBehaviorContextCover(unsigned int flags /* src: GUESS (medium) */); // sub_1408d6820
     SKD_METHOD __int64 Evaluate_1408d7a90(CombatBehaviorThread* owner__p /* src: GUESS (low) */); // sub_1408d7a90
     SKD_METHOD void* GetClassName();                    // sub_1408d73d0
 };

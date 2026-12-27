@@ -9,7 +9,7 @@ extern "C" void BSTaskletData_dtor_c3d00(void*);  // 140ec3d00
 
 // sub_1403fb6b0  name: BSWin32TaskletData::~BSWin32TaskletData  // src: COMMONLIB (vtable slot 0x0: ~BSWin32TaskletData() override)
 // Scalar deleting dtor wrapper: calls dtor sub_140ec3e00, frees (size 0x28) if flags&1, returns this.
-BSWin32TaskletData* BSWin32TaskletData::DeletingDtor(char flags) {
+BSWin32TaskletData* BSWin32TaskletData::DeletingDtor(unsigned int flags) {
     SKD_FN(1403fb6b0);
     this->Destruct();
     if ((flags & 1) != 0)

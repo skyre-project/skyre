@@ -362,7 +362,7 @@ char ReanimateEffect::Finish_1405daa70() {
 
 // sub_1405dabf0  name: ReanimateEffect::~ReanimateEffect  // src: COMMONLIB (vtable slot 0x13: ~ReanimateEffect() override)
 // sub_1405dabf0: scalar deleting destructor for ExternalContextBase (size 0xa0); returns this
-ReanimateEffect* ReanimateEffect::DeletingDtor(char flags) {
+ReanimateEffect* ReanimateEffect::DeletingDtor(unsigned int flags) {
     SKD_FN(1405dabf0);
     this->Destruct();
     if ((flags & 1) != 0)

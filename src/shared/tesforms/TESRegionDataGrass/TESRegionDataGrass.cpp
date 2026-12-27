@@ -256,7 +256,7 @@ L11:
 
 // sub_1402505b0  name: TESRegionDataGrass::`scalar deleting destructor'  // src: LE_MAP (??_GTESRegionDataGrass@@UAEPAXI@Z, matched by vtable slot 0x0 of TESRegionDataGrass)
 // TESRegionDataGrass deleting dtor: reset vptr, release child at +0x10, base dtor, optional sized delete (0x18).
-TESRegionDataGrass* TESRegionDataGrass::DeletingDtor(char flags /* src: GUESS (high) */) {
+TESRegionDataGrass* TESRegionDataGrass::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(1402505b0);
     (*(void**)(this)) = TESRegionDataGrass_vftable;
     TESRegionDataGrass* child = (TESRegionDataGrass*)this->objects;  // src: GUESS (medium)

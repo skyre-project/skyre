@@ -337,7 +337,7 @@ NiParticles* NiParticles::Construct_140f05720() {
 }
 
 // sub_140f05890  name: NiParticles::~NiParticles  // src: COMMONLIB (vtable slot 0x0: ~NiParticles() override)
-NiParticles* NiParticles::DeletingDtor(char freeMemory /* src: GUESS (medium) */) {
+NiParticles* NiParticles::DeletingDtor(unsigned int freeMemory /* src: GUESS (medium) */) {
     SKD_FN(140f05890);
     (*(void**)this) = NiParticles_vftable;
     if (this->rendererData) {

@@ -71,7 +71,7 @@ long long Journal_StatsTab::Accept_1409a3930(FxDelegateHandler__CallbackProcesso
 }
 
 // sub_1409ad510  name: Journal_StatsTab::~Journal_StatsTab  // src: COMMONLIB (vtable slot 0x0: ~Journal_StatsTab() override)
-Journal_StatsTab* Journal_StatsTab::DeletingDtor(char flags /* src: GUESS (medium) */) {
+Journal_StatsTab* Journal_StatsTab::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1409ad510);
     *(void**)this = JournalTab_vftable;
     void* child = this->view;  // src: GUESS (low) (owned sub-object at +0x10)

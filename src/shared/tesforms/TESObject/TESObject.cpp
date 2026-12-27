@@ -442,7 +442,7 @@ char* TESObject::LoadGraphics(TESObjectREFR* ref /* src: GUESS (high) */) {
 }
 
 // sub_1402791c0  name: TESObject::~TESObject  // src: COMMONLIB (vtable slot 0x0: ~TESObject() override)
-TESObject* TESObject::DeletingDtor(char flags /* src: GUESS (medium) */) {
+TESObject* TESObject::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1402791c0);
     void** self /* src: GUESS (high) */ = (void**)this;
     *self = TESObject_vftable;

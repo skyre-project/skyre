@@ -123,7 +123,7 @@ struct NiTriShapeData : public NiTriBasedGeomData {
     SKD_METHOD NiTriShapeData* Construct_140f17780(int vertexCount /* src: GUESS (low) */, NiPoint3* vertexData /* src: GUESS (low) */, int triangleCount /* src: GUESS (medium) */, void* triList /* src: GUESS (medium) */); // sub_140f17780
     SKD_METHOD NiTriShapeData* Construct_140f177f0();   // sub_140f177f0
     SKD_METHOD void Destruct();                         // sub_140f17820
-    SKD_METHOD NiTriShapeData* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_140f17a10
+    SKD_METHOD NiTriShapeData* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140f17a10
     SKD_METHOD unsigned long long CalculateNormals_140f1f0a0(); // sub_140f1f0a0
     SKD_METHOD unsigned int Replace(int auiTriangles /* name src: FO4_PDB */, void* newTriList /* src: GUESS (medium) */);    // sub_140f178c0
     static SKD_METHOD NiTriShapeData* CreateObject();   // sub_140f17350

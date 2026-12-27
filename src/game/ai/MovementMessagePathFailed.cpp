@@ -50,7 +50,7 @@ void** MovementMessagePathFailed::Destruct() {
 }
 
 // sub_1412377a0  name: MovementMessagePathFailed::~MovementMessagePathFailed  // src: GUESS (confidence: medium) (deleting-dtor chain, releases refs at +0x18 and +0x10)
-MovementMessagePathFailed* MovementMessagePathFailed::DeletingDtor(char freeMemory /* src: GUESS (low) */) {
+MovementMessagePathFailed* MovementMessagePathFailed::DeletingDtor(unsigned int freeMemory /* src: GUESS (low) */) {
     SKD_FN(1412377a0);
     volatile long* ref18 = (volatile long*)this->path;  // src: GUESS (medium)
     (*(void**)this) = MovementMessagePathFailed_vftable;

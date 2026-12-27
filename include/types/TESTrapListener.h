@@ -53,7 +53,7 @@ struct TESTrapListener : public BGSZoneTargetListener, public bhkTrapListener {
     SKD_METHOD long long phantomAddedCallback(char* refr /* src: GUESS (low) */); // sub_140407fc0
     SKD_METHOD bool ContactPointAddedCallback(Opaque_140408120_ctx* ctx /* src: GUESS (low) */); // sub_140408120
     SKD_METHOD bool ContactPointRemovedCallback(Struct_140408200* collisionEvent /* src: GUESS (low) */); // sub_140408200
-    SKD_METHOD TESTrapListener* DeletingDtor(char freeSelf /* src: GUESS (medium) */);       // sub_140408940
+    SKD_METHOD TESTrapListener* DeletingDtor(unsigned int freeSelf /* src: GUESS (medium) */);       // sub_140408940
     SKD_METHOD TrapEntry* CreateTrapEntry(int* src /* src: GUESS (medium) */, Struct_14068a450* initArg /* src: GUESS (low) */); // sub_140408eb0
     SKD_METHOD void ClearNodes();                       // sub_1404079c0
     SKD_METHOD char MatchesTriggerTypeForHandle(int* handleIn /* src: GUESS (medium) */, int* keyIn /* src: GUESS (medium) */); // sub_140407cc0

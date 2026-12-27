@@ -68,7 +68,7 @@ struct HUDMenu : public IMenu, public BSTEventSinkT<UserEventEnabledEvent>, publ
     virtual SKD_METHOD BSEventNotifyControl ProcessEvent(const UserEventEnabledEvent* userEvent_ /* src: GUESS (medium) */, BSTEventSourceT<UserEventEnabledEvent>* a_eventSource) override; // base BSTEventSink<UserEventEnabledEvent> at 30, slot 001  sub_140936410
     SKD_METHOD BSEventNotifyControl ProcessEvent();     // sub_140936470
     SKD_METHOD unsigned ProcessMessage_140933180(UIMessage* msg); // sub_140933180
-    SKD_METHOD HUDMenu* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_14093be70
+    SKD_METHOD HUDMenu* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_14093be70
     SKD_METHOD void Destruct();                         // sub_140933000
     static SKD_METHOD long long ShowAutoLoadDoorText(bool show /* src: GUESS (high) */, const char* name /* src: GUESS (high) */); // sub_1409350b0
     static SKD_METHOD HUDData* PrepHudForHide();        // sub_140935550

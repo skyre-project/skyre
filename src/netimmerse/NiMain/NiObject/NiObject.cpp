@@ -1264,7 +1264,7 @@ void NiObject::ProcessClone(long long b) {
 // sub_140edd080  name: NiObject::~NiObject  // src: COMMONLIB (vtable slot 0x0: ~NiObject() override = default)
 // sub_140edd080 -- NiRefObject-derived scalar-deleting dtor: set the base vtable, drop the global live-object
 // counter (DAT_14331c620, lock dec), and when bit 0 of `flags` is set free the 0x10-byte object. Returns this.
-NiObject* NiObject::DeletingDtor(unsigned char flags /* src: GUESS (medium) */) {
+NiObject* NiObject::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140edd080);
     (*(void**)this) = vtbl_1417fffb8;  // reset to NiObject vtable before the object is freed
     _InterlockedDecrement(&NiRefObject_ms_uiObjects);

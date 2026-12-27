@@ -59,7 +59,7 @@ struct ImageSpaceEffectNoise : public ImageSpaceEffect {
     SKD_METHOD ImageSpaceEffectNoise* Construct();           // sub_1415851f0
     SKD_METHOD void Destruct();                         // sub_141585350
     SKD_METHOD char UpdateParams();                     // sub_141585b60
-    SKD_METHOD long long DeletingDtor(char freeFlag /* src: GUESS (medium) */);       // sub_141586580
+    SKD_METHOD long long DeletingDtor(unsigned int freeFlag /* src: GUESS (medium) */);       // sub_141586580
     SKD_METHOD long long InitializeUtilityBuffers();    // sub_141585a20
     SKD_METHOD float ImprovedNoise2(float x /* src: GUESS (medium) */, float y /* src: GUESS (medium) */, uint32_t wrapX /* src: GUESS (medium) */, uint32_t wrapY /* src: GUESS (medium) */, bool doWrapX /* src: GUESS (medium) */, bool doWrapY /* src: GUESS (medium) */); // sub_141585b80
     SKD_METHOD float Bias(float a /* name src: FO4_PDB */, float b /* name src: FO4_PDB */); // sub_141586480

@@ -48,7 +48,7 @@ extern "C" char DAT_1417e5f20[];
 
 // sub_14017de30  name: ExtraWaterData::~ExtraWaterData  // src: COMMONLIB (vtable slot 0x0: virtual ~ExtraWaterData())
 // sub_14017de30: call sub_14018c3a0; if (flag & 1) call sub_1415a743c(this, 0x28); return this.
-void* ExtraWaterData::DeletingDtor(char flags /* src: GUESS (medium) */) {
+void* ExtraWaterData::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14017de30);
     ExtraWaterData* self /* src: GUESS (high) */ = this;
     self->Destruct();  // src: GUESS (low)

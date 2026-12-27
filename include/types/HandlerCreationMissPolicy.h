@@ -23,7 +23,7 @@ struct HandlerCreationMissPolicy {
     // flat union member was: const HandlerCreationMissPolicy_vtbl* vtbl;   // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD HandlerCreationMissPolicy* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_1407db100
+    SKD_METHOD HandlerCreationMissPolicy* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1407db100
 };
 
 static_assert(sizeof(HandlerCreationMissPolicy) == 0x8, "HandlerCreationMissPolicy layout");

@@ -42,7 +42,7 @@ struct FavoritesHandler : public MenuEventHandler {
     // flat union member was: const FavoritesHandler_vtbl* vtbl;            // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD FavoritesHandler* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_140960bb0
+    SKD_METHOD FavoritesHandler* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140960bb0
     SKD_METHOD bool TryProcessActivation(ButtonEvent* request__p /* src: GUESS (low) */); // sub_140961190
     SKD_METHOD unsigned long long ProcessKinect(Opaque_140961410_buttonEvent* buttonEvent /* src: GUESS (medium) */);           // sub_140961410
     SKD_METHOD unsigned int CanProcess_140962120(InputEvent* a_event /* src: GUESS (medium) */); // sub_140962120

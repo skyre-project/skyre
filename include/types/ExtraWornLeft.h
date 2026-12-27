@@ -31,7 +31,7 @@ struct ExtraWornLeft : public BSExtraData {
     // flat union member was: const ExtraWornLeft_vtbl* vtbl;               // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD void* DeletingDtor(char flags /* src: GUESS (high) */);       // sub_14017df40
+    SKD_METHOD void* DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_14017df40
 };
 
 static_assert(sizeof(ExtraWornLeft) == 0x10, "ExtraWornLeft layout");

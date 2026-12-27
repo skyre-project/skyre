@@ -9,7 +9,7 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 extern "C" char DAT_1417e5f20[];
 
 // sub_14018ee40  name: ExtraBiped::~ExtraBiped  // src: COMMONLIB (vtable slot 0x0: ~ExtraBiped() override)
-ExtraBiped* ExtraBiped::DeletingDtor(char freeFlags /* src: GUESS (medium) */) {
+ExtraBiped* ExtraBiped::DeletingDtor(unsigned int freeFlags /* src: GUESS (medium) */) {
     SKD_FN(14018ee40);
     volatile long* refPtr = (volatile long*)this->biped;  // src: GUESS (medium) refcounted object at +0x10
     if (refPtr && _InterlockedExchangeAdd(refPtr, -1) == 1) {

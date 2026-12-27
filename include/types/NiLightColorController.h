@@ -133,7 +133,7 @@ struct NiLightColorController : public NiPoint3InterpController {
     SKD_METHOD void Destruct();                         // sub_140f7e800
     SKD_METHOD char InterpTargetIsCorrectType(void* pkTarget /* name src: FO4_PDB */);           // sub_140f7eaa0
     SKD_METHOD long long GetTargetPoint3Value(float* kValue /* name src: FO4_PDB */);           // sub_140f7eaf0
-    SKD_METHOD NiLightColorController* DeletingDtor(char flags);       // sub_140f7ec20
+    SKD_METHOD NiLightColorController* DeletingDtor(unsigned int flags);       // sub_140f7ec20
     SKD_METHOD long long CopyMembers(NiLightColorController* pkDest /* name src: FO4_PDB */, long long kCloning /* name src: FO4_PDB */); // sub_140f7e5a0
     SKD_METHOD void* CreateClone_140f7e4c0(__int64 cloneProc); // sub_140f7e4c0
     static SKD_METHOD NiLightColorController* CreateObject(); // sub_140f7e710

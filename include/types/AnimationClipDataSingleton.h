@@ -32,7 +32,7 @@ struct AnimationClipDataSingleton : public BSTSingletonSDM {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD AnimationClipDataSingleton* Construct();              // sub_14053ebf0
-    SKD_METHOD void* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_140541390
+    SKD_METHOD void* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140541390
     SKD_METHOD volatile signed __int32* GetBehaviorProjectFilenames(long long* key /* src: GUESS (low) */); // sub_14053fbb0
     SKD_METHOD long long Destruct();                    // sub_1405412c0
     SKD_METHOD bool GetProjectRootBehavior(void* key__p, void* out__p); // sub_14053f9d0

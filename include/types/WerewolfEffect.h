@@ -64,7 +64,7 @@ struct WerewolfEffect : public ActiveEffect {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD int Finish_1405e7c60();                  // sub_1405e7c60
-    SKD_METHOD WerewolfEffect* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_1405e7cf0
+    SKD_METHOD WerewolfEffect* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1405e7cf0
 };
 
 static_assert(sizeof(WerewolfEffect) == 0x90, "WerewolfEffect layout");

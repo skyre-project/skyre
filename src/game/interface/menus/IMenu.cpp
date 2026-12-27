@@ -186,7 +186,7 @@ void IMenu::AdvanceMovie(float interval /* src: GUESS (high) */, unsigned curren
 
 // sub_14116f370  name: IMenu::~IMenu  // src: COMMONLIB (vtable slot 0x0: ~IMenu() override = default)
 // IMenu/FxDelegateHandler scalar-deleting-style dtor (sub_14116f370)
-IMenu* IMenu::DeletingDtor(char flags /* src: GUESS (medium) */) {
+IMenu* IMenu::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14116f370);
     try {
         // reset vtable to the base IMenu table before tearing down members

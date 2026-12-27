@@ -8,7 +8,7 @@ extern "C" char DAT_141abec38[];
 
 // sub_1411d5a40  name: IMovementSetGoal::`scalar deleting destructor'  // src: FO4_PDB (IMovementSetGoal::`scalar deleting destructor', vtinherit sim 0.71)
 // sub_1411d5a40: set IMovementSetGoal vtable, call base dtor, conditionally free (size 8) if flag bit0 set; returns this.
-IMovementSetGoal* IMovementSetGoal::DeletingDtor(char flags /* src: GUESS (medium) */) {
+IMovementSetGoal* IMovementSetGoal::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1411d5a40);
     *((void**)this) = IMovementSetGoal_vftable;
     IMovementInterface_dtor_15fa0(this);  // src: GUESS (low)

@@ -52,7 +52,7 @@ struct TESRegionDataManager {
     TESRegion* lastLoadedRegion;              // 08
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD TESRegionDataManager* DeletingDtor(char deleteFlags /* src: GUESS (medium) */);       // sub_140251c70
+    SKD_METHOD TESRegionDataManager* DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */);       // sub_140251c70
 };
 
 static_assert(sizeof(TESRegionDataManager) == 0x10, "TESRegionDataManager layout");

@@ -35,7 +35,7 @@ struct ExtraLevCreaModifier : public BSExtraData {
     uint32_t pad14;                           // 14  std::uint32_t
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD void* DeletingDtor(char deleteFlags /* src: GUESS (medium) */);       // sub_14017cec0
+    SKD_METHOD void* DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */);       // sub_14017cec0
     SKD_METHOD float GetMultiplier();                   // sub_140184a80
     SKD_METHOD uint32_t GetAllBelowForce();             // sub_140184ab0
     static SKD_METHOD float GetMultiplier_140184a50(int a1); // sub_140184a50

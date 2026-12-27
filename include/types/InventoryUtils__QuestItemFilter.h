@@ -31,7 +31,7 @@ struct InventoryUtils__QuestItemFilter : public InventoryUtils__ItemFilter {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD bool sub_14022b740(InventoryEntryData* obj /* src: GUESS (low) */); // sub_14022b740
-    SKD_METHOD InventoryUtils__QuestItemFilter* Destruct_14025e830(unsigned char flags /* src: GUESS (medium) */); // sub_14025e830
+    SKD_METHOD InventoryUtils__QuestItemFilter* Destruct_14025e830(unsigned int flags /* src: GUESS (medium) */); // sub_14025e830
 };
 
 static_assert(sizeof(InventoryUtils__QuestItemFilter) == 0x8, "InventoryUtils__QuestItemFilter layout");

@@ -8,7 +8,7 @@ extern "C" void* DAT_14324f0a0;
 extern "C" void operator_delete_sized(void**);  // 1415a743c
 
 // sub_140793480  name: bhkCharacterCollisionHandler::`scalar deleting destructor'  // src: LE_MAP (??_GbhkCharacterCollisionHandler@@UAEPAXI@Z, matched by vtable slot 0x0 of bhkCharacterCollisionHandler)
-bhkCharacterCollisionHandler* bhkCharacterCollisionHandler::DeletingDtor(char flags /* src: GUESS (medium) */) {
+bhkCharacterCollisionHandler* bhkCharacterCollisionHandler::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140793480);
     *((void**)this) = bhkCharacterCollisionHandler_vftable;
     bhkCharacterCollisionHandler_pInstance = 0;

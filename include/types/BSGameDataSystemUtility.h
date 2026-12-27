@@ -62,7 +62,7 @@ struct BSGameDataSystemUtility {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void Destruct();                         // sub_141599a60
     SKD_METHOD void* Construct();                       // sub_14159a430
-    SKD_METHOD BSGameDataSystemUtility* DeletingDtor(char flag /* src: GUESS (medium) */);       // sub_14159a600
+    SKD_METHOD BSGameDataSystemUtility* DeletingDtor(unsigned int flag /* src: GUESS (medium) */);       // sub_14159a600
     SKD_METHOD long long PreReleaseAndRelease();        // sub_141599ab0
     SKD_METHOD void ProcessGuarded();                   // sub_141599c70
     SKD_METHOD void AddUniqueFixedString(const char* name /* src: GUESS (medium) */); // sub_141599da0

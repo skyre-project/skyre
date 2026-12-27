@@ -23,7 +23,7 @@ struct TESRegionNoiseFunction {
     // flat union member was: const TESRegionNoiseFunction_vtbl* vtbl;      // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD TESRegionNoiseFunction* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_140257170
+    SKD_METHOD TESRegionNoiseFunction* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140257170
     static SKD_METHOD float CosineInterpolate(float from /* src: GUESS (medium) */, float to /* src: GUESS (medium) */, float blend /* src: GUESS (medium) */); // sub_140255f80
     static SKD_METHOD float SmoothedNoise(unsigned int x /* src: GUESS (medium) */, unsigned int y /* src: GUESS (medium) */, float (*sampleFn)(unsigned int, unsigned int) /* src: GUESS (medium) */); // sub_140256010
     static SKD_METHOD float InterpolatedNoise(float x /* src: GUESS (medium) */, float y /* src: GUESS (medium) */, void* grid__p); // sub_140256160

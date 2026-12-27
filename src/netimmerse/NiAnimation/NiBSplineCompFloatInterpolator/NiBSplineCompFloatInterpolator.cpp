@@ -183,7 +183,7 @@ unsigned int NiBSplineCompFloatInterpolator::Update(float time /* src: GUESS (hi
 
 // sub_140f791a0  name: NiBSplineCompFloatInterpolator::~NiBSplineCompFloatInterpolator  // src: FNV_XBOX_PDB (vtable slot 0x0 of NiBSplineCompFloatInterpolator, by order between named slots)
 // sub_140f791a0: scalar deleting-dtor thunk; base cleanup, optional free (size 0x40), returns this
-NiBSplineCompFloatInterpolator* NiBSplineCompFloatInterpolator::DeletingDtor(char a2) {
+NiBSplineCompFloatInterpolator* NiBSplineCompFloatInterpolator::DeletingDtor(unsigned int a2) {
     SKD_FN(140f791a0);
     this->NiBSplineInterpolator::Destruct();
     if ((a2 & 1) != 0)

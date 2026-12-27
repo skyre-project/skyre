@@ -66,7 +66,7 @@ struct BSFaceGenKeyframeExclusive : public BSFaceGenKeyframe {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD char Interpolate_140430b50(void* keyframe1 /* src: GUESS (medium) */, void* keyframe2 /* src: GUESS (medium) */, float k /* src: GUESS (low) */); // sub_140430b50
     SKD_METHOD void CopyFrom(BSFaceGenKeyframeExclusive* source /* src: GUESS (medium) */); // sub_140430ec0
-    SKD_METHOD BSFaceGenKeyframeExclusive* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_140432370
+    SKD_METHOD BSFaceGenKeyframeExclusive* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140432370
     SKD_METHOD bool AddToList(clib::BSTArray<BSFaceGenKeyframe*>* keyframes /* src: GUESS (high) */); // sub_1404308d0
 };
 

@@ -31,7 +31,7 @@ static_assert(sizeof(Struct_1407b3130_a3) == 0x28, "Struct_1407b3130_a3 layout")
 
 // sub_1407b1a60  name: AutoMoveHandler::~AutoMoveHandler  // src: COMMONLIB (vtable slot 0x0: ~AutoMoveHandler() override)
 // sub_1407b1a60: PlayerInputHandler scalar deleting dtor (vtable store, optional sized delete of 0x10 bytes, return this)
-AutoMoveHandler* AutoMoveHandler::DeletingDtor(char flags /* src: GUESS (medium) */) {
+AutoMoveHandler* AutoMoveHandler::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1407b1a60);
     // store vtable pointer for this object
     *(void**)this = PlayerInputHandler_vftable;

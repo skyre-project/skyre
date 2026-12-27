@@ -40,7 +40,7 @@ char RemoveRagdollHandler::executeHandler(TESObjectREFR* ref__p /* src: GUESS (l
 
 // sub_1407d45d0  name: RemoveRagdollHandler::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IHandlerFunctor<Actor,BSFixedStringCI>; the LE vtable of the class has the same number of slots and this function there; 21 of 21 other sourced functions in this slot have the name)
 // IHandlerFunctor<Actor,BSFixedStringCI> scalar deleting dtor: set vptr, optionally free (size 0x10), return this.
-RemoveRagdollHandler* RemoveRagdollHandler::DeletingDtor(char flags /* src: GUESS (medium) */) {
+RemoveRagdollHandler* RemoveRagdollHandler::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1407d45d0);
     *(char**)this = IHandlerFunctor_Actor_BSFixedStringCI_vftable;
     if (flags & 1)

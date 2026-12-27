@@ -136,7 +136,7 @@ struct NiInterpolator : public NiObject {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD NiInterpolator* Construct();             // sub_140f6cd70
-    SKD_METHOD NiInterpolator* DeletingDtor(char freeFlag /* src: GUESS (medium) */);       // sub_140f6cda0
+    SKD_METHOD NiInterpolator* DeletingDtor(unsigned int freeFlag /* src: GUESS (medium) */);       // sub_140f6cda0
     SKD_METHOD void Destruct_140f6cc00();               // sub_140f6cc00
     SKD_METHOD long long CopyMembers(void* b, void* c); // sub_140f6cba0
 };

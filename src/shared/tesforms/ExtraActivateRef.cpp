@@ -79,7 +79,7 @@ static_assert(sizeof(Struct_140183020_node) == 0x10, "Struct_140183020_node layo
 
 // sub_14017c100  name: ExtraActivateRef::~ExtraActivateRef  // src: COMMONLIB (vtable slot 0x0: ~ExtraActivateRef() override)
 // sub_14017c100: call sub_140182dc0; if (a2 & 1) sized-release a1 (size 0x28); return a1.
-void* ExtraActivateRef::DeletingDtor(char freeFlag /* src: GUESS (high) */) {
+void* ExtraActivateRef::DeletingDtor(unsigned int freeFlag /* src: GUESS (high) */) {
     SKD_FN(14017c100);
     ExtraActivateRef* self /* src: GUESS (high) */ = this;
     self->Destruct();  // src: GUESS (low)

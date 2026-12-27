@@ -24,7 +24,7 @@ extern "C" float DAT_14324430c;
 extern "C" float DAT_1417f4248;
 
 // sub_1407c69b0  name: DetectionState::~DetectionState  // src: COMMONLIB (vtable slot 0x0: ~DetectionState() override)
-DetectionState* DetectionState::DeletingDtor(char flags /* src: GUESS (medium) */) {
+DetectionState* DetectionState::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1407c69b0);
     *(void**)this = NiRefObject_vftable;
     _InterlockedDecrement(&NiRefObject_ms_uiObjects);

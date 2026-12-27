@@ -479,7 +479,7 @@ struct TESObjectREFR : public TESForm, public BSHandleRefObject, public BSTEvent
     SKD_METHOD bool IsCrimeToActivate();                // sub_1402f4a50
     SKD_METHOD float GetRelevantWaterHeight();          // sub_1402f5860
     SKD_METHOD void SetUnderwater(unsigned char up /* src: GUESS (medium) */);            // sub_1402f5950
-    SKD_METHOD TESObjectREFR* DeletingDtor(char flags /* src: GUESS (high) */);       // sub_1402f90e0
+    SKD_METHOD TESObjectREFR* DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_1402f90e0
     SKD_METHOD char SaveAnimation(BGSSaveGameBuffer* streamBuf /* src: GUESS (low) */);      // sub_1402fc3e0
     SKD_METHOD char LoadAnimation(BGSLoadGameBuffer* buf /* src: GUESS (medium) */);     // sub_1402fc5e0
     SKD_METHOD long long ProcessEvent(BSAnimationGraphEvent* event /* src: GUESS (medium) */);           // sub_1402fcb80

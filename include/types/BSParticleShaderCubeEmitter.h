@@ -54,7 +54,7 @@ struct BSParticleShaderCubeEmitter {
     clib::NiPoint3 instanceOffsets[10];       // F68  NiPoint3 [10]
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BSParticleShaderCubeEmitter* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_1402a0b60
+    SKD_METHOD BSParticleShaderCubeEmitter* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1402a0b60
     SKD_METHOD Struct_1402a0830* Construct_1402a0830(uint16_t a2); // sub_1402a0830
 };
 

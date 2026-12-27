@@ -326,7 +326,7 @@ char BSAnimGroupSequence::Deactivate(float easeOutTime /* src: GUESS (medium) */
 }
 
 // sub_140220e90  name: BSAnimGroupSequence::`scalar deleting destructor'  // src: LE_MAP (??_GBSAnimGroupSequence@@UAEPAXI@Z, matched by vtable slot 0x0 of BSAnimGroupSequence; was: BSAnimGroupSequence::~BSAnimGroupSequence (src: FNV_XBOX_PDB))
-BSAnimGroupSequence* BSAnimGroupSequence::DeletingDtor(char deleteFlags /* src: GUESS (high) */) {
+BSAnimGroupSequence* BSAnimGroupSequence::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(140220e90);
     (*(void**)this) = BSAnimGroupSequence_vftable;
     // unkB8 is a refcounted object, released here

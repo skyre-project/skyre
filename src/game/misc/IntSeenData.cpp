@@ -122,7 +122,7 @@ void IntSeenData::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer /* name src: FO4_
 
 // sub_140666ae0  name: IntSeenData::`scalar deleting destructor'  // src: LE_MAP (??_GIntSeenData@@UAEPAXI@Z, matched by vtable slot 0x0 of IntSeenData)
 // Deleting destructor for IntSeenData (SeenData-derived): releases member at +0x30, optionally frees (size 0x38).
-IntSeenData* IntSeenData::DeletingDtor(char freeMemory /* src: GUESS (high) */) {
+IntSeenData* IntSeenData::DeletingDtor(unsigned int freeMemory /* src: GUESS (high) */) {
     SKD_FN(140666ae0);
     (*(void**)(this)) = IntSeenData_vftable;
     void** member = (void**)this->nextSection;  // src: GUESS (medium) owned sub-object at +0x30

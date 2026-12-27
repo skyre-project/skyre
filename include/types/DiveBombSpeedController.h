@@ -45,7 +45,7 @@ struct DiveBombSpeedController : public CombatPathSpeedController {
     SKD_METHOD __int64 GetTargetRefName(BGSSaveGameBuffer* dest /* src: GUESS (low) */); // sub_1408ae830
     SKD_METHOD unsigned LoadSpeedFromFormString(BGSLoadGameBuffer* idString /* src: GUESS (medium) */); // sub_1408ae8c0
     SKD_METHOD void Update(CombatPath* handleOwner__p /* src: GUESS (medium) (passed to sub_1408d95e0 with state) */);          // sub_1408ae960
-    SKD_METHOD DiveBombSpeedController* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_1408aea60
+    SKD_METHOD DiveBombSpeedController* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1408aea60
 };
 
 static_assert(sizeof(DiveBombSpeedController) == 0x18, "DiveBombSpeedController layout");

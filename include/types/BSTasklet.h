@@ -23,7 +23,7 @@ struct BSTasklet {
     // flat union member was: const BSTasklet_vtbl* vtbl;                   // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BSTasklet* DeletingDtor(char flag /* src: GUESS (high) */);       // sub_1403fb630
+    SKD_METHOD BSTasklet* DeletingDtor(unsigned int flag /* src: GUESS (high) */);       // sub_1403fb630
 };
 
 static_assert(sizeof(BSTasklet) == 0x8, "BSTasklet layout");

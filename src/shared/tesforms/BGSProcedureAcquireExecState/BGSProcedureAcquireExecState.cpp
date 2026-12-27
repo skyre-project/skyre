@@ -204,7 +204,7 @@ void BGSProcedureAcquireExecState::InitLoadGame() {
 
 // sub_14045ec90  name: BGSProcedureAcquireExecState::`scalar deleting destructor'  // src: LE_MAP (??_GBGSProcedureAcquireExecState@@UAEPAXI@Z, matched by vtable slot 0x0 of BGSProcedureAcquireExecState)
 // Ctor for BGSProcedureAcquireExecState (vtable swap to IProcedureTreeExecState, optional sized delete on bit0).
-BGSProcedureAcquireExecState* BGSProcedureAcquireExecState::DeletingDtor(char flags /* src: GUESS (low) */) {
+BGSProcedureAcquireExecState* BGSProcedureAcquireExecState::DeletingDtor(unsigned int flags /* src: GUESS (low) */) {
     SKD_FN(14045ec90);
     (*(void**)this) = BGSProcedureAcquireExecState_vftable;
     this->acquireObject = 0;

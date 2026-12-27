@@ -592,7 +592,7 @@ struct Guard_140fd8740 {
 // sub_1402454a0  name: BSResource::EntryDB<LipSynchAnimDB::DBTraits>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of BSResource::IEntryDB; 4 of 4 other sourced functions in this slot have the name)
 // sub_1402454a0: cloned from sub_141175520 (same instruction shape; address references re-pointed by shapeclone.py)
 // Lock-free bucketed drain of 8 slots, then final cleanup; returns self.
-EntryDB* EntryDB::DeletingDtor_1402454a0(char flags /* src: GUESS (low) */) {
+EntryDB* EntryDB::DeletingDtor_1402454a0(unsigned int flags /* src: GUESS (low) */) {
     SKD_FN(1402454a0);
     Struct_1402454a0_base* base = (Struct_1402454a0_base*)this;  // src: GUESS (medium) byte view of self for field offsets
     base->unk00 = BSResource_EntryDB_LipSynchAnimDB_DBTraits_vftable;
@@ -787,7 +787,7 @@ void EntryDB::RebalanceFreeLists(unsigned int endIdx /* src: GUESS (low) */, uns
 
 // sub_14042b4e0  name: BSResource::EntryDB<BSFaceGenDB::FG::DBTraits>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of BSResource::IEntryDB; 4 of 4 other sourced functions in this slot have the name)
 // Lock-free slot-queue drain/teardown on a container object; optional final callback when bit0 of a2 set.
-EntryDB* EntryDB::DeletingDtor_14042b4e0(char flags /* src: GUESS (low) */) {
+EntryDB* EntryDB::DeletingDtor_14042b4e0(unsigned int flags /* src: GUESS (low) */) {
     SKD_FN(14042b4e0);
     EntryDB* self /* src: GUESS (medium) */ = this;
     Struct_14042b4e0_base* base = (Struct_14042b4e0_base*)self;  // src: GUESS (medium)
@@ -857,7 +857,7 @@ EntryDB* EntryDB::DeletingDtor_14042b4e0(char flags /* src: GUESS (low) */) {
 
 // sub_14042b680  name: BSResource::EntryDB<BSFaceGenDB::TRI::DBTraits>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of BSResource::IEntryDB; 4 of 4 other sourced functions in this slot have the name)
 // Destructor / deleting destructor for queued task manager (drains 8 queues)
-EntryDB* EntryDB::DeletingDtor_14042b680(char deleteFlags /* src: GUESS (medium) */) {
+EntryDB* EntryDB::DeletingDtor_14042b680(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(14042b680);
     Struct_14042b680_self* self /* src: GUESS (high) */ = (Struct_14042b680_self*)this;
     *(uint64_t*)self = (uint64_t)off_1418BE998;
@@ -1070,7 +1070,7 @@ void EntryDB::FlushReleases_DBTraits() {
 // sub_140507350  name: BSResource::EntryDB<BGSBtoDB::DBTraits>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of BSResource::IEntryDB; 4 of 4 other sourced functions in this slot have the name)
 // sub_140507350: cloned from sub_140512df0 (same instruction shape; address references re-pointed by shapeclone.py)
 // Drains 8 lock-protected free-list buckets, runs teardown callees, optionally calls sub_1415a743c (flag bit 0).
-long long* EntryDB::DeletingDtor_140507350(char flags /* src: GUESS (medium) */) {
+long long* EntryDB::DeletingDtor_140507350(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140507350);
     EntryDB* self /* src: GUESS (high) */ = this;
     int bucketsLeft;  // src: GUESS (high) (loop counter over 8 buckets)
@@ -1397,7 +1397,7 @@ long long EntryDB::Remove(void* key /* src: GUESS (medium) */, void* a3 /* src: 
 
 // sub_140512df0  name: BSResource::EntryDB<BGSBtrDB::DBTraits>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x0 of BSResource::IEntryDB; 1 of 1 other functions with a known name in this slot have it)
 // Drains 8 lock-protected free-list buckets, runs teardown callees, optionally calls sub_1415a743c (flag bit 0).
-long long* EntryDB::DeletingDtor_140512df0(char flags /* src: GUESS (medium) */) {
+long long* EntryDB::DeletingDtor_140512df0(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140512df0);
     EntryDB* self /* src: GUESS (medium) */ = this;
     int remaining;  // src: GUESS (medium) (8 buckets to visit)

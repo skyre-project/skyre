@@ -8,7 +8,7 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 extern "C" char vtbl_1417ed2f0[];
 
 // sub_14018ece0  name: ExtraAction::~ExtraAction  // src: COMMONLIB (vtable slot 0x0: ~ExtraAction() override)
-void** ExtraAction::DeletingDtor(char flags /* src: GUESS (high) */) {
+void** ExtraAction::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(14018ece0);
     ExtraAction* self /* src: GUESS (high) */ = this;
     *((void**)self) = BSExtraData_vftable;

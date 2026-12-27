@@ -201,7 +201,7 @@ char BGSArtObjectCloneTask::RefreshCachedObject() {
 
 // sub_14025d780  name: BGSArtObjectCloneTask::`scalar deleting destructor'  // src: LE_MAP (??_GBGSArtObjectCloneTask@@UAEPAXI@Z, matched by vtable slot 0x0 of BGSArtObjectCloneTask)
 // BGSArtObjectCloneTask scalar dtor: reset vtables, release refcounted member, destroy subobjects, optional free.
-BGSArtObjectCloneTask* BGSArtObjectCloneTask::DeletingDtor(char flags /* src: GUESS (medium) */) {
+BGSArtObjectCloneTask* BGSArtObjectCloneTask::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14025d780);
     try {
         *(void**)this = BGSArtObjectCloneTask_vftable;

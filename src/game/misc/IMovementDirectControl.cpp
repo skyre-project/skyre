@@ -7,7 +7,7 @@ extern "C" void IMovementInterface_dtor_15fa0(void* a);  // 141215fa0
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 
 // sub_14079a670  name: IMovementDirectControl::~IMovementDirectControl  // src: COMMONLIB (vtable slot 0x0: ~IMovementDirectControl() override)
-IMovementDirectControl* IMovementDirectControl::DeletingDtor(char flags /* src: GUESS (medium) */) {
+IMovementDirectControl* IMovementDirectControl::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14079a670);
     *((void**)this) = IMovementDirectControl_vftable;
     IMovementInterface_dtor_15fa0(this);  // src: GUESS (low)

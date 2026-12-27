@@ -41,7 +41,7 @@ BSImagespaceShaderHDRDownSample4LightAdapt* BSImagespaceShaderHDRDownSample4Ligh
 
 // sub_141508550  name: BSImagespaceShaderHDRDownSample4LightAdapt::`scalar deleting destructor'  // src: FO4_PDB (BSImagespaceShaderHDRDownSample4LightAdapt::`scalar deleting destructor', vtinherit sim 0.74)
 // Calls sub_1415647f0(a1); if (a2 & 1) calls sub_1415a743c(a1, 0x1a8); returns a1.
-BSImagespaceShaderHDRDownSample4LightAdapt* BSImagespaceShaderHDRDownSample4LightAdapt::DeletingDtor(char flags /* src: GUESS (medium) */) {
+BSImagespaceShaderHDRDownSample4LightAdapt* BSImagespaceShaderHDRDownSample4LightAdapt::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(141508550);
     this->Destruct_1415647f0();
     if ((flags & 1) != 0)

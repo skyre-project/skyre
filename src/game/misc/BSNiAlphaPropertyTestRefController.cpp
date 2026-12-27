@@ -149,7 +149,7 @@ char BSNiAlphaPropertyTestRefController::InterpTargetIsCorrectType(void* source 
 }
 
 // sub_14157cc90  name: BSNiAlphaPropertyTestRefController::`scalar deleting destructor'  // src: FO4_PDB (BSNiAlphaPropertyTestRefController::`scalar deleting destructor', vtinherit sim 0.67)
-BSNiAlphaPropertyTestRefController* BSNiAlphaPropertyTestRefController::DeletingDtor(char deleteThis /* src: GUESS (medium) */) {
+BSNiAlphaPropertyTestRefController* BSNiAlphaPropertyTestRefController::DeletingDtor(unsigned int deleteThis /* src: GUESS (medium) */) {
     SKD_FN(14157cc90);
     NiInterpolator* refObj = this->interpolator;  // src: GUESS (medium) refcounted object held at +0x48
     if (refObj && _InterlockedExchangeAdd((volatile long*)(&refObj->_refCount), -1) == 1)

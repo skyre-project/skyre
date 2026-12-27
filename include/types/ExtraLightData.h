@@ -35,7 +35,7 @@ struct ExtraLightData : public BSExtraData {
     uint32_t pad24;                           // 24  std::uint32_t
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD void* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_14017cf50
+    SKD_METHOD void* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_14017cf50
 };
 
 static_assert(sizeof(ExtraLightData) == 0x28, "ExtraLightData layout");

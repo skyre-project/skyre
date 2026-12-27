@@ -40,7 +40,7 @@ struct IProcedureTreeExecState {
     // flat union member was: const IProcedureTreeExecState_vtbl* vtbl;     // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD IProcedureTreeExecState* DeletingDtor(char deleteFlags /* src: GUESS (low) */);       // sub_1404593c0
+    SKD_METHOD IProcedureTreeExecState* DeletingDtor(unsigned int deleteFlags /* src: GUESS (low) */);       // sub_1404593c0
 };
 
 static_assert(sizeof(IProcedureTreeExecState) == 0x8, "IProcedureTreeExecState layout");

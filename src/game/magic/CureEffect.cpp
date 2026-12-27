@@ -35,7 +35,7 @@ CureEffect* CureEffect::Construct_1405c5180(TESObjectREFR* arg2 /* src: GUESS (l
 
 // sub_1405c55b0  name: CureEffect::~CureEffect  // src: COMMONLIB (vtable slot 0x13: virtual ~CureEffect())
 // Scalar deleting destructor: runs dtor sub_1405bccd0, frees (size 0x98) if flags&1, returns this.
-CureEffect* CureEffect::DeletingDtor(char flags /* src: GUESS (high) */) {
+CureEffect* CureEffect::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(1405c55b0);
     this->Destruct_1405bccd0();
     // Bit 0 of flags requests delete; 0x98 is the object's allocation size.

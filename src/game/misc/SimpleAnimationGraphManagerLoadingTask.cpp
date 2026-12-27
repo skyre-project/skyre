@@ -26,7 +26,7 @@ void* SimpleAnimationGraphManagerLoadingTask::Destruct() {
 
 // sub_140556920  name: SimpleAnimationGraphManagerLoadingTask::`scalar deleting destructor'  // src: LE_MAP (??_GSimpleAnimationGraphManagerLoadingTask@@UAEPAXI@Z, matched by vtable slot 0x0 of SimpleAnimationGraphManagerLoadingTask)
 // Constructs SimpleAnimationGraphManagerLoadingTask (two vptrs); optionally frees via sub_1415a743c when bit0 of flags is set.
-SimpleAnimationGraphManagerLoadingTask* SimpleAnimationGraphManagerLoadingTask::DeletingDtor(char flags /* src: GUESS (medium) */) {
+SimpleAnimationGraphManagerLoadingTask* SimpleAnimationGraphManagerLoadingTask::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140556920);
     (*(void**)this) = SimpleAnimationGraphManagerLoadingTask_vftable;
     this->__vftable_BSResource__IEntryDB__PostFlushNotify_ = SimpleAnimationGraphManagerLoadingTask_vftable_BSResource_IEntryDB_PostFlushNotify;

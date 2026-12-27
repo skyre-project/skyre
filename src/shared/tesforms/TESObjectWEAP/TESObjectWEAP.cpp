@@ -1279,7 +1279,7 @@ void TESObjectWEAP::QueueModelsImpl(Opaque_14028d7f0_payload__p* payload__p /* s
 
 // sub_14028e500  name: TESObjectWEAP::~TESObjectWEAP  // src: COMMONLIB (vtable slot 0x0: ~TESObjectWEAP() override)
 // sub_14028e500: scalar deleting destructor (base dtor, optional sized operator delete of 0x220 bytes), returns this
-TESObjectWEAP* TESObjectWEAP::DeletingDtor(char flags) {
+TESObjectWEAP* TESObjectWEAP::DeletingDtor(unsigned int flags) {
     SKD_FN(14028e500);
     this->Destruct();
     if ((flags & 1) != 0)

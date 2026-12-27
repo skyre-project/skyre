@@ -763,7 +763,7 @@ char TeleportDoorSearch::IsGoalNode(Struct_1404e51f0* query /* src: GUESS (low) 
 
 // sub_1404e5c60  name: TeleportDoorSearch::`scalar deleting destructor'  // src: LE_MAP (??_GTeleportDoorSearch@@UAEPAXI@Z, matched by vtable slot 0x0 of TeleportDoorSearch)
 // TeleportDoorSearch teardown (vtable reset, member releases, optional free when a2&1).
-TeleportDoorSearch* TeleportDoorSearch::DeletingDtor(char flags /* src: GUESS (medium) */) {
+TeleportDoorSearch* TeleportDoorSearch::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1404e5c60);
     (*(void**)this) = TeleportDoorSearch_vftable;
     if (*(void**)&this->spaceDoors) {

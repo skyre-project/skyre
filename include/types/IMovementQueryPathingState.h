@@ -53,7 +53,7 @@ struct IMovementQueryPathingState : public IMovementInterface {
     // flat union member was: const IMovementQueryPathingState_vtbl* vtbl;  // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD IMovementQueryPathingState* DeletingDtor(char freeMemory /* src: GUESS (medium) */);       // sub_1411d5a00
+    SKD_METHOD IMovementQueryPathingState* DeletingDtor(unsigned int freeMemory /* src: GUESS (medium) */);       // sub_1411d5a00
 };
 
 static_assert(sizeof(IMovementQueryPathingState) == 0x8, "IMovementQueryPathingState layout");

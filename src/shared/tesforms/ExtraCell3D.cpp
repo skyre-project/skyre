@@ -9,7 +9,7 @@ extern "C" void operator_delete_sized(void*);  // 1415a743c
 extern "C" char DAT_1417e5f20[];
 
 // sub_14017c430  name: ExtraCell3D::~ExtraCell3D  // src: COMMONLIB (vtable slot 0x0: ~ExtraCell3D() override)
-ExtraCell3D* ExtraCell3D::DeletingDtor(char freeFlags /* src: GUESS (low) */) {
+ExtraCell3D* ExtraCell3D::DeletingDtor(unsigned int freeFlags /* src: GUESS (low) */) {
     SKD_FN(14017c430);
     try {
         NiNode* holder = this->cellNode;  // src: GUESS (medium) refcounted holder at +0x10

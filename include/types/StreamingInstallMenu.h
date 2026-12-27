@@ -23,7 +23,7 @@ struct StreamingInstallMenu {
     // flat union member was: const StreamingInstallMenu_vtbl* vtbl;        // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD StreamingInstallMenu* DeletingDtor(char deleteFlags /* src: GUESS (medium) */);       // sub_140983e50
+    SKD_METHOD StreamingInstallMenu* DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */);       // sub_140983e50
 };
 
 static_assert(sizeof(StreamingInstallMenu) == 0x8, "StreamingInstallMenu layout");

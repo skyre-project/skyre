@@ -93,7 +93,7 @@ void BGSProcedureDialogue::Process(void** arContext /* name src: FO4_PDB */) {
 
 // sub_1404625b0  name: BGSProcedureDialogue::`scalar deleting destructor'  // src: LE_MAP (??_GBGSProcedureDialogue@@UAEPAXI@Z, matched by vtable slot 0x0 of BGSProcedureDialogue)
 // BGSProcedureDialogue deleting dtor: set vptr, base dtor, optional sized delete (0x38), return this.
-BGSProcedureDialogue* BGSProcedureDialogue::DeletingDtor(char flags /* src: GUESS (medium) */) {
+BGSProcedureDialogue* BGSProcedureDialogue::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1404625b0);
     (*(void**)(this)) = BGSProcedureDialogue_vftable;
     this->Destruct();

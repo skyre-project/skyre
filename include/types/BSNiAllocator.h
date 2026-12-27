@@ -47,7 +47,7 @@ struct BSNiAllocator : public NiAllocator {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void* ReallocateExternal(Opaque_140eae860_block* block /* src: GUESS (medium) */, unsigned long long* size /* src: GUESS (medium) */, unsigned* align /* src: GUESS (medium) */, int tag /* src: GUESS (high) */); // sub_140eae860
-    SKD_METHOD BSNiAllocator* DeletingDtor(unsigned char flags /* src: GUESS (high) (bit 0 tested for delete) */);       // sub_140eae930
+    SKD_METHOD BSNiAllocator* DeletingDtor(unsigned int flags /* src: GUESS (high) (bit 0 tested for delete) */);       // sub_140eae930
 };
 
 static_assert(sizeof(BSNiAllocator) == 0x8, "BSNiAllocator layout");

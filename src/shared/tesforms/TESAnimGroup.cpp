@@ -44,7 +44,7 @@ void** TESAnimGroup::Destruct() {
 }
 
 // sub_1403b2430  name: TESAnimGroup::~TESAnimGroup  // src: FNV_XBOX_PDB (vtable slot 0x0 of TESAnimGroup, by order between named slots)
-TESAnimGroup* TESAnimGroup::DeletingDtor(char deleteFlags /* src: GUESS (medium) */) {
+TESAnimGroup* TESAnimGroup::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(1403b2430);
     (*(void**)(this)) = TESAnimGroup_vftable;
     Opaque_1403b0860_heapPtr20* handleA = (Opaque_1403b0860_heapPtr20*)this->times;  // src: GUESS (medium) (field at +0x20 released first)

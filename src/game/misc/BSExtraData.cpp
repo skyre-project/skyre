@@ -22,7 +22,7 @@ extern "C" void sub_141047f70(bhkRefObject* self, NiAVObject* target, int id);
 extern "C" char DAT_1418290b8[];
 
 // sub_140156400  name: BSExtraData::~BSExtraData  // src: COMMONLIB (vtable slot 0x0: virtual ~BSExtraData() = default)
-BSExtraData* BSExtraData::DeletingDtor(char flags /* src: GUESS (medium) */) {
+BSExtraData* BSExtraData::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140156400);
     *(void**)this = BSExtraData_vftable;
     if ((flags & 1) != 0)

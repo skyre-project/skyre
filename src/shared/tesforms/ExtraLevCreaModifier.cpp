@@ -9,7 +9,7 @@ extern "C" char DAT_1417e5f20[];
 extern "C" float* DAT_142077140[];
 
 // sub_14017cec0  name: ExtraLevCreaModifier::~ExtraLevCreaModifier  // src: COMMONLIB (vtable slot 0x0: virtual ~ExtraLevCreaModifier() = default)
-void* ExtraLevCreaModifier::DeletingDtor(char deleteFlags /* src: GUESS (medium) */) {
+void* ExtraLevCreaModifier::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(14017cec0);
     ExtraLevCreaModifier* self /* src: GUESS (high) */ = this;
     // Reset the vtable pointer first, then free the object only when bit 0 (delete flag) is set.

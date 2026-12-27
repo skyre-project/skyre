@@ -15,7 +15,7 @@ extern "C" float DAT_14331c460;
 
 // sub_14017dde0  name: ExtraWaterCurrentZoneData::~ExtraWaterCurrentZoneData  // src: COMMONLIB (vtable slot 0x0: virtual ~ExtraWaterCurrentZoneData())
 // BSExtraData scalar deleting destructor: member dtor at +0x18, set vftable, free if flags&1.
-ExtraWaterCurrentZoneData* ExtraWaterCurrentZoneData::DeletingDtor(char flags /* src: GUESS (medium) */) {
+ExtraWaterCurrentZoneData* ExtraWaterCurrentZoneData::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14017dde0);
     BSScatterTable_Clear_7bae0((char*)SCATTER_BODY(&this->referenceToActionMap));  // src: GUESS (low)
     *(void**)this = BSExtraData_vftable;

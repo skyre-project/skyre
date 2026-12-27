@@ -43,7 +43,7 @@ struct IntSeenData : public SeenData {
     SKD_METHOD void** Destruct();                       // sub_1406668b0
     SKD_METHOD void SaveGame(BGSSaveGameBuffer* apSaveGameBuffer /* name src: FO4_PDB */); // sub_1406668f0
     SKD_METHOD void LoadGame(BGSLoadGameBuffer* apLoadGameBuffer /* name src: FO4_PDB */);  // sub_1406669c0
-    SKD_METHOD IntSeenData* DeletingDtor(char freeMemory /* src: GUESS (high) */);       // sub_140666ae0
+    SKD_METHOD IntSeenData* DeletingDtor(unsigned int freeMemory /* src: GUESS (high) */);       // sub_140666ae0
 };
 
 static_assert(sizeof(IntSeenData) == 0x38, "IntSeenData layout");

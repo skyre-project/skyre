@@ -39,7 +39,7 @@ struct CombatPathBuilderStandard : public CombatPathBuilder {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD CombatPathBuilderStandard* Construct(void* arspRequest /* name src: FO4_PDB */, volatile long** arspSolution /* name src: FO4_PDB */);           // sub_1408e00c0
-    SKD_METHOD unsigned long long* DeletingDtor(char flags /* src: GUESS (medium) */); // sub_1408e3910
+    SKD_METHOD unsigned long long* DeletingDtor(unsigned int flags /* src: GUESS (medium) */); // sub_1408e3910
     SKD_METHOD void BuildHighLevelPath();               // sub_1408e0290
     SKD_METHOD void BuildStraightRaycastPath();         // sub_1408e0760
     SKD_METHOD char ValidateStartAndGoal();             // sub_1408e0a50

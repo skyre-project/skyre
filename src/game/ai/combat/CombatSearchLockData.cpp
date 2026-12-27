@@ -59,7 +59,7 @@ unsigned int CombatSearchLockData::CanTraverse(char** objRef /* src: GUESS (low)
 }
 
 // sub_1408cbf60  name: CombatSearchLockData::`scalar deleting destructor'  // src: LE_MAP (??_GCombatSearchLockData@@UAEPAXI@Z, matched by vtable slot 0x0 of CombatSearchLockData)
-CombatSearchLockData* CombatSearchLockData::DeletingDtor(char releaseFlag /* src: GUESS (medium) */) {
+CombatSearchLockData* CombatSearchLockData::DeletingDtor(unsigned int releaseFlag /* src: GUESS (medium) */) {
     SKD_FN(1408cbf60);
     this->Destruct();
     // bit 0 of the flag selects the extra cleanup call (code 0x48)

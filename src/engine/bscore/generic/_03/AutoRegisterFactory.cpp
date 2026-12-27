@@ -19,7 +19,7 @@ AutoRegisterFactory* AutoRegisterFactory::DeletingDtor_BSNullImplAudio(unsigned 
 
 // sub_140cd8520  name: AutoRegisterFactory<BSTDerivedCreator<BSXAudio2Audio,BSAudio>,BSTCreateFactoryManager<BSFixedStringCI,BSAudio,4> >::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<BSAudio>; the LE vtable of the class has the same number of slots and this function there; 2 of 2 other sourced functions in this slot have the name)
 // IBSTCreator<BSAudio> scalar deleting dtor: set vptr, optionally sized-delete (flags&1), return this.
-AutoRegisterFactory* AutoRegisterFactory::DeletingDtor_BSXAudio2Audio(char flags) {
+AutoRegisterFactory* AutoRegisterFactory::DeletingDtor_BSXAudio2Audio(unsigned int flags) {
     SKD_FN(140cd8520);
     *((void**)this) = IBSTCreator_BSAudio_vftable;
     if (flags & 1)

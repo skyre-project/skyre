@@ -58,7 +58,7 @@ struct BGSMovableStatic : public TESFullName, public BGSDestructibleObjectForm, 
     SKD_METHOD void** Destruct();                       // sub_140264020
     SKD_METHOD char Load_1402640c0(TESFile* mod /* src: GUESS (medium) */); // sub_1402640c0
     SKD_METHOD void InitItemImpl_140264370();           // sub_140264370
-    SKD_METHOD BGSMovableStatic* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_140264470
+    SKD_METHOD BGSMovableStatic* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140264470
 };
 
 static_assert(sizeof(BGSMovableStatic) == 0xB0, "BGSMovableStatic layout");

@@ -13,7 +13,7 @@ extern "C" UserEvents* DAT_1432048d0;
 
 // sub_1407b1cb0  name: RunHandler::~RunHandler  // src: COMMONLIB (vtable slot 0x0: ~RunHandler() override)
 // PlayerInputHandler scalar deleting dtor: set vptr, if (flags&1) free sizeof 0x18, return this
-RunHandler* RunHandler::DeletingDtor(char flags /* src: GUESS (medium) */) {
+RunHandler* RunHandler::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1407b1cb0);
     *((void**)this) = PlayerInputHandler_vftable;
     // bit 0 of flags requests freeing the object (deleting dtor)

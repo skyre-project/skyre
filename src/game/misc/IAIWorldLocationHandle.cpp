@@ -21,7 +21,7 @@ extern "C" char DAT_1418c5518[];
 
 // sub_140450850  name: IAIWorldLocationHandle::~IAIWorldLocationHandle  // src: COMMONLIB (vtable slot 0x0: virtual ~IAIWorldLocationHandle())
 // IAIWorldLocationHandle scalar deleting destructor: set vtable, optionally sized-free (flag bit 0).
-IAIWorldLocationHandle* IAIWorldLocationHandle::DeletingDtor(char flags /* src: GUESS (medium) */) {
+IAIWorldLocationHandle* IAIWorldLocationHandle::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140450850);
     *(void**)this = IAIWorldLocationHandle_vftable;
     if ((flags & 1) != 0)

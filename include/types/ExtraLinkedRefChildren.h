@@ -35,7 +35,7 @@ struct ExtraLinkedRefChildren : public BSExtraData {
     unsigned char _pad_2C[0x4];
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD ExtraLinkedRefChildren* DeletingDtor(char freeFlag /* src: GUESS (medium) */);       // sub_14017d010
+    SKD_METHOD ExtraLinkedRefChildren* DeletingDtor(unsigned int freeFlag /* src: GUESS (medium) */);       // sub_14017d010
 };
 
 static_assert(sizeof(ExtraLinkedRefChildren) == 0x30, "ExtraLinkedRefChildren layout");

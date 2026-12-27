@@ -47,7 +47,7 @@ extern "C" void hkString_memCpy(void* a, const char* b, void* c);  // 140aa5f70
 
 // sub_140c5dfa0  name: ByteArrayImplementation::`scalar deleting destructor'  // src: LE_MAP (??_GByteArrayImplementation@@UAEPAXI@Z, LE matcher haiku pair, its LE name = the FO4 name (exact key); FO4 side agrees: FO4 candidate rank 1)
 // sub_140c5dfa0: hkArray-style buffer release/dtor; optional free (flag&4) or TLS-allocator dealloc (flag&1)
-ByteArrayImplementation* ByteArrayImplementation::DeletingDtor(char flags /* src: GUESS (medium) */) {
+ByteArrayImplementation* ByteArrayImplementation::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140c5dfa0);
     (*(void**)(this)) = BasicArrayImplementation_char_1_vftable;
     hkMemoryAllocator* allocator = (hkMemoryAllocator*)this->allocator;  // src: GUESS (low) (vtable-dispatched free target)

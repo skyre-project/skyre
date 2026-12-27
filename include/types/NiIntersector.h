@@ -41,7 +41,7 @@ struct NiIntersector {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void Find(float* pointA /* src: GUESS (low) */, float* pointB /* src: GUESS (low) */);            // sub_140f43710
-    SKD_METHOD NiIntersector* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_140f43980
+    SKD_METHOD NiIntersector* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140f43980
     SKD_METHOD NiIntersector* Construct_140f43660(float value0 /* src: GUESS (low) */, float value1 /* src: GUESS (low) */, float value2 /* src: GUESS (low) */, int a5); // sub_140f43660
 };
 

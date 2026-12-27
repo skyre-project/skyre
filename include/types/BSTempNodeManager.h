@@ -124,7 +124,7 @@ struct BSTempNodeManager : public NiNode {
     unsigned char _pad_12C[0x4];
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BSTempNodeManager* DeletingDtor(char a2);       // sub_1401b4570
+    SKD_METHOD BSTempNodeManager* DeletingDtor(unsigned int a2);       // sub_1401b4570
     SKD_METHOD void UpdateSelectedDownwardPass(NiUpdateData* ctx /* src: GUESS (medium) */, unsigned flags /* src: GUESS (medium) */); // sub_140fd9010
     SKD_METHOD void UpdateRigidDownwardPass(NiUpdateData* upd /* src: GUESS (medium) */, unsigned flags /* src: GUESS (medium) */);      // sub_140fd9060
     SKD_METHOD long long DecayWeights(float weight /* src: GUESS (medium) */); // sub_140fd90b0

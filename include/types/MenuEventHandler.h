@@ -49,7 +49,7 @@ struct MenuEventHandler : public BSIntrusiveRefCounted {
     uint16_t pad0E;                           // 0E  std::uint16_t
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD MenuEventHandler* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_140582480
+    SKD_METHOD MenuEventHandler* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140582480
     SKD_METHOD void* Destruct_14093d8c0();              // sub_14093d8c0
 };
 

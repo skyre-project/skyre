@@ -7,7 +7,7 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 
 // sub_14017c0d0  name: ExtraActivateLoopSound::~ExtraActivateLoopSound  // src: COMMONLIB (vtable slot 0x0: virtual ~ExtraActivateLoopSound())
 // BSExtraData scalar deleting destructor: set vftable, optionally free (size 0x20).
-ExtraActivateLoopSound* ExtraActivateLoopSound::DeletingDtor(char deleteFlags /* src: GUESS (medium) */) {
+ExtraActivateLoopSound* ExtraActivateLoopSound::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(14017c0d0);
     *((void**)this) = BSExtraData_vftable;
     // bit 0 set: free the object after resetting the vtable (size 0x20)

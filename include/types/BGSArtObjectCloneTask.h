@@ -57,7 +57,7 @@ struct BGSArtObjectCloneTask : public BSQueuedResourceCollection {
     SKD_METHOD void AddCloneEntry();                    // sub_14025d340
     SKD_METHOD void TryQueueUpdate();                   // sub_14025d480
     SKD_METHOD char RefreshCachedObject();              // sub_14025d4c0
-    SKD_METHOD BGSArtObjectCloneTask* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_14025d780
+    SKD_METHOD BGSArtObjectCloneTask* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_14025d780
     SKD_METHOD void Create(BGSArtObject* apArtObject /* name src: FO4_PDB */); // sub_14025d220
 };
 

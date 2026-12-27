@@ -145,7 +145,7 @@ void BGSPackageDataTopic::LoadPackage(TESFile* file /* src: GUESS (medium) */) {
 
 // sub_140454920  name: BGSPackageDataTopic::`scalar deleting destructor'  // src: LE_MAP (??_GBGSPackageDataTopic@@UAEPAXI@Z, matched by vtable slot 0x0 of BGSPackageDataTopic)
 // sub_140454920: BGSNamedPackageData-style dtor (member dtor, base dtor, optional free of 0x20-byte object)
-BGSPackageDataTopic* BGSPackageDataTopic::DeletingDtor(char freeFlag /* src: GUESS (medium) */) {
+BGSPackageDataTopic* BGSPackageDataTopic::DeletingDtor(unsigned int freeFlag /* src: GUESS (medium) */) {
     SKD_FN(140454920);
     BGSTopicSubtypeUnion_dtor((char*)&this->data[0]);  // src: GUESS (low)
     *(unsigned long long*)&this->nameAndFlags.data &= 0xFFFFFFFFFFFFFFFCull;

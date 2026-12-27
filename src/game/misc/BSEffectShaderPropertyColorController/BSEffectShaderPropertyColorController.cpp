@@ -217,7 +217,7 @@ char BSEffectShaderPropertyColorController::InterpTargetIsCorrectType(char* list
 
 // sub_14157c7e0  name: BSEffectShaderPropertyColorController::`scalar deleting destructor'  // src: FO4_PDB (BSEffectShaderPropertyColorController::`scalar deleting destructor', vtinherit sim 0.67)
 // Scalar deleting dtor: release member at +0x48, base dtor, optional delete(this, 0x58).
-BSEffectShaderPropertyColorController* BSEffectShaderPropertyColorController::DeletingDtor(char freeMemory /* src: GUESS (medium) */) {
+BSEffectShaderPropertyColorController* BSEffectShaderPropertyColorController::DeletingDtor(unsigned int freeMemory /* src: GUESS (medium) */) {
     SKD_FN(14157c7e0);
     try {
         NiBlendPoint3Interpolator* interp = (NiBlendPoint3Interpolator*)(this->interpolator);  // src: GUESS (medium) (member at +0x48)

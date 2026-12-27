@@ -366,7 +366,7 @@ BSGeometry* NiBoolInterpolator::GetSequenceInterpolator(float startTime /* src: 
 }
 
 // sub_140f75fd0  name: NiBoolInterpolator::`scalar deleting destructor'  // src: LE_MAP (??_GNiBoolInterpolator@@UAEPAXI@Z, API3 amb_w1 Haiku 5.5 pick c1 (vtinherit, matcher candidates, single-name LE address; class precision on held-out truth 588/588 with truth among candidates, 625/625 counting CommonLib-vs-LE naming differences); was: NiBoolInterpolator::~NiBoolInterpolator (src: FNV_XBOX_PDB))
-NiBoolInterpolator* NiBoolInterpolator::DeletingDtor(char flags /* src: GUESS (medium) */) {
+NiBoolInterpolator* NiBoolInterpolator::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140f75fd0);
     try {
         volatile NiBoolData* boolData = this->boolData;

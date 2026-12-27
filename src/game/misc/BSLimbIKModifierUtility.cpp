@@ -201,7 +201,7 @@ bool* BSLimbIKModifierUtility::ConstructPickCacheImpl(bool* outSuccess /* src: G
 
 // sub_140552da0  name: BSLimbIKModifierUtility::`scalar deleting destructor'  // src: LE_MAP (??_GBSLimbIKModifierUtility@@UAEPAXI@Z, matched by vtable slot 0x0 of BSLimbIKModifierUtility)
 // sub_140552da0: set vtable, clear DAT_143204678, base dtor sub_140baf120, if (flags&1) sized delete(this,0x10); return this.
-BSLimbIKModifierUtility* BSLimbIKModifierUtility::DeletingDtor(char flags /* src: GUESS (medium) */) {
+BSLimbIKModifierUtility* BSLimbIKModifierUtility::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140552da0);
     *((void**)this) = BSLimbIKModifierUtility_vftable;
     (*(void**)&BSLimbIKModifierUtility_pInstance) = 0;

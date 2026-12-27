@@ -18,7 +18,7 @@ void BGSPackageDataInt::SaveGame(char* buf /* src: GUESS (medium) */) {
 
 // sub_14044ec10  name: BGSPackageDataInt::`scalar deleting destructor'  // src: LE_MAP (??_GBGSPackageDataInt@@UAEPAXI@Z, matched by vtable slot 0x0 of BGSPackageDataInt)
 // sub_14044ec10: BGSNamedPackageData<IPackageData> ctor/dtor step; clears flag bits, resets vptr, optional delete(0x18).
-BGSPackageDataInt* BGSPackageDataInt::DeletingDtor(unsigned char freeAfter /* src: GUESS (low) */) {
+BGSPackageDataInt* BGSPackageDataInt::DeletingDtor(unsigned int freeAfter /* src: GUESS (low) */) {
     SKD_FN(14044ec10);
     // clear the low two flag bits stored at +8
     this->unk08 &= ~(unsigned long long)3;

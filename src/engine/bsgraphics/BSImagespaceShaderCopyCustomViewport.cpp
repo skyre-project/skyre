@@ -15,7 +15,7 @@ extern "C" void BSImagespaceShader_SetupGeometry(BSImagespaceShader*, int, int);
 
 // sub_141508100  name: BSImagespaceShaderCopyCustomViewport::~BSImagespaceShaderCopyCustomViewport  // src: GUESS (confidence: medium) (calls base cleanup, then frees 0x1b8-byte self when bit 0 set; scalar deleting destructor pattern)
 // sub_141508100: call base cleanup, then optionally free this with size 0x1b8; returns this.
-BSImagespaceShaderCopyCustomViewport* BSImagespaceShaderCopyCustomViewport::DeletingDtor(unsigned char freeSelf /* src: GUESS (medium) (bit 0 gates the free) */) {
+BSImagespaceShaderCopyCustomViewport* BSImagespaceShaderCopyCustomViewport::DeletingDtor(unsigned int freeSelf /* src: GUESS (medium) (bit 0 gates the free) */) {
     SKD_FN(141508100);
     this->Destruct_1415647f0();
     // bit 0 of the flag byte requests freeing the object (size 0x1b8)

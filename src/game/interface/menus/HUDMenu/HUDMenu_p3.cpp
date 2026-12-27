@@ -71,7 +71,7 @@ extern "C" bool UI_GetMenuOpen_69530(char* self /* src: GUESS (medium) */, void*
 
 // sub_14093be70  name: HUDMenu::~HUDMenu  // src: COMMONLIB (vtable slot 0x0: ~HUDMenu() override)
 // HUDMenu::~HUDMenu(this, flags) -- teardown with optional deleting path (sub_14093be70)
-HUDMenu* HUDMenu::DeletingDtor(char flags /* src: GUESS (medium) */) {
+HUDMenu* HUDMenu::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14093be70);
     (*(void**)this) = HUDMenu_vftable;
     (*(void**)&static_cast<BSTEventSinkT<UserEventEnabledEvent>&>(*this)) = HUDMenu_vftable_BSTEventSink;

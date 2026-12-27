@@ -48,7 +48,7 @@ struct PlayerRegionState : public BSTEventSinkT<BGSActorCellEvent> {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BSEventNotifyControl ProcessEvent(BGSActorCellEvent* a2); // sub_140779410
-    SKD_METHOD PlayerRegionState* DeletingDtor(char flags);       // sub_140779c00
+    SKD_METHOD PlayerRegionState* DeletingDtor(unsigned int flags);       // sub_140779c00
     SKD_METHOD void SaveGame(BGSSaveGameBuffer* ctx /* src: GUESS (low) */);            // sub_1407799c0
     SKD_METHOD void LoadGame(BGSLoadGameBuffer* buffer /* src: GUESS (medium) save buffer read via sub_140637ab0 */); // sub_140779a10
     SKD_METHOD bool TestPointInRegions(void* a2__p);    // sub_1407798f0

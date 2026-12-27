@@ -271,7 +271,7 @@ struct ArrayStorage {
 }
 
 // sub_1401f5770  name: BGSAnimSoundStateManager::`scalar deleting destructor'  // src: LE_MAP (??_GBGSAnimSoundStateManager@@UAEPAXI@Z, matched by vtable slot 0x0 of BGSAnimSoundStateManager)
-BGSAnimSoundStateManager* BGSAnimSoundStateManager::DeletingDtor(char flags /* src: GUESS (high) */) {
+BGSAnimSoundStateManager* BGSAnimSoundStateManager::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(1401f5770);
     reinterpret_cast<BSTEventSink*>(this)->Destruct_1401f4500();  // the family header's class method on the sink base at 00
     if ((flags & 1) != 0)

@@ -7,7 +7,7 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 
 // sub_1404e3070  name: BSPathingNumericIDVisitor::`scalar deleting destructor'  // src: FO4_PDB (BSPathingNumericIDVisitor::`scalar deleting destructor', vtable sim 0.73)
 // sub_1404e3070: BSPathingNumericIDVisitor scalar deleting dtor (vtbl store, optional free(this,8))
-BSPathingNumericIDVisitor* BSPathingNumericIDVisitor::DeletingDtor(char deleteFlags /* src: GUESS (medium) */) {
+BSPathingNumericIDVisitor* BSPathingNumericIDVisitor::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(1404e3070);
     *(void**)this = BSPathingNumericIDVisitor_vftable;
     // bit 0 requests freeing the object after the dtor body

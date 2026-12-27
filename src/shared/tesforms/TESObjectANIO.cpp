@@ -200,7 +200,7 @@ bool TESObjectANIO::SetFormEditorID(const char* str /* src: GUESS (high) */) {
 
 // sub_14027bae0  name: TESObjectANIO::~TESObjectANIO  // src: COMMONLIB (vtable slot 0x0: ~TESObjectANIO() override)
 // TESObjectANIO deleting destructor (sub_14027bae0): reset vtables, run member/base dtors, optional sized delete.
-TESObjectANIO* TESObjectANIO::DeletingDtor(char freeMemory /* src: GUESS (medium) */) {
+TESObjectANIO* TESObjectANIO::DeletingDtor(unsigned int freeMemory /* src: GUESS (medium) */) {
     SKD_FN(14027bae0);
     ((void**)this)[0] = TESObjectANIO_vftable;
     *(void**)&static_cast<TESModelTextureSwap&>(*this) = TESObjectANIO_vftable_TESModelTextureSwap;

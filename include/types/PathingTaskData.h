@@ -53,7 +53,7 @@ struct PathingTaskData : public BSWin32TaskletData {
     SKD_METHOD void* Construct_1411f4070(Struct_1408dc9d0* ref30Arg /* src: GUESS (high) */, Struct_1411f30e0* ref80Arg /* src: GUESS (high) */); // sub_1411f4070
     SKD_METHOD void Destruct();                         // sub_1411f41b0
     SKD_METHOD unsigned Process_1411f44d0();            // sub_1411f44d0
-    SKD_METHOD PathingTaskData* DeletingDtor(char a2);       // sub_1411f7950
+    SKD_METHOD PathingTaskData* DeletingDtor(unsigned int a2);       // sub_1411f7950
     SKD_METHOD volatile long* SetSources(void** src /* src: GUESS (medium) */, volatile long** dst /* src: GUESS (medium) */); // sub_1411f4410
     SKD_METHOD unsigned ReserveScrapArray();            // sub_1411f7aa0
     SKD_METHOD void ComputeRayCasts();                  // sub_1411f49c0

@@ -49,7 +49,7 @@ struct BGSQueuedTerrainDowngrade : public BGSQueuedTerrainUpdate {
     SKD_METHOD BGSQueuedTerrainDowngrade* Construct(BGSTerrainNode* source /* src: FO4_PDB */ /* src: GUESS (medium) */);           // sub_14051abc0
     SKD_METHOD long long Attach();                      // sub_14051ac60
     SKD_METHOD void Reset();                            // sub_14051acf0
-    SKD_METHOD BGSQueuedTerrainDowngrade* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_14051c340
+    SKD_METHOD BGSQueuedTerrainDowngrade* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_14051c340
     SKD_METHOD unsigned int QReady_14051ac30();         // sub_14051ac30
 };
 

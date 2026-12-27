@@ -471,7 +471,7 @@ long long bhkWorldObject::AdjustRefCount(unsigned char increment /* src: GUESS (
 
 // sub_1410485f0  name: bhkWorldObject::~bhkWorldObject  // src: COMMONLIB (vtable slot 0x0: ~bhkWorldObject() override)
 // sub_1410485f0: scalar deleting-dtor shape for bhkWorldObject (vtbl 0x141a7b808); frees 0x28-byte object when a2&1.
-bhkWorldObject* bhkWorldObject::DeletingDtor(char flags /* src: GUESS (medium) */) {
+bhkWorldObject* bhkWorldObject::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1410485f0);
     *((void**)this) = bhkWorldObject_vftable;
     this->bhkSerializable::Kill();

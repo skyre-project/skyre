@@ -110,7 +110,7 @@ BSWindModifier* BSWindModifier::Ctor() {
 
 // sub_140fd8f50  name: BSWindModifier::~BSWindModifier  // src: COMMONLIB (vtable slot 0x0: ~BSWindModifier() override)
 // sub_140fd8f50: scalar deleting destructor (base dtor, then sized delete of 0x38 bytes if flag bit 0 set)
-BSWindModifier* BSWindModifier::DeletingDtor(char flags /* src: GUESS (high) */) {
+BSWindModifier* BSWindModifier::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(140fd8f50);
     // base destructor takes the untyped object pointer
     this->Destruct();

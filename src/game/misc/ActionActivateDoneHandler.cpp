@@ -42,7 +42,7 @@ char ActionActivateDoneHandler::executeHandler(Actor* actor /* src: GUESS (high)
 
 // sub_1407d3730  name: ActionActivateDoneHandler::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IHandlerFunctor<Actor,BSFixedStringCI>; the LE vtable of the class has the same number of slots and this function there; 21 of 21 other sourced functions in this slot have the name)
 // sub_1407d3730: IHandlerFunctor<Actor,BSFixedStringCI> scalar deleting dtor (vptr store, optional free of 16-byte object).
-ActionActivateDoneHandler* ActionActivateDoneHandler::DeletingDtor(char flags /* src: GUESS (medium) */) {
+ActionActivateDoneHandler* ActionActivateDoneHandler::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1407d3730);
     *(void**)this = IHandlerFunctor_Actor_BSFixedStringCI_vftable;
     // bit 0 of flags requests freeing the 16-byte object

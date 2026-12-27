@@ -110,7 +110,7 @@ struct TESShout : public TESForm, public TESFullName, public BGSMenuDisplayObjec
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void** Construct();                      // sub_140387920
     SKD_METHOD unsigned int InitItemImpl_140387c90();   // sub_140387c90
-    SKD_METHOD TESShout* DeletingDtor(char flags /* src: GUESS (high) */);       // sub_1403883a0
+    SKD_METHOD TESShout* DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_1403883a0
     SKD_METHOD char* GetWordText(int index /* src: GUESS (medium) */, int* outValue /* src: GUESS (medium) */);    // sub_1403881c0
     SKD_METHOD int GetHighestKnownVariation();          // sub_140387da0
     SKD_METHOD unsigned char BuildWordDisplayString(char* buf /* src: GUESS (medium) */, unsigned int bufLen /* src: GUESS (medium) */);  // sub_140387ed0

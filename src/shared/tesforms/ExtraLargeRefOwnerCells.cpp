@@ -19,7 +19,7 @@ extern "C" void BSTArrayBase_MoveItems(void*, long long, unsigned long long, uns
 
 // sub_14017cdf0  name: ExtraLargeRefOwnerCells::~ExtraLargeRefOwnerCells  // src: COMMONLIB (vtable slot 0x0: virtual ~ExtraLargeRefOwnerCells())
 // sub_14017cdf0: BSExtraData-style teardown; releases holder/members, sets vtable, optionally frees (size 0x30).
-ExtraLargeRefOwnerCells* ExtraLargeRefOwnerCells::DeletingDtor(char freeFlag /* src: GUESS (medium) */) {
+ExtraLargeRefOwnerCells* ExtraLargeRefOwnerCells::DeletingDtor(unsigned int freeFlag /* src: GUESS (medium) */) {
     SKD_FN(14017cdf0);
     ExtraLargeRefOwnerCells* const self_ = this;
     ExtraLargeRefOwnerCells* self = this;  // src: GUESS (high) object being destroyed [retyped self -> ExtraLargeRefOwnerCells: GUESS (confidence: low), read off the code]

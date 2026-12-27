@@ -98,7 +98,7 @@ struct NiPosData : public NiObject {
     unsigned char _pad_25[0x3];
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD NiPosData* DeletingDtor(char a2);        // sub_140f67140
+    SKD_METHOD NiPosData* DeletingDtor(unsigned int a2);        // sub_140f67140
     SKD_METHOD long long LoadBinary_140f714c0(NiStream* stream /* src: GUESS (high) */); // sub_140f714c0
     SKD_METHOD void* Destruct();                        // sub_140f71800
     SKD_METHOD long long ReplaceAnim(void* dataPtr /* src: GUESS (medium) */, int uiNumKeys /* name src: FO4_PDB */, int eType /* name src: FO4_PDB */); // sub_140f71860

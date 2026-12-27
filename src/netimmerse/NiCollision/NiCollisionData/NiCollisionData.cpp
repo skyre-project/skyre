@@ -455,7 +455,7 @@ NiCollisionData* NiCollisionData::Construct_140f242c0() {
 
 // sub_140f24670  name: NiCollisionData::~NiCollisionData  // src: FNV_XBOX_PDB (vtable slot 0x0 of NiCollisionData, by order between named slots)
 // NiCollisionData deleting-dtor body: reset vptr, release members, base dtor, optional free.
-NiCollisionData* NiCollisionData::DeletingDtor(char freeMemory /* src: GUESS (medium) */) {
+NiCollisionData* NiCollisionData::DeletingDtor(unsigned int freeMemory /* src: GUESS (medium) */) {
     SKD_FN(140f24670);
     (*(void**)this) = NiCollisionData_vftable;
     Opaque_140f23800_buf60* ptr60 = (Opaque_140f23800_buf60*)this->worldVertex;  // src: GUESS (medium)

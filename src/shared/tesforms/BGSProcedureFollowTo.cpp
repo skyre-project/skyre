@@ -399,7 +399,7 @@ unsigned int* BGSProcedureFollowTo::GetFollowTarget(unsigned int* out /* src: GU
 
 // sub_140472660  name: BGSProcedureFollowTo::`scalar deleting destructor'  // src: LE_MAP (??_GBGSProcedureFollowTo@@UAEPAXI@Z, matched by vtable slot 0x0 of BGSProcedureFollowTo)
 // BGSProcedureFollowTo scalar deleting destructor (vtable store, base dtor, optional delete of 0x40 bytes).
-BGSProcedureFollowTo* BGSProcedureFollowTo::DeletingDtor(char deleteFlags /* src: GUESS (medium) */) {
+BGSProcedureFollowTo* BGSProcedureFollowTo::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(140472660);
     *((void**)this) = BGSProcedureFollowTo_vftable;
     this->Destruct();

@@ -285,7 +285,7 @@ bool BSNavmeshSearch::GetNodeConnections(char* expanded /* src: GUESS (high) */,
 
 // sub_141200190  name: BSNavmeshSearch::`scalar deleting destructor'  // src: FO4_PDB (BSNavmeshSearch::`scalar deleting destructor', vtable sim 0.71)
 // BSNavmeshSearch scalar deleting dtor: set vptr, base dtor, optional sized delete (flags&1)
-BSNavmeshSearch* BSNavmeshSearch::DeletingDtor(char flags /* src: GUESS (medium) */) {
+BSNavmeshSearch* BSNavmeshSearch::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(141200190);
     *(void**)this = BSNavmeshSearch_vftable;  // reset vptr to this class's vtable
     this->Destruct_1404e91f0();  // src: GUESS (low)

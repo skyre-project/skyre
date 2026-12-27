@@ -36,7 +36,7 @@ struct BSTableCurve : public NiRefObject {
     SKD_METHOD void* Construct(const void* callback /* src: GUESS (medium) */, int numKeys /* src: GUESS (medium) */);           // sub_141007150
     SKD_METHOD void** Destruct();                       // sub_141007670
     SKD_METHOD int LoadBinary(NiStream* niStream /* src: GUESS (medium) */); // sub_141007790
-    SKD_METHOD BSTableCurve* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_141007970
+    SKD_METHOD BSTableCurve* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_141007970
     SKD_METHOD BSTableCurve* Construct_141007630();     // sub_141007630
     SKD_METHOD float GetSample(float t);                // sub_141007700
     SKD_METHOD int SaveBinary(NiStream* ctx /* src: GUESS (low) */); // sub_141007880

@@ -479,7 +479,7 @@ NiPSysDragFieldModifier* NiPSysDragFieldModifier::Construct_140fac270() {
 
 // sub_140fac660  name: NiPSysDragFieldModifier::~NiPSysDragFieldModifier  // src: FNV_XBOX_PDB (vtable slot 0x0 of NiPSysDragFieldModifier, by order between named slots)
 // sub_140fac660: scalar deleting dtor wrapper (body call, optional free of 0x60-byte object, returns this)
-NiPSysDragFieldModifier* NiPSysDragFieldModifier::DeletingDtor(char deleteFlags /* src: GUESS (high) */) {
+NiPSysDragFieldModifier* NiPSysDragFieldModifier::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(140fac660);
     this->Destruct();
     // bit 0 set: the caller asked for the object to be freed (0x60 bytes)

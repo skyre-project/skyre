@@ -97,7 +97,7 @@ BSImagespaceShaderRadialBlurMedium* BSImagespaceShaderRadialBlurMedium::Construc
 }
 
 // sub_141509650  name: BSImagespaceShaderRadialBlurMedium::`scalar deleting destructor'  // src: FO4_PDB (BSImagespaceShaderRadialBlurMedium::`scalar deleting destructor', vtinherit sim 0.74)
-BSImagespaceShaderRadialBlurMedium* BSImagespaceShaderRadialBlurMedium::DeletingDtor(char flags /* src: GUESS (high) */) {
+BSImagespaceShaderRadialBlurMedium* BSImagespaceShaderRadialBlurMedium::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(141509650);
     // Run base destructor; bit 0 of flags requests freeing the object (0x1A8 = sizeof).
     this->Destruct_1415647f0();

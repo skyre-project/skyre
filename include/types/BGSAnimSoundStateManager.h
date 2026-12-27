@@ -34,7 +34,7 @@ struct BGSAnimSoundStateManager : public BSTEventSinkT<BGSAnimSoundEvent> {
     clib::BSTScatterTable soundMapsByFormID;  // 10  BSTScatterTable  // src: GUESS (confidence: high) (keyed by form ID; each value maps a name to a playing sound handle)
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BGSAnimSoundStateManager* DeletingDtor(char flags /* src: GUESS (high) */);       // sub_1401f5770
+    SKD_METHOD BGSAnimSoundStateManager* DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_1401f5770
     SKD_METHOD BSEventNotifyControl ProcessEvent_1401f4700(void* a2__p); // sub_1401f4700
 };
 

@@ -41,7 +41,7 @@ BGSBehaviorGraphModel* BGSBehaviorGraphModel::Construct() {
 
 // sub_1403eb7c0  name: BGSBehaviorGraphModel::~BGSBehaviorGraphModel  // src: COMMONLIB (vtable slot 0x0: ~BGSBehaviorGraphModel() override)
 // sub_1403eb7c0: call sub_1401ea9e0(self); if (flags & 1) sub_1415a743c(self, 0x28) (sized delete); return self.
-BGSBehaviorGraphModel* BGSBehaviorGraphModel::DeletingDtor(char flags /* src: GUESS (medium) */) {
+BGSBehaviorGraphModel* BGSBehaviorGraphModel::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1403eb7c0);
     this->Destruct();
     if (flags & 1)

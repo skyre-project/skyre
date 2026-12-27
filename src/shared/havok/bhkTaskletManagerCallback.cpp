@@ -8,7 +8,7 @@ extern "C" char DAT_141a7c340[];
 
 // sub_141048660  name: bhkTaskletManagerCallback::~bhkTaskletManagerCallback  // src: GUESS (confidence: medium) (sets vtable, calls base dtor, conditional sized free of 8-byte object scalar deleting dtor)
 // sub_141048660: bhkTaskletManagerCallback scalar deleting-dtor shape (vtable set, base dtor, optional sized free)
-bhkTaskletManagerCallback* bhkTaskletManagerCallback::DeletingDtor(char freeFlags /* src: GUESS (medium) */) {
+bhkTaskletManagerCallback* bhkTaskletManagerCallback::DeletingDtor(unsigned int freeFlags /* src: GUESS (medium) */) {
     SKD_FN(141048660);
     *((void**)this) = bhkTaskletManagerCallback_vftable;
     BSTaskletManagerCallback_dtor(this);  // src: GUESS (low)

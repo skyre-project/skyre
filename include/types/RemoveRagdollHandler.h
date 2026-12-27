@@ -31,7 +31,7 @@ struct RemoveRagdollHandler : public IHandlerFunctor {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD char executeHandler(TESObjectREFR* ref__p /* src: GUESS (low) */); // sub_1407ce8c0
-    SKD_METHOD RemoveRagdollHandler* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_1407d45d0
+    SKD_METHOD RemoveRagdollHandler* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1407d45d0
 };
 
 static_assert(sizeof(RemoveRagdollHandler) == 0x10, "RemoveRagdollHandler layout");

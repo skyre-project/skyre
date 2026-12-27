@@ -27,7 +27,7 @@ extern "C" void operator_delete_sized(void*);  // 1415a743c
 extern "C" char vtbl_141aca2f0[];
 
 // sub_141237730  name: MovementMessagePathEvent::~MovementMessagePathEvent  // src: GUESS (confidence: high) (scalar deleting dtor, releases +0x10 ref)
-MovementMessagePathEvent* MovementMessagePathEvent::DeletingDtor(char flags /* src: GUESS (medium) */) {
+MovementMessagePathEvent* MovementMessagePathEvent::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(141237730);
     (*(void**)this) = MovementMessagePathEvent_vftable;
     PathingRequest* req = this->request;  // src: GUESS (low) -- refcounted object at +0x10, layout unknown

@@ -25,7 +25,7 @@ struct BSScript__IFunctionArguments {
     // flat union member was: const BSScript__IFunctionArguments_vtbl* vtbl; // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BSScript__IFunctionArguments* sub_140384ad0(char flags /* src: GUESS (medium) */); // sub_140384ad0
+    SKD_METHOD BSScript__IFunctionArguments* sub_140384ad0(unsigned int flags /* src: GUESS (medium) */); // sub_140384ad0
 };
 
 static_assert(sizeof(BSScript__IFunctionArguments) == 0x8, "BSScript__IFunctionArguments layout");

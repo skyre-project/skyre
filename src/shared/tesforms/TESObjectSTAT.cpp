@@ -200,7 +200,7 @@ long long TESObjectSTAT::InitItemImpl_140287850() {
 }
 
 // sub_1402879a0  name: TESObjectSTAT::~TESObjectSTAT  // src: COMMONLIB (vtable slot 0x0: ~TESObjectSTAT() override)
-TESObjectSTAT* TESObjectSTAT::DeletingDtor(char deleteFlags /* src: GUESS (medium) */) {
+TESObjectSTAT* TESObjectSTAT::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(1402879a0);
     (*(void**)this) = TESObjectSTAT_vftable;
     // TESModelTextureSwap sub-object at 0x30 gets its own vtable

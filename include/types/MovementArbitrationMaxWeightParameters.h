@@ -28,7 +28,7 @@ struct MovementArbitrationMaxWeightParameters : public MovementArbitrationMaxWei
     // flat union member was: const MovementArbitrationMaxWeightParameters_vtbl* vtbl; // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD MovementArbitrationMaxWeightParameters* DeletingDtor(char deleteFlags /* src: GUESS (high) */);       // sub_1411fdbb0
+    SKD_METHOD MovementArbitrationMaxWeightParameters* DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */);       // sub_1411fdbb0
 };
 
 static_assert(sizeof(MovementArbitrationMaxWeightParameters) == 0x10, "MovementArbitrationMaxWeightParameters layout");

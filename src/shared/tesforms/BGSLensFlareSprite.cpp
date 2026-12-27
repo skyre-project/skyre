@@ -97,7 +97,7 @@ void BGSLensFlareSprite::RefreshRenderData() {
 }
 
 // sub_1402635c0  name: BGSLensFlareSprite::~BGSLensFlareSprite  // src: GUESS (confidence: high) (scalar deleting destructor a2&1 frees 0x58 bytes, destroys TESTexture member, resets vtable)
-BGSLensFlareSprite* BGSLensFlareSprite::DeletingDtor(char flags /* src: GUESS (high) */) {
+BGSLensFlareSprite* BGSLensFlareSprite::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(1402635c0);
     TESTexture_dtor_f2a20((TESTexture*)(&this->spriteTexture[0]));
     NiRefObject* refObj = (NiRefObject*)this->loadedTexture;  // src: GUESS (low)

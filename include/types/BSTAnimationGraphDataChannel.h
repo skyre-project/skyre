@@ -36,22 +36,22 @@ struct BSTAnimationGraphDataChannel {
     void* sourceActor;                        // 20  // src: GUESS (confidence: medium) (actor the channel polls: its graph holder at +0x38 is called to get the channel value)
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BSTAnimationGraphDataChannel* DeletingDtor_Actor_Float_ActorCopyGraphVariableChannel(char deleteFlags /* src: GUESS (medium) */); // sub_14021f070
+    SKD_METHOD BSTAnimationGraphDataChannel* DeletingDtor_Actor_Float_ActorCopyGraphVariableChannel(unsigned int deleteFlags /* src: GUESS (medium) */); // sub_14021f070
     SKD_METHOD unsigned int PollChannelUpdateImpl_Actor_Float_ActorCopyGraphVariableChannel(unsigned char flag /* src: GUESS (medium) */); // sub_14021fca0
-    SKD_METHOD BSTAnimationGraphDataChannel* DeletingDtor_Actor_Float_ActorWardHealthChannel(char deleteFlags /* src: GUESS (medium) */); // sub_1405c2890
+    SKD_METHOD BSTAnimationGraphDataChannel* DeletingDtor_Actor_Float_ActorWardHealthChannel(unsigned int deleteFlags /* src: GUESS (medium) */); // sub_1405c2890
     SKD_METHOD unsigned int PollChannelUpdateImpl_Actor_Float_ActorWardHealthChannel(bool flag /* src: GUESS (low) */); // sub_1405c2f50
-    SKD_METHOD BSTAnimationGraphDataChannel* DeletingDtor_Actor_Int_ActorWantBlockChannel(char deleteFlags /* src: GUESS (high) */); // sub_1406bbd50
-    SKD_METHOD BSTAnimationGraphDataChannel* DeletingDtor_Actor_Float_ActorDirectionChannel(char flags /* src: GUESS (high) (bit 0 gates the free) */); // sub_1406bbda0
-    SKD_METHOD void* DeletingDtor_Actor_Float_ActorLeftWeaponSpeedChannel(char flags /* src: GUESS (medium) */); // sub_1406bbdf0
-    SKD_METHOD BSTAnimationGraphDataChannel* DeletingDtor_Actor_Float_ActorPitchChannel(char freeFlag /* src: GUESS (medium) (bit 0 gates the 0x28-byte delete) */); // sub_1406bbe40
-    SKD_METHOD BSTAnimationGraphDataChannel* DeletingDtor_Actor_Float_ActorPitchDeltaChannel(char flags); // sub_1406bbe90
-    SKD_METHOD BSTAnimationGraphDataChannel* DeletingDtor_Actor_Float_ActorRollChannel(char flags /* src: GUESS (medium) */); // sub_1406bbee0
-    SKD_METHOD BSTAnimationGraphDataChannel* DeletingDtor_Actor_Float_ActorSpeedChannel(char flags /* src: GUESS (medium) (bit 0 = free storage after dtor) */); // sub_1406bbf30
-    SKD_METHOD BSTAnimationGraphDataChannel* DeletingDtor_Actor_Float_ActorTargetSpeedChannel(char flags /* src: GUESS (high) */); // sub_1406bbf80
-    SKD_METHOD BSTAnimationGraphDataChannel* DeletingDtor_Actor_Float_ActorTimeDeltaChannel(char flags /* src: GUESS (medium) */); // sub_1406bbfd0
-    SKD_METHOD BSTAnimationGraphDataChannel* DeletingDtor_Actor_Float_ActorTurnDeltaChannel(char deleteFlags /* src: GUESS (medium) */); // sub_1406bc020
-    SKD_METHOD BSTAnimationGraphDataChannel* DeletingDtor_Actor_Float_ActorWeaponSpeedChannel(char flags /* src: GUESS (medium) */); // sub_1406bc070
-    SKD_METHOD BSTAnimationGraphDataChannel* DeletingDtor_Actor_Bool(char deleteFlags /* src: GUESS (medium) */); // sub_1406bc0c0
+    SKD_METHOD BSTAnimationGraphDataChannel* DeletingDtor_Actor_Int_ActorWantBlockChannel(unsigned int deleteFlags /* src: GUESS (high) */); // sub_1406bbd50
+    SKD_METHOD BSTAnimationGraphDataChannel* DeletingDtor_Actor_Float_ActorDirectionChannel(unsigned int flags /* src: GUESS (high) (bit 0 gates the free) */); // sub_1406bbda0
+    SKD_METHOD void* DeletingDtor_Actor_Float_ActorLeftWeaponSpeedChannel(unsigned int flags /* src: GUESS (medium) */); // sub_1406bbdf0
+    SKD_METHOD BSTAnimationGraphDataChannel* DeletingDtor_Actor_Float_ActorPitchChannel(unsigned int freeFlag /* src: GUESS (medium) (bit 0 gates the 0x28-byte delete) */); // sub_1406bbe40
+    SKD_METHOD BSTAnimationGraphDataChannel* DeletingDtor_Actor_Float_ActorPitchDeltaChannel(unsigned int flags); // sub_1406bbe90
+    SKD_METHOD BSTAnimationGraphDataChannel* DeletingDtor_Actor_Float_ActorRollChannel(unsigned int flags /* src: GUESS (medium) */); // sub_1406bbee0
+    SKD_METHOD BSTAnimationGraphDataChannel* DeletingDtor_Actor_Float_ActorSpeedChannel(unsigned int flags /* src: GUESS (medium) (bit 0 = free storage after dtor) */); // sub_1406bbf30
+    SKD_METHOD BSTAnimationGraphDataChannel* DeletingDtor_Actor_Float_ActorTargetSpeedChannel(unsigned int flags /* src: GUESS (high) */); // sub_1406bbf80
+    SKD_METHOD BSTAnimationGraphDataChannel* DeletingDtor_Actor_Float_ActorTimeDeltaChannel(unsigned int flags /* src: GUESS (medium) */); // sub_1406bbfd0
+    SKD_METHOD BSTAnimationGraphDataChannel* DeletingDtor_Actor_Float_ActorTurnDeltaChannel(unsigned int deleteFlags /* src: GUESS (medium) */); // sub_1406bc020
+    SKD_METHOD BSTAnimationGraphDataChannel* DeletingDtor_Actor_Float_ActorWeaponSpeedChannel(unsigned int flags /* src: GUESS (medium) */); // sub_1406bc070
+    SKD_METHOD BSTAnimationGraphDataChannel* DeletingDtor_Actor_Bool(unsigned int deleteFlags /* src: GUESS (medium) */); // sub_1406bc0c0
     SKD_METHOD unsigned long long PollChannelUpdateImpl_Actor_Int_ActorWantBlockChannel(unsigned char arg /* src: GUESS (low) */); // sub_1406c06c0
     SKD_METHOD unsigned int PollChannelUpdateImpl_Actor_Float_ActorDirectionChannel(unsigned char flag /* src: GUESS (medium) */); // sub_1406c0700
     SKD_METHOD unsigned int PollChannelUpdateImpl_Actor_Float_ActorLeftWeaponSpeedChannel(unsigned char flag /* src: GUESS (low) */); // sub_1406c0750

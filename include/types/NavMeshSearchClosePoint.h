@@ -56,7 +56,7 @@ struct NavMeshSearchClosePoint : public AStarSearch {
     SKD_METHOD void Destruct();                         // sub_1404e78d0
     SKD_METHOD unsigned int GetNodeConnections(float* src /* src: GUESS (high) */, unsigned* nodes /* src: GUESS (high) */);      // sub_1404e8010
     SKD_METHOD unsigned int IsGoalNode(char* apNode /* name src: FO4_PDB */);            // sub_1404e84b0
-    SKD_METHOD NavMeshSearchClosePoint* DeletingDtor(char flag /* src: GUESS (medium) */);       // sub_1404e96f0
+    SKD_METHOD NavMeshSearchClosePoint* DeletingDtor(unsigned int flag /* src: GUESS (medium) */);       // sub_1404e96f0
 };
 
 static_assert(sizeof(NavMeshSearchClosePoint) == 0x1C0, "NavMeshSearchClosePoint layout");

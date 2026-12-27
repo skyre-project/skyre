@@ -55,7 +55,7 @@ BSMultiBoundShape* BSMultiBoundShape::Construct() {
 }
 
 // sub_140fe5140  name: BSMultiBoundShape::~BSMultiBoundShape  // src: COMMONLIB (vtable slot 0x0: ~BSMultiBoundShape() override)
-BSMultiBoundShape* BSMultiBoundShape::DeletingDtor(char flags /* src: GUESS (medium) (bit 0 = free memory after dtor) */) {
+BSMultiBoundShape* BSMultiBoundShape::DeletingDtor(unsigned int flags /* src: GUESS (medium) (bit 0 = free memory after dtor) */) {
     SKD_FN(140fe5140);
     *((void**)this) = NiRefObject_vftable;
     _InterlockedDecrement(&NiRefObject_ms_uiObjects);

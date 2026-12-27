@@ -215,7 +215,7 @@ void BGSMusicTrackFormWrapper::ClearData() {
 
 // sub_140327560  name: BGSMusicTrackFormWrapper::~BGSMusicTrackFormWrapper  // src: COMMONLIB (vtable slot 0x0: ~BGSMusicTrackFormWrapper() override)
 // BGSMusicTrackFormWrapper scalar-deleting dtor: unregister from music-track table, base dtor, optional free.
-BGSMusicTrackFormWrapper* BGSMusicTrackFormWrapper::DeletingDtor(char deleteFlag /* src: GUESS (high) */) {
+BGSMusicTrackFormWrapper* BGSMusicTrackFormWrapper::DeletingDtor(unsigned int deleteFlag /* src: GUESS (high) */) {
     SKD_FN(140327560);
     (*(void**)this) = BGSMusicTrackFormWrapper_vftable;
     (*(void**)&static_cast<BSIMusicTrack&>(*this)) = BGSMusicTrackFormWrapper_vftable_BSIMusicTrack;

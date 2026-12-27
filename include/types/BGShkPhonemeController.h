@@ -42,7 +42,7 @@ struct BGShkPhonemeController : public BShkFloatController {
     SKD_METHOD void Sync(void** arOutput /* name src: FO4_PDB */);   // sub_140422280
     SKD_METHOD char Init(char* arCInfo /* name src: FO4_PDB */);           // sub_140422400
     SKD_METHOD char FindTarget(const char* apName /* name src: FO4_PDB */, volatile long* apRoot /* name src: FO4_PDB */); // sub_1404224a0
-    SKD_METHOD BGShkPhonemeController* DeletingDtor(char deleteFlags /* src: GUESS (medium) */);       // sub_140422790
+    SKD_METHOD BGShkPhonemeController* DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */);       // sub_140422790
 };
 
 static_assert(sizeof(BGShkPhonemeController) == 0x28, "BGShkPhonemeController layout");

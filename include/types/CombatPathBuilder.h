@@ -55,7 +55,7 @@ struct CombatPathBuilder : public IPathBuilder {
     SKD_METHOD bool HasReachableNavmeshPath(long long startPos /* src: GUESS (low) */, Struct_1408df670* goal /* src: GUESS (low) */); // sub_1408df670
     SKD_METHOD unsigned char ConstructPath(char* nav /* src: GUESS (low) */);       // sub_1408df780
     SKD_METHOD bool ConstructVirtualPath(Opaque_1408dfd20_input__p* input__p, void* outResult /* src: GUESS (low) */); // sub_1408dfd20
-    SKD_METHOD CombatPathBuilder* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_1408e3850
+    SKD_METHOD CombatPathBuilder* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1408e3850
     SKD_METHOD unsigned int FindCloseLocation(Struct_1408df2b0* target /* src: GUESS (medium) */, float radius /* src: GUESS (medium) */, void* out__p);     // sub_1408df2b0
     SKD_METHOD bool CheckNavmeshPath(float* a2, float* a3); // sub_1408df400
 };

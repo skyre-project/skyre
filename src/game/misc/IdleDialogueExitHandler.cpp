@@ -59,7 +59,7 @@ char IdleDialogueExitHandler::executeHandler(Actor* ctx /* src: GUESS (low) */) 
 
 // sub_1407d41b0  name: IdleDialogueExitHandler::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IHandlerFunctor<Actor,BSFixedStringCI>; the LE vtable of the class has the same number of slots and this function there; 21 of 21 other sourced functions in this slot have the name)
 // sub_1407d41b0: scalar deleting dtor for IHandlerFunctor<Actor,BSFixedStringCI>; sets vtable, frees if bit0 of DL set.
-IdleDialogueExitHandler* IdleDialogueExitHandler::DeletingDtor(char flags /* src: GUESS (medium) */) {
+IdleDialogueExitHandler* IdleDialogueExitHandler::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1407d41b0);
     // Reset the vtable pointer to the functor's base vtable before any free.
     *(void**)this = IHandlerFunctor_Actor_BSFixedStringCI_vftable;

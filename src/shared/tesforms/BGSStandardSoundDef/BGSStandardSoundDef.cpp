@@ -490,7 +490,7 @@ bool BGSStandardSoundDef::DoResolve(void* resolution__p /* src: GUESS (high) */)
 
 // sub_14032c8d0  name: BGSStandardSoundDef::~BGSStandardSoundDef  // src: COMMONLIB (vtable slot 0x0: ~BGSStandardSoundDef() override)
 // sub_14032c8d0: scalar deleting dtor for sound-def object (vtbl reset, free +0x40, optional free(this) on flag bit 0).
-BGSStandardSoundDef* BGSStandardSoundDef::DeletingDtor(char flags /* src: GUESS (high) */) {
+BGSStandardSoundDef* BGSStandardSoundDef::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(14032c8d0);
     try {
         // vtbl is set to the base-class table first, so member teardown runs under it

@@ -42,7 +42,7 @@ struct BSAudioListener {
     float velocity;                           // 3C  // src: FO4_PDB (confidence: medium) BSAudioListener::fVelocity (float right after the update time holding the listener speed)
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BSAudioListener* DeletingDtor(char flags);       // sub_140cd6980
+    SKD_METHOD BSAudioListener* DeletingDtor(unsigned int flags);       // sub_140cd6980
 };
 
 static_assert(sizeof(BSAudioListener) == 0x40, "BSAudioListener layout");

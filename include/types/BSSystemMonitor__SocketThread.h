@@ -33,7 +33,7 @@ struct BSSystemMonitor__SocketThread : public BSThread {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD __int64 Stop();                          // sub_141595840
-    SKD_METHOD BSSystemMonitor__SocketThread* Destruct_1415967b0(char flag /* src: GUESS (medium) */); // sub_1415967b0
+    SKD_METHOD BSSystemMonitor__SocketThread* Destruct_1415967b0(unsigned int flag /* src: GUESS (medium) */); // sub_1415967b0
 };
 
 static_assert(sizeof(BSSystemMonitor__SocketThread) == 0x58, "BSSystemMonitor__SocketThread layout");

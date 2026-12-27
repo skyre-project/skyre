@@ -122,7 +122,7 @@ struct ScrapFunctor_1415909c0 : BaseFunctor_1415909c0 {
 }
 
 // sub_141574090  name: BSSphereConstructor::~BSSphereConstructor  // src: GUESS (confidence: high) (scalar deleting dtor: base dtor call, sized delete 0x10)
-BSSphereConstructor* BSSphereConstructor::DeletingDtor(char flags /* src: GUESS (high) */) {
+BSSphereConstructor* BSSphereConstructor::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(141574090);
     BSShapeConstructor_dtor((void**)this);
     if ((flags & 1) != 0)

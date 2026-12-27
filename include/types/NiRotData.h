@@ -99,7 +99,7 @@ struct NiRotData : public NiObject {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD int LoadBinary_140f866e0(char* kStream /* name src: FO4_PDB */); // sub_140f866e0
     SKD_METHOD NiRotData* Construct();                  // sub_140f86900
-    SKD_METHOD NiRotData* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_140f86cf0
+    SKD_METHOD NiRotData* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140f86cf0
     SKD_METHOD void** Destruct();                       // sub_140f86940
     SKD_METHOD void GetSequenceData(float keyTime /* src: GUESS (low) */, float keyScale /* src: GUESS (low) */, volatile long** outRef /* src: GUESS (medium) */); // sub_140f86ad0
     SKD_METHOD void ReplaceAnim(void* keys /* src: GUESS (medium) */, unsigned int numKeys /* src: GUESS (medium) */, int type /* src: GUESS (medium) */); // sub_140f869a0

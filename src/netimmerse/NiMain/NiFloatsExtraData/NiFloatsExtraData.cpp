@@ -251,7 +251,7 @@ NiFloatsExtraData* NiFloatsExtraData::Construct(unsigned int count /* src: GUESS
 
 // sub_140f11950  name: NiFloatsExtraData::~NiFloatsExtraData  // src: COMMONLIB (vtable slot 0x0: ~NiFloatsExtraData() override)
 // NiFloatsExtraData scalar deleting destructor: reset vptr, release member at +0x20, base dtor, optional sized free (0x28).
-NiFloatsExtraData* NiFloatsExtraData::DeletingDtor(char deleteFlag /* src: GUESS (medium) */) {
+NiFloatsExtraData* NiFloatsExtraData::DeletingDtor(unsigned int deleteFlag /* src: GUESS (medium) */) {
     SKD_FN(140f11950);
     (*(void**)this) = NiFloatsExtraData_vftable;
     crt_NiFree((char*)this->value);

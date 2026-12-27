@@ -20,7 +20,7 @@ struct BSResource___A0x5f811faa__LooseFileStreamBase {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void Destruct_140ed5610();               // sub_140ed5610
-    SKD_METHOD BSResource___A0x5f811faa__LooseFileStreamBase* Destruct_140ed58c0(char flags /* src: GUESS (medium) */); // sub_140ed58c0
+    SKD_METHOD BSResource___A0x5f811faa__LooseFileStreamBase* Destruct_140ed58c0(unsigned int flags /* src: GUESS (medium) */); // sub_140ed58c0
 };
 
 static_assert(sizeof(BSResource___A0x5f811faa__LooseFileStreamBase) == 0x20, "BSResource___A0x5f811faa__LooseFileStreamBase layout");

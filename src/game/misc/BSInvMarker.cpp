@@ -143,7 +143,7 @@ BSInvMarker* BSInvMarker::Construct() {
 
 // sub_140fff1d0  name: BSInvMarker::~BSInvMarker  // src: COMMONLIB (vtable slot 0x0: ~BSInvMarker() override)
 // sub_140fff1d0 -- BSInvMarker scalar deleting destructor (size 0x28).
-void* BSInvMarker::DeletingDtor(unsigned char flags /* src: GUESS (medium) */) {
+void* BSInvMarker::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140fff1d0);
     BSInvMarker* self = this;
     *((void**)self) = vtbl_141a72148;

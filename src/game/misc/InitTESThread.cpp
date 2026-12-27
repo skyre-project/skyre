@@ -31,7 +31,7 @@ long long InitTESThread::Shutdown() {
 
 // sub_140661d20  name: `anonymous namespace'::InitGameDataThread::`scalar deleting destructor'  // src: FO4_PDB (`anonymous namespace'::InitGameDataThread::`scalar deleting destructor', tufill sim 0.68)
 // sub_140661d20: deleting-dtor style wrapper; teardown, optional sized free (0x50) when flags&1, returns self.
-InitTESThread* InitTESThread::Destruct_140661d20(char flags /* src: GUESS (high) */) {
+InitTESThread* InitTESThread::Destruct_140661d20(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(140661d20);
     this->Destruct_140ce3fe0();
     if (flags & 1)

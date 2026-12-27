@@ -300,7 +300,7 @@ void CloakEffect::ApplyAreaEffects(float afSecondsElapsed /* name src: FO4_PDB *
 
 // sub_1405c4620  name: CloakEffect::~CloakEffect  // src: COMMONLIB (vtable slot 0x13: virtual ~CloakEffect())
 // Scalar deleting destructor: base dtor, optional sized free (0x98) when flags&1, returns this.
-CloakEffect* CloakEffect::DeletingDtor(char flags) {
+CloakEffect* CloakEffect::DeletingDtor(unsigned int flags) {
     SKD_FN(1405c4620);
     this->Destruct_1405bccd0();
     if (flags & 1)

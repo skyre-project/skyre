@@ -42,7 +42,7 @@ struct MagicItemData {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD MagicItemData* Construct(void** movieSlot /* src: GUESS (medium) */, SpellItem* owner /* src: GUESS (low) */);           // sub_1409551d0
     SKD_METHOD void Destruct();                         // sub_140955a50
-    SKD_METHOD MagicItemData* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_1409565b0
+    SKD_METHOD MagicItemData* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1409565b0
     SKD_METHOD void* GetName_140951d00();               // sub_140951d00
     SKD_METHOD char GetEnabled_140951e80();             // sub_140951e80
 };

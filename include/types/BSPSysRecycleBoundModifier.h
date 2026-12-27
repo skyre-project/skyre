@@ -113,7 +113,7 @@ struct BSPSysRecycleBoundModifier : public NiPSysModifier {
     SKD_METHOD void Destruct_140fbf300();                         // sub_140fbf300
     SKD_METHOD char Update(void* unused /* src: GUESS (high) */, NiParticlesData* psys /* src: GUESS (medium) */, float* positions /* src: GUESS (medium) */);           // sub_140fbf350
     SKD_METHOD void ProcessClone(NiCloningProcess* map /* src: GUESS (medium) */);       // sub_140fbf830
-    SKD_METHOD BSPSysRecycleBoundModifier* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_140fbf9c0
+    SKD_METHOD BSPSysRecycleBoundModifier* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140fbf9c0
     SKD_METHOD unsigned int CopyMembers_140fbefa0(BSPSysRecycleBoundModifier* apDest /* name src: FO4_PDB */, NiCloningProcess* arCloning /* name src: FO4_PDB */); // sub_140fbefa0
     static SKD_METHOD BSPSysRecycleBoundModifier* CreateObject(); // sub_140fbf1d0
     static SKD_METHOD BSPSysRecycleBoundModifier* Create(); // sub_140fbf930

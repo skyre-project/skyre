@@ -195,7 +195,7 @@ __int64 MovementParametersFixed::Read(void** archive /* src: GUESS (medium) */) 
 }
 
 // sub_14078f930  name: MovementParametersFixed::`scalar deleting destructor'  // src: LE_MAP (??_GMovementParametersFixed@@UAEPAXI@Z, matched by vtable slot 0x0 of MovementParametersFixed)
-MovementParametersFixed* MovementParametersFixed::DeletingDtor(char freeFlags /* src: GUESS (medium) */) {
+MovementParametersFixed* MovementParametersFixed::DeletingDtor(unsigned int freeFlags /* src: GUESS (medium) */) {
     SKD_FN(14078f930);
     (*(void**)this) = IMovementParameters_vftable;
     if ((freeFlags & 1) != 0)

@@ -1349,7 +1349,7 @@ void BSUtilityShader::RestoreGeometry(BSRenderPass* pass__p /* src: GUESS (low) 
 
 // sub_141568e30  name: BSUtilityShader::~BSUtilityShader  // src: COMMONLIB (vtable slot 0x0: ~BSUtilityShader() override)
 // BSUtilityShader scalar deleting dtor: set vtables, clear global, base dtor, optional sized free.
-BSUtilityShader* BSUtilityShader::DeletingDtor(char deleteFlags /* src: GUESS (medium) */) {
+BSUtilityShader* BSUtilityShader::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(141568e30);
     // Primary vtable, then the secondary interface vtables at +0x10 and +0x18.
     (*(void**)this) = BSUtilityShader_vftable;

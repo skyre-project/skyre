@@ -135,7 +135,7 @@ void* ZoneEntry::FindOrAddEntry(int* key /* src: GUESS (medium) */, long long en
 }
 
 // sub_1403f7a10  name: ZoneEntry::`scalar deleting destructor'  // src: LE_MAP (??_GZoneEntry@@UAEPAXI@Z, matched by vtable slot 0x0 of ZoneEntry)
-ZoneEntry* ZoneEntry::DeletingDtor(char flags /* src: GUESS (medium) */) {
+ZoneEntry* ZoneEntry::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1403f7a10);
     char* next;  // src: GUESS (medium)
     (*(void**)this) = ZoneEntry_vftable;

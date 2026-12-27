@@ -27,7 +27,7 @@ struct ICheckEndReachedFunctorMapper {
     // flat union member was: const ICheckEndReachedFunctorMapper_vtbl* vtbl; // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD ICheckEndReachedFunctorMapper* DeletingDtor(char freeFlag /* src: GUESS (medium) */);       // sub_1411d2b90
+    SKD_METHOD ICheckEndReachedFunctorMapper* DeletingDtor(unsigned int freeFlag /* src: GUESS (medium) */);       // sub_1411d2b90
 };
 
 static_assert(sizeof(ICheckEndReachedFunctorMapper) == 0x8, "ICheckEndReachedFunctorMapper layout");

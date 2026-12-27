@@ -578,7 +578,7 @@ unsigned int BSTerrainEffect::Update_1404b7820(float deltaTime /* src: GUESS (me
 
 // sub_1404b8680  name: BSTerrainEffect::`scalar deleting destructor'  // src: FO4_PDB (order: between 1404b7c40 and 1404b86c0; bytes partly alike, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 85, here 52)
 // sub_1404b8680: call sub_1404b6fd0(this); if (flag & 1) sub_1415a743c(this, 0xb8); return this
-BSTerrainEffect* BSTerrainEffect::DeletingDtor(char a2) {
+BSTerrainEffect* BSTerrainEffect::DeletingDtor(unsigned int a2) {
     SKD_FN(1404b8680);
     this->ReleaseResources();
     if ((a2 & 1) != 0)

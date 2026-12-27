@@ -53,7 +53,7 @@ unsigned int RaceSexCamera::SetCameraRoot(volatile long* newRoot /* src: GUESS (
 }
 
 // sub_140972ee0  name: RaceSexCamera::~RaceSexCamera  // src: COMMONLIB (vtable slot 0x0: ~RaceSexCamera() override)
-RaceSexCamera* RaceSexCamera::DeletingDtor(char flags /* src: GUESS (medium) */) {
+RaceSexCamera* RaceSexCamera::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140972ee0);
     *(void**)this = RaceSexCamera_vftable;
     this->Destruct();  // src: GUESS (low)

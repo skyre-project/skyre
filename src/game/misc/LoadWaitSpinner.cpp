@@ -286,7 +286,7 @@ L7:
 
 // sub_1405b9290  name: LoadWaitSpinner::~LoadWaitSpinner  // src: COMMONLIB (vtable slot 0x0: ~LoadWaitSpinner() override)
 // LoadWaitSpinner ctor (vtables, event-sink registration, optional dtor/free by flags)
-LoadWaitSpinner* LoadWaitSpinner::DeletingDtor(char flags /* src: GUESS (medium) */) {
+LoadWaitSpinner* LoadWaitSpinner::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1405b9290);
     try {
         // byte-offset access kept: header layout does not cover 0x50 and vtable slots are rewritten raw

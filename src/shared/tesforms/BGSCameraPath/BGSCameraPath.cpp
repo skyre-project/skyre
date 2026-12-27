@@ -730,7 +730,7 @@ int* BGSCameraPath::FixNextPaths(NiTLargePrimitiveArray* list /* src: GUESS (low
 
 // sub_140317ce0  name: BGSCameraPath::~BGSCameraPath  // src: COMMONLIB (vtable slot 0x0: ~BGSCameraPath() override)
 // sub_140317ce0: calls sub_140315f30(this); if (flag & 1) sub_1415a743c(this, 0x58); returns this.
-BGSCameraPath* BGSCameraPath::DeletingDtor(char a2) {
+BGSCameraPath* BGSCameraPath::DeletingDtor(unsigned int a2) {
     SKD_FN(140317ce0);
     this->Destruct();
     if (a2 & 1)

@@ -132,7 +132,7 @@ unsigned int BSBloodSplatterShader::SetupTechnique(int eventId /* src: GUESS (me
 
 // sub_14152e550  name: BSBloodSplatterShader::`scalar deleting destructor'  // src: FO4_PDB (BSBloodSplatterShader::`scalar deleting destructor', vtinherit sim 0.60)
 // BSBloodSplatterShader ctor with optional scalar-deleting free (size 0x98).
-BSBloodSplatterShader* BSBloodSplatterShader::DeletingDtor(char freeSelf /* src: GUESS (high) */) {
+BSBloodSplatterShader* BSBloodSplatterShader::DeletingDtor(unsigned int freeSelf /* src: GUESS (high) */) {
     SKD_FN(14152e550);
     (*(void**)this) = BSBloodSplatterShader_vftable;
     (*(void**)&static_cast<NiBoneMatrixSetterI&>(*this)) = BSBloodSplatterShader_vftable_NiBoneMatrixSetterI;

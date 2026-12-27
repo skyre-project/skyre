@@ -35,7 +35,7 @@ struct ExtraLockList : public BSExtraData {
     TESForm* list;                            // 10
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD void* DeletingDtor(char freeMemory /* src: GUESS (medium) */);       // sub_14018f500
+    SKD_METHOD void* DeletingDtor(unsigned int freeMemory /* src: GUESS (medium) */);       // sub_14018f500
 };
 
 static_assert(sizeof(ExtraLockList) == 0x18, "ExtraLockList layout");

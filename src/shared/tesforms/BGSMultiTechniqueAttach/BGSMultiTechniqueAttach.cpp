@@ -227,7 +227,7 @@ unsigned int BGSMultiTechniqueAttach::Detach(Struct_1401f6f50* req /* src: GUESS
 }
 
 // sub_1401f7d20  name: BGSMultiTechniqueAttach::`scalar deleting destructor'  // src: LE_MAP (??_GBGSMultiTechniqueAttach@@UAEPAXI@Z, matched by vtable slot 0x0 of BGSMultiTechniqueAttach)
-BGSMultiTechniqueAttach* BGSMultiTechniqueAttach::DeletingDtor(unsigned char freeMemory /* src: GUESS (medium) */) {
+BGSMultiTechniqueAttach* BGSMultiTechniqueAttach::DeletingDtor(unsigned int freeMemory /* src: GUESS (medium) */) {
     SKD_FN(1401f7d20);
     (*(void**)this) = BGSMultiTechniqueAttach_vftable;
     sub_1401f7340((char*)SCATTER_BODY(&this->attachObjMap), (void*)EmptyFunction_f8070, true);  // ReleaseEntryArray  // src: GUESS (low)

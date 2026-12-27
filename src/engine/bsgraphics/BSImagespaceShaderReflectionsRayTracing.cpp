@@ -42,7 +42,7 @@ BSImagespaceShaderReflectionsRayTracing* BSImagespaceShaderReflectionsRayTracing
 
 // sub_141509750  name: BSImagespaceShaderReflectionsRayTracing::~BSImagespaceShaderReflectionsRayTracing  // src: GUESS (confidence: high) (runs base cleanup, then sized free of 0x1a8 bytes when bit 0 is set)
 // sub_141509750: conditional teardown helper (base cleanup, then sized free if a2&1); returns a1.
-BSImagespaceShaderReflectionsRayTracing* BSImagespaceShaderReflectionsRayTracing::DeletingDtor(char freeMemory /* src: GUESS (medium) */) {
+BSImagespaceShaderReflectionsRayTracing* BSImagespaceShaderReflectionsRayTracing::DeletingDtor(unsigned int freeMemory /* src: GUESS (medium) */) {
     SKD_FN(141509750);
     this->Destruct_1415647f0();
     if ((freeMemory & 1) != 0)

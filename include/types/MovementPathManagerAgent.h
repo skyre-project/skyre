@@ -56,7 +56,7 @@ struct MovementPathManagerAgent {
     SKD_METHOD MovementPathManagerAgent* Construct();           // sub_1411d30f0
     SKD_METHOD void Destruct();                         // sub_1411d3130
     SKD_METHOD void* GetPipelineStageInterface(void** type); // sub_1411d3190
-    SKD_METHOD MovementPathManagerAgent* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_1411d5ac0
+    SKD_METHOD MovementPathManagerAgent* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1411d5ac0
 };
 
 static_assert(sizeof(MovementPathManagerAgent) == 0x20, "MovementPathManagerAgent layout");

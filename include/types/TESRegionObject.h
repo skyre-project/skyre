@@ -42,7 +42,7 @@ struct TESRegionObject : public TESRegionObjectBase {
     SKD_METHOD TESRegionObject* Construct_140257730(char* parent /* src: GUESS (medium) */, char* record /* src: GUESS (medium) */); // sub_140257730
     SKD_METHOD TESRegionObject* Construct_140257960(char* parentRegion /* src: GUESS (medium) */, char* src /* src: GUESS (high) */); // sub_140257960
     SKD_METHOD TESRegionObject* Construct_140257b20(TESRegionObject* src /* src: GUESS (medium) */); // sub_140257b20
-    SKD_METHOD TESRegionObject* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_140258690
+    SKD_METHOD TESRegionObject* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140258690
     SKD_METHOD void AddToSaveArray(void* apData__p, unsigned short aiParentIndex /* name src: FO4_PDB */); // sub_1402573b0
     SKD_METHOD char SetMinSlopeDegrees(unsigned char acMinSlopeDegrees /* name src: FO4_PDB */); // sub_140257ca0
     SKD_METHOD char SetMaxSlopeDegrees(unsigned char acMaxSlopeDegrees /* name src: FO4_PDB */); // sub_140257d50

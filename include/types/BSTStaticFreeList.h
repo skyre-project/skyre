@@ -22,8 +22,8 @@ struct BSTStaticFreeList : public BSTFreeList {
     SKD_METHOD BSTStaticFreeList* ActorMovementMessageMap(); // sub_1406b8fa0
     SKD_METHOD void* DeletingDtor_ActorMovementMessageMap(unsigned int flags); // sub_1406bc1d0
     SKD_METHOD BSTStaticFreeList* Construct_1409ec060(); // sub_1409ec060
-    SKD_METHOD BSTStaticFreeList* DeletingDtor_FunctionMessage(char freeAfterInit /* src: GUESS (medium) */); // sub_1414c88f0
-    SKD_METHOD BSTStaticFreeList* DeletingDtor_BSTSmartPointer(char flags /* src: GUESS (high) */); // sub_1409f02f0
+    SKD_METHOD BSTStaticFreeList* DeletingDtor_FunctionMessage(unsigned int freeAfterInit /* src: GUESS (medium) */); // sub_1414c88f0
+    SKD_METHOD BSTStaticFreeList* DeletingDtor_BSTSmartPointer(unsigned int flags /* src: GUESS (high) */); // sub_1409f02f0
     SKD_METHOD void** Construct_1409ecdc0();            // sub_1409ecdc0
     SKD_METHOD void** Construct_FunctionMessage();      // sub_1414c7880
 };

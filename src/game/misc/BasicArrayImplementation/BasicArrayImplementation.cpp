@@ -70,7 +70,7 @@ struct ArrData_140c63750 {
 
 // sub_140c5dbb0  name: BasicArrayImplementation<unsigned char,1>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of hkDataRefCounted; the LE vtable of the class has the same number of slots and this function there; 19 of 19 other sourced functions in this slot have the name)
 // Dtor for BasicArray<u8> -> hkDataRefCounted: release buffer, then free self (direct or via TLS memory manager).
-BasicArrayImplementation* BasicArrayImplementation::DeletingDtor_UChar(char flags /* src: GUESS (medium) */) {
+BasicArrayImplementation* BasicArrayImplementation::DeletingDtor_UChar(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140c5dbb0);
     *(void**)this = BasicArrayImplementation_char_1_vftable;
     void* allocator = this->allocator;  // src: GUESS (medium) (vtable call target for buffer free)
@@ -101,7 +101,7 @@ BasicArrayImplementation* BasicArrayImplementation::DeletingDtor_UChar(char flag
 }
 
 // sub_140c5dc70  name: BasicArrayImplementation<float,3>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of hkDataRefCounted; the LE vtable of the class has the same number of slots and this function there; 19 of 19 other sourced functions in this slot have the name)
-BasicArrayImplementation* BasicArrayImplementation::DeletingDtor_float(unsigned char flags /* src: GUESS (medium) */) {
+BasicArrayImplementation* BasicArrayImplementation::DeletingDtor_float(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140c5dc70);
     (*(void**)(this)) = BasicArrayImplementation_float_3_vftable;
     void* data = this->allocator;  // src: GUESS (medium)
@@ -127,7 +127,7 @@ BasicArrayImplementation* BasicArrayImplementation::DeletingDtor_float(unsigned 
 
 // sub_140c5dd40  name: BasicArrayImplementation<char *,10>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of hkDataRefCounted; 19 of 19 other sourced functions in this slot have the name)
 // sub_140c5dd40: hkArray-style teardown; frees buffer via allocator, flag-driven self-free.
-BasicArrayImplementation* BasicArrayImplementation::DeletingDtor_char(char flags /* src: GUESS (medium) */) {
+BasicArrayImplementation* BasicArrayImplementation::DeletingDtor_char(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140c5dd40);
     (*(void**)this) = BasicArrayImplementation_char_Ptr_10_vftable;
     void* allocator = this->allocator;  // src: GUESS (medium) allocator interface at +0x20
@@ -158,7 +158,7 @@ BasicArrayImplementation* BasicArrayImplementation::DeletingDtor_char(char flags
 
 // sub_140c5de10  name: BasicArrayImplementation<hkDataObjectImpl *,8>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of hkDataRefCounted; 19 of 19 other sourced functions in this slot have the name)
 // sub_140c5de10: hkArray-style ref-counted array dtor (free buffer, optional delete via sub_141177a80 or TLS allocator).
-BasicArrayImplementation* BasicArrayImplementation::DeletingDtor_hkDataObjectImpl(char flags /* src: GUESS (medium) */) {
+BasicArrayImplementation* BasicArrayImplementation::DeletingDtor_hkDataObjectImpl(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140c5de10);
     (*(void**)this) = BasicArrayImplementation_hkDataObjectImpl_Ptr_8_vftable;
     void* allocator = this->allocator;  // src: GUESS (medium) allocator stored at +0x20

@@ -7,7 +7,7 @@ extern "C" char DAT_141ac12e0[];
 
 // sub_1411fdbb0  name: MovementArbitrationMaxWeightParameters::`scalar deleting destructor'  // src: FO4_PDB (MovementArbitrationMaxWeightParameters::`scalar deleting destructor', vtable sim 0.73)
 // Scalar deleting destructor for MovementArbitrationScheme<BSTSmartPointer<IMovementParameters>>: set vptr, conditionally free (size 0x10).
-MovementArbitrationMaxWeightParameters* MovementArbitrationMaxWeightParameters::DeletingDtor(char deleteFlags /* src: GUESS (high) */) {
+MovementArbitrationMaxWeightParameters* MovementArbitrationMaxWeightParameters::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(1411fdbb0);
     // Reset the vtable pointer to this class's vtable.
     *(void**)this = MovementArbitrationScheme_BSTSmartPointer_IMovementParameters_BSTSmartPointerIntrusiveRefCou_vftable;

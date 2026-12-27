@@ -38,7 +38,7 @@ struct BSFaceGenModel : public NiRefObject {
     SKD_METHOD bool TryResolveTintedRef(long long** out /* src: GUESS (medium) */); // sub_1404351a0
     SKD_METHOD char CreateNewMesh(char** smartRef /* src: GUESS (medium) */); // sub_1404352c0
     SKD_METHOD unsigned char ApplyMorphToExistingMesh(void* ctx /* src: GUESS (low) */, void** obj /* src: GUESS (medium) */, void** pp /* src: GUESS (medium) */, float scale /* src: GUESS (low) */, unsigned char flag /* src: GUESS (low) */); // sub_140435600
-    SKD_METHOD BSFaceGenModel* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_140435cb0
+    SKD_METHOD BSFaceGenModel* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140435cb0
     SKD_METHOD bool LoadModelMesh(void* modelDB /* src: GUESS (medium) */, const char* animPath /* src: GUESS (medium) */, bool animFlag /* src: GUESS (low) */); // sub_1404357a0
     SKD_METHOD BSFaceGenModel* Construct_140434f80();   // sub_140434f80
     SKD_METHOD Struct_140435020* Construct_140435020(BSFaceGenModel* source /* src: GUESS (low) */); // sub_140435020

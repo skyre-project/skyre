@@ -130,7 +130,7 @@ struct NiPSysEmitterDeclinationCtlr : public NiPSysModifierFloatCtlr {
     SKD_METHOD NiPSysEmitterDeclinationCtlr* Construct_140faddc0(const char* name /* src: GUESS (medium) */); // sub_140faddc0
     SKD_METHOD NiPSysEmitterDeclinationCtlr* Construct_140faddf0(); // sub_140faddf0
     SKD_METHOD bool InterpTargetIsCorrectType(NiObjectNET* nodeOwner /* src: FO4_PDB */ /* src: GUESS (low) */);           // sub_140fade20
-    SKD_METHOD NiPSysEmitterDeclinationCtlr* DeletingDtor(char a2);       // sub_140fadf90
+    SKD_METHOD NiPSysEmitterDeclinationCtlr* DeletingDtor(unsigned int a2);       // sub_140fadf90
     static SKD_METHOD NiPSysEmitterDeclinationCtlr* CreateObject(); // sub_140fadd10
     static SKD_METHOD NiPSysEmitterDeclinationCtlr* CreateClone_140fadee0(); // sub_140fadee0
 };

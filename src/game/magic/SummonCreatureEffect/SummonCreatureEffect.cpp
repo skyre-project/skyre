@@ -503,7 +503,7 @@ int SummonCreatureEffect::FinishLoadGame_1405e4540(BGSLoadGameBuffer* buf /* src
 
 // sub_1405e5280  name: SummonCreatureEffect::`scalar deleting destructor'  // src: FO4_PDB (order: between 1405e5250 and 1405e5350; position, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 128, here 118)
 // SummonCreatureEffect scalar deleting destructor (sub_1405e5280)
-SummonCreatureEffect* SummonCreatureEffect::DeletingDtor(char deleteSelf /* src: GUESS (medium) */) {
+SummonCreatureEffect* SummonCreatureEffect::DeletingDtor(unsigned int deleteSelf /* src: GUESS (medium) */) {
     SKD_FN(1405e5280);
     (*(void**)this) = SummonCreatureEffect_vftable;
     this->ClearTarget();

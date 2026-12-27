@@ -37,7 +37,7 @@ struct ExtraAmmo : public BSExtraData {
     uint32_t pad1C;                           // 1C  std::uint32_t
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD ExtraAmmo* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_14017c250
+    SKD_METHOD ExtraAmmo* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_14017c250
 };
 
 static_assert(sizeof(ExtraAmmo) == 0x20, "ExtraAmmo layout");

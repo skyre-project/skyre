@@ -140,7 +140,7 @@ struct BSPSysMultiTargetEmitterCtlr : public NiPSysEmitterCtlr {
     SKD_METHOD BSPSysMultiTargetEmitterCtlr* Construct_140ff51f0(const char* name /* src: GUESS (low) */, BSMasterParticleSystem* masterSystem /* src: GUESS (medium) */, short value /* src: GUESS (low) */); // sub_140ff51f0
     SKD_METHOD void Destruct();                         // sub_140ff5240
     SKD_METHOD BSPSysMultiTargetEmitterCtlr* Construct_140ff5670(); // sub_140ff5670
-    SKD_METHOD BSPSysMultiTargetEmitterCtlr* DeletingDtor(char freeMemory /* src: GUESS (medium) */);       // sub_140ff5a30
+    SKD_METHOD BSPSysMultiTargetEmitterCtlr* DeletingDtor(unsigned int freeMemory /* src: GUESS (medium) */);       // sub_140ff5a30
     SKD_METHOD unsigned short CopyMembers(BSPSysMultiTargetEmitterCtlr* pDest /* name src: FO4_PDB */, void* arCloneData /* name src: FO4_PDB */); // sub_140ff4f40
     SKD_METHOD void EmitParticles(float weight /* src: GUESS (low) */, float segEnd /* src: GUESS (low) */, float segStart /* src: GUESS (low) */, float windowStart /* src: GUESS (low) */, float windowEnd /* src: GUESS (low) */, float sampleRate /* src: GUESS (medium) */);        // sub_140ff56b0
     static SKD_METHOD BSPSysMultiTargetEmitterCtlr* CreateObject(); // sub_140ff5120

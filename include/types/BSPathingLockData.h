@@ -41,7 +41,7 @@ struct BSPathingLockData : public BSIntrusiveRefCounted {
     unsigned char _pad_C[0x4];
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BSPathingLockData* DeletingDtor(char flags /* src: GUESS (high) */);       // sub_1404e2ce0
+    SKD_METHOD BSPathingLockData* DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_1404e2ce0
 };
 
 static_assert(sizeof(BSPathingLockData) == 0x10, "BSPathingLockData layout");

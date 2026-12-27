@@ -59,7 +59,7 @@ struct BSImagespaceShaderLensFlare : public BSImagespaceShader {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BSImagespaceShaderLensFlare* Construct();           // sub_14152e670
-    SKD_METHOD BSImagespaceShaderLensFlare* DeletingDtor(char freeAfter /* src: GUESS (medium) */);       // sub_1415307b0
+    SKD_METHOD BSImagespaceShaderLensFlare* DeletingDtor(unsigned int freeAfter /* src: GUESS (medium) */);       // sub_1415307b0
     static SKD_METHOD void* InitLensFlare();            // sub_14152f520
     static SKD_METHOD void ShutdownLensFlare();         // sub_14152f670
 };

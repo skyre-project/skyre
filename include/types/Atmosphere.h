@@ -51,7 +51,7 @@ struct Atmosphere : public SkyObject {
     SKD_METHOD Atmosphere* Construct();                 // sub_14040b4f0
     SKD_METHOD void Destruct();                         // sub_14040b5d0
     SKD_METHOD void Initialize(BSMultiBoundNode* skyParam /* src: GUESS (low) */, NiFogProperty* newFog /* src: GUESS (high) */); // sub_14040b740
-    SKD_METHOD Atmosphere* DeletingDtor(char flags);       // sub_14040bc50
+    SKD_METHOD Atmosphere* DeletingDtor(unsigned int flags);       // sub_14040bc50
 };
 
 static_assert(sizeof(Atmosphere) == 0x38, "Atmosphere layout");

@@ -143,7 +143,7 @@ struct BGSScene : public TESForm {
     SKD_METHOD unsigned ExecuteActionsForRef(Actor* target /* src: GUESS (medium) */, int* outFlag /* src: GUESS (medium) */); // sub_1403a8aa0
     SKD_METHOD unsigned char IsScenePackageActionActive(TESPackage* visitorData /* src: GUESS (low) */, Actor* visitorExtra /* src: GUESS (low) */); // sub_1403a8bb0
     SKD_METHOD void ForEachAction(unsigned char flag /* src: GUESS (medium) */); // sub_1403a93c0
-    SKD_METHOD long long DeletingDtor(char a2);         // sub_1403aa560
+    SKD_METHOD long long DeletingDtor(unsigned int a2);         // sub_1403aa560
     SKD_METHOD int RestartActiveActionForAlias(unsigned key); // sub_1403a8830
     SKD_METHOD void PostEvent(Actor* param_2, unsigned int param_3); // sub_1403a8980
     SKD_METHOD long long RefreshAliasRefCache(unsigned* request /* src: GUESS (low) */); // sub_1403a9c70

@@ -133,7 +133,7 @@ struct TESObjectSTAT : public TESBoundObject, public TESModelTextureSwap {
     SKD_METHOD TESObjectSTAT* Construct();              // sub_140287460
     SKD_METHOD void Destruct();                         // sub_1402874e0
     SKD_METHOD long long InitItemImpl_140287850();      // sub_140287850
-    SKD_METHOD TESObjectSTAT* DeletingDtor(char deleteFlags /* src: GUESS (medium) */);       // sub_1402879a0
+    SKD_METHOD TESObjectSTAT* DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */);       // sub_1402879a0
     SKD_METHOD bool QIsSkyObject();                     // sub_140287910
 };
 

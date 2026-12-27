@@ -50,7 +50,7 @@ struct BSUtilityShader : public BSShader {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BSUtilityShader* Construct();            // sub_141566460
     SKD_METHOD void SetupGeometry(BSRenderPass* a2);           // sub_1415673f0
-    SKD_METHOD BSUtilityShader* DeletingDtor(char deleteFlags /* src: GUESS (medium) */);       // sub_141568e30
+    SKD_METHOD BSUtilityShader* DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */);       // sub_141568e30
 };
 
 static_assert(sizeof(BSUtilityShader) == 0x98, "BSUtilityShader layout");

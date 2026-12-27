@@ -33,7 +33,7 @@ BSImagespaceShaderISCompositeVolumetricLighting* BSImagespaceShaderISCompositeVo
 
 // sub_1415087d0  name: BSImagespaceShaderISCompositeVolumetricLighting::`scalar deleting destructor'  // src: GUESS (confidence: high) (by vtable slot: slot 0x0 of NiRefObject; 480 of 480 other sourced functions in this slot have the name)
 // sub_1415087d0: call sub_1415647f0(this); if (flags & 1) call sub_1415a743c(this, 0x1a8); return this.
-BSImagespaceShaderISCompositeVolumetricLighting* BSImagespaceShaderISCompositeVolumetricLighting::DeletingDtor(char flags /* src: GUESS (medium) */) {
+BSImagespaceShaderISCompositeVolumetricLighting* BSImagespaceShaderISCompositeVolumetricLighting::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1415087d0);
     this->Destruct_1415647f0();
     // bit 0 requests freeing the object's memory (deleting-destructor behaviour)

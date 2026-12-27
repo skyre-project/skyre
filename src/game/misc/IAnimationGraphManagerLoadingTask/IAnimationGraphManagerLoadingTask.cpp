@@ -375,7 +375,7 @@ void IAnimationGraphManagerLoadingTask::TryQueue() {
 
 // sub_140555dc0  name: IAnimationGraphManagerLoadingTask::`scalar deleting destructor'  // src: LE_MAP (??_GIAnimationGraphManagerLoadingTask@@UAEPAXI@Z, matched by vtable slot 0x0 of IAnimationGraphManagerLoadingTask)
 // sub_140555dc0: IAnimationGraphManagerLoadingTask scalar deleting dtor (array at +0x98, base dtor, optional free 0x2d0)
-IAnimationGraphManagerLoadingTask* IAnimationGraphManagerLoadingTask::DeletingDtor(char freeMemory /* src: GUESS (medium) */) {
+IAnimationGraphManagerLoadingTask* IAnimationGraphManagerLoadingTask::DeletingDtor(unsigned int freeMemory /* src: GUESS (medium) */) {
     SKD_FN(140555dc0);
     (*(void**)this) = IAnimationGraphManagerLoadingTask_vftable;
     this->__vftable_BSResource__IEntryDB__PostFlushNotify_ = IAnimationGraphManagerLoadingTask_vftable_BSResource_IEntryDB_PostFlushNotify;

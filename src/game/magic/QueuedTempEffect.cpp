@@ -49,7 +49,7 @@ unsigned int QueuedTempEffect::GetDebugName(char* buf /* src: GUESS (medium) */,
 
 // sub_14019c2f0  name: QueuedTempEffect::`scalar deleting destructor'  // src: LE_MAP (??_GQueuedTempEffect@@UAEPAXI@Z, matched by vtable slot 0x0 of QueuedTempEffect)
 // Release refcounted member at +0x18, call sub_140fc26b0(this), optionally sub_1415a743c(this,0x20) if flag bit0.
-QueuedTempEffect* QueuedTempEffect::DeletingDtor(char flags /* src: GUESS (medium) */) {
+QueuedTempEffect* QueuedTempEffect::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14019c2f0);
     BSTempEffectGeometryDecal* refCounted = this->empEffectGeometryDecal;  // src: GUESS (medium) refcounted object at +0x18
     // Drop our reference; the last holder runs the object's release slot (vtbl[1]).

@@ -30,7 +30,7 @@ struct bhkCharacterProxyCinfo {
     unsigned char _pad_A[0x6];
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD bhkCharacterProxyCinfo* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_141099590
+    SKD_METHOD bhkCharacterProxyCinfo* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_141099590
 };
 
 static_assert(sizeof(bhkCharacterProxyCinfo) == 0x10, "bhkCharacterProxyCinfo layout");

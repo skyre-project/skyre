@@ -29,7 +29,7 @@ struct BSILimbIKModifierSingleton {
     // flat union member was: const BSILimbIKModifierSingleton_vtbl* vtbl;  // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BSILimbIKModifierSingleton* DeletingDtor(char flags /* src: GUESS (medium) */); // sub_140baf130
+    SKD_METHOD BSILimbIKModifierSingleton* DeletingDtor(unsigned int flags /* src: GUESS (medium) */); // sub_140baf130
 };
 
 static_assert(sizeof(BSILimbIKModifierSingleton) == 0x8, "BSILimbIKModifierSingleton layout");

@@ -29,7 +29,7 @@ struct ITextureDB {
     // flat union member was: const ITextureDB_vtbl* vtbl;                  // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD ITextureDB* DeletingDtor(unsigned char flags /* src: GUESS (medium) */);       // sub_140fd7880
+    SKD_METHOD ITextureDB* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140fd7880
 };
 
 static_assert(sizeof(ITextureDB) == 0x8, "ITextureDB layout");

@@ -323,7 +323,7 @@ extern "C" __int64 CombatBehaviorSearchWander_Enter(__int64* p);  // 1408c7430
 
 // sub_14055ee50  name: CombatBehaviorTreeNodeObject1<CombatBehaviorIdle,float>::`scalar deleting destructor'  // src: FO4_PDB (CombatBehaviorTreeNodeObject1<CombatBehaviorIdle,float>::`scalar deleting destructor', vtable sim 0.74)
 // sub_14055ee50: scalar deleting destructor wrapper (base dtor, then conditional free of 0x30 bytes)
-CombatBehaviorTreeNodeObject1* CombatBehaviorTreeNodeObject1::DeletingDtor_CombatBehaviorIdle_Float(char deleteFlags /* src: GUESS (medium) */) {
+CombatBehaviorTreeNodeObject1* CombatBehaviorTreeNodeObject1::DeletingDtor_CombatBehaviorIdle_Float(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(14055ee50);
     this->Destruct();
     if ((deleteFlags & 1) != 0)
@@ -346,7 +346,7 @@ long long CombatBehaviorTreeNodeObject1::Enter_CombatBehaviorIdle_Float(unsigned
 
 // sub_140878a00  name: CombatBehaviorTreeNodeObject1<CombatBehaviorAcquireItem,CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorContextAcquireWeapon,CombatAcquireItem const & (__cdecl CombatBehaviorContextAcquireWeapon::*)(void)const __ptr64> > >::`scalar deleting destructor'  // src: GUESS (confidence: high) (by vtable slot: slot 0x0 of CombatBehaviorTreeNode; 199 of 199 other sourced functions in this slot have the name)
 // sub_140878a00: call sub_140875320((CombatBehaviorTreeNode*)self); if (flag & 1) sub_1415a743c(self, 0x30); return self.
-CombatBehaviorTreeNodeObject1* CombatBehaviorTreeNodeObject1::DeletingDtor_CombatBehaviorAcquireItem(char flag) {
+CombatBehaviorTreeNodeObject1* CombatBehaviorTreeNodeObject1::DeletingDtor_CombatBehaviorAcquireItem(unsigned int flag) {
     SKD_FN(140878a00);
     this->Destruct();
     if ((flag & 1) != 0)
@@ -356,7 +356,7 @@ CombatBehaviorTreeNodeObject1* CombatBehaviorTreeNodeObject1::DeletingDtor_Comba
 
 // sub_140878a80  name: CombatBehaviorTreeNodeObject1<CombatBehaviorFollowPath,CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorContextAcquireWeapon,NiPointer<CombatPath> (__cdecl CombatBehaviorContextAcquireWeapon::*)(void) __ptr64> > >::`scalar deleting destructor'  // src: GUESS (confidence: high) (by vtable slot: slot 0x0 of CombatBehaviorTreeNode; 199 of 199 other sourced functions in this slot have the name)
 // sub_140878a80: call sub_140875320((CombatBehaviorTreeNode*)self); if (flags & 1) free-thunk(self, 0x30); return self.
-CombatBehaviorTreeNodeObject1* CombatBehaviorTreeNodeObject1::DeletingDtor_CombatBehaviorFollowPath(char flags) {
+CombatBehaviorTreeNodeObject1* CombatBehaviorTreeNodeObject1::DeletingDtor_CombatBehaviorFollowPath(unsigned int flags) {
     SKD_FN(140878a80);
     this->Destruct();
     if ((flags & 1) != 0)
@@ -366,7 +366,7 @@ CombatBehaviorTreeNodeObject1* CombatBehaviorTreeNodeObject1::DeletingDtor_Comba
 
 // sub_140878ac0  name: CombatBehaviorTreeNodeObject1<CombatBehaviorRepeat,float>::`scalar deleting destructor'  // src: FO4_PDB (CombatBehaviorTreeNodeObject1<CombatBehaviorRepeat,float>::`scalar deleting destructor', vtable sim 0.74)
 // sub_140878ac0: call sub_140875320((CombatBehaviorTreeNode*)self); if (flag & 1) call sub_1415a743c(self, 0x30); return self.
-CombatBehaviorTreeNodeObject1* CombatBehaviorTreeNodeObject1::DeletingDtor_CombatBehaviorRepeat_Float(char flag) {
+CombatBehaviorTreeNodeObject1* CombatBehaviorTreeNodeObject1::DeletingDtor_CombatBehaviorRepeat_Float(unsigned int flag) {
     SKD_FN(140878ac0);
     this->Destruct();
     if (flag & 1)
@@ -437,7 +437,7 @@ void CombatBehaviorTreeNodeObject1::Enter_CombatBehaviorRepeat(void** apThread /
 
 // sub_14089cb10  name: CombatBehaviorTreeNodeObject1<CombatBehaviorWatchTarget,float>::`scalar deleting destructor'  // src: FO4_PDB (CombatBehaviorTreeNodeObject1<CombatBehaviorWatchTarget,float>::`scalar deleting destructor', vtable sim 0.74)
 // sub_14089cb10: call sub_140875320(self); if (a2 & 1) call sub_1415a743c(self, 0x30); return self.
-CombatBehaviorTreeNodeObject1* CombatBehaviorTreeNodeObject1::DeletingDtor_CombatBehaviorWatchTarget(char flags /* src: GUESS (medium) */) {
+CombatBehaviorTreeNodeObject1* CombatBehaviorTreeNodeObject1::DeletingDtor_CombatBehaviorWatchTarget(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14089cb10);
     this->Destruct();
     // bit 0 of flags gates the extra call
@@ -462,7 +462,7 @@ char* CombatBehaviorTreeNodeObject1::Enter_CombatBehaviorWatchTarget(void** apTh
 
 // sub_1408a6970  name: CombatBehaviorTreeNodeObject1<CombatBehaviorEnableBlackboardFlag,CombatBlackboardFlag * __ptr64>::`scalar deleting destructor'  // src: FO4_PDB (CombatBehaviorTreeNodeObject1<CombatBehaviorEnableBlackboardFlag,CombatBlackboardFlag * __ptr64>::`scalar deleting destructor', vtable sim 0.74)
 // sub_1408a6970: calls sub_140875320((CombatBehaviorTreeNode*)self); if (flag & 1) sub_1415a743c(self, 0x30); returns self.
-CombatBehaviorTreeNodeObject1* CombatBehaviorTreeNodeObject1::DeletingDtor_CombatBehaviorEnableBlackboardFlag(char flag) {
+CombatBehaviorTreeNodeObject1* CombatBehaviorTreeNodeObject1::DeletingDtor_CombatBehaviorEnableBlackboardFlag(unsigned int flag) {
     SKD_FN(1408a6970);
     this->Destruct();
     if ((flag & 1) != 0)
@@ -472,7 +472,7 @@ CombatBehaviorTreeNodeObject1* CombatBehaviorTreeNodeObject1::DeletingDtor_Comba
 
 // sub_1408a69b0  name: CombatBehaviorTreeNodeObject1<CombatBehaviorFlee,float>::`scalar deleting destructor'  // src: FO4_PDB (CombatBehaviorTreeNodeObject1<CombatBehaviorFlee,float>::`scalar deleting destructor', vtable sim 0.74)
 // sub_1408a69b0: calls sub_140875320(self); if (flag & 1) sub_1415a743c(self, 0x30); returns self.
-CombatBehaviorTreeNodeObject1* CombatBehaviorTreeNodeObject1::DeletingDtor_CombatBehaviorFlee(char flag /* src: GUESS (medium) */) {
+CombatBehaviorTreeNodeObject1* CombatBehaviorTreeNodeObject1::DeletingDtor_CombatBehaviorFlee(unsigned int flag /* src: GUESS (medium) */) {
     SKD_FN(1408a69b0);
     this->Destruct();
     if (flag & 1) operator_delete_sized(this, 0x30);
@@ -508,7 +508,7 @@ long long CombatBehaviorTreeNodeObject1::Enter_CombatBehaviorFlee(void** apThrea
 
 // sub_1408af4c0  name: CombatBehaviorTreeNodeObject1<CombatBehaviorDynamicSelector<ConditionalChildSelector>,float>::`scalar deleting destructor'  // src: FO4_PDB (CombatBehaviorTreeNodeObject1<CombatBehaviorDynamicSelector<ConditionalChildSelector>,float>::`scalar deleting destructor', vtable sim 0.74)
 // sub_1408af4c0: scalar deleting destructor (base dtor, conditional sized delete of 0x30 bytes, returns this)
-CombatBehaviorTreeNodeObject1* CombatBehaviorTreeNodeObject1::DeletingDtor_CombatBehaviorDynamicSelector(char flags) {
+CombatBehaviorTreeNodeObject1* CombatBehaviorTreeNodeObject1::DeletingDtor_CombatBehaviorDynamicSelector(unsigned int flags) {
     SKD_FN(1408af4c0);
     this->Destruct();
     if ((flags & 1) != 0)
@@ -518,7 +518,7 @@ CombatBehaviorTreeNodeObject1* CombatBehaviorTreeNodeObject1::DeletingDtor_Comba
 
 // sub_1408af500  name: CombatBehaviorTreeNodeObject1<CombatBehaviorLand,float>::`scalar deleting destructor'  // src: FO4_PDB (CombatBehaviorTreeNodeObject1<CombatBehaviorLand,float>::`scalar deleting destructor', vtable sim 0.74)
 // sub_1408af500: teardown via sub_140875320; if (flags & 1) sized free(this, 0x30); return this
-CombatBehaviorTreeNodeObject1* CombatBehaviorTreeNodeObject1::DeletingDtor_CombatBehaviorLand(char flags) {
+CombatBehaviorTreeNodeObject1* CombatBehaviorTreeNodeObject1::DeletingDtor_CombatBehaviorLand(unsigned int flags) {
     SKD_FN(1408af500);
     this->Destruct();
     // bit 0 set: sized delete of the 0x30-byte object
@@ -529,7 +529,7 @@ CombatBehaviorTreeNodeObject1* CombatBehaviorTreeNodeObject1::DeletingDtor_Comba
 
 // sub_1408af540  name: CombatBehaviorTreeNodeObject1<CombatBehaviorLandNearby,float>::`scalar deleting destructor'  // src: FO4_PDB (CombatBehaviorTreeNodeObject1<CombatBehaviorLandNearby,float>::`scalar deleting destructor', vtable sim 0.74)
 // sub_1408af540: call sub_140875320((CombatBehaviorTreeNode*)self); if (flag & 1) sub_1415a743c(self, 0x30); return self.
-CombatBehaviorTreeNodeObject1* CombatBehaviorTreeNodeObject1::DeletingDtor_CombatBehaviorLandNearby(char flag /* src: GUESS (medium) bit 0 gates the second call */) {
+CombatBehaviorTreeNodeObject1* CombatBehaviorTreeNodeObject1::DeletingDtor_CombatBehaviorLandNearby(unsigned int flag /* src: GUESS (medium) bit 0 gates the second call */) {
     SKD_FN(1408af540);
     this->Destruct();
     if ((flag & 1) != 0)
@@ -605,7 +605,7 @@ void* CombatBehaviorTreeNodeObject1::Enter_CombatBehaviorLandNearby(void* apThre
 
 // sub_1408b6870  name: CombatBehaviorTreeNodeObject1<CombatBehaviorCastConcentrationSpell,bool>::`scalar deleting destructor'  // src: FO4_PDB (CombatBehaviorTreeNodeObject1<CombatBehaviorCastConcentrationSpell,bool>::`scalar deleting destructor', vtable sim 0.74)
 // sub_1408b6870: calls sub_140875320(self), optionally sub_1415a743c if flag bit0 set; returns self.
-CombatBehaviorTreeNodeObject1* CombatBehaviorTreeNodeObject1::DeletingDtor_CombatBehaviorCastConcentrationSpell(char flags /* src: GUESS (medium) */) {
+CombatBehaviorTreeNodeObject1* CombatBehaviorTreeNodeObject1::DeletingDtor_CombatBehaviorCastConcentrationSpell(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1408b6870);
     this->Destruct();
     if ((flags & 1) != 0)
@@ -615,7 +615,7 @@ CombatBehaviorTreeNodeObject1* CombatBehaviorTreeNodeObject1::DeletingDtor_Comba
 
 // sub_1408b68b0  name: CombatBehaviorTreeNodeObject1<CombatBehaviorCastImmediateSpell,bool>::`scalar deleting destructor'  // src: FO4_PDB (CombatBehaviorTreeNodeObject1<CombatBehaviorCastImmediateSpell,bool>::`scalar deleting destructor', vtable sim 0.74)
 // sub_1408b68b0: call sub_140875320(self); if (flag & 1) sub_1415a743c(self, 0x30); return self.
-CombatBehaviorTreeNodeObject1* CombatBehaviorTreeNodeObject1::DeletingDtor_CombatBehaviorCastImmediateSpell(char flags /* src: GUESS (medium) */) {
+CombatBehaviorTreeNodeObject1* CombatBehaviorTreeNodeObject1::DeletingDtor_CombatBehaviorCastImmediateSpell(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1408b68b0);
     this->Destruct();
     // bit 0 selects the extra call with argument 0x30
@@ -654,7 +654,7 @@ char CombatBehaviorTreeNodeObject1::Enter_CombatBehaviorCastImmediateSpell(void*
 
 // sub_1408ceae0  name: CombatBehaviorTreeNodeObject1<CombatBehaviorIdle,CombatBehaviorExpression<CombatBehaviorFunc1<float (__cdecl*)(SettingT<GameSettingCollection> * __ptr64),SettingT<GameSettingCollection> * __ptr64> > >::`scalar deleting destructor'  // src: FO4_PDB (CombatBehaviorTreeNodeObject1<CombatBehaviorIdle,CombatBehaviorExpression<CombatBehaviorFunc1<float (__cdecl*)(SettingT<GameSettingCollection> * __ptr64),SettingT<GameSettingCollection> * __ptr64> > >::`scalar deleting destructor', vtable sim 0.74)
 // sub_1408ceae0: scalar deleting dtor (base dtor, conditional free of 0x38-byte object, return this)
-CombatBehaviorTreeNodeObject1* CombatBehaviorTreeNodeObject1::DeletingDtor_CombatBehaviorIdle_GameSettingCollection(char flags /* src: GUESS (medium) */) {
+CombatBehaviorTreeNodeObject1* CombatBehaviorTreeNodeObject1::DeletingDtor_CombatBehaviorIdle_GameSettingCollection(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1408ceae0);
     this->Destruct();
     if ((flags & 1) != 0)
@@ -664,7 +664,7 @@ CombatBehaviorTreeNodeObject1* CombatBehaviorTreeNodeObject1::DeletingDtor_Comba
 
 // sub_1408ceb20  name: CombatBehaviorTreeNodeObject1<CombatBehaviorSearch,COMBAT_SEARCH_PRIORITY>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of CombatBehaviorTreeNode; the LE vtable of the class has the same number of slots and this function there; 199 of 199 other sourced functions in this slot have the name)
 // sub_1408ceb20: calls sub_140875320((CombatBehaviorTreeNode*)self); if (flag & 1) sub_1415a743c(self, 0x30); returns self.
-CombatBehaviorTreeNodeObject1* CombatBehaviorTreeNodeObject1::DeletingDtor_CombatBehaviorSearch(char flag) {
+CombatBehaviorTreeNodeObject1* CombatBehaviorTreeNodeObject1::DeletingDtor_CombatBehaviorSearch(unsigned int flag) {
     SKD_FN(1408ceb20);
     this->Destruct();
     if ((flag & 1) != 0)
@@ -674,7 +674,7 @@ CombatBehaviorTreeNodeObject1* CombatBehaviorTreeNodeObject1::DeletingDtor_Comba
 
 // sub_1408ceb60  name: CombatBehaviorTreeNodeObject1<CombatBehaviorSearchCenter,COMBAT_SEARCH_PRIORITY>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of CombatBehaviorTreeNode; the LE vtable of the class has the same number of slots and this function there; 199 of 199 other sourced functions in this slot have the name)
 // sub_1408ceb60: calls sub_140875320((CombatBehaviorTreeNode*)self); if (flag & 1) sub_1415a743c(self, 0x30); returns self.
-CombatBehaviorTreeNodeObject1* CombatBehaviorTreeNodeObject1::DeletingDtor_CombatBehaviorSearchCenter(char flag) {
+CombatBehaviorTreeNodeObject1* CombatBehaviorTreeNodeObject1::DeletingDtor_CombatBehaviorSearchCenter(unsigned int flag) {
     SKD_FN(1408ceb60);
     this->Destruct();
     // bit 0 of flag requests the extra call with argument 0x30
@@ -685,7 +685,7 @@ CombatBehaviorTreeNodeObject1* CombatBehaviorTreeNodeObject1::DeletingDtor_Comba
 
 // sub_1408ceba0  name: CombatBehaviorTreeNodeObject1<CombatBehaviorSearchLocation,COMBAT_SEARCH_PRIORITY>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of CombatBehaviorTreeNode; the LE vtable of the class has the same number of slots and this function there; 199 of 199 other sourced functions in this slot have the name)
 // sub_1408ceba0: calls sub_140875320((CombatBehaviorTreeNode*)self); if (a2 & 1) sub_1415a743c(self, 0x30); returns self.
-CombatBehaviorTreeNodeObject1* CombatBehaviorTreeNodeObject1::DeletingDtor_CombatBehaviorSearchLocation(char flags /* src: GUESS (medium) */) {
+CombatBehaviorTreeNodeObject1* CombatBehaviorTreeNodeObject1::DeletingDtor_CombatBehaviorSearchLocation(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1408ceba0);
     this->Destruct();
     if ((flags & 1) != 0)  // bit 0 selects the extra call
@@ -695,7 +695,7 @@ CombatBehaviorTreeNodeObject1* CombatBehaviorTreeNodeObject1::DeletingDtor_Comba
 
 // sub_1408cebe0  name: CombatBehaviorTreeNodeObject1<CombatBehaviorSearchWander,COMBAT_SEARCH_PRIORITY>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of CombatBehaviorTreeNode; the LE vtable of the class has the same number of slots and this function there; 199 of 199 other sourced functions in this slot have the name)
 // sub_1408cebe0: scalar deleting destructor (base dtor, optional sized delete when flags&1), returns this
-CombatBehaviorTreeNodeObject1* CombatBehaviorTreeNodeObject1::DeletingDtor_CombatBehaviorSearchWander(char flags) {
+CombatBehaviorTreeNodeObject1* CombatBehaviorTreeNodeObject1::DeletingDtor_CombatBehaviorSearchWander(unsigned int flags) {
     SKD_FN(1408cebe0);
     this->Destruct();
     if ((flags & 1) != 0)

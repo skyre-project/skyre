@@ -126,7 +126,7 @@ __forceinline void* vcall(char* o) {
 
 // sub_14049e850  name: DialoguePackage::~DialoguePackage  // src: COMMONLIB (vtable slot 0x0: ~DialoguePackage() override)
 // sub_14049e850: calls sub_1407b8f10((DialoguePackage*)()); if (a2 & 1) sub_1415a743c(a1, 0x100); returns a1.
-DialoguePackage* DialoguePackage::DeletingDtor(char a2) {
+DialoguePackage* DialoguePackage::DeletingDtor(unsigned int a2) {
     SKD_FN(14049e850);
     DialoguePackage_dtor_b8f10(this);
     if ((a2 & 1) != 0)

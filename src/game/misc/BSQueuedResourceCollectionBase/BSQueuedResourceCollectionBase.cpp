@@ -199,7 +199,7 @@ long long BSQueuedResourceCollectionBase::SubmitPendingTask() {
 
 // sub_140fc86a0  name: BSQueuedResourceCollectionBase::`scalar deleting destructor'  // src: LE_MAP (??_GBSQueuedResourceCollectionBase@@UAEPAXI@Z, matched by vtable slot 0x0 of BSQueuedResourceCollectionBase)
 // sub_140fc86a0: calls sub_140ecd3f0(self+0x38), sub_140fc79a0(self), and if (flag&1) frees self with size 0x58; returns self.
-BSQueuedResourceCollectionBase* BSQueuedResourceCollectionBase::DeletingDtor(char flags /* src: GUESS (high) */) {
+BSQueuedResourceCollectionBase* BSQueuedResourceCollectionBase::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(140fc86a0);
     BSResource_IEntryDB_PostFlushNotify_dtor(&(*(void**)&static_cast<BSResource__IEntryDB__PostFlushNotify&>(*this)));  // +0x38 sub-object
     QueuedFile_dtor_c79a0(this);

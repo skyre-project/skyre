@@ -55,7 +55,7 @@ struct BSSmallBlockAllocator : public IMemoryStore {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BSSmallBlockAllocator* Destruct();           // sub_140ce9e20
-    SKD_METHOD BSSmallBlockAllocator* DeletingDtor(char flags);       // sub_140ceb0c0
+    SKD_METHOD BSSmallBlockAllocator* DeletingDtor(unsigned int flags);       // sub_140ceb0c0
     SKD_METHOD unsigned long long AllocBlockPage(unsigned long long* out, unsigned char flag); // sub_140ceacc0
     SKD_METHOD BSSmallBlockAllocator* Construct(unsigned addressSpace /* src: GUESS (high) */, unsigned commitSize /* src: GUESS (medium) */);           // sub_140ce9970
     SKD_METHOD void RequestDecommit();                  // sub_140cea540

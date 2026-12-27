@@ -40,7 +40,7 @@ struct DisguiseEffect__DetectionChecker : public DetectionCollector {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD DisguiseEffect__DetectionChecker* DetectionChecker(DisguiseEffect* target /* src: FO4_PDB */ /* src: GUESS (medium) */); // sub_1405c6150
     SKD_METHOD void UpdateDetectionState();             // sub_1405c61e0
-    SKD_METHOD DisguiseEffect__DetectionChecker* Destruct_1405c6460(char flags /* src: GUESS (medium) */); // sub_1405c6460
+    SKD_METHOD DisguiseEffect__DetectionChecker* Destruct_1405c6460(unsigned int flags /* src: GUESS (medium) */); // sub_1405c6460
 };
 
 static_assert(sizeof(DisguiseEffect__DetectionChecker) == 0x40, "DisguiseEffect__DetectionChecker layout");

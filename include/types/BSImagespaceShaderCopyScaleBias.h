@@ -51,7 +51,7 @@ struct BSImagespaceShaderCopyScaleBias : public BSImagespaceShader {
     // flat union member was: const BSImagespaceShaderCopyScaleBias_vtbl* vtbl; // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BSImagespaceShaderCopyScaleBias* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_141508180
+    SKD_METHOD BSImagespaceShaderCopyScaleBias* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_141508180
 };
 
 static_assert(sizeof(BSImagespaceShaderCopyScaleBias) == 0x1A8, "BSImagespaceShaderCopyScaleBias layout");

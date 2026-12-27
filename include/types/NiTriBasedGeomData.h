@@ -114,7 +114,7 @@ struct NiTriBasedGeomData : public NiGeometryData {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD NiTriBasedGeomData* Construct_140f1efc0(short baseArg2 /* src: GUESS (low) */, NiPoint3* baseArg3 /* src: GUESS (low) */, NiPoint3* baseArg4 /* src: GUESS (low) */, void* baseArg5 /* src: GUESS (low) */, void* baseArg6 /* src: GUESS (low) */, short baseArg7 /* src: GUESS (low) */, unsigned int baseArg8 /* src: GUESS (low) */, short word68 /* src: GUESS (medium) */); // sub_140f1efc0
     SKD_METHOD NiTriBasedGeomData* Construct_140f1f020(); // sub_140f1f020
-    SKD_METHOD NiTriBasedGeomData* DeletingDtor(char deleteFlags /* src: GUESS (medium) */);       // sub_140f1f050
+    SKD_METHOD NiTriBasedGeomData* DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */);       // sub_140f1f050
     SKD_METHOD unsigned short GetActiveTriangleCount_140f17a70(); // sub_140f17a70
 };
 

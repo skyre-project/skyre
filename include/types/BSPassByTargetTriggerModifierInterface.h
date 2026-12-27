@@ -38,7 +38,7 @@ struct BSPassByTargetTriggerModifierInterface : public BSIPassByTargetTriggerMod
     SKD_METHOD unsigned int GetEnabledImpl(void** holder /* src: GUESS (low) */);             // sub_1407dbaa0
     SKD_METHOD unsigned long long GetInfoImpl(float* out_vec /* src: GUESS (medium) */);   // sub_1407dbb40
     SKD_METHOD void GetMovementDirectionImpl(void** arContext /* name src: FO4_PDB */, float* arMovementDirection /* name src: FO4_PDB */); // sub_1407dbba0
-    SKD_METHOD BSPassByTargetTriggerModifierInterface* DeletingDtor(char freeFlag /* src: GUESS (high) */);       // sub_1407dbc30
+    SKD_METHOD BSPassByTargetTriggerModifierInterface* DeletingDtor(unsigned int freeFlag /* src: GUESS (high) */);       // sub_1407dbc30
 };
 
 static_assert(sizeof(BSPassByTargetTriggerModifierInterface) == 0x8, "BSPassByTargetTriggerModifierInterface layout");

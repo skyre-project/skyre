@@ -71,7 +71,7 @@ struct DemoralizeEffect : public TargetValueModifierEffect {
     // flat union member was: const DemoralizeEffect_vtbl* vtbl;            // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD DemoralizeEffect* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_1405e5ab0
+    SKD_METHOD DemoralizeEffect* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1405e5ab0
 };
 
 static_assert(sizeof(DemoralizeEffect) == 0x98, "DemoralizeEffect layout");

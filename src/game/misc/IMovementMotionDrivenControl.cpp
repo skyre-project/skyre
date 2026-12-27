@@ -9,7 +9,7 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 extern "C" void* IMovementMotionDrivenControl_dtor(IMovementMotionDrivenControl*, char flags /* src: GUESS (medium) */);  // 14079a6f0
 
 // sub_14079a6f0  name: IMovementMotionDrivenControl::~IMovementMotionDrivenControl  // src: COMMONLIB (vtable slot 0x0: ~IMovementMotionDrivenControl() override)
-IMovementMotionDrivenControl* IMovementMotionDrivenControl::DeletingDtor(char flags /* src: GUESS (medium) */) {
+IMovementMotionDrivenControl* IMovementMotionDrivenControl::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14079a6f0);
     // install this class's vtable before running the base destructor
     *((void**)this) = IMovementMotionDrivenControl_vftable;

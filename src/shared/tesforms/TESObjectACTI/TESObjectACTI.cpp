@@ -616,7 +616,7 @@ __int64 TESObjectACTI::LoadGame(char* apLoadGameBuffer /* name src: FO4_PDB */) 
 
 // sub_14027ad00  name: TESObjectACTI::~TESObjectACTI  // src: COMMONLIB (vtable slot 0x0: ~TESObjectACTI() override)
 // sub_14027ad00: TESObjectACTI-style ctor, installs vftable chain, runs member inits, optional delete thunk (size 0xC8).
-TESObjectACTI* TESObjectACTI::DeletingDtor(char deleteFlag /* src: GUESS (medium) */) {
+TESObjectACTI* TESObjectACTI::DeletingDtor(unsigned int deleteFlag /* src: GUESS (medium) */) {
     SKD_FN(14027ad00);
     // vtable chain: primary vftable, then per-base vftables at +0x30..+0x90
     (*(void**)this) = TESObjectACTI_vftable;

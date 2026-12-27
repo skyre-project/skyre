@@ -160,7 +160,7 @@ found:
 
 // sub_140304450  name: ExtraUsedMarkers::~ExtraUsedMarkers  // src: COMMONLIB (vtable slot 0x0: ~ExtraUsedMarkers() override)
 // BSExtraData-style dtor: release +0x10 holder, zero +0x20, reset vtable, optional sized delete (0x28).
-BSExtraData* ExtraUsedMarkers::DeletingDtor(char freeSelf /* src: GUESS (medium) */) {
+BSExtraData* ExtraUsedMarkers::DeletingDtor(unsigned int freeSelf /* src: GUESS (medium) */) {
     SKD_FN(140304450);
     ExtraUsedMarkers* self = this;
     Struct_140304450_obj* obj = (Struct_140304450_obj*)self;  // src: GUESS (medium)

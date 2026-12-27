@@ -106,7 +106,7 @@ struct BGSWaterCollisionManager__bhkAutoWater : public bhkAabbPhantom {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BGSWaterCollisionManager__bhkAutoWater* bhkAutoWater(char* source /* src: GUESS (medium) */); // sub_1405263a0
-    SKD_METHOD BGSWaterCollisionManager__bhkAutoWater* Destruct_140527a80(char flags /* src: GUESS (high) */); // sub_140527a80
+    SKD_METHOD BGSWaterCollisionManager__bhkAutoWater* Destruct_140527a80(unsigned int flags /* src: GUESS (high) */); // sub_140527a80
     SKD_METHOD void* Init_140526540(void* water__p);    // sub_140526540
 };
 

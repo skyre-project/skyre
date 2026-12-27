@@ -32,7 +32,7 @@ struct BSParticleShaderSnowEmitter : public BSParticleShaderCubeEmitter {
     // flat union member was: const BSParticleShaderSnowEmitter_vtbl* vtbl; // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD void* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_1402a0c20
+    SKD_METHOD void* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1402a0c20
 };
 
 static_assert(sizeof(BSParticleShaderSnowEmitter) == 0xFE0, "BSParticleShaderSnowEmitter layout");

@@ -238,7 +238,7 @@ void TESImageSpace::InitializeData() {
 
 // sub_1402a67e0  name: TESImageSpace::~TESImageSpace  // src: COMMONLIB (vtable slot 0x0: ~TESImageSpace() override)
 // TESImageSpace scalar deleting destructor (sets vptr, base/member dtors, optional sized delete 0x70).
-TESImageSpace* TESImageSpace::DeletingDtor(char deleteFlags /* src: GUESS (high) */) {
+TESImageSpace* TESImageSpace::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(1402a67e0);
     *((void**)this) = TESImageSpace_vftable;
     ((void (*)(void**))TESForm_ClearData)((void**)this);

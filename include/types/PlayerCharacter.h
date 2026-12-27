@@ -761,7 +761,7 @@ struct PlayerCharacter : public Character {
     SKD_METHOD bool ConstructAnimationGraph(void** outGraph /* src: GUESS (high) */);           // sub_140760e90
     SKD_METHOD bool InitializeAnimationGraphVariables(char** graphHandle /* src: GUESS (medium) */);           // sub_140761170
     SKD_METHOD void EffectAdded_140761690(ActiveEffect* effect /* src: COMMONLIB (a_effect) */); // sub_140761690
-    SKD_METHOD PlayerCharacter* DeletingDtor(char a2);       // sub_140769500
+    SKD_METHOD PlayerCharacter* DeletingDtor(unsigned int a2);       // sub_140769500
     SKD_METHOD char DrawWeaponMagicHands(char direction /* src: GUESS (high) */);           // sub_1407766b0
     SKD_METHOD unsigned int CheckValidTarget_140776c10(TESObjectREFR* target); // sub_140776c10
     SKD_METHOD long long UpdateAutoAimActor(float maxRange /* src: GUESS (medium) */, bool wideRange /* src: GUESS (medium) */); // sub_140776fc0

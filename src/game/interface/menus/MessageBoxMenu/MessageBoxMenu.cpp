@@ -335,7 +335,7 @@ void MessageBoxMenu::RemoveMessageFromQueue(MessageBoxData* message /* src: GUES
 
 // sub_140964150  name: MessageBoxMenu::~MessageBoxMenu  // src: COMMONLIB (vtable slot 0x0: ~MessageBoxMenu() override)
 // MessageBoxMenu destructor: reset vtable, destroy the shared handler list, base dtor, optional (sized) free.
-IMenu* MessageBoxMenu::DeletingDtor(char flags /* src: GUESS (medium) */) {
+IMenu* MessageBoxMenu::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140964150);
     IMenu* self /* src: GUESS (high) */ = this;
   (*(void**)self) = vtbl_14197c788;

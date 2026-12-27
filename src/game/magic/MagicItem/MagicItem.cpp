@@ -986,7 +986,7 @@ void MagicItem::Traverse(MagicItemDataCollector* visitor /* src: GUESS (low) */)
 }
 
 // sub_140152660  name: MagicItem::~MagicItem  // src: COMMONLIB (vtable slot 0x0: ~MagicItem() override)
-MagicItem* MagicItem::DeletingDtor(char a2 /* src: GUESS (high) free-self flag bit 0 */) {
+MagicItem* MagicItem::DeletingDtor(unsigned int a2 /* src: GUESS (high) free-self flag bit 0 */) {
     SKD_FN(140152660);
     (*(void**)this) = MagicItem_vftable;
     (*(void**)&static_cast<TESFullName&>(*this)) = MagicItem_vftable_TESFullName;

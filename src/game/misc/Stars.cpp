@@ -310,7 +310,7 @@ long long Stars::UnloadGeometry() {
 }
 
 // sub_14041ab10  name: Stars::~Stars  // src: COMMONLIB (vtable slot 0x0: ~Stars() override)
-Stars* Stars::DeletingDtor(char deleteFlag /* src: GUESS (medium) */) {
+Stars* Stars::DeletingDtor(unsigned int deleteFlag /* src: GUESS (medium) */) {
     SKD_FN(14041ab10);
     (*(void**)this) = Stars_vftable;
     // root is an intrusive refcounted pointer; its count is the first long of the object

@@ -119,7 +119,7 @@ void BSScrapMap::Destruct_1401edcb0() {
 
 // sub_1401edeb0  name: BSScrapMap::~BSScrapMap  // src: GUESS (confidence: medium) (calls the real dtor sub_1401edcb0, then frees 0x28-byte object when flag bit 0 is set)
 // sub_1401edeb0: scalar deleting dtor wrapper (dtor(this); if (flag&1) free(this, 0x28); return this)
-long long* BSScrapMap::DeletingDtor_Int(char flag) {
+long long* BSScrapMap::DeletingDtor_Int(unsigned int flag) {
     SKD_FN(1401edeb0);
     this->Destruct_1401edcb0();
     if (flag & 1)
@@ -156,7 +156,7 @@ void BSScrapMap::Destruct_1402d0cf0() {
 
 // sub_1402d34b0  name: BSScrapMap::~BSScrapMap  // src: GUESS (confidence: high) (deleting-dtor shape: calls inner dtor sub_1402d0cf0, then frees 0x28-byte self when flags&1)
 // sub_1402d34b0: deleting-dtor shape; runs dtor sub_1402d0cf0(self), frees self (size 0x28) if flags&1, returns self.
-BSScrapMap* BSScrapMap::DeletingDtor_1402d34b0(char flags) {
+BSScrapMap* BSScrapMap::DeletingDtor_1402d34b0(unsigned int flags) {
     SKD_FN(1402d34b0);
     this->Destruct_1402d0cf0();
     if (flags & 1)
@@ -219,7 +219,7 @@ void** BSScrapMap::Destruct_TESObjectREFR() {
 
 // sub_140304350  name: BSScrapMap::~BSScrapMap  // src: GUESS (confidence: high) (calls inner destructor, then if flag bit 0 set frees self with size 0x28)
 // sub_140304350: calls sub_140304050(a1); if (a2 & 1) sub_1415a743c(a1, 0x28); returns a1.
-BSScrapMap* BSScrapMap::DeletingDtor_UInt_Bool(char flags /* src: GUESS (low) */) {
+BSScrapMap* BSScrapMap::DeletingDtor_UInt_Bool(unsigned int flags /* src: GUESS (low) */) {
     SKD_FN(140304350);
     this->Destruct_140304050();  // src: GUESS (low)
     // bit 0 of flags selects the extra call with size 0x28
@@ -229,7 +229,7 @@ BSScrapMap* BSScrapMap::DeletingDtor_UInt_Bool(char flags /* src: GUESS (low) */
 }
 
 // sub_140304390  name: BSScrapMap::~BSScrapMap  // src: GUESS (confidence: low) (finalizer call, then frees 0x28-byte object when flag bit 0 is set)
-long long BSScrapMap::DeletingDtor_140304390(char flags /* src: GUESS (medium) */) {
+long long BSScrapMap::DeletingDtor_140304390(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140304390);
     this->Destruct_TESObjectREFR();  // src: GUESS (low)
     if ((flags & 1) != 0)
@@ -288,7 +288,7 @@ void** BSScrapMap::Destruct_BGSTextureSet() {
 
 // sub_14031f5a0  name: BSScrapMap::~BSScrapMap  // src: GUESS (confidence: medium) (dtor then sized free of 0x28 bytes when bit 0 set)
 // sub_14031f5a0: calls sub_14031f1f0(p); if (flag & 1) sub_1415a743c(p, 0x28); returns p.
-BSScrapMap* BSScrapMap::DeletingDtor_BGSImpactData(char deleteFlags /* src: GUESS (medium) */) {
+BSScrapMap* BSScrapMap::DeletingDtor_BGSImpactData(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(14031f5a0);
     this->Destruct_BGSImpactData();  // src: GUESS (low)
     // bit 0 requests freeing the 0x28-byte block after the destructor body
@@ -299,7 +299,7 @@ BSScrapMap* BSScrapMap::DeletingDtor_BGSImpactData(char deleteFlags /* src: GUES
 
 // sub_14031f5e0  name: BSScrapMap::~BSScrapMap  // src: GUESS (confidence: high) (calls a destructor body, then frees 0x28 bytes when flags bit 0 is set scalar deleting destructor)
 // sub_14031f5e0: call sub_14031f2b0(this); if (flags & 1) sub_1415a743c(this, 0x28); return this.
-BSScrapMap* BSScrapMap::DeletingDtor_BGSTextureSet(char flags /* src: GUESS (medium) */) {
+BSScrapMap* BSScrapMap::DeletingDtor_BGSTextureSet(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14031f5e0);
     this->Destruct_BGSTextureSet();  // src: GUESS (low)
     // bit 0 selects the extra 0x28-argument call
@@ -334,7 +334,7 @@ void** BSScrapMap::Destruct_TESGlobal() {
 
 // sub_14061e920  name: BSScrapMap::~BSScrapMap  // src: GUESS (confidence: high) (calls the base destructor, then frees 0x28-byte object when flag bit 0 is set)
 // sub_14061e920: calls sub_14061e7c0(this); if (flag & 1) calls sub_1415a743c(this, 0x28); returns this.
-BSScrapMap* BSScrapMap::DeletingDtor_TESGlobal(char deleteFlags /* src: GUESS (medium) */) {
+BSScrapMap* BSScrapMap::DeletingDtor_TESGlobal(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(14061e920);
     this->Destruct_TESGlobal();
     if ((deleteFlags & 1) != 0)
@@ -369,7 +369,7 @@ void** BSScrapMap::Destruct_14086f060() {
 
 // sub_14086f2e0  name: BSScrapMap::~BSScrapMap  // src: GUESS (confidence: medium) (calls an inner teardown, then frees a 0x28-byte block when flag bit 0 is set; scalar deleting destru)
 // sub_14086f2e0: call sub_14086f060(this); if (flag & 1) sub_1415a743c(this, 0x28); return this.
-BSScrapMap* BSScrapMap::DeletingDtor_UInt_CombatBehaviorThread(char flags /* src: GUESS (medium) */) {
+BSScrapMap* BSScrapMap::DeletingDtor_UInt_CombatBehaviorThread(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14086f2e0);
     this->Destruct_14086f060();  // src: GUESS (low)
     if ((flags & 1) != 0)
@@ -378,7 +378,7 @@ BSScrapMap* BSScrapMap::DeletingDtor_UInt_CombatBehaviorThread(char flags /* src
 }
 
 // sub_140995e60  name: BSScrapMap<unsigned int,unsigned int>::`scalar deleting destructor'  // src: LE_MAP (??_G?$BSScrapMap@II@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$BSScrapMap@II)
-BSScrapMap* BSScrapMap::DeletingDtor_UInt(char flags /* src: GUESS (medium) */) {
+BSScrapMap* BSScrapMap::DeletingDtor_UInt(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140995e60);
     BSScrapMap_unsigned_int_unsigned_int_dtor(this);  // src: GUESS (low)
     // Bit 0 of flags requests freeing the object itself (deleting variant).

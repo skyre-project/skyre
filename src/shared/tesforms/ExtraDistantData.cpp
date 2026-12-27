@@ -24,7 +24,7 @@ extern "C" bool TESObjectLAND_TestDataBit3(void* a);
 extern "C" bool TESObjectLAND_GetLandNormal(TESObjectLAND* a, void* b, void* c, void* d);
 
 // sub_14018f0d0  name: ExtraDistantData::~ExtraDistantData  // src: COMMONLIB (vtable slot 0x0: ~ExtraDistantData() override)
-ExtraDistantData* ExtraDistantData::DeletingDtor(char flags /* src: GUESS (medium) */) {
+ExtraDistantData* ExtraDistantData::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14018f0d0);
     *((void**)this) = BSExtraData_vftable;
     if ((flags & 1) != 0)

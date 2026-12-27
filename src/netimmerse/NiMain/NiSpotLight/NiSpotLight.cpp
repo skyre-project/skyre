@@ -197,7 +197,7 @@ __int64 NiSpotLight::UpdateWorldData(long long a2) {
 
 // sub_140f16610  name: NiSpotLight::~NiSpotLight  // src: FNV_XBOX_PDB (vtable slot 0x0 of NiSpotLight, by order between named slots)
 // sub_140f16610: call sub_140eed1f0(this); if (flags & 1) sized-free(this, 0x168); return this.
-NiSpotLight* NiSpotLight::DeletingDtor(char flags /* src: GUESS (medium) */) {
+NiSpotLight* NiSpotLight::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140f16610);
     NiLight_dtor_ed1f0((void**)this);
     if (flags & 1)

@@ -106,7 +106,7 @@ struct LockpickingMenu : public IMenu, public MenuEventHandler, public BSTEventS
     SKD_METHOD char HandleEvent(char* ref /* src: GUESS (low) */);       // sub_14094d7d0
     SKD_METHOD char ProcessButton(char* obj /* src: GUESS (medium) */);    // sub_14094d840
     SKD_METHOD long long OpenLockpickingMenu();         // sub_14094dc60
-    SKD_METHOD LockpickingMenu* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_140950740
+    SKD_METHOD LockpickingMenu* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140950740
     SKD_METHOD void Destruct();                         // sub_14094d2a0
     SKD_METHOD char ProcessSixaxis(Struct_14094d980* a_event /* src: GUESS (low) */);    // sub_14094d980
     SKD_METHOD void Init3DElements();                   // sub_14094dde0

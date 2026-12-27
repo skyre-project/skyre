@@ -31,7 +31,7 @@ struct EndSummonAnimationHandler : public IHandlerFunctor {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD char executeHandler(Actor* payload /* src: GUESS (low) */); // sub_1407ce110
-    SKD_METHOD EndSummonAnimationHandler* DeletingDtor(char deleteFlags /* src: GUESS (high) */);       // sub_1407d3d90
+    SKD_METHOD EndSummonAnimationHandler* DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */);       // sub_1407d3d90
 };
 
 static_assert(sizeof(EndSummonAnimationHandler) == 0x10, "EndSummonAnimationHandler layout");

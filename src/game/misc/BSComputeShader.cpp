@@ -140,7 +140,7 @@ void BSComputeShader::ReloadShaders(BSIStream* a_stream /* src: COMMONLIB (vtabl
 
 // sub_14158a180  name: BSComputeShader::~BSComputeShader  // src: COMMONLIB (vtable slot 0x0: ~BSComputeShader() override)
 // BSComputeShader scalar deleting dtor (sub_14158a180)
-BSComputeShader* BSComputeShader::DeletingDtor(char freeMemory /* src: GUESS (high) */) {
+BSComputeShader* BSComputeShader::DeletingDtor(unsigned int freeMemory /* src: GUESS (high) */) {
     SKD_FN(14158a180);
     void** self /* src: GUESS (high) */ = (void**)this;
     try {

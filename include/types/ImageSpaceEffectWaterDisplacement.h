@@ -55,7 +55,7 @@ struct ImageSpaceEffectWaterDisplacement : public ImageSpaceEffect {
     SKD_METHOD ImageSpaceEffectWaterDisplacement* Construct();           // sub_14155af40
     SKD_METHOD void Destruct();                         // sub_14155b020
     SKD_METHOD void Setup(char* ctx /* src: GUESS (low) */);           // sub_14155b0f0
-    SKD_METHOD ImageSpaceEffectWaterDisplacement* DeletingDtor(char flags /* src: GUESS (high) */);       // sub_14155c090
+    SKD_METHOD ImageSpaceEffectWaterDisplacement* DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_14155c090
 };
 
 static_assert(sizeof(ImageSpaceEffectWaterDisplacement) == 0xB0, "ImageSpaceEffectWaterDisplacement layout");

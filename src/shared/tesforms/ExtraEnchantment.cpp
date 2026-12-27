@@ -7,7 +7,7 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 
 // sub_14017c860  name: ExtraEnchantment::~ExtraEnchantment  // src: COMMONLIB (vtable slot 0x0: ~ExtraEnchantment() override = default)
 // BSExtraData scalar deleting destructor: set vtable, conditionally free (size 0x20), return this.
-ExtraEnchantment* ExtraEnchantment::DeletingDtor(char deleteFlags /* src: GUESS (medium) */) {
+ExtraEnchantment* ExtraEnchantment::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(14017c860);
     *(void**)this = BSExtraData_vftable;
     // bit 0 requests freeing the object itself (size 0x20)

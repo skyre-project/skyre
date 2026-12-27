@@ -25,7 +25,7 @@ extern "C" char DAT_1417e5f20[];
 
 // sub_14017c7f0  name: ExtraEnableStateChildren::~ExtraEnableStateChildren  // src: COMMONLIB (vtable slot 0x0: virtual ~ExtraEnableStateChildren())
 // sub_14017c7f0: call sub_140182a30; if (a2 & 1) call sub_1415a743c(a1, 0x20); return a1.
-long long ExtraEnableStateChildren::DeletingDtor(char flags /* src: GUESS (high) */) {
+long long ExtraEnableStateChildren::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(14017c7f0);
     ExtraEnableStateChildren* self /* src: GUESS (medium) */ = this;
     self->Destruct();  // src: GUESS (low)

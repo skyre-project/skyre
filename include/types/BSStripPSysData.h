@@ -115,7 +115,7 @@ struct BSStripPSysData : public NiPSysData {
     SKD_METHOD void** Destruct();                       // sub_140fbd950
     SKD_METHOD void RemoveParticle_140fbd9e0(unsigned short ausParticle /* name src: FO4_PDB */);           // sub_140fbd9e0
     SKD_METHOD BSStripPSysData* Construct();            // sub_140fbe2b0
-    SKD_METHOD BSStripPSysData* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_140fbecb0
+    SKD_METHOD BSStripPSysData* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140fbecb0
     SKD_METHOD void UpdatePoints(unsigned short particle /* src: GUESS (medium) */, float now /* src: GUESS (medium) */, float* positions /* src: GUESS (medium) */, char* colors /* src: GUESS (medium) */);  // sub_140fbdb20
     SKD_METHOD void* CreateClone_140fbd180(NiCloningProcess* a2); // sub_140fbd180
     static SKD_METHOD BSStripPSysData* CreateObject();  // sub_140fbd880

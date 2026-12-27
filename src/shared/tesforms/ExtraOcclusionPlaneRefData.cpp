@@ -21,7 +21,7 @@ static_assert(sizeof(Struct_140186370_a2) == 0x18, "Struct_140186370_a2 layout")
 
 // sub_14017d3e0  name: ExtraOcclusionPlaneRefData::~ExtraOcclusionPlaneRefData  // src: COMMONLIB (vtable slot 0x0: ~ExtraOcclusionPlaneRefData() override)
 // sub_14017d3e0: calls sub_140186320(); if (a2 & 1) sub_1415a743c(a1, 0x18); returns a1
-ExtraOcclusionPlaneRefData* ExtraOcclusionPlaneRefData::DeletingDtor(char flags /* src: GUESS (medium) */) {
+ExtraOcclusionPlaneRefData* ExtraOcclusionPlaneRefData::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14017d3e0);
     this->Destruct();  // src: GUESS (low)
     if ((flags & 1) != 0)

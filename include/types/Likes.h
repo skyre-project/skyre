@@ -50,7 +50,7 @@ struct Likes : public UI_element {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void* Construct(void* param_2);           // sub_140119320
-    SKD_METHOD long long DeletingDtor(char flag);       // sub_140119470
+    SKD_METHOD long long DeletingDtor(unsigned int flag);       // sub_140119470
     SKD_METHOD float sub_1415c32a0();                   // sub_1415c32a0
 };
 

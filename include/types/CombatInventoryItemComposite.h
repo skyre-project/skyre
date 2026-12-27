@@ -58,7 +58,7 @@ struct CombatInventoryItemComposite : public CombatInventoryItem {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD int GetDebugName(char* apBuffer /* name src: FO4_PDB */, unsigned int auiBufferSize /* name src: FO4_PDB */);             // sub_14082d130
-    SKD_METHOD CombatInventoryItemComposite* DeletingDtor(char flag /* src: GUESS (medium) */); // sub_14082f1e0
+    SKD_METHOD CombatInventoryItemComposite* DeletingDtor(unsigned int flag /* src: GUESS (medium) */); // sub_14082f1e0
 };
 
 static_assert(sizeof(CombatInventoryItemComposite) == 0x38, "CombatInventoryItemComposite layout");

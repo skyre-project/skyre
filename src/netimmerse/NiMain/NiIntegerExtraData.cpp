@@ -149,7 +149,7 @@ void NiIntegerExtraData::SaveBinary(NiStream* kStream /* name src: FO4_PDB */) {
 // sub_140f12380  name: NiIntegerExtraData::~NiIntegerExtraData  // src: COMMONLIB (vtable slot 0x0: ~NiIntegerExtraData() override)
 // sub_140f12380 -- NiIntegerExtraData scalar-deleting destructor: reset the vtable, run the NiExtraData base
 // destructor, and free the 0x20-byte block when bit 0 of the flags argument is set.
-void* NiIntegerExtraData::DeletingDtor(unsigned char flags) {
+void* NiIntegerExtraData::DeletingDtor(unsigned int flags) {
     SKD_FN(140f12380);
     NiIntegerExtraData* self = this;
     *((void**)self) = vtbl_141a4da08;

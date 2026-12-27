@@ -38,7 +38,7 @@ struct BSOrientedBoxConstructor : public BSShapeConstructor {
     float depth;                              // 24  // src: FO4_PDB +0x24 (old: unk24)
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BSOrientedBoxConstructor* DeletingDtor(char a2 /* src: GUESS (medium) (bit 0 = free self) */);       // sub_141573fd0
+    SKD_METHOD BSOrientedBoxConstructor* DeletingDtor(unsigned int a2 /* src: GUESS (medium) (bit 0 = free self) */);       // sub_141573fd0
     SKD_METHOD unsigned int CreateTriangleData(Struct_141590170* vtxBuf /* src: GUESS (low) */, void* /*a3*/, Opaque_141590170_idxArr__p* idxArr__p); // sub_141590170
     SKD_METHOD unsigned int CreateWireData_141590530(void* a2__p, void* a3__p, void* a4__p); // sub_141590530
 };

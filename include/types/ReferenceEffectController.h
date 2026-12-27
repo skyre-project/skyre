@@ -99,7 +99,7 @@ struct ReferenceEffectController {
     // flat union member was: const ReferenceEffectController_vtbl* vtbl;   // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD ReferenceEffectController* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_1402f90a0
+    SKD_METHOD ReferenceEffectController* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1402f90a0
 };
 
 static_assert(sizeof(ReferenceEffectController) == 0x8, "ReferenceEffectController layout");

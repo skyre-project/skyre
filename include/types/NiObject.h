@@ -138,7 +138,7 @@ struct NiObject : public NiRefObject {
     SKD_METHOD unsigned long long VisitWaterNodes(void** ctx /* src: GUESS (medium) */); // sub_14052e640
     SKD_METHOD unsigned int UnregisterRecursive(void* p2); // sub_14052e790
     SKD_METHOD unsigned int TraverseScenegraphObjects_1406b8b20(void* ctx /* src: GUESS (low) */); // sub_1406b8b20
-    SKD_METHOD NiObject* DeletingDtor(unsigned char flags /* src: GUESS (medium) */);       // sub_140edd080
+    SKD_METHOD NiObject* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140edd080
     SKD_METHOD unsigned char GetByteValue();            // sub_140fde7a0
     SKD_METHOD unsigned int sub_140fdf350(unsigned char* flag /* src: GUESS (medium) */); // sub_140fdf350
     SKD_METHOD long long CollectGeometryPasses(void* out /* src: GUESS (low) */, unsigned int* index /* src: GUESS (low) */); // sub_14101a9e0

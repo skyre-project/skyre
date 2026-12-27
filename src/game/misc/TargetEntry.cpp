@@ -10,7 +10,7 @@ extern "C" void crt_global_delete(void* block, int size);  // 141177a80
 
 // sub_1403f7910  name: TargetEntry::`scalar deleting destructor'  // src: LE_MAP (??_GTargetEntry@@UAEPAXI@Z, matched by vtable slot 0x0 of TargetEntry)
 // bhkTTNode<BSPointerHandle<TESObjectREFR>> scalar deleting dtor: set vtable, free if flags&1.
-TargetEntry* TargetEntry::DeletingDtor(char flags /* src: GUESS (high) */) {
+TargetEntry* TargetEntry::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(1403f7910);
     *(char**)this = bhkTTNode_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_20_6_vftable;
     if ((flags & 1) == 0)

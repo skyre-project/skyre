@@ -35,7 +35,7 @@ struct bhkObstacleRemovalListener : public hkpEntityListener {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void entityRemovedCallback(char* keyHolder__p /* src: GUESS (low) */);           // sub_1404d1360
-    SKD_METHOD bhkObstacleRemovalListener* DeletingDtor(unsigned char flags /* src: GUESS (medium) */);       // sub_1404d3970
+    SKD_METHOD bhkObstacleRemovalListener* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1404d3970
 };
 
 static_assert(sizeof(bhkObstacleRemovalListener) == 0x8, "bhkObstacleRemovalListener layout");

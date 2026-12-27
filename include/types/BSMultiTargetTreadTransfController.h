@@ -147,7 +147,7 @@ struct BSMultiTargetTreadTransfController : public NiInterpController {
     SKD_METHOD BSMultiTargetTreadTransfController* Construct_140f5ea30(unsigned short interpCount /* src: GUESS (medium) */, unsigned short linkCount /* src: GUESS (medium) */); // sub_140f5ea30
     SKD_METHOD void Destruct();                         // sub_140f5eab0
     SKD_METHOD __int64 GuaranteeTimeRange_140f5f200(float x /* src: GUESS (low) */, float y /* src: GUESS (low) */); // sub_140f5f200
-    SKD_METHOD BSMultiTargetTreadTransfController* DeletingDtor(char freeMemory /* src: GUESS (medium) */);       // sub_140f5f6f0
+    SKD_METHOD BSMultiTargetTreadTransfController* DeletingDtor(unsigned int freeMemory /* src: GUESS (medium) */);       // sub_140f5f6f0
     SKD_METHOD unsigned short AddInterpolatorTarget(NiAVObject* apTarget /* name src: FO4_PDB */, unsigned short ausBlendIdx /* name src: FO4_PDB */, Opaque_140f5a540_v54* apLink /* name src: FO4_PDB */); // sub_140f5ec90
     SKD_METHOD void ReAllocateStorage(unsigned short ausCount /* name src: FO4_PDB */, unsigned short ausLinkCount /* name src: FO4_PDB */); // sub_140f5f2c0
     SKD_METHOD void AllocateStorage(unsigned short interpCount /* src: GUESS (high) */, unsigned short linkCount /* src: GUESS (high) */); // sub_140f5f380

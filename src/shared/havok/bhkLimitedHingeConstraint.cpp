@@ -103,7 +103,7 @@ extern "C" char vtbl_141a82c38[];
 
 // sub_141080d80  name: bhkLimitedHingeConstraint::~bhkLimitedHingeConstraint  // src: FNV_XBOX_PDB (vtable slot 0x0 of bhkLimitedHingeConstraint, by order between named slots)
 // sub_141080d80: calls sub_14108f840; if (a2&1) calls sub_1415a743c(a1,0x20); returns a1.
-bhkLimitedHingeConstraint* bhkLimitedHingeConstraint::DeletingDtor_141080d80(char a2) {
+bhkLimitedHingeConstraint* bhkLimitedHingeConstraint::DeletingDtor_141080d80(unsigned int a2) {
     SKD_FN(141080d80);
     bhkLimitedHingeConstraint_dtor_8f840(this);
     if ((a2 & 1) != 0)

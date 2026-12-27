@@ -31,7 +31,7 @@ struct NiFormArray : public NiTLargePrimitiveArray {
     // flat union member was: const NiFormArray_vtbl* vtbl;                 // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD NiFormArray* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_140317d20
+    SKD_METHOD NiFormArray* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140317d20
     SKD_METHOD NiFormArray* Construct();                // sub_140317e60
     SKD_METHOD void InitDefaultSlots();                 // sub_140318470
     SKD_METHOD long long InsertFormAt(unsigned int index /* src: GUESS (medium) */, BGSCameraPath* value /* src: GUESS (medium) */); // sub_14024acc0

@@ -88,7 +88,7 @@ BSImagespaceShaderHDRDownSample4RGB2Lum* BSImagespaceShaderHDRDownSample4RGB2Lum
 
 // sub_1415085d0  name: BSImagespaceShaderHDRDownSample4RGB2Lum::`scalar deleting destructor'  // src: FO4_PDB (BSImagespaceShaderHDRDownSample4RGB2Lum::`scalar deleting destructor', vtinherit sim 0.74)
 // sub_1415085d0: conditional-release wrapper; always calls sub_1415647f0(o), frees via sub_1415a743c(o, 0x1a8) when a2&1, returns o.
-BSImagespaceShaderHDRDownSample4RGB2Lum* BSImagespaceShaderHDRDownSample4RGB2Lum::DeletingDtor(char freeFlag /* src: GUESS (medium) */) {
+BSImagespaceShaderHDRDownSample4RGB2Lum* BSImagespaceShaderHDRDownSample4RGB2Lum::DeletingDtor(unsigned int freeFlag /* src: GUESS (medium) */) {
     SKD_FN(1415085d0);
     this->Destruct_1415647f0();
     if ((freeFlag & 1) != 0)

@@ -77,7 +77,7 @@ struct BGSProcedureTreeProcedure : public BGSTypedItem {
     SKD_METHOD bool GetSuccessCompletesPackage();       // sub_14048a7e0
     SKD_METHOD bool GetCombatProcedure();               // sub_14048a810
     SKD_METHOD void SetProcedure(void* apProcedure /* name src: FO4_PDB */);       // sub_14048a840
-    SKD_METHOD BGSProcedureTreeProcedure* DeletingDtor(char deleteFlag /* src: GUESS (high) */);       // sub_14048cf60
+    SKD_METHOD BGSProcedureTreeProcedure* DeletingDtor(unsigned int deleteFlag /* src: GUESS (high) */);       // sub_14048cf60
     SKD_METHOD void Validate_14048a6b0();               // sub_14048a6b0
     SKD_METHOD void ValidateExecState();                // sub_14048a6d0
     SKD_METHOD void CreateExecState();                  // sub_14048a710

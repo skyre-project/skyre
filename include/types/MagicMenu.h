@@ -58,7 +58,7 @@ struct MagicMenu : public IMenu {
     SKD_METHOD long long PostDisplay_140952cd0();       // sub_140952cd0
     SKD_METHOD void PopulateCategoriesList();           // sub_1409539a0
     SKD_METHOD void SelectCategory(double categoryIndex /* src: GUESS (low) */, void* target /* src: GUESS (low) */); // sub_140954950
-    SKD_METHOD MagicMenu* DeletingDtor(char flags /* src: GUESS (high) */);       // sub_140956600
+    SKD_METHOD MagicMenu* DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_140956600
     SKD_METHOD void UpdatePlayerInfo();                 // sub_140954220
     SKD_METHOD void RebuildAddSpellList();              // sub_1409542f0
     static SKD_METHOD void RequestItemCardInfo(FxDelegateArgs* self); // sub_140953070

@@ -105,7 +105,7 @@ struct SettingBase {
 
 // sub_1401925e0  name: SettingT<INISettingCollection>::`scalar deleting destructor'  // src: LE_MAP (??_G?$SettingT@VINISettingCollection@@@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$SettingT@VINISettingCollection@@)
 // SettingT<INISettingCollection> deleting-style dtor: reset vtable, release owned setting, optionally free (size 0x18).
-SettingT* SettingT::DeletingDtor_INISettingCollection(char freeMemory /* src: GUESS (medium) */) {
+SettingT* SettingT::DeletingDtor_INISettingCollection(unsigned int freeMemory /* src: GUESS (medium) */) {
     SKD_FN(1401925e0);
     *(char**)this = SettingT_INISettingCollection_vftable;
     INISettingCollection* manager = (INISettingCollection*)SettingT_INISettingCollection_InitCollection();  // src: GUESS (low) manager fetched from global getter
@@ -118,7 +118,7 @@ SettingT* SettingT::DeletingDtor_INISettingCollection(char freeMemory /* src: GU
 
 // sub_14019ed00  name: SettingT<INIPrefSettingCollection>::`scalar deleting destructor'  // src: LE_MAP (??_G?$SettingT@VINIPrefSettingCollection@@@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$SettingT@VINIPrefSettingCollection@@)
 // SettingT<INIPrefSettingCollection> scalar deleting destructor
-void* SettingT::DeletingDtor_INIPrefSettingCollection(char flags /* src: GUESS (medium) */) {
+void* SettingT::DeletingDtor_INIPrefSettingCollection(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14019ed00);
     Setting* self /* src: GUESS (high) */ = (Setting*)this;
     *(char**)self = SettingT_INIPrefSettingCollection_vftable;

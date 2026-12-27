@@ -30,7 +30,7 @@ struct SeenData {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void* SaveDataEndian(BGSSaveGameBuffer* apSaveGameBuffer /* name src: FO4_PDB */);       // sub_140666820
-    SKD_METHOD SeenData* DeletingDtor(char freeFlags /* src: GUESS (medium) */);       // sub_140666b40
+    SKD_METHOD SeenData* DeletingDtor(unsigned int freeFlags /* src: GUESS (medium) */);       // sub_140666b40
     SKD_METHOD bool UpdateSeenData(float* aCoord /* name src: FO4_PDB */, float* aSeenStart /* name src: FO4_PDB */); // sub_140666480
     SKD_METHOD bool IsSeenBitTrue(unsigned int col /* src: GUESS (medium) */, unsigned int row /* src: GUESS (medium) */); // sub_140666370
     static SKD_METHOD unsigned long long ShiftCoordToSeenPos(void* pos__p); // sub_140666610

@@ -1644,7 +1644,7 @@ void BSLightingShaderProperty::DoClearRenderPasses() {
 
 // sub_14151d350  name: BSLightingShaderProperty::~BSLightingShaderProperty  // src: COMMONLIB (vtable slot 0x0: ~BSLightingShaderProperty() override)
 // BSLightingShaderProperty scalar deleting destructor body (sub_14151d350).
-void* BSLightingShaderProperty::DeletingDtor(char freeFlag /* src: GUESS (medium) */) {
+void* BSLightingShaderProperty::DeletingDtor(unsigned int freeFlag /* src: GUESS (medium) */) {
     SKD_FN(14151d350);
     // Byte view of the object; offsets below are used directly.
     BSLightingShaderProperty* base = this;  // src: GUESS (medium)

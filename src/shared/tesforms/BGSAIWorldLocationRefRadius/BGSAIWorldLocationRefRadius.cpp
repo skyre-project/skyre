@@ -607,7 +607,7 @@ void BGSAIWorldLocationRefRadius::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer /
 }
 
 // sub_140449750  name: BGSAIWorldLocationRefRadius::~BGSAIWorldLocationRefRadius  // src: GUESS (confidence: medium) (vtable store, bit 0 frees 0x20-byte object)
-BGSAIWorldLocationRefRadius* BGSAIWorldLocationRefRadius::DeletingDtor(char flags /* src: GUESS (medium) */) {
+BGSAIWorldLocationRefRadius* BGSAIWorldLocationRefRadius::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140449750);
     // Reset vtable to the base class, then free the object if bit 0 (delete flag) is set.
     (*(void**)this) = IAIWorldLocation_vftable;

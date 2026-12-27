@@ -25,7 +25,7 @@ struct IVisitProcedures {
     // flat union member was: const IVisitProcedures_vtbl* vtbl;            // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD IVisitProcedures* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_1403405f0
+    SKD_METHOD IVisitProcedures* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1403405f0
 };
 
 static_assert(sizeof(IVisitProcedures) == 0x8, "IVisitProcedures layout");

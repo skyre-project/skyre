@@ -586,7 +586,7 @@ void BGSLoadGameBuffer::LoadDataEndian(void* dst, unsigned n) {
 
 // sub_140638010  name: BGSLoadGameBuffer::`scalar deleting destructor'  // src: FO4_PDB (BGSLoadGameBuffer::`scalar deleting destructor', vtable sim 0.71)
 // BGSLoadGameBuffer deleting-dtor style: reset vtable, free owned buffer, optional delete (size 0x28).
-BGSLoadGameBuffer* BGSLoadGameBuffer::DeletingDtor(char flags /* src: GUESS (medium) */) {
+BGSLoadGameBuffer* BGSLoadGameBuffer::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140638010);
     try {
         (*(void**)this) = BGSLoadGameBuffer_vftable;

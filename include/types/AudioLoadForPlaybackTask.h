@@ -47,7 +47,7 @@ struct AudioLoadForPlaybackTask : public _A0x207ffa87__AudioLoadTask {
     // ---- class methods (classhdr.py) ----
     __declspec(noinline) __int64 Execute();                       // sub_140cd0e00
     SKD_METHOD unsigned long long Cancel();             // sub_140cd0e70
-    SKD_METHOD AudioLoadForPlaybackTask* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_140cd2a20
+    SKD_METHOD AudioLoadForPlaybackTask* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140cd2a20
 };
 
 static_assert(sizeof(AudioLoadForPlaybackTask) == 0x40, "AudioLoadForPlaybackTask layout");

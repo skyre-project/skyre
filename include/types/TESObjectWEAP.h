@@ -203,7 +203,7 @@ struct TESObjectWEAP : public TESBoundObject, public TESFullName, public TESMode
     SKD_METHOD unsigned GetEquipType();                 // sub_14028c260
     SKD_METHOD long long GetFireNode(TESObjectREFR* table /* src: GUESS (medium) */); // sub_14028c2c0
     SKD_METHOD void QueueModelsImpl(Opaque_14028d7f0_payload__p* payload__p /* src: GUESS (low) */, unsigned flags /* src: GUESS (low) */, QueuedFile* ctx /* src: GUESS (low) */);  // sub_14028d7f0
-    SKD_METHOD TESObjectWEAP* DeletingDtor(char flags);       // sub_14028e500
+    SKD_METHOD TESObjectWEAP* DeletingDtor(unsigned int flags);       // sub_14028e500
     SKD_METHOD void SetLazyBlockFloat(float value /* src: GUESS (low) */); // sub_14028bb50
     SKD_METHOD void* GetOrCreateSubRecord(char flag /* src: GUESS (medium) */); // sub_14028bc20
     SKD_METHOD void SetLazyFloatBlockValue(float value /* src: GUESS (low) */); // sub_14028bcb0

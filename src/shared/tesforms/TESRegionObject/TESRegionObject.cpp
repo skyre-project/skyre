@@ -606,7 +606,7 @@ TESRegionObject* TESRegionObject::Construct_140257b20(TESRegionObject* src /* sr
 
 // sub_140258690  name: TESRegionObject::`scalar deleting destructor'  // src: FO4_PDB (TESRegionObject::`scalar deleting destructor', vtable sim 0.82)
 // TESRegionObject deleting-dtor body: reset vtables, release member at +0x40, optional sized delete.
-TESRegionObject* TESRegionObject::DeletingDtor(char flags /* src: GUESS (medium) */) {
+TESRegionObject* TESRegionObject::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140258690);
     ((void**)this)[0] = TESRegionObject_vftable;
     TESRegionObjectList* list = this->children;  // src: GUESS (high)

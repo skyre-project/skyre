@@ -176,7 +176,7 @@ loop_start:
 
 // sub_1412183b0  name: MovementMessageWarpToMultiple::~MovementMessageWarpToMultiple  // src: GUESS (confidence: high) (resets vtable, runs base dtors, conditionally frees 0x28-byte object scalar deleting dtor)
 // sub_1412183b0: MovementMessageWarpToMultiple scalar deleting dtor (vtbl set, base dtors, optional delete size 0x28)
-MovementMessageWarpToMultiple* MovementMessageWarpToMultiple::DeletingDtor(unsigned char deleteFlag /* src: GUESS (high) */) {
+MovementMessageWarpToMultiple* MovementMessageWarpToMultiple::DeletingDtor(unsigned int deleteFlag /* src: GUESS (high) */) {
     SKD_FN(1412183b0);
     void** vtblSlot = (void**)this;  // src: GUESS (high) first word is the vtable pointer
     *vtblSlot = MovementMessageWarpToMultiple_vftable;

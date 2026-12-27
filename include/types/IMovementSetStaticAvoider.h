@@ -31,7 +31,7 @@ struct IMovementSetStaticAvoider : public IMovementInterface {
     // flat union member was: const IMovementSetStaticAvoider_vtbl* vtbl;   // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD IMovementSetStaticAvoider* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_14121d330
+    SKD_METHOD IMovementSetStaticAvoider* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_14121d330
 };
 
 static_assert(sizeof(IMovementSetStaticAvoider) == 0x8, "IMovementSetStaticAvoider layout");

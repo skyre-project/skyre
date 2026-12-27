@@ -507,7 +507,7 @@ LABEL_19:
 
 // sub_1407acac0  name: PathingStreamLoadGame::`scalar deleting destructor'  // src: FO4_PDB (PathingStreamLoadGame::`scalar deleting destructor', vtable sim 0.73)
 // sub_1407acac0: scalar deleting dtor for BSPathingStreamRead (vptr set, optional free of 16 bytes)
-PathingStreamLoadGame* PathingStreamLoadGame::DeletingDtor(char flags /* src: GUESS (high) */) {
+PathingStreamLoadGame* PathingStreamLoadGame::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(1407acac0);
     *(void**)this = BSPathingStreamRead_vftable;
     if ((flags & 1) != 0)

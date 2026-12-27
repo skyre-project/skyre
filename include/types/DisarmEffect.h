@@ -66,7 +66,7 @@ struct DisarmEffect : public StaggerEffect {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void* Update();                          // sub_1405c5a60
-    SKD_METHOD DisarmEffect* DeletingDtor(char flags);       // sub_1405c5ad0
+    SKD_METHOD DisarmEffect* DeletingDtor(unsigned int flags);       // sub_1405c5ad0
     static SKD_METHOD bool CheckTarget_1405c5b10(MagicTargetRefHandle* holder /* src: GUESS (low) */); // sub_1405c5b10
     static SKD_METHOD DisarmEffect* Instantiate_1405c5b90(TESObjectREFR* ctorArg1 /* src: GUESS (low) */, MagicItem* ctorArg2 /* src: GUESS (low) */, Struct_1405baa30* ctorArg3 /* src: GUESS (low) */); // sub_1405c5b90
 };

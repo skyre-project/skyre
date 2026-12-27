@@ -59,7 +59,7 @@ struct PathingRequestFly : public PathingRequest {
     SKD_METHOD int GetTypeId();                         // sub_1404f53c0
     SKD_METHOD long long Write(char* visitor /* src: GUESS (medium) */);     // sub_1404f5440
     SKD_METHOD long long Read(long long* reader /* src: GUESS (low) */); // sub_1404f5570
-    SKD_METHOD PathingRequestFly* DeletingDtor(char flags /* src: GUESS (medium) */); // sub_1404f56c0
+    SKD_METHOD PathingRequestFly* DeletingDtor(unsigned int flags /* src: GUESS (medium) */); // sub_1404f56c0
     SKD_METHOD void* sub_1404f5320(PathingRequestFly* visitor /* src: FO4_PDB */ /* src: GUESS (low) */); // sub_1404f5320
     static SKD_METHOD unsigned int GetClassType_1404f5400(); // sub_1404f5400
 };

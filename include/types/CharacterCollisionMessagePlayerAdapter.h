@@ -31,7 +31,7 @@ struct CharacterCollisionMessagePlayerAdapter : public BSTEventSinkT<PositionPla
     // flat union member was: const CharacterCollisionMessagePlayerAdapter_vtbl* vtbl; // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD CharacterCollisionMessagePlayerAdapter* DeletingDtor(char deleteFlags /* src: GUESS (medium) */);       // sub_140650cd0
+    SKD_METHOD CharacterCollisionMessagePlayerAdapter* DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */);       // sub_140650cd0
     SKD_METHOD BSEventNotifyControl ProcessEvent_140650c70(int* mode /* src: GUESS (medium) */); // sub_140650c70
 };
 

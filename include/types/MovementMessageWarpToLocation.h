@@ -47,7 +47,7 @@ struct MovementMessageWarpToLocation : public MovementMessage {
     SKD_METHOD unsigned GetTypeId();                    // sub_141217c90
     SKD_METHOD long long Write(PathingStreamSaveGame* arStream /* name src: FO4_PDB */);     // sub_141217d10
     SKD_METHOD long long Read(void** arStream /* name src: FO4_PDB */);                // sub_141217d70
-    SKD_METHOD MovementMessageWarpToLocation* DeletingDtor(char deleteFlag /* src: GUESS (high) */);       // sub_141217df0
+    SKD_METHOD MovementMessageWarpToLocation* DeletingDtor(unsigned int deleteFlag /* src: GUESS (high) */);       // sub_141217df0
     static SKD_METHOD unsigned int GetClassType();      // sub_141217cd0
 };
 

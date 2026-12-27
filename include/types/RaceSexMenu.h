@@ -75,7 +75,7 @@ struct RaceSexMenu : public IMenu, public MenuEventHandler {
     SKD_METHOD char IsTargetValid(int* obj /* src: GUESS (medium) */); // sub_14096b0d0
     SKD_METHOD char ProcessThumbstick(ButtonEvent* event);       // sub_14096b140
     SKD_METHOD void ChangeName(const char* name /* src: GUESS (high) */); // sub_1409718d0
-    SKD_METHOD RaceSexMenu* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_140972f20
+    SKD_METHOD RaceSexMenu* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140972f20
     SKD_METHOD bool ProcessMouseMove_14096b4e0(Struct_14096b4e0* mouseEvent /* src: GUESS (medium) */); // sub_14096b4e0
     SKD_METHOD void ShowTextEntryField();               // sub_14096af50
     SKD_METHOD void** AllowHeadTracking();              // sub_14096b930

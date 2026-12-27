@@ -287,7 +287,7 @@ void TESLevCharacter::Revert(BGSLoadFormBuffer* apLoadGameBuffer /* name src: FO
 }
 
 // sub_140271940  name: TESLevCharacter::~TESLevCharacter  // src: COMMONLIB (vtable slot 0x0: ~TESLevCharacter() override)
-TESLevCharacter* TESLevCharacter::DeletingDtor(char flags /* src: GUESS (medium) */) {
+TESLevCharacter* TESLevCharacter::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140271940);
     (*(void**)this) = TESLevCharacter_vftable;
     (*(void**)&static_cast<TESLeveledList&>(*this)) = TESLevCharacter_vftable_TESLeveledList;

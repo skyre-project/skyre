@@ -535,7 +535,7 @@ L17:
 }
 
 // sub_1404f0050  name: NavMeshSearchLOS::`scalar deleting destructor'  // src: LE_MAP (??_GNavMeshSearchLOS@@UAEPAXI@Z, matched by vtable slot 0x0 of NavMeshSearchLOS)
-NavMeshSearchLOS* NavMeshSearchLOS::DeletingDtor(char freeFlags /* src: GUESS (medium) */) {
+NavMeshSearchLOS* NavMeshSearchLOS::DeletingDtor(unsigned int freeFlags /* src: GUESS (medium) */) {
     SKD_FN(1404f0050);
     // reset vtable to base before releasing members
     (*(void**)(this)) = NavMeshSearchLOS_vftable;

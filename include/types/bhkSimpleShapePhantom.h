@@ -113,7 +113,7 @@ struct bhkSimpleShapePhantom : public bhkShapePhantom {
     // flat union member was: const bhkSimpleShapePhantom_vtbl* vtbl;       // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD bhkSimpleShapePhantom* DeletingDtor(char flag);       // sub_1402f95e0
+    SKD_METHOD bhkSimpleShapePhantom* DeletingDtor(unsigned int flag);       // sub_1402f95e0
     SKD_METHOD void Destruct();                         // sub_141087820
     SKD_METHOD bhkSerializable* GetOrCreateSerializable(bool* wasNull /* src: GUESS (medium) */); // sub_141087ba0
     SKD_METHOD void ReleaseSerializable(char freeData /* src: GUESS (medium) */); // sub_141087cc0

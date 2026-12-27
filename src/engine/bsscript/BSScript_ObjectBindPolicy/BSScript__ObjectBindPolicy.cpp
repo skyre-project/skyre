@@ -724,7 +724,7 @@ void BSScript__ObjectBindPolicy::sub_1409bbfc0(void* dst /* src: GUESS (low) */,
 
 // sub_1409f0a60  name: BSScript::ObjectBindPolicy::~ObjectBindPolicy  // src: GUESS (confidence: medium) (calls Teardown, then frees 0x50 bytes when flag bit 0 is set)
 // sub_1409f0a60: call sub_141488250((BSScript__ObjectBindPolicy*)this); if (flags & 1) sub_1415a743c(this, 0x50); return this.
-BSScript__ObjectBindPolicy* BSScript__ObjectBindPolicy::Destruct_1409f0a60(char flags /* src: GUESS (high) */) {
+BSScript__ObjectBindPolicy* BSScript__ObjectBindPolicy::Destruct_1409f0a60(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(1409f0a60);
     this->Teardown();
     // bit 0 requests freeing the object's storage (0x50 bytes)

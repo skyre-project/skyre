@@ -197,7 +197,7 @@ long long BGSProcedureUseIdleMarker::Process(void** arContext /* name src: FO4_P
 
 // sub_14048ebf0  name: BGSProcedureUseIdleMarker::`scalar deleting destructor'  // src: LE_MAP (??_GBGSProcedureUseIdleMarker@@UAEPAXI@Z, matched by vtable slot 0x0 of BGSProcedureUseIdleMarker)
 // sub_14048ebf0: BGSProcedureUseIdleMarker scalar deleting dtor (vptr store, base dtor, optional sized delete 0x38)
-BGSProcedureUseIdleMarker* BGSProcedureUseIdleMarker::DeletingDtor(char deleteFlags /* src: GUESS (medium) */) {
+BGSProcedureUseIdleMarker* BGSProcedureUseIdleMarker::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(14048ebf0);
     *((void**)this) = BGSProcedureUseIdleMarker_vftable;
     this->Destruct();

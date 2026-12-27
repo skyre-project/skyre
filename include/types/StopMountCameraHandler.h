@@ -31,7 +31,7 @@ struct StopMountCameraHandler : public IHandlerFunctor {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD char executeHandler(Actor* obj /* src: GUESS (high) */); // sub_1407ce260
-    SKD_METHOD StopMountCameraHandler* DeletingDtor(char freeMemory /* src: GUESS (high) */);       // sub_1407d46f0
+    SKD_METHOD StopMountCameraHandler* DeletingDtor(unsigned int freeMemory /* src: GUESS (high) */);       // sub_1407d46f0
 };
 
 static_assert(sizeof(StopMountCameraHandler) == 0x10, "StopMountCameraHandler layout");

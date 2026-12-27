@@ -61,7 +61,7 @@ void QueuedAnimationObject::UpdateTimestamp() {
 }
 
 // sub_14019bfd0  name: QueuedAnimationObject::`scalar deleting destructor'  // src: LE_MAP (??_GQueuedAnimationObject@@UAEPAXI@Z, matched by vtable slot 0x0 of QueuedAnimationObject)
-QueuedAnimationObject* QueuedAnimationObject::DeletingDtor(unsigned char flags /* src: GUESS (medium) */) {
+QueuedAnimationObject* QueuedAnimationObject::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14019bfd0);
     *(void**)this = TESModelDB_TESQueuedHandles_vftable;
     this->__vftable_BSResource__IEntryDB__PostFlushNotify_ = TESModelDB_TESQueuedHandles_vftable_BSResource_IEntryDB_PostFlushNotify;

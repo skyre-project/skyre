@@ -271,7 +271,7 @@ TESWeather* TESClimate::MakeDefault() {
 
 // sub_1402a5e70  name: TESClimate::~TESClimate  // src: COMMONLIB (vtable slot 0x0: ~TESClimate() override)
 // sub_1402a5e70: TESClimate scalar deleting dtor (vptr store, member teardown, optional free of 0x80 bytes)
-TESClimate* TESClimate::DeletingDtor(char flags /* src: GUESS (medium) */) {
+TESClimate* TESClimate::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1402a5e70);
     // store vptr first; member teardown below runs against the TESClimate layout
     *(void**)this = TESClimate_vftable;

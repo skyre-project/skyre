@@ -146,7 +146,7 @@ NiColorExtraData* NiColorExtraData::Construct_140f10bf0(unsigned long long* rgb 
 }
 
 // sub_140f10d50  name: NiColorExtraData::`scalar deleting destructor'  // src: LE_MAP (??_GNiColorExtraData@@UAEPAXI@Z, matched by vtable slot 0x0 of NiColorExtraData; was: NiColorExtraData::~NiColorExtraData (src: FNV_XBOX_PDB))
-NiColorExtraData* NiColorExtraData::DeletingDtor(char freeMemory /* src: GUESS (medium) */) {
+NiColorExtraData* NiColorExtraData::DeletingDtor(unsigned int freeMemory /* src: GUESS (medium) */) {
     SKD_FN(140f10d50);
     (*(void**)this) = NiColorExtraData_vftable;
     this->Destruct_140ef9b00();

@@ -88,7 +88,7 @@ struct CombatInventoryItemMagic : public CombatInventoryItem {
     SKD_METHOD float CalculateScore(CombatController* apCombatController /* name src: FO4_PDB */);           // sub_14082e980
     SKD_METHOD unsigned int CheckBusy(CombatController* apCombatController /* name src: FO4_PDB */);           // sub_14082ec80
     SKD_METHOD long long LoadGame_14082ee90(BGSLoadGameBuffer* buf /* src: GUESS (medium) */); // sub_14082ee90
-    SKD_METHOD CombatInventoryItemMagic* DeletingDtor(char flags /* src: GUESS (high) */);       // sub_14082fa90
+    SKD_METHOD CombatInventoryItemMagic* DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_14082fa90
     static SKD_METHOD float CalculateScore_14082e9f0(Struct_14082d3c0* self /* src: GUESS (medium) */, MagicItem* ctx /* src: GUESS (low) */, unsigned int flags /* src: GUESS (low) */); // sub_14082e9f0
     static SKD_METHOD float CalculateScore_14082eaf0(CombatController* config /* src: GUESS (medium) */, MagicItem* owner /* src: GUESS (low) */, int index /* src: GUESS (medium) */, float threshold /* src: GUESS (medium) */); // sub_14082eaf0
     static SKD_METHOD float CalculateScoreMult(CombatController* combatController, MagicItem* magicItem, int multiplierIndex /* src: GUESS (medium) */, float value /* src: GUESS (low) */); // sub_14082ec10

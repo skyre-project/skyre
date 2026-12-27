@@ -2254,7 +2254,7 @@ void BSNavmesh::CompactEdgeRecords() {
 
 // sub_1411e99f0  name: BSNavmesh::~BSNavmesh  // src: COMMONLIB (vtable slot 0x0: virtual ~BSNavmesh())
 // Calls sub_1411debe0(a1); if (a2 & 1) sub_1415a743c(a1, 0x118); returns a1.
-BSNavmesh* BSNavmesh::DeletingDtor(char a2) {
+BSNavmesh* BSNavmesh::DeletingDtor(unsigned int a2) {
     SKD_FN(1411e99f0);
     this->Destruct();
     if ((a2 & 1) != 0)

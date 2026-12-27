@@ -125,7 +125,7 @@ struct NiFloatInterpController : public NiSingleInterpController {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD NiFloatInterpController* Construct();           // sub_140f980c0
-    SKD_METHOD NiFloatInterpController* DeletingDtor(char freeFlag /* src: GUESS (medium) */);       // sub_140f98100
+    SKD_METHOD NiFloatInterpController* DeletingDtor(unsigned int freeFlag /* src: GUESS (medium) */);       // sub_140f98100
     SKD_METHOD long long CopyMembers_140f97ed0(void* b, void* c); // sub_140f97ed0
 };
 

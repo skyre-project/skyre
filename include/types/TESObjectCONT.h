@@ -151,7 +151,7 @@ struct TESObjectCONT : public TESBoundAnimObject, public TESContainer, public TE
     // ---- class methods (classhdr.py) ----
     SKD_METHOD unsigned int InitItemImpl_140281a30();   // sub_140281a30
     SKD_METHOD int GetActivateText(TESObjectREFR* activator /* src: GUESS (high) */, void** labelSink /* src: GUESS (medium) output sink for "%s\n%s" */);           // sub_140281ed0
-    SKD_METHOD TESObjectCONT* DeletingDtor_140282370(char freeFlag /* src: GUESS (medium) */); // sub_140282370
+    SKD_METHOD TESObjectCONT* DeletingDtor_140282370(unsigned int freeFlag /* src: GUESS (medium) */); // sub_140282370
     SKD_METHOD TESObjectCONT* Destruct();               // sub_140281450
     SKD_METHOD bool CanActivate(TESObjectREFR* refr /* src: GUESS (high) */, Actor* actor /* src: GUESS (high) */, char testKey /* src: GUESS (medium) */); // sub_140281b00
     SKD_METHOD TESObjectCONT* DeletingDtor_140282354(char a2); // sub_140282354

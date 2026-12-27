@@ -133,7 +133,7 @@ struct NiProperty {
     uint32_t pad2C;                           // 2C  std::uint32_t
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD NiProperty* DeletingDtor(char flag);       // sub_14020b410
+    SKD_METHOD NiProperty* DeletingDtor(unsigned int flag);       // sub_14020b410
     SKD_METHOD void CopyMembers(void* b, void* c);      // sub_140ef2650
 };
 

@@ -50,7 +50,7 @@ struct BSImagespaceShaderWaterDisplacementRainRipple : public BSImagespaceShader
     // flat union member was: const BSImagespaceShaderWaterDisplacementRainRipple_vtbl* vtbl; // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BSImagespaceShaderWaterDisplacementRainRipple* DeletingDtor(char flags /* src: GUESS (high) */); // sub_141509910
+    SKD_METHOD BSImagespaceShaderWaterDisplacementRainRipple* DeletingDtor(unsigned int flags /* src: GUESS (high) */); // sub_141509910
 };
 
 static_assert(sizeof(BSImagespaceShaderWaterDisplacementRainRipple) == 0x1A8, "BSImagespaceShaderWaterDisplacementRainRipple layout");

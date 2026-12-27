@@ -63,7 +63,7 @@ BGSQueuedGrassModelHandles* BGSQueuedGrassModelHandles::Construct(unsigned long 
 
 // sub_14020b2b0  name: BGSQueuedGrassModelHandles::`scalar deleting destructor'  // src: LE_MAP (??_GBGSQueuedGrassModelHandles@@UAEPAXI@Z, matched by vtable slot 0x0 of BGSQueuedGrassModelHandles)
 // sub_14020b2b0: init sub-objects at +0x58 and +0x38, call sub_140fc79a0, optionally call sized free thunk (0x88), return this.
-long long BGSQueuedGrassModelHandles::DeletingDtor(char freeFlag /* src: GUESS (medium) */) {
+long long BGSQueuedGrassModelHandles::DeletingDtor(unsigned int freeFlag /* src: GUESS (medium) */) {
     SKD_FN(14020b2b0);
     QueuedFile* self = (QueuedFile*)this;  // src: GUESS (high)
     // Clear the small array at +0x58 (BSTSmallArray::Clear).

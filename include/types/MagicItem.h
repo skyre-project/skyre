@@ -211,7 +211,7 @@ struct MagicItem : public TESBoundObject, public TESFullName, public BGSKeywordF
     SKD_METHOD bool HasKeyword_140151aa0(BGSKeyword* keyword /* src: GUESS (high) */); // sub_140151aa0
     SKD_METHOD unsigned int GetLongestDuration();       // sub_140151b40
     SKD_METHOD void Traverse(MagicItemDataCollector* visitor /* src: GUESS (low) */); // sub_140151d10
-    SKD_METHOD MagicItem* DeletingDtor(char a2 /* src: GUESS (high) free-self flag bit 0 */);       // sub_140152660
+    SKD_METHOD MagicItem* DeletingDtor(unsigned int a2 /* src: GUESS (high) free-self flag bit 0 */);       // sub_140152660
     SKD_METHOD int AddToActorIfSkillThresholdMet();     // sub_140764a30
     SKD_METHOD bool CanCastUnderwater();                      // sub_1401502e0
     SKD_METHOD void LoadEffectItemList(TESFile* file /* src: GUESS (medium) */, void* ctx__p); // sub_140150880

@@ -72,7 +72,7 @@ struct BGSProcedureFind : public BGSProcedureTyped {
     SKD_METHOD long long InitActorLocation(Struct_1404682f0* argBlock /* src: GUESS (low) (argument block passed through to vtable calls) */);    // sub_1404682f0
     SKD_METHOD long long InitActorAnimPose(Struct_140468360* arContext /* name src: FO4_PDB */); // sub_140468360
     SKD_METHOD void Process(char*** arContext /* name src: FO4_PDB */);        // sub_1404683b0
-    SKD_METHOD BGSProcedureFind* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_140469550
+    SKD_METHOD BGSProcedureFind* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140469550
 };
 
 static_assert(sizeof(BGSProcedureFind) == 0x38, "BGSProcedureFind layout");

@@ -24,7 +24,7 @@ void** ExtraRaceData::Destruct() {
 
 // sub_14018f7e0  name: ExtraRaceData::~ExtraRaceData  // src: COMMONLIB (vtable slot 0x0: ~ExtraRaceData() override)
 // ExtraRaceData scalar deleting dtor: sets vptrs, releases +0x10 refcounted obj, optional free(this, 0x18)
-void* ExtraRaceData::DeletingDtor(char deleteFlags /* src: GUESS (high) */) {
+void* ExtraRaceData::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(14018f7e0);
     ExtraRaceData* base = this;  // src: GUESS (low)
     *(void**)base = ExtraRaceData_vftable;

@@ -283,7 +283,7 @@ struct BSScript__Internal__VirtualMachine : public BSScript__IVirtualMachine, pu
     SKD_METHOD unsigned int CreateCodeTasklet(char* src /* src: GUESS (low) */, void** outPtr /* src: GUESS (medium) */); // sub_1414b8eb0
     SKD_METHOD void PurgeUnreferencedHandles();         // sub_1414b8fa0
     SKD_METHOD void ProcessPendingEvents(void* ctx /* src: GUESS (low) */); // sub_1414bb1c0
-    SKD_METHOD BSScript__Internal__VirtualMachine* Destruct_1414c8ab0(char flags /* src: GUESS (medium) */); // sub_1414c8ab0
+    SKD_METHOD BSScript__Internal__VirtualMachine* Destruct_1414c8ab0(unsigned int flags /* src: GUESS (medium) */); // sub_1414c8ab0
     SKD_METHOD unsigned sub_1414cd4a0(BSScript__CompiledScriptLoader* arg /* src: GUESS (low) */); // sub_1414cd4a0
     SKD_METHOD void CalculateFullReloadList_1414b1a80(char* a2__p, char* a3); // sub_1414b1a80
     SKD_METHOD unsigned int SetPropertyValue_1414b2de0(unsigned long long* objVar /* src: GUESS (medium) */, const char* propName /* src: GUESS (medium) */, unsigned long long* valueIn /* src: GUESS (medium) */); // sub_1414b2de0

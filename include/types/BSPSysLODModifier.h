@@ -108,7 +108,7 @@ struct BSPSysLODModifier : public NiPSysModifier {
     SKD_METHOD BSPSysLODModifier* Construct_14157e1e0(const char* name /* src: GUESS (medium) */, float value30 /* src: GUESS (low) */, float value34 /* src: GUESS (low) */, float value38 /* src: GUESS (low) */, float value3C /* src: GUESS (low) */); // sub_14157e1e0
     SKD_METHOD unsigned int Update();                   // sub_14157e280
     SKD_METHOD BSPSysLODModifier* Construct_14157e330(); // sub_14157e330
-    SKD_METHOD BSPSysLODModifier* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_14157e440
+    SKD_METHOD BSPSysLODModifier* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_14157e440
     SKD_METHOD void CopyMembers_14157de20(BSPSysLODModifier* pkDest /* name src: FO4_PDB */, NiCloningProcess* kCloning /* name src: FO4_PDB */); // sub_14157de20
     static SKD_METHOD void* CreateObject();             // sub_14157e110
     static SKD_METHOD BSPSysLODModifier* Create();      // sub_14157e380

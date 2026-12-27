@@ -8,7 +8,7 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 
 // sub_14017cca0  name: ExtraHeadingTarget::~ExtraHeadingTarget  // src: COMMONLIB (vtable slot 0x0: ~ExtraHeadingTarget() override)
 // BSExtraData scalar deleting dtor: set vptr, free self (size 0x18) if flag bit 0 set, return this.
-ExtraHeadingTarget* ExtraHeadingTarget::DeletingDtor(char flags /* src: GUESS (medium) */) {
+ExtraHeadingTarget* ExtraHeadingTarget::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14017cca0);
     *((void**)this) = BSExtraData_vftable;
     // bit 0 of flags selects the scalar delete (size 0x18)

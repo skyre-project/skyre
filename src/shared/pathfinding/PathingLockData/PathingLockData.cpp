@@ -331,7 +331,7 @@ long long PathingLockData::Read(PathingStreamLoadGame* reader /* src: GUESS (low
 }
 
 // sub_1404e2d10  name: PathingLockData::`scalar deleting destructor'  // src: LE_MAP (??_GPathingLockData@@UAEPAXI@Z, matched by vtable slot 0x0 of PathingLockData)
-void* PathingLockData::DeletingDtor(char flags /* src: GUESS (medium) */) {
+void* PathingLockData::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1404e2d10);
     // byte-offset view of this; pointer arithmetic below is in bytes
     PathingLockData* base = this;  // src: GUESS (low)

@@ -59,7 +59,7 @@ void* Likes::Construct(void* param_2) {
 }
 
 // sub_140119470  name: Likes::~Likes  // src: GUESS (confidence: high) (slot 0 of Likes vtable; calls Destruct body then frees 0x68-byte self when flag&1)
-long long Likes::DeletingDtor(char flag) {
+long long Likes::DeletingDtor(unsigned int flag) {
     SKD_FN(140119470);
   this->Destruct();
   if ((flag & 1) != 0)

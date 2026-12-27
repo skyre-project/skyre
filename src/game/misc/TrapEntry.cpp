@@ -43,7 +43,7 @@ long long TrapEntry::Run(long long context /* src: GUESS (low) */) {
 
 // sub_1404089f0  name: TrapEntry::`scalar deleting destructor'  // src: LE_MAP (??_GTrapEntry@@UAEPAXI@Z, matched by vtable slot 0x0 of TrapEntry)
 // sub_1404089f0: scalar deleting destructor (base dtor, then sized delete if flags&1), returns this.
-TrapEntry* TrapEntry::DeletingDtor(unsigned char flags /* src: GUESS (high) */) {
+TrapEntry* TrapEntry::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(1404089f0);
     this->Destruct();
     if ((flags & 1) != 0)

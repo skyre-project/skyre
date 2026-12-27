@@ -58,7 +58,7 @@ struct CustomActorPackageData : public ActorPackageData {
     SKD_METHOD char InitLoadGame(Struct_1407b8ac0* apCustomLoadGameBuffer /* name src: FO4_PDB */);      // sub_1407b8ac0
     SKD_METHOD void ResetPackData(TESPackage* apPack /* name src: FO4_PDB */);  // sub_1407b8bd0
     SKD_METHOD void ProcessPendingEntry();              // sub_1407b8c30
-    SKD_METHOD CustomActorPackageData* DeletingDtor(char freeFlag /* src: GUESS (medium) */);       // sub_1407b8cb0
+    SKD_METHOD CustomActorPackageData* DeletingDtor(unsigned int freeFlag /* src: GUESS (medium) */);       // sub_1407b8cb0
     SKD_METHOD IProcedureTreeExecState* GetProcedureExecState_1407b8c10(); // sub_1407b8c10
     SKD_METHOD void SetProcedureExecState_1407b8c20(unsigned long long b); // sub_1407b8c20
 };

@@ -23,7 +23,7 @@ extern "C" void EmptyFunction_824a0(void*, unsigned int);  // 1410824a0
 
 // sub_141069a10  name: bhkCollisionBox::~bhkCollisionBox  // src: FNV_XBOX_PDB (vtable slot 0x0 of bhkCollisionBox, by order between named slots)
 // sub_141069a10: flag-driven dispatch on a1 (pre-call sub_1410c92b0, then sub_141177a80 / sub_140cde810+sub_140cde6a0), returns a1
-bhkCollisionBox* bhkCollisionBox::DeletingDtor(char flags) {
+bhkCollisionBox* bhkCollisionBox::DeletingDtor(unsigned int flags) {
     SKD_FN(141069a10);
     try {
         bhkCollisionBox_dtor_c92b0(this);

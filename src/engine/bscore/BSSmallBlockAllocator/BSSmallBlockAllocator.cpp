@@ -205,7 +205,7 @@ void BSSmallBlockAllocator::DeallocateAlignImpl(void* slot__p /* src: GUESS (hig
 // sub_140ceb0c0 -- BSSmallBlockAllocator scalar deleting destructor: release the page arena
 // (+0x1238), delete the critical section (+0x1208), destroy the 64 buckets (0x48 each at +8),
 // run the base destructor, free the 0x1268-byte object when flags&1.
-BSSmallBlockAllocator* BSSmallBlockAllocator::DeletingDtor(char flags) {
+BSSmallBlockAllocator* BSSmallBlockAllocator::DeletingDtor(unsigned int flags) {
     SKD_FN(140ceb0c0);
   (*(void**)this) = vtbl_141a22910;
   {

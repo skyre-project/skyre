@@ -134,7 +134,7 @@ unsigned long long BGSPackageDataBool::LoadGame(BGSLoadGameBuffer* buffer /* src
 }
 
 // sub_14044e660  name: BGSPackageDataBool::~BGSPackageDataBool  // src: COMMONLIB (vtable slot 0x0: ~BGSPackageDataBool() override)
-BGSPackageDataBool* BGSPackageDataBool::DeletingDtor(char freeFlag /* src: GUESS (medium) */) {
+BGSPackageDataBool* BGSPackageDataBool::DeletingDtor(unsigned int freeFlag /* src: GUESS (medium) */) {
     SKD_FN(14044e660);
     *(unsigned long long*)(&this->nameAndValue) &= 0xFFFFFFFFFFFFFFFCULL;
     (*(void**)this) = BGSNamedPackageData_IPackageData_vftable;

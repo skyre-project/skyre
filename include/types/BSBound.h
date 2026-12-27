@@ -96,7 +96,7 @@ struct BSBound : public NiExtraData {
     clib::NiPoint3 extents;                   // 24  NiPoint3
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BSBound* DeletingDtor(unsigned char flags);       // sub_140ff1b50
+    SKD_METHOD BSBound* DeletingDtor(unsigned int flags);       // sub_140ff1b50
     SKD_METHOD BSBound* Construct();                    // sub_141068bf0
     SKD_METHOD unsigned long long CopyMembers(int* pDest /* name src: FO4_PDB */, ptrdiff_t arCloneData /* name src: FO4_PDB */); // sub_140ff1770
     static SKD_METHOD BSBound* Create();                // sub_140ff1900

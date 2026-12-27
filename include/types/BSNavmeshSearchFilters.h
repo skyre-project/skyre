@@ -57,7 +57,7 @@ struct BSNavmeshSearchFilters : public INavmeshSearchFilterSet {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BSNavmeshSearchFilters* Construct(BSPathingRequest* request /* src: GUESS (high) */, void* navmesh /* src: GUESS (medium) */, void* userData /* src: GUESS (low) */);           // sub_1411fee00
     SKD_METHOD unsigned char CanCrossEdge(char* arTraversalData /* name src: FO4_PDB */, float* arfInOutCost /* name src: FO4_PDB */);   // sub_1411ff100
-    SKD_METHOD long long DeletingDtor(char freeMemory /* src: GUESS (high) */);       // sub_1411ff560
+    SKD_METHOD long long DeletingDtor(unsigned int freeMemory /* src: GUESS (high) */);       // sub_1411ff560
     SKD_METHOD void Destruct_1404ee600();               // sub_1404ee600
 };
 

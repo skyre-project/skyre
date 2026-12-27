@@ -54,7 +54,7 @@ bool MoviePlayer::CheckContinuePlaying() {
 
 // sub_1411b3700  name: MoviePlayer::~MoviePlayer  // src: COMMONLIB (vtable slot 0x0: virtual ~MoviePlayer())
 // MoviePlayer::~MoviePlayer (deleting variant): vtable reset, drain loop, CloseHandle, optional delete(this, 0x58).
-MoviePlayer* MoviePlayer::DeletingDtor(char flags /* src: GUESS (medium) */) {
+MoviePlayer* MoviePlayer::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1411b3700);
     (*(void**)this) = MoviePlayer_vftable;
     // Drain the Bink movie queue before releasing the semaphore handle.

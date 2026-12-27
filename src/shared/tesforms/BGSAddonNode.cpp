@@ -186,7 +186,7 @@ void BGSAddonNode::AddMasterParticleSystemToManager(BSValueNode* extra /* src: G
 
 // sub_14025c0e0  name: BGSAddonNode::~BGSAddonNode  // src: COMMONLIB (vtable slot 0x0: ~BGSAddonNode() override)
 // BGSAddonNode deleting-style destructor: resets vptrs, unregisters, runs base dtors, optionally frees (flag&1).
-BGSAddonNode* BGSAddonNode::DeletingDtor(char flags /* src: GUESS (medium) */) {
+BGSAddonNode* BGSAddonNode::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14025c0e0);
     try {
         *((void**)this) = BGSAddonNode_vftable;

@@ -728,7 +728,7 @@ char Inventory3DManager::ProcessMouseMove(Struct_14093e620* mouseDelta /* src: G
 }
 
 // sub_14093f730  name: Inventory3DManager::~Inventory3DManager  // src: COMMONLIB (vtable slot 0x0: ~Inventory3DManager() override)
-Inventory3DManager* Inventory3DManager::DeletingDtor(char deleteFlag /* src: GUESS (high) */) {
+Inventory3DManager* Inventory3DManager::DeletingDtor(unsigned int deleteFlag /* src: GUESS (high) */) {
     SKD_FN(14093f730);
     Inventory3DManager* self /* src: GUESS (high) */ = this;
     *(void**)self = Inventory3DManager_vftable;

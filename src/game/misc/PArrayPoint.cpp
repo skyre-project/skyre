@@ -18,7 +18,7 @@ extern "C" void* NiExtraData_SetName(NiExtraData* a, void*);
 
 // sub_140fe1c40  name: PArrayPoint::`scalar deleting destructor'  // src: LE_MAP (??_GPArrayPoint@@UAEPAXI@Z, API3 amb_w1 Haiku 5.5 pick c1 (vtinherit, matcher candidates, single-name LE address; class precision on held-out truth 588/588 with truth among candidates, 625/625 counting CommonLib-vs-LE naming differences); was: PArrayPoint::~PArrayPoint (src: FNV_XBOX_PDB))
 // Conditional scalar-delete helper: runs sub_140ef9b00(this), frees this (size 0x18) if flag bit 0 set, returns this.
-PArrayPoint* PArrayPoint::DeletingDtor(char flags /* src: GUESS (medium) */) {
+PArrayPoint* PArrayPoint::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140fe1c40);
     this->Destruct_140ef9b00();
     if ((flags & 1) != 0)

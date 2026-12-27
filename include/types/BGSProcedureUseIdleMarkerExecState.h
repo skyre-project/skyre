@@ -59,7 +59,7 @@ struct BGSProcedureUseIdleMarkerExecState : public BGSTypedItem {
     SKD_METHOD void LoadGame(BGSLoadGameBuffer* reader /* src: GUESS (medium) */); // sub_14048db30
     SKD_METHOD void ProcessHigh(char*** ctx /* src: GUESS (low) */); // sub_14048dcf0
     SKD_METHOD void ProcessLow(char*** a2);             // sub_14048dfa0
-    SKD_METHOD BGSProcedureUseIdleMarkerExecState* DeletingDtor(char flags /* src: GUESS (high) */);       // sub_14048ec30
+    SKD_METHOD BGSProcedureUseIdleMarkerExecState* DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_14048ec30
     SKD_METHOD unsigned long long Init(int* ahTarget /* name src: FO4_PDB */, bool abSkipMovement /* name src: FO4_PDB */); // sub_14048d880
     SKD_METHOD void** Destruct();                       // sub_14048d8e0
     SKD_METHOD unsigned StartMoving(char*** actorHandle /* src: GUESS (low) */);              // sub_14048e260

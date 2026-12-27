@@ -75,7 +75,7 @@ long long MovementMessageMovementTypeChange::Read(long long a2) {
 
 // sub_1407a7570  name: MovementMessageMovementTypeChange::`scalar deleting destructor'  // src: LE_MAP (??_GMovementMessageMovementTypeChange@@UAEPAXI@Z, matched by vtable slot 0x0 of MovementMessageMovementTypeChange)
 // MovementMessageMovementTypeChange scalar deleting dtor (sub_1407a7570): vtbl set, member/base teardown, optional sized free.
-MovementMessageMovementTypeChange* MovementMessageMovementTypeChange::DeletingDtor(char flags /* src: GUESS (medium) */) {
+MovementMessageMovementTypeChange* MovementMessageMovementTypeChange::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1407a7570);
     (*(void**)this) = MovementMessageMovementTypeChange_vftable;
     BSFixedString_Release(&this->newTypeName);

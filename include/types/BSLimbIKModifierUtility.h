@@ -42,7 +42,7 @@ struct BSLimbIKModifierUtility : public BSILimbIKModifierSingleton, public BSTSi
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BSLimbIKModifierUtility* Construct();         // sub_140552760
     SKD_METHOD bool* ConstructPickCacheImpl(bool* outSuccess /* src: GUESS (medium) */, char** outHandle /* src: GUESS (high) */, void** actorHandle /* src: GUESS (low) */, Opaque_1405527d0_inMin__p* inMin__p, Opaque_1405527d0_inMax__p* inMax__p); // sub_1405527d0
-    SKD_METHOD BSLimbIKModifierUtility* DeletingDtor(char flags /* src: GUESS (medium) */); // sub_140552da0
+    SKD_METHOD BSLimbIKModifierUtility* DeletingDtor(unsigned int flags /* src: GUESS (medium) */); // sub_140552da0
     SKD_METHOD bool* CastRayImpl(bool* hitResult /* src: GUESS (medium) */, BSLimbIKModifierUtilityCastInfo* query /* src: GUESS (medium) */, Opaque_140552a10_fromPoint__p* fromPoint__p, Opaque_140552a10_toPoint__p* toPoint__p, uint32_t* hitFractionOut /* src: GUESS (medium) */, Opaque_140552a10_normalOut__p* normalOut__p);   // sub_140552a10
 };
 

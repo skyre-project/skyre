@@ -83,10 +83,10 @@ struct NativeLatentFunction4 {
     clib::BSFixedString _docString;           // 48  BSFixedString
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD NativeLatentFunction4* DeletingDtor_Actor(char flags /* src: GUESS (medium) */); // sub_140a0d370
-    SKD_METHOD NativeLatentFunction4* DeletingDtor_StaticFunctionTag(char flags /* src: GUESS (medium) */); // sub_140a2ac70
-    SKD_METHOD NativeLatentFunction4* DeletingDtor_TESObjectREFR_FloatFloatFloatFloat(char flags /* src: GUESS (medium) */); // sub_140a56090
-    SKD_METHOD NativeLatentFunction4* DeletingDtor_TESObjectREFR_TESFormUIntBoolTESObjectREFR(char flags); // sub_140a560d0
+    SKD_METHOD NativeLatentFunction4* DeletingDtor_Actor(unsigned int flags /* src: GUESS (medium) */); // sub_140a0d370
+    SKD_METHOD NativeLatentFunction4* DeletingDtor_StaticFunctionTag(unsigned int flags /* src: GUESS (medium) */); // sub_140a2ac70
+    SKD_METHOD NativeLatentFunction4* DeletingDtor_TESObjectREFR_FloatFloatFloatFloat(unsigned int flags /* src: GUESS (medium) */); // sub_140a56090
+    SKD_METHOD NativeLatentFunction4* DeletingDtor_TESObjectREFR_TESFormUIntBoolTESObjectREFR(unsigned int flags); // sub_140a560d0
 };
 
 static_assert(sizeof(NativeLatentFunction4) == 0x50, "NativeLatentFunction4 layout");

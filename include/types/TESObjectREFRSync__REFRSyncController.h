@@ -118,7 +118,7 @@ struct TESObjectREFRSync__REFRSyncController : public NiTimeController {
     SKD_METHOD void ApplySyncedTransform();             // sub_140305230
     SKD_METHOD TESObjectREFRSync__REFRSyncController* REFRSyncController(int* flagsB /* src: GUESS (low) */, NiNode* ownerA__p /* src: GUESS (low) */, char* ownerB /* src: GUESS (low) */, int* keyA /* src: GUESS (low) */, NiObjectNET* target /* src: GUESS (low) */, Struct_140305860* src /* src: GUESS (low) */); // sub_140305860
     SKD_METHOD void Destruct_140305930();               // sub_140305930
-    SKD_METHOD TESObjectREFRSync__REFRSyncController* ScalarDeletingDtor(char freeFlag /* src: GUESS (medium) */); // sub_140305cc0
+    SKD_METHOD TESObjectREFRSync__REFRSyncController* ScalarDeletingDtor(unsigned int freeFlag /* src: GUESS (medium) */); // sub_140305cc0
     SKD_METHOD long long CopyMembers(NiTimeController* pDest /* name src: FO4_PDB */, void* arCloneData__p); // sub_1403051d0
     static SKD_METHOD void* Add(int* srcA /* src: GUESS (low) */, NiObjectNET* target /* src: GUESS (medium) */, int* srcB /* src: GUESS (low) */, NiAVObject* niObject /* src: GUESS (medium) */, char* extraArg /* src: GUESS (low) */, bool useCollision /* src: GUESS (medium) */); // sub_140305550
     static SKD_METHOD char Remove(NiObjectNET* apTarget /* name src: FO4_PDB */); // sub_140305760

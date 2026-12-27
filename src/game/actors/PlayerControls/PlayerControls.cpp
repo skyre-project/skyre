@@ -894,7 +894,7 @@ void PlayerControls::UnregisterHandlers() {
 
 // sub_1407b1c40  name: PlayerControls::~PlayerControls  // src: COMMONLIB (vtable slot 0x0: ~PlayerControls() override = default)
 // sub_1407b1c40: run base cleanup on this; if (a2&1) call sub_1415a743c(this,0x1e0); return this
-PlayerControls* PlayerControls::DeletingDtor(char a2) {
+PlayerControls* PlayerControls::DeletingDtor(unsigned int a2) {
     SKD_FN(1407b1c40);
     this->Destruct();
     if ((a2 & 1) != 0)

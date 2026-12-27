@@ -206,7 +206,7 @@ void FOCollisionListener::contactPointCallback(void** contactEvent /* src: GUESS
 }
 
 // sub_1403fc7a0  name: FOCollisionListener::`scalar deleting destructor'  // src: LE_MAP (??_GFOCollisionListener@@UAEPAXI@Z, matched by vtable slot 0x3 of FOCollisionListener)
-FOCollisionListener* FOCollisionListener::DeletingDtor(char a2) {
+FOCollisionListener* FOCollisionListener::DeletingDtor(unsigned int a2) {
     SKD_FN(1403fc7a0);
     // Install the base vtable before releasing members.
     *(void**)this = FOCollisionListener_vftable;

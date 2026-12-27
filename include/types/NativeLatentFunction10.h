@@ -86,7 +86,7 @@ struct NativeLatentFunction10 {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD NativeLatentFunction10* Construct(const char* name /* src: GUESS (medium) */, const char* cls /* src: GUESS (medium) */, Opaque_140a2a1b0_owner* owner /* src: GUESS (low) */, unsigned long long arg /* src: GUESS (low) */);           // sub_140a2a1b0
-    SKD_METHOD long long DeletingDtor(char flags /* src: GUESS (low) */);  // sub_140a2abf0
+    SKD_METHOD long long DeletingDtor(unsigned int flags /* src: GUESS (low) */);  // sub_140a2abf0
 };
 
 static_assert(sizeof(NativeLatentFunction10) == 0x58, "NativeLatentFunction10 layout");

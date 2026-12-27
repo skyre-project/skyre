@@ -65,7 +65,7 @@ struct CombatAreaRadius : public CombatArea {
     SKD_METHOD long long SetupPathingRequest(Struct_14080ea70* a2); // sub_14080ea70
     SKD_METHOD void Save(BGSSaveGameBuffer* stream /* src: GUESS (medium) */); // sub_14080eb80
     SKD_METHOD void Load(BGSLoadGameBuffer* stream /* src: GUESS (medium) */); // sub_14080ec40
-    SKD_METHOD CombatAreaRadius* DeletingDtor(char flags /* src: GUESS (low) */);       // sub_14080f8b0
+    SKD_METHOD CombatAreaRadius* DeletingDtor(unsigned int flags /* src: GUESS (low) */);       // sub_14080f8b0
     SKD_METHOD bool CheckLocation_14080e8e0(void* a2__p); // sub_14080e8e0
     SKD_METHOD float GetRadius_14080ea60();             // sub_14080ea60
     SKD_METHOD unsigned GetObjectType_1408100b0();      // sub_1408100b0

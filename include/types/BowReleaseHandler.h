@@ -29,7 +29,7 @@ struct BowReleaseHandler : public IHandlerFunctor {
     // flat union member was: const BowReleaseHandler_vtbl* vtbl;           // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BowReleaseHandler* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_1407d3ac0
+    SKD_METHOD BowReleaseHandler* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1407d3ac0
 };
 
 static_assert(sizeof(BowReleaseHandler) == 0x10, "BowReleaseHandler layout");

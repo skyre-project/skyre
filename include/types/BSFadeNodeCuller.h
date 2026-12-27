@@ -75,7 +75,7 @@ struct BSFadeNodeCuller : public NiCullingProcess {
     // flat union member was: const BSFadeNodeCuller_vtbl* vtbl;            // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BSFadeNodeCuller* DeletingDtor(char freeFlag /* src: GUESS (medium) */);       // sub_1404411f0
+    SKD_METHOD BSFadeNodeCuller* DeletingDtor(unsigned int freeFlag /* src: GUESS (medium) */);       // sub_1404411f0
 };
 
 static_assert(sizeof(BSFadeNodeCuller) == 0x128, "BSFadeNodeCuller layout");

@@ -260,7 +260,7 @@ long long BSParabolicCullingProcess::TestBaseVisibility1_1415870e0(BSMultiBound*
 
 // sub_141587230  name: BSParabolicCullingProcess::~BSParabolicCullingProcess  // src: COMMONLIB (vtable slot 0x15: ~BSParabolicCullingProcess() override)
 // BSParabolicCullingProcess teardown: reset vtable, release two refcounted members, base cleanup, optional free.
-BSParabolicCullingProcess* BSParabolicCullingProcess::DeletingDtor(char deleteFlags /* src: GUESS (medium) */) {
+BSParabolicCullingProcess* BSParabolicCullingProcess::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(141587230);
     (*(const BSParabolicCullingProcess_vtbl**)this) = (const BSParabolicCullingProcess_vtbl*)BSParabolicCullingProcess_vftable;
 

@@ -37,7 +37,7 @@ struct ExtraPatrolRefInUseData : public BSExtraData {
     uint32_t pad14;                           // 14  std::uint32_t
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD void** DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_14018f640
+    SKD_METHOD void** DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_14018f640
     SKD_METHOD ExtraPatrolRefInUseData* Construct_1401861c0(Actor* ref); // sub_1401861c0
     SKD_METHOD char GetCanBeUsedBy(TESForm* form /* src: GUESS (low) */); // sub_1401861f0
 };

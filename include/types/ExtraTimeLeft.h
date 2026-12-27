@@ -35,7 +35,7 @@ struct ExtraTimeLeft : public BSExtraData {
     uint32_t pad14;                           // 14  std::uint32_t
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD ExtraTimeLeft* DeletingDtor(char deleteFlags /* src: GUESS (high) */);       // sub_14017dd40
+    SKD_METHOD ExtraTimeLeft* DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */);       // sub_14017dd40
 };
 
 static_assert(sizeof(ExtraTimeLeft) == 0x18, "ExtraTimeLeft layout");

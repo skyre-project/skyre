@@ -38,7 +38,7 @@ struct TitleSequenceMenu : public IMenu {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD TitleSequenceMenu* Construct();           // sub_140984f00
-    SKD_METHOD TitleSequenceMenu* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_140985200
+    SKD_METHOD TitleSequenceMenu* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140985200
     static SKD_METHOD TitleSequenceMenu* Create();      // sub_140985270
 };
 

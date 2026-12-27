@@ -48,7 +48,7 @@ struct BGSQueuedGrassModelHandles : public BSQueuedResourceCollection {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BGSQueuedGrassModelHandles* Construct(unsigned long long aePriority /* name src: FO4_PDB */, QueuedFile* apParent /* name src: FO4_PDB */);           // sub_140206560
-    SKD_METHOD long long DeletingDtor(char freeFlag /* src: GUESS (medium) */);       // sub_14020b2b0
+    SKD_METHOD long long DeletingDtor(unsigned int freeFlag /* src: GUESS (medium) */);       // sub_14020b2b0
 };
 
 static_assert(sizeof(BGSQueuedGrassModelHandles) == 0x88, "BGSQueuedGrassModelHandles layout");

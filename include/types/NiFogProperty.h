@@ -106,7 +106,7 @@ struct NiFogProperty : public NiProperty {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD long long SaveBinary_140f11bd0(NiStream* kStream /* name src: FO4_PDB */); // sub_140f11bd0
     SKD_METHOD NiFogProperty* Construct();              // sub_140f11f20
-    SKD_METHOD NiFogProperty* DeletingDtor(char flag);       // sub_140f11f90
+    SKD_METHOD NiFogProperty* DeletingDtor(unsigned int flag);       // sub_140f11f90
     SKD_METHOD __int64 CopyMembers(BSFogProperty* dst /* src: GUESS (medium) */, NiCloningProcess* cloning /* src: GUESS (medium) */); // sub_140f11ab0
     static SKD_METHOD NiFogProperty* CreateObject();    // sub_140f11d10
     static SKD_METHOD NiFogProperty* _SDMInit();        // sub_140f11db0

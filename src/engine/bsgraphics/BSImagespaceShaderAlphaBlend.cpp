@@ -292,7 +292,7 @@ BSImagespaceShaderAlphaBlend* BSImagespaceShaderAlphaBlend::Construct() {
 }
 
 // sub_141507cc0  name: BSImagespaceShaderAlphaBlend::`scalar deleting destructor'  // src: FO4_PDB (BSImagespaceShaderAlphaBlend::`scalar deleting destructor', vtinherit sim 0.74)
-BSImagespaceShaderAlphaBlend* BSImagespaceShaderAlphaBlend::DeletingDtor(char freeFlag /* src: GUESS (high) */) {
+BSImagespaceShaderAlphaBlend* BSImagespaceShaderAlphaBlend::DeletingDtor(unsigned int freeFlag /* src: GUESS (high) */) {
     SKD_FN(141507cc0);
     this->Destruct_1415647f0();
     if ((freeFlag & 1) != 0)

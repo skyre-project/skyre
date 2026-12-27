@@ -394,7 +394,7 @@ done:
 
 // sub_1404ebed0  name: NavMeshSearchFitSphere::`scalar deleting destructor'  // src: LE_MAP (??_GNavMeshSearchFitSphere@@UAEPAXI@Z, matched by vtable slot 0x0 of NavMeshSearchFitSphere)
 // sub_1404ebed0: NavMeshSearchFitSphere ctor-style cleanup; sets vtable, tears down members, frees if flag&1.
-NavMeshSearchFitSphere* NavMeshSearchFitSphere::DeletingDtor(char flags /* src: GUESS (medium) (bit 0 requests free) */) {
+NavMeshSearchFitSphere* NavMeshSearchFitSphere::DeletingDtor(unsigned int flags /* src: GUESS (medium) (bit 0 requests free) */) {
     SKD_FN(1404ebed0);
     (*(void**)this) = NavMeshSearchFitSphere_vftable;
     BSTArray_dtor_ebbf0(&this->keepMeshesAround);

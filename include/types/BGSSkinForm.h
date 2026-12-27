@@ -39,7 +39,7 @@ struct BGSSkinForm : public BaseFormComponent {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD TESObjectARMO* InitComponent(TESForm* form /* src: GUESS (medium) */); // sub_1401db940
-    SKD_METHOD BGSSkinForm* DeletingDtor(char flags /* src: GUESS (high) */);       // sub_1401dbab0
+    SKD_METHOD BGSSkinForm* DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_1401dbab0
     static SKD_METHOD unsigned long long QFormSkin(TESForm* self); // sub_1401dba20
     static SKD_METHOD const char* GetFormSkinEditorID(TESForm* apForm /* name src: FO4_PDB */); // sub_1401dba60
 };

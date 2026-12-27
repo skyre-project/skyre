@@ -14,7 +14,7 @@ extern "C" char DAT_1417e5f20[];
 
 // sub_14017d5d0  name: ExtraPortalRefData::~ExtraPortalRefData  // src: COMMONLIB (vtable slot 0x0: virtual ~ExtraPortalRefData())
 // sub_14017d5d0: calls sub_1401863d0(self); if (flags & 1) sub_1415a743c(self, 0x18); returns self. (src: GUESS (low))
-void* ExtraPortalRefData::DeletingDtor(char flags /* src: GUESS (medium) */) {
+void* ExtraPortalRefData::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14017d5d0);
     ExtraPortalRefData* self /* src: GUESS (high) */ = this;
     self->Destruct();

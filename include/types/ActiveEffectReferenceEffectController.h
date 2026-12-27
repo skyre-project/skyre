@@ -96,7 +96,7 @@ struct ActiveEffectReferenceEffectController : public ReferenceEffectController 
     clib::NiPoint3 windPoint;                 // 14  NiPoint3
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD ActiveEffectReferenceEffectController* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_1405bebb0
+    SKD_METHOD ActiveEffectReferenceEffectController* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1405bebb0
     SKD_METHOD void SetTarget(TESObjectREFR* apTarget /* name src: FO4_PDB */);       // sub_1405dc660
     SKD_METHOD unsigned int GetEffectPersists_1405dc810(); // sub_1405dc810
     SKD_METHOD unsigned int GetGoryVisuals_1405dc830(); // sub_1405dc830

@@ -89,7 +89,7 @@ bool MovementHandlerAgentDirectionPassThrough::UpdateSmallDelta(Struct_14122c610
 
 // sub_14122c8d0  name: MovementHandlerAgentDirectionPassThrough::~MovementHandlerAgentDirectionPassThrough  // src: GUESS (confidence: high) (scalar deleting dtor: calls base dtor, frees 0x20 bytes when flag bit 0 set, returns this)
 // sub_14122c8d0: scalar deleting dtor (base dtor, then sized free of 0x20 bytes if flag bit 0 set); returns this.
-MovementHandlerAgentDirectionPassThrough* MovementHandlerAgentDirectionPassThrough::DeletingDtor(char flags /* src: GUESS (medium) (bit 0 gates the sized free) */) {
+MovementHandlerAgentDirectionPassThrough* MovementHandlerAgentDirectionPassThrough::DeletingDtor(unsigned int flags /* src: GUESS (medium) (bit 0 gates the sized free) */) {
     SKD_FN(14122c8d0);
     this->Destruct();
     // bit 0 of the dtor flags requests freeing the 0x20-byte object

@@ -128,7 +128,7 @@ void** ExtraFollowerSwimBreadcrumbs::Destruct() {
 
 // sub_14018f250  name: ExtraFollowerSwimBreadcrumbs::~ExtraFollowerSwimBreadcrumbs  // src: COMMONLIB (vtable slot 0x0: virtual ~ExtraFollowerSwimBreadcrumbs())
 // ExtraFollowerSwimBreadcrumbs scalar deleting dtor: free list at +0x28, base dtor, optional free(this,0x38)
-ExtraFollowerSwimBreadcrumbs* ExtraFollowerSwimBreadcrumbs::DeletingDtor(char freeSelf /* src: GUESS (medium) */) {
+ExtraFollowerSwimBreadcrumbs* ExtraFollowerSwimBreadcrumbs::DeletingDtor(unsigned int freeSelf /* src: GUESS (medium) */) {
     SKD_FN(14018f250);
     ExtraFollowerSwimBreadcrumbs* self = this;  // src: GUESS (high)
     // list head lives at +0x28; each node holds its payload at [0] and next at [1]

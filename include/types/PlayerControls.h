@@ -98,7 +98,7 @@ struct PlayerControls : public BSTEventSinkT<InputEvent*>, public BSTEventSinkT<
     SKD_METHOD BSEventNotifyControl ProcessEvent(char* ctx /* src: GUESS (low) */);      // sub_1407adfc0
     SKD_METHOD void* UpdateHandlerList(char* a2 /* src: GUESS (medium) handler pointer being removed or appended */); // sub_1407af3e0
     SKD_METHOD void UnregisterHandlers();               // sub_1407b1000
-    SKD_METHOD PlayerControls* DeletingDtor(char a2);       // sub_1407b1c40
+    SKD_METHOD PlayerControls* DeletingDtor(unsigned int a2);       // sub_1407b1c40
     SKD_METHOD BSEventNotifyControl ProcessEvent(TESFurnitureEvent* entry /* src: GUESS (low) */);           // sub_1407ae010
     SKD_METHOD bool IsFirstPersonViewAllowed();         // sub_1407ae030
     SKD_METHOD char ResetCastingState();                // sub_1407aea30

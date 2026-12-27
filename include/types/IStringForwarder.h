@@ -25,7 +25,7 @@ struct IStringForwarder {
     // flat union member was: const IStringForwarder_vtbl* vtbl;            // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD IStringForwarder* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_14090d050
+    SKD_METHOD IStringForwarder* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_14090d050
 };
 
 static_assert(sizeof(IStringForwarder) == 0x8, "IStringForwarder layout");

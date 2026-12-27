@@ -238,7 +238,7 @@ long long BGSTalkingActivator::Revert(BGSLoadGameBuffer* apLoadGameBuffer /* nam
 
 // sub_1402675e0  name: BGSTalkingActivator::~BGSTalkingActivator  // src: COMMONLIB (vtable slot 0x0: ~BGSTalkingActivator() override)
 // BGSTalkingActivator scalar deleting destructor (size 0xd8)
-BGSTalkingActivator* BGSTalkingActivator::DeletingDtor(char deleteFlags /* src: GUESS (medium) */) {
+BGSTalkingActivator* BGSTalkingActivator::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(1402675e0);
     try {
         // Reset each base-class vtable pointer in turn, as the destructor chain unwinds.

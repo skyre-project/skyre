@@ -8,7 +8,7 @@ extern "C" char DAT_141931da0[];
 
 // sub_1407aa830  name: IMovementSetWarp::`scalar deleting destructor'  // src: LE_MAP (??_GIMovementSetWarp@@UAEPAXI@Z, matched by vtable slot 0x0 of IMovementSetWarp)
 // IMovementSetWarp deleting-dtor-style thunk: set vptr, base dtor, optional free(this, 8).
-IMovementSetWarp* IMovementSetWarp::DeletingDtor(char flags /* src: GUESS (high) */) {
+IMovementSetWarp* IMovementSetWarp::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(1407aa830);
     *((void**)this) = IMovementSetWarp_vftable;  // vptr for IMovementSetWarp
     IMovementInterface_dtor_15fa0(this);  // base-class dtor (src: GUESS (low))

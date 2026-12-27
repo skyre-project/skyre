@@ -35,7 +35,7 @@ struct JournalTab : public FxDelegateHandler {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void Destruct_1409a30c0();               // sub_1409a30c0
-    SKD_METHOD JournalTab* DeletingDtor(char deleteFlags /* src: GUESS (medium) */);       // sub_1409a3180
+    SKD_METHOD JournalTab* DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */);       // sub_1409a3180
     SKD_METHOD void Destruct_1409ad2c0();               // sub_1409ad2c0
     SKD_METHOD long long InitTab(void** newValue /* src: GUESS (medium) */, void** notifyArg /* src: GUESS (low) */);       // sub_1409ad7b0
 };

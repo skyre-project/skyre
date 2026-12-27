@@ -322,7 +322,7 @@ char BGSConstructibleObject::CanBeCreatedOnWorkbench(char* a2, char a3) {
 
 // sub_14025e7a0  name: BGSConstructibleObject::~BGSConstructibleObject  // src: COMMONLIB (vtable slot 0x0: ~BGSConstructibleObject() override)
 // BGSConstructibleObject deleting-style dtor: reset vtable, tear down members, optional sized free.
-BGSConstructibleObject* BGSConstructibleObject::DeletingDtor(char flag) {
+BGSConstructibleObject* BGSConstructibleObject::DeletingDtor(unsigned int flag) {
     SKD_FN(14025e7a0);
     BGSConstructibleObject* self = this;
     try {

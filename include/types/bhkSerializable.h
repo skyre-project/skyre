@@ -121,7 +121,7 @@ struct bhkSerializable : public bhkRefObject {
     bhkSerializable* serializable;            // 18
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD long long DeletingDtor(char a2);         // sub_1402f9520
+    SKD_METHOD long long DeletingDtor(unsigned int a2);         // sub_1402f9520
     SKD_METHOD void** Destruct();                       // sub_1410828c0
     SKD_METHOD long long SetReferencedObject_1410829c0(hkReferencedObject* object); // sub_1410829c0
     SKD_METHOD long long CopyMembers(bhkSerializable* obj /* src: GUESS (low) */, char* ctx /* src: GUESS (low) */); // sub_141082860

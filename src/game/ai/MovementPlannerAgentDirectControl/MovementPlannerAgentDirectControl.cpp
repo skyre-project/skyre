@@ -96,7 +96,7 @@ MovementPlannerAgentDirectControl* MovementPlannerAgentDirectControl::Construct_
 }
 
 // sub_1407a7d20  name: MovementPlannerAgentDirectControl::`scalar deleting destructor'  // src: LE_MAP (??_GMovementPlannerAgentDirectControl@@UAEPAXI@Z, matched by vtable slot 0x0 of MovementPlannerAgentDirectControl)
-MovementPlannerAgentDirectControl* MovementPlannerAgentDirectControl::DeletingDtor(char freeSelf /* src: GUESS (high) */) {
+MovementPlannerAgentDirectControl* MovementPlannerAgentDirectControl::DeletingDtor(unsigned int freeSelf /* src: GUESS (high) */) {
     SKD_FN(1407a7d20);
     bool unk20WasNull = this->registerInterface == 0;  // src: GUESS (medium)
     (*(void**)this) = MovementPlannerAgentDirectControl_vftable;

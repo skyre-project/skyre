@@ -56,7 +56,7 @@ struct AnimationStreamLoadGame : public IAnimationStreamRead {
     BGSLoadGameBuffer* loadGameBuffer;        // 08  (retail code: BGSLoadGameBuffer)  // src: FO4_PDB (confidence: high) AnimationStreamLoadGame::apLoadGameBuffer
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD AnimationStreamLoadGame* DeletingDtor(char flag /* src: GUESS (medium) */);       // sub_1402fe270
+    SKD_METHOD AnimationStreamLoadGame* DeletingDtor(unsigned int flag /* src: GUESS (medium) */);       // sub_1402fe270
     SKD_METHOD char ReadString(void* arString /* name src: FO4_PDB */);         // sub_1407d9300
     SKD_METHOD char ReadImpl_1407d9320(void* value /* src: GUESS (low) */);   // sub_1407d9320
     SKD_METHOD char LoadInt32(void* aruiInt /* name src: FO4_PDB */);          // sub_1407d9340

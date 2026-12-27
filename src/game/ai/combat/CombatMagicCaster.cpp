@@ -386,7 +386,7 @@ bool CombatMagicCaster::CheckTargetValid(void* combatController /* src: GUESS (m
 }
 
 // sub_14084d930  name: CombatMagicCaster::~CombatMagicCaster  // src: COMMONLIB (vtable slot 0x0: ~CombatMagicCaster() override)
-CombatMagicCaster* CombatMagicCaster::DeletingDtor(char freeFlag /* src: GUESS (medium) */) {
+CombatMagicCaster* CombatMagicCaster::DeletingDtor(unsigned int freeFlag /* src: GUESS (medium) */) {
     SKD_FN(14084d930);
     CombatMagicCaster* self /* src: GUESS (high) */ = this;
     *(void**)self = CombatMagicCaster_vftable;

@@ -39,7 +39,7 @@ void* ExtraPrimitive::Destruct_140179eb0() {
 
 // sub_14017d610  name: ExtraPrimitive::~ExtraPrimitive  // src: COMMONLIB (vtable slot 0x0: virtual ~ExtraPrimitive())
 // ExtraPrimitive deleting dtor: reset vptrs, release member at +0x10, optional sized free (0x18).
-ExtraPrimitive* ExtraPrimitive::DeletingDtor(char freeFlag /* src: GUESS (medium) */) {
+ExtraPrimitive* ExtraPrimitive::DeletingDtor(unsigned int freeFlag /* src: GUESS (medium) */) {
     SKD_FN(14017d610);
     *(void**)this = ExtraPrimitive_vftable;
     BGSPrimitive* member = this->primitive;  // src: GUESS (medium) owned object at +0x10

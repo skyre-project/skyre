@@ -21,7 +21,7 @@ void BSResource__CacheDrive__Op::Destruct_14063cab0() {
 }
 
 // sub_14063ce50  name: BSResource::CacheDrive::Op::`scalar deleting destructor'  // src: LE_MAP (??_GOp@CacheDrive@BSResource@@UAEPAXI@Z, matched by vtable slot 0x0 of BSResource::CacheDrive::Op)
-BSResource__CacheDrive__Op* BSResource__CacheDrive__Op::Destruct_14063ce50(char flags /* src: GUESS (high) */) {
+BSResource__CacheDrive__Op* BSResource__CacheDrive__Op::Destruct_14063ce50(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(14063ce50);
     this->Destruct_14063cab0();
     if ((flags & 1) != 0)

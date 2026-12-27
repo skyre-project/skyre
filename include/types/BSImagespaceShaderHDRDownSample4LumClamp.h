@@ -51,7 +51,7 @@ struct BSImagespaceShaderHDRDownSample4LumClamp : public BSImagespaceShader {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BSImagespaceShaderHDRDownSample4LumClamp* Construct();                     // sub_1414fb2b0
-    SKD_METHOD BSImagespaceShaderHDRDownSample4LumClamp* DeletingDtor(char flags /* src: GUESS (medium) */);                 // sub_141508590
+    SKD_METHOD BSImagespaceShaderHDRDownSample4LumClamp* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);                 // sub_141508590
 };
 
 static_assert(sizeof(BSImagespaceShaderHDRDownSample4LumClamp) == 0x1A8, "BSImagespaceShaderHDRDownSample4LumClamp layout");

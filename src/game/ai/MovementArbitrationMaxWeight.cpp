@@ -46,7 +46,7 @@ struct RefRelease {
 }
 
 // sub_1411fda90  name: MovementArbitrationMaxWeight<BSTSmartPointer<IMovementParameters,BSTSmartPointerIntrusiveRefCount> >::`scalar deleting destructor'  // src: FO4_PDB (MovementArbitrationMaxWeight<BSTSmartPointer<IMovementParameters,BSTSmartPointerIntrusiveRefCount> >::`scalar deleting destructor', vtable sim 0.73)
-MovementArbitrationMaxWeight* MovementArbitrationMaxWeight::DeletingDtor_BSTSmartPointer(char flags /* src: GUESS (low) */) {
+MovementArbitrationMaxWeight* MovementArbitrationMaxWeight::DeletingDtor_BSTSmartPointer(unsigned int flags /* src: GUESS (low) */) {
     SKD_FN(1411fda90);
     *(char**)this = MovementArbitrationScheme_BSTSmartPointer_IMovementParameters_BSTSmartPointerIntrusiveRefCou_vftable;
     // bit 0 requests freeing the object (0x10 bytes)
@@ -57,7 +57,7 @@ MovementArbitrationMaxWeight* MovementArbitrationMaxWeight::DeletingDtor_BSTSmar
 
 // sub_1411fdac0  name: MovementArbitrationMaxWeight<NiPoint3>::`scalar deleting destructor'  // src: FO4_PDB (MovementArbitrationMaxWeight<NiPoint3>::`scalar deleting destructor', vtable sim 0.73)
 // sub_1411fdac0: MovementArbitrationScheme<NiPoint3> scalar deleting dtor (vptr set, optional free of 0x10-byte object)
-MovementArbitrationMaxWeight* MovementArbitrationMaxWeight::DeletingDtor_NiPoint3(char flags /* src: GUESS (medium) */) {
+MovementArbitrationMaxWeight* MovementArbitrationMaxWeight::DeletingDtor_NiPoint3(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1411fdac0);
     // Reset the vtable pointer to the scheme's vtable before the optional free.
     *(void**)this = MovementArbitrationScheme_NiPoint3_vftable;

@@ -48,7 +48,7 @@ struct BGSPerkRankArray : public BaseFormComponent {
     SKD_METHOD void ForEachPerk(void** arVisitor /* name src: FO4_PDB */); // sub_1401db3d0
     SKD_METHOD void* ClearPerks();                      // sub_1401db450
     SKD_METHOD void* AllocatePerkRankArray(unsigned int auiCount /* name src: FO4_PDB */); // sub_1401db500
-    SKD_METHOD BGSPerkRankArray* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_1401db650
+    SKD_METHOD BGSPerkRankArray* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1401db650
 };
 
 static_assert(sizeof(BGSPerkRankArray) == 0x18, "BGSPerkRankArray layout");

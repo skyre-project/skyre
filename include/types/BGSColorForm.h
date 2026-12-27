@@ -101,7 +101,7 @@ struct BGSColorForm : public TESForm, public TESFullName {
     uint32_t flags;                           // 34  REX::TEnumSet<Flag, std::uint32_t>
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BGSColorForm* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_14031b770
+    SKD_METHOD BGSColorForm* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_14031b770
     SKD_METHOD uint64_t InitializeData_14031b530();     // sub_14031b530
     SKD_METHOD uint64_t ClearData_14031b540();          // sub_14031b540
 };

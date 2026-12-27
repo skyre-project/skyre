@@ -85,7 +85,7 @@ struct NavMeshObstacleManager : public BSTSingletonSDM, public BSTEventSink {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD NavMeshObstacleManager* ObstacleManager(); // sub_1404c8c60
     SKD_METHOD BSEventNotifyControl ProcessEvent(char* evt__p /* src: GUESS (low) */);           // sub_1404d0ad0
-    SKD_METHOD NavMeshObstacleManager* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_1404d3900
+    SKD_METHOD NavMeshObstacleManager* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1404d3900
     SKD_METHOD void ReallyAddObstaclesForReference(TESForm* form /* src: GUESS (high) */); // sub_1404cea00
     SKD_METHOD void ProcessNewReferences();             // sub_1404cade0
     SKD_METHOD long long ProcessRemovedReferences();    // sub_1404cb000

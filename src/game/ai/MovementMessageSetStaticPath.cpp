@@ -27,7 +27,7 @@ unsigned int MovementMessageSetStaticPath::GetType_14121b050() {
 
 // sub_14121b120  name: MovementMessageSetStaticPath::~MovementMessageSetStaticPath  // src: GUESS (confidence: high) (sets vptr, calls base dtor, conditionally frees 0x18-byte object on flag bit0)
 // MovementMessageSetStaticPath scalar deleting dtor: set vptr, base dtor, delete(this,0x18) if flag bit0.
-MovementMessageSetStaticPath* MovementMessageSetStaticPath::DeletingDtor(char flags /* src: GUESS (medium) */) {
+MovementMessageSetStaticPath* MovementMessageSetStaticPath::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14121b120);
     *((void**)this) = MovementMessageSetStaticPath_vftable;
     MovementMessage_dtor(this);  // src: GUESS (low)

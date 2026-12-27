@@ -43,7 +43,7 @@ struct NiCapsuleCapsuleIntersector : public NiIntersector {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD NiCapsuleCapsuleIntersector* Construct(void* first /* src: GUESS (low) */, void* second /* src: GUESS (low) */, float posX /* src: GUESS (low) */, float posY /* src: GUESS (low) */, float posZ /* src: GUESS (low) */, int flags /* src: GUESS (low) */);       // sub_140f45b20
     SKD_METHOD float Pseudodistance(float* dirA /* src: GUESS (low) */, float* dirB /* src: GUESS (low) */, float scale /* src: GUESS (medium) */);          // sub_140f45bb0
-    SKD_METHOD NiCapsuleCapsuleIntersector* DeletingDtor(char deleteFlag /* src: GUESS (medium) */);       // sub_140f45fa0
+    SKD_METHOD NiCapsuleCapsuleIntersector* DeletingDtor(unsigned int deleteFlag /* src: GUESS (medium) */);       // sub_140f45fa0
     SKD_METHOD void ComputeContactInformation_140f45d10(void* velocity0__p, void* velocity1__p); // sub_140f45d10
 };
 

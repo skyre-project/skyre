@@ -42,7 +42,7 @@ struct StaticAvoidNodeManager : public IStaticAvoidNodeManager, public BSTEventS
     virtual SKD_METHOD BSEventNotifyControl ProcessEvent(const CellAttachDetachEvent* keyIn_ /* src: GUESS (medium) */, BSTEventSourceT<CellAttachDetachEvent>* a_eventSource) override; // base BSTEventSink<CellAttachDetachEvent> at 8, slot 001  sub_1407b5a30
     SKD_METHOD void AddAvoidNode(float* pos, float radius);      // sub_1407b5b90
     SKD_METHOD int GetAvoidNodesForNavmesh(unsigned long long arNavmeshInfo /* name src: FO4_PDB */, Opaque_1407b5e70_arg* arOutStaticNodes /* name src: FO4_PDB */); // sub_1407b5e70
-    SKD_METHOD StaticAvoidNodeManager* DeletingDtor(char deleteFlag /* src: GUESS (medium) */);       // sub_1407b67f0
+    SKD_METHOD StaticAvoidNodeManager* DeletingDtor(unsigned int deleteFlag /* src: GUESS (medium) */);       // sub_1407b67f0
     SKD_METHOD StaticAvoidNodeManager* Construct_1407b5960(); // sub_1407b5960
     SKD_METHOD bool IsLocationInAvoidNode(const float* point /* src: GUESS (medium) */); // sub_1407b5f50
     SKD_METHOD int Clear();                             // sub_1407b60f0

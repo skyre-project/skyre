@@ -89,7 +89,7 @@ struct PArrayPoint : public NiExtraData {
     // flat union member was: const PArrayPoint_vtbl* vtbl;                 // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD PArrayPoint* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_140fe1c40
+    SKD_METHOD PArrayPoint* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140fe1c40
     static SKD_METHOD NiExtraData* CreateObject_140fe08d0(); // sub_140fe08d0
 };
 

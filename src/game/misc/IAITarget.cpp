@@ -7,7 +7,7 @@ extern "C" char DAT_1418c5518[];
 extern "C" char DAT_1418c5588[];
 
 // sub_14044d580  name: IAITarget::`scalar deleting destructor'  // src: FO4_PDB (IAITarget::`scalar deleting destructor', vtable sim 0.76)
-IAITarget* IAITarget::DeletingDtor(char deleteFlags /* src: GUESS (medium) */) {
+IAITarget* IAITarget::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(14044d580);
     (*(void**)&static_cast<IPackageData&>(*this)) = IPackageData_vftable;
     (*(void**)this) = IAIWorldLocationHandle_vftable;

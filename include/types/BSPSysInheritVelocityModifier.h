@@ -115,7 +115,7 @@ struct BSPSysInheritVelocityModifier : public NiPSysModifier {
     SKD_METHOD BSPSysInheritVelocityModifier* Construct();           // sub_140fbfec0
     SKD_METHOD void Initialize(NiPSysData* psys /* src: GUESS (medium) */, unsigned short idx /* src: GUESS (medium) */);     // sub_140fc0050
     SKD_METHOD void* ProcessClone(NiCloningProcess* arCloning /* name src: FO4_PDB */);     // sub_140fc0140
-    SKD_METHOD BSPSysInheritVelocityModifier* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_140fc02b0
+    SKD_METHOD BSPSysInheritVelocityModifier* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140fc02b0
     SKD_METHOD unsigned int CopyMembers_140fbfb20(void* apDest__p, NiCloningProcess* arCloning /* name src: FO4_PDB */); // sub_140fbfb20
     static SKD_METHOD void* CreateObject();             // sub_140fbfe20
     static SKD_METHOD void* Create();                   // sub_140fc0220

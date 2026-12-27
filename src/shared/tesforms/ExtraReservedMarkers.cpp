@@ -142,7 +142,7 @@ void* ExtraReservedMarkers::Construct() {
 
 // sub_1403043d0  name: ExtraReservedMarkers::~ExtraReservedMarkers  // src: COMMONLIB (vtable slot 0x0: virtual ~ExtraReservedMarkers())
 // sub_1403043d0: BSExtraData-style ctor/dtor shell (conditional holder release, vtable set, optional free of 0x30 bytes)
-ExtraReservedMarkers* ExtraReservedMarkers::DeletingDtor(char flag) {
+ExtraReservedMarkers* ExtraReservedMarkers::DeletingDtor(unsigned int flag) {
     SKD_FN(1403043d0);
     try {
         // Release the held buffer at +0x10 first, then reset its count at +0x20.

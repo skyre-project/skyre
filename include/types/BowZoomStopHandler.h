@@ -31,7 +31,7 @@ struct BowZoomStopHandler : public IHandlerFunctor {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD bool executeHandler(Actor* ev /* src: GUESS (high) (event payload copied and passed on) */); // sub_1407cdfc0
-    SKD_METHOD BowZoomStopHandler* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_1407d3b20
+    SKD_METHOD BowZoomStopHandler* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1407d3b20
 };
 
 static_assert(sizeof(BowZoomStopHandler) == 0x10, "BowZoomStopHandler layout");

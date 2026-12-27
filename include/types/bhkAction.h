@@ -110,7 +110,7 @@ struct bhkAction : public bhkSerializable {
     // flat union member was: const bhkAction_vtbl* vtbl;                   // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD bhkAction* DeletingDtor_1403f9250(char flags /* src: GUESS (medium) */); // sub_1403f9250
+    SKD_METHOD bhkAction* DeletingDtor_1403f9250(unsigned int flags /* src: GUESS (medium) */); // sub_1403f9250
     SKD_METHOD void** DeletingDtor_141093160(long long deleteFlags /* src: GUESS (low) */); // sub_141093160
     SKD_METHOD unsigned int MoveToWorld_1410931e0(bhkWorld* world /* src: GUESS (medium) */); // sub_1410931e0
     SKD_METHOD void* GetWorld1_1410931a0();             // sub_1410931a0

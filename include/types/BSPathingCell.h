@@ -53,7 +53,7 @@ struct BSPathingCell : public BSIntrusiveRefCounted {
     uint32_t unk0C;                           // 0C  std::uint32_t
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BSPathingCell* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_1404e0860
+    SKD_METHOD BSPathingCell* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1404e0860
 };
 
 static_assert(sizeof(BSPathingCell) == 0x10, "BSPathingCell layout");

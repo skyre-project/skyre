@@ -37,7 +37,7 @@ struct MovementMessagePathFailed : public MovementMessagePathEvent {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void** Destruct();                       // sub_141237010
-    SKD_METHOD MovementMessagePathFailed* DeletingDtor(char freeMemory /* src: GUESS (low) */);       // sub_1412377a0
+    SKD_METHOD MovementMessagePathFailed* DeletingDtor(unsigned int freeMemory /* src: GUESS (low) */);       // sub_1412377a0
     SKD_METHOD unsigned GetType_1412378b0();            // sub_1412378b0
     SKD_METHOD MovementMessagePathFailed* Construct_141236fc0(long long* refA /* src: GUESS (medium) */, volatile long** refB /* src: GUESS (medium) */); // sub_141236fc0
 };

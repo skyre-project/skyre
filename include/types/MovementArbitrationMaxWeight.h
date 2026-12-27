@@ -31,8 +31,8 @@ struct MovementArbitrationMaxWeight : public MovementArbitrationScheme {
     // flat union member was: const MovementArbitrationMaxWeight_vtbl* vtbl; // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD MovementArbitrationMaxWeight* DeletingDtor_BSTSmartPointer(char flags /* src: GUESS (low) */); // sub_1411fda90
-    SKD_METHOD MovementArbitrationMaxWeight* DeletingDtor_NiPoint3(char flags /* src: GUESS (medium) */); // sub_1411fdac0
+    SKD_METHOD MovementArbitrationMaxWeight* DeletingDtor_BSTSmartPointer(unsigned int flags /* src: GUESS (low) */); // sub_1411fda90
+    SKD_METHOD MovementArbitrationMaxWeight* DeletingDtor_NiPoint3(unsigned int flags /* src: GUESS (medium) */); // sub_1411fdac0
     SKD_METHOD bool Arbitrate(VisitReturnData* visitor /* src: GUESS (medium) */, long long* outRef /* src: GUESS (medium) */);     // sub_1411fdd50
     SKD_METHOD bool Arbitrate(void** sampler /* src: GUESS (medium) */, float* outTrail /* src: GUESS (medium) */);     // sub_1411fdea0
 };

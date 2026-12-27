@@ -31,7 +31,7 @@ struct AnimationDrivenHandler : public IHandlerFunctor {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD char executeHandler(Actor* target /* src: GUESS (low) */); // sub_1407ce7e0
-    SKD_METHOD AnimationDrivenHandler* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_1407d3850
+    SKD_METHOD AnimationDrivenHandler* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1407d3850
 };
 
 static_assert(sizeof(AnimationDrivenHandler) == 0x10, "AnimationDrivenHandler layout");

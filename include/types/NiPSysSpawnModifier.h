@@ -117,7 +117,7 @@ struct NiPSysSpawnModifier : public NiPSysModifier {
     SKD_METHOD NiPSysSpawnModifier* Construct_140fb9740(const char* name /* src: GUESS (medium) */, short value30 /* src: GUESS (low) */, float value34 /* src: GUESS (low) */, short value38 /* src: GUESS (low) */, short value3A /* src: GUESS (low) */, float value3C /* src: GUESS (low) */, float value40 /* src: GUESS (low) */, float value44 /* src: GUESS (low) */, float value48 /* src: GUESS (low) */); // sub_140fb9740
     SKD_METHOD int SpawnParticles(void* arg2 /* src: GUESS (low) */, void* arg3 /* src: GUESS (low) */, unsigned short tableIndex /* src: GUESS (medium) */, char* owner /* src: GUESS (low) */); // sub_140fb9820
     SKD_METHOD NiPSysSpawnModifier* Construct_140fb9890(); // sub_140fb9890
-    SKD_METHOD NiPSysSpawnModifier* DeletingDtor(char flags);       // sub_140fb99b0
+    SKD_METHOD NiPSysSpawnModifier* DeletingDtor(unsigned int flags);       // sub_140fb99b0
     SKD_METHOD long long CopyMembers_140fb9200(NiPSysSpawnModifier* pkDest /* name src: FO4_PDB */, NiCloningProcess* kCloning /* name src: FO4_PDB */); // sub_140fb9200
     static SKD_METHOD unsigned short* CreateObject();   // sub_140fb9670
     static SKD_METHOD void* Create();                   // sub_140fb98e0

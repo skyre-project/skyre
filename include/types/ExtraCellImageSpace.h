@@ -35,7 +35,7 @@ struct ExtraCellImageSpace : public BSExtraData {
     TESImageSpace* imageSpace;                // 10
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD void* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_14017c4d0
+    SKD_METHOD void* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_14017c4d0
 };
 
 static_assert(sizeof(ExtraCellImageSpace) == 0x18, "ExtraCellImageSpace layout");

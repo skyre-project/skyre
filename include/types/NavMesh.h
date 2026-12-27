@@ -188,7 +188,7 @@ struct NavMesh {
     SKD_METHOD bool InitNavMeshInfo();                // sub_1404b9990
     SKD_METHOD __int64 CopyFrom(char** srcPtr /* src: GUESS (high) */); // sub_1404bc2b0
     SKD_METHOD bool CollapseEdge(unsigned short vA /* src: GUESS (low) */, unsigned short vB /* src: GUESS (low) */); // sub_1404be350
-    SKD_METHOD NavMesh* DeletingDtor_1404c0300(char deleteFlags /* src: GUESS (medium) */);       // sub_1404c0300
+    SKD_METHOD NavMesh* DeletingDtor_1404c0300(unsigned int deleteFlags /* src: GUESS (medium) */);       // sub_1404c0300
     SKD_METHOD void* InitFormID(unsigned int value /* src: GUESS (low) */); // sub_1404c1c10
     SKD_METHOD char TouchAdjacentCellRefs();     // sub_1404bddc0
     SKD_METHOD long long DeleteTriangle(unsigned short t); // sub_1404b91d0

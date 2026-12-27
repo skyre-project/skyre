@@ -752,7 +752,7 @@ void BSShadowParabolicLight::Render(void* index /* src: GUESS (medium) */) {
 
 // sub_141588dc0  name: BSShadowParabolicLight::~BSShadowParabolicLight  // src: COMMONLIB (vtable slot 0x0: ~BSShadowParabolicLight() override)
 // BSShadowParabolicLight deleting-dtor body: set vtable, optional sub-object fixup, base dtor, conditional free.
-BSShadowParabolicLight* BSShadowParabolicLight::DeletingDtor(char flags /* src: GUESS (medium) */) {
+BSShadowParabolicLight* BSShadowParabolicLight::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(141588dc0);
     bool needsFixup = (int)this->shadowMapCount == 2;  // src: GUESS (low)
     (*(void**)this) = BSShadowParabolicLight_vftable;

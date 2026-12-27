@@ -34,7 +34,7 @@ struct KeywordDispelFunctor : public MagicTarget__ForEachActiveEffectVisitor {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD long long Visit(ActiveEffect* effect /* src: GUESS (medium) */); // sub_1405d4570
-    SKD_METHOD KeywordDispelFunctor* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_1405d4980
+    SKD_METHOD KeywordDispelFunctor* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1405d4980
 };
 
 static_assert(sizeof(KeywordDispelFunctor) == 0x18, "KeywordDispelFunctor layout");

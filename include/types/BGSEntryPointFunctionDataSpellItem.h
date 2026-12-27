@@ -44,7 +44,7 @@ struct BGSEntryPointFunctionDataSpellItem : public BGSEntryPointFunctionData {
     SpellItem* spell;                         // 08
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BGSEntryPointFunctionDataSpellItem* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_14038ece0
+    SKD_METHOD BGSEntryPointFunctionDataSpellItem* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_14038ece0
 };
 
 static_assert(sizeof(BGSEntryPointFunctionDataSpellItem) == 0x10, "BGSEntryPointFunctionDataSpellItem layout");

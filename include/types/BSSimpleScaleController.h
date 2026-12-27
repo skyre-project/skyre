@@ -106,7 +106,7 @@ struct BSSimpleScaleController : public NiTimeController {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BSSimpleScaleController* Construct();              // sub_1407383f0
-    SKD_METHOD void** DeletingDtor(char freeMemory /* src: GUESS (high) */);       // sub_140738520
+    SKD_METHOD void** DeletingDtor(unsigned int freeMemory /* src: GUESS (high) */);       // sub_140738520
     SKD_METHOD char* Update_140738460();                // sub_140738460
 };
 

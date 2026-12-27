@@ -98,7 +98,7 @@ ActionInput* ActionInput::Construct(int value /* src: GUESS (low) */, Actor* ref
 
 // sub_1401f3a60  name: ActionInput::~ActionInput  // src: COMMONLIB (vtable slot 0x0: virtual ~ActionInput())
 // sub_1401f3a60: calls sub_1401f3900(self); if (flag & 1) releases self via sub_1415a743c(self, 0x28); returns self.
-ActionInput* ActionInput::DeletingDtor(char a2) {
+ActionInput* ActionInput::DeletingDtor(unsigned int a2) {
     SKD_FN(1401f3a60);
     ActionInput_dtor_f3900(this);
     if ((a2 & 1) != 0)

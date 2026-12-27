@@ -36,7 +36,7 @@ struct ExtraInfoGeneralTopic : public BSExtraData {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD ExtraInfoGeneralTopic* Construct();           // sub_1401817b0
     SKD_METHOD void** Destruct();                       // sub_140181860
-    SKD_METHOD ExtraInfoGeneralTopic* DeletingDtor(char freeSelf /* src: GUESS (medium) */);       // sub_14018f360
+    SKD_METHOD ExtraInfoGeneralTopic* DeletingDtor(unsigned int freeSelf /* src: GUESS (medium) */);       // sub_14018f360
 };
 
 static_assert(sizeof(ExtraInfoGeneralTopic) == 0x18, "ExtraInfoGeneralTopic layout");

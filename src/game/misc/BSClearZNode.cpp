@@ -55,7 +55,7 @@ BSClearZNode* BSClearZNode::Construct() {
 
 // sub_141563c30  name: BSClearZNode::~BSClearZNode  // src: FNV_XBOX_PDB (vtable slot 0x0 of BSClearZNode, by order between named slots)
 // sub_141563c30: BSClearZNode-style ctor; zero word at +0x128, consts at +0x12c/+0x130, base ctor, optional free(size 0x138) when bit0 of a2 set.
-BSClearZNode* BSClearZNode::DeletingDtor(char freeFlags /* src: GUESS (medium) */) {
+BSClearZNode* BSClearZNode::DeletingDtor(unsigned int freeFlags /* src: GUESS (medium) */) {
     SKD_FN(141563c30);
     // +0x128 is past the header's known prefix, so it stays a raw store
     this->changeFarClip = 0;

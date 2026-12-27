@@ -923,7 +923,7 @@ bool MovementAgentActorAvoider::IsActorOverlappingPath(float* point /* src: GUES
 
 // sub_14121f980  name: MovementAgentActorAvoider::~MovementAgentActorAvoider  // src: GUESS (confidence: high) (scalar deleting dtor, resets vtables)
 // MovementAgentActorAvoider scalar deleting-dtor body: reset vtables, release members, optional delete (size 0x70).
-MovementAgentActorAvoider* MovementAgentActorAvoider::DeletingDtor(char flags /* src: GUESS (medium) */) {
+MovementAgentActorAvoider* MovementAgentActorAvoider::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14121f980);
     (*(void**)this) = MovementAgentActorAvoider_vftable;
     this->__vftable_IMovementPlannerAgent_ = MovementAgentActorAvoider_vftable_IMovementPlannerAgent;

@@ -192,7 +192,7 @@ void CombatTargetSelectorStandard::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer 
 
 // sub_140862bd0  name: CombatTargetSelectorStandard::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of NiRefObject; the LE vtable of the class has the same number of slots and this function there; 480 of 480 other sourced functions in this slot have the name)
 // CombatTargetSelector scalar deleting dtor: reset vptr, unregister, base dtor, optional sized free.
-CombatTargetSelectorStandard* CombatTargetSelectorStandard::DeletingDtor(unsigned char flags /* src: GUESS (medium) */) {
+CombatTargetSelectorStandard* CombatTargetSelectorStandard::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140862bd0);
     (*(void**)this) = CombatTargetSelector_vftable;
     Opaque_140861d50_ownedObj* registration = (Opaque_140861d50_ownedObj*)this->combatController;  // src: GUESS (low)

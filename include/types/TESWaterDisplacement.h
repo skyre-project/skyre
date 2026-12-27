@@ -40,7 +40,7 @@ struct TESWaterDisplacement : public NiRefObject {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void* Construct_140528900(float initialValue /* src: GUESS (low) */, Opaque_140528900_owner* owner /* src: GUESS (low) */); // sub_140528900
     SKD_METHOD void** Destruct();                       // sub_1405289d0
-    SKD_METHOD TESWaterDisplacement* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_14052ef20
+    SKD_METHOD TESWaterDisplacement* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_14052ef20
     SKD_METHOD unsigned int SetStencilBit();            // sub_140528b30
 };
 

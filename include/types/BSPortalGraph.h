@@ -55,7 +55,7 @@ struct BSPortalGraph : public NiRefObject {
     SKD_METHOD void DetachQAlwaysRenderChild(NiAVObject* obj); // sub_140fda870
     SKD_METHOD unsigned long ProcessQueue();            // sub_140fda930
     SKD_METHOD void RemoveUnboundNode(NiNode* node /* src: GUESS (high) */); // sub_140fdacc0
-    SKD_METHOD BSPortalGraph* DeletingDtor(char a2);       // sub_140fdb1b0
+    SKD_METHOD BSPortalGraph* DeletingDtor(unsigned int a2);       // sub_140fdb1b0
     SKD_METHOD void AddUniqueRefCounted(BSMultiBoundRoom* item /* src: GUESS (medium) */); // sub_140fda080
     SKD_METHOD void RemoveRefCountedPtrFromArray(BSMultiBoundRoom* refObj /* src: GUESS (medium) */); // sub_140fda140
     SKD_METHOD unsigned long AttachAlwaysRenderChild(BSFadeNode* handle /* src: GUESS (medium) */); // sub_140fda3b0

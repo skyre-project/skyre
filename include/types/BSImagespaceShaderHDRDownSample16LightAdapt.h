@@ -51,7 +51,7 @@ struct BSImagespaceShaderHDRDownSample16LightAdapt : public BSImagespaceShader {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BSImagespaceShaderHDRDownSample16LightAdapt* Construct();                     // sub_1414f9d30
-    SKD_METHOD BSImagespaceShaderHDRDownSample16LightAdapt* DeletingDtor(char flags /* src: GUESS (high) */);                 // sub_141508450
+    SKD_METHOD BSImagespaceShaderHDRDownSample16LightAdapt* DeletingDtor(unsigned int flags /* src: GUESS (high) */);                 // sub_141508450
     SKD_METHOD void** GetShaderMacros_14150a220(void** a2); // sub_14150a220
 };
 

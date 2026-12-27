@@ -27,7 +27,7 @@ struct IMovementQueryFlight : public IMovementInterface {
     // flat union member was: const IMovementQueryFlight_vtbl* vtbl;        // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD IMovementQueryFlight* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_1412296a0
+    SKD_METHOD IMovementQueryFlight* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1412296a0
 };
 
 static_assert(sizeof(IMovementQueryFlight) == 0x8, "IMovementQueryFlight layout");

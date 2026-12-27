@@ -25,7 +25,7 @@ struct NiThreadProcedure {
     // flat union member was: const NiThreadProcedure_vtbl* vtbl;           // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD NiThreadProcedure* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_14156a740
+    SKD_METHOD NiThreadProcedure* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_14156a740
 };
 
 static_assert(sizeof(NiThreadProcedure) == 0x8, "NiThreadProcedure layout");

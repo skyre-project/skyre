@@ -108,7 +108,7 @@ struct BSTaskManager {
     SKD_METHOD void ProcessTasks();                     // sub_140fc3160
     SKD_METHOD char RequeueTask(BSTask* task /* src: GUESS (medium) */, void* payload /* src: GUESS (medium) */);      // sub_140fc3390
     SKD_METHOD bool ShutdownWorkers();                  // sub_140fc3840
-    SKD_METHOD long long DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_140fc4620
+    SKD_METHOD long long DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140fc4620
     SKD_METHOD void Shutdown();                         // sub_140fc2bb0
     SKD_METHOD unsigned int WaitForTaskCompletion(BSTask* task /* src: GUESS (medium) */); // sub_140fc30e0
     SKD_METHOD bool RemoveTask(BSTask* task /* src: GUESS (medium) */); // sub_140fc2d40

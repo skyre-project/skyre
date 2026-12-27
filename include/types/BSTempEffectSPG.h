@@ -126,7 +126,7 @@ struct BSTempEffectSPG : public BSTempEffect {
     SKD_METHOD BSTempEffect* Construct();               // sub_1404b4bd0
     SKD_METHOD void** Destruct();                       // sub_1404b4c10
     SKD_METHOD void FinishLoadGame();                   // sub_1404b5250
-    SKD_METHOD BSTempEffectSPG* DeletingDtor(char flags);       // sub_1404b56a0
+    SKD_METHOD BSTempEffectSPG* DeletingDtor(unsigned int flags);       // sub_1404b56a0
     static SKD_METHOD void FadeOutSPG(unsigned long long key /* src: GUESS (medium) */, float value /* src: GUESS (medium) */); // sub_1404b5070
     SKD_METHOD void CreateGeometry();                   // sub_1404b5290
     static SKD_METHOD void FadeInSPG(const char* key /* src: GUESS (medium) */, float scale /* src: GUESS (low) */); // sub_1404b4f20

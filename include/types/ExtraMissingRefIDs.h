@@ -37,7 +37,7 @@ struct ExtraMissingRefIDs : public BSExtraData {
     uint64_t enableParentFormID;              // 20  std::uint64_t  // src: GUESS (confidence: medium) (GetEnableStateParent looks it up; set to the parent's form ID)
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD ExtraMissingRefIDs* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_14017d220
+    SKD_METHOD ExtraMissingRefIDs* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_14017d220
     SKD_METHOD void AppendKeyFloatPair(unsigned int key /* src: GUESS (medium) */, float value /* src: GUESS (medium) */); // sub_140189530
 };
 

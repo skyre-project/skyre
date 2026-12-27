@@ -33,7 +33,7 @@ struct IMovementSetPlayerControls : public IMovementInterface {
     // flat union member was: const IMovementSetPlayerControls_vtbl* vtbl;  // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD IMovementSetPlayerControls* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_1407a4d50
+    SKD_METHOD IMovementSetPlayerControls* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1407a4d50
 };
 
 static_assert(sizeof(IMovementSetPlayerControls) == 0x8, "IMovementSetPlayerControls layout");

@@ -35,7 +35,7 @@ struct BGSPlayerMusicChanger {
     BGSMusicType* lastCellMusic;              // 70  (retail code: BGSMusicType)  // src: FO4_PDB +0x70 (old: unk70)
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BGSPlayerMusicChanger* DeletingDtor(char flags /* src: GUESS (medium) */);  // sub_1405eaf20
+    SKD_METHOD BGSPlayerMusicChanger* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);  // sub_1405eaf20
     SKD_METHOD BSEventNotifyControl ProcessEvent(BGSActorCellEvent* handle /* src: GUESS (high) */);      // sub_140737360
     SKD_METHOD BSEventNotifyControl ProcessEvent(unsigned* handle /* src: GUESS (medium) (handle passed to BSPointerHandle::get) */);          // sub_140737470
     static SKD_METHOD long long* GetSingleton();        // sub_1405eb1e0

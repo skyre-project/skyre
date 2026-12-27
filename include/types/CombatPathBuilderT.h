@@ -40,32 +40,32 @@ struct CombatPathBuilderT {
     int32_t stage;                            // 4C  std::int32_t  // src: FO4_PDB +0x4C (old: unk4C)
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD CombatPathBuilderT* DeletingDtor_CombatPathBuilderStandard_CombatPathingGoalPolicyFindTargetLocation(char deleteFlags /* src: GUESS (medium) */); // sub_1408588c0
-    SKD_METHOD CombatPathBuilderT* DeletingDtor_CombatPathBuilderOpen_CombatPathingGoalPolicyRetreat(char deleteFlags /* src: GUESS (high) */); // sub_1408885e0
-    SKD_METHOD CombatPathBuilderT* DeletingDtor_CombatPathBuilderStandard_CombatPathingGoalPolicyStandard(char freeMemory /* src: GUESS (medium) */); // sub_140888620
+    SKD_METHOD CombatPathBuilderT* DeletingDtor_CombatPathBuilderStandard_CombatPathingGoalPolicyFindTargetLocation(unsigned int deleteFlags /* src: GUESS (medium) */); // sub_1408588c0
+    SKD_METHOD CombatPathBuilderT* DeletingDtor_CombatPathBuilderOpen_CombatPathingGoalPolicyRetreat(unsigned int deleteFlags /* src: GUESS (high) */); // sub_1408885e0
+    SKD_METHOD CombatPathBuilderT* DeletingDtor_CombatPathBuilderStandard_CombatPathingGoalPolicyStandard(unsigned int freeMemory /* src: GUESS (medium) */); // sub_140888620
     SKD_METHOD void* CreateSearch_CombatPathBuilderOpen_CombatPathingGoalPolicyRetreat(); // sub_140888e30
     SKD_METHOD long long CreateSearch_CombatPathBuilderStandard_CombatPathingGoalPolicyStandard(); // sub_140888f50
     SKD_METHOD void* CreateSearch_CombatPathBuilderOpen_CombatPathingGoalPolicyFindAttackLocation(); // sub_14088f2b0
-    SKD_METHOD CombatPathBuilderT* DeletingDtor_CombatPathBuilderOpen_CombatPathingGoalPolicyFindAttackLocation(char flags /* src: GUESS (medium) */); // sub_14088f3c0
+    SKD_METHOD CombatPathBuilderT* DeletingDtor_CombatPathBuilderOpen_CombatPathingGoalPolicyFindAttackLocation(unsigned int flags /* src: GUESS (medium) */); // sub_14088f3c0
     SKD_METHOD void* CreateSearch_CombatPathBuilderOpen_CombatPathingGoalPolicyFlankDistant(); // sub_140894790
-    SKD_METHOD CombatPathBuilderT* DeletingDtor_CombatPathBuilderOpen_CombatPathingGoalPolicyFlankDistant(char flags /* src: GUESS (medium) */); // sub_1408948e0
+    SKD_METHOD CombatPathBuilderT* DeletingDtor_CombatPathBuilderOpen_CombatPathingGoalPolicyFlankDistant(unsigned int flags /* src: GUESS (medium) */); // sub_1408948e0
     SKD_METHOD void* CreateSearch_CombatPathBuilderOpen_CombatPathingGoalPolicyFlee(); // sub_14089e970
-    SKD_METHOD CombatPathBuilderT* DeletingDtor_CombatPathBuilderOpen_CombatPathingGoalPolicyFlee(char flags /* src: GUESS (medium) */); // sub_14089ea90
+    SKD_METHOD CombatPathBuilderT* DeletingDtor_CombatPathBuilderOpen_CombatPathingGoalPolicyFlee(unsigned int flags /* src: GUESS (medium) */); // sub_14089ea90
     SKD_METHOD void* CreateSearch_CombatPathBuilderOpen_CombatPathingGoalPolicyFindHideCover(); // sub_14089ead0
-    SKD_METHOD CombatPathBuilderT* DeletingDtor_CombatPathBuilderOpen_CombatPathingGoalPolicyFindHideCover(char flags /* src: GUESS (medium) */); // sub_14089ebb0
+    SKD_METHOD CombatPathBuilderT* DeletingDtor_CombatPathBuilderOpen_CombatPathingGoalPolicyFindHideCover(unsigned int flags /* src: GUESS (medium) */); // sub_14089ebb0
     SKD_METHOD void* CreateSearch_CombatPathBuilderOpen_CombatPathingGoalPolicyExitWater(); // sub_1408bd370
-    SKD_METHOD CombatPathBuilderT* DeletingDtor_CombatPathBuilderOpen_CombatPathingGoalPolicyExitWater(char flags /* src: GUESS (high) */); // sub_1408bd490
+    SKD_METHOD CombatPathBuilderT* DeletingDtor_CombatPathBuilderOpen_CombatPathingGoalPolicyExitWater(unsigned int flags /* src: GUESS (high) */); // sub_1408bd490
     SKD_METHOD void* CreateSearch_CombatPathBuilderStandard_CombatPathingGoalPolicyReturnToCombatArea(); // sub_1408bd4d0
-    SKD_METHOD CombatPathBuilderT* DeletingDtor_CombatPathBuilderStandard_CombatPathingGoalPolicyReturnToCombatArea(char deleteFlags /* src: GUESS (medium) */); // sub_1408bd5f0
-    SKD_METHOD CombatPathBuilderT* DeletingDtor_CombatPathBuilderOpen_CombatPathingGoalPolicySearchWander(char flags /* src: GUESS (medium) */); // sub_1408c6610
+    SKD_METHOD CombatPathBuilderT* DeletingDtor_CombatPathBuilderStandard_CombatPathingGoalPolicyReturnToCombatArea(unsigned int deleteFlags /* src: GUESS (medium) */); // sub_1408bd5f0
+    SKD_METHOD CombatPathBuilderT* DeletingDtor_CombatPathBuilderOpen_CombatPathingGoalPolicySearchWander(unsigned int flags /* src: GUESS (medium) */); // sub_1408c6610
     SKD_METHOD CombatPathBuilderT* CreateSearch_CombatPathBuilderOpen_CombatPathingGoalPolicySearch(); // sub_1408c6650
-    SKD_METHOD CombatPathBuilderT* DeletingDtor_CombatPathBuilderOpen_CombatPathingGoalPolicySearch(char deleteFlags /* src: GUESS (high) */); // sub_1408c6760
+    SKD_METHOD CombatPathBuilderT* DeletingDtor_CombatPathBuilderOpen_CombatPathingGoalPolicySearch(unsigned int deleteFlags /* src: GUESS (high) */); // sub_1408c6760
     SKD_METHOD void* CreateSearch_CombatPathBuilderOpen_CombatPathingGoalPolicyFindCover(); // sub_1408d5210
     SKD_METHOD CombatPathBuilderT* DeletingDtor_CombatPathBuilderOpen_CombatPathingGoalPolicyFindCover(unsigned int flags /* src: GUESS (medium) */); // sub_1408d52f0
-    SKD_METHOD CombatPathBuilderT* DeletingDtor_CombatPathBuilderOpen_CombatPathingGoalPolicyLocation(char flags /* src: GUESS (high) bit 0 selects delete */); // sub_1408e7590
+    SKD_METHOD CombatPathBuilderT* DeletingDtor_CombatPathBuilderOpen_CombatPathingGoalPolicyLocation(unsigned int flags /* src: GUESS (high) bit 0 selects delete */); // sub_1408e7590
     SKD_METHOD void* CreateSearch_CombatPathBuilderOpen_CombatPathingGoalPolicyLocation(); // sub_1408e79a0
     SKD_METHOD void* CreateSearch_CombatPathBuilderStandard_CombatPathingGoalPolicyFlank(); // sub_140894920
-    SKD_METHOD CombatPathBuilderT* DeletingDtor_CombatPathBuilderStandard_CombatPathingGoalPolicyFlank(char flags /* src: GUESS (medium) */); // sub_140894a40
+    SKD_METHOD CombatPathBuilderT* DeletingDtor_CombatPathBuilderStandard_CombatPathingGoalPolicyFlank(unsigned int flags /* src: GUESS (medium) */); // sub_140894a40
     SKD_METHOD void* CreateSearch_CombatPathBuilderOpen_CombatPathingGoalPolicySearchWander(); // sub_1408c6500
 };
 

@@ -138,7 +138,7 @@ struct BSWin32TaskletManager : public BSTaskletManager {
     SKD_METHOD long long OpenTaskGroupData(BSTaskletGroupData* task__p /* src: FO4_PDB */ /* src: GUESS (medium) */); // sub_140ec5560
     SKD_METHOD long long AttachTaskData(char* task__p /* src: GUESS (medium) */, char* slot__p /* src: GUESS (medium) */, char clearFlag /* src: GUESS (medium) */); // sub_140ec55d0
     SKD_METHOD long long CloseTaskGroupData(BSWin32TaskletGroupData* task); // sub_140ec5690
-    SKD_METHOD BSWin32TaskletManager* DeletingDtor(unsigned char flags /* src: GUESS (medium) */);       // sub_140ec59e0
+    SKD_METHOD BSWin32TaskletManager* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140ec59e0
     SKD_METHOD char QueueTaskData(BSWin32TaskletData* slot /* src: GUESS (medium) */); // sub_140ec5700
     SKD_METHOD void ProcessQueue();                     // sub_140ec57d0
     SKD_METHOD void ResumeTaskletThreads();             // sub_140ec5940

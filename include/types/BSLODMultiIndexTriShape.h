@@ -128,7 +128,7 @@ struct BSLODMultiIndexTriShape : public BSMultiIndexTriShape {
     SKD_METHOD BSLODMultiIndexTriShape* Construct_14158a600(unsigned* initA /* src: GUESS (low) */, unsigned* initB /* src: GUESS (low) */); // sub_14158a600
     SKD_METHOD BSLODMultiIndexTriShape* Construct_14158a6c0(); // sub_14158a6c0
     SKD_METHOD void* OnVisible(NiCullingProcess* cullingProcess /* src: GUESS (medium) */, unsigned alphaGroupIndex /* src: GUESS (medium) */);           // sub_14158a7f0
-    SKD_METHOD BSLODMultiIndexTriShape* DeletingDtor(unsigned char flags);       // sub_14158aa20
+    SKD_METHOD BSLODMultiIndexTriShape* DeletingDtor(unsigned int flags);       // sub_14158aa20
     SKD_METHOD unsigned int GetStartIndex(unsigned int idx /* src: GUESS (medium) */);        // sub_14158a8e0
     SKD_METHOD unsigned GetNumPrimitivesAtLodMode(unsigned mode, unsigned indexSet); // sub_14158a970
 };

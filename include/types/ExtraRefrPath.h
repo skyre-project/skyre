@@ -44,7 +44,7 @@ struct ExtraRefrPath : public BSExtraData {
     uint32_t type;                            // 64  REX::TEnumSet<PATH_TYPE, std::uint32_t>
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD void* DeletingDtor(char flags);          // sub_14017d8f0
+    SKD_METHOD void* DeletingDtor(unsigned int flags);          // sub_14017d8f0
     SKD_METHOD __int64 SetupTranslation(int* srcInts /* src: GUESS (medium) */, float* srcAngles /* src: GUESS (medium) */, int* dstInts /* src: GUESS (medium) */, float* targetAngles /* src: GUESS (medium) */, float a6 /* src: GUESS (low) */, float a7 /* src: GUESS (low) */); // sub_14018b260
     SKD_METHOD void LoadGame(BGSLoadGameBuffer* ar /* src: GUESS (medium) */);      // sub_14018bda0
     SKD_METHOD void SetupSpline(float* vecA /* src: GUESS (medium) */, float* vecB /* src: GUESS (medium) */, float* vecC /* src: GUESS (medium) */, float* vecD /* src: GUESS (medium) */, float scale /* src: GUESS (medium) */, unsigned mode /* src: GUESS (low) */, float lifetime /* src: GUESS (low) */);          // sub_14018b4c0

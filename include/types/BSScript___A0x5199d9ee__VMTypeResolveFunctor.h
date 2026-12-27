@@ -18,7 +18,7 @@ struct BSScript___A0x5199d9ee__VMTypeResolveFunctor {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD unsigned int ResolveTypeName(const char** typeName /* src: GUESS (high) */, uint64_t* outType /* src: GUESS (high) */); // sub_1414a0d80
-    SKD_METHOD void* ScalarDeletingDestructor(char flags /* src: GUESS (low) */); // sub_1414a1560
+    SKD_METHOD void* ScalarDeletingDestructor(unsigned int flags /* src: GUESS (low) */); // sub_1414a1560
 };
 
 static_assert(sizeof(BSScript___A0x5199d9ee__VMTypeResolveFunctor) == 0x10, "BSScript___A0x5199d9ee__VMTypeResolveFunctor layout");

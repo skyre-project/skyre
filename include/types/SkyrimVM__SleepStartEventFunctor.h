@@ -33,7 +33,7 @@ struct SkyrimVM__SleepStartEventFunctor : public BSScript__IFunctionArguments {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD char BuildArguments(char* variantArr /* src: GUESS (medium) */); // sub_1409e7970
-    SKD_METHOD SkyrimVM__SleepStartEventFunctor* Destruct_1409f0dd0(char flags /* src: GUESS (high) */); // sub_1409f0dd0
+    SKD_METHOD SkyrimVM__SleepStartEventFunctor* Destruct_1409f0dd0(unsigned int flags /* src: GUESS (high) */); // sub_1409f0dd0
 };
 
 static_assert(sizeof(SkyrimVM__SleepStartEventFunctor) == 0x10, "SkyrimVM__SleepStartEventFunctor layout");

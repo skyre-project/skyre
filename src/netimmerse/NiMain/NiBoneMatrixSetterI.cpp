@@ -7,7 +7,7 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 
 // sub_1415797a0  name: NiBoneMatrixSetterI::~NiBoneMatrixSetterI  // src: COMMONLIB (vtable slot 0x0: virtual ~NiBoneMatrixSetterI())
 // NiBoneMatrixSetterI scalar deleting dtor: set vftable, optionally free (size 8), return this.
-NiBoneMatrixSetterI* NiBoneMatrixSetterI::DeletingDtor(char flags /* src: GUESS (medium) */) {
+NiBoneMatrixSetterI* NiBoneMatrixSetterI::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1415797a0);
     *(char**)this = NiBoneMatrixSetterI_vftable;
     if ((flags & 1) != 0)

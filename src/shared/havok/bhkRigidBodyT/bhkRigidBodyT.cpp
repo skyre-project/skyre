@@ -374,7 +374,7 @@ void bhkRigidBodyT::PostInit(char* src /* src: GUESS (medium) */) {
 }
 
 // sub_141081960  name: bhkRigidBodyT::~bhkRigidBodyT  // src: COMMONLIB (vtable slot 0x0: ~bhkRigidBodyT() override)
-bhkRigidBodyT* bhkRigidBodyT::DeletingDtor(unsigned char flags /* src: GUESS (medium) */) {
+bhkRigidBodyT* bhkRigidBodyT::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(141081960);
     try {
         (*(void**)this) = bhkRigidBodyT_vftable;

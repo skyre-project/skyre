@@ -85,7 +85,7 @@ void BGSBlockBashData::CopyComponent(BaseFormComponent* rhs) {
 }
 
 // sub_1401d23c0  name: BGSBlockBashData::~BGSBlockBashData  // src: COMMONLIB (vtable slot 0x0: ~BGSBlockBashData() override)
-BGSBlockBashData* BGSBlockBashData::DeletingDtor(char flags /* src: GUESS (medium) */) {
+BGSBlockBashData* BGSBlockBashData::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1401d23c0);
     // reset the vtable pointer to the base class vtable
     ((void**)this)[0] = BaseFormComponent_vftable;

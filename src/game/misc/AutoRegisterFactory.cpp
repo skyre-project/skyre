@@ -7,7 +7,7 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 extern "C" char DAT_1418c7880[];
 
 // sub_140457930  name: AutoRegisterFactory<BSTDerivedCreator<BGSAIWorldLocationInteriorCell,IAIWorldLocation>,BGSAIWorldLocationFactory>::`scalar deleting destructor'  // src: FO4_PDB (AutoRegisterFactory<BSTDerivedCreator<BGSAIWorldLocationInteriorCell,IAIWorldLocation>,BGSAIWorldLocationFactory>::`scalar deleting destructor', vtable sim 0.73)
-AutoRegisterFactory* AutoRegisterFactory::DeletingDtor_BGSAIWorldLocationInteriorCell(char flags /* src: GUESS (medium) */) {
+AutoRegisterFactory* AutoRegisterFactory::DeletingDtor_BGSAIWorldLocationInteriorCell(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140457930);
     *(void**)this = IBSTCreator_IAIWorldLocation_vftable;
     if (flags & 1)
@@ -17,7 +17,7 @@ AutoRegisterFactory* AutoRegisterFactory::DeletingDtor_BGSAIWorldLocationInterio
 
 // sub_140457960  name: AutoRegisterFactory<BSTDerivedCreator<BGSAIWorldLocationPointRadius,IAIWorldLocation>,BGSAIWorldLocationFactory>::`scalar deleting destructor'  // src: FO4_PDB (AutoRegisterFactory<BSTDerivedCreator<BGSAIWorldLocationPointRadius,IAIWorldLocation>,BGSAIWorldLocationFactory>::`scalar deleting destructor', vtable sim 0.73)
 // IBSTCreator<IAIWorldLocation> scalar deleting dtor: set vptr, optionally free(this, 8), return this.
-AutoRegisterFactory* AutoRegisterFactory::DeletingDtor_BGSAIWorldLocationPointRadius(char flags /* src: GUESS (medium) */) {
+AutoRegisterFactory* AutoRegisterFactory::DeletingDtor_BGSAIWorldLocationPointRadius(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140457960);
     *((void**)this) = IBSTCreator_IAIWorldLocation_vftable;
     if ((flags & 1) != 0)
@@ -27,7 +27,7 @@ AutoRegisterFactory* AutoRegisterFactory::DeletingDtor_BGSAIWorldLocationPointRa
 
 // sub_140457990  name: AutoRegisterFactory<BSTDerivedCreator<BGSAIWorldLocationRefRadius,IAIWorldLocation>,BGSAIWorldLocationFactory>::`scalar deleting destructor'  // src: FO4_PDB (AutoRegisterFactory<BSTDerivedCreator<BGSAIWorldLocationRefRadius,IAIWorldLocation>,BGSAIWorldLocationFactory>::`scalar deleting destructor', vtable sim 0.73)
 // Scalar deleting destructor for IBSTCreator<IAIWorldLocation>: set vtable, conditionally free (size 8), return this.
-AutoRegisterFactory* AutoRegisterFactory::DeletingDtor_BGSAIWorldLocationRefRadius(char freeFlags /* src: GUESS (medium) */) {
+AutoRegisterFactory* AutoRegisterFactory::DeletingDtor_BGSAIWorldLocationRefRadius(unsigned int freeFlags /* src: GUESS (medium) */) {
     SKD_FN(140457990);
     *(void**)this = IBSTCreator_IAIWorldLocation_vftable;
     // bit 0 requests deleting the object itself

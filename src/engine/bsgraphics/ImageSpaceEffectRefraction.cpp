@@ -255,7 +255,7 @@ char ImageSpaceEffectRefraction::UpdateParams() {
 
 // sub_141565a70  name: ImageSpaceEffectRefraction::~ImageSpaceEffectRefraction  // src: FNV_XBOX_PDB (vtable slot 0x0 of ImageSpaceEffectRefraction, by order between named slots)
 // ImageSpaceEffectRefraction-style dtor: reset vptr, release slot at +0x30, tear down +0x90 member, optional delete(this,0xb0).
-ImageSpaceEffectRefraction* ImageSpaceEffectRefraction::DeletingDtor(char freeFlags /* src: GUESS (medium) */) {
+ImageSpaceEffectRefraction* ImageSpaceEffectRefraction::DeletingDtor(unsigned int freeFlags /* src: GUESS (medium) */) {
     SKD_FN(141565a70);
     *(char**)this = ImageSpaceEffectRefraction_vftable;
     Struct_14153d860* paramSlot = (Struct_14153d860*)this->effectParams.data;  // src: GUESS (medium)

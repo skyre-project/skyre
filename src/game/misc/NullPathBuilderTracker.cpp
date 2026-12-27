@@ -6,7 +6,7 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 
 // sub_1411cc270  name: NullPathBuilderTracker::~NullPathBuilderTracker  // src: GUESS (confidence: medium) (calls a base-destructor-like routine on self, then frees 8-byte object when flags bit 0 set)
 // sub_1411cc270: calls sub_141204530(this); if (flags & 1) sub_1415a743c(this, 8); returns this.
-NullPathBuilderTracker* NullPathBuilderTracker::DeletingDtor(char flags /* src: GUESS (medium) */) {
+NullPathBuilderTracker* NullPathBuilderTracker::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1411cc270);
     IPathBuilderTracker_dtor_04530(this);
     // bit 0 of the flags selects the follow-up call

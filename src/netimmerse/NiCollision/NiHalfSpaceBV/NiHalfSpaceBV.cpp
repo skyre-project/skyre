@@ -113,7 +113,7 @@ bool NiHalfSpaceBV::operator!=(void* other) {
 
 // sub_140f3bcb0  name: NiHalfSpaceBV::`scalar deleting destructor'  // src: FO4_PDB (NiHalfSpaceBV::`scalar deleting destructor', vtable sim 0.73)
 // NiBoundingVolume scalar deleting dtor: set vtable, free (size 0x28) if flags&1, return this.
-NiHalfSpaceBV* NiHalfSpaceBV::DeletingDtor(char flags) {
+NiHalfSpaceBV* NiHalfSpaceBV::DeletingDtor(unsigned int flags) {
     SKD_FN(140f3bcb0);
     *(void**)this = NiBoundingVolume_vftable;
     if (flags & 1)

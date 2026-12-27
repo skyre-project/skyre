@@ -130,7 +130,7 @@ struct NiPSysAirFieldAirFrictionCtlr : public NiPSysModifierFloatCtlr {
     SKD_METHOD NiPSysAirFieldAirFrictionCtlr* Construct_140fa4360(const char* name /* src: GUESS (low) */); // sub_140fa4360
     SKD_METHOD NiPSysAirFieldAirFrictionCtlr* Construct_140fa4390(); // sub_140fa4390
     SKD_METHOD bool InterpTargetIsCorrectType(NiObjectNET* owner__p /* src: FO4_PDB */ /* src: GUESS (low) */);           // sub_140fa43c0
-    SKD_METHOD NiPSysAirFieldAirFrictionCtlr* DeletingDtor(char a2);       // sub_140fa4540
+    SKD_METHOD NiPSysAirFieldAirFrictionCtlr* DeletingDtor(unsigned int a2);       // sub_140fa4540
     static SKD_METHOD NiPSysAirFieldAirFrictionCtlr* CreateObject(); // sub_140fa42b0
     SKD_METHOD void SetTargetFloatValue_140fa4470(float friction /* src: GUESS (medium) */); // sub_140fa4470
     static SKD_METHOD void** Create();                  // sub_140fa4490

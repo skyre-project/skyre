@@ -50,7 +50,7 @@ struct PlayerCameraTransitionState : public TESCameraState {
     unsigned char _pad_3E[0x2];
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD void* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_1408fc6b0
+    SKD_METHOD void* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1408fc6b0
     SKD_METHOD void GetRotation(float* rotation /* src: GUESS (medium) */);           // sub_1408fcc30
     SKD_METHOD int GetTranslation(int* outTranslation /* src: GUESS (medium) */);           // sub_1408fccb0
     SKD_METHOD void SetTargets(void* srcA__p, void* srcB__p, unsigned value24 /* src: GUESS (low) */, unsigned value38 /* src: GUESS (low) */); // sub_1408fcb50

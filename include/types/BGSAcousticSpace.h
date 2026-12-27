@@ -132,7 +132,7 @@ struct BGSAcousticSpace : public TESBoundObject {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BGSAcousticSpace* Construct();           // sub_140315930
     SKD_METHOD unsigned int InitItemImpl_140315bf0();   // sub_140315bf0
-    SKD_METHOD BGSAcousticSpace* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_140315d50
+    SKD_METHOD BGSAcousticSpace* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140315d50
 };
 
 static_assert(sizeof(BGSAcousticSpace) == 0x48, "BGSAcousticSpace layout");

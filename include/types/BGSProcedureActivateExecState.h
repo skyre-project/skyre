@@ -63,7 +63,7 @@ struct BGSProcedureActivateExecState : public BGSTypedItem {
     SKD_METHOD void LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (medium) */, CustomActorPackageData* obj__p /* src: GUESS (low) */); // sub_14045f6c0
     SKD_METHOD void ProcessHigh(char** ctx);            // sub_14045f920
     SKD_METHOD void ProcessLow(long long** a2);          // sub_140460f40
-    SKD_METHOD BGSProcedureActivateExecState* DeletingDtor(char deleteFlags /* src: GUESS (high) */);       // sub_1404618f0
+    SKD_METHOD BGSProcedureActivateExecState* DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */);       // sub_1404618f0
     SKD_METHOD void SetLocationFromTarget(Struct_14045c070* keyRef /* src: GUESS (medium) */); // sub_1404612e0
     SKD_METHOD void Process(Struct_14045c070* arContext /* name src: FO4_PDB */); // sub_14045f430
     SKD_METHOD long long AdvanceToNextTargetOrSetProcedureComplete(Struct_14045c070* args /* src: GUESS (low) */); // sub_140461550

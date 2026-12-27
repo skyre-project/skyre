@@ -386,7 +386,7 @@ BSStripPSysData* BSStripPSysData::Construct() {
 
 // sub_140fbecb0  name: BSStripPSysData::~BSStripPSysData  // src: COMMONLIB (vtable slot 0x0: ~BSStripPSysData() override)
 // BSStripPSysData deleting destructor: release particle-system entries, base dtor, optional free (size 0xC0).
-BSStripPSysData* BSStripPSysData::DeletingDtor(char flags /* src: GUESS (medium) */) {
+BSStripPSysData* BSStripPSysData::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140fbecb0);
     BSStripPSysData* self /* src: GUESS (high) */ = this;  // src: GUESS (confidence: low) (read off the code: self -> BSStripPSysData)
     *(char**)self = BSStripPSysData_vftable;

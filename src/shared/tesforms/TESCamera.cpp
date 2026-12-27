@@ -138,7 +138,7 @@ void TESCamera::SetState(TESCameraState* apState /* name src: FO4_PDB */) {
 }
 
 // sub_140559060  name: TESCamera::~TESCamera  // src: COMMONLIB (vtable slot 0x0: virtual ~TESCamera())
-TESCamera* TESCamera::DeletingDtor(char freeFlags /* src: GUESS (medium) */) {
+TESCamera* TESCamera::DeletingDtor(unsigned int freeFlags /* src: GUESS (medium) */) {
     SKD_FN(140559060);
     (*(void**)this) = TESCamera_vftable;
     TESCameraState* member28 = this->currentState;  // src: GUESS (low) refcounted member at +0x28

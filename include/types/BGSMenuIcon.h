@@ -98,7 +98,7 @@ struct BGSMenuIcon : public TESForm, public TESIcon {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BGSMenuIcon* Construct();                // sub_1403230f0
     SKD_METHOD void Destruct();                         // sub_140323150
-    SKD_METHOD BGSMenuIcon* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_140323360
+    SKD_METHOD BGSMenuIcon* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140323360
 };
 
 static_assert(sizeof(BGSMenuIcon) == 0x30, "BGSMenuIcon layout");

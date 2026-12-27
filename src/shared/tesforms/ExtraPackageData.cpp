@@ -10,7 +10,7 @@ extern "C" char DAT_1417e5f20[];
 
 // sub_14017d4e0  name: ExtraPackageData::~ExtraPackageData  // src: COMMONLIB (vtable slot 0x0: ~ExtraPackageData() override)
 // Base dtor, then frees self (size 0x18) when bit 0 of flags is set.
-void* ExtraPackageData::DeletingDtor(char flags /* src: GUESS (medium) */) {
+void* ExtraPackageData::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14017d4e0);
     ExtraPackageData* self /* src: GUESS (high) */ = this;
     self->Destruct();  // src: GUESS (low)

@@ -483,7 +483,7 @@ void HorseCameraState::UpdateRotation_1408f7360() {
 
 // sub_1408f7650  name: HorseCameraState::~HorseCameraState  // src: COMMONLIB (vtable slot 0x0: ~HorseCameraState() override)
 // HorseCameraState scalar deleting dtor: set vtables, base dtor, optional sized delete (0xf8).
-HorseCameraState* HorseCameraState::DeletingDtor(char deleteFlags /* src: GUESS (medium) */) {
+HorseCameraState* HorseCameraState::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(1408f7650);
     *(void**)this = HorseCameraState_vftable;
     this->__vftable_PlayerInputHandler_ = HorseCameraState_vftable_PlayerInputHandler;

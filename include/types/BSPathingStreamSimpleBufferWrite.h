@@ -61,7 +61,7 @@ struct BSPathingStreamSimpleBufferWrite : public BSPathingStreamWrite {
     unsigned char _pad_1C[0x4];
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BSPathingStreamSimpleBufferWrite* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_1407a1fb0
+    SKD_METHOD BSPathingStreamSimpleBufferWrite* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1407a1fb0
     SKD_METHOD unsigned int GetType_1411eb8a0();        // sub_1411eb8a0
     SKD_METHOD unsigned int WriteString(void** text /* src: GUESS (medium) */); // sub_1411ebaf0
     SKD_METHOD unsigned int DoWrite(char val);          // sub_1411eb8e0

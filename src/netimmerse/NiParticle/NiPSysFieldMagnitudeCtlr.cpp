@@ -170,7 +170,7 @@ bool NiPSysFieldMagnitudeCtlr::InterpTargetIsCorrectType(NiObjectNET* ctx /* src
 
 // sub_140faff90  name: NiPSysFieldMagnitudeCtlr::~NiPSysFieldMagnitudeCtlr  // src: FNV_XBOX_PDB (vtable slot 0x0 of NiPSysFieldMagnitudeCtlr, by order between named slots)
 // sub_140faff90: run base cleanup on object; if flag bit0 set, free with size 0x60; return object.
-NiPSysFieldMagnitudeCtlr* NiPSysFieldMagnitudeCtlr::DeletingDtor(unsigned char a2) {
+NiPSysFieldMagnitudeCtlr* NiPSysFieldMagnitudeCtlr::DeletingDtor(unsigned int a2) {
     SKD_FN(140faff90);
     ((NiPSysModifierCtlr*)this)->Destruct();
     if (a2 & 1)

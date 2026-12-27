@@ -170,7 +170,7 @@ struct TESObjectLIGH : public TESBoundAnimObject, public TESFullName, public TES
     SKD_METHOD NiAVObject* Clone3D(TESObjectREFR* ref /* src: GUESS (medium) */);           // sub_140274090
     SKD_METHOD long long * GenDynamic(long long *ref /* src: GUESS (medium) */, long long *parentNode /* src: GUESS (medium) */, unsigned char castShadows /* src: GUESS (low) */, char ignoreRefRadius /* src: GUESS (low) */, char refreshOnly /* src: GUESS (low) */); // sub_140274390
     SKD_METHOD long long GetEquipSlot_140275290();      // sub_140275290
-    SKD_METHOD TESObjectLIGH* DeletingDtor(char flags /* src: GUESS (high) */);       // sub_140275990
+    SKD_METHOD TESObjectLIGH* DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_140275990
     SKD_METHOD uint64_t InitializeData_140273a80();     // sub_140273a80
     SKD_METHOD void Update(Struct_14015f7f0* stateSlot /* src: GUESS (medium) */, TESObjectREFR* owner /* src: GUESS (medium) */, float timer /* src: GUESS (medium) */);             // sub_140274be0
     static SKD_METHOD void StopParticlesRecursive(LightAttachParentNode* node /* src: GUESS (low) */); // sub_140274ae0

@@ -31,7 +31,7 @@ struct IMessageBoxCallback : public BSIntrusiveRefCounted {
     uint32_t pad0C;                           // 0C  std::uint32_t
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD IMessageBoxCallback* DeletingDtor(char flags /* src: GUESS (high) */);       // sub_140575ad0
+    SKD_METHOD IMessageBoxCallback* DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_140575ad0
     SKD_METHOD IMessageBoxCallback* Destruct_1405824b0(char flags /* src: GUESS (medium) */); // sub_1405824b0
     SKD_METHOD IMessageBoxCallback* Destruct_14095e760(char flags /* src: GUESS (medium) */); // sub_14095e760
 };

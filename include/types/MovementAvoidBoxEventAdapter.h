@@ -30,7 +30,7 @@ struct MovementAvoidBoxEventAdapter : public BSTEventSinkT<PositionPlayerEvent> 
     // flat union member was: const MovementAvoidBoxEventAdapter_vtbl* vtbl; // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD MovementAvoidBoxEventAdapter* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_140650980
+    SKD_METHOD MovementAvoidBoxEventAdapter* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140650980
 };
 
 static_assert(sizeof(MovementAvoidBoxEventAdapter) == 0x8, "MovementAvoidBoxEventAdapter layout");

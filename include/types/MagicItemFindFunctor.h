@@ -36,7 +36,7 @@ struct MagicItemFindFunctor : public MagicItemTraversalFunctor {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD int operator()(Effect* effect /* src: GUESS (high) */);    // sub_140152340
-    SKD_METHOD MagicItemFindFunctor* DeletingDtor(char deleteFlags /* src: GUESS (medium) */);       // sub_140152760
+    SKD_METHOD MagicItemFindFunctor* DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */);       // sub_140152760
 };
 
 static_assert(sizeof(MagicItemFindFunctor) == 0x18, "MagicItemFindFunctor layout");

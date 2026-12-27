@@ -101,7 +101,7 @@ struct IRendererResourceManager {
     // flat union member was: const IRendererResourceManager_vtbl* vtbl;    // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD IRendererResourceManager* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_141582040
+    SKD_METHOD IRendererResourceManager* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_141582040
 };
 
 static_assert(sizeof(IRendererResourceManager) == 0x8, "IRendererResourceManager layout");

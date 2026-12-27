@@ -85,7 +85,7 @@ struct MovementAgentPathFollowerVirtual {
     SKD_METHOD __int64 SaveGame(PathingStreamSaveGame* arStream /* name src: FO4_PDB */); // sub_14122a550
     SKD_METHOD __int64 LoadGame(PathingStreamLoadGame* arStream /* name src: FO4_PDB */);        // sub_14122a5a0
     SKD_METHOD unsigned int ProcessFollowingVirtualPath(float* dt /* src: GUESS (high) */); // sub_14122a620
-    SKD_METHOD void** DeletingDtor(char freeFlag /* src: GUESS (medium) */);       // sub_14122ac30
+    SKD_METHOD void** DeletingDtor(unsigned int freeFlag /* src: GUESS (medium) */);       // sub_14122ac30
     SKD_METHOD void Destruct();                         // sub_141229c80
     static SKD_METHOD void* GetPathFollowerName();      // sub_141229ed0
 };

@@ -34,7 +34,7 @@ struct ExtraCreatureMovementSound : public BSExtraData {
     uint32_t pad1C;                           // 1C  std::uint32_t
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD ExtraCreatureMovementSound* DeletingDtor(char freeFlag /* src: GUESS (medium) */);       // sub_14017c6e0
+    SKD_METHOD ExtraCreatureMovementSound* DeletingDtor(unsigned int freeFlag /* src: GUESS (medium) */);       // sub_14017c6e0
 };
 
 static_assert(sizeof(ExtraCreatureMovementSound) == 0x20, "ExtraCreatureMovementSound layout");

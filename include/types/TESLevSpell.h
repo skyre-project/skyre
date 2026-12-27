@@ -136,7 +136,7 @@ struct TESLevSpell : public TESBoundObject, public TESLeveledList {
     SKD_METHOD unsigned int InitItemImpl_140272910();   // sub_140272910
     SKD_METHOD long long* GetLeveledSpells(char* owner /* src: GUESS (low) */);            // sub_140272cb0
     SKD_METHOD void CalculateCurrentForm(int school /* src: GUESS (medium) */, unsigned short maxLevel /* src: GUESS (medium) */, long long* outForm /* src: GUESS (medium) */, unsigned short* outCnt /* src: GUESS (medium) */, char recurse /* src: GUESS (low) */); // sub_140272fa0
-    SKD_METHOD TESLevSpell* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_140273310
+    SKD_METHOD TESLevSpell* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140273310
     SKD_METHOD void* GetLeveledSpell(unsigned lookupId /* src: GUESS (low) */, unsigned lookupFlags /* src: GUESS (low) */); // sub_140272950
     SKD_METHOD void* GetLeveledSpells(unsigned formID /* src: GUESS (medium) */, unsigned short count /* src: GUESS (medium) */); // sub_1402729b0
 };

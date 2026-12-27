@@ -32,7 +32,7 @@ struct ModManagerData : public IUIMessageData {
     uint32_t pad14;                           // 14  std::uint32_t
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD ModManagerData* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_1409a8100
+    SKD_METHOD ModManagerData* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1409a8100
 };
 
 static_assert(sizeof(ModManagerData) == 0x18, "ModManagerData layout");

@@ -235,7 +235,7 @@ void BSSceneGraph::SetViewDistanceBasedOnFrameRate(float frameRate /* src: COMMO
 
 // sub_140ff4d60  name: BSSceneGraph::~BSSceneGraph  // src: COMMONLIB (vtable slot 0x0: ~BSSceneGraph() override)
 // Scalar deleting dtor of BSSceneGraph-like object: release refcounted members at +0x128/+0x130, base dtor, optional sized free (0x140).
-BSSceneGraph* BSSceneGraph::DeletingDtor(char freeFlags /* src: GUESS (medium) */) {
+BSSceneGraph* BSSceneGraph::DeletingDtor(unsigned int freeFlags /* src: GUESS (medium) */) {
     SKD_FN(140ff4d60);
     BSSceneGraph* self = this;
     *(char**)self = BSSceneGraph_vftable;

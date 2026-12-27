@@ -151,7 +151,7 @@ struct TESFurniture : public TESObjectACTI {
     SKD_METHOD bool GetMarkerEnabled(unsigned bit /* src: GUESS (medium) */);   // sub_14026e720
     SKD_METHOD char* Clone3D();                         // sub_14026ed80
     SKD_METHOD char Activate(TESObjectREFR* targetRef, TESObjectREFR* activatorRef);           // sub_14026f340
-    SKD_METHOD TESFurniture* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_14026feb0
+    SKD_METHOD TESFurniture* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_14026feb0
     SKD_METHOD TESFurniture* FindOccupiedEntryPoint(Struct_140303cc0* ctx); // sub_140303cc0
     SKD_METHOD char UpdateMarkerFlags(void* markerRoot__p); // sub_14026e790
     SKD_METHOD unsigned GetEntryPointValue(int key /* src: GUESS (medium) */); // sub_14026ef60

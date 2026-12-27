@@ -32,7 +32,7 @@ BSImagespaceShaderISSnowSSS* BSImagespaceShaderISSnowSSS::Construct() {
 }
 
 // sub_1415090d0  name: BSImagespaceShaderISSnowSSS::~BSImagespaceShaderISSnowSSS  // src: GUESS (confidence: high) (calls the destructor on this, then frees 0x1a8-byte object when flags&1, returns this)
-BSImagespaceShaderISSnowSSS* BSImagespaceShaderISSnowSSS::DeletingDtor(char flags /* src: GUESS (medium) */) {
+BSImagespaceShaderISSnowSSS* BSImagespaceShaderISSnowSSS::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1415090d0);
     this->Destruct_1415647f0();
     if ((flags & 1) != 0)

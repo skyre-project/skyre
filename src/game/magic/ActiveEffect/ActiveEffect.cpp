@@ -938,7 +938,7 @@ __int64 ActiveEffect::InRange() {
 
 // sub_1405beac0  name: ActiveEffect::~ActiveEffect  // src: COMMONLIB (vtable slot 0x13: virtual ~ActiveEffect())
 // ActiveEffect scalar deleting dtor (sub_1405beac0): resets vtable, releases members, frees 0x90 block if flag&1.
-ActiveEffect* ActiveEffect::DeletingDtor(char flags /* src: GUESS (medium) */) {
+ActiveEffect* ActiveEffect::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1405beac0);
     *(void**)this = ActiveEffect_vftable;
     if (this->target) this->StopHitEffects();

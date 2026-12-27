@@ -40,7 +40,7 @@ struct MessageBoxData : public IUIMessageData {
     bool isCancellable;                       // 4F
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD MessageBoxData* DeletingDtor(char flags /* src: GUESS (medium) bit 0 = also free the block */);       // sub_140575b30
+    SKD_METHOD MessageBoxData* DeletingDtor(unsigned int flags /* src: GUESS (medium) bit 0 = also free the block */);       // sub_140575b30
     SKD_METHOD MessageBoxData* Construct_1405821b0() noexcept; // sub_1405821b0
     SKD_METHOD MessageBoxData* Construct_140963f40(const char** name /* src: GUESS (medium) */, char* srcEntries__p /* src: GUESS (medium) */, Opaque_140962940_buttons* sharedPtr /* src: GUESS (medium) */, bool flag /* src: GUESS (low) */, int initValue /* src: GUESS (low) */, int extra /* src: GUESS (low) */); // sub_140963f40
 };

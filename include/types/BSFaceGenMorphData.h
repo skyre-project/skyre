@@ -70,7 +70,7 @@ struct BSFaceGenMorphData : public NiRefObject {
     // flat union member was: const BSFaceGenMorphData_vtbl* vtbl;          // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BSFaceGenMorphData* DeletingDtor(char flags /* src: GUESS (high) */);       // sub_140438f40
+    SKD_METHOD BSFaceGenMorphData* DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_140438f40
 };
 
 static_assert(sizeof(BSFaceGenMorphData) == 0x10, "BSFaceGenMorphData layout");

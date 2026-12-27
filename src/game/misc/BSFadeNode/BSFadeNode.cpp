@@ -764,7 +764,7 @@ float BSFadeNode::ComputeFadeAmount(const float* target /* src: GUESS (low) */, 
 
 // sub_1414e7240  name: BSFadeNode::~BSFadeNode  // src: COMMONLIB (vtable slot 0x0: ~BSFadeNode() override)
 // sub_1414e7240 -- BSFadeNode scalar deleting destructor (size 0x158).
-BSFadeNode* BSFadeNode::DeletingDtor(unsigned char flags /* src: GUESS (high) */) {
+BSFadeNode* BSFadeNode::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(1414e7240);
     (*(void**)this) = vtbl_141b2efb0;
     NiNode_dtor_e19d0(this);

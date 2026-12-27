@@ -33,7 +33,7 @@ struct BGSOpenCloseForm {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD bool SetOpenState(char openFlag /* src: GUESS (medium) */, char notifyFlag /* src: GUESS (low) */); // sub_1401d9eb0
     SKD_METHOD unsigned int GetOpenState();             // sub_1401da110
-    SKD_METHOD BGSOpenCloseForm* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_14027acd0
+    SKD_METHOD BGSOpenCloseForm* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_14027acd0
     static SKD_METHOD void HandleActivate(TESObjectREFR* self, TESObjectREFR* activator /* src: GUESS (high) */); // sub_1401d9590
     static SKD_METHOD void HandleAnimEnd(TESObjectREFR* self, NiControllerSequence* evt); // sub_1401d99b0
     static SKD_METHOD void SnapHavokTo3D(TESObjectREFR* self); // sub_1401da270

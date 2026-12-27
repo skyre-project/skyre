@@ -7,7 +7,7 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 
 // sub_14017dcc0  name: ExtraTerminalState::~ExtraTerminalState  // src: COMMONLIB (vtable slot 0x0: virtual ~ExtraTerminalState())
 // BSExtraData scalar deleting dtor: set vtable, conditionally free (size 0x18), return this.
-ExtraTerminalState* ExtraTerminalState::DeletingDtor(char flags /* src: GUESS (medium) */) {
+ExtraTerminalState* ExtraTerminalState::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14017dcc0);
     *((void**)this) = BSExtraData_vftable;
     // bit 0 requests freeing the object after the destructor runs

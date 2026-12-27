@@ -106,7 +106,7 @@ struct MarketplaceContent {
     SKD_METHOD void UpdateContentState(unsigned char flag /* src: GUESS (medium) */, char resetFlags /* src: GUESS (low) */); // sub_14058af00
     SKD_METHOD void SetFlag(unsigned char flag /* src: GUESS (medium) */); // sub_14058afd0
     SKD_METHOD void DispatchToMatchingEntries();        // sub_14058d370
-    SKD_METHOD MarketplaceContent* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_14058f0a0
+    SKD_METHOD MarketplaceContent* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_14058f0a0
     SKD_METHOD unsigned char HasAnyMatchingEntry(clib::BSTArray<void>* list /* src: GUESS (low) */); // sub_1405897a0
     SKD_METHOD void CopyFrom(void* src__p);             // sub_140589ed0
     SKD_METHOD void CopyFrom_14058a580(char* source /* src: GUESS (medium) */); // sub_14058a580

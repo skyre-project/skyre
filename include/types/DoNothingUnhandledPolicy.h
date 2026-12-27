@@ -23,7 +23,7 @@ struct DoNothingUnhandledPolicy {
     // flat union member was: const DoNothingUnhandledPolicy_vtbl* vtbl;    // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD DoNothingUnhandledPolicy* DeletingDtor(char flags /* src: GUESS (low) */);       // sub_1407c82c0
+    SKD_METHOD DoNothingUnhandledPolicy* DeletingDtor(unsigned int flags /* src: GUESS (low) */);       // sub_1407c82c0
 };
 
 static_assert(sizeof(DoNothingUnhandledPolicy) == 0x8, "DoNothingUnhandledPolicy layout");

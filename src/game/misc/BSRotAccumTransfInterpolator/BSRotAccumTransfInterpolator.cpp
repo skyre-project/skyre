@@ -232,7 +232,7 @@ unsigned int BSRotAccumTransfInterpolator::Update1(float value /* src: GUESS (lo
 }
 
 // sub_140f8c750  name: BSRotAccumTransfInterpolator::`scalar deleting destructor'  // src: LE_MAP (??_GBSRotAccumTransfInterpolator@@UAEPAXI@Z, matched by vtable slot 0x0 of BSRotAccumTransfInterpolator; was: BSRotAccumTransfInterpolator::~BSRotAccumTransfInterpolator (src: FNV_XBOX_PDB))
-BSRotAccumTransfInterpolator* BSRotAccumTransfInterpolator::DeletingDtor(char freeMemory /* src: GUESS (low) */) {
+BSRotAccumTransfInterpolator* BSRotAccumTransfInterpolator::DeletingDtor(unsigned int freeMemory /* src: GUESS (low) */) {
     SKD_FN(140f8c750);
     (*(void**)this) = BSRotAccumTransfInterpolator_vftable;
     NiTransformData* refCount = this->data;  // src: GUESS (medium) // unk38 holds a refcounted object

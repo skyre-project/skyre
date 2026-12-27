@@ -140,7 +140,7 @@ void** TESWaterDisplacement::Destruct() {
 }
 
 // sub_14052ef20  name: TESWaterDisplacement::~TESWaterDisplacement  // src: COMMONLIB (vtable slot 0x0: virtual ~TESWaterDisplacement())
-TESWaterDisplacement* TESWaterDisplacement::DeletingDtor(char flags /* src: GUESS (medium) */) {
+TESWaterDisplacement* TESWaterDisplacement::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14052ef20);
     void** self = (void**)this;  // src: GUESS (low)
     *self = TESWaterDisplacement_vftable;

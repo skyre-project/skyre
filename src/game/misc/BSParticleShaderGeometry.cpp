@@ -20,7 +20,7 @@ extern "C" void BSParticleShaderProperty_FillParticleVertexBuffer(BSParticleShad
 
 // sub_14026d310  name: BSParticleShaderGeometry::~BSParticleShaderGeometry  // src: GUESS (confidence: medium) (size 0x180 matches struct; calls BSDynamicTriShape dtor)
 // sub_14026d310: calls sub_140efd640; if (a2 & 1) calls sub_1415a743c(a1, 0x180); returns a1.
-BSParticleShaderGeometry* BSParticleShaderGeometry::DeletingDtor(char deleteFlag /* src: GUESS (medium) */) {
+BSParticleShaderGeometry* BSParticleShaderGeometry::DeletingDtor(unsigned int deleteFlag /* src: GUESS (medium) */) {
     SKD_FN(14026d310);
     BSDynamicTriShape_dtor_fd640(this);
     if ((deleteFlag & 1) != 0)

@@ -43,7 +43,7 @@ struct BSStreamSystemUtility {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD bool RefreshCachedFlag();                // sub_14159ded0
-    SKD_METHOD BSStreamSystemUtility* DeletingDtor(char freeFlag /* src: GUESS (high) */);       // sub_14159df20
+    SKD_METHOD BSStreamSystemUtility* DeletingDtor(unsigned int freeFlag /* src: GUESS (high) */);       // sub_14159df20
 };
 
 static_assert(sizeof(BSStreamSystemUtility) == 0x10, "BSStreamSystemUtility layout");

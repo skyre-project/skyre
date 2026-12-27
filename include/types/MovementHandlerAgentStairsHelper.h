@@ -52,7 +52,7 @@ struct MovementHandlerAgentStairsHelper : public MovementHandlerAgent {
     SKD_METHOD MovementHandlerAgentStairsHelper* Construct_1407a6610();           // sub_1407a6610
     SKD_METHOD TESForm* ResolveAgentCharacter();        // sub_1407a6760
     SKD_METHOD void UpdateSmallDelta(void** arUpdateData /* name src: FO4_PDB */);          // sub_1407a67b0
-    SKD_METHOD MovementHandlerAgentStairsHelper* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_1407a68e0
+    SKD_METHOD MovementHandlerAgentStairsHelper* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1407a68e0
     SKD_METHOD void* GetAgentType_1407a6680();          // sub_1407a6680
 };
 

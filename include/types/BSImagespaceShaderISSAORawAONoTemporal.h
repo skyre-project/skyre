@@ -51,7 +51,7 @@ struct BSImagespaceShaderISSAORawAONoTemporal : public BSImagespaceShader {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BSImagespaceShaderISSAORawAONoTemporal* ctor(); // sub_141500da0
-    SKD_METHOD BSImagespaceShaderISSAORawAONoTemporal* DeletingDtor(char flags /* src: GUESS (high) */);       // sub_141508fd0
+    SKD_METHOD BSImagespaceShaderISSAORawAONoTemporal* DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_141508fd0
     SKD_METHOD void** GetShaderMacros_14150aba0(void** out /* src: GUESS (medium) */); // sub_14150aba0
 };
 

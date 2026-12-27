@@ -134,7 +134,7 @@ struct BSSceneGraph : public NiNode {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BSSceneGraph* Construct(const char* namePrefix /* src: GUESS (high) */, bool useAltFrustum /* src: GUESS (low) */, volatile int* cameraRef /* src: GUESS (medium) */);           // sub_140ff46b0
     SKD_METHOD void Destruct();                         // sub_140ff4a30
-    SKD_METHOD BSSceneGraph* DeletingDtor(char freeFlags /* src: GUESS (medium) */);       // sub_140ff4d60
+    SKD_METHOD BSSceneGraph* DeletingDtor(unsigned int freeFlags /* src: GUESS (medium) */);       // sub_140ff4d60
     SKD_METHOD void* SetCameraScene(void* arg2 /* src: GUESS (low) */, char flag /* src: GUESS (low) */); // sub_140ff4af0
 };
 

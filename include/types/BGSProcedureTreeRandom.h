@@ -62,7 +62,7 @@ struct BGSProcedureTreeRandom : public BGSTypedItem {
     unsigned char _pad_31[0x7];
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BGSProcedureTreeRandom* DeletingDtor(char deleteFlags /* src: GUESS (high) */);       // sub_140458fa0
+    SKD_METHOD BGSProcedureTreeRandom* DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */);       // sub_140458fa0
     SKD_METHOD void Process(uint64_t** arContext /* name src: FO4_PDB */);             // sub_14048c4d0
     SKD_METHOD char* GetTreeEntry();                    // sub_14048c740
 };

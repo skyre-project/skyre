@@ -28,7 +28,7 @@ void BSMemStorageAllocated::Destruct() {
 
 // sub_1409ef950  name: BSMemStorageAllocated<BSMemStorageHeapAllocator>::`scalar deleting destructor'  // src: GUESS (confidence: high) (by vtable slot: slot 0x0 of BSStorage; 8 of 8 other sourced functions in this slot have the name)
 // BSMemStorageAllocated scalar deleting dtor (sub_1409ef950): vtbl store, MM free of payload, base dtor, optional delete(0x30).
-BSMemStorageAllocated* BSMemStorageAllocated::DeletingDtor(char flags /* src: GUESS (medium) */) {
+BSMemStorageAllocated* BSMemStorageAllocated::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1409ef950);
     // vtable store: dtor runs with this class's vtable first
     *(void**)this = BSMemStorageAllocated_BSMemStorageHeapAllocator_vftable;

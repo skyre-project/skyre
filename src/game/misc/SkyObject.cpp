@@ -85,7 +85,7 @@ void SkyObject::Init(NiNode* root) {
 
 // sub_14041a320  name: SkyObject::~SkyObject  // src: COMMONLIB (vtable slot 0x0: virtual ~SkyObject())
 // SkyObject dtor: set vptr, release refcounted +8 ref, optional free(this,0x10) when a2&1
-SkyObject* SkyObject::DeletingDtor(char flags /* src: GUESS (medium) */) {
+SkyObject* SkyObject::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14041a320);
     ((void**)this)[0] = SkyObject_vftable;
     // release the first held refcounted object, dropping the slot to null first

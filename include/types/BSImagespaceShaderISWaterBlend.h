@@ -51,7 +51,7 @@ struct BSImagespaceShaderISWaterBlend : public BSImagespaceShader {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BSImagespaceShaderISWaterBlend* Construct();           // sub_1415026d0
-    SKD_METHOD BSImagespaceShaderISWaterBlend* DeletingDtor(char flags /* src: GUESS (high) */);       // sub_1415092d0
+    SKD_METHOD BSImagespaceShaderISWaterBlend* DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_1415092d0
     SKD_METHOD void sub_14158c9f0(void* src /* src: GUESS (medium) */); // sub_14158c9f0
 };
 

@@ -696,7 +696,7 @@ BSTEventSink* BSTEventSink::DeletingDtor_ArchiveStreamOpenedEvent(unsigned flags
 
 // sub_1401b44d0  name: BSTEventSink<PositionPlayerEvent>::`scalar deleting destructor'  // src: LE_MAP (??_G?$BSTEventSink@UPositionPlayerEvent@@@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$BSTEventSink@UPositionPlayerEvent@@)
 // sub_1401b44d0: BSTEventSink<PositionPlayerEvent> scalar deleting dtor (vptr store, optional free(this,8)), returns this
-BSTEventSink* BSTEventSink::DeletingDtor_PositionPlayerEvent(char flags /* src: GUESS (medium) */) {
+BSTEventSink* BSTEventSink::DeletingDtor_PositionPlayerEvent(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1401b44d0);
     *((void**)this) = BSTEventSink_PositionPlayerEvent_vftable;
     if ((flags & 1) != 0)
@@ -706,7 +706,7 @@ BSTEventSink* BSTEventSink::DeletingDtor_PositionPlayerEvent(char flags /* src: 
 
 // sub_1401b4500  name: BSTEventSink<BSSystemEvent>::`scalar deleting destructor'  // src: GUESS (confidence: high) (by vtable slot: slot 0x0 of BSTEventSink<BSSystemEvent>; 6 of 6 other sourced functions in this slot have the name)
 // sub_1401b4500: BSTEventSink<BSSystemEvent> scalar deleting dtor (vptr store, optional sized free)
-BSTEventSink* BSTEventSink::DeletingDtor_BSSystemEvent(char flags /* src: GUESS (medium) */) {
+BSTEventSink* BSTEventSink::DeletingDtor_BSSystemEvent(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1401b4500);
     // Reset the vptr to the base sink vtable before any free.
     *(void**)this = BSTEventSink_BSSystemEvent_vftable;
@@ -833,7 +833,7 @@ void** BSTEventSink::Destruct_1401f4500() {
 }
 
 // sub_1401f5740  name: BSTEventSink<BGSAnimSoundEvent>::`scalar deleting destructor'  // src: LE_MAP (??_G?$BSTEventSink@UBGSAnimSoundEvent@@@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$BSTEventSink@UBGSAnimSoundEvent@@)
-BSTEventSink* BSTEventSink::DeletingDtor_BGSAnimSoundEvent(char flags /* src: GUESS (medium) */) {
+BSTEventSink* BSTEventSink::DeletingDtor_BGSAnimSoundEvent(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1401f5740);
     // Install this class's vtable before the optional free.
     *(void**)this = BSTEventSink_BGSAnimSoundEvent_vftable;
@@ -843,7 +843,7 @@ BSTEventSink* BSTEventSink::DeletingDtor_BGSAnimSoundEvent(char flags /* src: GU
 }
 
 // sub_1402b7590  name: BSTEventSink<TESCellReadyToApplyDecalsEvent>::`scalar deleting destructor'  // src: LE_MAP (??_G?$BSTEventSink@UTESCellReadyToApplyDecalsEvent@@@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$BSTEventSink@UTESCellReadyToApplyDecalsEvent@@)
-BSTEventSink* BSTEventSink::DeletingDtor_TESCellReadyToApplyDecalsEvent(char flags /* src: GUESS (high) */) {
+BSTEventSink* BSTEventSink::DeletingDtor_TESCellReadyToApplyDecalsEvent(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(1402b7590);
     *(void**)this = BSTEventSink_TESCellReadyToApplyDecalsEvent_vftable;
     // bit 0 of flags requests freeing the object (size 8)
@@ -853,7 +853,7 @@ BSTEventSink* BSTEventSink::DeletingDtor_TESCellReadyToApplyDecalsEvent(char fla
 
 // sub_1402f8ce0  name: BSTEventSink<BSAnimationGraphEvent>::`scalar deleting destructor'  // src: LE_MAP (??_G?$BSTEventSink@UBSAnimationGraphEvent@@@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$BSTEventSink@UBSAnimationGraphEvent@@)
 // BSTEventSink<BSAnimationGraphEvent> scalar deleting dtor: set vptr, free if flag bit0 set, return this.
-BSTEventSink* BSTEventSink::DeletingDtor_BSAnimationGraphEvent(char deleteFlags /* src: GUESS (medium) */) {
+BSTEventSink* BSTEventSink::DeletingDtor_BSAnimationGraphEvent(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(1402f8ce0);
     *(void**)this = BSTEventSink_BSAnimationGraphEvent_vftable;
     // bit0 requests freeing the object (deleting variant)
@@ -863,7 +863,7 @@ BSTEventSink* BSTEventSink::DeletingDtor_BSAnimationGraphEvent(char deleteFlags 
 }
 
 // sub_1403cbb10  name: BSTEventSink<MenuOpenCloseEvent>::`scalar deleting destructor'  // src: LE_MAP (??_G?$BSTEventSink@VMenuOpenCloseEvent@@@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$BSTEventSink@VMenuOpenCloseEvent@@)
-BSTEventSink* BSTEventSink::DeletingDtor_MenuOpenCloseEvent(char flags /* src: GUESS (high) */) {
+BSTEventSink* BSTEventSink::DeletingDtor_MenuOpenCloseEvent(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(1403cbb10);
     *(void**)this = BSTEventSink_MenuOpenCloseEvent_vftable;
     // Bit 0 of the flags requests freeing the object (deleting-dtor behaviour); size 8.
@@ -874,7 +874,7 @@ BSTEventSink* BSTEventSink::DeletingDtor_MenuOpenCloseEvent(char flags /* src: G
 
 // sub_1404852c0  name: BSTEventSink<TESSpellCastEvent>::`scalar deleting destructor'  // src: LE_MAP (??_G?$BSTEventSink@UTESSpellCastEvent@@@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$BSTEventSink@UTESSpellCastEvent@@)
 // BSTEventSink<TESSpellCastEvent> scalar deleting destructor: set vftable, optionally free (size 8), return this.
-BSTEventSink* BSTEventSink::DeletingDtor_TESSpellCastEvent(char deleteFlags /* src: GUESS (medium) */) {
+BSTEventSink* BSTEventSink::DeletingDtor_TESSpellCastEvent(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(1404852c0);
     *((void**)this) = BSTEventSink_TESSpellCastEvent_vftable;
     if ((deleteFlags & 1) != 0)
@@ -961,7 +961,7 @@ void** BSTEventSink::Destruct_1404c8fd0() {
 
 // sub_1404d3870  name: BSTEventSink<CellAttachDetachEvent>::`scalar deleting destructor'  // src: LE_MAP (??_G?$BSTEventSink@UCellAttachDetachEvent@@@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$BSTEventSink@UCellAttachDetachEvent@@)
 // BSTEventSink<CellAttachDetachEvent> scalar deleting dtor: set vftable, optional sized free(this, 8)
-BSTEventSink* BSTEventSink::DeletingDtor_CellAttachDetachEvent(char flags /* src: GUESS (medium) */) {
+BSTEventSink* BSTEventSink::DeletingDtor_CellAttachDetachEvent(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1404d3870);
     *(void**)this = BSTEventSink_CellAttachDetachEvent_vftable;
     if ((flags & 1) != 0)
@@ -971,7 +971,7 @@ BSTEventSink* BSTEventSink::DeletingDtor_CellAttachDetachEvent(char flags /* src
 
 // sub_140527d70  name: BSTEventSink<BGSActorCellEvent>::`scalar deleting destructor'  // src: LE_MAP (??_G?$BSTEventSink@UBGSActorCellEvent@@@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$BSTEventSink@UBGSActorCellEvent@@)
 // BSTEventSink<BGSActorCellEvent> scalar deleting dtor: set vptr, free if flags&1.
-BSTEventSink* BSTEventSink::DeletingDtor_BGSActorCellEvent(char flags /* src: GUESS (high) */) {
+BSTEventSink* BSTEventSink::DeletingDtor_BGSActorCellEvent(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(140527d70);
     *(void**)this = BSTEventSink_BGSActorCellEvent_vftable;
     if ((flags & 1) != 0)
@@ -981,7 +981,7 @@ BSTEventSink* BSTEventSink::DeletingDtor_BGSActorCellEvent(char flags /* src: GU
 
 // sub_14053d0e0  name: BSTEventSink<TESQuestStageItemDoneEvent>::`scalar deleting destructor'  // src: LE_MAP (??_G?$BSTEventSink@UTESQuestStageItemDoneEvent@@@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$BSTEventSink@UTESQuestStageItemDoneEvent@@)
 // BSTEventSink<TESQuestStageItemDoneEvent> scalar deleting dtor: set vptr, optionally free (size 8).
-BSTEventSink* BSTEventSink::DeletingDtor_TESQuestStageItemDoneEvent(char flags /* src: GUESS (medium) (bit 0 requests delete) */) {
+BSTEventSink* BSTEventSink::DeletingDtor_TESQuestStageItemDoneEvent(unsigned int flags /* src: GUESS (medium) (bit 0 requests delete) */) {
     SKD_FN(14053d0e0);
     *(void**)this = BSTEventSink_TESQuestStageItemDoneEvent_vftable;
     // Bit 0 of flags is the deleting-destructor flag: free the 8-byte object.
@@ -992,7 +992,7 @@ BSTEventSink* BSTEventSink::DeletingDtor_TESQuestStageItemDoneEvent(char flags /
 
 // sub_140559da0  name: BSTEventSink<BSResource::NameFoundEvent>::~BSTEventSink  // src: EXE (RTTI ?$BSTEventSink@UNameFoundEvent@BSResource; scalar deleting destructor slot 0 of vtbl_1418ebcc8)
 // BSTEventSink<BSResource::NameFoundEvent> scalar deleting dtor: set vftable, optional free, return this
-BSTEventSink* BSTEventSink::DeletingDtor_NameFoundEvent(char flag) {
+BSTEventSink* BSTEventSink::DeletingDtor_NameFoundEvent(unsigned int flag) {
     SKD_FN(140559da0);
     *(void**)this = BSTEventSink_BSResource_NameFoundEvent_vftable;
     if ((flag & 1) != 0)
@@ -1001,7 +1001,7 @@ BSTEventSink* BSTEventSink::DeletingDtor_NameFoundEvent(char flag) {
 }
 
 // sub_1405b9230  name: BSTEventSink<BGSSaveLoadManagerEvent>::`scalar deleting destructor'  // src: GUESS (confidence: high) (by vtable slot: slot 0x0 of BSTEventSink<BGSSaveLoadManagerEvent>; 3 of 3 other sourced functions in this slot have the name)
-BSTEventSink* BSTEventSink::DeletingDtor_BGSSaveLoadManagerEvent(char flags /* src: GUESS (medium) */) {
+BSTEventSink* BSTEventSink::DeletingDtor_BGSSaveLoadManagerEvent(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1405b9230);
     *(void**)this = BSTEventSink_BGSSaveLoadManagerEvent_vftable;
     // bit 0 of flags requests freeing the object (sized delete, 8 bytes)
@@ -1012,7 +1012,7 @@ BSTEventSink* BSTEventSink::DeletingDtor_BGSSaveLoadManagerEvent(char flags /* s
 
 // sub_1405b9260  name: BSTEventSink<BSGamerProfileEvent>::~BSTEventSink  // src: GUESS (confidence: high) (scalar deleting destructor; sets vtable, frees self when flags bit 0 set)
 // BSTEventSink<BSGamerProfileEvent> scalar deleting dtor: set vtable, conditionally free(this, 8), return this.
-BSTEventSink* BSTEventSink::DeletingDtor_BSGamerProfileEvent(unsigned char flags) {
+BSTEventSink* BSTEventSink::DeletingDtor_BSGamerProfileEvent(unsigned int flags) {
     SKD_FN(1405b9260);
     *(char**)this = BSTEventSink_BSGamerProfileEvent_vftable;
     if (flags & 1)
@@ -1021,7 +1021,7 @@ BSTEventSink* BSTEventSink::DeletingDtor_BSGamerProfileEvent(unsigned char flags
 }
 
 // sub_1405c3f80  name: BSTEventSink<ActorInventoryEvent>::`scalar deleting destructor'  // src: LE_MAP (??_G?$BSTEventSink@UActorInventoryEvent@@@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$BSTEventSink@UActorInventoryEvent@@)
-BSTEventSink* BSTEventSink::DeletingDtor_ActorInventoryEvent(char flags /* src: GUESS (medium) */) {
+BSTEventSink* BSTEventSink::DeletingDtor_ActorInventoryEvent(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1405c3f80);
     // Reset the vtable pointer first, as a destructor does.
     *(void**)this = BSTEventSink_ActorInventoryEvent_vftable;
@@ -1033,7 +1033,7 @@ BSTEventSink* BSTEventSink::DeletingDtor_ActorInventoryEvent(char flags /* src: 
 
 // sub_1405e80a0  name: BSTEventSink<MenuModeChangeEvent>::`scalar deleting destructor'  // src: LE_MAP (??_G?$BSTEventSink@VMenuModeChangeEvent@@@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$BSTEventSink@VMenuModeChangeEvent@@)
 // sub_1405e80a0: BSTEventSink<MenuModeChangeEvent> scalar deleting dtor (sets vtable, optional free of 8 bytes)
-BSTEventSink* BSTEventSink::DeletingDtor_MenuModeChangeEvent(char flags /* src: GUESS (high) */) {
+BSTEventSink* BSTEventSink::DeletingDtor_MenuModeChangeEvent(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(1405e80a0);
     *((void**)this) = BSTEventSink_MenuModeChangeEvent_vftable;
     if ((flags & 1) != 0)
@@ -1043,7 +1043,7 @@ BSTEventSink* BSTEventSink::DeletingDtor_MenuModeChangeEvent(char flags /* src: 
 
 // sub_1405e8540  name: BSTEventSink<DefaultObjectsReadyEvent::Event>::`scalar deleting destructor'  // src: LE_MAP (??_G?$BSTEventSink@UEvent@DefaultObjectsReadyEvent@@@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$BSTEventSink@UEvent@DefaultObjectsReadyEvent@@)
 // Scalar deleting dtor for BSTEventSink<DefaultObjectsReadyEvent::Event>: set vptr, free if a2&1.
-BSTEventSink* BSTEventSink::DeletingDtor_1405e8540(char flags /* src: GUESS (medium) */) {
+BSTEventSink* BSTEventSink::DeletingDtor_1405e8540(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1405e8540);
     *((void**)this) = BSTEventSink_DefaultObjectsReadyEvent_Event_vftable;
     // bit 0 of flags is the "free this object" request from the deleting-dtor convention
@@ -1054,7 +1054,7 @@ BSTEventSink* BSTEventSink::DeletingDtor_1405e8540(char flags /* src: GUESS (med
 
 // sub_1405eaef0  name: BSTEventSink<BGSActorDeathEvent>::`scalar deleting destructor'  // src: LE_MAP (??_G?$BSTEventSink@UBGSActorDeathEvent@@@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$BSTEventSink@UBGSActorDeathEvent@@)
 // BSTEventSink<BGSActorDeathEvent> scalar deleting dtor: set vptr, optionally sized-delete(this, 8), return this.
-BSTEventSink* BSTEventSink::DeletingDtor_BGSActorDeathEvent(char deleteFlags /* src: GUESS (medium) */) {
+BSTEventSink* BSTEventSink::DeletingDtor_BGSActorDeathEvent(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(1405eaef0);
     // Bit 0 of the flags requests freeing the object after the vptr is set.
     *(void**)this = BSTEventSink_BGSActorDeathEvent_vftable;
@@ -1101,7 +1101,7 @@ void** BSTEventSink::Destruct_TESLoadGameEvent() {
 
 // sub_14060ae30  name: BSTEventSink<TESLoadGameEvent>::`scalar deleting destructor'  // src: FO4_PDB (BSTEventSink<TESLoadGameEvent>::`scalar deleting destructor', vtable sim 0.73)
 // BSTEventSink<TESLoadGameEvent> scalar deleting dtor: set vptr, optional delete(this,8), return this.
-BSTEventSink* BSTEventSink::DeletingDtor_TESLoadGameEvent(char deleteFlags /* src: GUESS (medium) */) {
+BSTEventSink* BSTEventSink::DeletingDtor_TESLoadGameEvent(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(14060ae30);
     *(char**)this = BSTEventSink_TESLoadGameEvent_vftable;
     if ((deleteFlags & 1) != 0)
@@ -1111,7 +1111,7 @@ BSTEventSink* BSTEventSink::DeletingDtor_TESLoadGameEvent(char deleteFlags /* sr
 
 // sub_14062dd00  name: BSTEventSink<RaceSexMenuEvent::NameChangedEvent>::~BSTEventSink  // src: EXE (RTTI ?$BSTEventSink@UNameChangedEvent@RaceSexMenuEvent; scalar deleting destructor slot 0 of vtbl_14190ac40)
 // BSTEventSink<RaceSexMenuEvent::NameChangedEvent> scalar deleting dtor: set vptr, optional sized delete, return this.
-BSTEventSink* BSTEventSink::DeletingDtor_NameChangedEvent(char deleteFlags /* src: GUESS (medium) */) {
+BSTEventSink* BSTEventSink::DeletingDtor_NameChangedEvent(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(14062dd00);
     *(void**)this = BSTEventSink_RaceSexMenuEvent_NameChangedEvent_vftable;
     if ((deleteFlags & 1) != 0)
@@ -1121,7 +1121,7 @@ BSTEventSink* BSTEventSink::DeletingDtor_NameChangedEvent(char deleteFlags /* sr
 
 // sub_14062dd30  name: BSTEventSink<BSSaveDataEvent>::`scalar deleting destructor'  // src: GUESS (confidence: high) (by vtable slot: slot 0x0 of BSTEventSink<BSSaveDataEvent>; 4 of 4 other sourced functions in this slot have the name)
 // BSTEventSink<BSSaveDataEvent> scalar deleting dtor: set vptr, optional free(this, 8), return this.
-BSTEventSink* BSTEventSink::DeletingDtor_BSSaveDataEvent(char flags) {
+BSTEventSink* BSTEventSink::DeletingDtor_BSSaveDataEvent(unsigned int flags) {
     SKD_FN(14062dd30);
     *((void**)this) = BSTEventSink_BSSaveDataEvent_vftable;
     if (flags & 1)
@@ -1131,7 +1131,7 @@ BSTEventSink* BSTEventSink::DeletingDtor_BSSaveDataEvent(char flags) {
 
 // sub_14063ccb0  name: BSTEventSink<TESDataHandlerPostBuildFileListEvent>::`scalar deleting destructor'  // src: LE_MAP (??_G?$BSTEventSink@UTESDataHandlerPostBuildFileListEvent@@@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$BSTEventSink@UTESDataHandlerPostBuildFileListEvent@@)
 // sub_14063ccb0: BSTEventSink<TESDataHandlerPostBuildFileListEvent> scalar deleting dtor (vtable store, optional free of size 8).
-BSTEventSink* BSTEventSink::DeletingDtor_TESDataHandlerPostBuildFileListEvent(char flags /* src: GUESS (medium) */) {
+BSTEventSink* BSTEventSink::DeletingDtor_TESDataHandlerPostBuildFileListEvent(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14063ccb0);
     *(void**)this = BSTEventSink_TESDataHandlerPostBuildFileListEvent_vftable;
     if (flags & 1)
@@ -1141,7 +1141,7 @@ BSTEventSink* BSTEventSink::DeletingDtor_TESDataHandlerPostBuildFileListEvent(ch
 
 // sub_140644af0  name: BSTEventSink<InputEvent *>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of BSTEventSink<InputEvent *>; 5 of 5 other sourced functions in this slot have the name)
 // sub_140644af0: BSTEventSink<InputEvent*> scalar deleting dtor (vtable store; optional free with size 8)
-BSTEventSink* BSTEventSink::DeletingDtor_InputEvent(char freeFlag /* src: GUESS (medium) */) {
+BSTEventSink* BSTEventSink::DeletingDtor_InputEvent(unsigned int freeFlag /* src: GUESS (medium) */) {
     SKD_FN(140644af0);
     *(void**)this = BSTEventSink_InputEvent_Ptr_vftable;
     if ((freeFlag & 1) != 0)
@@ -1151,7 +1151,7 @@ BSTEventSink* BSTEventSink::DeletingDtor_InputEvent(char freeFlag /* src: GUESS 
 
 // sub_14064c6e0  name: BSTEventSink<BeamProjectileImpactEvent>::`scalar deleting destructor'  // src: LE_MAP (??_G?$BSTEventSink@UBeamProjectileImpactEvent@@@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$BSTEventSink@UBeamProjectileImpactEvent@@)
 // BSTEventSink<BeamProjectileImpactEvent> scalar deleting dtor: set vtable, conditionally free (this, 8), return this.
-BSTEventSink* BSTEventSink::DeletingDtor_BeamProjectileImpactEvent(char flag) {
+BSTEventSink* BSTEventSink::DeletingDtor_BeamProjectileImpactEvent(unsigned int flag) {
     SKD_FN(14064c6e0);
     *(void**)this = BSTEventSink_BeamProjectileImpactEvent_vftable;
     if (flag & 1)
@@ -1177,7 +1177,7 @@ void* BSTEventSink::Destruct_14064da50() {
 
 // sub_1406509b0  name: BSTEventSink<TESWaitStartEvent>::`scalar deleting destructor'  // src: LE_MAP (??_G?$BSTEventSink@UTESWaitStartEvent@@@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$BSTEventSink@UTESWaitStartEvent@@)
 // sub_1406509b0: BSTEventSink<TESWaitStartEvent> scalar deleting dtor (sets vtable, frees if flag bit0)
-BSTEventSink* BSTEventSink::DeletingDtor_TESWaitStartEvent(char flags /* src: GUESS (medium) */) {
+BSTEventSink* BSTEventSink::DeletingDtor_TESWaitStartEvent(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1406509b0);
     // Reset the vtable pointer to the BSTEventSink<TESWaitStartEvent> vtable.
     *(void**)this = BSTEventSink_TESWaitStartEvent_vftable;
@@ -1188,7 +1188,7 @@ BSTEventSink* BSTEventSink::DeletingDtor_TESWaitStartEvent(char flags /* src: GU
 }
 
 // sub_1406509e0  name: BSTEventSink<TESWaitStopEvent>::`scalar deleting destructor'  // src: LE_MAP (??_G?$BSTEventSink@UTESWaitStopEvent@@@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$BSTEventSink@UTESWaitStopEvent@@)
-BSTEventSink* BSTEventSink::DeletingDtor_TESWaitStopEvent(char flags /* src: GUESS (medium) */) {
+BSTEventSink* BSTEventSink::DeletingDtor_TESWaitStopEvent(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1406509e0);
     // Install this class's vtable before optional deletion.
     *(void**)this = BSTEventSink_TESWaitStopEvent_vftable;
@@ -1200,7 +1200,7 @@ BSTEventSink* BSTEventSink::DeletingDtor_TESWaitStopEvent(char flags /* src: GUE
 
 // sub_1406511d0  name: BSTEventSink<TESOpenCloseEvent>::`scalar deleting destructor'  // src: LE_MAP (??_G?$BSTEventSink@UTESOpenCloseEvent@@@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$BSTEventSink@UTESOpenCloseEvent@@)
 // BSTEventSink<TESOpenCloseEvent> scalar deleting dtor: set vtable, optional sized free(this, 8), return this.
-BSTEventSink* BSTEventSink::DeletingDtor_TESOpenCloseEvent(char flags /* src: GUESS (medium) */) {
+BSTEventSink* BSTEventSink::DeletingDtor_TESOpenCloseEvent(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1406511d0);
     (*(void**)this) = BSTEventSink_TESOpenCloseEvent_vftable;  // first qword of the object holds the vtable
     if ((flags & 1) != 0)
@@ -1210,7 +1210,7 @@ BSTEventSink* BSTEventSink::DeletingDtor_TESOpenCloseEvent(char flags /* src: GU
 
 // sub_140651200  name: BSTEventSink<TESSleepStartEvent>::`scalar deleting destructor'  // src: LE_MAP (??_G?$BSTEventSink@UTESSleepStartEvent@@@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$BSTEventSink@UTESSleepStartEvent@@)
 // BSTEventSink<TESSleepStartEvent> scalar deleting dtor: set vptr, optional free (size 8), return this.
-BSTEventSink* BSTEventSink::DeletingDtor_TESSleepStartEvent(char freeFlag /* src: GUESS (medium) */) {
+BSTEventSink* BSTEventSink::DeletingDtor_TESSleepStartEvent(unsigned int freeFlag /* src: GUESS (medium) */) {
     SKD_FN(140651200);
     *((void**)this) = BSTEventSink_TESSleepStartEvent_vftable;
     if ((freeFlag & 1) != 0)
@@ -1220,7 +1220,7 @@ BSTEventSink* BSTEventSink::DeletingDtor_TESSleepStartEvent(char freeFlag /* src
 
 // sub_140651230  name: BSTEventSink<TESSleepStopEvent>::`scalar deleting destructor'  // src: LE_MAP (??_G?$BSTEventSink@UTESSleepStopEvent@@@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$BSTEventSink@UTESSleepStopEvent@@)
 // BSTEventSink<TESSleepStopEvent> scalar deleting dtor: set vtable, optionally free (size 8), return this.
-BSTEventSink* BSTEventSink::DeletingDtor_TESSleepStopEvent(char deleteFlags /* src: GUESS (medium) */) {
+BSTEventSink* BSTEventSink::DeletingDtor_TESSleepStopEvent(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(140651230);
     *(void**)this = BSTEventSink_TESSleepStopEvent_vftable;
     // bit 0 requests the deleting path: free the 8-byte object
@@ -1251,7 +1251,7 @@ void** BSTEventSink::Destruct_140661110() {
 
 // sub_140661b10  name: BSTEventSink<BGSCollisionSoundEvent>::`scalar deleting destructor'  // src: LE_MAP (??_G?$BSTEventSink@UBGSCollisionSoundEvent@@@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$BSTEventSink@UBGSCollisionSoundEvent@@)
 // BSTEventSink<BGSCollisionSoundEvent> scalar deleting dtor: set vptr, optionally sized-free, return this.
-BSTEventSink* BSTEventSink::DeletingDtor_BGSCollisionSoundEvent(char deleteFlags /* src: GUESS (high) */) {
+BSTEventSink* BSTEventSink::DeletingDtor_BGSCollisionSoundEvent(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(140661b10);
     *(void**)this = BSTEventSink_BGSCollisionSoundEvent_vftable;
     // Bit 0 requests freeing the object after the dtor body (scalar deleting dtor convention).
@@ -1262,7 +1262,7 @@ BSTEventSink* BSTEventSink::DeletingDtor_BGSCollisionSoundEvent(char deleteFlags
 
 // sub_140661b40  name: BSTEventSink<BGSCombatImpactEvent>::`scalar deleting destructor'  // src: LE_MAP (??_G?$BSTEventSink@UBGSCombatImpactEvent@@@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$BSTEventSink@UBGSCombatImpactEvent@@)
 // sub_140661b40: BSTEventSink<BGSCombatImpactEvent> dtor thunk; set vtable, optional free(this, 8), return this.
-BSTEventSink* BSTEventSink::DeletingDtor_BGSCombatImpactEvent(char flags /* src: GUESS (medium) */) {
+BSTEventSink* BSTEventSink::DeletingDtor_BGSCombatImpactEvent(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140661b40);
     // Install the BSTEventSink vtable first; the optional free below runs after.
     *((void**)this) = BSTEventSink_BGSCombatImpactEvent_vftable;
@@ -1273,7 +1273,7 @@ BSTEventSink* BSTEventSink::DeletingDtor_BGSCombatImpactEvent(char flags /* src:
 
 // sub_140661b70  name: BSTEventSink<BGSFootstepEvent>::`scalar deleting destructor'  // src: LE_MAP (??_G?$BSTEventSink@UBGSFootstepEvent@@@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$BSTEventSink@UBGSFootstepEvent@@)
 // BSTEventSink<BGSFootstepEvent> scalar deleting dtor: set vptr, optionally free (size 8).
-BSTEventSink* BSTEventSink::DeletingDtor_BGSFootstepEvent(char deleteFlags /* src: GUESS (medium) */) {
+BSTEventSink* BSTEventSink::DeletingDtor_BGSFootstepEvent(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(140661b70);
     // vptr is set before the optional free, matching the original order
     *(char**)this = BSTEventSink_BGSFootstepEvent_vftable;
@@ -1284,7 +1284,7 @@ BSTEventSink* BSTEventSink::DeletingDtor_BGSFootstepEvent(char deleteFlags /* sr
 
 // sub_14066ced0  name: BSTEventSink<TESHarvestEvent::ItemHarvested>::`scalar deleting destructor'  // src: LE_MAP (??_G?$BSTEventSink@UItemHarvested@TESHarvestEvent@@@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$BSTEventSink@UItemHarvested@TESHarvestEvent@@)
 // sub_14066ced0: BSTEventSink<TESHarvestEvent::ItemHarvested> scalar deleting dtor (set vptr; if (flags&1) free(this,8)).
-BSTEventSink* BSTEventSink::DeletingDtor_ItemHarvested(char flags /* src: GUESS (medium) */) {
+BSTEventSink* BSTEventSink::DeletingDtor_ItemHarvested(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14066ced0);
     // Reset the vtable pointer to the sink's base vtable before any free.
     *((void**)this) = BSTEventSink_TESHarvestEvent_ItemHarvested_vftable;
@@ -1296,7 +1296,7 @@ BSTEventSink* BSTEventSink::DeletingDtor_ItemHarvested(char flags /* src: GUESS 
 
 // sub_14066cf70  name: BSTEventSink<ActorKill::Event>::~BSTEventSink  // src: EXE (RTTI ?$BSTEventSink@UEvent@ActorKill; scalar deleting destructor slot 0 of vtbl_141915688)
 // BSTEventSink<ActorKill::Event> scalar deleting dtor: set vptr, optionally free (size 8).
-BSTEventSink* BSTEventSink::DeletingDtor_14066cf70(char flags /* src: GUESS (medium) */) {
+BSTEventSink* BSTEventSink::DeletingDtor_14066cf70(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14066cf70);
     *(void**)this = BSTEventSink_ActorKill_Event_vftable;
     // bit 0 set: free the object (deleting destructor), size 8
@@ -1307,7 +1307,7 @@ BSTEventSink* BSTEventSink::DeletingDtor_14066cf70(char flags /* src: GUESS (med
 
 // sub_14066d1b0  name: BSTEventSink<ActorItemEquipped::Event>::~BSTEventSink  // src: EXE (RTTI ?$BSTEventSink@UEvent@ActorItemEquipped; scalar deleting destructor slot 0 of vtbl_1419156b8)
 // BSTEventSink<ActorItemEquipped::Event> scalar deleting dtor: set vtable, conditional sized delete, return this.
-BSTEventSink* BSTEventSink::DeletingDtor_14066d1b0(char flags /* src: GUESS (medium) */) {
+BSTEventSink* BSTEventSink::DeletingDtor_14066d1b0(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14066d1b0);
     *((void**)this) = BSTEventSink_ActorItemEquipped_Event_vftable;
     // bit 0 of flags requests the sized delete (scalar deleting dtor)
@@ -1318,7 +1318,7 @@ BSTEventSink* BSTEventSink::DeletingDtor_14066d1b0(char flags /* src: GUESS (med
 
 // sub_14066d2c0  name: BSTEventSink<Pickpocket::Event>::~BSTEventSink  // src: EXE (RTTI ?$BSTEventSink@UEvent@Pickpocket; scalar deleting destructor slot 0 of vtbl_1419156e8)
 // BSTEventSink<Pickpocket::Event> scalar deleting dtor: set vptr, optional free(this, 8), return this.
-BSTEventSink* BSTEventSink::DeletingDtor_14066d2c0(char deleteFlags /* src: GUESS (medium) */) {
+BSTEventSink* BSTEventSink::DeletingDtor_14066d2c0(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(14066d2c0);
     *((void**)this) = BSTEventSink_Pickpocket_Event_vftable;
     // bit 0 requests freeing the object after the vptr is set
@@ -1329,7 +1329,7 @@ BSTEventSink* BSTEventSink::DeletingDtor_14066d2c0(char deleteFlags /* src: GUES
 
 // sub_14066d360  name: BSTEventSink<BooksRead::Event>::`scalar deleting destructor'  // src: LE_MAP (??_G?$BSTEventSink@UEvent@BooksRead@@@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$BSTEventSink@UEvent@BooksRead@@)
 // sub_14066d360: BSTEventSink<BooksRead::Event> scalar deleting dtor (set vtable; if (flags&1) free(this, 8); return this)
-BSTEventSink* BSTEventSink::DeletingDtor_14066d360(char flags /* src: GUESS (medium) */) {
+BSTEventSink* BSTEventSink::DeletingDtor_14066d360(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14066d360);
     *(char**)this = BSTEventSink_BooksRead_Event_vftable;
     if ((flags & 1) != 0)
@@ -1339,7 +1339,7 @@ BSTEventSink* BSTEventSink::DeletingDtor_14066d360(char flags /* src: GUESS (med
 
 // sub_14066d400  name: BSTEventSink<LevelIncrease::Event>::~BSTEventSink  // src: EXE (RTTI ?$BSTEventSink@UEvent@LevelIncrease; scalar deleting destructor slot 0 of vtbl_141915748)
 // BSTEventSink<LevelIncrease::Event> scalar deleting dtor: set vtable, conditionally free (size 8), return this.
-BSTEventSink* BSTEventSink::DeletingDtor_14066d400(char flags /* src: GUESS (high) */) {
+BSTEventSink* BSTEventSink::DeletingDtor_14066d400(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(14066d400);
     *(void**)this = BSTEventSink_LevelIncrease_Event_vftable;
     // bit 0 of flags requests freeing the object (scalar deleting destructor)
@@ -1350,7 +1350,7 @@ BSTEventSink* BSTEventSink::DeletingDtor_14066d400(char flags /* src: GUESS (hig
 
 // sub_14066d4f0  name: BSTEventSink<SkillIncrease::Event>::~BSTEventSink  // src: EXE (RTTI ?$BSTEventSink@UEvent@SkillIncrease; scalar deleting destructor slot 0 of vtbl_141915790)
 // BSTEventSink<SkillIncrease::Event> scalar deleting dtor: set vptr, optional delete, return this
-BSTEventSink* BSTEventSink::DeletingDtor_14066d4f0(unsigned char flags /* src: GUESS (medium) */) {
+BSTEventSink* BSTEventSink::DeletingDtor_14066d4f0(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14066d4f0);
     *(void**)this = BSTEventSink_SkillIncrease_Event_vftable;
     // bit 0 requests freeing the object after the vptr reset
@@ -1361,7 +1361,7 @@ BSTEventSink* BSTEventSink::DeletingDtor_14066d4f0(unsigned char flags /* src: G
 
 // sub_14066d610  name: BSTEventSink<WordLearned::Event>::`scalar deleting destructor'  // src: LE_MAP (??_G?$BSTEventSink@UEvent@WordLearned@@@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$BSTEventSink@UEvent@WordLearned@@)
 // sub_14066d610: scalar deleting dtor for BSTEventSink<WordLearned::Event>; sets vtable, frees 8-byte block if flag bit 0 set.
-BSTEventSink* BSTEventSink::DeletingDtor_14066d610(char flags /* src: GUESS (high) */) {
+BSTEventSink* BSTEventSink::DeletingDtor_14066d610(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(14066d610);
     *((void**)this) = BSTEventSink_WordLearned_Event_vftable;
     // bit 0 of flags requests freeing the 8-byte object
@@ -1371,7 +1371,7 @@ BSTEventSink* BSTEventSink::DeletingDtor_14066d610(char flags /* src: GUESS (hig
 }
 
 // sub_14066d6b0  name: BSTEventSink<WordUnlocked::Event>::`scalar deleting destructor'  // src: LE_MAP (??_G?$BSTEventSink@UEvent@WordUnlocked@@@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$BSTEventSink@UEvent@WordUnlocked@@)
-BSTEventSink* BSTEventSink::DeletingDtor_14066d6b0(char flags) {
+BSTEventSink* BSTEventSink::DeletingDtor_14066d6b0(unsigned int flags) {
     SKD_FN(14066d6b0);
     *(void**)this = BSTEventSink_WordUnlocked_Event_vftable;
     if (flags & 1)
@@ -1381,7 +1381,7 @@ BSTEventSink* BSTEventSink::DeletingDtor_14066d6b0(char flags) {
 
 // sub_14066d750  name: BSTEventSink<Inventory::Event>::~BSTEventSink  // src: EXE (RTTI ?$BSTEventSink@UEvent@Inventory; scalar deleting destructor slot 0 of vtbl_141915820)
 // BSTEventSink<Inventory::Event> scalar deleting dtor: set vptr, optionally free (size 8).
-BSTEventSink* BSTEventSink::DeletingDtor_14066d750(char freeFlag /* src: GUESS (medium) */) {
+BSTEventSink* BSTEventSink::DeletingDtor_14066d750(unsigned int freeFlag /* src: GUESS (medium) */) {
     SKD_FN(14066d750);
     *((void**)this) = BSTEventSink_Inventory_Event_vftable;
     // bit 0 requests the deleting part: free the 8-byte object
@@ -1392,7 +1392,7 @@ BSTEventSink* BSTEventSink::DeletingDtor_14066d750(char freeFlag /* src: GUESS (
 
 // sub_14066d840  name: BSTEventSink<Bounty::Event>::`scalar deleting destructor'  // src: LE_MAP (??_G?$BSTEventSink@UEvent@Bounty@@@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$BSTEventSink@UEvent@Bounty@@)
 // sub_14066d840: BSTEventSink<Bounty::Event> scalar deleting dtor (sets vtable, optional free of 8 bytes)
-BSTEventSink* BSTEventSink::DeletingDtor_14066d840(char flags /* src: GUESS (medium) */) {
+BSTEventSink* BSTEventSink::DeletingDtor_14066d840(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14066d840);
     *(char**)this = BSTEventSink_Bounty_Event_vftable;
     if ((flags & 1) != 0)
@@ -1402,7 +1402,7 @@ BSTEventSink* BSTEventSink::DeletingDtor_14066d840(char flags /* src: GUESS (med
 
 // sub_14066da10  name: BSTEventSink<QuestStatus::Event>::~BSTEventSink  // src: EXE (RTTI ?$BSTEventSink@UEvent@QuestStatus; scalar deleting destructor slot 0 of vtbl_141915880)
 // BSTEventSink<QuestStatus::Event> scalar deleting dtor: set vptr, free if (flags & 1), return this.
-BSTEventSink* BSTEventSink::DeletingDtor_14066da10(char flags /* src: GUESS (high) */) {
+BSTEventSink* BSTEventSink::DeletingDtor_14066da10(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(14066da10);
     // Reset the vtable pointer to the base sink before the optional free.
     *(void**)this = BSTEventSink_QuestStatus_Event_vftable;
@@ -1413,7 +1413,7 @@ BSTEventSink* BSTEventSink::DeletingDtor_14066da10(char flags /* src: GUESS (hig
 
 // sub_14066dbc0  name: BSTEventSink<ObjectiveState::Event>::~BSTEventSink  // src: EXE (RTTI ?$BSTEventSink@UEvent@ObjectiveState; scalar deleting destructor slot 0 of vtbl_1419158b0)
 // BSTEventSink<ObjectiveState::Event> scalar deleting dtor: set vtable, free if (flags & 1).
-BSTEventSink* BSTEventSink::DeletingDtor_14066dbc0(char flags /* src: GUESS (high) */) {
+BSTEventSink* BSTEventSink::DeletingDtor_14066dbc0(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(14066dbc0);
     *((void**)this) = BSTEventSink_ObjectiveState_Event_vftable;
     if ((flags & 1) != 0)
@@ -1423,7 +1423,7 @@ BSTEventSink* BSTEventSink::DeletingDtor_14066dbc0(char flags /* src: GUESS (hig
 
 // sub_14066dc60  name: BSTEventSink<Trespass::Event>::`scalar deleting destructor'  // src: LE_MAP (??_G?$BSTEventSink@UEvent@Trespass@@@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$BSTEventSink@UEvent@Trespass@@)
 // sub_14066dc60: scalar deleting dtor for BSTEventSink<Trespass::Event>; sets vtable, frees 8-byte object if flag bit0 set
-BSTEventSink* BSTEventSink::DeletingDtor_14066dc60(char flags /* src: GUESS (medium) */) {
+BSTEventSink* BSTEventSink::DeletingDtor_14066dc60(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14066dc60);
     *(void**)this = BSTEventSink_Trespass_Event_vftable;
     if ((flags & 1) != 0)
@@ -1432,7 +1432,7 @@ BSTEventSink* BSTEventSink::DeletingDtor_14066dc60(char flags /* src: GUESS (med
 }
 
 // sub_14066dcf0  name: BSTEventSink<FinePaid::Event>::~BSTEventSink  // src: EXE (RTTI ?$BSTEventSink@UEvent@FinePaid; scalar deleting destructor slot 0 of vtbl_141915910)
-BSTEventSink* BSTEventSink::DeletingDtor_14066dcf0(char flags /* src: GUESS (medium) */) {
+BSTEventSink* BSTEventSink::DeletingDtor_14066dcf0(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14066dcf0);
     *(void**)this = BSTEventSink_FinePaid_Event_vftable;
     if ((flags & 1) != 0)
@@ -1441,7 +1441,7 @@ BSTEventSink* BSTEventSink::DeletingDtor_14066dcf0(char flags /* src: GUESS (med
 }
 
 // sub_14066dd70  name: BSTEventSink<HoursPassed::Event>::`scalar deleting destructor'  // src: LE_MAP (??_G?$BSTEventSink@UEvent@HoursPassed@@@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$BSTEventSink@UEvent@HoursPassed@@)
-BSTEventSink* BSTEventSink::DeletingDtor_14066dd70(char flags /* src: GUESS (high) */) {
+BSTEventSink* BSTEventSink::DeletingDtor_14066dd70(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(14066dd70);
     // Install this class's vtable before the optional free.
     *((void**)this) = BSTEventSink_HoursPassed_Event_vftable;
@@ -1452,7 +1452,7 @@ BSTEventSink* BSTEventSink::DeletingDtor_14066dd70(char flags /* src: GUESS (hig
 }
 
 // sub_14066de00  name: BSTEventSink<DaysPassed::Event>::~BSTEventSink  // src: EXE (RTTI ?$BSTEventSink@UEvent@DaysPassed; scalar deleting destructor slot 0 of vtbl_141915970)
-BSTEventSink* BSTEventSink::DeletingDtor_14066de00(char flags /* src: GUESS (high) (bit 0 gates the sized delete) */) {
+BSTEventSink* BSTEventSink::DeletingDtor_14066de00(unsigned int flags /* src: GUESS (high) (bit 0 gates the sized delete) */) {
     SKD_FN(14066de00);
     *(void**)this = BSTEventSink_DaysPassed_Event_vftable;
     if ((flags & 1) != 0)
@@ -1461,7 +1461,7 @@ BSTEventSink* BSTEventSink::DeletingDtor_14066de00(char flags /* src: GUESS (hig
 }
 
 // sub_14066def0  name: BSTEventSink<DaysJailed::Event>::`scalar deleting destructor'  // src: LE_MAP (??_G?$BSTEventSink@UEvent@DaysJailed@@@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$BSTEventSink@UEvent@DaysJailed@@)
-BSTEventSink* BSTEventSink::DeletingDtor_14066def0(char flags /* src: GUESS (medium) */) {
+BSTEventSink* BSTEventSink::DeletingDtor_14066def0(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14066def0);
     // Install the BSTEventSink vtable before any optional free.
     *(void**)this = BSTEventSink_DaysJailed_Event_vftable;
@@ -1472,7 +1472,7 @@ BSTEventSink* BSTEventSink::DeletingDtor_14066def0(char flags /* src: GUESS (med
 
 // sub_14066df70  name: BSTEventSink<CriticalHitEvent::Event>::~BSTEventSink  // src: EXE (RTTI ?$BSTEventSink@UEvent@CriticalHitEvent; scalar deleting destructor slot 0 of vtbl_1419159d0)
 // BSTEventSink<CriticalHitEvent::Event> scalar deleting dtor: set vtable, free (size 8) if flag bit 0.
-BSTEventSink* BSTEventSink::DeletingDtor_14066df70(char flags /* src: GUESS (high) */) {
+BSTEventSink* BSTEventSink::DeletingDtor_14066df70(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(14066df70);
     *((void**)this) = BSTEventSink_CriticalHitEvent_Event_vftable;
     // bit 0 of flags requests freeing the object (deleting-dtor behaviour)
@@ -1494,7 +1494,7 @@ BSTEventSink* BSTEventSink::DeletingDtor_14066e040(bool freeSelf /* src: GUESS (
 
 // sub_14066e0d0  name: BSTEventSink<ItemsPickpocketed::Event>::~BSTEventSink  // src: EXE (RTTI ?$BSTEventSink@UEvent@ItemsPickpocketed; scalar deleting destructor slot 0 of vtbl_141915a30)
 // BSTEventSink<ItemsPickpocketed::Event> scalar deleting destructor: set vtable, optional free(this, 8), return this.
-BSTEventSink* BSTEventSink::DeletingDtor_14066e0d0(char freeMemory /* src: GUESS (medium) */) {
+BSTEventSink* BSTEventSink::DeletingDtor_14066e0d0(unsigned int freeMemory /* src: GUESS (medium) */) {
     SKD_FN(14066e0d0);
     // Reset the vtable pointer to the BSTEventSink<ItemsPickpocketed::Event> vtable.
     *(void**)this = BSTEventSink_ItemsPickpocketed_Event_vftable;
@@ -1514,7 +1514,7 @@ BSTEventSink* BSTEventSink::scalar_dtor(char flags /* src: GUESS (medium) */) {
 }
 
 // sub_14066e1e0  name: BSTEventSink<ItemCrafted::Event>::`scalar deleting destructor'  // src: LE_MAP (??_G?$BSTEventSink@UEvent@ItemCrafted@@@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$BSTEventSink@UEvent@ItemCrafted@@)
-BSTEventSink* BSTEventSink::DeletingDtor_14066e1e0(char flags /* src: GUESS (medium) */) {
+BSTEventSink* BSTEventSink::DeletingDtor_14066e1e0(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14066e1e0);
     // Install this class's vtable pointer.
     *(void**)this = BSTEventSink_ItemCrafted_Event_vftable;
@@ -1526,7 +1526,7 @@ BSTEventSink* BSTEventSink::DeletingDtor_14066e1e0(char flags /* src: GUESS (med
 
 // sub_14066e300  name: BSTEventSink<LocationDiscovery::Event>::~BSTEventSink  // src: EXE (RTTI ?$BSTEventSink@UEvent@LocationDiscovery; scalar deleting destructor slot 0 of vtbl_141915ac0)
 // BSTEventSink<LocationDiscovery::Event> scalar deleting dtor: set vtbl, delete(this,8) if flag&1, return this.
-BSTEventSink* BSTEventSink::DeletingDtor_14066e300(char flags /* src: GUESS (high) */) {
+BSTEventSink* BSTEventSink::DeletingDtor_14066e300(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(14066e300);
     // Reset the vtable to the base BSTEventSink vtable before any delete.
     *(void**)this = BSTEventSink_LocationDiscovery_Event_vftable;
@@ -1538,7 +1538,7 @@ BSTEventSink* BSTEventSink::DeletingDtor_14066e300(char flags /* src: GUESS (hig
 
 // sub_14066e3b0  name: BSTEventSink<Jailing::Event>::`scalar deleting destructor'  // src: LE_MAP (??_G?$BSTEventSink@UEvent@Jailing@@@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$BSTEventSink@UEvent@Jailing@@)
 // deleting destructor of BSTEventSink<Jailing::Event>: set vptr, optionally free(this, 8), return this
-BSTEventSink* BSTEventSink::DeletingDtor_14066e3b0(char flags) {
+BSTEventSink* BSTEventSink::DeletingDtor_14066e3b0(unsigned int flags) {
     SKD_FN(14066e3b0);
     *(void**)this = BSTEventSink_Jailing_Event_vftable;
     if (flags & 1)
@@ -1547,7 +1547,7 @@ BSTEventSink* BSTEventSink::DeletingDtor_14066e3b0(char flags) {
 }
 
 // sub_14066e430  name: BSTEventSink<ChestsLooted::Event>::`scalar deleting destructor'  // src: LE_MAP (??_G?$BSTEventSink@UEvent@ChestsLooted@@@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$BSTEventSink@UEvent@ChestsLooted@@)
-BSTEventSink* BSTEventSink::DeletingDtor_14066e430(char flags /* src: GUESS (medium) */) {
+BSTEventSink* BSTEventSink::DeletingDtor_14066e430(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14066e430);
     // install the vtable pointer for this class
     *(void**)this = BSTEventSink_ChestsLooted_Event_vftable;
@@ -1559,7 +1559,7 @@ BSTEventSink* BSTEventSink::DeletingDtor_14066e430(char flags /* src: GUESS (med
 
 // sub_14066e4b0  name: BSTEventSink<TimesTrained::Event>::~BSTEventSink  // src: EXE (RTTI ?$BSTEventSink@UEvent@TimesTrained; scalar deleting destructor slot 0 of vtbl_141915b68)
 // BSTEventSink<TimesTrained::Event> scalar deleting destructor: set vtable, optional free(this, 8), return this.
-BSTEventSink* BSTEventSink::DeletingDtor_14066e4b0(unsigned char flags /* src: GUESS (medium) */) {
+BSTEventSink* BSTEventSink::DeletingDtor_14066e4b0(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14066e4b0);
     *(char**)this = BSTEventSink_TimesTrained_Event_vftable;
     // bit 0 set: the deleting variant also frees the 8-byte object
@@ -1570,7 +1570,7 @@ BSTEventSink* BSTEventSink::DeletingDtor_14066e4b0(unsigned char flags /* src: G
 
 // sub_14066e530  name: BSTEventSink<TimesBartered::Event>::~BSTEventSink  // src: EXE (RTTI ?$BSTEventSink@UEvent@TimesBartered; scalar deleting destructor slot 0 of vtbl_141915b98)
 // BSTEventSink<TimesBartered::Event> scalar deleting dtor: set vptr, optionally sized-delete this.
-BSTEventSink* BSTEventSink::DeletingDtor_14066e530(char flags /* src: GUESS (medium) */) {
+BSTEventSink* BSTEventSink::DeletingDtor_14066e530(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14066e530);
     *(void**)this = BSTEventSink_TimesBartered_Event_vftable;
     // bit 0 of the deleting-dtor flags requests freeing the object (size 8)
@@ -1580,7 +1580,7 @@ BSTEventSink* BSTEventSink::DeletingDtor_14066e530(char flags /* src: GUESS (med
 }
 
 // sub_14066e5b0  name: BSTEventSink<ContractedDisease::Event>::~BSTEventSink  // src: EXE (RTTI ?$BSTEventSink@UEvent@ContractedDisease; scalar deleting destructor slot 0 of vtbl_141915bc8)
-BSTEventSink* BSTEventSink::DeletingDtor_14066e5b0(char deleteFlags /* src: GUESS (medium) */) {
+BSTEventSink* BSTEventSink::DeletingDtor_14066e5b0(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(14066e5b0);
     // Store the vtable pointer first; bit 0 of the flags requests freeing the 8-byte object.
     *((void**)this) = BSTEventSink_ContractedDisease_Event_vftable;
@@ -1591,7 +1591,7 @@ BSTEventSink* BSTEventSink::DeletingDtor_14066e5b0(char deleteFlags /* src: GUES
 
 // sub_14066e630  name: BSTEventSink<SpellsLearned::Event>::`scalar deleting destructor'  // src: LE_MAP (??_G?$BSTEventSink@UEvent@SpellsLearned@@@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$BSTEventSink@UEvent@SpellsLearned@@)
 // sub_14066e630: BSTEventSink<SpellsLearned::Event> scalar deleting dtor (vtable store, conditional sized delete, returns this)
-BSTEventSink* BSTEventSink::DeletingDtor_14066e630(char flags /* src: GUESS (medium) */) {
+BSTEventSink* BSTEventSink::DeletingDtor_14066e630(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14066e630);
     // Reset the vtable pointer, then free the 8-byte object when bit 0 (delete flag) is set.
     *(void**)this = BSTEventSink_SpellsLearned_Event_vftable;
@@ -1602,7 +1602,7 @@ BSTEventSink* BSTEventSink::DeletingDtor_14066e630(char flags /* src: GUESS (med
 
 // sub_14066e6b0  name: BSTEventSink<DragonSoulGained::Event>::~BSTEventSink  // src: EXE (RTTI ?$BSTEventSink@UEvent@DragonSoulGained; scalar deleting destructor slot 0 of vtbl_141915c28)
 // BSTEventSink<DragonSoulGained::Event> scalar deleting destructor: set vtable, optional free, return this.
-BSTEventSink* BSTEventSink::DeletingDtor_14066e6b0(char flags /* src: GUESS (medium) */) {
+BSTEventSink* BSTEventSink::DeletingDtor_14066e6b0(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14066e6b0);
     // Reset the vtable pointer first; bit 0 of flags requests freeing the object.
     *(char**)this = BSTEventSink_DragonSoulGained_Event_vftable;
@@ -1612,7 +1612,7 @@ BSTEventSink* BSTEventSink::DeletingDtor_14066e6b0(char flags /* src: GUESS (med
 }
 
 // sub_14066e730  name: BSTEventSink<SoulGemsUsed::Event>::`scalar deleting destructor'  // src: LE_MAP (??_G?$BSTEventSink@UEvent@SoulGemsUsed@@@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$BSTEventSink@UEvent@SoulGemsUsed@@)
-BSTEventSink* BSTEventSink::DeletingDtor_14066e730(char flags /* src: GUESS (medium) */) {
+BSTEventSink* BSTEventSink::DeletingDtor_14066e730(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14066e730);
     *(void**)this = BSTEventSink_SoulGemsUsed_Event_vftable;  // reset vtable to BSTEventSink
     if ((flags & 1) != 0)  // bit 0 = free the object after destruction
@@ -1622,7 +1622,7 @@ BSTEventSink* BSTEventSink::DeletingDtor_14066e730(char flags /* src: GUESS (med
 
 // sub_14066e7b0  name: BSTEventSink<SoulsTrapped::Event>::`scalar deleting destructor'  // src: LE_MAP (??_G?$BSTEventSink@UEvent@SoulsTrapped@@@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$BSTEventSink@UEvent@SoulsTrapped@@)
 // sub_14066e7b0: BSTEventSink<SoulsTrapped::Event> scalar deleting dtor (vtable store, optional free of 8 bytes, returns this)
-BSTEventSink* BSTEventSink::DeletingDtor_14066e7b0(char flags /* src: GUESS (medium) (bit 0 selects the free) */) {
+BSTEventSink* BSTEventSink::DeletingDtor_14066e7b0(unsigned int flags /* src: GUESS (medium) (bit 0 selects the free) */) {
     SKD_FN(14066e7b0);
     *(void**)this = BSTEventSink_SoulsTrapped_Event_vftable;
     if ((flags & 1) != 0)
@@ -1632,7 +1632,7 @@ BSTEventSink* BSTEventSink::DeletingDtor_14066e7b0(char flags /* src: GUESS (med
 
 // sub_14066e830  name: BSTEventSink<PoisonedWeapon::Event>::~BSTEventSink  // src: EXE (RTTI ?$BSTEventSink@UEvent@PoisonedWeapon; scalar deleting destructor slot 0 of vtbl_141915cb8)
 // BSTEventSink<PoisonedWeapon::Event> scalar deleting dtor: set vtable, optional free (size 8), return this.
-BSTEventSink* BSTEventSink::DeletingDtor_14066e830(char flags /* src: GUESS (high) */) {
+BSTEventSink* BSTEventSink::DeletingDtor_14066e830(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(14066e830);
     // Reset the vtable to the base sink's vtable before any free.
     *(void**)this = BSTEventSink_PoisonedWeapon_Event_vftable;
@@ -1644,7 +1644,7 @@ BSTEventSink* BSTEventSink::DeletingDtor_14066e830(char flags /* src: GUESS (hig
 
 // sub_14066e8b0  name: BSTEventSink<ShoutAttack::Event>::`scalar deleting destructor'  // src: LE_MAP (??_G?$BSTEventSink@UEvent@ShoutAttack@@@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$BSTEventSink@UEvent@ShoutAttack@@)
 // sub_14066e8b0: BSTEventSink<ShoutAttack::Event> scalar deleting dtor (vftable store, optional free of 8 bytes)
-BSTEventSink* BSTEventSink::DeletingDtor_14066e8b0(char flags /* src: GUESS (medium) */) {
+BSTEventSink* BSTEventSink::DeletingDtor_14066e8b0(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14066e8b0);
     // Reset the vftable pointer to this sink's vtable before any free.
     *((void**)this) = BSTEventSink_ShoutAttack_Event_vftable;
@@ -1656,7 +1656,7 @@ BSTEventSink* BSTEventSink::DeletingDtor_14066e8b0(char flags /* src: GUESS (med
 
 // sub_14066e930  name: BSTEventSink<JailEscape::Event>::~BSTEventSink  // src: EXE (RTTI ?$BSTEventSink@UEvent@JailEscape; scalar deleting destructor slot 0 of vtbl_141915d18)
 // BSTEventSink<JailEscape::Event> scalar deleting dtor: set vptr; if (flags&1) free(this, 8); return this.
-BSTEventSink* BSTEventSink::DeletingDtor_14066e930(char flags /* src: GUESS (medium) */) {
+BSTEventSink* BSTEventSink::DeletingDtor_14066e930(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14066e930);
     // vptr is the first qword of the object
     *((void**)this) = BSTEventSink_JailEscape_Event_vftable;
@@ -1667,7 +1667,7 @@ BSTEventSink* BSTEventSink::DeletingDtor_14066e930(char flags /* src: GUESS (med
 
 // sub_14066e9b0  name: BSTEventSink<GrandTheftHorse::Event>::`scalar deleting destructor'  // src: LE_MAP (??_G?$BSTEventSink@UEvent@GrandTheftHorse@@@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$BSTEventSink@UEvent@GrandTheftHorse@@)
 // sub_14066e9b0: BSTEventSink<GrandTheftHorse::Event> scalar deleting dtor (sets vtable, optional free of 8 bytes, returns this)
-BSTEventSink* BSTEventSink::DeletingDtor_14066e9b0(char flags) {
+BSTEventSink* BSTEventSink::DeletingDtor_14066e9b0(unsigned int flags) {
     SKD_FN(14066e9b0);
     *((void**)this) = BSTEventSink_GrandTheftHorse_Event_vftable;
     if ((flags & 1) != 0)
@@ -1677,7 +1677,7 @@ BSTEventSink* BSTEventSink::DeletingDtor_14066e9b0(char flags) {
 
 // sub_14066ea30  name: BSTEventSink<AssaultCrime::Event>::~BSTEventSink  // src: EXE (RTTI ?$BSTEventSink@UEvent@AssaultCrime; scalar deleting destructor slot 0 of vtbl_141915d78)
 // BSTEventSink<AssaultCrime::Event> scalar deleting dtor: set vptr, optional free(size 8), return this.
-BSTEventSink* BSTEventSink::DeletingDtor_14066ea30(char flags /* src: GUESS (medium) */) {
+BSTEventSink* BSTEventSink::DeletingDtor_14066ea30(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14066ea30);
     *(void**)this = BSTEventSink_AssaultCrime_Event_vftable;
     // bit 0 = free the object after destruction
@@ -1687,7 +1687,7 @@ BSTEventSink* BSTEventSink::DeletingDtor_14066ea30(char flags /* src: GUESS (med
 }
 
 // sub_14066eab0  name: BSTEventSink<MurderCrime::Event>::~BSTEventSink  // src: EXE (RTTI ?$BSTEventSink@UEvent@MurderCrime; scalar deleting destructor slot 0 of vtbl_141915da8)
-BSTEventSink* BSTEventSink::DeletingDtor_14066eab0(char flags /* src: GUESS (high) (bit0 selects delete) */) {
+BSTEventSink* BSTEventSink::DeletingDtor_14066eab0(unsigned int flags /* src: GUESS (high) (bit0 selects delete) */) {
     SKD_FN(14066eab0);
     *((void**)this) = BSTEventSink_MurderCrime_Event_vftable;
     if ((flags & 1) != 0)
@@ -1697,7 +1697,7 @@ BSTEventSink* BSTEventSink::DeletingDtor_14066eab0(char flags /* src: GUESS (hig
 
 // sub_14066eb30  name: BSTEventSink<LocksPicked::Event>::~BSTEventSink  // src: EXE (RTTI ?$BSTEventSink@UEvent@LocksPicked; scalar deleting destructor slot 0 of vtbl_141915dd8)
 // BSTEventSink<LocksPicked::Event> scalar deleting dtor: set vptr, free if (flags & 1), return this
-BSTEventSink* BSTEventSink::DeletingDtor_14066eb30(char flags /* src: GUESS (high) */) {
+BSTEventSink* BSTEventSink::DeletingDtor_14066eb30(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(14066eb30);
     *(void**)this = BSTEventSink_LocksPicked_Event_vftable;
     // bit 0 of flags requests the free
@@ -1708,7 +1708,7 @@ BSTEventSink* BSTEventSink::DeletingDtor_14066eb30(char flags /* src: GUESS (hig
 
 // sub_14066ebb0  name: BSTEventSink<LocationCleared::Event>::`scalar deleting destructor'  // src: LE_MAP (??_G?$BSTEventSink@UEvent@LocationCleared@@@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$BSTEventSink@UEvent@LocationCleared@@)
 // sub_14066ebb0: BSTEventSink<LocationCleared::Event> scalar deleting dtor (vptr store, conditional sized free)
-BSTEventSink* BSTEventSink::DeletingDtor_14066ebb0(char flags /* src: GUESS (medium) */) {
+BSTEventSink* BSTEventSink::DeletingDtor_14066ebb0(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14066ebb0);
     *(void**)this = BSTEventSink_LocationCleared_Event_vftable;
     if ((flags & 1) != 0)
@@ -1717,7 +1717,7 @@ BSTEventSink* BSTEventSink::DeletingDtor_14066ebb0(char flags /* src: GUESS (med
 }
 
 // sub_14066ec30  name: BSTEventSink<ShoutMastered::Event>::`scalar deleting destructor'  // src: LE_MAP (??_G?$BSTEventSink@UEvent@ShoutMastered@@@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$BSTEventSink@UEvent@ShoutMastered@@)
-BSTEventSink* BSTEventSink::DeletingDtor_14066ec30(char deleteFlag /* src: GUESS (medium) */) {
+BSTEventSink* BSTEventSink::DeletingDtor_14066ec30(unsigned int deleteFlag /* src: GUESS (medium) */) {
     SKD_FN(14066ec30);
     *(char**)this = BSTEventSink_ShoutMastered_Event_vftable;
     // bit 0 requests the free call (deleting-destructor variant)
@@ -1727,7 +1727,7 @@ BSTEventSink* BSTEventSink::DeletingDtor_14066ec30(char deleteFlag /* src: GUESS
 
 // sub_1406bc140  name: BSTEventSink<BSTransformDeltaEvent>::`scalar deleting destructor'  // src: LE_MAP (??_G?$BSTEventSink@VBSTransformDeltaEvent@@@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$BSTEventSink@VBSTransformDeltaEvent@@)
 // sub_1406bc140: scalar deleting dtor for BSTEventSink<BSTransformDeltaEvent>; sets vtable, frees if flag bit0 set.
-BSTEventSink* BSTEventSink::DeletingDtor_BSTransformDeltaEvent(char flags /* src: GUESS (high) */) {
+BSTEventSink* BSTEventSink::DeletingDtor_BSTransformDeltaEvent(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(1406bc140);
     *(void**)this = BSTEventSink_BSTransformDeltaEvent_vftable;
     // bit0 of flags selects whether the object is freed (deleting dtor)
@@ -1738,7 +1738,7 @@ BSTEventSink* BSTEventSink::DeletingDtor_BSTransformDeltaEvent(char flags /* src
 
 // sub_1406bc170  name: BSTEventSink<bhkCharacterMoveFinishEvent>::`scalar deleting destructor'  // src: LE_MAP (??_G?$BSTEventSink@VbhkCharacterMoveFinishEvent@@@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$BSTEventSink@VbhkCharacterMoveFinishEvent@@)
 // BSTEventSink<bhkCharacterMoveFinishEvent> scalar deleting dtor: set vptr, optional sized free (8 bytes).
-BSTEventSink* BSTEventSink::DeletingDtor_bhkCharacterMoveFinishEvent(char flags /* src: GUESS (medium) */) {
+BSTEventSink* BSTEventSink::DeletingDtor_bhkCharacterMoveFinishEvent(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1406bc170);
     *(void**)this = BSTEventSink_bhkCharacterMoveFinishEvent_vftable;
     // bit 0 requests freeing the object after the destructor runs
@@ -1749,7 +1749,7 @@ BSTEventSink* BSTEventSink::DeletingDtor_bhkCharacterMoveFinishEvent(char flags 
 
 // sub_1406f0000  name: BSTEventSink<BGSEventProcessedEvent>::`scalar deleting destructor'  // src: LE_MAP (??_G?$BSTEventSink@UBGSEventProcessedEvent@@@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$BSTEventSink@UBGSEventProcessedEvent@@)
 // BSTEventSink<BGSEventProcessedEvent> scalar deleting dtor: set vtable, optional sized delete(this, 8).
-BSTEventSink* BSTEventSink::DeletingDtor_BGSEventProcessedEvent(char flags /* src: GUESS (medium) */) {
+BSTEventSink* BSTEventSink::DeletingDtor_BGSEventProcessedEvent(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1406f0000);
     *(char**)this = BSTEventSink_BGSEventProcessedEvent_vftable;
     // bit 0 requests the sized delete after the vtable reset
@@ -1760,7 +1760,7 @@ BSTEventSink* BSTEventSink::DeletingDtor_BGSEventProcessedEvent(char flags /* sr
 
 // sub_140769360  name: BSTEventSink<TESTrackedStatsEvent>::`scalar deleting destructor'  // src: LE_MAP (??_G?$BSTEventSink@UTESTrackedStatsEvent@@@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$BSTEventSink@UTESTrackedStatsEvent@@)
 // sub_140769360: scalar deleting dtor for BSTEventSink<TESTrackedStatsEvent>; sets vptr, optionally frees (size 8), returns this.
-BSTEventSink* BSTEventSink::DeletingDtor_TESTrackedStatsEvent(char flags /* src: GUESS (medium) */) {
+BSTEventSink* BSTEventSink::DeletingDtor_TESTrackedStatsEvent(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140769360);
     *(void**)this = BSTEventSink_TESTrackedStatsEvent_vftable;
     // bit 0 requests the delete path (free of the 8-byte object)
@@ -1771,7 +1771,7 @@ BSTEventSink* BSTEventSink::DeletingDtor_TESTrackedStatsEvent(char flags /* src:
 
 // sub_140769390  name: BSTEventSink<UserEventEnabledEvent>::`scalar deleting destructor'  // src: LE_MAP (??_G?$BSTEventSink@VUserEventEnabledEvent@@@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$BSTEventSink@VUserEventEnabledEvent@@)
 // BSTEventSink<UserEventEnabledEvent> scalar deleting dtor: set vptr, optionally free(this, 8), return this.
-BSTEventSink* BSTEventSink::DeletingDtor_UserEventEnabledEvent(char flags /* src: GUESS (medium) */) {
+BSTEventSink* BSTEventSink::DeletingDtor_UserEventEnabledEvent(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140769390);
     *(void**)this = BSTEventSink_UserEventEnabledEvent_vftable;
     if ((flags & 1) != 0)
@@ -1842,7 +1842,7 @@ void** BSTEventSink::Destruct_140779350() {
 }
 
 // sub_1407b1960  name: BSTEventSink<TESFurnitureEvent>::`scalar deleting destructor'  // src: LE_MAP (??_G?$BSTEventSink@UTESFurnitureEvent@@@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$BSTEventSink@UTESFurnitureEvent@@)
-BSTEventSink* BSTEventSink::DeletingDtor_TESFurnitureEvent(char deleteFlags /* src: GUESS (high) */) {
+BSTEventSink* BSTEventSink::DeletingDtor_TESFurnitureEvent(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(1407b1960);
     // Bit 0 of the flags requests freeing the object (sized delete, 8 bytes).
     *((void**)this) = BSTEventSink_TESFurnitureEvent_vftable;
@@ -1867,7 +1867,7 @@ char* BSTEventSink::Construct_1407b59e0() {
 
 // sub_1407e1080  name: BSTEventSink<BSProceduralGeomEvent>::`scalar deleting destructor'  // src: LE_MAP (??_G?$BSTEventSink@VBSProceduralGeomEvent@@@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$BSTEventSink@VBSProceduralGeomEvent@@)
 // BSTEventSink<BSProceduralGeomEvent> scalar deleting dtor: set vtable, conditionally free (size 8), return this
-BSTEventSink* BSTEventSink::DeletingDtor_BSProceduralGeomEvent(char flags /* src: GUESS (medium) */) {
+BSTEventSink* BSTEventSink::DeletingDtor_BSProceduralGeomEvent(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1407e1080);
     *((void**)this) = vtbl_14193d618;
     if ((flags & 1) != 0)
@@ -1877,7 +1877,7 @@ BSTEventSink* BSTEventSink::DeletingDtor_BSProceduralGeomEvent(char flags /* src
 
 // sub_14093bbd0  name: BSTEventSink<BSRemoteGamepadEvent>::`scalar deleting destructor'  // src: GUESS (confidence: high) (by vtable slot: slot 0x0 of BSTEventSink<BSRemoteGamepadEvent>; 2 of 2 other sourced functions in this slot have the name)
 // sub_14093bbd0: BSTEventSink<BSRemoteGamepadEvent> scalar deleting dtor (vtbl store, optional sized free).
-BSTEventSink* BSTEventSink::DeletingDtor_BSRemoteGamepadEvent(char deleteFlags /* src: GUESS (medium) */) {
+BSTEventSink* BSTEventSink::DeletingDtor_BSRemoteGamepadEvent(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(14093bbd0);
     *(void**)this = BSTEventSink_BSRemoteGamepadEvent_vftable;
     // bit 0 requests freeing the object's storage (sized free of 8 bytes)
@@ -1948,7 +1948,7 @@ void** BSTEventSink::Construct_14098c970() {
 
 // sub_1409a33b0  name: BSTEventSink<WeaponAttack::Event>::`scalar deleting destructor'  // src: LE_MAP (??_G?$BSTEventSink@UEvent@WeaponAttack@@@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$BSTEventSink@UEvent@WeaponAttack@@)
 // sub_1409a33b0: scalar deleting dtor for BSTEventSink<WeaponAttack::Event>; stores vtable, conditionally sized-deletes, returns this
-BSTEventSink* BSTEventSink::DeletingDtor_1409a33b0(char flags /* src: GUESS (medium) */) {
+BSTEventSink* BSTEventSink::DeletingDtor_1409a33b0(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1409a33b0);
     *((void**)this) = BSTEventSink_WeaponAttack_Event_vftable;
     if ((flags & 1) != 0)
@@ -1958,7 +1958,7 @@ BSTEventSink* BSTEventSink::DeletingDtor_1409a33b0(char flags /* src: GUESS (med
 
 // sub_1409a3560  name: BSTEventSink<SpellAttack::Event>::~BSTEventSink  // src: EXE (RTTI ?$BSTEventSink@UEvent@SpellAttack; scalar deleting destructor slot 0 of vtbl_1419880d0)
 // BSTEventSink<SpellAttack::Event> scalar deleting destructor: set vftable, optionally free (size 8).
-BSTEventSink* BSTEventSink::DeletingDtor_1409a3560(char deleteFlags /* src: GUESS (medium) */) {
+BSTEventSink* BSTEventSink::DeletingDtor_1409a3560(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(1409a3560);
     *(void**)this = BSTEventSink_SpellAttack_Event_vftable;
     if ((deleteFlags & 1) != 0)
@@ -2094,7 +2094,7 @@ void** BSTEventSink::Construct_1409c1cd0() {
 
 // sub_1409c2a80  name: BSTEventSink<BSPathEvent>::`scalar deleting destructor'  // src: LE_MAP (??_G?$BSTEventSink@UBSPathEvent@@@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$BSTEventSink@UBSPathEvent@@)
 // sub_1409c2a80: BSTEventSink<BSPathEvent> scalar deleting dtor (vptr store, optional sized free, returns this)
-BSTEventSink* BSTEventSink::DeletingDtor_BSPathEvent(char deleteFlags /* src: GUESS (medium) */) {
+BSTEventSink* BSTEventSink::DeletingDtor_BSPathEvent(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(1409c2a80);
     // Reset the vtable pointer to the BSTEventSink<BSPathEvent> vtable before any free.
     *(void**)this = BSTEventSink_BSPathEvent_vftable;
@@ -2106,7 +2106,7 @@ BSTEventSink* BSTEventSink::DeletingDtor_BSPathEvent(char deleteFlags /* src: GU
 
 // sub_1409cb0f0  name: BSTEventSink<TESQuestStartStopEvent>::`scalar deleting destructor'  // src: LE_MAP (??_G?$BSTEventSink@UTESQuestStartStopEvent@@@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$BSTEventSink@UTESQuestStartStopEvent@@)
 // BSTEventSink<TESQuestStartStopEvent> scalar deleting dtor: set vptr, optional free(this, 8), return this.
-BSTEventSink* BSTEventSink::DeletingDtor_TESQuestStartStopEvent(char deleteFlags /* src: GUESS (medium) */) {
+BSTEventSink* BSTEventSink::DeletingDtor_TESQuestStartStopEvent(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(1409cb0f0);
     *(char**)this = BSTEventSink_TESQuestStartStopEvent_vftable;
     // bit 0 set: the object was heap-allocated and must be freed
@@ -2117,7 +2117,7 @@ BSTEventSink* BSTEventSink::DeletingDtor_TESQuestStartStopEvent(char deleteFlags
 
 // sub_1409efa50  name: BSTEventSink<BSScript::StatsEvent>::~BSTEventSink  // src: EXE (RTTI ?$BSTEventSink@UStatsEvent@BSScript; scalar deleting destructor slot 0 of vtbl_141991448)
 // BSTEventSink<BSScript::StatsEvent> scalar deleting dtor: set vtable, optional free(this, 8).
-BSTEventSink* BSTEventSink::DeletingDtor_StatsEvent(char flags /* src: GUESS (medium) */) {
+BSTEventSink* BSTEventSink::DeletingDtor_StatsEvent(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1409efa50);
     *((void**)this) = BSTEventSink_BSScript_StatsEvent_vftable;
     if ((flags & 1) != 0)
@@ -2126,7 +2126,7 @@ BSTEventSink* BSTEventSink::DeletingDtor_StatsEvent(char flags /* src: GUESS (me
 }
 
 // sub_1409efa80  name: BSTEventSink<TESActivateEvent>::`scalar deleting destructor'  // src: LE_MAP (??_G?$BSTEventSink@UTESActivateEvent@@@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$BSTEventSink@UTESActivateEvent@@)
-BSTEventSink* BSTEventSink::DeletingDtor_TESActivateEvent(char flags /* src: GUESS (medium) */) {
+BSTEventSink* BSTEventSink::DeletingDtor_TESActivateEvent(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1409efa80);
     // Install this class's vtable pointer.
     *(void**)this = BSTEventSink_TESActivateEvent_vftable;
@@ -2138,7 +2138,7 @@ BSTEventSink* BSTEventSink::DeletingDtor_TESActivateEvent(char flags /* src: GUE
 
 // sub_1409efab0  name: BSTEventSink<TESActiveEffectApplyRemoveEvent>::`scalar deleting destructor'  // src: LE_MAP (??_G?$BSTEventSink@UTESActiveEffectApplyRemoveEvent@@@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$BSTEventSink@UTESActiveEffectApplyRemoveEvent@@)
 // sub_1409efab0: BSTEventSink<TESActiveEffectApplyRemoveEvent> scalar deleting dtor (vptr set, optional free of size 8)
-BSTEventSink* BSTEventSink::DeletingDtor_TESActiveEffectApplyRemoveEvent(char flags /* src: GUESS (medium) */) {
+BSTEventSink* BSTEventSink::DeletingDtor_TESActiveEffectApplyRemoveEvent(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1409efab0);
     // Reset the vtable pointer to the base sink before any optional free.
     *(void**)this = BSTEventSink_TESActiveEffectApplyRemoveEvent_vftable;
@@ -2149,7 +2149,7 @@ BSTEventSink* BSTEventSink::DeletingDtor_TESActiveEffectApplyRemoveEvent(char fl
 }
 
 // sub_1409efae0  name: BSTEventSink<TESActorLocationChangeEvent>::`scalar deleting destructor'  // src: LE_MAP (??_G?$BSTEventSink@UTESActorLocationChangeEvent@@@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$BSTEventSink@UTESActorLocationChangeEvent@@)
-BSTEventSink* BSTEventSink::DeletingDtor_TESActorLocationChangeEvent(char flags /* src: GUESS (medium) */) {
+BSTEventSink* BSTEventSink::DeletingDtor_TESActorLocationChangeEvent(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1409efae0);
     *(void**)this = BSTEventSink_TESActorLocationChangeEvent_vftable;
     // bit 0 requests freeing the object itself (delete-style flag)
@@ -2160,7 +2160,7 @@ BSTEventSink* BSTEventSink::DeletingDtor_TESActorLocationChangeEvent(char flags 
 
 // sub_1409efb10  name: BSTEventSink<TESAmiiboForcedStopDetectionEvent>::~BSTEventSink  // src: GUESS (confidence: high) (scalar deleting destructor pattern; sets vptr, frees self when flags bit 0 set)
 // sub_1409efb10: BSTEventSink<TESAmiiboForcedStopDetectionEvent> scalar deleting dtor (vptr set, conditional free of 8-byte object)
-BSTEventSink* BSTEventSink::DeletingDtor_TESAmiiboForcedStopDetectionEvent(char flags) {
+BSTEventSink* BSTEventSink::DeletingDtor_TESAmiiboForcedStopDetectionEvent(unsigned int flags) {
     SKD_FN(1409efb10);
     *((void**)this) = BSTEventSink_TESAmiiboForcedStopDetectionEvent_vftable;
     if ((flags & 1) != 0)
@@ -2169,7 +2169,7 @@ BSTEventSink* BSTEventSink::DeletingDtor_TESAmiiboForcedStopDetectionEvent(char 
 }
 
 // sub_1409efb40  name: BSTEventSink::~BSTEventSink  // src: GUESS (confidence: medium) (resets vtable pointer, then frees self when flags bit 0 is set scalar deleting dtor)
-BSTEventSink* BSTEventSink::DeletingDtor_TESAmiiboTouchEvent(char flags /* src: GUESS (medium) */) {
+BSTEventSink* BSTEventSink::DeletingDtor_TESAmiiboTouchEvent(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1409efb40);
     // Restore this sink's vtable pointer before any free.
     *(void**)this = BSTEventSink_TESAmiiboTouchEvent_vftable;
@@ -2180,7 +2180,7 @@ BSTEventSink* BSTEventSink::DeletingDtor_TESAmiiboTouchEvent(char flags /* src: 
 }
 
 // sub_1409efb70  name: BSTEventSink<TESBookReadEvent>::`scalar deleting destructor'  // src: LE_MAP (??_G?$BSTEventSink@UTESBookReadEvent@@@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$BSTEventSink@UTESBookReadEvent@@)
-BSTEventSink* BSTEventSink::DeletingDtor_TESBookReadEvent(char flags /* src: GUESS (medium) */) {
+BSTEventSink* BSTEventSink::DeletingDtor_TESBookReadEvent(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1409efb70);
     // Install this class's vtable first, so the object is valid while it is torn down.
     *(void**)this = BSTEventSink_TESBookReadEvent_vftable;
@@ -2192,7 +2192,7 @@ BSTEventSink* BSTEventSink::DeletingDtor_TESBookReadEvent(char flags /* src: GUE
 
 // sub_1409efba0  name: BSTEventSink<TESCellAttachDetachEvent>::`scalar deleting destructor'  // src: LE_MAP (??_G?$BSTEventSink@UTESCellAttachDetachEvent@@@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$BSTEventSink@UTESCellAttachDetachEvent@@)
 // BSTEventSink<TESCellAttachDetachEvent> scalar deleting dtor: set vptr, optional sized delete (size 8), return this.
-BSTEventSink* BSTEventSink::DeletingDtor_TESCellAttachDetachEvent(char flags /* src: GUESS (high) bit 0 selects delete */) {
+BSTEventSink* BSTEventSink::DeletingDtor_TESCellAttachDetachEvent(unsigned int flags /* src: GUESS (high) bit 0 selects delete */) {
     SKD_FN(1409efba0);
     *((void**)this) = BSTEventSink_TESCellAttachDetachEvent_vftable;
     if ((flags & 1) != 0)
@@ -2202,7 +2202,7 @@ BSTEventSink* BSTEventSink::DeletingDtor_TESCellAttachDetachEvent(char flags /* 
 
 // sub_1409efbd0  name: BSTEventSink<TESCellFullyLoadedEvent>::`scalar deleting destructor'  // src: LE_MAP (??_G?$BSTEventSink@UTESCellFullyLoadedEvent@@@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$BSTEventSink@UTESCellFullyLoadedEvent@@)
 // sub_1409efbd0: scalar deleting dtor for BSTEventSink<TESCellFullyLoadedEvent>; sets vptr, frees if bit0 of a2 set, returns this.
-BSTEventSink* BSTEventSink::DeletingDtor_TESCellFullyLoadedEvent(char flags /* src: GUESS (medium) */) {
+BSTEventSink* BSTEventSink::DeletingDtor_TESCellFullyLoadedEvent(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1409efbd0);
     *((void**)this) = BSTEventSink_TESCellFullyLoadedEvent_vftable;
     if ((flags & 1) != 0)
@@ -2212,7 +2212,7 @@ BSTEventSink* BSTEventSink::DeletingDtor_TESCellFullyLoadedEvent(char flags /* s
 
 // sub_1409efc00  name: BSTEventSink<TESCombatEvent>::`scalar deleting destructor'  // src: LE_MAP (??_G?$BSTEventSink@UTESCombatEvent@@@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$BSTEventSink@UTESCombatEvent@@)
 // sub_1409efc00: BSTEventSink<TESCombatEvent> scalar deleting dtor (vtable store, optional sized delete)
-BSTEventSink* BSTEventSink::DeletingDtor_TESCombatEvent(char flags /* src: GUESS (medium) */) {
+BSTEventSink* BSTEventSink::DeletingDtor_TESCombatEvent(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1409efc00);
     *(void**)this = BSTEventSink_TESCombatEvent_vftable;
     // bit 0 requests freeing the object, passing its size (8) to the delete helper
@@ -2222,7 +2222,7 @@ BSTEventSink* BSTEventSink::DeletingDtor_TESCombatEvent(char flags /* src: GUESS
 }
 
 // sub_1409efc30  name: BSTEventSink<TESContainerChangedEvent>::`scalar deleting destructor'  // src: LE_MAP (??_G?$BSTEventSink@UTESContainerChangedEvent@@@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$BSTEventSink@UTESContainerChangedEvent@@)
-BSTEventSink* BSTEventSink::DeletingDtor_TESContainerChangedEvent(char deleteFlag /* src: GUESS (medium) */) {
+BSTEventSink* BSTEventSink::DeletingDtor_TESContainerChangedEvent(unsigned int deleteFlag /* src: GUESS (medium) */) {
     SKD_FN(1409efc30);
     *(void**)this = BSTEventSink_TESContainerChangedEvent_vftable;
     if ((deleteFlag & 1) != 0)
@@ -2231,7 +2231,7 @@ BSTEventSink* BSTEventSink::DeletingDtor_TESContainerChangedEvent(char deleteFla
 }
 
 // sub_1409efc60  name: BSTEventSink<TESDeathEvent>::`scalar deleting destructor'  // src: LE_MAP (??_G?$BSTEventSink@UTESDeathEvent@@@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$BSTEventSink@UTESDeathEvent@@)
-BSTEventSink* BSTEventSink::DeletingDtor_TESDeathEvent(char flags /* src: GUESS (medium) */) {
+BSTEventSink* BSTEventSink::DeletingDtor_TESDeathEvent(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1409efc60);
     // Install this class's vtable before any teardown call.
     *((void**)this) = BSTEventSink_TESDeathEvent_vftable;
@@ -2243,7 +2243,7 @@ BSTEventSink* BSTEventSink::DeletingDtor_TESDeathEvent(char flags /* src: GUESS 
 
 // sub_1409efc90  name: BSTEventSink<TESDestructionStageChangedEvent>::`scalar deleting destructor'  // src: LE_MAP (??_G?$BSTEventSink@UTESDestructionStageChangedEvent@@@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$BSTEventSink@UTESDestructionStageChangedEvent@@)
 // BSTEventSink<TESDestructionStageChangedEvent> scalar deleting dtor: set vptr, free(this, 8) if flag bit0
-BSTEventSink* BSTEventSink::DeletingDtor_TESDestructionStageChangedEvent(char flags) {
+BSTEventSink* BSTEventSink::DeletingDtor_TESDestructionStageChangedEvent(unsigned int flags) {
     SKD_FN(1409efc90);
     *((void**)this) = BSTEventSink_TESDestructionStageChangedEvent_vftable;
     if ((flags & 1) != 0)
@@ -2252,7 +2252,7 @@ BSTEventSink* BSTEventSink::DeletingDtor_TESDestructionStageChangedEvent(char fl
 }
 
 // sub_1409efcc0  name: BSTEventSink<TESEnterBleedoutEvent>::`scalar deleting destructor'  // src: LE_MAP (??_G?$BSTEventSink@UTESEnterBleedoutEvent@@@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$BSTEventSink@UTESEnterBleedoutEvent@@)
-BSTEventSink* BSTEventSink::DeletingDtor_TESEnterBleedoutEvent(char flags /* src: GUESS (medium) */) {
+BSTEventSink* BSTEventSink::DeletingDtor_TESEnterBleedoutEvent(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1409efcc0);
     // Reset the vtable pointer to this class's table.
     *(void**)this = BSTEventSink_TESEnterBleedoutEvent_vftable;
@@ -2263,7 +2263,7 @@ BSTEventSink* BSTEventSink::DeletingDtor_TESEnterBleedoutEvent(char flags /* src
 }
 
 // sub_1409efcf0  name: BSTEventSink<TESEquipEvent>::`scalar deleting destructor'  // src: LE_MAP (??_G?$BSTEventSink@UTESEquipEvent@@@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$BSTEventSink@UTESEquipEvent@@)
-BSTEventSink* BSTEventSink::DeletingDtor_TESEquipEvent(char flags /* src: GUESS (low) */) {
+BSTEventSink* BSTEventSink::DeletingDtor_TESEquipEvent(unsigned int flags /* src: GUESS (low) */) {
     SKD_FN(1409efcf0);
     // Reset the vtable pointer to this class's table.
     *(void**)this = BSTEventSink_TESEquipEvent_vftable;
@@ -2275,7 +2275,7 @@ BSTEventSink* BSTEventSink::DeletingDtor_TESEquipEvent(char flags /* src: GUESS 
 
 // sub_1409efd20  name: BSTEventSink<TESFastTravelEndEvent>::`scalar deleting destructor'  // src: GUESS (confidence: medium) (by vtable slot: slot 0x0 of BSTEventSink<TESFastTravelEndEvent>; 1 of 1 other sourced functions in this slot have the name)
 // BSTEventSink<TESFastTravelEndEvent> scalar deleting dtor: set vtable, conditionally free(this, 8)
-BSTEventSink* BSTEventSink::DeletingDtor_TESFastTravelEndEvent(char deleteFlags /* src: GUESS (medium) */) {
+BSTEventSink* BSTEventSink::DeletingDtor_TESFastTravelEndEvent(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(1409efd20);
     *(void**)this = BSTEventSink_TESFastTravelEndEvent_vftable;
     // bit 0 of the flags requests freeing the object (size 8)
@@ -2286,7 +2286,7 @@ BSTEventSink* BSTEventSink::DeletingDtor_TESFastTravelEndEvent(char deleteFlags 
 
 // sub_1409efd50  name: BSTEventSink<TESFormDeleteEvent>::`scalar deleting destructor'  // src: LE_MAP (??_G?$BSTEventSink@UTESFormDeleteEvent@@@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$BSTEventSink@UTESFormDeleteEvent@@)
 // sub_1409efd50: BSTEventSink<TESFormDeleteEvent> scalar deleting dtor (vptr store, optional sized free)
-BSTEventSink* BSTEventSink::DeletingDtor_TESFormDeleteEvent(char deleteFlags /* src: GUESS (medium) */) {
+BSTEventSink* BSTEventSink::DeletingDtor_TESFormDeleteEvent(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(1409efd50);
     // Reset the vtable pointer to the BSTEventSink<TESFormDeleteEvent> vtable.
     *(void**)this = BSTEventSink_TESFormDeleteEvent_vftable;
@@ -2297,7 +2297,7 @@ BSTEventSink* BSTEventSink::DeletingDtor_TESFormDeleteEvent(char deleteFlags /* 
 }
 
 // sub_1409efd80  name: BSTEventSink<TESGrabReleaseEvent>::`scalar deleting destructor'  // src: LE_MAP (??_G?$BSTEventSink@UTESGrabReleaseEvent@@@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$BSTEventSink@UTESGrabReleaseEvent@@)
-BSTEventSink* BSTEventSink::DeletingDtor_TESGrabReleaseEvent(char flags /* src: GUESS (medium) */) {
+BSTEventSink* BSTEventSink::DeletingDtor_TESGrabReleaseEvent(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1409efd80);
     *((void**)this) = BSTEventSink_TESGrabReleaseEvent_vftable;
     if ((flags & 1) != 0)
@@ -2307,7 +2307,7 @@ BSTEventSink* BSTEventSink::DeletingDtor_TESGrabReleaseEvent(char flags /* src: 
 
 // sub_1409efdb0  name: BSTEventSink<TESHitEvent>::`scalar deleting destructor'  // src: LE_MAP (??_G?$BSTEventSink@UTESHitEvent@@@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$BSTEventSink@UTESHitEvent@@)
 // sub_1409efdb0: BSTEventSink<TESHitEvent> scalar deleting dtor (sets vptr, optionally frees)
-BSTEventSink* BSTEventSink::DeletingDtor_TESHitEvent(char deleteFlags /* src: GUESS (medium) */) {
+BSTEventSink* BSTEventSink::DeletingDtor_TESHitEvent(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(1409efdb0);
     // Reset the vtable pointer to BSTEventSink<TESHitEvent>'s before any free.
     *((void**)this) = BSTEventSink_TESHitEvent_vftable;
@@ -2318,7 +2318,7 @@ BSTEventSink* BSTEventSink::DeletingDtor_TESHitEvent(char deleteFlags /* src: GU
 
 // sub_1409efde0  name: BSTEventSink<TESInitScriptEvent>::`scalar deleting destructor'  // src: LE_MAP (??_G?$BSTEventSink@UTESInitScriptEvent@@@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$BSTEventSink@UTESInitScriptEvent@@)
 // BSTEventSink<TESInitScriptEvent> scalar deleting dtor: set vptr, optional sized free, return this.
-BSTEventSink* BSTEventSink::DeletingDtor_TESInitScriptEvent(char flags /* src: GUESS (medium) */) {
+BSTEventSink* BSTEventSink::DeletingDtor_TESInitScriptEvent(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1409efde0);
     *((void**)this) = BSTEventSink_TESInitScriptEvent_vftable;
     if ((flags & 1) != 0)
@@ -2327,7 +2327,7 @@ BSTEventSink* BSTEventSink::DeletingDtor_TESInitScriptEvent(char flags /* src: G
 }
 
 // sub_1409efe10  name: BSTEventSink<TESLockChangedEvent>::`scalar deleting destructor'  // src: LE_MAP (??_G?$BSTEventSink@UTESLockChangedEvent@@@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$BSTEventSink@UTESLockChangedEvent@@)
-BSTEventSink* BSTEventSink::DeletingDtor_TESLockChangedEvent(char flag) {
+BSTEventSink* BSTEventSink::DeletingDtor_TESLockChangedEvent(unsigned int flag) {
     SKD_FN(1409efe10);
     // Install this class's vtable before any optional free.
     *(void**)this = BSTEventSink_TESLockChangedEvent_vftable;
@@ -2337,7 +2337,7 @@ BSTEventSink* BSTEventSink::DeletingDtor_TESLockChangedEvent(char flag) {
 }
 
 // sub_1409efe40  name: BSTEventSink<TESMagicEffectApplyEvent>::`scalar deleting destructor'  // src: LE_MAP (??_G?$BSTEventSink@UTESMagicEffectApplyEvent@@@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$BSTEventSink@UTESMagicEffectApplyEvent@@)
-BSTEventSink* BSTEventSink::DeletingDtor_TESMagicEffectApplyEvent(char flags /* src: GUESS (high) */) {
+BSTEventSink* BSTEventSink::DeletingDtor_TESMagicEffectApplyEvent(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(1409efe40);
     *(char**)this = BSTEventSink_TESMagicEffectApplyEvent_vftable;  // install the sink's vtable pointer
     if ((flags & 1) != 0)  // bit 0 = delete flag: free the object
@@ -2347,7 +2347,7 @@ BSTEventSink* BSTEventSink::DeletingDtor_TESMagicEffectApplyEvent(char flags /* 
 
 // sub_1409efe70  name: BSTEventSink<TESMagicWardHitEvent>::`scalar deleting destructor'  // src: LE_MAP (??_G?$BSTEventSink@UTESMagicWardHitEvent@@@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$BSTEventSink@UTESMagicWardHitEvent@@)
 // BSTEventSink<TESMagicWardHitEvent> scalar deleting dtor: set vptr, optionally sized-delete, return this.
-BSTEventSink* BSTEventSink::DeletingDtor_TESMagicWardHitEvent(char flags /* src: GUESS (medium) */) {
+BSTEventSink* BSTEventSink::DeletingDtor_TESMagicWardHitEvent(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1409efe70);
     *(void**)this = BSTEventSink_TESMagicWardHitEvent_vftable;
     if ((flags & 1) != 0)
@@ -2357,7 +2357,7 @@ BSTEventSink* BSTEventSink::DeletingDtor_TESMagicWardHitEvent(char flags /* src:
 
 // sub_1409efea0  name: BSTEventSink<TESMoveAttachDetachEvent>::`scalar deleting destructor'  // src: LE_MAP (??_G?$BSTEventSink@UTESMoveAttachDetachEvent@@@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$BSTEventSink@UTESMoveAttachDetachEvent@@)
 // BSTEventSink<TESMoveAttachDetachEvent> scalar deleting destructor (sets vtable, conditional sized free)
-BSTEventSink* BSTEventSink::DeletingDtor_TESMoveAttachDetachEvent(char flags /* src: GUESS (high) */) {
+BSTEventSink* BSTEventSink::DeletingDtor_TESMoveAttachDetachEvent(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(1409efea0);
     // vtable pointer is written first; bit 0 of flags requests freeing the 8-byte object
     *(void**)this = BSTEventSink_TESMoveAttachDetachEvent_vftable;
@@ -2367,7 +2367,7 @@ BSTEventSink* BSTEventSink::DeletingDtor_TESMoveAttachDetachEvent(char flags /* 
 
 // sub_1409efed0  name: BSTEventSink<TESObjectLoadedEvent>::`scalar deleting destructor'  // src: LE_MAP (??_G?$BSTEventSink@UTESObjectLoadedEvent@@@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$BSTEventSink@UTESObjectLoadedEvent@@)
 // sub_1409efed0: BSTEventSink<TESObjectLoadedEvent> dtor-thunk: set vptr, optional free(this,8), return this
-BSTEventSink* BSTEventSink::DeletingDtor_TESObjectLoadedEvent(char freeFlags /* src: GUESS (medium) */) {
+BSTEventSink* BSTEventSink::DeletingDtor_TESObjectLoadedEvent(unsigned int freeFlags /* src: GUESS (medium) */) {
     SKD_FN(1409efed0);
     *((void**)this) = BSTEventSink_TESObjectLoadedEvent_vftable;
     if ((freeFlags & 1) != 0) operator_delete_sized(this, 8);
@@ -2375,7 +2375,7 @@ BSTEventSink* BSTEventSink::DeletingDtor_TESObjectLoadedEvent(char freeFlags /* 
 }
 
 // sub_1409eff00  name: BSTEventSink<TESObjectREFRTranslationEvent>::`scalar deleting destructor'  // src: LE_MAP (??_G?$BSTEventSink@UTESObjectREFRTranslationEvent@@@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$BSTEventSink@UTESObjectREFRTranslationEvent@@)
-BSTEventSink* BSTEventSink::DeletingDtor_TESObjectREFRTranslationEvent(char flags /* src: GUESS (high) */) {
+BSTEventSink* BSTEventSink::DeletingDtor_TESObjectREFRTranslationEvent(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(1409eff00);
     // install this class's vtable first
     *((void**)this) = BSTEventSink_TESObjectREFRTranslationEvent_vftable;
@@ -2386,7 +2386,7 @@ BSTEventSink* BSTEventSink::DeletingDtor_TESObjectREFRTranslationEvent(char flag
 }
 
 // sub_1409eff30  name: BSTEventSink<TESPackageEvent>::`scalar deleting destructor'  // src: LE_MAP (??_G?$BSTEventSink@UTESPackageEvent@@@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$BSTEventSink@UTESPackageEvent@@)
-BSTEventSink* BSTEventSink::DeletingDtor_TESPackageEvent(char flags /* src: GUESS (high) */) {
+BSTEventSink* BSTEventSink::DeletingDtor_TESPackageEvent(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(1409eff30);
     *(void**)this = BSTEventSink_TESPackageEvent_vftable;
     if ((flags & 1) != 0)
@@ -2396,7 +2396,7 @@ BSTEventSink* BSTEventSink::DeletingDtor_TESPackageEvent(char flags /* src: GUES
 
 // sub_1409eff60  name: BSTEventSink<TESPerkEntryRunEvent>::`scalar deleting destructor'  // src: LE_MAP (??_G?$BSTEventSink@UTESPerkEntryRunEvent@@@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$BSTEventSink@UTESPerkEntryRunEvent@@)
 // BSTEventSink<TESPerkEntryRunEvent> scalar deleting dtor: set vtable, free if flags&1, return this.
-BSTEventSink* BSTEventSink::DeletingDtor_TESPerkEntryRunEvent(char flags /* src: GUESS (medium) */) {
+BSTEventSink* BSTEventSink::DeletingDtor_TESPerkEntryRunEvent(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1409eff60);
     *(char**)this = BSTEventSink_TESPerkEntryRunEvent_vftable;
     if (flags & 1)
@@ -2406,7 +2406,7 @@ BSTEventSink* BSTEventSink::DeletingDtor_TESPerkEntryRunEvent(char flags /* src:
 
 // sub_1409eff90  name: BSTEventSink<TESPlayerBowShotEvent>::`scalar deleting destructor'  // src: GUESS (confidence: medium) (by vtable slot: slot 0x0 of BSTEventSink<TESPlayerBowShotEvent>; 1 of 1 other sourced functions in this slot have the name)
 // sub_1409eff90: BSTEventSink<TESPlayerBowShotEvent> scalar deleting dtor (vtable store, optional free(this, 8), return this)
-BSTEventSink* BSTEventSink::DeletingDtor_TESPlayerBowShotEvent(char flags /* src: GUESS (medium) */) {
+BSTEventSink* BSTEventSink::DeletingDtor_TESPlayerBowShotEvent(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1409eff90);
     *(void**)this = BSTEventSink_TESPlayerBowShotEvent_vftable;
     // bit 0 of flags requests freeing the object after the vtable store
@@ -2417,7 +2417,7 @@ BSTEventSink* BSTEventSink::DeletingDtor_TESPlayerBowShotEvent(char flags /* src
 
 // sub_1409effc0  name: BSTEventSink<TESQuestInitEvent>::`scalar deleting destructor'  // src: LE_MAP (??_G?$BSTEventSink@UTESQuestInitEvent@@@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$BSTEventSink@UTESQuestInitEvent@@)
 // BSTEventSink<TESQuestInitEvent> scalar deleting dtor: set vptr, optionally free (size 8).
-BSTEventSink* BSTEventSink::DeletingDtor_TESQuestInitEvent(char flags /* src: GUESS (medium) */) {
+BSTEventSink* BSTEventSink::DeletingDtor_TESQuestInitEvent(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1409effc0);
     // Reset the vtable pointer to the BSTEventSink<TESQuestInitEvent> vtable.
     *(void**)this = BSTEventSink_TESQuestInitEvent_vftable;
@@ -2429,7 +2429,7 @@ BSTEventSink* BSTEventSink::DeletingDtor_TESQuestInitEvent(char flags /* src: GU
 
 // sub_1409efff0  name: BSTEventSink<TESQuestStageEvent>::`scalar deleting destructor'  // src: LE_MAP (??_G?$BSTEventSink@UTESQuestStageEvent@@@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$BSTEventSink@UTESQuestStageEvent@@)
 // sub_1409efff0: scalar deleting dtor for BSTEventSink<TESQuestStageEvent>; sets vtable, frees if flags&1
-BSTEventSink* BSTEventSink::DeletingDtor_TESQuestStageEvent(char flags) {
+BSTEventSink* BSTEventSink::DeletingDtor_TESQuestStageEvent(unsigned int flags) {
     SKD_FN(1409efff0);
     *((void**)this) = BSTEventSink_TESQuestStageEvent_vftable;
     if ((flags & 1) != 0)
@@ -2439,7 +2439,7 @@ BSTEventSink* BSTEventSink::DeletingDtor_TESQuestStageEvent(char flags) {
 
 // sub_1409f0020  name: BSTEventSink<TESResetEvent>::`scalar deleting destructor'  // src: LE_MAP (??_G?$BSTEventSink@UTESResetEvent@@@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$BSTEventSink@UTESResetEvent@@)
 // sub_1409f0020: BSTEventSink<TESResetEvent> scalar deleting dtor (vtable store; if (flags&1) free(this,8); return this)
-BSTEventSink* BSTEventSink::DeletingDtor_TESResetEvent(char flags) {
+BSTEventSink* BSTEventSink::DeletingDtor_TESResetEvent(unsigned int flags) {
     SKD_FN(1409f0020);
     *(char**)this = BSTEventSink_TESResetEvent_vftable;
     if (flags & 1)
@@ -2449,7 +2449,7 @@ BSTEventSink* BSTEventSink::DeletingDtor_TESResetEvent(char flags) {
 
 // sub_1409f0050  name: BSTEventSink<TESResolveNPCTemplatesEvent>::`scalar deleting destructor'  // src: LE_MAP (??_G?$BSTEventSink@UTESResolveNPCTemplatesEvent@@@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$BSTEventSink@UTESResolveNPCTemplatesEvent@@)
 // BSTEventSink<TESResolveNPCTemplatesEvent> scalar deleting dtor: set vptr, optionally free(this, 8), return this.
-BSTEventSink* BSTEventSink::DeletingDtor_TESResolveNPCTemplatesEvent(char flags /* src: GUESS (medium) */) {
+BSTEventSink* BSTEventSink::DeletingDtor_TESResolveNPCTemplatesEvent(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1409f0050);
     // Bit 0 of flags requests freeing the object (scalar deleting dtor).
     *((void**)this) = BSTEventSink_TESResolveNPCTemplatesEvent_vftable;
@@ -2460,7 +2460,7 @@ BSTEventSink* BSTEventSink::DeletingDtor_TESResolveNPCTemplatesEvent(char flags 
 
 // sub_1409f0080  name: BSTEventSink<TESSceneActionEvent>::`scalar deleting destructor'  // src: LE_MAP (??_G?$BSTEventSink@UTESSceneActionEvent@@@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$BSTEventSink@UTESSceneActionEvent@@)
 // BSTEventSink<TESSceneActionEvent> scalar deleting dtor: set vptr, optional sized free, return this.
-BSTEventSink* BSTEventSink::DeletingDtor_TESSceneActionEvent(char flags /* src: GUESS (high) */) {
+BSTEventSink* BSTEventSink::DeletingDtor_TESSceneActionEvent(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(1409f0080);
     *(void**)this = BSTEventSink_TESSceneActionEvent_vftable;
     // bit 0 of flags requests freeing the 8-byte object
@@ -2471,7 +2471,7 @@ BSTEventSink* BSTEventSink::DeletingDtor_TESSceneActionEvent(char flags /* src: 
 
 // sub_1409f00b0  name: BSTEventSink<TESSceneEvent>::`scalar deleting destructor'  // src: LE_MAP (??_G?$BSTEventSink@UTESSceneEvent@@@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$BSTEventSink@UTESSceneEvent@@)
 // sub_1409f00b0: BSTEventSink<TESSceneEvent> scalar deleting dtor (vtable store, optional free of 8 bytes)
-BSTEventSink* BSTEventSink::DeletingDtor_TESSceneEvent(char freeFlags /* src: GUESS (medium) */) {
+BSTEventSink* BSTEventSink::DeletingDtor_TESSceneEvent(unsigned int freeFlags /* src: GUESS (medium) */) {
     SKD_FN(1409f00b0);
     *(void**)this = BSTEventSink_TESSceneEvent_vftable;
     if ((freeFlags & 1) != 0)
@@ -2480,7 +2480,7 @@ BSTEventSink* BSTEventSink::DeletingDtor_TESSceneEvent(char freeFlags /* src: GU
 }
 
 // sub_1409f00e0  name: BSTEventSink<TESScenePhaseEvent>::`scalar deleting destructor'  // src: LE_MAP (??_G?$BSTEventSink@UTESScenePhaseEvent@@@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$BSTEventSink@UTESScenePhaseEvent@@)
-BSTEventSink* BSTEventSink::DeletingDtor_TESScenePhaseEvent(unsigned char flags) {
+BSTEventSink* BSTEventSink::DeletingDtor_TESScenePhaseEvent(unsigned int flags) {
     SKD_FN(1409f00e0);
     *((void**)this) = BSTEventSink_TESScenePhaseEvent_vftable;
     // flags bit 0 = free the object (size 8) after the vtable is reset
@@ -2490,7 +2490,7 @@ BSTEventSink* BSTEventSink::DeletingDtor_TESScenePhaseEvent(unsigned char flags)
 }
 
 // sub_1409f0110  name: BSTEventSink<TESSellEvent>::`scalar deleting destructor'  // src: LE_MAP (??_G?$BSTEventSink@UTESSellEvent@@@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$BSTEventSink@UTESSellEvent@@)
-BSTEventSink* BSTEventSink::DeletingDtor_TESSellEvent(char flags /* src: GUESS (medium) */) {
+BSTEventSink* BSTEventSink::DeletingDtor_TESSellEvent(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1409f0110);
     *(char**)this = BSTEventSink_TESSellEvent_vftable;
     if ((flags & 1) != 0)
@@ -2500,7 +2500,7 @@ BSTEventSink* BSTEventSink::DeletingDtor_TESSellEvent(char flags /* src: GUESS (
 
 // sub_1409f0140  name: BSTEventSink<TESSwitchRaceCompleteEvent>::`scalar deleting destructor'  // src: LE_MAP (??_G?$BSTEventSink@UTESSwitchRaceCompleteEvent@@@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$BSTEventSink@UTESSwitchRaceCompleteEvent@@)
 // BSTEventSink<TESSwitchRaceCompleteEvent> scalar deleting dtor: set vptr, optional free(this).
-BSTEventSink* BSTEventSink::DeletingDtor_TESSwitchRaceCompleteEvent(char flags /* src: GUESS (medium) */) {
+BSTEventSink* BSTEventSink::DeletingDtor_TESSwitchRaceCompleteEvent(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1409f0140);
     *(void**)this = BSTEventSink_TESSwitchRaceCompleteEvent_vftable;
     // bit 0 of flags requests freeing the object storage
@@ -2510,7 +2510,7 @@ BSTEventSink* BSTEventSink::DeletingDtor_TESSwitchRaceCompleteEvent(char flags /
 }
 
 // sub_1409f0170  name: BSTEventSink<TESTopicInfoEvent>::`scalar deleting destructor'  // src: LE_MAP (??_G?$BSTEventSink@UTESTopicInfoEvent@@@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$BSTEventSink@UTESTopicInfoEvent@@)
-BSTEventSink* BSTEventSink::DeletingDtor_TESTopicInfoEvent(char deleteFlags /* src: GUESS (high) */) {
+BSTEventSink* BSTEventSink::DeletingDtor_TESTopicInfoEvent(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(1409f0170);
     *((void**)this) = BSTEventSink_TESTopicInfoEvent_vftable;
     // bit 0 of the flags requests freeing the object
@@ -2521,7 +2521,7 @@ BSTEventSink* BSTEventSink::DeletingDtor_TESTopicInfoEvent(char deleteFlags /* s
 
 // sub_1409f01a0  name: BSTEventSink<TESTrapHitEvent>::`scalar deleting destructor'  // src: LE_MAP (??_G?$BSTEventSink@UTESTrapHitEvent@@@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$BSTEventSink@UTESTrapHitEvent@@)
 // BSTEventSink<TESTrapHitEvent> scalar deleting dtor: set vtable, optionally free (size 8), return this.
-BSTEventSink* BSTEventSink::DeletingDtor_TESTrapHitEvent(char flags /* src: GUESS (high) */) {
+BSTEventSink* BSTEventSink::DeletingDtor_TESTrapHitEvent(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(1409f01a0);
     *(char**)this = BSTEventSink_TESTrapHitEvent_vftable;
     if ((flags & 1) != 0)
@@ -2531,7 +2531,7 @@ BSTEventSink* BSTEventSink::DeletingDtor_TESTrapHitEvent(char flags /* src: GUES
 
 // sub_1409f01d0  name: BSTEventSink<TESTriggerEnterEvent>::`scalar deleting destructor'  // src: LE_MAP (??_G?$BSTEventSink@UTESTriggerEnterEvent@@@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$BSTEventSink@UTESTriggerEnterEvent@@)
 // Scalar deleting dtor for BSTEventSink<TESTriggerEnterEvent>: set vptr, optionally free (size 8).
-BSTEventSink* BSTEventSink::DeletingDtor_TESTriggerEnterEvent(char freeMemory /* src: GUESS (medium) */) {
+BSTEventSink* BSTEventSink::DeletingDtor_TESTriggerEnterEvent(unsigned int freeMemory /* src: GUESS (medium) */) {
     SKD_FN(1409f01d0);
     (*(void**)this) = BSTEventSink_TESTriggerEnterEvent_vftable;  // vptr slot at object start
     if ((freeMemory & 1) != 0)  // free only when the caller asks for it
@@ -2540,7 +2540,7 @@ BSTEventSink* BSTEventSink::DeletingDtor_TESTriggerEnterEvent(char freeMemory /*
 }
 
 // sub_1409f0200  name: BSTEventSink<TESTriggerEvent>::`scalar deleting destructor'  // src: LE_MAP (??_G?$BSTEventSink@UTESTriggerEvent@@@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$BSTEventSink@UTESTriggerEvent@@)
-BSTEventSink* BSTEventSink::DeletingDtor_TESTriggerEvent(char deleteFlags /* src: GUESS (medium) */) {
+BSTEventSink* BSTEventSink::DeletingDtor_TESTriggerEvent(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(1409f0200);
     *((void**)this) = BSTEventSink_TESTriggerEvent_vftable;
     // bit 0 requests that the object itself be freed after teardown
@@ -2550,7 +2550,7 @@ BSTEventSink* BSTEventSink::DeletingDtor_TESTriggerEvent(char deleteFlags /* src
 }
 
 // sub_1409f0230  name: BSTEventSink<TESTriggerLeaveEvent>::`scalar deleting destructor'  // src: LE_MAP (??_G?$BSTEventSink@UTESTriggerLeaveEvent@@@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$BSTEventSink@UTESTriggerLeaveEvent@@)
-BSTEventSink* BSTEventSink::DeletingDtor_TESTriggerLeaveEvent(char flags /* src: GUESS (medium) */) {
+BSTEventSink* BSTEventSink::DeletingDtor_TESTriggerLeaveEvent(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1409f0230);
     *((void**)this) = BSTEventSink_TESTriggerLeaveEvent_vftable;
     // bit 0 of flags requests freeing the object after the vtable reset
@@ -2561,7 +2561,7 @@ BSTEventSink* BSTEventSink::DeletingDtor_TESTriggerLeaveEvent(char flags /* src:
 
 // sub_1409f0260  name: BSTEventSink<TESUniqueIDChangeEvent>::`scalar deleting destructor'  // src: LE_MAP (??_G?$BSTEventSink@UTESUniqueIDChangeEvent@@@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$BSTEventSink@UTESUniqueIDChangeEvent@@)
 // Scalar deleting destructor for BSTEventSink<TESUniqueIDChangeEvent>: set vtable, optionally free (size 8), return this.
-BSTEventSink* BSTEventSink::DeletingDtor_TESUniqueIDChangeEvent(char freeMemory /* src: GUESS (medium) */) {
+BSTEventSink* BSTEventSink::DeletingDtor_TESUniqueIDChangeEvent(unsigned int freeMemory /* src: GUESS (medium) */) {
     SKD_FN(1409f0260);
     *(char**)this = BSTEventSink_TESUniqueIDChangeEvent_vftable;
     // Bit 0 of the flags argument selects whether the object is freed.
@@ -2572,7 +2572,7 @@ BSTEventSink* BSTEventSink::DeletingDtor_TESUniqueIDChangeEvent(char freeMemory 
 
 // sub_140a67dc0  name: BSTEventSink::~BSTEventSink  // src: GUESS (confidence: high) (sets vptr to the sink's vtable, then frees 8-byte object when flag bit 0 is set)
 // sub_140a67dc0: BSTEventSink<DeviceConnected> ctor/scalar-delete: set vptr, optionally free(this, 8).
-BSTEventSink* BSTEventSink::DeletingDtor_DeviceConnected(char flag /* src: GUESS (high) */) {
+BSTEventSink* BSTEventSink::DeletingDtor_DeviceConnected(unsigned int flag /* src: GUESS (high) */) {
     SKD_FN(140a67dc0);
     *((void**)this) = BSTEventSink_SpeechRecognitionEvents_DeviceConnected_vftable;
     // bit 0 of flag set: scalar-delete path, free the 8-byte object
@@ -2583,7 +2583,7 @@ BSTEventSink* BSTEventSink::DeletingDtor_DeviceConnected(char flag /* src: GUESS
 
 // sub_140a67df0  name: BSTEventSink<SpeechRecognitionEvents::DeviceReady>::`scalar deleting destructor'  // src: GUESS (confidence: medium) (by vtable slot: slot 0x0 of BSTEventSink<SpeechRecognitionEvents::DeviceReady>; 1 of 1 other sourced functions in this slot have the name)
 // sub_140a67df0: BSTEventSink<DeviceReady> scalar deleting dtor (sets vptr; if (flags&1) free(this, 8)); returns this.
-BSTEventSink* BSTEventSink::DeletingDtor_DeviceReady(char flags /* src: GUESS (high) */) {
+BSTEventSink* BSTEventSink::DeletingDtor_DeviceReady(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(140a67df0);
     *((void**)this) = BSTEventSink_SpeechRecognitionEvents_DeviceReady_vftable;
     if ((flags & 1) != 0)
@@ -2593,7 +2593,7 @@ BSTEventSink* BSTEventSink::DeletingDtor_DeviceReady(char flags /* src: GUESS (h
 
 // sub_140a67e20  name: BSTEventSink<SpeechRecognitionEvents::Interference>::`scalar deleting destructor'  // src: GUESS (confidence: medium) (by vtable slot: slot 0x0 of BSTEventSink<SpeechRecognitionEvents::Interference>; 1 of 1 other sourced functions in this slot have the name)
 // sub_140a67e20: BSTEventSink<SpeechRecognitionEvents::Interference> scalar deleting dtor (vptr store, optional sized free)
-BSTEventSink* BSTEventSink::DeletingDtor_Interference(char deleteFlags /* src: GUESS (medium) */) {
+BSTEventSink* BSTEventSink::DeletingDtor_Interference(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(140a67e20);
     // Install this class's vtable before any destruction work.
     *(void**)this = BSTEventSink_SpeechRecognitionEvents_Interference_vftable;
@@ -2604,7 +2604,7 @@ BSTEventSink* BSTEventSink::DeletingDtor_Interference(char deleteFlags /* src: G
 }
 
 // sub_140a67e50  name: BSTEventSink<SpeechRecognitionEvents::Recognition>::`scalar deleting destructor'  // src: GUESS (confidence: medium) (by vtable slot: slot 0x0 of BSTEventSink<SpeechRecognitionEvents::Recognition>; 1 of 1 other sourced functions in this slot have the name)
-BSTEventSink* BSTEventSink::DeletingDtor_Recognition(char flags /* src: GUESS (high) */) {
+BSTEventSink* BSTEventSink::DeletingDtor_Recognition(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(140a67e50);
     // reset vtable pointer to the BSTEventSink vtable
     *(char**)this = BSTEventSink_SpeechRecognitionEvents_Recognition_vftable;
@@ -2615,7 +2615,7 @@ BSTEventSink* BSTEventSink::DeletingDtor_Recognition(char flags /* src: GUESS (h
 }
 
 // sub_141095a70  name: BSTEventSink<BSThreadEvent::ThreadEvent>::`scalar deleting destructor'  // src: LE_MAP (??_G?$BSTEventSink@UThreadEvent@BSThreadEvent@@@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$BSTEventSink@UThreadEvent@BSThreadEvent@@)
-BSTEventSink* BSTEventSink::DeletingDtor_ThreadEvent(char freeFlag /* src: GUESS (medium) */) {
+BSTEventSink* BSTEventSink::DeletingDtor_ThreadEvent(unsigned int freeFlag /* src: GUESS (medium) */) {
     SKD_FN(141095a70);
     // Install the sink's vtable before anything else runs.
     *(void**)this = BSTEventSink_BSThreadEvent_ThreadEvent_vftable;
@@ -2635,7 +2635,7 @@ void BSTEventSink::Destruct_BSMusicEvent() {
 
 // sub_1411b5020  name: BSTEventSink<BSMusicEvent>::`scalar deleting destructor'  // src: LE_MAP (??_G?$BSTEventSink@UBSMusicEvent@@@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$BSTEventSink@UBSMusicEvent@@)
 // BSTEventSink<BSMusicEvent> scalar deleting dtor: set vtable, free if flags&1, return this.
-BSTEventSink* BSTEventSink::DeletingDtor_BSMusicEvent(char flags /* src: GUESS (medium) */) {
+BSTEventSink* BSTEventSink::DeletingDtor_BSMusicEvent(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1411b5020);
     *(void**)this = BSTEventSink_BSMusicEvent_vftable;
     if ((flags & 1) != 0)
@@ -2645,7 +2645,7 @@ BSTEventSink* BSTEventSink::DeletingDtor_BSMusicEvent(char flags /* src: GUESS (
 
 // sub_141599830  name: BSTEventSink<BSGamepadEvent>::`scalar deleting destructor'  // src: GUESS (confidence: high) (by vtable slot: slot 0x0 of BSTEventSink<BSGamepadEvent>; 2 of 2 other sourced functions in this slot have the name)
 // sub_141599830: BSTEventSink<BSGamepadEvent> scalar deleting dtor (set vptr; if (flags&1) free(this,8); return this)
-BSTEventSink* BSTEventSink::DeletingDtor_BSGamepadEvent(unsigned char flags /* src: GUESS (high) */) {
+BSTEventSink* BSTEventSink::DeletingDtor_BSGamepadEvent(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(141599830);
     *(void**)this = BSTEventSink_BSGamepadEvent_vftable;
     if ((flags & 1) != 0)

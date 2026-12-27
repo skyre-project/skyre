@@ -120,7 +120,7 @@ NiCapsuleTriIntersector* NiCapsuleTriIntersector::Construct(char* shape /* src: 
 }
 
 // sub_140f46b00  name: NiCapsuleTriIntersector::`scalar deleting destructor'  // src: FO4_PDB (NiCapsuleTriIntersector::`scalar deleting destructor', vtable sim 0.74)
-NiCapsuleTriIntersector* NiCapsuleTriIntersector::DeletingDtor(char flags /* src: GUESS (high) */) {
+NiCapsuleTriIntersector* NiCapsuleTriIntersector::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(140f46b00);
     NiIntersector_dtor(this);
     // bit 0 of flags requests the sized free (deleting-destructor variant)

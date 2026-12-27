@@ -38,7 +38,7 @@ struct FaderData : public IUIMessageData {
     bool pausesGame;                          // 27
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD FaderData* DeletingDtor(char flag /* src: GUESS (medium) */);       // sub_14098d840
+    SKD_METHOD FaderData* DeletingDtor(unsigned int flag /* src: GUESS (medium) */);       // sub_14098d840
 };
 
 static_assert(sizeof(FaderData) == 0x28, "FaderData layout");

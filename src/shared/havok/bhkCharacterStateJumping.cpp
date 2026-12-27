@@ -113,7 +113,7 @@ void bhkCharacterStateJumping::Update(char* self__p /* src: GUESS (high) */) {
 
 // sub_1410c8210  name: bhkCharacterStateJumping::~bhkCharacterStateJumping  // src: COMMONLIB (vtable slot 0x0: ~bhkCharacterStateJumping() override)
 // hkBaseObject scalar deleting dtor: reset vptr, optional TLS-allocator free (flags & 4) or deallocate via TLS manager vtable slot 2 (flags & 1).
-bhkCharacterStateJumping* bhkCharacterStateJumping::DeletingDtor(char flags /* src: GUESS (high) */) {
+bhkCharacterStateJumping* bhkCharacterStateJumping::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(1410c8210);
     try {
         *(void**)this = hkBaseObject_vftable;

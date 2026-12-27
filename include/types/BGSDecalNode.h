@@ -133,7 +133,7 @@ struct BGSDecalNode : public NiNode {
     SKD_METHOD void* Construct_1402030e0();             // sub_1402030e0
     SKD_METHOD void* Construct_140203170(void** parent /* src: GUESS (medium) */, char flag /* src: GUESS (low) */); // sub_140203170
     SKD_METHOD void Destruct();                         // sub_140203230
-    SKD_METHOD BGSDecalNode* DeletingDtor(char freeSelf /* src: GUESS (medium) */);       // sub_1402039d0
+    SKD_METHOD BGSDecalNode* DeletingDtor(unsigned int freeSelf /* src: GUESS (medium) */);       // sub_1402039d0
     SKD_METHOD __int64 SetDefaultName();                // sub_140203310
     SKD_METHOD void RemoveTempDecals(BSTriShape* x);    // sub_1402033b0
     SKD_METHOD long long* RemoveDecal_1402033e0(long long val /* src: GUESS (medium) */); // sub_1402033e0

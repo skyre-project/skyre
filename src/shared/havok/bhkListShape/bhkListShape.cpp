@@ -452,7 +452,7 @@ bhkRefObject* bhkListShape::Construct(void* initArg /* src: GUESS (low) */) {
 
 // sub_141069ad0  name: bhkListShape::~bhkListShape  // src: COMMONLIB (vtable slot 0x0: ~bhkListShape() override)
 // sub_141069ad0: calls sub_1410b4ac0(a1); if (a2 & 1) sub_1415a743c(a1, 0x30); returns a1.
-bhkListShape* bhkListShape::DeletingDtor(char a2) {
+bhkListShape* bhkListShape::DeletingDtor(unsigned int a2) {
     SKD_FN(141069ad0);
     ((void (*)(void*))bhkListShape_ScalarDeletingDtor)(this);
     if (a2 & 1)

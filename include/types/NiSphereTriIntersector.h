@@ -46,7 +46,7 @@ struct NiSphereTriIntersector : public NiIntersector {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD NiSphereTriIntersector* Construct(NiSphereBV* sphere /* src: GUESS (medium) */, float* pt0 /* src: GUESS (medium) */, float* pt1 /* src: GUESS (medium) */, float* pt2 /* src: GUESS (medium) */, float arg6 /* src: GUESS (low) */, float arg7 /* src: GUESS (low) */, float arg8 /* src: GUESS (low) */, int arg9 /* src: GUESS (low) */);           // sub_140f49d30
     SKD_METHOD float Pseudodistance(float* vecA /* src: GUESS (low) */, float* vecB /* src: GUESS (low) */, float scale /* src: GUESS (low) */);            // sub_140f49ec0
-    SKD_METHOD NiSphereTriIntersector* DeletingDtor(char flag /* src: GUESS (medium) */); // sub_140f4a090
+    SKD_METHOD NiSphereTriIntersector* DeletingDtor(unsigned int flag /* src: GUESS (medium) */); // sub_140f4a090
 };
 
 static_assert(sizeof(NiSphereTriIntersector) == 0x70, "NiSphereTriIntersector layout");

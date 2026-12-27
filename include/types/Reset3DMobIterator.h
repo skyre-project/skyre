@@ -18,7 +18,7 @@ struct Reset3DMobIterator : public MobIterOperator {
     // virtual functions in retail slot order (implicit vtable pointer at 00)
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD Reset3DMobIterator* DeletingDtor(char flags);       // sub_1403b0760
+    SKD_METHOD Reset3DMobIterator* DeletingDtor(unsigned int flags);       // sub_1403b0760
 };
 
 static_assert(sizeof(Reset3DMobIterator) == 0x10, "Reset3DMobIterator layout");

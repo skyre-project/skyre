@@ -89,7 +89,7 @@ void PathingRequestCover::CopyTo(BSPathingRequest* apDest /* name src: FO4_PDB *
 
 // sub_1404f4ce0  name: PathingRequestCover::~PathingRequestCover  // src: GUESS (confidence: high) (slot 0 of PathingRequestCover vtable; calls dtor body then frees on flag bit0)
 // sub_1404f4ce0: deleting-dtor style wrapper: run dtor body (sub_1404e3290), free 0x140-byte block if flag bit0 set, return this.
-PathingRequestCover* PathingRequestCover::DeletingDtor(char freeFlag /* src: GUESS (medium) (bit0 selects free) */) {
+PathingRequestCover* PathingRequestCover::DeletingDtor(unsigned int freeFlag /* src: GUESS (medium) (bit0 selects free) */) {
     SKD_FN(1404f4ce0);
     PathingRequest_dtor(this);  // src: GUESS (low)
     if ((freeFlag & 1) != 0)

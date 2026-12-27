@@ -391,7 +391,7 @@ LABEL_13:
 
 // sub_14092bb20  name: DialogueMenu::~DialogueMenu  // src: COMMONLIB (vtable slot 0x0: ~DialogueMenu() override)
 // DialogueMenu deleting-dtor variant: reset vtables, base teardown, optional free.
-DialogueMenu* DialogueMenu::DeletingDtor(unsigned char flags /* src: GUESS (medium) */) {
+DialogueMenu* DialogueMenu::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14092bb20);
     // install DialogueMenu primary vtable before base teardown
     (*(const DialogueMenu_vtbl**)this) = (const DialogueMenu_vtbl*)DialogueMenu_vftable;

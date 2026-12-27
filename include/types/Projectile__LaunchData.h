@@ -63,7 +63,7 @@ struct Projectile__LaunchData {
     unsigned char _pad_A3[0x5];
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD void* Destruct_1401c7300(char deleteFlag /* src: GUESS (medium) */); // sub_1401c7300
+    SKD_METHOD void* Destruct_1401c7300(unsigned int deleteFlag /* src: GUESS (medium) */); // sub_1401c7300
     SKD_METHOD Projectile__LaunchData* LaunchData();    // sub_1405d0030
 };
 

@@ -30,7 +30,7 @@ struct Out16 {
 
 // sub_14087c0f0  name: CombatBehaviorTreeNodeObject2<CombatBehaviorSpawnParallel,unsigned int,CombatBehaviorParallel::FLAGS>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of CombatBehaviorTreeNode; 198 of 198 other functions with a known name in this slot have it; the LE vtable of the class too)
 // sub_14087c0f0: scalar deleting destructor (dtor; if (flags & 1) free(this, 0x30); return this)
-CombatBehaviorTreeNodeObject2* CombatBehaviorTreeNodeObject2::DeletingDtor_CombatBehaviorSpawnParallel(char flags /* src: GUESS (high) */) {
+CombatBehaviorTreeNodeObject2* CombatBehaviorTreeNodeObject2::DeletingDtor_CombatBehaviorSpawnParallel(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(14087c0f0);
     this->Destruct();
     // bit 0 requests freeing the object after the destructor runs
@@ -41,7 +41,7 @@ CombatBehaviorTreeNodeObject2* CombatBehaviorTreeNodeObject2::DeletingDtor_Comba
 
 // sub_1408a69f0  name: CombatBehaviorTreeNodeObject2<CombatBehaviorFaceAngle,float,bool>::`scalar deleting destructor'  // src: FO4_PDB (CombatBehaviorTreeNodeObject2<CombatBehaviorFaceAngle,float,bool>::`scalar deleting destructor', vtable sim 0.74)
 // sub_1408a69f0: run sub_140875320 on self; if (flags & 1) release via sub_1415a743c(self, 0x30); return self.
-CombatBehaviorTreeNodeObject2* CombatBehaviorTreeNodeObject2::DeletingDtor_CombatBehaviorFaceAngle(char flags /* src: GUESS (medium) bit 0 selects the release path */) {
+CombatBehaviorTreeNodeObject2* CombatBehaviorTreeNodeObject2::DeletingDtor_CombatBehaviorFaceAngle(unsigned int flags /* src: GUESS (medium) bit 0 selects the release path */) {
     SKD_FN(1408a69f0);
     this->Destruct();
     if (flags & 1)

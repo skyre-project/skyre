@@ -2921,7 +2921,7 @@ void TESQuest::UpdateScenes() {
 }
 
 // sub_1403dedb0  name: TESQuest::~TESQuest  // src: COMMONLIB (vtable slot 0x0: ~TESQuest() override)
-TESQuest* TESQuest::DeletingDtor(char a2) {
+TESQuest* TESQuest::DeletingDtor(unsigned int a2) {
     SKD_FN(1403dedb0);
     TESQuest_dtor_ce190(this);
     if ((a2 & 1) != 0)

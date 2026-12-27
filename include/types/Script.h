@@ -135,7 +135,7 @@ struct Script : public TESForm {
     SKD_METHOD unsigned long long Init(Struct_140342c80* apCompileData /* name src: FO4_PDB */);     // sub_140342c80
     SKD_METHOD int CompileAndRun(ScriptCompiler* ctx /* src: GUESS (low) */, unsigned mode /* src: GUESS (low) */, TESForm* arg4 /* src: GUESS (low) */);      // sub_140343d00
     SKD_METHOD bool ParseParameters(char* data, unsigned* off, TESObjectREFR* a4, TESObjectREFR* a5, Script* script, char* ctx, ...); // sub_140344ca0
-    SKD_METHOD Script* DeletingDtor(char a2);           // sub_140346a60
+    SKD_METHOD Script* DeletingDtor(unsigned int a2);           // sub_140346a60
     SKD_METHOD void SetText(const char* str /* src: GUESS (high) (new text argument) */); // sub_1403435e0
     SKD_METHOD void* CloneLocals();                     // sub_1403436e0
     SKD_METHOD void* CreateLocalList();                 // sub_1403437a0

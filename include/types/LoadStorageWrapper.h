@@ -40,7 +40,7 @@ struct LoadStorageWrapper : public BSStorage {
     void* unk28;                              // 28
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD LoadStorageWrapper* DeletingDtor(unsigned char flags);       // sub_14063a6c0
+    SKD_METHOD LoadStorageWrapper* DeletingDtor(unsigned int flags);       // sub_14063a6c0
     SKD_METHOD LoadStorageWrapper* Construct_14063a5f0(void* s__p); // sub_14063a5f0
 };
 

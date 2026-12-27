@@ -455,7 +455,7 @@ void NiTimeController::ProcessClone(long long kCloning /* name src: FO4_PDB */) 
 }
 
 // sub_140ef8940  name: NiTimeController::~NiTimeController  // src: COMMONLIB (vtable slot 0x0: ~NiObject() override = default)
-NiTimeController* NiTimeController::DeletingDtor(unsigned char deleteFlags /* src: GUESS (medium) */) {
+NiTimeController* NiTimeController::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(140ef8940);
     (*(void**)(this)) = NiTimeController_vftable;
     // next is a ref-counted NiPointer; release it and destroy it when the last reference goes

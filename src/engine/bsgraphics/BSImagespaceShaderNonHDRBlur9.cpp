@@ -50,7 +50,7 @@ BSImagespaceShaderNonHDRBlur9* BSImagespaceShaderNonHDRBlur9::Construct() {
 
 // sub_141509590  name: BSImagespaceShaderNonHDRBlur9::`scalar deleting destructor'  // src: FO4_PDB (BSImagespaceShaderNonHDRBlur9::`scalar deleting destructor', vtinherit sim 0.74)
 // sub_141509590: destructor-style teardown; calls sub_1415647f0, conditionally frees with size 0x1a8, returns this.
-BSImagespaceShaderNonHDRBlur9* BSImagespaceShaderNonHDRBlur9::DeletingDtor(char releaseFlags /* src: GUESS (medium) */) {
+BSImagespaceShaderNonHDRBlur9* BSImagespaceShaderNonHDRBlur9::DeletingDtor(unsigned int releaseFlags /* src: GUESS (medium) */) {
     SKD_FN(141509590);
     this->Destruct_1415647f0();
     // bit 0 requests freeing the object's memory (size 0x1a8)

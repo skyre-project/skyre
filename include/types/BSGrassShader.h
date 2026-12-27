@@ -50,7 +50,7 @@ struct BSGrassShader : public BSShader {
     SKD_METHOD BSGrassShader* Construct();              // sub_141522440
     SKD_METHOD unsigned int SetupTechnique_141522520(unsigned int techniqueId /* src: GUESS (medium) */);           // sub_141522520
     SKD_METHOD void SetupGeometry(BSRenderPass* renderState__p /* src: GUESS (low) */, unsigned int renderFlags /* src: GUESS (medium) */);         // sub_141522870
-    SKD_METHOD BSGrassShader* DeletingDtor(char deleteFlag /* src: GUESS (medium) */);       // sub_141523590
+    SKD_METHOD BSGrassShader* DeletingDtor(unsigned int deleteFlag /* src: GUESS (medium) */);       // sub_141523590
     SKD_METHOD char RegisterShaderTables(BSIStream* renderPass /* src: GUESS (low) */); // sub_1415224f0
     SKD_METHOD void SetupMaterial_141522810(BSLightingShaderMaterialBase* a2); // sub_141522810
 };

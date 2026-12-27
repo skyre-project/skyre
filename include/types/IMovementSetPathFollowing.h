@@ -29,7 +29,7 @@ struct IMovementSetPathFollowing : public IMovementInterface {
     // flat union member was: const IMovementSetPathFollowing_vtbl* vtbl;   // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD IMovementSetPathFollowing* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_1411d2d10
+    SKD_METHOD IMovementSetPathFollowing* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1411d2d10
 };
 
 static_assert(sizeof(IMovementSetPathFollowing) == 0x8, "IMovementSetPathFollowing layout");

@@ -299,7 +299,7 @@ void BGSQueuedTerrainUpgrade::ReleaseSlots() {
 
 // sub_14051c4b0  name: BGSQueuedTerrainUpgrade::`scalar deleting destructor'  // src: LE_MAP (??_GBGSQueuedTerrainUpgrade@@UAEPAXI@Z, matched by vtable slot 0x0 of BGSQueuedTerrainUpgrade)
 // sub_14051c4b0: BGSQueuedTerrainUpdate ctor (array at +0x18, vtable store, optional sized delete)
-BGSQueuedTerrainUpgrade* BGSQueuedTerrainUpgrade::DeletingDtor(char deleteFlags /* src: GUESS (medium) */) {
+BGSQueuedTerrainUpgrade* BGSQueuedTerrainUpgrade::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(14051c4b0);
     Struct_14051c4b0_self* self = (Struct_14051c4b0_self*)this;  // byte view: array sits at +0x18, struct size is not fully known
     try {

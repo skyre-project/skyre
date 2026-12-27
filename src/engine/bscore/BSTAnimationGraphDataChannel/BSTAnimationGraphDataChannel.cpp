@@ -44,7 +44,7 @@ extern "C" void sub_1407c70f0(char* a, char* b, char* c, char* d, unsigned long 
 
 // sub_14021f070  name: BSTAnimationGraphDataChannel<Actor,float,ActorCopyGraphVariableChannel>::`scalar deleting destructor'  // src: FO4_PDB (BSTAnimationGraphDataChannel<Actor,float,ActorCopyGraphVariableChannel>::`scalar deleting destructor', vtable sim 0.73)
 // sub_14021f070: BSAnimationGraphChannel scalar deleting dtor (vtable set, base dtor on +0x10, optional free of 0x28 bytes)
-BSTAnimationGraphDataChannel* BSTAnimationGraphDataChannel::DeletingDtor_Actor_Float_ActorCopyGraphVariableChannel(char deleteFlags /* src: GUESS (medium) */) {
+BSTAnimationGraphDataChannel* BSTAnimationGraphDataChannel::DeletingDtor_Actor_Float_ActorCopyGraphVariableChannel(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(14021f070);
     *(void**)this = BSAnimationGraphChannel_vftable;
     // base dtor operates on the channelName member at +0x10
@@ -68,7 +68,7 @@ unsigned int BSTAnimationGraphDataChannel::PollChannelUpdateImpl_Actor_Float_Act
 
 // sub_1405c2890  name: BSTAnimationGraphDataChannel<Actor,float,ActorWardHealthChannel>::`scalar deleting destructor'  // src: FO4_PDB (BSTAnimationGraphDataChannel<Actor,float,ActorWardHealthChannel>::`scalar deleting destructor', vtable sim 0.73)
 // BSAnimationGraphChannel scalar deleting destructor (sets vptr, dtor member at +0x10, optional free of 0x28 bytes).
-BSTAnimationGraphDataChannel* BSTAnimationGraphDataChannel::DeletingDtor_Actor_Float_ActorWardHealthChannel(char deleteFlags /* src: GUESS (medium) */) {
+BSTAnimationGraphDataChannel* BSTAnimationGraphDataChannel::DeletingDtor_Actor_Float_ActorWardHealthChannel(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(1405c2890);
     *(void**)this = BSAnimationGraphChannel_vftable;
     // destroys the channelName BSFixedString at +0x10
@@ -94,7 +94,7 @@ unsigned int BSTAnimationGraphDataChannel::PollChannelUpdateImpl_Actor_Float_Act
 
 // sub_1406bbd50  name: BSTAnimationGraphDataChannel<Actor,int,ActorWantBlockChannel>::`scalar deleting destructor'  // src: FO4_PDB (BSTAnimationGraphDataChannel<Actor,int,ActorWantBlockChannel>::`scalar deleting destructor', vtable sim 0.73)
 // BSAnimationGraphChannel scalar deleting dtor: vtbl store, member dtor at +0x10, sized delete if flag&1
-BSTAnimationGraphDataChannel* BSTAnimationGraphDataChannel::DeletingDtor_Actor_Int_ActorWantBlockChannel(char deleteFlags /* src: GUESS (high) */) {
+BSTAnimationGraphDataChannel* BSTAnimationGraphDataChannel::DeletingDtor_Actor_Int_ActorWantBlockChannel(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(1406bbd50);
     *(char**)this = BSAnimationGraphChannel_vftable;
     BSFixedString_Release(&this->channelName);
@@ -106,7 +106,7 @@ BSTAnimationGraphDataChannel* BSTAnimationGraphDataChannel::DeletingDtor_Actor_I
 
 // sub_1406bbda0  name: BSTAnimationGraphDataChannel<Actor,float,ActorDirectionChannel>::`scalar deleting destructor'  // src: FO4_PDB (BSTAnimationGraphDataChannel<Actor,float,ActorDirectionChannel>::`scalar deleting destructor', vtable sim 0.73)
 // sub_1406bbda0: BSAnimationGraphChannel scalar deleting dtor (vptr set, member dtor at +0x10, optional delete of 0x30 bytes)
-BSTAnimationGraphDataChannel* BSTAnimationGraphDataChannel::DeletingDtor_Actor_Float_ActorDirectionChannel(char flags /* src: GUESS (high) (bit 0 gates the free) */) {
+BSTAnimationGraphDataChannel* BSTAnimationGraphDataChannel::DeletingDtor_Actor_Float_ActorDirectionChannel(unsigned int flags /* src: GUESS (high) (bit 0 gates the free) */) {
     SKD_FN(1406bbda0);
     *(void**)this = BSAnimationGraphChannel_vftable;
     // channelName sits at +0x10; destroy it in place
@@ -119,7 +119,7 @@ BSTAnimationGraphDataChannel* BSTAnimationGraphDataChannel::DeletingDtor_Actor_F
 
 // sub_1406bbdf0  name: BSTAnimationGraphDataChannel<Actor,float,ActorLeftWeaponSpeedChannel>::`scalar deleting destructor'  // src: FO4_PDB (BSTAnimationGraphDataChannel<Actor,float,ActorLeftWeaponSpeedChannel>::`scalar deleting destructor', vtable sim 0.73)
 // BSAnimationGraphChannel scalar deleting dtor: set vptr, dtor member at +0x10, optional sized free (0x28).
-void* BSTAnimationGraphDataChannel::DeletingDtor_Actor_Float_ActorLeftWeaponSpeedChannel(char flags /* src: GUESS (medium) */) {
+void* BSTAnimationGraphDataChannel::DeletingDtor_Actor_Float_ActorLeftWeaponSpeedChannel(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1406bbdf0);
     BSAnimationGraphChannel* obj = (BSAnimationGraphChannel*)this;  // src: GUESS (medium)
     *(void**)obj = BSAnimationGraphChannel_vftable;
@@ -131,7 +131,7 @@ void* BSTAnimationGraphDataChannel::DeletingDtor_Actor_Float_ActorLeftWeaponSpee
 
 // sub_1406bbe40  name: BSTAnimationGraphDataChannel<Actor,float,ActorPitchChannel>::`scalar deleting destructor'  // src: FO4_PDB (BSTAnimationGraphDataChannel<Actor,float,ActorPitchChannel>::`scalar deleting destructor', vtable sim 0.73)
 // sub_1406bbe40: BSAnimationGraphChannel ctor (vptr store, base init at +0x10, optional delete of size 0x28)
-BSTAnimationGraphDataChannel* BSTAnimationGraphDataChannel::DeletingDtor_Actor_Float_ActorPitchChannel(char freeFlag /* src: GUESS (medium) (bit 0 gates the 0x28-byte delete) */) {
+BSTAnimationGraphDataChannel* BSTAnimationGraphDataChannel::DeletingDtor_Actor_Float_ActorPitchChannel(unsigned int freeFlag /* src: GUESS (medium) (bit 0 gates the 0x28-byte delete) */) {
     SKD_FN(1406bbe40);
     *(void**)this = BSAnimationGraphChannel_vftable;
     BSFixedString_Release(&this->channelName);
@@ -142,7 +142,7 @@ BSTAnimationGraphDataChannel* BSTAnimationGraphDataChannel::DeletingDtor_Actor_F
 
 // sub_1406bbe90  name: BSTAnimationGraphDataChannel<Actor,float,ActorPitchDeltaChannel>::`scalar deleting destructor'  // src: FO4_PDB (BSTAnimationGraphDataChannel<Actor,float,ActorPitchDeltaChannel>::`scalar deleting destructor', vtable sim 0.73)
 // BSAnimationGraphChannel scalar deleting dtor: set vtbl, destroy +0x10 member, sized free if flags&1
-BSTAnimationGraphDataChannel* BSTAnimationGraphDataChannel::DeletingDtor_Actor_Float_ActorPitchDeltaChannel(char flags) {
+BSTAnimationGraphDataChannel* BSTAnimationGraphDataChannel::DeletingDtor_Actor_Float_ActorPitchDeltaChannel(unsigned int flags) {
     SKD_FN(1406bbe90);
     *(char**)this = BSAnimationGraphChannel_vftable;
     // channelName (BSFixedString) sits at +0x10; release it
@@ -153,7 +153,7 @@ BSTAnimationGraphDataChannel* BSTAnimationGraphDataChannel::DeletingDtor_Actor_F
 }
 
 // sub_1406bbee0  name: BSTAnimationGraphDataChannel<Actor,float,ActorRollChannel>::`scalar deleting destructor'  // src: FO4_PDB (BSTAnimationGraphDataChannel<Actor,float,ActorRollChannel>::`scalar deleting destructor', vtable sim 0.73)
-BSTAnimationGraphDataChannel* BSTAnimationGraphDataChannel::DeletingDtor_Actor_Float_ActorRollChannel(char flags /* src: GUESS (medium) */) {
+BSTAnimationGraphDataChannel* BSTAnimationGraphDataChannel::DeletingDtor_Actor_Float_ActorRollChannel(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1406bbee0);
     *(void**)this = BSAnimationGraphChannel_vftable;
     // member dtor for channelName (BSFixedString::Release), at offset 0x10
@@ -166,7 +166,7 @@ BSTAnimationGraphDataChannel* BSTAnimationGraphDataChannel::DeletingDtor_Actor_F
 
 // sub_1406bbf30  name: BSTAnimationGraphDataChannel<Actor,float,ActorSpeedChannel>::`scalar deleting destructor'  // src: FO4_PDB (BSTAnimationGraphDataChannel<Actor,float,ActorSpeedChannel>::`scalar deleting destructor', vtable sim 0.73)
 // sub_1406bbf30: BSAnimationGraphChannel scalar deleting dtor (vtable store, member dtor at +0x10, free 0x30 bytes if flag&1)
-BSTAnimationGraphDataChannel* BSTAnimationGraphDataChannel::DeletingDtor_Actor_Float_ActorSpeedChannel(char flags /* src: GUESS (medium) (bit 0 = free storage after dtor) */) {
+BSTAnimationGraphDataChannel* BSTAnimationGraphDataChannel::DeletingDtor_Actor_Float_ActorSpeedChannel(unsigned int flags /* src: GUESS (medium) (bit 0 = free storage after dtor) */) {
     SKD_FN(1406bbf30);
     *(void**)this = BSAnimationGraphChannel_vftable;
     BSFixedString_Release(&this->channelName);
@@ -177,7 +177,7 @@ BSTAnimationGraphDataChannel* BSTAnimationGraphDataChannel::DeletingDtor_Actor_F
 }
 
 // sub_1406bbf80  name: BSTAnimationGraphDataChannel<Actor,float,ActorSpeedSmoothedChannel>::`scalar deleting destructor'  // src: FO4_PDB (BSTAnimationGraphDataChannel<Actor,float,ActorSpeedSmoothedChannel>::`scalar deleting destructor', tufill sim 0.61)
-BSTAnimationGraphDataChannel* BSTAnimationGraphDataChannel::DeletingDtor_Actor_Float_ActorTargetSpeedChannel(char flags /* src: GUESS (high) */) {
+BSTAnimationGraphDataChannel* BSTAnimationGraphDataChannel::DeletingDtor_Actor_Float_ActorTargetSpeedChannel(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(1406bbf80);
     *(void**)this = BSAnimationGraphChannel_vftable;
     BSFixedString_Release(&this->channelName);
@@ -188,7 +188,7 @@ BSTAnimationGraphDataChannel* BSTAnimationGraphDataChannel::DeletingDtor_Actor_F
 
 // sub_1406bbfd0  name: BSTAnimationGraphDataChannel<Actor,float,ActorTimeDeltaChannel>::`scalar deleting destructor'  // src: FO4_PDB (BSTAnimationGraphDataChannel<Actor,float,ActorTimeDeltaChannel>::`scalar deleting destructor', vtable sim 0.73)
 // sub_1406bbfd0: BSAnimationGraphChannel scalar deleting dtor (vptr set, +0x10 member dtor, sized free if flag&1)
-BSTAnimationGraphDataChannel* BSTAnimationGraphDataChannel::DeletingDtor_Actor_Float_ActorTimeDeltaChannel(char flags /* src: GUESS (medium) */) {
+BSTAnimationGraphDataChannel* BSTAnimationGraphDataChannel::DeletingDtor_Actor_Float_ActorTimeDeltaChannel(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1406bbfd0);
     // install the base-class vtable before tearing down members
     *(void**)this = BSAnimationGraphChannel_vftable;
@@ -201,7 +201,7 @@ BSTAnimationGraphDataChannel* BSTAnimationGraphDataChannel::DeletingDtor_Actor_F
 
 // sub_1406bc020  name: BSTAnimationGraphDataChannel<Actor,float,ActorTurnDeltaChannel>::`scalar deleting destructor'  // src: FO4_PDB (BSTAnimationGraphDataChannel<Actor,float,ActorTurnDeltaChannel>::`scalar deleting destructor', vtable sim 0.73)
 // BSAnimationGraphChannel scalar deleting destructor: vptr, member dtor at +0x10, optional sized delete (0x30).
-BSTAnimationGraphDataChannel* BSTAnimationGraphDataChannel::DeletingDtor_Actor_Float_ActorTurnDeltaChannel(char deleteFlags /* src: GUESS (medium) */) {
+BSTAnimationGraphDataChannel* BSTAnimationGraphDataChannel::DeletingDtor_Actor_Float_ActorTurnDeltaChannel(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(1406bc020);
     *(void**)this = BSAnimationGraphChannel_vftable;
     // release the channelName BSFixedString member (at +0x10)
@@ -214,7 +214,7 @@ BSTAnimationGraphDataChannel* BSTAnimationGraphDataChannel::DeletingDtor_Actor_F
 
 // sub_1406bc070  name: BSTAnimationGraphDataChannel<Actor,float,ActorWeaponSpeedChannel>::`scalar deleting destructor'  // src: FO4_PDB (BSTAnimationGraphDataChannel<Actor,float,ActorWeaponSpeedChannel>::`scalar deleting destructor', vtable sim 0.73)
 // sub_1406bc070: BSAnimationGraphChannel scalar deleting dtor (vptr set, member dtor at +0x10, optional delete size 0x28)
-BSTAnimationGraphDataChannel* BSTAnimationGraphDataChannel::DeletingDtor_Actor_Float_ActorWeaponSpeedChannel(char flags /* src: GUESS (medium) */) {
+BSTAnimationGraphDataChannel* BSTAnimationGraphDataChannel::DeletingDtor_Actor_Float_ActorWeaponSpeedChannel(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1406bc070);
     ((void**)this)[0] = BSAnimationGraphChannel_vftable;
     BSFixedString_Release((clib::BSFixedString*)&((BSTAnimationGraphDataChannel*)((void**)this))->channelName.data);
@@ -224,7 +224,7 @@ BSTAnimationGraphDataChannel* BSTAnimationGraphDataChannel::DeletingDtor_Actor_F
 }
 
 // sub_1406bc0c0  name: BSTAnimationGraphDataChannel<Actor,bool,ActorLookAtChannel>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of BSAnimationGraphChannel; the LE vtable of the class has the same number of slots and this function there; 15 of 15 other sourced functions in this slot have the name)
-BSTAnimationGraphDataChannel* BSTAnimationGraphDataChannel::DeletingDtor_Actor_Bool(char deleteFlags /* src: GUESS (medium) */) {
+BSTAnimationGraphDataChannel* BSTAnimationGraphDataChannel::DeletingDtor_Actor_Bool(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(1406bc0c0);
     *(void**)this = BSAnimationGraphChannel_vftable;
     BSFixedString_Release(&this->channelName);

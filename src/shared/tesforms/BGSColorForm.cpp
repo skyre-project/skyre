@@ -109,7 +109,7 @@ bool BGSColorForm::Load(TESFile* mod /* src: GUESS (high) */) {
 
 // sub_14031b770  name: BGSColorForm::~BGSColorForm  // src: COMMONLIB (vtable slot 0x0: ~BGSColorForm() override)
 // ctor sub_14031b770: TESFullName-based component ctor, optional delete on flag bit 0.
-BGSColorForm* BGSColorForm::DeletingDtor(char flags /* src: GUESS (medium) */) {
+BGSColorForm* BGSColorForm::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14031b770);
     *(void**)&static_cast<TESFullName&>(*this) = TESFullName_vftable;
     BSFixedString_Release(&this->fullName);

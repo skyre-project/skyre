@@ -202,7 +202,7 @@ unsigned int NiBSplineCompPoint3Interpolator::Update3(float time /* src: GUESS (
 
 // sub_140f79850  name: NiBSplineCompPoint3Interpolator::~NiBSplineCompPoint3Interpolator  // src: FNV_XBOX_PDB (vtable slot 0x0 of NiBSplineCompPoint3Interpolator, by order between named slots)
 // sub_140f79850: scalar deleting dtor (run sub_140f977d0 on this; if (flags&1) free(this,0x48); return this)
-NiBSplineCompPoint3Interpolator* NiBSplineCompPoint3Interpolator::Destruct_140f79850(char a2) {
+NiBSplineCompPoint3Interpolator* NiBSplineCompPoint3Interpolator::Destruct_140f79850(unsigned int a2) {
     SKD_FN(140f79850);
     NiBSplineInterpolator_dtor((NiBSplineInterpolator*)this);
     if ((a2 & 1) != 0)

@@ -113,7 +113,7 @@ struct NiPSysVolumeEmitter : public NiPSysEmitter {
     SKD_METHOD unsigned long long* Construct_140fc0500(const char* name /* src: GUESS (medium) */, NiNode* node /* src: GUESS (medium) */, float f4 /* src: GUESS (low) */, float f5 /* src: GUESS (low) */, float f6 /* src: GUESS (low) */, float f7 /* src: GUESS (low) */, float f8 /* src: GUESS (low) */, float f9 /* src: GUESS (low) */, void* vec__p, float f11 /* src: GUESS (low) */, float f12 /* src: GUESS (low) */, float f13 /* src: GUESS (low) */, float f14 /* src: GUESS (low) */); // sub_140fc0500
     SKD_METHOD NiPSysVolumeEmitter* Construct_140fc05f0(); // sub_140fc05f0
     SKD_METHOD long long ComputeInitialPositionAndVelocity(long long kPosition /* name src: FO4_PDB */ /* src: GUESS (low) */, long long kVelocity /* name src: FO4_PDB */ /* src: GUESS (low) */); // sub_140fc0620
-    SKD_METHOD NiPSysVolumeEmitter* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_140fc08d0
+    SKD_METHOD NiPSysVolumeEmitter* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140fc08d0
     SKD_METHOD void SetEmitterObj_140f9fa60(unsigned long long b); // sub_140f9fa60
     SKD_METHOD unsigned int CopyMembers_140fc0300(void* b, void* c); // sub_140fc0300
 };

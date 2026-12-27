@@ -140,7 +140,7 @@ void* BSNiAllocator::ReallocateExternal(Opaque_140eae860_block* block /* src: GU
 // sub_140eae930  name: BSNiAllocator::~BSNiAllocator  // src: COMMONLIB (vtable slot 0x0: ~BSNiAllocator() override)
 // sub_140eae930 -- allocator object (vftable 0x141a41510) scalar-deleting destructor: install the
 // vftable and free the 8-byte object when bit 0 of `flags` is set.
-BSNiAllocator* BSNiAllocator::DeletingDtor(unsigned char flags /* src: GUESS (high) (bit 0 tested for delete) */) {
+BSNiAllocator* BSNiAllocator::DeletingDtor(unsigned int flags /* src: GUESS (high) (bit 0 tested for delete) */) {
     SKD_FN(140eae930);
     *((void**)this) = NiAllocator_vftable;
     if (flags & 1) operator_delete_sized(this, 8);

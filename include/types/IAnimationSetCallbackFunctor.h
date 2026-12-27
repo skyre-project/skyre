@@ -25,7 +25,7 @@ struct IAnimationSetCallbackFunctor {
     // flat union member was: const IAnimationSetCallbackFunctor_vtbl* vtbl; // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD IAnimationSetCallbackFunctor* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_1406bc720
+    SKD_METHOD IAnimationSetCallbackFunctor* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1406bc720
 };
 
 static_assert(sizeof(IAnimationSetCallbackFunctor) == 0x8, "IAnimationSetCallbackFunctor layout");

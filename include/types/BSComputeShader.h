@@ -36,7 +36,7 @@ struct BSComputeShader : public NiRefObject {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void ReloadShaders(BSIStream* a_stream /* src: COMMONLIB (vtable slot 0x0 param name) */); // sub_141589e20
-    SKD_METHOD BSComputeShader* DeletingDtor(char freeMemory /* src: GUESS (high) */);       // sub_14158a180
+    SKD_METHOD BSComputeShader* DeletingDtor(unsigned int freeMemory /* src: GUESS (high) */);       // sub_14158a180
     SKD_METHOD BSComputeShader* Construct(void* target /* src: GUESS (low) */);           // sub_141589c10
     SKD_METHOD void** Destruct_141589c90();             // sub_141589c90
     SKD_METHOD unsigned int LoadTechniquesFromStream(BSIStream* stream /* src: GUESS (medium) */); // sub_141589d80

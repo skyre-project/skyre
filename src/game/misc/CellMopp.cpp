@@ -409,7 +409,7 @@ void** CellMopp::Destruct() {
 
 // sub_1403fb6f0  name: CellMopp::`scalar deleting destructor'  // src: LE_MAP (??_GCellMopp@@UAEPAXI@Z, matched by vtable slot 0x0 of CellMopp; was: CellMopp::~CellMopp (src: FNV_XBOX_PDB))
 // sub_1403fb6f0: call sub_1403fa4e0(p); if (flag & 1) sub_1415a743c(p, 0xf0); return p;
-CellMopp* CellMopp::DeletingDtor(char a2) {
+CellMopp* CellMopp::DeletingDtor(unsigned int a2) {
     SKD_FN(1403fb6f0);
     this->Destruct();
     if ((a2 & 1) != 0)

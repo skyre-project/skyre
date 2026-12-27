@@ -7,7 +7,7 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 
 // sub_14045d7a0  name: IPackageDataTypeCheck::`scalar deleting destructor'  // src: LE_MAP (??_GIPackageDataTypeCheck@@UAEPAXI@Z, matched by vtable slot 0x0 of IPackageDataTypeCheck)
 // IPackageDataTypeCheck scalar deleting dtor: set vptr; if (flags&1) free(this, 8); return this.
-IPackageDataTypeCheck* IPackageDataTypeCheck::DeletingDtor(unsigned char flags /* src: GUESS (high) */) {
+IPackageDataTypeCheck* IPackageDataTypeCheck::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(14045d7a0);
     *(void**)this = IPackageDataTypeCheck_vftable;
     if ((flags & 1) != 0)

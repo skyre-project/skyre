@@ -32,7 +32,7 @@ struct InterfacedClass {
     void* interfaceSlots;                     // 20  // src: GUESS (confidence: medium) (Array of two pointers per thread; AllocateInterface hands out a thread's pair)
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD InterfacedClass* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_14019bf60
+    SKD_METHOD InterfacedClass* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_14019bf60
     SKD_METHOD void** Destruct_14059dbc0();             // sub_14059dbc0
 };
 

@@ -110,7 +110,7 @@ NiExtraData* NiExtraData::Construct_140ef9aa0(void* name /* src: GUESS (medium) 
 }
 
 // sub_140ef9c50  name: NiExtraData::~NiExtraData  // src: COMMONLIB (vtable slot 0x0: ~NiExtraData() override)
-NiExtraData* NiExtraData::DeletingDtor(char flags /* src: GUESS (high) */) {
+NiExtraData* NiExtraData::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(140ef9c50);
     // vtable is reset to the NiExtraData base before the base dtor runs
     (*(void**)this) = NiExtraData_vftable;

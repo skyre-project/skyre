@@ -67,7 +67,7 @@ enum { kPointsPerPiece = 4 };
 
 // sub_140410290  name: BSGeometryListCullingProcess::~BSGeometryListCullingProcess  // src: COMMONLIB (vtable slot 0x15: ~BSGeometryListCullingProcess() override)
 // sub_140410290: calls sub_140ff5ad0(a1); if (a2 & 1) sub_1415a743c(a1, 0x30200); returns a1
-long long BSGeometryListCullingProcess::DeletingDtor(char a2) {
+long long BSGeometryListCullingProcess::DeletingDtor(unsigned int a2) {
     SKD_FN(140410290);
     this->ReleasePools();
     if ((a2 & 1) != 0)

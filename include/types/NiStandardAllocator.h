@@ -45,7 +45,7 @@ struct NiStandardAllocator : public NiAllocator {
     // flat union member was: const NiStandardAllocator_vtbl* vtbl;         // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD NiStandardAllocator* DeletingDtor(char flags /* src: GUESS (high) */);       // sub_140eaea50
+    SKD_METHOD NiStandardAllocator* DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_140eaea50
     SKD_METHOD void* Allocate(long long* sizeInOut /* src: GUESS (medium) */, long long* elemSize /* src: GUESS (medium) */, int mode /* src: GUESS (low) */, char skipFastPath /* src: GUESS (low) */);              // sub_140eaf760
     SKD_METHOD __int64 Reallocate(char* buffer /* src: GUESS (medium) */, __int64* recordSize /* src: GUESS (medium) */, __int64* sizeInfo /* src: GUESS (medium) */, unsigned int mode /* src: GUESS (low) */, char noPrefix /* src: GUESS (medium) */, unsigned __int64 sizeField /* src: GUESS (medium) */, __int64 allocArg8 /* src: GUESS (low) */, int allocArg9 /* src: GUESS (low) */, __int64 allocArg10 /* src: GUESS (low) */);               // sub_140eaf890
     SKD_METHOD void* TrackAllocate(unsigned long long* sizePtr /* src: GUESS (medium) */, unsigned char* alignPtr /* src: GUESS (medium) */, int allocKind /* src: GUESS (low) */);         // sub_140eafa60

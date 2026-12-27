@@ -39,7 +39,7 @@ struct bhkCharacterStateJumping : public bhkCharacterState {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void Update(char* self__p /* src: GUESS (high) */);           // sub_1410c8030
-    SKD_METHOD bhkCharacterStateJumping* DeletingDtor(char flags /* src: GUESS (high) */);       // sub_1410c8210
+    SKD_METHOD bhkCharacterStateJumping* DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_1410c8210
 };
 
 static_assert(sizeof(bhkCharacterStateJumping) == 0x10, "bhkCharacterStateJumping layout");

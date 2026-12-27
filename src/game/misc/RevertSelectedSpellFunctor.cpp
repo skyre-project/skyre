@@ -17,7 +17,7 @@ char RevertSelectedSpellFunctor::operator()(int aeCastingSource /* name src: FO4
 }
 
 // sub_1406bc860  name: RevertSelectedSpellFunctor::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of SaveLoadMagicCasterVisitor; the LE vtable of the class has the same number of slots and this function there; 1 of 1 other sourced functions in this slot have the name)
-RevertSelectedSpellFunctor* RevertSelectedSpellFunctor::DeletingDtor(char flags /* src: GUESS (medium) */) {
+RevertSelectedSpellFunctor* RevertSelectedSpellFunctor::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1406bc860);
     // Install this class's vtable before any teardown.
     *(void**)this = SaveLoadMagicCasterVisitor_vftable;

@@ -521,7 +521,7 @@ char NiSkinPartition::Render(void** ctx /* src: GUESS (low) */, unsigned int rec
 
 // sub_140f090f0  name: NiSkinPartition::~NiSkinPartition  // src: COMMONLIB (vtable slot 0x0: ~NiSkinPartition() override)
 // NiSkinPartition scalar deleting destructor (sub_140f090f0)
-NiSkinPartition* NiSkinPartition::DeletingDtor(char flags /* src: GUESS (high) */) {
+NiSkinPartition* NiSkinPartition::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(140f090f0);
     // reset vtable to the base layout before tearing down the partition array
     (*(void**)this) = NiSkinPartition_vftable;

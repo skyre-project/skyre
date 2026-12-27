@@ -225,7 +225,7 @@ NiPSysModifier* NiPSysModifier::Construct_140fa12f0(char** src /* src: GUESS (me
 }
 
 // sub_140fa13a0  name: NiPSysModifier::~NiPSysModifier  // src: COMMONLIB (vtable slot 0x0: ~NiPSysModifier() override)
-NiPSysModifier* NiPSysModifier::DeletingDtor(char flags /* src: GUESS (high) */) {
+NiPSysModifier* NiPSysModifier::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(140fa13a0);
     (*(const NiPSysModifier_vtbl**)this) = (const NiPSysModifier_vtbl*)NiPSysModifier_vftable;
     BSFixedString_Release(&this->name);

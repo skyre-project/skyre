@@ -178,7 +178,7 @@ unsigned int CombatMagicCasterStagger::CheckStopCast_140835c90(CombatController*
 }
 
 // sub_14083ecb0  name: CombatMagicCasterStagger::~CombatMagicCasterStagger  // src: COMMONLIB (vtable slot 0x0: ~CombatMagicCasterStagger() override)
-CombatMagicCasterStagger* CombatMagicCasterStagger::DeletingDtor(char freeFlags /* src: GUESS (medium) */) {
+CombatMagicCasterStagger* CombatMagicCasterStagger::DeletingDtor(unsigned int freeFlags /* src: GUESS (medium) */) {
     SKD_FN(14083ecb0);
     try {
         // Install this class's vtable before releasing members.

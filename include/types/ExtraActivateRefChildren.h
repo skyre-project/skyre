@@ -36,7 +36,7 @@ struct ExtraActivateRefChildren : public BSExtraData {
     uint32_t pad24;                           // 24  std::uint32_t
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD ExtraActivateRefChildren* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_14017c140
+    SKD_METHOD ExtraActivateRefChildren* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_14017c140
     SKD_METHOD void** Destruct();                       // sub_140183220
 };
 

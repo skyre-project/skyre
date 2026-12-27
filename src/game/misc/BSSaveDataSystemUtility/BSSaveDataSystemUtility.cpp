@@ -142,7 +142,7 @@ void* BSSaveDataSystemUtility::Construct() {
 
 // sub_14159b320  name: BSSaveDataSystemUtility::~BSSaveDataSystemUtility  // src: COMMONLIB (vtable slot 0x0: virtual ~BSSaveDataSystemUtility())
 // sub_14159b320: BSSaveDataSystemUtility scalar deleting dtor (vftable store, member teardown, optional free of 0x228 bytes)
-BSSaveDataSystemUtility* BSSaveDataSystemUtility::DeletingDtor(char deleteFlag /* src: GUESS (medium) */) {
+BSSaveDataSystemUtility* BSSaveDataSystemUtility::DeletingDtor(unsigned int deleteFlag /* src: GUESS (medium) */) {
     SKD_FN(14159b320);
     *(void**)this = BSSaveDataSystemUtility_vftable;
     // tears down the member at +0x70 (BSSaveDataSystemUtility__Entry dtor)

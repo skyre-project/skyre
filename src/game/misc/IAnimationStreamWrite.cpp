@@ -6,7 +6,7 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 extern "C" char DAT_1418298a8[];
 
 // sub_1402fe320  name: IAnimationStreamWrite::`scalar deleting destructor'  // src: LE_MAP (??_GIAnimationStreamWrite@@UAEPAXI@Z, matched by vtable slot 0x0 of IAnimationStreamWrite)
-IAnimationStreamWrite* IAnimationStreamWrite::DeletingDtor(char flags /* src: GUESS (medium) */) {
+IAnimationStreamWrite* IAnimationStreamWrite::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1402fe320);
     (*(void**)this) = IAnimationStreamWrite_vftable;
     if ((flags & 1) != 0)

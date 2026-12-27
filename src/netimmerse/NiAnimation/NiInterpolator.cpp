@@ -34,7 +34,7 @@ NiInterpolator* NiInterpolator::Construct() {
 
 // sub_140f6cda0  name: NiInterpolator::~NiInterpolator  // src: COMMONLIB (vtable slot 0x0: ~NiInterpolator() override)
 // sub_140f6cda0: NiRefObject scalar deleting dtor (vtbl store, locked dec of global, conditional free, returns this)
-NiInterpolator* NiInterpolator::DeletingDtor(char freeFlag /* src: GUESS (medium) */) {
+NiInterpolator* NiInterpolator::DeletingDtor(unsigned int freeFlag /* src: GUESS (medium) */) {
     SKD_FN(140f6cda0);
     *((void**)this) = NiRefObject_vftable;
     _InterlockedDecrement(&NiRefObject_ms_uiObjects);

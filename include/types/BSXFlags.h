@@ -95,7 +95,7 @@ struct BSXFlags : public NiIntegerExtraData {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BSXFlags* Construct_140fd2ec0();         // sub_140fd2ec0
     SKD_METHOD BSXFlags* Construct_140fd2f10(int flags /* src: GUESS (medium) */); // sub_140fd2f10
-    SKD_METHOD void* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_140fd30c0
+    SKD_METHOD void* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140fd30c0
     static SKD_METHOD BSXFlags* CreateObject();         // sub_140fd2e20
     static SKD_METHOD void* Create_140fd3010();         // sub_140fd3010
 };

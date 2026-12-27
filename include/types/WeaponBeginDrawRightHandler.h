@@ -21,7 +21,7 @@ struct WeaponBeginDrawRightHandler : public IHandlerFunctor {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD char executeHandler(Actor* actor /* src: GUESS (high) */);                // sub_1407cc9a0
-    SKD_METHOD WeaponBeginDrawRightHandler* DeletingDtor(char flags);  // sub_1407d47b0
+    SKD_METHOD WeaponBeginDrawRightHandler* DeletingDtor(unsigned int flags);  // sub_1407d47b0
 };
 
 static_assert(sizeof(WeaponBeginDrawRightHandler) == 0x10, "WeaponBeginDrawRightHandler layout");

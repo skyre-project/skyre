@@ -32,7 +32,7 @@ struct ExtraMagicLight : public ExtraLight {
     // flat union member was: const ExtraMagicLight_vtbl* vtbl;             // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD ExtraMagicLight* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_14017d180
+    SKD_METHOD ExtraMagicLight* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_14017d180
 };
 
 static_assert(sizeof(ExtraMagicLight) == 0x18, "ExtraMagicLight layout");

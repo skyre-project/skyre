@@ -1206,7 +1206,7 @@ void MarketplaceContent::DispatchToMatchingEntries() {
 
 // sub_14058f0a0  name: MarketplaceContent::~MarketplaceContent  // src: GUESS (confidence: high) (calls base dtor, then frees 0xF8 bytes when flag bit 0 is set)
 // sub_14058f0a0: calls sub_140586790(this); if (flag & 1) sub_1415a743c(this, 0xF8); returns this.
-MarketplaceContent* MarketplaceContent::DeletingDtor(char flags /* src: GUESS (medium) */) {
+MarketplaceContent* MarketplaceContent::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14058f0a0);
     // Destructor body first; bit 0 of flags requests freeing the object.
     this->Destruct();

@@ -236,7 +236,7 @@ void BGSProcedureForceGreet::Process(char*** arContext /* name src: FO4_PDB */ /
 }
 
 // sub_140473160  name: BGSProcedureForceGreet::`scalar deleting destructor'  // src: LE_MAP (??_GBGSProcedureForceGreet@@UAEPAXI@Z, matched by vtable slot 0x0 of BGSProcedureForceGreet)
-BGSProcedureForceGreet* BGSProcedureForceGreet::DeletingDtor(char deleteFlags /* src: GUESS (medium) */) {
+BGSProcedureForceGreet* BGSProcedureForceGreet::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(140473160);
     *((void**)this) = BGSProcedureForceGreet_vftable;
     this->Destruct();

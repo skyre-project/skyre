@@ -81,7 +81,7 @@ void* ExtraAnimationSequencer::Destruct() {
 }
 
 // sub_14018edd0  name: ExtraAnimationSequencer::~ExtraAnimationSequencer  // src: COMMONLIB (vtable slot 0x0: virtual ~ExtraAnimationSequencer())
-ExtraAnimationSequencer* ExtraAnimationSequencer::DeletingDtor(char flags /* src: GUESS (high) */) {
+ExtraAnimationSequencer* ExtraAnimationSequencer::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(14018edd0);
     BGSAnimationSequencer* owned = this->sequencer;  // src: GUESS (medium)
     (*(void**)this) = ExtraAnimationSequencer_vftable;

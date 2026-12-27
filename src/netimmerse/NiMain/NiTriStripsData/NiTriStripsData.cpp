@@ -405,7 +405,7 @@ int NiTriStripsData::GetMemoryUsage() {
 
 // sub_140f19280  name: NiTriStripsData::`scalar deleting destructor'  // src: LE_MAP (??_GNiTriStripsData@@UAEPAXI@Z, matched by vtable slot 0x0 of NiTriStripsData; was: NiTriStripsData::~NiTriStripsData (src: FNV_XBOX_PDB))
 // NiTriStripsData scalar deleting destructor: vtable set, member release, base dtor, optional free(0x88).
-NiTriStripsData* NiTriStripsData::DeletingDtor(char flags /* src: GUESS (medium) */) {
+NiTriStripsData* NiTriStripsData::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140f19280);
     (*(void**)this) = NiTriStripsData_vftable;
     Opaque_140f19280_primary* primary = (Opaque_140f19280_primary*)((GetFn)NiObject_GetGroup)((char*)this);  // src: GUESS (low)

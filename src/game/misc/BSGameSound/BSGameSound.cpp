@@ -239,7 +239,7 @@ void BSGameSound::SetOutputModel(BSISoundOutputModel* model /* src: GUESS (mediu
 
 // sub_140cd5fe0  name: BSGameSound::~BSGameSound  // src: COMMONLIB (vtable slot 0x1: virtual ~BSGameSound())
 // BSGameSound ctor (sub_140cd5fe0): sets vtable, inits members, optional sized delete (0xC8) when a2&1.
-BSGameSound* BSGameSound::DeletingDtor(char deleteFlags /* src: GUESS (medium) */) {
+BSGameSound* BSGameSound::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(140cd5fe0);
     (*(void**)this) = BSGameSound_vftable;
     BSGameSound_ReleaseNodeList((Node**)&this->soundMessageList);

@@ -152,7 +152,7 @@ void** FxResponseArgsBase::Destruct_140904680() {
 
 // sub_140904cb0  name: FxResponseArgsBase::~FxResponseArgsBase  // src: COMMONLIB (vtable slot 0x0: virtual ~FxResponseArgsBase() = default)
 // FxResponseArgsBase scalar deleting dtor: set vptr, optionally free(this, 8), return this.
-FxResponseArgsBase* FxResponseArgsBase::DeletingDtor(char flags) {
+FxResponseArgsBase* FxResponseArgsBase::DeletingDtor(unsigned int flags) {
     SKD_FN(140904cb0);
     FxResponseArgsBase* self = this;
     *(void**)self = FxResponseArgsBase_vftable;

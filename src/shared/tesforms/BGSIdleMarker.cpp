@@ -259,7 +259,7 @@ long long BGSIdleMarker::Clone3D() {
 
 // sub_140391b00  name: BGSIdleMarker::~BGSIdleMarker  // src: COMMONLIB (vtable slot 0x0: ~BGSIdleMarker() override)
 // BGSIdleMarker-style ctor: sets 3 vtables, runs base ctors, optional free(0x78) when bit0 of a2 is set.
-BGSIdleMarker* BGSIdleMarker::DeletingDtor(char flags /* src: GUESS (medium) */) {
+BGSIdleMarker* BGSIdleMarker::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140391b00);
     (*(void**)this) = BGSIdleMarker_vftable;
     (*(void**)&static_cast<TESModel&>(*this)) = BGSIdleMarker_vftable_TESModel;

@@ -85,7 +85,7 @@ struct BSGeometryListCullingProcess : public BSCullingProcess {
     unsigned char _pad_301FC[0x4];
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD long long DeletingDtor(char a2);         // sub_140410290
+    SKD_METHOD long long DeletingDtor(unsigned int a2);         // sub_140410290
     SKD_METHOD void ReleasePools();                     // sub_140ff5ad0
     SKD_METHOD void AppendVirtual_140ff6f10(const clib::NiPoint3* point__p); // sub_140ff6f10
 };

@@ -64,7 +64,7 @@ struct ActorState : public IMovementState {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD ActorState* Construct();                 // sub_1406e1460
-    SKD_METHOD ActorState* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_1406e1ad0
+    SKD_METHOD ActorState* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1406e1ad0
     SKD_METHOD unsigned int IsRaceFlag2Set();           // sub_1406b5cb0
     SKD_METHOD unsigned short GetMoveModeForMaxSpeed(char kind /* src: GUESS (medium) */); // sub_1406e1410
     SKD_METHOD char DoSetMoveMode(unsigned short bits /* src: GUESS (medium) */);    // sub_1406e1490

@@ -50,7 +50,7 @@ struct BSImagespaceShaderTextureMask : public BSImagespaceShader {
     // flat union member was: const BSImagespaceShaderTextureMask_vtbl* vtbl; // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BSImagespaceShaderTextureMask* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_1415097d0
+    SKD_METHOD BSImagespaceShaderTextureMask* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1415097d0
 };
 
 static_assert(sizeof(BSImagespaceShaderTextureMask) == 0x1A8, "BSImagespaceShaderTextureMask layout");

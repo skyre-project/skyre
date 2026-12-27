@@ -66,7 +66,7 @@ struct BGSSceneActionTimer : public BGSSceneAction {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void EndAction(BGSScene* scene /* src: GUESS (medium) */);        // sub_1403acf60
-    SKD_METHOD BGSSceneActionTimer* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_1403ad400
+    SKD_METHOD BGSSceneActionTimer* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1403ad400
     SKD_METHOD BGSSceneActionTimer* Construct_1403ace30(); // sub_1403ace30
     SKD_METHOD void UpdateAction_1403ad140();           // sub_1403ad140
     static SKD_METHOD unsigned long long ScriptCallback(unsigned key /* src: GUESS (medium) */, int targetValue /* src: GUESS (low) */); // sub_1403ad2c0

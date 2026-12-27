@@ -48,7 +48,7 @@ struct Opaque_140875700_val;
 extern "C" void sub_140872fd0(void* a, void* b);
 
 // sub_1408744c0  name: CombatBehaviorTreeRootNode::~CombatBehaviorTreeRootNode  // src: GUESS (confidence: high) (scalar deleting dtor: calls base dtor sub_140875320, then optional sized delete)
-CombatBehaviorTreeRootNode* CombatBehaviorTreeRootNode::DeletingDtor(char flags /* src: GUESS (high) */) {
+CombatBehaviorTreeRootNode* CombatBehaviorTreeRootNode::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(1408744c0);
     this->Destruct();
     if ((flags & 1) != 0)

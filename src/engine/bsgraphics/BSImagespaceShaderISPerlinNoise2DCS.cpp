@@ -4,7 +4,7 @@
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 
 // sub_141508c90  name: BSImagespaceShaderISPerlinNoise2DCS::~BSImagespaceShaderISPerlinNoise2DCS  // src: GUESS (confidence: medium) (base teardown followed by conditional sized delete, 0x1a8)
-BSImagespaceShaderISPerlinNoise2DCS* BSImagespaceShaderISPerlinNoise2DCS::DeletingDtor(char flags /* src: GUESS (high) */) {
+BSImagespaceShaderISPerlinNoise2DCS* BSImagespaceShaderISPerlinNoise2DCS::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(141508c90);
     this->Destruct_1415647f0();
     if ((flags & 1) != 0)

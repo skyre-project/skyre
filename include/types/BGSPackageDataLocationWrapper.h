@@ -45,7 +45,7 @@ struct BGSPackageDataLocationWrapper : public IPackageDataAIWorldLocationHandle 
     SKD_METHOD void** Copy(void** apSource /* name src: FO4_PDB */);          // sub_14044e290
     SKD_METHOD void* LoadGame(Opaque_14044e330_input* apLoadGameBuffer /* name src: FO4_PDB */);         // sub_14044e330
     SKD_METHOD __int64 GetDescription(Opaque_14044e370_out* out /* src: GUESS (low) */);      // sub_14044e370
-    SKD_METHOD BGSPackageDataLocationWrapper* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_1404507e0
+    SKD_METHOD BGSPackageDataLocationWrapper* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1404507e0
     SKD_METHOD void* AllocateLocation_14044e3c0(void* b); // sub_14044e3c0
     SKD_METHOD bool IsRefAtLocation_14044e3f0(void* unusedArg__p, TESObjectREFR* reference); // sub_14044e3f0
 };

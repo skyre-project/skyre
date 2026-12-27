@@ -2157,7 +2157,7 @@ BSIMusicTrack* BSTDerivedCreator::CreateImpl_BGSMusicPaletteTrack() {
 
 // sub_140324860  name: BSTDerivedCreator<BGSMusicPaletteTrack,BSIMusicTrack>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<BGSMusicPaletteTrack,BSIMusicTrack>::`scalar deleting destructor', vtable sim 0.73)
 // sub_140324860: IBSTCreator<BSIMusicTrack> scalar deleting dtor (vptr store, optional free of size 8).
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSMusicPaletteTrack(char deleteFlags /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSMusicPaletteTrack(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(140324860);
     *((void**)this) = IBSTCreator_BSIMusicTrack_vftable;
     if ((deleteFlags & 1) != 0)
@@ -2193,7 +2193,7 @@ BSIMusicTrack* BSTDerivedCreator::Create_BGSMusicSilenceTrack() {
 
 // sub_140325cb0  name: BSTDerivedCreator<BGSMusicSilenceTrack,BSIMusicTrack>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<BGSMusicSilenceTrack,BSIMusicTrack>::`scalar deleting destructor', vtable sim 0.73)
 // IBSTCreator<BSIMusicTrack> scalar deleting dtor: set vtable, conditionally sized-free(this, 8).
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSMusicSilenceTrack(char flags /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSMusicSilenceTrack(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140325cb0);
     *(void**)this = IBSTCreator_BSIMusicTrack_vftable;
     if ((flags & 1) != 0)
@@ -2240,7 +2240,7 @@ BSIMusicTrack* BSTDerivedCreator::CreateImpl_BGSMusicSingleTrack() {
 
 // sub_140325e80  name: BSTDerivedCreator<BGSMusicSingleTrack,BSIMusicTrack>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<BGSMusicSingleTrack,BSIMusicTrack>::`scalar deleting destructor', vtable sim 0.73)
 // sub_140325e80: IBSTCreator<BSIMusicTrack> scalar deleting dtor (vtable store, optional sized free, return this)
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSMusicSingleTrack(char flags /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSMusicSingleTrack(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140325e80);
     *(char**)this = IBSTCreator_BSIMusicTrack_vftable;
     // bit 0 set: free the object with a sized delete (8 bytes)
@@ -2258,7 +2258,7 @@ BGSSoundDescriptor* BSTDerivedCreator::CreateImpl_BGSStandardSoundDef() {
 
 // sub_14032bc30  name: BSTDerivedCreator<BGSStandardSoundDef,BGSSoundDescriptor>::`scalar deleting destructor'  // src: LE_MAP (??_G?$BSTDerivedCreator@VBGSStandardSoundDef@@VBGSSoundDescriptor@@@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$BSTDerivedCreator@VBGSStandardSoundDef@@VBGSSoundDescriptor@@)
 // IBSTCreator<BGSSoundDescriptor> scalar deleting dtor: set vtable, conditionally free(this, 8)
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSStandardSoundDef(char freeFlag /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSStandardSoundDef(unsigned int freeFlag /* src: GUESS (medium) */) {
     SKD_FN(14032bc30);
     // store the vtable pointer, then free the object when bit 0 of the flag is set
     *(void**)this = IBSTCreator_BGSSoundDescriptor_vftable;
@@ -2286,7 +2286,7 @@ BShkNonTransformController* BSTDerivedCreator::Create_BGShkPhonemeController() {
 
 // sub_140422930  name: BSTDerivedCreator<BGShkPhonemeController,BShkNonTransformController>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<BGShkPhonemeController,BShkNonTransformController>::`scalar deleting destructor', vtable sim 0.73)
 // sub_140422930: scalar deleting dtor for IBSTCreator<BShkNonTransformController>; sets vptr, frees (size 8) if flags&1, returns this.
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGShkPhonemeController(char flags /* src: GUESS (high) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGShkPhonemeController(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(140422930);
     // Store the vtable pointer for this creator type before any free.
     *((void**)this) = IBSTCreator_BShkNonTransformController_vftable;
@@ -2333,7 +2333,7 @@ IPackageData* BSTDerivedCreator::CreateImpl_BGSPackageDataLocation() {
 }
 
 // sub_14044f9e0  name: BSTDerivedCreator<BGSPackageDataLocation,IPackageData>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<BGSPackageDataLocation,IPackageData>::`scalar deleting destructor', vtable sim 0.73)
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSPackageDataLocation(char flags /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSPackageDataLocation(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14044f9e0);
     // Reset the vtable pointer first, then free the block if the delete flag is set.
     *(char**)this = IBSTCreator_IPackageData_vftable;
@@ -2373,7 +2373,7 @@ IPackageData* BSTDerivedCreator::Create_BGSPackageDataTargetSelector() {
 }
 
 // sub_14044fb70  name: BSTDerivedCreator<BGSPackageDataTargetSelector,IPackageData>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<BGSPackageDataTargetSelector,IPackageData>::`scalar deleting destructor', vtable sim 0.73)
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSPackageDataTargetSelector(char deleteFlags /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSPackageDataTargetSelector(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(14044fb70);
     *(void**)this = IBSTCreator_IPackageData_vftable;
     if ((deleteFlags & 1) != 0)
@@ -2383,7 +2383,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSPackageDataTargetSelector(
 
 // sub_14044fcb0  name: BSTDerivedCreator<BGSPackageDataRefOLD,IPackageData>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<BGSPackageDataRefOLD,IPackageData>::`scalar deleting destructor', vtable sim 0.73)
 // sub_14044fcb0: IBSTCreator<IPackageData> scalar deleting dtor (vtable store, optional free, return this)
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSPackageDataRefOLD(char flags /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSPackageDataRefOLD(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14044fcb0);
     *((void**)this) = IBSTCreator_IPackageData_vftable;
     // bit 0 set: the deleting-dtor path frees the object
@@ -2411,7 +2411,7 @@ IPackageData* BSTDerivedCreator::Create_BGSPackageDataFloat() {
 
 // sub_14044fdd0  name: BSTDerivedCreator<BGSPackageDataFloat,IPackageData>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<BGSPackageDataFloat,IPackageData>::`scalar deleting destructor', vtable sim 0.73)
 // IBSTCreator<IPackageData> scalar deleting dtor: set vtable, conditional sized free(8), return this
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSPackageDataFloat(char flags) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSPackageDataFloat(unsigned int flags) {
     SKD_FN(14044fdd0);
     // object's first qword is the vtable pointer
     (*(void**)this) = IBSTCreator_IPackageData_vftable;
@@ -2438,7 +2438,7 @@ IPackageData* BSTDerivedCreator::Create_BGSPackageDataInt() {
 
 // sub_14044fef0  name: BSTDerivedCreator<BGSPackageDataInt,IPackageData>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<BGSPackageDataInt,IPackageData>::`scalar deleting destructor', vtable sim 0.73)
 // IBSTCreator<IPackageData> scalar deleting dtor: set vtable, optionally free(this, 8), return this.
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSPackageDataInt(char flags /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSPackageDataInt(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14044fef0);
     *(void**)this = IBSTCreator_IPackageData_vftable;
     // bit 0 of flags requests freeing the object after the vtable is set
@@ -2463,7 +2463,7 @@ IPackageData* BSTDerivedCreator::Create_BGSPackageDataBool() {
 
 // sub_140450000  name: BSTDerivedCreator<BGSPackageDataBool,IPackageData>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<BGSPackageDataBool,IPackageData>::`scalar deleting destructor', vtable sim 0.73)
 // IBSTCreator<IPackageData> scalar deleting dtor: set vptr, optionally free, return this.
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSPackageDataBool(char flags /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSPackageDataBool(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140450000);
     *((void**)this) = IBSTCreator_IPackageData_vftable;
     // bit 0 of flags requests freeing the object (deleting dtor)
@@ -2501,7 +2501,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSPackageDataLocationWrapper
 
 // sub_140452780  name: BSTDerivedCreator<BGSPackageDataObjectList,IPackageData>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<BGSPackageDataObjectList,IPackageData>::`scalar deleting destructor', vtable sim 0.73)
 // sub_140452780: IBSTCreator<IPackageData> scalar deleting dtor (sets vptr, optionally frees 8-byte object)
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSPackageDataObjectList(char deleteFlags /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSPackageDataObjectList(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(140452780);
     *(void**)this = IBSTCreator_IPackageData_vftable;
     // bit 0 of the flags requests freeing the 8-byte object
@@ -2552,7 +2552,7 @@ IPackageData* BSTDerivedCreator::CreateImpl_BGSPackageDataRef() {
 
 // sub_1404542d0  name: BSTDerivedCreator<BGSPackageDataRef,IPackageData>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<BGSPackageDataRef,IPackageData>::`scalar deleting destructor', vtable sim 0.73)
 // IBSTCreator<IPackageData> scalar deleting dtor: set vptr, free with size 8 if flag bit 0 set, return this.
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSPackageDataRef(char flags /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSPackageDataRef(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1404542d0);
     *(char**)this = IBSTCreator_IPackageData_vftable;
     if ((flags & 1) != 0)
@@ -2562,7 +2562,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSPackageDataRef(char flags 
 
 // sub_1404548f0  name: BSTDerivedCreator<BGSPackageDataTopic,IPackageData>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<BGSPackageDataTopic,IPackageData>::`scalar deleting destructor', vtable sim 0.73)
 // sub_1404548f0: IBSTCreator<IPackageData> scalar deleting dtor (vtable store, optional free of 8 bytes)
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSPackageDataTopic(char flags /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSPackageDataTopic(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1404548f0);
     *((void**)this) = IBSTCreator_IPackageData_vftable;
     // bit 0 of flags requests the delete (free 8 bytes) path
@@ -2590,7 +2590,7 @@ IPackageData* BSTDerivedCreator::Create_BGSPackageDataTopic() {
 
 // sub_1404584b0  name: BSTDerivedCreator<BGSAIWorldLocationInteriorCell,IAIWorldLocation>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<BGSAIWorldLocationInteriorCell,IAIWorldLocation>::`scalar deleting destructor', vtable sim 0.73)
 // Sets vtable of IBSTCreator<IAIWorldLocation>; if (flag & 1) releases this with size 8; returns this.
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSAIWorldLocationInteriorCell(char flags /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSAIWorldLocationInteriorCell(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1404584b0);
     *(void**)this = IBSTCreator_IAIWorldLocation_vftable;
     if ((flags & 1) != 0)
@@ -2600,7 +2600,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSAIWorldLocationInteriorCel
 
 // sub_1404584e0  name: BSTDerivedCreator<BGSAIWorldLocationPointRadius,IAIWorldLocation>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<BGSAIWorldLocationPointRadius,IAIWorldLocation>::`scalar deleting destructor', vtable sim 0.73)
 // sub_1404584e0: scalar deleting dtor; set vtable, free this (size 8) if flag bit0 set, return this.
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSAIWorldLocationPointRadius(char flags /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSAIWorldLocationPointRadius(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1404584e0);
     *(void**)this = IBSTCreator_IAIWorldLocation_vftable;
     if ((flags & 1) != 0)
@@ -2609,7 +2609,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSAIWorldLocationPointRadius
 }
 
 // sub_140458510  name: BSTDerivedCreator<BGSAIWorldLocationRefRadius,IAIWorldLocation>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<BGSAIWorldLocationRefRadius,IAIWorldLocation>::`scalar deleting destructor', vtable sim 0.73)
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSAIWorldLocationRefRadius(char flags /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSAIWorldLocationRefRadius(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140458510);
     *((void**)this) = IBSTCreator_IAIWorldLocation_vftable;
     if ((flags & 1) != 0)
@@ -2619,7 +2619,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSAIWorldLocationRefRadius(c
 
 // sub_140458540  name: BSTDerivedCreator<BGSProcedureAcquireExecState,IProcedureTreeExecState>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<BGSProcedureAcquireExecState,IProcedureTreeExecState>::`scalar deleting destructor', vtable sim 0.73)
 // IBSTCreator<IProcedureTreeExecState> scalar deleting dtor: set vptr, free if flag bit 0 set, return this.
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureAcquireExecState(char flags /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureAcquireExecState(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140458540);
     *(void**)this = IBSTCreator_IProcedureTreeExecState_vftable;
     if ((flags & 1) != 0)
@@ -2629,7 +2629,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureAcquireExecState(
 
 // sub_140458570  name: BSTDerivedCreator<BGSProcedureActivateExecState,IProcedureTreeExecState>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<BGSProcedureActivateExecState,IProcedureTreeExecState>::`scalar deleting destructor', vtable sim 0.73)
 // sub_140458570: IBSTCreator<IProcedureTreeExecState> scalar deleting dtor (vtbl store, optional sized free).
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureActivateExecState(char flags) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureActivateExecState(unsigned int flags) {
     SKD_FN(140458570);
     *(void**)this = IBSTCreator_IProcedureTreeExecState_vftable;
     if (flags & 1)
@@ -2639,7 +2639,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureActivateExecState
 
 // sub_1404585a0  name: BSTDerivedCreator<BGSProcedureDialogueActivateExecState,IProcedureTreeExecState>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<BGSProcedureDialogueActivateExecState,IProcedureTreeExecState>::`scalar deleting destructor', vtable sim 0.73)
 // Scalar deleting dtor for IBSTCreator<IProcedureTreeExecState>: set vptr, free if flag bit 0 set.
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureDialogueActivateExecState(char flags /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureDialogueActivateExecState(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1404585a0);
     // Reset the vptr to this creator's vtable before any free.
     *(void**)this = IBSTCreator_IProcedureTreeExecState_vftable;
@@ -2650,7 +2650,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureDialogueActivateE
 
 // sub_1404585d0  name: BSTDerivedCreator<BGSProcedureDialogueExecState,IProcedureTreeExecState>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<BGSProcedureDialogueExecState,IProcedureTreeExecState>::`scalar deleting destructor', vtable sim 0.73)
 // sub_1404585d0: scalar deleting dtor for IBSTCreator<IProcedureTreeExecState>; sets vtable, optionally frees, returns this.
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureDialogueExecState(char flags /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureDialogueExecState(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1404585d0);
     *((void**)this) = IBSTCreator_IProcedureTreeExecState_vftable;
     // bit 0 of flags requests the delete (free) path
@@ -2661,7 +2661,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureDialogueExecState
 
 // sub_140458600  name: BSTDerivedCreator<BGSProcedureDoneExecState,IProcedureTreeExecState>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<BGSProcedureDoneExecState,IProcedureTreeExecState>::`scalar deleting destructor', vtable sim 0.73)
 // sub_140458600: scalar deleting dtor for IBSTCreator<IProcedureTreeExecState>; sets vptr, frees 8-byte object if a2&1.
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureDoneExecState(char flags /* src: GUESS (high) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureDoneExecState(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(140458600);
     *(void**)this = IBSTCreator_IProcedureTreeExecState_vftable;
     if ((flags & 1) != 0)
@@ -2671,7 +2671,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureDoneExecState(cha
 
 // sub_140458630  name: BSTDerivedCreator<BGSProcedureEatExecState,IProcedureTreeExecState>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<BGSProcedureEatExecState,IProcedureTreeExecState>::`scalar deleting destructor', vtable sim 0.73)
 // IBSTCreator<IProcedureTreeExecState> scalar deleting dtor: set vptr, optionally free (size 8).
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureEatExecState(char freeMemory /* src: GUESS (high) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureEatExecState(unsigned int freeMemory /* src: GUESS (high) */) {
     SKD_FN(140458630);
     *(void**)this = IBSTCreator_IProcedureTreeExecState_vftable;
     if ((freeMemory & 1) != 0)
@@ -2681,7 +2681,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureEatExecState(char
 
 // sub_140458660  name: BSTDerivedCreator<BGSProcedureEscortExecState,IProcedureTreeExecState>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<BGSProcedureEscortExecState,IProcedureTreeExecState>::`scalar deleting destructor', vtable sim 0.73)
 // Sets IBSTCreator<IProcedureTreeExecState> vtable; if (flags & 1) frees this (size 8); returns this.
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureEscortExecState(char flags /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureEscortExecState(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140458660);
     *((void**)this) = IBSTCreator_IProcedureTreeExecState_vftable;
     if ((flags & 1) != 0)
@@ -2690,7 +2690,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureEscortExecState(c
 }
 
 // sub_140458690  name: BSTDerivedCreator<BGSProcedureFindExecState,IProcedureTreeExecState>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<BGSProcedureFindExecState,IProcedureTreeExecState>::`scalar deleting destructor', vtable sim 0.73)
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureFindExecState(char flags /* src: GUESS (high) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureFindExecState(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(140458690);
     *(void**)this = IBSTCreator_IProcedureTreeExecState_vftable;
     if (flags & 1)
@@ -2699,7 +2699,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureFindExecState(cha
 }
 
 // sub_1404586c0  name: BSTDerivedCreator<BGSProcedureFleeExecState,IProcedureTreeExecState>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<BGSProcedureFleeExecState,IProcedureTreeExecState>::`scalar deleting destructor', vtable sim 0.73)
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureFleeExecState(char flags) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureFleeExecState(unsigned int flags) {
     SKD_FN(1404586c0);
     *((void**)this) = IBSTCreator_IProcedureTreeExecState_vftable;
     // flags bit 0 = delete after destruction; 8 is the object size passed to the free routine
@@ -2710,7 +2710,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureFleeExecState(cha
 
 // sub_1404586f0  name: BSTDerivedCreator<BGSProcedureFlightGrabExecState,IProcedureTreeExecState>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<BGSProcedureFlightGrabExecState,IProcedureTreeExecState>::`scalar deleting destructor', vtable sim 0.73)
 // IBSTCreator<IProcedureTreeExecState> scalar deleting dtor: set vptr, conditionally free (size 8).
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureFlightGrabExecState(char flags /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureFlightGrabExecState(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1404586f0);
     *((void**)this) = IBSTCreator_IProcedureTreeExecState_vftable;
     // bit 0 of flags is the "free storage" request of a scalar deleting dtor
@@ -2720,7 +2720,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureFlightGrabExecSta
 }
 
 // sub_140458720  name: BSTDerivedCreator<BGSProcedureFollowExecState,IProcedureTreeExecState>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<BGSProcedureFollowExecState,IProcedureTreeExecState>::`scalar deleting destructor', vtable sim 0.73)
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureFollowExecState(char flags /* src: GUESS (low) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureFollowExecState(unsigned int flags /* src: GUESS (low) */) {
     SKD_FN(140458720);
     // Store the global vtable pointer first; bit 0 of flags asks for the extra teardown call.
     *((void**)this) = IBSTCreator_IProcedureTreeExecState_vftable;
@@ -2730,7 +2730,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureFollowExecState(c
 }
 
 // sub_140458750  name: BSTDerivedCreator<BGSProcedureGuardExecState,IProcedureTreeExecState>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<BGSProcedureGuardExecState,IProcedureTreeExecState>::`scalar deleting destructor', vtable sim 0.73)
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureGuardExecState(char flags /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureGuardExecState(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140458750);
     *((void**)this) = IBSTCreator_IProcedureTreeExecState_vftable;
     // bit 0 requests the deleting-destructor free of the 8-byte object
@@ -2741,7 +2741,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureGuardExecState(ch
 
 // sub_140458780  name: BSTDerivedCreator<BGSProcedureHoldPositionExecState,IProcedureTreeExecState>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<BGSProcedureHoldPositionExecState,IProcedureTreeExecState>::`scalar deleting destructor', vtable sim 0.73)
 // sub_140458780: scalar deleting dtor for IBSTCreator<IProcedureTreeExecState>; frees via sized delete when flags&1.
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureHoldPositionExecState(char flags /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureHoldPositionExecState(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140458780);
     *(void**)this = IBSTCreator_IProcedureTreeExecState_vftable;
     // bit 0 requests the deleting variant: free the 8-byte object
@@ -2752,7 +2752,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureHoldPositionExecS
 
 // sub_1404587b0  name: BSTDerivedCreator<BGSProcedureHoverExecState,IProcedureTreeExecState>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<BGSProcedureHoverExecState,IProcedureTreeExecState>::`scalar deleting destructor', vtable sim 0.73)
 // Scalar deleting destructor for IBSTCreator<IProcedureTreeExecState>: sets vptr, frees this (size 8) if bit0 of flags set.
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureHoverExecState(char flags /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureHoverExecState(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1404587b0);
     *(void**)this = IBSTCreator_IProcedureTreeExecState_vftable;
     // bit0 requests the deleting form: free the 8-byte object
@@ -2763,7 +2763,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureHoverExecState(ch
 
 // sub_1404587e0  name: BSTDerivedCreator<BGSProcedureKeepAnEyeOnExecState,IProcedureTreeExecState>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<BGSProcedureKeepAnEyeOnExecState,IProcedureTreeExecState>::`scalar deleting destructor', vtable sim 0.73)
 // IBSTCreator<IProcedureTreeExecState> scalar deleting dtor: set vptr, optionally free(this, 8), return this.
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureKeepAnEyeOnExecState(char deleteFlags /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureKeepAnEyeOnExecState(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(1404587e0);
     *(void**)this = IBSTCreator_IProcedureTreeExecState_vftable;
     if ((deleteFlags & 1) != 0)
@@ -2773,7 +2773,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureKeepAnEyeOnExecSt
 
 // sub_140458810  name: BSTDerivedCreator<BGSProcedureLockUnlockExecState,IProcedureTreeExecState>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<BGSProcedureLockUnlockExecState,IProcedureTreeExecState>::`scalar deleting destructor', vtable sim 0.73)
 // IBSTCreator<IProcedureTreeExecState> scalar deleting dtor: set vptr; if (flags&1) free(this, 8); return this.
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureLockUnlockExecState(char flags /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureLockUnlockExecState(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140458810);
     // Stamp the vtable pointer first, as the destructor does before any free.
     *(void**)this = IBSTCreator_IProcedureTreeExecState_vftable;
@@ -2784,7 +2784,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureLockUnlockExecSta
 
 // sub_140458840  name: BSTDerivedCreator<BGSProcedureOrbitExecState,IProcedureTreeExecState>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<BGSProcedureOrbitExecState,IProcedureTreeExecState>::`scalar deleting destructor', vtable sim 0.73)
 // sub_140458840: IBSTCreator<IProcedureTreeExecState> scalar deleting dtor (vtable store, optional sized free)
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureOrbitExecState(char deleteFlags /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureOrbitExecState(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(140458840);
     *(void**)this = IBSTCreator_IProcedureTreeExecState_vftable;
     if ((deleteFlags & 1) != 0)
@@ -2793,7 +2793,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureOrbitExecState(ch
 }
 
 // sub_140458870  name: BSTDerivedCreator<BGSProcedurePatrolExecState,IProcedureTreeExecState>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<BGSProcedurePatrolExecState,IProcedureTreeExecState>::`scalar deleting destructor', vtable sim 0.73)
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedurePatrolExecState(char flags /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedurePatrolExecState(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140458870);
     // Reset the vtable pointer to this class's vtable.
     *((void**)this) = IBSTCreator_IProcedureTreeExecState_vftable;
@@ -2805,7 +2805,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedurePatrolExecState(c
 
 // sub_1404588a0  name: BSTDerivedCreator<BGSProcedureSandboxExecState,IProcedureTreeExecState>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<BGSProcedureSandboxExecState,IProcedureTreeExecState>::`scalar deleting destructor', vtable sim 0.73)
 // sub_1404588a0: IBSTCreator<IProcedureTreeExecState> scalar deleting dtor (vtable store, optional free of 8-byte object).
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureSandboxExecState(char flags /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureSandboxExecState(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1404588a0);
     // Store the creator vtable pointer before the optional free.
     *(void**)this = IBSTCreator_IProcedureTreeExecState_vftable;
@@ -2816,7 +2816,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureSandboxExecState(
 
 // sub_1404588d0  name: BSTDerivedCreator<BGSProcedureSayExecState,IProcedureTreeExecState>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<BGSProcedureSayExecState,IProcedureTreeExecState>::`scalar deleting destructor', vtable sim 0.73)
 // sub_1404588d0: IBSTCreator<IProcedureTreeExecState> scalar deleting dtor (sets vptr, conditional free of size 8)
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureSayExecState(char deleteFlags /* src: GUESS (high) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureSayExecState(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(1404588d0);
     *((void**)this) = IBSTCreator_IProcedureTreeExecState_vftable;
     if ((deleteFlags & 1) != 0)
@@ -2826,7 +2826,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureSayExecState(char
 
 // sub_140458900  name: BSTDerivedCreator<BGSProcedureShoutExecState,IProcedureTreeExecState>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<IProcedureTreeExecState>; the LE vtable of the class has the same number of slots and this function there; 94 of 94 other sourced functions in this slot have the name)
 // sub_140458900: scalar deleting dtor for IBSTCreator<IProcedureTreeExecState>; sets vptr, frees this if flags&1, returns this.
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureShoutExecState(char flags /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureShoutExecState(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140458900);
     *((void**)this) = IBSTCreator_IProcedureTreeExecState_vftable;
     // Bit 0 of flags requests freeing the object after the vptr reset.
@@ -2837,7 +2837,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureShoutExecState(ch
 
 // sub_140458930  name: BSTDerivedCreator<BGSProcedureSitSleepExecState,IProcedureTreeExecState>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<BGSProcedureSitSleepExecState,IProcedureTreeExecState>::`scalar deleting destructor', vtable sim 0.73)
 // sub_140458930: IBSTCreator<IProcedureTreeExecState> scalar deleting dtor (vftable store, optional free of 8 bytes)
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureSitSleepExecState(char flags /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureSitSleepExecState(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140458930);
     *((void**)this) = IBSTCreator_IProcedureTreeExecState_vftable;
     // bit 0 of flags is the scalar-deleting bit: free the 8-byte object
@@ -2848,7 +2848,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureSitSleepExecState
 
 // sub_140458960  name: BSTDerivedCreator<BGSProcedureTravelExecState,IProcedureTreeExecState>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<BGSProcedureTravelExecState,IProcedureTreeExecState>::`scalar deleting destructor', vtable sim 0.73)
 // IBSTCreator<IProcedureTreeExecState> scalar deleting dtor: set vptr, optionally sized-free (8 bytes), return this.
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureTravelExecState(char flags /* src: GUESS (high) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureTravelExecState(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(140458960);
     *(char**)this = IBSTCreator_IProcedureTreeExecState_vftable;  // store the class vtable pointer
     if ((flags & 1) != 0)
@@ -2858,7 +2858,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureTravelExecState(c
 
 // sub_140458990  name: BSTDerivedCreator<BGSProcedureTreeProcedure,IProcedureTreeItem>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<BGSProcedureTreeProcedure,IProcedureTreeItem>::`scalar deleting destructor', vtable sim 0.73)
 // IBSTCreator<IProcedureTreeItem> scalar deleting dtor: set vptr, conditionally free (size 8).
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureTreeProcedure(char flags /* src: GUESS (high) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureTreeProcedure(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(140458990);
     *((void**)this) = IBSTCreator_IProcedureTreeItem_vftable;
     if ((flags & 1) != 0)
@@ -2868,7 +2868,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureTreeProcedure(cha
 
 // sub_1404589c0  name: BSTDerivedCreator<BGSProcedureTreeRandom,IProcedureTreeItem>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<BGSProcedureTreeRandom,IProcedureTreeItem>::`scalar deleting destructor', vtable sim 0.73)
 // sub_1404589c0: IBSTCreator<IProcedureTreeItem> scalar deleting dtor (vptr store, conditional free of 8 bytes)
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureTreeRandom(char flags /* src: GUESS (high) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureTreeRandom(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(1404589c0);
     *(char**)this = IBSTCreator_IProcedureTreeItem_vftable;
     // bit 0 set means the caller wants the object freed (size 8)
@@ -2878,7 +2878,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureTreeRandom(char f
 }
 
 // sub_1404589f0  name: BSTDerivedCreator<BGSProcedureTreeRandomExecState,IProcedureTreeExecState>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<BGSProcedureTreeRandomExecState,IProcedureTreeExecState>::`scalar deleting destructor', vtable sim 0.73)
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureTreeRandomExecState(char flags /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureTreeRandomExecState(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1404589f0);
     *((void**)this) = IBSTCreator_IProcedureTreeExecState_vftable;
     if ((flags & 1) != 0)
@@ -2888,7 +2888,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureTreeRandomExecSta
 
 // sub_140458a20  name: BSTDerivedCreator<BGSProcedureTreeSequence,IProcedureTreeItem>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<BGSProcedureTreeSequence,IProcedureTreeItem>::`scalar deleting destructor', vtable sim 0.73)
 // IBSTCreator<IProcedureTreeItem> scalar deleting dtor: set vftable; if (flag & 1) free(this, 8); return this.
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureTreeSequence(char flag) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureTreeSequence(unsigned int flag) {
     SKD_FN(140458a20);
     *(void**)this = IBSTCreator_IProcedureTreeItem_vftable;
     if ((flag & 1) != 0)
@@ -2898,7 +2898,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureTreeSequence(char
 
 // sub_140458a50  name: BSTDerivedCreator<BGSProcedureTreeSequenceExecState,IProcedureTreeExecState>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<BGSProcedureTreeSequenceExecState,IProcedureTreeExecState>::`scalar deleting destructor', vtable sim 0.73)
 // IBSTCreator<IProcedureTreeExecState> scalar deleting dtor: set vptr, optional sized delete, return this
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureTreeSequenceExecState(char flags /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureTreeSequenceExecState(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140458a50);
     // reset the vtable pointer to this class's vtable
     *(void**)this = IBSTCreator_IProcedureTreeExecState_vftable;
@@ -2910,7 +2910,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureTreeSequenceExecS
 
 // sub_140458a80  name: BSTDerivedCreator<BGSProcedureTreeSimultaneous,IProcedureTreeItem>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<BGSProcedureTreeSimultaneous,IProcedureTreeItem>::`scalar deleting destructor', vtable sim 0.73)
 // sub_140458a80: IBSTCreator<IProcedureTreeItem> scalar deleting dtor (sets vtable, optional free with size 8)
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureTreeSimultaneous(char deleteFlags /* src: GUESS (high) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureTreeSimultaneous(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(140458a80);
     *((void**)this) = IBSTCreator_IProcedureTreeItem_vftable;
     // bit 0 set: free the object (size 8) after resetting the vtable
@@ -2921,7 +2921,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureTreeSimultaneous(
 
 // sub_140458ab0  name: BSTDerivedCreator<BGSProcedureTreeSimultaneousExecState,IProcedureTreeExecState>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<BGSProcedureTreeSimultaneousExecState,IProcedureTreeExecState>::`scalar deleting destructor', vtable sim 0.73)
 // sub_140458ab0: IBSTCreator<IProcedureTreeExecState> scalar deleting dtor (sets vtable, frees if flags&1)
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureTreeSimultaneousExecState(char flags) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureTreeSimultaneousExecState(unsigned int flags) {
     SKD_FN(140458ab0);
     *(char**)this = IBSTCreator_IProcedureTreeExecState_vftable;
     if ((flags & 1) != 0)
@@ -2931,7 +2931,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureTreeSimultaneousE
 
 // sub_140458ae0  name: BSTDerivedCreator<BGSProcedureTreeStacked,IProcedureTreeItem>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<BGSProcedureTreeStacked,IProcedureTreeItem>::`scalar deleting destructor', vtable sim 0.73)
 // Scalar deleting destructor: set vtable, then conditionally free `this` (size 8) when bit 0 of flags is set.
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureTreeStacked(char flags /* src: GUESS (high) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureTreeStacked(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(140458ae0);
     // Install this class's vtable before any memory is released.
     *(void**)this = IBSTCreator_IProcedureTreeItem_vftable;
@@ -2943,7 +2943,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureTreeStacked(char 
 
 // sub_140458b10  name: BSTDerivedCreator<BGSProcedureTreeStackedExecState,IProcedureTreeExecState>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<BGSProcedureTreeStackedExecState,IProcedureTreeExecState>::`scalar deleting destructor', vtable sim 0.73)
 // sub_140458b10: IBSTCreator<IProcedureTreeExecState> scalar deleting dtor (vtbl store, optional free, return this)
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureTreeStackedExecState(char flags /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureTreeStackedExecState(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140458b10);
     *(void**)this = IBSTCreator_IProcedureTreeExecState_vftable;
     // bit 0 of flags requests freeing the object (scalar deleting dtor)
@@ -2954,7 +2954,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureTreeStackedExecSt
 
 // sub_140458b40  name: BSTDerivedCreator<BGSProcedureUseIdleMarkerExecState,IProcedureTreeExecState>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<BGSProcedureUseIdleMarkerExecState,IProcedureTreeExecState>::`scalar deleting destructor', vtable sim 0.73)
 // Sets IBSTCreator vtable on this; if (flags & 1) releases via sub_1415a743c; returns this.
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureUseIdleMarkerExecState(char flags /* src: GUESS (high) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureUseIdleMarkerExecState(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(140458b40);
     *((void**)this) = IBSTCreator_IProcedureTreeExecState_vftable;
     if ((flags & 1) != 0)
@@ -2964,7 +2964,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureUseIdleMarkerExec
 
 // sub_140458b70  name: BSTDerivedCreator<BGSProcedureUseMagicExecState,IProcedureTreeExecState>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<BGSProcedureUseMagicExecState,IProcedureTreeExecState>::`scalar deleting destructor', vtable sim 0.73)
 // IBSTCreator<IProcedureTreeExecState> scalar deleting dtor: set vtable, optionally free (size 8).
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureUseMagicExecState(char flag /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureUseMagicExecState(unsigned int flag /* src: GUESS (medium) */) {
     SKD_FN(140458b70);
     *(void**)this = IBSTCreator_IProcedureTreeExecState_vftable;
     if ((flag & 1) != 0)
@@ -2974,7 +2974,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureUseMagicExecState
 
 // sub_140458ba0  name: BSTDerivedCreator<BGSProcedureUseWeaponExecState,IProcedureTreeExecState>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<BGSProcedureUseWeaponExecState,IProcedureTreeExecState>::`scalar deleting destructor', vtable sim 0.73)
 // sub_140458ba0: IBSTCreator<IProcedureTreeExecState> scalar deleting dtor (vtbl store, conditional sized delete)
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureUseWeaponExecState(char flags) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureUseWeaponExecState(unsigned int flags) {
     SKD_FN(140458ba0);
     *((void**)this) = IBSTCreator_IProcedureTreeExecState_vftable;
     // bit 0 requests deletion; the object is 8 bytes
@@ -2985,7 +2985,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureUseWeaponExecStat
 
 // sub_140458bd0  name: BSTDerivedCreator<BGSProcedureWaitExecState,IProcedureTreeExecState>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<BGSProcedureWaitExecState,IProcedureTreeExecState>::`scalar deleting destructor', vtable sim 0.73)
 // sub_140458bd0: scalar deleting dtor for IBSTCreator<IProcedureTreeExecState>; sets vptr, conditionally frees (size 8).
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureWaitExecState(char deleteFlags /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureWaitExecState(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(140458bd0);
     // Reset the vptr to the base creator vtable before any free.
     *(void**)this = IBSTCreator_IProcedureTreeExecState_vftable;
@@ -2997,7 +2997,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureWaitExecState(cha
 
 // sub_140458c00  name: BSTDerivedCreator<BGSProcedureWanderExecState,IProcedureTreeExecState>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<BGSProcedureWanderExecState,IProcedureTreeExecState>::`scalar deleting destructor', vtable sim 0.73)
 // sub_140458c00: IBSTCreator<IProcedureTreeExecState> scalar deleting dtor (sets vptr; optional sized free)
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureWanderExecState(char deleteFlags /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureWanderExecState(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(140458c00);
     // Reset the vptr first; bit 0 of the flags selects whether the object is freed.
     *(void**)this = IBSTCreator_IProcedureTreeExecState_vftable;
@@ -3644,7 +3644,7 @@ IProcedureTreeExecState* BSTDerivedCreator::Create_BGSProcedureWanderExecState()
 
 // sub_14045ce00  name: BSTDerivedCreator<BGSProcedureDone,IProcedure>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<BGSProcedureDone,IProcedure>::`scalar deleting destructor', vtable sim 0.73)
 // sub_14045ce00: IBSTCreator<IProcedure> scalar deleting dtor (set vptr; if (flags&1) sized free(8); return this)
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureDone(char flags /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureDone(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14045ce00);
     // reset vptr to this class's vtable before any free
     *(void**)this = IBSTCreator_IProcedure_vftable;
@@ -3662,7 +3662,7 @@ IProcedure* BSTDerivedCreator::CreateImpl_BGSProcedureDone() {
 }
 
 // sub_14045ec20  name: BSTDerivedCreator<BGSProcedureAcquire,IProcedure>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<BGSProcedureAcquire,IProcedure>::`scalar deleting destructor', vtable sim 0.73)
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureAcquire(char deleteFlags /* src: GUESS (high) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureAcquire(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(14045ec20);
     // Reset the vptr to the IBSTCreator<IProcedure> vtable before any free.
     *(void**)this = IBSTCreator_IProcedure_vftable;
@@ -3687,7 +3687,7 @@ void** BSTDerivedCreator::Create_BGSProcedureAcquire() {
 
 // sub_140461880  name: BSTDerivedCreator<BGSProcedureActivate,IProcedure>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<BGSProcedureActivate,IProcedure>::`scalar deleting destructor', vtable sim 0.73)
 // sub_140461880: scalar deleting destructor, sets IBSTCreator<IProcedure> vtable, frees with size 8 if flag bit 0 set
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureActivate(char flags /* src: GUESS (high) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureActivate(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(140461880);
     // first qword is the vtable pointer
     (*(void**)this) = IBSTCreator_IProcedure_vftable;
@@ -3719,7 +3719,7 @@ IProcedure* BSTDerivedCreator::Create_BGSProcedureActivate() {
 
 // sub_140462580  name: BSTDerivedCreator<BGSProcedureDialogue,IProcedure>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<BGSProcedureDialogue,IProcedure>::`scalar deleting destructor', vtable sim 0.73)
 // sub_140462580: scalar deleting dtor for IBSTCreator<IProcedure>; sets vptr, frees this (size 8) if flag bit 0 set.
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureDialogue(char flags /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureDialogue(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140462580);
     *(void**)this = IBSTCreator_IProcedure_vftable;
     if ((flags & 1) != 0)
@@ -3747,7 +3747,7 @@ void** BSTDerivedCreator::Create_BGSProcedureDialogue() {
 }
 
 // sub_1404643a0  name: BSTDerivedCreator<BGSProcedureDialogueActivate,IProcedure>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<BGSProcedureDialogueActivate,IProcedure>::`scalar deleting destructor', vtable sim 0.73)
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureDialogueActivate(unsigned char flags /* src: GUESS (high) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureDialogueActivate(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(1404643a0);
     *(void**)this = IBSTCreator_IProcedure_vftable;
     if ((flags & 1) != 0)
@@ -3776,7 +3776,7 @@ IProcedure* BSTDerivedCreator::Create_BGSProcedureDialogueActivate() {
 }
 
 // sub_1404651f0  name: BSTDerivedCreator<BGSProcedureEat,IProcedure>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<BGSProcedureEat,IProcedure>::`scalar deleting destructor', vtable sim 0.73)
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureEat(char flags /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureEat(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1404651f0);
     // Store the vtable pointer first; bit 0 of flags requests the free path.
     *((void**)this) = IBSTCreator_IProcedure_vftable;
@@ -3807,7 +3807,7 @@ void** BSTDerivedCreator::Create_BGSProcedureEat() {
 
 // sub_140467d00  name: BSTDerivedCreator<BGSProcedureEscort,IProcedure>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<BGSProcedureEscort,IProcedure>::`scalar deleting destructor', vtable sim 0.73)
 // Scalar deleting destructor: set vtable, conditionally free 8-byte object, return this.
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureEscort(char flags /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureEscort(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140467d00);
     ((void**)this)[0] = IBSTCreator_IProcedure_vftable;
     // Bit 0 of flags requests freeing the 8-byte object.
@@ -3834,7 +3834,7 @@ void** BSTDerivedCreator::Create_BGSProcedureEscort() {
 
 // sub_140469520  name: BSTDerivedCreator<BGSProcedureFind,IProcedure>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<BGSProcedureFind,IProcedure>::`scalar deleting destructor', vtable sim 0.73)
 // IBSTCreator<IProcedure> scalar deleting destructor: set vptr, optional sized delete, return this.
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureFind(char flags /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureFind(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140469520);
     *(void**)this = IBSTCreator_IProcedure_vftable;
     if ((flags & 1) != 0)  // bit 0 = free the object after destruction
@@ -3858,7 +3858,7 @@ IProcedure* BSTDerivedCreator::Create_BGSProcedureFind() {
 }
 
 // sub_14046d120  name: BSTDerivedCreator<BGSProcedureFlee,IProcedure>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<BGSProcedureFlee,IProcedure>::`scalar deleting destructor', vtable sim 0.73)
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureFlee(char flags /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureFlee(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14046d120);
     *((void**)this) = IBSTCreator_IProcedure_vftable;
     // bit 0 set: free the object itself (size 8)
@@ -3887,7 +3887,7 @@ void** BSTDerivedCreator::Create_BGSProcedureFlee() {
 }
 
 // sub_14046e710  name: BSTDerivedCreator<BGSProcedureFlightGrab,IProcedure>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<BGSProcedureFlightGrab,IProcedure>::`scalar deleting destructor', vtable sim 0.73)
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureFlightGrab(char flags /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureFlightGrab(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14046e710);
     *((void**)this) = IBSTCreator_IProcedure_vftable;
     // bit 0 requests the free of the object after the vtable reset
@@ -3916,7 +3916,7 @@ void** BSTDerivedCreator::Create_BGSProcedureFlightGrab() {
 }
 
 // sub_140472460  name: BSTDerivedCreator<BGSProcedureFollow,IProcedure>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<BGSProcedureFollow,IProcedure>::`scalar deleting destructor', vtable sim 0.73)
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureFollow(char flags /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureFollow(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140472460);
     *((void**)this) = IBSTCreator_IProcedure_vftable;
     if ((flags & 1) != 0)
@@ -3925,7 +3925,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureFollow(char flags
 }
 
 // sub_140472490  name: BSTDerivedCreator<BGSProcedureFollowTo,IProcedure>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<BGSProcedureFollowTo,IProcedure>::`scalar deleting destructor', vtable sim 0.73)
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureFollowTo(char deleteFlag /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureFollowTo(unsigned int deleteFlag /* src: GUESS (medium) */) {
     SKD_FN(140472490);
     // Install this class's vtable pointer.
     *((void**)this) = IBSTCreator_IProcedure_vftable;
@@ -3978,7 +3978,7 @@ IProcedure* BSTDerivedCreator::Create_BGSProcedureFollowTo() {
 
 // sub_140473130  name: BSTDerivedCreator<BGSProcedureForceGreet,IProcedure>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<BGSProcedureForceGreet,IProcedure>::`scalar deleting destructor', vtable sim 0.73)
 // Scalar deleting dtor for IBSTCreator<IProcedure>: set vptr, conditionally free (size 8).
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureForceGreet(char flags /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureForceGreet(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140473130);
     *((void**)this) = IBSTCreator_IProcedure_vftable;
     // Bit 0 of flags requests freeing the object itself.
@@ -4010,7 +4010,7 @@ void** BSTDerivedCreator::Create_BGSProcedureForceGreet() {
 }
 
 // sub_140473ef0  name: BSTDerivedCreator<BGSProcedureGuard,IProcedure>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<BGSProcedureGuard,IProcedure>::`scalar deleting destructor', vtable sim 0.73)
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureGuard(char flags /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureGuard(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140473ef0);
     *((void**)this) = IBSTCreator_IProcedure_vftable;
     if ((flags & 1) != 0)
@@ -4038,7 +4038,7 @@ void** BSTDerivedCreator::Create_BGSProcedureGuard() {
 }
 
 // sub_140474660  name: BSTDerivedCreator<BGSProcedureHoldPosition,IProcedure>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<BGSProcedureHoldPosition,IProcedure>::`scalar deleting destructor', vtable sim 0.73)
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureHoldPosition(char flags) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureHoldPosition(unsigned int flags) {
     SKD_FN(140474660);
     *(void**)this = IBSTCreator_IProcedure_vftable;
     if ((flags & 1) != 0)
@@ -4066,7 +4066,7 @@ void** BSTDerivedCreator::Create_BGSProcedureHoldPosition() {
 
 // sub_140475af0  name: BSTDerivedCreator<BGSProcedureHover,IProcedure>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<BGSProcedureHover,IProcedure>::`scalar deleting destructor', vtable sim 0.73)
 // IBSTCreator<IProcedure> scalar deleting dtor: set vtable, free 8-byte object if a2&1, return this.
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureHover(char deleteFlags /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureHover(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(140475af0);
     *((void**)this) = IBSTCreator_IProcedure_vftable;
     if ((deleteFlags & 1) != 0)
@@ -4095,7 +4095,7 @@ IProcedure* BSTDerivedCreator::Create_BGSProcedureHover() {
 
 // sub_140476840  name: BSTDerivedCreator<BGSProcedureKeepAnEyeOn,IProcedure>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<BGSProcedureKeepAnEyeOn,IProcedure>::`scalar deleting destructor', vtable sim 0.73)
 // sub_140476840: scalar deleting dtor for IBSTCreator<IProcedure>; sets vptr, frees 8-byte object if flag bit 0 set.
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureKeepAnEyeOn(char flags /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureKeepAnEyeOn(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140476840);
     // Install this class's vtable before any teardown runs.
     *(void**)this = IBSTCreator_IProcedure_vftable;
@@ -4120,7 +4120,7 @@ void** BSTDerivedCreator::Create_BGSProcedureKeepAnEyeOn() {
 
 // sub_1404778a0  name: BSTDerivedCreator<BGSProcedureLock,IProcedure>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<BGSProcedureLock,IProcedure>::`scalar deleting destructor', vtable sim 0.73)
 // sub_1404778a0: IBSTCreator<IProcedure> scalar deleting dtor (vtable store; if (flags & 1) free(this, 8); return this)
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureLock(char flags /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureLock(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1404778a0);
     *(void**)this = IBSTCreator_IProcedure_vftable;
     if (flags & 1)
@@ -4130,7 +4130,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureLock(char flags /
 
 // sub_1404778d0  name: BSTDerivedCreator<BGSProcedureUnlock,IProcedure>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<BGSProcedureUnlock,IProcedure>::`scalar deleting destructor', vtable sim 0.73)
 // sub_1404778d0: scalar deleting dtor for IBSTCreator<IProcedure> (vptr store, optional sized free of 8 bytes)
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureUnlock(char deleteFlags /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureUnlock(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(1404778d0);
     *((void**)this) = IBSTCreator_IProcedure_vftable;
     if ((deleteFlags & 1) != 0)
@@ -4176,7 +4176,7 @@ IProcedure* BSTDerivedCreator::Create_BGSProcedureUnlock() {
 
 // sub_140479030  name: BSTDerivedCreator<BGSProcedureOrbit,IProcedure>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<BGSProcedureOrbit,IProcedure>::`scalar deleting destructor', vtable sim 0.73)
 // IBSTCreator<IProcedure> scalar deleting dtor: set vtable, conditionally free (size 8).
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureOrbit(char flags /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureOrbit(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140479030);
     // Store the vtable pointer for this object.
     *((void**)this) = IBSTCreator_IProcedure_vftable;
@@ -4205,7 +4205,7 @@ IProcedure* BSTDerivedCreator::Create_BGSProcedureOrbit() {
 }
 
 // sub_14047c940  name: BSTDerivedCreator<BGSProcedurePatrol,IProcedure>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<BGSProcedurePatrol,IProcedure>::`scalar deleting destructor', vtable sim 0.73)
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedurePatrol(char flags /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedurePatrol(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14047c940);
     *(void**)this = IBSTCreator_IProcedure_vftable;
     if ((flags & 1) != 0) operator_delete_sized(this, 8);
@@ -4234,7 +4234,7 @@ IProcedure* BSTDerivedCreator::Create_BGSProcedurePatrol() {
 
 // sub_14047d300  name: BSTDerivedCreator<BGSProcedurePursue,IProcedure>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<BGSProcedurePursue,IProcedure>::`scalar deleting destructor', vtable sim 0.73)
 // Scalar deleting dtor for IBSTCreator<IProcedure>: set vptr, optionally free (size 8), return this.
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedurePursue(char flags /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedurePursue(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14047d300);
     *(void**)this = IBSTCreator_IProcedure_vftable;
     if ((flags & 1) != 0)
@@ -4262,7 +4262,7 @@ void** BSTDerivedCreator::Create_BGSProcedurePursue() {
 
 // sub_140482b50  name: BSTDerivedCreator<BGSProcedureSandbox,IProcedure>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<BGSProcedureSandbox,IProcedure>::`scalar deleting destructor', vtable sim 0.73)
 // sub_140482b50: IBSTCreator<IProcedure> scalar deleting dtor (set vtable, optional free of 8-byte object, return this).
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureSandbox(char flags /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureSandbox(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140482b50);
     *(void**)this = IBSTCreator_IProcedure_vftable;
     if ((flags & 1) != 0)
@@ -4292,7 +4292,7 @@ IProcedure* BSTDerivedCreator::Create_BGSProcedureSandbox() {
 
 // sub_140483640  name: BSTDerivedCreator<BGSProcedureSay,IProcedure>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<BGSProcedureSay,IProcedure>::`scalar deleting destructor', vtable sim 0.73)
 // IBSTCreator<IProcedure> scalar deleting dtor: set vptr; if (flags & 1) free(this, 8); return this.
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureSay(unsigned char flags) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureSay(unsigned int flags) {
     SKD_FN(140483640);
     *(void**)this = IBSTCreator_IProcedure_vftable;
     if (flags & 1)
@@ -4320,7 +4320,7 @@ void** BSTDerivedCreator::Create_BGSProcedureSay() {
 
 // sub_140485290  name: BSTDerivedCreator<BGSProcedureShout,IProcedure>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<IProcedure>; the LE vtable of the class has the same number of slots and this function there; 97 of 97 other sourced functions in this slot have the name)
 // IBSTCreator<IProcedure> scalar deleting dtor: set vptr, optional sized delete (size 8), return this.
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureShout(char flags /* src: GUESS (high) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureShout(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(140485290);
     *((void**)this) = IBSTCreator_IProcedure_vftable;
     if ((flags & 1) != 0)
@@ -4349,7 +4349,7 @@ void** BSTDerivedCreator::CreateImpl_BGSProcedureShout() {
 }
 
 // sub_140487b70  name: BSTDerivedCreator<BGSProcedureSit,IProcedure>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<BGSProcedureSit,IProcedure>::`scalar deleting destructor', vtable sim 0.73)
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureSit(char deleteFlag /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureSit(unsigned int deleteFlag /* src: GUESS (medium) */) {
     SKD_FN(140487b70);
     *(void**)this = IBSTCreator_IProcedure_vftable;
     // bit 0 requests freeing the object itself
@@ -4360,7 +4360,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureSit(char deleteFl
 
 // sub_140487ba0  name: BSTDerivedCreator<BGSProcedureSleep,IProcedure>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<BGSProcedureSleep,IProcedure>::`scalar deleting destructor', vtable sim 0.73)
 // sub_140487ba0: IBSTCreator<IProcedure> scalar deleting dtor (set vptr; if (flags&1) free(this, 8); return this)
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureSleep(char flags /* src: GUESS (high) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureSleep(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(140487ba0);
     *((void**)this) = IBSTCreator_IProcedure_vftable;
     if (flags & 1)
@@ -4405,7 +4405,7 @@ void** BSTDerivedCreator::Create_BGSProcedureSleep() {
 }
 
 // sub_140489f70  name: BSTDerivedCreator<BGSProcedureTravel,IProcedure>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<BGSProcedureTravel,IProcedure>::`scalar deleting destructor', vtable sim 0.73)
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureTravel(char flags /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureTravel(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140489f70);
     *((void**)this) = IBSTCreator_IProcedure_vftable;
     if ((flags & 1) != 0)
@@ -4429,7 +4429,7 @@ void** BSTDerivedCreator::Create_BGSProcedureTravel() {
 
 // sub_14048ebc0  name: BSTDerivedCreator<BGSProcedureUseIdleMarker,IProcedure>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<BGSProcedureUseIdleMarker,IProcedure>::`scalar deleting destructor', vtable sim 0.73)
 // sub_14048ebc0: scalar deleting dtor for IBSTCreator<IProcedure> (vtable store, optional sized free, returns this)
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureUseIdleMarker(char flags /* src: GUESS (high) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureUseIdleMarker(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(14048ebc0);
     *(void**)this = IBSTCreator_IProcedure_vftable;
     // bit 0 of flags requests freeing the object (8 bytes, sized delete)
@@ -4458,7 +4458,7 @@ IProcedure* BSTDerivedCreator::Create_BGSProcedureUseIdleMarker() {
 
 // sub_140490fb0  name: BSTDerivedCreator<BGSProcedureUseMagic,IProcedure>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<BGSProcedureUseMagic,IProcedure>::`scalar deleting destructor', vtable sim 0.73)
 // sub_140490fb0: scalar deleting dtor for IBSTCreator<IProcedure>; sets vptr, optionally frees (size 8), returns this.
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureUseMagic(char flags /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureUseMagic(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140490fb0);
     *((void**)this) = IBSTCreator_IProcedure_vftable;
     // bit 0 requests the delete path, which frees the 8-byte object
@@ -4487,7 +4487,7 @@ void** BSTDerivedCreator::Create_BGSProcedureUseMagic() {
 }
 
 // sub_1404941c0  name: BSTDerivedCreator<BGSProcedureUseWeapon,IProcedure>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<BGSProcedureUseWeapon,IProcedure>::`scalar deleting destructor', vtable sim 0.73)
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureUseWeapon(char flags /* src: GUESS (high) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureUseWeapon(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(1404941c0);
     *((void**)this) = IBSTCreator_IProcedure_vftable;
     if ((flags & 1) != 0)
@@ -4516,7 +4516,7 @@ IProcedure* BSTDerivedCreator::Create_BGSProcedureUseWeapon() {
 }
 
 // sub_1404948e0  name: BSTDerivedCreator<BGSProcedureWait,IProcedure>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<BGSProcedureWait,IProcedure>::`scalar deleting destructor', vtable sim 0.73)
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureWait(char flags /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureWait(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1404948e0);
     // Install this class's vtable before the optional delete.
     *(void**)this = IBSTCreator_IProcedure_vftable;
@@ -4541,7 +4541,7 @@ void** BSTDerivedCreator::Create_BGSProcedureWait() {
 
 // sub_140496140  name: BSTDerivedCreator<BGSProcedureWander,IProcedure>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<BGSProcedureWander,IProcedure>::`scalar deleting destructor', vtable sim 0.73)
 // sub_140496140: scalar deleting dtor for IBSTCreator<IProcedure> (sets vptr, frees if flag bit 0)
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureWander(char flags /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureWander(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140496140);
     // Reset the vptr to this class's vtable before the optional free.
     *(void**)this = IBSTCreator_IProcedure_vftable;
@@ -4581,7 +4581,7 @@ BSPathingCell* BSTDerivedCreator::Create_PathingCell() {
 
 // sub_1404dfee0  name: BSTDerivedCreator<PathingCell,BSPathingCell>::`scalar deleting destructor'  // src: LE_MAP (??_G?$BSTDerivedCreator@VPathingCell@@VBSPathingCell@@@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$BSTDerivedCreator@VPathingCell@@VBSPathingCell@@)
 // sub_1404dfee0: IBSTCreator<BSPathingCell> scalar deleting dtor (vtable store, optional free of 8-byte object)
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_PathingCell(char flags /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_PathingCell(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1404dfee0);
     // Reset the vtable pointer first; bit 0 of flags requests freeing the 8-byte object.
     *(void**)this = IBSTCreator_BSPathingCell_vftable;
@@ -4616,7 +4616,7 @@ BSPathingDoor* BSTDerivedCreator::CreateImpl_PathingDoor() {
 
 // sub_1404e0cc0  name: BSTDerivedCreator<PathingDoor,BSPathingDoor>::`scalar deleting destructor'  // src: LE_MAP (??_G?$BSTDerivedCreator@VPathingDoor@@VBSPathingDoor@@@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$BSTDerivedCreator@VPathingDoor@@VBSPathingDoor@@)
 // sub_1404e0cc0: IBSTCreator<BSPathingDoor> ctor (set vptr); if (flags & 1) free(this, 8); return this
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_PathingDoor(char flags /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_PathingDoor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1404e0cc0);
     *((void**)this) = IBSTCreator_BSPathingDoor_vftable;  // store vtable pointer
     if ((flags & 1) != 0)  // bit 0: free the object after construction
@@ -4648,7 +4648,7 @@ BSPathingLockData* BSTDerivedCreator::Create_PathingLockData() {
 }
 
 // sub_1404e23a0  name: BSTDerivedCreator<PathingLockData,BSPathingLockData>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<PathingLockData,BSPathingLockData>::`scalar deleting destructor', vtable sim 0.73)
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_PathingLockData(char flags /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_PathingLockData(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1404e23a0);
     *((void**)this) = IBSTCreator_BSPathingLockData_vftable;
     if ((flags & 1) != 0)
@@ -4677,7 +4677,7 @@ BSPathingRequest* BSTDerivedCreator::Create_PathingRequest() {
 
 // sub_1404e31a0  name: BSTDerivedCreator<PathingRequest,BSPathingRequest>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<PathingRequest,BSPathingRequest>::`scalar deleting destructor', vtable sim 0.73)
 // Scalar deleting destructor for IBSTCreator<BSPathingRequest>: sets vtable, frees with size 8 if flag bit 0 set.
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_PathingRequest(char flags /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_PathingRequest(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1404e31a0);
     *(void**)this = IBSTCreator_BSPathingRequest_vftable;
     if ((flags & 1) != 0)
@@ -4714,7 +4714,7 @@ BSPathingRequest* BSTDerivedCreator::CreateImpl_PathingRequestClosePoint() {
 
 // sub_1404f2180  name: BSTDerivedCreator<PathingRequestClosePoint,BSPathingRequest>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<PathingRequestClosePoint,BSPathingRequest>::`scalar deleting destructor', vtable sim 0.73)
 // Scalar deleting dtor for IBSTCreator<BSPathingRequest>: set vtable, optionally free (size 8), return this.
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_PathingRequestClosePoint(char flags /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_PathingRequestClosePoint(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1404f2180);
     *((void**)this) = IBSTCreator_BSPathingRequest_vftable;
     if ((flags & 1) != 0)
@@ -4731,7 +4731,7 @@ BSPathingRequest* BSTDerivedCreator::CreateImpl_PathingRequestClosestGoal() {
 
 // sub_1404f26d0  name: BSTDerivedCreator<PathingRequestClosestGoal,BSPathingRequest>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<PathingRequestClosestGoal,BSPathingRequest>::`scalar deleting destructor', vtable sim 0.73)
 // sub_1404f26d0: IBSTCreator<BSPathingRequest> scalar deleting dtor (set vptr; if flags&1 free(this,8); return this)
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_PathingRequestClosestGoal(char flags) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_PathingRequestClosestGoal(unsigned int flags) {
     SKD_FN(1404f26d0);
     *(void**)this = IBSTCreator_BSPathingRequest_vftable;
     if (flags & 1)
@@ -4777,7 +4777,7 @@ BSPathingRequest* BSTDerivedCreator::CreateImpl_PathingRequestCover() {
 
 // sub_1404f4100  name: BSTDerivedCreator<PathingRequestCover,BSPathingRequest>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<PathingRequestCover,BSPathingRequest>::`scalar deleting destructor', vtable sim 0.73)
 // sub_1404f4100: IBSTCreator<BSPathingRequest> scalar deleting dtor (set vtable, optional delete of 8-byte object, return this)
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_PathingRequestCover(char flags /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_PathingRequestCover(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1404f4100);
     *(void**)this = IBSTCreator_BSPathingRequest_vftable;
     if ((flags & 1) != 0)
@@ -4808,7 +4808,7 @@ BSPathingRequest* BSTDerivedCreator::Create_PathingRequestFlee() {
 
 // sub_1404f4dc0  name: BSTDerivedCreator<PathingRequestFlee,BSPathingRequest>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<PathingRequestFlee,BSPathingRequest>::`scalar deleting destructor', vtable sim 0.73)
 // Scalar deleting dtor for IBSTCreator<BSPathingRequest>: set vptr, conditionally free (this, 8).
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_PathingRequestFlee(char flags /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_PathingRequestFlee(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1404f4dc0);
     *(void**)this = IBSTCreator_BSPathingRequest_vftable;
     if (flags & 1)
@@ -4847,7 +4847,7 @@ BSPathingRequest* BSTDerivedCreator::Create_PathingRequestFly() {
 
 // sub_1404f5170  name: BSTDerivedCreator<PathingRequestFly,BSPathingRequest>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<PathingRequestFly,BSPathingRequest>::`scalar deleting destructor', vtable sim 0.73)
 // sub_1404f5170: IBSTCreator<BSPathingRequest> vtable init; conditional free (size 8) on bit 0 of flag.
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_PathingRequestFly(char flags /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_PathingRequestFly(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1404f5170);
     *((void**)this) = IBSTCreator_BSPathingRequest_vftable;
     // bit 0 of flags requests freeing the object (8 bytes)
@@ -4889,7 +4889,7 @@ BSPathingRequest* BSTDerivedCreator::CreateImpl_PathingRequestFlyAction() {
 
 // sub_1404f57f0  name: BSTDerivedCreator<PathingRequestFlyAction,BSPathingRequest>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<PathingRequestFlyAction,BSPathingRequest>::`scalar deleting destructor', vtable sim 0.73)
 // sub_1404f57f0: IBSTCreator<BSPathingRequest> scalar deleting dtor (vptr store, optional free with size 8).
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_PathingRequestFlyAction(char flags /* src: GUESS (high) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_PathingRequestFlyAction(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(1404f57f0);
     *(void**)this = IBSTCreator_BSPathingRequest_vftable;
     if (flags & 1)
@@ -4905,7 +4905,7 @@ BSPathingRequest* BSTDerivedCreator::CreateImpl_PathingRequestFlyHover() {
 }
 
 // sub_1404f6000  name: BSTDerivedCreator<PathingRequestFlyHover,BSPathingRequest>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<PathingRequestFlyHover,BSPathingRequest>::`scalar deleting destructor', vtable sim 0.73)
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_PathingRequestFlyHover(char flags /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_PathingRequestFlyHover(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1404f6000);
     *((void**)this) = IBSTCreator_BSPathingRequest_vftable;
     // bit 0 requests freeing the object (deleting variant)
@@ -4938,7 +4938,7 @@ BSPathingRequest* BSTDerivedCreator::CreateImpl_PathingRequestFlyLand() {
 
 // sub_1404f6c40  name: BSTDerivedCreator<PathingRequestFlyLand,BSPathingRequest>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<PathingRequestFlyLand,BSPathingRequest>::`scalar deleting destructor', vtable sim 0.73)
 // deleting destructor of IBSTCreator<BSPathingRequest>: set vptr, optionally free 8 bytes, return this
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_PathingRequestFlyLand(char flags) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_PathingRequestFlyLand(unsigned int flags) {
     SKD_FN(1404f6c40);
     *(void**)this = IBSTCreator_BSPathingRequest_vftable;
     // flags bit 0 is the "free storage" flag of a deleting destructor
@@ -5000,7 +5000,7 @@ BSPathingRequest* BSTDerivedCreator::Create_PathingRequestFlyTakeOff() {
 
 // sub_1404f77c0  name: BSTDerivedCreator<PathingRequestFlyTakeOff,BSPathingRequest>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<PathingRequestFlyTakeOff,BSPathingRequest>::`scalar deleting destructor', vtable sim 0.73)
 // sub_1404f77c0: IBSTCreator<BSPathingRequest> scalar deleting dtor (vftable store, conditional free of 8 bytes)
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_PathingRequestFlyTakeOff(char deleteFlags /* src: GUESS (high) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_PathingRequestFlyTakeOff(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(1404f77c0);
     // Store the vftable pointer first, as in any dtor.
     *(void**)this = IBSTCreator_BSPathingRequest_vftable;
@@ -5033,7 +5033,7 @@ BSPathingRequest* BSTDerivedCreator::Create_PathingRequestHide() {
 
 // sub_1404f7ac0  name: BSTDerivedCreator<PathingRequestHide,BSPathingRequest>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<PathingRequestHide,BSPathingRequest>::`scalar deleting destructor', vtable sim 0.73)
 // sub_1404f7ac0: IBSTCreator<BSPathingRequest> scalar deleting dtor (set vptr, optional free of size 8, return this)
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_PathingRequestHide(char flags /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_PathingRequestHide(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1404f7ac0);
     // Reset the vtable pointer to this class's vtable before any free.
     *(char**)this = IBSTCreator_BSPathingRequest_vftable;
@@ -5072,7 +5072,7 @@ BSPathingRequest* BSTDerivedCreator::CreateImpl_PathingRequestLOS() {
 
 // sub_1404f7f60  name: BSTDerivedCreator<PathingRequestLOS,BSPathingRequest>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<PathingRequestLOS,BSPathingRequest>::`scalar deleting destructor', vtable sim 0.73)
 // sub_1404f7f60: IBSTCreator<BSPathingRequest> scalar deleting dtor (vptr store, optional sized delete of 8 bytes)
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_PathingRequestLOS(unsigned char flags) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_PathingRequestLOS(unsigned int flags) {
     SKD_FN(1404f7f60);
     *(char**)this = IBSTCreator_BSPathingRequest_vftable;
     // bit 0 of flags requests freeing the 8-byte object after the vptr store
@@ -5105,7 +5105,7 @@ BSPathingRequest* BSTDerivedCreator::Create_PathingRequestOptimalLocation() {
 
 // sub_1404f8ab0  name: BSTDerivedCreator<PathingRequestOptimalLocation,BSPathingRequest>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<PathingRequestOptimalLocation,BSPathingRequest>::`scalar deleting destructor', vtable sim 0.73)
 // sub_1404f8ab0: scalar deleting dtor for IBSTCreator<BSPathingRequest> (vptr set; if (flags&1) free(this,8); return this)
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_PathingRequestOptimalLocation(char flags /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_PathingRequestOptimalLocation(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1404f8ab0);
     *(void**)this = IBSTCreator_BSPathingRequest_vftable;
     if (flags & 1)
@@ -5136,7 +5136,7 @@ BSPathingRequest* BSTDerivedCreator::Create_PathingRequestRotate() {
 
 // sub_1404f8f00  name: BSTDerivedCreator<PathingRequestRotate,BSPathingRequest>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<PathingRequestRotate,BSPathingRequest>::`scalar deleting destructor', vtable sim 0.73)
 // sub_1404f8f00: IBSTCreator<BSPathingRequest> scalar deleting dtor (sets vtable; if flag&1, free(this, 8); returns this)
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_PathingRequestRotate(char flags /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_PathingRequestRotate(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1404f8f00);
     *((void**)this) = IBSTCreator_BSPathingRequest_vftable;
     // bit 0 requests freeing the object after the vtable is reset
@@ -5162,7 +5162,7 @@ BSPathingRequest* BSTDerivedCreator::Create_PathingRequestSafeStraightLine() {
 }
 
 // sub_1404f91e0  name: BSTDerivedCreator<PathingRequestSafeStraightLine,BSPathingRequest>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<PathingRequestSafeStraightLine,BSPathingRequest>::`scalar deleting destructor', vtable sim 0.73)
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_PathingRequestSafeStraightLine(char flags /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_PathingRequestSafeStraightLine(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1404f91e0);
     *((void**)this) = IBSTCreator_BSPathingRequest_vftable;
     // bit 0 of flags requests the free path
@@ -5194,7 +5194,7 @@ BSPathingRequest* BSTDerivedCreator::Create_PathingRequestStopMoving() {
 
 // sub_1404f9560  name: BSTDerivedCreator<PathingRequestStopMoving,BSPathingRequest>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<PathingRequestStopMoving,BSPathingRequest>::`scalar deleting destructor', vtable sim 0.73)
 // sub_1404f9560: IBSTCreator<BSPathingRequest> scalar deleting dtor (vtbl store; if (flags&1) free)
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_PathingRequestStopMoving(char flags /* src: GUESS (high) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_PathingRequestStopMoving(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(1404f9560);
     // reset the vtable pointer to this creator's vtbl
     *(void**)this = IBSTCreator_BSPathingRequest_vftable;
@@ -5236,7 +5236,7 @@ RefrInteraction* BSTDerivedCreator::CreateImpl_MountInteraction() {
 }
 
 // sub_14073c8e0  name: BSTDerivedCreator<MountInteraction,RefrInteraction>::`scalar deleting destructor'  // src: LE_MAP (??_G?$BSTDerivedCreator@VMountInteraction@@VRefrInteraction@@@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$BSTDerivedCreator@VMountInteraction@@VRefrInteraction@@)
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_MountInteraction(char deleteFlags /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_MountInteraction(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(14073c8e0);
     *(void**)this = IBSTCreator_RefrInteraction_vftable;
     if (deleteFlags & 1)
@@ -5265,7 +5265,7 @@ IMovementParameters* BSTDerivedCreator::Create_MovementParameters() {
 
 // sub_14078fa30  name: BSTDerivedCreator<MovementParameters,IMovementParameters>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<MovementParameters,IMovementParameters>::`scalar deleting destructor', vtable sim 0.73)
 // IBSTCreator<IMovementParameters> scalar deleting dtor (vftable store; delete(this,8) if flags&1)
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_MovementParameters(unsigned char flags /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_MovementParameters(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14078fa30);
     // store the IBSTCreator vftable into the object
     *(void**)this = IBSTCreator_IMovementParameters_vftable;
@@ -5297,7 +5297,7 @@ IMovementParameters* BSTDerivedCreator::Create_MovementParametersFixed() {
 
 // sub_14078fba0  name: BSTDerivedCreator<MovementParametersFixed,IMovementParameters>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<MovementParametersFixed,IMovementParameters>::`scalar deleting destructor', vtable sim 0.73)
 // sub_14078fba0: IBSTCreator<IMovementParameters> scalar deleting dtor (vptr store, optional free, return this)
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_MovementParametersFixed(char deleteFlag /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_MovementParametersFixed(unsigned int deleteFlag /* src: GUESS (medium) */) {
     SKD_FN(14078fba0);
     *((void**)this) = IBSTCreator_IMovementParameters_vftable;
     if ((deleteFlag & 1) != 0)
@@ -5342,7 +5342,7 @@ MovementAgent* BSTDerivedCreator::CreateImpl_MovementHandlerAgentDirectControl()
 
 // sub_1407a2840  name: BSTDerivedCreator<MovementHandlerAgentDirectControl,MovementAgent>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<MovementHandlerAgentDirectControl,MovementAgent>::`scalar deleting destructor', vtable sim 0.73)
 // Scalar deleting destructor for IBSTCreator<MovementAgent>: set vptr, optionally free (size 8).
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_MovementHandlerAgentDirectControl(char freeFlags /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_MovementHandlerAgentDirectControl(unsigned int freeFlags /* src: GUESS (medium) */) {
     SKD_FN(1407a2840);
     *(void**)this = IBSTCreator_MovementAgent_vftable;
     if (freeFlags & 1)
@@ -5380,7 +5380,7 @@ MovementAgent* BSTDerivedCreator::CreateImpl_MovementHandlerAgentPlayerControls(
 
 // sub_1407a3ab0  name: BSTDerivedCreator<MovementHandlerAgentPlayerControls,MovementAgent>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<MovementHandlerAgentPlayerControls,MovementAgent>::`scalar deleting destructor', vtable sim 0.73)
 // sub_1407a3ab0: MovementAgent-style IBSTCreator scalar deleting dtor (vtable store, conditional free of 8-byte object)
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_MovementHandlerAgentPlayerControls(char freeFlags /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_MovementHandlerAgentPlayerControls(unsigned int freeFlags /* src: GUESS (medium) */) {
     SKD_FN(1407a3ab0);
     *(char**)this = IBSTCreator_MovementAgent_vftable;
     if ((freeFlags & 1) != 0)
@@ -5410,7 +5410,7 @@ MovementAgent* BSTDerivedCreator::CreateImpl_MovementHandlerAgentPlayerControlsA
 
 // sub_1407a55c0  name: BSTDerivedCreator<MovementHandlerAgentPlayerControlsActionTrigger,MovementAgent>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<MovementHandlerAgentPlayerControlsActionTrigger,MovementAgent>::`scalar deleting destructor', vtable sim 0.73)
 // sub_1407a55c0: IBSTCreator<MovementAgent> scalar deleting dtor (set vptr; if flag&1, free(this, 8)); returns this
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_MovementHandlerAgentPlayerControlsActionTrigger(char flags /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_MovementHandlerAgentPlayerControlsActionTrigger(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1407a55c0);
     *(void**)this = IBSTCreator_MovementAgent_vftable;
     // bit 0 requests freeing the 8-byte object
@@ -5447,7 +5447,7 @@ MovementAgent* BSTDerivedCreator::CreateImpl_MovementHandlerAgentSprintActionTri
 
 // sub_1407a59b0  name: BSTDerivedCreator<MovementHandlerAgentSprintActionTrigger,MovementAgent>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<MovementHandlerAgentSprintActionTrigger,MovementAgent>::`scalar deleting destructor', vtable sim 0.73)
 // sub_1407a59b0: IBSTCreator<MovementAgent> scalar deleting dtor (sets vtable, conditional free).
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_MovementHandlerAgentSprintActionTrigger(char flags /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_MovementHandlerAgentSprintActionTrigger(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1407a59b0);
     *((void**)this) = IBSTCreator_MovementAgent_vftable;
     // bit 0 of flags is the scalar-deleting "free this object" bit
@@ -5478,7 +5478,7 @@ void** BSTDerivedCreator::CreateImpl_MovementHandlerAgentStairsHelper() {
 
 // sub_1407a6550  name: BSTDerivedCreator<MovementHandlerAgentStairsHelper,MovementAgent>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<MovementHandlerAgentStairsHelper,MovementAgent>::`scalar deleting destructor', vtable sim 0.73)
 // sub_1407a6550: MovementAgent-style IBSTCreator scalar deleting dtor (vtable store, conditional free with size 8, returns this)
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_MovementHandlerAgentStairsHelper(char flags /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_MovementHandlerAgentStairsHelper(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1407a6550);
     *((void**)this) = IBSTCreator_MovementAgent_vftable;
     // bit 0 of flags requests freeing the object (deleting-destructor behaviour)
@@ -5505,7 +5505,7 @@ MovementMessage* BSTDerivedCreator::Create_MovementMessageActorCollision() {
 
 // sub_1407a69f0  name: BSTDerivedCreator<MovementMessageActorCollision,MovementMessage>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<MovementMessageActorCollision,MovementMessage>::`scalar deleting destructor', vtable sim 0.73)
 // IBSTCreator<MovementMessage> scalar deleting dtor: set vtable, conditionally free (size 8), return this
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_MovementMessageActorCollision(char flags) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_MovementMessageActorCollision(unsigned int flags) {
     SKD_FN(1407a69f0);
     *(void**)this = IBSTCreator_MovementMessage_vftable;
     // bit 0 of flags is the "delete this" request from the deleting-dtor caller
@@ -5516,7 +5516,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_MovementMessageActorCollision
 
 // sub_1407a71f0  name: BSTDerivedCreator<MovementMessageMovementTypeChange,MovementMessage>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<MovementMessage>; the LE vtable of the class has the same number of slots and this function there; 50 of 50 other sourced functions in this slot have the name)
 // sub_1407a71f0: IBSTCreator<MovementMessage> scalar deleting dtor (set vptr; optional free of size 8)
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_MovementMessageMovementTypeChange(char flags /* src: GUESS (high) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_MovementMessageMovementTypeChange(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(1407a71f0);
     *(void**)this = IBSTCreator_MovementMessage_vftable;
     if (flags & 1) operator_delete_sized(this, 8u);
@@ -5554,7 +5554,7 @@ MovementAgent* BSTDerivedCreator::CreateImpl_MovementPlannerAgentDirectControl()
 }
 
 // sub_1407a76f0  name: BSTDerivedCreator<MovementPlannerAgentDirectControl,MovementAgent>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<MovementPlannerAgentDirectControl,MovementAgent>::`scalar deleting destructor', vtable sim 0.73)
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_MovementPlannerAgentDirectControl(char flags /* src: GUESS (high) (bit 0 tests the delete-this flag) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_MovementPlannerAgentDirectControl(unsigned int flags /* src: GUESS (high) (bit 0 tests the delete-this flag) */) {
     SKD_FN(1407a76f0);
     *(void**)this = IBSTCreator_MovementAgent_vftable;
     if ((flags & 1) != 0)
@@ -5585,7 +5585,7 @@ MovementAgent* BSTDerivedCreator::CreateImpl_MovementPlannerAgentHorseControls()
 }
 
 // sub_1407a7e30  name: BSTDerivedCreator<MovementPlannerAgentHorseControls,MovementAgent>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<MovementAgent>; the LE vtable of the class has the same number of slots and this function there; 51 of 51 other sourced functions in this slot have the name)
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_MovementPlannerAgentHorseControls(char flags /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_MovementPlannerAgentHorseControls(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1407a7e30);
     // Install this class's vtable first.
     *(void**)this = IBSTCreator_MovementAgent_vftable;
@@ -5624,7 +5624,7 @@ MovementAgent* BSTDerivedCreator::CreateImpl_MovementPlannerAgentKeepOffset() {
 }
 
 // sub_1407a83a0  name: BSTDerivedCreator<MovementPlannerAgentKeepOffset,MovementAgent>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<MovementAgent>; the LE vtable of the class has the same number of slots and this function there; 51 of 51 other sourced functions in this slot have the name)
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_MovementPlannerAgentKeepOffset(char flags /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_MovementPlannerAgentKeepOffset(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1407a83a0);
     // Reset the vtable pointer to this class's vtable.
     *(void**)this = IBSTCreator_MovementAgent_vftable;
@@ -5652,7 +5652,7 @@ MovementAgent* BSTDerivedCreator::CreateImpl_MovementPlannerAgentWarp() {
 }
 
 // sub_1407a8f00  name: BSTDerivedCreator<MovementPlannerAgentWarp,MovementAgent>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<MovementPlannerAgentWarp,MovementAgent>::`scalar deleting destructor', vtable sim 0.73)
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_MovementPlannerAgentWarp(char deleteFlags /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_MovementPlannerAgentWarp(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(1407a8f00);
     *((void**)this) = IBSTCreator_MovementAgent_vftable;
     if ((deleteFlags & 1) != 0)
@@ -5685,7 +5685,7 @@ MovementAgent* BSTDerivedCreator::CreateImpl_MovementTweenerAgentAnimationDriven
 
 // sub_1407aaa50  name: BSTDerivedCreator<MovementTweenerAgentAnimationDriven,MovementAgent>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<MovementAgent>; the LE vtable of the class has the same number of slots and this function there; 51 of 51 other sourced functions in this slot have the name)
 // sub_1407aaa50: scalar deleting dtor for IBSTCreator<MovementAgent> (sets vptr, frees 8-byte object if flag bit 0)
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_MovementTweenerAgentAnimationDriven(char flags /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_MovementTweenerAgentAnimationDriven(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1407aaa50);
     *((void**)this) = IBSTCreator_MovementAgent_vftable;
     if ((flags & 1) != 0)
@@ -5723,7 +5723,7 @@ MovementAgent* BSTDerivedCreator::CreateImpl_MovementTweenerAgentNodeFollower() 
 
 // sub_1407ab350  name: BSTDerivedCreator<MovementTweenerAgentNodeFollower,MovementAgent>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<MovementTweenerAgentNodeFollower,MovementAgent>::`scalar deleting destructor', vtable sim 0.73)
 // sub_1407ab350: IBSTCreator<MovementAgent> scalar deleting dtor (set vtable; if (flags&1) free(this,8); return this)
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_MovementTweenerAgentNodeFollower(char flags /* src: GUESS (high) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_MovementTweenerAgentNodeFollower(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(1407ab350);
     *(char**)this = IBSTCreator_MovementAgent_vftable;
     // bit 0 set: free the object (size 8), as in a scalar deleting destructor
@@ -5734,7 +5734,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_MovementTweenerAgentNodeFollo
 
 // sub_1407d2560  name: BSTDerivedCreator<ActionActivateDoneHandler,IHandlerFunctor<Actor,BSFixedStringCI> >::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI> >; the LE vtable of the class has the same number of slots and this function there; 6 of 6 other sourced functions in this slot have the name)
 // sub_1407d2560: IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI>> scalar deleting dtor
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_ActionActivateDoneHandler(char flags) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_ActionActivateDoneHandler(unsigned int flags) {
     SKD_FN(1407d2560);
     *((void**)this) = IBSTCreator_IHandlerFunctor_Actor_BSFixedStringCI_vftable;
     // bit 0 set: free the object, size 8
@@ -5745,7 +5745,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_ActionActivateDoneHandler(cha
 
 // sub_1407d2590  name: BSTDerivedCreator<AddRagdollHandler,IHandlerFunctor<Actor,BSFixedStringCI> >::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI> >; the LE vtable of the class has the same number of slots and this function there; 6 of 6 other sourced functions in this slot have the name)
 // sub_1407d2590: scalar deleting dtor for IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI>>; sets vftable, frees if bit0 of flag set
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_AddRagdollHandler(char flags /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_AddRagdollHandler(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1407d2590);
     *((void**)this) = IBSTCreator_IHandlerFunctor_Actor_BSFixedStringCI_vftable;
     if (flags & 1)
@@ -5755,7 +5755,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_AddRagdollHandler(char flags 
 
 // sub_1407d25c0  name: BSTDerivedCreator<AllowRotationHandler,IHandlerFunctor<Actor,BSFixedStringCI> >::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI> >; the LE vtable of the class has the same number of slots and this function there; 6 of 6 other sourced functions in this slot have the name)
 // sub_1407d25c0: IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI>> scalar deleting dtor (vptr set, optional free, returns this)
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_AllowRotationHandler(char flags /* src: GUESS (low) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_AllowRotationHandler(unsigned int flags /* src: GUESS (low) */) {
     SKD_FN(1407d25c0);
     // Reset the vtable pointer to this class's vtable before any optional free.
     *((void**)this) = IBSTCreator_IHandlerFunctor_Actor_BSFixedStringCI_vftable;
@@ -5766,7 +5766,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_AllowRotationHandler(char fla
 
 // sub_1407d25f0  name: BSTDerivedCreator<AnimatedCameraDeltaStartHandler,IHandlerFunctor<Actor,BSFixedStringCI> >::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI> >; the LE vtable of the class has the same number of slots and this function there; 6 of 6 other sourced functions in this slot have the name)
 // sub_1407d25f0: IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI>> scalar deleting dtor (vptr store, optional free of size 8, return this)
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_AnimatedCameraDeltaStartHandler(char flags /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_AnimatedCameraDeltaStartHandler(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1407d25f0);
     // store the creator vtable pointer into the object's first slot
     *((void**)this) = IBSTCreator_IHandlerFunctor_Actor_BSFixedStringCI_vftable;
@@ -5778,7 +5778,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_AnimatedCameraDeltaStartHandl
 
 // sub_1407d2620  name: BSTDerivedCreator<AnimatedCameraEndHandler,IHandlerFunctor<Actor,BSFixedStringCI> >::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI> >; the LE vtable of the class has the same number of slots and this function there; 6 of 6 other sourced functions in this slot have the name)
 // Scalar deleting dtor: set vtable to IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI>>; if (flags&1) free(this,8); return this.
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_AnimatedCameraEndHandler(char flags /* src: GUESS (high) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_AnimatedCameraEndHandler(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(1407d2620);
     // Install this class's vtable pointer as the first qword of the object.
     *((void**)this) = IBSTCreator_IHandlerFunctor_Actor_BSFixedStringCI_vftable;
@@ -5790,7 +5790,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_AnimatedCameraEndHandler(char
 
 // sub_1407d2650  name: BSTDerivedCreator<AnimatedCameraStartHandler,IHandlerFunctor<Actor,BSFixedStringCI> >::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI> >; the LE vtable of the class has the same number of slots and this function there; 6 of 6 other sourced functions in this slot have the name)
 // IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI>> scalar deleting dtor
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_AnimatedCameraStartHandler(char flags) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_AnimatedCameraStartHandler(unsigned int flags) {
     SKD_FN(1407d2650);
     *(void**)this = IBSTCreator_IHandlerFunctor_Actor_BSFixedStringCI_vftable;
     // Bit 0 of flags requests the delete: free the 8-byte object.
@@ -5801,7 +5801,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_AnimatedCameraStartHandler(ch
 
 // sub_1407d2680  name: BSTDerivedCreator<AnimationDrivenHandler,IHandlerFunctor<Actor,BSFixedStringCI> >::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI> >; the LE vtable of the class has the same number of slots and this function there; 6 of 6 other sourced functions in this slot have the name)
 // sub_1407d2680: scalar deleting dtor for IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI>>; sets vtable, frees if flag bit0 set, returns this
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_AnimationDrivenHandler(char flags /* src: GUESS (high) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_AnimationDrivenHandler(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(1407d2680);
     *(char**)this = IBSTCreator_IHandlerFunctor_Actor_BSFixedStringCI_vftable;
     if ((flags & 1) != 0)
@@ -5811,7 +5811,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_AnimationDrivenHandler(char f
 
 // sub_1407d26b0  name: BSTDerivedCreator<AnimationObjectDrawHandler,IHandlerFunctor<Actor,BSFixedStringCI> >::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI> >; the LE vtable of the class has the same number of slots and this function there; 6 of 6 other sourced functions in this slot have the name)
 // IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI>> scalar deleting dtor: set vptr, optionally free (size 8).
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_AnimationObjectDrawHandler(char flags /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_AnimationObjectDrawHandler(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1407d26b0);
     // Write the vtable pointer first, as in the base destructor.
     *(void**)this = IBSTCreator_IHandlerFunctor_Actor_BSFixedStringCI_vftable;
@@ -5823,7 +5823,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_AnimationObjectDrawHandler(ch
 
 // sub_1407d26e0  name: BSTDerivedCreator<AnimationObjectLoadHandler,IHandlerFunctor<Actor,BSFixedStringCI> >::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI> >; the LE vtable of the class has the same number of slots and this function there; 6 of 6 other sourced functions in this slot have the name)
 // IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI>> scalar deleting dtor: set vptr; if (flags&1) free(this,8)
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_AnimationObjectLoadHandler(char flags /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_AnimationObjectLoadHandler(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1407d26e0);
     *(void**)this = IBSTCreator_IHandlerFunctor_Actor_BSFixedStringCI_vftable;
     // bit 0 of flags requests freeing the object itself (scalar deleting dtor)
@@ -5834,7 +5834,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_AnimationObjectLoadHandler(ch
 
 // sub_1407d2710  name: BSTDerivedCreator<AnticipateAttackHandler,IHandlerFunctor<Actor,BSFixedStringCI> >::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI> >; the LE vtable of the class has the same number of slots and this function there; 6 of 6 other sourced functions in this slot have the name)
 // sub_1407d2710: IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI>> scalar deleting dtor (vtable store, optional free of 8 bytes).
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_AnticipateAttackHandler(char deleteFlags /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_AnticipateAttackHandler(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(1407d2710);
     // Store the vtable pointer first; bit 0 of the flags decides whether the object is freed.
     *(void**)this = IBSTCreator_IHandlerFunctor_Actor_BSFixedStringCI_vftable;
@@ -5844,7 +5844,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_AnticipateAttackHandler(char 
 }
 
 // sub_1407d2740  name: BSTDerivedCreator<ArrowAttachHandler,IHandlerFunctor<Actor,BSFixedStringCI> >::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI> >; the LE vtable of the class has the same number of slots and this function there; 6 of 6 other sourced functions in this slot have the name)
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_ArrowAttachHandler(char flags /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_ArrowAttachHandler(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1407d2740);
     *((void**)this) = IBSTCreator_IHandlerFunctor_Actor_BSFixedStringCI_vftable;  // installs the vtable pointer
     if ((flags & 1) != 0)  // bit 0: free the object, size 8
@@ -5854,7 +5854,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_ArrowAttachHandler(char flags
 
 // sub_1407d2770  name: BSTDerivedCreator<ArrowDetachHandler,IHandlerFunctor<Actor,BSFixedStringCI> >::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI> >; the LE vtable of the class has the same number of slots and this function there; 6 of 6 other sourced functions in this slot have the name)
 // sub_1407d2770: IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI>> scalar dtor: set vptr, optional free(this,8), return this.
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_ArrowDetachHandler(char flags /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_ArrowDetachHandler(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1407d2770);
     *((void**)this) = IBSTCreator_IHandlerFunctor_Actor_BSFixedStringCI_vftable;
     // Bit 0 of flags requests freeing the object (deleting-destructor path).
@@ -5865,7 +5865,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_ArrowDetachHandler(char flags
 
 // sub_1407d27a0  name: BSTDerivedCreator<ArrowReleaseHandler,IHandlerFunctor<Actor,BSFixedStringCI> >::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI> >; the LE vtable of the class has the same number of slots and this function there; 6 of 6 other sourced functions in this slot have the name)
 // sub_1407d27a0: scalar deleting dtor for IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI>>; sets vptr, frees if a2&1.
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_ArrowReleaseHandler(char deleteFlags /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_ArrowReleaseHandler(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(1407d27a0);
     *((void**)this) = IBSTCreator_IHandlerFunctor_Actor_BSFixedStringCI_vftable;
     if (deleteFlags & 1)
@@ -5875,7 +5875,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_ArrowReleaseHandler(char dele
 
 // sub_1407d27d0  name: BSTDerivedCreator<AttackStopHandler,IHandlerFunctor<Actor,BSFixedStringCI> >::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI> >; the LE vtable of the class has the same number of slots and this function there; 6 of 6 other sourced functions in this slot have the name)
 // Scalar deleting dtor for IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI>> (vtable store, optional free of 8 bytes).
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_AttackStopHandler(char flags /* src: GUESS (high) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_AttackStopHandler(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(1407d27d0);
     *((void**)this) = IBSTCreator_IHandlerFunctor_Actor_BSFixedStringCI_vftable;
     // bit 0 of flags requests the deleting variant: free the 8-byte object
@@ -5886,7 +5886,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_AttackStopHandler(char flags 
 
 // sub_1407d2800  name: BSTDerivedCreator<AttackWinEndHandler,IHandlerFunctor<Actor,BSFixedStringCI> >::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI> >; the LE vtable of the class has the same number of slots and this function there; 6 of 6 other sourced functions in this slot have the name)
 // sub_1407d2800: scalar deleting dtor for IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI>>; frees this (size 8) when flag bit 0 is set, returns this.
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_AttackWinEndHandler(char flags /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_AttackWinEndHandler(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1407d2800);
     // Reset the object's vtable pointer before any free, as the dtor does.
     *((void**)this) = IBSTCreator_IHandlerFunctor_Actor_BSFixedStringCI_vftable;
@@ -5897,7 +5897,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_AttackWinEndHandler(char flag
 
 // sub_1407d2830  name: BSTDerivedCreator<AttackWinStartHandler,IHandlerFunctor<Actor,BSFixedStringCI> >::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI> >; the LE vtable of the class has the same number of slots and this function there; 6 of 6 other sourced functions in this slot have the name)
 // sub_1407d2830: scalar deleting dtor for IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI>>; sets vptr, frees (size 8) if a2&1, returns this.
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_AttackWinStartHandler(char deleteFlags /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_AttackWinStartHandler(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(1407d2830);
     *((void**)this) = IBSTCreator_IHandlerFunctor_Actor_BSFixedStringCI_vftable;
     if ((deleteFlags & 1) != 0)
@@ -5907,7 +5907,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_AttackWinStartHandler(char de
 
 // sub_1407d2860  name: BSTDerivedCreator<BedEnterHandler,IHandlerFunctor<Actor,BSFixedStringCI> >::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI> >; the LE vtable of the class has the same number of slots and this function there; 6 of 6 other sourced functions in this slot have the name)
 // Scalar deleting dtor for IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI>>: set vtable, optional delete(this,8).
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BedEnterHandler(char flags) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BedEnterHandler(unsigned int flags) {
     SKD_FN(1407d2860);
     *((void**)this) = IBSTCreator_IHandlerFunctor_Actor_BSFixedStringCI_vftable;
     if (flags & 1)
@@ -5917,7 +5917,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BedEnterHandler(char flags) {
 
 // sub_1407d2890  name: BSTDerivedCreator<BedFurnitureExitHandler,IHandlerFunctor<Actor,BSFixedStringCI> >::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI> >; the LE vtable of the class has the same number of slots and this function there; 6 of 6 other sourced functions in this slot have the name)
 // sub_1407d2890: IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI>> scalar deleting dtor (sets vtable, frees if flags&1)
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BedFurnitureExitHandler(char flags) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BedFurnitureExitHandler(unsigned int flags) {
     SKD_FN(1407d2890);
     *((void**)this) = IBSTCreator_IHandlerFunctor_Actor_BSFixedStringCI_vftable;
     if (flags & 1)
@@ -5927,7 +5927,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BedFurnitureExitHandler(char 
 
 // sub_1407d28c0  name: BSTDerivedCreator<BowDrawnHandler,IHandlerFunctor<Actor,BSFixedStringCI> >::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI> >; the LE vtable of the class has the same number of slots and this function there; 6 of 6 other sourced functions in this slot have the name)
 // Scalar deleting destructor for IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI>>: set vptr, free (this,8) if bit0 of flag.
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BowDrawnHandler(char flags /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BowDrawnHandler(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1407d28c0);
     *((void**)this) = IBSTCreator_IHandlerFunctor_Actor_BSFixedStringCI_vftable;
     if ((flags & 1) != 0)
@@ -5937,7 +5937,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BowDrawnHandler(char flags /*
 
 // sub_1407d28f0  name: BSTDerivedCreator<BowReleaseHandler,IHandlerFunctor<Actor,BSFixedStringCI> >::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI> >; the LE vtable of the class has the same number of slots and this function there; 6 of 6 other sourced functions in this slot have the name)
 // sub_1407d28f0: scalar deleting dtor for IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI>>; sets vptr, frees if flag bit 0 set.
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BowReleaseHandler(char flags /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BowReleaseHandler(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1407d28f0);
     // Reset the vtable pointer to this class's vtable before freeing.
     *(void**)this = IBSTCreator_IHandlerFunctor_Actor_BSFixedStringCI_vftable;
@@ -5948,7 +5948,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BowReleaseHandler(char flags 
 
 // sub_1407d2920  name: BSTDerivedCreator<BowZoomStartHandler,IHandlerFunctor<Actor,BSFixedStringCI> >::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI> >; the LE vtable of the class has the same number of slots and this function there; 6 of 6 other sourced functions in this slot have the name)
 // sub_1407d2920: IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI>> scalar deleting dtor (vptr store, optional sized free)
-unsigned long long* BSTDerivedCreator::DeletingDtor_BowZoomStartHandler(char flags /* src: GUESS (high) */) {
+unsigned long long* BSTDerivedCreator::DeletingDtor_BowZoomStartHandler(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(1407d2920);
     *(char**)this = IBSTCreator_IHandlerFunctor_Actor_BSFixedStringCI_vftable;
     // bit 0 requests the sized free after the vptr store
@@ -5959,7 +5959,7 @@ unsigned long long* BSTDerivedCreator::DeletingDtor_BowZoomStartHandler(char fla
 
 // sub_1407d2950  name: BSTDerivedCreator<BowZoomStopHandler,IHandlerFunctor<Actor,BSFixedStringCI> >::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI> >; the LE vtable of the class has the same number of slots and this function there; 6 of 6 other sourced functions in this slot have the name)
 // sub_1407d2950: IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI>> scalar deleting dtor (vptr store; free if flags&1)
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BowZoomStopHandler(char flags /* src: GUESS (high) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BowZoomStopHandler(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(1407d2950);
     *(char**)this = IBSTCreator_IHandlerFunctor_Actor_BSFixedStringCI_vftable;
     if ((flags & 1) != 0)
@@ -5969,7 +5969,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BowZoomStopHandler(char flags
 
 // sub_1407d2980  name: BSTDerivedCreator<CameraOverrideStartHandler,IHandlerFunctor<Actor,BSFixedStringCI> >::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI> >; the LE vtable of the class has the same number of slots and this function there; 6 of 6 other sourced functions in this slot have the name)
 // sub_1407d2980: IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI>> scalar deleting dtor (vptr store, optional free of 8-byte object)
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CameraOverrideStartHandler(char deleteFlag /* src: GUESS (high) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CameraOverrideStartHandler(unsigned int deleteFlag /* src: GUESS (high) */) {
     SKD_FN(1407d2980);
     *((void**)this) = IBSTCreator_IHandlerFunctor_Actor_BSFixedStringCI_vftable;
     if ((deleteFlag & 1) != 0)
@@ -5979,7 +5979,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CameraOverrideStartHandler(ch
 
 // sub_1407d29b0  name: BSTDerivedCreator<CameraOverrideStopHandler,IHandlerFunctor<Actor,BSFixedStringCI> >::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI> >; the LE vtable of the class has the same number of slots and this function there; 6 of 6 other sourced functions in this slot have the name)
 // sub_1407d29b0: IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI>> vtable init + conditional free(this, 8)
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CameraOverrideStopHandler(char flags /* src: GUESS (low) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CameraOverrideStopHandler(unsigned int flags /* src: GUESS (low) */) {
     SKD_FN(1407d29b0);
     // Install the creator's vtable pointer.
     *((void**)this) = IBSTCreator_IHandlerFunctor_Actor_BSFixedStringCI_vftable;
@@ -5991,7 +5991,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CameraOverrideStopHandler(cha
 
 // sub_1407d29e0  name: BSTDerivedCreator<CameraShakeHandler,IHandlerFunctor<Actor,BSFixedStringCI> >::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI> >; the LE vtable of the class has the same number of slots and this function there; 6 of 6 other sourced functions in this slot have the name)
 // sub_1407d29e0: scalar deleting dtor for IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI>>; sets vptr, frees if (flags&1), returns this.
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CameraShakeHandler(char flags /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CameraShakeHandler(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1407d29e0);
     *(void**)this = IBSTCreator_IHandlerFunctor_Actor_BSFixedStringCI_vftable;
     if ((flags & 1) != 0)
@@ -6001,7 +6001,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CameraShakeHandler(char flags
 
 // sub_1407d2a10  name: BSTDerivedCreator<ChairEnterHandler,IHandlerFunctor<Actor,BSFixedStringCI> >::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI> >; the LE vtable of the class has the same number of slots and this function there; 6 of 6 other sourced functions in this slot have the name)
 // sub_1407d2a10: IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI>> ctor/dtor thunk; sets vtable, optionally frees (size 8).
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_ChairEnterHandler(char flags /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_ChairEnterHandler(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1407d2a10);
     *((void**)this) = IBSTCreator_IHandlerFunctor_Actor_BSFixedStringCI_vftable;
     // bit 0 set: the dtor path also frees the 8-byte object
@@ -6012,7 +6012,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_ChairEnterHandler(char flags 
 
 // sub_1407d2a40  name: BSTDerivedCreator<ChairFurnitureExitHandler,IHandlerFunctor<Actor,BSFixedStringCI> >::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI> >; the LE vtable of the class has the same number of slots and this function there; 6 of 6 other sourced functions in this slot have the name)
 // sub_1407d2a40: scalar deleting dtor for IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI>>; stores vtable, conditionally frees (size 8), returns this.
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_ChairFurnitureExitHandler(char flags /* src: GUESS (high) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_ChairFurnitureExitHandler(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(1407d2a40);
     *(char**)this = IBSTCreator_IHandlerFunctor_Actor_BSFixedStringCI_vftable;
     if ((flags & 1) != 0)
@@ -6022,7 +6022,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_ChairFurnitureExitHandler(cha
 
 // sub_1407d2a70  name: BSTDerivedCreator<DeathEmoteHandler,IHandlerFunctor<Actor,BSFixedStringCI> >::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI> >; the LE vtable of the class has the same number of slots and this function there; 6 of 6 other sourced functions in this slot have the name)
 // sub_1407d2a70: IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI>> scalar deleting dtor (vptr store, optional free of 8-byte object)
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_DeathEmoteHandler(char deleteFlags /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_DeathEmoteHandler(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(1407d2a70);
     *(void**)this = IBSTCreator_IHandlerFunctor_Actor_BSFixedStringCI_vftable;
     // bit 0 set: free the 8-byte object after the vptr is reset
@@ -6032,7 +6032,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_DeathEmoteHandler(char delete
 }
 
 // sub_1407d2aa0  name: BSTDerivedCreator<DeathStopHandler,IHandlerFunctor<Actor,BSFixedStringCI> >::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI> >; the LE vtable of the class has the same number of slots and this function there; 6 of 6 other sourced functions in this slot have the name)
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_DeathStopHandler(char flags /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_DeathStopHandler(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1407d2aa0);
     // Reset the vtable pointer first so the object is in its base state.
     *((void**)this) = IBSTCreator_IHandlerFunctor_Actor_BSFixedStringCI_vftable;
@@ -6044,7 +6044,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_DeathStopHandler(char flags /
 
 // sub_1407d2ad0  name: BSTDerivedCreator<DecapitateHandler,IHandlerFunctor<Actor,BSFixedStringCI> >::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI> >; the LE vtable of the class has the same number of slots and this function there; 6 of 6 other sourced functions in this slot have the name)
 // IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI>> scalar deleting dtor (vtbl store, optional sized delete)
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_DecapitateHandler(char flags /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_DecapitateHandler(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1407d2ad0);
     *((void**)this) = IBSTCreator_IHandlerFunctor_Actor_BSFixedStringCI_vftable;
     // bit 0 of flags requests deleting the 8-byte object
@@ -6054,7 +6054,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_DecapitateHandler(char flags 
 }
 
 // sub_1407d2b00  name: BSTDerivedCreator<DisableCharacterBumperHandler,IHandlerFunctor<Actor,BSFixedStringCI> >::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI> >; the LE vtable of the class has the same number of slots and this function there; 6 of 6 other sourced functions in this slot have the name)
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_DisableCharacterBumperHandler(char freeFlag /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_DisableCharacterBumperHandler(unsigned int freeFlag /* src: GUESS (medium) */) {
     SKD_FN(1407d2b00);
     // Install the class vtable before any optional delete.
     *(void**)this = IBSTCreator_IHandlerFunctor_Actor_BSFixedStringCI_vftable;
@@ -6064,7 +6064,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_DisableCharacterBumperHandler
 }
 
 // sub_1407d2b30  name: BSTDerivedCreator<DisableCharacterPitchHandler,IHandlerFunctor<Actor,BSFixedStringCI> >::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI> >; the LE vtable of the class has the same number of slots and this function there; 6 of 6 other sourced functions in this slot have the name)
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_DisableCharacterPitchHandler(char deleteFlags /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_DisableCharacterPitchHandler(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(1407d2b30);
     *(void**)this = IBSTCreator_IHandlerFunctor_Actor_BSFixedStringCI_vftable;
     if (deleteFlags & 1)
@@ -6074,7 +6074,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_DisableCharacterPitchHandler(
 
 // sub_1407d2b60  name: BSTDerivedCreator<EnableCharacterBumperHandler,IHandlerFunctor<Actor,BSFixedStringCI> >::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI> >; the LE vtable of the class has the same number of slots and this function there; 6 of 6 other sourced functions in this slot have the name)
 // Deleting dtor for IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI>>: set vtable, optionally free(this, 8), return this.
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_EnableCharacterBumperHandler(char deleteFlags /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_EnableCharacterBumperHandler(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(1407d2b60);
     // Vtable is written before the optional free so the object is valid during the call.
     *(void**)this = IBSTCreator_IHandlerFunctor_Actor_BSFixedStringCI_vftable;
@@ -6085,7 +6085,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_EnableCharacterBumperHandler(
 
 // sub_1407d2b90  name: BSTDerivedCreator<EnableCharacterPitchHandler,IHandlerFunctor<Actor,BSFixedStringCI> >::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI> >; the LE vtable of the class has the same number of slots and this function there; 6 of 6 other sourced functions in this slot have the name)
 // IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI>> scalar deleting dtor: set vptr, free if (flags & 1).
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_EnableCharacterPitchHandler(char flags /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_EnableCharacterPitchHandler(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1407d2b90);
     *((void**)this) = IBSTCreator_IHandlerFunctor_Actor_BSFixedStringCI_vftable;
     if ((flags & 1) != 0)
@@ -6095,7 +6095,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_EnableCharacterPitchHandler(c
 
 // sub_1407d2bc0  name: BSTDerivedCreator<EndSummonAnimationHandler,IHandlerFunctor<Actor,BSFixedStringCI> >::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI> >; the LE vtable of the class has the same number of slots and this function there; 6 of 6 other sourced functions in this slot have the name)
 // Scalar deleting dtor for IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI>>: set vptr, free if flag bit 0.
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_EndSummonAnimationHandler(char flags /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_EndSummonAnimationHandler(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1407d2bc0);
     // Vtable pointer for this creator type is written before any free.
     *((void**)this) = IBSTCreator_IHandlerFunctor_Actor_BSFixedStringCI_vftable;
@@ -6106,7 +6106,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_EndSummonAnimationHandler(cha
 
 // sub_1407d2bf0  name: BSTDerivedCreator<ExitCartBeginHandler,IHandlerFunctor<Actor,BSFixedStringCI> >::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI> >; the LE vtable of the class has the same number of slots and this function there; 6 of 6 other sourced functions in this slot have the name)
 // IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI>> scalar deleting dtor (sets vptr, conditional free).
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_ExitCartBeginHandler(char deleteFlags /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_ExitCartBeginHandler(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(1407d2bf0);
     *((void**)this) = IBSTCreator_IHandlerFunctor_Actor_BSFixedStringCI_vftable;
     // bit 0 of the flags requests freeing the object itself
@@ -6117,7 +6117,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_ExitCartBeginHandler(char del
 
 // sub_1407d2c20  name: BSTDerivedCreator<ExitCartEndHandler,IHandlerFunctor<Actor,BSFixedStringCI> >::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI> >; the LE vtable of the class has the same number of slots and this function there; 6 of 6 other sourced functions in this slot have the name)
 // IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI>> scalar deleting dtor: set vptr, free(this, 8) if flag bit0.
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_ExitCartEndHandler(char flags /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_ExitCartEndHandler(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1407d2c20);
     *(void**)this = IBSTCreator_IHandlerFunctor_Actor_BSFixedStringCI_vftable;
     // bit0 = free the object after the destructor body
@@ -6128,7 +6128,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_ExitCartEndHandler(char flags
 
 // sub_1407d2c50  name: BSTDerivedCreator<FlightActionEndHandler,IHandlerFunctor<Actor,BSFixedStringCI> >::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI> >; the LE vtable of the class has the same number of slots and this function there; 6 of 6 other sourced functions in this slot have the name)
 // IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI>> scalar deleting dtor: set vptr, optionally free (size 8), return this
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_FlightActionEndHandler(char deleteFlags /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_FlightActionEndHandler(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(1407d2c50);
     // Reset the vtable pointer first; bit 0 of the flags requests freeing the object.
     *((void**)this) = IBSTCreator_IHandlerFunctor_Actor_BSFixedStringCI_vftable;
@@ -6138,7 +6138,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_FlightActionEndHandler(char d
 }
 
 // sub_1407d2c80  name: BSTDerivedCreator<FlightActionEntryEndHandler,IHandlerFunctor<Actor,BSFixedStringCI> >::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI> >; the LE vtable of the class has the same number of slots and this function there; 6 of 6 other sourced functions in this slot have the name)
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_FlightActionEntryEndHandler(char flags /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_FlightActionEntryEndHandler(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1407d2c80);
     *((void**)this) = IBSTCreator_IHandlerFunctor_Actor_BSFixedStringCI_vftable;
     if ((flags & 1) != 0)
@@ -6148,7 +6148,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_FlightActionEntryEndHandler(c
 
 // sub_1407d2cb0  name: BSTDerivedCreator<FlightActionGrabHandler,IHandlerFunctor<Actor,BSFixedStringCI> >::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI> >; the LE vtable of the class has the same number of slots and this function there; 6 of 6 other sourced functions in this slot have the name)
 // Scalar deleting dtor for IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI>>: set vptr, optionally free (size 8).
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_FlightActionGrabHandler(char freeFlags /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_FlightActionGrabHandler(unsigned int freeFlags /* src: GUESS (medium) */) {
     SKD_FN(1407d2cb0);
     *((void**)this) = IBSTCreator_IHandlerFunctor_Actor_BSFixedStringCI_vftable;
     // bit 0 requests freeing the object itself (sizeof == 8)
@@ -6159,7 +6159,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_FlightActionGrabHandler(char 
 
 // sub_1407d2ce0  name: BSTDerivedCreator<FlightActionHandler,IHandlerFunctor<Actor,BSFixedStringCI> >::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI> >; the LE vtable of the class has the same number of slots and this function there; 6 of 6 other sourced functions in this slot have the name)
 // sub_1407d2ce0: IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI>> scalar deleting dtor (sets vptr, conditional free, returns this)
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_FlightActionHandler(char flags /* src: GUESS (high) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_FlightActionHandler(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(1407d2ce0);
     *((void**)this) = IBSTCreator_IHandlerFunctor_Actor_BSFixedStringCI_vftable;
     if ((flags & 1) != 0)  // bit 0 of the deleting-dtor flags: free the object
@@ -6169,7 +6169,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_FlightActionHandler(char flag
 
 // sub_1407d2d10  name: BSTDerivedCreator<FlightActionReleaseHandler,IHandlerFunctor<Actor,BSFixedStringCI> >::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI> >; the LE vtable of the class has the same number of slots and this function there; 6 of 6 other sourced functions in this slot have the name)
 // Deleting destructor for IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI>>: set vptr, optional delete, return this.
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_FlightActionReleaseHandler(char flags /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_FlightActionReleaseHandler(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1407d2d10);
     *((void**)this) = IBSTCreator_IHandlerFunctor_Actor_BSFixedStringCI_vftable;
     if ((flags & 1) != 0)
@@ -6179,7 +6179,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_FlightActionReleaseHandler(ch
 
 // sub_1407d2d40  name: BSTDerivedCreator<FlightCrashLandStartHandler,IHandlerFunctor<Actor,BSFixedStringCI> >::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI> >; the LE vtable of the class has the same number of slots and this function there; 6 of 6 other sourced functions in this slot have the name)
 // Sets IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI>> vtable; if (flags&1) frees this (size 8); returns this.
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_FlightCrashLandStartHandler(char flags /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_FlightCrashLandStartHandler(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1407d2d40);
     *((void**)this) = IBSTCreator_IHandlerFunctor_Actor_BSFixedStringCI_vftable;
     // bit 0 requests the sized delete of the object
@@ -6190,7 +6190,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_FlightCrashLandStartHandler(c
 
 // sub_1407d2d70  name: BSTDerivedCreator<FlightCruisingHandler,IHandlerFunctor<Actor,BSFixedStringCI> >::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI> >; the LE vtable of the class has the same number of slots and this function there; 6 of 6 other sourced functions in this slot have the name)
 // sub_1407d2d70: IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI>> scalar deleting dtor (vptr store, optional free of size 8)
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_FlightCruisingHandler(char flags) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_FlightCruisingHandler(unsigned int flags) {
     SKD_FN(1407d2d70);
     *((void**)this) = IBSTCreator_IHandlerFunctor_Actor_BSFixedStringCI_vftable;
     if ((flags & 1) != 0)
@@ -6200,7 +6200,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_FlightCruisingHandler(char fl
 
 // sub_1407d2da0  name: BSTDerivedCreator<FlightHoveringHandler,IHandlerFunctor<Actor,BSFixedStringCI> >::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI> >; the LE vtable of the class has the same number of slots and this function there; 6 of 6 other sourced functions in this slot have the name)
 // sub_1407d2da0: IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI>> scalar deleting dtor (vptr store, optional sized free)
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_FlightHoveringHandler(char flags) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_FlightHoveringHandler(unsigned int flags) {
     SKD_FN(1407d2da0);
     *(void**)this = IBSTCreator_IHandlerFunctor_Actor_BSFixedStringCI_vftable;
     if (flags & 1)
@@ -6209,7 +6209,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_FlightHoveringHandler(char fl
 }
 
 // sub_1407d2dd0  name: BSTDerivedCreator<FlightLandEndHandler,IHandlerFunctor<Actor,BSFixedStringCI> >::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI> >; the LE vtable of the class has the same number of slots and this function there; 6 of 6 other sourced functions in this slot have the name)
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_FlightLandEndHandler(char deleteFlags /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_FlightLandEndHandler(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(1407d2dd0);
     *(void**)this = IBSTCreator_IHandlerFunctor_Actor_BSFixedStringCI_vftable;
     if ((deleteFlags & 1) != 0)
@@ -6219,7 +6219,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_FlightLandEndHandler(char del
 
 // sub_1407d2e00  name: BSTDerivedCreator<FlightLandHandler,IHandlerFunctor<Actor,BSFixedStringCI> >::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI> >; the LE vtable of the class has the same number of slots and this function there; 6 of 6 other sourced functions in this slot have the name)
 // sub_1407d2e00: IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI>> scalar deleting dtor (vtbl store, sized free if flag&1)
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_FlightLandHandler(char flags /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_FlightLandHandler(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1407d2e00);
     *((void**)this) = IBSTCreator_IHandlerFunctor_Actor_BSFixedStringCI_vftable;
     // bit 0 set: deleting dtor, free the 8-byte object
@@ -6229,7 +6229,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_FlightLandHandler(char flags 
 }
 
 // sub_1407d2e30  name: BSTDerivedCreator<FlightLandingHandler,IHandlerFunctor<Actor,BSFixedStringCI> >::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI> >; the LE vtable of the class has the same number of slots and this function there; 6 of 6 other sourced functions in this slot have the name)
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_FlightLandingHandler(char flags) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_FlightLandingHandler(unsigned int flags) {
     SKD_FN(1407d2e30);
     *(void**)this = IBSTCreator_IHandlerFunctor_Actor_BSFixedStringCI_vftable;
     if (flags & 1)
@@ -6239,7 +6239,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_FlightLandingHandler(char fla
 
 // sub_1407d2e60  name: BSTDerivedCreator<FlightPerchingHandler,IHandlerFunctor<Actor,BSFixedStringCI> >::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI> >; the LE vtable of the class has the same number of slots and this function there; 6 of 6 other sourced functions in this slot have the name)
 // IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI>> scalar deleting dtor
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_FlightPerchingHandler(char flags /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_FlightPerchingHandler(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1407d2e60);
     *(void**)this = IBSTCreator_IHandlerFunctor_Actor_BSFixedStringCI_vftable;
     // bit 0 of flags: free the object after destruction
@@ -6250,7 +6250,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_FlightPerchingHandler(char fl
 
 // sub_1407d2e90  name: BSTDerivedCreator<FlightTakeOffHandler,IHandlerFunctor<Actor,BSFixedStringCI> >::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI> >; the LE vtable of the class has the same number of slots and this function there; 6 of 6 other sourced functions in this slot have the name)
 // Scalar deleting dtor for IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI>>: set vtable, optionally free (size 8).
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_FlightTakeOffHandler(char deleteFlags /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_FlightTakeOffHandler(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(1407d2e90);
     // Install this creator's vtable pointer before any optional free.
     *(void**)this = IBSTCreator_IHandlerFunctor_Actor_BSFixedStringCI_vftable;
@@ -6259,7 +6259,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_FlightTakeOffHandler(char del
 }
 
 // sub_1407d2ec0  name: BSTDerivedCreator<GetUpEndHandler,IHandlerFunctor<Actor,BSFixedStringCI> >::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI> >; the LE vtable of the class has the same number of slots and this function there; 6 of 6 other sourced functions in this slot have the name)
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_GetUpEndHandler(char deleteFlag /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_GetUpEndHandler(unsigned int deleteFlag /* src: GUESS (medium) */) {
     SKD_FN(1407d2ec0);
     *(void**)this = IBSTCreator_IHandlerFunctor_Actor_BSFixedStringCI_vftable;  // reset vtable pointer
     if (deleteFlag & 1)  // bit 0 requests freeing the object
@@ -6268,7 +6268,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_GetUpEndHandler(char deleteFl
 }
 
 // sub_1407d2ef0  name: BSTDerivedCreator<GetUpStartHandler,IHandlerFunctor<Actor,BSFixedStringCI> >::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI> >; the LE vtable of the class has the same number of slots and this function there; 6 of 6 other sourced functions in this slot have the name)
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_GetUpStartHandler(char flags /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_GetUpStartHandler(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1407d2ef0);
     // Install this class's vtable pointer first.
     *((void**)this) = IBSTCreator_IHandlerFunctor_Actor_BSFixedStringCI_vftable;
@@ -6280,7 +6280,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_GetUpStartHandler(char flags 
 
 // sub_1407d2f20  name: BSTDerivedCreator<HeadTrackingOffHandler,IHandlerFunctor<Actor,BSFixedStringCI> >::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI> >; the LE vtable of the class has the same number of slots and this function there; 6 of 6 other sourced functions in this slot have the name)
 // IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI>> scalar deleting dtor: set vtable, conditional sized free, return this.
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_HeadTrackingOffHandler(char flags /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_HeadTrackingOffHandler(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1407d2f20);
     *((void**)this) = IBSTCreator_IHandlerFunctor_Actor_BSFixedStringCI_vftable;
     if ((flags & 1) != 0)
@@ -6290,7 +6290,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_HeadTrackingOffHandler(char f
 
 // sub_1407d2f50  name: BSTDerivedCreator<HeadTrackingOnHandler,IHandlerFunctor<Actor,BSFixedStringCI> >::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI> >; the LE vtable of the class has the same number of slots and this function there; 6 of 6 other sourced functions in this slot have the name)
 // Scalar deleting destructor for IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI>>: sets vtable, frees if a2&1.
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_HeadTrackingOnHandler(char deleteFlags /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_HeadTrackingOnHandler(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(1407d2f50);
     *((void**)this) = IBSTCreator_IHandlerFunctor_Actor_BSFixedStringCI_vftable;
     // bit 0 of deleteFlags requests freeing the object itself
@@ -6301,7 +6301,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_HeadTrackingOnHandler(char de
 
 // sub_1407d2f80  name: BSTDerivedCreator<HitFrameHandler,IHandlerFunctor<Actor,BSFixedStringCI> >::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI> >; the LE vtable of the class has the same number of slots and this function there; 6 of 6 other sourced functions in this slot have the name)
 // IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI>> scalar deleting dtor: set vptr, free(this,8) if flag bit0.
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_HitFrameHandler(char flags /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_HitFrameHandler(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1407d2f80);
     // Store the vtable pointer for this creator before any optional free.
     *((void**)this) = IBSTCreator_IHandlerFunctor_Actor_BSFixedStringCI_vftable;
@@ -6312,7 +6312,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_HitFrameHandler(char flags /*
 
 // sub_1407d2fb0  name: BSTDerivedCreator<IdleDialogueEnterHandler,IHandlerFunctor<Actor,BSFixedStringCI> >::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI> >; the LE vtable of the class has the same number of slots and this function there; 6 of 6 other sourced functions in this slot have the name)
 // sub_1407d2fb0: scalar deleting dtor for IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI>>; sets vtable, optional sized free, returns this
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_IdleDialogueEnterHandler(char flags /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_IdleDialogueEnterHandler(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1407d2fb0);
     *(char**)this = IBSTCreator_IHandlerFunctor_Actor_BSFixedStringCI_vftable;
     // bit 0 of flags requests freeing the object itself (size 8)
@@ -6322,7 +6322,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_IdleDialogueEnterHandler(char
 }
 
 // sub_1407d2fe0  name: BSTDerivedCreator<IdleDialogueExitHandler,IHandlerFunctor<Actor,BSFixedStringCI> >::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI> >; the LE vtable of the class has the same number of slots and this function there; 6 of 6 other sourced functions in this slot have the name)
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_IdleDialogueExitHandler(char flags /* src: GUESS (high) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_IdleDialogueExitHandler(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(1407d2fe0);
     // store the creator's vtable into the object's first slot
     *((void**)this) = IBSTCreator_IHandlerFunctor_Actor_BSFixedStringCI_vftable;
@@ -6333,7 +6333,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_IdleDialogueExitHandler(char 
 }
 
 // sub_1407d3010  name: BSTDerivedCreator<InterruptCastHandler,IHandlerFunctor<Actor,BSFixedStringCI> >::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI> >; the LE vtable of the class has the same number of slots and this function there; 6 of 6 other sourced functions in this slot have the name)
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_InterruptCastHandler(char flags /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_InterruptCastHandler(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1407d3010);
     *(void**)this = IBSTCreator_IHandlerFunctor_Actor_BSFixedStringCI_vftable;
     if ((flags & 1) != 0)
@@ -6343,7 +6343,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_InterruptCastHandler(char fla
 
 // sub_1407d3040  name: BSTDerivedCreator<JumpAnimEventHandler,IHandlerFunctor<Actor,BSFixedStringCI> >::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI> >; the LE vtable of the class has the same number of slots and this function there; 6 of 6 other sourced functions in this slot have the name)
 // IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI>> scalar deleting dtor (8-byte object)
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_JumpAnimEventHandler(char flags /* src: GUESS (high) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_JumpAnimEventHandler(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(1407d3040);
     *(void**)this = IBSTCreator_IHandlerFunctor_Actor_BSFixedStringCI_vftable;
     if ((flags & 1) != 0)
@@ -6353,7 +6353,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_JumpAnimEventHandler(char fla
 
 // sub_1407d3070  name: BSTDerivedCreator<KillActorHandler,IHandlerFunctor<Actor,BSFixedStringCI> >::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI> >; the LE vtable of the class has the same number of slots and this function there; 6 of 6 other sourced functions in this slot have the name)
 // sub_1407d3070: scalar deleting dtor for IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI>>; sets vptr, frees (size 8) if flag bit0 set, returns this
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_KillActorHandler(char flags /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_KillActorHandler(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1407d3070);
     *((void**)this) = IBSTCreator_IHandlerFunctor_Actor_BSFixedStringCI_vftable;
     // bit0 of flags: delete (free) the object after resetting its vptr
@@ -6364,7 +6364,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_KillActorHandler(char flags /
 
 // sub_1407d30a0  name: BSTDerivedCreator<KillMoveEndHandler,IHandlerFunctor<Actor,BSFixedStringCI> >::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI> >; the LE vtable of the class has the same number of slots and this function there; 6 of 6 other sourced functions in this slot have the name)
 // sub_1407d30a0: IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI>> scalar deleting dtor (sets vtable, frees 8-byte obj if flag&1).
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_KillMoveEndHandler(char flags /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_KillMoveEndHandler(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1407d30a0);
     *((void**)this) = IBSTCreator_IHandlerFunctor_Actor_BSFixedStringCI_vftable;
     // bit 0 set: the destructor also frees this 8-byte object
@@ -6375,7 +6375,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_KillMoveEndHandler(char flags
 
 // sub_1407d30d0  name: BSTDerivedCreator<KillMoveStartHandler,IHandlerFunctor<Actor,BSFixedStringCI> >::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI> >; the LE vtable of the class has the same number of slots and this function there; 6 of 6 other sourced functions in this slot have the name)
 // IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI>> scalar deleting dtor: set vptr, optionally free(this, 8), return this.
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_KillMoveStartHandler(char flags /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_KillMoveStartHandler(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1407d30d0);
     *(void**)this = IBSTCreator_IHandlerFunctor_Actor_BSFixedStringCI_vftable;
     if ((flags & 1) != 0)
@@ -6385,7 +6385,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_KillMoveStartHandler(char fla
 
 // sub_1407d3100  name: BSTDerivedCreator<LeftHandSpellCastHandler,IHandlerFunctor<Actor,BSFixedStringCI> >::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI> >; the LE vtable of the class has the same number of slots and this function there; 6 of 6 other sourced functions in this slot have the name)
 // sub_1407d3100: scalar deleting dtor for IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI>>; sets vptr, frees if flag bit0 set.
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_LeftHandSpellCastHandler(char flags /* src: GUESS (high) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_LeftHandSpellCastHandler(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(1407d3100);
     // Reset the vtable pointer to this creator's vtable before freeing.
     *(void**)this = IBSTCreator_IHandlerFunctor_Actor_BSFixedStringCI_vftable;
@@ -6396,7 +6396,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_LeftHandSpellCastHandler(char
 
 // sub_1407d3130  name: BSTDerivedCreator<LeftHandSpellFireHandler,IHandlerFunctor<Actor,BSFixedStringCI> >::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI> >; the LE vtable of the class has the same number of slots and this function there; 6 of 6 other sourced functions in this slot have the name)
 // sub_1407d3130: scalar deleting dtor for IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI>>; sets vftable, frees if flag bit0.
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_LeftHandSpellFireHandler(char flags /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_LeftHandSpellFireHandler(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1407d3130);
     *((void**)this) = IBSTCreator_IHandlerFunctor_Actor_BSFixedStringCI_vftable;
     // bit0 of flags requests delete of the object
@@ -6407,7 +6407,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_LeftHandSpellFireHandler(char
 
 // sub_1407d3160  name: BSTDerivedCreator<MTStateHandler,IHandlerFunctor<Actor,BSFixedStringCI> >::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI> >; the LE vtable of the class has the same number of slots and this function there; 6 of 6 other sourced functions in this slot have the name)
 // Scalar deleting dtor for IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI>>: set vptr, free(this,8) if flag&1.
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_MTStateHandler(char flags /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_MTStateHandler(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1407d3160);
     // Overwrite the first word (vptr) with this class's vtable.
     *((void**)this) = IBSTCreator_IHandlerFunctor_Actor_BSFixedStringCI_vftable;
@@ -6419,7 +6419,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_MTStateHandler(char flags /* 
 
 // sub_1407d3190  name: BSTDerivedCreator<MotionDrivenHandler,IHandlerFunctor<Actor,BSFixedStringCI> >::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI> >; the LE vtable of the class has the same number of slots and this function there; 6 of 6 other sourced functions in this slot have the name)
 // sub_1407d3190: IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI>> scalar deleting dtor (sized free when a2&1)
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_MotionDrivenHandler(char deleteFlags /* src: GUESS (high) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_MotionDrivenHandler(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(1407d3190);
     // Reset the vtable pointer first, then free the 8-byte object when bit 0 is set.
     *((void**)this) = IBSTCreator_IHandlerFunctor_Actor_BSFixedStringCI_vftable;
@@ -6430,7 +6430,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_MotionDrivenHandler(char dele
 
 // sub_1407d31c0  name: BSTDerivedCreator<MountDismountEndHandler,IHandlerFunctor<Actor,BSFixedStringCI> >::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI> >; the LE vtable of the class has the same number of slots and this function there; 6 of 6 other sourced functions in this slot have the name)
 // sub_1407d31c0: IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI>> scalar deleting dtor (vtbl store, optional sized delete)
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_MountDismountEndHandler(char flags /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_MountDismountEndHandler(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1407d31c0);
     *((void**)this) = IBSTCreator_IHandlerFunctor_Actor_BSFixedStringCI_vftable;
     if ((flags & 1) != 0)
@@ -6439,7 +6439,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_MountDismountEndHandler(char 
 }
 
 // sub_1407d31f0  name: BSTDerivedCreator<NPCAttachHandler,IHandlerFunctor<Actor,BSFixedStringCI> >::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI> >; the LE vtable of the class has the same number of slots and this function there; 6 of 6 other sourced functions in this slot have the name)
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_NPCAttachHandler(char flags) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_NPCAttachHandler(unsigned int flags) {
     SKD_FN(1407d31f0);
     // Install this class's vtable first, so the object is valid while it is torn down.
     *(void**)this = IBSTCreator_IHandlerFunctor_Actor_BSFixedStringCI_vftable;
@@ -6451,7 +6451,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_NPCAttachHandler(char flags) 
 
 // sub_1407d3220  name: BSTDerivedCreator<NPCDetachHandler,IHandlerFunctor<Actor,BSFixedStringCI> >::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI> >; the LE vtable of the class has the same number of slots and this function there; 6 of 6 other sourced functions in this slot have the name)
 // sub_1407d3220: IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI>> scalar deleting dtor (set vptr; free if bit0).
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_NPCDetachHandler(char flags /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_NPCDetachHandler(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1407d3220);
     *(void**)this = IBSTCreator_IHandlerFunctor_Actor_BSFixedStringCI_vftable;
     if (flags & 1)
@@ -6461,7 +6461,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_NPCDetachHandler(char flags /
 
 // sub_1407d3250  name: BSTDerivedCreator<PairedStopHandler,IHandlerFunctor<Actor,BSFixedStringCI> >::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI> >; the LE vtable of the class has the same number of slots and this function there; 6 of 6 other sourced functions in this slot have the name)
 // Scalar deleting dtor for IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI>>: set vptr, optionally free(this, 8).
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_PairedStopHandler(char flags) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_PairedStopHandler(unsigned int flags) {
     SKD_FN(1407d3250);
     (*(void**)this) = IBSTCreator_IHandlerFunctor_Actor_BSFixedStringCI_vftable;  // vptr is the object's first qword
     if ((flags & 1) != 0)
@@ -6471,7 +6471,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_PairedStopHandler(char flags)
 
 // sub_1407d3280  name: BSTDerivedCreator<PickNewIdleHandler,IHandlerFunctor<Actor,BSFixedStringCI> >::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI> >; the LE vtable of the class has the same number of slots and this function there; 6 of 6 other sourced functions in this slot have the name)
 // IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI>> scalar deleting dtor (sub_1407d3280)
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_PickNewIdleHandler(char flags /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_PickNewIdleHandler(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1407d3280);
     // Reset the vtable pointer first, as in a normal destructor.
     *(void**)this = IBSTCreator_IHandlerFunctor_Actor_BSFixedStringCI_vftable;
@@ -6483,7 +6483,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_PickNewIdleHandler(char flags
 
 // sub_1407d32b0  name: BSTDerivedCreator<PitchOverrideEndHandler,IHandlerFunctor<Actor,BSFixedStringCI> >::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI> >; the LE vtable of the class has the same number of slots and this function there; 6 of 6 other sourced functions in this slot have the name)
 // sub_1407d32b0: scalar deleting dtor for IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI>>; sets vptr, conditionally frees (size 8), returns this.
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_PitchOverrideEndHandler(char flags) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_PitchOverrideEndHandler(unsigned int flags) {
     SKD_FN(1407d32b0);
     *(void**)this = IBSTCreator_IHandlerFunctor_Actor_BSFixedStringCI_vftable;
     if (flags & 1)
@@ -6492,7 +6492,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_PitchOverrideEndHandler(char 
 }
 
 // sub_1407d32e0  name: BSTDerivedCreator<PitchOverrideStartHandler,IHandlerFunctor<Actor,BSFixedStringCI> >::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI> >; the LE vtable of the class has the same number of slots and this function there; 6 of 6 other sourced functions in this slot have the name)
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_PitchOverrideStartHandler(char deleteFlag /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_PitchOverrideStartHandler(unsigned int deleteFlag /* src: GUESS (medium) */) {
     SKD_FN(1407d32e0);
     *((void**)this) = IBSTCreator_IHandlerFunctor_Actor_BSFixedStringCI_vftable;
     // bit 0 requests freeing the 8-byte object
@@ -6503,7 +6503,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_PitchOverrideStartHandler(cha
 
 // sub_1407d3310  name: BSTDerivedCreator<PlayerBedEnterHandler,IHandlerFunctor<Actor,BSFixedStringCI> >::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI> >; the LE vtable of the class has the same number of slots and this function there; 6 of 6 other sourced functions in this slot have the name)
 // Sets IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI>> vptr; if (flags&1) frees with size 8; returns this.
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_PlayerBedEnterHandler(char flags /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_PlayerBedEnterHandler(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1407d3310);
     *(void**)this = IBSTCreator_IHandlerFunctor_Actor_BSFixedStringCI_vftable;
     if ((flags & 1) != 0)
@@ -6512,7 +6512,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_PlayerBedEnterHandler(char fl
 }
 
 // sub_1407d3340  name: BSTDerivedCreator<PlayerChairEnterHandler,IHandlerFunctor<Actor,BSFixedStringCI> >::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI> >; the LE vtable of the class has the same number of slots and this function there; 6 of 6 other sourced functions in this slot have the name)
-unsigned long long* BSTDerivedCreator::DeletingDtor_PlayerChairEnterHandler(char flags /* src: GUESS (high) */) {
+unsigned long long* BSTDerivedCreator::DeletingDtor_PlayerChairEnterHandler(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(1407d3340);
     // Reset the vtable pointer to this class's table.
     *(char**)this = IBSTCreator_IHandlerFunctor_Actor_BSFixedStringCI_vftable;
@@ -6524,7 +6524,7 @@ unsigned long long* BSTDerivedCreator::DeletingDtor_PlayerChairEnterHandler(char
 
 // sub_1407d3370  name: BSTDerivedCreator<PlayerFurnitureExitHandler,IHandlerFunctor<Actor,BSFixedStringCI> >::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI> >; the LE vtable of the class has the same number of slots and this function there; 6 of 6 other sourced functions in this slot have the name)
 // IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI>> scalar deleting dtor (vtable store + optional sized delete).
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_PlayerFurnitureExitHandler(char flags /* src: GUESS (high) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_PlayerFurnitureExitHandler(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(1407d3370);
     *((void**)this) = IBSTCreator_IHandlerFunctor_Actor_BSFixedStringCI_vftable;
     // bit 0 of flags requests freeing the object (scalar deleting dtor)
@@ -6535,7 +6535,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_PlayerFurnitureExitHandler(ch
 
 // sub_1407d33a0  name: BSTDerivedCreator<RagdollStartHandler,IHandlerFunctor<Actor,BSFixedStringCI> >::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI> >; the LE vtable of the class has the same number of slots and this function there; 6 of 6 other sourced functions in this slot have the name)
 // scalar deleting destructor for IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI>>
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_RagdollStartHandler(char flags /* src: GUESS (high) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_RagdollStartHandler(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(1407d33a0);
     *(void**)this = IBSTCreator_IHandlerFunctor_Actor_BSFixedStringCI_vftable;
     // bit 0 of flags requests freeing the 8-byte object
@@ -6546,7 +6546,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_RagdollStartHandler(char flag
 
 // sub_1407d33d0  name: BSTDerivedCreator<RecoilStopHandler,IHandlerFunctor<Actor,BSFixedStringCI> >::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI> >; the LE vtable of the class has the same number of slots and this function there; 6 of 6 other sourced functions in this slot have the name)
 // sub_1407d33d0: IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI>> scalar deleting dtor (vtbl store, optional free(this,8))
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_RecoilStopHandler(char deleteFlags /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_RecoilStopHandler(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(1407d33d0);
     *(void**)this = IBSTCreator_IHandlerFunctor_Actor_BSFixedStringCI_vftable;
     // bit 0 of the flags requests freeing the object
@@ -6557,7 +6557,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_RecoilStopHandler(char delete
 
 // sub_1407d3400  name: BSTDerivedCreator<RemoveRagdollHandler,IHandlerFunctor<Actor,BSFixedStringCI> >::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI> >; the LE vtable of the class has the same number of slots and this function there; 6 of 6 other sourced functions in this slot have the name)
 // sub_1407d3400: IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI>> scalar deleting dtor (vtable store, optional free of 8-byte object)
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_RemoveRagdollHandler(char deleteFlags /* src: GUESS (low) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_RemoveRagdollHandler(unsigned int deleteFlags /* src: GUESS (low) */) {
     SKD_FN(1407d3400);
     // Store the vtable pointer into the object's first slot.
     *((void**)this) = IBSTCreator_IHandlerFunctor_Actor_BSFixedStringCI_vftable;
@@ -6569,7 +6569,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_RemoveRagdollHandler(char del
 
 // sub_1407d3430  name: BSTDerivedCreator<RightHandSpellCastHandler,IHandlerFunctor<Actor,BSFixedStringCI> >::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI> >; the LE vtable of the class has the same number of slots and this function there; 6 of 6 other sourced functions in this slot have the name)
 // sub_1407d3430: IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI>> scalar deleting dtor (vtable store, optional free of 8 bytes)
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_RightHandSpellCastHandler(char flags /* src: GUESS (medium) (bit 0 selects free) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_RightHandSpellCastHandler(unsigned int flags /* src: GUESS (medium) (bit 0 selects free) */) {
     SKD_FN(1407d3430);
     *((void**)this) = IBSTCreator_IHandlerFunctor_Actor_BSFixedStringCI_vftable;
     if ((flags & 1) != 0)
@@ -6579,7 +6579,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_RightHandSpellCastHandler(cha
 
 // sub_1407d3460  name: BSTDerivedCreator<RightHandSpellFireHandler,IHandlerFunctor<Actor,BSFixedStringCI> >::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI> >; the LE vtable of the class has the same number of slots and this function there; 6 of 6 other sourced functions in this slot have the name)
 // sub_1407d3460: IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI>> scalar deleting dtor (vtable store, optional free of 8 bytes)
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_RightHandSpellFireHandler(char deleteFlags /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_RightHandSpellFireHandler(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(1407d3460);
     // Reset the vtable pointer first, as a destructor does.
     *(char**)this = IBSTCreator_IHandlerFunctor_Actor_BSFixedStringCI_vftable;
@@ -6590,7 +6590,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_RightHandSpellFireHandler(cha
 }
 
 // sub_1407d3490  name: BSTDerivedCreator<RightHandWeaponDrawHandler,IHandlerFunctor<Actor,BSFixedStringCI> >::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI> >; the LE vtable of the class has the same number of slots and this function there; 6 of 6 other sourced functions in this slot have the name)
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_RightHandWeaponDrawHandler(char flags /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_RightHandWeaponDrawHandler(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1407d3490);
     *((void**)this) = IBSTCreator_IHandlerFunctor_Actor_BSFixedStringCI_vftable;
     if ((flags & 1) != 0)
@@ -6600,7 +6600,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_RightHandWeaponDrawHandler(ch
 
 // sub_1407d34c0  name: BSTDerivedCreator<RightHandWeaponSheatheHandler,IHandlerFunctor<Actor,BSFixedStringCI> >::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI> >; the LE vtable of the class has the same number of slots and this function there; 6 of 6 other sourced functions in this slot have the name)
 // sub_1407d34c0: IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI>> scalar deleting dtor (vptr store, optional sized free)
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_RightHandWeaponSheatheHandler(char flags /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_RightHandWeaponSheatheHandler(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1407d34c0);
     // Store the vtable pointer for this creator class.
     *(char**)this = IBSTCreator_IHandlerFunctor_Actor_BSFixedStringCI_vftable;
@@ -6612,7 +6612,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_RightHandWeaponSheatheHandler
 
 // sub_1407d34f0  name: BSTDerivedCreator<StaggeredStopHandler,IHandlerFunctor<Actor,BSFixedStringCI> >::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI> >; the LE vtable of the class has the same number of slots and this function there; 6 of 6 other sourced functions in this slot have the name)
 // sub_1407d34f0: IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI>> scalar deleting dtor (vptr store, optional free(this,8))
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_StaggeredStopHandler(char flags /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_StaggeredStopHandler(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1407d34f0);
     *((void**)this) = IBSTCreator_IHandlerFunctor_Actor_BSFixedStringCI_vftable;
     if ((flags & 1) != 0)
@@ -6622,7 +6622,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_StaggeredStopHandler(char fla
 
 // sub_1407d3520  name: BSTDerivedCreator<StopMountCameraHandler,IHandlerFunctor<Actor,BSFixedStringCI> >::`scalar deleting destructor'  // src: GUESS (confidence: high) (by vtable slot: slot 0x0 of IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI> >; 6 of 6 other sourced functions in this slot have the name)
 // IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI>> scalar deleting dtor (sets vptr, optional free)
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_StopMountCameraHandler(char freeMemory /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_StopMountCameraHandler(unsigned int freeMemory /* src: GUESS (medium) */) {
     SKD_FN(1407d3520);
     *(char**)this = IBSTCreator_IHandlerFunctor_Actor_BSFixedStringCI_vftable;
     if ((freeMemory & 1) != 0)
@@ -6632,7 +6632,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_StopMountCameraHandler(char f
 
 // sub_1407d3550  name: BSTDerivedCreator<VampireFeedEndHandler,IHandlerFunctor<Actor,BSFixedStringCI> >::`scalar deleting destructor'  // src: GUESS (confidence: high) (by vtable slot: slot 0x0 of IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI> >; 6 of 6 other sourced functions in this slot have the name)
 // sub_1407d3550: scalar deleting dtor for IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI>>; sets vtable, frees 8-byte object if flag bit0.
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_VampireFeedEndHandler(char flags /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_VampireFeedEndHandler(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1407d3550);
     // Install the creator's vtable pointer before any free.
     *(void**)this = IBSTCreator_IHandlerFunctor_Actor_BSFixedStringCI_vftable;
@@ -6644,7 +6644,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_VampireFeedEndHandler(char fl
 
 // sub_1407d3580  name: BSTDerivedCreator<VoiceSpellCastHandler,IHandlerFunctor<Actor,BSFixedStringCI> >::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI> >; the LE vtable of the class has the same number of slots and this function there; 6 of 6 other sourced functions in this slot have the name)
 // Scalar deleting dtor for IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI>>: set vptr, optional sized delete, return this.
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_VoiceSpellCastHandler(char flags /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_VoiceSpellCastHandler(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1407d3580);
     *(void**)this = IBSTCreator_IHandlerFunctor_Actor_BSFixedStringCI_vftable;
     if ((flags & 1) != 0)
@@ -6654,7 +6654,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_VoiceSpellCastHandler(char fl
 
 // sub_1407d35b0  name: BSTDerivedCreator<VoiceSpellFireHandler,IHandlerFunctor<Actor,BSFixedStringCI> >::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI> >; the LE vtable of the class has the same number of slots and this function there; 6 of 6 other sourced functions in this slot have the name)
 // Scalar deleting dtor for IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI>>: set vftable, free if flag bit0.
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_VoiceSpellFireHandler(char flags) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_VoiceSpellFireHandler(unsigned int flags) {
     SKD_FN(1407d35b0);
     *((void**)this) = IBSTCreator_IHandlerFunctor_Actor_BSFixedStringCI_vftable;
     if ((flags & 1) != 0)
@@ -6664,7 +6664,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_VoiceSpellFireHandler(char fl
 
 // sub_1407d35e0  name: BSTDerivedCreator<WeaponBeginDrawRightHandler,IHandlerFunctor<Actor,BSFixedStringCI> >::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI> >; the LE vtable of the class has the same number of slots and this function there; 6 of 6 other sourced functions in this slot have the name)
 // IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI>> scalar deleting dtor: set vtable, free if flags&1, return this.
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_WeaponBeginDrawRightHandler(char flags) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_WeaponBeginDrawRightHandler(unsigned int flags) {
     SKD_FN(1407d35e0);
     *((void**)this) = IBSTCreator_IHandlerFunctor_Actor_BSFixedStringCI_vftable;
     if ((flags & 1) != 0)
@@ -6673,7 +6673,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_WeaponBeginDrawRightHandler(c
 }
 
 // sub_1407d3610  name: BSTDerivedCreator<WeaponBeginSheatheRightHandler,IHandlerFunctor<Actor,BSFixedStringCI> >::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI> >; the LE vtable of the class has the same number of slots and this function there; 6 of 6 other sourced functions in this slot have the name)
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_WeaponBeginSheatheRightHandler(char flags /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_WeaponBeginSheatheRightHandler(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1407d3610);
     *((void**)this) = IBSTCreator_IHandlerFunctor_Actor_BSFixedStringCI_vftable;
     // bit 0 requests freeing the object after the vtable is set
@@ -6684,7 +6684,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_WeaponBeginSheatheRightHandle
 
 // sub_1407d3640  name: BSTDerivedCreator<WeaponLeftSwingHandler,IHandlerFunctor<Actor,BSFixedStringCI> >::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI> >; the LE vtable of the class has the same number of slots and this function there; 6 of 6 other sourced functions in this slot have the name)
 // sub_1407d3640: IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI>> scalar deleting dtor (vptr store, optional free of 8 bytes)
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_WeaponLeftSwingHandler(char flags /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_WeaponLeftSwingHandler(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1407d3640);
     *((void**)this) = IBSTCreator_IHandlerFunctor_Actor_BSFixedStringCI_vftable;
     // bit 0 of flags requests freeing the 8-byte object after the vptr store
@@ -6695,7 +6695,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_WeaponLeftSwingHandler(char f
 
 // sub_1407d3670  name: BSTDerivedCreator<WeaponRightSwingHandler,IHandlerFunctor<Actor,BSFixedStringCI> >::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI> >; the LE vtable of the class has the same number of slots and this function there; 6 of 6 other sourced functions in this slot have the name)
 // Scalar deleting dtor for IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI>>: set vptr, conditionally free (size 8), return this.
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_WeaponRightSwingHandler(char flags /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_WeaponRightSwingHandler(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1407d3670);
     *(char**)this = IBSTCreator_IHandlerFunctor_Actor_BSFixedStringCI_vftable;
     // bit 0 of flags requests the delete; the size 8 is passed to the free routine
@@ -6706,7 +6706,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_WeaponRightSwingHandler(char 
 
 // sub_1407d36a0  name: BSTDerivedCreator<ZeroPitchHandler,IHandlerFunctor<Actor,BSFixedStringCI> >::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI> >; the LE vtable of the class has the same number of slots and this function there; 6 of 6 other sourced functions in this slot have the name)
 // sub_1407d36a0: IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI>> scalar deleting dtor (sets vptr, optional free, returns this)
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_ZeroPitchHandler(char deleteFlags /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_ZeroPitchHandler(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(1407d36a0);
     *((void**)this) = IBSTCreator_IHandlerFunctor_Actor_BSFixedStringCI_vftable;
     // bit 0 set: free the object after resetting the vptr
@@ -8126,7 +8126,7 @@ BShkNonTransformController* BSTDerivedCreator::Create_BGShkMatFadeController() {
 
 // sub_1407db4e0  name: BSTDerivedCreator<BGShkMatFadeController,BShkNonTransformController>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<BGShkMatFadeController,BShkNonTransformController>::`scalar deleting destructor', vtable sim 0.73)
 // IBSTCreator<BShkNonTransformController> scalar deleting dtor: set vptr, optional free(this,8), return this.
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGShkMatFadeController(char deleteFlags /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGShkMatFadeController(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(1407db4e0);
     *(void**)this = IBSTCreator_BShkNonTransformController_vftable;
     // bit 0 of deleteFlags requests the deleting variant: free the 8-byte object
@@ -8156,7 +8156,7 @@ CombatObject* BSTDerivedCreator::CreateImpl_CombatAimController() {
 
 // sub_140809820  name: BSTDerivedCreator<CombatAimController,CombatObject>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
 // Scalar deleting destructor for IBSTCreator<CombatObject>: sets vtable, optionally frees (sized 8).
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatAimController(char flags /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatAimController(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140809820);
     *((void**)this) = IBSTCreator_CombatObject_vftable;
     if ((flags & 1) != 0)
@@ -8186,7 +8186,7 @@ CombatObject* BSTDerivedCreator::CreateImpl_CombatTrackTargetAimController() {
 }
 
 // sub_140809980  name: BSTDerivedCreator<CombatTrackTargetAimController,CombatObject>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatTrackTargetAimController(char flags /* src: GUESS (high) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatTrackTargetAimController(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(140809980);
     *((void**)this) = IBSTCreator_CombatObject_vftable;
     if ((flags & 1) != 0)
@@ -8220,7 +8220,7 @@ CombatObject* BSTDerivedCreator::CreateImpl_CombatMeleeAimController() {
 }
 
 // sub_140809ae0  name: BSTDerivedCreator<CombatMeleeAimController,CombatObject>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatMeleeAimController(char deleteFlags /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatMeleeAimController(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(140809ae0);
     // Install this class's vtable first; the optional free below runs after.
     *(void**)this = IBSTCreator_CombatObject_vftable;
@@ -8231,7 +8231,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatMeleeAimController(char
 
 // sub_140809ca0  name: BSTDerivedCreator<CombatProjectileAimController,CombatObject>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
 // IBSTCreator<CombatObject> scalar deleting dtor: set vtable, conditionally sized-free.
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatProjectileAimController(char flags /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatProjectileAimController(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140809ca0);
     *((void**)this) = IBSTCreator_CombatObject_vftable;
     // bit 0 of flags requests the sized free of the object
@@ -8262,7 +8262,7 @@ CombatObject* BSTDerivedCreator::CreateImpl_CombatDisableAimController() {
 
 // sub_140809e00  name: BSTDerivedCreator<CombatDisableAimController,CombatObject>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
 // sub_140809e00: scalar deleting destructor for IBSTCreator<CombatObject>; sets vptr, frees this (size 8) if flag bit 0 set.
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatDisableAimController(char flags /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatDisableAimController(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140809e00);
     *(void**)this = IBSTCreator_CombatObject_vftable;
     if ((flags & 1) != 0)
@@ -8294,7 +8294,7 @@ CombatObject* BSTDerivedCreator::CreateImpl_CombatAreaRadius() {
 
 // sub_14080fa70  name: BSTDerivedCreator<CombatAreaRadius,CombatObject>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
 // IBSTCreator<CombatObject> scalar deleting dtor: set vtable, optional sized free, return this.
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatAreaRadius(unsigned char flags /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatAreaRadius(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14080fa70);
     *((void**)this) = IBSTCreator_CombatObject_vftable;
     if (flags & 1)
@@ -8331,7 +8331,7 @@ CombatObject* BSTDerivedCreator::CreateImpl_CombatAreaReference() {
 
 // sub_14080fc00  name: BSTDerivedCreator<CombatAreaReference,CombatObject>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
 // sub_14080fc00: IBSTCreator<CombatObject> scalar deleting dtor (set vptr, optional sized free, return this).
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatAreaReference(char flags /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatAreaReference(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14080fc00);
     // Store the vtable pointer for this creator type.
     *((void**)this) = IBSTCreator_CombatObject_vftable;
@@ -8366,7 +8366,7 @@ CombatObject* BSTDerivedCreator::CreateImpl_CombatAreaStandard() {
 
 // sub_14080fd90  name: BSTDerivedCreator<CombatAreaStandard,CombatObject>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
 // sub_14080fd90: IBSTCreator<CombatObject> scalar deleting dtor (sets vptr, frees if flag bit 0 set, returns this)
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatAreaStandard(char flags /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatAreaStandard(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14080fd90);
     // Reset the vtable pointer to this creator's vtable before any free.
     *((void**)this) = IBSTCreator_CombatObject_vftable;
@@ -8402,7 +8402,7 @@ CombatObject* BSTDerivedCreator::CreateImpl_CombatAreaHoldPosition() {
 
 // sub_14080ff20  name: BSTDerivedCreator<CombatAreaHoldPosition,CombatObject>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
 // sub_14080ff20: CombatObject-style scalar deleting dtor (set vtable; if (flags&1) free(this, 8); return this)
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatAreaHoldPosition(char flags) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatAreaHoldPosition(unsigned int flags) {
     SKD_FN(14080ff20);
     *((void**)this) = IBSTCreator_CombatObject_vftable;
     if ((flags & 1) != 0)
@@ -8412,7 +8412,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatAreaHoldPosition(char f
 
 // sub_1408164b0  name: BSTDerivedCreator<CombatCoverSearch,CombatObject>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
 // sub_1408164b0: IBSTCreator<CombatObject> scalar deleting dtor (set vtable; if (flags&1) free(this,8); return this)
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatCoverSearch(char flags /* src: GUESS (high) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatCoverSearch(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(1408164b0);
     *(void**)this = IBSTCreator_CombatObject_vftable;
     if (flags & 1) operator_delete_sized(this, 8);
@@ -8439,7 +8439,7 @@ CombatObject* BSTDerivedCreator::CreateImpl_CombatCoverSearchResult() {
 
 // sub_140816610  name: BSTDerivedCreator<CombatCoverSearchResult,CombatObject>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
 // Scalar deleting destructor for IBSTCreator<CombatObject>: sets vptr, frees with size 8 if flag bit 0 set, returns this.
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatCoverSearchResult(char flags /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatCoverSearchResult(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140816610);
     *(void**)this = IBSTCreator_CombatObject_vftable;  // store vptr
     if ((flags & 1) != 0)
@@ -8449,7 +8449,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatCoverSearchResult(char 
 
 // sub_1408167a0  name: BSTDerivedCreator<CombatCoverLocation,CombatObject>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
 // sub_1408167a0: IBSTCreator<CombatObject> scalar deleting dtor (vtbl store, conditional sized free)
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatCoverLocation(char deleteFlags /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatCoverLocation(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(1408167a0);
     *(void**)this = IBSTCreator_CombatObject_vftable;
     // bit 0 of the flags requests freeing the object (sized delete, 8 bytes)
@@ -8466,7 +8466,7 @@ CombatObject* BSTDerivedCreator::CreateImpl_CombatCoverSearchDebugData() {
 
 // sub_140816940  name: BSTDerivedCreator<CombatCoverSearchDebugData,CombatObject>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
 // sub_140816940: IBSTCreator<CombatObject> scalar deleting dtor (vtable store, conditional free of size 8)
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatCoverSearchDebugData(char flags /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatCoverSearchDebugData(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140816940);
     *(void**)this = IBSTCreator_CombatObject_vftable;
     if ((flags & 1) != 0)
@@ -8493,7 +8493,7 @@ CombatObject* BSTDerivedCreator::CreateImpl_CombatInventoryItemMelee() {
 
 // sub_14082f400  name: BSTDerivedCreator<CombatInventoryItemMelee,CombatObject>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
 // Scalar deleting destructor for a CombatObject-family creator: set vptr, optionally free (size 8).
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatInventoryItemMelee(char deleteFlags /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatInventoryItemMelee(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(14082f400);
     *(void**)this = IBSTCreator_CombatObject_vftable;
     if ((deleteFlags & 1) != 0)
@@ -8521,7 +8521,7 @@ CombatObject* BSTDerivedCreator::CreateImpl_CombatInventoryItemRanged() {
 
 // sub_14082f560  name: BSTDerivedCreator<CombatInventoryItemRanged,CombatObject>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
 // sub_14082f560: vtable-setting scalar deleting dtor (frees 8-byte object when bit0 of flag set), returns this.
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatInventoryItemRanged(char flags /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatInventoryItemRanged(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14082f560);
     // Stamp the vtable first; the free below runs with the object already typed.
     *((void**)this) = IBSTCreator_CombatObject_vftable;
@@ -8551,7 +8551,7 @@ CombatObject* BSTDerivedCreator::CreateImpl_CombatInventoryItemShield() {
 
 // sub_14082f6c0  name: BSTDerivedCreator<CombatInventoryItemShield,CombatObject>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
 // Scalar deleting destructor: resets the vtable pointer, then frees the object when bit 0 of flags is set.
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatInventoryItemShield(char flags /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatInventoryItemShield(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14082f6c0);
     *((void**)this) = IBSTCreator_CombatObject_vftable;
     if ((flags & 1) != 0)
@@ -8579,7 +8579,7 @@ CombatObject* BSTDerivedCreator::CreateImpl_CombatInventoryItemOneHandedBlock() 
 
 // sub_14082f820  name: BSTDerivedCreator<CombatInventoryItemOneHandedBlock,CombatObject>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
 // sub_14082f820: IBSTCreator<CombatObject> scalar deleting dtor (set vptr; if (flags&1) free(this,8); return this)
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatInventoryItemOneHandedBlock(char flags /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatInventoryItemOneHandedBlock(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14082f820);
     *((void**)this) = IBSTCreator_CombatObject_vftable;
     if ((flags & 1) != 0)
@@ -8608,7 +8608,7 @@ CombatObject* BSTDerivedCreator::CreateImpl_CombatInventoryItemTorch() {
 
 // sub_14082f980  name: BSTDerivedCreator<CombatInventoryItemTorch,CombatObject>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
 // Scalar deleting destructor for IBSTCreator<CombatObject>: set vptr, optional sized delete (size 8), return this.
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatInventoryItemTorch(char deleteFlags /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatInventoryItemTorch(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(14082f980);
     *(void**)this = IBSTCreator_CombatObject_vftable;
     // bit 0 of deleteFlags requests the sized operator delete
@@ -8639,7 +8639,7 @@ CombatObject* BSTDerivedCreator::CreateImpl_CombatMagicCasterReanimate() {
 
 // sub_140830330  name: BSTDerivedCreator<CombatMagicCasterReanimate,CombatObject>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
 // Scalar deleting destructor for an IBSTCreator<CombatObject>-derived object: set vptr, optionally sized-delete, return this.
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatMagicCasterReanimate(char deleteFlags /* src: GUESS (high) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatMagicCasterReanimate(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(140830330);
     *((void**)this) = IBSTCreator_CombatObject_vftable;
     // bit 0 requests freeing the object with its size (8 bytes)
@@ -8667,7 +8667,7 @@ CombatObject* BSTDerivedCreator::CreateImpl_CombatMagicCasterParalyze() {
 
 // sub_140830c70  name: BSTDerivedCreator<CombatMagicCasterParalyze,CombatObject>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
 // sub_140830c70: IBSTCreator<CombatObject> scalar deleting dtor (vptr store, conditional sized free, return this)
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatMagicCasterParalyze(char flags /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatMagicCasterParalyze(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140830c70);
     *((void**)this) = IBSTCreator_CombatObject_vftable;
     // Bit 0 of flags requests freeing the object (deleting-destructor behaviour).
@@ -8698,7 +8698,7 @@ CombatObject* BSTDerivedCreator::CreateImpl_CombatMagicCasterOffensive() {
 
 // sub_1408315b0  name: BSTDerivedCreator<CombatMagicCasterOffensive,CombatObject>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
 // sub_1408315b0: IBSTCreator<CombatObject> scalar deleting dtor (vtable set, conditional sized free)
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatMagicCasterOffensive(char deleteFlags /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatMagicCasterOffensive(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(1408315b0);
     *(void**)this = IBSTCreator_CombatObject_vftable;
     if ((deleteFlags & 1) != 0)
@@ -8727,7 +8727,7 @@ CombatObject* BSTDerivedCreator::CreateImpl_CombatMagicCasterScript() {
 
 // sub_1408316e0  name: BSTDerivedCreator<CombatMagicCasterScript,CombatObject>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
 // sub_1408316e0: IBSTCreator<CombatObject> scalar deleting dtor (vptr store, optional free of 8 bytes)
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatMagicCasterScript(char deleteFlags /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatMagicCasterScript(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(1408316e0);
     *((void**)this) = IBSTCreator_CombatObject_vftable;
     if ((deleteFlags & 1) != 0)
@@ -8754,7 +8754,7 @@ CombatObject* BSTDerivedCreator::CreateImpl_CombatMagicCasterWard() {
 
 // sub_140832760  name: BSTDerivedCreator<CombatMagicCasterWard,CombatObject>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
 // IBSTCreator<CombatObject> scalar deleting dtor: set vptr, conditionally free (size 8), return this.
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatMagicCasterWard(char deleteFlags /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatMagicCasterWard(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(140832760);
     // Store the vtable pointer for IBSTCreator<CombatObject>.
     *((void**)this) = IBSTCreator_CombatObject_vftable;
@@ -8783,7 +8783,7 @@ CombatObject* BSTDerivedCreator::CreateImpl_CombatMagicCasterRestore() {
 
 // sub_14083b390  name: BSTDerivedCreator<CombatMagicCasterRestore,CombatObject>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
 // sub_14083b390: scalar deleting dtor for IBSTCreator<CombatObject> (vptr store; if (flags&1) free(this, 8); return this)
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatMagicCasterRestore(char flags /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatMagicCasterRestore(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14083b390);
     // store the IBSTCreator<CombatObject> vtable pointer
     *((void**)this) = IBSTCreator_CombatObject_vftable;
@@ -8812,7 +8812,7 @@ CombatObject* BSTDerivedCreator::CreateImpl_CombatMagicCasterSummon() {
 
 // sub_14083bd30  name: BSTDerivedCreator<CombatMagicCasterSummon,CombatObject>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
 // sub_14083bd30: IBSTCreator<CombatObject> scalar deleting dtor (vtable store, conditional free of 8 bytes).
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatMagicCasterSummon(char flags /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatMagicCasterSummon(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14083bd30);
     *((void**)this) = IBSTCreator_CombatObject_vftable;
     // bit 0 of flags requests freeing the object
@@ -8841,7 +8841,7 @@ CombatObject* BSTDerivedCreator::CreateImpl_CombatMagicCasterStagger() {
 
 // sub_14083cc20  name: BSTDerivedCreator<CombatMagicCasterStagger,CombatObject>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
 // sub_14083cc20: IBSTCreator<CombatObject> scalar deleting ctor/dtor - set vptr, free(this,8) if flag bit0.
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatMagicCasterStagger(char deleteFlags /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatMagicCasterStagger(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(14083cc20);
     // Install this class's vtable pointer before any optional free.
     *(char**)this = IBSTCreator_CombatObject_vftable;
@@ -8868,7 +8868,7 @@ CombatObject* BSTDerivedCreator::CreateImpl_CombatMagicCasterDisarm() {
 }
 
 // sub_14083f040  name: BSTDerivedCreator<CombatMagicCasterDisarm,CombatObject>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatMagicCasterDisarm(char flags /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatMagicCasterDisarm(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14083f040);
     // Install this class's vtable first; the flag selects whether the storage is freed.
     *(void**)this = IBSTCreator_CombatObject_vftable;
@@ -8896,7 +8896,7 @@ CombatObject* BSTDerivedCreator::CreateImpl_CombatMagicCasterCloak() {
 
 // sub_140841720  name: BSTDerivedCreator<CombatMagicCasterCloak,CombatObject>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
 // IBSTCreator<CombatObject> scalar deleting dtor: set vptr, optional sized free(this, 8), return this.
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatMagicCasterCloak(char deleteFlags /* src: GUESS (high) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatMagicCasterCloak(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(140841720);
     *(char**)this = IBSTCreator_CombatObject_vftable;
     // bit 0 set: free the object storage (8 bytes) after resetting the vptr
@@ -8923,7 +8923,7 @@ CombatObject* BSTDerivedCreator::CreateImpl_CombatMagicCasterLight() {
 
 // sub_140843850  name: BSTDerivedCreator<CombatMagicCasterLight,CombatObject>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
 // Scalar deleting dtor for IBSTCreator<CombatObject>: set vptr, optional sized delete(this, 8).
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatMagicCasterLight(char deleteFlags /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatMagicCasterLight(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(140843850);
     *(void**)this = IBSTCreator_CombatObject_vftable;  // reset vptr before any delete
     if (deleteFlags & 1)
@@ -8949,7 +8949,7 @@ CombatObject* BSTDerivedCreator::CreateImpl_CombatMagicCasterInvisibility() {
 
 // sub_140845970  name: BSTDerivedCreator<CombatMagicCasterInvisibility,CombatObject>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
 // Scalar deleting dtor for IBSTCreator<CombatObject>: set vptr, optionally free (size 8), return this.
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatMagicCasterInvisibility(char freeFlags /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatMagicCasterInvisibility(unsigned int freeFlags /* src: GUESS (medium) */) {
     SKD_FN(140845970);
     // Reset the vtable pointer to this class's vtable.
     *(void**)this = IBSTCreator_CombatObject_vftable;
@@ -8980,7 +8980,7 @@ CombatObject* BSTDerivedCreator::CreateImpl_CombatMagicCasterBoundItem() {
 
 // sub_140847ce0  name: BSTDerivedCreator<CombatMagicCasterBoundItem,CombatObject>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
 // IBSTCreator<CombatObject> scalar deleting dtor: set vptr, optionally free(this, 8), return this.
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatMagicCasterBoundItem(char freeFlag /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatMagicCasterBoundItem(unsigned int freeFlag /* src: GUESS (medium) */) {
     SKD_FN(140847ce0);
     // Store the IBSTCreator vtable pointer into the object.
     *(void**)this = IBSTCreator_CombatObject_vftable;
@@ -9007,7 +9007,7 @@ CombatObject* BSTDerivedCreator::CreateImpl_CombatMagicCasterArmor() {
 }
 
 // sub_140849910  name: BSTDerivedCreator<CombatMagicCasterArmor,CombatObject>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatMagicCasterArmor(char flags /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatMagicCasterArmor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140849910);
     *(void**)this = IBSTCreator_CombatObject_vftable;
     if ((flags & 1) != 0)
@@ -9034,7 +9034,7 @@ CombatObject* BSTDerivedCreator::CreateImpl_CombatMagicCasterTargetEffect() {
 
 // sub_14084a190  name: BSTDerivedCreator<CombatMagicCasterTargetEffect,CombatObject>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
 // IBSTCreator<CombatObject> scalar deleting destructor: set vptr, optional sized delete, return this.
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatMagicCasterTargetEffect(char flags /* src: GUESS (high) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatMagicCasterTargetEffect(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(14084a190);
     *((void**)this) = IBSTCreator_CombatObject_vftable;
     // bit 0 of flags requests the sized delete (free the 8-byte object)
@@ -9066,7 +9066,7 @@ CombatObject* BSTDerivedCreator::CreateImpl_CombatTargetLocation() {
 
 // sub_1408583c0  name: BSTDerivedCreator<CombatTargetLocation,CombatObject>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
 // IBSTCreator<CombatObject> scalar deleting dtor: set vptr, optional sized delete, return this.
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatTargetLocation(char deleteFlags /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatTargetLocation(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(1408583c0);
     // Store the IBSTCreator<CombatObject> vtable pointer into the object.
     *(void**)this = IBSTCreator_CombatObject_vftable;
@@ -9084,7 +9084,7 @@ CombatObject* BSTDerivedCreator::CreateImpl_CombatTargetLocationSearch() {
 }
 
 // sub_140858590  name: BSTDerivedCreator<CombatTargetLocationSearch,CombatObject>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatTargetLocationSearch(char flags /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatTargetLocationSearch(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140858590);
     *(char**)this = IBSTCreator_CombatObject_vftable;
     // Bit 0 requests freeing the object (size 8) after the vtable is reset.
@@ -9113,7 +9113,7 @@ CombatObject* BSTDerivedCreator::CreateImpl_CombatTargetLocationSearchResult() {
 }
 
 // sub_1408586f0  name: BSTDerivedCreator<CombatTargetLocationSearchResult,CombatObject>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatTargetLocationSearchResult(char deleteFlags /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatTargetLocationSearchResult(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(1408586f0);
     // Reset the vtable pointer to the IBSTCreator<CombatObject> vtable.
     *(void**)this = IBSTCreator_CombatObject_vftable;
@@ -9146,7 +9146,7 @@ CombatObject* BSTDerivedCreator::CreateImpl_CombatTargetSelectorStandard() {
 
 // sub_140862d30  name: BSTDerivedCreator<CombatTargetSelectorStandard,CombatObject>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
 // sub_140862d30: IBSTCreator<CombatObject> scalar deleting dtor (vtable store, optional free(this, 8), return this)
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatTargetSelectorStandard(char flags /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatTargetSelectorStandard(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140862d30);
     // Reset the vtable pointer to the IBSTCreator<CombatObject> vtable.
     *((void**)this) = IBSTCreator_CombatObject_vftable;
@@ -9176,7 +9176,7 @@ CombatObject* BSTDerivedCreator::CreateImpl_CombatTargetSelectorFixed() {
 
 // sub_140862e90  name: BSTDerivedCreator<CombatTargetSelectorFixed,CombatObject>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
 // IBSTCreator<CombatObject> scalar deleting dtor: set vptr, conditionally free(this, 8), return this.
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatTargetSelectorFixed(char flags /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatTargetSelectorFixed(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140862e90);
     *(void**)this = IBSTCreator_CombatObject_vftable;
     // bit 0 of flags requests freeing the object (deleting-dtor variant)
@@ -9216,7 +9216,7 @@ CombatObject* BSTDerivedCreator::CreateImpl_CombatThreat() {
 
 // sub_1408634a0  name: BSTDerivedCreator<CombatThreat,CombatObject>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
 // sub_1408634a0: IBSTCreator<CombatObject> scalar deleting dtor (vptr store, optional free with size 8)
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatThreat(char flags /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatThreat(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1408634a0);
     *((void**)this) = IBSTCreator_CombatObject_vftable;
     if ((flags & 1) != 0)
@@ -9248,7 +9248,7 @@ CombatObject* BSTDerivedCreator::CreateImpl_CombatFlankingSearchData() {
 }
 
 // sub_14089b830  name: BSTDerivedCreator<CombatFlankingSearchData,CombatObject>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatFlankingSearchData(char flags /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatFlankingSearchData(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14089b830);
     *((void**)this) = IBSTCreator_CombatObject_vftable;
     if ((flags & 1) != 0)
@@ -9274,7 +9274,7 @@ CombatObject* BSTDerivedCreator::CreateImpl_DiveBombSpeedController() {
 
 // sub_1408aeb40  name: BSTDerivedCreator<DiveBombSpeedController,CombatObject>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
 // sub_1408aeb40: IBSTCreator<CombatObject> scalar deleting dtor (set vptr; if flags&1 free(this, 8); return this)
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_DiveBombSpeedController(char flags /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_DiveBombSpeedController(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1408aeb40);
     *(void**)this = IBSTCreator_CombatObject_vftable;
     if ((flags & 1) != 0) operator_delete_sized(this, 8);
@@ -9299,7 +9299,7 @@ CombatObject* BSTDerivedCreator::CreateImpl_CombatDisableActionController() {
 }
 
 // sub_1408bf9f0  name: BSTDerivedCreator<CombatDisableActionController,CombatObject>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatDisableActionController(char flags /* src: GUESS (high) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatDisableActionController(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(1408bf9f0);
     // reset vtable pointer to this class's vtable
     *(void**)this = IBSTCreator_CombatObject_vftable;
@@ -9324,7 +9324,7 @@ BSPathingLockData* BSTDerivedCreator::Create_CombatSearchLockData() {
 
 // sub_1408cc040  name: BSTDerivedCreator<CombatSearchLockData,BSPathingLockData>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<CombatSearchLockData,BSPathingLockData>::`scalar deleting destructor', vtable sim 0.73)
 // sub_1408cc040: IBSTCreator<BSPathingLockData> scalar deleting dtor (sets vptr; if (flags&1) free sized 8)
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatSearchLockData(char flags /* src: GUESS (high) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatSearchLockData(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(1408cc040);
     *(void**)this = IBSTCreator_BSPathingLockData_vftable;
     if ((flags & 1) != 0)
@@ -9357,7 +9357,7 @@ BSPathingRequest* BSTDerivedCreator::Create_CombatPathingRequestStandard() {
 
 // sub_1408e4740  name: BSTDerivedCreator<CombatPathingRequestStandard,BSPathingRequest>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<CombatPathingRequestStandard,BSPathingRequest>::`scalar deleting destructor', vtable sim 0.73)
 // IBSTCreator<BSPathingRequest> scalar deleting dtor: set vptr, optional free, return this
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatPathingRequestStandard(char flags /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatPathingRequestStandard(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1408e4740);
     *((void**)this) = IBSTCreator_BSPathingRequest_vftable;
     // bit 0 of flags requests freeing the object after the dtor
@@ -9387,7 +9387,7 @@ BSPathingRequest* BSTDerivedCreator::Create_CombatPathingRequestAdapter() {
 
 // sub_1408e48c0  name: BSTDerivedCreator<CombatPathingRequestAdapter,BSPathingRequest>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<CombatPathingRequestAdapter,BSPathingRequest>::`scalar deleting destructor', vtable sim 0.73)
 // sub_1408e48c0: scalar deleting dtor for IBSTCreator<BSPathingRequest> (vptr store, conditional sized delete)
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatPathingRequestAdapter(char flags /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatPathingRequestAdapter(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1408e48c0);
     *(void**)this = IBSTCreator_BSPathingRequest_vftable;
     if ((flags & 1) != 0)
@@ -9409,7 +9409,7 @@ BSPathingRequest* BSTDerivedCreator::CreateImpl_CombatPathingRequestMultiGoal() 
 
 // sub_1408e4a90  name: BSTDerivedCreator<CombatPathingRequestMultiGoal,BSPathingRequest>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<CombatPathingRequestMultiGoal,BSPathingRequest>::`scalar deleting destructor', vtable sim 0.73)
 // sub_1408e4a90: IBSTCreator<BSPathingRequest> scalar deleting dtor (set vptr; if (flags&1) free 8 bytes)
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatPathingRequestMultiGoal(char flags /* src: GUESS (high) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatPathingRequestMultiGoal(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(1408e4a90);
     *((void**)this) = IBSTCreator_BSPathingRequest_vftable;
     // bit 0 = delete flag: free the 8-byte object
@@ -9444,7 +9444,7 @@ CombatObject* BSTDerivedCreator::CreateImpl_CombatPathingDebugData() {
 
 // sub_1408e6910  name: BSTDerivedCreator<CombatPathingDebugData,CombatObject>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
 // sub_1408e6910: IBSTCreator<CombatObject> scalar deleting dtor (vtable store, optional sized free)
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatPathingDebugData(char flags /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatPathingDebugData(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1408e6910);
     *(void**)this = IBSTCreator_CombatObject_vftable;
     // bit 0 of flags requests freeing the object after the vtable reset
@@ -9455,7 +9455,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatPathingDebugData(char f
 
 // sub_1408ea410  name: BSTDerivedCreator<CombatApproachTargetSpeedController,CombatObject>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
 // sub_1408ea410: IBSTCreator<CombatObject> scalar deleting dtor (vftable store, optional free of 8-byte object)
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatApproachTargetSpeedController(char flags /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatApproachTargetSpeedController(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1408ea410);
     // bit 0 of flags: also free the 8-byte object
     *(void**)this = IBSTCreator_CombatObject_vftable;
@@ -9497,7 +9497,7 @@ IUIMessageData* BSTDerivedCreator::CreateImpl_HUDData() {
 
 // sub_14098cc60  name: BSTDerivedCreator<HUDData,IUIMessageData>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<IUIMessageData>; the LE vtable of the class has the same number of slots and this function there; 1 of 1 other sourced functions in this slot have the name)
 // sub_14098cc60: IBSTCreator<IUIMessageData> scalar deleting dtor (vptr store, optional sized free, return this)
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_HUDData(char flags /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_HUDData(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14098cc60);
     *((void**)this) = IBSTCreator_IUIMessageData_vftable;
     // bit 0 of flags requests freeing the object after the vptr store
@@ -9526,7 +9526,7 @@ IUIMessageData* BSTDerivedCreator::CreateImpl_ConsoleData() {
 }
 
 // sub_14098cd90  name: BSTDerivedCreator<ConsoleData,IUIMessageData>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<IUIMessageData>; the LE vtable of the class has the same number of slots and this function there; 1 of 1 other sourced functions in this slot have the name)
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_ConsoleData(char deleteFlag /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_ConsoleData(unsigned int deleteFlag /* src: GUESS (medium) */) {
     SKD_FN(14098cd90);
     // Reset the vtable pointer to this class's vtable before any teardown.
     *(void**)this = IBSTCreator_IUIMessageData_vftable;
@@ -9545,7 +9545,7 @@ IUIMessageData* BSTDerivedCreator::CreateImpl_MessageBoxData() {
 
 // sub_14098cf10  name: BSTDerivedCreator<MessageBoxData,IUIMessageData>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<IUIMessageData>; the LE vtable of the class has the same number of slots and this function there; 1 of 1 other sourced functions in this slot have the name)
 // sub_14098cf10: IBSTCreator<IUIMessageData> scalar deleting dtor (vftable store, optional free(this,8))
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_MessageBoxData(char flags /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_MessageBoxData(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14098cf10);
     *((void**)this) = IBSTCreator_IUIMessageData_vftable;
     // bit 0 requests freeing the object after the vftable store
@@ -9576,7 +9576,7 @@ IUIMessageData* BSTDerivedCreator::CreateImpl_FaderData() {
 
 // sub_14098d040  name: BSTDerivedCreator<FaderData,IUIMessageData>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<IUIMessageData>; the LE vtable of the class has the same number of slots and this function there; 1 of 1 other sourced functions in this slot have the name)
 // sub_14098d040: IBSTCreator<IUIMessageData> scalar deleting dtor (vtable store, optional free(this, 8)).
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_FaderData(char flags /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_FaderData(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14098d040);
     *((void**)this) = IBSTCreator_IUIMessageData_vftable;
     if ((flags & 1) != 0)
@@ -9602,7 +9602,7 @@ IUIMessageData* BSTDerivedCreator::CreateImpl_InventoryUpdateData() {
 }
 
 // sub_14098d160  name: BSTDerivedCreator<InventoryUpdateData,IUIMessageData>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<IUIMessageData>; the LE vtable of the class has the same number of slots and this function there; 1 of 1 other sourced functions in this slot have the name)
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_InventoryUpdateData(char flags /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_InventoryUpdateData(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14098d160);
     *(void**)this = IBSTCreator_IUIMessageData_vftable;
     if ((flags & 1) != 0)
@@ -9627,7 +9627,7 @@ IUIMessageData* BSTDerivedCreator::CreateImpl_RefHandleUIData() {
 }
 
 // sub_14098d280  name: BSTDerivedCreator<RefHandleUIData,IUIMessageData>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<IUIMessageData>; the LE vtable of the class has the same number of slots and this function there; 1 of 1 other sourced functions in this slot have the name)
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_RefHandleUIData(char flags /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_RefHandleUIData(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14098d280);
     *((void**)this) = IBSTCreator_IUIMessageData_vftable;
     if ((flags & 1) != 0)
@@ -9652,7 +9652,7 @@ IUIMessageData* BSTDerivedCreator::CreateImpl_TESFormUIData() {
 
 // sub_14098d390  name: BSTDerivedCreator<TESFormUIData,IUIMessageData>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<IUIMessageData>; the LE vtable of the class has the same number of slots and this function there; 1 of 1 other sourced functions in this slot have the name)
 // Scalar deleting dtor for IBSTCreator<IUIMessageData>: set vptr, conditionally free (size 8), return this.
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_TESFormUIData(char freeFlags /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_TESFormUIData(unsigned int freeFlags /* src: GUESS (medium) */) {
     SKD_FN(14098d390);
     *(void**)this = IBSTCreator_IUIMessageData_vftable;
     if ((freeFlags & 1) != 0)
@@ -9677,7 +9677,7 @@ IUIMessageData* BSTDerivedCreator::CreateImpl_LoadingMenuData() {
 }
 
 // sub_14098d4f0  name: BSTDerivedCreator<LoadingMenuData,IUIMessageData>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<IUIMessageData>; the LE vtable of the class has the same number of slots and this function there; 1 of 1 other sourced functions in this slot have the name)
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_LoadingMenuData(char freeFlags /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_LoadingMenuData(unsigned int freeFlags /* src: GUESS (medium) */) {
     SKD_FN(14098d4f0);
     // Reset the vtable pointer to this class's vtable.
     *(void**)this = IBSTCreator_IUIMessageData_vftable;
@@ -9705,7 +9705,7 @@ IUIMessageData* BSTDerivedCreator::CreateImpl_KinectStateChangeData() {
 }
 
 // sub_14098d690  name: BSTDerivedCreator<KinectStateChangeData,IUIMessageData>::`scalar deleting destructor'  // src: GUESS (confidence: medium) (by vtable slot: slot 0x0 of IBSTCreator<IUIMessageData>; 1 of 1 other sourced functions in this slot have the name)
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_KinectStateChangeData(char flags) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_KinectStateChangeData(unsigned int flags) {
     SKD_FN(14098d690);
     // Reset the vtable pointer to this class's vtable before any free.
     *((void**)this) = IBSTCreator_IUIMessageData_vftable;
@@ -9732,7 +9732,7 @@ IUIMessageData* BSTDerivedCreator::CreateImpl_KinectUserEventData() {
 
 // sub_14098d7b0  name: BSTDerivedCreator<KinectUserEventData,IUIMessageData>::`scalar deleting destructor'  // src: GUESS (confidence: medium) (by vtable slot: slot 0x0 of IBSTCreator<IUIMessageData>; 1 of 1 other sourced functions in this slot have the name)
 // sub_14098d7b0: IBSTCreator<IUIMessageData> scalar deleting dtor (set vptr; if (flags&1) free(this, 8); return this)
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_KinectUserEventData(char flags /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_KinectUserEventData(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14098d7b0);
     *((void**)this) = IBSTCreator_IUIMessageData_vftable;
     // Bit 0 requests freeing the object after the vptr is set.
@@ -9759,7 +9759,7 @@ BShkNonTransformController* BSTDerivedCreator::CreateImpl_BShkVisibilityControll
 
 // sub_140bde3d0  name: BSTDerivedCreator<BShkVisibilityController,BShkNonTransformController>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<BShkVisibilityController,BShkNonTransformController>::`scalar deleting destructor', vtable sim 0.73)
 // sub_140bde3d0: IBSTCreator<BShkNonTransformController> scalar deleting dtor (sets vptr, frees if flag&1)
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BShkVisibilityController(char flags /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BShkVisibilityController(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140bde3d0);
     *((void**)this) = IBSTCreator_BShkNonTransformController_vftable;
     // bit 0 of flags requests delete: free the 8-byte object
@@ -9789,7 +9789,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BSNullImplAudio(unsigned flag
 }
 
 // sub_140cd8580  name: BSTDerivedCreator<BSXAudio2Audio,BSAudio>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<BSXAudio2Audio,BSAudio>::`scalar deleting destructor', vtable sim 0.73)
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BSXAudio2Audio(char flags /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BSXAudio2Audio(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140cd8580);
     *((void**)this) = IBSTCreator_BSAudio_vftable;
     if ((flags & 1) != 0)
@@ -9842,7 +9842,7 @@ unsigned short* BSTDerivedCreator::CreateImpl_BSUIScaleformData() {
 
 // sub_141168e90  name: BSTDerivedCreator<BSUIScaleformData,IUIMessageData>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<IUIMessageData>; the LE vtable of the class has the same number of slots and this function there; 1 of 1 other sourced functions in this slot have the name)
 // sub_141168e90: IBSTCreator<IUIMessageData> scalar deleting dtor (set vptr; if (flags&1) free; return this)
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BSUIScaleformData(char flags /* src: GUESS (high) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BSUIScaleformData(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(141168e90);
     // Reset the vtable pointer to this creator's vtable before any free.
     *((void**)this) = IBSTCreator_IUIMessageData_vftable;
@@ -9872,7 +9872,7 @@ unsigned short* BSTDerivedCreator::CreateImpl_BSUIMessageData() {
 
 // sub_141168fb0  name: BSTDerivedCreator<BSUIMessageData,IUIMessageData>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<IUIMessageData>; the LE vtable of the class has the same number of slots and this function there; 1 of 1 other sourced functions in this slot have the name)
 // IBSTCreator<IUIMessageData> scalar deleting dtor: set vtable, free if flag&1, return this.
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BSUIMessageData(char flags /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BSUIMessageData(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(141168fb0);
     *(void**)this = IBSTCreator_IUIMessageData_vftable;
     if ((flags & 1) != 0)
@@ -9932,7 +9932,7 @@ MovementAgent* BSTDerivedCreator::CreateImpl_MovementAgentActorState() {
 }
 
 // sub_1411ca440  name: BSTDerivedCreator<MovementAgentActorState,MovementAgent>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<MovementAgentActorState,MovementAgent>::`scalar deleting destructor', vtable sim 0.73)
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_MovementAgentActorState(char a2 /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_MovementAgentActorState(unsigned int a2 /* src: GUESS (medium) */) {
     SKD_FN(1411ca440);
     *((void**)this) = IBSTCreator_MovementAgent_vftable;
     if ((a2 & 1) != 0)
@@ -9942,7 +9942,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_MovementAgentActorState(char 
 
 // sub_1411cb770  name: BSTDerivedCreator<BSPathingRequest,BSPathingRequest>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<BSPathingRequest,BSPathingRequest>::`scalar deleting destructor', vtable sim 0.73)
 // sub_1411cb770: IBSTCreator<BSPathingRequest> scalar deleting dtor (vtable store, optional free of 8-byte object)
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BSPathingRequest(char flags /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BSPathingRequest(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1411cb770);
     *(void**)this = IBSTCreator_BSPathingRequest_vftable;
     // bit 0 of flags requests freeing the 8-byte object
@@ -9969,7 +9969,7 @@ MovementAgent* BSTDerivedCreator::CreateImpl_MovementAgentPathFollowerStandard()
 
 // sub_1411cc4e0  name: BSTDerivedCreator<MovementAgentPathFollowerStandard,MovementAgent>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<MovementAgentPathFollowerStandard,MovementAgent>::`scalar deleting destructor', vtable sim 0.73)
 // sub_1411cc4e0: IBSTCreator<MovementAgent> scalar deleting dtor (vptr set, optional free of 8-byte object)
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_MovementAgentPathFollowerStandard(char deleteFlags /* src: GUESS (high) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_MovementAgentPathFollowerStandard(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(1411cc4e0);
     *((void**)this) = IBSTCreator_MovementAgent_vftable;
     if ((deleteFlags & 1) != 0)
@@ -9995,7 +9995,7 @@ long long BSTDerivedCreator::Create_1411d2f90() {
 
 // sub_1411d3010  name: BSTDerivedCreator<MovementPathManagerArbiter,MovementArbiter>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<MovementPathManagerArbiter,MovementArbiter>::`scalar deleting destructor', vtable sim 0.73)
 // sub_1411d3010: scalar deleting dtor for IBSTCreator<MovementArbiter> (sets vtable, frees 8-byte object if flag bit 0)
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_MovementPathManagerArbiter(char flags /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_MovementPathManagerArbiter(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1411d3010);
     *((void**)this) = IBSTCreator_MovementArbiter_vftable;
     if ((flags & 1) != 0)
@@ -10028,7 +10028,7 @@ unsigned int* BSTDerivedCreator::CreateImpl_BSPathingSolution() {
 
 // sub_1411d71b0  name: BSTDerivedCreator<BSPathingSolution,BSPathingSolution>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<BSPathingSolution,BSPathingSolution>::`scalar deleting destructor', vtable sim 0.73)
 // IBSTCreator<BSPathingSolution> scalar deleting dtor: set vtable, optionally free (flags&1).
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BSPathingSolution(char flags /* src: GUESS (high) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BSPathingSolution(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(1411d71b0);
     *(char**)this = IBSTCreator_BSPathingSolution_vftable;
     if ((flags & 1) != 0)
@@ -10054,7 +10054,7 @@ MovementMessage* BSTDerivedCreator::CreateImpl_MovementMessageActivateDoor() {
 
 // sub_1412170b0  name: BSTDerivedCreator<MovementMessageActivateDoor,MovementMessage>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<MovementMessageActivateDoor,MovementMessage>::`scalar deleting destructor', vtable sim 0.73)
 // sub_1412170b0: IBSTCreator<MovementMessage> scalar deleting dtor (vptr store; if (flags&1) sized delete(this,8))
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_MovementMessageActivateDoor(char flags /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_MovementMessageActivateDoor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1412170b0);
     *((void**)this) = IBSTCreator_MovementMessage_vftable;
     if (flags & 1)
@@ -10083,7 +10083,7 @@ MovementMessage* BSTDerivedCreator::CreateImpl_MovementMessageWarpToLocation() {
 
 // sub_141217ad0  name: BSTDerivedCreator<MovementMessageWarpToLocation,MovementMessage>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<MovementMessageWarpToLocation,MovementMessage>::`scalar deleting destructor', vtable sim 0.73)
 // sub_141217ad0: IBSTCreator<MovementMessage> scalar deleting dtor (sets vptr; if flags&1, sized free(this,8)); returns this.
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_MovementMessageWarpToLocation(char flags /* src: GUESS (high) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_MovementMessageWarpToLocation(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(141217ad0);
     *(void**)this = IBSTCreator_MovementMessage_vftable;
     if ((flags & 1) != 0)
@@ -10114,7 +10114,7 @@ MovementMessage* BSTDerivedCreator::CreateImpl_MovementMessageWarpToMultiple() {
 
 // sub_141217f00  name: BSTDerivedCreator<MovementMessageWarpToMultiple,MovementMessage>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<MovementMessageWarpToMultiple,MovementMessage>::`scalar deleting destructor', vtable sim 0.73)
 // Scalar deleting destructor for IBSTCreator<MovementMessage>: set vptr, optionally free (size 8), return this.
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_MovementMessageWarpToMultiple(char flags /* src: GUESS (low) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_MovementMessageWarpToMultiple(unsigned int flags /* src: GUESS (low) */) {
     SKD_FN(141217f00);
     *((void**)this) = IBSTCreator_MovementMessage_vftable;
     if ((flags & 1) != 0)
@@ -10138,7 +10138,7 @@ MovementMessage* BSTDerivedCreator::CreateImpl_MovementMessageBlocked() {
 
 // sub_141218630  name: BSTDerivedCreator<MovementMessageBlocked,MovementMessage>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<MovementMessageBlocked,MovementMessage>::`scalar deleting destructor', vtable sim 0.73)
 // sub_141218630: IBSTCreator<MovementMessage> scalar deleting dtor (vtable store, optional sized free, return this)
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_MovementMessageBlocked(char flags /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_MovementMessageBlocked(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(141218630);
     *((void**)this) = IBSTCreator_MovementMessage_vftable;
     // bit 0 of flags is the deleting-dtor flag: free the 8-byte object
@@ -10149,7 +10149,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_MovementMessageBlocked(char f
 
 // sub_14121a6d0  name: BSTDerivedCreator<MovementMessagePlayIdle,MovementMessage>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<MovementMessagePlayIdle,MovementMessage>::`scalar deleting destructor', vtable sim 0.73)
 // Scalar deleting dtor for IBSTCreator<MovementMessage>: set vtable, conditionally free (size 8), return this.
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_MovementMessagePlayIdle(char flags) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_MovementMessagePlayIdle(unsigned int flags) {
     SKD_FN(14121a6d0);
     *((void**)this) = IBSTCreator_MovementMessage_vftable;
     // Bit 0 of flags is the "delete this" request from the deleting-dtor convention.
@@ -10175,7 +10175,7 @@ MovementMessage* BSTDerivedCreator::CreateImpl_MovementMessageFreezeDirection() 
 
 // sub_14121ac60  name: BSTDerivedCreator<MovementMessageFreezeDirection,MovementMessage>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<MovementMessageFreezeDirection,MovementMessage>::`scalar deleting destructor', vtable sim 0.73)
 // Scalar deleting dtor for IBSTCreator<MovementMessage>: set vtable, conditionally sized-free, return this.
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_MovementMessageFreezeDirection(char flags /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_MovementMessageFreezeDirection(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14121ac60);
     *(char**)this = IBSTCreator_MovementMessage_vftable;
     if ((flags & 1) != 0)
@@ -10201,7 +10201,7 @@ MovementMessage* BSTDerivedCreator::CreateImpl_MovementMessageSetStaticPath() {
 
 // sub_14121af30  name: BSTDerivedCreator<MovementMessageSetStaticPath,MovementMessage>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<MovementMessageSetStaticPath,MovementMessage>::`scalar deleting destructor', vtable sim 0.73)
 // sub_14121af30: IBSTCreator<MovementMessage> scalar deleting destructor (vptr set, optional free).
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_MovementMessageSetStaticPath(char flag) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_MovementMessageSetStaticPath(unsigned int flag) {
     SKD_FN(14121af30);
     *((void**)this) = IBSTCreator_MovementMessage_vftable;
     if ((flag & 1) != 0)
@@ -10226,7 +10226,7 @@ MovementMessage* BSTDerivedCreator::CreateImpl_MovementMessageJump() {
 
 // sub_14121b1f0  name: BSTDerivedCreator<MovementMessageJump,MovementMessage>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<MovementMessageJump,MovementMessage>::`scalar deleting destructor', vtable sim 0.73)
 // IBSTCreator<MovementMessage> scalar deleting dtor: set vtable, free if flags&1.
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_MovementMessageJump(char flags) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_MovementMessageJump(unsigned int flags) {
     SKD_FN(14121b1f0);
     ((void**)this)[0] = IBSTCreator_MovementMessage_vftable;
     if ((flags & 1) != 0)
@@ -10276,7 +10276,7 @@ MovementArbiter* BSTDerivedCreator::CreateImpl_MovementPostUpdateArbiter() {
 
 // sub_14121b6e0  name: BSTDerivedCreator<MovementPostUpdateArbiter,MovementArbiter>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<MovementPostUpdateArbiter,MovementArbiter>::`scalar deleting destructor', vtable sim 0.73)
 // Scalar deleting dtor for IBSTCreator<MovementArbiter>: set vtable, optionally free, return this.
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_MovementPostUpdateArbiter(char deleteFlags /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_MovementPostUpdateArbiter(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(14121b6e0);
     *(char**)this = IBSTCreator_MovementArbiter_vftable;
     if ((deleteFlags & 1) != 0)
@@ -10315,7 +10315,7 @@ MovementAgent* BSTDerivedCreator::CreateImpl_MovementPathManagerAgentStaticAvoid
 }
 
 // sub_14121c370  name: BSTDerivedCreator<MovementPathManagerAgentStaticAvoider,MovementAgent>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<MovementPathManagerAgentStaticAvoider,MovementAgent>::`scalar deleting destructor', vtable sim 0.73)
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_MovementPathManagerAgentStaticAvoider(char flags /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_MovementPathManagerAgentStaticAvoider(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14121c370);
     *((void**)this) = IBSTCreator_MovementAgent_vftable;  // vtable pointer
     if ((flags & 1) != 0)
@@ -10332,7 +10332,7 @@ MovementAgent* BSTDerivedCreator::CreateImpl_MovementAgentActorAvoider() {
 
 // sub_14121d8c0  name: BSTDerivedCreator<MovementAgentActorAvoider,MovementAgent>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<MovementAgentActorAvoider,MovementAgent>::`scalar deleting destructor', vtable sim 0.73)
 // IBSTCreator<MovementAgent> scalar deleting dtor: set vtable, optional sized free (size 8).
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_MovementAgentActorAvoider(char flags /* src: GUESS (high) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_MovementAgentActorAvoider(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(14121d8c0);
     *((void**)this) = IBSTCreator_MovementAgent_vftable;
     if ((flags & 1) != 0)
@@ -10368,7 +10368,7 @@ void** BSTDerivedCreator::CreateImpl_MovementHandlerAgentTranslationController()
 
 // sub_1412210b0  name: BSTDerivedCreator<MovementHandlerAgentTranslationController,MovementAgent>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<MovementAgent>; the LE vtable of the class has the same number of slots and this function there; 51 of 51 other sourced functions in this slot have the name)
 // sub_1412210b0: scalar deleting dtor for IBSTCreator<MovementAgent>; sets vptr, frees via sub_1415a743c(this,8) if a2&1.
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_MovementHandlerAgentTranslationController(char deleteFlags /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_MovementHandlerAgentTranslationController(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(1412210b0);
     *((void**)this) = IBSTCreator_MovementAgent_vftable;
     if ((deleteFlags & 1) != 0)
@@ -10422,7 +10422,7 @@ MovementAgent* BSTDerivedCreator::CreateImpl_MovementTweenerAgentFixedDelta() {
 }
 
 // sub_141221e70  name: BSTDerivedCreator<MovementTweenerAgentFixedDelta,MovementAgent>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<MovementTweenerAgentFixedDelta,MovementAgent>::`scalar deleting destructor', vtable sim 0.73)
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_MovementTweenerAgentFixedDelta(char flags /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_MovementTweenerAgentFixedDelta(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(141221e70);
     *((void**)this) = IBSTCreator_MovementAgent_vftable;
     // bit 0 requests deletion of the 8-byte object
@@ -10469,7 +10469,7 @@ MovementArbiter* BSTDerivedCreator::CreateImpl_MovementHandlerArbiter() {
 
 // sub_141223570  name: BSTDerivedCreator<MovementHandlerArbiter,MovementArbiter>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<MovementHandlerArbiter,MovementArbiter>::`scalar deleting destructor', vtable sim 0.73)
 // IBSTCreator<MovementArbiter> scalar deleting dtor: set vtable, conditionally sized-delete.
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_MovementHandlerArbiter(char flags /* src: GUESS (high) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_MovementHandlerArbiter(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(141223570);
     *((void**)this) = IBSTCreator_MovementArbiter_vftable;
     if ((flags & 1) != 0)
@@ -10507,7 +10507,7 @@ MovementArbiter* BSTDerivedCreator::CreateImpl_MovementPlannerArbiter() {
 
 // sub_141224700  name: BSTDerivedCreator<MovementPlannerArbiter,MovementArbiter>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<MovementPlannerArbiter,MovementArbiter>::`scalar deleting destructor', vtable sim 0.73)
 // Scalar deleting dtor for IBSTCreator<MovementArbiter>: set vptr, conditional sized free, return this.
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_MovementPlannerArbiter(char freeFlags /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_MovementPlannerArbiter(unsigned int freeFlags /* src: GUESS (medium) */) {
     SKD_FN(141224700);
     *((void**)this) = IBSTCreator_MovementArbiter_vftable;
     // Bit 0 requests freeing the object (sized delete of 8 bytes).
@@ -10535,7 +10535,7 @@ MovementAgent* BSTDerivedCreator::CreateImpl_MovementPathManagerAgentLoadedAreaM
 
 // sub_1412274a0  name: BSTDerivedCreator<MovementPathManagerAgentLoadedAreaMonitor,MovementAgent>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<MovementPathManagerAgentLoadedAreaMonitor,MovementAgent>::`scalar deleting destructor', vtable sim 0.73)
 // sub_1412274a0: IBSTCreator<MovementAgent> ctor/scalar-deleting thunk (sets vtable, optional delete)
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_MovementPathManagerAgentLoadedAreaMonitor(char flags /* src: GUESS (medium) (bit 0 selects scalar delete) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_MovementPathManagerAgentLoadedAreaMonitor(unsigned int flags /* src: GUESS (medium) (bit 0 selects scalar delete) */) {
     SKD_FN(1412274a0);
     *((void**)this) = IBSTCreator_MovementAgent_vftable;
     // bit 0 of flags requests freeing this after the vtable is set
@@ -10575,7 +10575,7 @@ MovementAgent* BSTDerivedCreator::CreateImpl_MovementAgentPathFollowerFlight() {
 
 // sub_141227c10  name: BSTDerivedCreator<MovementAgentPathFollowerFlight,MovementAgent>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<MovementAgentPathFollowerFlight,MovementAgent>::`scalar deleting destructor', vtable sim 0.73)
 // sub_141227c10: IBSTCreator<MovementAgent> scalar deleting dtor (vptr store, optional free(this,8)), returns this.
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_MovementAgentPathFollowerFlight(char flags /* src: GUESS (high) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_MovementAgentPathFollowerFlight(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(141227c10);
     *(void**)this = IBSTCreator_MovementAgent_vftable;
     // bit 0 set: free the object after the vptr store
@@ -10610,7 +10610,7 @@ MovementAgent* BSTDerivedCreator::CreateImpl_MovementAgentPathFollowerVirtual() 
 
 // sub_141229b40  name: BSTDerivedCreator<MovementAgentPathFollowerVirtual,MovementAgent>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<MovementAgentPathFollowerVirtual,MovementAgent>::`scalar deleting destructor', vtable sim 0.73)
 // Vtable-init + conditional-free (scalar deleting dtor) for IBSTCreator<MovementAgent>; returns this.
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_MovementAgentPathFollowerVirtual(char flags /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_MovementAgentPathFollowerVirtual(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(141229b40);
     *(void**)this = IBSTCreator_MovementAgent_vftable;
     // Bit 0 of flags selects freeing the object after the vtable is set.
@@ -10639,7 +10639,7 @@ void** BSTDerivedCreator::CreateImpl_MovementHandlerAgentAngleController() {
 
 // sub_14122ae20  name: BSTDerivedCreator<MovementHandlerAgentAngleController,MovementAgent>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<MovementAgent>; the LE vtable of the class has the same number of slots and this function there; 51 of 51 other sourced functions in this slot have the name)
 // sub_14122ae20: IBSTCreator<MovementAgent> scalar deleting dtor (vtable store, optional free of 8 bytes)
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_MovementHandlerAgentAngleController(char flags /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_MovementHandlerAgentAngleController(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14122ae20);
     *((void**)this) = IBSTCreator_MovementAgent_vftable;
     if ((flags & 1) != 0)
@@ -10669,7 +10669,7 @@ void** BSTDerivedCreator::CreateImpl_MovementHandlerAgentAngleGain() {
 
 // sub_14122b4d0  name: BSTDerivedCreator<MovementHandlerAgentAngleGain,MovementAgent>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<MovementHandlerAgentAngleGain,MovementAgent>::`scalar deleting destructor', vtable sim 0.73)
 // scalar deleting destructor for IBSTCreator<MovementAgent>
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_MovementHandlerAgentAngleGain(char flags) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_MovementHandlerAgentAngleGain(unsigned int flags) {
     SKD_FN(14122b4d0);
     *(void**)this = IBSTCreator_MovementAgent_vftable;
     // bit 0 is the delete flag: free the 8-byte object after resetting its vtable
@@ -10703,7 +10703,7 @@ void** BSTDerivedCreator::CreateImpl_MovementHandlerAgentSpeedPassThrough() {
 
 // sub_14122bdc0  name: BSTDerivedCreator<MovementHandlerAgentSpeedPassThrough,MovementAgent>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<MovementHandlerAgentSpeedPassThrough,MovementAgent>::`scalar deleting destructor', vtable sim 0.73)
 // Scalar deleting destructor for IBSTCreator<MovementAgent>: set vptr, conditionally free (size 8).
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_MovementHandlerAgentSpeedPassThrough(char deleteFlags /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_MovementHandlerAgentSpeedPassThrough(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(14122bdc0);
     *(char**)this = IBSTCreator_MovementAgent_vftable;
     if ((deleteFlags & 1) != 0)
@@ -10734,7 +10734,7 @@ void** BSTDerivedCreator::CreateImpl_MovementHandlerAgentAnglePassThrough() {
 
 // sub_14122c0d0  name: BSTDerivedCreator<MovementHandlerAgentAnglePassThrough,MovementAgent>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<MovementHandlerAgentAnglePassThrough,MovementAgent>::`scalar deleting destructor', vtable sim 0.73)
 // Scalar deleting dtor for IBSTCreator<MovementAgent>: set vptr, free(this, 8) if flag bit 0 set.
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_MovementHandlerAgentAnglePassThrough(char flags /* src: GUESS (high) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_MovementHandlerAgentAnglePassThrough(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(14122c0d0);
     *((void**)this) = IBSTCreator_MovementAgent_vftable;
     if ((flags & 1) != 0)
@@ -10765,7 +10765,7 @@ void** BSTDerivedCreator::CreateImpl_MovementHandlerAgentDirectionPassThrough() 
 }
 
 // sub_14122c440  name: BSTDerivedCreator<MovementHandlerAgentDirectionPassThrough,MovementAgent>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<MovementHandlerAgentDirectionPassThrough,MovementAgent>::`scalar deleting destructor', vtable sim 0.73)
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_MovementHandlerAgentDirectionPassThrough(char flags /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_MovementHandlerAgentDirectionPassThrough(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14122c440);
     // Install this class's vtable first; bit 0 requests freeing the 8-byte object.
     *(char**)this = IBSTCreator_MovementAgent_vftable;
@@ -10797,7 +10797,7 @@ MovementAgent* BSTDerivedCreator::CreateImpl_MovementHandlerAgentStrafing() {
 
 // sub_14122c9b0  name: BSTDerivedCreator<MovementHandlerAgentStrafing,MovementAgent>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<MovementHandlerAgentStrafing,MovementAgent>::`scalar deleting destructor', vtable sim 0.73)
 // sub_14122c9b0: MovementAgent-style scalar deleting dtor (set vptr; if (flags&1) free(this, 8); return this)
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_MovementHandlerAgentStrafing(char flags /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_MovementHandlerAgentStrafing(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14122c9b0);
     // store vtable pointer at offset 0
     *((void**)this) = IBSTCreator_MovementAgent_vftable;
@@ -10831,7 +10831,7 @@ void** BSTDerivedCreator::CreateImpl_MovementHandlerAgentLargeDeltaIdle() {
 
 // sub_14122cdd0  name: BSTDerivedCreator<MovementHandlerAgentLargeDeltaIdle,MovementAgent>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<MovementAgent>; the LE vtable of the class has the same number of slots and this function there; 51 of 51 other sourced functions in this slot have the name)
 // IBSTCreator<MovementAgent> scalar deleting dtor: set vptr, conditionally free (size 8).
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_MovementHandlerAgentLargeDeltaIdle(char freeFlag /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_MovementHandlerAgentLargeDeltaIdle(unsigned int freeFlag /* src: GUESS (medium) */) {
     SKD_FN(14122cdd0);
     *((void**)this) = IBSTCreator_MovementAgent_vftable;
     if ((freeFlag & 1) != 0)
@@ -10858,7 +10858,7 @@ MovementAgent* BSTDerivedCreator::CreateImpl_MovementPlannerAgentNavmeshBounds()
 
 // sub_14122d280  name: BSTDerivedCreator<MovementPlannerAgentNavmeshBounds,MovementAgent>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<MovementPlannerAgentNavmeshBounds,MovementAgent>::`scalar deleting destructor', vtable sim 0.73)
 // sub_14122d280: set MovementAgent IBSTCreator vtable; if (flags & 1) call sub_1415a743c(this, 8); return this.
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_MovementPlannerAgentNavmeshBounds(char flags /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_MovementPlannerAgentNavmeshBounds(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14122d280);
     *((void**)this) = IBSTCreator_MovementAgent_vftable;  // IBSTCreator vtable for MovementAgent
     if ((flags & 1) != 0)
@@ -10875,7 +10875,7 @@ MovementAgent* BSTDerivedCreator::CreateImpl_MovementPathManagerAgentAvoidBox() 
 
 // sub_14122f2b0  name: BSTDerivedCreator<MovementPathManagerAgentAvoidBox,MovementAgent>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<MovementPathManagerAgentAvoidBox,MovementAgent>::`scalar deleting destructor', vtable sim 0.73)
 // MovementAgent-style scalar deleting dtor: set vptr, optionally free(this, 8), return this.
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_MovementPathManagerAgentAvoidBox(char flags /* src: GUESS (low) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_MovementPathManagerAgentAvoidBox(unsigned int flags /* src: GUESS (low) */) {
     SKD_FN(14122f2b0);
     *((void**)this) = IBSTCreator_MovementAgent_vftable;
     if ((flags & 1) != 0)
@@ -10934,7 +10934,7 @@ MovementArbiter* BSTDerivedCreator::CreateImpl_MovementTweenerArbiter() {
 
 // sub_1412308d0  name: BSTDerivedCreator<MovementTweenerArbiter,MovementArbiter>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<MovementTweenerArbiter,MovementArbiter>::`scalar deleting destructor', vtable sim 0.73)
 // sub_1412308d0: IBSTCreator<MovementArbiter> scalar deleting dtor (vtable store, conditional sized free of 8 bytes)
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_MovementTweenerArbiter(char deleteFlags /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_MovementTweenerArbiter(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(1412308d0);
     // first qword of the object is the vtable pointer
     (*(void**)this) = IBSTCreator_MovementArbiter_vftable;
@@ -10967,7 +10967,7 @@ MovementAgent* BSTDerivedCreator::CreateImpl_MovementStateTweener() {
 
 // sub_1412330d0  name: BSTDerivedCreator<MovementStateTweener,MovementAgent>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<MovementStateTweener,MovementAgent>::`scalar deleting destructor', vtable sim 0.73)
 // sub_1412330d0: MovementAgent IBSTCreator ctor/scalar-deleting thunk; sets vtable, frees with size 8 if (flags & 1).
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_MovementStateTweener(char flags /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_MovementStateTweener(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1412330d0);
     // Store the vtable pointer first, as the object's dynamic type.
     *(void**)this = IBSTCreator_MovementAgent_vftable;
@@ -10994,7 +10994,7 @@ MovementAgent* BSTDerivedCreator::CreateImpl_MovementStateFollowPath() {
 }
 
 // sub_141233f20  name: BSTDerivedCreator<MovementStateFollowPath,MovementAgent>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<MovementStateFollowPath,MovementAgent>::`scalar deleting destructor', vtable sim 0.73)
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_MovementStateFollowPath(char flags /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_MovementStateFollowPath(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(141233f20);
     // Install this class's vtable pointer before any optional delete.
     *((void**)this) = IBSTCreator_MovementAgent_vftable;
@@ -11021,7 +11021,7 @@ MovementMessage* BSTDerivedCreator::CreateImpl_MovementMessageNewPath() {
 
 // sub_141237240  name: BSTDerivedCreator<MovementMessageNewPath,MovementMessage>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<MovementMessageNewPath,MovementMessage>::`scalar deleting destructor', vtable sim 0.73)
 // IBSTCreator<MovementMessage> scalar deleting dtor: set vptr, conditionally sized-free(this, 8).
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_MovementMessageNewPath(char flags /* src: GUESS (medium) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_MovementMessageNewPath(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(141237240);
     // Bit 0 of flags requests freeing the object after the dtor body.
     *((void**)this) = IBSTCreator_MovementMessage_vftable;
@@ -11049,7 +11049,7 @@ MovementMessage* BSTDerivedCreator::CreateImpl_MovementMessagePathComplete() {
 }
 
 // sub_141237390  name: BSTDerivedCreator<MovementMessagePathComplete,MovementMessage>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<MovementMessagePathComplete,MovementMessage>::`scalar deleting destructor', vtable sim 0.73)
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_MovementMessagePathComplete(char flags /* src: GUESS (high) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_MovementMessagePathComplete(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(141237390);
     // Install this class's vtable first, as a destructor does.
     *(void**)this = IBSTCreator_MovementMessage_vftable;
@@ -11076,7 +11076,7 @@ MovementMessage* BSTDerivedCreator::CreateImpl_MovementMessagePathFailed() {
 
 // sub_1412374e0  name: BSTDerivedCreator<MovementMessagePathFailed,MovementMessage>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<MovementMessagePathFailed,MovementMessage>::`scalar deleting destructor', vtable sim 0.73)
 // IBSTCreator<MovementMessage> scalar deleting dtor: set vftable, if (flags & 1) free(this, 8).
-BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_MovementMessagePathFailed(char flags /* src: GUESS (high) */) {
+BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_MovementMessagePathFailed(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(1412374e0);
     *((void**)this) = IBSTCreator_MovementMessage_vftable;
     if ((flags & 1) != 0)

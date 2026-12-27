@@ -102,7 +102,7 @@ struct MovementTweenerArbiter {
     SKD_METHOD unsigned int AddAgent(void** keyHolder /* src: GUESS (medium) */);    // sub_141231110
     SKD_METHOD bool RemoveAgent(void** listenerRef /* src: GUESS (medium) */);    // sub_1412312a0
     SKD_METHOD long long SaveGame(PathingStreamSaveGame* sink /* src: GUESS (low) */); // sub_1412313e0
-    SKD_METHOD MovementTweenerArbiter* DeletingDtor(char a2 /* src: GUESS (medium) */);       // sub_141232e90
+    SKD_METHOD MovementTweenerArbiter* DeletingDtor(unsigned int a2 /* src: GUESS (medium) */);       // sub_141232e90
     SKD_METHOD void Destruct();                         // sub_141230b00
     SKD_METHOD long long SetInitialAgentXForms(Struct_141232870* record__p); // sub_141232870
     static SKD_METHOD void* GetSingleton();             // sub_141230c40

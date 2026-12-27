@@ -30,7 +30,7 @@ struct MovementArbitrationAverage : public MovementArbitrationScheme {
     // flat union member was: const MovementArbitrationAverage_vtbl* vtbl;  // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD MovementArbitrationAverage* DeletingDtor(char flags /* src: GUESS (medium) */);  // sub_1411fda60
+    SKD_METHOD MovementArbitrationAverage* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);  // sub_1411fda60
     SKD_METHOD char Arbitrate(void* iter /* src: GUESS (medium) */, float* out /* src: GUESS (medium) */);     // sub_1411fdc50
 };
 

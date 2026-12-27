@@ -151,7 +151,7 @@ struct NiBoolInterpolator : public NiKeyBasedInterpolator {
     SKD_METHOD NiBoolInterpolator* Construct_140f75a80(NiBoolData* boolData /* src: GUESS (medium) */); // sub_140f75a80
     SKD_METHOD NiBoolInterpolator* Construct_140f75ae0(bool flag /* src: GUESS (medium) */); // sub_140f75ae0
     SKD_METHOD char Update6(float fTime /* name src: FO4_PDB */, NiAVObject* pkInterpTarget /* name src: FO4_PDB */, bool* bValue /* name src: FO4_PDB */); // sub_140f75b20
-    SKD_METHOD NiBoolInterpolator* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_140f75fd0
+    SKD_METHOD NiBoolInterpolator* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140f75fd0
     SKD_METHOD __int64 CopyMembers(NiBoolInterpolator* pkDest /* name src: FO4_PDB */, long long kCloning /* name src: FO4_PDB */); // sub_140f75760
     SKD_METHOD long long SetPoseValue(char bPoseValue /* name src: FO4_PDB */); // sub_140f75c00
     SKD_METHOD unsigned int GetKeyType_140f75c80();     // sub_140f75c80

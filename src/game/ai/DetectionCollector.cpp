@@ -120,7 +120,7 @@ __int64 DetectionCollector::AddDetectionEntry(ActorKnowledge* apKnowledge /* nam
 }
 
 // sub_1407c4fe0  name: DetectionCollector::`scalar deleting destructor'  // src: LE_MAP (??_GDetectionCollector@@UAEPAXI@Z, matched by vtable slot 0x0 of DetectionCollector)
-long long DetectionCollector::DeletingDtor(char flags /* src: GUESS (medium) */) {
+long long DetectionCollector::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1407c4fe0);
     // Reset the vtable to the base class before tearing down the base subobject.
     (*(void**)this) = DetectionCollector_vftable;

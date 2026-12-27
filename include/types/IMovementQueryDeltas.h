@@ -35,7 +35,7 @@ struct IMovementQueryDeltas : public IMovementInterface {
     // flat union member was: const IMovementQueryDeltas_vtbl* vtbl;        // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD IMovementQueryDeltas* DeletingDtor(char deleteFlags /* src: GUESS (high) */);       // sub_14121c180
+    SKD_METHOD IMovementQueryDeltas* DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */);       // sub_14121c180
 };
 
 static_assert(sizeof(IMovementQueryDeltas) == 0x8, "IMovementQueryDeltas layout");

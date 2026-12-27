@@ -73,7 +73,7 @@ struct LightEffect : public ActiveEffect {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD LightEffect* Construct(TESObjectREFR* apCaster /* name src: FO4_PDB */, MagicItem* apSpell /* name src: FO4_PDB */, long long apEffect /* name src: FO4_PDB */);           // sub_1405c92b0
     SKD_METHOD void Update();                           // sub_1405c9560
-    SKD_METHOD LightEffect* DeletingDtor(char flags /* src: GUESS (high) */);       // sub_1405c9c40
+    SKD_METHOD LightEffect* DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_1405c9c40
     SKD_METHOD void DetachLight();                      // sub_1405c9750
     static SKD_METHOD LightEffect* Instantiate(TESObjectREFR* apCaster /* name src: FO4_PDB */, MagicItem* apSpell /* name src: FO4_PDB */, long long apEffect /* name src: FO4_PDB */); // sub_1405c92f0
     SKD_METHOD void AttachLight();                      // sub_1405c9650

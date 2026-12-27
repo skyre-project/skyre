@@ -69,7 +69,7 @@ unsigned long long AudioLoadForPlaybackTask::Cancel() {
 }
 
 // sub_140cd2a20  name: AudioLoadForPlaybackTask::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of BSTask; the LE vtable of the class has the same number of slots and this function there; 29 of 29 other sourced functions in this slot have the name)
-AudioLoadForPlaybackTask* AudioLoadForPlaybackTask::DeletingDtor(char flags /* src: GUESS (medium) */) {
+AudioLoadForPlaybackTask* AudioLoadForPlaybackTask::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140cd2a20);
     *(char**)this = AudioLoadTask_vftable;
     _InterlockedDecrement(&AudioLoadTask_uiTaskCount);

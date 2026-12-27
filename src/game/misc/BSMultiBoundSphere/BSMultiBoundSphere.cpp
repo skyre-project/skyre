@@ -50,7 +50,7 @@ struct NiCloningProcess;
 
 // sub_140213b30  name: BSMultiBoundSphere::`scalar deleting destructor'  // src: LE_MAP (??_GBSMultiBoundSphere@@UAEPAXI@Z, API3 amb_w1 Haiku 5.5 pick c1 (vtinherit, matcher candidates, single-name LE address; class precision on held-out truth 588/588 with truth among candidates, 625/625 counting CommonLib-vs-LE naming differences); was: BSMultiBoundSphere::~BSMultiBoundSphere (src: FNV_XBOX_PDB))
 // sub_140213b30: NiRefObject scalar deleting dtor (vptr store, global refcount dec, conditional free of 0x28 bytes)
-BSMultiBoundSphere* BSMultiBoundSphere::DeletingDtor(char freeFlag /* src: GUESS (high) */) {
+BSMultiBoundSphere* BSMultiBoundSphere::DeletingDtor(unsigned int freeFlag /* src: GUESS (high) */) {
     SKD_FN(140213b30);
     // reset vptr to the base vtable before releasing the shared refcount
     (*(void**)this) = NiRefObject_vftable;

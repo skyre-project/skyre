@@ -74,7 +74,7 @@ struct BGSProcedureOrbit : public BGSProcedureTyped {
     SKD_METHOD void InitActorLocation(Struct_140477d50* arContext /* name src: FO4_PDB */, char* arVisitor /* name src: FO4_PDB */);   // sub_140477d50
     SKD_METHOD __int64 InitActorAnimPose(Struct_140477f30* arContext /* name src: FO4_PDB */);       // sub_140477f30
     SKD_METHOD __int64 Process(void** arContext /* name src: FO4_PDB */);                // sub_140477f70
-    SKD_METHOD BGSProcedureOrbit* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_140479060
+    SKD_METHOD BGSProcedureOrbit* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140479060
     static SKD_METHOD void InitSDM();                   // sub_140478010
     SKD_METHOD void ProcessHigh(Struct_140477f70* context /* src: GUESS (high) */); // sub_140478170
     SKD_METHOD void ProcessLow(Struct_140477f70* ctx /* src: GUESS (low) */); // sub_1404786a0

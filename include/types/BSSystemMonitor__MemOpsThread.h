@@ -32,7 +32,7 @@ struct BSSystemMonitor__MemOpsThread : public BSThread {
     void* monitor;                            // 50  // src: FO4_PDB +0x50 (old: unk50)
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BSSystemMonitor__MemOpsThread* Destruct_141596770(char flags /* src: GUESS (high) */); // sub_141596770
+    SKD_METHOD BSSystemMonitor__MemOpsThread* Destruct_141596770(unsigned int flags /* src: GUESS (high) */); // sub_141596770
 };
 
 static_assert(sizeof(BSSystemMonitor__MemOpsThread) == 0x58, "BSSystemMonitor__MemOpsThread layout");

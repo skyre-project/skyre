@@ -1872,7 +1872,7 @@ void BGSScene::ForEachAction(unsigned char flag /* src: GUESS (medium) */) {
 
 // sub_1403aa560  name: BGSScene::~BGSScene  // src: COMMONLIB (vtable slot 0x0: ~BGSScene() override)
 // sub_1403aa560: calls sub_1403a6100((BGSScene*)this); if (flags & 1) sub_1415a743c(this, 0xc8); returns this
-long long BGSScene::DeletingDtor(char a2) {
+long long BGSScene::DeletingDtor(unsigned int a2) {
     SKD_FN(1403aa560);
     this->Destruct();
     if ((a2 & 1) != 0)

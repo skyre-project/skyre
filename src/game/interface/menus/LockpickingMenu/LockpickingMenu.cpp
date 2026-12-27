@@ -782,7 +782,7 @@ long long LockpickingMenu::OpenLockpickingMenu() {
 
 // sub_140950740  name: LockpickingMenu::~LockpickingMenu  // src: COMMONLIB (vtable slot 0x0: ~LockpickingMenu() override)
 // LockpickingMenu dtor (vtable reset, subobject teardown, optional virtual dispatch / scalar delete).
-LockpickingMenu* LockpickingMenu::DeletingDtor(char flags /* src: GUESS (medium) */) {
+LockpickingMenu* LockpickingMenu::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140950740);
     LockpickingMenu* menu = this;  // src: GUESS (high) alias of self, same object
     *(void**)menu = LockpickingMenu_vftable;

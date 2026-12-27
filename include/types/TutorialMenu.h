@@ -44,7 +44,7 @@ struct TutorialMenu : public IMenu {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void Destruct();                         // sub_140986cd0
     SKD_METHOD long long Accept_140987140(FxDelegateHandler__CallbackProcessor* processor /* src: GUESS (high) */); // sub_140987140
-    SKD_METHOD TutorialMenu* DeletingDtor(char flags /* src: GUESS (low) */);       // sub_140987820
+    SKD_METHOD TutorialMenu* DeletingDtor(unsigned int flags /* src: GUESS (low) */);       // sub_140987820
     SKD_METHOD TutorialMenu* Construct();               // sub_140986c10
     static SKD_METHOD void OpenTutorialMenu(int formType /* src: GUESS (medium) */); // sub_140987240
     static SKD_METHOD void SaveGame(BGSSaveGameBuffer* self /* src: GUESS (medium) */); // sub_1409873a0

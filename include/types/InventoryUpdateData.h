@@ -32,7 +32,7 @@ struct InventoryUpdateData : public IUIMessageData {
     TESBoundObject* updateObj;                // 18
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD InventoryUpdateData* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_14098d8a0
+    SKD_METHOD InventoryUpdateData* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_14098d8a0
 };
 
 static_assert(sizeof(InventoryUpdateData) == 0x20, "InventoryUpdateData layout");

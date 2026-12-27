@@ -763,7 +763,7 @@ struct Struct_140472500_child {
 
 // sub_140472500  name: BGSProcedureFollowExecState::`scalar deleting destructor'  // src: LE_MAP (??_GBGSProcedureFollowExecState@@UAEPAXI@Z, matched by vtable slot 0x0 of BGSProcedureFollowExecState)
 // sub_140472500: BGSProcedureFollowExecState teardown (3 child slots, refcounted member, optional delete 0x48).
-BGSProcedureFollowExecState* BGSProcedureFollowExecState::DeletingDtor(char flags /* src: GUESS (medium) */) {
+BGSProcedureFollowExecState* BGSProcedureFollowExecState::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140472500);
     (*(void**)this) = BGSProcedureFollowExecState_vftable;
 

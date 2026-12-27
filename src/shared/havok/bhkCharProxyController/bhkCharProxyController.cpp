@@ -1081,7 +1081,7 @@ unsigned int bhkCharProxyController::CheckPenetrationImpl() {
 
 // sub_141099420  name: bhkCharProxyController::~bhkCharProxyController  // src: COMMONLIB (vtable slot 0x0: ~bhkCharProxyController() override)
 // sub_141099420: flag-gated init/teardown dispatch on a2 bits 0 and 2; returns a1.
-bhkCharProxyController* bhkCharProxyController::DeletingDtor(char a2) {
+bhkCharProxyController* bhkCharProxyController::DeletingDtor(unsigned int a2) {
     SKD_FN(141099420);
     try {
         this->Destruct();

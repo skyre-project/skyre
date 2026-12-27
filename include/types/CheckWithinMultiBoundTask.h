@@ -47,7 +47,7 @@ struct CheckWithinMultiBoundTask : public IOTask {
     unsigned char _pad_31[0x7];
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD CheckWithinMultiBoundTask* DeletingDtor(char freeSelf /* src: GUESS (medium) */);       // sub_1402d3830
+    SKD_METHOD CheckWithinMultiBoundTask* DeletingDtor(unsigned int freeSelf /* src: GUESS (medium) */);       // sub_1402d3830
     SKD_METHOD long long Finish_1402f69f0();            // sub_1402f69f0
     static SKD_METHOD void DoAttachments();             // sub_1402f6d40
 };

@@ -7,7 +7,7 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 
 // sub_14049ec20  name: TESPackageData::~TESPackageData  // src: COMMONLIB (vtable slot 0x0: virtual ~TESPackageData())
 // sub_14049ec20: TESPackageData scalar deleting dtor (set vtable; if (flags&1) free(this, 8); return this)
-TESPackageData* TESPackageData::DeletingDtor(char flags /* src: GUESS (medium) */) {
+TESPackageData* TESPackageData::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14049ec20);
     *((void**)this) = TESPackageData_vftable;
     if ((flags & 1) != 0)

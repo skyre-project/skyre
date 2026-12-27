@@ -27,7 +27,7 @@ __int64 FindEffectKeywordOnTargetFunctor::Visit(ActiveEffect* activeEffect /* sr
 
 // sub_1405d48b0  name: FindEffectKeywordOnTargetFunctor::`scalar deleting destructor'  // src: LE_MAP (??_GFindEffectKeywordOnTargetFunctor@@UAEPAXI@Z, matched by vtable slot 0x0 of FindEffectKeywordOnTargetFunctor)
 // sub_1405d48b0: MagicTarget::ForEachActiveEffectVisitor ctor (+ MagicItemTraversalFunctor base vptr), optional delete when a2&1.
-FindEffectKeywordOnTargetFunctor* FindEffectKeywordOnTargetFunctor::DeletingDtor(char freeFlag /* src: GUESS (medium) */) {
+FindEffectKeywordOnTargetFunctor* FindEffectKeywordOnTargetFunctor::DeletingDtor(unsigned int freeFlag /* src: GUESS (medium) */) {
     SKD_FN(1405d48b0);
     (*(void**)&static_cast<MagicItemFindKeywordFunctor&>(*this)) = MagicItemTraversalFunctor_vftable;
     (*(void**)(this)) = MagicTarget_ForEachActiveEffectVisitor_vftable;

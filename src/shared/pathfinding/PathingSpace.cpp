@@ -61,7 +61,7 @@ bool PathingSpace::GetMaximumHeightAtPosition(float* origin /* src: GUESS (low) 
 
 // sub_1404e3a80  name: PathingSpace::`scalar deleting destructor'  // src: LE_MAP (??_GPathingSpace@@UAEPAXI@Z, matched by vtable slot 0x3 of PathingSpace)
 // sub_1404e3a80: scalar deleting destructor for BSPathingSpace (vtable 0x1418dda28); frees 0x20-byte object when flag bit 0 set.
-PathingSpace* PathingSpace::DeletingDtor(char flags /* src: GUESS (medium) */) {
+PathingSpace* PathingSpace::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1404e3a80);
     // Reset the vtable pointer to BSPathingSpace before any free.
     *((void**)this) = BSPathingSpace_vftable;

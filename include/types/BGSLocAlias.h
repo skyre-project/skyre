@@ -54,7 +54,7 @@ struct BGSLocAlias : public BGSBaseAlias {
     SKD_METHOD BGSLocAlias* Construct_140392280(TESQuest* owner /* src: GUESS (medium) */, int value /* src: GUESS (low) */); // sub_140392280
     SKD_METHOD void* Construct_140392360(Opaque_140392360_parent* parent /* src: GUESS (low) */, int value /* src: GUESS (low) */, Opaque_140392360_srcData* srcData /* src: GUESS (low) */); // sub_140392360
     SKD_METHOD void Destruct();                         // sub_140392450
-    SKD_METHOD BGSLocAlias* DeletingDtor(char releaseMemory /* src: GUESS (medium) */);       // sub_140392cb0
+    SKD_METHOD BGSLocAlias* DeletingDtor(unsigned int releaseMemory /* src: GUESS (medium) */);       // sub_140392cb0
 };
 
 static_assert(sizeof(BGSLocAlias) == 0x60, "BGSLocAlias layout");

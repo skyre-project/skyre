@@ -92,9 +92,9 @@ struct BSQueuedResourceCollection {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BSQueuedResourceCollection* ScalarDeletingDtor(bool freeFlag /* src: GUESS (medium) */); // sub_1401524f0
-    SKD_METHOD BSQueuedResourceCollection* DeletingDtor_14019bb30(char flags /* src: GUESS (medium) */); // sub_14019bb30
+    SKD_METHOD BSQueuedResourceCollection* DeletingDtor_14019bb30(unsigned int flags /* src: GUESS (medium) */); // sub_14019bb30
     SKD_METHOD void Clear();                            // sub_14019c920
-    SKD_METHOD BSQueuedResourceCollection* ScalarDeletingDestructor(char flags /* src: GUESS (low) */); // sub_14025d6b0
+    SKD_METHOD BSQueuedResourceCollection* ScalarDeletingDestructor(unsigned int flags /* src: GUESS (low) */); // sub_14025d6b0
     SKD_METHOD __int64 ClearRecords();                  // sub_14025d870
     SKD_METHOD unsigned DoGetBusyHandleCount_EntryDB(); // sub_14025d8f0
     SKD_METHOD void QueueJobNode();                     // sub_14025d950
@@ -104,8 +104,8 @@ struct BSQueuedResourceCollection {
     SKD_METHOD long long ReleaseEntries();              // sub_140546d20
     SKD_METHOD void EnqueueNode();                      // sub_140546ec0
     SKD_METHOD long long Run_140547590();               // sub_140547590
-    SKD_METHOD BSQueuedResourceCollection* DeletingDtor_140bc6af0(char flags /* src: GUESS (medium) */); // sub_140bc6af0
-    SKD_METHOD BSQueuedResourceCollection* DeletingDtor_140fd7600(char flags /* src: GUESS (low) */); // sub_140fd7600
+    SKD_METHOD BSQueuedResourceCollection* DeletingDtor_140bc6af0(unsigned int flags /* src: GUESS (medium) */); // sub_140bc6af0
+    SKD_METHOD BSQueuedResourceCollection* DeletingDtor_140fd7600(unsigned int flags /* src: GUESS (low) */); // sub_140fd7600
     SKD_METHOD void ClearEntries();                     // sub_140fd7e20
     SKD_METHOD long long FlushResources();              // sub_140fd8980
     SKD_METHOD void AppendRefNameEntry(Struct_140bc6940** refHandle /* src: GUESS (medium) */, bool bumpCounter /* src: GUESS (medium) */, void* const* strSrc /* src: GUESS (medium) */); // sub_140bc7470

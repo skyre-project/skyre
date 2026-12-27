@@ -31,7 +31,7 @@ extern "C" void bhkCharacterController_SwitchState(void* a);
 
 // sub_1410698f0  name: bhkCharacterStateClimbing::~bhkCharacterStateClimbing  // src: COMMONLIB (vtable slot 0x0: ~bhkCharacterStateClimbing() override)
 // hkBaseObject scalar deleting dtor: set vtable, conditional free / TLS-manager release.
-bhkCharacterStateClimbing* bhkCharacterStateClimbing::DeletingDtor(char flags /* src: GUESS (medium) */) {
+bhkCharacterStateClimbing* bhkCharacterStateClimbing::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1410698f0);
     try {
         *(void**)this = hkBaseObject_vftable;

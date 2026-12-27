@@ -1595,7 +1595,7 @@ void BGSLocation::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer /* name src: FO4_
 
 // sub_14029cd00  name: BGSLocation::~BGSLocation  // src: COMMONLIB (vtable slot 0x0: ~BGSLocation() override)
 // sub_14029cd00: calls sub_140298250(this); if (flags & 1) sub_1415a743c(this, 0xf0); returns this.
-BGSLocation* BGSLocation::DeletingDtor(char a2) {
+BGSLocation* BGSLocation::DeletingDtor(unsigned int a2) {
     SKD_FN(14029cd00);
     this->Destruct();
     if (a2 & 1)

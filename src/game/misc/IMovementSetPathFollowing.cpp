@@ -8,7 +8,7 @@ extern "C" char DAT_141abe158[];
 
 // sub_1411d2d10  name: IMovementSetPathFollowing::`scalar deleting destructor'  // src: FO4_PDB (IMovementSetPathFollowing::`scalar deleting destructor', vtable sim 0.71)
 // sub_1411d2d10: sets IMovementSetPathFollowing vtable, runs base cleanup, conditionally frees (size 8).
-IMovementSetPathFollowing* IMovementSetPathFollowing::DeletingDtor(char flags /* src: GUESS (medium) */) {
+IMovementSetPathFollowing* IMovementSetPathFollowing::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1411d2d10);
     // Store the IMovementSetPathFollowing vtable pointer at offset 0.
     *((void**)this) = IMovementSetPathFollowing_vftable;

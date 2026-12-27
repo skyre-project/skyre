@@ -180,7 +180,7 @@ bool NiPSysEmitterLifeSpanCtlr::InterpTargetIsCorrectType(NiObjectNET* subject /
 }
 
 // sub_140faeb90  name: NiPSysEmitterLifeSpanCtlr::~NiPSysEmitterLifeSpanCtlr  // src: FNV_XBOX_PDB (vtable slot 0x0 of NiPSysEmitterLifeSpanCtlr, by order between named slots)
-NiPSysEmitterLifeSpanCtlr* NiPSysEmitterLifeSpanCtlr::DeletingDtor(char flags) {
+NiPSysEmitterLifeSpanCtlr* NiPSysEmitterLifeSpanCtlr::DeletingDtor(unsigned int flags) {
     SKD_FN(140faeb90);
     ((NiPSysModifierCtlr*)this)->Destruct();
     if ((flags & 1) != 0)

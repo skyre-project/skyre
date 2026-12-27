@@ -24,7 +24,7 @@ void TESQualityForm::CopyComponent(BaseFormComponent* rhs) {
 }
 
 // sub_1401ef6e0  name: TESQualityForm::~TESQualityForm  // src: COMMONLIB (vtable slot 0x0: ~TESQualityForm() override)
-TESQualityForm* TESQualityForm::DeletingDtor(char flags /* src: GUESS (medium) */) {
+TESQualityForm* TESQualityForm::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1401ef6e0);
     *(void**)this = BaseFormComponent_vftable;
     if ((flags & 1) != 0)

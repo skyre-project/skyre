@@ -62,7 +62,7 @@ extern "C" char DAT_14331c6b8[];
 extern "C" char str_141a4b760[];
 
 // sub_140f0f0b0  name: NiShadeProperty::~NiShadeProperty  // src: COMMONLIB (vtable slot 0x0: ~NiShadeProperty() override)
-NiShadeProperty* NiShadeProperty::DeletingDtor(char flags) {
+NiShadeProperty* NiShadeProperty::DeletingDtor(unsigned int flags) {
     SKD_FN(140f0f0b0);
     Node* self = (Node*)this;
     NiObjectNET_dtor_eabc0(self);

@@ -111,7 +111,7 @@ struct NiPSysGravityFieldModifier : public NiPSysFieldModifier {
     SKD_METHOD NiPSysGravityFieldModifier* Construct_140fb06b0(const char* name /* src: GUESS (low) */, void* parent /* src: GUESS (low) */, float x /* src: GUESS (low) */, float y /* src: GUESS (low) */, bool flag /* src: GUESS (low) */, float scale /* src: GUESS (low) */, void* group /* src: GUESS (low) */); // sub_140fb06b0
     SKD_METHOD long long ProcessClone(NiCloningProcess* kCloning /* name src: FO4_PDB */);             // sub_140fb0a90
     SKD_METHOD NiPSysGravityFieldModifier* Construct_140fb0b70(); // sub_140fb0b70
-    SKD_METHOD NiPSysGravityFieldModifier* DeletingDtor(char flags);       // sub_140fb0f30
+    SKD_METHOD NiPSysGravityFieldModifier* DeletingDtor(unsigned int flags);       // sub_140fb0f30
     SKD_METHOD long long CopyMembers(NiPSysGravityFieldModifier* pkDest /* name src: FO4_PDB */, long long kCloning /* name src: FO4_PDB */);          // sub_140fb04c0
     SKD_METHOD void SetDirection(unsigned int* kDirection /* name src: FO4_PDB */); // sub_140fb0f80
     static SKD_METHOD NiPSysGravityFieldModifier* CreateObject(); // sub_140fb0610

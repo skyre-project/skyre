@@ -103,7 +103,7 @@ struct BGSStoryManagerBranchNode : public BGSStoryManagerNodeBase {
     clib::BSTArray<BGSStoryManagerNodeBase*> children; // 48  BSTArray<BGSStoryManagerNodeBase*>
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BGSStoryManagerBranchNode* DeletingDtor(char flags);       // sub_1401c71a0
+    SKD_METHOD BGSStoryManagerBranchNode* DeletingDtor(unsigned int flags);       // sub_1401c71a0
     SKD_METHOD __int64 AddChild(BGSStoryManagerNodeBase* child /* src: GUESS (high) */, unsigned index /* src: GUESS (medium) */, char linkSiblings /* src: GUESS (medium) */); // sub_140535660
     SKD_METHOD bool RemoveChild(void* elem__p, bool updateLink); // sub_1405357a0
     SKD_METHOD void Destruct_140536020();               // sub_140536020

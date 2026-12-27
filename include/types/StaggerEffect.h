@@ -63,7 +63,7 @@ struct StaggerEffect : public ActiveEffect {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD StaggerEffect* Construct(TESObjectREFR* apCaster /* name src: FO4_PDB */ /* src: GUESS (low) */, MagicItem* apSpell /* name src: FO4_PDB */ /* src: GUESS (low) */, long long apEffect /* name src: FO4_PDB */ /* src: GUESS (low) */);           // sub_1405e2bc0
-    SKD_METHOD StaggerEffect* DeletingDtor(char flags /* src: GUESS (high) (bit 0 gates the sized free) */);       // sub_1405e2de0
+    SKD_METHOD StaggerEffect* DeletingDtor(unsigned int flags /* src: GUESS (high) (bit 0 gates the sized free) */);       // sub_1405e2de0
     static SKD_METHOD StaggerEffect* Instantiate(TESObjectREFR* initA /* src: GUESS (low) */, MagicItem* initB /* src: GUESS (low) */, long long initC /* src: GUESS (low) */); // sub_1405e2bf0
     static SKD_METHOD bool CheckTarget(void* arArgs__p); // sub_1405e2cd0
 };

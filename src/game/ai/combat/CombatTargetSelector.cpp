@@ -373,7 +373,7 @@ unsigned* CombatTargetSelector::SelectTarget(unsigned* chosen /* src: GUESS (hig
 
 // sub_140862b70  name: CombatTargetSelector::`scalar deleting destructor'  // src: LE_MAP (??_GCombatTargetSelector@@UAEPAXI@Z, matched by vtable slot 0x0 of CombatTargetSelector)
 // CombatTargetSelector scalar deleting destructor: set vptr, release member at +0x10, base dtor, optional free(0x28).
-CombatTargetSelector* CombatTargetSelector::DeletingDtor(char deleteFlags /* src: GUESS (medium) */) {
+CombatTargetSelector* CombatTargetSelector::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(140862b70);
     (*(void**)this) = CombatTargetSelector_vftable;
     Opaque_140861d50_ownedObj* owned = (Opaque_140861d50_ownedObj*)this->combatController;  // src: GUESS (medium)

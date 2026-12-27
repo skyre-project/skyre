@@ -36,7 +36,7 @@ struct ExtraInteraction : public BSExtraData {
     RefrInteraction* interaction;             // 10  BSTSmartPointer<RefrInteraction>
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD ExtraInteraction* DeletingDtor(char freeSelf /* src: GUESS (high) */);       // sub_14018f3e0
+    SKD_METHOD ExtraInteraction* DeletingDtor(unsigned int freeSelf /* src: GUESS (high) */);       // sub_14018f3e0
     SKD_METHOD bool ShouldSave(TESObjectREFR* other /* src: GUESS (low) */); // sub_14018c2b0
     SKD_METHOD void FinishLoadGame(TESObjectREFR* target /* src: GUESS (low) */); // sub_14018c320
     SKD_METHOD ExtraInteraction* Construct_14018c280(void* ref__p); // sub_14018c280

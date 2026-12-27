@@ -8,7 +8,7 @@ extern "C" char DAT_141840228[];
 
 // sub_1403b0760  name: Reset3DMobIterator::`scalar deleting destructor'  // src: LE_MAP (??_GReset3DMobIterator@@UAEPAXI@Z, matched by vtable slot 0x0 of Reset3DMobIterator)
 // MobIterOperator scalar deleting dtor: set vptr, optionally sized-delete (0x20), return this.
-Reset3DMobIterator* Reset3DMobIterator::DeletingDtor(char flags) {
+Reset3DMobIterator* Reset3DMobIterator::DeletingDtor(unsigned int flags) {
     SKD_FN(1403b0760);
     *(void**)this = MobIterOperator_vftable;
     if ((flags & 1) != 0)

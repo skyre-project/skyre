@@ -28,7 +28,7 @@ struct BSScript__IStackCallbackSaveInterface {
     // flat union member was: const BSScript__IStackCallbackSaveInterface_vtbl* vtbl; // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BSScript__IStackCallbackSaveInterface* Destruct_1409f0960(char flags /* src: GUESS (low) */); // sub_1409f0960
+    SKD_METHOD BSScript__IStackCallbackSaveInterface* Destruct_1409f0960(unsigned int flags /* src: GUESS (low) */); // sub_1409f0960
 };
 
 static_assert(sizeof(BSScript__IStackCallbackSaveInterface) == 0x8, "BSScript__IStackCallbackSaveInterface layout");

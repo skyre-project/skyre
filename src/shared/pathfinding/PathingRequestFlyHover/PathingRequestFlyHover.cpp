@@ -124,7 +124,7 @@ long long PathingRequestFlyHover::Read(void** arStream /* name src: FO4_PDB */) 
 }
 
 // sub_1404f67f0  name: PathingRequestFlyHover::`scalar deleting destructor'  // src: LE_MAP (??_GPathingRequestFlyHover@@UAEPAXI@Z, matched by vtable slot 0x0 of PathingRequestFlyHover)
-PathingRequestFlyHover* PathingRequestFlyHover::DeletingDtor(char flag /* src: GUESS (medium) */) {
+PathingRequestFlyHover* PathingRequestFlyHover::DeletingDtor(unsigned int flag /* src: GUESS (medium) */) {
     SKD_FN(1404f67f0);
     sub_1404f6700(&this->prospectiveGoalsA);
     PathingRequest_dtor((void**)this);

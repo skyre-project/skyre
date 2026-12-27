@@ -247,7 +247,7 @@ void VATSCameraState::GetRotation(float* out /* src: GUESS (high) */) {
 
 // sub_1409002c0  name: VATSCameraState::~VATSCameraState  // src: COMMONLIB (vtable slot 0x0: ~VATSCameraState() override)
 // sub_1409002c0: TESCameraState scalar deleting dtor (vptr set, conditional free of 0x38 bytes)
-VATSCameraState* VATSCameraState::DeletingDtor(char flags /* src: GUESS (medium) */) {
+VATSCameraState* VATSCameraState::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1409002c0);
     // Reset the vtable pointer to the base class before any free.
     *(void**)this = TESCameraState_vftable;

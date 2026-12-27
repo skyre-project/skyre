@@ -58,7 +58,7 @@ struct TESRegionDataLandscape : public TESRegionData {
     SKD_METHOD void Destruct();                         // sub_1402508e0
     SKD_METHOD unsigned long long* ConstructSelf_140250a90(); // sub_140250a90
     SKD_METHOD char BlendInto(TESRegionData* src, int aiTotalBlending /* name src: FO4_PDB */);          // sub_140250c00
-    SKD_METHOD TESRegionDataLandscape* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_140250e00
+    SKD_METHOD TESRegionDataLandscape* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140250e00
     SKD_METHOD bool GetIconFileName_140250980(void* object__p); // sub_140250980
 };
 

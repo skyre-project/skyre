@@ -199,7 +199,7 @@ struct Ptr8_1404f4bf0 {
 
 // sub_1404df130  name: PathingCoverLocation::`scalar deleting destructor'  // src: LE_MAP (??_GPathingCoverLocation@@UAEPAXI@Z, matched by vtable slot 0x0 of PathingCoverLocation)
 // PathingCoverLocation scalar deleting destructor (sub_1404df130).
-PathingCoverLocation* PathingCoverLocation::DeletingDtor(char flags /* src: GUESS (medium) */) {
+PathingCoverLocation* PathingCoverLocation::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1404df130);
     // Install this class's vtable before the base cleanup runs.
     (*(const PathingCoverLocation_vtbl**)this) = (const PathingCoverLocation_vtbl*)PathingCoverLocation_vftable;

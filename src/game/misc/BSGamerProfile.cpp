@@ -153,7 +153,7 @@ BSGamerProfile* BSGamerProfile::Construct() {
 
 // sub_140d03090  name: BSGamerProfile::~BSGamerProfile  // src: GUESS (confidence: medium) (resets vptr to the BSTEventSink base, unregisters from the save-data singleton, deletes 0xC8-byte ob)
 // BSGamerProfile ctor (vptr set, sub-object init, vptr reset to BSTEventSink<BSSaveDataEvent>; optional delete with size 0xC8)
-BSGamerProfile* BSGamerProfile::DeletingDtor(char deleteFlag /* src: GUESS (medium) */) {
+BSGamerProfile* BSGamerProfile::DeletingDtor(unsigned int deleteFlag /* src: GUESS (medium) */) {
     SKD_FN(140d03090);
     (*(void**)this) = BSGamerProfile_vftable;
     BSWin32SaveDataSystemUtility* saveUtil = (BSWin32SaveDataSystemUtility*)((void* (*)(void*))BSWin32SaveDataSystemUtility_GetSingleton)(this);  // src: GUESS (medium)

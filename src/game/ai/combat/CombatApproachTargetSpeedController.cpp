@@ -128,7 +128,7 @@ extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
 
 // sub_140888750  name: CombatApproachTargetSpeedController::~CombatApproachTargetSpeedController  // src: GUESS (confidence: high) (scalar deleting dtor, sub_140888750 description)
 // sub_140888750: scalar deleting destructor (base dtor, optional sized delete when flags&1), returns this.
-CombatApproachTargetSpeedController* CombatApproachTargetSpeedController::DeletingDtor(char deleteFlags /* src: GUESS (medium) */) {
+CombatApproachTargetSpeedController* CombatApproachTargetSpeedController::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(140888750);
     NiRefObject_dtor_54f30(this);
     // bit 0 requests the sized delete path (0x30 bytes)

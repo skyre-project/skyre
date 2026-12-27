@@ -100,7 +100,7 @@ static_assert(sizeof(Struct_1408fcb50_self) == 0x40, "Struct_1408fcb50_self layo
 #define REL2(o) { if (_InterlockedExchangeAdd((long*)((char*)(o) + 8), -1) == 1) (*(void (**)(void*, int))*(void**)(o))((o), 1); }
 
 // sub_1408fc6b0  name: PlayerCameraTransitionState::~PlayerCameraTransitionState  // src: COMMONLIB (vtable slot 0x0: virtual ~PlayerCameraTransitionState())
-void* PlayerCameraTransitionState::DeletingDtor(char flags /* src: GUESS (medium) */) {
+void* PlayerCameraTransitionState::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1408fc6b0);
     PlayerCameraTransitionState* base = this;  // this-pointer view for field offsets (src: GUESS (low))
     TESCameraState* secondaryRef = this->transitionTo;  // refcounted object at +0x30 (src: GUESS (low))

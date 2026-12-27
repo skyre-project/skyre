@@ -84,7 +84,7 @@ void BSAnimNoteReceiver::Update(Struct_1402212d0* anim /* src: GUESS (low) */) {
 
 // sub_140221470  name: BSAnimNoteReceiver::`scalar deleting destructor'  // src: LE_MAP (??_GBSAnimNoteReceiver@@UAEPAXI@Z, matched by vtable slot 0x0 of BSAnimNoteReceiver)
 // BSAnimNoteReceiver scalar deleting dtor: drain note-receiver array, free array, optional sized delete.
-BSAnimNoteReceiver* BSAnimNoteReceiver::DeletingDtor(char flags /* src: GUESS (medium) */) {
+BSAnimNoteReceiver* BSAnimNoteReceiver::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140221470);
     try {
         *(char**)this = BSAnimNoteReceiver_vftable;

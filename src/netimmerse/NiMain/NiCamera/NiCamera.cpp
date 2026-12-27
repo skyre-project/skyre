@@ -664,7 +664,7 @@ void NiCamera::UpdateWorldData(NiUpdateData* data /* src: GUESS (medium) */) {
 }
 
 // sub_140ef1a10  name: NiCamera::~NiCamera  // src: COMMONLIB (vtable slot 0x0: ~NiCamera() override)
-NiCamera* NiCamera::DeletingDtor(char deleteFlags /* src: GUESS (medium) */) {
+NiCamera* NiCamera::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(140ef1a10);
     (*(void**)this) = NiCamera_vftable;
     this->Destruct();

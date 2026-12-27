@@ -113,7 +113,7 @@ struct BSPSysSubTexModifier : public NiPSysModifier {
     SKD_METHOD BSPSysSubTexModifier* Construct_141003380(const char* name /* src: GUESS (medium) */, float value30 /* src: GUESS (low) */, float value34 /* src: GUESS (low) */, int value38 /* src: GUESS (low) */, int value3C /* src: GUESS (low) */, int value40 /* src: GUESS (low) */, int value44 /* src: GUESS (low) */, int value48 /* src: GUESS (low) */); // sub_141003380
     SKD_METHOD unsigned int Update(float time /* src: GUESS (medium) */, NiPSysData* particleData /* src: GUESS (medium) */);           // sub_141003440
     SKD_METHOD BSPSysSubTexModifier* Construct_141003630(); // sub_141003630
-    SKD_METHOD BSPSysSubTexModifier* DeletingDtor(char flags /* src: GUESS (high) */);       // sub_141003710
+    SKD_METHOD BSPSysSubTexModifier* DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_141003710
     SKD_METHOD unsigned int CopyMembers_141002ed0(BSPSysSubTexModifier* pkDest /* name src: FO4_PDB */, NiCloningProcess* kCloning /* name src: FO4_PDB */); // sub_141002ed0
     static SKD_METHOD BSPSysSubTexModifier* CreateObject(); // sub_1410032d0
     static SKD_METHOD BSPSysSubTexModifier* Create();   // sub_141003660

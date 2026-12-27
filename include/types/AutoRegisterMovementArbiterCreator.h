@@ -30,11 +30,11 @@ struct AutoRegisterMovementArbiterCreator : public AutoRegisterCreator {
     // flat union member was: const AutoRegisterMovementArbiterCreator_vtbl* vtbl; // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD AutoRegisterMovementArbiterCreator* DeletingDtor_MovementPathManagerArbiter(char flags /* src: GUESS (medium) */); // sub_1411d30a0
-    SKD_METHOD AutoRegisterMovementArbiterCreator* DeletingDtor_MovementPostUpdateArbiter(char deleteFlags /* src: GUESS (high) */); // sub_14121b770
-    SKD_METHOD AutoRegisterMovementArbiterCreator* DeletingDtor_MovementHandlerArbiter(char flags /* src: GUESS (medium) */); // sub_141223600
-    SKD_METHOD AutoRegisterMovementArbiterCreator* DeletingDtor_MovementPlannerArbiter(char flags /* src: GUESS (medium) */); // sub_141224790
-    SKD_METHOD AutoRegisterMovementArbiterCreator* DeletingDtor_MovementTweenerArbiter(char deleteFlags /* src: GUESS (medium) */); // sub_141230960
+    SKD_METHOD AutoRegisterMovementArbiterCreator* DeletingDtor_MovementPathManagerArbiter(unsigned int flags /* src: GUESS (medium) */); // sub_1411d30a0
+    SKD_METHOD AutoRegisterMovementArbiterCreator* DeletingDtor_MovementPostUpdateArbiter(unsigned int deleteFlags /* src: GUESS (high) */); // sub_14121b770
+    SKD_METHOD AutoRegisterMovementArbiterCreator* DeletingDtor_MovementHandlerArbiter(unsigned int flags /* src: GUESS (medium) */); // sub_141223600
+    SKD_METHOD AutoRegisterMovementArbiterCreator* DeletingDtor_MovementPlannerArbiter(unsigned int flags /* src: GUESS (medium) */); // sub_141224790
+    SKD_METHOD AutoRegisterMovementArbiterCreator* DeletingDtor_MovementTweenerArbiter(unsigned int deleteFlags /* src: GUESS (medium) */); // sub_141230960
 };
 
 static_assert(sizeof(AutoRegisterMovementArbiterCreator) == 0x8, "AutoRegisterMovementArbiterCreator layout");

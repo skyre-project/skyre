@@ -51,7 +51,7 @@ struct BSImagespaceShaderISBlur : public BSImagespaceShader {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BSImagespaceShaderISBlur* Construct();                     // sub_1414fbf80
-    SKD_METHOD BSImagespaceShaderISBlur* DeletingDtor(char flags /* src: GUESS (medium) */);                 // sub_141508710
+    SKD_METHOD BSImagespaceShaderISBlur* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);                 // sub_141508710
 };
 
 static_assert(sizeof(BSImagespaceShaderISBlur) == 0x1A8, "BSImagespaceShaderISBlur layout");

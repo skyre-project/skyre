@@ -137,7 +137,7 @@ struct TESKey : public TESObjectMISC {
     SKD_METHOD TESKey* Construct();                     // sub_140270cb0
     SKD_METHOD void* Destruct();                        // sub_140270d70
     SKD_METHOD long long GetDefaultKeyword_140270e20(); // sub_140270e20
-    SKD_METHOD TESKey* DeletingDtor(char flag);         // sub_140270f50
+    SKD_METHOD TESKey* DeletingDtor(unsigned int flag);         // sub_140270f50
 };
 
 static_assert(sizeof(TESKey) == 0x100, "TESKey layout");

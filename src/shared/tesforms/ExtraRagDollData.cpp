@@ -21,7 +21,7 @@ extern "C" bool RagDollData_Compare(void* a, void* b);  // 14024b470
 
 // sub_14017d720  name: ExtraRagDollData::~ExtraRagDollData  // src: COMMONLIB (vtable slot 0x0: ~ExtraRagDollData() override)
 // sub_14017d720: calls sub_140181dc0, conditionally calls sub_1415a743c when bit0 of flags is set, returns self.
-void* ExtraRagDollData::DeletingDtor(char flags /* src: GUESS (medium) */) {
+void* ExtraRagDollData::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14017d720);
     ExtraRagDollData* self /* src: GUESS (medium) */ = this;
     self->Destruct();  // src: GUESS (low)

@@ -35,7 +35,7 @@ struct ExtraLeveledItemBase : public BSExtraData {
     TESLevItem* levItem;                      // 10
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD void* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_14017cf20
+    SKD_METHOD void* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_14017cf20
 };
 
 static_assert(sizeof(ExtraLeveledItemBase) == 0x18, "ExtraLeveledItemBase layout");

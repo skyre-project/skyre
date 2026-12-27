@@ -93,7 +93,7 @@ long long BGSBaseAlias::sub_1402fb870() {
 
 // sub_140392c60  name: BGSBaseAlias::~BGSBaseAlias  // src: COMMONLIB (vtable slot 0x0: virtual ~BGSBaseAlias())
 // BGSBaseAlias scalar deleting dtor: set vptr, destroy member at +8, free(this, 0x28) if (flags & 1).
-BGSBaseAlias* BGSBaseAlias::DeletingDtor(char flags /* src: GUESS (high) */) {
+BGSBaseAlias* BGSBaseAlias::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(140392c60);
     *((void**)this) = BGSBaseAlias_vftable;
     BSFixedString_Release((clib::BSFixedString*)((char*)this + 8));

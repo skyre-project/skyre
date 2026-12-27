@@ -239,7 +239,7 @@ void ScrapHeap::Deallocate(unsigned long long block /* src: GUESS (medium) */) {
 // sub_140ce01d0 -- ScrapHeap scalar deleting destructor: reset vtable, release the reserved
 // region with VirtualFree(base, 0, MEM_RELEASE), run the base teardown, free the 0x90 object
 // when flag bit0 is set.
-ScrapHeap* ScrapHeap::DeletingDtor(unsigned char flags /* src: GUESS (high) */) {
+ScrapHeap* ScrapHeap::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(140ce01d0);
     (*(void**)this) = vtbl_141a21930;
     // baseAddress is the start of the reserved region; release it entirely (size 0 with MEM_RELEASE).

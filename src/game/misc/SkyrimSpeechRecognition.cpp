@@ -238,7 +238,7 @@ BSEventNotifyControl SkyrimSpeechRecognition::ProcessEvent(Opaque_140a66b80_even
 
 // sub_140a67e80  name: SkyrimSpeechRecognition::~SkyrimSpeechRecognition  // src: GUESS (confidence: medium) (reverts all five base vtables in destructor order; clears singleton DAT_1432113e8; frees on flags&1)
 // sub_140a67e80: BSTEventSink multi-base ctor (5 vtables), clears DAT_1432113e8, optional delete(this,0x40)
-SkyrimSpeechRecognition* SkyrimSpeechRecognition::DeletingDtor(char freeFlags /* src: GUESS (low) */) {
+SkyrimSpeechRecognition* SkyrimSpeechRecognition::DeletingDtor(unsigned int freeFlags /* src: GUESS (low) */) {
     SKD_FN(140a67e80);
     // Each base's vtable is written in turn; the last write per slot is the one that sticks.
     (*(void**)(this)) = SkyrimSpeechRecognition_vftable;

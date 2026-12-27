@@ -143,7 +143,7 @@ void BSResourceFaceGenBinaryFile::Destruct() {
 
 // sub_1404278f0  name: BSResourceFaceGenBinaryFile::`scalar deleting destructor'  // src: LE_MAP (??_GBSResourceFaceGenBinaryFile@@UAEPAXI@Z, matched by vtable slot 0x0 of BSResourceFaceGenBinaryFile)
 // sub_1404278f0: BSResourceFaceGenBinaryFile scalar deleting destructor (releases +0x50 member, base dtor, optional free of 0x58 bytes)
-BSResourceFaceGenBinaryFile* BSResourceFaceGenBinaryFile::DeletingDtor(char freeMemory /* src: GUESS (medium) */) {
+BSResourceFaceGenBinaryFile* BSResourceFaceGenBinaryFile::DeletingDtor(unsigned int freeMemory /* src: GUESS (medium) */) {
     SKD_FN(1404278f0);
     (*(void**)this) = BSResourceFaceGenBinaryFile_vftable;
     BSResourceNiBinaryStream* stream = this->stream;

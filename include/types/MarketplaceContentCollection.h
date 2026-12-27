@@ -54,7 +54,7 @@ struct MarketplaceContentCollection : public MarketplaceContent {
     SKD_METHOD long long GetString(char* dst__p /* src: GUESS (medium) */); // sub_1405902a0
     SKD_METHOD unsigned int CheckContentEntitlement();  // sub_140590480
     SKD_METHOD void DispatchContentEvent(char flag /* src: GUESS (medium) */); // sub_140590930
-    SKD_METHOD MarketplaceContentCollection* DeletingDtor(char freeMemory /* src: GUESS (medium) */);       // sub_140590c60
+    SKD_METHOD MarketplaceContentCollection* DeletingDtor(unsigned int freeMemory /* src: GUESS (medium) */);       // sub_140590c60
     SKD_METHOD void AddContentRecord(char flag /* src: GUESS (medium) */); // sub_140590a60
     SKD_METHOD bool TryActivateContent();               // sub_1415be1d0
     static SKD_METHOD void EnumerateContentNames();     // sub_1405947e0

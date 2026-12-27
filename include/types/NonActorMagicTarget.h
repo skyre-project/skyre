@@ -39,7 +39,7 @@ struct NonActorMagicTarget : public BSExtraData, public MagicTarget {
     clib::BSSimpleList<ActiveEffect*> activeEffects; // 30  BSSimpleList<ActiveEffect*>
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD void* DeletingDtor(char flags /* src: GUESS (high) */);       // sub_14017dfb0
+    SKD_METHOD void* DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_14017dfb0
     SKD_METHOD unsigned int AddTarget(HitData* arData /* name src: FO4_PDB */);           // sub_1405d98a0
 };
 

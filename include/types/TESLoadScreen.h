@@ -104,7 +104,7 @@ struct TESLoadScreen : public TESForm {
     SKD_METHOD long long InitItemImpl_1403414c0();      // sub_1403414c0
     SKD_METHOD void GetNIFRotation(float* out /* src: GUESS (medium) */); // sub_1403415c0
     SKD_METHOD char* GetLoadNIF();                      // sub_140341680
-    SKD_METHOD TESLoadScreen* DeletingDtor(char destroyFlags /* src: GUESS (medium) */);       // sub_1403417e0
+    SKD_METHOD TESLoadScreen* DeletingDtor(unsigned int destroyFlags /* src: GUESS (medium) */);       // sub_1403417e0
     SKD_METHOD bool IsDefaultLoadScreen();              // sub_140341670
 };
 

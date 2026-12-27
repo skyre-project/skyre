@@ -62,7 +62,7 @@ struct MovementTweenerAgentAnimationDriven : public MovementTweenerAgent {
     SKD_METHOD void ResetTweenTarget();                 // sub_1407aac20
     SKD_METHOD void GetInitialXForm(unsigned int* src /* src: GUESS (medium) */, unsigned int* out /* src: GUESS (medium) */);         // sub_1407aadc0
     SKD_METHOD void LoadGame(PathingStreamLoadGame* query /* src: GUESS (low) */);             // sub_1407ab160
-    SKD_METHOD MovementTweenerAgentAnimationDriven* DeletingDtor(char freeMemory /* src: GUESS (medium) */);       // sub_1407ab220
+    SKD_METHOD MovementTweenerAgentAnimationDriven* DeletingDtor(unsigned int freeMemory /* src: GUESS (medium) */);       // sub_1407ab220
     SKD_METHOD void Update(char* ctx /* src: GUESS (low) */, Struct_1407aae50* outDelta /* src: GUESS (medium) */);                  // sub_1407aae50
     SKD_METHOD void RegisterWithController_1407aacc0(unsigned long long b); // sub_1407aacc0
     SKD_METHOD void* GetAgentType_1407aad00();          // sub_1407aad00

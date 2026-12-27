@@ -32,7 +32,7 @@ extern "C" UserEvents* DAT_1432048d0;
 
 // sub_140960b20  name: ClickHandler::~ClickHandler  // src: COMMONLIB (vtable slot 0x0: virtual ~MenuEventHandler() = default)
 // MenuEventHandler scalar deleting dtor: set vtable, optional sized free (size 0x10), return this.
-ClickHandler* ClickHandler::DeletingDtor(char flags /* src: GUESS (medium) */) {
+ClickHandler* ClickHandler::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140960b20);
     *(void**)this = MenuEventHandler_vftable;
     // bit 0 requests the sized delete of this object

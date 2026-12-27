@@ -75,7 +75,7 @@ struct TargetValueModifierEffect : public ValueModifierEffect {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD int Start_1405e5660();                   // sub_1405e5660
-    SKD_METHOD TargetValueModifierEffect* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_1405e5b70
+    SKD_METHOD TargetValueModifierEffect* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1405e5b70
     static SKD_METHOD bool CheckTarget_1405e55d0(MagicTargetRefHandle* arArgs /* name src: FO4_PDB */); // sub_1405e55d0
 };
 

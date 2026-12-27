@@ -30,7 +30,7 @@ struct MovementSelectIdleUtils__SelectFirstIdleFilter : public ISelectIdleFilter
     // flat union member was: const MovementSelectIdleUtils__SelectFirstIdleFilter_vtbl* vtbl; // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD MovementSelectIdleUtils__SelectFirstIdleFilter* Destruct_1411d2e70(char flags); // sub_1411d2e70
+    SKD_METHOD MovementSelectIdleUtils__SelectFirstIdleFilter* Destruct_1411d2e70(unsigned int flags); // sub_1411d2e70
 };
 
 static_assert(sizeof(MovementSelectIdleUtils__SelectFirstIdleFilter) == 0x8, "MovementSelectIdleUtils__SelectFirstIdleFilter layout");

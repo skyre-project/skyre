@@ -57,7 +57,7 @@ struct FavoritesMenu : public IMenu, public MenuEventHandler {
     SKD_METHOD bool CanProcess(void* event /* src: GUESS (medium) */);           // sub_14092cd50
     SKD_METHOD unsigned int ProcessButton(char* params /* src: GUESS (medium) */);   // sub_14092cda0
     SKD_METHOD char ProcessKinect_14092ce30(void* a_event /* src: GUESS (high) */);    // sub_14092ce30
-    SKD_METHOD FavoritesMenu* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_14092e930
+    SKD_METHOD FavoritesMenu* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_14092e930
     SKD_METHOD long long Accept_14092cb20(FxDelegateHandler__CallbackProcessor* processor /* src: GUESS (medium) */); // sub_14092cb20
     static SKD_METHOD bool UseHotkeyItem(unsigned char hotkeySlot /* src: GUESS (medium) */, long long equipSlot /* src: GUESS (medium) */); // sub_14092d0d0
     SKD_METHOD void CleanupFavorites();                 // sub_14092d7a0

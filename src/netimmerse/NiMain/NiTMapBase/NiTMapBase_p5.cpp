@@ -65,7 +65,7 @@ extern "C" void NiTMapBase_RemoveAll_372b0(void* table /* src: GUESS (medium) */
 
 // sub_1401d6790  name: NiTMapBase<DFALL<NiTMapItem<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<20,6> >,unsigned int> >,BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<20,6> >,unsigned int>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of NiTMapBase<DFALL<NiTMapItem<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<20,6> >,unsigned int> >,BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<20,6> >,unsigned int>; the LE vtables of the classes with this slot have it there)
 // sub_1401d6790: scalar-deleting-style teardown; sets vtable, calls base dtor, releases +0x10, optional free(this, 0x20)
-NiTMapBase* NiTMapBase::DeletingDtor_TESObjectREFR(char deleteFlag /* src: GUESS (medium) */) {
+NiTMapBase* NiTMapBase::DeletingDtor_TESObjectREFR(unsigned int deleteFlag /* src: GUESS (medium) */) {
     SKD_FN(1401d6790);
     Struct_1401d6790_self* self /* src: GUESS (high) */ = (Struct_1401d6790_self*)this;
     try {
@@ -99,7 +99,7 @@ NiTMapBase* NiTMapBase::DeletingDtor_TESForm_Bool(int flags /* src: GUESS (high)
 
 // sub_140216240  name: NiTMapBase::~NiTMapBase  // src: GUESS (confidence: medium) (sets vtable, calls base dtor, frees table at +0x10, optionally frees 0x20-byte object on flag bit 0)
 // sub_140216240: NiTMapBase<...> dtor (sets vtable, base dtor, free table at +0x10, optional free of this(0x20))
-NiTMapBase* NiTMapBase::DeletingDtor_NiTexture_TEX_USER_DATA(char flags /* src: GUESS (medium) */) {
+NiTMapBase* NiTMapBase::DeletingDtor_NiTexture_TEX_USER_DATA(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140216240);
     void** self /* src: GUESS (high) */ = (void**)this;
     try {
@@ -116,7 +116,7 @@ NiTMapBase* NiTMapBase::DeletingDtor_NiTexture_TEX_USER_DATA(char flags /* src: 
 
 // sub_1402162a0  name: NiTMapBase::~NiTMapBase  // src: GUESS (confidence: high) (scalar deleting dtor: resets vtable, runs base cleanup, frees 0x20-byte object on bit 0)
 // NiTMapBase<DFALL<NiTMapItem<NiTexture*,bool>>,NiTexture*,bool> scalar deleting dtor
-NiTMapBase* NiTMapBase::DeletingDtor_NiTexture_Bool(char deleteFlags /* src: GUESS (high) */) {
+NiTMapBase* NiTMapBase::DeletingDtor_NiTexture_Bool(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(1402162a0);
     Struct_1402162a0_self* self /* src: GUESS (high) */ = (Struct_1402162a0_self*)this;
     self->unk00 = NiTMapBase_DFALL_NiTMapItem_NiTexture_Ptr_bool_NiTexture_Ptr_bool_vftable;
@@ -129,7 +129,7 @@ NiTMapBase* NiTMapBase::DeletingDtor_NiTexture_Bool(char deleteFlags /* src: GUE
 
 // sub_1402d3770  name: NiTMapBase::~NiTMapBase  // src: GUESS (confidence: medium) (scalar deleting dtor; resets vtable, tears down base, frees if flags bit 0)
 // sub_1402d3770: scalar deleting dtor for NiTMapBase<DFALL<...>> (vtable 0x141824360); frees if flags&1.
-NiTMapBase* NiTMapBase::DeletingDtor_TESObjectREFR_NiNode(char flags /* src: GUESS (high) */) {
+NiTMapBase* NiTMapBase::DeletingDtor_TESObjectREFR_NiNode(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(1402d3770);
     void** self /* src: GUESS (high) */ = (void**)this;
     try {
@@ -164,7 +164,7 @@ NiTMapBase* NiTMapBase::Destruct_1402f8d80(char flags /* src: GUESS (medium) */)
 
 // sub_14038c530  name: NiTMapBase<DFALL<NiTMapItem<NiAVObject*,bool>>>::~NiTMapBase  // src: GUESS (confidence: medium) (scalar deleting dtor, vtable store then base dtor)
 // Scalar deleting destructor for NiTMapBase<DFALL<NiTMapItem<NiAVObject*,bool>>>: vtable store, base dtor, member release, optional free (size 0x20).
-NiTMapBase* NiTMapBase::DeletingDtor_NiAVObject(char freeFlag /* src: GUESS (high) */) {
+NiTMapBase* NiTMapBase::DeletingDtor_NiAVObject(unsigned int freeFlag /* src: GUESS (high) */) {
     SKD_FN(14038c530);
     NiTMapBase* self /* src: GUESS (high) */ = this;
     Struct_14038c530_base* base = (Struct_14038c530_base*)self;  // src: GUESS (high) (same object, byte-addressed for member offsets)
@@ -178,7 +178,7 @@ NiTMapBase* NiTMapBase::DeletingDtor_NiAVObject(char freeFlag /* src: GUESS (hig
 
 // sub_140636b20  name: NiTMapBase<DFALL<NiTMapItem<ENUM_FORM_ID,BSSimpleList<SavedFormData * __ptr64> * __ptr64> >,ENUM_FORM_ID,BSSimpleList<SavedFormData * __ptr64> * __ptr64>::`scalar deleting destructor'  // src: FO4_PDB (NiTMapBase<DFALL<NiTMapItem<ENUM_FORM_ID,BSSimpleList<SavedFormData * __ptr64> * __ptr64> >,ENUM_FORM_ID,BSSimpleList<SavedFormData * __ptr64> * __ptr64>::`scalar deleting destructor', vtable sim 0.68)
 // Scalar deleting dtor: sets vtable, runs base dtor, releases +0x10 member, frees this (0x20) if flag bit0.
-NiTMapBase* NiTMapBase::DeletingDtor_ENUM_FORM_ID(char flags /* src: GUESS (medium) */) {
+NiTMapBase* NiTMapBase::DeletingDtor_ENUM_FORM_ID(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140636b20);
     NiTMapBase* self /* src: GUESS (high) */ = this;
     *(char**)self = NiTMapBase_SavedFormData_Ptr_vftable;

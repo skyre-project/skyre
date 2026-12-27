@@ -62,7 +62,7 @@ struct CombatInventoryItemShout : public CombatInventoryItemMagic {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD unsigned int CheckShouldEquip(CombatController* controller /* src: GUESS (high) */);           // sub_14082efd0
     SKD_METHOD unsigned int CheckBusy(CombatController* item /* src: GUESS (medium) */);           // sub_14082f090
-    SKD_METHOD void* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_14083bc10
+    SKD_METHOD void* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_14083bc10
 };
 
 static_assert(sizeof(CombatInventoryItemShout) == 0x50, "CombatInventoryItemShout layout");

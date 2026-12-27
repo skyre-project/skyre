@@ -49,7 +49,7 @@ extern "C" void* CombatBehaviorController_GetCurrentAttacker();  // 14086ec30
 
 // sub_1408b39d0  name: CombatBehaviorTreeValueNodeT::`scalar deleting destructor'  // src: FO4_PDB (order: CombatBehaviorTreeValueNodeT<unsigned int,CombatBehaviorExpression<CombatBehaviorBinaryExpression<CombatBehaviorUnaryExpression<CombatBehaviorMemberFunc<CombatState,bool __cdecl CombatState::*voidconst __ptr64>,OpNot>,CombatBehaviorExpression<CombatBehaviorBinaryExpression<CombatBehaviorFunc2<float __cdecl*TESObjectREFR const * __ptr64,TESObjectREFR const * __ptr64,CombatBehaviorTree::CombatBehaviorAttacker,CombatBehaviorTree::CombatBehaviorTarget>,float,OpLessThan> >,OpAnd> > >::`scalar deleting destructor'; bytes partly alike, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 85, here 52)
 // sub_1408b39d0: scalar deleting destructor (base dtor, optional free of 0x50-byte object, return this)
-CombatBehaviorTreeValueNodeT* CombatBehaviorTreeValueNodeT::DeletingDtor_1408b39d0(unsigned char flags) {
+CombatBehaviorTreeValueNodeT* CombatBehaviorTreeValueNodeT::DeletingDtor_1408b39d0(unsigned int flags) {
     SKD_FN(1408b39d0);
     this->Destruct();
     // bit 0 of flags (delete flag): free the 0x50-byte object after the base dtor
@@ -73,7 +73,7 @@ int CombatBehaviorTreeValueNodeT::IsTargetWithinCombatThreshold() {
 
 // sub_1408c3950  name: CombatBehaviorTreeValueNodeT<unsigned int,CombatBehaviorExpression<CombatBehaviorBinaryExpression<CombatBehaviorMemberFunc<Actor,bool (__cdecl Actor::*)(void) __ptr64>,CombatBehaviorExpression<CombatBehaviorBinaryExpression<CombatBehaviorMemberFunc<Actor,FLY_STATE (__cdecl ActorState::*)(void)const __ptr64>,FLY_STATE,OpNotEquals> >,OpOr> > >::`scalar deleting destructor'  // src: GUESS (confidence: high) (by vtable slot: slot 0x0 of CombatBehaviorTreeNode; 199 of 199 other sourced functions in this slot have the name)
 // sub_1408c3950: call base routine on self; if (flag & 1) release self with size 0x50; return self.
-CombatBehaviorTreeValueNodeT* CombatBehaviorTreeValueNodeT::DeletingDtor_1408c3950(char flag) {
+CombatBehaviorTreeValueNodeT* CombatBehaviorTreeValueNodeT::DeletingDtor_1408c3950(unsigned int flag) {
     SKD_FN(1408c3950);
     this->Destruct();
     // bit 0 of flag requests freeing this; the free routine takes the 0x50 size

@@ -81,7 +81,7 @@ struct ReserveFunctor {
 
 // sub_1402fe270  name: AnimationStreamLoadGame::`scalar deleting destructor'  // src: LE_MAP (??_GAnimationStreamLoadGame@@UAEPAXI@Z, matched by vtable slot 0x0 of AnimationStreamLoadGame)
 // sub_1402fe270: calls sub_1407d92c0(this); if (flag & 1) sub_1415a743c(this, 0x10); returns this.
-AnimationStreamLoadGame* AnimationStreamLoadGame::DeletingDtor(char flag /* src: GUESS (medium) */) {
+AnimationStreamLoadGame* AnimationStreamLoadGame::DeletingDtor(unsigned int flag /* src: GUESS (medium) */) {
     SKD_FN(1402fe270);
     IAnimationStreamRead_dtor((void**)this);
     // bit 0 of flag selects the extra call

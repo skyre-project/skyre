@@ -35,7 +35,7 @@ struct ExtraSpawnContainer : public BSExtraData {
     uint32_t pad14;                           // 14  std::uint32_t
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD ExtraSpawnContainer* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_14017dbc0
+    SKD_METHOD ExtraSpawnContainer* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_14017dbc0
 };
 
 static_assert(sizeof(ExtraSpawnContainer) == 0x18, "ExtraSpawnContainer layout");

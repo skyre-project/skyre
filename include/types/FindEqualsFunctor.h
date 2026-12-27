@@ -31,7 +31,7 @@ struct FindEqualsFunctor : public MagicItemFindFunctor {
     // flat union member was: const FindEqualsFunctor_vtbl* vtbl;           // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD FindEqualsFunctor* DeletingDtor(char deleteFlags /* src: GUESS (medium) */);  // sub_140152570
+    SKD_METHOD FindEqualsFunctor* DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */);  // sub_140152570
 };
 
 static_assert(sizeof(FindEqualsFunctor) == 0x18, "FindEqualsFunctor layout");

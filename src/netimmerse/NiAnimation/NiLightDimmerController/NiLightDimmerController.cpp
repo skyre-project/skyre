@@ -240,7 +240,7 @@ char NiLightDimmerController::InterpTargetIsCorrectType(void* pkTarget /* name s
 }
 
 // sub_140f7f160  name: NiLightDimmerController::`scalar deleting destructor'  // src: LE_MAP (??_GNiLightDimmerController@@UAEPAXI@Z, matched by vtable slot 0x0 of NiLightDimmerController; was: NiLightDimmerController::~NiLightDimmerController (src: FNV_XBOX_PDB))
-NiLightDimmerController* NiLightDimmerController::DeletingDtor(char freeMemory /* src: GUESS (medium) */) {
+NiLightDimmerController* NiLightDimmerController::DeletingDtor(unsigned int freeMemory /* src: GUESS (medium) */) {
     SKD_FN(140f7f160);
     typedef void (*del_fn)(void*, unsigned int);
     (*(void**)this) = NiLightDimmerController_vftable;

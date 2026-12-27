@@ -51,7 +51,7 @@ struct BSImagespaceShaderISSILRawInd : public BSImagespaceShader {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BSImagespaceShaderISSILRawInd* Construct();           // sub_141501090
-    SKD_METHOD BSImagespaceShaderISSILRawInd* DeletingDtor(char deleteFlags /* src: GUESS (high) (bit0 tested as free request) */);       // sub_141509050
+    SKD_METHOD BSImagespaceShaderISSILRawInd* DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) (bit0 tested as free request) */);       // sub_141509050
 };
 
 static_assert(sizeof(BSImagespaceShaderISSILRawInd) == 0x1A8, "BSImagespaceShaderISSILRawInd layout");

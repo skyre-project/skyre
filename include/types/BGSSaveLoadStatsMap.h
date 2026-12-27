@@ -55,7 +55,7 @@ struct BGSSaveLoadStatsMap : public NiTMap {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BGSSaveLoadStatsMap* Construct(int statsFlags /* src: GUESS (low) */);           // sub_140633270
     SKD_METHOD void Destruct();                         // sub_1406332f0
-    SKD_METHOD BGSSaveLoadStatsMap* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_140636b80
+    SKD_METHOD BGSSaveLoadStatsMap* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140636b80
     SKD_METHOD void OutputSaveLoadStats(int flag /* src: GUESS (low) */); // sub_140633440
     SKD_METHOD long long CloseFile();                   // sub_140633600
     SKD_METHOD void BuildStatsMap();                    // sub_140633c40

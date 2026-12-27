@@ -60,7 +60,7 @@ struct CombatInventoryItemOneHandedBlock : public CombatInventoryItemShield {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD CombatInventoryItemOneHandedBlock* Construct(TESObjectWEAP* apItem /* name src: FO4_PDB */, float afScore /* name src: FO4_PDB */, float afMaxRange /* name src: FO4_PDB */);                     // sub_14082e0e0
     SKD_METHOD unsigned int CheckShouldEquip(Struct_14082e1e0* a2 /* src: GUESS (low) */); // sub_14082e1e0
-    SKD_METHOD CombatInventoryItemOneHandedBlock* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_14082f2e0
+    SKD_METHOD CombatInventoryItemOneHandedBlock* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_14082f2e0
     SKD_METHOD float CalculateScore_14082e130();        // sub_14082e130
     SKD_METHOD unsigned GetObjectType_14082fb50();      // sub_14082fb50
 };

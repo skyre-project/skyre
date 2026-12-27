@@ -48,7 +48,7 @@ struct CombatFlankingSearchData : public CombatObject {
     uint8_t direction[8];                     // 58  std::uint8_t [0x8]  // src: FO4_PDB (confidence: medium) CombatFlankingSearchData::uiDirection (old: unk58)
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD CombatFlankingSearchData* DeletingDtor(char flags /* src: GUESS (high) */);       // sub_14089b710
+    SKD_METHOD CombatFlankingSearchData* DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_14089b710
     SKD_METHOD void Setup(int* srcInts /* src: GUESS (low) */, float* srcFloats /* src: GUESS (low) */); // sub_140899990
     SKD_METHOD unsigned GetObjectType_14089d7a0();      // sub_14089d7a0
 };

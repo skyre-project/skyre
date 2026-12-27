@@ -50,7 +50,7 @@ BSImagespaceShaderISMinifyContrast* BSImagespaceShaderISMinifyContrast::Construc
 
 // sub_141508bd0  name: BSImagespaceShaderISMinifyContrast::~BSImagespaceShaderISMinifyContrast  // src: GUESS (confidence: high) (scalar deleting dtor: calls base dtor, conditionally frees 0x1a8-byte object, returns this)
 // sub_141508bd0: scalar deleting dtor thunk (base dtor, then optional sized free of 0x1a8 bytes); returns this.
-BSImagespaceShaderISMinifyContrast* BSImagespaceShaderISMinifyContrast::DeletingDtor(char freeFlag /* src: GUESS (medium) */) {
+BSImagespaceShaderISMinifyContrast* BSImagespaceShaderISMinifyContrast::DeletingDtor(unsigned int freeFlag /* src: GUESS (medium) */) {
     SKD_FN(141508bd0);
     this->Destruct_1415647f0();
     if ((freeFlag & 1) != 0)

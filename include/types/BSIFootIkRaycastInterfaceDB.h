@@ -36,7 +36,7 @@ struct BSIFootIkRaycastInterfaceDB {
     uint64_t tableEntries;                    // 38  std::uint64_t  // src: GUESS (confidence: high) (entry array of the hash table searched for the character)
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BSIFootIkRaycastInterfaceDB* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_14054c2b0
+    SKD_METHOD BSIFootIkRaycastInterfaceDB* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_14054c2b0
 };
 
 static_assert(sizeof(BSIFootIkRaycastInterfaceDB) == 0x40, "BSIFootIkRaycastInterfaceDB layout");

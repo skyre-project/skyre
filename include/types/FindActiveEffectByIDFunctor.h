@@ -29,7 +29,7 @@ struct FindActiveEffectByIDFunctor : public MagicTarget__ForEachActiveEffectVisi
     // flat union member was: const FindActiveEffectByIDFunctor_vtbl* vtbl; // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD FindActiveEffectByIDFunctor* DeletingDtor(char flags /* src: GUESS (high) bit 0 selects delete */);       // sub_1405d4880
+    SKD_METHOD FindActiveEffectByIDFunctor* DeletingDtor(unsigned int flags /* src: GUESS (high) bit 0 selects delete */);       // sub_1405d4880
 };
 
 static_assert(sizeof(FindActiveEffectByIDFunctor) == 0x8, "FindActiveEffectByIDFunctor layout");

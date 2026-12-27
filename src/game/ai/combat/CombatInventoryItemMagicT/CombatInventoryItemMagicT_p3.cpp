@@ -106,7 +106,7 @@ extern "C" char DAT_14194b2a8[];
 
 // sub_140848b10  name: CombatInventoryItemMagicT<CombatInventoryItemMagic,CombatMagicCasterWard>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of NiRefObject; the LE vtable of the class has the same number of slots and this function there; 480 of 480 other sourced functions in this slot have the name)
 // sub_140848b10: deleting-dtor shape; calls CII dtor, conditionally frees (size 0x50), returns this.
-CombatInventoryItemMagicT* CombatInventoryItemMagicT::DeletingDtor_CombatInventoryItemMagic_CombatMagicCasterWard(char deleteFlag /* src: GUESS (high) */) {
+CombatInventoryItemMagicT* CombatInventoryItemMagicT::DeletingDtor_CombatInventoryItemMagic_CombatMagicCasterWard(unsigned int deleteFlag /* src: GUESS (high) */) {
     SKD_FN(140848b10);
     CII* self /* src: GUESS (high) */ = (CII*)this;
     CombatInventoryItem_dtor_2cd30(self);

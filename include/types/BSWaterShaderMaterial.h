@@ -97,7 +97,7 @@ struct BSWaterShaderMaterial : public BSShaderMaterial {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void* Construct();                       // sub_14155a3a0
     SKD_METHOD void Destruct();                         // sub_14155a4e0
-    SKD_METHOD void* DeletingDtor(char flags);          // sub_14155aef0
+    SKD_METHOD void* DeletingDtor(unsigned int flags);          // sub_14155aef0
     static SKD_METHOD void CreateDefault_14155ae30();   // sub_14155ae30
 };
 

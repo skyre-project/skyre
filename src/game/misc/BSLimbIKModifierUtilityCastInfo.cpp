@@ -138,7 +138,7 @@ void BSLimbIKModifierUtilityCastInfo::Destruct() {
 
 // sub_140552df0  name: BSLimbIKModifierUtilityCastInfo::`scalar deleting destructor'  // src: LE_MAP (??_GBSLimbIKModifierUtilityCastInfo@@UAEPAXI@Z, matched by vtable slot 0x0 of BSLimbIKModifierUtilityCastInfo)
 // BSLimbIKModifierUtilityCastInfo scalar-deleting dtor: release TLS buffer, clear fields, optional free.
-BSLimbIKModifierUtilityCastInfo* BSLimbIKModifierUtilityCastInfo::DeletingDtor(char freeMemory /* src: GUESS (medium) */) {
+BSLimbIKModifierUtilityCastInfo* BSLimbIKModifierUtilityCastInfo::DeletingDtor(unsigned int freeMemory /* src: GUESS (medium) */) {
     SKD_FN(140552df0);
     (*(void**)this) = BSLimbIKModifierUtilityCastInfo_vftable;
     long long buffer = (int64_t)this->aabbCache;  // src: GUESS (medium)

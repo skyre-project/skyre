@@ -51,7 +51,7 @@ struct BSImagespaceShaderReflectionsDebugSpecMask : public BSImagespaceShader {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BSImagespaceShaderReflectionsDebugSpecMask* Construct();           // sub_141504eb0
-    SKD_METHOD BSImagespaceShaderReflectionsDebugSpecMask* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_141509710
+    SKD_METHOD BSImagespaceShaderReflectionsDebugSpecMask* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_141509710
 };
 
 static_assert(sizeof(BSImagespaceShaderReflectionsDebugSpecMask) == 0x1A8, "BSImagespaceShaderReflectionsDebugSpecMask layout");

@@ -43,7 +43,7 @@ struct BGSEntryPointFunctionDataText : public BGSEntryPointFunctionData {
     clib::BSFixedString text;                 // 08  BSFixedString
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BGSEntryPointFunctionData* DeletingDtor(unsigned char deleteFlags /* src: GUESS (medium) */);       // sub_14038ed10
+    SKD_METHOD BGSEntryPointFunctionData* DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */);       // sub_14038ed10
 };
 
 static_assert(sizeof(BGSEntryPointFunctionDataText) == 0x10, "BGSEntryPointFunctionDataText layout");

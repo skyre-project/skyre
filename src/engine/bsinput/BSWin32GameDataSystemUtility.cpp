@@ -18,7 +18,7 @@ BSWin32GameDataSystemUtility* BSWin32GameDataSystemUtility::Construct() {
 
 // sub_14159f0a0  name: BSWin32GameDataSystemUtility::~BSWin32GameDataSystemUtility  // src: GUESS (confidence: high) (scalar deleting dtor: resets vtable, calls base dtor, frees 0x6d8 bytes when flag bit0 set)
 // Scalar deleting dtor for BSWin32GameDataSystemUtility (size 0x6d8 free when bit0 of flag set).
-BSWin32GameDataSystemUtility* BSWin32GameDataSystemUtility::DeletingDtor(char flags /* src: GUESS (medium) */) {
+BSWin32GameDataSystemUtility* BSWin32GameDataSystemUtility::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14159f0a0);
     *(char**)this = BSWin32GameDataSystemUtility_vftable;
     this->Destruct();

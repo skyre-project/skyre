@@ -41,7 +41,7 @@ struct BSMemStorage : public BSStorage {
     void* currentPos;                         // 28  // src: FO4_PDB +0x28 (old: unk28)
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BSMemStorage* DeletingDtor(char flag);       // sub_1401e7700
+    SKD_METHOD BSMemStorage* DeletingDtor(unsigned int flag);       // sub_1401e7700
     SKD_METHOD bool sub_14148ada0(SkyrimScript__DataFileHandleReaderWriter* reader /* src: GUESS (low) */, uint16_t version /* src: GUESS (medium) */, uint64_t* out /* src: GUESS (high) */); // sub_14148ada0
     SKD_METHOD void Destruct();                         // sub_140ec16c0
     SKD_METHOD int WriteU64(unsigned long long value /* src: GUESS (medium) */); // sub_141491d90

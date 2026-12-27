@@ -81,7 +81,7 @@ BSImagespaceShaderWaterDisplacementTexOffset* BSImagespaceShaderWaterDisplacemen
 }
 
 // sub_141509950  name: BSImagespaceShaderWaterDisplacementTexOffset::`scalar deleting destructor'  // src: FO4_PDB (BSImagespaceShaderWaterDisplacementTexOffset::`scalar deleting destructor', vtinherit sim 0.74)
-BSImagespaceShaderWaterDisplacementTexOffset* BSImagespaceShaderWaterDisplacementTexOffset::DeletingDtor(char flags /* src: GUESS (medium) */) {
+BSImagespaceShaderWaterDisplacementTexOffset* BSImagespaceShaderWaterDisplacementTexOffset::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(141509950);
     // base teardown always runs; bit 0 of flags requests freeing the object
     this->Destruct_1415647f0();

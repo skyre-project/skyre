@@ -24,7 +24,7 @@ static_assert(sizeof(Struct_140153220_inner) == 0xE0, "Struct_140153220_inner la
 
 // sub_1401525a0  name: FindNonExcludedDeliveryFunctor::`scalar deleting destructor'  // src: FO4_PDB (FindNonExcludedDeliveryFunctor::`scalar deleting destructor', vtable sim 0.73)
 // Scalar deleting dtor for MagicItemTraversalFunctor (vtbl 0x1417e32a0); frees 0x20-byte object when flag bit0 set.
-FindNonExcludedDeliveryFunctor* FindNonExcludedDeliveryFunctor::DeletingDtor(char flags /* src: GUESS (medium) */) {
+FindNonExcludedDeliveryFunctor* FindNonExcludedDeliveryFunctor::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1401525a0);
     // Reset the vtable pointer to the base-class one before any free.
     *(void**)this = MagicItemTraversalFunctor_vftable;

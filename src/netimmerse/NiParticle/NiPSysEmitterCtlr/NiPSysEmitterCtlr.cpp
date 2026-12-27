@@ -973,7 +973,7 @@ char NiPSysEmitterCtlr::TargetIsRequiredType() {
 
 // sub_140f9c0a0  name: NiPSysEmitterCtlr::`scalar deleting destructor'  // src: LE_MAP (??_GNiPSysEmitterCtlr@@UAEPAXI@Z, matched by vtable slot 0x0 of NiPSysEmitterCtlr; was: NiPSysEmitterCtlr::~NiPSysEmitterCtlr (src: FNV_XBOX_PDB))
 // Releases the object at +0x60 (refcounted) after sub_140eaca30(+0x80) and before sub_140fa0ab0; optional sub_1415a743c(self,0x90) when a2&1.
-NiPSysEmitterCtlr* NiPSysEmitterCtlr::DeletingDtor(char freeMemory /* src: GUESS (medium) */) {
+NiPSysEmitterCtlr* NiPSysEmitterCtlr::DeletingDtor(unsigned int freeMemory /* src: GUESS (medium) */) {
     SKD_FN(140f9c0a0);
     crt_NiFree((char*)this->emitTimes);
     NiInterpolator* interp = this->emitterActiveInterpolator;  // src: GUESS (medium)

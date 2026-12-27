@@ -49,7 +49,7 @@ struct BSAudio {
     BSAudioListener* audioListener;           // 10
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BSAudio* DeletingDtor(char flags /* src: GUESS (high) */);       // sub_140cd4be0
+    SKD_METHOD BSAudio* DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_140cd4be0
     SKD_METHOD void* GetAudioListenerData();            // sub_140cd4b80
 };
 

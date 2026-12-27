@@ -41,7 +41,7 @@ struct ActorPackageData {
     // flat union member was: const ActorPackageData_vtbl* vtbl;            // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD ActorPackageData* DeletingDtor(char flags /* src: GUESS (low) */);       // sub_1404a21e0
+    SKD_METHOD ActorPackageData* DeletingDtor(unsigned int flags /* src: GUESS (low) */);       // sub_1404a21e0
     static SKD_METHOD void* CreateActorPackageDataFromType(int typeId /* src: GUESS (medium) */); // sub_1406e1210
 };
 

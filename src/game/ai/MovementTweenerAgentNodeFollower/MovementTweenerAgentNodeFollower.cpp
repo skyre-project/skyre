@@ -185,7 +185,7 @@ __int64 MovementTweenerAgentNodeFollower::SetFollowNode(__int64* aspNodeToFollow
 }
 
 // sub_1407aba10  name: MovementTweenerAgentNodeFollower::`scalar deleting destructor'  // src: LE_MAP (??_GMovementTweenerAgentNodeFollower@@UAEPAXI@Z, matched by vtable slot 0x0 of MovementTweenerAgentNodeFollower)
-MovementTweenerAgentNodeFollower* MovementTweenerAgentNodeFollower::DeletingDtor(char flags /* src: GUESS (medium) */) {
+MovementTweenerAgentNodeFollower* MovementTweenerAgentNodeFollower::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1407aba10);
     (*(void**)this) = MovementTweenerAgentNodeFollower_vftable;
     this->__vftable_IMovementTweenerAgent_ = MovementTweenerAgentNodeFollower_vftable_IMovementTweenerAgent;

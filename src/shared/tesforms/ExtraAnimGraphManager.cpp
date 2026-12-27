@@ -73,7 +73,7 @@ bool ExtraAnimGraphManager::QAnimationGraphManager(void** arReturnedAnimGraphMgr
 }
 
 // sub_14018ed10  name: ExtraAnimGraphManager::~ExtraAnimGraphManager  // src: COMMONLIB (vtable slot 0x0: ~ExtraAnimGraphManager() override)
-ExtraAnimGraphManager* ExtraAnimGraphManager::DeletingDtor(char freeSelf /* src: GUESS (medium) */) {
+ExtraAnimGraphManager* ExtraAnimGraphManager::DeletingDtor(unsigned int freeSelf /* src: GUESS (medium) */) {
     SKD_FN(14018ed10);
     BSAnimationGraphManager* refObj = this->animGraphMgr;  // src: GUESS (medium) (+0x10 refcounted member)
     if (refObj && _InterlockedExchangeAdd((volatile long*)&refObj->_refCount, -1) == 1)  // last reference released

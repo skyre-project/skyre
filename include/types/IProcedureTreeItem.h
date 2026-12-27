@@ -58,7 +58,7 @@ struct IProcedureTreeItem {
     // flat union member was: const IProcedureTreeItem_vtbl* vtbl;          // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD IProcedureTreeItem* DeletingDtor(char flags /* src: GUESS (high) */);       // sub_1404593f0
+    SKD_METHOD IProcedureTreeItem* DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_1404593f0
 };
 
 static_assert(sizeof(IProcedureTreeItem) == 0x8, "IProcedureTreeItem layout");

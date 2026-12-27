@@ -88,7 +88,7 @@ struct MovementPlannerArbiter : public MovementArbiter, public IMovementPlannerS
     SKD_METHOD bool RemoveAgent(void** aspAgent /* name src: FO4_PDB */);            // sub_141224e50
     SKD_METHOD long long LoadGame(PathingStreamLoadGame* arStream /* name src: FO4_PDB */);             // sub_141225080
     SKD_METHOD void ModifyTranslationForObstacles(char* a2, float* a3); // sub_141225d60
-    SKD_METHOD MovementPlannerArbiter* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_141226d10
+    SKD_METHOD MovementPlannerArbiter* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_141226d10
     SKD_METHOD void Destruct();                         // sub_1412248c0
     SKD_METHOD MovementPlannerArbiter* Construct_1407a0490(); // sub_1407a0490
     SKD_METHOD int64_t SaveGame_141225060(PathingStreamSaveGame* pathingStreamSaveGame); // sub_141225060

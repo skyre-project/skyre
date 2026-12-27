@@ -72,7 +72,7 @@ struct HorseCameraState : public ThirdPersonState {
     SKD_METHOD int LoadGame_1408f6eb0(BGSLoadGameBuffer* buf /* src: GUESS (high) */); // sub_1408f6eb0
     SKD_METHOD void HandleLookInput(clib::NiPoint2* input /* src: GUESS (high) */);           // sub_1408f71e0
     SKD_METHOD void UpdateRotation_1408f7360();         // sub_1408f7360
-    SKD_METHOD HorseCameraState* DeletingDtor(char deleteFlags /* src: GUESS (medium) */);       // sub_1408f7650
+    SKD_METHOD HorseCameraState* DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */);       // sub_1408f7650
 };
 
 static_assert(sizeof(HorseCameraState) == 0xF8, "HorseCameraState layout");

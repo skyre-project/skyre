@@ -28,7 +28,7 @@ void** ExtraMapMarker::Destruct() {
 
 // sub_14018f530  name: ExtraMapMarker::~ExtraMapMarker  // src: COMMONLIB (vtable slot 0x0: virtual ~ExtraMapMarker())
 // ExtraMapMarker scalar deleting dtor: frees owned ptr at +0x10, then optionally frees this (size 0x18).
-BSExtraData* ExtraMapMarker::DeletingDtor(char freeSelf /* src: GUESS (medium) */) {
+BSExtraData* ExtraMapMarker::DeletingDtor(unsigned int freeSelf /* src: GUESS (medium) */) {
     SKD_FN(14018f530);
     ExtraMapMarker* self /* src: GUESS (high) */ = this;
     TESFullName* ownedData = (TESFullName*)(self->mapData);  // src: GUESS (medium) owned pointer at +0x10

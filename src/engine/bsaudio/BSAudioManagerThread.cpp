@@ -48,7 +48,7 @@ void BSAudioManagerThread::Destruct_140cd2710() {
 }
 
 // sub_140cd2b10  name: BSAudioManagerThread::~BSAudioManagerThread  // src: COMMONLIB (vtable slot 0x0: ~BSAudioManagerThread() override)
-BSAudioManagerThread* BSAudioManagerThread::DeletingDtor(char flags /* src: GUESS (high) */) {
+BSAudioManagerThread* BSAudioManagerThread::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(140cd2b10);
     this->exit = true;
     // Reset the vtable to this class's before releasing the handles.

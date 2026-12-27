@@ -126,7 +126,7 @@ BSImagespaceShaderISSAORawAOCS* BSImagespaceShaderISSAORawAOCS::Construct() {
 
 // sub_141508f90  name: BSImagespaceShaderISSAORawAOCS::~BSImagespaceShaderISSAORawAOCS  // src: GUESS (confidence: medium) (calls base destructor, then sized delete 0x1a8 when flag bit 0 set)
 // sub_141508f90: calls sub_1415647f0(obj); if (flag & 1) sub_1415a743c(obj, 0x1a8); returns obj.
-BSImagespaceShaderISSAORawAOCS* BSImagespaceShaderISSAORawAOCS::DeletingDtor(char flags /* src: GUESS (medium) */) {
+BSImagespaceShaderISSAORawAOCS* BSImagespaceShaderISSAORawAOCS::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(141508f90);
     this->Destruct_1415647f0();
     if ((flags & 1) != 0)

@@ -169,7 +169,7 @@ unsigned int CombatDisableActionController::ResolveActorFromFormID(BGSLoadGameBu
 
 // sub_1408c0bb0  name: CombatDisableActionController::`scalar deleting destructor'  // src: LE_MAP (??_GCombatDisableActionController@@UAEPAXI@Z, matched by vtable slot 0x0 of CombatDisableActionController)
 // CombatDisableActionController deleting dtor (sub_1408c0bb0): reset vptr, release handle, base dtor, optional delete(this,0x18).
-CombatDisableActionController* CombatDisableActionController::DeletingDtor(char flags /* src: GUESS (medium) */) {
+CombatDisableActionController* CombatDisableActionController::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1408c0bb0);
     (*(void**)this) = CombatDisableActionController_vftable;
     Struct_1408bcbc0_target* target = 0;  // src: GUESS (low)

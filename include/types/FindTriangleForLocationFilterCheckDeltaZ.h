@@ -33,7 +33,7 @@ struct FindTriangleForLocationFilterCheckDeltaZ : public FindTriangleForLocation
     float maxDistBelow;                       // 0C
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD FindTriangleForLocationFilterCheckDeltaZ* DeletingDtor(char flags /* src: GUESS (high) */);       // sub_14040b430
+    SKD_METHOD FindTriangleForLocationFilterCheckDeltaZ* DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_14040b430
     SKD_METHOD unsigned int IsValidTri_1411b8f70(void* fromPoint__p, BSNavmesh* unusedA /* src: GUESS (low) */, long long unusedB /* src: GUESS (low) */, void* toPoint__p); // sub_1411b8f70
 };
 

@@ -54,7 +54,7 @@ struct PathingRequestFlyOrbit : public PathingRequestFly {
     SKD_METHOD PathingRequestFlyOrbit* Construct_1404f7400(unsigned int* other); // sub_1404f7400
     SKD_METHOD int GetTypeId();                         // sub_1404f74f0
     SKD_METHOD void Save(BSPathingStreamWrite* writer /* src: FO4_PDB */ /* src: GUESS (low) */); // sub_1404f7570
-    SKD_METHOD PathingRequestFlyOrbit* DeletingDtor(char freeFlag /* src: GUESS (high) */);       // sub_1404f76e0
+    SKD_METHOD PathingRequestFlyOrbit* DeletingDtor(unsigned int freeFlag /* src: GUESS (high) */);       // sub_1404f76e0
     SKD_METHOD void* sub_1404f7470(PathingRequestFlyOrbit* visitor /* src: FO4_PDB */ /* src: GUESS (low) */); // sub_1404f7470
     static SKD_METHOD unsigned int GetClassType_1404f7530(); // sub_1404f7530
     SKD_METHOD void Read_1404f75f0(long long* a2);      // sub_1404f75f0

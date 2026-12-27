@@ -289,7 +289,7 @@ NiPSysSpawnModifier* NiPSysSpawnModifier::Construct_140fb9890() {
 
 // sub_140fb99b0  name: NiPSysSpawnModifier::`scalar deleting destructor'  // src: LE_MAP (??_GNiPSysSpawnModifier@@UAEPAXI@Z, API3 amb_w1 Haiku 5.5 pick c1 (vtinherit, matcher candidates, single-name LE address; class precision on held-out truth 588/588 with truth among candidates, 625/625 counting CommonLib-vs-LE naming differences); was: NiPSysSpawnModifier::~NiPSysSpawnModifier (src: FNV_XBOX_PDB))
 // sub_140fb99b0: base teardown on self, conditional sized delete (0x50) when flags&1, returns self
-NiPSysSpawnModifier* NiPSysSpawnModifier::DeletingDtor(char flags) {
+NiPSysSpawnModifier* NiPSysSpawnModifier::DeletingDtor(unsigned int flags) {
     SKD_FN(140fb99b0);
     this->Destruct();
     if ((flags & 1) != 0)

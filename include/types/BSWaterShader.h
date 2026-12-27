@@ -53,7 +53,7 @@ struct BSWaterShader : public BSShader {
     SKD_METHOD unsigned int SetupTechnique_14154d330(unsigned int technique /* src: GUESS (high) */);           // sub_14154d330
     SKD_METHOD void UpdateConstantBuffers(const BSWaterShaderMaterial* material /* src: GUESS (high) */); // sub_14154d700
     SKD_METHOD int RestoreGeometry();                   // sub_14154f480
-    SKD_METHOD BSWaterShader* DeletingDtor(char deleteSelf /* src: GUESS (medium) */);       // sub_14154f9d0
+    SKD_METHOD BSWaterShader* DeletingDtor(unsigned int deleteSelf /* src: GUESS (medium) */);       // sub_14154f9d0
     SKD_METHOD void SetupGeometry(char* pass);           // sub_14154ddd0
     static SKD_METHOD int GetTechniqueName_14154f5b0(unsigned int flags /* src: GUESS (high) */, char* buffer /* src: GUESS (high) */, unsigned int bufferSize /* src: GUESS (high) */); // sub_14154f5b0
 };

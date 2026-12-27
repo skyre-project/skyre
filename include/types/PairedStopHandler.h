@@ -31,7 +31,7 @@ struct PairedStopHandler : public IHandlerFunctor {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD char executeHandler(Actor* self /* src: GUESS (medium) */);  // sub_1407ce2f0
-    SKD_METHOD PairedStopHandler* DeletingDtor(char deleteFlags /* src: GUESS (high) */);       // sub_1407d4420
+    SKD_METHOD PairedStopHandler* DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */);       // sub_1407d4420
 };
 
 static_assert(sizeof(PairedStopHandler) == 0x10, "PairedStopHandler layout");

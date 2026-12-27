@@ -30,7 +30,7 @@ struct downloadConfirmResetCallback : public IMessageBoxCallback {
     // flat union member was: const downloadConfirmResetCallback_vtbl* vtbl; // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD downloadConfirmResetCallback* DeletingDtor(char freeFlag /* src: GUESS (medium) */);  // sub_140607260
+    SKD_METHOD downloadConfirmResetCallback* DeletingDtor(unsigned int freeFlag /* src: GUESS (medium) */);  // sub_140607260
     SKD_METHOD Main* Run_140606eb0();                   // sub_140606eb0
 };
 

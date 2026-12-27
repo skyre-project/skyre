@@ -51,7 +51,7 @@ struct BSImagespaceShaderWorldMap : public BSImagespaceShader {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BSImagespaceShaderWorldMap* Construct();           // sub_141506c10
-    SKD_METHOD BSImagespaceShaderWorldMap* DeletingDtor(char flags /* src: GUESS (high) (flags & 1 test in code) */);       // sub_141509ad0
+    SKD_METHOD BSImagespaceShaderWorldMap* DeletingDtor(unsigned int flags /* src: GUESS (high) (flags & 1 test in code) */);       // sub_141509ad0
 };
 
 static_assert(sizeof(BSImagespaceShaderWorldMap) == 0x1A8, "BSImagespaceShaderWorldMap layout");

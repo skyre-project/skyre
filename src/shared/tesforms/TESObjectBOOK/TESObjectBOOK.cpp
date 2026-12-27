@@ -709,7 +709,7 @@ unsigned int TESObjectBOOK::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer /* name
 }
 
 // sub_140280760  name: TESObjectBOOK::~TESObjectBOOK  // src: COMMONLIB (vtable slot 0x0: ~TESObjectBOOK() override)
-TESObjectBOOK* TESObjectBOOK::DeletingDtor(char freeFlags /* src: GUESS (low) */) {
+TESObjectBOOK* TESObjectBOOK::DeletingDtor(unsigned int freeFlags /* src: GUESS (low) */) {
     SKD_FN(140280760);
     ((void**)this)[0] = TESObjectBOOK_vftable;
     *(void**)&static_cast<TESFullName&>(*this) = TESObjectBOOK_vftable_TESFullName;

@@ -119,7 +119,7 @@ struct BGSSoundCategory : public TESForm, public TESFullName, public BSISoundCat
     SKD_METHOD int GetCategoryAttenuation_140329980();  // sub_140329980
     SKD_METHOD bool CategoryPaused_1403299f0();         // sub_1403299f0
     SKD_METHOD bool CategoryMute_140329a30();           // sub_140329a30
-    SKD_METHOD BGSSoundCategory* DeletingDtor(char deleteFlags /* src: GUESS (medium) */);       // sub_140329d50
+    SKD_METHOD BGSSoundCategory* DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */);       // sub_140329d50
     SKD_METHOD long long LoadVolumeFromSettings();      // sub_1403297b0
     SKD_METHOD void SetCategoryVolume_1403298d0(float volume); // sub_1403298d0
 };

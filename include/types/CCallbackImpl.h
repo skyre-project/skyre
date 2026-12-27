@@ -34,7 +34,7 @@ struct CCallbackImpl {
     int32_t callback;                         // 0C  std::int32_t
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD CCallbackImpl* DeletingDtor_141598fc0(char deleteFlags /* src: GUESS (medium) */); // sub_141598fc0
+    SKD_METHOD CCallbackImpl* DeletingDtor_141598fc0(unsigned int deleteFlags /* src: GUESS (medium) */); // sub_141598fc0
     SKD_METHOD CCallbackImpl* DeletingDtor_141599010(unsigned int flags /* src: GUESS (medium) */); // sub_141599010
 };
 

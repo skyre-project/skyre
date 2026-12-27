@@ -278,7 +278,7 @@ void TESObjectMISC::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer /* name src: FO
 
 // sub_140286fc0  name: TESObjectMISC::~TESObjectMISC  // src: COMMONLIB (vtable slot 0x0: ~TESObjectMISC() override)
 // sub_140286fc0: TESObjectMISC-style ctor; builds vtables and member sub-objects, optional free(0x100) when a2&1.
-TESObjectMISC* TESObjectMISC::DeletingDtor(char flags /* src: GUESS (medium) */) {
+TESObjectMISC* TESObjectMISC::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140286fc0);
     // Reset primary vtable, then the TESModelTextureSwap/TESIcon/... sub-object vtables.
     ((void**)this)[0] = TESObjectMISC_vftable;

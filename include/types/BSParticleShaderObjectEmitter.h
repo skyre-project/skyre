@@ -42,7 +42,7 @@ struct BSParticleShaderObjectEmitter : public BSParticleShaderEmitter {
     NiAVObject* boundsObject;                 // ED8
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BSParticleShaderObjectEmitter* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_1405e2000
+    SKD_METHOD BSParticleShaderObjectEmitter* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1405e2000
 };
 
 static_assert(sizeof(BSParticleShaderObjectEmitter) == 0xEE0, "BSParticleShaderObjectEmitter layout");

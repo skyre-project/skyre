@@ -33,7 +33,7 @@ struct IMemoryManagerFileFactory : public BSTSingletonExplicit {
     // flat union member was: const IMemoryManagerFileFactory_vtbl* vtbl;   // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD IMemoryManagerFileFactory* DeletingDtor(char flag /* src: GUESS (low) */);       // sub_140665040
+    SKD_METHOD IMemoryManagerFileFactory* DeletingDtor(unsigned int flag /* src: GUESS (low) */);       // sub_140665040
 };
 
 static_assert(sizeof(IMemoryManagerFileFactory) == 0x8, "IMemoryManagerFileFactory layout");

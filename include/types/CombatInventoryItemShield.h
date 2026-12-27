@@ -69,7 +69,7 @@ struct CombatInventoryItemShield : public CombatInventoryItem {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD CombatInventoryItemShield* Construct(TESObjectARMO* owner /* src: GUESS (low) */, float baseValue /* src: GUESS (low) */, float extraValue /* src: GUESS (low) */);           // sub_14082dc20
     SKD_METHOD unsigned int CheckBusy(CombatController* apCombatController /* name src: FO4_PDB */);        // sub_14082df60
-    SKD_METHOD CombatInventoryItemShield* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_14082f2a0
+    SKD_METHOD CombatInventoryItemShield* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_14082f2a0
     static SKD_METHOD float CalculateScore(CombatController* self, TESObjectARMO* controller /* src: GUESS (medium) */);           // sub_14082ddd0
     SKD_METHOD unsigned GetObjectType_14082fc50();      // sub_14082fc50
 };

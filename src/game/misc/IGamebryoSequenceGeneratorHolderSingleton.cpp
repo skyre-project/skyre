@@ -7,7 +7,7 @@ extern "C" char DAT_1418e9df0[];
 
 // sub_14054ceb0  name: IGamebryoSequenceGeneratorHolderSingleton::`scalar deleting destructor'  // src: LE_MAP (??_GIGamebryoSequenceGeneratorHolderSingleton@@MAEPAXI@Z, matched by vtable slot 0x0 of IGamebryoSequenceGeneratorHolderSingleton)
 // sub_14054ceb0: IGamebryoSequenceGeneratorHolderSingleton scalar deleting dtor (vtable store, optional free(this,8)), returns this
-IGamebryoSequenceGeneratorHolderSingleton* IGamebryoSequenceGeneratorHolderSingleton::DeletingDtor(char deleteFlags /* src: GUESS (high) */) {
+IGamebryoSequenceGeneratorHolderSingleton* IGamebryoSequenceGeneratorHolderSingleton::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(14054ceb0);
     // store the vtable pointer; bit 0 of the flags requests freeing the object
     *(void**)this = IGamebryoSequenceGeneratorHolderSingleton_vftable;

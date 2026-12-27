@@ -43,7 +43,7 @@ struct BGSEntryPointFunctionDataOneValue : public BGSEntryPointFunctionData {
     uint32_t pad0C;                           // 0C  std::uint32_t
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BGSEntryPointFunctionDataOneValue* DeletingDtor(char flags);       // sub_14038ecb0
+    SKD_METHOD BGSEntryPointFunctionDataOneValue* DeletingDtor(unsigned int flags);       // sub_14038ecb0
 };
 
 static_assert(sizeof(BGSEntryPointFunctionDataOneValue) == 0x10, "BGSEntryPointFunctionDataOneValue layout");

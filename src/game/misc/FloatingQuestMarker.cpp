@@ -283,7 +283,7 @@ long long* FloatingQuestMarker::RegisterHUDComponent(Struct_14093a090* ctx /* sr
 
 // sub_14093bda0  name: FloatingQuestMarker::`scalar deleting destructor'  // src: LE_MAP (??_GFloatingQuestMarker@@UAEPAXI@Z, matched by vtable slot 0x0 of FloatingQuestMarker)
 // sub_14093bda0: teardown of +0x88 (flag 0x40 in +0x90), sub_14093ba60, optional sub_1415a743c; returns this.
-FloatingQuestMarker* FloatingQuestMarker::DeletingDtor(char freeSelf /* src: GUESS (medium) */) {
+FloatingQuestMarker* FloatingQuestMarker::DeletingDtor(unsigned int freeSelf /* src: GUESS (medium) */) {
     SKD_FN(14093bda0);
     try {
         sub_14093b930(&this->markerClips);

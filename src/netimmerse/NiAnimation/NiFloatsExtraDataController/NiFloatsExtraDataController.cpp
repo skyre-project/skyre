@@ -325,7 +325,7 @@ NiFloatsExtraDataController* NiFloatsExtraDataController::Construct_140f7cbd0() 
 
 // sub_140f7cd00  name: NiFloatsExtraDataController::`scalar deleting destructor'  // src: LE_MAP (??_GNiFloatsExtraDataController@@UAEPAXI@Z, matched by vtable slot 0x0 of NiFloatsExtraDataController; was: NiFloatsExtraDataController::~NiFloatsExtraDataController (src: FNV_XBOX_PDB))
 // sub_140f7cd00: NiFloatsExtraDataController scalar deleting destructor (frees 0x70 bytes when flag bit0 set)
-NiFloatsExtraDataController* NiFloatsExtraDataController::DeletingDtor(char deleteFlags /* src: GUESS (medium) */) {
+NiFloatsExtraDataController* NiFloatsExtraDataController::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(140f7cd00);
     // reset vtable to this class before tearing down members and base
     (*(void**)this) = NiFloatsExtraDataController_vftable;

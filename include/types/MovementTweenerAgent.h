@@ -55,7 +55,7 @@ struct MovementTweenerAgent {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD MovementTweenerAgent* Construct();       // sub_141232910
     SKD_METHOD void Destruct();                         // sub_141232950
-    SKD_METHOD MovementTweenerAgent* DeletingDtor(char deleteFlags /* src: GUESS (medium) */);       // sub_141232e30
+    SKD_METHOD MovementTweenerAgent* DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */);       // sub_141232e30
     SKD_METHOD void* GetPipelineStageInterface_141232990(const unsigned long long* id); // sub_141232990
 };
 

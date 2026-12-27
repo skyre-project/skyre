@@ -123,7 +123,7 @@ void DisguiseEffect__DetectionChecker::UpdateDetectionState() {
 
 // sub_1405c6460  name: DisguiseEffect::DetectionChecker::`scalar deleting destructor'  // src: LE_MAP (??_GDetectionChecker@DisguiseEffect@@UAEPAXI@Z, matched by vtable slot 0x0 of DisguiseEffect::DetectionChecker)
 // sub_1405c6460: call sub_1407c4da0(this); if (flags & 1) sub_1415a743c(this, 0x40); return this.
-DisguiseEffect__DetectionChecker* DisguiseEffect__DetectionChecker::Destruct_1405c6460(char flags /* src: GUESS (medium) */) {
+DisguiseEffect__DetectionChecker* DisguiseEffect__DetectionChecker::Destruct_1405c6460(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1405c6460);
     ((DetectionCollector*)this)->Destruct();
     // bit 0 of flags: free the object after cleanup (deleting-destructor behaviour)

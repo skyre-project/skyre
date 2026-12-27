@@ -84,7 +84,7 @@ extern "C" char DAT_141a98f00[];
 
 // sub_1410ebca0  name: hkgpAbstractMesh<hkgpIndexedMeshDefinitions::Edge,hkgpIndexedMeshDefinitions::Vertex,hkgpIndexedMeshDefinitions::Triangle,hkContainerHeapAllocator>::~Triangle,hkContainerHeapAllocator>  // src: EXE (stores the vtables hkgpAbstractMesh<hkgpIndexedMeshDefinitions::Edge,hkgpIndexedMeshDefinitions::Vertex,hkgpIndexedMeshDefinitions::Triangle,hkContainerHeapAllocator> -> hkBaseObject into its object in this order (RTTI))
 // sub_1410ebca0: hkgpAbstractMesh scalar dtor (vtable reset, member teardown, flag-driven free via TLS allocator)
-hkgpAbstractMesh* hkgpAbstractMesh::DeletingDtor_1410ebca0(char flags /* src: GUESS (high) */) {
+hkgpAbstractMesh* hkgpAbstractMesh::DeletingDtor_1410ebca0(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(1410ebca0);
     hkgpAbstractMesh* self /* src: GUESS (high) */ = this;
     // Reset vtable to the base type before tearing down members.
@@ -123,7 +123,7 @@ long long hkgpAbstractMesh::Reset() {
 
 // sub_1410f9d70  name: hkgpAbstractMesh<hkgpConvexHullImpl::Edge,hkgpConvexHullImpl::Vertex,hkgpConvexHullImpl::Triangle,hkContainerHeapAllocator>::~Triangle,hkContainerHeapAllocator>  // src: EXE (stores the vtables hkgpAbstractMesh<hkgpConvexHullImpl::Edge,hkgpConvexHullImpl::Vertex,hkgpConvexHullImpl::Triangle,hkContainerHeapAllocator> -> hkBaseObject into its object in this order (RTTI))
 // Reset hkgpAbstractMesh vtable, tear down members, conditionally free via TLS allocator (dtor-like).
-void* hkgpAbstractMesh::DeletingDtor_1410f9d70(char flags) {
+void* hkgpAbstractMesh::DeletingDtor_1410f9d70(unsigned int flags) {
     SKD_FN(1410f9d70);
     Struct_1410f9d70_mesh* mesh = (Struct_1410f9d70_mesh*)this;  // src: GUESS (medium) hkgpAbstractMesh instance
     mesh->unk00 = hkgpAbstractMesh_hkgpConvexHullImpl_Triangle_hkContainerHeapAllocator_vftable;
@@ -156,7 +156,7 @@ long long hkgpAbstractMesh::Shutdown() {
 
 // sub_141151200  name: hkgpAbstractMesh::`scalar deleting destructor'  // src: FO4_PDB (order: between 141151040 and 1411512c0; bytes partly alike, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 152, here 191)
 // sub_141151200: hkgpAbstractMesh-style dtor; resets vtables, tears down members, optional delete via allocator vfunc.
-void* hkgpAbstractMesh::DeletingDtor_hkContainerHeapAllocator(char flags) {
+void* hkgpAbstractMesh::DeletingDtor_hkContainerHeapAllocator(unsigned int flags) {
     SKD_FN(141151200);
     Struct_141151200_base* base = (Struct_141151200_base*)this;  // src: GUESS (medium) object base, same pointer as self
     base->unk00 = hkgpAbstractMesh_0_Triangle_hkContainerHeapAllocator_vftable;
@@ -184,7 +184,7 @@ void* hkgpAbstractMesh::DeletingDtor_hkContainerHeapAllocator(char flags) {
 
 // sub_1411512c0  name: hkgpAbstractMesh<hkgpMeshBase::Edge,hkgpMeshBase::Vertex,hkgpMeshBase::Triangle,hkContainerHeapAllocator>::~Triangle,hkContainerHeapAllocator>  // src: EXE (stores the vtables hkgpAbstractMesh<hkgpMeshBase::Edge,hkgpMeshBase::Vertex,hkgpMeshBase::Triangle,hkContainerHeapAllocator> -> hkBaseObject into its object in this order (RTTI))
 // sub_1411512c0: hkgpAbstractMesh ctor/dtor body; optional free (flags&1), direct (&4) or TLS allocator vcall.
-hkgpAbstractMesh* hkgpAbstractMesh::DeletingDtor_1411512c0(char flags /* src: GUESS (medium) */) {
+hkgpAbstractMesh* hkgpAbstractMesh::DeletingDtor_1411512c0(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1411512c0);
     Struct_1411512c0_self* self /* src: GUESS (high) */ = (Struct_1411512c0_self*)this;
     self->unk00 = hkgpAbstractMesh_hkgpMeshBase_Triangle_hkContainerHeapAllocator_vftable;

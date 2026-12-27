@@ -23,7 +23,7 @@ char LoadGameMagicCasterVisitor::operator()(int aeCastingSource /* name src: FO4
 
 // sub_1406bc800  name: LoadGameMagicCasterVisitor::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of SaveLoadMagicCasterVisitor; the LE vtable of the class has the same number of slots and this function there; 1 of 1 other sourced functions in this slot have the name)
 // sub_1406bc800: SaveLoadMagicCasterVisitor scalar deleting dtor (vtable store; if (flags&1) free(this,0x20); return this)
-LoadGameMagicCasterVisitor* LoadGameMagicCasterVisitor::DeletingDtor(char flags) {
+LoadGameMagicCasterVisitor* LoadGameMagicCasterVisitor::DeletingDtor(unsigned int flags) {
     SKD_FN(1406bc800);
     *((void**)this) = SaveLoadMagicCasterVisitor_vftable;
     if (flags & 1)

@@ -52,7 +52,7 @@ struct PathingRequestFlyHover : public PathingRequestFly {
     SKD_METHOD unsigned GetClassId();                   // sub_1404f6380
     SKD_METHOD long long Write(PathingStreamSaveGame* arStream /* name src: FO4_PDB */); // sub_1404f6400
     SKD_METHOD long long Read(void** arStream /* name src: FO4_PDB */); // sub_1404f64b0
-    SKD_METHOD PathingRequestFlyHover* DeletingDtor(char flag /* src: GUESS (medium) */);       // sub_1404f67f0
+    SKD_METHOD PathingRequestFlyHover* DeletingDtor(unsigned int flag /* src: GUESS (medium) */);       // sub_1404f67f0
     SKD_METHOD void* sub_1404f62e0(PathingRequestFlyHover* owner /* src: FO4_PDB */ /* src: GUESS (low) */); // sub_1404f62e0
     static SKD_METHOD int GetClassType_1404f63c0();     // sub_1404f63c0
 };

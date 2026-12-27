@@ -44,7 +44,7 @@ struct CombatAreaStandard : public CombatAreaRadius {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void UpdateWatchedPosition();            // sub_14080f270
-    SKD_METHOD CombatAreaStandard* DeletingDtor(char deleteFlags /* src: GUESS (high) */);       // sub_14080f930
+    SKD_METHOD CombatAreaStandard* DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */);       // sub_14080f930
     SKD_METHOD unsigned GetObjectType_1408101b0();      // sub_1408101b0
     SKD_METHOD CombatAreaStandard* Construct_14080f1f0(CombatController* a2, void* a3__p); // sub_14080f1f0
 };

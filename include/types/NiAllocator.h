@@ -41,7 +41,7 @@ struct NiAllocator {
     // flat union member was: const NiAllocator_vtbl* vtbl;                 // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD NiAllocator* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_140eae960
+    SKD_METHOD NiAllocator* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140eae960
 };
 
 static_assert(sizeof(NiAllocator) == 0x8, "NiAllocator layout");

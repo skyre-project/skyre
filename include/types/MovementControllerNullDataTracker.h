@@ -30,7 +30,7 @@ struct MovementControllerNullDataTracker : public IMovementControllerDataTracker
     // flat union member was: const MovementControllerNullDataTracker_vtbl* vtbl; // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD MovementControllerNullDataTracker* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_141216cf0
+    SKD_METHOD MovementControllerNullDataTracker* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_141216cf0
 };
 
 static_assert(sizeof(MovementControllerNullDataTracker) == 0x8, "MovementControllerNullDataTracker layout");

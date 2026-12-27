@@ -310,7 +310,7 @@ void CombatMagicCasterRestore::LoadGame(BGSLoadGameBuffer* buf) {
 
 // sub_14083e710  name: CombatMagicCasterRestore::~CombatMagicCasterRestore  // src: COMMONLIB (vtable slot 0x0: ~CombatMagicCasterRestore() override)
 // CombatMagicCaster scalar deleting destructor: reset vptr, release refcounted member at +0x10, base dtor, optional sized delete (0x30).
-CombatMagicCasterRestore* CombatMagicCasterRestore::DeletingDtor(char flags /* src: GUESS (medium) */) {
+CombatMagicCasterRestore* CombatMagicCasterRestore::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14083e710);
     (*(void**)this) = CombatMagicCaster_vftable;
     CombatInventoryItemMagic* inventoryItem = this->inventoryItem;  // src: GUESS (low)

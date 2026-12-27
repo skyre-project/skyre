@@ -157,7 +157,7 @@ BSAnimNotes* BSAnimNotes::Construct() {
 }
 
 // sub_140f8ae70  name: BSAnimNotes::`scalar deleting destructor'  // src: LE_MAP (??_GBSAnimNotes@@UAEPAXI@Z, matched by vtable slot 0x0 of BSAnimNotes; was: BSAnimNotes::~BSAnimNotes (src: FNV_XBOX_PDB))
-BSAnimNotes* BSAnimNotes::DeletingDtor(char a2 /* src: GUESS (medium) freeMemory flag */) {
+BSAnimNotes* BSAnimNotes::DeletingDtor(unsigned int a2 /* src: GUESS (medium) freeMemory flag */) {
     SKD_FN(140f8ae70);
     (*(void**)this) = BSAnimNotes_vftable;
     // numNotes is the element count; each slot is a pointer to a notify object

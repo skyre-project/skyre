@@ -30,7 +30,7 @@ struct noCreationsDownloadedCallback : public IMessageBoxCallback {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void Run(char mode /* src: GUESS (low) */);     // sub_140606ec0
-    SKD_METHOD noCreationsDownloadedCallback* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_140607290
+    SKD_METHOD noCreationsDownloadedCallback* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140607290
 };
 
 static_assert(sizeof(noCreationsDownloadedCallback) == 0x10, "noCreationsDownloadedCallback layout");

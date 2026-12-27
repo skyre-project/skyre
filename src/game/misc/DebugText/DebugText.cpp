@@ -285,7 +285,7 @@ long long DebugText::PrintLineC(long long a2, unsigned a3, unsigned a4, long lon
 
 // sub_14117a060  name: DebugText::`scalar deleting destructor'  // src: LE_MAP (??_GDebugText@@UAEPAXI@Z, matched by vtable slot 0x0 of DebugText)
 // sub_14117a060: calls sub_1411782c0(p); if (flags & 1) sub_1415a743c(p, 0x60); returns p.
-DebugText* DebugText::DeletingDtor(char flags /* src: GUESS (high) */) {
+DebugText* DebugText::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(14117a060);
     this->Destruct();
     // bit 0 requests freeing the 0x60-byte object

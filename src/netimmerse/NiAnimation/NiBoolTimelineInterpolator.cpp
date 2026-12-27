@@ -198,7 +198,7 @@ CHECK_VALID:
 
 // sub_140f765a0  name: NiBoolTimelineInterpolator::~NiBoolTimelineInterpolator  // src: FNV_XBOX_PDB (vtable slot 0x0 of NiBoolTimelineInterpolator, by order between named slots)
 // sub_140f765a0: release refcounted member at +0x20, run base teardown, optional sized delete (flag bit 0), return self.
-NiBoolTimelineInterpolator* NiBoolTimelineInterpolator::DeletingDtor(char flags /* src: GUESS (medium) */) {
+NiBoolTimelineInterpolator* NiBoolTimelineInterpolator::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140f765a0);
     NiBoolData* boolData = this->boolData;
     if (boolData && _InterlockedExchangeAdd((volatile long*)boolData + 2, -1) == 1)  // release refcount at +0x08

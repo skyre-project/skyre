@@ -43,7 +43,7 @@ struct BSLensFlareSpriteRenderData : public NiRefObject {
     void* loadedTexture;                      // 40  // src: FO4_PDB (confidence: medium) BSLensFlareSpriteRenderData::spLoadedTexture (reference counted texture loaded from the texture name)
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BSLensFlareSpriteRenderData* DeletingDtor(char freeSelf /* src: GUESS (medium) */);       // sub_140263640
+    SKD_METHOD BSLensFlareSpriteRenderData* DeletingDtor(unsigned int freeSelf /* src: GUESS (medium) */);       // sub_140263640
     SKD_METHOD void UpdateSpriteTexture();              // sub_14152e5b0
 };
 

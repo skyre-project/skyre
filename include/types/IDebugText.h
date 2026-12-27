@@ -47,7 +47,7 @@ struct IDebugText {
     // flat union member was: const IDebugText_vtbl* vtbl;                  // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD IDebugText* DeletingDtor(char flags);       // sub_14117a0a0
+    SKD_METHOD IDebugText* DeletingDtor(unsigned int flags);       // sub_14117a0a0
 };
 
 static_assert(sizeof(IDebugText) == 0x8, "IDebugText layout");

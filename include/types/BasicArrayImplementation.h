@@ -24,10 +24,10 @@ struct BasicArrayImplementation {
     void* allocator;                          // 20  // src: GUESS (confidence: high) (its virtual functions free and grow the element buffer)
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BasicArrayImplementation* DeletingDtor_UChar(char flags /* src: GUESS (medium) */); // sub_140c5dbb0
-    SKD_METHOD BasicArrayImplementation* DeletingDtor_float(unsigned char flags /* src: GUESS (medium) */); // sub_140c5dc70
-    SKD_METHOD BasicArrayImplementation* DeletingDtor_char(char flags /* src: GUESS (medium) */);  // sub_140c5dd40
-    SKD_METHOD BasicArrayImplementation* DeletingDtor_hkDataObjectImpl(char flags /* src: GUESS (medium) */); // sub_140c5de10
+    SKD_METHOD BasicArrayImplementation* DeletingDtor_UChar(unsigned int flags /* src: GUESS (medium) */); // sub_140c5dbb0
+    SKD_METHOD BasicArrayImplementation* DeletingDtor_float(unsigned int flags /* src: GUESS (medium) */); // sub_140c5dc70
+    SKD_METHOD BasicArrayImplementation* DeletingDtor_char(unsigned int flags /* src: GUESS (medium) */);  // sub_140c5dd40
+    SKD_METHOD BasicArrayImplementation* DeletingDtor_hkDataObjectImpl(unsigned int flags /* src: GUESS (medium) */); // sub_140c5de10
     SKD_METHOD int64_t setSize_UChar(int newCount /* src: GUESS (medium) (requested element count) */);    // sub_140c63600
     SKD_METHOD __int64 setSize_float(int newSize /* src: GUESS (medium) */); // sub_140c63670
     SKD_METHOD long long setSize_char(int newCount /* src: GUESS (medium) */); // sub_140c636e0

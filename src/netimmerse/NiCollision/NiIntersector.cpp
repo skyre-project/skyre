@@ -88,7 +88,7 @@ LABEL_16:
 
 // sub_140f43980  name: NiIntersector::`scalar deleting destructor'  // src: FO4_PDB (NiIntersector::`scalar deleting destructor', vtable sim 0.73)
 // NiIntersector scalar deleting dtor: set vtable; if (flags & 1) free(this, 0x40); return this.
-NiIntersector* NiIntersector::DeletingDtor(char flags /* src: GUESS (medium) */) {
+NiIntersector* NiIntersector::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140f43980);
     *((void**)this) = NiIntersector_vftable;
     if ((flags & 1) != 0)

@@ -811,7 +811,7 @@ unsigned PathingTaskData::Process_1411f44d0() {
 
 // sub_1411f7950  name: PathingTaskData::~PathingTaskData  // src: FNV_XBOX_PDB (vtable slot 0x0 of PathingTaskData, by order between named slots)
 // sub_1411f7950: call sub_1411f41b0(a1); if (a2 & 1) sub_1415a743c(a1); return a1.
-PathingTaskData* PathingTaskData::DeletingDtor(char a2) {
+PathingTaskData* PathingTaskData::DeletingDtor(unsigned int a2) {
     SKD_FN(1411f7950);
     this->Destruct();
     if ((a2 & 1) != 0)

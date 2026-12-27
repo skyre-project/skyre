@@ -41,7 +41,7 @@ void*** NullMovementState::DoGetDefaultMovementParameters_1411d6fd0() {
 
 // sub_141216d20  name: NullMovementState::`scalar deleting destructor'  // src: FO4_PDB (NullMovementState::`scalar deleting destructor', vtinherit sim 0.65)
 // sub_141216d20: IMovementInterface scalar deleting dtor (set vptr; if (flags&1) free(this, 8)); returns this
-NullMovementState* NullMovementState::DeletingDtor(char flags /* src: GUESS (medium) */) {
+NullMovementState* NullMovementState::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(141216d20);
     *(void**)this = IMovementInterface_vftable;  // install IMovementInterface vtable
     if ((flags & 1) != 0)

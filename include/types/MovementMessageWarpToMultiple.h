@@ -43,7 +43,7 @@ struct MovementMessageWarpToMultiple : public MovementMessage {
     SKD_METHOD unsigned int GetRuntimeId();             // sub_141218050
     SKD_METHOD long long Write(void* visitor /* src: GUESS (low) */);  // sub_141218160
     SKD_METHOD char Read(void* reader /* src: GUESS (medium) */); // sub_1412181d0
-    SKD_METHOD MovementMessageWarpToMultiple* DeletingDtor(unsigned char deleteFlag /* src: GUESS (high) */);       // sub_1412183b0
+    SKD_METHOD MovementMessageWarpToMultiple* DeletingDtor(unsigned int deleteFlag /* src: GUESS (high) */);       // sub_1412183b0
     static SKD_METHOD int GetClassType();               // sub_141218090
 };
 

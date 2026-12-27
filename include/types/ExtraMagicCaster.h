@@ -34,7 +34,7 @@ struct ExtraMagicCaster : public BSExtraData, public MagicCaster {
     // flat union member was: const ExtraMagicCaster_vtbl* vtbl;            // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD ExtraMagicCaster* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_1405d97d0
+    SKD_METHOD ExtraMagicCaster* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1405d97d0
 };
 
 static_assert(sizeof(ExtraMagicCaster) == 0x58, "ExtraMagicCaster layout");

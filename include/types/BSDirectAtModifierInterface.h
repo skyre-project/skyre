@@ -32,7 +32,7 @@ struct BSDirectAtModifierInterface : public BSIDirectAtModifierSingleton, public
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BSDirectAtModifierInterface* Construct();     // sub_1407db580
     SKD_METHOD void GetTargetInfoImpl(void** actorRef /* src: GUESS (medium) */, char* outFound /* src: GUESS (medium) */, float* outPoint /* src: GUESS (medium) */, int mode /* src: GUESS (high) */); // sub_1407db5e0
-    SKD_METHOD BSDirectAtModifierInterface* DeletingDtor(char freeMemory /* src: GUESS (medium) */);       // sub_1407db9f0
+    SKD_METHOD BSDirectAtModifierInterface* DeletingDtor(unsigned int freeMemory /* src: GUESS (medium) */);       // sub_1407db9f0
 };
 
 static_assert(sizeof(BSDirectAtModifierInterface) == 0x8, "BSDirectAtModifierInterface layout");

@@ -132,7 +132,7 @@ long long TESModelLODList::CopyFrom(void* input /* src: GUESS (low) */) {
 
 // sub_1401ecb00  name: TESModelLODList::~TESModelLODList  // src: GUESS (confidence: high) (resets vptr, runs base cleanup, frees conditionally on flags bit 0 with size 0x20)
 // sub_1401ecb00: TESModelLODList dtor body (vptr set, base cleanup, conditional free with size 0x20).
-TESModelLODList* TESModelLODList::DeletingDtor(char flags /* src: GUESS (medium) */) {
+TESModelLODList* TESModelLODList::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1401ecb00);
     // reset vptr to the base-class vtable before cleaning up bases
     (*(void**)this) = TESModelLODList_vftable;

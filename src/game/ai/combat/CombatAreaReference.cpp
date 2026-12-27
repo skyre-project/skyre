@@ -253,7 +253,7 @@ void CombatAreaReference::Load(BGSLoadGameBuffer* stream /* src: GUESS (medium) 
 
 // sub_14080f8f0  name: CombatAreaReference::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of NiRefObject; the LE vtable of the class has the same number of slots and this function there; 480 of 480 other sourced functions in this slot have the name)
 // CombatArea scalar deleting destructor: set vftable, base dtor, optional sized delete (flag bit 0).
-CombatAreaReference* CombatAreaReference::DeletingDtor(char flags /* src: GUESS (medium) */) {
+CombatAreaReference* CombatAreaReference::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14080f8f0);
     *(void**)this = CombatArea_vftable;
     NiRefObject_dtor_54f30(this);  // src: GUESS (low)

@@ -144,7 +144,7 @@ long long BSMultiBoundCapsule::ProcessChildBound(BSMultiBound* aTargetBound /* n
 
 // sub_141002830  name: BSMultiBoundCapsule::`scalar deleting destructor'  // src: LE_MAP (??_GBSMultiBoundCapsule@@UAEPAXI@Z, API3 amb_w1 Haiku 5.5 pick c1 (vtinherit, matcher candidates, single-name LE address; class precision on held-out truth 588/588 with truth among candidates, 625/625 counting CommonLib-vs-LE naming differences); was: BSMultiBoundCapsule::~BSMultiBoundCapsule (src: FNV_XBOX_PDB))
 // NiRefObject scalar deleting dtor: set vptr, lock-dec global refcount, optional sized free (0x38), return this.
-BSMultiBoundCapsule* BSMultiBoundCapsule::DeletingDtor(char deleteFlags /* src: GUESS (high) */) {
+BSMultiBoundCapsule* BSMultiBoundCapsule::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(141002830);
     (*(void**)this) = NiRefObject_vftable;
     _InterlockedDecrement(&NiRefObject_ms_uiObjects);

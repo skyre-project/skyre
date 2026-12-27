@@ -144,7 +144,7 @@ void DualValueModifierEffect::ModifyActorValue(Actor* actor, float a3, int avArg
 
 // sub_1405c6ca0  name: DualValueModifierEffect::~DualValueModifierEffect  // src: COMMONLIB (vtable slot 0x13: virtual ~DualValueModifierEffect())
 // Scalar deleting destructor: base dtor, optional sized delete (0xa0) when flags&1, returns this.
-DualValueModifierEffect* DualValueModifierEffect::DeletingDtor(char flags /* src: GUESS (high) */) {
+DualValueModifierEffect* DualValueModifierEffect::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(1405c6ca0);
     this->Destruct_1405bccd0();
     if ((flags & 1) != 0)

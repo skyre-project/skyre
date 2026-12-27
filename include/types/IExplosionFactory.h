@@ -7,6 +7,6 @@
 #include "skd.h"
 
 struct IExplosionFactory {
-    SKD_METHOD __int64 Destruct_14064b0e0(char flags /* src: GUESS (medium) */); // sub_14064b0e0
+    SKD_METHOD __int64 Destruct_14064b0e0(unsigned int flags /* src: GUESS (medium) */); // sub_14064b0e0
     static SKD_METHOD void UnregisterFactory(uint8_t a1); // sub_1407e35d0
 };

@@ -37,7 +37,7 @@ void** ImageSpaceModifierInstance::Destruct() {
 }
 
 // sub_1402a5520  name: ImageSpaceModifierInstance::~ImageSpaceModifierInstance  // src: COMMONLIB (vtable slot 0x0: ~ImageSpaceModifierInstance() override)
-ImageSpaceModifierInstance* ImageSpaceModifierInstance::DeletingDtor(unsigned char freeFlags /* src: GUESS (medium) */) {
+ImageSpaceModifierInstance* ImageSpaceModifierInstance::DeletingDtor(unsigned int freeFlags /* src: GUESS (medium) */) {
     SKD_FN(1402a5520);
     this->Destruct();  // src: GUESS (low)
     // bit 0 set: the destructor also frees the 0x28-byte instance

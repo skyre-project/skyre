@@ -107,7 +107,7 @@ struct NiParticleMeshesData : public NiParticlesData {
     SKD_METHOD void** Destruct();                       // sub_140f15600
     SKD_METHOD long long TruncateVertices(unsigned short usActive /* name src: FO4_PDB */); // sub_140f156b0
     SKD_METHOD __int64 RemoveParticle_140f15710(unsigned short idx /* src: GUESS (medium) */);           // sub_140f15710
-    SKD_METHOD NiParticleMeshesData* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_140f15a20
+    SKD_METHOD NiParticleMeshesData* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140f15a20
     SKD_METHOD void UpdateParticles();                  // sub_140f15820
     static SKD_METHOD NiParticleMeshesData* Create();   // sub_140f15410
 };

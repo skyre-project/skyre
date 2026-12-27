@@ -587,7 +587,7 @@ void BGSProcedureUseIdleMarkerExecState::ProcessLow(char*** a2) {
 }
 
 // sub_14048ec30  name: BGSProcedureUseIdleMarkerExecState::`scalar deleting destructor'  // src: LE_MAP (??_GBGSProcedureUseIdleMarkerExecState@@UAEPAXI@Z, matched by vtable slot 0x0 of BGSProcedureUseIdleMarkerExecState)
-BGSProcedureUseIdleMarkerExecState* BGSProcedureUseIdleMarkerExecState::DeletingDtor(char flags /* src: GUESS (high) */) {
+BGSProcedureUseIdleMarkerExecState* BGSProcedureUseIdleMarkerExecState::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(14048ec30);
     (*(void**)this) = BGSProcedureUseIdleMarkerExecState_vftable;
     PathingRequest* req = this->pathRequest;  // ref-counted object, +8 is its refcount (src: GUESS (low))

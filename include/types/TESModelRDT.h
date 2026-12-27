@@ -34,7 +34,7 @@ struct TESModelRDT : public TESModel {
     // flat union member was: const TESModelRDT_vtbl* vtbl;                 // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD TESModelRDT* DeletingDtor(unsigned char flags /* src: GUESS (medium) */);       // sub_1401dfd40
+    SKD_METHOD TESModelRDT* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1401dfd40
 };
 
 static_assert(sizeof(TESModelRDT) == 0x28, "TESModelRDT layout");

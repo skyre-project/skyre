@@ -227,7 +227,7 @@ void BGSSceneActionTimer::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer /* name s
 }
 
 // sub_1403ad400  name: BGSSceneActionTimer::~BGSSceneActionTimer  // src: COMMONLIB (vtable slot 0x0: ~BGSSceneActionTimer() override)
-BGSSceneActionTimer* BGSSceneActionTimer::DeletingDtor(char flags /* src: GUESS (medium) */) {
+BGSSceneActionTimer* BGSSceneActionTimer::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1403ad400);
     *(void**)this = BGSSceneAction_vftable;
     if (flags & 1)

@@ -191,7 +191,7 @@ LABEL_16:
 
 // sub_140fdd9c0  name: BSRangeNode::`scalar deleting destructor'  // src: LE_MAP (??_GBSRangeNode@@UAEPAXI@Z, matched by vtable slot 0x0 of BSRangeNode; was: BSRangeNode::~BSRangeNode (src: FNV_XBOX_PDB))
 // sub_140fdd9c0: scalar deleting destructor (dtor; if (flags&1) free(this, 0x130); return this)
-BSRangeNode* BSRangeNode::DeletingDtor(char a2) {
+BSRangeNode* BSRangeNode::DeletingDtor(unsigned int a2) {
     SKD_FN(140fdd9c0);
     BSNiNode_dtor_05370((void**)this);
     if (a2 & 1)

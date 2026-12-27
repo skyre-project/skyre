@@ -37,7 +37,7 @@ struct SkyrimScript__DataFileHandleReaderWriter : public SkyrimScript__BaseHandl
     void* file;                               // 08  // src: GUESS (confidence: high) (TESFile used to add the compile index to the read form ID)
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD SkyrimScript__DataFileHandleReaderWriter* Destruct_1401e7800(char deleteFlags /* src: GUESS (medium) */); // sub_1401e7800
+    SKD_METHOD SkyrimScript__DataFileHandleReaderWriter* Destruct_1401e7800(unsigned int deleteFlags /* src: GUESS (medium) */); // sub_1401e7800
     SKD_METHOD bool WriteUInt32(void* stream__p, unsigned int value /* src: GUESS (medium) */); // sub_1409baa60
     SKD_METHOD unsigned int ReadFormID_1409baae0(BSMemStorage* stream /* src: GUESS (medium) */, unsigned* outValue /* src: GUESS (medium) */); // sub_1409baae0
 };

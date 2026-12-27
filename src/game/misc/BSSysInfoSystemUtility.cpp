@@ -17,7 +17,7 @@ extern "C" extern int DAT_143699ed0;
 
 // sub_14159e2b0  name: BSSysInfoSystemUtility::`scalar deleting destructor'  // src: FO4_PDB (BSSysInfoSystemUtility::`scalar deleting destructor', vtable sim 0.73)
 // sub_14159e2b0: scalar deleting dtor for BSSysInfoSystemUtility (vtable 0x141b52458); frees 0x50-byte object when bit0 of flags set.
-BSSysInfoSystemUtility* BSSysInfoSystemUtility::DeletingDtor(char flags /* src: GUESS (high) */) {
+BSSysInfoSystemUtility* BSSysInfoSystemUtility::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(14159e2b0);
     *((void**)this) = BSSysInfoSystemUtility_vftable;
     if ((flags & 1) != 0)

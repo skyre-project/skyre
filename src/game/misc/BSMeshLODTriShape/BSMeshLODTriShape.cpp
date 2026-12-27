@@ -191,7 +191,7 @@ char BSMeshLODTriShape::OnVisible(NiCullingProcess* cullProcess /* src: GUESS (l
 }
 
 // sub_1415700e0  name: BSMeshLODTriShape::`scalar deleting destructor'  // src: FO4_PDB (BSMeshLODTriShape::`scalar deleting destructor', vtinherit sim 0.79)
-BSMeshLODTriShape* BSMeshLODTriShape::DeletingDtor(char flags /* src: GUESS (high) */) {
+BSMeshLODTriShape* BSMeshLODTriShape::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(1415700e0);
     // base destructor first, then optional free when the delete flag (bit 0) is set
     this->Destruct_140ef2290();

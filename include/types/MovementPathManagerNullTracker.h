@@ -34,7 +34,7 @@ struct MovementPathManagerNullTracker : public IMovementPathManagerDataTracker, 
     // flat union member was: const MovementPathManagerNullTracker_vtbl* vtbl; // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD MovementPathManagerNullTracker* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_1411d5cc0
+    SKD_METHOD MovementPathManagerNullTracker* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1411d5cc0
 };
 
 static_assert(sizeof(MovementPathManagerNullTracker) == 0x8, "MovementPathManagerNullTracker layout");

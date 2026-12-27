@@ -14626,7 +14626,7 @@ char Actor::PopulateGraphProjectsToLoad(BSFadeNode* arg2 /* src: GUESS (low) */,
 }
 
 // sub_1406bc4e0  name: Actor::~Actor  // src: COMMONLIB (vtable slot 0x0: ~Actor() override)
-Actor* Actor::DeletingDtor(char flags /* src: GUESS (low) */) {
+Actor* Actor::DeletingDtor(unsigned int flags /* src: GUESS (low) */) {
     SKD_FN(1406bc4e0);
     (*(void**)this) = Actor_vftable;
     *(void**)&static_cast<BSHandleRefObject&>(*this) = Actor_vftable_BSHandleRefObject;

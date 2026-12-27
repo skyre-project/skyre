@@ -64,7 +64,7 @@ struct BGSProcedureTravelExecState : public BGSTypedItem {
     SKD_METHOD void ProcessHigh(long long** actorCtx /* src: GUESS (low) */, char allowRepath /* src: GUESS (low) */);          // sub_140488980
     SKD_METHOD void ProcessLow(char*** ctxRef /* src: GUESS (medium) */, char arg3 /* src: GUESS (low) */);   // sub_1404899c0
     SKD_METHOD void UpdateActorSpeed(long long** refHandle /* src: GUESS (low) */, float radius /* src: GUESS (low) */);        // sub_140489d20
-    SKD_METHOD BGSProcedureTravelExecState* DeletingDtor(char freeFlags /* src: GUESS (medium) */);       // sub_140489fe0
+    SKD_METHOD BGSProcedureTravelExecState* DeletingDtor(unsigned int freeFlags /* src: GUESS (medium) */);       // sub_140489fe0
     SKD_METHOD Struct_140488390* Construct();           // sub_140488390
     SKD_METHOD void ProcessMiddleHigh(char*** a2, char a3); // sub_1404893d0
     SKD_METHOD long long Init(BGSAIWorldLocationRefRadius* apDestination /* name src: FO4_PDB */);          // sub_1404884f0

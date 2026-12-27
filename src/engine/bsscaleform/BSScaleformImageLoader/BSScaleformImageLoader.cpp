@@ -494,7 +494,7 @@ long long BSScaleformImageLoader::RemoveTexture(char* name /* src: GUESS (low) *
 
 // sub_141173a50  name: BSScaleformImageLoader::~BSScaleformImageLoader  // src: COMMONLIB (vtable slot 0x0: virtual ~BSScaleformImageLoader())
 // BSScaleformImageLoader scalar deleting dtor (sub_141173a50)
-BSScaleformImageLoader* BSScaleformImageLoader::DeletingDtor(char flags /* src: GUESS (high) */) {
+BSScaleformImageLoader* BSScaleformImageLoader::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(141173a50);
     ((void**)this)[0] = BSScaleformImageLoader_vftable;
     BSScaleformImageLoader_ClearEntries(((void**)this) + 4);  // BSScaleformImageLoader::ClearEntries  // src: GUESS (low)

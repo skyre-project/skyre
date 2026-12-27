@@ -34,7 +34,7 @@ char JumpAnimEventHandler::executeHandler(Actor* actor /* src: GUESS (high) */) 
 }
 
 // sub_1407d4210  name: JumpAnimEventHandler::~JumpAnimEventHandler  // src: GUESS (confidence: high) (vtable store, flags bit 0 frees 0x10 bytes: scalar deleting dtor)
-JumpAnimEventHandler* JumpAnimEventHandler::DeletingDtor(char flags /* src: GUESS (medium) */) {
+JumpAnimEventHandler* JumpAnimEventHandler::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1407d4210);
     // Stores the vtable pointer first; bit 0 of flags requests a 0x10-byte free after that.
     (*(void**)(this)) = IHandlerFunctor_Actor_BSFixedStringCI_vftable;

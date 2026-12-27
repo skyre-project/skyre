@@ -45,7 +45,7 @@ struct NiCapsuleTriIntersector : public NiIntersector {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD NiCapsuleTriIntersector* Construct(char* shape /* src: GUESS (low) */, float* origin /* src: GUESS (medium) */, float* pointA /* src: GUESS (medium) */, float* pointB /* src: GUESS (medium) */, float fx /* src: GUESS (low) */, float fy /* src: GUESS (low) */, float fz /* src: GUESS (low) */, int flags /* src: GUESS (low) */);           // sub_140f466d0
-    SKD_METHOD NiCapsuleTriIntersector* DeletingDtor(char flags /* src: GUESS (high) */);       // sub_140f46b00
+    SKD_METHOD NiCapsuleTriIntersector* DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_140f46b00
     SKD_METHOD float Pseudodistance_140f46890(void* a2__p, void* a3__p, float a4); // sub_140f46890
 };
 

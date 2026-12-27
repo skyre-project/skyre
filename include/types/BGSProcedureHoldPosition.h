@@ -66,7 +66,7 @@ struct BGSProcedureHoldPosition : public BGSProcedureTyped {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD __int64 Process(void** arContext /* name src: FO4_PDB */); // sub_1404740b0
-    SKD_METHOD BGSProcedureHoldPosition* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_140474690
+    SKD_METHOD BGSProcedureHoldPosition* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140474690
     static SKD_METHOD void InitSDM();                   // sub_140474160
 };
 

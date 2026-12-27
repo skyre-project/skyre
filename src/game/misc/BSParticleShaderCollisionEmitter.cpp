@@ -71,7 +71,7 @@ struct NiMatrix3 {
 }
 
 // sub_1405e1ec0  name: BSParticleShaderCollisionEmitter::`scalar deleting destructor'  // src: LE_MAP (??_GBSParticleShaderCollisionEmitter@@UAEPAXI@Z, matched by vtable slot 0x0 of BSParticleShaderCollisionEmitter)
-BSParticleShaderCollisionEmitter* BSParticleShaderCollisionEmitter::DeletingDtor(char flags /* src: GUESS (medium) */) {
+BSParticleShaderCollisionEmitter* BSParticleShaderCollisionEmitter::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1405e1ec0);
     // reset vtable-like slot to the static table before teardown
     *(void**)&this->objects = NiTArray_NiPointer_NiNode_NiTNewInterface_NiPointer_NiNode_vftable;

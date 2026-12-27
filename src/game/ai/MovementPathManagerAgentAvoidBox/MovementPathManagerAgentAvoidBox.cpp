@@ -537,7 +537,7 @@ void MovementPathManagerAgentAvoidBox::LoadGame(PathingStreamLoadGame* arStream 
 
 // sub_141230440  name: MovementPathManagerAgentAvoidBox::~MovementPathManagerAgentAvoidBox  // src: GUESS (confidence: high) (scalar deleting dtor, calls base dtor sub_14122f430, frees 0xB0 bytes)
 // Scalar deleting destructor: base dtor, conditional free (size 0xB0), returns this.
-MovementPathManagerAgentAvoidBox* MovementPathManagerAgentAvoidBox::DeletingDtor(char deleteFlags /* src: GUESS (medium) */) {
+MovementPathManagerAgentAvoidBox* MovementPathManagerAgentAvoidBox::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(141230440);
     this->Destruct();
     // bit 0 of the flags requests freeing the object's storage

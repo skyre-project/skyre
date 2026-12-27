@@ -49,7 +49,7 @@ struct TESModelTextureSwap : public TESModel {
     SKD_METHOD void InitItem(BGSHeadPart* owningFile /* src: GUESS (medium) */);           // sub_1401ed110
     SKD_METHOD long long ClearTexSwapList();            // sub_1401ed430
     SKD_METHOD void SwapTextures(NiNode* dst /* src: GUESS (medium) */);      // sub_1401ed800
-    SKD_METHOD TESModelTextureSwap* DeletingDtor(char freeSelf /* src: GUESS (medium) */);       // sub_1401edef0
+    SKD_METHOD TESModelTextureSwap* DeletingDtor(unsigned int freeSelf /* src: GUESS (medium) */);       // sub_1401edef0
     SKD_METHOD void LoadModelTextureSwapChunk(TESFile* file /* src: GUESS (high) */); // sub_1401ecf20
     SKD_METHOD bool UnpackTextureSwapChunkData(unsigned* data /* src: GUESS (medium) */, unsigned blobSize /* src: GUESS (high) */, unsigned version /* src: GUESS (medium) */); // sub_1401ecdc0
 };

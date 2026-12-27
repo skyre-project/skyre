@@ -435,7 +435,7 @@ void BSMultiBoundNode::UpdateUpwardPass() {
 }
 
 // sub_140ff3620  name: BSMultiBoundNode::~BSMultiBoundNode  // src: COMMONLIB (vtable slot 0x0: ~BSMultiBoundNode() override)
-BSMultiBoundNode* BSMultiBoundNode::DeletingDtor(char deleteFlags /* src: GUESS (medium) */) {
+BSMultiBoundNode* BSMultiBoundNode::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(140ff3620);
     (*(void**)this) = BSMultiBoundNode_vftable;
     // multiBound is released here with a manual refcount decrement

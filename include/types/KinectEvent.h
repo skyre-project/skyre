@@ -32,7 +32,7 @@ struct KinectEvent : public IDEvent {
     clib::BSFixedString heard;                // 28  BSFixedString
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD KinectEvent* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_140cfa560
+    SKD_METHOD KinectEvent* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140cfa560
     SKD_METHOD KinectEvent* Construct_140cf9ff0();      // sub_140cf9ff0
 };
 

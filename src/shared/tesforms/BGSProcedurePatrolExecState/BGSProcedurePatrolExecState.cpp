@@ -357,7 +357,7 @@ float BGSProcedurePatrolExecState::GetPatrolPointRadius() {
 
 // sub_14047c9b0  name: BGSProcedurePatrolExecState::`scalar deleting destructor'  // src: LE_MAP (??_GBGSProcedurePatrolExecState@@UAEPAXI@Z, matched by vtable slot 0x0 of BGSProcedurePatrolExecState)
 // sub_14047c9b0: BGSProcedurePatrolExecState dtor (deleting when a2&1), returns this
-BGSProcedurePatrolExecState* BGSProcedurePatrolExecState::DeletingDtor(char deleteFlag /* src: GUESS (medium) */) {
+BGSProcedurePatrolExecState* BGSProcedurePatrolExecState::DeletingDtor(unsigned int deleteFlag /* src: GUESS (medium) */) {
     SKD_FN(14047c9b0);
     (*(void**)this) = BGSProcedurePatrolExecState_vftable;
     PatrolActorPackageData* ownedObj10 = this->patrolData;  // src: GUESS (low)

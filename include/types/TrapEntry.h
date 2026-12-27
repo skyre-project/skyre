@@ -32,7 +32,7 @@ struct TrapEntry : public ZoneEntry {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD long long Run(long long context /* src: GUESS (low) */);               // sub_140405e60
-    SKD_METHOD TrapEntry* DeletingDtor(unsigned char flags /* src: GUESS (high) */);       // sub_1404089f0
+    SKD_METHOD TrapEntry* DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_1404089f0
 };
 
 static_assert(sizeof(TrapEntry) == 0x30, "TrapEntry layout");

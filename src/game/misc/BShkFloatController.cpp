@@ -25,7 +25,7 @@ struct Ctl {
 
 // sub_140422800  name: BShkFloatController::`scalar deleting destructor'  // src: LE_MAP (??_GBShkFloatController@@UAEPAXI@Z, matched by vtable slot 0x0 of BShkFloatController)
 // sub_140422800: BShkNonTransformController scalar deleting destructor (release +0x10 ref, optional free 0x18 bytes)
-void* BShkFloatController::DeletingDtor(char flags /* src: GUESS (medium) */) {
+void* BShkFloatController::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140422800);
     Ctl* ctl = (Ctl*)this;  // src: GUESS (medium) same object viewed as the control block
     *(void**)ctl = BShkNonTransformController_vftable;

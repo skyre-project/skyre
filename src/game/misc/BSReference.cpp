@@ -30,7 +30,7 @@ extern "C" __declspec(dllimport) int strcpy_s(char* dst, unsigned long long n, c
 
 // sub_140fd2a10  name: BSReference::`scalar deleting destructor'  // src: LE_MAP (??_GBSReference@@MAEPAXI@Z, matched by vtable slot 0x0 of BSReference; was: BSReference::~BSReference (src: FNV_XBOX_PDB))
 // Dtor for BSReference-derived object (vptr reset chain, lock dec, optional 0x18-byte free).
-BSReference* BSReference::DeletingDtor(char flags /* src: GUESS (medium) */) {
+BSReference* BSReference::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140fd2a10);
     *(void**)this = BSReference_vftable;
     BSReference_SetName(this, 0);

@@ -36,7 +36,7 @@ struct ExtraGhost : public BSExtraData {
     uint32_t pad14;                           // 14  std::uint32_t
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD void* DeletingDtor(char flags /* src: GUESS (high) */);       // sub_14018f2e0
+    SKD_METHOD void* DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_14018f2e0
 };
 
 static_assert(sizeof(ExtraGhost) == 0x18, "ExtraGhost layout");

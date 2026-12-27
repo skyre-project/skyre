@@ -42,7 +42,7 @@ unsigned BGSPackageDataSaveableTemplate::InternalLoad_IPackageData_Float(TESFile
 
 // sub_14044e8c0  name: BGSPackageDataSaveableTemplate<IPackageData,float,&BSFixedString const kPackageDataFloatTypeName,&float const fPackageDataFloatDefault>::`scalar deleting destructor'  // src: GUESS (confidence: high) (by vtable slot: slot 0x0 of IPackageData; 18 of 18 other sourced functions in this slot have the name)
 // sub_14044e8c0: BGSNamedPackageData ctor (vptr sets, base ctor at +8), optional sized free when flag bit0 set.
-BGSPackageDataSaveableTemplate* BGSPackageDataSaveableTemplate::DeletingDtor_IPackageData_Float(char flags /* src: GUESS (medium) */) {
+BGSPackageDataSaveableTemplate* BGSPackageDataSaveableTemplate::DeletingDtor_IPackageData_Float(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14044e8c0);
     this->unk08 &= 0xFFFFFFFFFFFFFFFCULL;
     (*(void**)this) = BGSNamedPackageData_IPackageData_vftable;
@@ -74,7 +74,7 @@ unsigned BGSPackageDataSaveableTemplate::InternalLoad_IPackageData_Int(TESFile* 
 
 // sub_14044ebb0  name: BGSPackageDataSaveableTemplate<IPackageData,int,&BSFixedString const kPackageDataIntTypeName,&int const iPackageDataIntDefault>::`scalar deleting destructor'  // src: GUESS (confidence: high) (by vtable slot: slot 0x0 of IPackageData; 18 of 18 other sourced functions in this slot have the name)
 // sub_14044ebb0: scalar deleting dtor for BGSNamedPackageData<IPackageData>; frees 0x18 bytes when flag bit0 set.
-BGSPackageDataSaveableTemplate* BGSPackageDataSaveableTemplate::DeletingDtor_IPackageData_Int(char flags /* src: GUESS (medium) */) {
+BGSPackageDataSaveableTemplate* BGSPackageDataSaveableTemplate::DeletingDtor_IPackageData_Int(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14044ebb0);
     ((uintptr_t*)this)[1] &= ~(uintptr_t)3;
     *((void**)this) = BGSNamedPackageData_IPackageData_vftable;

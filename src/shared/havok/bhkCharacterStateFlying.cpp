@@ -9,7 +9,7 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 
 // sub_141069980  name: bhkCharacterStateFlying::~bhkCharacterStateFlying  // src: COMMONLIB (vtable slot 0x0: ~bhkCharacterStateFlying() override)
 // hkBaseObject scalar deleting dtor: set vtable, then free via flag-selected path (TLS allocator or sub_141177a80).
-bhkCharacterStateFlying* bhkCharacterStateFlying::DeletingDtor(char flags /* src: GUESS (medium) */) {
+bhkCharacterStateFlying* bhkCharacterStateFlying::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(141069980);
     try {
         *(void**)this = hkBaseObject_vftable;

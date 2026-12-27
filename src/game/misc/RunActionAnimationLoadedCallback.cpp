@@ -173,7 +173,7 @@ void** RunActionAnimationLoadedCallback::Destruct() {
 
 // sub_14071d220  name: RunActionAnimationLoadedCallback::`scalar deleting destructor'  // src: LE_MAP (??_GRunActionAnimationLoadedCallback@@UAEPAXI@Z, matched by vtable slot 0x0 of RunActionAnimationLoadedCallback)
 // RunActionAnimationLoadedCallback deleting dtor: resets vtables, releases two refcounted members, frees when a2&1.
-RunActionAnimationLoadedCallback* RunActionAnimationLoadedCallback::DeletingDtor(char freeMemory /* src: GUESS (medium) */) {
+RunActionAnimationLoadedCallback* RunActionAnimationLoadedCallback::DeletingDtor(unsigned int freeMemory /* src: GUESS (medium) */) {
     SKD_FN(14071d220);
     RunActionAnimationLoadedCallback* self = this;  // src: GUESS (high)
     (*(void**)this) = RunActionAnimationLoadedCallback_vftable;

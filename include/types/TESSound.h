@@ -129,7 +129,7 @@ struct TESSound : public TESBoundAnimObject {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD TESSound* Construct_1403885c0();                   // sub_1403885c0
     SKD_METHOD long long InitItemImpl_1403887e0();      // sub_1403887e0
-    SKD_METHOD TESSound* DeletingDtor(unsigned char deleteFlags /* src: GUESS (medium) */);       // sub_1403888d0
+    SKD_METHOD TESSound* DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */);       // sub_1403888d0
 };
 
 static_assert(sizeof(TESSound) == 0x38, "TESSound layout");

@@ -232,7 +232,7 @@ struct TESObjectCELL : public TESForm, public TESFullName {
     SKD_METHOD void DecQueuedDistantRefCount(TESObjectREFR* other /* src: GUESS (low) */); // sub_1402c9900
     SKD_METHOD void AttachToWorldRefHelper(unsigned* handle /* src: GUESS (medium) */); // sub_1402cb870
     SKD_METHOD void CreateLoadedData();                 // sub_1402cbf50
-    SKD_METHOD TESObjectCELL* DeletingDtor(char a2);       // sub_1402d39c0
+    SKD_METHOD TESObjectCELL* DeletingDtor(unsigned int a2);       // sub_1402d39c0
     SKD_METHOD unsigned ClearRefCountedArrays();        // sub_1402d6dc0
     SKD_METHOD bool AddMovingRef(int* lookupKey /* src: GUESS (low) */);        // sub_1402d8ef0
     SKD_METHOD void RemoveMovingRef(int* key /* src: GUESS (high) */);             // sub_1402d9010

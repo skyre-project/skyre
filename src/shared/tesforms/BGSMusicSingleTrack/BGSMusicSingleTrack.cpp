@@ -534,7 +534,7 @@ float BGSMusicSingleTrack::GetDurationImpl() {
 
 // sub_140326bb0  name: BGSMusicSingleTrack::~BGSMusicSingleTrack  // src: COMMONLIB (vtable slot 0x0: ~BGSMusicSingleTrack() override)
 // BGSMusicSingleTrack scalar deleting destructor: reset vtable, release members, optionally free.
-BGSMusicSingleTrack* BGSMusicSingleTrack::DeletingDtor(char deleteFlags /* src: GUESS (medium) */) {
+BGSMusicSingleTrack* BGSMusicSingleTrack::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(140326bb0);
     *(void**)this = BGSMusicSingleTrack_vftable;
     operator_delete_sized(this->loopData, 0xc);

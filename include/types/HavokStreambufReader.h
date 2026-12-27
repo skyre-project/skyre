@@ -42,7 +42,7 @@ struct HavokStreambufReader : public hkStreamReader {
     // flat union member was: const HavokStreambufReader_vtbl* vtbl;        // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD HavokStreambufReader* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_1403fe740
+    SKD_METHOD HavokStreambufReader* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1403fe740
 };
 
 static_assert(sizeof(HavokStreambufReader) == 0x10, "HavokStreambufReader layout");

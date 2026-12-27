@@ -39,7 +39,7 @@ ButtonEvent* ButtonEvent::Construct() {
 
 // sub_1407b1a90  name: ButtonEvent::~ButtonEvent  // src: COMMONLIB (vtable slot 0x0: ~ButtonEvent() override)
 // sub_1407b1a90: InputEvent-style ctor (base ctor at +0x18, vptr store, optional delete with size 0x30)
-ButtonEvent* ButtonEvent::DeletingDtor(unsigned char flags /* src: GUESS (high) */) {
+ButtonEvent* ButtonEvent::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(1407b1a90);
     // base dtor on userEvent (+0x18), then reset vptr, then optional free of 0x30-byte object
     BSFixedString_Release(&this->userEvent);

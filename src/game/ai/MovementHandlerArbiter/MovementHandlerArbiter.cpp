@@ -429,7 +429,7 @@ bool MovementHandlerArbiter::RemoveAgent(void** ref /* src: GUESS (medium) */) {
 }
 
 // sub_1412241a0  name: MovementHandlerArbiter::~MovementHandlerArbiter  // src: GUESS (confidence: high) (resets vftable, releases refcounted +0x68, cleans members, optional free0x80 means scalar deleting d)
-MovementHandlerArbiter* MovementHandlerArbiter::DeletingDtor(char deallocate /* src: GUESS (medium) */) {
+MovementHandlerArbiter* MovementHandlerArbiter::DeletingDtor(unsigned int deallocate /* src: GUESS (medium) */) {
     SKD_FN(1412241a0);
   (*(void**)this) = MovementHandlerArbiter_vftable;
   if (this->registerInterface)

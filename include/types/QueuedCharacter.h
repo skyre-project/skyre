@@ -62,7 +62,7 @@ struct QueuedCharacter : public QueuedActor {
     SKD_METHOD QueuedCharacter* Construct(unsigned* ahRef /* name src: FO4_PDB */, unsigned long long aePriority /* name src: FO4_PDB */ /* src: GUESS (low) */);           // sub_140198a60
     SKD_METHOD unsigned int ProcessDeferredLoad();      // sub_140198ac0
     SKD_METHOD void Create3D();                         // sub_140198bd0
-    SKD_METHOD QueuedCharacter* DeletingDtor(char a2);       // sub_14019c020
+    SKD_METHOD QueuedCharacter* DeletingDtor(unsigned int a2);       // sub_14019c020
     __declspec(noinline) void FinishLoad();                       // sub_140198db0
 };
 

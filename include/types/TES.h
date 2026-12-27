@@ -168,7 +168,7 @@ struct TES : public ICellAttachDetachEventSource, public BSTEventSinkT<BSResourc
     SKD_METHOD void* Pick(void* arg /* src: GUESS (low) */); // sub_1401a6f80
     SKD_METHOD void ResetAllMultiBoundNodes(BSCullingProcess* cullProcess /* src: GUESS (medium) */, char* unusedA3 /* src: GUESS (low) */, bool allowRefWalk /* src: GUESS (low) */);    // sub_1401a9df0
     SKD_METHOD BSEventNotifyControl ProcessEvent(PositionPlayerEvent* state /* src: GUESS (high) */);        // sub_1401aa380
-    SKD_METHOD TES* DeletingDtor(char flag);            // sub_1401b4660
+    SKD_METHOD TES* DeletingDtor(unsigned int flag);            // sub_1401b4660
     SKD_METHOD unsigned long long ShowLoadingMenu(BGSLocation* arg, unsigned char arg3, char flag4); // sub_1401a6540
     SKD_METHOD void PurgeBufferedCells();               // sub_1401a1da0
     SKD_METHOD void LoadInterior(TESObjectCELL* newCell__p /* src: GUESS (medium) */, float* pos /* src: GUESS (medium) */); // sub_1401a28a0

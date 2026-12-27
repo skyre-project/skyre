@@ -323,7 +323,7 @@ void MovementHandlerAgentDirectControl::UpdateSmallDelta(Struct_1407a2bc0* io /*
 
 // sub_1407a3750  name: MovementHandlerAgentDirectControl::`scalar deleting destructor'  // src: LE_MAP (??_GMovementHandlerAgentDirectControl@@UAEPAXI@Z, matched by vtable slot 0x0 of MovementHandlerAgentDirectControl)
 // sub_1407a3750: MovementHandlerAgentDirectControl dtor (vtables, clear +0x48, base dtor, optional delete size 0x78)
-MovementHandlerAgentDirectControl* MovementHandlerAgentDirectControl::DeletingDtor(char freeMemory /* src: GUESS (medium) */) {
+MovementHandlerAgentDirectControl* MovementHandlerAgentDirectControl::DeletingDtor(unsigned int freeMemory /* src: GUESS (medium) */) {
     SKD_FN(1407a3750);
     // Only clear +0x48 when it was non-null; the store of 0 is skipped otherwise.
     bool wasUnk48Null = this->registerInterface == 0;  // src: GUESS (medium)

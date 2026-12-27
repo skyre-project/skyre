@@ -168,7 +168,7 @@ char BSLightingShaderPropertyUShortController::InterpTargetIsCorrectType(void* o
 }
 
 // sub_14157b520  name: BSLightingShaderPropertyUShortController::`scalar deleting destructor'  // src: FO4_PDB (BSLightingShaderPropertyUShortController::`scalar deleting destructor', vtinherit sim 0.67)
-BSLightingShaderPropertyUShortController* BSLightingShaderPropertyUShortController::DeletingDtor(char deleteFlags /* src: GUESS (medium) */) {
+BSLightingShaderPropertyUShortController* BSLightingShaderPropertyUShortController::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(14157b520);
     NiInterpolator* refObj = this->interpolator;  // src: GUESS (medium) unk48 holds a refcounted object
     if (refObj && _InterlockedExchangeAdd((volatile long*)refObj + 2, -1) == 1)

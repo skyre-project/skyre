@@ -766,7 +766,7 @@ short BSEffectShaderProperty::Unk_3B(void* param2 /* src: GUESS (low) */, void* 
 
 // sub_14152acd0  name: BSEffectShaderProperty::~BSEffectShaderProperty  // src: COMMONLIB (vtable slot 0x0: ~BSEffectShaderProperty() override)
 // BSEffectShaderProperty scalar deleting destructor (sub_14152acd0)
-BSEffectShaderProperty* BSEffectShaderProperty::DeletingDtor(char deleteFlags /* src: GUESS (medium) */) {
+BSEffectShaderProperty* BSEffectShaderProperty::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(14152acd0);
     (*(void**)this) = BSEffectShaderProperty_vftable;
     // ClearRenderPassList on the 0x90 member (known name: BSShaderProperty::ClearRenderPassList)

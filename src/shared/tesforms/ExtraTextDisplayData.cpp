@@ -51,7 +51,7 @@ struct Str {
 
 // sub_14017dcf0  name: ExtraTextDisplayData::~ExtraTextDisplayData  // src: COMMONLIB (vtable slot 0x0: virtual ~ExtraTextDisplayData() = default)
 // ExtraTextDisplayData scalar deleting dtor (sub_14017dcf0)
-ExtraTextDisplayData* ExtraTextDisplayData::DeletingDtor(char flags /* src: GUESS (low) */) {
+ExtraTextDisplayData* ExtraTextDisplayData::DeletingDtor(unsigned int flags /* src: GUESS (low) */) {
     SKD_FN(14017dcf0);
     // releases the embedded displayName (BSFixedString at +0x10) before the vtable is reset
     BSFixedString_Release(&this->displayName);

@@ -161,7 +161,7 @@ bool NiPSysInitialRotAngleVarCtlr::InterpTargetIsCorrectType(NiObjectNET* owner 
 
 // sub_140fb2390  name: NiPSysInitialRotAngleVarCtlr::~NiPSysInitialRotAngleVarCtlr  // src: FNV_XBOX_PDB (vtable slot 0x0 of NiPSysInitialRotAngleVarCtlr, by order between named slots)
 // sub_140fb2390: init helper; calls sub_140fa0ab0(this), optionally sub_1415a743c(this, 0x60) if (flag & 1), returns this.
-NiPSysInitialRotAngleVarCtlr* NiPSysInitialRotAngleVarCtlr::DeletingDtor(char a2) {
+NiPSysInitialRotAngleVarCtlr* NiPSysInitialRotAngleVarCtlr::DeletingDtor(unsigned int a2) {
     SKD_FN(140fb2390);
     ((NiPSysModifierCtlr*)this)->Destruct();
     if ((a2 & 1) != 0)

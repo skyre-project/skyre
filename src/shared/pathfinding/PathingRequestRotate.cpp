@@ -48,7 +48,7 @@ long long PathingRequestRotate::GetType_1404f9080() {
 
 // sub_1404f9100  name: PathingRequestRotate::~PathingRequestRotate  // src: GUESS (confidence: medium) (slot 0 of PathingRequestRotate vtable; calls base cleanup then frees self when flags&1)
 // sub_1404f9100: call sub_1404e3290(p); if (flags & 1) sub_1415a743c(p, 0x100); return p
-PathingRequestRotate* PathingRequestRotate::DeletingDtor(char flags /* src: GUESS (medium) */) {
+PathingRequestRotate* PathingRequestRotate::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1404f9100);
     PathingRequest_dtor(this);
     // bit 0 of flags gates the follow-up call

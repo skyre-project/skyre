@@ -29,7 +29,7 @@ struct IPathFollowerState {
     // flat union member was: const IPathFollowerState_vtbl* vtbl;          // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD IPathFollowerState* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_141245700
+    SKD_METHOD IPathFollowerState* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_141245700
 };
 
 static_assert(sizeof(IPathFollowerState) == 0x8, "IPathFollowerState layout");

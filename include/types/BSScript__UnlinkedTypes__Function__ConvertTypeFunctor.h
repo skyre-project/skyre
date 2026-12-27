@@ -25,7 +25,7 @@ struct BSScript__UnlinkedTypes__Function__ConvertTypeFunctor {
     // flat union member was: const BSScript__UnlinkedTypes__Function__ConvertTypeFunctor_vtbl* vtbl; // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BSScript__UnlinkedTypes__Function__ConvertTypeFunctor* Destruct_1414a1520(char freeFlag /* src: GUESS (medium) */); // sub_1414a1520
+    SKD_METHOD BSScript__UnlinkedTypes__Function__ConvertTypeFunctor* Destruct_1414a1520(unsigned int freeFlag /* src: GUESS (medium) */); // sub_1414a1520
 };
 
 static_assert(sizeof(BSScript__UnlinkedTypes__Function__ConvertTypeFunctor) == 0x8, "BSScript__UnlinkedTypes__Function__ConvertTypeFunctor layout");

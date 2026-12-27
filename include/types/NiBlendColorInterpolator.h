@@ -134,7 +134,7 @@ struct NiBlendColorInterpolator : public NiBlendInterpolator {
     unsigned char _pad_59[0x7];
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD NiBlendColorInterpolator* DeletingDtor(char a2);       // sub_140f73960
+    SKD_METHOD NiBlendColorInterpolator* DeletingDtor(unsigned int a2);       // sub_140f73960
     SKD_METHOD char* Construct_140f734f0(char param2 /* src: GUESS (low) */, float param3 /* src: GUESS (low) */, unsigned char param4 /* src: GUESS (low) */); // sub_140f734f0
     SKD_METHOD char Update(float time /* src: GUESS (medium) */, NiObjectNET* interpTarget /* src: GUESS (medium) */, void* outVec /* src: GUESS (medium) */); // sub_140f73530
     SKD_METHOD NiBlendColorInterpolator* Construct_140f73600(); // sub_140f73600

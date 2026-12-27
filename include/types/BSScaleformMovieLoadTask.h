@@ -54,7 +54,7 @@ struct BSScaleformMovieLoadTask : public IOTask {
     SKD_METHOD void* Construct(char* movieName /* src: GUESS (low) */, void* loader /* src: GUESS (low) */, void* userData /* src: GUESS (low) */, int32_t loadFlags /* src: GUESS (low) */, float priority /* src: GUESS (low) */);           // sub_14117f4b0
     SKD_METHOD void** Destruct();                       // sub_14117f570
     SKD_METHOD unsigned int Run_14117f5b0();            // sub_14117f5b0
-    SKD_METHOD BSScaleformMovieLoadTask* DeletingDtor(char deleteFlags /* src: GUESS (high) */);       // sub_14117f600
+    SKD_METHOD BSScaleformMovieLoadTask* DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */);       // sub_14117f600
 };
 
 static_assert(sizeof(BSScaleformMovieLoadTask) == 0x80, "BSScaleformMovieLoadTask layout");

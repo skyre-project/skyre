@@ -19,7 +19,7 @@ extern "C" __declspec(thread) int boot_tls2a08;
 
 // sub_1402d3a00  name: TESWindListener::`scalar deleting destructor'  // src: LE_MAP (??_GTESWindListener@@UAEPAXI@Z, matched by vtable slot 0x0 of TESWindListener; was: TESWindListener::~TESWindListener (src: FNV_XBOX_PDB))
 // Scalar deleting destructor: base dtor, then conditional sized delete (0x18) when flags&1; returns this.
-TESWindListener* TESWindListener::DeletingDtor(char a2) {
+TESWindListener* TESWindListener::DeletingDtor(unsigned int a2) {
     SKD_FN(1402d3a00);
     bhkEntityListener_dtor_d1b00(this);
     if ((a2 & 1) != 0)

@@ -374,7 +374,7 @@ void* BSParticleShaderProperty::GetRenderPasses(BSGeometry* geometry /* src: GUE
 }
 
 // sub_141533a60  name: BSParticleShaderProperty::~BSParticleShaderProperty  // src: COMMONLIB (vtable slot 0x0: virtual ~BSParticleShaderProperty())
-void* BSParticleShaderProperty::DeletingDtor(char deleteFlag /* src: GUESS (high) */) {
+void* BSParticleShaderProperty::DeletingDtor(unsigned int deleteFlag /* src: GUESS (high) */) {
     SKD_FN(141533a60);
     BSParticleShaderProperty* self /* src: GUESS (high) */ = this;
     NiRefObject* refObj140;  // src: GUESS (medium) (ref-counted member at slot 0x28)

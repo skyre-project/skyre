@@ -24,7 +24,7 @@ NiTStringPointerMap* NiTStringPointerMap::DeletingDtor_NiObject__cdeclvoid(int f
 
 // sub_140f7df20  name: NiTStringPointerMap<NiPointer<NiSequence> >::`scalar deleting destructor'  // src: FO4_PDB (NiTStringPointerMap<NiPointer<NiSequence> >::`scalar deleting destructor', vtable sim 0.74)
 // sub_140f7df20: init object via sub_140f7ddb0; if (flags & 1) release via sub_1415a743c(obj, 0x28); return obj. (src: GUESS (low))
-NiTStringPointerMap* NiTStringPointerMap::DeletingDtor_NiPointer(char flags /* src: GUESS (medium) */) {
+NiTStringPointerMap* NiTStringPointerMap::DeletingDtor_NiPointer(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140f7df20);
     this->Destruct_140f7ddb0();  // src: GUESS (low)
     if ((flags & 1) != 0)

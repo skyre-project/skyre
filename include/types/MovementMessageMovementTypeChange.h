@@ -44,7 +44,7 @@ struct MovementMessageMovementTypeChange : public MovementMessage {
     SKD_METHOD void Destruct();                         // sub_1407a73a0
     SKD_METHOD __int64 Write(__int64 flags /* src: GUESS (low) */);               // sub_1407a7480
     SKD_METHOD long long Read(long long a2);              // sub_1407a74c0
-    SKD_METHOD MovementMessageMovementTypeChange* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_1407a7570
+    SKD_METHOD MovementMessageMovementTypeChange* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1407a7570
     SKD_METHOD int GetType_1407a73f0();                 // sub_1407a73f0
 };
 

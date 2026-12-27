@@ -127,7 +127,7 @@ struct BSDebrisNode : public BSRangeNode {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BSDebrisNode* CreateClone(NiCloningProcess* bindCtx /* src: GUESS (low) */); // sub_140fdfc50
-    SKD_METHOD BSDebrisNode* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_140fdfe60
+    SKD_METHOD BSDebrisNode* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140fdfe60
 };
 
 static_assert(sizeof(BSDebrisNode) == 0x130, "BSDebrisNode layout");

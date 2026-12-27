@@ -9,7 +9,7 @@ extern "C" void crt_global_delete(void* block, int size);  // 141177a80
 
 // sub_141099590  name: bhkCharacterProxyCinfo::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of hkBaseObject; the LE vtable of the class has the same number of slots and this function there; 605 of 608 other sourced functions in this slot have the name)
 // sub_141099590: hkBaseObject dtor-style: set vptr, optional free via TLS manager (size from +8 or 0x90).
-bhkCharacterProxyCinfo* bhkCharacterProxyCinfo::DeletingDtor(char flags /* src: GUESS (medium) */) {
+bhkCharacterProxyCinfo* bhkCharacterProxyCinfo::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(141099590);
     try {
         // Install the base vtable pointer first, whatever the flags say.

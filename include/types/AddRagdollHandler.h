@@ -30,7 +30,7 @@ struct AddRagdollHandler : public IHandlerFunctor {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD char executeHandler(void** refr /* src: GUESS (medium) */); // sub_1407ce470
-    SKD_METHOD AddRagdollHandler* DeletingDtor(char flags);       // sub_1407d3760
+    SKD_METHOD AddRagdollHandler* DeletingDtor(unsigned int flags);       // sub_1407d3760
 };
 
 static_assert(sizeof(AddRagdollHandler) == 0x10, "AddRagdollHandler layout");

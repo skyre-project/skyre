@@ -76,7 +76,7 @@ bool CheckGoalReachedFunctor::IsEndReached(void* probe /* src: GUESS (low) */) {
 }
 
 // sub_1411d2ad0  name: CheckGoalReachedFunctor::`scalar deleting destructor'  // src: FO4_PDB (CheckGoalReachedFunctor::`scalar deleting destructor', vtable sim 0.71)
-CheckGoalReachedFunctor* CheckGoalReachedFunctor::DeletingDtor(char flags /* src: GUESS (medium) */) {
+CheckGoalReachedFunctor* CheckGoalReachedFunctor::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1411d2ad0);
     *((void**)this) = CheckGoalReachedFunctor_vftable;
     ICheckEndReachedFunctor_dtor(this);  // src: GUESS (low)

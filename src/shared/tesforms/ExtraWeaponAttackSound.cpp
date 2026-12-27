@@ -6,7 +6,7 @@ extern "C" char DAT_1417e5f20[];
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 
 // sub_14017deb0  name: ExtraWeaponAttackSound::~ExtraWeaponAttackSound  // src: COMMONLIB (vtable slot 0x0: virtual ~ExtraWeaponAttackSound())
-ExtraWeaponAttackSound* ExtraWeaponAttackSound::DeletingDtor(char deleteFlags /* src: GUESS (medium) */) {
+ExtraWeaponAttackSound* ExtraWeaponAttackSound::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(14017deb0);
     *(void**)this = BSExtraData_vftable;
     if (deleteFlags & 1)

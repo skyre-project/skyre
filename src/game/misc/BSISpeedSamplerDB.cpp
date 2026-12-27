@@ -92,7 +92,7 @@ void** BSISpeedSamplerDB::sub_140bdd620() {
 }
 
 // sub_140bdde30  name: BSISpeedSamplerDB::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of BSISpeedSamplerDB; the LE vtable of the class has the same number of slots and this function there)
-BSISpeedSamplerDB* BSISpeedSamplerDB::DeletingDtor(char flags) {
+BSISpeedSamplerDB* BSISpeedSamplerDB::DeletingDtor(unsigned int flags) {
     SKD_FN(140bdde30);
     *((void**)this) = BSISpeedSamplerDB_vftable;
     // Bit 0 requests freeing the object itself (size 8).

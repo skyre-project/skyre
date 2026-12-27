@@ -7,7 +7,7 @@ extern "C" char DAT_1417e5f20[];
 
 // sub_14017cb90  name: ExtraGlobal::~ExtraGlobal  // src: COMMONLIB (vtable slot 0x0: ~ExtraGlobal() override)
 // BSExtraData scalar deleting destructor: set vtable, conditionally free (size 0x18), return this.
-ExtraGlobal* ExtraGlobal::DeletingDtor(char flags) {
+ExtraGlobal* ExtraGlobal::DeletingDtor(unsigned int flags) {
     SKD_FN(14017cb90);
     ((void**)this)[0] = BSExtraData_vftable;
     if ((flags & 1) != 0)

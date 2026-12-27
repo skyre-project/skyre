@@ -10,7 +10,7 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));  // 1415a7e5c
 
 // sub_1403cbb70  name: BSFaceGenModelExtraData::~BSFaceGenModelExtraData  // src: COMMONLIB (vtable slot 0x0: ~NiExtraData() override)
-BSFaceGenModelExtraData* BSFaceGenModelExtraData::DeletingDtor(char deleteFlags /* src: GUESS (medium) */) {
+BSFaceGenModelExtraData* BSFaceGenModelExtraData::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(1403cbb70);
     volatile BSFaceGenModel* sharedRef;  // src: GUESS (medium)
     CRT_EHVectorDestructorIterator(this->bones, 8, 8, (void (*)(void*))BSFixedString_Release);

@@ -7,7 +7,7 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 
 // sub_1404726a0  name: IMovementParameters::`scalar deleting destructor'  // src: LE_MAP (??_GIMovementParameters@@UAEPAXI@Z, matched by vtable slot 0x0 of IMovementParameters)
 // IMovementParameters scalar deleting destructor: set vptr, optionally free (size 0x10), return this.
-IMovementParameters* IMovementParameters::DeletingDtor(char flags /* src: GUESS (medium) */) {
+IMovementParameters* IMovementParameters::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1404726a0);
     *((void**)this) = IMovementParameters_vftable;
     if ((flags & 1) != 0)  // bit 0: free the object after destruction

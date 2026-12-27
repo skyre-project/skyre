@@ -8,7 +8,7 @@ extern "C" void* DAT_14324ea28;
 
 // sub_140779d90  name: IMovementFormIDManager::`scalar deleting destructor'  // src: LE_MAP (??_GIMovementFormIDManager@@UAEPAXI@Z, matched by vtable slot 0x0 of IMovementFormIDManager)
 // IMovementFormIDManager scalar deleting dtor: set vptr, clear global, optionally free (size 8).
-IMovementFormIDManager* IMovementFormIDManager::DeletingDtor(char flags /* src: GUESS (medium) */) {
+IMovementFormIDManager* IMovementFormIDManager::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140779d90);
     *(void**)this = IMovementFormIDManager_vftable;
     g_pProcessListMovementInterface = 0;

@@ -93,7 +93,7 @@ struct NiVertWeightsExtraData : public NiExtraData {
     // flat union member was: const NiVertWeightsExtraData_vtbl* vtbl;      // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD NiVertWeightsExtraData* DeletingDtor(char flags);       // sub_140f09440
+    SKD_METHOD NiVertWeightsExtraData* DeletingDtor(unsigned int flags);       // sub_140f09440
     static SKD_METHOD void* InitializeRTTI();           // sub_1400e54c0
     static SKD_METHOD NiVertWeightsExtraData* Create(); // sub_140f092e0
     static SKD_METHOD NiVertWeightsExtraData* Create_140f09390(); // sub_140f09390

@@ -25,7 +25,7 @@ struct IBSAnimNoteReceiver {
     // flat union member was: const IBSAnimNoteReceiver_vtbl* vtbl;         // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD IBSAnimNoteReceiver* DeletingDtor(char flags /* src: GUESS (high) */);  // sub_140221550
+    SKD_METHOD IBSAnimNoteReceiver* DeletingDtor(unsigned int flags /* src: GUESS (high) */);  // sub_140221550
 };
 
 static_assert(sizeof(IBSAnimNoteReceiver) == 0x8, "IBSAnimNoteReceiver layout");

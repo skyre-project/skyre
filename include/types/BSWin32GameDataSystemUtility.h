@@ -34,7 +34,7 @@ struct BSWin32GameDataSystemUtility : public BSGameDataSystemUtility {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BSWin32GameDataSystemUtility* Construct();               // sub_14159f040
-    SKD_METHOD BSWin32GameDataSystemUtility* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_14159f0a0
+    SKD_METHOD BSWin32GameDataSystemUtility* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_14159f0a0
 };
 
 static_assert(sizeof(BSWin32GameDataSystemUtility) == 0x6D8, "BSWin32GameDataSystemUtility layout");

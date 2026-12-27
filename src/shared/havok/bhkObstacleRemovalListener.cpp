@@ -159,7 +159,7 @@ void bhkObstacleRemovalListener::entityRemovedCallback(char* keyHolder__p /* src
 
 // sub_1404d3970  name: bhkObstacleRemovalListener::`scalar deleting destructor'  // src: LE_MAP (??_GbhkObstacleRemovalListener@@UAEPAXI@Z, matched by vtable slot 0x0 of bhkObstacleRemovalListener; was: bhkObstacleRemovalListener::~bhkObstacleRemovalListener (src: FNV_XBOX_PDB))
 // sub_1404d3970: hkpEntityListener scalar deleting dtor (set vtable; if (flags&1) free(this,8); return this)
-bhkObstacleRemovalListener* bhkObstacleRemovalListener::DeletingDtor(unsigned char flags /* src: GUESS (medium) */) {
+bhkObstacleRemovalListener* bhkObstacleRemovalListener::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1404d3970);
     *(void**)this = hkpEntityListener_vftable;
     if ((flags & 1) != 0)

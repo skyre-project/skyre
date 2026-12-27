@@ -158,7 +158,7 @@ L6:
 
 // sub_140faf390  name: NiPSysEmitterPlanarAngleVarCtlr::~NiPSysEmitterPlanarAngleVarCtlr  // src: FNV_XBOX_PDB (vtable slot 0x0 of NiPSysEmitterPlanarAngleVarCtlr, by order between named slots)
 // sub_140faf390: run sub_140fa0ab0(this); if (flag & 1) sub_1415a743c(this, 0x60); return this.
-NiPSysEmitterPlanarAngleVarCtlr* NiPSysEmitterPlanarAngleVarCtlr::DeletingDtor(char a2) {
+NiPSysEmitterPlanarAngleVarCtlr* NiPSysEmitterPlanarAngleVarCtlr::DeletingDtor(unsigned int a2) {
     SKD_FN(140faf390);
     ((NiPSysModifierCtlr*)this)->Destruct();
     if ((a2 & 1) != 0)

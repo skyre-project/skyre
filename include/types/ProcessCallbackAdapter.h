@@ -32,7 +32,7 @@ struct ProcessCallbackAdapter : public IAnimationSetCallbackFunctor {
     Character* character;                     // 08  (run time: Character)  // src: GUESS (confidence: medium) +0x8 (old: unk08)
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD ProcessCallbackAdapter* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_1406bc830
+    SKD_METHOD ProcessCallbackAdapter* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1406bc830
     SKD_METHOD __int64 DoAnimationSetLoadedCallback(unsigned int flags /* src: GUESS (low) */, clib::BSTArray<void>* list /* src: GUESS (low) */); // sub_1406bd900
 };
 

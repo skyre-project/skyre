@@ -14,7 +14,7 @@ bool InventoryUtils__QuestItemFilter::sub_14022b740(InventoryEntryData* obj /* s
 }
 
 // sub_14025e830  name: InventoryUtils::QuestItemFilter::`scalar deleting destructor'  // src: LE_MAP (??_GQuestItemFilter@InventoryUtils@@UAEPAXI@Z, matched by vtable slot 0x0 of InventoryUtils::QuestItemFilter)
-InventoryUtils__QuestItemFilter* InventoryUtils__QuestItemFilter::Destruct_14025e830(unsigned char flags /* src: GUESS (medium) */) {
+InventoryUtils__QuestItemFilter* InventoryUtils__QuestItemFilter::Destruct_14025e830(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14025e830);
     InventoryUtils_ItemFilter_dtor(this);  // src: GUESS (low)
     if ((flags & 1) != 0)

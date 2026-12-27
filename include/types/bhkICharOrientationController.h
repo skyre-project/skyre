@@ -44,7 +44,7 @@ struct bhkICharOrientationController {
     // flat union member was: const bhkICharOrientationController_vtbl* vtbl; // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD bhkICharOrientationController* DeletingDtor(char deleteFlags /* src: GUESS (medium) */);       // sub_141069aa0
+    SKD_METHOD bhkICharOrientationController* DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */);       // sub_141069aa0
 };
 
 static_assert(sizeof(bhkICharOrientationController) == 0x8, "bhkICharOrientationController layout");

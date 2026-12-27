@@ -33,7 +33,7 @@ struct ExtraEnableStateChildren : public BSExtraData {
     clib::BSSimpleList<uint32_t> children;    // 10  BSSimpleList<ObjectRefHandle>
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD long long DeletingDtor(char flags /* src: GUESS (high) */);       // sub_14017c7f0
+    SKD_METHOD long long DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_14017c7f0
     SKD_METHOD void** Destruct();                       // sub_140182a30
 };
 

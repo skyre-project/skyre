@@ -35,7 +35,7 @@ struct NullRef {
 
 // sub_14080d9c0  name: CombatObject::~CombatObject  // src: COMMONLIB (vtable slot 0x0: ~CombatObject() override)
 // sub_14080d9c0: calls sub_140854f30(a1); if (a2 & 1) sub_1415a743c(a1, 0x10); returns a1.
-CombatObject* CombatObject::DeletingDtor(char flags /* src: GUESS (medium) */) {
+CombatObject* CombatObject::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14080d9c0);
     NiRefObject_dtor_54f30(this);  // src: GUESS (low)
     // bit 0 of flags requests freeing the object after base cleanup

@@ -148,7 +148,7 @@ struct NiFloatInterpolator : public NiKeyBasedInterpolator {
     SKD_METHOD __int64 LoadBinary_140f61340(NiStream* stream); // sub_140f61340
     SKD_METHOD NiFloatInterpolator* Construct_140f615f0(NiFloatData* pkFloatData /* name src: FO4_PDB */); // sub_140f615f0
     SKD_METHOD NiFloatInterpolator* Construct_140f61650(float fPoseValue /* name src: FO4_PDB */); // sub_140f61650
-    SKD_METHOD NiFloatInterpolator* DeletingDtor(char deleteFlags /* src: GUESS (medium) */);       // sub_140f61b30
+    SKD_METHOD NiFloatInterpolator* DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */);       // sub_140f61b30
     SKD_METHOD void SetPoseValue(float fPoseValue /* name src: FO4_PDB */);  // sub_140f61770
     SKD_METHOD unsigned int CopyMembers(NiFloatInterpolator* pkDest /* name src: FO4_PDB */, void* kCloning__p); // sub_140f612d0
     SKD_METHOD uint32_t GetKeyType_140f617f0();         // sub_140f617f0

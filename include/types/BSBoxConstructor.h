@@ -38,7 +38,7 @@ struct BSBoxConstructor : public BSShapeConstructor {
     unsigned char _pad_14[0x4];
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BSBoxConstructor* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_141573e50
+    SKD_METHOD BSBoxConstructor* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_141573e50
     SKD_METHOD unsigned int CreateTriangleData(Opaque_14158fbb0_verts__p* verts__p, void* arColorArray /* name src: FO4_PDB */ /* src: GUESS (low) */, Opaque_14158fbb0_indices__p* indices__p); // sub_14158fbb0
     SKD_METHOD unsigned int CreateWireData(Opaque_14158fe90_verts__p* verts__p, void* unusedArg /* src: GUESS (high) */, Opaque_14158fe90_flags__p* flags__p);    // sub_14158fe90
 };

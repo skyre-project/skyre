@@ -34,7 +34,7 @@ struct ExtraSound : public BSExtraData {
     uint32_t pad1C;                           // 1C  std::uint32_t
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD void* DeletingDtor(char flags /* src: GUESS (medium) deleting-dtor flag bits */);       // sub_14017db90
+    SKD_METHOD void* DeletingDtor(unsigned int flags /* src: GUESS (medium) deleting-dtor flag bits */);       // sub_14017db90
 };
 
 static_assert(sizeof(ExtraSound) == 0x20, "ExtraSound layout");

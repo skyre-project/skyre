@@ -36,7 +36,7 @@ struct MarketplaceDataProducer {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void* Construct(__int64 dataSource /* src: GUESS (low) */);           // sub_140590de0
     SKD_METHOD void Destruct_140590ea0();               // sub_140590ea0
-    SKD_METHOD MarketplaceDataProducer* DeletingDtor(char freeFlags /* src: GUESS (medium) */);       // sub_1405965a0
+    SKD_METHOD MarketplaceDataProducer* DeletingDtor(unsigned int freeFlags /* src: GUESS (medium) */);       // sub_1405965a0
     SKD_METHOD void SetDataRef(unsigned long long* newRef /* src: GUESS (medium) */); // sub_140590f40
     SKD_METHOD void Destruct_140590ff0();               // sub_140590ff0
     SKD_METHOD char sub_140591c70();                    // sub_140591c70

@@ -566,7 +566,7 @@ void BSTreeNode::ProcessClone(NiCloningProcess* arCloneData /* name src: FO4_PDB
 
 // sub_1414e9d20  name: BSTreeNode::~BSTreeNode  // src: FNV_XBOX_PDB (vtable slot 0x0 of BSTreeNode, by order between named slots)
 // BSTreeNode-like teardown: set vtable, release two member pairs, optional sized delete.
-BSTreeNode* BSTreeNode::DeletingDtor(char flag) {
+BSTreeNode* BSTreeNode::DeletingDtor(unsigned int flag) {
     SKD_FN(1414e9d20);
     (*(void**)this) = BSTreeNode_vftable;
     // release the 0x1A0/0x1B0 pair

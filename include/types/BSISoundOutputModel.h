@@ -41,7 +41,7 @@ struct BSISoundOutputModel {
     // flat union member was: const BSISoundOutputModel_vtbl* vtbl;         // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BSISoundOutputModel* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_14032baa0
+    SKD_METHOD BSISoundOutputModel* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_14032baa0
 };
 
 static_assert(sizeof(BSISoundOutputModel) == 0x8, "BSISoundOutputModel layout");

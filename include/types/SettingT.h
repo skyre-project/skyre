@@ -29,13 +29,13 @@ struct SettingT {
     char* name;                               // 10
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD SettingT* DeletingDtor_INISettingCollection(char freeMemory /* src: GUESS (medium) */); // sub_1401925e0
-    SKD_METHOD void* DeletingDtor_INIPrefSettingCollection(char flags /* src: GUESS (medium) */); // sub_14019ed00
+    SKD_METHOD SettingT* DeletingDtor_INISettingCollection(unsigned int freeMemory /* src: GUESS (medium) */); // sub_1401925e0
+    SKD_METHOD void* DeletingDtor_INIPrefSettingCollection(unsigned int flags /* src: GUESS (medium) */); // sub_14019ed00
     SKD_METHOD SettingT* Construct_140329ad0();         // sub_140329ad0
     SKD_METHOD void Destruct();                         // sub_140329c60
     SKD_METHOD void Construct_140329ca0();              // sub_140329ca0
     SKD_METHOD void Shutdown();                         // sub_1410a1b10
-    SKD_METHOD Setting* DeletingDtor_RegSettingCollection(char flags); // sub_1406508a0
+    SKD_METHOD Setting* DeletingDtor_RegSettingCollection(unsigned int flags); // sub_1406508a0
 };
 
 static_assert(sizeof(SettingT) == 0x18, "SettingT layout");

@@ -45,7 +45,7 @@ struct TweenMenu : public IMenu {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void Destruct();                         // sub_140987ba0
     SKD_METHOD long long PostDisplay_140988250();       // sub_140988250
-    SKD_METHOD TweenMenu* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_140988f20
+    SKD_METHOD TweenMenu* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140988f20
     SKD_METHOD IMenu* Construct_140987ac0();            // sub_140987ac0
     SKD_METHOD void Accept_140988290(void* a2__p);      // sub_140988290
     static SKD_METHOD void OpenAnimFinished();          // sub_1409884d0

@@ -7,7 +7,7 @@ extern "C" char DAT_141835778[];
 
 // sub_14032baa0  name: BSISoundOutputModel::~BSISoundOutputModel  // src: COMMONLIB (vtable slot 0x0: virtual ~BSISoundOutputModel())
 // sub_14032baa0: BSISoundOutputModel scalar deleting dtor (vtbl store, optional free(this, 8), returns this)
-BSISoundOutputModel* BSISoundOutputModel::DeletingDtor(char flags /* src: GUESS (medium) */) {
+BSISoundOutputModel* BSISoundOutputModel::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14032baa0);
     *(void**)this = BSISoundOutputModel_vftable;
     if ((flags & 1) != 0)

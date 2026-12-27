@@ -49,7 +49,7 @@ struct BSProceduralLightningTasklet : public BSWin32TaskletData {
     uint64_t unkA8;                           // A8  std::uint64_t
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BSProceduralLightningTasklet* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_140ffe470
+    SKD_METHOD BSProceduralLightningTasklet* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140ffe470
     SKD_METHOD unsigned int Process_140ffe8f0();        // sub_140ffe8f0
 };
 

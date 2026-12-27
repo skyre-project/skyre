@@ -108,7 +108,7 @@ struct BSPlayerDistanceCheckController : public NiTimeController {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BSPlayerDistanceCheckController* Construct();             // sub_140738050
-    SKD_METHOD BSPlayerDistanceCheckController* DeletingDtor(char deleteFlags /* src: GUESS (high) */);       // sub_1407382b0
+    SKD_METHOD BSPlayerDistanceCheckController* DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */);       // sub_1407382b0
     SKD_METHOD void SetCallback(unsigned long long b);  // sub_140738110
 };
 

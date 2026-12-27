@@ -89,7 +89,7 @@ struct AbstractHeap : public IMemoryHeap {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void Destruct();                         // sub_140cebf40
-    SKD_METHOD AbstractHeap* DeletingDtor(char flags);       // sub_140ced240
+    SKD_METHOD AbstractHeap* DeletingDtor(unsigned int flags);       // sub_140ced240
     SKD_METHOD AbstractHeap* Construct(long long memHeapSize /* src: GUESS (medium) */, long long initialSize /* src: GUESS (medium) */, long long name /* src: GUESS (medium) */, unsigned pageSize /* src: GUESS (high) */, unsigned char supportsSwapping /* src: GUESS (medium) */, unsigned char allowDecommits /* src: GUESS (medium) */);           // sub_140cebe70
     SKD_METHOD void InitHeap();                         // sub_140cec170
     SKD_METHOD unsigned long long DeleteHeap();         // sub_140cec1c0

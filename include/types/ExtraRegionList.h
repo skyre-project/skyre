@@ -34,7 +34,7 @@ struct ExtraRegionList : public BSExtraData {
     TESRegionList* list;                      // 10
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD void** DeletingDtor(char flags /* src: GUESS (high) */);       // sub_14017d950
+    SKD_METHOD void** DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_14017d950
 };
 
 static_assert(sizeof(ExtraRegionList) == 0x18, "ExtraRegionList layout");

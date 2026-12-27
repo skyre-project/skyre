@@ -15,7 +15,7 @@ struct IMessageHandlerWrapper {
     virtual ~IMessageHandlerWrapper();           // slot 000 (no vtable struct)
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD IMessageHandlerWrapper* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_1406bc750
+    SKD_METHOD IMessageHandlerWrapper* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1406bc750
 };
 
 static_assert(sizeof(IMessageHandlerWrapper) == 0x8, "IMessageHandlerWrapper layout");

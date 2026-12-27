@@ -69,7 +69,7 @@ struct RefrInteraction : public SyncQueueObj {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD RefrInteraction* Construct(TESObjectREFR* arActor /* name src: FO4_PDB */, TESObjectREFR* arTargetRefr /* name src: FO4_PDB */);           // sub_14078c580
-    SKD_METHOD RefrInteraction* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_14078d9e0
+    SKD_METHOD RefrInteraction* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_14078d9e0
     SKD_METHOD bool IsInteractionTarget(TESObjectREFR* handle /* src: GUESS (medium) */); // sub_14078c670
     static SKD_METHOD int Desync(Actor* self);          // sub_14078d010
     SKD_METHOD bool GetTargetHas3D();                   // sub_14078d580

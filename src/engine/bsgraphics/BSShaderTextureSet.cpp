@@ -72,7 +72,7 @@ struct TextureSet {
 
 // sub_14032df20  name: BSShaderTextureSet::~BSShaderTextureSet  // src: COMMONLIB (vtable slot 0x0: ~BSShaderTextureSet() override)
 // NiRefObject-derived scalar deleting destructor (sub_14032df20)
-BSShaderTextureSet* BSShaderTextureSet::DeletingDtor(char flags /* src: GUESS (high) (bit 0 selects freeing the object) */) {
+BSShaderTextureSet* BSShaderTextureSet::DeletingDtor(unsigned int flags /* src: GUESS (high) (bit 0 selects freeing the object) */) {
     SKD_FN(14032df20);
     try {
         // destroys the 9-element array of 8-byte entries at +0x10 (BSFixedString::Release each)

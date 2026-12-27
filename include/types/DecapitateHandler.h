@@ -31,7 +31,7 @@ struct DecapitateHandler : public IHandlerFunctor {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD char executeHandler(Actor* actor /* src: GUESS (medium) */); // sub_1407cd580
-    SKD_METHOD DecapitateHandler* DeletingDtor(char deleteFlags /* src: GUESS (medium) */);       // sub_1407d3ca0
+    SKD_METHOD DecapitateHandler* DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */);       // sub_1407d3ca0
 };
 
 static_assert(sizeof(DecapitateHandler) == 0x10, "DecapitateHandler layout");

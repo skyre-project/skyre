@@ -203,7 +203,7 @@ void PathFollowerStatePlayIdle::LoadGame(PathingStreamLoadGame* reader /* src: G
 }
 
 // sub_141245d60  name: PathFollowerStatePlayIdle::~PathFollowerStatePlayIdle  // src: GUESS (confidence: high) (scalar deleting dtor shape: vtable reset, refcount release of unk08, base dtor sub_141245590, option)
-PathFollowerStatePlayIdle* PathFollowerStatePlayIdle::DeletingDtor(char deleteFlags /* src: GUESS (high) */) {
+PathFollowerStatePlayIdle* PathFollowerStatePlayIdle::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(141245d60);
     // unk08 holds a refcounted control block; the last release tears it down
     volatile Struct_141245d60_ctrl* ctrl = (Struct_141245d60_ctrl*)this->idleData;  // src: GUESS (medium)

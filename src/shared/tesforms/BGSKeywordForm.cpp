@@ -173,7 +173,7 @@ long long BGSKeywordForm::ClearKeywords() {
 
 // sub_1401d8ea0  name: BGSKeywordForm::~BGSKeywordForm  // src: COMMONLIB (vtable slot 0x0: ~BGSKeywordForm() override)
 // sub_1401d8ea0: BGSKeywordForm deleting-dtor chain (releases +8 buffer, rebinds to BaseFormComponent, optional sized free)
-BGSKeywordForm* BGSKeywordForm::DeletingDtor(char freeFlags /* src: GUESS (medium) */) {
+BGSKeywordForm* BGSKeywordForm::DeletingDtor(unsigned int freeFlags /* src: GUESS (medium) */) {
     SKD_FN(1401d8ea0);
     (*(void**)this) = BGSKeywordForm_vftable;
     BGSKeyword** keywordBuf = this->keywords;  // src: GUESS (medium) owned buffer at +8

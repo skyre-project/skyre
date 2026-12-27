@@ -46,7 +46,7 @@ struct BGSProcedureKeepAnEyeOnExecState : public BGSTypedItem {
     IAIWorldLocation* endPursuitLoc;          // 10  (run time: IAIWorldLocation)  // src: FO4_PDB +0x10 (old: unk10)
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BGSProcedureKeepAnEyeOnExecState* DeletingDtor(char flags /* src: GUESS (low) */);       // sub_140458e30
+    SKD_METHOD BGSProcedureKeepAnEyeOnExecState* DeletingDtor(unsigned int flags /* src: GUESS (low) */);       // sub_140458e30
     SKD_METHOD void** Destruct();                       // sub_140476270
     SKD_METHOD long long RecycleChildren();             // sub_140476340
     SKD_METHOD void SaveGame(BGSSaveGameBuffer* stream /* src: GUESS (medium) */); // sub_1404763f0

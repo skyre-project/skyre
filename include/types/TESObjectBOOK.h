@@ -170,7 +170,7 @@ struct TESObjectBOOK : public TESBoundObject, public TESFullName, public TESMode
     SKD_METHOD unsigned char Read(char* playerRef /* src: GUESS (high) */, bool a3); // sub_140280290
     SKD_METHOD long long SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (medium) */);           // sub_1402804e0
     SKD_METHOD unsigned int LoadGame(BGSLoadGameBuffer* apLoadGameBuffer /* name src: FO4_PDB */);           // sub_140280540
-    SKD_METHOD TESObjectBOOK* DeletingDtor(char freeFlags /* src: GUESS (low) */);       // sub_140280760
+    SKD_METHOD TESObjectBOOK* DeletingDtor(unsigned int freeFlags /* src: GUESS (low) */);       // sub_140280760
     SKD_METHOD void SetActorValueToAdvance(int cachedValue /* src: GUESS (low) */); // sub_14027fed0
     SKD_METHOD void SetTeaches(SpellItem* spell);       // sub_14027ff60
     SKD_METHOD void* ItemCard_GetFlaggedPointer();      // sub_14027ff40

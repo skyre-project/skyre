@@ -34,7 +34,7 @@ struct ExtraHeadingTarget : public BSExtraData {
     uint32_t pad14;                           // 14  std::uint32_t
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD ExtraHeadingTarget* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_14017cca0
+    SKD_METHOD ExtraHeadingTarget* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_14017cca0
 };
 
 static_assert(sizeof(ExtraHeadingTarget) == 0x18, "ExtraHeadingTarget layout");

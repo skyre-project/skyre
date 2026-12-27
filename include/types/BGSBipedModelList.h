@@ -39,7 +39,7 @@ struct BGSBipedModelList : public BaseFormComponent {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD long long CopyFrom(void* src /* src: GUESS (medium) */); // sub_1401d1f40
-    SKD_METHOD BGSBipedModelList* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_1401d2070
+    SKD_METHOD BGSBipedModelList* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1401d2070
     SKD_METHOD BGSListForm* ResolveListFormRef(TESForm* obj /* src: GUESS (low) */); // sub_1401d1f90
 };
 

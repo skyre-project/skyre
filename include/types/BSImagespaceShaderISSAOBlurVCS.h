@@ -51,7 +51,7 @@ struct BSImagespaceShaderISSAOBlurVCS : public BSImagespaceShader {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BSImagespaceShaderISSAOBlurVCS* Construct();           // sub_1414ff400
-    SKD_METHOD BSImagespaceShaderISSAOBlurVCS* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_141508dd0
+    SKD_METHOD BSImagespaceShaderISSAOBlurVCS* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_141508dd0
 };
 
 static_assert(sizeof(BSImagespaceShaderISSAOBlurVCS) == 0x1A8, "BSImagespaceShaderISSAOBlurVCS layout");

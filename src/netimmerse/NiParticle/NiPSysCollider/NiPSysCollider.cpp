@@ -355,7 +355,7 @@ NiPSysCollider* NiPSysCollider::Construct_140fc21d0() {
 }
 
 // sub_140fc2240  name: NiPSysCollider::`scalar deleting destructor'  // src: LE_MAP (??_GNiPSysCollider@@UAEPAXI@Z, API3 amb_w1 Haiku 5.5 pick c1 (vtinherit, matcher candidates, single-name LE address; class precision on held-out truth 588/588 with truth among candidates, 625/625 counting CommonLib-vs-LE naming differences); was: NiPSysCollider::~NiPSysCollider (src: FNV_XBOX_PDB))
-NiPSysCollider* NiPSysCollider::DeletingDtor(char flags) {
+NiPSysCollider* NiPSysCollider::DeletingDtor(unsigned int flags) {
     SKD_FN(140fc2240);
     NiPSysPlanarCollider* planarCollider = this->next;  // src: GUESS (medium) (refcounted member at +0x38)
     if (planarCollider && _InterlockedExchangeAdd((volatile long*)&planarCollider->_refCount, -1) == 1)

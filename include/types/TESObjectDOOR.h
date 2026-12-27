@@ -158,7 +158,7 @@ struct TESObjectDOOR : public TESBoundAnimObject, public TESFullName, public TES
     SKD_METHOD void HandleOpen_140283f00(TESObjectREFR* target /* src: GUESS (medium) */, TESObjectREFR* activator /* src: GUESS (medium) */); // sub_140283f00
     SKD_METHOD void* Clone3D(TESObjectREFR* ref /* src: GUESS (high) */);           // sub_1402848f0
     SKD_METHOD void LinkRandomTeleportDoors(TESObjectREFR* otherRef /* src: GUESS (medium) */); // sub_140285080
-    SKD_METHOD TESObjectDOOR* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_140285820
+    SKD_METHOD TESObjectDOOR* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140285820
     SKD_METHOD unsigned int HandlePlayerTeleport(unsigned* ahActivatedDoor /* name src: FO4_PDB */); // sub_140283ad0
     SKD_METHOD char CanActorOpenDoor(Actor* arg2 /* src: GUESS (low) */, void* arg3__p);  // sub_140284660
     SKD_METHOD void RemoveLinkedRef(TESForm* form /* src: GUESS (high) */); // sub_140284c20

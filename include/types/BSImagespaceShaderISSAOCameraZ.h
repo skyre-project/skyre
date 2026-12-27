@@ -51,7 +51,7 @@ struct BSImagespaceShaderISSAOCameraZ : public BSImagespaceShader {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BSImagespaceShaderISSAOCameraZ* Construct();           // sub_1414ff5b0
-    SKD_METHOD BSImagespaceShaderISSAOCameraZ* DeletingDtor(char deleteFlags /* src: GUESS (medium) bit 0 selects sized delete */);       // sub_141508e10
+    SKD_METHOD BSImagespaceShaderISSAOCameraZ* DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) bit 0 selects sized delete */);       // sub_141508e10
 };
 
 static_assert(sizeof(BSImagespaceShaderISSAOCameraZ) == 0x1A8, "BSImagespaceShaderISSAOCameraZ layout");

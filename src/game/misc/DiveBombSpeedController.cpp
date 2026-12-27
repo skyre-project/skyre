@@ -134,7 +134,7 @@ void DiveBombSpeedController::Update(CombatPath* handleOwner__p /* src: GUESS (m
 
 // sub_1408aea60  name: DiveBombSpeedController::~DiveBombSpeedController  // src: GUESS (confidence: medium) (scalar deleting dtor: vtbl slot 0, frees 0x18 bytes when bit 0 set)
 // sub_1408aea60: call sub_140854f30((NiRefObject*)this); if (flag & 1) sub_1415a743c(this, 0x18); return this.
-DiveBombSpeedController* DiveBombSpeedController::DeletingDtor(char flags /* src: GUESS (medium) */) {
+DiveBombSpeedController* DiveBombSpeedController::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1408aea60);
     NiRefObject_dtor_54f30(this);
     // bit 0 of the flags requests freeing the object (0x18 bytes)

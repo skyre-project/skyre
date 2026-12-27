@@ -231,7 +231,7 @@ static_assert(sizeof(Struct_1408fd920_p) == 0x88, "Struct_1408fd920_p layout");
 
 // sub_14055d4e0  name: ThirdPersonState::~ThirdPersonState  // src: COMMONLIB (vtable slot 0x0: ~ThirdPersonState() override)
 // Scalar deleting destructor wrapper for a 0xE8-byte object: runs dtor, frees when flags&1, returns this.
-ThirdPersonState* ThirdPersonState::DeletingDtor(unsigned char flags) {
+ThirdPersonState* ThirdPersonState::DeletingDtor(unsigned int flags) {
     SKD_FN(14055d4e0);
     ThirdPersonState_dtor_5d3d0(this);
     if (flags & 1)

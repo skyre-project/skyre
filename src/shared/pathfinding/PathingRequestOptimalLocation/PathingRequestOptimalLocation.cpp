@@ -100,7 +100,7 @@ long long PathingRequestOptimalLocation::Read(char* arStream /* name src: FO4_PD
 }
 
 // sub_1404f8e20  name: PathingRequestOptimalLocation::~PathingRequestOptimalLocation  // src: GUESS (confidence: medium) (deleting-dtor shape, frees 0x110-byte object when bit 0 set)
-PathingRequestOptimalLocation* PathingRequestOptimalLocation::DeletingDtor(char freeMemory /* src: GUESS (high) */) {
+PathingRequestOptimalLocation* PathingRequestOptimalLocation::DeletingDtor(unsigned int freeMemory /* src: GUESS (high) */) {
     SKD_FN(1404f8e20);
     // tear down members first, then free the object only if bit 0 of the flag is set
     PathingRequest_dtor(this);

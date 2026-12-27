@@ -172,7 +172,7 @@ BSFlattenedBoneTree* BSFlattenedBoneTree::Construct(unsigned short n /* src: GUE
 
 // sub_140ef5620  name: BSFlattenedBoneTree::~BSFlattenedBoneTree  // src: COMMONLIB (vtable slot 0x0: ~BSFlattenedBoneTree() override)
 // BSFlattenedBoneTree teardown: vtable set, entry dtors, shared buffer release, optional free (flags&1).
-BSFlattenedBoneTree* BSFlattenedBoneTree::DeletingDtor_140ef5620(char freeMemory /* src: GUESS (medium) */) {
+BSFlattenedBoneTree* BSFlattenedBoneTree::DeletingDtor_140ef5620(unsigned int freeMemory /* src: GUESS (medium) */) {
     SKD_FN(140ef5620);
     (*(void**)this) = BSFlattenedBoneTree_vftable;
     int remainingBones = this->numBones;  // src: GUESS (medium) numBones, signed loop counter

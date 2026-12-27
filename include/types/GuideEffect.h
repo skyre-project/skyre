@@ -70,7 +70,7 @@ struct GuideEffect : public ActiveEffect {
     clib::BSTArray<uint32_t> hazards;         // A0  BSTArray<ObjectRefHandle>
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD GuideEffect* DeletingDtor(unsigned char freeMemory /* src: GUESS (medium) */);       // sub_1405c8210
+    SKD_METHOD GuideEffect* DeletingDtor(unsigned int freeMemory /* src: GUESS (medium) */);       // sub_1405c8210
     SKD_METHOD bool CreateGuide(void** ctx /* src: GUESS (low) */);           // sub_1405c8580
     static SKD_METHOD bool CheckTarget(long long* arArgs /* name src: FO4_PDB */); // sub_1405c8550
     static SKD_METHOD GuideEffect* Instantiate(TESObjectREFR* sourceId /* src: GUESS (low) */, MagicItem* ownerForm /* src: GUESS (low) */, long long extraArg /* src: GUESS (low) */); // sub_1405c8d30

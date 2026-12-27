@@ -56,7 +56,7 @@ struct TrianglePathWaterAndLedgeSplitter : public ITrianglePathSplitter {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void** Destruct();                       // sub_1411c0890
     SKD_METHOD bool GetRayValidatorAndNodeGeneratorForSegment(Struct_1411c0ef0* req /* src: GUESS (low) */, Opaque_1411c0ef0_a3* a3 /* src: GUESS (low) */, void** outA /* src: GUESS (medium) */, void** outB /* src: GUESS (medium) */); // sub_1411c0ef0
-    SKD_METHOD TrianglePathWaterAndLedgeSplitter* DeletingDtor(unsigned char flags /* src: GUESS (high) */);       // sub_1411c5560
+    SKD_METHOD TrianglePathWaterAndLedgeSplitter* DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_1411c5560
     SKD_METHOD unsigned int ShouldSplit(Opaque_1411c0a10_tri1__p* tri1__p, Struct_1411e0100* edgeDesc__p, Opaque_1411c0a10_tri2__p* tri2__p, Opaque_1411c0a10_link__p* link__p);         // sub_1411c0a10
 };
 

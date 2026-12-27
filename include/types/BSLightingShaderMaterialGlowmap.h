@@ -58,7 +58,7 @@ struct BSLightingShaderMaterialGlowmap : public BSLightingShaderMaterialBase {
     SKD_METHOD void Destruct();                         // sub_1415258b0
     SKD_METHOD long long CopyMembers_1415259d0(BSShaderMaterial* other); // sub_1415259d0
     SKD_METHOD long long OnLoadTextureSet(void* arg1 /* src: GUESS (high) */, volatile long* newTextureSet /* src: GUESS (medium) */);           // sub_141525ac0
-    SKD_METHOD BSLightingShaderMaterialGlowmap* DeletingDtor(char flags /* src: GUESS (high) */);       // sub_141528f00
+    SKD_METHOD BSLightingShaderMaterialGlowmap* DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_141528f00
     SKD_METHOD unsigned int GetTextures_141525c70(uint64_t* a2); // sub_141525c70
 };
 

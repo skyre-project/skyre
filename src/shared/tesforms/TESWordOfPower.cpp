@@ -118,7 +118,7 @@ bool TESWordOfPower::Load(TESFile* mod /* src: GUESS (high) */) {
 
 // sub_140388d90  name: TESWordOfPower::~TESWordOfPower  // src: COMMONLIB (vtable slot 0x0: ~TESWordOfPower() override)
 // sub_140388d90: TESWordOfPower-style ctor (vtable stores, sub-object inits, optional delete with size 0x38)
-TESWordOfPower* TESWordOfPower::DeletingDtor(char flag /* src: GUESS (medium) */) {
+TESWordOfPower* TESWordOfPower::DeletingDtor(unsigned int flag /* src: GUESS (medium) */) {
     SKD_FN(140388d90);
     ((void**)this)[0] = TESWordOfPower_vftable;  // vtable pointer
     *(void**)&static_cast<TESFullName&>(*this) = TESWordOfPower_vftable_TESFullName;  // slot at +0x20, reset before releasing the member at +0x30

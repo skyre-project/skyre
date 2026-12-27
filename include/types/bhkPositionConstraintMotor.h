@@ -73,7 +73,7 @@ struct bhkPositionConstraintMotor : public hkpPositionConstraintMotor {
     // flat union member was: const bhkPositionConstraintMotor_vtbl* vtbl;  // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD bhkPositionConstraintMotor* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_1410cff20
+    SKD_METHOD bhkPositionConstraintMotor* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1410cff20
 };
 
 static_assert(sizeof(bhkPositionConstraintMotor) == 0x30, "bhkPositionConstraintMotor layout");

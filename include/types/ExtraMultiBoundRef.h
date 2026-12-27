@@ -35,7 +35,7 @@ struct ExtraMultiBoundRef : public BSExtraData {
     TESObjectREFR* boundRef;                  // 10
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD void** DeletingDtor(char flags /* src: GUESS (high) */);       // sub_14017d320
+    SKD_METHOD void** DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_14017d320
 };
 
 static_assert(sizeof(ExtraMultiBoundRef) == 0x18, "ExtraMultiBoundRef layout");

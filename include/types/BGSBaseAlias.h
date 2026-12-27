@@ -41,7 +41,7 @@ struct BGSBaseAlias {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD long long sub_1402fb870();               // sub_1402fb870
-    SKD_METHOD BGSBaseAlias* DeletingDtor(char flags /* src: GUESS (high) */);       // sub_140392c60
+    SKD_METHOD BGSBaseAlias* DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_140392c60
     SKD_METHOD void ClearAliasedRef(unsigned* handle /* src: GUESS (medium) */); // sub_14039fde0
     SKD_METHOD unsigned int FindValue_1403dffb0();      // sub_1403dffb0
     SKD_METHOD void* RemoveFromLinkedExternalMap();     // sub_140392e10

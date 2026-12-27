@@ -154,7 +154,7 @@ void bhkCharacterStateInAir::Update(char* self__p /* src: GUESS (medium) */) {
 
 // sub_1410c7f70  name: bhkCharacterStateInAir::~bhkCharacterStateInAir  // src: COMMONLIB (vtable slot 0x0: ~bhkCharacterStateInAir() override)
 // hkBaseObject scalar deleting destructor: reset vptr, free or dispatch via TLS allocator.
-bhkCharacterStateInAir* bhkCharacterStateInAir::DeletingDtor(char flags /* src: GUESS (high) */) {
+bhkCharacterStateInAir* bhkCharacterStateInAir::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(1410c7f70);
     try {
         *(void**)this = hkBaseObject_vftable;

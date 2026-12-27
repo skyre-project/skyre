@@ -104,7 +104,7 @@ struct BSParabolicCullingProcess : public BSCullingProcess {
     SKD_METHOD unsigned long AppendNonAccum(NiAVObject* object, int alphaGroupIndex /* src: COMMONLIB (vtable 019 AppendNonAccum param name) */);           // sub_141586dd0
     SKD_METHOD long long TestBaseVisibility2_141587090(BSOcclusionPlane* bound); // sub_141587090
     SKD_METHOD long long TestBaseVisibility1_1415870e0(BSMultiBound* bound /* src: GUESS (high) (name from vtable slot 0x1a parameter a_bound) */); // sub_1415870e0
-    SKD_METHOD BSParabolicCullingProcess* DeletingDtor(char deleteFlags /* src: GUESS (medium) */);       // sub_141587230
+    SKD_METHOD BSParabolicCullingProcess* DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */);       // sub_141587230
     SKD_METHOD void SetCamera(NiCamera* cam /* src: GUESS (medium) */, float radius /* src: GUESS (medium) */, char retainLight /* src: GUESS (low) */); // sub_141586c90
     SKD_METHOD void SetBackHemisphereAccumulator(Opaque_141586d80_ptr__p* ptr__p); // sub_141586d80
     SKD_METHOD int ClassifySphere(const float* sphere /* src: GUESS (high) */); // sub_141587150

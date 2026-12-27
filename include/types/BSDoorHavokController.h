@@ -108,7 +108,7 @@ struct BSDoorHavokController : public NiTimeController {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BSDoorHavokController* CreateClone(Opaque_140737940_initData* kCloning /* name src: FO4_PDB */); // sub_140737940
     SKD_METHOD BSDoorHavokController* Construct_140737a20();           // sub_140737a20
-    SKD_METHOD BSDoorHavokController* DeletingDtor(char flags /* src: GUESS (high) */);       // sub_140737ef0
+    SKD_METHOD BSDoorHavokController* DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_140737ef0
     SKD_METHOD unsigned int CopyMembers_1407379f0(BSDoorHavokController* pkDest /* name src: FO4_PDB */, void* kCloning__p); // sub_1407379f0
     static SKD_METHOD void AttachController(TESObjectREFR* apDoor /* name src: FO4_PDB */); // sub_140737a70
     static SKD_METHOD void* ReenableDoors();            // sub_140737d40

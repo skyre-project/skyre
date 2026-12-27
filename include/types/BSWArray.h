@@ -97,7 +97,7 @@ struct BSWArray : public NiIntegersExtraData {
     SKD_METHOD bool RegisterStreamables_141001fd0(NiStream* arStream /* name src: FO4_PDB */); // sub_141001fd0
     SKD_METHOD BSWArray* Construct_1410020c0();         // sub_1410020c0
     SKD_METHOD BSWArray* Construct_141002110(unsigned int capacity /* src: GUESS (low) */, long long desc /* src: GUESS (low) */); // sub_141002110
-    SKD_METHOD BSWArray* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_141002330
+    SKD_METHOD BSWArray* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_141002330
     static SKD_METHOD void* Find(NiIntegersExtraData* self); // sub_1410021b0
     static SKD_METHOD BSWArray* CreateObject_141002010(); // sub_141002010
 };

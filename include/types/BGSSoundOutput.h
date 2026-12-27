@@ -105,7 +105,7 @@ struct BGSSoundOutput : public TESForm, public BSISoundOutputModel {
     SKD_METHOD char DoGetSpeakerBias_14032b640(unsigned int speakerType /* src: GUESS (low) */, int channel /* src: GUESS (low) */, unsigned int count /* src: GUESS (medium) */, float* outBias /* src: GUESS (medium) */);           // sub_14032b640
     SKD_METHOD bool DoGetAudibility_14032b860(float distance /* src: GUESS (medium) */); // sub_14032b860
     SKD_METHOD bool DoGetSupportsMonitor_14032b8d0(unsigned int a_arg1 /* src: GUESS (medium) */);           // sub_14032b8d0
-    SKD_METHOD BGSSoundOutput* DeletingDtor_14032b9e0(char freeFlags /* src: GUESS (medium) */);       // sub_14032b9e0
+    SKD_METHOD BGSSoundOutput* DeletingDtor_14032b9e0(unsigned int freeFlags /* src: GUESS (medium) */);       // sub_14032b9e0
     SKD_METHOD void Destruct();                         // sub_14032af30
 };
 

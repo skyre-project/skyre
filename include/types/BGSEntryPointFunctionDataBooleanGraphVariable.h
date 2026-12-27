@@ -46,7 +46,7 @@ struct BGSEntryPointFunctionDataBooleanGraphVariable : public BGSEntryPointFunct
     // ---- class methods (classhdr.py) ----
     SKD_METHOD bool CopyFrom(TESFile* source__p /* src: GUESS (low) */); // sub_14038e5b0
     SKD_METHOD void ApplyOnAdd(char* apOwner /* name src: FO4_PDB */, Struct_14038e660* apPerkEntry /* name src: FO4_PDB */);       // sub_14038e660
-    SKD_METHOD BGSEntryPointFunctionDataBooleanGraphVariable* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_14038ec30
+    SKD_METHOD BGSEntryPointFunctionDataBooleanGraphVariable* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_14038ec30
 };
 
 static_assert(sizeof(BGSEntryPointFunctionDataBooleanGraphVariable) == 0x18, "BGSEntryPointFunctionDataBooleanGraphVariable layout");

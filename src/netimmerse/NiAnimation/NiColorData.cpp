@@ -127,7 +127,7 @@ NiColorData* NiColorData::Construct() {
 }
 
 // sub_1402a8d70  name: NiColorData::`scalar deleting destructor'  // src: FO4_PDB (order: between 1402a8ab0 and 1402a8e70; bytes partly alike, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 85, here 52)
-NiColorData* NiColorData::DeletingDtor(char a2) {
+NiColorData* NiColorData::DeletingDtor(unsigned int a2) {
     SKD_FN(1402a8d70);
     this->Destruct();
     if ((a2 & 1) != 0)

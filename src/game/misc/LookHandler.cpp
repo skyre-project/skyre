@@ -155,7 +155,7 @@ extern "C" char* BSFixedString_MoveAssign(void* dst /* src: GUESS (low) */, void
 
 // sub_1407b1bc0  name: LookHandler::~LookHandler  // src: COMMONLIB (vtable slot 0x0: ~LookHandler() override)
 // PlayerInputHandler ctor (base InputEvent at +0x18, member at +0x30), optional deleting dtor with size 0xb8
-LookHandler* LookHandler::DeletingDtor(unsigned char flags) {
+LookHandler* LookHandler::DeletingDtor(unsigned int flags) {
     SKD_FN(1407b1bc0);
     BSFixedString_Release(&this->sixaxisEvent.userEvent);
     this->sixaxisEvent.__vftable = InputEvent_vftable;

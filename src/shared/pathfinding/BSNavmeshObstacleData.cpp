@@ -161,7 +161,7 @@ void** BSNavmeshObstacleData::Destruct() {
 }
 
 // sub_1411f28b0  name: BSNavmeshObstacleData::~BSNavmeshObstacleData  // src: GUESS (confidence: high) (deleting destructor, frees when flags&1)
-BSNavmeshObstacleData* BSNavmeshObstacleData::DeletingDtor(unsigned char flags /* src: GUESS (medium) */) {
+BSNavmeshObstacleData* BSNavmeshObstacleData::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1411f28b0);
     // install this class's vtable at offset 0
     (*(void**)(this)) = BSNavmeshObstacleData_vftable;

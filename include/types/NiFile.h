@@ -54,7 +54,7 @@ struct NiFile : public NiBinaryStream {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void seek(int off, int whence);           // sub_140eadc50
     SKD_METHOD NiFile* Construct_140eaddf0();           // sub_140eaddf0
-    SKD_METHOD NiFile* DeletingDtor(unsigned char flags);       // sub_140eae0b0
+    SKD_METHOD NiFile* DeletingDtor(unsigned int flags);       // sub_140eae0b0
     SKD_METHOD unsigned int ReadBufferedEndianSwap(char* dst /* src: GUESS (medium) */, unsigned int n /* src: GUESS (high) */, unsigned int* sizes /* src: GUESS (medium) */, unsigned int count /* src: GUESS (medium) */); // sub_140eaf2b0
     SKD_METHOD unsigned WriteAndSwap(const void* src /* src: GUESS (medium) */, unsigned size /* src: GUESS (medium) */, unsigned* sizes /* src: GUESS (medium) */, unsigned count /* src: GUESS (medium) */);       // sub_140eaf320
     SKD_METHOD NiFile* Construct_140eadb20(const char* path /* src: GUESS (medium) */, int mode /* src: GUESS (medium) */, unsigned int id /* src: GUESS (medium) */); // sub_140eadb20

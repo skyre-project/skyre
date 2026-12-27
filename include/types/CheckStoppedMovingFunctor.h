@@ -34,7 +34,7 @@ struct CheckStoppedMovingFunctor : public ICheckEndReachedFunctor {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD CheckStoppedMovingFunctor* Construct();           // sub_1411cc980
     SKD_METHOD bool IsEndReached(Struct_1411cc9d0* owner /* src: GUESS (low) */);  // sub_1411cc9d0
-    SKD_METHOD CheckStoppedMovingFunctor* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_1411d2b50
+    SKD_METHOD CheckStoppedMovingFunctor* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1411d2b50
 };
 
 static_assert(sizeof(CheckStoppedMovingFunctor) == 0x8, "CheckStoppedMovingFunctor layout");

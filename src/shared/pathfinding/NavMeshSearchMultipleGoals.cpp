@@ -191,7 +191,7 @@ void NavMeshSearchMultipleGoals::Destruct() {
 
 // sub_1404f10e0  name: NavMeshSearchMultipleGoals::`scalar deleting destructor'  // src: FO4_PDB (NavMeshSearchMultipleGoals::`scalar deleting destructor', vtable sim 0.64)
 // NavMeshSearchMultipleGoals deleting dtor (vtable reset, member teardown, optional free)
-NavMeshSearchMultipleGoals* NavMeshSearchMultipleGoals::DeletingDtor(char freeMemory /* src: GUESS (medium) */) {
+NavMeshSearchMultipleGoals* NavMeshSearchMultipleGoals::DeletingDtor(unsigned int freeMemory /* src: GUESS (medium) */) {
     SKD_FN(1404f10e0);
     try {
         (*(void**)(this)) = NavMeshSearchMultipleGoals_vftable;

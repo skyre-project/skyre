@@ -59,7 +59,7 @@ struct BSScript__ObjectBindPolicy {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void sub_1409bbfc0(void* dst /* src: GUESS (low) */, void* src /* src: GUESS (low) */); // sub_1409bbfc0
-    SKD_METHOD BSScript__ObjectBindPolicy* Destruct_1409f0a60(char flags /* src: GUESS (high) */); // sub_1409f0a60
+    SKD_METHOD BSScript__ObjectBindPolicy* Destruct_1409f0a60(unsigned int flags /* src: GUESS (high) */); // sub_1409f0a60
     SKD_METHOD unsigned long long GetInitialPropertyValues(unsigned long long requestId /* src: GUESS (medium) */, void* extra /* src: GUESS (low) */, char* entries__p /* src: GUESS (medium) */, unsigned* outFlag /* src: GUESS (medium) */); // sub_141488850
     SKD_METHOD void RemoveAttachedScript(unsigned long long key /* src: GUESS (medium) */); // sub_141489380
     __declspec(noinline) void BindObject(void* objectHandle /* src: GUESS (low) */, void* bindArg3 /* src: GUESS (low) */); // sub_141489b40

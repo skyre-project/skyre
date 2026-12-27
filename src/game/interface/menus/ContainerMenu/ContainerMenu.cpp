@@ -226,7 +226,7 @@ void ContainerMenu::UpdateDroppedItems() {
 
 // sub_140914e50  name: ContainerMenu::~ContainerMenu  // src: COMMONLIB (vtable slot 0x0: ~ContainerMenu() override)
 // sub_140914e50: calls sub_14090fdd0(a1); if (a2&1) { if (!(a2&4)) vcall[0x60](g_obj,a1) else sub_141177a80(a1,0xC0) }; returns a1
-ContainerMenu* ContainerMenu::DeletingDtor(char flags /* src: GUESS (medium) */) {
+ContainerMenu* ContainerMenu::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140914e50);
     try {
         this->Destruct();

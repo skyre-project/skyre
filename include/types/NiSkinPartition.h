@@ -100,7 +100,7 @@ struct NiSkinPartition : public NiObject {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD NiSkinPartition* Construct();            // sub_140f082d0
     SKD_METHOD char Render(void** ctx /* src: GUESS (low) */, unsigned int recIndex /* src: GUESS (medium) */); // sub_140f084c0
-    SKD_METHOD NiSkinPartition* DeletingDtor(char flags /* src: GUESS (high) */);       // sub_140f090f0
+    SKD_METHOD NiSkinPartition* DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_140f090f0
     SKD_METHOD void** Destruct();                       // sub_140f08300
     SKD_METHOD void SetPartitions(void* newPartitions /* src: GUESS (medium) */, int newCount /* src: GUESS (medium) */); // sub_140f08380
     SKD_METHOD __int64 RenderPartitions(__int64 context /* src: GUESS (low) */);  // sub_140f08460

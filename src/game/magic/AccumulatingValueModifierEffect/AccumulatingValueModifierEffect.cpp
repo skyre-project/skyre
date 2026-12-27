@@ -202,7 +202,7 @@ void AccumulatingValueModifierEffect::ModifyOnFinish(Actor* caster, Actor* targe
 
 // sub_1405ba8b0  name: AccumulatingValueModifierEffect::~AccumulatingValueModifierEffect  // src: COMMONLIB (vtable slot 0x13: virtual ~AccumulatingValueModifierEffect())
 // sub_1405ba8b0: call sub_1405bccd0(self); if (flag & 1) sized-free self (0xa8); return self
-AccumulatingValueModifierEffect* AccumulatingValueModifierEffect::DeletingDtor(char flag) {
+AccumulatingValueModifierEffect* AccumulatingValueModifierEffect::DeletingDtor(unsigned int flag) {
     SKD_FN(1405ba8b0);
     this->Destruct_1405bccd0();
     if ((flag & 1) != 0)

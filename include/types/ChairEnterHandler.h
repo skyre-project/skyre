@@ -31,7 +31,7 @@ struct ChairEnterHandler : public IHandlerFunctor {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD char executeHandler(Actor* self /* src: GUESS (high) */);         // sub_1407ccdb0
-    SKD_METHOD ChairEnterHandler* DeletingDtor(char deleteFlags /* src: GUESS (medium) */);       // sub_1407d3be0
+    SKD_METHOD ChairEnterHandler* DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */);       // sub_1407d3be0
 };
 
 static_assert(sizeof(ChairEnterHandler) == 0x10, "ChairEnterHandler layout");

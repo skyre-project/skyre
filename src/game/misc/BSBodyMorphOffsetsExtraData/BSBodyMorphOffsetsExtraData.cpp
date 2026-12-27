@@ -112,7 +112,7 @@ void BSBodyMorphOffsetsExtraData::Destruct() {
 
 // sub_140feaeb0  name: BSBodyMorphOffsetsExtraData::`scalar deleting destructor'  // src: LE_MAP (??_GBSBodyMorphOffsetsExtraData@@UAEPAXI@Z, matched by vtable slot 0x0 of BSBodyMorphOffsetsExtraData)
 // BSBodyMorphOffsetsExtraData scalar deleting dtor (vptr reset, buffer free, base dtor, optional delete).
-BSBodyMorphOffsetsExtraData* BSBodyMorphOffsetsExtraData::DeletingDtor(char flags /* src: GUESS (medium) */) {
+BSBodyMorphOffsetsExtraData* BSBodyMorphOffsetsExtraData::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140feaeb0);
     try {
         // Reset the vptr to this class's vtable before releasing members.

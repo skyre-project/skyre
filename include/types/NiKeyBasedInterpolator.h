@@ -130,7 +130,7 @@ struct NiKeyBasedInterpolator : public NiInterpolator {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD __int64 GetActiveTimeRange(float* startTime /* src: GUESS (high) */, float* endTime /* src: GUESS (high) */);           // sub_140f6e870
     SKD_METHOD NiKeyBasedInterpolator* Construct_140f6e9c0();                // sub_140f6e9c0
-    SKD_METHOD NiKeyBasedInterpolator* DeletingDtor(char freeFlags /* src: GUESS (medium) */);       // sub_140f6e9f0
+    SKD_METHOD NiKeyBasedInterpolator* DeletingDtor(unsigned int freeFlags /* src: GUESS (medium) */);       // sub_140f6e9f0
     SKD_METHOD unsigned long long FillDerivedValues(unsigned short usChannel /* name src: FO4_PDB */); // sub_140f6e730
     SKD_METHOD int GetAllocatedSize(unsigned short index /* src: GUESS (low) */); // sub_140f6e620
     SKD_METHOD long long GetAnim(unsigned int* outFirst /* src: GUESS (low) */, unsigned int* outSecond /* src: GUESS (low) */, void* outFlag__p, unsigned short arg /* src: GUESS (low) */); // sub_140f6e7e0

@@ -129,7 +129,7 @@ void ConcreteEventCallbackFactory::SetNext_SceneResultsCallBack(void* obj /* src
 
 // sub_1403a5f70  name: REFREventCallbacks::ConcreteEventCallbackFactory<`anonymous namespace'::SceneResultsCallBack>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of REFREventCallbacks::IEventCallbackFactory; the LE vtable of the class has the same number of slots and this function there; 1 of 1 other sourced functions in this slot have the name)
 // sub_1403a5f70: ConcreteEventCallbackFactory<SceneResultsCallBack> dtor (sets vtable, runs base/member dtors, optional sized delete 0x60)
-ConcreteEventCallbackFactory* ConcreteEventCallbackFactory::DeletingDtor_SceneResultsCallBack(char flags /* src: GUESS (medium) */) {
+ConcreteEventCallbackFactory* ConcreteEventCallbackFactory::DeletingDtor_SceneResultsCallBack(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1403a5f70);
     try {
         *(char**)this = REFREventCallbacks_ConcreteEventCallbackFactory_SceneResultsCallBack_vftable;
@@ -201,7 +201,7 @@ long long ConcreteEventCallbackFactory::SetNext(char* obj /* src: GUESS (low) */
 
 // sub_1403acdd0  name: REFREventCallbacks::ConcreteEventCallbackFactory<`anonymous namespace'::SceneActionResultsCallBack>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of REFREventCallbacks::IEventCallbackFactory; the LE vtable of the class has the same number of slots and this function there; 1 of 1 other sourced functions in this slot have the name)
 // sub_1403acdd0: scalar deleting dtor (vtable 0x141859928, dtors 0x1402feb00/0x1402fe9d0, free 0x60 if a2&1)
-ConcreteEventCallbackFactory* ConcreteEventCallbackFactory::DeletingDtor_SceneActionResultsCallBack(char flags /* src: GUESS (medium) */) {
+ConcreteEventCallbackFactory* ConcreteEventCallbackFactory::DeletingDtor_SceneActionResultsCallBack(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1403acdd0);
     try {
         *((void**)this) = REFREventCallbacks_ConcreteEventCallbackFactory_SceneActionResultsCallBack_vftable;
@@ -271,7 +271,7 @@ void ConcreteEventCallbackFactory::SetNext_SceneActionResultsCallBack(void* obj 
 
 // sub_1403adad0  name: REFREventCallbacks::ConcreteEventCallbackFactory<`anonymous namespace'::ScenePhaseResultsCallBack>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of REFREventCallbacks::IEventCallbackFactory; the LE vtable of the class has the same number of slots and this function there; 1 of 1 other sourced functions in this slot have the name)
 // sub_1403adad0: ScenePhaseResultsCallBack factory teardown (set vtable, base/member dtors, optional sized free, return this)
-ConcreteEventCallbackFactory* ConcreteEventCallbackFactory::DeletingDtor_ScenePhaseResultsCallBack(char freeSelf /* src: GUESS (medium) */) {
+ConcreteEventCallbackFactory* ConcreteEventCallbackFactory::DeletingDtor_ScenePhaseResultsCallBack(unsigned int freeSelf /* src: GUESS (medium) */) {
     SKD_FN(1403adad0);
     // Reset the vtable first so the base and member teardown run against this class.
     *(void**)this = REFREventCallbacks_ConcreteEventCallbackFactory_ScenePhaseResultsCallBack_vftable;
@@ -338,7 +338,7 @@ void* ConcreteEventCallbackFactory::SetNext_StageItemFinishedCallback(void* obj 
 
 // sub_1403e14e0  name: REFREventCallbacks::ConcreteEventCallbackFactory<`anonymous namespace'::StageItemFinishedCallback>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of REFREventCallbacks::IEventCallbackFactory; the LE vtable of the class has the same number of slots and this function there; 1 of 1 other sourced functions in this slot have the name)
 // Scalar deleting dtor: set vtable, run base/member dtors, optional sized delete (0x60) when flag bit0 set.
-ConcreteEventCallbackFactory* ConcreteEventCallbackFactory::DeletingDtor_StageItemFinishedCallback(unsigned char flags /* src: GUESS (medium) */) {
+ConcreteEventCallbackFactory* ConcreteEventCallbackFactory::DeletingDtor_StageItemFinishedCallback(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1403e14e0);
     *(void**)this = REFREventCallbacks_ConcreteEventCallbackFactory_StageItemFinishedCallback_vftable;
     REFREventCallbacks_IEventCallbackFactory_UnregisterFactory(this);  // src: GUESS (low)
@@ -405,7 +405,7 @@ long long ConcreteEventCallbackFactory::SetNext_TopicResultCallBack(void* replac
 
 // sub_1403f0fb0  name: REFREventCallbacks::ConcreteEventCallbackFactory<`anonymous namespace'::TopicResultCallBack>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of REFREventCallbacks::IEventCallbackFactory; the LE vtable of the class has the same number of slots and this function there; 1 of 1 other sourced functions in this slot have the name)
 // sub_1403f0fb0: REFREventCallbacks TopicResultCallBack factory dtor; optional sized delete (0x60) when flag bit0 set.
-ConcreteEventCallbackFactory* ConcreteEventCallbackFactory::DeletingDtor_TopicResultCallBack(unsigned char flags /* src: GUESS (medium) */) {
+ConcreteEventCallbackFactory* ConcreteEventCallbackFactory::DeletingDtor_TopicResultCallBack(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1403f0fb0);
     try {
         *((void**)this) = REFREventCallbacks_ConcreteEventCallbackFactory_TopicResultCallBack_vftable;

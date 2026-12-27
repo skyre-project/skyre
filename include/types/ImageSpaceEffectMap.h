@@ -48,7 +48,7 @@ struct ImageSpaceEffectMap : public ImageSpaceEffect {
     SKD_METHOD void Destruct();                         // sub_141584d20
     SKD_METHOD long long Setup(char* target__p /* src: GUESS (medium) */);           // sub_141584d90
     SKD_METHOD char UpdateParams();                     // sub_1415850e0
-    SKD_METHOD ImageSpaceEffectMap* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_141585150
+    SKD_METHOD ImageSpaceEffectMap* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_141585150
 };
 
 static_assert(sizeof(ImageSpaceEffectMap) == 0x90, "ImageSpaceEffectMap layout");

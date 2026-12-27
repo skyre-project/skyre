@@ -102,7 +102,7 @@ struct NiAlphaProperty : public NiProperty {
     uint32_t pad34;                           // 34  std::uint32_t
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD NiAlphaProperty* DeletingDtor(char flags);       // sub_14020b3d0
+    SKD_METHOD NiAlphaProperty* DeletingDtor(unsigned int flags);       // sub_14020b3d0
     SKD_METHOD __int64 CopyMembers(NiAlphaProperty* pkDest /* name src: FO4_PDB */, __int64 kCloning /* name src: FO4_PDB */); // sub_140ef27f0
     static SKD_METHOD NiAlphaProperty* _SDMInit();      // sub_140ef2ae0
     static SKD_METHOD void* InitRTTI();                 // sub_1400e5120

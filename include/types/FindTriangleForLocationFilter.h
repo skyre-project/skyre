@@ -27,7 +27,7 @@ struct FindTriangleForLocationFilter {
     // flat union member was: const FindTriangleForLocationFilter_vtbl* vtbl; // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD FindTriangleForLocationFilter* DeletingDtor(unsigned char flags /* src: GUESS (high) */);       // sub_14040b400
+    SKD_METHOD FindTriangleForLocationFilter* DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_14040b400
 };
 
 static_assert(sizeof(FindTriangleForLocationFilter) == 0x8, "FindTriangleForLocationFilter layout");

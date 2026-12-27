@@ -27,8 +27,8 @@ struct BSListBase {
     // flat union member was: const BSListBase_vtbl* vtbl;                  // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BSListBase* DeletingDtor_TriggerEvent(char flags /* src: GUESS (medium) (bit 0 gates the free call) */); // sub_1404088d0
-    SKD_METHOD BSListBase* DeletingDtor_BSTempEffectDebris(char flags /* src: GUESS (high) */); // sub_1404aa130
+    SKD_METHOD BSListBase* DeletingDtor_TriggerEvent(unsigned int flags /* src: GUESS (medium) (bit 0 gates the free call) */); // sub_1404088d0
+    SKD_METHOD BSListBase* DeletingDtor_BSTempEffectDebris(unsigned int flags /* src: GUESS (high) */); // sub_1404aa130
 };
 
 static_assert(sizeof(BSListBase) == 0x8, "BSListBase layout");

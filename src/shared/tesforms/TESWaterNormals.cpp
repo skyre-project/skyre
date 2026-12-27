@@ -232,7 +232,7 @@ void TESWaterNormals::Update() {
 }
 
 // sub_14052eff0  name: TESWaterNormals::~TESWaterNormals  // src: COMMONLIB (vtable slot 0x0: virtual ~TESWaterNormals())
-TESWaterNormals* TESWaterNormals::DeletingDtor(char flags /* src: GUESS (high) (vector deleting-dtor flag bit 0 frees memory) */) {
+TESWaterNormals* TESWaterNormals::DeletingDtor(unsigned int flags /* src: GUESS (high) (vector deleting-dtor flag bit 0 frees memory) */) {
     SKD_FN(14052eff0);
     // Reset vtable to the base form before releasing owned pointers.
     (*(void**)(this)) = TESWaterNormals_vftable;

@@ -1213,7 +1213,7 @@ void InventoryMenu::FlushPendingUpdates() {
 
 // sub_140946460  name: InventoryMenu::~InventoryMenu  // src: COMMONLIB (vtable slot 0x0: ~InventoryMenu() override)
 // InventoryMenu teardown: resets vtable, releases members, optionally frees self (size 0x88).
-InventoryMenu* InventoryMenu::DeletingDtor(char freeFlags /* src: GUESS (medium) */) {
+InventoryMenu* InventoryMenu::DeletingDtor(unsigned int freeFlags /* src: GUESS (medium) */) {
     SKD_FN(140946460);
     Guard g = {((void*)this)};
     (*(void**)this) = vtbl_141978208;  // reset to the base-class vtable first

@@ -650,7 +650,7 @@ void TESObjectARMO::LoadGame(BGSLoadFormBuffer* buf__p /* src: GUESS (high) */) 
 }
 
 // sub_14027ef80  name: TESObjectARMO::~TESObjectARMO  // src: COMMONLIB (vtable slot 0x0: ~TESBoundObject() override)
-TESObjectARMO* TESObjectARMO::DeletingDtor(char flags /* src: GUESS (medium) */) {
+TESObjectARMO* TESObjectARMO::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14027ef80);
     (*(void**)this) = TESObjectARMO_vftable;
     (*(void**)&static_cast<TESFullName&>(*this)) = TESObjectARMO_vftable_TESFullName;

@@ -62,7 +62,7 @@ struct BGSProcedureSitSleepExecState : public BGSTypedItem {
     SKD_METHOD void ProcessHigh(char*** pkgCtx /* src: GUESS (low) */); // sub_140486dd0
     SKD_METHOD void ProcessLow(char*** ctx /* src: GUESS (low) */);             // sub_1404871b0
     SKD_METHOD void ProcessActivate(void*** a2);        // sub_140487600
-    SKD_METHOD BGSProcedureSitSleepExecState* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_140487c10
+    SKD_METHOD BGSProcedureSitSleepExecState* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140487c10
     SKD_METHOD long long* Process(long long** arContext /* name src: FO4_PDB */); // sub_140486b40
     SKD_METHOD BGSProcedureSitSleepExecState* Construct();           // sub_1404867e0
 };

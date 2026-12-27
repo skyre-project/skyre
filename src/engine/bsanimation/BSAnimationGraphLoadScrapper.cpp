@@ -6,7 +6,7 @@ extern "C" char DAT_141a06338[];
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 
 // sub_140bc97b0  name: BSAnimationGraphLoadScrapper::`scalar deleting destructor'  // src: FO4_PDB (BSAnimationGraphLoadScrapper::`scalar deleting destructor', vtable sim 0.73)
-BSAnimationGraphLoadScrapper* BSAnimationGraphLoadScrapper::DeletingDtor(char flags /* src: GUESS (medium) */) {
+BSAnimationGraphLoadScrapper* BSAnimationGraphLoadScrapper::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140bc97b0);
     *(void**)this = BSAnimationGraphLoadScrapper_vftable;
     if ((flags & 1) != 0)

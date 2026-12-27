@@ -565,7 +565,7 @@ long long TESProduceForm::InitComponent(TESObjectTREE* form /* src: GUESS (mediu
 
 // sub_1401eee40  name: TESProduceForm::~TESProduceForm  // src: COMMONLIB (vtable slot 0x0: ~TESProduceForm() override)
 // sub_1401eee40: BaseFormComponent scalar deleting dtor (vptr store; if (flags&1) free(this, 0x20)); returns this.
-TESProduceForm* TESProduceForm::DeletingDtor(char deleteFlags /* src: GUESS (high) (bit 0 gates the free, scalar deleting dtor convention) */) {
+TESProduceForm* TESProduceForm::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) (bit 0 gates the free, scalar deleting dtor convention) */) {
     SKD_FN(1401eee40);
     *(void**)this = BaseFormComponent_vftable;
     // bit 0 set: the object was heap-allocated, so free its 0x20-byte block

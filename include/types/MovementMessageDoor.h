@@ -42,7 +42,7 @@ struct MovementMessageDoor : public MovementMessage {
     SKD_METHOD void Destruct();                         // sub_141217170
     SKD_METHOD long long Write(void** target /* src: GUESS (medium) */);          // sub_1412171c0
     SKD_METHOD char Read(PathingStreamLoadGame* query /* src: GUESS (low) */);                     // sub_141217250
-    SKD_METHOD MovementMessageDoor* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_1412179a0
+    SKD_METHOD MovementMessageDoor* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1412179a0
 };
 
 static_assert(sizeof(MovementMessageDoor) == 0x18, "MovementMessageDoor layout");

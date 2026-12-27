@@ -35,7 +35,7 @@ struct ExtraReferenceHandle : public BSExtraData {
     uint32_t pad14;                           // 14  std::uint32_t
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD void* DeletingDtor(char deleteFlags /* src: GUESS (medium) */);       // sub_14017d7c0
+    SKD_METHOD void* DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */);       // sub_14017d7c0
 };
 
 static_assert(sizeof(ExtraReferenceHandle) == 0x18, "ExtraReferenceHandle layout");

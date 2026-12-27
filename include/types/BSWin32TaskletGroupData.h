@@ -50,7 +50,7 @@ struct BSWin32TaskletGroupData : public BSTaskletGroupData {
     SKD_METHOD void Destruct();                         // sub_140ec5ad0
     SKD_METHOD void Wait(bool help /* src: GUESS (high) */); // sub_140ec5b30
     SKD_METHOD void ForceProcess(float seconds /* src: GUESS (high) */);            // sub_140ec5ba0
-    SKD_METHOD BSWin32TaskletGroupData* DeletingDtor(unsigned char flags /* src: GUESS (medium) */);       // sub_140ec5c30
+    SKD_METHOD BSWin32TaskletGroupData* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140ec5c30
 };
 
 static_assert(sizeof(BSWin32TaskletGroupData) == 0x50, "BSWin32TaskletGroupData layout");

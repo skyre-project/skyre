@@ -164,7 +164,7 @@ unsigned int CombatMagicCasterArmor::CheckStartCast(long long combatController /
 }
 
 // sub_1408400c0  name: CombatMagicCasterArmor::`scalar deleting destructor'  // src: LE_MAP (??_GCombatMagicCasterArmor@@UAEPAXI@Z, API3 amb_w1 Haiku 5.5 pick c1 (vtable, matcher candidates, single-name LE address; class precision on held-out truth 588/588 with truth among candidates, 625/625 counting CommonLib-vs-LE naming differences))
-CombatMagicCasterArmor* CombatMagicCasterArmor::DeletingDtor(char flags /* src: GUESS (medium) */) {
+CombatMagicCasterArmor* CombatMagicCasterArmor::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1408400c0);
     (*(void**)this) = CombatMagicCaster_vftable;
     // inventoryItem is a refcounted NiPointer; drop our reference

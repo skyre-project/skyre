@@ -43,7 +43,7 @@ struct QueuedPromoteLargeReferencesTask : public QueuedPromoteReferencesTask {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD QueuedPromoteLargeReferencesTask* Construct(TESObjectCELL* src /* src: GUESS (medium) */, int size /* src: GUESS (medium) */);           // sub_1402939f0
-    SKD_METHOD QueuedPromoteLargeReferencesTask* DeletingDtor(char deleteFlag /* src: GUESS (medium) */);       // sub_140293f10
+    SKD_METHOD QueuedPromoteLargeReferencesTask* DeletingDtor(unsigned int deleteFlag /* src: GUESS (medium) */);       // sub_140293f10
     SKD_METHOD long long Finish_140293f50();            // sub_140293f50
     SKD_METHOD char GetDebugString(char* dst /* src: GUESS (high) */, unsigned int cap /* src: GUESS (high) */); // sub_1402940a0
     SKD_METHOD void PostProcess_1402942a0();            // sub_1402942a0

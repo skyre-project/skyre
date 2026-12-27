@@ -113,7 +113,7 @@ struct NiPSysBoxEmitter : public NiPSysVolumeEmitter {
     SKD_METHOD unsigned int CopyMembers(NiPSysBoxEmitter* pkDest /* name src: FO4_PDB */, long long kCloning /* name src: FO4_PDB */); // sub_140fa9280
     static SKD_METHOD NiPSysBoxEmitter* CreateObject(); // sub_140fa94c0
     SKD_METHOD int ComputeVolumeInitialPositionAndVelocity_140fa96e0(float* kEmitterToPSys /* name src: FO4_PDB */, float* kPosition /* name src: FO4_PDB */, float* kVelocity /* name src: FO4_PDB */); // sub_140fa96e0
-    SKD_METHOD NiPSysBoxEmitter* Destruct_140fa9970(char flags); // sub_140fa9970
+    SKD_METHOD NiPSysBoxEmitter* Destruct_140fa9970(unsigned int flags); // sub_140fa9970
     static SKD_METHOD NiPSysBoxEmitter* Create();       // sub_140fa98b0
 };
 

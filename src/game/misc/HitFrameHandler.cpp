@@ -29,7 +29,7 @@ unsigned int HitFrameHandler::executeHandler(unsigned* obj /* src: GUESS (medium
 
 // sub_1407d4150  name: HitFrameHandler::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IHandlerFunctor<Actor,BSFixedStringCI>; the LE vtable of the class has the same number of slots and this function there; 21 of 21 other sourced functions in this slot have the name)
 // sub_1407d4150: IHandlerFunctor<Actor,BSFixedStringCI> scalar deleting dtor (vptr store, optional free of 0x10 bytes)
-HitFrameHandler* HitFrameHandler::DeletingDtor(char deleteFlags /* src: GUESS (high) */) {
+HitFrameHandler* HitFrameHandler::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(1407d4150);
     // Reset the vtable pointer to this functor's base vtable.
     *(char**)this = IHandlerFunctor_Actor_BSFixedStringCI_vftable;

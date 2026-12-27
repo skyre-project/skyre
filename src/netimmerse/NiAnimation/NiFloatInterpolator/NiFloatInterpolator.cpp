@@ -304,7 +304,7 @@ BSGeometry* NiFloatInterpolator::GetSequenceInterpolator(float startTime /* src:
 }
 
 // sub_140f61b30  name: NiFloatInterpolator::~NiFloatInterpolator  // src: COMMONLIB (vtable slot 0x0: ~NiFloatInterpolator() override)
-NiFloatInterpolator* NiFloatInterpolator::DeletingDtor(char deleteFlags /* src: GUESS (medium) */) {
+NiFloatInterpolator* NiFloatInterpolator::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(140f61b30);
     NiFloatData* floatData = this->floatData;
     if (floatData && _InterlockedExchangeAdd((volatile long*)&floatData->_refCount, -1) == 1)

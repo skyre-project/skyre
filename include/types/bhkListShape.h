@@ -128,7 +128,7 @@ struct bhkListShape : public bhkShapeCollection {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD bhkRefObject* Construct(void* initArg /* src: GUESS (low) */);           // sub_141068c80
-    SKD_METHOD bhkListShape* DeletingDtor(char a2);       // sub_141069ad0
+    SKD_METHOD bhkListShape* DeletingDtor(unsigned int a2);       // sub_141069ad0
     SKD_METHOD long long LoadBinary_1410b44e0(NiStream* stream /* src: GUESS (high) */); // sub_1410b44e0
     SKD_METHOD long long RegisterStreamables_1410b4730(NiStream* stream /* src: GUESS (high) */); // sub_1410b4730
     SKD_METHOD long long SaveBinary_1410b47c0(NiStream* stream); // sub_1410b47c0

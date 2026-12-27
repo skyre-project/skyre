@@ -959,7 +959,7 @@ void MistMenu::InitCamera(char* a2) {
 
 // sub_140966be0  name: MistMenu::~MistMenu  // src: COMMONLIB (vtable slot 0x0: ~MistMenu() override)
 // sub_140966be0: calls sub_140964980(a1); if (a2&1) { if !(a2&4) vcall[+0x60] on global, else sub_141177a80(a1,0x140) }; returns a1.
-MistMenu* MistMenu::DeletingDtor(char flags /* src: GUESS (medium) */) {
+MistMenu* MistMenu::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140966be0);
     try {
         this->Destruct();

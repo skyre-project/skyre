@@ -33,7 +33,7 @@ struct NiStream__BackgroundLoadProcedure : public NiThreadProcedure {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD int ThreadProc();                        // sub_140ee4720
-    SKD_METHOD NiStream__BackgroundLoadProcedure* Destruct_140ee9510(char flag /* src: GUESS (medium) */); // sub_140ee9510
+    SKD_METHOD NiStream__BackgroundLoadProcedure* Destruct_140ee9510(unsigned int flag /* src: GUESS (medium) */); // sub_140ee9510
 };
 
 static_assert(sizeof(NiStream__BackgroundLoadProcedure) == 0x10, "NiStream__BackgroundLoadProcedure layout");

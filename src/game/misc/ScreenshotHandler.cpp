@@ -23,7 +23,7 @@ struct TagScope {
 
 // sub_140960c80  name: ScreenshotHandler::~ScreenshotHandler  // src: COMMONLIB (vtable slot 0x0: ~ScreenshotHandler() override)
 // MenuEventHandler scalar deleting destructor: set vptr; if (flags & 1) sized-delete(this, 0x18); return this.
-ScreenshotHandler* ScreenshotHandler::DeletingDtor(char flags /* src: GUESS (high) */) {
+ScreenshotHandler* ScreenshotHandler::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(140960c80);
     *(char**)this = MenuEventHandler_vftable;
     // bit 0 of flags selects the sized delete (deleting-destructor variant)

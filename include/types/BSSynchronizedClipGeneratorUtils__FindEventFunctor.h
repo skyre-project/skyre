@@ -25,7 +25,7 @@ struct BSSynchronizedClipGeneratorUtils__FindEventFunctor {
     // flat union member was: const BSSynchronizedClipGeneratorUtils__FindEventFunctor_vtbl* vtbl; // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BSSynchronizedClipGeneratorUtils__FindEventFunctor* DeletingDtor(char flags /* src: GUESS (medium) */); // sub_140bbcfe0
+    SKD_METHOD BSSynchronizedClipGeneratorUtils__FindEventFunctor* DeletingDtor(unsigned int flags /* src: GUESS (medium) */); // sub_140bbcfe0
 };
 
 static_assert(sizeof(BSSynchronizedClipGeneratorUtils__FindEventFunctor) == 0x8, "BSSynchronizedClipGeneratorUtils__FindEventFunctor layout");

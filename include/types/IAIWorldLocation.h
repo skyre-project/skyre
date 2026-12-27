@@ -68,7 +68,7 @@ struct IAIWorldLocation {
     // flat union member was: const IAIWorldLocation_vtbl* vtbl;            // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD IAIWorldLocation* DeletingDtor(char flags /* src: GUESS (high) */);       // sub_140449780
+    SKD_METHOD IAIWorldLocation* DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_140449780
     SKD_METHOD void DispatchKeyedHandler();             // sub_140450980
 };
 
