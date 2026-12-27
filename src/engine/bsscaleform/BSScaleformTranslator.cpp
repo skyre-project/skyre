@@ -98,7 +98,7 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 extern "C" void* vtbl_141a9aa10[];
 extern "C" void* vtbl_141a9a998[];
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 struct BSStringPool__Entry;
 extern "C" void GRefCountImplCore_dtor_f3100(void** guard /* src: GUESS (low) */);  // 140cf3100
 extern "C" __int64 BSFixedStringW_dtor(BSStringPool__Entry* entry);  // 140eb1a70

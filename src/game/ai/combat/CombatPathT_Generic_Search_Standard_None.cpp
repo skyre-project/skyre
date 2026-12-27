@@ -76,7 +76,7 @@ extern "C" void CombatPath_Stop(CombatPath* self);  // 1408d91d0
 extern "C" void CombatPath_dtor_d8c20(unsigned long long* p1, void* p2, void* p3, void* p4);  // 1408d8c20
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" char* PathingStreamLoadGame_ctor(char* a, char* b);  // 1407abae0
 extern "C" void PathingStreamLoadGame_dtor(void** a);  // 1407abb00

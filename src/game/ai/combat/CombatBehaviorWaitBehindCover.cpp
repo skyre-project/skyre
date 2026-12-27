@@ -103,7 +103,7 @@ extern "C" float DAT_1419675c0;
 extern "C" float DAT_1420a2698;
 extern "C" float DAT_14324430c;
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" __declspec(thread) char* unk_tls6a0;
 namespace {
 

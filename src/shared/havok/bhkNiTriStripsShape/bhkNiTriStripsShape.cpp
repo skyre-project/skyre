@@ -198,7 +198,7 @@ extern "C" void* bhkShapeCollection_dtor_c9b50(bhkShape* self);  // 1410c9b50
 extern "C" char DAT_141a84be8[];
 extern "C" int DAT_1433379a8;
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" char vtbl_141826ec8[];
 extern "C" char vtbl_141a7faf0[];
 extern "C" char vtbl_141a84be8[];

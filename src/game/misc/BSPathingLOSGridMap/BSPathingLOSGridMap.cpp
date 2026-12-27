@@ -85,7 +85,7 @@ extern "C" void BSTArrayHeapAllocator_dtor(void*);  // 140ce0f30
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 extern "C" void* vtbl_141ac1de8[];
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 namespace {
 
 struct SubArr {

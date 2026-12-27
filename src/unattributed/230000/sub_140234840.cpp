@@ -35,7 +35,7 @@ extern "C" void BSScrapArrayAllocator_Deallocate(ScrapArray* arr);  // 140ce11f0
 extern "C" void* vtbl_1417e1408;
 extern "C" void* vtbl_1417efb40;
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 
 namespace {
 

@@ -16,7 +16,7 @@ extern "C" void NiExtraData_CopyMembers(char* src, char* dst, NiCloningProcess* 
 extern "C" void* NiExtraData_ctor_f9a70(void** self);  // 140ef9a70
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" char vtbl_141a4f670[];
 namespace {
 struct TagScope {

@@ -36,7 +36,7 @@ struct Struct_1416049c0_list {
 static_assert(sizeof(Struct_1416049c0_list) == 0x18, "Struct_1416049c0_list layout");
 }
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" char* DAT_14369acb8;
 extern "C" char DAT_141b59938[];
 extern "C" char DAT_141b5c690[];

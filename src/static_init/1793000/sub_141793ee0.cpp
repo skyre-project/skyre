@@ -3,7 +3,7 @@
 #include "global_names.h"  // global names
 struct Opaque_141793ee0_p;
 extern "C" void* DAT_14322ff30;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
 
 // Releases the global MM-allocated pointer (lazy-init MM singleton guard, then free and clear).

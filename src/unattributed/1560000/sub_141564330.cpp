@@ -36,7 +36,7 @@ static_assert(sizeof(Struct_141564330_self) == 0x28, "Struct_141564330_self layo
 }
 
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 
 // MemoryManager::Deallocate
 extern "C" void EmptyFunction_643f0();  // 1415643f0

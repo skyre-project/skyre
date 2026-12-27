@@ -11,7 +11,7 @@ struct NiBSplineInterpolator;
 struct NiCloningProcess;
 extern "C" void* NiBSplineInterpolator_CopyMembers(NiBSplineInterpolator*, NiBSplineInterpolator*, NiCloningProcess*);  // 140f97450
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
 struct MemoryManager;
 extern "C" char DAT_141a57880[];

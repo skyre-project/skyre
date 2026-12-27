@@ -29,7 +29,7 @@ extern "C" bool BSPlatform_ContentId_IsSet_AndRelease(void* rec);  // 14125b1d0
 
 extern "C" char vtbl_1418f3850[];
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 
 namespace {
 struct ArrBase {

@@ -44,7 +44,7 @@ extern "C" char DAT_1418e9d20[];
 extern "C" void* DAT_1431df418;
 extern "C" char DAT_1420b3bd0[];
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" char* BSTArrayBase_ctor(void* a);  // 140ce0970
 extern "C" char* BSTArrayHeapAllocator_ctor(void* a);  // 140ce0cb0
 extern "C" unsigned int BSTArray_CachedRaycastData_BSTArrayHeapAllocator_SetSize(void* arr, unsigned int want);  // 14054c6f0

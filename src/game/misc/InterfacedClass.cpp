@@ -9,7 +9,7 @@ struct Opaque_14019b100_allocBlock;
 extern "C" char DAT_1417eee90[];
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 extern "C" char DAT_1418f2d48[];
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" long long SynchronizedQueue_Reset_9ec00(void* self, bool flag);  // 14059ec00
 

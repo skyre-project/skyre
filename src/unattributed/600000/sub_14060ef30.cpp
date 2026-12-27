@@ -33,7 +33,7 @@ static_assert(sizeof(Struct_14060ef30_job) == 0x18, "Struct_14060ef30_job layout
 }
 
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" void EmptyFunction_0d700();  // a code address (was DAT_14060d700, a zero data stub)
 extern "C" void EmptyFunction_0d710();  // a code address (was DAT_14060d710, a zero data stub)
 extern "C" void EmptyFunction_0d720();  // a code address (was DAT_14060d720, a zero data stub)

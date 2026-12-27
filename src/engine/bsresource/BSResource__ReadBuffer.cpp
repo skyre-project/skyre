@@ -18,7 +18,7 @@ struct Struct_140edb870_cached {
 static_assert(sizeof(Struct_140edb870_cached) == 0x10, "Struct_140edb870_cached layout");
 }
 extern "C" char* DAT_14331c418;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId(void);
 namespace {

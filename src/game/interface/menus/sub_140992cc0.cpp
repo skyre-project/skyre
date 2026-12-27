@@ -36,7 +36,7 @@ static_assert(sizeof(Struct_140992cc0_sentinel) == 0x10, "Struct_140992cc0_senti
 }
 
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 
 extern "C" void sub_140992cc0(Struct_140992cc0_list_head* list_head /* src: GUESS (medium) */) {
     Struct_140992cc0_sentinel* sentinel = (Struct_140992cc0_sentinel*)list_head->unk00;  // src: GUESS (medium)

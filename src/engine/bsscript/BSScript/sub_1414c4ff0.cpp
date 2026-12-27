@@ -27,7 +27,7 @@ struct Struct_1414c4ff0_self {
 static_assert(sizeof(Struct_1414c4ff0_self) == 0x28, "Struct_1414c4ff0_self layout");
 }
 extern "C" void BSScript_Object_ReleaseHeld(void* pp) noexcept;  // 140383b70
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
 
 extern "C" void sub_1414c4ff0(Struct_1414c4ff0_self* self /* src: GUESS (high) */, void (*callback)(char*, void**) /* src: GUESS (medium) */, bool releaseBlock /* src: GUESS (medium) */) {

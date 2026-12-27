@@ -111,7 +111,7 @@ extern "C" ShadowSceneNode* ShadowSceneNode_ctor(void* self, int a, int b, int c
 extern "C" unsigned long long BSShaderManager_SetShadowSceneNode(void* a, void* obj);  // 1414ec000
 extern "C" NiNode* NiNode_Ctor(NiNode* self, unsigned short arg);  // 140ee1940
 extern "C" char unk_14369a810[];
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" char DAT_141914600[];
 extern "C" float DAT_1420d6b88;
 extern "C" float DAT_1420bbe30;

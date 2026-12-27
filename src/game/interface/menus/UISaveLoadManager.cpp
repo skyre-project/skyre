@@ -60,7 +60,7 @@ extern "C" unsigned char GFxMovieView_CreateString(GFxMovieView* a1, void* a2, c
 extern "C" long long BSScaleformExternalTexture_SetTexture(volatile long** a1, volatile long* a2);
 extern "C" int DAT_141908e30;
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 namespace {
 
 struct RefObj {

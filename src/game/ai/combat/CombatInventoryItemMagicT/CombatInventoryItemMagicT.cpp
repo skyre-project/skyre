@@ -671,7 +671,7 @@ CombatInventoryItemMagicT* CombatInventoryItemMagicT::DeletingDtor_CombatInvento
 void* CombatInventoryItemMagicT::CreateCaster_CombatInventoryItemScroll_CombatMagicCasterParalyze() {
     SKD_FN(14083d270);
     try {
-        // one-time MemoryManager init, guarded by (*(volatile int*)&DAT_14369ac98) == 2
+        // one-time MemoryManager init, guarded by DAT_14369ac98 == 2
         if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
         CombatMagicCasterParalyze* object = (CombatMagicCasterParalyze*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);  // src: GUESS (medium)
@@ -1440,7 +1440,7 @@ bool CombatInventoryItemMagicT::CheckShouldEquip_CombatInventoryItemScroll_Comba
 long long CombatInventoryItemMagicT::CreateCaster_CombatInventoryItemPotion_CombatMagicCasterArmor() {
     SKD_FN(140840440);
     try {
-        // Run the MM init once; the flag at (*(volatile int*)&DAT_14369ac98) == 2 means already initialised.
+        // Run the MM init once; the flag at DAT_14369ac98 == 2 means already initialised.
         if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
         CombatMagicCasterArmor* block = (CombatMagicCasterArmor*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);  // src: GUESS (medium)
@@ -2127,7 +2127,7 @@ bool CombatInventoryItemMagicT::CheckShouldEquip_CombatInventoryItemStaff_Combat
 void* CombatInventoryItemMagicT::CreateCaster_CombatInventoryItemShout_CombatMagicCasterInvisibility() {
     SKD_FN(140842630);
     try {
-        // MemoryManager one-time this, guarded by (*(volatile int*)&DAT_14369ac98) == 2
+        // MemoryManager one-time this, guarded by DAT_14369ac98 == 2
         if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
         Struct_14084c990* block = (Struct_14084c990*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);  // src: GUESS (medium)
@@ -2385,7 +2385,7 @@ long long CombatInventoryItemMagicT::CreateCaster_CombatInventoryItemStaff_Comba
 void* CombatInventoryItemMagicT::Clone_CombatInventoryItemStaff_CombatMagicCasterLight() {
     SKD_FN(1408431c0);
     try {
-        // one-time init of the memory manager, gated on the (*(volatile int*)&DAT_14369ac98) state word
+        // one-time init of the memory manager, gated on the DAT_14369ac98 state word
         if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
         Struct_14083d060_item* obj = (Struct_14083d060_item*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x50, 0, 0);  // this: GUESS (medium)

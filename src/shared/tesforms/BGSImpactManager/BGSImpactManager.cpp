@@ -243,7 +243,7 @@ extern "C" void MemoryManager_OneTimeInit(MemoryManager* self, volatile int* onc
 extern "C" char PlayCollisionSound(BGSMaterialType* a, BGSMaterialType* b, void* c);  // 1406441d0
 extern "C" int DAT_143275610;
 extern "C" unsigned int DAT_1420b56f8;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" char PlayOneShot(void*, void*, long long, long long, unsigned char);  // 140644270
 extern "C" char BGSImpactManager_SoundHandlePool_PlayInstance(long long, void*, long long, long long);  // 140641920

@@ -315,7 +315,7 @@ struct Struct_1408c58f0_node {
 static_assert(sizeof(Struct_1408c58f0_node) == 0x8, "Struct_1408c58f0_node layout");
 }
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" char DAT_14195b0a8[];
 extern "C" CombatBehaviorTreeNode* CombatBehaviorTreeNode_ctor(CombatBehaviorTreeNode* node /* src: GUESS (low) */);  // 1408752f0
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250

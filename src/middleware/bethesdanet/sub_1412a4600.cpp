@@ -30,7 +30,7 @@ extern "C" char vtbl_141ad7ed8[];
 extern "C" char vtbl_141ad8900[];
 extern "C" void* DAT_1433516e0;
 extern "C" char DAT_14369a810[];
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 
 namespace {
 

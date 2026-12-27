@@ -87,7 +87,7 @@ extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 typedef uint64_t u64;
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" void QuickSortFloatArray(void* arr, void* cmp, unsigned lo, unsigned hi);  // 140326aa0
 extern "C" bool BGSMusicTrack_IsConditionChunk(char* a, char* b);  // 140326de0
 extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0

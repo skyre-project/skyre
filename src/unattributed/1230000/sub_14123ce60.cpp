@@ -17,7 +17,7 @@ static_assert(sizeof(Struct_14123ce60_self) == 0x20, "Struct_14123ce60_self layo
 }
 typedef unsigned long long u64;
 struct ScrapArray;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
 extern "C" void BSScrapArrayAllocator_Deallocate(void* arr);  // 140ce11f0

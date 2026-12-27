@@ -27,7 +27,7 @@ extern "C" char* DAT_1431e0138;
 extern "C" int DAT_143204de0;
 extern "C" void* DAT_143210df0;
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 
 namespace {
 

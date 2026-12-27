@@ -42,7 +42,7 @@ static_assert(sizeof(Struct_1407daed0_self) == 0x28, "Struct_1407daed0_self layo
 extern "C" void EmptyFunction_db340();  // 1407db340
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 
 extern "C" void sub_1407daed0(Struct_1407daed0_self* self /* src: GUESS (medium) */) {
     Struct_1407daed0_entry* entry = (Struct_1407daed0_entry*)self->unk20;  // src: GUESS (medium) first 0x18-byte entry of the array

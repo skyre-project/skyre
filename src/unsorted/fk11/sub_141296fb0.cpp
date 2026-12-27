@@ -39,7 +39,7 @@ extern "C" char* DAT_1431e0138;
 extern "C" uint64_t DAT_143356368;
 extern "C" void (*DAT_143356370)(void*);
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" char DAT_141b58020[];
 extern "C" void* vtbl_141ad4858[];
 extern "C" void* vtbl_141ad4a38[];

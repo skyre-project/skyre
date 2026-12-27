@@ -94,7 +94,7 @@ static_assert(sizeof(Struct_1411dd7d0_grid) == 0x30, "Struct_1411dd7d0_grid layo
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
 extern "C" char* sub_1411de870(char* a1);
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 namespace {
 
 struct GridCell {

@@ -280,7 +280,7 @@ extern "C" float DAT_1420a0f40;
 extern "C" Pathing* DAT_1431df208;
 extern "C" float DAT_14324430c;
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 namespace {
 
 struct HandleGuard {

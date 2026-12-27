@@ -18,7 +18,7 @@ extern "C" void* DAT_1432049c0;
 extern "C" const char*** DAT_143210e40;
 extern "C" const char*** DAT_143210e48;
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 
 namespace {
 struct BSStr {

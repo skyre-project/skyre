@@ -11,7 +11,7 @@ struct MemoryManager;
 struct NiOBBNode;
 extern "C" void* vtbl_141a50d48[];
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" float DAT_14331c458;
 extern "C" float DAT_14331c45c;
 extern "C" float DAT_14331c460;

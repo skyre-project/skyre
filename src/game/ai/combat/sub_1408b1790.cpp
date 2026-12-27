@@ -36,7 +36,7 @@ extern "C" void CombatBehaviorThread_SetCurrentNode(void* a, void* b);  // 14087
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" long long CombatBehaviorThread_Load(BGSLoadGameBuffer* a, long long b);  // 1408734d0
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" unsigned DAT_14369a278;
 
 extern "C" long long sub_1408b1790(Struct_1408b1790_self* self /* src: GUESS (medium) */, BGSLoadGameBuffer* stream /* src: GUESS (medium) */) {

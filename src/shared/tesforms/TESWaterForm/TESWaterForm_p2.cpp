@@ -8,7 +8,7 @@
 #include <windows.h>
 #include "types/BSWaterShaderMaterial.h"
 extern "C" long long BSFixedString_length(char* const* self);  // 140eb1380
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" void TESForm_SetTemporary(char* self);  // 1401e6260
 #include <stdint.h>

@@ -22,7 +22,7 @@ static_assert(sizeof(Struct_1405b78e0_entry) == 0x10, "Struct_1405b78e0_entry la
 // sub_1405b78e0: when mode==1, build mod-manager record (slot table fill, category callback holder, refcounted swap).
 struct BSStr;
 struct IAllocatorFunctor;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" void* DAT_1420ae930;
 extern "C" char DAT_1420b46e8[];

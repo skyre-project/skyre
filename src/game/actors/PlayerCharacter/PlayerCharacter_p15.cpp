@@ -52,7 +52,7 @@ extern "C" unsigned int DAT_14219e55c;
 extern "C" char* DAT_1431a5720;
 extern "C" PlayerCharacter* DAT_143230778;
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" unsigned* CreateRefHandle(unsigned* param_1, TESObjectREFR* param_2);  // 14017e640
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(unsigned* handle, char** out);  // 14017ed00
 extern "C" void sub_1401e6230(TESObjectREFR* self, bool a2);

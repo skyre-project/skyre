@@ -27,7 +27,7 @@ struct MemoryManager;
 extern "C" void* BSPathingLocation_ctor_b6600(void* self, const void* a2);
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 
 extern "C" Struct_1411b6600* sub_141203d20(Struct_1411b6600* self /* src: GUESS (high) */, Struct_1411b6f20* arLocation /* name src: FO4_PDB */, Struct_1412040c0* aspDoor /* name src: FO4_PDB */, unsigned int* arTangent /* name src: FO4_PDB */) {
     BSPathingLocation_ctor_b6600(self, arLocation);

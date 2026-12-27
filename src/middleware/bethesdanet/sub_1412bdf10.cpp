@@ -66,7 +66,7 @@ extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunc
 extern "C" void* std_Ref_count_obj_BSPlatform_BNet_ContentQuery_ctor(void* mm, void* a, void* b, void* c, void* d);  // 1412c1750
 extern "C" void* BSPlatform_StartPagedAuthoredQuery(void* a, void* b);  // 14132b1a0
 extern "C" char DAT_14369a810[];
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" char DAT_141ade730[];
 extern "C" char DAT_141ade9b0[];
 extern "C" char DAT_1417e16e8[];

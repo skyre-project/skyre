@@ -81,7 +81,7 @@ struct Struct_140f7d930_map {
 static_assert(sizeof(Struct_140f7d930_map) == 0x28, "Struct_140f7d930_map layout");
 }
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" char DAT_141a59870[];
 extern "C" char DAT_141a59770[];

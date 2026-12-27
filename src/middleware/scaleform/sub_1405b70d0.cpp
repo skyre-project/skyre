@@ -33,7 +33,7 @@ extern "C" unsigned DAT_1432111b8;
 extern "C" char str_1418f4a00[];
 extern "C" char vtbl_1418f49f0[];
 extern "C" char DAT_14369a810[];
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" const char* DAT_1420ae858;
 extern "C" void* DAT_1420abca8;
 extern "C" void* DAT_1420abc90;

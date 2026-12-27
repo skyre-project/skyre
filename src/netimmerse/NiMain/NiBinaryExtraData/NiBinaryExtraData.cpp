@@ -21,7 +21,7 @@ struct Opaque_140f0f830_buf;
 struct Opaque_140f0f950_buffer;
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" char vtbl_141a4cc80[];
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" long long crt_NiMalloc(long long id);  // 140eac790

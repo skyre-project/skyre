@@ -40,7 +40,7 @@ extern "C" char ContentIdVector_GetAt(void* self, unsigned int idx, void* out); 
 extern "C" void sub_140598e00();
 extern "C" void BSPlatform_NotifyCreationsAllDownloaded(long long);  // 14059b480
 extern "C" char* DAT_143210eb8;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" char DAT_141b58020[];
 

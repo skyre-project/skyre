@@ -32,7 +32,7 @@ extern "C" char vtbl_141ad47d8[];
 extern "C" char vtbl_141ad4928[];
 extern "C" char vtbl_141ae0520[];
 extern "C" char DAT_14369a810[];
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 
 namespace {
 struct BNetCallResult {

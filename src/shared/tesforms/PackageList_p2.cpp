@@ -13,7 +13,7 @@ extern "C" void sub_1404a30c0(long long* a1, long long* a2, long long (*a3)(long
 extern "C" void sub_1404a31a0(void* a, void* b, unsigned long long c, unsigned long long d);
 extern "C" void BSSimpleList_RemoveAll_a32a0(void* a, unsigned long long b, unsigned long long c);
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 namespace {
 struct Node {
     unsigned long long key;

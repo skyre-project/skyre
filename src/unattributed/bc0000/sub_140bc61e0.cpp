@@ -36,7 +36,7 @@ static_assert(sizeof(Struct_140bc61e0_self) == 0x28, "Struct_140bc61e0_self layo
 extern "C" void BSTScatterTableKernel_NoOpFunctor_c8600();  // 140bc8600
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 
 extern "C" void sub_140bc61e0(Struct_140bc61e0_self* self /* src: GUESS (medium) */) {
     try {

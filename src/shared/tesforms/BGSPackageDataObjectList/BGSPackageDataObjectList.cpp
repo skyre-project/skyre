@@ -100,7 +100,7 @@ extern "C" bool TESFile_NextChunk(TESFile* self);  // 1401cdc60
 extern "C" bool TESFile_ReadData(char* s, void* dst, unsigned n);  // 1401cdd10
 extern "C" unsigned long long* BSFixedString_write(unsigned long long* self, const char* str);  // 140eb1120
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" char DAT_141b58020[];
 extern "C" int FormatString_27190(void* a, const char* fmt, ...);  // 140127190
 extern "C" void* BSString_Append_497e0(void* str, const char* s);  // 1401497e0

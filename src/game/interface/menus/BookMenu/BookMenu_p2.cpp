@@ -60,7 +60,7 @@ extern "C" unsigned short DAT_143255c60;
 extern "C" unsigned short DAT_143255c62;
 extern "C" char* DAT_143255c68;
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 namespace {
 
 struct RefObj {

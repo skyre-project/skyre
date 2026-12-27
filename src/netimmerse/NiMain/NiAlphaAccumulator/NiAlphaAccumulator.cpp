@@ -23,7 +23,7 @@ static_assert(sizeof(Struct_140f0f370_self) == 0x58, "Struct_140f0f370_self layo
 }
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" char vtbl_141a4c860[];
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" long long NiBackToFrontAccumulator_CopyMembers(void* aw1, void* aw2, void* aw3);  // 140f1e630

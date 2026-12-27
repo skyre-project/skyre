@@ -36,7 +36,7 @@ extern "C" __int64 SideBar_MoveToPrevEnabledItem(__int64 a1);  // 1415fbe70
 extern "C" void sub_1415e7b50(void* self, unsigned long long size);
 
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" void* DAT_14369aea8;
 
 extern "C" char vtbl_141b59880[];

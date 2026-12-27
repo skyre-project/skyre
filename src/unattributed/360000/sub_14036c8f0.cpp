@@ -17,7 +17,7 @@ extern "C" void TESNPC_ExportChargenData(const char* str);  // 1403c6bd0
 extern "C" char DAT_14183f2cc[];
 extern "C" char DAT_141b58020;
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 
 namespace {
 struct BSString {

@@ -76,7 +76,7 @@ extern "C" bool SkyrimScript_ConvertPropertyFunctor_ConvertSimpleValueToVar(Prop
 extern "C" void BSTScatterTable_Insert_bf8f0(void* a1, void** a2, Variant* a3, void* a4);  // 1409bf8f0
 
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 
 namespace {

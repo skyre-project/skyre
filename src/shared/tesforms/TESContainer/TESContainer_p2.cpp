@@ -21,7 +21,7 @@ static_assert(sizeof(Struct_1401e1070_self) == 0x18, "Struct_1401e1070_self layo
 }
 extern "C" MemoryManager DAT_14369a810;
 struct MemoryManager;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
 
 // sub_1401e1070  name: TESContainer::AddToHead  // src: FO4_PDB (?AddToHead@TESContainer@@IEAAXPEAVContainerObject@@@Z, matched within its source file (tools: small pool), confidence: medium: score 14.4, gap 5.7)

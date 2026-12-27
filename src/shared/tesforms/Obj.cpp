@@ -5,7 +5,7 @@
 #include <stdint.h>
 #include "global_names.h"  // global names
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" void sub_1403e2a50(void* self);
 extern "C" void BSFixedString_Release(void* str);
 extern "C" void operator_delete_sized(void* p, unsigned long long sz) noexcept;

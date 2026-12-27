@@ -56,7 +56,7 @@ struct Struct_1401f8fe0_node {
 static_assert(sizeof(Struct_1401f8fe0_node) == 0x18, "Struct_1401f8fe0_node layout");
 }
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct MemoryManager;

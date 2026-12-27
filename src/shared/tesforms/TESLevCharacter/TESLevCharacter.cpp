@@ -37,7 +37,7 @@ extern "C" void TESBoundObject_dtor_79110(void** a);  // 140279110
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" char* DAT_1431a5480;
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" char* ContainerItemExtra_ctor(char* a);  // 140155d10
 extern "C" bool ContainerItemExtra_Load(char* a1, TESFile* a2);  // 140155d30
 extern "C" void TESForm_LoadForm(char* a, char* b);  // 1401e6900

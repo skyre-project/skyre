@@ -44,7 +44,7 @@ extern "C" void BSSaveDataSystemUtility_Entry_ParseFileName(void* a, void* b);  
 extern "C" void* vtbl_141985150[];
 extern "C" char* DAT_143223e60;
 extern "C" char DAT_14369a810[];
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 
 namespace {
 

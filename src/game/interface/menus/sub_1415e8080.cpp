@@ -83,7 +83,7 @@ extern "C" void sub_141607770(char* self, float x, float y, float z, long long u
 extern "C" void UIListMenu_SetSelectedIndex(char* self, int a);  // 141607460
 extern "C" void std_function_assign_2d340(void* dst, void* src);  // 14012d340: copy callback
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" char* DAT_14369aea8;
 extern "C" char DAT_141b5acd8[];
 extern "C" char DAT_141b59900[];

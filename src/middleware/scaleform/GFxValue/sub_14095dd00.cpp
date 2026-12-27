@@ -17,7 +17,7 @@ extern "C" void* vtbl_14197b778[];
 extern "C" void* DAT_1420abcc0;
 extern "C" struct MessageBoxData* DAT_143258218;
 extern "C" char DAT_14369a810[];
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 
 namespace {
 

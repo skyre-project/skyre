@@ -124,7 +124,7 @@ extern "C" BSStr DAT_143259cb0;
 extern "C" int DAT_143259cc0;
 extern "C" unsigned int _tls_index;
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 
 extern "C" char sub_140a19850(VObj* a1, unsigned int a2, BGSScene* a3, float a4, float a5, float a6, float a7, float a8, float a9, float a10, float a11, float a12) {
     Guard ehGuard;

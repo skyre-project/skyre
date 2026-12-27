@@ -76,7 +76,7 @@ extern "C" BSTArr DAT_14322ffd8;
 extern "C" BSTArr DAT_14322fff0;
 extern "C" Main* DAT_143230530;
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 namespace {
 struct BSStringGuard {
     BSStr s;

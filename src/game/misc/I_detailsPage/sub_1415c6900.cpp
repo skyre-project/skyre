@@ -101,7 +101,7 @@ extern char vtbl_141b59938[];
 extern __m128i DAT_141b5c0d0;
 extern __m128 DAT_141b5c690;
 extern MemoryManager DAT_14369a810;
-extern volatile int DAT_14369ac98;
+extern int DAT_14369ac98;
 extern char* DAT_14369acb8;
 extern unsigned long long DAT_14369acd8;
 extern unsigned long long DAT_14369aea0;

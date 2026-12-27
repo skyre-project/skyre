@@ -69,7 +69,7 @@ extern "C" char* CombatPathRequestFlight_ctor(void* a);
 extern "C" void CombatPath_BuildRequest(void* param_1, void* param_2, void* param_3, void* param_4);
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" char DAT_141969b38[];
 extern "C" char DAT_141969ba8[];
 extern "C" char DAT_14196a028[];

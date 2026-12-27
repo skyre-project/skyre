@@ -88,7 +88,7 @@ extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
 extern "C" void operator_delete_sized(void* p, unsigned long long size) noexcept;  // 1415a743c
 
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" char DAT_142077c88[];
 extern "C" char vtbl_1417e16e8[];
 

@@ -30,7 +30,7 @@ struct Opaque_1403f37e0_table;
 
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 
 extern "C" __int64 sub_1403f37e0(clib::BSTScatterTableBody* container /* src: GUESS (low) */, void (*destroyEntry)(char*, char*) /* src: GUESS (low) */, bool clearTable /* src: GUESS (medium) */) {
     char* entries = (char*)container->entries;  // src: GUESS (medium) table base at +0x20

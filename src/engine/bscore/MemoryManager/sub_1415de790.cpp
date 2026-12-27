@@ -21,7 +21,7 @@ extern "C" int stbi_parse_png_file(void* z, int scan, int req_comp);  // 1415d60
 extern "C" int sub_1415d8370(void* s);
 extern "C" int sub_1415d9950(void* self);
 extern "C" long long sub_1415d99d0(void*, void*, void*, void*);
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
 
 // Probe-dispatch: tail-call path, or decode via sub_1415d6020 and release three slots.

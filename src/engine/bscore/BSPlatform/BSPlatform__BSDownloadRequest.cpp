@@ -18,7 +18,7 @@ static_assert(sizeof(Struct_1412b27b0_this) == 0xC0, "Struct_1412b27b0_this layo
 struct Opaque_1412b27b0_block;
 extern "C" char DAT_141ad9298[];
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" void FreeBlockAndNull(void* pp);  // 14010d6a0
 extern "C" __int64 BSPlatform_BSAsyncRequestBase_dtor_b35d0(void* self);  // 1412b35d0
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c

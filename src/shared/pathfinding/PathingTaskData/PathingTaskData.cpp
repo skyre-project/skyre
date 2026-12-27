@@ -401,7 +401,7 @@ struct PathingTaskData_1411f41b0 : BaseTask {
 
 }
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" char* DAT_1431ec8d8;
 extern "C" char** sub_1404d45c0(void);
 extern "C" void BSRecursiveLock_Lock(unsigned* lock, unsigned spins);  // 1401b4d80

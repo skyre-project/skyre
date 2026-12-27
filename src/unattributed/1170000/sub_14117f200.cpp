@@ -15,7 +15,7 @@ static_assert(sizeof(Struct_14117f200_slot) == 0x8, "Struct_14117f200_slot layou
 struct Opaque_14117f200_ptr;
 
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 
 extern "C" void sub_14117f200(Struct_14117f200_slot* slot /* src: GUESS (medium) */) {
     try {

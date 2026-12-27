@@ -42,7 +42,7 @@ extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
 typedef unsigned long long u64;
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" long long TESFile_ReadUInt32_46260(TESFile* file, unsigned* out);  // 140146260
 extern "C" void sub_1401e12f0(void* a, TESFile* b);
 extern "C" void TESForm_LoadForm(char* a, char* b);  // 1401e6900

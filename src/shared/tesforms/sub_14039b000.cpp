@@ -24,7 +24,7 @@ static_assert(sizeof(Struct_14039b000_self) == 0x20, "Struct_14039b000_self layo
 extern "C" void sub_1403e2a50(void* p);
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 
 extern "C" void sub_14039b000(Struct_14039b000_self* self /* src: GUESS (medium) */) {
     Opaque_14039b000_entryArray* entryArray = (Opaque_14039b000_entryArray*)self->unk10;  // src: GUESS (medium)

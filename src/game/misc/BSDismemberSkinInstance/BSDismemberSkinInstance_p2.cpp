@@ -23,7 +23,7 @@ static_assert(sizeof(Struct_140ef5eb0_partitions_el) == 0x4, "Struct_140ef5eb0_p
 }
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 
 // sub_140ef5eb0  name: BSDismemberSkinInstance::CopyPartitionState  // src: GUESS (confidence: medium) (copies +0x88/+0x90/+0x98 fields, reallocates 4-byte-stride table)
 // Copies object state at +0x88/+0x90/+0x98 from self to dst, reallocating and copying a 4-byte-stride table.

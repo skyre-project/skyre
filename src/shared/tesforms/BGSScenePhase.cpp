@@ -61,7 +61,7 @@ struct TESCondition;
 extern "C" bool TESCondition_IsTrue_a6e70(TESCondition* self, ConditionEvalContext* p);
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
 extern "C" PlayerCharacter* DAT_143230778;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" char DAT_141859b68[];
 namespace {

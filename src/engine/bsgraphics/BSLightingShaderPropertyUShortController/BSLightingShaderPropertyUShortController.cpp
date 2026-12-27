@@ -41,7 +41,7 @@ extern "C" char DAT_141b4d098[];
 extern "C" char DAT_1433d49d8[];
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" char vtbl_141b4d098[];
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void NiFloatInterpController_CopyMembers(__int64 aw1, __int64 aw2, __int64 aw3);  // 140f97ed0

@@ -2,7 +2,7 @@
 // sub_141294680: conditional MM-freeing teardown of a 0x40-byte object; returns this.
 #include "types/MemoryManager.h"
 #include "global_names.h"  // global names
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" char DAT_14369a810[];
 extern "C" void FreeBlockAndNull(void** pp);  // 14010d6a0
 extern "C" void operator_delete_sized();  // 1415a743c

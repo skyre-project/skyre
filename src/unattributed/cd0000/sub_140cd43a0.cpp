@@ -21,7 +21,7 @@ static_assert(sizeof(Struct_140cd43a0_owner) == 0x8, "Struct_140cd43a0_owner lay
 }
 
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 
 struct ListNode {
     ListNode* next;

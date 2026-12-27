@@ -26,7 +26,7 @@ static_assert(sizeof(Struct_14058c8b0_allocRaw) == 0x48, "Struct_14058c8b0_alloc
 struct BSStr;
 extern "C" char DAT_141b58020[];
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" long long DAT_143210e88;
 extern "C" long long* std_string_assign_0d1b0(void* self, const void* src, unsigned long long n);  // 14010d1b0
 extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int reserve);  // 14010d710

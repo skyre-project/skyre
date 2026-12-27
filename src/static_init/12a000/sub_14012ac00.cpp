@@ -19,7 +19,7 @@ struct SharedPtr {
 }  // namespace
 
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* self, unsigned long long size, unsigned alignment, bool aligned);  // 140cde250: Allocate
 extern "C" Block* MarketplaceEvent_make_EventHandlerEnabler_RefCountBlock_MakeEventHandlerEnabler(Block* self, const int* key, const void* function, const int* priority);  // 14012af60: constructor
 

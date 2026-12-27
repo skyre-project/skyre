@@ -35,7 +35,7 @@ static_assert(sizeof(Struct_1407684d0_self) == 0x28, "Struct_1407684d0_self layo
 }
 extern "C" void EmptyFunction_6b170(void*, void*);  // 14076b170
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 
 extern "C" void sub_1407684d0(Struct_1407684d0_self* self /* src: GUESS (high) */) {
     try {

@@ -37,7 +37,7 @@ extern "C" void* DAT_143210e30;
 extern "C" float* DAT_143210e38;
 extern "C" BGSSaveLoadManager* DAT_143223e60;
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" void FreeBlockAndNull(void** pp);  // 14010d6a0
 extern "C" bool BSString_Set_0d710(BSStr* self, const char* src, unsigned reserve);  // 14010d710
 extern "C" unsigned BSTArray_AppendStringSlot(long long* arr, void* src);  // 1401447d0

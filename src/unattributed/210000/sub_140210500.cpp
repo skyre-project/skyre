@@ -53,7 +53,7 @@ static_assert(sizeof(Struct_140210500_lazyObj) == 0x20, "Struct_140210500_lazyOb
 }
 
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" long long DAT_1421a3e78;
 #include <stdint.h>
 #include "global_names.h"  // global names

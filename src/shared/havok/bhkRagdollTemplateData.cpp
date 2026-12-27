@@ -24,7 +24,7 @@ static_assert(sizeof(Struct_14109e070_pair) == 0x18, "Struct_14109e070_pair layo
 }
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" char vtbl_141941550[];
 extern "C" char vtbl_141a7db48[];
 extern "C" char vtbl_141a82c08[];

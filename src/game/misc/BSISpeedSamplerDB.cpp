@@ -54,7 +54,7 @@ extern "C" char DAT_141b58020[];
 extern "C" void* DAT_143204670;
 extern "C" void* DAT_14326fb98;
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" __declspec(dllimport) int atoi(const char*);
 extern "C" char BSTScatterTable_InsertOrAssign_ddb40(Map* a1, long long* a2, volatile long** a3, void* a4);  // 140bddb40
 extern "C" void BSTArrayHolder_Release(Holder* h);  // 140bde200

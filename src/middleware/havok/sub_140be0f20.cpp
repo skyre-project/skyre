@@ -143,7 +143,7 @@ extern "C" void* vtbl_1417e1408;
 extern "C" char* DAT_1432045f0;
 extern "C" char DAT_14325f8f0[];
 extern "C" char DAT_14369a810[];
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 
 extern "C" void FreeBlockAndNull(void** pp);  // 14010d6a0
 extern "C" bool BSString_Set_0d710(BSStr* self, const char* src, unsigned reserve);  // 14010d710

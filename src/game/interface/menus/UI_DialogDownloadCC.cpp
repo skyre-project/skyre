@@ -124,7 +124,7 @@ struct Struct_14160fea0_w {
 static_assert(sizeof(Struct_14160fea0_w) == 0xE8, "Struct_14160fea0_w layout");
 }
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" void* DAT_14369aea8;
 extern "C" unsigned char DAT_1420daa87;
 extern "C" char vtbl_141b5acd8[];

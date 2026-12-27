@@ -16,7 +16,7 @@ static_assert(sizeof(Struct_140ec2810_slot) == 0x8, "Struct_140ec2810_slot layou
 struct Opaque_140ec2810_ptr;
 
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 
 extern "C" void sub_140ec2810(Struct_140ec2810_slot* slot /* src: GUESS (medium) */) {
     Opaque_140ec2810_ptr* ptr = (Opaque_140ec2810_ptr*)slot->unk00;  // src: GUESS (medium) (pointer loaded from the slot)

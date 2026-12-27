@@ -329,7 +329,7 @@ extern "C" unsigned int BSTArray_AppendStringSlot(void* arr, const void* src);
 extern "C" int crt_memmove_s_0c1d0(void* dest, unsigned long long destSize, const void* src, unsigned long long count);
 extern "C" void crt_memcpy_s_0c240(void* dst, unsigned long long dstSize, const void* src, unsigned long long count);
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" char DAT_1418f03d0[];
 extern "C" void* DAT_1420abc78;
 

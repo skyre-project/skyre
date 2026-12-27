@@ -552,7 +552,7 @@ struct Obj;
 extern "C" unsigned int DAT_1420b3a80;
 extern "C" char* DAT_1431a5720;
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" unsigned* CreateRefHandle(unsigned* param_1, TESObjectREFR* param_2);  // 14017e640
 extern "C" void sub_1401e6230(TESObjectREFR* self, bool a2);
 extern "C" unsigned int InventoryEntryData_GetCountDelta(char* a);  // 140228e80

@@ -39,7 +39,7 @@ extern "C" char desc_1420de310[];
 extern "C" char desc_1420de338[];
 extern "C" char desc_1420de418[];
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 
 namespace {
 

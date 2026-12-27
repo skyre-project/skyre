@@ -27,7 +27,7 @@ extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int res
 
 extern "C" char DAT_141b58020[];
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 
 // Copies the string at *strPtr into self+0x78, falling back to the default string when it is null.
 extern "C" void sub_1415c3930(Struct_1415c3930_self* self /* src: GUESS (medium) */, Struct_1415c3930_strPtr* strPtr /* src: GUESS (medium) */) {

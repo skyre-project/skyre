@@ -118,7 +118,7 @@ extern "C" uint64_t DAT_143255bb0;
 extern "C" uint64_t DAT_143255bb8;
 extern "C" unsigned int DAT_143255bc4;
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" void FreeBlockAndNull(void** pp);  // 14010d6a0
 extern "C" bool sub_14018ff80(unsigned* handle, char** out);
 extern "C" void UIMessageQueue_AddMessage(char* self, void* src, int type, void* data);  // 1401b47f0

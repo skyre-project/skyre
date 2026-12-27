@@ -18,7 +18,7 @@ static_assert(sizeof(Struct_14158f9d0_desc) == 0x28, "Struct_14158f9d0_desc layo
 }
 typedef unsigned long long u64;
 
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" char* DAT_14331d7c0;
 

@@ -257,7 +257,7 @@ extern "C" void sub_1401f3980(BGSActionData* self, void* arg);
 extern "C" void ActionInput_Set(void* self, void* arg);  // 1401f39d0
 extern "C" char** BSFixedString_assign_b11e0(char** self, char** other);  // 140eb11e0
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 namespace {
 struct TESActionData_14078da40 {
     void* vtbl;

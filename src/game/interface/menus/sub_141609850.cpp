@@ -69,7 +69,7 @@ struct Vec;
 }
 
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 
 extern "C" void** std_vector_void_Reallocate_insert_2cb60(long long* vec, void* pos, long long* val);  // 14012cb60
 extern "C" char* std_vector_function_Emplace_reallocate(Vec* v, char* where, const void* val);  // 140131960

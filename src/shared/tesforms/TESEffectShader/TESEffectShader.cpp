@@ -150,7 +150,7 @@ extern "C" {
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 
 extern char DAT_14369a810[];
-extern volatile int DAT_14369ac98;
+extern int DAT_14369ac98;
 extern Node_14026b820* DAT_1431a5468;
 extern void* DAT_1420d68b0;
 extern void* vtbl_141810d58[];

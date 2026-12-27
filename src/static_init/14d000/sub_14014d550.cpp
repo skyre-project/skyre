@@ -21,7 +21,7 @@ extern "C" void* MemoryManager_Allocate_size_align_aligned(char* mm, unsigned lo
 extern "C" void EffectSetting_SetEffectName(char* self, const char* name);  // 14014b150
 
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" char str_1417e1870[];
 extern "C" char str_1417e1858[];
 extern "C" char* DAT_14219ded8;

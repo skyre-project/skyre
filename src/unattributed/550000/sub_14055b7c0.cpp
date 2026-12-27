@@ -67,7 +67,7 @@ extern "C" unsigned int BSTHashMap_SetAt_5bf40(void* map, int* key, void* val, v
 extern "C" __declspec(dllimport) int atoi(const char* str);
 
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 
 namespace {
 

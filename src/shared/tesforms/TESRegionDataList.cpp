@@ -34,7 +34,7 @@ struct TESRegionData;
 extern "C" TESRegionData* TESRegionDataList_Find(TESRegionDataList* a, int id);
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 // Opaque_1402515a0_callbackArg: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1402515a0_callbackArg;
 namespace {

@@ -36,7 +36,7 @@ extern "C" uint32_t DAT_143210fbc;
 extern "C" uint32_t DAT_143210fc0;
 extern "C" int64_t DAT_143210fc8;
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 
 namespace {
 struct InputRec {

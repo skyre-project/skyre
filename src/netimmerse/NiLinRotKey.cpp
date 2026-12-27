@@ -18,7 +18,7 @@ extern "C" void NiRotKey_LoadBinary(void* element /* src: GUESS (low) */, BSStre
 extern "C" void sub_140f91a50(void* element /* src: GUESS (low) */);
 extern "C" void EmptyFunction_91a80(void* element /* src: GUESS (low) */);
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" __int64 NiRotKey_SaveBinary(__int64, __int64);
 namespace {
 // Struct_140f91840_newArr_el: the part of an object this function uses; src: SHAPE (a view, class not known)

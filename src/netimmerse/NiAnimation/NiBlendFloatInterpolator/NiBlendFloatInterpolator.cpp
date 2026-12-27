@@ -37,7 +37,7 @@ extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memory
 extern "C" long long NiBlendInterpolator_CopyMembers(char* a1, char* a2, char* a3);  // 140f5b7e0
 extern "C" void** NiBlendInterpolator_ctor_5ccf0(void** self);  // 140f5ccf0
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" void* vtbl_141a54e08;
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 namespace {

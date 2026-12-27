@@ -130,7 +130,7 @@ extern "C" long long bhkBvTreeShape_CopyMembers(bhkBvTreeShape* a1, bhkMoppBvTre
 typedef unsigned long long u64;
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" __m128 DAT_14181fe60;
 extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
 extern "C" long long sub_14108a330(bhkRefObject* a1, void* a2);

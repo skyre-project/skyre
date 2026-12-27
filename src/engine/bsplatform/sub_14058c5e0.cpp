@@ -57,7 +57,7 @@ extern void** DAT_143210e98;
 extern unsigned int DAT_143210ea0;
 extern unsigned int DAT_143210ea8;
 extern MemoryManager DAT_14369a810;
-extern volatile int DAT_14369ac98;
+extern int DAT_14369ac98;
 
 long long* std_string_assign_0d1b0(long long* self, const void* src, unsigned long long n);
 bool BSString_Set_0d710(BSStr* self, const char* src, unsigned reserve);

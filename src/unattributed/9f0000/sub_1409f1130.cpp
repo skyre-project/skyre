@@ -6,7 +6,7 @@
 // Opaque_1409f1130_reserved: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1409f1130_reserved;
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
 // Allocates count 24-byte entries from the memory manager, running one-time init first.
 extern "C" void* sub_1409f1130(Opaque_1409f1130_reserved* reserved /* src: GUESS (low) */, unsigned int count /* src: GUESS (medium) */) {

@@ -64,7 +64,7 @@ static_assert(sizeof(Struct_1410c2af0_poseEntry) == 0x18, "Struct_1410c2af0_pose
 }
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" void* BSFixedString_ctor_9a7d0(void** p);  // 14019a7d0
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970

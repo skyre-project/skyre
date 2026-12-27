@@ -18,7 +18,7 @@ extern "C" Struct_1404c3b90* NavMeshInfo_ctor_ea020(Struct_1404c3b90* self);
 struct MemoryManager;
 struct Opaque_1404c28c0_floatArr;
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" void crt_memcpy_s_0c240(void* dst, unsigned long long dstSize, const void* src, unsigned long long count);
 extern "C" void* BSTSmartPointer_ctor(void* p);
 extern "C" void BSTSmartPointer_Release_c3850(void* p);

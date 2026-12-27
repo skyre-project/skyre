@@ -40,7 +40,7 @@ static_assert(sizeof(Struct_1404d1b00_refObj) == 0xC, "Struct_1404d1b00_refObj l
 struct Opaque_1404d1b00_arrayBase;
 
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 
 extern "C" long long sub_1404d1b00(clib::BSTScatterTableBody* self /* src: GUESS (medium) */, long long (*releaseFn)(void*, void*) /* src: GUESS (medium) */, bool freeArray /* src: GUESS (medium) */) {
     long long lastResult = 0;  // src: GUESS (low)

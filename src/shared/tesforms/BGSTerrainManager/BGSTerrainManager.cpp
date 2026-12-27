@@ -124,7 +124,7 @@ static_assert(sizeof(Struct_140517380_self) == 0xC8, "Struct_140517380_self layo
 }
 extern "C" void BGSTerrainNode_dtor(char* p);  // 140517800
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" float DAT_1420b33f0;
 extern "C" float DAT_1420b3408;
 extern "C" float DAT_1420b3420;

@@ -528,7 +528,7 @@ extern "C" float DAT_14327560c;
 extern "C" unsigned int DAT_143275610;
 extern "C" char* DAT_14331f570;
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" char* DAT_143258660;
 extern "C" char* DAT_143258668;
 extern "C" char* DAT_143258670;

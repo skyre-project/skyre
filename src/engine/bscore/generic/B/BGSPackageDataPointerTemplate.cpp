@@ -100,7 +100,7 @@ extern "C" void MemoryManager_OneTimeInit(MemoryManager* self, volatile int* onc
 extern "C" char DAT_1420ed530[];
 extern "C" char DAT_1420ee670[];
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" char PackageLocation_Compare(unsigned long long, unsigned long long);  // 1404a39f0
 extern "C" char desc_1420ee670[];
 extern "C" char desc_1420ed4d0[];

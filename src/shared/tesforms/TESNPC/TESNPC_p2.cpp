@@ -175,7 +175,7 @@ extern "C" unsigned char DAT_1420b06b8;
 extern "C" char* DAT_1431e0590;
 extern "C" PlayerCharacter* DAT_143230778;
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" float DAT_141b5bf6c;
 extern "C" void* MemoryManager_Allocate_0b9f0(unsigned long long size);  // 14010b9f0
 extern "C" bool TESFile_ReadData(char* s, void* dst, unsigned n);  // 1401cdd10

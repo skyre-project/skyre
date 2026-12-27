@@ -25,7 +25,7 @@ extern "C" void crt_memcpy_s_0c240(void* dst, unsigned long long dstSize, const 
 extern "C" long long CraftingSubMenus_EnchantConstructMenu_UpdateInterface(CraftingSubMenus__EnchantConstructMenu* self);
 extern "C" Inventory3DManager* DAT_1432309f8;
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" char DAT_141b58020[];
 namespace {
 // Struct_140926720_DAT_1432309f8: the part of an object this function uses; src: SHAPE (a view, class not known)

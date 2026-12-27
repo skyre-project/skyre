@@ -6,7 +6,7 @@
 // Opaque_140ec2020_obj: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140ec2020_obj;
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 
 extern "C" void sub_140ec2020(Struct_140ec2020* slot /* src: GUESS (medium) */) {
     try {

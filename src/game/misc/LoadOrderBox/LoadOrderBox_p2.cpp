@@ -120,7 +120,7 @@ struct Fn {
 };
 }
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" void* DAT_14369aea8;
 extern "C" const char str_141b58020[];
 extern "C" void* vtbl_141b59880[];

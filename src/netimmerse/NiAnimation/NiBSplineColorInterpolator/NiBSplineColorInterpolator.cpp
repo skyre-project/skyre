@@ -24,7 +24,7 @@ static_assert(sizeof(Struct_140f77e20_clone) == 0x34, "Struct_140f77e20_clone la
 }
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" char vtbl_141a57880[];
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void* NiBSplineInterpolator_CopyMembers(char* a1, char* a2, void* a3);  // 140f97450

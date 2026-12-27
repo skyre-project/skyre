@@ -50,7 +50,7 @@ extern "C" char DAT_1419ba2b0[];
 extern "C" char DAT_141a96e60[];
 extern "C" char DAT_141a96ec0[];
 extern "C" char DAT_14369a810[];
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 
 extern "C" void MemoryManager_SetExternalHavokAllocator(char* a, unsigned long long b);  // 140cdd660
 extern "C" void** IMemoryStore_ctor(void** a);  // 140cebd60

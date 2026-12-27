@@ -83,7 +83,7 @@ extern "C" char vtbl_1418e3050[];
 extern "C" char vtbl_1418e3088[];
 extern "C" char vtbl_1418e30c0[];
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" char DAT_143203340;
 extern "C" char* DAT_1431fd0e8;
 extern "C" char BSStripedWorkQueue_DrainLanes(char* obj, char drain);  // 140513f00

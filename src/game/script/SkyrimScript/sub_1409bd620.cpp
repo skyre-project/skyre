@@ -80,7 +80,7 @@ extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 
 extern "C" char DAT_1420bca20[];
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 
 extern "C" void BSTScatterTable_Initialize(void* a1, unsigned int a2);  // 1409bfc70
 extern "C" void sub_1409bff00(void* a1);

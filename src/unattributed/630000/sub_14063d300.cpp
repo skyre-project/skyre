@@ -80,7 +80,7 @@ extern "C" void EmptyFunction_3d480(void*, void*);  // 14063d480
 extern "C" void EmptyFunction_3d490(void*, void*);  // 14063d490
 extern "C" unsigned long long BSResource_CacheDrive_RegisterTask(char* owner, char* source, int mode);  // 140ed7f90
 extern "C" char* BSResource_GetCacheDrive(void* a);  // 140ed79d0
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
 
 extern "C" void sub_14063d300(Struct_14063d300_self* self /* src: GUESS (high) */, unsigned flags /* src: GUESS (low) */) {

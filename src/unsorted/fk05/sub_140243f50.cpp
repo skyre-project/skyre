@@ -52,7 +52,7 @@ static_assert(sizeof(Struct_140243f50_a1) == 0x28, "Struct_140243f50_a1 layout")
 struct MemoryManager;
 
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 
 extern "C" bool CompressZeroRuns(void* a1, void* a2, void* a3);  // 140244500
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250

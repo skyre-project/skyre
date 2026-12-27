@@ -37,7 +37,7 @@ extern "C" void* vtbl_141ad7d80[];
 extern "C" void* vtbl_141ad88b0[];
 extern "C" uint64_t DAT_1433516e0;
 extern "C" char DAT_14369a810[];
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 
 namespace {
 

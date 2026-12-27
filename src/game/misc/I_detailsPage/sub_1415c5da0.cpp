@@ -76,7 +76,7 @@ extern "C" char vtbl_141b59938[];
 extern "C" __m128i DAT_141b5c0d0;
 extern "C" __m128 DAT_141b5c690;
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" char* DAT_14369acb8;
 
 namespace {

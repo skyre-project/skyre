@@ -161,7 +161,7 @@ extern "C" bool CombatBehavior_CheckTargetChanged(void* target /* src: GUESS (me
 extern "C" unsigned int DAT_14369a278;
 extern "C" CombatProjectileAimController* sub_140855090(BGSLoadGameBuffer* stream);
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" char DAT_1419644d0[];
 struct CombatBehaviorTreeNode;
 struct MemoryManager;

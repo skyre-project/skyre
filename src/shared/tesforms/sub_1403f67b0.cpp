@@ -23,7 +23,7 @@ static_assert(sizeof(Struct_1403f67b0_remaining) == 0x10, "Struct_1403f67b0_rema
 
 // sub_1403f67b0: clear intrusive node list at *a1 (release payloads, free nodes via MM), reset head.
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 
 namespace {
 struct ArrGuard {

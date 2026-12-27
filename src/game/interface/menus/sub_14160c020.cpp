@@ -85,7 +85,7 @@ extern "C" Text* UI_Text_ctor_f4e80(Text* self, void* parent, Str src, void*, co
 extern "C" __declspec(noreturn) void _invalid_parameter_noinfo_noreturn(void);
 
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" const float DAT_141b5c180[4];
 
 namespace {

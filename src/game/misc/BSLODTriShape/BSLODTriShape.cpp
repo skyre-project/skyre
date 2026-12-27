@@ -20,7 +20,7 @@ extern "C" void sub_140f17b80(void* aw1, void* aw2, long long aw3);
 extern "C" NiTriShape* NiTriShape_ctor_183f0(void* a1);  // 140f183f0
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" char vtbl_141a4f990[];
 namespace {
 struct TagScope {

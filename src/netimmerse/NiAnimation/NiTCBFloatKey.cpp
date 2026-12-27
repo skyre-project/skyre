@@ -31,7 +31,7 @@ struct Struct_140f93e40_elems {
 static_assert(sizeof(Struct_140f93e40_elems) == 0x10, "Struct_140f93e40_elems layout");
 }
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
 extern "C" void __cdecl EHVectorConstructorIterator(void* ptr /* src: GUESS (medium) first element */, unsigned long long size /* src: GUESS (medium) element size */, unsigned long long count /* src: GUESS (medium) element count */, void(__cdecl* ctor)(void*) /* src: GUESS (low) */, void(__cdecl* dtor)(void*) /* src: GUESS (low) */);
 extern "C" void NiFloatKey_LoadBinary(char* elem /* src: GUESS (medium) element being loaded */, NiStream* self /* src: GUESS (medium) stream owner */);

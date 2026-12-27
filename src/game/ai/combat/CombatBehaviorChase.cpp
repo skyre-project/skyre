@@ -126,7 +126,7 @@ static_assert(sizeof(Struct_140897b80_subState) == 0x1A8, "Struct_140897b80_subS
 }
 extern "C" unsigned int _tls_index;
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" volatile long DAT_14331c620;
 extern "C" float DAT_1420a2338;
 extern "C" float DAT_1420a1f00;

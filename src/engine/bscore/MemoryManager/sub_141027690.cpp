@@ -13,7 +13,7 @@ extern "C" void* DirectX_GetWIC(void);  // 141020aa0
 
 extern "C" double DAT_141a76588;
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 
 namespace {
 

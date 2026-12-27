@@ -75,7 +75,7 @@ static_assert(sizeof(Struct_1408a01f0_ctx) == 0xD8, "Struct_1408a01f0_ctx layout
 }
 extern "C" unsigned _tls_index;
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" float DAT_1417ed6a8;
 extern "C" float DAT_1420a3580;
 extern "C" float DAT_1420a3598;

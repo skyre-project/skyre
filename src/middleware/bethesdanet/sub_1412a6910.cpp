@@ -70,7 +70,7 @@ extern "C" char vtbl_1417e16e8[];
 extern "C" char desc_14217baf8[];
 extern "C" char desc_1421811c0[];
 extern "C" char DAT_14369a810[];
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 
 extern "C" void sub_1412a6910(char** a1, char* a2, char** a3, void* a4, void* a5) {
     EhGuard eh;

@@ -231,7 +231,7 @@ extern "C" float DAT_1420bb5f8;
 extern "C" float DAT_1420bb610;
 extern "C" float DAT_1420bb4d8;
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" InterfaceStrings* DAT_1421a05c8;  // class: InterfaceStrings (src: COMMONLIB InterfaceStrings::Singleton; layout checked against the original constructor)
 extern "C" char DAT_141b58020[];
 extern "C" void* GetEmptyUserEvent(void);  // 140545380

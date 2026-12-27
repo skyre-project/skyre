@@ -108,7 +108,7 @@ struct Struct_141202cb0_slot {
 static_assert(sizeof(Struct_141202cb0_slot) == 0x8, "Struct_141202cb0_slot layout");
 }
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" char vtbl_1417e16e8[];
 extern "C" unsigned int BSTScatterTable_int_int_InsertOrAssign(void* table, void* key, void* value, void* inserted);
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* functor, unsigned int cap, unsigned int elemSize);

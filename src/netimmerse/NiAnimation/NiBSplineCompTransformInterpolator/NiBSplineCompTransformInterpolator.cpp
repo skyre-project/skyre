@@ -40,7 +40,7 @@ static_assert(sizeof(Struct_140f79d30_srcBytes) == 0x20, "Struct_140f79d30_srcBy
 }
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" char vtbl_141a582c0[];
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" unsigned int NiBSplineTransformInterpolator_CopyMembers(NiBSplineTransformInterpolator* self, void* dst, __int64 aw3);  // 140f7b320

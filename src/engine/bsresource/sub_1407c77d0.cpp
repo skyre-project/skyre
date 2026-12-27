@@ -49,7 +49,7 @@ extern "C" long long BSTHashMap_ctor(void* dst, void* src);  // 1407c7eb0
 extern "C" char* DAT_143250838;
 extern "C" char* DAT_143252080;
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" char DAT_141b58020[];
 extern "C" char DAT_1420b8aec[];
 extern "C" void* vtbl_141937b18[];

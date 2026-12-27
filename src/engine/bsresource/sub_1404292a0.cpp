@@ -20,7 +20,7 @@ extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" void* vtbl_1418bdef8[];
 extern "C" __m128i DAT_141b5c0d0;
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 
 extern "C" long long* std_string_assign_0d1b0(void* self, const void* src, unsigned long long n);  // 14010d1b0
 extern "C" BSResourceFaceGenBinaryFile* BSResourceFaceGenBinaryFile_ctor(void* self, void* a2);  // 1404271b0

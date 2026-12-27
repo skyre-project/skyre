@@ -167,7 +167,7 @@ struct Struct_14100d990_alloc {
 };
 static_assert(sizeof(Struct_14100d990_alloc) == 0x28, "Struct_14100d990_alloc layout");
 }
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
 struct MemoryManager;
 extern "C" unsigned int DAT_14369a278;

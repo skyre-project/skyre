@@ -31,7 +31,7 @@ extern "C" wchar_t DAT_143223e70[];
 extern "C" char DAT_14322be70[];
 extern "C" char* DAT_14369b060;
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 
 namespace {
 struct WStrHolder {

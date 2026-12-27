@@ -100,7 +100,7 @@ extern "C" char* BSWaterShaderProperty_ctor(char* self);  // 14152c530
 extern "C" char* DAT_1421a05e8;
 extern "C" TES* DAT_1432303b8;
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" float DAT_141b5bf14;
 extern "C" float DAT_1417ed6a8;
 extern "C" float DAT_141b5be14;

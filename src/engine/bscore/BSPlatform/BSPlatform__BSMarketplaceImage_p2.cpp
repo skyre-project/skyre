@@ -37,7 +37,7 @@ struct Struct_1412eacb0_a4 {
 static_assert(sizeof(Struct_1412eacb0_a4) == 0x40, "Struct_1412eacb0_a4 layout");
 }
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" char vtbl_141ad1568[];
 extern "C" char vtbl_141ae4070[];
 extern "C" char vtbl_141ae3f88[];

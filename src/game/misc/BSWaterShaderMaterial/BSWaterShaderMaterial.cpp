@@ -159,7 +159,7 @@ struct Blk {
 }
 struct Mat_14155adb0;
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" Mat_14155adb0* BSWaterShaderMaterial_ctor(Mat_14155adb0* self);  // 14155a3a0
 // sub_14155ae30: lazy-init DAT_1434868f0 via sub_141563d10, using a scratch Mat released by sub_14155a4e0.

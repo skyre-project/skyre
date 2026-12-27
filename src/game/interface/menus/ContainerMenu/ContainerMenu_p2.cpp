@@ -241,7 +241,7 @@ extern "C" uint64_t DAT_1432561b8;
 extern "C" uint64_t DAT_1432561c0;
 extern "C" uint8_t DAT_14325628c;
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 namespace {
 
 struct TagScope {

@@ -63,7 +63,7 @@ extern "C" void* sub_140eb0b70(long long pool, unsigned long long size);
 extern "C" long long DAT_143281568;
 extern "C" void* crt_memcpy(void*, const void*, size_t);  // 1415a97ec
 extern "C" void* crt_NiExternalAlignedRealloc(void*, unsigned long long, unsigned long long);  // 140eacc40
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void* crt_memset(void* dst, int c, unsigned long long n);  // 1415a97f8

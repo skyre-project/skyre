@@ -75,7 +75,7 @@ struct Struct_140f85aa0_keyArray {
 static_assert(sizeof(Struct_140f85aa0_keyArray) == 0x18, "Struct_140f85aa0_keyArray layout");
 }
 extern "C" unsigned int DAT_14369a278;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" char DAT_141a5ad80[];
 extern "C" char DAT_14331ec90[];

@@ -135,7 +135,7 @@ extern "C" const char DAT_141acf960[];  // "Optional did not have valid data, ch
 extern "C" const char DAT_141acd2e8[];  // "Optional did not have valid data, fix the implementation!"
 extern "C" const char DAT_141acd260[];  // optional.h path
 extern "C" unsigned char DAT_14369a810;  // memory manager
-extern "C" volatile int DAT_14369ac98;  // its init-once state
+extern "C" int DAT_14369ac98;  // its init-once state
 extern "C" void* vtbl_141aef9b8[];  // _Ref_count_obj<BSPlatform::pagedAuthorContentSearch>
 
 namespace {

@@ -49,7 +49,7 @@ extern "C" char DAT_1433347a8[];
 extern "C" unsigned DAT_143331a84;
 extern "C" char* DAT_143330190;
 extern "C" char* DAT_143331f30;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
 
 extern "C" void* sub_141010960(char* unusedCtx /* src: GUESS (low) */, unsigned long long* key /* src: GUESS (high) */) {

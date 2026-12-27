@@ -38,7 +38,7 @@ extern "C" char vtbl_1418e7568[];
 extern "C" char DAT_1420b3b40[];
 extern "C" char DAT_1420b3b3c[];
 extern "C" char DAT_1420b3b38[];
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" char DAT_1418e7558[];
 extern "C" void SkyrimScript_Log_Close(void*);  // 140ff9de0

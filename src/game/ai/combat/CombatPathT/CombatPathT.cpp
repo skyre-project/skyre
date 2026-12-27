@@ -66,7 +66,7 @@ extern "C" char DAT_141969e68[];
 extern "C" void CombatPathRequestOrbit_SaveGame(char* self, void* w);  // 1408dafd0
 extern "C" void CombatPathRequestOrbit_LoadGame(void* self, BGSLoadGameBuffer* r);  // 1408db020
 extern "C" void BSPathingRequest_CopyTo(long long src, BSPathingRequest* dst);  // 1411cbb10
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" char DAT_14369a810[];
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" PathingRequestFlyOrbit* PathingRequestFlyOrbit_ctor_f7310(void* p);  // 1404f7310

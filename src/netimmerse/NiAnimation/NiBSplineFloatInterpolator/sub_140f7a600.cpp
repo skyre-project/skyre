@@ -19,7 +19,7 @@ extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memory
 
 extern "C" NiBSplineInterpolator* NiBSplineInterpolator_ctor(NiBSplineInterpolator* baseObj /* src: GUESS (medium) */, NiBSplineData* ctorArg1 /* src: GUESS (low) */, NiBSplineBasisData* ctorArg2 /* src: GUESS (low) */);  // 140f97aa0
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" char vtbl_141a58560[];
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 

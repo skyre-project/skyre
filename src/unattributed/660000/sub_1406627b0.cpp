@@ -22,7 +22,7 @@ static_assert(sizeof(Struct_1406627b0_head) == 0x10, "Struct_1406627b0_head layo
 }
 
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 
 // Walks the list and frees each node through MemoryManager::Deallocate (sub_140cde6a0).
 extern "C" void* sub_1406627b0(Struct_1406627b0_list* list /* src: GUESS (medium) */) {

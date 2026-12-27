@@ -19,7 +19,7 @@ extern "C" int ReturnZero_b32d0(...);  // 1405b32d0
 extern "C" const char* off_1420B4760;
 extern "C" char DAT_141b58020[];
 extern "C" char DAT_14369a810[];
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 
 namespace {
 struct BSString {

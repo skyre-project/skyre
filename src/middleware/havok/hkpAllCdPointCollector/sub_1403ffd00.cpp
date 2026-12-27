@@ -13,7 +13,7 @@ extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" void hkpAllCdPointCollector_dtor_ffbe0(bhkCharacterPointCollector* self);  // 1403ffbe0
 extern "C" void crt_global_delete();  // 141177a80
 extern "C" char DAT_14369a810[];
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 
 namespace {
 

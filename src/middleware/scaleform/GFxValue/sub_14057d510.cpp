@@ -24,7 +24,7 @@ extern "C" unsigned int DAT_143204d28;
 extern "C" char* DAT_143204d30;
 extern "C" BSStr DAT_143204d90;
 extern "C" char DAT_14369a810[];
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 
 namespace {
 struct TempBSStr {

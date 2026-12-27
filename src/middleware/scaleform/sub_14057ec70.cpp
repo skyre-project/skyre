@@ -65,7 +65,7 @@ extern void** DAT_143210e08;
 extern int DAT_1433363c4;
 extern int DAT_1433363c8;
 extern char DAT_14369a810[];
-extern volatile int DAT_14369ac98;
+extern int DAT_14369ac98;
 extern char* DAT_14369b060;
 }
 

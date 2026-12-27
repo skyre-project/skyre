@@ -410,7 +410,7 @@ extern "C" __m128 DAT_141b5c220;
 extern "C" char DAT_1420db890[];
 extern "C" void* DAT_14369aff8;
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" char* DAT_14369ade0;
 namespace {
 struct ScrapArrayGuard {

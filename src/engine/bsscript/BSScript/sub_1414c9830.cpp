@@ -5,7 +5,7 @@
 #include "global_names.h"  // global names
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" void* sub_1414c9830(s64 unused /* src: GUESS (low) */, unsigned int count /* src: GUESS (medium) */) {
     u64 count64 = count;  // src: GUESS (medium)
     // One-time init guard for the memory manager before first use.

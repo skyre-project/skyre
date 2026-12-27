@@ -8,7 +8,7 @@
 #include <xmmintrin.h>
 extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct MemoryManager;

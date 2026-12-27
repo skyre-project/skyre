@@ -623,7 +623,7 @@ struct Table_1409c7330;
 struct IAllocatorFunctor;
 }
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" char DAT_1420bca38[];
 extern "C" void* vtbl_1417e1408;
 extern "C" void* vtbl_1417e16e8;

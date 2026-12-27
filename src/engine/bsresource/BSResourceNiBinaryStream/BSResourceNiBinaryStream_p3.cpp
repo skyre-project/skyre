@@ -35,7 +35,7 @@ extern "C" unsigned BSResourceNiBinaryStream_Read_01830(BSResourceNiBinaryStream
 extern "C" void SwapEndianFieldRecords(void* buf, unsigned int total_size, void* field_sizes, unsigned int field_count);  // 140eae2e0
 typedef unsigned long long u64;
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" void crt_memcpy_s_0c240(void* dst, unsigned long long dstSize, const void* src, unsigned long long count);  // 14010c240
 extern "C" void MemoryManager_Free_21210(void* p);  // 140121210
 #include <stdint.h>

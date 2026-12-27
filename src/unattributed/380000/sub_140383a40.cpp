@@ -29,7 +29,7 @@ static_assert(sizeof(Struct_140383a40_self) == 0x28, "Struct_140383a40_self layo
 extern "C" void EmptyFunction_84ee0();  // 140384ee0
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 
 extern "C" void sub_140383a40(Struct_140383a40_self* self) {
     try {

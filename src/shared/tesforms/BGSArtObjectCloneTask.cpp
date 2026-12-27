@@ -103,7 +103,7 @@ extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memory
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" void QueuedFile_QueueMe(char* self);  // 140fc7a60
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" char DAT_14180b9f8[];
 extern "C" char DAT_14180ba98[];
 

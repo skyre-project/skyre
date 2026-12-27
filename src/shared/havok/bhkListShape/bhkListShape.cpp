@@ -262,7 +262,7 @@ extern "C" void* bhkShapeCollection_dtor_c9b50(bhkShape* self);  // 1410c9b50
 extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
 extern "C" void bhkListShape_BuildChildArrays(bhkRefObject* self, void* node);  // 1410b5490
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 // module TLS +0x768
 namespace {

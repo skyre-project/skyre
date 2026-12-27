@@ -602,7 +602,7 @@ extern "C" float DAT_14331c45c;
 extern "C" float DAT_14331c460;
 extern "C" unsigned int DAT_14331c600;
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" float DAT_141b5bdd0;
 extern "C" void __cdecl NiPointer_Release_9adc0(void* a);  // 14019adc0
 extern "C" void sub_14020ade0(char* self) noexcept;

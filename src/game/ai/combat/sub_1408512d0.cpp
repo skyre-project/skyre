@@ -50,7 +50,7 @@ extern "C" char* CombatMagicEffectDataManager_ctor(void* p);  // 140833180
 extern "C" char* CombatPathManager_ctor(void* p);  // 1408dc950
 
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" unsigned DAT_14369a278;
 extern "C" unsigned char DAT_1420b9d30;
 extern "C" char DAT_1420b9d40[];

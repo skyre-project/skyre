@@ -311,7 +311,7 @@ extern "C" char BSPathingLOSGridMap_SetLOSMapFromSeenTriangles(char* a1, void** 
 extern "C" char* BSPathingLOSMap_ctor(char* a1, unsigned int* a2, float a3);  // 141202bd0
 extern "C" float DAT_141824804;
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 namespace {
 
 struct Obj78 {

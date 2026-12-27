@@ -16,7 +16,7 @@ extern "C" long long BSPrecisionTimer_GetTimer();  // 140ce43d0
 extern "C" void sub_140fc4970(void* a);
 extern "C" bool LockFreeHashMapIterator_Next(void* mgr, void* iter, void* outKey, void* outTask, bool flag);  // 140fc5040
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" void* vtbl_141a68bd0[];
 extern "C" float DAT_1420cf630;
 extern "C" float DAT_1420ccad4;

@@ -228,7 +228,7 @@ struct Rect_1416007d0 {
 
 }
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" const char DAT_141b58020;
 extern "C" const float DAT_141b5beb4;
 extern "C" const __m128 DAT_141b5c180;

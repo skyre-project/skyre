@@ -15,7 +15,7 @@ extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memory
 extern "C" void sub_140cde420(char* mm /* src: GUESS (medium) */, void* ptr /* src: GUESS (medium) */, bool aligned /* src: GUESS (medium) */);
 
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 
 extern "C" char vtbl_14194c990[];
 extern "C" char vtbl_14194cab0[];

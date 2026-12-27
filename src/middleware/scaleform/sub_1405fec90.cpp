@@ -41,7 +41,7 @@ static_assert(sizeof(Struct_1405fec90_a3) == 0x40, "Struct_1405fec90_a3 layout")
 // sub_1405fec90: lazy-init singleton, alloc 0xB8 record, fill via sub_1405ff1b0, append to global array, release refs.
 struct IAllocatorFunctor;
 extern "C" char DAT_1417e16e8[];
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" char DAT_14369a810[];
 extern "C" char DAT_143211b10[];
 extern "C" unsigned DAT_143211b08;

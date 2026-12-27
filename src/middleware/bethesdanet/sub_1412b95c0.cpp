@@ -19,7 +19,7 @@ extern "C" void* bnet_Mods_CheckVerifiedCreator(void* req, uint64_t ctx, void* s
 
 extern "C" char* DAT_1431e0138;
 extern "C" char DAT_14369a810[];
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 
 extern "C" void* vtbl_141ad47d8;
 extern "C" void* vtbl_141add9a8;

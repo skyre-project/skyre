@@ -11,7 +11,7 @@ extern "C" int CompareIndices_0dfd0(const void*, const void*);  // 140f0dfd0
 extern "C" __declspec(dllimport) void qsort(void* base, size_t num, size_t width, int (*compare)(const void*, const void*));
 
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 
 namespace {
 struct WeightEntry {

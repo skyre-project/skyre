@@ -23,7 +23,7 @@ struct Tmp {
 };
 extern "C" char DAT_141b58020[];
 extern "C" char DAT_1418eeca0[];
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" char DAT_14369a810[];
 extern "C" bool BSString_Set_0d710(BSStr* self, const char* src, unsigned reserve);  // 14010d710
 extern "C" long long GFxValue_ObjectInterface_ObjectRelease(void* unused, Tmp* t, long long p);  // 140cf6890

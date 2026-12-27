@@ -116,7 +116,7 @@ extern "C" __m128 DAT_141b5c180;
 extern "C" char DAT_1420db890[];
 extern "C" float DAT_1420db8b8;
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" int DAT_14369aca8;
 extern "C" char* DAT_14369aea8;
 

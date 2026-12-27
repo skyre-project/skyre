@@ -33,7 +33,7 @@ extern "C" void MemoryManager_Deallocate_de6a0(MemoryManager* self, void* p, boo
 extern "C" void MemoryManager_OneTimeInit(MemoryManager* self, void* once);  // 140cde810
 
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 
 namespace {
 __forceinline uint32_t GetLength(const BSStr* s) {

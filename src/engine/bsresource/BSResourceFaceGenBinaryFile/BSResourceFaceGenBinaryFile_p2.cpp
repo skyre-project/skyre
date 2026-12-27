@@ -41,7 +41,7 @@ extern "C" __declspec(noreturn) void std_vector_Xlength_27990(void);
 extern "C" unsigned long long sub_14010d420(void* vec, unsigned long long n);
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
 extern "C" void operator_delete_sized(void* p, unsigned long long size);  // 1415a743c
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
 namespace {
 struct ByteVec {

@@ -42,7 +42,7 @@ extern "C" bool TESObjectARMA_UseModel(long long, TESRace*);  // 14027ca80
 extern "C" void TESObjectARMA_AddToBiped(long long, TESObjectARMO*, void*, int);  // 14027cd90
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 
 // sub_14027e540  name: TESObjectARMO::CopyHelper  // src: FO4_PDB (order: between 14027e4f0 and 14027e620; position, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 218, here 217)
 // Copies a BSTArray (+0x208) from src into self, reserving slots via sub_140ce0a20, then copies the +0x200 field.

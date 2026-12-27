@@ -7,7 +7,7 @@
 // Opaque_140cd30e0_memory: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140cd30e0_memory;
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 
 extern "C" void sub_140cd30e0(s64 unusedArg /* src: GUESS (low) */, Opaque_140cd30e0_memory* memory /* src: GUESS (medium) */) {
     // Lazy-init the MemoryManager singleton until its once-flag reads 2.

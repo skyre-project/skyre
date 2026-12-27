@@ -85,7 +85,7 @@ static_assert(sizeof(Struct_140fbad70_node) == 0x18, "Struct_140fbad70_node layo
 }
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" float DAT_141b5be28;
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" NiPSysSphericalCollider* NiPSysSphericalCollider_ctor(void* a1, float a2, int a3, int a4, long long a5, long long a6, float a7);  // 140fba4c0

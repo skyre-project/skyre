@@ -28,7 +28,7 @@ struct SharedPtr {
 
 extern "C" const void* const DAT_141b59768[];  // vtable of the block
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* self, unsigned long long size, unsigned alignment, bool aligned);  // 140cde250: Allocate
 
 extern "C" SharedPtr* sub_14012ace0(SharedPtr* result) {

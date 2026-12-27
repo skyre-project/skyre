@@ -16,7 +16,7 @@ static_assert(sizeof(Struct_140eb22c0_block) == 0x18, "Struct_140eb22c0_block la
 }
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 
 extern "C" void* sub_140eb22c0(int value /* src: GUESS (medium) */, int payloadSize /* src: GUESS (medium) */) {
     unsigned allocSize = (unsigned)payloadSize + 0x18;  // src: GUESS (medium) payload plus 0x18-byte header

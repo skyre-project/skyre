@@ -295,7 +295,7 @@ extern float DAT_14331c45c;
 extern float DAT_14331c460;
 extern char DAT_14331d760[];
 extern MemoryManager DAT_14369a810;
-extern volatile int DAT_14369ac98;
+extern int DAT_14369ac98;
 
 FixedStrings* FixedStrings_GetSingleton(void);
 bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle, char** out);

@@ -66,7 +66,7 @@ extern "C" unsigned long long DAT_143699170;
 extern "C" unsigned DAT_143699178;
 extern "C" char DAT_141b4ed08[];
 extern "C" __int64 ReleaseRefCountedSlot_54ed0(volatile long** refSlot);  // 141554ed0
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" void sub_141553df0(ImageSpaceEffect* self, unsigned n);
 extern "C" void* crt_NiMalloc(long long);  // 140eac790

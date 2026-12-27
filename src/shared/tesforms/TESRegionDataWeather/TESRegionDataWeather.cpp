@@ -47,7 +47,7 @@ extern "C" char* TESRegionData_ctor_4fe90(char* a, char* b);  // 14024fe90
 extern "C" void TESWeatherList_CopyComponent(TESRegionDataWeather* self, Struct_14030a1c0* srcList, char clearDest);
 extern "C" void TESWeatherList_LoadWeatherListChunk(void* p, TESFile* a2, void* a3);  // 14030a5d0
 extern "C" int DAT_14332dedc;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void TESRegionData_SetPriority(void* a, int b);  // 14024ff10

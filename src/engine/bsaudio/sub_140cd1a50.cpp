@@ -49,7 +49,7 @@ static_assert(sizeof(Struct_140cd1a50_table) == 0x28, "Struct_140cd1a50_table la
 }
 
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 
 extern "C" __int64 sub_140cd1a50(Struct_140cd1a50_table* table /* src: GUESS (medium) */, __int64 (*releaseEntry)(__int64, __int64) /* src: GUESS (medium) */, bool freeArray /* src: GUESS (medium) */) {
     __int64 ret;  // src: GUESS (low)

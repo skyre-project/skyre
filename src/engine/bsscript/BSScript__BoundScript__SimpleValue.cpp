@@ -106,7 +106,7 @@ struct Opaque_1414976a0_fallback;
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
 extern "C" void* BSFixedString_ctor_b0f90(void* out, const char* str);
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" char DAT_141b58020[];
 struct BSStringPool__Entry;
 extern "C" void MemoryManager_Free_0bac0(void* p);

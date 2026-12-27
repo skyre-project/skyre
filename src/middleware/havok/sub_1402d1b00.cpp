@@ -31,7 +31,7 @@ static_assert(sizeof(Struct_1402d1b00_v3) == 0x18, "Struct_1402d1b00_v3 layout")
 }
 
 extern "C" char DAT_14369a810[];
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" char DAT_141823fe8[];
 
 extern "C" void** sub_1402d1b00(bhkEntityListener* self) {

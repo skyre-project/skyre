@@ -33,7 +33,7 @@ extern "C" void EmptyFunction_ca930(void*, void*);  // 1414ca930
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 
 extern "C" void sub_1414c7680(Struct_1414c7680_self* self /* src: GUESS (medium) */) {
     unsigned long long* arrayEntry = (unsigned long long*)self->unk20;  // src: GUESS (medium)

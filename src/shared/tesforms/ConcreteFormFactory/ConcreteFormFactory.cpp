@@ -2202,7 +2202,7 @@ ConcreteFormFactory* ConcreteFormFactory::DeletingDtor_TESCombatStyle(unsigned i
 TESForm* ConcreteFormFactory::CreateImpl_TESEffectShader() {
     SKD_FN(14026a8d0);
     ScopeGuard g;
-    // One-time init of the MM singleton, guarded by (*(volatile int*)&DAT_14369ac98) == 2 once ready.
+    // One-time init of the MM singleton, guarded by DAT_14369ac98 == 2 once ready.
     if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
     TESEffectShader* effect = (TESEffectShader*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x220, 0, 0);  // src: GUESS (medium)
@@ -2369,7 +2369,7 @@ TESForm* ConcreteFormFactory::CreateImpl_TESKey() {
     SKD_FN(140270aa0);
     TESObjectMISC* obj;  // src: GUESS (medium) newly allocated 0x100-byte object
     try {
-        // one-time init of the memory manager, guarded by (*(volatile int*)&DAT_14369ac98) == 2
+        // one-time init of the memory manager, guarded by DAT_14369ac98 == 2
         if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
         obj = (TESObjectMISC*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x100, 0, false);  // src: GUESS (low)
@@ -2622,7 +2622,7 @@ void** ConcreteFormFactory::Destruct_TESObjectACTI() {
 // Allocates and initializes a TESObjectANIO-style 0x68-byte object; returns it or null.
 TESForm* ConcreteFormFactory::CreateImpl_TESObjectANIO() {
     SKD_FN(14027b410);
-    // one-time init of the memory manager ((*(volatile int*)&DAT_14369ac98) == 2 means ready)
+    // one-time init of the memory manager (DAT_14369ac98 == 2 means ready)
     if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
     TESObjectANIO* anio = (TESObjectANIO*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x68, 0, false);  // src: GUESS (medium)
@@ -3795,7 +3795,7 @@ ConcreteFormFactory* ConcreteFormFactory::DeletingDtor_BGSColorForm(unsigned int
 // sub_14031c590: lazy MM init, allocate 0x30-byte BGSFootstep, construct, set vtable/fields, return it (or null).
 long long* ConcreteFormFactory::CreateImpl_BGSFootstep() {
     SKD_FN(14031c590);
-    // one-time init of the memory manager, guarded by (*(volatile int*)&DAT_14369ac98) == 2
+    // one-time init of the memory manager, guarded by DAT_14369ac98 == 2
     if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
     BGSFootstep* mem = (BGSFootstep*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x30, 0, false);  // src: GUESS (medium) (raw 0x30-byte block)

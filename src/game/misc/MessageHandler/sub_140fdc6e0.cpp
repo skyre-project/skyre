@@ -20,7 +20,7 @@ extern "C" char* crt_strstr_a97e6(char* s, const char* k);  // 1415a97e6
 
 extern "C" volatile unsigned int DAT_14369a278;
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" void* DAT_14332ded0;
 extern "C" char DAT_141a6bdc8[];
 extern "C" char DAT_1420cf708;

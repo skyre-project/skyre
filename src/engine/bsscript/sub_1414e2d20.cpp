@@ -46,7 +46,7 @@ extern "C" char DAT_1420d6624[];
 extern "C" char DAT_1420d6620[];
 extern "C" char DAT_1420d6618[];
 extern "C" char DAT_1420bca24[];
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
 
 extern "C" void* InputEvent_QUserEvent_7eed0(void);  // 14017eed0

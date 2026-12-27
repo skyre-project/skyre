@@ -24,7 +24,7 @@ struct Struct_1412d2400_v4 {
 static_assert(sizeof(Struct_1412d2400_v4) == 0x38, "Struct_1412d2400_v4 layout");
 }
 extern "C" char DAT_14369a810[];
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" void operator_delete_sized();  // 1415a743c
 
 extern "C" char* sub_1412d2400(Struct_1412d2400_a1* self, char flags) {

@@ -70,7 +70,7 @@ extern "C" float DAT_1420ced90;
 extern "C" Self* DAT_1431df208;
 extern "C" char DAT_143350980[];
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 namespace {
 
 struct RefObj {

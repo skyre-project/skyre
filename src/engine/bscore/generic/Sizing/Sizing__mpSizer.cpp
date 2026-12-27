@@ -74,7 +74,7 @@ extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a
 extern "C" void* __cdecl crt_memmove(void** dst, const void** src, size_t size);  // 1415a97f2
 extern "C" __int64 sub_1415e7470(char* a1, void* a2);
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" long long* std_vector_T_Emplace_reallocate_34660(long long* v, long long* pos, long long* val);  // 140134660
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" char DAT_141b5a2a8[];

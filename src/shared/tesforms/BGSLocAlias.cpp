@@ -37,7 +37,7 @@ extern "C" char** BSFixedString_ctor_4c4c0(char** out, const char* str);  // 140
 extern "C" char DAT_1418560f8[];
 extern "C" char DAT_141856120[];
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" void** BSFixedString_ctor_b1040(void** dst, void* const* src);  // 140eb1040
 struct Node;
 extern "C" void* DAT_14209a3a0;

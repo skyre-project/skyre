@@ -52,7 +52,7 @@ static_assert(sizeof(Struct_1411be0f0_arr) == 0x18, "Struct_1411be0f0_arr layout
 }
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" float DAT_1420d3d60;
 extern "C" void* vtbl_1417e1408;
 extern "C" void* vtbl_1417e16e8;

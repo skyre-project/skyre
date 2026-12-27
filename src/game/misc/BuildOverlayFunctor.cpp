@@ -32,7 +32,7 @@ extern "C" BSTriShape* BSTriShape_Create(int a1, const void* a2, unsigned a3, lo
 extern "C" BSLightingShaderProperty* BSLightingShaderProperty_ctor(char* a1);
 extern "C" TES* DAT_1432303b8;
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" float DAT_1417ff7dc;
 extern "C" float DAT_141b5be28;
 extern "C" float DAT_141b5be00;

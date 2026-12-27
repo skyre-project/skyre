@@ -1008,7 +1008,7 @@ extern "C" float DAT_1420a0730;
 extern "C" int32_t DAT_1420b72c0;
 extern "C" void* DAT_1431a5728;
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" ControlMap* DAT_1431a5690;  // class: ControlMap (te: singleton (methods retail calls on it))
 extern "C" void* DAT_1431df300;
 namespace {

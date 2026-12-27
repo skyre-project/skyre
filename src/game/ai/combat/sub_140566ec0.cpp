@@ -16,7 +16,7 @@ extern "C" unsigned int DAT_1432049ac;
 extern "C" unsigned int DAT_1432049b0;
 extern "C" unsigned int DAT_1432049b4;
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" bool sub_14056eca0(char* a1, float* a2);
 extern "C" bool sub_14056ed10(char* a1, float* a2);

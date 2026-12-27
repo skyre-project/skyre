@@ -660,7 +660,7 @@ extern "C" void BSFixedString_Release(char** str);
 extern "C" void NiPoint3_Unitize(float* p);
 extern "C" void NiQuaternion_FromRotation(float* q, const float* m);
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" char* DAT_143230740;
 extern "C" float DAT_1420aeb70;
 extern "C" float DAT_1420adbb0;

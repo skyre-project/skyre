@@ -150,7 +150,7 @@ extern "C" char* DAT_143255c68;
 extern "C" int DAT_14333617c;
 extern "C" int DAT_143336180;
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" __declspec(thread) int boot_tls2a08;
 namespace {
 

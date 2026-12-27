@@ -37,7 +37,7 @@ extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunc
 
 extern "C" char DAT_1417e16e8[];
 extern "C" char DAT_14369a810[];
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" char DAT_143356578[];
 extern "C" unsigned int DAT_143356570;
 extern "C" void* DAT_143356568;

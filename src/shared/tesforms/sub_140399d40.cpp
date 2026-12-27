@@ -78,7 +78,7 @@ __declspec(dllimport) int toupper(int c);
 
 extern char DAT_141b58020[];
 extern MemoryManager DAT_14369a810;
-extern volatile int DAT_14369ac98;
+extern int DAT_14369ac98;
 extern char* DAT_1431e0210;
 extern char* DAT_1431e0218;
 extern char* DAT_1431e0220;

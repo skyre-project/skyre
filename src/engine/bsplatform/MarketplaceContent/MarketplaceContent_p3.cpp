@@ -141,7 +141,7 @@ extern "C" void* sub_14125dfb0(char* self, unsigned long long* out, unsigned int
 extern "C" void* sub_14125e360(char* a1, void** a2);
 extern "C" char str_141b58020[];
 extern "C" char DAT_14369a810[];
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" void* vtbl_1417e16e8;
 extern "C" void* vtbl_1417e1408;
 namespace {

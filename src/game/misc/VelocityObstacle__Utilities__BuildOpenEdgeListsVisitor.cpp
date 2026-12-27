@@ -23,7 +23,7 @@ extern "C" bool BSNavmesh_GetEdgeVertices_df6e0(BSNavmesh* a1, unsigned a2, unsi
 extern "C" bool BSNavmeshMath_IsPointLeft(float* a, float* b, float* c);  // 1411f8bc0
 extern "C" char vtbl_1417efb40[];
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" void BSPathing_EdgeFoundVisitor_dtor_be700(void** a);  // 1411be700
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 

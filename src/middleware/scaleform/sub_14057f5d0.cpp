@@ -47,7 +47,7 @@ extern "C" void MemoryManager_OneTimeInit(char* mm, volatile int* once);  // 140
 extern "C" void* MemoryManager_Allocate_size_align_aligned(char* mm, unsigned long long size, int align, int aligned);  // 140cde250
 extern "C" void MemoryManager_Deallocate_de6a0(char* mm, void* p, bool aligned);  // 140cde6a0
 extern "C" char unk_14369a810[];
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" char vtbl_1418f0488[];
 
 namespace {

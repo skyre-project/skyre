@@ -5,7 +5,7 @@
 #include <intrin.h>
 
 // sub_1408f17a0: lazy-init MM alloc of 0x150 object, refcount-swap into *a1, release old value.
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct MemoryManager;

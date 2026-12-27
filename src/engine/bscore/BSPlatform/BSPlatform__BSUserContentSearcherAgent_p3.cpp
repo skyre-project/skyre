@@ -33,7 +33,7 @@ extern "C" long long sub_14133d920(void* a1);
 extern "C" char vtbl_141ad18c8[];
 extern "C" char vtbl_141aefd30[];
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 namespace {
 
 struct IncomingCallable {

@@ -14,7 +14,7 @@ struct Opaque_1405673f0_tailEntry;
 extern "C" unsigned int DAT_143204988;
 extern "C" void** DAT_143204990;
 extern "C" void* DAT_143204998;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
 
 extern "C" void sub_1405673f0() {

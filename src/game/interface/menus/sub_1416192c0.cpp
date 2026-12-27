@@ -89,7 +89,7 @@ extern "C" void MarketplaceMenu_DispatchStatusMessage(long long a1, int a2, long
 extern "C" void sub_1416181d0(char* a1, int a2, void*** a3);
 
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" char str_141b58020[];
 extern "C" void* vtbl_141b59880[];
 extern "C" void* vtbl_141b5b538[];

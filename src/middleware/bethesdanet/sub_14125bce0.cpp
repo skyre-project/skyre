@@ -11,7 +11,7 @@ extern "C" const char* DAT_1420d4e10;
 extern "C" const char* DAT_1420d4e18;
 extern "C" const char* DAT_1420d4e20;
 extern "C" char DAT_14369a810[];
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 
 namespace {
 struct LocalBSString {

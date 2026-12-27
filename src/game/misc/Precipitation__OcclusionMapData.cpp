@@ -41,7 +41,7 @@ struct Struct_14040ffe0_holder {
 static_assert(sizeof(Struct_14040ffe0_holder) == 0x58, "Struct_14040ffe0_holder layout");
 }
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 struct BSCullingProcess;
 struct MemoryManager;
 extern "C" char DAT_141868af8[];

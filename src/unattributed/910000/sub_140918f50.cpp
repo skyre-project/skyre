@@ -33,7 +33,7 @@ struct Struct_140918f50_hdr {
 };
 static_assert(sizeof(Struct_140918f50_hdr) == 0x28, "Struct_140918f50_hdr layout");
 }
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" unsigned int BSTScatterTable_int_int_InsertOrAssign(void*, void*, void*, void*);  // 140293160

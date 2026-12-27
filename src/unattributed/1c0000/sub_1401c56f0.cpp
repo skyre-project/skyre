@@ -51,7 +51,7 @@ static_assert(sizeof(Struct_1401c56f0_table) == 0x28, "Struct_1401c56f0_table la
 }
 
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
 

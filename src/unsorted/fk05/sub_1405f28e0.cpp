@@ -24,7 +24,7 @@ struct Opaque_1405f28e0_v;
 struct Opaque_1405f2830_arg;
 
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 
 extern "C" void BSSimpleList_Clear_f2830(char* self, void (*cb)(void*, void*), Opaque_1405f2830_arg* arg);
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250

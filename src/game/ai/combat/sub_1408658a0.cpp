@@ -41,7 +41,7 @@ static_assert(sizeof(Struct_1408658a0_self) == 0x28, "Struct_1408658a0_self layo
 }
 
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 
 // Clears each 0x18-byte entry in the array at self+0x20 (count at self+4); frees the array when freeArray is set.
 extern "C" void sub_1408658a0(Struct_1408658a0_self* self /* src: GUESS (medium) */, void (*releaseEntry)(void*, void*) /* src: GUESS (medium) */, bool freeArray /* src: GUESS (medium) */) {

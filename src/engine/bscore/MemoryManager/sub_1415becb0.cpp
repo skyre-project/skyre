@@ -29,7 +29,7 @@ struct Opaque_1415becb0_keyData;
 
 extern "C" char DAT_141b58020[];
 extern "C" char* DAT_14369ad10;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
 
 extern "C" long long* std_string_assign_0d1b0(void* self, const void* src, unsigned long long n);  // 14010d1b0

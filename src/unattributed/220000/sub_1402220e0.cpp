@@ -89,7 +89,7 @@ extern "C" NiObject* NiObject_Clone_dc920(NiObject* self, NiCloningProcess* x); 
 extern "C" char* sub_140222890(void* self, unsigned int n);
 
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" int DAT_14331c600;
 extern "C" unsigned char DAT_1420cedf4;
 extern "C" char DAT_142079518[];

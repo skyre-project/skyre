@@ -122,7 +122,7 @@ extern "C" void UIComponent_SetLabelText(UI_Text* self, const char* s);  // 1415
 extern "C" void MissingContent_PopulateList();  // 141621a00
 extern "C" __declspec(dllimport) void _invalid_parameter_noinfo_noreturn();
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" void* DAT_14369aea8;
 extern "C" char vtbl_141b5ba10[];
 extern "C" const float DAT_141b5beb4;

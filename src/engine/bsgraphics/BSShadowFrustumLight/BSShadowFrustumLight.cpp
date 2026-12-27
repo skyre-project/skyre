@@ -102,7 +102,7 @@ extern "C" void BSShadowLight_dtor_5c590(void* self);  // 14155c590
 extern "C" void BSShadowLight_SetShadowMapCount(char* self, unsigned n);  // 14155c850
 extern "C" char vtbl_141b4efe0[];
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 namespace {
 

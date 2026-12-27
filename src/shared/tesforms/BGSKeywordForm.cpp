@@ -19,7 +19,7 @@ struct Struct_14041e180_a0 {
 }
 extern "C" char DAT_1417f7fe0[];
 extern "C" char DAT_1417df548[];
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
 #include <stdint.h>
 #include "global_names.h"  // global names

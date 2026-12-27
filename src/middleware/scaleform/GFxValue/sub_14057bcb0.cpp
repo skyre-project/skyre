@@ -33,7 +33,7 @@ static_assert(sizeof(Struct_14057bcb0_elem) == 0x10, "Struct_14057bcb0_elem layo
 extern "C" unsigned DAT_143204d28;
 extern "C" void* DAT_143204d20;
 extern "C" void* DAT_143204d30;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" char DAT_14369a810[];
 extern "C" char DAT_141b58020[];  // default empty string
 extern "C" char DAT_1418eed98[];  // "HideSpinner"

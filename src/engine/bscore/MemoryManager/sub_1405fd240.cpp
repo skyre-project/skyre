@@ -37,7 +37,7 @@ extern "C" char vtbl_1418ffce0[];
 extern "C" char DAT_141b58020[];
 extern "C" char* DAT_1431e0138;
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 
 namespace {
 struct RefCountBase {

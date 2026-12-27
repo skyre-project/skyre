@@ -96,7 +96,7 @@ extern "C" void BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 1
 typedef uint64_t u64;
 extern "C" unsigned int _tls_index;
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" char vtbl_141831ba0[];
 extern "C" char vtbl_141831c20[];
 extern "C" char vtbl_1417e2c48[];

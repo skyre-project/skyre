@@ -537,7 +537,7 @@ extern "C" char IsDynamicMotionType(int* p);  // 14105a590
 extern "C" float bhkRigidBody_GetInverseMass(void* p);  // 140b4f4b0
 extern "C" float DAT_1433376d0;
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" void* DAT_143336e28;
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void bhkCharacterController_SetShapes(char* self, const char* desc);  // 141067540

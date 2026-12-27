@@ -65,7 +65,7 @@ extern "C" void BGSTextureSet_SetBGSTextureFilename(char* self, int idx, void* v
 extern "C" void** TESLandTexture_ctor(void** self);
 extern "C" TESForm* BGSDefaultObjectManager_func();
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" char* DAT_1431def00;
 extern "C" char* DAT_1431def08;
 extern "C" short* DAT_1431dee98;

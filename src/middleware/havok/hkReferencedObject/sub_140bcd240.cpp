@@ -215,7 +215,7 @@ extern "C" unsigned int DAT_14325a844;  // hkMemoryRouter TLS slot
 extern "C" char DAT_141b58020[];  // ""
 extern "C" char DAT_1420bce08[];  // hkContainerHeapAllocator::s_alloc
 extern "C" char DAT_14369a810[];  // MemoryManager
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" void* DAT_143204670;
 extern "C" char DAT_1420c5b18;
 extern "C" char vtbl_1419c0f98[];  // hkbAnimationBindingSet

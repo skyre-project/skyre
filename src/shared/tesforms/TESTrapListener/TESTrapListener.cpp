@@ -156,7 +156,7 @@ extern "C" void BGSZoneTargetListener_RemoveTarget(char* p, unsigned* q);  // 14
 extern "C" void BGSZoneTargetListener_RemoveZoneEntry(BGSZoneTargetListener* p, void* q);  // 1403f76c0
 extern "C" TESObjectREFR* TESHavokUtilities_FindCollidableRef(char* collidable);  // 140404740
 extern "C" bhkCollisionFilter* DAT_1421a3e00;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" char DAT_141867ec0[];
 extern "C" char DAT_141867ea0[];

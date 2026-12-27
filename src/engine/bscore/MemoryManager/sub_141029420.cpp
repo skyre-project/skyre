@@ -14,7 +14,7 @@ static_assert(sizeof(Struct_141029420_allocSlot) == 0x8, "Struct_141029420_alloc
 // Opaque_141029420_allocation: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_141029420_allocation;
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 
 extern "C" void sub_141029420(Struct_141029420_allocSlot* allocSlot /* src: GUESS (medium) */) {
     try {

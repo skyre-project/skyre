@@ -62,7 +62,7 @@ extern "C" void MemoryManager_AutoScrapBuffer_dtor(unsigned long long* pp);  // 
 extern "C" void CreateImageOnBlurredBackground(unsigned long long* a1, void* p, unsigned int a3, int a4, unsigned int a5, int a6);  // 14059ca00
 extern "C" long long* sub_141173510(long long a1, long long* a2, long long a3, int a4, int a5);
 extern "C" char DAT_14369a810[];
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" char* DAT_14369b060;
 
 namespace {

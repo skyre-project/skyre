@@ -23,7 +23,7 @@ extern "C" void __cdecl EHVectorConstructorIterator(void* ptr, unsigned long lon
 extern "C" void __cdecl sub_1414dd680(void* p);
 extern "C" void __cdecl BSFixedString_Release_Thunk_dd6b0(void* p);
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));
 extern "C" void operator_delete_array_sized(void* block, unsigned long long size);
 namespace {

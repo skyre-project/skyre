@@ -14,7 +14,7 @@ struct Struct_1401e2c50_slot {
 static_assert(sizeof(Struct_1401e2c50_slot) == 0x8, "Struct_1401e2c50_slot layout");
 }
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 
 extern "C" void sub_1401e2c50(Struct_1401e2c50_slot* slot /* src: GUESS (medium) */) {
     try {

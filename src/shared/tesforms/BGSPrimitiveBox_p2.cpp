@@ -20,7 +20,7 @@ extern "C" void NiMatrix3_FromEulerAnglesXYZ(void* out, float a2, float a3, floa
 extern "C" BSOcclusionBox* BSOcclusionBox_ctor_e5e90(void* a1, void* a2, void* a3, void* a4);  // 140fe5e90
 extern "C" int DAT_14331c458[];
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 namespace {
 struct TagScope {

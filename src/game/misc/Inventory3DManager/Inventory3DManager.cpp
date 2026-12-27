@@ -150,7 +150,7 @@ extern "C" float DAT_1420bada8;
 extern "C" float DAT_1420badc0;
 extern "C" float DAT_1420badd8;
 extern "C" float DAT_141974188;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" char DAT_143230778[];
 extern "C" MenuControls* DAT_1431dfd78;

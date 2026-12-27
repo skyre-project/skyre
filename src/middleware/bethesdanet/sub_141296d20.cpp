@@ -21,7 +21,7 @@ extern "C" char ContentRecord_Clear(char* a1);  // 1412985c0
 extern "C" int* std_shared_ptr_ctor_999e0(void** a1, void* a2);  // 1412999e0
 
 extern "C" char DAT_14369a810[];
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 
 namespace {
 

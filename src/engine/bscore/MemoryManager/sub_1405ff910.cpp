@@ -7,7 +7,7 @@
 // Opaque_1405ff910_src: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1405ff910_src;
 
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
 
 #include <stdint.h>

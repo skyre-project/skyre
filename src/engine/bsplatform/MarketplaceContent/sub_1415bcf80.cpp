@@ -20,7 +20,7 @@ extern "C" int crt_strcmp(const char* a, const char* b);  // 1415a990c
 
 extern "C" char DAT_141b58020[];
 extern "C" char DAT_141b58028[];
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
 
 namespace {

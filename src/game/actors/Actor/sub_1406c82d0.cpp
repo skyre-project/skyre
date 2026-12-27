@@ -56,7 +56,7 @@ extern "C" MemoryManager DAT_14369a810;
 extern "C" void* DAT_143242650;
 extern "C" void* DAT_1431df300;
 extern "C" int DAT_14207a958;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 
 extern "C" char sub_1406c82d0(Actor* a1, void** a2) {
     Actor* self = a1;

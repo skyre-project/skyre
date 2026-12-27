@@ -477,7 +477,7 @@ struct Holder {
 }
 extern "C" ProcessLists* DAT_14219e570;
 extern "C" BGSSaveLoadGame* DAT_143223e18;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" char DAT_141b58020[];
 extern "C" void ProcessLists_SuspendReferenceTempEffects(ProcessLists* self, int* key);  // 140785040

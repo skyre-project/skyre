@@ -117,7 +117,7 @@ struct Struct_140ef4f50_entry {
 static_assert(sizeof(Struct_140ef4f50_entry) == 0x70, "Struct_140ef4f50_entry layout");
 }
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 struct BSStringPool__Entry;
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0

@@ -349,7 +349,7 @@ extern "C" void CombatBehaviorContextAcquireObject_Enter(char* p);  // 140875d90
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" CombatTrackTargetAimController* CombatTrackTargetAimController_ctor(void* self, void* a, int b, float c, bool d);  // 14080ab90
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" unsigned DAT_14369a278;
 extern "C" const float DAT_1417ed6a8;
 namespace {

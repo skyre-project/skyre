@@ -36,7 +36,7 @@ static_assert(sizeof(Struct_1401c6630_self) == 0x28, "Struct_1401c6630_self layo
 struct MemoryManager;
 extern "C" void BSTScatterTableKernel_NoOpFunctor_c8160(void* entry, void* data);  // 1401c8160
 extern "C" char unk_14369a810[];
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 
 extern "C" void sub_1401c6630(Struct_1401c6630_self* self /* src: GUESS (medium) */) {
     try {

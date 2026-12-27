@@ -16,7 +16,7 @@ struct BSStr {
 
 extern "C" char DAT_141b58020[];
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 
 extern "C" bool BSString_Set_0d710(void* self /* src: GUESS (medium) */, const char* src /* src: GUESS (medium) */, unsigned int reserve /* src: GUESS (low) */);  // 14010d710
 extern "C" unsigned int AppendStringPairEntry(void* list /* src: GUESS (medium) */, void* newEntry /* src: GUESS (medium) */);  // 1401117d0

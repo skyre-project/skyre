@@ -90,7 +90,7 @@ extern "C" unsigned long long BSCRC32_CRC_8Bytes(unsigned* out, unsigned long lo
 extern "C" long long NiSkinInstance_PostCopy(NiSkinInstance* self, NiSkinInstance* clone, NiCloningProcess* cloneMap);  // 140f0a290
 extern "C" NiSkinInstance* NiSkinInstance_Create(void* a1);  // 140f0a690
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 namespace {
 struct Node {
     char pad[0x88];

@@ -189,7 +189,7 @@ extern "C" void* DAT_1420d2528;
 extern "C" void* DAT_1420d2538;
 extern "C" int DAT_143338a70;
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" __declspec(thread) unsigned int core1_tlsAllocTag;
 namespace {
 
@@ -867,7 +867,7 @@ bhkLiquidAction* bhkLiquidAction::Create_1410bee10() {
     // Per-thread block; the 0x768 slot is tagged for the duration of the allocation.
     ModuleTlsBlock* base = (ModuleTlsBlock*)*(void**)((char*)__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);  // src: GUESS (medium)
     TagScope_1410bee10 tagScope((unsigned*)&base->allocTag);  // src: GUESS (medium)
-    // One-time init of the MM singleton, guarded by the (*(int*)&DAT_14369ac98) state word.
+    // One-time init of the MM singleton, guarded by the DAT_14369ac98 state word.
     if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
     bhkLiquidAction* allocation = (bhkLiquidAction*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x58, 0, 0);  // src: GUESS (medium)

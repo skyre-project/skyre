@@ -108,7 +108,7 @@ extern "C" char DAT_141abd0b0[];
 extern "C" char DAT_141abd0d0[];
 extern "C" char DAT_1418cc528[];
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" float DAT_1420ced88;
 extern "C" float DAT_1420ced8c;
 extern "C" float DAT_1420ced90;

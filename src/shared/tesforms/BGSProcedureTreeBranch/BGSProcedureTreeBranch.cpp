@@ -103,7 +103,7 @@ extern "C" void* DAT_1431eaad8;
 extern "C" char* DAT_1431eade0;
 extern "C" int DAT_1431eade8;
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" __declspec(thread) int boot_tls2a08;
 extern "C" void TESCondition_Copy(char** a1, char** a2, char* a3);  // 1404a6ab0

@@ -81,7 +81,7 @@ extern "C" float DAT_1420d45c8;
 extern "C" float DAT_14331c458;
 extern "C" volatile long DAT_14331c620;
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(unsigned* handle, char** out);  // 1402676c0
 extern "C" float Actor_GetBoundRadius(void* a1);  // 140685900
 extern "C" CombatTargetLocationSearchResult* CombatTargetLocationSearchResult_ctor(CombatTargetLocationSearchResult* a1, void* a2);  // 14085a770

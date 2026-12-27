@@ -22,7 +22,7 @@ extern "C" void __cdecl EHVectorConstructorIterator(void* ptr, unsigned long lon
 extern "C" void __cdecl sub_140f94820(void* p);
 extern "C" void __cdecl EmptyFunction_94830(void* p);
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 
 // sub_140f94270  name: NiTCBFloatKey::CreateArray  // src: FO4_PDB (?CreateArray@NiTCBFloatKey@@KAPEAVNiAnimationKey@@I@Z, best candidate within its source file (tools: small pool), confidence: medium: score 9.9, 3.4 above the next one)
 // static

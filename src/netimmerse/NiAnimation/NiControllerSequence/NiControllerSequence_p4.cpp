@@ -11,7 +11,7 @@
 #include "skd_ints.h"
 #include "global_names.h"  // global names
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);
 extern "C" char** BSFixedString_assign_b11e0(char** self, char** other);
 extern "C" char* NiControllerSequence_InterpArrayItem_ctor(char* a);

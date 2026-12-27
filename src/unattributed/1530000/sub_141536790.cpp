@@ -13,7 +13,7 @@ extern "C" void __cdecl EHVectorConstructorIterator(void* ptr, unsigned long lon
 extern "C" void __cdecl sub_14017b050(void* p);
 extern "C" void ReleaseRefCountedPtr_473f0(void* p);  // 1401473f0
 
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
 
 extern "C" unsigned long long* sub_141536790(unsigned int count /* src: GUESS (medium) */) {

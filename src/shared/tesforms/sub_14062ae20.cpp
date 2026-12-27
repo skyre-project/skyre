@@ -32,7 +32,7 @@ static_assert(sizeof(Struct_14062ae20_self) == 0x28, "Struct_14062ae20_self layo
 
 extern "C" void BSFixedString_Release(void*);  // 140eb1100
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 
 extern "C" void sub_14062ae20(Struct_14062ae20_self* self /* src: GUESS (low) */, void (*callback)(void*, void*) /* src: GUESS (medium) */, bool freeEntries /* src: GUESS (medium) */) {
     char* entries = (char*)self->unk20;  // src: GUESS (medium) entry array base

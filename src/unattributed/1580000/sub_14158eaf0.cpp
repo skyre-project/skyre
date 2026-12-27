@@ -50,7 +50,7 @@ static_assert(sizeof(Struct_14158eaf0_table) == 0x28, "Struct_14158eaf0_table la
 // Constructs a 5-slot table object: zeroes slots, refs a2, allocates and zero-fills three MM blocks.
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 
 extern "C" void* sub_14158eaf0(Struct_14158eaf0_table* table /* src: GUESS (medium) */, Opaque_14158eaf0_refObj* refObj /* src: GUESS (medium) */) {
     table->unk00 = 0;

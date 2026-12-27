@@ -56,7 +56,7 @@ extern "C" unsigned int BGSSaveLoadUtilities_CompressBuffer(void* dst, unsigned 
 extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);
 extern "C" char* DAT_143223e60;
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 namespace {
 struct Stream {
     uint64_t pad0;

@@ -90,7 +90,7 @@ extern "C" float DAT_141b5bf14;
 extern "C" char* DAT_14219dec8;
 extern "C" Obj* DAT_143230778;
 extern "C" char DAT_14369a810[];
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 
 extern "C" const char* sub_14094a430(Struct_14094a430_a1* object /* src: GUESS (low) */, const char* a2, void* unusedArg /* src: GUESS (low) */, const char* a4) {
     (void)unusedArg;

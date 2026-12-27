@@ -24,7 +24,7 @@ namespace {
 struct BSFile;
 }
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" BSFile* BSFile_ctor_be730(BSFile* self /* src: GUESS (medium) */, const char* name /* src: GUESS (medium) */, int mode /* src: GUESS (medium) */, unsigned long long a4 /* src: GUESS (low) */, char a5 /* src: GUESS (low) */);  // 140ebe730
 extern "C" unsigned int BSResource_DeleteFile(const void* path /* src: GUESS (medium) */);  // 140ec0250

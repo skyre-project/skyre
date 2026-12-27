@@ -23,7 +23,7 @@ struct Struct_1415d5de0_probeResult {
 static_assert(sizeof(Struct_1415d5de0_probeResult) == 0x10, "Struct_1415d5de0_probeResult layout");
 }
 
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int stbi_parse_png_file(void* z, int, int);  // 1415d6020
 

@@ -39,7 +39,7 @@ extern "C" int DAT_143338a58;
 extern "C" __int64 bhkBinaryAction_dtor_eda80(bhkBinaryAction* p) throw(...);  // 1410eda80
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" char vtbl_141865328[];
 extern "C" char vtbl_141a90450[];
 extern "C" char vtbl_141a90900[];

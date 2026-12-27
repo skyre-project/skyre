@@ -88,7 +88,7 @@ struct TagScope {
 }
 
 extern "C" char DAT_14369a810[];
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" void* MemoryManager_Allocate_size_align_aligned(char* mm, u64 size, unsigned align, bool aligned);  // 140cde250
 extern "C" GMemoryHeap* DAT_143275ae0;  // allocator object, vslot 0x50 = allocate(size, align)
 extern "C" char* DAT_14369b060;  // the manager singleton

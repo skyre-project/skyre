@@ -100,7 +100,7 @@ extern "C" void MemoryManager_OneTimeInit(MemoryManager* self, void* once);  // 
 extern "C" void* _errno(void);
 extern "C" void _invalid_parameter_noinfo(void);
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 
 namespace {
 struct Ent16 {

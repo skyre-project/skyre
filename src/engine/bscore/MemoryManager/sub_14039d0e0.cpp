@@ -39,7 +39,7 @@ struct Struct_14039d0e0_srcTable {
 static_assert(sizeof(Struct_14039d0e0_srcTable) == 0x38, "Struct_14039d0e0_srcTable layout");
 }
 
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
 #include <stdint.h>
 #include "global_names.h"  // global names

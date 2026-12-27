@@ -32,7 +32,7 @@ extern "C" long long BSTriShape_Create(int, const void*, unsigned int, long long
 extern "C" void crt_memcpy_s_0c240(void* dst, size_t dstSize, const void* src, size_t count);  // 14010c240
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" void CopyStridedFloats(unsigned int* dst, unsigned int s2, const unsigned int* src, unsigned int s4, unsigned int count, const unsigned short* idx);  // 1410193c0
 extern "C" __int64 BSGraphics_CreateLines(int, __int64, unsigned int, __int64, __int64, __int64, __int64, __int64, __int64, __int64, __int64, Opaque_1410184e0_a12*, __int64, __int64, __int64);
 extern "C" __int64 BSGraphics_CreateVertexBuffer(unsigned int, int, __int64, unsigned int, unsigned __int64, __int64, __int64, __int64, __int64, __int64, __int64, __int64, void*, __int64, __int64, __int64);  // 1410187b0

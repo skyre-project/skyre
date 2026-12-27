@@ -20,7 +20,7 @@ static_assert(sizeof(Struct_1412b9cb0_a1) == 0x20, "Struct_1412b9cb0_a1 layout")
 
 extern "C" char* DAT_1431e0138;
 extern "C" char DAT_14369a810[];
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 
 extern "C" void* vtbl_141ad4928;
 extern "C" void* vtbl_141addd18;

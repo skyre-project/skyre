@@ -77,7 +77,7 @@ extern "C" bool SimpleAnimationGraphManagerHolder_CreateBackgroundSimpleManager(
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, void* functor, unsigned cap, unsigned elemSize);  // 140ce0a20
 
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" float DAT_141b5be14;  // 0.5
 extern "C" float DAT_141b5be28;  // 1.0
 extern "C" float DAT_141b5bdb0;  // 1e-6

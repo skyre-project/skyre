@@ -12,7 +12,7 @@ struct MemoryManager;
 // Opaque_1403ed880_childArray: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1403ed880_childArray;
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
 
 // sub_1403f02e0  name: TESTopic::InsertTopicInfoAt  // src: LE_MAP (?InsertTopicInfoAt@TESTopic@@AAEXIPAVTESTopicInfo@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)

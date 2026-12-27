@@ -57,7 +57,7 @@ typedef unsigned long long u64;
 struct Variant;
 
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 
 extern "C" void BSScript_Variable_Assign(void* dst, void* src);  // 141491b00
 extern "C" void BSScript_Variable_Cleanup(void* v);  // 141491a00

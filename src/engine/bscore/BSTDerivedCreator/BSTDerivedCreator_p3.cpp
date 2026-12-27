@@ -2448,7 +2448,7 @@ static_assert(sizeof(CombatInventoryItemStaff_CombatMagicCasterDisarmObject) == 
 
 CombatObject* BSTDerivedCreator::CreateImpl_CombatInventoryItemStaff_CombatMagicCasterDisarm() {
     SKD_FN(140840020);
-    // one-time init of the memory manager, guarded by (*(volatile int*)&DAT_14369ac98) == 2
+    // one-time init of the memory manager, guarded by DAT_14369ac98 == 2
     // src: GUESS (medium)
     // first vtable store is overwritten below; kept as-is to match the original code
     return (CombatObject*)(Struct_14082fdf0_obj*)new CombatInventoryItemStaff_CombatMagicCasterDisarmObject();
@@ -2484,7 +2484,7 @@ static_assert(sizeof(CombatInventoryItemPotion_CombatMagicCasterDisarmObject) ==
 
 CombatObject* BSTDerivedCreator::CreateImpl_CombatInventoryItemPotion_CombatMagicCasterDisarm() {
     SKD_FN(140840640);
-    // one-time init of the memory manager, gated by (*(int*)&DAT_14369ac98) == 2
+    // one-time init of the memory manager, gated by DAT_14369ac98 == 2
     // src: GUESS (medium)
     // global object count
     // vtable pointer is written twice; the second write is the final value
@@ -3102,7 +3102,7 @@ static_assert(sizeof(CombatInventoryItemMagic_CombatMagicCasterBoundItemObject) 
 
 CombatObject* BSTDerivedCreator::CreateImpl_CombatInventoryItemMagic_CombatMagicCasterBoundItem() {
     SKD_FN(140847fb0);
-    // one-time init of the memory manager, guarded by (*(int*)&DAT_14369ac98) == 2
+    // one-time init of the memory manager, guarded by DAT_14369ac98 == 2
     // src: GUESS (medium)
     // bump the shared refcount for the new item
     // final vtable for the item
@@ -4383,7 +4383,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatPathRequestHover(unsign
 CombatObject* BSTDerivedCreator::CreateImpl_CombatPathRequestFlyingAttack() {
     SKD_FN(1408ea1f0);
     try {
-        // one-time init of the memory manager, guarded by the (*(int*)&DAT_14369ac98) flag
+        // one-time init of the memory manager, guarded by the DAT_14369ac98 flag
         if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
         Struct_1408ea1f0_combatPath* combatPath = (Struct_1408ea1f0_combatPath*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x48, 0, false);  // src: GUESS (medium)

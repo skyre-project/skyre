@@ -22,7 +22,7 @@ static_assert(sizeof(Struct_140f69300_cur) == 0x10, "Struct_140f69300_cur layout
 }
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" unsigned int DAT_14369a278;
 extern "C" char DAT_141a550c0[];
 namespace {

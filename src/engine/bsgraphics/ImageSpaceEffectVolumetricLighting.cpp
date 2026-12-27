@@ -70,7 +70,7 @@ extern "C" char DAT_141b47970[];
 extern "C" int DAT_1420d8eb0;
 extern "C" char DAT_143335600[];
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" int sub_141015790();

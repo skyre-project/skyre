@@ -65,7 +65,7 @@ extern "C" char DAT_1431e9198[];
 extern "C" char DAT_1431e91a0[];
 extern "C" char DAT_1431e91b0[];
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" long long sub_1404508f0(void* g);
 extern "C" void PackageLocation_SetLocType(PackageLocation* p, int v);
 extern "C" long long BGSPackageDataList_Add(char* self, void* p, unsigned char mode);

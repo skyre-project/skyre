@@ -33,7 +33,7 @@ static_assert(sizeof(Struct_1409558d0_self) == 0x8, "Struct_1409558d0_self layou
 }
 extern "C" void EmptyFunction_56e40(void* elem, void* slot);  // 140956e40
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 
 extern "C" void sub_1409558d0(clib::BSTScatterTableBody* self) {
     Struct_1409558d0_elem* elem = (Struct_1409558d0_elem*)self->entries;  // src: GUESS (high) element array base

@@ -35,7 +35,7 @@ extern "C" void BSInputEventQueue_AddDeviceConnectEvent(void* mgr, int kind, uns
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void* crt_memset(void* dst, int val, unsigned long long n);  // 1415a97f8
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" char DAT_141a3d7f8[];
 extern "C" char DAT_141a3d778[];
 extern "C" void* DAT_14325a7d8;

@@ -58,7 +58,7 @@ extern "C" UserEvents* DAT_1432048d0;  // class: UserEvents (qw1: typed_globals.
 extern "C" UIMessageQueue* DAT_1421a05c0;
 extern "C" InterfaceStrings* DAT_1421a05c8;  // class: InterfaceStrings (src: COMMONLIB InterfaceStrings::Singleton; layout checked against the original constructor)
 extern "C" char DAT_14369a810[];
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" char str_141b58020[];
 
 namespace {

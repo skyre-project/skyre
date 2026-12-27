@@ -37,7 +37,7 @@ static_assert(sizeof(Struct_14060ffb0_singleton) == 0xB8, "Struct_14060ffb0_sing
 }
 
 extern "C" char* DAT_143220e70;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" char DAT_141b58020[];
 extern "C" __int64 sub_140610950(char* a1);

@@ -17,7 +17,7 @@ struct PatrolActorPackageData;
 typedef uint64_t u64;
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" u64 DAT_1431ec9d0;
 extern "C" u64 DAT_1431ec960;
 extern "C" void* sub_14045adc0(void);  // 14045adc0

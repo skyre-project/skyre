@@ -15,7 +15,7 @@ static_assert(sizeof(Struct_141023380_slot) == 0x8, "Struct_141023380_slot layou
 struct Opaque_141023380_alloc;
 
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 
 // MemoryManager::Deallocate is sub_140cde6a0; the call passes aligned=false.
 extern "C" void sub_141023380(Struct_141023380_slot* slot /* src: GUESS (medium) */) {

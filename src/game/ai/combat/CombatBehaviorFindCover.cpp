@@ -20,7 +20,7 @@
 #include "types/BGSSaveGameBuffer.h"
 struct CombatCoverSearch;
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" void* vtbl_141966748[];
 extern "C" float DAT_1420a2728;
 extern "C" float DAT_14324430c;

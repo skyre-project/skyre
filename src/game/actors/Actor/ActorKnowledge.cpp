@@ -36,7 +36,7 @@ extern "C" void DetectionState_LoadGame(DetectionState* obj, BGSLoadGameBuffer* 
 extern "C" void Actor_PushNotifyRefLocked(char* self, long long* obj);  // 1407c5ee0
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" char* DAT_143250828;
 extern "C" void BSTArrayBase_MoveItems(void* self, char* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 namespace {

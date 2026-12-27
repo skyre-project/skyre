@@ -80,7 +80,7 @@ struct Struct_140f66f50_subObj {
 static_assert(sizeof(Struct_140f66f50_subObj) == 0x18, "Struct_140f66f50_subObj layout");
 }
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" char DAT_141a54380[];
 extern "C" char DAT_14331ec90[];

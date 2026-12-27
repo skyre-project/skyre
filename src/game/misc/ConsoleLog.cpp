@@ -88,7 +88,7 @@ extern "C" char DAT_14207e584[];
 extern "C" char* DAT_14219e540;
 extern "C" int DAT_14219e548;
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 
 // sub_14090f1b0  name: ConsoleLog::PrintLine  // src: LE_MAP (?PrintLine@ConsoleLog@@QAAXPBDZZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // sub_14090f1b0 -- printf-style variadic forwarder: f(a, b, ...) { va_list ap; va_start(ap, b);

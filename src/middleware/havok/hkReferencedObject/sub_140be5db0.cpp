@@ -124,7 +124,7 @@ struct TempStr {
 extern "C" char DAT_1420c5cdc[];
 extern "C" char DAT_1420c5cd8[];
 extern "C" char DAT_14369a810[];
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" char DAT_14326ff10[];
 extern "C" unsigned int DAT_14325a844;
 // the Havok allocator OBJECT (first qword = vtable), not a pointer to it

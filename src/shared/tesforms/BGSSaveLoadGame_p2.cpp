@@ -204,7 +204,7 @@ extern "C" void BSTScatterTable_NoOpFunctor(void* a, void* b);  // 140294250
 extern "C" int BGSSaveLoadFormIDMap_AddFormID(FormIdNumericIndex* self, int key);  // 140614cf0
 extern "C" long long NiBinaryStream_Read(NiBinaryStream* self, void* buf, unsigned n);  // 140614170
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" BGSSaveLoadGame* DAT_143223e18;
 extern "C" char* BSTArrayHeapAllocator_ctor(void* heapAlloc);  // 140ce0cb0
 extern "C" char* BSTArrayBase_ctor(void* base);  // 140ce0970

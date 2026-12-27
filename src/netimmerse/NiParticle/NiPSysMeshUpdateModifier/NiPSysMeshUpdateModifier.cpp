@@ -173,7 +173,7 @@ extern "C" void operator_delete_array_sized(void* block, unsigned long long size
 struct Opaque_140fa1410_self;
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" void* vtbl_141a60ab0[];
 extern "C" void* vtbl_141a46530[];
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);

@@ -14,7 +14,7 @@ extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" char vtbl_141b4b970[];
 extern "C" void* DAT_14331d7c0;
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
 extern "C" void* BSGeometry_CopyMembers(void* a1, void* a2, NiCloningProcess* a3);
 extern "C" BSGeometry* BSGeometry_ctor_fc4b0(BSGeometry* a1);

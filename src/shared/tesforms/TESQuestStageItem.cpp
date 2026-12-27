@@ -90,7 +90,7 @@ extern "C" void TESQuest_SetCurrentJournalText(void* p, unsigned short w, unsign
 extern "C" void* BSTEventSource_SendEvent_e24e0(void* self, void* p);  // 1403e24e0
 extern "C" void BSTEventSource_Event_SendEvent_e2720(void* self, void* p);  // 1403e2720
 extern "C" PlayerCharacter* DAT_143230778;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" char DAT_141860ce0[];
 namespace {

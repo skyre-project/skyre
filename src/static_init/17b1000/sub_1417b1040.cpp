@@ -8,7 +8,7 @@ struct Opaque_1417b1040_v;
 
 extern "C" char DAT_143275628;
 extern "C" void* DAT_1432755f0;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
 
 extern "C" void sub_1417b1040() {

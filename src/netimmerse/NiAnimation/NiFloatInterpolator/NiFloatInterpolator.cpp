@@ -28,7 +28,7 @@ struct Struct_140f619a0_interp {
 static_assert(sizeof(Struct_140f619a0_interp) == 0x30, "Struct_140f619a0_interp layout");
 }
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" unsigned DAT_14369a278;
 extern "C" char DAT_141a53598[];
 extern "C" float DAT_141a5590c;

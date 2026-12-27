@@ -49,7 +49,7 @@ extern "C" void BSSoundCategoryHandle_Pause(void* a, unsigned short v);
 extern "C" void BSSoundCategoryHandle_UnPause(void* a, unsigned short v);
 extern "C" char* DAT_14219e5c0;
 extern "C" InterfaceStrings* DAT_1421a05c8;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" volatile long DAT_1432119b8;
 extern "C" float DAT_1420b4b08;

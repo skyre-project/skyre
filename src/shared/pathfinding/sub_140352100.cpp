@@ -131,7 +131,7 @@ extern "C" void* DAT_1431dfb70;
 extern "C" unsigned DAT_143230774;
 extern "C" char* DAT_143230778;
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" float DAT_14183f3b8;
 extern "C" char DAT_141b58020[];
 

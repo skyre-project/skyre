@@ -9,7 +9,7 @@
 struct Opaque_1410a0c70_request;
 extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 
 extern "C" void* sub_1410a0c70(_A0x3dffdcb0__bhkLifoAllocator* self /* src: GUESS (low) */, Opaque_1410a0c70_request* request /* src: GUESS (medium) */) {
     // one-time init of the memory manager singleton (once-flag == 2 means done)

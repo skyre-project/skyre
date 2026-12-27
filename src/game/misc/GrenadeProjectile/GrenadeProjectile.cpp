@@ -101,7 +101,7 @@ extern "C" char DAT_14193fb90[];
 extern "C" char DAT_1419401a8[];
 extern "C" char DAT_1419401c0[];
 extern "C" char DAT_1419401d8[];
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" void MagicCaster_GetDefaultProjectileOrigin(void** self, unsigned* out, char* p3);  // 1405cdea0
 extern "C" float NiPoint3_GetZAngleFromVector(float* v);  // 140edbdc0

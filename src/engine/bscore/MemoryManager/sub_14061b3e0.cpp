@@ -14,7 +14,7 @@ extern "C" void BSCRC32_CRC_4Bytes(void* out, unsigned long long key);  // 140ce
 
 // Global memory manager instance (address-named; cast to MemoryManager* at call sites).
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 
 namespace {
 

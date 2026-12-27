@@ -17,7 +17,7 @@ static_assert(sizeof(Struct_1412ab4b0_obj) == 0x50, "Struct_1412ab4b0_obj layout
 }
 
 extern "C" char DAT_14369a810[];
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" char DAT_141ad84a0[];
 
 extern "C" void* MemoryManager_Allocate_size_align_aligned(char* mm, unsigned long long size, unsigned align, bool aligned);  // 140cde250

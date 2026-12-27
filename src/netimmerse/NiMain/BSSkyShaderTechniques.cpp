@@ -86,7 +86,7 @@ extern "C" float DAT_1433d3d4c;
 extern "C" float DAT_1433d3d50;
 extern "C" float DAT_1433d3d54;
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);
 extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);
 extern "C" void BSFixedString_Release(char** self);

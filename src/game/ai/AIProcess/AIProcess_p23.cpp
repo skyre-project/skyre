@@ -276,7 +276,7 @@ extern "C" float DAT_14331c458;
 extern "C" float DAT_14331c45c;
 extern "C" float DAT_14331c460;
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" TESForm* BGSDefaultObjectManager_GetDefaultObject(int index);  // 140154440
 extern "C" void* ExtraDataList_GetSeedIndex(void* self);  // 140164c20
 extern "C" uint32_t* BSPointerHandleManager_GetHandle(uint32_t* a1, TESObjectREFR* a2);  // 14017e4b0

@@ -64,7 +64,7 @@ extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memory
 extern "C" char* BSResource_FileID_ctor_d3d40(void* a, void* b, void* c);
 extern "C" unsigned int BSResource_GlobalTree_ProbeRecordStream(void* a, void* b);
 extern "C" unsigned int DAT_14369a278;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_1420cc968;
 extern "C" int DAT_1420cc938;

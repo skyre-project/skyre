@@ -18,7 +18,7 @@ static_assert(sizeof(Struct_1401267f0_self) == 0x30, "Struct_1401267f0_self layo
 }
 
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 
 extern "C" void sub_1415d4d00(void** slot);
 

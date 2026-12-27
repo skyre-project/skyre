@@ -89,7 +89,7 @@ extern "C" unsigned char DAT_141b5ae44[];
 extern "C" char DAT_141b5ae48[];
 extern "C" __m128 DAT_141b5c180;
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 
 namespace {
 

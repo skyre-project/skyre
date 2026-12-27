@@ -78,7 +78,7 @@ extern "C" const char* DAT_1420ae810;
 extern "C" void* DAT_1421a36f8;
 extern "C" void* DAT_143210eb0;
 extern "C" char DAT_14369a810[];
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 
 namespace {
 struct RawStr {  // BSString {char* data; u16 len; u16 cap} -- no destructor here (callee owns it)

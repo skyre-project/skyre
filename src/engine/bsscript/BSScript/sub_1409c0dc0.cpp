@@ -33,7 +33,7 @@ static_assert(sizeof(Struct_1409c0dc0_Script_unk08) == 0x10, "Struct_1409c0dc0_S
 typedef unsigned long long u64;
 struct Variant;
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" char vtbl_14198b878[];
 extern "C" void* BSScript_BoundScript_SimpleValue_AsString(char* a1, void* a2);  // 1414976a0: the value as a string
 extern "C" long long BSScript_Variable_FromString(unsigned* a1, void* a2);  // 1414906d0: puts a string into a variable

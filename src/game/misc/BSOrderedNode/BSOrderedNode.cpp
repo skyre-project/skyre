@@ -20,7 +20,7 @@
 struct Opaque_141570750_updateData;
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void BSNiNode_CopyMembers(__int64 aw1, __int64 aw2, __int64 aw3);  // 141005030
 extern "C" BSOrderedNode* BSOrderedNode_ctor_70530(void* a1);  // 141570530

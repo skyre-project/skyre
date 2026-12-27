@@ -11,7 +11,7 @@ struct CombatPath;
 struct MemoryManager;
 
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" char vtbl_14195b450[];
 
 extern "C" CombatPath* CombatPath_ctor(CombatPath* self, Actor* src);  // 1408d8ba0: CombatPath::CombatPath

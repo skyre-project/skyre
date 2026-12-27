@@ -8,7 +8,7 @@
 // Opaque_140303f90_buffer: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140303f90_buffer;
 extern "C" char DAT_1417fb400[];
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 extern "C" char DAT_141824550[];

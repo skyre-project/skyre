@@ -40,7 +40,7 @@ static_assert(sizeof(Struct_1401d6850_entry) == 0x28, "Struct_1401d6850_entry la
 
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 
 // Destroys components, frees the items array, releases the refcounted member, and frees self if flag bit 0 is set.
 extern "C" char* sub_1401d6850(DestructibleObjectData* self /* src: GUESS (medium) */, char flags /* src: GUESS (medium) */) {

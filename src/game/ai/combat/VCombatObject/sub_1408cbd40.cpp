@@ -41,7 +41,7 @@ static_assert(sizeof(Struct_1408cbd40_req) == 0x58, "Struct_1408cbd40_req layout
 }
 
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" volatile long DAT_14331c620;  // live NiRefObject count
 extern "C" char vtbl_1417fffb8[];  // NiRefObject
 extern "C" char vtbl_1419547a0[];  // CombatPath

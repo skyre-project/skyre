@@ -79,7 +79,7 @@ extern "C" void* UI_listEntry_ctor(void* mem, char* parent, void* data);  // 141
 
 extern "C" void* vtbl_141b59cc8[];
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 
 namespace {
 

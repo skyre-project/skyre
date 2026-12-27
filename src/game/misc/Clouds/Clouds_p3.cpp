@@ -120,7 +120,7 @@ static_assert(sizeof(Struct_14040cce0_sub) == 0xC0, "Struct_14040cce0_sub layout
 extern "C" void ReleasePooledNodeRef(NiRefObject*);  // 14024dc20
 extern "C" char DAT_141b58020[];
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" char* DAT_143336440;
 extern "C" unsigned int BSFixedString_length(char* const* self);  // 140eb1380
 extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned reserve);  // 14010d710

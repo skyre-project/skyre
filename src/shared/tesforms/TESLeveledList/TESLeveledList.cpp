@@ -41,7 +41,7 @@ extern "C" char DAT_1417df548[];
 extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));  // 1415a7e5c
 extern "C" void operator_delete_array_sized(void* p, unsigned long long size);  // 1415a7f50
 extern "C" void sub_1401e8790(void* p);
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 namespace {

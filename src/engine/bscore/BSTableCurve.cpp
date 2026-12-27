@@ -21,7 +21,7 @@ extern "C" char vtbl_1417e1408[];
 extern "C" char vtbl_1417e16e8[];
 extern "C" volatile long DAT_14331c620;
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 struct IAllocatorFunctor {
     void* vtbl;
     void* alloc;

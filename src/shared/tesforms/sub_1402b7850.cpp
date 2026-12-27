@@ -19,7 +19,7 @@ struct Struct_1402b7850_self {
 static_assert(sizeof(Struct_1402b7850_self) == 0x18, "Struct_1402b7850_self layout");
 }
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 struct Buf24;
 extern "C" void sub_14051cf40(void* pp);
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c

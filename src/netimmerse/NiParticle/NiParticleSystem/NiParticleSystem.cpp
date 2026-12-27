@@ -50,7 +50,7 @@ extern "C" unsigned int NiStream_GetNumberOfLinkIDs(NiStream* s);  // 140ee53f0
 extern "C" void NiParticles_LinkObject(void* self, NiStream* s);  // 140f050c0
 extern "C" void* NiPointerList_Append(void* list, void* item);  // 140f9a190
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 namespace {
 __forceinline void AddRef(char* o) { _InterlockedIncrement((volatile long*)&((NiRefObject*)o)->_refCount); }
 __forceinline void Release(char* o) {

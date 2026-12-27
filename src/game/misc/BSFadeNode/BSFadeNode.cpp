@@ -128,7 +128,7 @@ extern "C" __declspec(dllimport) int _strnicmp(const char*, const char*, size_t)
 extern "C" char DAT_14331d760[];
 extern "C" void sub_140ef6820(BSFadeNode* self, const char* name);
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" char DAT_141b2efb0[];
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void* NiNode_Ctor(NiNode* self, unsigned short n);  // 140ee1940

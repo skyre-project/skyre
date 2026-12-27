@@ -177,7 +177,7 @@ extern "C" float DAT_143258560[];
 extern "C" float DAT_14327560c;
 extern "C" int DAT_143275610;
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" BSScaleformManager* DAT_14369b060;
 namespace {
 

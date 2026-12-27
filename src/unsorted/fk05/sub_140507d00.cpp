@@ -96,7 +96,7 @@ extern "C" unsigned char BSStream_Load(char* self, const char* path, void** obj)
 extern "C" char vtbl_1417eedc8[];
 extern "C" void* DAT_14331d7c0;
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 
 namespace {

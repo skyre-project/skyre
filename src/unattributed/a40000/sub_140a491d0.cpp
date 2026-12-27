@@ -61,7 +61,7 @@ extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memory
 extern "C" char DAT_1419a8ec8[];
 extern "C" char DAT_1419a8e90[];
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" SkyrimVM* DAT_1421a36e0;
 
 extern "C" bool sub_140a491d0(BSScript__Internal__VirtualMachine* task /* src: GUESS (low) */, unsigned requestId /* src: GUESS (low) */, TESObjectREFR* ref /* src: GUESS (medium) */, int motionType /* src: GUESS (high) */, bool flag /* src: GUESS (low) */) {  // src: GUESS (confidence: medium) (read off the code: task -> BSScript__Internal__VirtualMachine)

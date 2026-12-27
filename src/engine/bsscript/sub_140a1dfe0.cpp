@@ -34,7 +34,7 @@ extern "C" void* BSScript_NF_util_NativeFunctionBase_ctor(void* self, const char
 extern "C" void BGSShaderParticleGeometryData_Apply_Native();  // 140a1df80
 extern "C" void sub_140a1dfa0();
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" unsigned int DAT_14369a278;
 extern "C" char vtbl_14199cdd8[];
 extern "C" char DAT_14199cdb8[];

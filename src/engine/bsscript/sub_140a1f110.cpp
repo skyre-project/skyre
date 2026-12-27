@@ -20,7 +20,7 @@ extern "C" long long SkyrimScript_AliasDumpFunctor_call(void* obj, void* args); 
 extern "C" volatile long DAT_143259e28;
 extern "C" volatile long DAT_143259e2c;
 extern "C" void* DAT_143259e30;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
 
 extern "C" DWORD sub_140a1f110(char* log /* src: GUESS (medium) */, unsigned int logFlags /* src: GUESS (low) */, Opaque_140a1f110_reserved* reserved /* src: GUESS (low) */, TESQuest* quest /* src: GUESS (high) */) {

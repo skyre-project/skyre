@@ -183,7 +183,7 @@ extern "C" float DAT_14331c458;
 extern "C" float DAT_14331c45c;
 extern "C" float DAT_14331c460;
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(unsigned* handle, char** out);  // 1402676c0
 extern "C" float BGSWorldLocation_GetDistanceSquared(const float* a1, const float* a2);  // 1402a0ef0
 extern "C" unsigned char Actor_GetCurrentPathfindingGoal_a6ff0(void* param_1, void* param_2);  // 1406a6ff0

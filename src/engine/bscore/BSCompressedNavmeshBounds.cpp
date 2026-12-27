@@ -46,7 +46,7 @@ extern "C" float DAT_14331c460;
 struct Opaque_1411ecb70_heapCtx0;
 // Opaque_1411ecb70_heapCtx1: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1411ecb70_heapCtx1;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
 struct MemoryManager;
 namespace {

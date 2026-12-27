@@ -38,7 +38,7 @@ extern "C" char DAT_141b58020;
 extern "C" char DAT_1420bb248[];
 extern "C" char DAT_1420bb24c[];
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 
 // sub_1409555c0  name: MagicMenuAddActiveEffectVisitor::MagicMenuAddActiveEffectVisitor  // src: GUESS (confidence: medium) (sets vtable at entry, zeroes members, builds a string buffer; called from RebuildAddSpellList)
 // sub_1409555c0: MagicMenuAddActiveEffectVisitor constructor

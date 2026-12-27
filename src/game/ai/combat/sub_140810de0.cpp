@@ -33,7 +33,7 @@ static_assert(sizeof(Struct_140810de0_list) == 0x8, "Struct_140810de0_list layou
 extern "C" void EmptyFunction_10fa0(void*, void*);  // 140810fa0
 extern "C" void MemoryManager_Deallocate_de6a0(MemoryManager* self, void* p, bool aligned);  // 140cde6a0
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 
 // MemoryManager::Deallocate is sub_140cde6a0 (known name, comment only)
 extern "C" long long sub_140810de0(clib::BSTScatterTableBody* list /* src: GUESS (medium) */) {

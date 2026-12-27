@@ -18,7 +18,7 @@ static_assert(sizeof(Struct_1412bd890_v4) == 0x18, "Struct_1412bd890_v4 layout")
 
 struct IAllocatorFunctor;
 
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" char DAT_14369a810[];
 extern "C" char DAT_1417e16e8[];
 

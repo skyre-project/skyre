@@ -164,7 +164,7 @@ extern "C" unsigned int DAT_1432111d0;
 extern "C" void* DAT_1432111d8;
 extern "C" char DAT_143211220[];
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 namespace {
 
 struct GFxVal {

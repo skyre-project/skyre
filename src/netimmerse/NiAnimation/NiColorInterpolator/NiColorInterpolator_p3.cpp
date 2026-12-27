@@ -14,7 +14,7 @@ extern "C" long long NiKeyBasedInterpolator_CopyMembers(NiKeyBasedInterpolator*,
 extern "C" float DAT_1420cf2d0[4];
 struct MemoryManager;
 extern "C" unsigned int DAT_14369a278;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" char DAT_141a53958[];
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);

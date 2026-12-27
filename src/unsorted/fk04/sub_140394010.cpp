@@ -25,7 +25,7 @@ extern "C" void operator_delete_sized(void* p, unsigned long long size) noexcept
 extern "C" void dtor_140394010_0(void* p) noexcept;
 
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 
 extern "C" char vtbl_1417e1430[];
 extern "C" char vtbl_141856898[];

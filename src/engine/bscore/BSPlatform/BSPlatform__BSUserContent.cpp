@@ -304,7 +304,7 @@ extern "C" bool sub_140ce8230(void* a, void* b);
 extern "C" Struct_140599c40_node* DAT_143210eb8;
 extern "C" char* DAT_1421a36f8;
 extern "C" char DAT_14369a810[];
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 // memory manager init state
 namespace {
 __forceinline void CopyString(Struct_140599c40_string* dst, const Struct_140599c40_string* src) {

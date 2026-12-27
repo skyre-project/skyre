@@ -34,7 +34,7 @@ static_assert(sizeof(Struct_1411760b0_mgr) == 0x770, "Struct_1411760b0_mgr layou
 // Opaque_1411760b0_src: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1411760b0_src;
 
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 

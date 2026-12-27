@@ -58,7 +58,7 @@ extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, void* alloc, u
 extern "C" unsigned BSPlatform_GetBNetResultFromError(long long a1);  // 1412b4840
 
 extern "C" char DAT_14369a810[];
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" char DAT_143351560[];
 extern "C" char DAT_143351620[];
 extern "C" char* DAT_1431e0138;

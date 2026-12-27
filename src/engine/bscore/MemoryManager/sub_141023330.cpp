@@ -15,7 +15,7 @@ static_assert(sizeof(Struct_141023330_slot) == 0x8, "Struct_141023330_slot layou
 struct Opaque_141023330_ptr;
 
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 
 // Conditionally lazy-inits the MM singleton, then frees the pointer held in *slot.
 extern "C" void sub_141023330(Struct_141023330_slot* slot /* src: GUESS (medium) */) {

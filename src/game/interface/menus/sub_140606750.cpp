@@ -10,7 +10,7 @@
 #include "skd_ints.h"
 
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" void* DAT_1420ae810;
 extern "C" void* DAT_1420abc78;
 extern "C" char DAT_141905098[];

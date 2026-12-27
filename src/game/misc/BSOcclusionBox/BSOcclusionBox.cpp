@@ -155,7 +155,7 @@ static_assert(sizeof(Struct_140fe5e90_self) == 0x1E8, "Struct_140fe5e90_self lay
 // Opaque_140fe5aa0_cloning: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140fe5aa0_cloning;
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" char DAT_141a6dbd8[];
 extern "C" float DAT_14331c458;
 extern "C" float DAT_14331c45c;

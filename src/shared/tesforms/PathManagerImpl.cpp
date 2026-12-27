@@ -66,7 +66,7 @@ extern "C" void PathManagerImpl_ProcessTaskletMessages(char* table, long long* k
 extern "C" bool BSTHashMap_Erase_f82d0(char* m, long long* key);
 extern "C" unsigned int DAT_1420d4050;
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" void* vtbl_141866280[];
 namespace {
 

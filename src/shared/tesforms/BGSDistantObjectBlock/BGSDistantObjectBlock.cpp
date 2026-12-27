@@ -96,7 +96,7 @@ extern "C" float DAT_141b5be28;
 extern "C" float DAT_1420b3300;
 extern "C" float DAT_1420b3318;
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" char* DAT_1431eeb00;
 extern "C" int DAT_1431eeb08;
 extern "C" char* DAT_1431eeb10;

@@ -12,7 +12,7 @@
 #include <intrin.h>
 extern "C" MemoryManager DAT_14369a810;
 struct MemoryManager;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
 // sub_1402600f0: releases the two paired slots at +0x10/+0x20 and +0x28/+0x38 of self; frees self (0x40) when flags&1.
 namespace {

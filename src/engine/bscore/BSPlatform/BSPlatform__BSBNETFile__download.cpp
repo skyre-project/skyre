@@ -17,7 +17,7 @@ extern "C" void sub_140ce80e0(void* a);
 extern "C" int crt_memcpy_s_96c70(void* dest, unsigned long long destSize, const void* src, unsigned long long count);  // 141296c70
 extern "C" void BSPlatform_ContentId_Clear(char* a, long long a2, long long a3, long long a4);  // 14125b000
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" char DAT_141b58020[];
 extern "C" void FreeBlockAndNull(void* pp);  // 14010d6a0
 extern "C" void FreeBlockAndNull_Member08(void* a);  // 140ce7b10

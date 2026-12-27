@@ -36,7 +36,7 @@ static_assert(sizeof(Struct_1406606a0_head) == 0x10, "Struct_1406606a0_head layo
 }
 
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 
 extern "C" void sub_1406606a0(Struct_1406606a0_list_slot* list_slot /* src: GUESS (medium) */) {
     Struct_1406606a0_head* head = (Struct_1406606a0_head*)list_slot->unk00;  // src: GUESS (medium)

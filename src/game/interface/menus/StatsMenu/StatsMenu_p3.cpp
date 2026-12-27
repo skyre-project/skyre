@@ -61,7 +61,7 @@ extern "C" unsigned char DAT_143258650;
 extern "C" float DAT_141b5bf14;
 extern "C" char* DAT_1420aebb8;
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 namespace {
 struct GFxVal {
     void* iface;

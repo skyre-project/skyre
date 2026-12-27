@@ -3,7 +3,7 @@
 #include "types/NiRefObject.h"
 #include <intrin.h>
 #include "global_names.h"  // global names
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
 
 // Frees every node of a sentinel-headed list, releasing each node's refcounted payload.

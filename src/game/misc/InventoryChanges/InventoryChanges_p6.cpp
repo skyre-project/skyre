@@ -47,7 +47,7 @@ extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" char desc_1420dba80[];
 extern "C" char desc_1420e0118[];
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" void* MemoryManager_Allocate_0b9f0(unsigned long long size);
 extern "C" bool BaseExtraList_HasExtra(char* self, unsigned idx);
 extern "C" void* ExtraDataList_ctor(char* self);

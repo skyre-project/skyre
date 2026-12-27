@@ -34,7 +34,7 @@ extern "C" char str_14197b6d8[];
 extern "C" unsigned char DAT_1420bb288;
 extern "C" char* DAT_143258210;
 extern "C" char DAT_14369a810[];
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 
 namespace {
 

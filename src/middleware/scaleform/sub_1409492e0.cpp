@@ -95,7 +95,7 @@ extern "C" Obj* DAT_143230778;
 extern "C" const char* DAT_143257fb0;
 extern "C" const char* DAT_143257fb8;
 extern "C" char DAT_14369a810[];
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 
 namespace {
 // vtable of GetMagicItemDescriptionFunctor, retail 0x141978730

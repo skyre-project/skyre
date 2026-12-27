@@ -24,7 +24,7 @@ static_assert(sizeof(Struct_1403df0e0_last) == 0x10, "Struct_1403df0e0_last layo
 
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 
 // Appends a value to a linked list; the optional callback computes the stored link, otherwise a node is allocated from the memory manager.
 extern "C" void sub_1403df0e0(Struct_1403df0e0_last* node /* src: GUESS (low) */, s64* srcValue /* src: GUESS (medium) */, long long (*transform)(long long, long long) /* src: GUESS (medium) */, s64 arg /* src: GUESS (low) */) {

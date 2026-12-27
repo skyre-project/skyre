@@ -30,7 +30,7 @@ extern "C" void dtor_1401f3480(void*);
 extern "C" void sub_140cde330(char* mm, void* p, bool aligned);
 
 extern "C" char DAT_14369a810[];
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 
 extern "C" char vtbl_1417e22d0[];
 extern "C" char vtbl_1417e2660[];

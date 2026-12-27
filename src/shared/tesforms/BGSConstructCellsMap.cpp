@@ -80,7 +80,7 @@ extern "C" void BSCRC32_CRC_4Bytes(unsigned* out, unsigned long long key);
 extern "C" void BSScatterTable_Insert_fcdf0(char* a, unsigned* b, char** c, unsigned long long* d);
 extern "C" void BSTScatterTable_Insert_fcf80(char* a, unsigned* b, char** c, unsigned long long* d);
 extern "C" long long BGSConstructFormsMap_AddForm(char* a1, TESForm* a2, int a3, int a4);
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" char DAT_1420791fc[];
 extern "C" char DAT_142079200[];

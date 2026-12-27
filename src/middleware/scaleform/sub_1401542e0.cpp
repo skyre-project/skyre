@@ -12,7 +12,7 @@ extern "C" void* BSString_Append_497e0(void* param_1_, const char* param_2);  //
 extern "C" void EffectItem_GetDescription(void* rcx, void* out, void* r8, void* r9);  // 140148b40
 extern "C" char DAT_141b58020[];
 extern "C" char DAT_14369a810[];
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 
 namespace {
 struct StrOut {

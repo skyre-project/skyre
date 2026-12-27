@@ -130,7 +130,7 @@ extern "C" void* vtbl_141ad6358[];
 extern "C" void* vtbl_141ad47d8[];
 extern "C" const char DAT_141ad62b8[];  // "bnet::Wallet::PurchasePreview"
 extern "C" char DAT_14369a810;  // memory manager
-extern "C" volatile int DAT_14369ac98;  // its init-once flag
+extern "C" int DAT_14369ac98;  // its init-once flag
 extern "C" void* DAT_143356368;  // bnet allocator
 extern "C" void (*DAT_143356370)(void*);  // bnet free
 

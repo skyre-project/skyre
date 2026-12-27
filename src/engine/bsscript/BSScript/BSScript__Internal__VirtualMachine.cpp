@@ -498,7 +498,7 @@ extern "C" void BSScript_FormatError_9ab10(Struct_14149e920* frameCtx, const cha
 extern "C" char BSTHashMap_Insert_c5120(char* a1, int* a2, volatile long** a3, void* a4);  // 1414c5120
 extern "C" long long BSTHashMap_GetAt_c9f60(char* a1, int* a2, volatile long** a3);  // 1414c9f60
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 namespace {
 
 struct SpinLockGuard_1414b9ee0 {

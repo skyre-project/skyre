@@ -101,7 +101,7 @@ extern "C" void ScrapHeap_Deallocate(char* heap, u64 p);  // 140cdfc60
 
 extern "C" unsigned int DAT_14325a844;
 extern "C" char DAT_14369a810[];
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 
 namespace {
 

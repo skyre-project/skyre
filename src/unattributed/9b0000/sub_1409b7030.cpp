@@ -25,7 +25,7 @@ static_assert(sizeof(Struct_1409b7030_table) == 0x8, "Struct_1409b7030_table lay
 extern "C" void EmptyFunction_b7ac0(void*, void*);  // 1409b7ac0
 extern "C" long long sub_1409b8f50(void* p);
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 
 extern "C" void sub_1409b7030(clib::BSTScatterTableBody* table /* src: GUESS (medium) */) {
     Struct_1409b7030_entry* entry = (Struct_1409b7030_entry*)table->entries;  // src: GUESS (medium) entry array base
