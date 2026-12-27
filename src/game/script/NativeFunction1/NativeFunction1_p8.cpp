@@ -154,33 +154,6 @@ NativeFunction1* NativeFunction1::DeletingDtor_TESObjectREFR_BGSKeyword_ToTESObj
 }
 
 namespace {
-// ScriptType: the type of a script value: a raw type number, or the class of an object; src: SHAPE
-struct ScriptType {
-    union { unsigned type; unsigned long long raw; };
-    explicit ScriptType(unsigned t) { raw = 0; type = t; }
-    bool IsBuiltinArray() const { return type - 11 <= 4; }
-    bool IsObjectArray() const { return type >= 16 && (raw & 1); }
-    bool IsArray() const { return IsBuiltinArray() || IsObjectArray(); }
-    // the type number with script classes folded into "object" (1) and "object array" (11)
-    unsigned RawType() const {
-        if (type < 16) return type;
-        return IsArray() ? 11 : 1;
-    }
-};
-// ScriptValue: a Papyrus script value (BSScript::Variable) that lives for one native dispatch; src: SHAPE
-struct ScriptValue {
-    ScriptType kind;           // 00
-    unsigned long long value;  // 08
-    explicit ScriptValue(const ScriptType& t) : kind(t), value(0) {}
-    ScriptValue(const ScriptValue& other) : kind(0), value(0) { *this = other; }
-    ScriptValue& operator=(const ScriptValue& other) {
-        BSScript_Variable_Assign((unsigned long long*)this, (unsigned long long*)&other);
-        return *this;
-    }
-    ~ScriptValue() { BSScript_Variable_Cleanup((Variant_140a0f680*)this); }
-};
-}
-namespace {
 // the script value of an object reference: built in place, released when the dispatch ends
 struct PackedReference {
     unsigned long long d[2];

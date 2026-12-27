@@ -1733,33 +1733,6 @@ char NativeFunction1::MarshallAndDispatch_Actor_String_ToFloat(int* ownerBase /*
 }
 
 namespace {
-// ScriptType: the type of a script value: a raw type number, or the class of an object; src: SHAPE
-struct ScriptType {
-    union { unsigned type; unsigned long long raw; };
-    explicit ScriptType(unsigned t) { raw = 0; type = t; }
-    bool IsBuiltinArray() const { return type - 11 <= 4; }
-    bool IsObjectArray() const { return type >= 16 && (raw & 1); }
-    bool IsArray() const { return IsBuiltinArray() || IsObjectArray(); }
-    // the type number with script classes folded into "object" (1) and "object array" (11)
-    unsigned RawType() const {
-        if (type < 16) return type;
-        return IsArray() ? 11 : 1;
-    }
-};
-// ScriptValue: a Papyrus script value (BSScript::Variable) that lives for one native dispatch; src: SHAPE
-struct ScriptValue {
-    ScriptType kind;           // 00
-    unsigned long long value;  // 08
-    explicit ScriptValue(const ScriptType& t) : kind(t), value(0) {}
-    ScriptValue(const ScriptValue& other) : kind(0), value(0) { *this = other; }
-    ScriptValue& operator=(const ScriptValue& other) {
-        BSScript_Variable_Assign((unsigned long long*)this, (unsigned long long*)&other);
-        return *this;
-    }
-    ~ScriptValue() { BSScript_Variable_Cleanup((Variant*)this); }
-};
-}
-namespace {
 // an argument the script left out reads as the empty string
 inline void* UnpackStringArgument(BSScript__StackFrame* frame, unsigned index, unsigned page) {
     if (index < frame->size) {
@@ -1792,45 +1765,6 @@ bool NativeFunction1::ResolveTargetAndInvoke(void* ctx /* src: GUESS (medium) */
     return success;
 }
 
-namespace {
-// ScriptType: the type of a script value: a raw type number, or the class of an object; src: SHAPE
-struct ScriptType {
-    union { unsigned type; unsigned long long raw; };
-    explicit ScriptType(unsigned t) { raw = 0; type = t; }
-    bool IsBuiltinArray() const { return type - 11 <= 4; }
-    bool IsObjectArray() const { return type >= 16 && (raw & 1); }
-    bool IsArray() const { return IsBuiltinArray() || IsObjectArray(); }
-    // the type number with script classes folded into "object" (1) and "object array" (11)
-    unsigned RawType() const {
-        if (type < 16) return type;
-        return IsArray() ? 11 : 1;
-    }
-};
-// ScriptValue: a Papyrus script value (BSScript::Variable) that lives for one native dispatch; src: SHAPE
-struct ScriptValue {
-    ScriptType kind;           // 00
-    unsigned long long value;  // 08
-    explicit ScriptValue(const ScriptType& t) : kind(t), value(0) {}
-    ScriptValue(const ScriptValue& other) : kind(0), value(0) { *this = other; }
-    ScriptValue& operator=(const ScriptValue& other) {
-        BSScript_Variable_Assign((unsigned long long*)this, (unsigned long long*)&other);
-        return *this;
-    }
-    ~ScriptValue() { BSScript_Variable_Cleanup((Variant*)this); }
-};
-}
-namespace {
-// script integers are signed; a negative one reads as zero, like an argument the script left out
-inline unsigned UnpackUIntArgument(BSScript__StackFrame* frame, unsigned index, unsigned page) {
-    if (index < frame->size) {
-        ScriptValue* value = (ScriptValue*)BSScript_Stack_GetStackFrameVariable((BSScript__Stack*)frame->parent, frame, (void*)index, page);
-        int number = value->kind.RawType() == 3 ? (int)value->value : 0;
-        return number >= 0 ? (unsigned)number : 0u;
-    }
-    return 0u;
-}
-}
-
 // sub_140a0f880  name: BSScript::NativeFunction1<Actor,void,unsigned int>::MarshallAndDispatch  // src: COMMONLIB (NativeFunctionBase vtable slot 0x16: bool MarshallAndDispatch(Variable& a_baseValue, VirtualMachine& a_vm, VMStackID a_stackID, Variable& a_resultValue, const StackFrame& a_frame) const; class from the RTTI of vtbl_1419986a8)
 // Unpacks argument 0 as a UInt32, resolves the Actor base (sub_140a0d920) and calls the native at +0x50 when it
 // resolves; always stores the None Variable (sub_1409f1e30) as the result. Returns whether the base resolved.
@@ -1854,33 +1788,6 @@ bool NativeFunction1::MarshallAndDispatch(unsigned* arSelf /* name src: FO4_PDB 
     return success;
 }
 
-namespace {
-// ScriptType: the type of a script value: a raw type number, or the class of an object; src: SHAPE
-struct ScriptType {
-    union { unsigned type; unsigned long long raw; };
-    explicit ScriptType(unsigned t) { raw = 0; type = t; }
-    bool IsBuiltinArray() const { return type - 11 <= 4; }
-    bool IsObjectArray() const { return type >= 16 && (raw & 1); }
-    bool IsArray() const { return IsBuiltinArray() || IsObjectArray(); }
-    // the type number with script classes folded into "object" (1) and "object array" (11)
-    unsigned RawType() const {
-        if (type < 16) return type;
-        return IsArray() ? 11 : 1;
-    }
-};
-// ScriptValue: a Papyrus script value (BSScript::Variable) that lives for one native dispatch; src: SHAPE
-struct ScriptValue {
-    ScriptType kind;           // 00
-    unsigned long long value;  // 08
-    explicit ScriptValue(const ScriptType& t) : kind(t), value(0) {}
-    ScriptValue(const ScriptValue& other) : kind(0), value(0) { *this = other; }
-    ScriptValue& operator=(const ScriptValue& other) {
-        BSScript_Variable_Assign((unsigned long long*)this, (unsigned long long*)&other);
-        return *this;
-    }
-    ~ScriptValue() { BSScript_Variable_Cleanup((Variant*)this); }
-};
-}
 namespace {
 // an argument the script left out reads as zero
 inline float UnpackFloatArgument(BSScript__StackFrame* frame, unsigned index, unsigned page) {
@@ -1942,34 +1849,6 @@ unsigned int NativeFunction1::MarshallAndDispatch_140a0faf0(void* target /* src:
     BSScript_Variable_Assign(dst, (unsigned long long*)&tmp);
     BSScript_Variable_Cleanup((Variant*)&tmp);
     return (unsigned int)(unsigned char)(success);
-}
-
-namespace {
-// ScriptType: the type of a script value: a raw type number, or the class of an object; src: SHAPE
-struct ScriptType {
-    union { unsigned type; unsigned long long raw; };
-    explicit ScriptType(unsigned t) { raw = 0; type = t; }
-    bool IsBuiltinArray() const { return type - 11 <= 4; }
-    bool IsObjectArray() const { return type >= 16 && (raw & 1); }
-    bool IsArray() const { return IsBuiltinArray() || IsObjectArray(); }
-    // the type number with script classes folded into "object" (1) and "object array" (11)
-    unsigned RawType() const {
-        if (type < 16) return type;
-        return IsArray() ? 11 : 1;
-    }
-};
-// ScriptValue: a Papyrus script value (BSScript::Variable) that lives for one native dispatch; src: SHAPE
-struct ScriptValue {
-    ScriptType kind;           // 00
-    unsigned long long value;  // 08
-    explicit ScriptValue(const ScriptType& t) : kind(t), value(0) {}
-    ScriptValue(const ScriptValue& other) : kind(0), value(0) { *this = other; }
-    ScriptValue& operator=(const ScriptValue& other) {
-        BSScript_Variable_Assign((unsigned long long*)this, (unsigned long long*)&other);
-        return *this;
-    }
-    ~ScriptValue() { BSScript_Variable_Cleanup((Variant*)this); }
-};
 }
 
 // sub_140a0fbf0  name: BSScript::NativeFunction1<Actor,void,BGSPerk *>::MarshallAndDispatch  // src: LE_MAP (by vtable slot, confidence: high: slot 0x16 of BSScript::NF_util::NativeFunctionBase; 184 of 184 other sourced functions in this slot have the name)
@@ -2047,34 +1926,6 @@ unsigned int NativeFunction1::Invoke_140a0fcd0(int* list /* src: GUESS (low) */,
     return (unsigned int)(bool)(ok);
 }
 
-namespace {
-// ScriptType: the type of a script value: a raw type number, or the class of an object; src: SHAPE
-struct ScriptType {
-    union { unsigned type; unsigned long long raw; };
-    explicit ScriptType(unsigned t) { raw = 0; type = t; }
-    bool IsBuiltinArray() const { return type - 11 <= 4; }
-    bool IsObjectArray() const { return type >= 16 && (raw & 1); }
-    bool IsArray() const { return IsBuiltinArray() || IsObjectArray(); }
-    // the type number with script classes folded into "object" (1) and "object array" (11)
-    unsigned RawType() const {
-        if (type < 16) return type;
-        return IsArray() ? 11 : 1;
-    }
-};
-// ScriptValue: a Papyrus script value (BSScript::Variable) that lives for one native dispatch; src: SHAPE
-struct ScriptValue {
-    ScriptType kind;           // 00
-    unsigned long long value;  // 08
-    explicit ScriptValue(const ScriptType& t) : kind(t), value(0) {}
-    ScriptValue(const ScriptValue& other) : kind(0), value(0) { *this = other; }
-    ScriptValue& operator=(const ScriptValue& other) {
-        BSScript_Variable_Assign((unsigned long long*)this, (unsigned long long*)&other);
-        return *this;
-    }
-    ~ScriptValue() { BSScript_Variable_Cleanup((Variant*)this); }
-};
-}
-
 // sub_140a0fe80  name: BSScript::NativeFunction1<Actor,void,TESFaction *>::MarshallAndDispatch  // src: LE_MAP (by vtable slot, confidence: high: slot 0x16 of BSScript::NF_util::NativeFunctionBase; 123 of 123 other functions with a known name in this slot have it)
 // sub_140a0fe80: resolve ids, conditionally invoke a[+0x50] callback, copy a temp Variant, return success flag
 // body: MUDCRAB (bsscript/NativeFunction1_a0fe80.cpp)
@@ -2097,34 +1948,6 @@ bool NativeFunction1::MarshallAndDispatch_Actor_TESFaction(unsigned* key /* src:
     return success;
 }
 
-namespace {
-// ScriptType: the type of a script value: a raw type number, or the class of an object; src: SHAPE
-struct ScriptType {
-    union { unsigned type; unsigned long long raw; };
-    explicit ScriptType(unsigned t) { raw = 0; type = t; }
-    bool IsBuiltinArray() const { return type - 11 <= 4; }
-    bool IsObjectArray() const { return type >= 16 && (raw & 1); }
-    bool IsArray() const { return IsBuiltinArray() || IsObjectArray(); }
-    // the type number with script classes folded into "object" (1) and "object array" (11)
-    unsigned RawType() const {
-        if (type < 16) return type;
-        return IsArray() ? 11 : 1;
-    }
-};
-// ScriptValue: a Papyrus script value (BSScript::Variable) that lives for one native dispatch; src: SHAPE
-struct ScriptValue {
-    ScriptType kind;           // 00
-    unsigned long long value;  // 08
-    explicit ScriptValue(const ScriptType& t) : kind(t), value(0) {}
-    ScriptValue(const ScriptValue& other) : kind(0), value(0) { *this = other; }
-    ScriptValue& operator=(const ScriptValue& other) {
-        BSScript_Variable_Assign((unsigned long long*)this, (unsigned long long*)&other);
-        return *this;
-    }
-    ~ScriptValue() { BSScript_Variable_Cleanup((Variant*)this); }
-};
-}
-
 // sub_140a0ff60  name: BSScript::NativeFunction1<Actor,void,TESForm *>::MarshallAndDispatch  // src: LE_MAP (by vtable slot, confidence: high: slot 0x16 of BSScript::NF_util::NativeFunctionBase; 123 of 123 other functions with a known name in this slot have it)
 // Dispatches through a1+0x50 vfunc on a resolved handler, then copies a temp Variant into a5.
 // body: MUDCRAB (bsscript/NativeFunction1_a0ff60.cpp)
@@ -2145,34 +1968,6 @@ bool NativeFunction1::Call(int* targetHandle /* src: GUESS (low) */, void* vm /*
     ScriptValue none(*(const ScriptValue*)BSScript_GetNoneVariable());
     *(ScriptValue*)outVariant = none;
     return success;
-}
-
-namespace {
-// ScriptType: the type of a script value: a raw type number, or the class of an object; src: SHAPE
-struct ScriptType {
-    union { unsigned type; unsigned long long raw; };
-    explicit ScriptType(unsigned t) { raw = 0; type = t; }
-    bool IsBuiltinArray() const { return type - 11 <= 4; }
-    bool IsObjectArray() const { return type >= 16 && (raw & 1); }
-    bool IsArray() const { return IsBuiltinArray() || IsObjectArray(); }
-    // the type number with script classes folded into "object" (1) and "object array" (11)
-    unsigned RawType() const {
-        if (type < 16) return type;
-        return IsArray() ? 11 : 1;
-    }
-};
-// ScriptValue: a Papyrus script value (BSScript::Variable) that lives for one native dispatch; src: SHAPE
-struct ScriptValue {
-    ScriptType kind;           // 00
-    unsigned long long value;  // 08
-    explicit ScriptValue(const ScriptType& t) : kind(t), value(0) {}
-    ScriptValue(const ScriptValue& other) : kind(0), value(0) { *this = other; }
-    ScriptValue& operator=(const ScriptValue& other) {
-        BSScript_Variable_Assign((unsigned long long*)this, (unsigned long long*)&other);
-        return *this;
-    }
-    ~ScriptValue() { BSScript_Variable_Cleanup((Variant*)this); }
-};
 }
 
 // sub_140a10040  name: BSScript::NativeFunction1<Actor,void,TESObjectREFR *>::MarshallAndDispatch  // src: LE_MAP (by vtable slot, confidence: high: slot 0x16 of BSScript::NF_util::NativeFunctionBase; 123 of 123 other functions with a known name in this slot have it)

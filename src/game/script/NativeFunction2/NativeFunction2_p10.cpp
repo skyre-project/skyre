@@ -432,43 +432,6 @@ NativeFunction2* NativeFunction2::DeletingDtor_Global_FloatFloat_ToFloat(unsigne
 }
 
 namespace {
-// ScriptType: the type of a script value: a raw type number, or the class of an object; src: SHAPE
-struct ScriptType {
-    union { unsigned type; unsigned long long raw; };
-    explicit ScriptType(unsigned t) { raw = 0; type = t; }
-    bool IsBuiltinArray() const { return type - 11 <= 4; }
-    bool IsObjectArray() const { return type >= 16 && (raw & 1); }
-    bool IsArray() const { return IsBuiltinArray() || IsObjectArray(); }
-    // the type number with script classes folded into "object" (1) and "object array" (11)
-    unsigned RawType() const {
-        if (type < 16) return type;
-        return IsArray() ? 11 : 1;
-    }
-};
-// ScriptValue: a Papyrus script value (BSScript::Variable) that lives for one native dispatch; src: SHAPE
-struct ScriptValue {
-    ScriptType kind;           // 00
-    unsigned long long value;  // 08
-    explicit ScriptValue(const ScriptType& t) : kind(t), value(0) {}
-    ScriptValue(const ScriptValue& other) : kind(0), value(0) { *this = other; }
-    ScriptValue& operator=(const ScriptValue& other) {
-        BSScript_Variable_Assign((unsigned long long*)this, (unsigned long long*)&other);
-        return *this;
-    }
-    ~ScriptValue() { BSScript_Variable_Cleanup((Variant_140a112f0*)this); }
-};
-}
-namespace {
-// an argument the script left out reads as zero
-inline float UnpackFloatArgument(BSScript__StackFrame* frame, unsigned index, unsigned page) {
-    if (index < frame->size) {
-        ScriptValue* value = (ScriptValue*)((BSScript__Stack*)frame->parent)->GetStackFrameVariable(frame, (void*)(unsigned long long)index, page);
-        return value->kind.RawType() == 4 ? *(float*)&value->value : 0.0f;
-    }
-    return 0.0f;
-}
-}
-namespace {
 // the bits of a float, as a script value stores them
 inline unsigned ScriptFloatBits(float number) {
     unsigned bits;

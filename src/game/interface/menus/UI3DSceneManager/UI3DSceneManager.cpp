@@ -382,29 +382,6 @@ void UI3DSceneManager::Destruct_140989240() {
     UI3DSceneManager_pInstance = 0;
 }
 
-namespace {
-// holds a BSSpinLock for the scope; the unlock is inlined at the end of it
-struct SceneSpinLockGuard {
-    Struct_14098ac60_guard* lock;
-    SceneSpinLockGuard(void* target) { ((void (*)(void*, void*))BSAutoLock_BSSpinLock_ctor)(this, target); }
-    ~SceneSpinLockGuard() {
-        Struct_14098ac60_guard* owner = lock;
-        if (owner) {
-            _mm_lfence();
-            if ((unsigned long)owner->unk00 == GetCurrentThreadId()) {
-                if (owner->unk04 == 1) {
-                    owner->unk00 = 0;
-                    _mm_mfence();
-                    _InterlockedCompareExchange((volatile long*)&owner->unk04, 0, 1);
-                } else {
-                    _InterlockedDecrement((volatile long*)&owner->unk04);
-                }
-            }
-        }
-    }
-};
-}
-
 // sub_14098ac60  name: UI3DSceneManager::DetachChild  // src: LE_MAP (matched by hand, confidence: medium: object order, body, callers; UI3DSceneManager::DetachChild: takes a node out of the scene with the given number under the lock; the inventory's 3D item is removed with it)
 // Calls a guard-acquire helper, dispatches a vtable call on a[a3], then releases a recursive thread-owned lock.
 // body: MUDCRAB (skyrim/interface/UI3DSceneManager_98ac60.cpp)

@@ -209,14 +209,6 @@ long long ConcreteEventCallbackFactory::SetNext(char* obj /* src: GUESS (low) */
 }
 
 namespace {
-// REFREventCallbacks::IEventCallbackFactory as a factory's destructor sees it; src: SHAPE
-struct EventCallbackFactoryBase {
-    void* vtbl;
-    ~EventCallbackFactoryBase() { REFREventCallbacks_IEventCallbackFactory_dtor((void**)this); }
-    static void operator delete(void* p, size_t size) { operator_delete_sized(p, (unsigned int)size); }
-};
-}
-namespace {
 struct SceneActionResultsCallBackFactory : EventCallbackFactoryBase {
     ~SceneActionResultsCallBackFactory() {
         vtbl = REFREventCallbacks_ConcreteEventCallbackFactory_SceneActionResultsCallBack_vftable;
@@ -289,14 +281,6 @@ void ConcreteEventCallbackFactory::SetNext_SceneActionResultsCallBack(void* obj 
 }
 
 namespace {
-// REFREventCallbacks::IEventCallbackFactory as a factory's destructor sees it; src: SHAPE
-struct EventCallbackFactoryBase {
-    void* vtbl;
-    ~EventCallbackFactoryBase() { REFREventCallbacks_IEventCallbackFactory_dtor((void**)this); }
-    static void operator delete(void* p, size_t size) { operator_delete_sized(p, (unsigned int)size); }
-};
-}
-namespace {
 struct ScenePhaseResultsCallBackFactory : EventCallbackFactoryBase {
     ~ScenePhaseResultsCallBackFactory() {
         vtbl = REFREventCallbacks_ConcreteEventCallbackFactory_ScenePhaseResultsCallBack_vftable;
@@ -366,14 +350,6 @@ void* ConcreteEventCallbackFactory::SetNext_StageItemFinishedCallback(void* obj 
     return result;
 }
 
-namespace {
-// REFREventCallbacks::IEventCallbackFactory as a factory's destructor sees it; src: SHAPE
-struct EventCallbackFactoryBase {
-    void* vtbl;
-    ~EventCallbackFactoryBase() { REFREventCallbacks_IEventCallbackFactory_dtor((void**)this); }
-    static void operator delete(void* p, size_t size) { operator_delete_sized(p, (unsigned int)size); }
-};
-}
 namespace {
 struct StageItemFinishedCallbackFactory : EventCallbackFactoryBase {
     ~StageItemFinishedCallbackFactory() {
@@ -446,14 +422,6 @@ long long ConcreteEventCallbackFactory::SetNext_TopicResultCallBack(void* replac
     return result;
 }
 
-namespace {
-// REFREventCallbacks::IEventCallbackFactory as a factory's destructor sees it; src: SHAPE
-struct EventCallbackFactoryBase {
-    void* vtbl;
-    ~EventCallbackFactoryBase() { REFREventCallbacks_IEventCallbackFactory_dtor((void**)this); }
-    static void operator delete(void* p, size_t size) { operator_delete_sized(p, (unsigned int)size); }
-};
-}
 namespace {
 struct TopicResultCallBackFactory : EventCallbackFactoryBase {
     ~TopicResultCallBackFactory() {
