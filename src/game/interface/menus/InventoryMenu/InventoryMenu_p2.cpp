@@ -22,6 +22,7 @@
 #include <new>
 #include "types/InterfaceStrings.h"
 #include "global_names.h"  // global names
+#include "types/_nested.h"
 
 namespace {
 // Struct_140942b80_v35_2: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -59,18 +60,6 @@ struct Struct_140942b80_v35 {
     void* unk10;  // 10
 };
 static_assert(sizeof(Struct_140942b80_v35) == 0x18, "Struct_140942b80_v35 layout");
-}
-
-namespace {
-// Struct_140942b80_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140942b80_arr {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
-    unsigned char _pad_C[0x4];
-    int unk10;  // 10
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_140942b80_arr) == 0x18, "Struct_140942b80_arr layout");
 }
 
 // Opaque_140228c60_found: an object the code only passes on; src: SHAPE (class not known)
@@ -463,17 +452,17 @@ unsigned int InventoryMenu::ProcessMessage(UIMessage* msg /* src: GUESS (high) *
             break;
         uint64_t v41 = (uint64_t)v40->unk18;
         if (v41) {
-            Struct_140942b80_arr* arr = (Struct_140942b80_arr*)&this->pendingUpdateObjects;
+            clib::BSTArray<void>* arr = (clib::BSTArray<void>*)&this->pendingUpdateObjects;
             bool found = false;
             unsigned int idx = 0xFFFFFFFF;
-            int count = arr->unk10;
+            int count = (*(int*)&arr->size);
             if (count) {
                 int lo = 0;
                 int hi = count - 1;
                 if (hi >= 0) {
                     while (idx == 0xFFFFFFFF) {
                         int mid = lo + ((hi - lo) >> 1);
-                        uint64_t elem = ((uint64_t*)arr->unk00)[mid];
+                        uint64_t elem = ((uint64_t*)arr->data)[mid];
                         if (v41 > elem) {
                             lo = mid + 1;
                         } else if (v41 >= elem) {
@@ -503,7 +492,7 @@ unsigned int InventoryMenu::ProcessMessage(UIMessage* msg /* src: GUESS (high) *
                     if (hi >= 0) {
                         while (insIdx == 0xFFFFFFFF) {
                             int mid = lo + ((hi - lo) >> 1);
-                            uint64_t elem = ((uint64_t*)arr->unk00)[mid];
+                            uint64_t elem = ((uint64_t*)arr->data)[mid];
                             if (v41 > elem) {
                                 lo = mid + 1;
                             } else if (v41 >= elem) {
@@ -527,8 +516,8 @@ unsigned int InventoryMenu::ProcessMessage(UIMessage* msg /* src: GUESS (high) *
                     void* functor[2];
                     functor[0] = vtbl_1417e16e8;
                     functor[1] = arr;
-                    if (BSTArrayBase_InsertUninitialized((unsigned*)&arr->unk10, functor, (char*)arr->unk00, arr->unk08, insIdx, 8)) {
-                        ((uint64_t*)arr->unk00)[insIdx] = v41;
+                    if (BSTArrayBase_InsertUninitialized((unsigned*)&(*(int*)&arr->size), functor, (char*)arr->data, arr->capacity, insIdx, 8)) {
+                        ((uint64_t*)arr->data)[insIdx] = v41;
                     }
                 }
                 TESForm* item = (TESForm*)v40->unk18;

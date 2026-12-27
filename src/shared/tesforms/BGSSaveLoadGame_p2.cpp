@@ -214,19 +214,6 @@ extern "C" void* BGSReconstructFormsInAllFilesMap_ctor(void* p);  // 140612e40
 extern "C" void* BGSSaveLoadQueuedSubBufferMap_ctor(void* p);  // 1406388c0
 extern "C" char* BGSSaveLoadHistory_ctor(void* p);  // 14061f740
 struct MemoryManager;
-namespace {
-// Struct_140615280_self: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140615280_self {
-    unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
-    unsigned char unk18[0x10];          // 18  src: SHAPE (embedded object: address only)
-    unsigned char unk28[0x8];           // 28  src: SHAPE (embedded object: address only)
-    unsigned char unk30[0x74];          // 30  src: SHAPE (embedded object: address only)
-    unsigned char unkA4[0xC0];          // A4  src: SHAPE (embedded object: address only)
-    unsigned char unk164[0x4];          // 164  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140615280_self) == 0x168, "Struct_140615280_self layout");
-}
 extern "C" void* BGSSaveLoadChangesMap_ctor(void* p);  // 140613000
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" char DAT_1420b52dc[];
@@ -732,16 +719,16 @@ BGSSaveLoadGame* BGSSaveLoadGame::Construct_140615280() {
     SKD_FN(140615280);
     BGSSaveLoadGame* self = this;
     BSTArrayHeapAllocator_ctor(self);
-    BSTArrayBase_ctor(((Struct_140615280_self*)self)->unk10);
-    BSTArrayHeapAllocator_ctor(((Struct_140615280_self*)self)->unk18);
-    BSTArrayBase_ctor(((Struct_140615280_self*)self)->unk28);
-    BGSSaveLoadFormIDMap_ctor(((Struct_140615280_self*)self)->unk30);
-    *(unsigned long long*)((Struct_140615280_self*)self)->unkA4 = 0;
+    BSTArrayBase_ctor(((unsigned char*)&((BGSSaveLoadGame*)self)->savedFiles.files.size));
+    BSTArrayHeapAllocator_ctor(((unsigned char*)&((BGSSaveLoadGame*)self)->savedFiles.smallFiles.data));
+    BSTArrayBase_ctor(((unsigned char*)&((BGSSaveLoadGame*)self)->savedFiles.smallFiles.size));
+    BGSSaveLoadFormIDMap_ctor(((unsigned char*)&((BGSSaveLoadGame*)self)->worldspaceFormIDMap));
+    *(unsigned long long*)&((BGSSaveLoadGame*)self)->queuedInitPackageLocations.capacity = 0;
     self->queuedInitPackageLocations.good = 0;
     self->queuedInitPackageLocations.sentinel = BSTScatterTableKernel_QTerminatorAddr_deadbeef_10;
     self->queuedInitPackageLocations.entries = 0;
     BGSSaveLoadReferencesMap_Init(&self->references);
-    *(unsigned long long*)((Struct_140615280_self*)self)->unk164 = 0;
+    *(unsigned long long*)&((BGSSaveLoadGame*)self)->changedFormIDs.capacity = 0;
     self->changedFormIDs.good = 0;
     self->changedFormIDs.sentinel = BSTScatterTableKernel_QTerminatorAddr_deadbeef_2;
     self->changedFormIDs.entries = 0;

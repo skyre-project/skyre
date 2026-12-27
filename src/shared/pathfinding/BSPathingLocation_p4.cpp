@@ -36,19 +36,6 @@ struct Struct_1411b6fc0_out {
 };
 static_assert(sizeof(Struct_1411b6fc0_out) == 0x20, "Struct_1411b6fc0_out layout");
 }
-namespace {
-// Struct_1411b6fc0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1411b6fc0_self {
-    unsigned int unk00;                 // 00
-    unsigned int unk04;                 // 04
-    unsigned int unk08;                 // 08
-    unsigned char _pad_C[0x4];
-    void* navMesh;  // 10  source  // src: FO4_PDB (confidence: high) (BSPathingLocation::pNavMesh)
-    unsigned char _pad_18[0x10];
-    unsigned short triangle;  // 28  index (0xffff = none)  // src: FO4_PDB (confidence: medium) (BSPathingLocation::usTriangle)
-};
-static_assert(sizeof(Struct_1411b6fc0_self) == 0x30, "Struct_1411b6fc0_self layout");
-}
 // 1411eaa10
 namespace {
 struct Holder {
@@ -202,7 +189,7 @@ char BSPathingLocation::GetNavMeshAndTriangle_1411b6f20(void* ctx__p, unsigned s
 // {h, index, +0,+4,+8 dwords} into the 0x20-byte out record; releases h. Returns success.
 bool BSPathingLocation::GetFastNavMeshTriLocation(void* out__p) {
     SKD_FN(1411b6fc0);
-    Struct_1411b6fc0_self* self /* src: GUESS (high) */ = (Struct_1411b6fc0_self*)this;
+    BSPathingLocation* self /* src: GUESS (high) */ = (BSPathingLocation*)this;
     Struct_1411b6fc0_out* out /* src: GUESS (medium) (0x20-byte out record) */ = (Struct_1411b6fc0_out*)out__p;
     bool success = false;  // src: GUESS (medium) (returned flag)
     if (self->navMesh != 0 && self->triangle != 0xffff) {
@@ -211,9 +198,9 @@ bool BSPathingLocation::GetFastNavMeshTriLocation(void* out__p) {
         if (success) {
             out->unk00 = (long long)holder.p;
             out->unk08 = self->triangle;
-            out->unk10 = self->unk00;
-            out->unk14 = self->unk04;
-            out->unk18 = self->unk08;
+            out->unk10 = (*(unsigned int*)&self->location.x);
+            out->unk14 = (*(unsigned int*)&self->location.y);
+            out->unk18 = (*(unsigned int*)&self->location.z);
         }
     }
     return success;  // src: GUESS (low)

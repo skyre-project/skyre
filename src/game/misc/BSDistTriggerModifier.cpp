@@ -11,18 +11,6 @@
 #include "global_names.h"  // global names
 
 namespace {
-// Struct_140bb6b50_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140bb6b50_self {
-    char* unk00;  // 00
-    unsigned char _pad_8[0x30];
-    unsigned char unk38[0x18];          // 38  src: SHAPE (embedded object: address only)
-    unsigned char unk50[0x10];          // 50  src: SHAPE (embedded object: address only)
-    unsigned long long unk60;           // 60
-};
-static_assert(sizeof(Struct_140bb6b50_self) == 0x68, "Struct_140bb6b50_self layout");
-}
-
-namespace {
 // Struct_140bb6ca0_cursor: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bb6ca0_cursor {
     void* unk00;                        // 00
@@ -147,23 +135,23 @@ extern "C" char DAT_1419de6c8[];
 // sub_140bb6b50  name: BSDistTriggerModifier::BSDistTriggerModifier  // src: LE_MAP (??0BSDistTriggerModifier@@QAE@XZ, best candidate within its source file (tools: small pool), confidence: medium: score 9.4, 2.3 above the next one)
 BSDistTriggerModifier* BSDistTriggerModifier::Construct_140bb6b50() {
     SKD_FN(140bb6b50);
-    Struct_140bb6b50_self* self /* src: GUESS (high) */ = (Struct_140bb6b50_self*)this;
+    BSDistTriggerModifier* self /* src: GUESS (high) */ = (BSDistTriggerModifier*)this;
     *(uint32_t*)&this->memSizeAndFlags = 0x1ffff;
     this->variableBindingSet = 0;
     this->cachedBindables.data = 0;
     this->cachedBindables.size = 0;
     this->cachedBindables.capacityAndFlags = 0x80000000;
     this->areBindablesCached = 0;
-    self->unk00 = hkbNode_vftable;
+    (*(char**)self) = hkbNode_vftable;
     this->userData = 0;
-    hkStringPtr_ctor_a76c0((char*)&self->unk38);  // src: GUESS (low)
+    hkStringPtr_ctor_a76c0((char*)&self->name);  // src: GUESS (low)
     this->id = 0xFFFF;
     this->cloneState = 0;
     this->enable = 1;
     // second vtable store replaces the first; the object ends up with the derived vtable
-    self->unk00 = BSDistTriggerModifier_vftable;
-    _mm_store_si128((__m128i*)&self->unk50, _mm_setzero_si128());
-    self->unk60 = 0;
+    (*(char**)self) = BSDistTriggerModifier_vftable;
+    _mm_store_si128((__m128i*)&self->targetPosition, _mm_setzero_si128());
+    (*(unsigned long long*)&self->distance) = 0;
     this->triggerEventId = 0xFFFFFFFF;
     this->triggerEventPayload = nullptr;
     // sets bit 0 of the flags word at +0x30 after the sub-object init

@@ -73,23 +73,6 @@ static_assert(sizeof(Struct_1408f47a0_DAT_1431a5720) == 0x24, "Struct_1408f47a0_
 }
 
 namespace {
-// Struct_1408f47a0_this: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1408f47a0_this {
-    unsigned char _pad_0[0x30];
-    float unk30;                        // 30
-    float unk34;                        // 34
-    float unk38;                        // 38
-    float unk3C;                        // 3C
-    float unk40;                        // 40
-    float unk44;                        // 44
-    float unk48;                        // 48
-    float unk4C;                        // 4C
-    float unk50;                        // 50
-};
-static_assert(sizeof(Struct_1408f47a0_this) == 0x54, "Struct_1408f47a0_this layout");
-}
-
-namespace {
 // Struct_1408f47a0_spcameraRoot: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408f47a0_spcameraRoot {
     unsigned char _pad_0[0x6C];
@@ -269,8 +252,6 @@ struct Struct_1408f57c0_DAT_1431a5690 {
 };
 static_assert(sizeof(Struct_1408f57c0_DAT_1431a5690) == 0x124, "Struct_1408f57c0_DAT_1431a5690 layout");
 }
-namespace {
-}
 extern "C" int DAT_14369a278;
 
 // sub_1408f46d0  name: FirstPersonState::Begin  // src: COMMONLIB (vtable slot 0x1: void Begin() override)
@@ -414,8 +395,8 @@ void FirstPersonState::Update() {
     float v82 = ((Actor*)g_pPlayer)->data.location.y;
     float v16 = ((Actor*)g_pPlayer)->data.location.z;
     float v17 = this->lastPosition.z - v16;
-    float v18 = ((Struct_1408f47a0_this*)this)->unk34 - v82;
-    float v19 = ((Struct_1408f47a0_this*)this)->unk30 - v70;
+    float v18 = ((FirstPersonState*)this)->lastPosition.y - v82;
+    float v19 = ((FirstPersonState*)this)->lastPosition.x - v70;
     bool v20 = sqrtf((v19 * v19 + v18 * v18) + v17 * v17) > g_FirstPersonState_Update_float;
 
     bool v22 = false;
@@ -437,8 +418,8 @@ void FirstPersonState::Update() {
         v28 = r;
     }
     bool v32 = handleValid(((Actor*)g_pPlayer)->cartHandle);
-    float v33 = sqrtf((((Struct_1408f47a0_this*)this)->unk3C * ((Struct_1408f47a0_this*)this)->unk3C + ((Struct_1408f47a0_this*)this)->unk40 * ((Struct_1408f47a0_this*)this)->unk40) +
-                      ((Struct_1408f47a0_this*)this)->unk44 * ((Struct_1408f47a0_this*)this)->unk44);
+    float v33 = sqrtf((((FirstPersonState*)this)->lastFrameSpringVelocity.x * ((FirstPersonState*)this)->lastFrameSpringVelocity.x + ((FirstPersonState*)this)->lastFrameSpringVelocity.y * ((FirstPersonState*)this)->lastFrameSpringVelocity.y) +
+                      ((FirstPersonState*)this)->lastFrameSpringVelocity.z * ((FirstPersonState*)this)->lastFrameSpringVelocity.z);
     float v34;
     if (v28 || v32 || v33 > g_FirstPersonState_Update_float_2 || *(unsigned char*)&this->cameraOverride || !v22) {
         float x = this->dampeningBlend - v23 * kFloat_1p5;
@@ -459,19 +440,19 @@ void FirstPersonState::Update() {
         float v39 = f1stHorzDampeningVelocityDampening_Camera * v23;
         v36 = v34 * (v18 * v38 + v39 * this->lastFrameSpringVelocity.y);
         float p98 = crt_powf(f1stVertDampeningSpringConstant_Camera, v23);
-        v37 = ((f1stVertDampeningVelocityDampening_Camera * v23) * ((Struct_1408f47a0_this*)this)->unk44 + p98 * v17) * v34;
-        v35 = (v39 * ((Struct_1408f47a0_this*)this)->unk3C + v19 * v38) * v34;
+        v37 = ((f1stVertDampeningVelocityDampening_Camera * v23) * ((FirstPersonState*)this)->lastFrameSpringVelocity.z + p98 * v17) * v34;
+        v35 = (v39 * ((FirstPersonState*)this)->lastFrameSpringVelocity.x + v19 * v38) * v34;
     }
     camPos[0] = camPos[0] + v35;
     camPos[1] = camPos[1] + v36;
     camPos[2] = camPos[2] + v37;
-    ((Struct_1408f47a0_this*)this)->unk48 = v35;
-    ((Struct_1408f47a0_this*)this)->unk4C = v36;
-    ((Struct_1408f47a0_this*)this)->unk50 = v37;
+    ((FirstPersonState*)this)->dampeningOffset.x = v35;
+    ((FirstPersonState*)this)->dampeningOffset.y = v36;
+    ((FirstPersonState*)this)->dampeningOffset.z = v37;
     float v40 = v82 + v36;
-    ((Struct_1408f47a0_this*)this)->unk30 = v70 + v35;
-    ((Struct_1408f47a0_this*)this)->unk34 = v40;
-    ((Struct_1408f47a0_this*)this)->unk38 = v16 + v37;
+    ((FirstPersonState*)this)->lastPosition.x = v70 + v35;
+    ((FirstPersonState*)this)->lastPosition.y = v40;
+    ((FirstPersonState*)this)->lastPosition.z = v16 + v37;
 
     float v43, v42, v41;
     if (v20 || !(v23 > 0.0f)) {
@@ -484,9 +465,9 @@ void FirstPersonState::Update() {
         v42 = inv * (v36 - v18);
         v43 = (v35 - v19) * inv;
     }
-    ((Struct_1408f47a0_this*)this)->unk3C = v43;
-    ((Struct_1408f47a0_this*)this)->unk40 = v42;
-    ((Struct_1408f47a0_this*)this)->unk44 = v41;
+    ((FirstPersonState*)this)->lastFrameSpringVelocity.x = v43;
+    ((FirstPersonState*)this)->lastFrameSpringVelocity.y = v42;
+    ((FirstPersonState*)this)->lastFrameSpringVelocity.z = v41;
 
     if (!handleValid(((Actor*)g_pPlayer)->cartHandle))
         PlayerCamera_ApplyCameraCaster(((char*)this->camera), camPos, false);

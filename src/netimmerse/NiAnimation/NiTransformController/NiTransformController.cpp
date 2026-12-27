@@ -42,18 +42,6 @@ static_assert(sizeof(Struct_140f69c90_cur_2) == 0x4C, "Struct_140f69c90_cur_2 la
 }
 
 namespace {
-// Struct_140f69a40_targetObj: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140f69a40_targetObj {
-    unsigned char _pad_0[0x6C];
-    float unk6C;                        // 6C
-    float unk70;                        // 70
-    float unk74;                        // 74
-    float unk78;                        // 78
-};
-static_assert(sizeof(Struct_140f69a40_targetObj) == 0x7C, "Struct_140f69a40_targetObj layout");
-}
-
-namespace {
 // Struct_140f69a40_xform: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140f69a40_xform {
     float unk00;                        // 00
@@ -313,14 +301,14 @@ update_interp:
 // sub_140f69a40  name: NiTransformController::CreatePoseInterpolator  // src: FNV_XBOX_PDB (vtable slot 0x37 of NiTransformController, by order between named slots)
 long long NiTransformController::CreatePoseInterpolator() {
     SKD_FN(140f69a40);
-    Struct_140f69a40_targetObj* targetObj = (Struct_140f69a40_targetObj*)this->target;  // src: GUESS (medium) (target object's transform block at +0x48..+0x78)
+    NiAVObject* targetObj = (NiAVObject*)this->target;  // src: GUESS (medium) (target object's transform block at +0x48..+0x78)
     float rotQuat[4];  // src: GUESS (medium) (quaternion copied from +0x48)
     NiQuaternion_FromRotation(rotQuat, &((Struct_140f69a40_targetObj_2*)targetObj)->unk48);
     __m128 rot = _mm_loadu_ps(rotQuat);  // src: GUESS (medium)
-    float scale = targetObj->unk78;  // src: GUESS (medium)
-    float transX = targetObj->unk6C;  // src: GUESS (medium)
-    float transY = targetObj->unk70;  // src: GUESS (medium)
-    float transZ = targetObj->unk74;  // src: GUESS (medium)
+    float scale = targetObj->local.scale;  // src: GUESS (medium)
+    float transX = targetObj->local.translate.x;  // src: GUESS (medium)
+    float transY = targetObj->local.translate.y;  // src: GUESS (medium)
+    float transZ = targetObj->local.translate.z;  // src: GUESS (medium)
     if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
     // Allocated block is constructed in place by sub_140f637d0 (NiTransformInterpolator ctor).
@@ -364,13 +352,13 @@ void NiTransformController::SynchronizePoseInterpolator(char* interp /* src: GUE
         matchedInterp = 0;
     }
 
-    Struct_140f69a40_targetObj* target = (Struct_140f69a40_targetObj*)this->target;  // src: GUESS (medium) (the controller's target object)
+    NiAVObject* target = (NiAVObject*)this->target;  // src: GUESS (medium) (the controller's target object)
     float rot[4];  // src: GUESS (medium) (quaternion from target+0x48 matrix)
     NiQuaternion_FromRotation(rot, &((Struct_140f69a40_targetObj_2*)target)->unk48);
-    float keyA = target->unk6C;  // src: GUESS (low) (float state copied to interpolator)
-    float keyB = target->unk70;  // src: GUESS (low) (float state copied to interpolator)
-    float keyC = target->unk74;  // src: GUESS (low) (float state copied to interpolator)
-    float keyD = target->unk78;  // src: GUESS (low) (float state copied to interpolator)
+    float keyA = target->local.translate.x;  // src: GUESS (low) (float state copied to interpolator)
+    float keyB = target->local.translate.y;  // src: GUESS (low) (float state copied to interpolator)
+    float keyC = target->local.translate.z;  // src: GUESS (low) (float state copied to interpolator)
+    float keyD = target->local.scale;  // src: GUESS (low) (float state copied to interpolator)
 
     if (rot[1] != kFloat_NegMax) {
         _mm_storeu_ps(&matchedInterp->unk24, _mm_loadu_ps(rot));

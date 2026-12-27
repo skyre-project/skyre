@@ -60,6 +60,7 @@
 #include "skd_ints.h"
 #include "ref_handle.h"
 #include "global_names.h"  // global names
+#include "types/BSAnimationGraphManager.h"
 
 namespace {
 // Struct_AddRefH_a0: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -147,19 +148,6 @@ struct Opaque_1407246a0_v87;
 struct Opaque_1407246a0_v88;
 // Opaque_1407246a0_v89: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1407246a0_v89;
-namespace {
-// Struct_1407246a0_v92: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1407246a0_v92 {
-    unsigned char _pad_0[0x40];
-    int unk40;  // 40
-    unsigned char _pad_44[0x4];
-    void* unk48;                        // 48
-    unsigned int unk50;                 // 50
-    unsigned char _pad_54[0x4C];
-    unsigned int unkA0;                 // A0
-    unsigned int unkA4;                 // A4
-};
-}
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(void* handle, void* out);  // 14017ebe0
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(void* handle, void* out);  // 14017ed00
 extern "C" unsigned int DAT_14219e55c;
@@ -441,7 +429,7 @@ void SitSleepIdleHandlerHelper::SetActorSitSleepState(Actor* actor /* src: GUESS
                         TaskQueueInterface_QueueHavokCollisionLayerGroupChange(TaskQueueInterface_pInstance, v93, v52, *((unsigned short*)v53 + 1));
                         if (v52 == 0x21) TaskQueueInterface_QueueHavokAdd(TaskQueueInterface_pInstance, v93, v43, 0);
                         unsigned char v77 = 0;
-                        Struct_1407246a0_v92* v92 = 0;
+                        BSAnimationGraphManager* v92 = 0;
                         if (Vc10((char*)&static_cast<IAnimationGraphManagerHolder&>(*actor), &v92)) {
                             Struct_1407246a0_v54* v54 = (Struct_1407246a0_v54*)v92;
                             unsigned oldTag = core1_tlsAllocTag;

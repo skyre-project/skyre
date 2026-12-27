@@ -48,16 +48,6 @@ static_assert(offsetof(Struct_1411eb940_stream, unk18) == 0x18, "Struct_1411eb94
 }
 // sub_1411eb9a0: appends one 16-bit value to a simple write buffer if two more bytes fit before the end; returns whether it was written.
 namespace {
-// Struct_1411eb9a0_buffer: the write cursor view of the stream; src: SHAPE (class not known)
-struct Struct_1411eb9a0_buffer {
-    unsigned char _pad_0[0x8];
-    unsigned char* begin;               // 08  start of the buffer
-    unsigned short* cursor;             // 10  next 16-bit slot to write
-    unsigned int size;                  // 18  size of the buffer in bytes
-};
-static_assert(sizeof(Struct_1411eb9a0_buffer) == 0x20, "Struct_1411eb9a0_buffer layout");
-}
-namespace {
 // Struct_1411eb9d0_buffer: the write-buffer fields this function uses; src: SHAPE (a view of the stream object, class not known)
 struct Struct_1411eb9d0_buffer {
     unsigned char _pad_0[0x8];
@@ -182,13 +172,13 @@ bool BSPathingStreamSimpleBufferWrite::DoWrite_1411eb940(char value /* src: GUES
 // sub_1411eb9a0: appends one 16-bit value to a simple write buffer if two more bytes fit before the end; returns whether it was written.
 bool BSPathingStreamSimpleBufferWrite::DoWrite_1411eb9a0(unsigned short value /* src: GUESS (high) */) {
     SKD_FN(1411eb9a0);
-    Struct_1411eb9a0_buffer* self /* src: GUESS (high) */ = (Struct_1411eb9a0_buffer*)this;
+    BSPathingStreamSimpleBufferWrite* self /* src: GUESS (high) */ = (BSPathingStreamSimpleBufferWrite*)this;
     const unsigned long long lastSlot =
-        (unsigned long long)self->begin + (unsigned long long)self->size - 2ULL;
-    const bool fits = (unsigned long long)self->cursor <= lastSlot;
+        (unsigned long long)(*(unsigned char**)&self->buffer) + (unsigned long long)self->bufferSize - 2ULL;
+    const bool fits = (unsigned long long)(*(unsigned short**)&self->pointer) <= lastSlot;
     if (fits) {
-        *self->cursor = value;
-        self->cursor += 1;
+        *(*(unsigned short**)&self->pointer) = value;
+        (*(unsigned short**)&self->pointer) += 1;
     }
     return fits;
 }

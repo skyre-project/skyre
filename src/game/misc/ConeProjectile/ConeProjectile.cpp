@@ -129,17 +129,6 @@ static_assert(sizeof(Struct_1407e20a0_cd) == 0x30, "Struct_1407e20a0_cd layout")
 }
 
 namespace {
-// Struct_1407e20a0_hitBodies: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1407e20a0_hitBodies {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
-    unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1407e20a0_hitBodies) == 0x18, "Struct_1407e20a0_hitBodies layout");
-}
-
-namespace {
 struct Struct_1407e20a0_hk;
 struct Struct_1407e20a0_rigidBody;
 }
@@ -747,12 +736,12 @@ char ConeProjectile::HandleHits(char* hitList /* src: GUESS (medium) */) {
         }
 
         {
-            Struct_1407e20a0_hitBodies* hitBodies = (Struct_1407e20a0_hitBodies*)&this->collisions;  // BSTArray {data +0, capacity +8, size +0x10}  // src: GUESS (high)
+            clib::BSTArray<void>* hitBodies = (clib::BSTArray<void>*)&this->collisions;  // BSTArray {data +0, capacity +8, size +0x10}  // src: GUESS (high)
             Functor f(((char*)hitBodies));
-            unsigned idx = BSTArrayBase_AddUninitialized((unsigned*)&hitBodies->unk10, &f, hitBodies->unk08, 8);
+            unsigned idx = BSTArrayBase_AddUninitialized((unsigned*)&hitBodies->size, &f, hitBodies->capacity, 8);
             f.vtbl = BSTArrayBase_IAllocatorFunctor_vftable;
             if (idx != 0xffffffffu)
-                ((char**)hitBodies->unk00)[idx] = (char*)rigidBody;
+                ((char**)hitBodies->data)[idx] = (char*)rigidBody;
         }
         bool impulseApplied = false;  // src: GUESS (medium)
         int motionType;  // src: GUESS (medium)

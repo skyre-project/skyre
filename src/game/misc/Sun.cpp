@@ -87,20 +87,6 @@ static_assert(sizeof(Struct_14041b290_lightXformB_2) == 0x120, "Struct_14041b290
 }
 
 namespace {
-// Struct_14041bd90_t: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14041bd90_t {
-    unsigned char _pad_0[0x110];
-    long long unk110;  // 110
-    unsigned char _pad_118[0x4];
-    unsigned char unk11C[0xC];          // 11C  src: SHAPE (embedded object: address only)
-    long long unk128;                   // 128
-    unsigned char _pad_130[0x1C];
-    unsigned char unk14C[0x4];  // 14C  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_14041bd90_t) == 0x150, "Struct_14041bd90_t layout");
-}
-
-namespace {
 // Struct_14041b290_cloudXformA: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14041b290_cloudXformA {
     unsigned char _pad_0[0x110];
@@ -1062,16 +1048,16 @@ unsigned Sun::Update_14041bd90(Sky* sky, float afSecondsPassed /* name src: FO4_
     }
 
     char* t = (char*)this->light;
-    ((Struct_14041bd90_t*)t)->unk110 = *(long long*)&sky->skyColor[3].red;
+    (*(long long*)&((NiDirectionalLight*)t)->ambient.red) = *(long long*)&sky->skyColor[3].red;
     ((NiLight*)t)->ambient.blue = sky->skyColor[3].blue;
     t = (char*)this->light;
-    *(long long*)((Struct_14041bd90_t*)t)->unk11C = *(long long*)&sky->skyColor[4].red;
+    *(long long*)&((NiDirectionalLight*)t)->diffuse = *(long long*)&sky->skyColor[4].red;
     ((NiLight*)t)->diffuse.blue = sky->skyColor[4].blue;
     t = (char*)this->light;
-    ((Struct_14041bd90_t*)t)->unk128 = *(long long*)&sky->sunSpecularColor.red;
+    (*(long long*)&((NiDirectionalLight*)t)->radius.x) = *(long long*)&sky->sunSpecularColor.red;
     ((NiLight*)t)->radius.z = sky->sunSpecularColor.blue;
     t = (char*)this->light;
-    *(long long*)((Struct_14041bd90_t*)t)->unk14C = *(long long*)&sky->skyColor[9].red;
+    *(long long*)&((NiDirectionalLight*)t)->effectColor = *(long long*)&sky->skyColor[9].red;
     ((NiDirectionalLight*)t)->effectColor.blue = sky->skyColor[9].blue;
     NiDirectionalLight* src = this->light;
     NiDirectionalLight* d40 = this->cloudLight;

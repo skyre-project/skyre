@@ -9,19 +9,6 @@
 #include "types/PathingStreamLoadGame.h"
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_1404f2360_dst: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1404f2360_dst {
-    unsigned char _pad_0[0x130];
-    int unk130;                         // 130
-    int unk134;                         // 134
-    unsigned char unk138;               // 138
-    unsigned char unk139;               // 139
-    unsigned char unk13A;               // 13A
-    unsigned char _pad_13B[0x1];
-};
-static_assert(sizeof(Struct_1404f2360_dst) == 0x13C, "Struct_1404f2360_dst layout");
-}
 extern "C" void BSPathingLocation_ctor_b65c0(void* p);  // 1411b65c0
 extern "C" char vtbl_1418debc8[];
 #define EH(x) try { x; } catch (...) { throw; }
@@ -104,12 +91,12 @@ long long PathingRequestClosePoint::CopyTo(long long dst /* src: GUESS (high) */
     SKD_FN(1404f2360);
     this->BSPathingRequest::CopyTo((BSPathingRequest*)dst);
     BSPathingLocation_assign((Rec*)(dst + 0x100), (const Rec*)((long long)this + 0x100));
-    ((Struct_1404f2360_dst*)dst)->unk130 = *(int32_t*)&this->minDistance;
-    ((Struct_1404f2360_dst*)dst)->unk134 = *(int32_t*)&this->maxDistance;
-    ((Struct_1404f2360_dst*)dst)->unk138 = this->preferredTrisOnly;
-    ((Struct_1404f2360_dst*)dst)->unk139 = this->stochastic;
+    (*(int*)&((PathingRequestClosePoint*)dst)->minDistance) = *(int32_t*)&this->minDistance;
+    (*(int*)&((PathingRequestClosePoint*)dst)->maxDistance) = *(int32_t*)&this->maxDistance;
+    ((PathingRequestClosePoint*)dst)->preferredTrisOnly = this->preferredTrisOnly;
+    ((PathingRequestClosePoint*)dst)->stochastic = this->stochastic;
     long long lastByte = this->succeeded;  // src: GUESS (medium)
-    ((Struct_1404f2360_dst*)dst)->unk13A = lastByte;
+    ((PathingRequestClosePoint*)dst)->succeeded = lastByte;
     return lastByte;  // src: GUESS (low)
 }
 

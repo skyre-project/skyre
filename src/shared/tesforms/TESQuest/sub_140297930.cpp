@@ -8,17 +8,6 @@
 #include "types/_nested.h"
 #include "mem_tag_handle_ref_spin_guard.h"
 
-namespace {
-// Struct_140297930_table: the fields this code uses; src: SHAPE (7 accesses, class not known)
-struct Struct_140297930_table {
-    unsigned char _pad_0[0x4];
-    unsigned int unk04;                 // 04
-    unsigned int unk08;                 // 08
-    unsigned int unk0C;                 // 0C
-};
-static_assert(sizeof(Struct_140297930_table) == 0x10, "Struct_140297930_table layout");
-}
-
 extern "C" void BSCRC32_CRC_4Bytes(u32*, u32);  // 140ce2570
 extern "C" void sub_140297b80(void*);
 
@@ -37,14 +26,14 @@ extern "C" bool sub_140297930(clib::BSTScatterTableBody* table /* src: GUESS (me
     for (;;) {
         Entry* entries = ((Entry*)table->entries);  // src: GUESS (medium)
         if (entries) {
-            u32 bucketMask = ((Struct_140297930_table*)table)->unk04 - 1;  // src: GUESS (high)
+            u32 bucketMask = ((clib::BSTScatterTableBody*)table)->capacity - 1;  // src: GUESS (high)
             Entry* homeEntry = entries + (homeHash & bucketMask);  // src: GUESS (medium)
             if (!homeEntry->next) {
                 // empty home slot: store directly
                 homeEntry->key = *key;
                 homeEntry->value = *value;
                 homeEntry->next = ((Entry*)table->sentinel);
-                --((Struct_140297930_table*)table)->unk08;
+                --((clib::BSTScatterTableBody*)table)->free;
                 return true;
             }
             Entry* cur = homeEntry;  // src: GUESS (medium)
@@ -57,22 +46,22 @@ extern "C" bool sub_140297930(clib::BSTScatterTableBody* table /* src: GUESS (me
                 cur = cur->next;
             } while (cur != ((Entry*)table->sentinel));
             Entry* freeEntry = 0;  // src: GUESS (medium)
-            u32 freeCount = ((Struct_140297930_table*)table)->unk08;  // src: GUESS (medium)
+            u32 freeCount = ((clib::BSTScatterTableBody*)table)->free;  // src: GUESS (medium)
             if (freeCount) {
-                u32 scanIdx = ((Struct_140297930_table*)table)->unk0C;  // src: GUESS (medium)
+                u32 scanIdx = ((clib::BSTScatterTableBody*)table)->good;  // src: GUESS (medium)
                 do {
                     scanIdx = (scanIdx - 1) & bucketMask;
                     Entry* candidate = entries + scanIdx;  // src: GUESS (medium)
-                    ((Struct_140297930_table*)table)->unk0C = scanIdx;
+                    ((clib::BSTScatterTableBody*)table)->good = scanIdx;
                     if (candidate->next) candidate = freeEntry;
                     freeEntry = candidate;
                 } while (!freeEntry);
-                ((Struct_140297930_table*)table)->unk08 = freeCount - 1;
+                ((clib::BSTScatterTableBody*)table)->free = freeCount - 1;
             }
             if (freeEntry) {
                 u32 occupantHash;  // src: GUESS (medium)
                 BSCRC32_CRC_4Bytes(&occupantHash, homeEntry->key);
-                Entry* occupantHome = entries + ((((Struct_140297930_table*)table)->unk04 - 1) & occupantHash);  // src: GUESS (medium)
+                Entry* occupantHome = entries + ((((clib::BSTScatterTableBody*)table)->capacity - 1) & occupantHash);  // src: GUESS (medium)
                 if (homeEntry == occupantHome) {
                     // occupant sits in its own home slot: new entry goes into the free slot, chained after it
                     Entry* oldNext = homeEntry->next;  // src: GUESS (medium)

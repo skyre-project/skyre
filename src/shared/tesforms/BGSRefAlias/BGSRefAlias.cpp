@@ -128,17 +128,6 @@ static_assert(sizeof(Struct_1403a0490_refList) == 0x14, "Struct_1403a0490_refLis
 }
 
 namespace {
-// Struct_1403a0490_this: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1403a0490_this {
-    unsigned char _pad_0[0x2C];
-    unsigned char unk2C[0x4];           // 2C  src: SHAPE (embedded object: address only)
-    unsigned char unk30[0x4];           // 30  src: SHAPE (embedded object: address only)
-    unsigned char unk34[0x4];           // 34  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1403a0490_this) == 0x38, "Struct_1403a0490_this layout");
-}
-
-namespace {
 // Struct_1403a0490_d: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403a0490_d {
     unsigned char _pad_0[0x4];
@@ -1178,29 +1167,29 @@ bool BGSRefAlias::Load(TESFile* mod) {
         }
         case 0x54524C41u: {  // ALRT
             unsigned v = ReadU32((char*)mod);
-            char* p = (type != 2) ? (char*)8 : (char*)((Struct_1403a0490_this*)this)->unk30;
+            char* p = (type != 2) ? (char*)8 : (char*)&((BGSRefAlias*)this)->fillData[8];
             *(unsigned long long*)p = v;
             break;
         }
         case 0x544E4C41u:  // ALNT
-            TESFile_ReadUInt32_46260(mod, (type != 7) ? (char*)4 : (char*)((Struct_1403a0490_this*)this)->unk2C);
+            TESFile_ReadUInt32_46260(mod, (type != 7) ? (char*)4 : (char*)&((BGSRefAlias*)this)->fillData[4]);
             break;
         case 0x414E4C41u:  // ALNA
             type = 7;
             TESFile_ReadUInt32_46260(mod, &this->fillData);
             break;
         case 0x41434C41u:  // ALCA
-            TESFile_ReadUInt32_46260(mod, (type != 4) ? (char*)8 : (char*)((Struct_1403a0490_this*)this)->unk30);
+            TESFile_ReadUInt32_46260(mod, (type != 4) ? (char*)8 : (char*)&((BGSRefAlias*)this)->fillData[8]);
             break;
         case 0x41454C41u:  // ALEA
-            TESFile_ReadUInt32_46260(mod, (type != 5) ? (char*)8 : (char*)((Struct_1403a0490_this*)this)->unk30);
+            TESFile_ReadUInt32_46260(mod, (type != 5) ? (char*)8 : (char*)&((BGSRefAlias*)this)->fillData[8]);
             break;
         case 0x41464C41u:  // ALFA
             type = 2;
             TESFile_ReadUInt32_46260(mod, &this->fillData);
             break;
         case 0x4C434C41u:  // ALCL
-            TESFile_ReadUInt32_46260(mod, (type != 4) ? (char*)0xC : (char*)((Struct_1403a0490_this*)this)->unk34);
+            TESFile_ReadUInt32_46260(mod, (type != 4) ? (char*)0xC : (char*)&((BGSRefAlias*)this)->fillData[12]);
             break;
         case 0x4E444C41u: {  // NDLA
             unsigned v = ReadU32((char*)mod);
@@ -1224,7 +1213,7 @@ bool BGSRefAlias::Load(TESFile* mod) {
         }
         case 0x44464C41u: {  // ALFD
             char* dstp = (char*)&this->fillData;
-            char* outp = (type != 3) ? (char*)4 : (char*)((Struct_1403a0490_this*)this)->unk2C;
+            char* outp = (type != 3) ? (char*)4 : (char*)&((BGSRefAlias*)this)->fillData[4];
             TESFile_ReadUInt32_46260(mod, outp);
             if (this->GetSpecificRefFormID() == 0xFFFFFFFFu) {
                 Struct_1403a0490_d* d = (Struct_1403a0490_d*)((type != 3) ? 0 : dstp);

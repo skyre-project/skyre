@@ -13,6 +13,8 @@
 #include "types/InventoryEntryData.h"
 #include "types/Inventory3DManager.h"
 #include "types/TESForm.h"
+#include "types/_nested.h"
+#include "types/MessageBoxData.h"
 
 namespace {
 // Struct_FxStr_node: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -20,18 +22,6 @@ struct Struct_FxStr_node {
     unsigned char _pad_0[0x8];
     unsigned char unk08[0x8];  // 08
 };
-}
-
-namespace {
-// Struct_140923090_msgBox_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140923090_msgBox_2 {
-    unsigned char _pad_0[0x10];
-    unsigned char unk10[0x10];          // 10  src: SHAPE (embedded object: address only)
-    long long unk20;                    // 20
-    unsigned char _pad_28[0x18];
-    void* unk40;  // 40
-};
-static_assert(sizeof(Struct_140923090_msgBox_2) == 0x48, "Struct_140923090_msgBox_2 layout");
 }
 
 namespace {
@@ -364,17 +354,6 @@ struct Struct_140920fd0_vtbl {
 static_assert(sizeof(Struct_140920fd0_vtbl) == 0x1B, "Struct_140920fd0_vtbl layout");
 }
 namespace {
-// Struct_140920fd0_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140920fd0_arr {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
-    unsigned char _pad_C[0x4];
-    unsigned int unk10;  // 10
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_140920fd0_arr) == 0x18, "Struct_140920fd0_arr layout");
-}
-namespace {
 struct Owner;
 using ll = long long;
 }
@@ -589,11 +568,11 @@ bool CraftingSubMenus__AlchemyMenu::ProcessUserEvent(void* event__p /* src: GUES
     }
     if (eventCode == (long long)ui->cancel.data) {
         Struct_140923090_msgBox* msgBox = (Struct_140923090_msgBox*)new MsgBox();  // src: GUESS (medium)
-        BSString_Set_0d710((BSStr*)((Struct_140923090_msgBox_2*)msgBox)->unk10, sQuitAlchemy, 0);
-        BSTArray_AppendStringSlot(&((Struct_140923090_msgBox_2*)msgBox)->unk20, sYes);
-        BSTArray_AppendStringSlot(&((Struct_140923090_msgBox_2*)msgBox)->unk20, sNo);
+        BSString_Set_0d710((BSStr*)&((MessageBoxData*)msgBox)->bodyText, sQuitAlchemy, 0);
+        BSTArray_AppendStringSlot(&(*(long long*)&((MessageBoxData*)msgBox)->buttonText.data), sYes);
+        BSTArray_AppendStringSlot(&(*(long long*)&((MessageBoxData*)msgBox)->buttonText.data), sNo);
         QuitCb* quitCb = new QuitCb(MenuPtr(self));  // src: GUESS (medium)
-        BSTSmartPointer_IMessageBoxCallback_assign(&((Struct_140923090_msgBox_2*)msgBox)->unk40, quitCb);
+        BSTSmartPointer_IMessageBoxCallback_assign(&(*(void**)&((MessageBoxData*)msgBox)->callback), quitCb);
         msgBox->unk38 = 0x19;
         msgBox->unk48 = 4;
         MessageBoxMenu_QueueMessage((long long)msgBox);
@@ -606,10 +585,10 @@ bool CraftingSubMenus__AlchemyMenu::ProcessUserEvent(void* event__p /* src: GUES
 // Reconstruct sub_140920fd0: clears and rebuilds sorted item list from inventory, then invokes InvalidateListData
 void CraftingSubMenus__AlchemyMenu::CreateItemList() {
     SKD_FN(140920fd0);
-    Struct_140920fd0_arr* arr = (Struct_140920fd0_arr*)&this->ingredientEntries;  // src: GUESS (medium)
-    Entry* data = (Entry*)arr->unk00;  // src: GUESS (medium)
+    clib::BSTArray<void>* arr = (clib::BSTArray<void>*)&this->ingredientEntries;  // src: GUESS (medium)
+    Entry* data = (Entry*)arr->data;  // src: GUESS (medium)
     if (data) {
-        unsigned int count = arr->unk10;  // src: GUESS (medium)
+        unsigned int count = arr->size;  // src: GUESS (medium)
         if (count) {
             u64 n = count;  // src: GUESS (medium)
             Entry* cur = data;  // src: GUESS (medium)
@@ -624,7 +603,7 @@ void CraftingSubMenus__AlchemyMenu::CreateItemList() {
             } while (n);
         }
         // clear the count after releasing the old entries
-        arr->unk10 = 0;
+        arr->size = 0;
     }
 
     char* strPtr = (char*)&((Struct_140920fd0_self*)this)->unk120;  // src: GUESS (low)
@@ -656,14 +635,14 @@ void CraftingSubMenus__AlchemyMenu::CreateItemList() {
 
                     // binary search for the sorted insertion index
                     unsigned int insIdx = 0xFFFFFFFF;  // src: GUESS (medium)
-                    int curCount = arr->unk10;  // src: GUESS (medium)
+                    int curCount = arr->size;  // src: GUESS (medium)
                     if (curCount) {
                         int low = 0;  // src: GUESS (medium)
                         int high = curCount - 1;  // src: GUESS (medium)
                         if (high >= 0) {
                             while (insIdx == 0xFFFFFFFF) {
                                 int mid = low + ((high - low) >> 1);  // src: GUESS (medium)
-                                int cmp = CraftingItem_CompareNames((void***)&entry, (void***)((char*)arr->unk00 + ((long long)mid << 4)));  // src: GUESS (medium)
+                                int cmp = CraftingItem_CompareNames((void***)&entry, (void***)((char*)arr->data + ((long long)mid << 4)));  // src: GUESS (medium)
                                 if (cmp > 0) {
                                     low = mid + 1;
                                 } else if (cmp < 0) {
@@ -690,15 +669,15 @@ void CraftingSubMenus__AlchemyMenu::CreateItemList() {
                             func.vtbl = &vtbl_1417e16e8;
                             func.arr = arr;
                             ok = BSTArrayBase_InsertUninitialized(
-                                &arr->unk10,
+                                &arr->size,
                                 &func.vtbl,
-                                (char*)arr->unk00,
-                                arr->unk08,
+                                (char*)arr->data,
+                                arr->capacity,
                                 insIdx,
                                 0x10);
                         }
                         if (ok) {
-                            Entry* dst = (Entry*)((char*)arr->unk00 + ((unsigned long long)insIdx << 4));  // src: GUESS (medium)
+                            Entry* dst = (Entry*)((char*)arr->data + ((unsigned long long)insIdx << 4));  // src: GUESS (medium)
                             dst->p = entry.p;
                             entry.p = nullptr;
                             dst->f8 = entry.f8;

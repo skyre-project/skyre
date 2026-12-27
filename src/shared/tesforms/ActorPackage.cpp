@@ -17,6 +17,7 @@
 #include "polymorphic_object.h"
 #include "spin_guard_fenced_release.h"
 #include "global_names.h"  // global names
+#include "types/_nested.h"
 namespace {
 // Struct_1406e08a0_refObj_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1406e08a0_refObj_2 {
@@ -32,16 +33,6 @@ struct Struct_1406e08a0_refObj {
     unsigned char unk1A;  // 1A
 };
 static_assert(sizeof(Struct_1406e08a0_refObj) == 0x1B, "Struct_1406e08a0_refObj layout");
-}
-namespace {
-// Struct_1406e08a0_effect: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1406e08a0_effect {
-    unsigned char _pad_0[0x28];
-    unsigned char modifiedInterruptFlag[0x2];  // 28  src: SHAPE (embedded object: address only)  // src: FO4_PDB (confidence: medium) (ActorPackage::iModifiedInterruptFlag)
-    unsigned char actorPackageFlags;           // 2A  // src: FO4_PDB (confidence: medium) (ActorPackage::ucActorPackageFlags)
-    unsigned char preferredSpeed[0x5];         // 2B  src: SHAPE (embedded object: address only)  // src: FO4_PDB (confidence: medium) (ActorPackage::ucPreferredSpeed)
-};
-static_assert(sizeof(Struct_1406e08a0_effect) == 0x30, "Struct_1406e08a0_effect layout");
 }
 extern "C" unsigned* CreateRefHandle(unsigned* param_1, TESObjectREFR* param_2);  // 14017e640
 extern "C" bool TESDataHandler_IsFormIDCreated(char* a, char* b);  // 1401c3680
@@ -59,17 +50,6 @@ extern "C" char desc_1420de278[];
 extern "C" char* DAT_14219ded8;
 extern "C" unsigned int DAT_14219e55c;
 extern "C" long long DAT_143223e18;
-namespace {
-// Struct_1406e0b40_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1406e0b40_a1 {
-    unsigned char _pad_0[0x8];
-    void* package;                      // 08  // src: FO4_PDB (confidence: high) (ActorPackage::pPackage)
-    void* unk10;                        // 10
-    unsigned char _pad_18[0x4];
-    int unk1C;  // 1C
-};
-static_assert(sizeof(Struct_1406e0b40_a1) == 0x20, "Struct_1406e0b40_a1 layout");
-}
 struct BGSSaveLoadGame;
 struct TESDataHandler;
 namespace {
@@ -192,9 +172,9 @@ LABEL_20:
     BGSLoadGameBuffer_LoadDataEndian(loadBuffer, &((Struct_1406e01d0*)this)->currentProcedureIndex, 4u);
     loadBuffer->LoadDataEndian(&((Struct_1406e01d0*)this)->packageStartTime, 4u);
     loadBuffer->LoadDataEndian(&((Struct_1406e01d0*)this)->modifiedPackageFlag, 4u);
-    loadBuffer->LoadDataEndian(((Struct_1406e08a0_effect*)this)->modifiedInterruptFlag, 2u);
-    loadBuffer->LoadDataEndian(&((Struct_1406e08a0_effect*)this)->actorPackageFlags, 1u);
-    loadBuffer->LoadDataEndian(((Struct_1406e08a0_effect*)this)->preferredSpeed, 1u);
+    loadBuffer->LoadDataEndian(((unsigned char*)&((clib::ActorPackage*)this)->modifiedInterruptFlag), 2u);
+    loadBuffer->LoadDataEndian(&(*(unsigned char*)&((clib::ActorPackage*)this)->actorPackageFlags), 1u);
+    loadBuffer->LoadDataEndian(((unsigned char*)&((clib::ActorPackage*)this)->preferredSpeed), 1u);
 
     int formId = 0;  // src: GUESS (medium) id of the target reference
     loadBuffer->ReadTag3(&formId);
@@ -212,7 +192,7 @@ LABEL_20:
 
     ((Struct_1406e01d0*)this)->unk18 = handleVal;
     if (storedAsRawId)
-        ((Struct_1406e08a0_effect*)this)->actorPackageFlags |= 1u;
+        (*(unsigned char*)&((clib::ActorPackage*)this)->actorPackageFlags) |= 1u;
     if (readOk)
         ActorPackage_NullOut(((Struct_1406e01d0*)this));
 }
@@ -221,19 +201,19 @@ LABEL_20:
 // sub_1406e0b40: resolve/refresh cached ref at a1+8 (lock-guarded), invoke vfunc hook, release guard
 int ActorPackage::InitLoadGame(BGSLoadGameBuffer* apLoadGameBuffer /* name src: FO4_PDB */) {
     SKD_FN(1406e0b40);
-    Struct_1406e0b40_a1* a1 = (Struct_1406e0b40_a1*)this;
+    clib::ActorPackage* a1 = (clib::ActorPackage*)this;
     Struct_1406e0b40_v8* v11;
     char v10[32];
     int r;
     ((void** (*)(void** guard, volatile unsigned long* lock))BSAutoLock_BSSpinLock_ctor)((void**)&v11, (volatile unsigned long*)a1);
     if ((((char*)a1)[0x2a] & 1) != 0) {
-        unsigned k = BGSSaveLoadGame_GetChangedFormID((char*)(*(BGSSaveLoadGame**)&pSaveLoadGame), *(unsigned*)&a1->package);
+        unsigned k = BGSSaveLoadGame_GetChangedFormID((char*)(*(BGSSaveLoadGame**)&pSaveLoadGame), *(unsigned*)&(*(void**)&a1->package));
         TESForm* p = TESForm_GetFormByNumericID(k);
         if (p && p->formType == FormType::kPackage) {
-            a1->package = p;
+            (*(void**)&a1->package) = p;
             _InterlockedIncrement((volatile long*)((char*)p + 0xDC));
         } else {
-            a1->package = 0;
+            (*(void**)&a1->package) = 0;
         }
     } else {
         Struct_1406e0b40_q* q = (Struct_1406e0b40_q*)a1->package;
@@ -244,18 +224,18 @@ int ActorPackage::InitLoadGame(BGSLoadGameBuffer* apLoadGameBuffer /* name src: 
     Struct_1406e0b40_q* v7 = (Struct_1406e0b40_q*)a1->package;
     if (v7) {
         if (v7->unkD8 == -1) {
-            TESPackage_CalculateProcedureType((long long*)a1->package, 0);
+            TESPackage_CalculateProcedureType((long long*)(*(void**)&a1->package), 0);
             v7 = (Struct_1406e0b40_q*)a1->package;
         }
         r = sub_140779d70(v7->unkD8);
-        if (a1->unk1C >= r) {
+        if (a1->currentProcedureIndex >= r) {
             r = r - 1;
-            a1->unk1C = r;
+            a1->currentProcedureIndex = r;
         }
     }
-    if (a1->unk10) {
+    if ((*(void**)&a1->data)) {
         sub_1406e13b0(v10, (char*)apLoadGameBuffer, (char*)a1->package);
-        void* obj = a1->unk10;
+        void* obj = (*(void**)&a1->data);
         r = (*(int (**)(void*, void*))(*(char**)obj + 0x38))(obj, v10);
     }
     Struct_1406e0b40_v8* v8 = v11;

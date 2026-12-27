@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "types/BSStorage.h"
 
 namespace {
 // Struct_1409cf350_w: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -14,19 +15,6 @@ struct Struct_1409cf350_w {
     char* unk10;  // 10
 };
 static_assert(sizeof(Struct_1409cf350_w) == 0x18, "Struct_1409cf350_w layout");
-}
-
-namespace {
-// Struct_1409cf350_s: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1409cf350_s {
-    unsigned char _pad_0[0xC];
-    unsigned char unk0C;  // 0C
-    unsigned char _pad_D[0x3];
-    unsigned long long unk10;           // 10
-    unsigned char unk18;                // 18
-    unsigned char _pad_19[0x7];
-};
-static_assert(sizeof(Struct_1409cf350_s) == 0x20, "Struct_1409cf350_s layout");
 }
 
 struct Stream;
@@ -48,19 +36,19 @@ struct Arr {
 
 }  // namespace
 extern "C" bool sub_1409cf350(Stream* stream /* src: GUESS (medium) */, Arr* arr /* src: GUESS (medium) */) {
-    Struct_1409cf350_s* s = (Struct_1409cf350_s*)stream;  // src: GUESS (medium) (byte view of stream fields at +0xC/+0x10/+0x18)
+    BSStorage* s = (BSStorage*)stream;  // src: GUESS (medium) (byte view of stream fields at +0xC/+0x10/+0x18)
     unsigned int count = arr->count;  // src: GUESS (high)
-    if (s->unk0C)
+    if ((*(unsigned char*)&s->swapBytes))
         count = _byteswap_ulong(count);
 
     int status;  // src: GUESS (medium) (nonzero means write failed)
     bool success;  // src: GUESS (medium) (inverse of status)
-    if (s->unk18 && s->unk10) {
+    if (s->useStreamBuffer && (*(unsigned long long*)&s->streamBuffer)) {
         status = BSStorage_PrepareStreamBuffer(stream, 4);
         success = status == 0;
         if (status)
             return success;  // src: GUESS (low)
-        Struct_1409cf350_w* w = (Struct_1409cf350_w*)s->unk10;  // src: GUESS (medium) (buffered writer)
+        Struct_1409cf350_w* w = (Struct_1409cf350_w*)(*(unsigned long long*)&s->streamBuffer);  // src: GUESS (medium) (buffered writer)
         char* p = w->unk10;  // src: GUESS (medium) (write cursor)
         *(unsigned int*)p = count;
         w->unk10 = p + 4;
@@ -88,13 +76,13 @@ extern "C" bool sub_1409cf350(Stream* stream /* src: GUESS (medium) */, Arr* arr
             bool wrote;  // src: GUESS (medium)
             if (held == entry->obj) {
                 unsigned int key = entry->key;  // src: GUESS (medium)
-                if (s->unk0C) {
+                if ((*(unsigned char*)&s->swapBytes)) {
                     key = _byteswap_ulong(key);
                     held = retained;
                 }
-                if (s->unk18 && s->unk10) {
+                if (s->useStreamBuffer && (*(unsigned long long*)&s->streamBuffer)) {
                     if (!BSStorage_PrepareStreamBuffer(stream, 4)) {
-                        Struct_1409cf350_w* w = (Struct_1409cf350_w*)s->unk10;  // src: GUESS (medium) (buffered writer)
+                        Struct_1409cf350_w* w = (Struct_1409cf350_w*)(*(unsigned long long*)&s->streamBuffer);  // src: GUESS (medium) (buffered writer)
                         char* p = w->unk10;  // src: GUESS (medium) (write cursor)
                         *(unsigned int*)p = key;
                         w->unk10 = p + 4;

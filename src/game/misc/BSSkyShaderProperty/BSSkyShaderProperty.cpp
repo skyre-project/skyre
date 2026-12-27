@@ -32,9 +32,6 @@ static_assert(sizeof(Struct_141552f50_this) == 0xC4, "Struct_141552f50_this layo
 }
 
 namespace {
-}
-
-namespace {
 // Struct_141552f50_clone: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141552f50_clone {
     unsigned char _pad_0[0xB8];
@@ -97,17 +94,6 @@ extern "C" void* DAT_143336440;
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 struct BSShaderProperty;
 struct NiCloningProcess;
-namespace {
-// Struct_141553050_dst: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141553050_dst {
-    unsigned char _pad_0[0x98];
-    unsigned char unk98[0x20];          // 98  src: SHAPE (embedded object: address only)
-    int unkB8;                          // B8
-    unsigned char _pad_BC[0x4];
-    unsigned int unkC0;  // C0
-};
-static_assert(sizeof(Struct_141553050_dst) == 0xC4, "Struct_141553050_dst layout");
-}
 extern "C" unsigned int BSShaderProperty_CopyMembers(BSShaderProperty* a1, BSShaderProperty* a2, NiCloningProcess* a3);
 extern "C" unsigned int DAT_14369a278;
 struct MemoryManager;
@@ -358,9 +344,9 @@ BSSkyShaderProperty* BSSkyShaderProperty::DeletingDtor(unsigned int freeFlag /* 
 // sub_141553050  name: BSSkyShaderProperty::CopyMembers  // src: FO4_PDB (BSSkyShaderProperty::CopyMembers, Diaphora partial match (Same nodes, edges, loops and strongly connected components, ratio 0.835), agrees with candidate rank 1)
 long long BSSkyShaderProperty::CopyMembers_141553050(Struct_1414e72d0* pDest /* name src: FO4_PDB */, NiCloningProcess* arCloneData /* name src: FO4_PDB */) {
     SKD_FN(141553050);
-    Struct_141553050_dst* dst /* src: GUESS (medium) */ = (Struct_141553050_dst*)this;
+    BSSkyShaderProperty* dst /* src: GUESS (medium) */ = (BSSkyShaderProperty*)this;
     BSShaderProperty_CopyMembers((BSShaderProperty*)dst, (BSShaderProperty*)pDest, arCloneData);
-    volatile long** slot = (volatile long**)&dst->unk98;  // src: GUESS (medium) first of three ref slots at +0x98
+    volatile long** slot = (volatile long**)&dst->pBaseTexture;  // src: GUESS (medium) first of three ref slots at +0x98
     s64 remaining = 3;  // src: GUESS (high) loop count
     do {
         NiRefObject* oldRef = (NiRefObject*)*slot;  // src: GUESS (medium) ref currently held by dst
@@ -375,8 +361,8 @@ long long BSSkyShaderProperty::CopyMembers_141553050(Struct_1414e72d0* pDest /* 
         ++slot;
         --remaining;
     } while (remaining);
-    pDest->unkB8 = dst->unkB8;
-    unsigned int value = dst->unkC0;  // src: GUESS (medium) dword copied to src
+    pDest->unkB8 = (*(int*)&dst->fBlendValue);
+    unsigned int value = dst->uiSkyObjectType;  // src: GUESS (medium) dword copied to src
     pDest->unkC0 = value;
     return value;  // src: GUESS (low)
 }

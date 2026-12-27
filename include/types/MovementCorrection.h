@@ -21,7 +21,8 @@ struct MovementCorrection {
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     uint32_t correctionType;                 // 00  // src: FO4_PDB (confidence: high) MovementCorrection::eCorrectionType (first value written by Write in both games)
-    unsigned char _pad_4[0x8];
+    float unk04;                        // 04
+    float unk08;                        // 08
     unsigned char parameters[0x70];          // 0C  // src: FO4_PDB (confidence: medium) MovementCorrection::Parameters (the ten triplets written by Write from the same position)
     float correctionStartTime;               // 7C  // src: FO4_PDB (confidence: medium) MovementCorrection::fCorrectionStartTime (first trailing float after the ten triplets, same position)
     float correctionEndTime;                 // 80  // src: FO4_PDB (confidence: medium) MovementCorrection::fCorrectionEndTime (second trailing float after the ten triplets, same position)

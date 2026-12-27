@@ -28,6 +28,7 @@
 #include "types/Struct_1415ee690.h"
 #include "types/OfflineLoadOrder.h"
 #include "global_names.h"  // global names
+#include "types/UI_Manager.h"
 
 namespace {
 // Struct_141169b40_cursor: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -743,33 +744,6 @@ struct Struct_1415ef5b0_loaMenu {
 static_assert(sizeof(Struct_1415ef5b0_loaMenu) == 0xD0, "Struct_1415ef5b0_loaMenu layout");
 }
 namespace {
-// Struct_1415ef5b0_menuMgr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1415ef5b0_menuMgr {
-    void* unk00;                        // 00
-    char* unk08;                        // 08
-    unsigned char _pad_10[0x8];
-    char* unk18;                        // 18
-    char* unk20;                        // 20
-    unsigned char unk28[0x8];           // 28  src: SHAPE (embedded object: address only)
-    unsigned char unk30[0x8];           // 30  src: SHAPE (embedded object: address only)
-    void* unk38;                        // 38
-    void* unk40;                        // 40
-    unsigned char unk48[0x8];           // 48  src: SHAPE (embedded object: address only)
-    char* unk50;                        // 50
-    void* unk58;                        // 58
-    char* unk60;                        // 60
-    char* unk68;                        // 68
-    char* unk70;                        // 70
-    void* unk78;                        // 78
-    void* unk80;                        // 80
-    int unk88;                          // 88
-    unsigned char _pad_8C[0x4];
-    void* unk90;                        // 90
-    void* unk98;                        // 98
-};
-static_assert(sizeof(Struct_1415ef5b0_menuMgr) == 0xA0, "Struct_1415ef5b0_menuMgr layout");
-}
-namespace {
 // Struct_1415ef5b0_optMenu: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415ef5b0_optMenu {
     void* unk00;                        // 00
@@ -1386,9 +1360,9 @@ void UI::AddPause() {
 // static
 void UI::RenderMenus_1415ef5b0() {
     SKD_FN(1415ef5b0);
-    Struct_1415ef5b0_menuMgr* menuMgr = (Struct_1415ef5b0_menuMgr*)g_MemoryManager_Shutdown_bb9b0_pGlobalMgr; // src: GUESS (low) UI manager global
+    UI_Manager* menuMgr = (UI_Manager*)g_MemoryManager_Shutdown_bb9b0_pGlobalMgr; // src: GUESS (low) UI manager global
     if (menuMgr->unk88 != 2) {
-        Struct_1415ef5b0_splashMenu* splashMenu = (Struct_1415ef5b0_splashMenu*)menuMgr->unk80; // src: GUESS (medium) splash screen object
+        Struct_1415ef5b0_splashMenu* splashMenu = (Struct_1415ef5b0_splashMenu*)(*(void**)&menuMgr->unk80); // src: GUESS (medium) splash screen object
         if (splashMenu) {
             VCall10(&splashMenu->unk170);
             VCall10(&splashMenu->unk170);
@@ -1430,10 +1404,10 @@ void UI::RenderMenus_1415ef5b0() {
             if (!splashMenu->unk324 && !(t >= 12.0f))
                 return;
 
-            SplashObj* splash = (SplashObj*)menuMgr->unk80;
+            SplashObj* splash = (SplashObj*)(*(void**)&menuMgr->unk80);
             if (splash)
                 delete splash;
-            menuMgr->unk80 = nullptr;
+            (*(void**)&menuMgr->unk80) = nullptr;
             sub_1415ffea0(menuMgr->unk18);
         }
     }
@@ -1446,17 +1420,17 @@ void UI::RenderMenus_1415ef5b0() {
         r1.w = 1920.0f;
         r1.h = h;
         VCall40(overlay, &r1);
-        VCall10(menuMgr->unk78);
+        VCall10((*(void**)&menuMgr->unk78));
 
         r1.x = 3840.0f;
         r1.y = 0.0f;
         r1.w = 1920.0f;
         r1.h = h;
-        VCall40(menuMgr->unk78, &r1);
-        VCall10(menuMgr->unk78);
+        VCall40((*(void**)&menuMgr->unk78), &r1);
+        VCall10((*(void**)&menuMgr->unk78));
     }
 
-    int* arr = (int*)menuMgr->unk00;
+    int* arr = (int*)(*(void**)&menuMgr->unk00);
     uint64_t len = (menuMgr->unk08 - (char*)arr) >> 2;
     if (len <= 1) {
         OfflineLoadOrder* mainMenu = (OfflineLoadOrder*)menuMgr->unk70; // src: GUESS (medium) main menu object
@@ -1476,10 +1450,10 @@ void UI::RenderMenus_1415ef5b0() {
         int prev = arr[len - 2];
         if (last == 2) {
             RenderPrevScreen((char*)menuMgr, prev);
-            VCall10(menuMgr->unk38);
+            VCall10((*(void**)&menuMgr->unk38));
         } else if (last == 6) {
             RenderPrevScreen((char*)menuMgr, prev);
-            VCall10(menuMgr->unk58);
+            VCall10((*(void**)&menuMgr->unk58));
         } else if (last == 7) {
             RenderPrevScreen((char*)menuMgr, prev);
             Struct_1415ef5b0_optMenu* optMenu = (Struct_1415ef5b0_optMenu*)menuMgr->unk60; // src: GUESS (medium) mods/options menu
@@ -1504,8 +1478,8 @@ void UI::RenderMenus_1415ef5b0() {
             }
         } else if (last == 8) {
             if (prev == 3)
-                VCall10(menuMgr->unk40);
-            Struct_1415ef5b0_loaMenu* loaMenu = (Struct_1415ef5b0_loaMenu*)menuMgr->unk50; // src: GUESS (medium) load-order menu
+                VCall10((*(void**)&menuMgr->unk40));
+            Struct_1415ef5b0_loaMenu* loaMenu = (Struct_1415ef5b0_loaMenu*)(*(char**)&menuMgr->unk50); // src: GUESS (medium) load-order menu
             Struct_1415ef5b0_vtbl* vtbl = (Struct_1415ef5b0_vtbl*)*(void**)loaMenu;
             void (*fn)(void*) = *(void (**)(void*))vtbl->unk10;
             if (vtbl == (void*)vtbl_141b5b450) {
@@ -1547,7 +1521,7 @@ void UI::RenderMenus_1415ef5b0() {
     }
 
     char* cur = menuMgr->unk70;
-    Struct_1415ef5b0_screen20* screen20 = (Struct_1415ef5b0_screen20*)menuMgr->unk20; // src: GUESS (low) screen slot 0x20
+    Struct_1415ef5b0_screen20* screen20 = (Struct_1415ef5b0_screen20*)(*(char**)&menuMgr->unk20); // src: GUESS (low) screen slot 0x20
     if (cur == (char*)screen20) {
         VCall10(screen20->unkD0);
         VCall10(screen20->unkE0);
@@ -1559,8 +1533,8 @@ void UI::RenderMenus_1415ef5b0() {
         }
     }
 
-    char** it = (char**)menuMgr->unk90;
-    char** end = (char**)menuMgr->unk98;
+    char** it = (char**)(*(void**)&menuMgr->unk90);
+    char** end = (char**)(*(void**)&menuMgr->unk98);
     for (; it != end; ++it) {
         Struct_1415ef5b0_item* item = (Struct_1415ef5b0_item*)*it;
         Struct_1415ef5b0_vtbl* vtbl = (Struct_1415ef5b0_vtbl*)item->unk00;

@@ -49,7 +49,8 @@ struct CombatManager {
     unsigned char localActorLock[0x8];       // 18  // src: FO4_PDB (confidence: medium) (CombatManager::LocalActorLock)
     char* localActorTargetingMap;            // 20  // src: FO4_PDB (confidence: medium) (CombatManager::pLocalActorTargetingMap)
     char* threatMap;                         // 28  // src: GUESS (confidence: high) (loaded with CombatThreatMap_LoadGame)
-    unsigned char _pad_30[0x18];
+    unsigned char _pad_30[0x10];
+    long long unk40;                    // 40
     float combatMusicStartedTimeStamp;       // 48  // src: FO4_PDB (confidence: medium) (CombatManager::fCombatMusicStartedTimeStamp)
     clib::AITimer combatMusicStopTimer;       // 4C  AITimer  // src: FO4_PDB (confidence: high) CombatManager::CombatMusicStopTimer (set to the music stop time and compared with elapsed time in both games)
     clib::AITimer combatMusicUpdateTimer;     // 54  AITimer  // src: FO4_PDB (confidence: high) CombatManager::CombatMusicUpdateTimer (set to the music update time and compared with elapsed time in both games)

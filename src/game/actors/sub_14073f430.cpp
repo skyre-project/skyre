@@ -24,18 +24,6 @@ struct Struct_14073f430_cur;
 }
 
 namespace {
-// Struct_14073f430_destroyArr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14073f430_destroyArr {
-    Struct_14073f430_cur* unk00;        // 00
-    unsigned int unk08;                 // 08
-    unsigned char _pad_C[0x4];
-    unsigned int unk10;  // 10
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_14073f430_destroyArr) == 0x18, "Struct_14073f430_destroyArr layout");
-}
-
-namespace {
 // Struct_14073f430_srcRec: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14073f430_srcRec {
     unsigned char _pad_0[0x10];
@@ -142,13 +130,13 @@ extern "C" void sub_14073f430(Struct_14073f430_owner* owner /* src: GUESS (mediu
                 *(long long*)((long long)arr->unk00 + 8ull * idx) = (long long)newRec;
         }
     } else {
-        Struct_14073f430_destroyArr* destroyArr = (Struct_14073f430_destroyArr*)owner->unk18;  // src: GUESS (medium)
+        clib::BSTArray<void>* destroyArr = (clib::BSTArray<void>*)owner->unk18;  // src: GUESS (medium)
         if (destroyArr) {
-            if (destroyArr->unk00) {
+            if ((*(Struct_14073f430_cur**)&destroyArr->data)) {
                 BSTArrayHeapAllocator_Deallocate(destroyArr);
-                destroyArr->unk10 = 0;
+                destroyArr->size = 0;
             }
-            BSTArrayBase_dtor_e0ca0(&destroyArr->unk10);
+            BSTArrayBase_dtor_e0ca0(&destroyArr->size);
             BSTArrayHeapAllocator_dtor(destroyArr);
             operator_delete_sized((long long)destroyArr, 0x18);
             owner->unk18 = 0;

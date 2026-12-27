@@ -3,18 +3,8 @@
 #include "types/BSImagespaceShader.h"
 #include "types/BSImagespaceShaderISDownsampleIgnoreBrightest.h"
 #include "global_names.h"  // global names
+#include "types/_nested.h"
 
-namespace {
-// Struct_1414fd530_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1414fd530_arr {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
-    unsigned char _pad_C[0x4];
-    unsigned int unk10;  // 10
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_1414fd530_arr) == 0x18, "Struct_1414fd530_arr layout");
-}
 struct PtrArr16;
 struct IAllocatorFunctor;
 extern "C" char vtbl_141b39f38[];
@@ -51,7 +41,7 @@ extern "C" void operator_delete_sized(char*, unsigned long long);  // 1415a743c
 // texture name slots appended to the arrays at +0x150 / +0x168, finally sub_141565200.
 BSImagespaceShaderISDownsampleIgnoreBrightest* BSImagespaceShaderISDownsampleIgnoreBrightest::Construct() {
     SKD_FN(1414fd530);
-    Struct_1414fd530_arr* arr = (Struct_1414fd530_arr*)&this->psConstantNames;  // src: GUESS (medium) (parameter array at +0x150)
+    clib::BSTArray<void>* arr = (clib::BSTArray<void>*)&this->psConstantNames;  // src: GUESS (medium) (parameter array at +0x150)
     this->Ctor(str_ISDownsampleIgnoreBrightest);
     (*(void**)this) = vtbl_141b39f38;
     (*(void**)&static_cast<NiBoneMatrixSetterI&>(*this)) = vtbl_141b39fb8;
@@ -60,57 +50,57 @@ BSImagespaceShaderISDownsampleIgnoreBrightest* BSImagespaceShaderISDownsampleIgn
     NiTArray_SetSize(&this->effectTextures, 4);
     this->name = str_BSImagespaceShaderISDownsampleIgnoreBrightes;
     this->originalShaderName = str_ISDownsample;
-    arr = (Struct_1414fd530_arr*)&this->psConstantNames;
+    arr = (clib::BSTArray<void>*)&this->psConstantNames;
     {
         Functor f(((char*)arr));  // src: GUESS (low) (scoped allocator functor)
-        unsigned cnt = arr->unk08;  // src: GUESS (medium) (current count)
-        unsigned req = arr->unk10 + 4;  // src: GUESS (medium) (required capacity)
+        unsigned cnt = arr->capacity;  // src: GUESS (medium) (current count)
+        unsigned req = arr->size + 4;  // src: GUESS (medium) (required capacity)
         if (cnt > req)
             req = cnt;
-        BSTArrayBase_SetAllocSize(&arr->unk10, &f, arr->unk08, req, 8);
+        BSTArrayBase_SetAllocSize(&arr->size, &f, arr->capacity, req, 8);
     }
     {
         Functor f(((char*)arr));  // src: GUESS (low) (scoped allocator functor)
-        unsigned idx = BSTArrayBase_AddUninitialized(&arr->unk10, &f, arr->unk08, 8);  // src: GUESS (medium) (append slot index)
+        unsigned idx = BSTArrayBase_AddUninitialized(&arr->size, &f, arr->capacity, 8);  // src: GUESS (medium) (append slot index)
         if (idx != 0xFFFFFFFFu)
-            ((char**)arr->unk00)[idx] = str_TexelSize;
+            ((char**)arr->data)[idx] = str_TexelSize;
     }
     {
         Functor f(((char*)arr));  // src: GUESS (low) (scoped allocator functor)
-        unsigned idx = BSTArrayBase_AddUninitialized(&arr->unk10, &f, arr->unk08, 8);  // src: GUESS (medium) (append slot index)
+        unsigned idx = BSTArrayBase_AddUninitialized(&arr->size, &f, arr->capacity, 8);  // src: GUESS (medium) (append slot index)
         if (idx != 0xFFFFFFFFu)
-            ((char**)arr->unk00)[idx] = str_SamplesCount;
+            ((char**)arr->data)[idx] = str_SamplesCount;
     }
     {
         Functor f(((char*)arr));  // src: GUESS (low) (scoped allocator functor)
-        unsigned idx = BSTArrayBase_AddUninitialized(&arr->unk10, &f, arr->unk08, 8);  // src: GUESS (medium) (append slot index)
+        unsigned idx = BSTArrayBase_AddUninitialized(&arr->size, &f, arr->capacity, 8);  // src: GUESS (medium) (append slot index)
         if (idx != 0xFFFFFFFFu)
-            ((char**)arr->unk00)[idx] = str_CompensateJittering;
+            ((char**)arr->data)[idx] = str_CompensateJittering;
     }
     {
         Functor f(((char*)arr));  // src: GUESS (low) (scoped allocator functor)
-        unsigned idx = BSTArrayBase_AddUninitialized(&arr->unk10, &f, arr->unk08, 8);  // src: GUESS (medium) (append slot index)
+        unsigned idx = BSTArrayBase_AddUninitialized(&arr->size, &f, arr->capacity, 8);  // src: GUESS (medium) (append slot index)
         if (idx != 0xFFFFFFFFu)
-            ((char**)arr->unk00)[idx] = str_OffsetsAndWeights16;
+            ((char**)arr->data)[idx] = str_OffsetsAndWeights16;
     }
-    arr = (Struct_1414fd530_arr*)&this->samplerNames;
+    arr = (clib::BSTArray<void>*)&this->samplerNames;
     {
         Functor f(((char*)arr));  // src: GUESS (low) (scoped allocator functor)
-        unsigned idx = BSTArrayBase_AddUninitialized(&arr->unk10, &f, arr->unk08, 8);  // src: GUESS (medium) (append slot index)
+        unsigned idx = BSTArrayBase_AddUninitialized(&arr->size, &f, arr->capacity, 8);  // src: GUESS (medium) (append slot index)
         if (idx != 0xFFFFFFFFu)
-            ((char**)arr->unk00)[idx] = str_Source;
-    }
-    {
-        Functor f(((char*)arr));  // src: GUESS (low) (scoped allocator functor)
-        unsigned idx = BSTArrayBase_AddUninitialized(&arr->unk10, &f, arr->unk08, 8);  // src: GUESS (medium) (append slot index)
-        if (idx != 0xFFFFFFFFu)
-            ((char**)arr->unk00)[idx] = str_PreviousFrameSource;
+            ((char**)arr->data)[idx] = str_Source;
     }
     {
         Functor f(((char*)arr));  // src: GUESS (low) (scoped allocator functor)
-        unsigned idx = BSTArrayBase_AddUninitialized(&arr->unk10, &f, arr->unk08, 8);  // src: GUESS (medium) (append slot index)
+        unsigned idx = BSTArrayBase_AddUninitialized(&arr->size, &f, arr->capacity, 8);  // src: GUESS (medium) (append slot index)
         if (idx != 0xFFFFFFFFu)
-            ((char**)arr->unk00)[idx] = str_MotionVectors;
+            ((char**)arr->data)[idx] = str_PreviousFrameSource;
+    }
+    {
+        Functor f(((char*)arr));  // src: GUESS (low) (scoped allocator functor)
+        unsigned idx = BSTArrayBase_AddUninitialized(&arr->size, &f, arr->capacity, 8);  // src: GUESS (medium) (append slot index)
+        if (idx != 0xFFFFFFFFu)
+            ((char**)arr->data)[idx] = str_MotionVectors;
     }
     *(unsigned short*)&this->skipsGeometrySetup = 0x1;
     this->BSImagespaceShader::LoadShaders();

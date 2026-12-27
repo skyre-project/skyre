@@ -21,21 +21,6 @@ struct Struct_1416107d0_DAT_14369acb8 {
 static_assert(sizeof(Struct_1416107d0_DAT_14369acb8) == 0xA0, "Struct_1416107d0_DAT_14369acb8 layout");
 }
 
-namespace {
-// Struct_1416107d0_dialog: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1416107d0_dialog {
-    void* unk00;  // 00
-    unsigned char _pad_8[0x48];
-    int unk50;  // 50
-    unsigned char _pad_54[0x54];
-    long long unkA8;                    // A8
-    long long unkB0;                    // B0
-    unsigned char _pad_B8[0x8];
-    unsigned char unkC0[0x8];  // C0  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1416107d0_dialog) == 0xC8, "Struct_1416107d0_dialog layout");
-}
-
 // Opaque_1416107d0_rcx_unused: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1416107d0_rcx_unused;
 
@@ -71,19 +56,19 @@ extern "C" UI_DialogDownloadCC* sub_1416107d0(float* outPos /* src: GUESS (low) 
     Opaque_1416107d0_rcx_unused* rcx_unused = nullptr;  // src: GUESS (low) (HARMLESS: sub_14160fea0 only home-spills rcx and overwrites the slot before any read)
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Struct_1416107d0_dialog* dialog = (Struct_1416107d0_dialog*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xd8, 0, false);  // src: GUESS (medium)
+    UI_DialogDownloadCC* dialog = (UI_DialogDownloadCC*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xd8, 0, false);  // src: GUESS (medium)
     stored = (char*)dialog;
     listItem = (UI_DialogDownloadCC*)dialog;
     if (dialog) {
         UI_Dialog_ctor((UI_Dialog*)dialog);
-        dialog->unk00 = UI_DialogDownloadCC_vftable;
-        dialog->unkA8 = 0;
-        dialog->unkB0 = 0;
+        (*(void**)dialog) = UI_DialogDownloadCC_vftable;
+        (*(long long*)&dialog->unkA8) = 0;
+        (*(long long*)&dialog->unkB0) = 0;
         ((char*)dialog)[0xb8] = 0;
         Struct_1416107d0_sub* sub = (Struct_1416107d0_sub*)&dialog->unkC0;  // src: GUESS (low)
         BSTArrayHeapAllocator_ctor(sub);
         BSTArrayBase_ctor(&sub->unk10);
-        dialog->unk50 = 7;
+        (*(int*)&dialog->unk50) = 7;
         ((char*)dialog)[0xa0] = 0;
     } else {
         stored = 0;

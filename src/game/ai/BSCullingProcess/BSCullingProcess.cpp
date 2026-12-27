@@ -137,17 +137,6 @@ static_assert(sizeof(Struct_140fed6e0_queueCtrl) == 0x10010, "Struct_140fed6e0_q
 }
 
 namespace {
-// Struct_140fee400_bucketArray: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140fee400_bucketArray {
-    char* unk00;                        // 00
-    unsigned int unk08;                 // 08
-    unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140fee400_bucketArray) == 0x18, "Struct_140fee400_bucketArray layout");
-}
-
-namespace {
 // Struct_140fee400_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fee400_entry {
     void* unk00;                        // 00
@@ -822,7 +811,7 @@ long long BSCullingProcess::ProcessPendingGeometry() {
     SKD_FN(140fee400);
     BSCullingProcess* const self = this;  // src: GUESS (high) (a1 viewed as the BSCullingProcess)
     void* functorBuf[2];  // src: GUESS (medium) (IAllocatorFunctor_140fee400 vtable + bucket-array pointer)
-    Struct_140fee400_bucketArray* bucketArray;  // src: GUESS (medium) (address of alphaGroups BSTArray at +0x301d8)
+    clib::BSTArray<void>* bucketArray;  // src: GUESS (medium) (address of alphaGroups BSTArray at +0x301d8)
     void** bucket;  // src: GUESS (medium) (new 0x38-byte bucket object)
     Struct_140fee400_entry* entry;  // src: GUESS (medium) (value returned by the pending-queue pop)
     Struct_140fee400_entry* entryNode;  // src: GUESS (medium) (same entry, kept for the later calls)
@@ -833,7 +822,7 @@ long long BSCullingProcess::ProcessPendingGeometry() {
     unsigned bucketIndex;  // src: GUESS (medium) (slot returned by sub_140ce0a20)
 
     if (self->alphaGroupIndex >= (int)self->alphaGroups.size) {
-        bucketArray = (Struct_140fee400_bucketArray*)&this->alphaGroups;
+        bucketArray = (clib::BSTArray<void>*)&this->alphaGroups;
         do {
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
@@ -851,9 +840,9 @@ long long BSCullingProcess::ProcessPendingGeometry() {
             }
             functorBuf[0] = vtbl_1417e16e8;
             functorBuf[1] = bucketArray;
-            bucketIndex = BSTArrayBase_AddUninitialized((unsigned*)&bucketArray->unk10, (IAllocatorFunctor*)functorBuf, bucketArray->unk08, 8u);
+            bucketIndex = BSTArrayBase_AddUninitialized((unsigned*)&bucketArray->size, (IAllocatorFunctor*)functorBuf, bucketArray->capacity, 8u);
             functorBuf[0] = vtbl_1417e1408;
-            ((void**)(bucketArray->unk00))[bucketIndex] = bucket;
+            ((void**)((*(char**)&bucketArray->data)))[bucketIndex] = bucket;
         } while (self->alphaGroupIndex >= (int)self->alphaGroups.size);
     }
 

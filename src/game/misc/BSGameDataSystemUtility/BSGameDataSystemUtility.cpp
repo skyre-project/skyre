@@ -4,23 +4,6 @@
 #include "mem_tag_ref_rwlock_havok_alloc.h"
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_14159a430_this: the fields this code uses; src: SHAPE (6 accesses, class not known)
-struct Struct_14159a430_this {
-    unsigned char _pad_0[0x8];
-    unsigned short unk08;  // 08
-    unsigned char _pad_A[0x6];
-    unsigned char unk10;  // 10
-    unsigned char _pad_11[0x427];
-    unsigned int unk438;  // 438
-    unsigned char _pad_43C[0x14];
-    unsigned int unk450;  // 450
-    unsigned char _pad_454[0x104];
-    unsigned char unk558;  // 558
-    unsigned char _pad_559[0x11F];
-    unsigned char unk678;  // 678
-};
-}
 extern "C" void BSTArray_BSFixedString_dtor(char** self);  // 1401c6510
 extern "C" char DAT_141b51b88[];
 extern "C" void BSTArrayHeapAllocator_ctor(void* p);  // 140ce0cb0
@@ -45,19 +28,19 @@ void BSGameDataSystemUtility::Destruct() {
 void* BSGameDataSystemUtility::Construct() {
     SKD_FN(14159a430);
     *((long long*)this) = (long long)vtbl_141b51b88;
-    ((Struct_14159a430_this*)((long long*)this))->unk08 = 0;
+    ((BSGameDataSystemUtility*)((long long*)this))->unk08 = 0;
     this->newGameData = 0;
     this->gameDataStatus = 0;
     this->totalModSpaceKB = 0;
     this->errNeedSizeKB = 0;
-    ((Struct_14159a430_this*)((long long*)this))->unk438 = 0;
+    ((BSGameDataSystemUtility*)((long long*)this))->unk438 = 0;
     this->numCacheDrivePartitions = 0;
     this->appType = 0;
     this->unk448 = 0;
-    ((Struct_14159a430_this*)((long long*)this))->unk450 = 0;
+    ((BSGameDataSystemUtility*)((long long*)this))->unk450 = 0;
     BSTArrayHeapAllocator_ctor((long long*)this + 0xcc);  // src: GUESS (low)
     BSTArrayBase_ctor((long long*)this + 0xce);  // src: GUESS (low)
-    ((Struct_14159a430_this*)((long long*)this))->unk678 = 0;
+    ((BSGameDataSystemUtility*)((long long*)this))->unk678 = 0;
     BSTArrayHeapAllocator_ctor((long long*)this + 0xd0);  // src: GUESS (low)
     BSTArrayBase_ctor((long long*)this + 0xd2);  // src: GUESS (low)
     BSTArrayHeapAllocator_ctor((long long*)this + 0xd3);  // src: GUESS (low)
@@ -66,9 +49,9 @@ void* BSGameDataSystemUtility::Construct() {
     BSTArrayHeapAllocator_ctor((long long*)this + 0xd7);  // src: GUESS (low)
     BSTArrayBase_ctor((long long*)this + 0xd9);  // src: GUESS (low)
     this->dlcAddedCallback = 0;
-    ((Struct_14159a430_this*)((long long*)this))->unk10 = 0;
+    ((BSGameDataSystemUtility*)((long long*)this))->unk10 = 0;
     this->modsStagingDirectory = 0;
-    ((Struct_14159a430_this*)((long long*)this))->unk558 = 0;
+    ((BSGameDataSystemUtility*)((long long*)this))->unk558 = 0;
     return this;  // src: GUESS (low)
 }
 

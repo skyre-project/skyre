@@ -382,8 +382,6 @@ struct Struct_140818310_refC {
 };
 static_assert(sizeof(Struct_140818310_refC) == 0x88, "Struct_140818310_refC layout");
 }
-namespace {
-}
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(void* handle, void* out);  // 1402676c0
 extern "C" void sub_140852a80(void* a, void* b, TESObjectREFR* c);
 extern "C" void CombatManager_NotifyCombatGroupRemovedMember(void* a, void* b, Actor* c);  // 140852bb0
@@ -614,8 +612,6 @@ struct AutoLock {
 // sub_1408193a0: lock this+0x160, linear-search 12-byte records (key dword at +0) for *key, unlock, return found.
 // Opaque_1408193a0_match: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1408193a0_match;
-namespace {
-}
 // 140ce3510: BSReadWriteLock::UnlockForRead
 namespace {
 struct LockGuard_1408193a0 {
@@ -1124,8 +1120,6 @@ struct Struct_14081a690_outFlags {
 static_assert(sizeof(Struct_14081a690_outFlags) == 0x8, "Struct_14081a690_outFlags layout");
 }
 namespace {
-}
-namespace {
 // Struct_14081a790_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14081a790_entry {
     unsigned int unk00;  // 00
@@ -1146,8 +1140,6 @@ struct Struct_14081a800_entry {
 static_assert(sizeof(Struct_14081a800_entry) == 0xA8, "Struct_14081a800_entry layout");
 }
 namespace {
-}
-namespace {
 // Struct_14081a870_record: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14081a870_record {
     unsigned int unk00;  // 00
@@ -1156,8 +1148,6 @@ struct Struct_14081a870_record {
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_14081a870_record) == 0x10, "Struct_14081a870_record layout");
-}
-namespace {
 }
 namespace {
 // Struct_14081aa10_items_el: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -1194,8 +1184,6 @@ static_assert(sizeof(Struct_14081aa10_entry) == 0x28, "Struct_14081aa10_entry la
 // sub_14081ad90 -- maximum over the 0xA8-byte records at *(this+8) (count at +0x18) of a per-record value: the record's counter (+4),
 // forced to 0 when it is positive and either its timer (+8) is above zero or flag bit 1 at +0xa6 is set; starts from -1000.
 namespace {
-}
-namespace {
 __forceinline bool bit1(unsigned char v) { return (v >> 1) & 1; }
 struct Rec_14081ad90 {
     int pad0;
@@ -1209,8 +1197,6 @@ static_assert(sizeof(Rec_14081ad90) == 0xA8, "size of a record");
 }
 // Opaque_14081b5a0_pos: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14081b5a0_pos;
-namespace {
-}
 // 1402a0ef0
 namespace {
 __forceinline void release_ref(char* p) {
@@ -1238,8 +1224,6 @@ struct Struct_14081b960_entry {
 };
 static_assert(sizeof(Struct_14081b960_entry) == 0xA8, "Struct_14081b960_entry layout");
 }
-namespace {
-}
 extern "C" float DAT_1417ed6a8;
 namespace {
 // Drops one reference; frees the object when the count reaches zero.
@@ -1260,8 +1244,6 @@ struct Struct_14081cbc0_unkB8 {
     unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_14081cbc0_unkB8) == 0x20, "Struct_14081cbc0_unkB8 layout");
-}
-namespace {
 }
 namespace {
 // Struct_14081cbc0_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -1290,8 +1272,6 @@ struct Struct_14081cd70_obj {
     unsigned int unkE8;                 // E8
 };
 static_assert(sizeof(Struct_14081cd70_obj) == 0xEC, "Struct_14081cd70_obj layout");
-}
-namespace {
 }
 namespace {
 // Struct_14081d020_ref2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -1645,16 +1625,12 @@ struct Frame {
 };
 }
 namespace {
-}
-namespace {
 // Struct_14081ea50_self_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14081ea50_self_2 {
     unsigned char _pad_0[0x160];
     unsigned int unk160;  // 160
 };
 static_assert(sizeof(Struct_14081ea50_self_2) == 0x164, "Struct_14081ea50_self_2 layout");
-}
-namespace {
 }
 namespace {
 struct UnlockGuard {
@@ -1675,8 +1651,6 @@ struct Struct_14081eb60_rec {
 };
 static_assert(sizeof(Struct_14081eb60_rec) == 0x20, "Struct_14081eb60_rec layout");
 }
-namespace {
-}
 extern "C" float BGSWorldLocation_GetModifiedDistanceSquared(const void* rec, const void* arg, const NiPoint3* out);  // 1402a0fa0
 extern "C" float DAT_1420a3be0;
 namespace {
@@ -1689,8 +1663,6 @@ struct LockGuard_14081eb60 {
 }
 // Opaque_14081eec0_h2Ref: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14081eec0_h2Ref;
-namespace {
-}
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(void* handle, void* out);  // 14017ebe0
 extern "C" int ResolveHandleToBaseRef(void* a1, void* a2);  // 140191aa0
 extern "C" void* TESObjectREFR_GetTeleport(TESObjectREFR* a);  // 140301090
@@ -1745,8 +1717,6 @@ struct Struct_14081f4d0_unk08 {
     float unk78;                        // 78
 };
 static_assert(sizeof(Struct_14081f4d0_unk08) == 0x7C, "Struct_14081f4d0_unk08 layout");
-}
-namespace {
 }
 namespace {
 // Struct_14081f4d0_proc: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -1864,38 +1834,6 @@ struct Struct_14081fac0_e {
 };
 static_assert(sizeof(Struct_14081fac0_e) == 0xA4, "Struct_14081fac0_e layout");
 }
-namespace {
-// Struct_14081fac0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14081fac0_self {
-    unsigned char _pad_0[0x8];
-    unsigned char unk08[0x18];          // 08  src: SHAPE (embedded object: address only)
-    unsigned char unk20[0x20];          // 20  src: SHAPE (embedded object: address only)
-    unsigned char unk40[0x8];           // 40  src: SHAPE (embedded object: address only)
-    unsigned char unk48[0x8];           // 48  src: SHAPE (embedded object: address only)
-    unsigned char unk50[0x8];           // 50  src: SHAPE (embedded object: address only)
-    unsigned char unk58[0x58];          // 58  src: SHAPE (embedded object: address only)
-    unsigned char unkB0[0x8];           // B0  src: SHAPE (embedded object: address only)
-    unsigned char unkB8[0x8];           // B8  src: SHAPE (embedded object: address only)
-    unsigned char unkC0[0x8];           // C0  src: SHAPE (embedded object: address only)
-    unsigned char unkC8[0x4];           // C8  src: SHAPE (embedded object: address only)
-    unsigned char unkCC[0x4];           // CC  src: SHAPE (embedded object: address only)
-    unsigned char unkD0[0x4];           // D0  src: SHAPE (embedded object: address only)
-    unsigned char unkD4[0x4];           // D4  src: SHAPE (embedded object: address only)
-    unsigned int unkD8;                 // D8
-    unsigned char _pad_DC[0x4];
-    void* unkE0;                                // E0
-    unsigned char unkE8[0x8];                   // E8  src: SHAPE (embedded object: address only)
-    unsigned char unkF0[0x8];                   // F0  src: SHAPE (embedded object: address only)
-    unsigned char searchStartedTimeStamp[0x4];  // F8  src: SHAPE (embedded object: address only)  // src: FO4_PDB (confidence: medium) (CombatGroup::fSearchStartedTimeStamp)
-    unsigned int unkFC;                         // FC
-    unsigned char searchCenter[0x18];           // 100  src: SHAPE (embedded object: address only)  // src: FO4_PDB (confidence: medium) (CombatGroup::SearchCenter)
-    unsigned char unk118[0x8];                  // 118  src: SHAPE (embedded object: address only)
-    unsigned char unk120[0x18];                 // 120  src: SHAPE (embedded object: address only)
-    unsigned char unk138[0x24];                 // 138  src: SHAPE (embedded object: address only)
-    unsigned char unk15C[0x4];                  // 15C  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_14081fac0_self) == 0x160, "Struct_14081fac0_self layout");
-}
 extern "C" void BGSWorldLocation_SaveGame(void* self, BGSSaveGameBuffer* stream);  // 1402a1070
 extern "C" void BGSSaveGameBuffer_SaveFormID_39b00(BGSSaveGameBuffer* buf, char* ref, int a3);  // 140639b00
 extern "C" void BGSSaveGameBuffer_SaveDataEndian(BGSSaveGameBuffer* buf, const void* src, unsigned n, unsigned n2, int a5);  // 140639f00
@@ -1990,39 +1928,6 @@ struct Struct_1408201b0_oldObj {
     unsigned char unk80[0x8];  // 80  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_1408201b0_oldObj) == 0x88, "Struct_1408201b0_oldObj layout");
-}
-namespace {
-// Struct_1408201b0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408201b0_self {
-    unsigned char _pad_0[0x8];
-    unsigned char unk08[0x18];                  // 08  src: SHAPE (embedded object: address only)
-    unsigned char unk20[0x8];                   // 20  src: SHAPE (embedded object: address only)
-    unsigned char unk28[0x8];                   // 28  src: SHAPE (embedded object: address only)
-    unsigned char unk30[0x10];                  // 30  src: SHAPE (embedded object: address only)
-    unsigned char unk40[0x8];                   // 40  src: SHAPE (embedded object: address only)
-    unsigned char unk48[0x8];                   // 48  src: SHAPE (embedded object: address only)
-    unsigned char unk50[0x8];                   // 50  src: SHAPE (embedded object: address only)
-    unsigned char unk58[0x58];                  // 58  src: SHAPE (embedded object: address only)
-    unsigned char unkB0[0x8];                   // B0  src: SHAPE (embedded object: address only)
-    unsigned char unkB8[0x8];                   // B8  src: SHAPE (embedded object: address only)
-    unsigned char unkC0[0x8];                   // C0  src: SHAPE (embedded object: address only)
-    unsigned char unkC8[0x4];                   // C8  src: SHAPE (embedded object: address only)
-    unsigned char unkCC[0x4];                   // CC  src: SHAPE (embedded object: address only)
-    unsigned char unkD0[0x4];                   // D0  src: SHAPE (embedded object: address only)
-    unsigned char unkD4[0x4];                   // D4  src: SHAPE (embedded object: address only)
-    unsigned char searchCount[0x8];             // D8  src: SHAPE (embedded object: address only)  // src: FO4_PDB (confidence: medium) (CombatGroup::uiSearchCount)
-    unsigned char unkE0[0x8];                   // E0  src: SHAPE (embedded object: address only)
-    unsigned char unkE8[0x8];                   // E8  src: SHAPE (embedded object: address only)
-    unsigned char unkF0[0x8];                   // F0  src: SHAPE (embedded object: address only)
-    unsigned char searchStartedTimeStamp[0x4];  // F8  src: SHAPE (embedded object: address only)  // src: FO4_PDB (confidence: medium) (CombatGroup::fSearchStartedTimeStamp)
-    unsigned char unkFC[0x4];                   // FC  src: SHAPE (embedded object: address only)
-    unsigned char searchCenter[0x18];           // 100  src: SHAPE (embedded object: address only)  // src: FO4_PDB (confidence: medium) (CombatGroup::SearchCenter)
-    unsigned char unk118[0x8];                  // 118  src: SHAPE (embedded object: address only)
-    unsigned char unk120[0x18];                 // 120  src: SHAPE (embedded object: address only)
-    unsigned char unk138[0x24];                 // 138  src: SHAPE (embedded object: address only)
-    unsigned char unk15C[0x4];                  // 15C  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1408201b0_self) == 0x160, "Struct_1408201b0_self layout");
 }
 namespace {
 // Struct_1408201b0_refr1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -2135,8 +2040,6 @@ struct RefPtr_140821190 {
     }
 };
 }
-namespace {
-}
 // 1402676c0
 namespace {
 // Scope guard: drops the reference on the resolved object when it leaves scope.
@@ -2162,8 +2065,6 @@ static_assert(sizeof(Struct_1408217e0_obj) == 0xCC, "Struct_1408217e0_obj layout
 }
 // Opaque_1408217e0_ctx: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1408217e0_ctx;
-namespace {
-}
 namespace {
 // Struct_140821830_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140821830_obj {
@@ -4270,8 +4171,8 @@ float CombatGroup::GetMemberCombatStrength(Actor* target /* src: GUESS (medium) 
 // (a3, a4; the caller sub_140853970 passes 0, 0), the later ones whatever the previous call left -- 0 is passed.
 void CombatGroup::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (high) */, void* errR8 /* src: GUESS (low) */, void* errR9 /* src: GUESS (low) */) {
     SKD_FN(14081fac0);
-    Struct_14081fac0_self* self /* src: GUESS (high) */ = (Struct_14081fac0_self*)this;
-    char* arr1 = (char*)&self->unk08;  // src: GUESS (medium)
+    CombatGroup* self /* src: GUESS (high) */ = (CombatGroup*)this;
+    char* arr1 = (char*)&self->targetArray;  // src: GUESS (medium)
     unsigned n1 = ArraySize(arr1);  // src: GUESS (medium)
     buf->SaveVariableSizedValue(n1, errR8, errR9);
     if (n1) {
@@ -4301,7 +4202,7 @@ void CombatGroup::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (high) */, void*
         } while (left);
     }
 
-    char* arr2 = (char*)&self->unk20;  // src: GUESS (medium)
+    char* arr2 = (char*)&self->memberArray;  // src: GUESS (medium)
     unsigned n2 = ArraySize(arr2);  // src: GUESS (medium)
     buf->SaveVariableSizedValue(n2, nullptr, nullptr);
     if (n2) {
@@ -4319,10 +4220,10 @@ void CombatGroup::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (high) */, void*
 
     AITimer_SaveGame((float*)&self->unk40, buf);
     AITimer_SaveGame((float*)&self->unk48, buf);
-    AITimer_SaveGame((float*)&self->unkB0, buf);
-    AITimer_SaveGame((float*)&self->unkC0, buf);
+    AITimer_SaveGame((float*)&self->updateTimer, buf);
+    AITimer_SaveGame((float*)&self->stealthPointUpdateTimer, buf);
     {
-        char* p = (char*)&self->unk58;  // src: GUESS (medium)
+        char* p = (char*)&self->dialogueTimers;  // src: GUESS (medium)
         s64 k = 0xb;  // src: GUESS (medium)
         do {
             AITimer_SaveGame((float*)p, buf);
@@ -4331,16 +4232,16 @@ void CombatGroup::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (high) */, void*
         } while (k);
     }
 
-    Write((char*)buf, &self->unkD8, 4);
-    if (self->unkD8 != 0) {
-        WriteActorHandle((char*)buf, self->unkFC);
-        AITimer_SaveGame((float*)&self->unkE8, buf);
-        AITimer_SaveGame((float*)&self->unkF0, buf);
+    Write((char*)buf, &self->searchCount, 4);
+    if (self->searchCount != 0) {
+        WriteActorHandle((char*)buf, self->searchingMemberHandle);
+        AITimer_SaveGame((float*)&self->searchUpdateTimer, buf);
+        AITimer_SaveGame((float*)&self->searchAreaUpdateTimer, buf);
         AITimeStamp_SaveGame((float*)&self->searchStartedTimeStamp, buf);
         BGSWorldLocation_SaveGame(&self->searchCenter, buf);
-        Write((char*)buf, &self->unk118, 4);
+        Write((char*)buf, &self->searchRadius, 4);
 
-        char* arr3 = (char*)&self->unk120;  // src: GUESS (medium)
+        char* arr3 = (char*)&self->searchLocations;  // src: GUESS (medium)
         unsigned n3 = ArraySize(arr3);  // src: GUESS (medium)
         buf->SaveVariableSizedValue(n3, nullptr, nullptr);
         if (n3) {
@@ -4356,7 +4257,7 @@ void CombatGroup::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (high) */, void*
             } while (left);
         }
 
-        char* arr4 = (char*)&self->unk138;  // src: GUESS (medium)
+        char* arr4 = (char*)&self->searchTeleportDoors;  // src: GUESS (medium)
         unsigned n4 = ArraySize(arr4);  // src: GUESS (medium)
         buf->SaveVariableSizedValue(n4, nullptr, nullptr);
         if (n4) {
@@ -4374,31 +4275,31 @@ void CombatGroup::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (high) */, void*
             } while (left);
         }
 
-        bool has = self->unkE0 != nullptr;  // src: GUESS (medium)
+        bool has = self->pathingLOSGridMap != nullptr;  // src: GUESS (medium)
         Write((char*)buf, &has, 1);
         if (has) {
             SaveVisitor v((char*)buf);  // src: GUESS (medium)
-            void* obj = self->unkE0;  // src: GUESS (medium)
+            void* obj = self->pathingLOSGridMap;  // src: GUESS (medium)
             (*(void (**)(void*, void*))(*(char**)obj + 0x10))(obj, &v);
         }
     }
 
-    AITimer_SaveGame((float*)&self->unk50, buf);
-    Write((char*)buf, &self->unkC8, 4);
+    AITimer_SaveGame((float*)&self->combatStrengthTimer, buf);
+    Write((char*)buf, &self->memberCombatStrength, 4);
     Write((char*)buf, &self->unkCC, 4);
-    Write((char*)buf, &self->unkD0, 4);
-    Write((char*)buf, &self->unkD4, 4);
-    AITimer_SaveGame((float*)&self->unkB8, buf);
-    Write((char*)buf, &self->unk15C, 1);
+    Write((char*)buf, &self->targetCombatStrength, 4);
+    Write((char*)buf, &self->averageTargetCombatStrength, 4);
+    AITimer_SaveGame((float*)&self->combatMusicUpdateTimer, buf);
+    Write((char*)buf, &self->combatMusicState, 1);
 }
 
 // sub_1408201b0  name: CombatGroup::LoadGame  // src: LE_MAP (?LoadGame@CombatGroup@@QAEXPAVBGSLoadGameBuffer@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // sub_1408201b0: deserializes combat/threat state arrays, form handles, timers, and optional sub-object from stream
 void CombatGroup::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (medium) */) {
     SKD_FN(1408201b0);
-    Struct_1408201b0_self* self /* src: GUESS (medium) */ = (Struct_1408201b0_self*)this;
+    CombatGroup* self /* src: GUESS (medium) */ = (CombatGroup*)this;
     unsigned int count1 = stream->ReadVarCount();
-    ArrayResizeToCount(&self->unk08, count1);
+    ArrayResizeToCount(&self->targetArray, count1);
     if (count1 != 0) {
         size_t offset = 0;
         size_t rem = count1;
@@ -4428,22 +4329,22 @@ void CombatGroup::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (medium) */) 
 
     unsigned int count2 = stream->ReadVarCount();
     if (count2 != 0) {
-        unsigned int curSize = *(unsigned int*)&self->unk30;
+        unsigned int curSize = *(unsigned int*)&self->memberArray.size;
         if (count2 != curSize) {
-            unsigned int cap = *(unsigned int*)&self->unk28;
+            unsigned int cap = *(unsigned int*)&self->memberArray.capacity;
             if (count2 > cap) {
                 bool ok;
                 if (cap == 0) {
-                    ok = BSTArrayHeapAllocator_Allocate(reinterpret_cast<void**>((char*)&self->unk20), count2, 0xc);
+                    ok = BSTArrayHeapAllocator_Allocate(reinterpret_cast<void**>((char*)&self->memberArray), count2, 0xc);
                 } else {
-                    ok = BSTArrayHeapAllocator_Reallocate(reinterpret_cast<void**>((char*)&self->unk20), count2, curSize, 0, 0, 0xc);
+                    ok = BSTArrayHeapAllocator_Reallocate(reinterpret_cast<void**>((char*)&self->memberArray), count2, curSize, 0, 0, 0xc);
                 }
                 if (!ok) {
                     goto after_arr2_resize;
                 }
-                unsigned int oldSize = *(unsigned int*)&self->unk30;
+                unsigned int oldSize = *(unsigned int*)&self->memberArray.size;
                 unsigned int diff = count2 - oldSize;
-                unsigned int* p = reinterpret_cast<unsigned int*>(*(char**)&self->unk20 + oldSize * 0xcULL);
+                unsigned int* p = reinterpret_cast<unsigned int*>(*(char**)&self->memberArray + oldSize * 0xcULL);
                 if (diff != 0) {
                     size_t n = diff;
                     do {
@@ -4454,7 +4355,7 @@ void CombatGroup::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (medium) */) 
                 }
             } else if (count2 >= curSize) {
                 unsigned int diff = count2 - curSize;
-                unsigned int* p = reinterpret_cast<unsigned int*>(*(char**)&self->unk20 + curSize * 0xcULL);
+                unsigned int* p = reinterpret_cast<unsigned int*>(*(char**)&self->memberArray + curSize * 0xcULL);
                 if (diff != 0) {
                     size_t n = diff;
                     do {
@@ -4466,14 +4367,14 @@ void CombatGroup::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (medium) */) 
             }
         }
     }
-    *(unsigned int*)&self->unk30 = count2;
+    *(unsigned int*)&self->memberArray.size = count2;
 
 after_arr2_resize:
     if (count2 != 0) {
         size_t offset = 0;
         size_t rem = count2;
         do {
-            char* base = *(char**)&self->unk20;
+            char* base = *(char**)&self->memberArray;
             int key = 0;
             stream->ReadTag3(&key);
             void* form = TESForm_GetFormByNumericID(key);
@@ -4494,11 +4395,11 @@ after_arr2_resize:
 
     AITimer_LoadGame(reinterpret_cast<float*>((char*)&self->unk40), stream);
     AITimer_LoadGame(reinterpret_cast<float*>((char*)&self->unk48), stream);
-    AITimer_LoadGame(reinterpret_cast<float*>((char*)&self->unkB0), stream);
-    AITimer_LoadGame(reinterpret_cast<float*>((char*)&self->unkC0), stream);
+    AITimer_LoadGame(reinterpret_cast<float*>((char*)&self->updateTimer), stream);
+    AITimer_LoadGame(reinterpret_cast<float*>((char*)&self->stealthPointUpdateTimer), stream);
 
     {
-        float* ptr = reinterpret_cast<float*>((char*)&self->unk58);
+        float* ptr = reinterpret_cast<float*>((char*)&self->dialogueTimers);
         size_t n = 11;
         do {
             AITimer_LoadGame(ptr, stream);
@@ -4519,16 +4420,16 @@ after_arr2_resize:
         } else {
             handle = (*(unsigned int*)&BSUntypedPointerHandle_16_10_hNull);
         }
-        *(unsigned int*)&self->unkFC = handle;
+        *(unsigned int*)&self->searchingMemberHandle = handle;
 
-        AITimer_LoadGame(reinterpret_cast<float*>((char*)&self->unkE8), stream);
-        AITimer_LoadGame(reinterpret_cast<float*>((char*)&self->unkF0), stream);
+        AITimer_LoadGame(reinterpret_cast<float*>((char*)&self->searchUpdateTimer), stream);
+        AITimer_LoadGame(reinterpret_cast<float*>((char*)&self->searchAreaUpdateTimer), stream);
         AITimeStamp_LoadGame(reinterpret_cast<float*>((char*)&self->searchStartedTimeStamp), reinterpret_cast<long long>((char*)stream));
         BGSWorldLocation_LoadGame((char*)&self->searchCenter, stream);
-        stream->LoadDataEndian(&self->unk118, 4);
+        stream->LoadDataEndian(&self->searchRadius, 4);
 
         unsigned int count3 = stream->ReadVarCount();
-        Struct_1408201b0_arr3* arr3 = (Struct_1408201b0_arr3*)&self->unk120;
+        Struct_1408201b0_arr3* arr3 = (Struct_1408201b0_arr3*)&self->searchLocations;
         if (count3 != 0) {
             unsigned int curSize = *(unsigned int*)&arr3->unk10;
             if (count3 != curSize) {
@@ -4593,7 +4494,7 @@ after_arr2_resize:
         }
 
         unsigned int count4 = stream->ReadVarCount();
-        Struct_1408201b0_arr4* arr4 = (Struct_1408201b0_arr4*)&self->unk138;
+        Struct_1408201b0_arr4* arr4 = (Struct_1408201b0_arr4*)&self->searchTeleportDoors;
         if (count4 != 0) {
             unsigned int curSize = *(unsigned int*)&arr4->unk10;
             if (count4 != curSize) {
@@ -4681,29 +4582,29 @@ after_arr2_resize:
         stream->LoadDataEndian(&hasSub, 1);
         if (hasSub != 0) {
             Struct_1408201b0_newObj* newObj = (Struct_1408201b0_newObj*)(new AllocatedObj());
-            Struct_1408201b0_oldObj* oldObj = (Struct_1408201b0_oldObj*)*(char**)&self->unkE0;
+            Struct_1408201b0_oldObj* oldObj = (Struct_1408201b0_oldObj*)*(char**)&self->pathingLOSGridMap;
             if ((char*)newObj != (char*)oldObj) {
                 if (newObj) {
                     _InterlockedIncrement(reinterpret_cast<volatile long*>((char*)&newObj->unk80));
                 }
-                *(char**)&self->unkE0 = (char*)newObj;
+                *(char**)&self->pathingLOSGridMap = (char*)newObj;
                 if (oldObj && _InterlockedExchangeAdd(reinterpret_cast<volatile long*>((char*)&oldObj->unk80), -1) == 1) {
                     ((PolymorphicObject*)oldObj)->DeletingDtor(1);
                 }
             }
             StreamWrap wrap((char*)stream);
-            char* curObj = *(char**)&self->unkE0;
+            char* curObj = *(char**)&self->pathingLOSGridMap;
             (*reinterpret_cast<void (**)(void*, void*)>(*reinterpret_cast<char**>(curObj) + 8))(curObj, &wrap);
         }
     }
 
-    AITimer_LoadGame(reinterpret_cast<float*>((char*)&self->unk50), stream);
-    stream->LoadDataEndian(&self->unkC8, 4);
+    AITimer_LoadGame(reinterpret_cast<float*>((char*)&self->combatStrengthTimer), stream);
+    stream->LoadDataEndian(&self->memberCombatStrength, 4);
     stream->LoadDataEndian(&self->unkCC, 4);
-    stream->LoadDataEndian(&self->unkD0, 4);
-    stream->LoadDataEndian(&self->unkD4, 4);
-    AITimer_LoadGame(reinterpret_cast<float*>((char*)&self->unkB8), stream);
-    stream->LoadDataEndian(&self->unk15C, 1);
+    stream->LoadDataEndian(&self->targetCombatStrength, 4);
+    stream->LoadDataEndian(&self->averageTargetCombatStrength, 4);
+    AITimer_LoadGame(reinterpret_cast<float*>((char*)&self->combatMusicUpdateTimer), stream);
+    stream->LoadDataEndian(&self->combatMusicState, 1);
 }
 
 // sub_140820ab0  name: CombatGroup::FinishLoadGame  // src: LE_MAP (?FinishLoadGame@CombatGroup@@QAEXPAVBGSLoadGameBuffer@@@Z, matched within its source file (tools: small pool), confidence: medium: score 10.6, gap 6.8)

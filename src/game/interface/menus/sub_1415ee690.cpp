@@ -10,30 +10,6 @@
 #include "types/SideBar.h"
 
 namespace {
-// Struct_1415ee690_widget: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1415ee690_widget {
-    unsigned char _pad_0[0x10];
-    float unk10;  // 10
-    unsigned char _pad_14[0x4];
-    float unk18;  // 18
-    unsigned char _pad_1C[0x3C];
-    float unk58;                        // 58
-    float unk5C;                        // 5C
-    float unk60;                        // 60
-    float unk64;                        // 64
-    unsigned long long unk68;           // 68
-    unsigned long long unk70;           // 70
-    unsigned char _pad_78[0xC];
-    float unk84;  // 84
-    unsigned char _pad_88[0x4];
-    float unk8C;                        // 8C
-    float unk90;                        // 90
-    float unk94;                        // 94
-};
-static_assert(sizeof(Struct_1415ee690_widget) == 0x98, "Struct_1415ee690_widget layout");
-}
-
-namespace {
 // Struct_1415ee690_uiManager: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415ee690_uiManager {
     unsigned char _pad_0[0x18];
@@ -49,6 +25,7 @@ struct Opaque_1415d2bb0_owner;
 extern "C" long long SideBar_FindOrCreateNodeByName(SideBar* sub /* src: GUESS (medium) */, const char* name /* src: GUESS (medium) */);  // 1415fc930
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "types/UI_ScrollingList.h"
 struct MemoryManager;
 struct SideBar;
 extern "C" void* UI_ScrollingList_ctor_1c040(void* mem /* src: GUESS (medium) */, void* root /* src: GUESS (medium) */, void* nameStr /* src: GUESS (medium) */);  // 14161c040
@@ -84,7 +61,7 @@ extern "C" void sub_1415ee690(Opaque_1415d2bb0_owner* unused /* src: GUESS (low)
     if (!subObject) return;
     const char* widgetKey = (name->nameCapacity >= 0x10) ? (const char*)name->unk00 : (char*)name;  // src: GUESS (high) (SSO string data pointer)
     SideBar_FindOrCreateNodeByName(subObject, widgetKey);
-    Struct_1415ee690_widget* widget = (Struct_1415ee690_widget*)new Widget((void*)uiManager->unk18, (char*)name);  // src: GUESS (medium) (new scrolling list)
+    UI_ScrollingList* widget = (UI_ScrollingList*)new Widget((void*)uiManager->unk18, (char*)name);  // src: GUESS (medium) (new scrolling list)
     if (*(void**)widget != (void*)vtbl_141b5b570) ((void (*)(void*))(*(void***)widget)[0x78 / 8])(widget);
     Struct_1415ee690* rootNode = (Struct_1415ee690*)uiManager->unk18;  // src: GUESS (medium) (manager root)
     if ((int)rootNode->unkF0 == 0) {
@@ -103,16 +80,16 @@ extern "C" void sub_1415ee690(Opaque_1415d2bb0_owner* unused /* src: GUESS (low)
             ((void (*)(void*, float))vtable[0xa0 / 8])(widget, kFloat_Neg1920);
         widget->unk8C = 350.0f;
         widget->unk90 = 0.0f;
-        widget->unk94 = 400.0f;
-        float oldY = widget->unk10;  // src: GUESS (medium) (y position before shift)
-        widget->unk10 = oldY - 800.0f;
-        widget->unk18 = (oldY + 900.0f) - 800.0f;
+        (*(float*)&widget->unk94) = 400.0f;
+        float oldY = widget->top;  // src: GUESS (medium) (y position before shift)
+        widget->top = oldY - 800.0f;
+        widget->bottom = (oldY + 900.0f) - 800.0f;
         float savedValue = widget->unk5C;  // src: GUESS (low) (value swapped into +0x60)
         widget->unk5C = 3840.0f;
         widget->unk60 = savedValue;
         widget->unk64 = 3840.0f;
-        widget->unk68 = 3;
-        widget->unk70 = 0;
+        (*(unsigned long long*)&widget->unk68) = 3;
+        (*(unsigned long long*)&widget->unk70) = 0;
         rootNode = (Struct_1415ee690*)uiManager->unk18;
     }
     void** childArray = &rootNode->unkE0;  // src: GUESS (medium) (root child array)

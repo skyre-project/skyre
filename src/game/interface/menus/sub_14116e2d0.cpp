@@ -9,17 +9,6 @@
 #include "skd_ints.h"
 
 namespace {
-// Struct_14116e2d0_rec: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14116e2d0_rec {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
-    unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_14116e2d0_rec) == 0x18, "Struct_14116e2d0_rec layout");
-}
-
-namespace {
 // Struct_14116e2d0_bucket: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14116e2d0_bucket {
     unsigned long long unk00;  // 00
@@ -117,13 +106,13 @@ extern "C" long long sub_14116e2d0(Struct_14116e2d0_self* self /* src: GUESS (me
     miss:
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        Struct_14116e2d0_rec* rec = (Struct_14116e2d0_rec*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, 0);  // src: GUESS (medium)
+        clib::BSTArray<void>* rec = (clib::BSTArray<void>*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, 0);  // src: GUESS (medium)
         hashOut.ptr = rec;
         if (rec) {
             BSTArrayHeapAllocator_ctor(rec);
-            BSTArrayBase_ctor(&rec->unk10);
+            BSTArrayBase_ctor(&rec->size);
             Functor functor = {vtbl_1417e16e8, (char*)rec};
-            BSTArrayBase_InitialReserve(&rec->unk10, &functor, slotCount, 8);
+            BSTArrayBase_InitialReserve(&rec->size, &functor, slotCount, 8);
         } else {
             rec = 0;
         }
@@ -162,10 +151,10 @@ extern "C" long long sub_14116e2d0(Struct_14116e2d0_self* self /* src: GUESS (me
             found:
                 entry[9] = 1;
                 Functor functor = {vtbl_1417e16e8, (char*)rec};
-                unsigned idx = BSTArrayBase_AddUninitialized(&rec->unk10, &functor, rec->unk08, 8);  // src: GUESS (medium)
+                unsigned idx = BSTArrayBase_AddUninitialized(&rec->size, &functor, rec->capacity, 8);  // src: GUESS (medium)
                 functor.vtbl = vtbl_1417e1408;
                 if (idx != 0xFFFFFFFFu)
-                    ((char**)rec->unk00)[idx] = entry;
+                    ((char**)rec->data)[idx] = entry;
                 --remaining;
             } while (remaining);
         }

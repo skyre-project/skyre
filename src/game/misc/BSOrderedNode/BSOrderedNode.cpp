@@ -16,20 +16,6 @@
 #include <stddef.h>
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_141570130_clone: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_141570130_clone {
-    unsigned char _pad_0[0x128];
-    unsigned int unk128;                // 128
-    unsigned int unk12C;                // 12C
-    unsigned int unk130;                // 130
-    float unk134;                       // 134
-    unsigned char unk138;               // 138
-    unsigned char _pad_139[0x3];
-};
-static_assert(sizeof(Struct_141570130_clone) == 0x13C, "Struct_141570130_clone layout");
-}
-
 // Opaque_141570750_updateData: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_141570750_updateData;
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
@@ -70,32 +56,6 @@ extern "C" void BSNiNode_dtor_05370(void* self);  // 141005370
 extern "C" void operator_delete_sized(void* p, unsigned long long n);  // 1415a743c
 extern "C" char vtbl_141b4b6f8[];
 struct BSNiNode;
-namespace {
-// Struct_141570240_s: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_141570240_s {
-    unsigned char _pad_0[0x128];
-    unsigned int unk128;                // 128
-    unsigned int unk12C;                // 12C
-    unsigned int unk130;                // 130
-    int unk134;                         // 134
-    unsigned char unk138;               // 138
-    unsigned char _pad_139[0x3];
-};
-static_assert(sizeof(Struct_141570240_s) == 0x13C, "Struct_141570240_s layout");
-}
-namespace {
-// Struct_141570240_dstNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141570240_dstNode {
-    unsigned char _pad_0[0x128];
-    unsigned int unk128;                // 128
-    unsigned int unk12C;                // 12C
-    unsigned int unk130;                // 130
-    int unk134;                         // 134
-    unsigned char unk138;               // 138
-    unsigned char _pad_139[0x7];
-};
-static_assert(sizeof(Struct_141570240_dstNode) == 0x140, "Struct_141570240_dstNode layout");
-}
 struct MemoryManager;
 namespace {
 struct TagScope_141570910 {
@@ -122,15 +82,15 @@ struct OrderedNode {
 NiObject* BSOrderedNode::CreateClone(void* kCloning /* name src: FO4_PDB */) {
     SKD_FN(141570130);
     TagScope scope(0x3D);  // src: GUESS (low) -- tag value 0x3D set around the clone allocation
-    Struct_141570130_clone* clone = (Struct_141570130_clone*)new BSSubIndexTriShape();  // src: GUESS (medium) -- new clone object
+    BSOrderedNode* clone = (BSOrderedNode*)new BSSubIndexTriShape();  // src: GUESS (medium) -- new clone object
     BSNiNode_CopyMembers((__int64)this, (__int64)clone, (__int64)kCloning);
     // copy the ordered bound and static-bound flag into the clone
     float radius = this->orderedBound.radius;  // src: GUESS (medium)
-    clone->unk128 = *(uint32_t*)&this->orderedBound.center.x;
-    clone->unk12C = *(uint32_t*)&this->orderedBound.center.y;
-    clone->unk130 = *(uint32_t*)&this->orderedBound.center.z;
-    clone->unk134 = radius;
-    clone->unk138 = *(uint8_t*)&this->useStaticBound;
+    (*(unsigned int*)&clone->orderedBound.center.x) = *(uint32_t*)&this->orderedBound.center.x;
+    (*(unsigned int*)&clone->orderedBound.center.y) = *(uint32_t*)&this->orderedBound.center.y;
+    (*(unsigned int*)&clone->orderedBound.center.z) = *(uint32_t*)&this->orderedBound.center.z;
+    clone->orderedBound.radius = radius;
+    (*(unsigned char*)&clone->useStaticBound) = *(uint8_t*)&this->useStaticBound;
     return (NiObject*)(clone);
 }
 
@@ -255,19 +215,19 @@ BSOrderedNode* BSOrderedNode::DeletingDtor(unsigned flags) {
 __int64 BSOrderedNode::CopyMembers_141570240(void* apDest__p, __int64 arCloneData /* name src: FO4_PDB */ /* src: GUESS (low) */) {
     SKD_FN(141570240);
     BSNiNode* self /* src: GUESS (medium) */ = (BSNiNode*)this;
-    Struct_141570240_dstNode* apDest /* name src: FO4_PDB */ = (Struct_141570240_dstNode*)apDest__p;
+    BSOrderedNode* apDest /* name src: FO4_PDB */ = (BSOrderedNode*)apDest__p;
     ((void (*)(BSNiNode*, BSNiNode*, void*))BSNiNode_CopyMembers)(self, (BSNiNode*)apDest, (void*)arCloneData);
-    Struct_141570240_s* s = (Struct_141570240_s*)self;  // src: GUESS (medium)
-    Struct_141570240_dstNode* d = apDest;  // src: GUESS (medium)
+    BSOrderedNode* s = (BSOrderedNode*)self;  // src: GUESS (medium)
+    BSOrderedNode* d = apDest;  // src: GUESS (medium)
     // +0x128..+0x137 is the orderedBound NiBound (x, y, z, radius); the copy is done per 4-byte field
-    int boundRadius = s->unk134;  // src: GUESS (medium)
-    d->unk128 = s->unk128;
-    d->unk12C = s->unk12C;
-    d->unk130 = s->unk130;
-    d->unk134 = boundRadius;
+    int boundRadius = (*(int*)&s->orderedBound.radius);  // src: GUESS (medium)
+    (*(unsigned int*)&d->orderedBound.center.x) = (*(unsigned int*)&s->orderedBound.center.x);
+    (*(unsigned int*)&d->orderedBound.center.y) = (*(unsigned int*)&s->orderedBound.center.y);
+    (*(unsigned int*)&d->orderedBound.center.z) = (*(unsigned int*)&s->orderedBound.center.z);
+    (*(int*)&d->orderedBound.radius) = boundRadius;
     // +0x138 is useStaticBound; the byte is copied and also returned
-    unsigned char useStaticBound = s->unk138;  // src: GUESS (high)
-    d->unk138 = useStaticBound;
+    unsigned char useStaticBound = (*(unsigned char*)&s->useStaticBound);  // src: GUESS (high)
+    (*(unsigned char*)&d->useStaticBound) = useStaticBound;
     return useStaticBound;  // src: GUESS (low)
 }
 

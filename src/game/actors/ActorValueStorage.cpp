@@ -9,6 +9,7 @@
 #include <intrin.h>
 #include <stddef.h>
 #include "global_names.h"  // global names
+#include "types/_nested.h"
 
 namespace {
 // Struct_1406e3500_result_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -35,16 +36,6 @@ struct LockG19 {
 };  // RAII read lock (LockForRead / UnlockForRead)
 }
 struct BGSLoadGameBuffer;
-namespace {
-// Struct_1406e3d00_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1406e3d00_self {
-    unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
-    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
-    unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1406e3d00_self) == 0x20, "Struct_1406e3d00_self layout");
-}
 extern "C" void sub_1406e4030(BGSLoadGameBuffer* a, void* b, void* c);
 extern "C" void sub_1406e4460(BGSLoadGameBuffer* a, void* b, void* c);
 extern "C" unsigned int DAT_14369a278;
@@ -99,7 +90,7 @@ char* ActorValueStorage::GetModifiers(char key /* src: GUESS (medium) */) {
 // sub_1406e3d00: sets TLS tag 0x68 around two helper calls under lock DAT_143243f88, then restores the tag.
 void ActorValueStorage::LoadGame(BGSLoadGameBuffer* ctx /* src: GUESS (low) */) {
     SKD_FN(1406e3d00);
-    Struct_1406e3d00_self* self /* src: GUESS (medium) */ = (Struct_1406e3d00_self*)this;
+    clib::ActorValueStorage* self /* src: GUESS (medium) */ = (clib::ActorValueStorage*)this;
     unsigned tlsIndex = g_tls_index;  // src: GUESS (medium) (global TLS slot index)
     ModuleTlsBlock** tlsArray = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium) (TLS block pointer from gs:[0x58])
     unsigned* tagSlot = &tlsArray[tlsIndex]->allocTag;  // src: GUESS (medium) (per-thread tag field)
@@ -107,8 +98,8 @@ void ActorValueStorage::LoadGame(BGSLoadGameBuffer* ctx /* src: GUESS (low) */) 
     *tagSlot = 0x68;
     {
         LockGuard g(AVLock);
-        sub_1406e4030(ctx, &self->unk08, self);
-        sub_1406e4460(ctx, &self->unk18, &self->unk10);
+        sub_1406e4030(ctx, &self->baseValues[8], self);
+        sub_1406e4460(ctx, &self->modifiers[8], &self->modifiers);
     }
     *tagSlot = savedTag;
 }

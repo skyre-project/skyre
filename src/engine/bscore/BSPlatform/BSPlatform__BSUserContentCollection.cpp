@@ -7,21 +7,6 @@
 #include <new>
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_1405acdb0_a2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1405acdb0_a2 {
-    unsigned char _pad_0[0xE8];
-    unsigned int unkE8;                 // E8
-    unsigned int unkEC;                 // EC
-    unsigned long long unkF0;           // F0
-    unsigned long long unkF8;           // F8
-    unsigned long long unk100;          // 100
-    char* unk108;                       // 108
-    unsigned long long unk110;          // 110
-    char* unk118;                       // 118
-};
-static_assert(sizeof(Struct_1405acdb0_a2) == 0x120, "Struct_1405acdb0_a2 layout");
-}
 extern "C" char DAT_141b58020[];
 extern "C" char DAT_1418f3728[];
 extern "C" int BSString_Set_0d710(void* str, const char* src, unsigned reserve);  // 14010d710
@@ -111,22 +96,22 @@ char* BSPlatform__BSUserContentCollection::BSUserContentCollection(char* a2) {
     STEP(BSPlatform_ContentId_ContentId_Copy(a1 + 0xb0, a2 + 0xb0));
     for (int off = 0xd8; off <= 0xe5; ++off)
         a1[off] = a2[off];
-    this->unkE8 = ((Struct_1405acdb0_a2*)a2)->unkE8;
-    this->unkEC = ((Struct_1405acdb0_a2*)a2)->unkEC;
-    this->unkF0 = ((Struct_1405acdb0_a2*)a2)->unkF0;
-    this->unkF8 = ((Struct_1405acdb0_a2*)a2)->unkF8;
+    this->unkE8 = ((BSPlatform__BSUserContentCollection*)a2)->unkE8;
+    this->unkEC = ((BSPlatform__BSUserContentCollection*)a2)->unkEC;
+    this->unkF0 = ((BSPlatform__BSUserContentCollection*)a2)->unkF0;
+    this->unkF8 = ((BSPlatform__BSUserContentCollection*)a2)->unkF8;
     this->unk100 = 0;
     this->unk108 = nullptr;
-    if (((Struct_1405acdb0_a2*)a2)->unk108)
-        _InterlockedIncrement((volatile long*)(((Struct_1405acdb0_a2*)a2)->unk108 + 8));
-    this->unk100 = ((Struct_1405acdb0_a2*)a2)->unk100;
-    this->unk108 = ((Struct_1405acdb0_a2*)a2)->unk108;
+    if ((*(char**)&((BSPlatform__BSUserContentCollection*)a2)->unk108))
+        _InterlockedIncrement((volatile long*)((*(char**)&((BSPlatform__BSUserContentCollection*)a2)->unk108) + 8));
+    this->unk100 = ((BSPlatform__BSUserContentCollection*)a2)->unk100;
+    this->unk108 = (*(char**)&((BSPlatform__BSUserContentCollection*)a2)->unk108);
     this->unk110 = 0;
     this->unk118 = nullptr;
-    if (((Struct_1405acdb0_a2*)a2)->unk118)
-        _InterlockedIncrement((volatile long*)(((Struct_1405acdb0_a2*)a2)->unk118 + 8));
-    this->unk110 = ((Struct_1405acdb0_a2*)a2)->unk110;
-    this->unk118 = ((Struct_1405acdb0_a2*)a2)->unk118;
+    if ((*(char**)&((BSPlatform__BSUserContentCollection*)a2)->unk118))
+        _InterlockedIncrement((volatile long*)((*(char**)&((BSPlatform__BSUserContentCollection*)a2)->unk118) + 8));
+    this->unk110 = ((BSPlatform__BSUserContentCollection*)a2)->unk110;
+    this->unk118 = (*(char**)&((BSPlatform__BSUserContentCollection*)a2)->unk118);
     STEP(sub_1405acb00(a1 + 0x120, a2 + 0x120));
     STEP(BSTArray_CopyAssign_ac8c0(a1 + 0x138, a2 + 0x138));
     STEP(BSTArray_CopyAssign_ac8c0(a1 + 0x150, a2 + 0x150));

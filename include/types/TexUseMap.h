@@ -7,5 +7,11 @@
 #include "skd.h"
 
 struct TexUseMap {
+    // known in part: the members the code of this repository uses
+    unsigned char _pad_0[0x8];
+    unsigned char unk08[0x8];           // 08  src: SHAPE (its address only)
+    unsigned int unk10;                 // 10
+    unsigned char _pad_14[0x4];
+    void* unk18;                        // 18
     SKD_METHOD bool BGSTextureUseMap_WriteToFile(const char* name /* src: GUESS (high) */); // sub_1402170e0
 };

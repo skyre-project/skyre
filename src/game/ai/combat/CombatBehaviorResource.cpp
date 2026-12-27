@@ -12,6 +12,7 @@
 #include "types/BGSLoadGameBuffer.h"
 #include "global_names.h"  // global names
 #include "array_element.h"
+#include "types/_nested.h"
 
 namespace {
 // Struct_CombatBehaviorResource_threadArray_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -21,28 +22,6 @@ struct Struct_CombatBehaviorResource_threadArray_el {
 };
 }
 
-namespace {
-// Struct_1408717c0_queue: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408717c0_queue {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
-    unsigned char _pad_C[0x4];
-    unsigned int unk10;  // 10
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_1408717c0_queue) == 0x18, "Struct_1408717c0_queue layout");
-}
-
-namespace {
-// Struct_1408717c0_suspended: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408717c0_suspended {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
-    unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1408717c0_suspended) == 0x18, "Struct_1408717c0_suspended layout");
-}
 extern "C" char vtbl_1417e16e8[];
 extern "C" bool BSTArrayBase_InsertUninitialized(unsigned* size, void* functor, void* data, unsigned cap, unsigned index, unsigned elemSize);  // 140ce0ab0
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, void* functor, unsigned cap, unsigned elemSize);  // 140ce0a20
@@ -247,9 +226,9 @@ extern "C" bool sub_140ce0d50(void* arr, unsigned int want, unsigned int front, 
 // (melee fight, attacknpc.txt).
 bool CombatBehaviorResource::AcquireResource(char* node /* src: GUESS (medium) */, unsigned prio /* src: GUESS (medium) */, bool suspend /* src: GUESS (medium) */) {
     SKD_FN(1408717c0);
-    Struct_1408717c0_queue* queue = (Struct_1408717c0_queue*)&this->threadArray;  // src: GUESS (medium)
+    clib::BSTArray<void>* queue = (clib::BSTArray<void>*)&this->threadArray;  // src: GUESS (medium)
     unsigned idx = 0xffffffffu;  // src: GUESS (medium)
-    unsigned count = queue->unk10;  // src: GUESS (medium)
+    unsigned count = queue->size;  // src: GUESS (medium)
     bool insert = true;  // src: GUESS (medium)
     if (count) {
         int lo = 0;  // src: GUESS (medium)
@@ -259,7 +238,7 @@ bool CombatBehaviorResource::AcquireResource(char* node /* src: GUESS (medium) *
                 if (idx != 0xffffffffu)
                     break;
                 int mid = lo + ((hi - lo) >> 1);  // src: GUESS (medium)
-                unsigned key = ((Entry*)queue->unk00)[mid].prio;  // src: GUESS (medium)
+                unsigned key = ((Entry*)queue->data)[mid].prio;  // src: GUESS (medium)
                 if (prio > key)
                     lo = mid + 1;
                 else if (prio >= key)
@@ -278,8 +257,8 @@ bool CombatBehaviorResource::AcquireResource(char* node /* src: GUESS (medium) *
     }
     if (insert) {
         Functor f = {vtbl_1417e16e8, (char*)queue};
-        if (BSTArrayBase_InsertUninitialized(&queue->unk10, &f, queue->unk00, queue->unk08, idx, 0x10)) {
-            Entry* e = (Entry*)queue->unk00 + idx;  // src: GUESS (medium)
+        if (BSTArrayBase_InsertUninitialized(&queue->size, &f, queue->data, queue->capacity, idx, 0x10)) {
+            Entry* e = (Entry*)queue->data + idx;  // src: GUESS (medium)
             e->prio = prio;
             e->node = node;
         }
@@ -287,7 +266,7 @@ bool CombatBehaviorResource::AcquireResource(char* node /* src: GUESS (medium) *
     char* current = (char*)this->owner;  // src: GUESS (medium)
     if (current && (node == current || CombatBehaviorThread_CheckParent(node, current)))
         return true;
-    if (((Entry*)queue->unk00)[queue->unk10 - 1].node != node)
+    if (((Entry*)queue->data)[queue->size - 1].node != node)
         return false;
     current = (char*)this->owner;
     if (!current)
@@ -297,11 +276,11 @@ bool CombatBehaviorResource::AcquireResource(char* node /* src: GUESS (medium) *
         return false;
     }
     CombatBehaviorThread_Suspend(current);
-    Struct_1408717c0_suspended* suspended = (Struct_1408717c0_suspended*)&this->interruptedThreadStack;  // src: GUESS (medium)
+    clib::BSTArray<void>* suspended = (clib::BSTArray<void>*)&this->interruptedThreadStack;  // src: GUESS (medium)
     Functor f = {vtbl_1417e16e8, (char*)suspended};
-    unsigned pos = BSTArrayBase_AddUninitialized((unsigned*)&suspended->unk10, &f, suspended->unk08, 8);  // src: GUESS (medium)
+    unsigned pos = BSTArrayBase_AddUninitialized((unsigned*)&suspended->size, &f, suspended->capacity, 8);  // src: GUESS (medium)
     if (pos != 0xffffffffu)
-        ((char**)suspended->unk00)[pos] = (char*)this->owner;
+        ((char**)suspended->data)[pos] = (char*)this->owner;
     return true;
 }
 

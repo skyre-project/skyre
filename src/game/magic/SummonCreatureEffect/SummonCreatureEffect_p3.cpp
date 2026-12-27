@@ -5,16 +5,8 @@
 #include "types/Actor.h"
 #include <xmmintrin.h>
 #include "global_names.h"  // global names
+#include "types/BSPathingLocation.h"
 
-namespace {
-// Struct_1405e3c70_loc1: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1405e3c70_loc1 {
-    float unk00;                        // 00
-    float unk04;                        // 04
-    float unk08;                        // 08
-};
-static_assert(sizeof(Struct_1405e3c70_loc1) == 0xC, "Struct_1405e3c70_loc1 layout");
-}
 namespace {
 // Struct_1405e3c70_e: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405e3c70_e {
@@ -97,9 +89,9 @@ unsigned char SummonCreatureEffect::GetBestSummonLocation(Actor* caster, float* 
     float sum = creatureR + casterR;  // xmm9
     float step = fSummonedCreatureSearchRadius * 0.5f + sum;  // xmm2
     float to[4];
-    to[0] = s0 * step + ((Struct_1405e3c70_loc1*)loc1)->unk00;
-    to[1] = ((Struct_1405e3c70_loc1*)loc1)->unk04 + step * s1;
-    to[2] = ((Struct_1405e3c70_loc1*)loc1)->unk08;
+    to[0] = s0 * step + ((BSPathingLocation*)loc1)->location.x;
+    to[1] = ((BSPathingLocation*)loc1)->location.y + step * s1;
+    to[2] = ((BSPathingLocation*)loc1)->location.z;
     BSPathingLocation_ctor_b65c0(loc2);
     Filter filter;
     filter.vtbl = vtbl_1418fc080;
@@ -110,7 +102,7 @@ unsigned char SummonCreatureEffect::GetBestSummonLocation(Actor* caster, float* 
     BSTArrayHeapAllocator_ctor(&arr);
     BSTArrayBase_ctor(&arr.size);
     arr.f18 = 0;
-    float px = ((Struct_1405e3c70_loc1*)loc1)->unk00, py = ((Struct_1405e3c70_loc1*)loc1)->unk04, pz = ((Struct_1405e3c70_loc1*)loc1)->unk08;
+    float px = ((BSPathingLocation*)loc1)->location.x, py = ((BSPathingLocation*)loc1)->location.y, pz = ((BSPathingLocation*)loc1)->location.z;
     Functor fn;
     fn.vtbl = vtbl_1417e16e8;
     fn.arr = &arr;
@@ -126,9 +118,9 @@ unsigned char SummonCreatureEffect::GetBestSummonLocation(Actor* caster, float* 
     sum += fSummonedCreatureSearchRadius;
     BSPathingLocation_ctor_b65c0(loc3);
     if (Pathing_FindClosestLocationForSphere(Pathing_pInstance, loc2, sum, creatureR, loc3, &arr, true)) {
-        out[0] = ((Struct_1405e3c70_loc1*)loc3)->unk00;
-        out[1] = ((Struct_1405e3c70_loc1*)loc3)->unk04;
-        out[2] = ((Struct_1405e3c70_loc1*)loc3)->unk08;
+        out[0] = ((BSPathingLocation*)loc3)->location.x;
+        out[1] = ((BSPathingLocation*)loc3)->location.y;
+        out[2] = ((BSPathingLocation*)loc3)->location.z;
         ok = 1;
     }
     BSPathingLocation_dtor_b6ab0(loc3);

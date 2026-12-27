@@ -11,17 +11,6 @@
 struct BGSSaveGameBuffer;
 struct TESForm;
 
-namespace {
-// Struct_14061d490_DAT_143230778: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14061d490_DAT_143230778 {
-    unsigned char _pad_0[0x54];
-    int unk54;                          // 54
-    int unk58;                          // 58
-    int unk5C;                          // 5C
-};
-static_assert(sizeof(Struct_14061d490_DAT_143230778) == 0x60, "Struct_14061d490_DAT_143230778 layout");
-}
-
 // Opaque_14061d490_other: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14061d490_other;
 
@@ -63,9 +52,9 @@ extern "C" void sub_14061d490(BGSSaveGameBuffer* buf /* src: GUESS (medium) */, 
     if (!activeWorld)
         activeWorld = (TESWorldSpace*)(*(void**)&g_pPlayer->parentCell);
     BGSSaveGameBuffer_SaveFormID_39b00(buf, (const TESForm*)activeWorld, 0);
-    coords[0] = ((Struct_14061d490_DAT_143230778*)g_pPlayer)->unk54;
-    coords[1] = ((Struct_14061d490_DAT_143230778*)g_pPlayer)->unk58;
-    coords[2] = ((Struct_14061d490_DAT_143230778*)g_pPlayer)->unk5C;
+    coords[0] = (*(int*)&((PlayerCharacter*)g_pPlayer)->data.location.x);
+    coords[1] = (*(int*)&((PlayerCharacter*)g_pPlayer)->data.location.y);
+    coords[2] = (*(int*)&((PlayerCharacter*)g_pPlayer)->data.location.z);
     BGSSaveGameBuffer_SaveDataEndian(buf, coords, 12, 4, 0);
     isOnMount = Actor_IsOnFlyingMount(g_pPlayer);
     BGSSaveGameBuffer_SaveDataEndian(buf, &isOnMount, 1, 1, 0);

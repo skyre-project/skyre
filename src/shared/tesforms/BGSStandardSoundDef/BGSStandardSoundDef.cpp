@@ -46,18 +46,6 @@ static_assert(sizeof(Struct_14032bcc0_subobj) == 0x18, "Struct_14032bcc0_subobj 
 }
 
 namespace {
-// Struct_14032be90_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14032be90_arr {
-    unsigned int unk00;  // 00
-    unsigned char _pad_4[0x4];
-    unsigned int unk08;  // 08
-    unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_14032be90_arr) == 0x18, "Struct_14032be90_arr layout");
-}
-
-namespace {
 // Struct_14032c2d0_attenuation: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14032c2d0_attenuation {
     unsigned char _pad_0[0xC];
@@ -293,11 +281,11 @@ bool BGSStandardSoundDef::Load(TESFile* mod) {
             if (mod->ReadData(source, 0x104u)) {
                 const char* path = BSResource_PrepareName(dest, 0x104u, source, "sound\\");  // src: GUESS (medium)
                 uint32_t* desc = (uint32_t*)BSResource_ID_ctor(descStorage, path);  // src: GUESS (medium)
-                Struct_14032be90_arr* arr = (Struct_14032be90_arr*)&this->soundFiles;  // src: GUESS (medium)
+                clib::BSTArray<void>* arr = (clib::BSTArray<void>*)&this->soundFiles;  // src: GUESS (medium)
                 unsigned idx;  // src: GUESS (low)
                 {
                     ArrayAllocScope functor(((char*)arr));  // src: GUESS (low)
-                    idx = BSTArrayBase_AddUninitialized((unsigned*)&arr->unk10, &functor, arr->unk08, 0xCu);
+                    idx = BSTArrayBase_AddUninitialized((unsigned*)&arr->size, &functor, arr->capacity, 0xCu);
                 }
                 uint32_t* elem = (uint32_t*)&((Struct_14032be90_arr_el*)(*(char**)arr))[(size_t)idx];  // src: GUESS (medium)
                 elem[0] = desc[0];

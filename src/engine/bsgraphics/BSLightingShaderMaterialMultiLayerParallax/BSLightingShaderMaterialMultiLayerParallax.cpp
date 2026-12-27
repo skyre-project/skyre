@@ -13,19 +13,6 @@
 #include "types/NiStream.h"
 #include "types/NiRefObject.h"
 
-namespace {
-// Struct_1415283a0_src: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1415283a0_src {
-    unsigned char _pad_0[0xB8];
-    unsigned int unkB8;                 // B8
-    unsigned int unkBC;                 // BC
-    unsigned int unkC0;                 // C0
-    unsigned int unkC4;                 // C4
-    unsigned int unkC8;                 // C8
-};
-static_assert(sizeof(Struct_1415283a0_src) == 0xCC, "Struct_1415283a0_src layout");
-}
-
 // Opaque_1415285a0_unusedArg: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1415285a0_unusedArg;
 extern "C" char DAT_141b40388[];
@@ -137,17 +124,17 @@ void BSLightingShaderMaterialMultiLayerParallax::CopyMembers(BSShaderMaterial* a
     SKD_FN(1415283a0);
     BSLightingShaderMaterialMultiLayerParallax* const self_ = this;  // src: GUESS (medium)
     BSLightingShaderMaterialMultiLayerParallax* self = this;  // src: GUESS (medium)
-    Struct_1415283a0_src* src = (Struct_1415283a0_src*)apSource;  // src: GUESS (medium)
+    BSLightingShaderMaterialMultiLayerParallax* src = (BSLightingShaderMaterialMultiLayerParallax*)apSource;  // src: GUESS (medium)
     BSLightingShaderMaterialBase_CopyMembers((long long)this, (long long)apSource);
     // Ref-counted texture pointers are swapped; the float parameters are copied as raw bits.
     swapRef((char*)self, (char*)src, offsetof(BSLightingShaderMaterialMultiLayerParallax, layerTexture));
     swapRef((char*)self, (char*)src, offsetof(BSLightingShaderMaterialMultiLayerParallax, envTexture));
     swapRef((char*)self, (char*)src, offsetof(BSLightingShaderMaterialMultiLayerParallax, envMaskTexture));
-    *(unsigned int*)&self_->parallaxLayerThickness = src->unkB8;
-    *(unsigned int*)&self_->parallaxRefractionScale = src->unkBC;
-    *(unsigned int*)&self_->parallaxInnerLayerUScale = src->unkC0;
-    *(unsigned int*)&self_->parallaxInnerLayerVScale = src->unkC4;
-    unsigned int envmapScaleBits = src->unkC8;  // src: GUESS (medium)
+    *(unsigned int*)&self_->parallaxLayerThickness = (*(unsigned int*)&src->parallaxLayerThickness);
+    *(unsigned int*)&self_->parallaxRefractionScale = (*(unsigned int*)&src->parallaxRefractionScale);
+    *(unsigned int*)&self_->parallaxInnerLayerUScale = (*(unsigned int*)&src->parallaxInnerLayerUScale);
+    *(unsigned int*)&self_->parallaxInnerLayerVScale = (*(unsigned int*)&src->parallaxInnerLayerVScale);
+    unsigned int envmapScaleBits = (*(unsigned int*)&src->envmapScale);  // src: GUESS (medium)
     *(unsigned int*)&self_->envmapScale = envmapScaleBits;
     return;  // src: GUESS (low)
 }

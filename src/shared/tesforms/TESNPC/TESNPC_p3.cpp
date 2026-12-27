@@ -172,18 +172,6 @@ static_assert(sizeof(Struct_1403c5400_ownerRef) == 0x100, "Struct_1403c5400_owne
 }
 
 namespace {
-// Struct_1403beae0_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1403beae0_arr {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
-    unsigned char _pad_C[0x4];
-    unsigned int unk10;  // 10
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_1403beae0_arr) == 0x18, "Struct_1403beae0_arr layout");
-}
-
-namespace {
 // Struct_1403bebf0_relationships: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403bebf0_relationships {
     void* unk00;  // 00
@@ -1032,23 +1020,23 @@ struct Struct_1403beae0_fn {
 // sub_1403beae0: find a2 in the lazily-allocated pointer array at self+0x250; if absent, append it.
 void TESNPC::AddRelationship(BGSRelationship* item /* src: GUESS (medium) */) {
     SKD_FN(1403beae0);
-    Struct_1403beae0_arr* arr = (Struct_1403beae0_arr*)this->relationships;  // src: GUESS (medium)
+    clib::BSTArray<void>* arr = (clib::BSTArray<void>*)this->relationships;  // src: GUESS (medium)
     unsigned i = 0;  // src: GUESS (medium)
     if (!arr) {
         // Lazily create the array on first use.
         if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        arr = (Struct_1403beae0_arr*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, false);
+        arr = (clib::BSTArray<void>*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, false);
         if (arr) {
             BSTArrayHeapAllocator_ctor((char*)arr);
-            BSTArrayBase_ctor((char*)&arr->unk10);
+            BSTArrayBase_ctor((char*)&arr->size);
         } else {
             arr = 0;
         }
         this->relationships = (clib::BSTArray<BGSRelationship*>*)arr;
     }
     unsigned found = 0xFFFFFFFF;  // src: GUESS (medium)
-    unsigned count = arr->unk10;  // src: GUESS (medium)
+    unsigned count = arr->size;  // src: GUESS (medium)
     if (count) {
         // Linear search for item in the element array.
         do {
@@ -1062,7 +1050,7 @@ void TESNPC::AddRelationship(BGSRelationship* item /* src: GUESS (medium) */) {
     Struct_1403beae0_fn allocCtx;  // src: GUESS (low)
     allocCtx.vtbl = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     allocCtx.owner = arr;
-    unsigned idx = BSTArrayBase_AddUninitialized(&arr->unk10, (IAllocatorFunctor*)&allocCtx, arr->unk08, 8);  // src: GUESS (low)
+    unsigned idx = BSTArrayBase_AddUninitialized(&arr->size, (IAllocatorFunctor*)&allocCtx, arr->capacity, 8);  // src: GUESS (low)
     if (idx != 0xFFFFFFFF)
         ((void**)*(void***)arr)[idx] = item;
 }

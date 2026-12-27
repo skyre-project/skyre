@@ -4,6 +4,7 @@
 #include <windows.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "types/_nested.h"
 struct MemoryManager;
 
 namespace {
@@ -24,17 +25,6 @@ struct Struct_140a779f0_srcRec {
     unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140a779f0_srcRec) == 0x18, "Struct_140a779f0_srcRec layout");
-}
-
-namespace {
-// Struct_140a779f0_subArray: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140a779f0_subArray {
-    char* unk00;                        // 00
-    unsigned int unk08;                 // 08
-    unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140a779f0_subArray) == 0x18, "Struct_140a779f0_subArray layout");
 }
 
 namespace {
@@ -85,9 +75,9 @@ extern "C" void* BSFixedString_assign_b11e0(void* self, void* other);  // 140eb1
 extern "C" char* sub_140a779f0(Struct_140a779f0_self* self /* src: GUESS (medium) */, Struct_140a779f0_src* src /* src: GUESS (medium) */) {
     self->unk00 = 0;
     self->unk08 = 0;
-    Struct_140a779f0_subArray* subArray = (Struct_140a779f0_subArray*)&self->unk18;  // src: GUESS (low)
+    clib::BSTArray<void>* subArray = (clib::BSTArray<void>*)&self->unk18;  // src: GUESS (low)
     BSTArrayHeapAllocator_ctor(subArray);
-    BSTArrayBase_ctor(&subArray->unk10);
+    BSTArrayBase_ctor(&subArray->size);
     BSFixedString_assign_b11e0(self, src);
     BSFixedString_assign_b11e0(&self->unk08, &src->unk08);
     self->unk10 = src->unk10;
@@ -110,9 +100,9 @@ extern "C" char* sub_140a779f0(Struct_140a779f0_self* self /* src: GUESS (medium
         void* allocFn[2];  // src: GUESS (low)
         allocFn[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
         allocFn[1] = subArray;
-        unsigned slot = BSTArrayBase_AddUninitialized(&subArray->unk10, allocFn, subArray->unk08, 8);  // src: GUESS (low)
+        unsigned slot = BSTArrayBase_AddUninitialized(&subArray->size, allocFn, subArray->capacity, 8);  // src: GUESS (low)
         allocFn[0] = BSTArrayBase_IAllocatorFunctor_vftable;
-        ((void**)subArray->unk00)[slot] = rec;
+        ((void**)subArray->data)[slot] = rec;
         i = i + 1;
     } while (i < src->unk28);
     return (char*)self;

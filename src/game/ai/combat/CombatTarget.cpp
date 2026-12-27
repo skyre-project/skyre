@@ -58,29 +58,6 @@ extern "C" float DAT_14331c460;
 extern "C" unsigned int DAT_14219e55c;
 struct BGSLoadGameBuffer;
 struct TESForm;
-namespace {
-// Struct_140817b90_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140817b90_self {
-    unsigned char _pad_0[0x4];
-    unsigned char unk04[0x4];           // 04  src: SHAPE (embedded object: address only)
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
-    unsigned char unk10[0x18];          // 10  src: SHAPE (embedded object: address only)
-    unsigned char unk28[0x18];          // 28  src: SHAPE (embedded object: address only)
-    unsigned char unk40[0x18];          // 40  src: SHAPE (embedded object: address only)
-    unsigned char unk58[0x18];          // 58  src: SHAPE (embedded object: address only)
-    unsigned char unk70[0x18];          // 70  src: SHAPE (embedded object: address only)
-    float unk88;                        // 88
-    float unk8C;                        // 8C
-    float unk90;                        // 90
-    float unk94;                        // 94
-    float unk98;                        // 98
-    float unk9C;                        // 9C
-    unsigned char unkA0[0x4];           // A0  src: SHAPE (embedded object: address only)
-    unsigned char unkA4[0x2];           // A4  src: SHAPE (embedded object: address only)
-    unsigned char unkA6[0x2];           // A6  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140817b90_self) == 0xA8, "Struct_140817b90_self layout");
-}
 extern "C" TESForm* BGSWorldLocation_LoadGame(void* a, BGSLoadGameBuffer* ctx);
 extern "C" void* AITimeStamp_LoadGame(float* f, BGSLoadGameBuffer* ctx);
 namespace {
@@ -128,29 +105,6 @@ struct Struct_140822a00_dst {
 static_assert(sizeof(Struct_140822a00_dst) == 0xA8, "Struct_140822a00_dst layout");
 }
 struct BGSSaveGameBuffer;
-namespace {
-// Struct_140817a30_record: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140817a30_record {
-    int unk00;                          // 00
-    unsigned char unk04[0x4];           // 04  src: SHAPE (embedded object: address only)
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
-    unsigned char unk10[0x18];          // 10  src: SHAPE (embedded object: address only)
-    unsigned char unk28[0x18];          // 28  src: SHAPE (embedded object: address only)
-    unsigned char unk40[0x18];          // 40  src: SHAPE (embedded object: address only)
-    unsigned char unk58[0x18];          // 58  src: SHAPE (embedded object: address only)
-    unsigned char unk70[0x18];          // 70  src: SHAPE (embedded object: address only)
-    unsigned char unk88[0x4];           // 88  src: SHAPE (embedded object: address only)
-    unsigned char unk8C[0x4];           // 8C  src: SHAPE (embedded object: address only)
-    unsigned char unk90[0x4];           // 90  src: SHAPE (embedded object: address only)
-    unsigned char unk94[0x4];           // 94  src: SHAPE (embedded object: address only)
-    unsigned char unk98[0x4];           // 98  src: SHAPE (embedded object: address only)
-    unsigned char unk9C[0x4];           // 9C  src: SHAPE (embedded object: address only)
-    int unkA0;                          // A0
-    unsigned char unkA4[0x2];           // A4  src: SHAPE (embedded object: address only)
-    unsigned char unkA6[0x2];           // A6  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140817a30_record) == 0xA8, "Struct_140817a30_record layout");
-}
 extern "C" void BGSWorldLocation_SaveGame(void* obj, BGSSaveGameBuffer* buf);
 extern "C" void AITimeStamp_SaveGame(void* p, BGSSaveGameBuffer* buf);
 
@@ -208,7 +162,7 @@ unsigned* CombatTarget::Construct_1408176a0(TESObjectREFR* ref /* src: GUESS (me
 // sub_1402a10c0 = CombatPathT::LoadPoint, sub_140736ff0 = LoadGameFloatWithOffset.
 void* CombatTarget::LoadGame(BGSLoadGameBuffer* ctx /* src: GUESS (medium) */) {
     SKD_FN(140817b90);
-    Struct_140817b90_self* self /* src: GUESS (medium) */ = (Struct_140817b90_self*)this;
+    CombatTarget* self /* src: GUESS (medium) */ = (CombatTarget*)this;
     ctx->LoadFormID_140442b40((unsigned int*)self);
     ctx->LoadDataEndian(&self->unk04, 4u);
     ctx->LoadDataEndian(&self->unk08, 4u);
@@ -274,7 +228,7 @@ void* CombatTarget::sub_140822a00(void* src__p) {
 // writes go through SaveDataEndian, which handles endian conversion.
 void CombatTarget::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (medium) */) {
     SKD_FN(140817a30);
-    Struct_140817a30_record* record /* src: GUESS (medium) */ = (Struct_140817a30_record*)this;
+    CombatTarget* record /* src: GUESS (medium) */ = (CombatTarget*)this;
     int value;  // src: GUESS (medium)
     value = record->unk00;
     buf->WriteObjectHandle((unsigned*)&value, 0);

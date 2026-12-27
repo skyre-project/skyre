@@ -806,28 +806,8 @@ struct Struct_1402ef7d0_entry {
 static_assert(sizeof(Struct_1402ef7d0_entry) == 0x20, "Struct_1402ef7d0_entry layout");
 }
 extern "C" char* ExtraDataList_GetDismembermentExtra(void* q);  // 140171370
-namespace {
-// Struct_1402f1050_base: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1402f1050_base {
-    unsigned char _pad_0[0x54];
-    float unk54;                        // 54
-    float unk58;                        // 58
-    float unk5C;                        // 5C
-};
-static_assert(sizeof(Struct_1402f1050_base) == 0x60, "Struct_1402f1050_base layout");
-}
 extern "C" void TESObjectREFR_SetLocationOnReference(void* self, const void* pos);  // 1402f0ef0
 // sub_1402f1090: store pos.y-ish float at +0x58, build {+0x54, value, +0x5c} and call sub_1402f0ef0
-namespace {
-// Struct_1402f1090_base: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1402f1090_base {
-    unsigned char _pad_0[0x54];
-    float unk54;                        // 54
-    float unk58;                        // 58
-    float unk5C;                        // 5C
-};
-static_assert(sizeof(Struct_1402f1090_base) == 0x60, "Struct_1402f1090_base layout");
-}
 namespace {
 // Struct_1402f6110_target: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402f6110_target {
@@ -847,19 +827,6 @@ struct Struct_1403000e0_obj {
     unsigned int unkE4;  // E4
 };
 static_assert(sizeof(Struct_1403000e0_obj) == 0xE8, "Struct_1403000e0_obj layout");
-}
-namespace {
-// Struct_1403000e0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1403000e0_self {
-    unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
-    unsigned char _pad_14[0x2C];
-    char* unk40;  // 40
-    unsigned char _pad_48[0x20];
-    char* unk68;                        // 68
-    unsigned char unk70[0x8];           // 70  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1403000e0_self) == 0x78, "Struct_1403000e0_self layout");
 }
 namespace {
 // Struct_1403000e0_linked: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -2117,11 +2084,11 @@ unsigned long long TESObjectREFR::GetDeathObject() {
 void TESObjectREFR::SetPositionX(float x /* src: GUESS (medium) */) {
     SKD_FN(1402f1050);
     Obj* self = (Obj*)this;
-    Struct_1402f1050_base* base = (Struct_1402f1050_base*)self;  // src: GUESS (medium)
-    base->unk54 = x;
+    TESObjectREFR* base = (TESObjectREFR*)self;  // src: GUESS (medium)
+    base->data.location.x = x;
     float pos[3];  // src: GUESS (high)
-    pos[1] = base->unk58;
-    pos[2] = base->unk5C;
+    pos[1] = base->data.location.y;
+    pos[2] = base->data.location.z;
     pos[0] = x;
     TESObjectREFR_SetLocationOnReference(self, pos);
 }
@@ -2131,10 +2098,10 @@ void TESObjectREFR::SetPositionX(float x /* src: GUESS (medium) */) {
 void TESObjectREFR::SetPositionY(float y /* src: GUESS (medium) */) {
     SKD_FN(1402f1090);
     Obj* self = (Obj*)this;
-    Struct_1402f1090_base* base = (Struct_1402f1090_base*)self;  // src: GUESS (medium)
-    base->unk58 = y;
-    float z = base->unk5C;  // src: GUESS (low)
-    float x = base->unk54;  // src: GUESS (low)
+    TESObjectREFR* base = (TESObjectREFR*)self;  // src: GUESS (medium)
+    base->data.location.y = y;
+    float z = base->data.location.z;  // src: GUESS (low)
+    float x = base->data.location.x;  // src: GUESS (low)
     float pos[3];  // src: GUESS (medium)
     pos[0] = x;
     pos[2] = z;
@@ -2158,31 +2125,31 @@ float TESObjectREFR::GetDistanceFromPoint(const float* a2) {
 // Float getter/updater for the object at +0x40 (type byte 0x1f/0x22/0x32 selects the value source); stores result to +0x68->+0x24.
 float TESObjectREFR::GetMagnitude() {
     SKD_FN(1403000e0);
-    Struct_1403000e0_self* self = (Struct_1403000e0_self*)this;
-    Struct_1403000e0_obj* obj = (Struct_1403000e0_obj*)self->unk40;  // src: GUESS (medium) object at +0x40
+    TESObjectREFR* self = (TESObjectREFR*)this;
+    Struct_1403000e0_obj* obj = (Struct_1403000e0_obj*)self->data.objectReference;  // src: GUESS (medium) object at +0x40
     if (obj->unk1A != 0x1f)
         return 0.0f;
-    float value = ExtraDataList_GetLightEndDistanceCap((TESObjectREFR*)&self->unk70);  // src: GUESS (medium) cached value probe; known as TESObjectREFR::GetExtraFloatValue
+    float value = ExtraDataList_GetLightEndDistanceCap((TESObjectREFR*)&self->extraList);  // src: GUESS (medium) cached value probe; known as TESObjectREFR::GetExtraFloatValue
     if (value != 0.0f)
         return value;  // src: GUESS (low)
-    Struct_1403000e0_output* target = (Struct_1403000e0_output*)self->unk68;  // src: GUESS (medium) output holder
+    Struct_1403000e0_output* target = (Struct_1403000e0_output*)self->loadedData;  // src: GUESS (medium) output holder
     if (target) {
         value = target->unk24;
         if (!(value < 0.0f))
             return value;  // src: GUESS (low)
     }
     float result = 0.0f;  // src: GUESS (medium) accumulated result
-    if ((self->unk10 >> 13) & 1)
-        result = ExtraDataList_GetRadius(&self->unk70);  // TESObjectREFR::GetExtraFloatValue
-    obj = (Struct_1403000e0_obj*)self->unk40;
+    if ((self->formFlags >> 13) & 1)
+        result = ExtraDataList_GetRadius(&self->extraList);  // TESObjectREFR::GetExtraFloatValue
+    obj = (Struct_1403000e0_obj*)self->data.objectReference;
     unsigned char typeByte = obj->unk1A;  // src: GUESS (high) type byte at +0x1a
     if (typeByte == 0x1f) {
         unsigned extra = ((TESObjectLIGH*)obj)->data_E0.radius;  // src: GUESS (medium) integer bonus
-        float base = ExtraDataList_GetRadius(&self->unk70);  // src: GUESS (medium) base value; TESObjectREFR::GetExtraFloatValue
+        float base = ExtraDataList_GetRadius(&self->extraList);  // src: GUESS (medium) base value; TESObjectREFR::GetExtraFloatValue
         result = base + (float)(long long)extra;
     } else if (typeByte == 0x22) {
         if ((void*)obj == pMapMarker) {
-            float rawValue = ExtraDataList_GetRadius(&self->unk70);  // src: GUESS (medium) raw value; TESObjectREFR::GetExtraFloatValue
+            float rawValue = ExtraDataList_GetRadius(&self->extraList);  // src: GUESS (medium) raw value; TESObjectREFR::GetExtraFloatValue
             result = rawValue;
             bool inRange;  // src: GUESS (low) clamp range check
             if (rawValue > 0.0f)
@@ -2197,10 +2164,10 @@ float TESObjectREFR::GetMagnitude() {
         result = 0.0f;
         if (linked)
             result = (float)(long long)(unsigned)linked->unkE4;
-        float baseValue = ExtraDataList_GetRadius(&self->unk70);  // src: GUESS (medium) base value; TESObjectREFR::GetExtraFloatValue
+        float baseValue = ExtraDataList_GetRadius(&self->extraList);  // src: GUESS (medium) base value; TESObjectREFR::GetExtraFloatValue
         result = result + baseValue;
     }
-    Struct_1403000e0_output* output = (Struct_1403000e0_output*)self->unk68;  // src: GUESS (medium) output holder
+    Struct_1403000e0_output* output = (Struct_1403000e0_output*)self->loadedData;  // src: GUESS (medium) output holder
     if (output)
         output->unk24 = result;
     return result;

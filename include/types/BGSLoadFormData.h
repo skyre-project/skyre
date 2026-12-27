@@ -12,6 +12,14 @@ struct Actor;  // classhdr: method type
 struct NiBinaryStream;  // classhdr: method type
 struct NiFile;  // classhdr: method type
 struct BGSLoadFormData {
+    // known in part: the members the code of this repository uses
+    int formID;                         // 00  src: GUESS (confidence: low) (named from its use)
+    unsigned char dataSize[0x4];        // 04  src: GUESS (confidence: low) (named from its use)
+    unsigned char unk08[0x10];          // 08  src: SHAPE (its address only)
+    int unk18;                          // 18
+    unsigned char _pad_1C[0x6];
+    unsigned char unk22;                // 22
+    unsigned char unk23;                // 23
     SKD_METHOD TESForm* GetForm();                      // sub_140637490
     SKD_METHOD TESObjectREFR* GetReference();           // sub_1406374d0
     SKD_METHOD Actor* GetActor();                       // sub_140637520

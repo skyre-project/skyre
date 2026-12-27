@@ -162,9 +162,6 @@ static_assert(sizeof(Struct_1403d3d10_o) == 0x20, "Struct_1403d3d10_o layout");
 }
 
 namespace {
-}
-
-namespace {
 // Struct_1403d5c70_cursor: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403d5c70_cursor {
     unsigned char _pad_0[0x4];
@@ -182,40 +179,6 @@ struct Struct_1403d7b90_cur {
     char* unk10;                        // 10
 };
 static_assert(sizeof(Struct_1403d7b90_cur) == 0x18, "Struct_1403d7b90_cur layout");
-}
-
-namespace {
-// Struct_1403d7b90_ref: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1403d7b90_ref {
-    unsigned char _pad_0[0x54];
-    unsigned int unk54;                 // 54
-    unsigned int unk58;                 // 58
-    unsigned int unk5C;                 // 5C
-};
-static_assert(sizeof(Struct_1403d7b90_ref) == 0x60, "Struct_1403d7b90_ref layout");
-}
-
-namespace {
-// Struct_1403d0220_sceneArr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1403d0220_sceneArr {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
-    unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1403d0220_sceneArr) == 0x18, "Struct_1403d0220_sceneArr layout");
-}
-
-namespace {
-// Struct_1403d1f50_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1403d1f50_arr {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
-    unsigned char _pad_C[0x4];
-    unsigned int unk10;  // 10
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_1403d1f50_arr) == 0x18, "Struct_1403d1f50_arr layout");
 }
 
 namespace {
@@ -407,9 +370,6 @@ struct Struct_1403d4bc0_sub {
     void* unk98;  // 98
 };
 static_assert(sizeof(Struct_1403d4bc0_sub) == 0xA0, "Struct_1403d4bc0_sub layout");
-}
-
-namespace {
 }
 
 namespace {
@@ -953,8 +913,6 @@ struct LockGuard {
 };
 }
 namespace {
-}
-namespace {
 struct LockGuard_1403d5960 {
     unsigned* p;
     __forceinline LockGuard_1403d5960(unsigned* l) : p(l) {
@@ -1344,13 +1302,13 @@ unsigned TESQuest::AddScene(BGSScene* scene /* src: GUESS (high) */) {
     SKD_FN(1403d0220);
     TagScope_1403d0220 ts(0x6f);
     scene->parentQuest = this;
-    Struct_1403d0220_sceneArr* sceneArr = (Struct_1403d0220_sceneArr*)&this->scenes;  // BSTArray<BGSScene*> scenes (src: GUESS (low))
+    clib::BSTArray<void>* sceneArr = (clib::BSTArray<void>*)&this->scenes;  // BSTArray<BGSScene*> scenes (src: GUESS (low))
     ArrFunctor functor;  // src: GUESS (medium)
     functor.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     functor.arr = sceneArr;
-    unsigned slot = BSTArrayBase_AddUninitialized((unsigned*)&sceneArr->unk10, &functor, sceneArr->unk08, 8);  // src: GUESS (medium)
+    unsigned slot = BSTArrayBase_AddUninitialized((unsigned*)&sceneArr->size, &functor, sceneArr->capacity, 8);  // src: GUESS (medium)
     if (slot != 0xFFFFFFFFu)
-        ((char**)sceneArr->unk00)[slot] = (char*)scene;
+        ((char**)sceneArr->data)[slot] = (char*)scene;
     return slot;  // src: GUESS (low)
 }
 
@@ -2044,9 +2002,9 @@ void TESQuest::LoadGame(BGSLoadFormBuffer* buf /* src: GUESS (high) */) {
                     char dummyOut2;
                     BSTScatterTable_u32_u32_insert_or_assign((char*)((Struct_1403d1f50_this*)this)->unk78, &aliasId, &handleVal, &dummyOut2);
 
-                    Struct_1403d1f50_arr* arr = (Struct_1403d1f50_arr*)&this->promotedRefs;
+                    clib::BSTArray<void>* arr = (clib::BSTArray<void>*)&this->promotedRefs;
                     unsigned int foundIdx = 0xFFFFFFFF;
-                    unsigned int arrSize = arr->unk10;
+                    unsigned int arrSize = arr->size;
                     unsigned int i = 0;
                     if (arrSize) {
                         do {
@@ -2061,7 +2019,7 @@ void TESQuest::LoadGame(BGSLoadFormBuffer* buf /* src: GUESS (high) */) {
                         unsigned int allocIdx;
                         {
                             IAllocatorFunctor_1403d1f50 functor(((char*)arr));
-                            allocIdx = BSTArrayBase_AddUninitialized(&arr->unk10, &functor, arr->unk08, 4);
+                            allocIdx = BSTArrayBase_AddUninitialized(&arr->size, &functor, arr->capacity, 4);
                         }
                         if (allocIdx != 0xFFFFFFFF)
                             (*(unsigned int**)arr)[allocIdx] = handleVal;
@@ -3228,12 +3186,12 @@ BGSLocation* TESQuest::FindLocForAlias(BGSLocAlias* alias /* src: GUESS (high) *
             ((TESObjectREFR*)tmp)->SetObjectReference((TESBoundObject*)pXMarker);
             ExtraDataList_SetLocation((BaseExtraList*)&tmp->unk70, result);
             unsigned h51 = result->worldLocMarker;
-            Struct_1403d7b90_ref* ref = 0;
+            TESObjectREFR* ref = 0;
             BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&h51, (char**)&ref);
             if (ref) {
-                tmp->unk54 = ref->unk54;
-                tmp->unk58 = ref->unk58;
-                tmp->unk5C = ref->unk5C;
+                tmp->unk54 = (*(unsigned int*)&ref->data.location.x);
+                tmp->unk58 = (*(unsigned int*)&ref->data.location.y);
+                tmp->unk5C = (*(unsigned int*)&ref->data.location.z);
             }
             char buf68[0x68];
             sub_1404a6660(buf68, tmp, 0, (char*)this);

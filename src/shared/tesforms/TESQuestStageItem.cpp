@@ -121,8 +121,6 @@ struct Struct_1403e1aa0_self_2 {
 };
 static_assert(sizeof(Struct_1403e1aa0_self_2) == 0x18, "Struct_1403e1aa0_self_2 layout");
 }
-namespace {
-}
 extern "C" char* TESCondition_ctor(void* a);  // 1404a67f0
 extern "C" char* BGSLocalizedStringDL_ctor(void* a);  // 14020d6b0
 namespace {
@@ -135,17 +133,6 @@ static_assert(sizeof(Struct_1403e1b10_record) == 0x15, "Struct_1403e1b10_record 
 }
 struct TESFile;
 struct TESForm;
-namespace {
-// Struct_1403e1bd0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1403e1bd0_self {
-    unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
-    unsigned char _pad_C[0xC];
-    char* owner;                        // 18  // src: FO4_PDB (confidence: medium) (TESQuestStageItem::m_pOwner)
-    char* owningStage;                  // 20  // src: FO4_PDB (confidence: medium) (TESQuestStageItem::pOwningStage)
-};
-static_assert(sizeof(Struct_1403e1bd0_self) == 0x28, "Struct_1403e1bd0_self layout");
-}
 extern "C" long long TESCondition_InitItem(void* a, TESForm* b);  // 1404a6940
 extern "C" void* RTDynamicCast_a97da(void* obj, long off, void* from, void* to, int flags);  // 1415a97da
 extern "C" char DAT_1420db9f8[];
@@ -360,12 +347,12 @@ bool TESQuestStageItem::Load(TESFile* stream /* src: GUESS (medium) */) {
 // sub_1403e1bd0: resolve dynamic form at a1+8 (TESForm->TESQuest cast) and store fields at +0x18/+0x20.
 TESQuest* TESQuestStageItem::InitItem(TESForm* arg2 /* src: GUESS (low) */, char* arg3 /* src: GUESS (low) */) {
     SKD_FN(1403e1bd0);
-    Struct_1403e1bd0_self* self /* src: GUESS (low) */ = (Struct_1403e1bd0_self*)this;
+    TESQuestStageItem* self /* src: GUESS (low) */ = (TESQuestStageItem*)this;
     if (self)
         TESCondition_InitItem(self, arg2);
-    unsigned int formId = self->unk08;  // src: GUESS (medium)
-    self->owner = (char*)arg2;
-    self->owningStage = arg3;
+    unsigned int formId = (*(unsigned int*)&self->nextQuest);  // src: GUESS (medium)
+    (*(char**)&self->owner) = (char*)arg2;
+    (*(char**)&self->owningStage) = arg3;
     unsigned int id = formId;  // src: GUESS (medium)
     long long result = formId;  // src: GUESS (medium)
     if (formId) {
@@ -373,7 +360,7 @@ TESQuest* TESQuestStageItem::InitItem(TESForm* arg2 /* src: GUESS (low) */, char
         TESForm_AddCompileIndex((TESForm*)&id, file);  // src: GUESS (low)
         TESForm* form = TESForm_GetFormByNumericID(id);
         result = (long long)RTDynamicCast_a97da(form, 0, TESForm_TypeDescriptor, TESQuest_TypeDescriptor, 0);
-        *(long long*)&self->unk08 = result;
+        *(long long*)&(*(unsigned int*)&self->nextQuest) = result;
     }
     return (TESQuest*)result;
 }

@@ -14,36 +14,6 @@
 #include "global_names.h"  // global names
 
 namespace {
-// Struct_14155a660_other: the fields this code uses; src: SHAPE (23 accesses, class not known)
-struct Struct_14155a660_other {
-    unsigned char _pad_0[0x38];
-    void* unk38;                        // 38
-    void* unk40;                        // 40
-    void* unk48;                        // 48
-    void* unk50;                        // 50
-    void* unk58;                        // 58
-    unsigned char unk60[0xE0];          // 60
-    unsigned int unk140;                // 140
-    unsigned int unk144;                // 144
-    unsigned int unk148;                // 148
-    unsigned int unk14C;                // 14C
-    unsigned int unk150;                // 150
-    unsigned int unk154;                // 154
-    unsigned int unk158;                // 158
-    unsigned int unk15C;                // 15C
-    unsigned int unk160;                // 160
-    unsigned int unk164;                // 164
-    unsigned int unk168;                // 168
-    unsigned int unk16C;                // 16C
-    unsigned int unk170;                // 170
-    unsigned int unk174;                // 174
-    unsigned int unk178;                // 178
-    unsigned char unk17C;               // 17C
-    unsigned char unk17D;               // 17D
-};
-}
-
-namespace {
 // Struct_14155a3a0_Mat_this_v: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14155a3a0_Mat_this_v {
     unsigned char _pad_0[0x174];
@@ -237,32 +207,32 @@ void BSWaterShaderMaterial::CopyMembers(BSShaderMaterial* other /* src: GUESS (m
     SKD_FN(14155a660);
     BSShaderMaterial_CopyMembers(this, other);
 
-    *(BlockE0*)&this->shallowWaterColor = *(const BlockE0*)&((Struct_14155a660_other*)other)->unk60[0];
+    *(BlockE0*)&this->shallowWaterColor = *(const BlockE0*)&((unsigned char*)&((BSWaterShaderMaterial*)other)->shallowWaterColor)[0];
 
-    *(uint32_t*)&this->plane.normal.x = ((Struct_14155a660_other*)other)->unk140;
-    *(uint32_t*)&this->plane.normal.y = ((Struct_14155a660_other*)other)->unk144;
-    *(uint32_t*)&this->plane.normal.z = ((Struct_14155a660_other*)other)->unk148;
-    *(uint32_t*)&this->plane.constant = ((Struct_14155a660_other*)other)->unk14C;
-    *(uint32_t*)&this->blendRadius = ((Struct_14155a660_other*)other)->unk150;
-    *(uint32_t*)&this->flowmapScale = ((Struct_14155a660_other*)other)->unk154;
-    *(uint32_t*)&this->aboveWaterFogDistFar = ((Struct_14155a660_other*)other)->unk158;
-    *(uint32_t*)&this->aboveWaterFogRange = ((Struct_14155a660_other*)other)->unk15C;
-    *(uint32_t*)&this->aboveWaterFogAmount = ((Struct_14155a660_other*)other)->unk160;
-    *(uint32_t*)&this->underwaterFogDistFar = ((Struct_14155a660_other*)other)->unk164;
-    *(uint32_t*)&this->underwaterFogRange = ((Struct_14155a660_other*)other)->unk168;
-    *(uint32_t*)&this->underwaterFogAmount = ((Struct_14155a660_other*)other)->unk16C;
-    *(uint32_t*)&this->fresnelAmount = ((Struct_14155a660_other*)other)->unk170;
-    this->uwTexOffsetX = ((Struct_14155a660_other*)other)->unk174;
-    this->uwTexOffsetY = ((Struct_14155a660_other*)other)->unk178;
-    this->updateConstants = ((Struct_14155a660_other*)other)->unk17C;
-    this->useDefaultReflectionTexture = ((Struct_14155a660_other*)other)->unk17D;
+    *(uint32_t*)&this->plane.normal.x = (*(unsigned int*)&((BSWaterShaderMaterial*)other)->plane.normal.x);
+    *(uint32_t*)&this->plane.normal.y = (*(unsigned int*)&((BSWaterShaderMaterial*)other)->plane.normal.y);
+    *(uint32_t*)&this->plane.normal.z = (*(unsigned int*)&((BSWaterShaderMaterial*)other)->plane.normal.z);
+    *(uint32_t*)&this->plane.constant = (*(unsigned int*)&((BSWaterShaderMaterial*)other)->plane.constant);
+    *(uint32_t*)&this->blendRadius = (*(unsigned int*)&((BSWaterShaderMaterial*)other)->blendRadius);
+    *(uint32_t*)&this->flowmapScale = (*(unsigned int*)&((BSWaterShaderMaterial*)other)->flowmapScale);
+    *(uint32_t*)&this->aboveWaterFogDistFar = (*(unsigned int*)&((BSWaterShaderMaterial*)other)->aboveWaterFogDistFar);
+    *(uint32_t*)&this->aboveWaterFogRange = (*(unsigned int*)&((BSWaterShaderMaterial*)other)->aboveWaterFogRange);
+    *(uint32_t*)&this->aboveWaterFogAmount = (*(unsigned int*)&((BSWaterShaderMaterial*)other)->aboveWaterFogAmount);
+    *(uint32_t*)&this->underwaterFogDistFar = (*(unsigned int*)&((BSWaterShaderMaterial*)other)->underwaterFogDistFar);
+    *(uint32_t*)&this->underwaterFogRange = (*(unsigned int*)&((BSWaterShaderMaterial*)other)->underwaterFogRange);
+    *(uint32_t*)&this->underwaterFogAmount = (*(unsigned int*)&((BSWaterShaderMaterial*)other)->underwaterFogAmount);
+    *(uint32_t*)&this->fresnelAmount = (*(unsigned int*)&((BSWaterShaderMaterial*)other)->fresnelAmount);
+    this->uwTexOffsetX = ((BSWaterShaderMaterial*)other)->uwTexOffsetX;
+    this->uwTexOffsetY = ((BSWaterShaderMaterial*)other)->uwTexOffsetY;
+    this->updateConstants = ((BSWaterShaderMaterial*)other)->updateConstants;
+    this->useDefaultReflectionTexture = ((BSWaterShaderMaterial*)other)->useDefaultReflectionTexture;
 
     // Texture refs are retained/released through AssignRef (refcounted NiPointer slots).
-    AssignRef((RefObj_14155a660**)&this->staticReflectionTexture, *(RefObj_14155a660**)&((Struct_14155a660_other*)other)->unk38);
-    AssignRef((RefObj_14155a660**)&this->normalTexture1, *(RefObj_14155a660**)&((Struct_14155a660_other*)other)->unk40);
-    AssignRef((RefObj_14155a660**)&this->normalTexture2, *(RefObj_14155a660**)&((Struct_14155a660_other*)other)->unk48);
-    AssignRef((RefObj_14155a660**)&this->normalTexture3, *(RefObj_14155a660**)&((Struct_14155a660_other*)other)->unk50);
-    AssignRef((RefObj_14155a660**)&this->normalTexture4, *(RefObj_14155a660**)&((Struct_14155a660_other*)other)->unk58);
+    AssignRef((RefObj_14155a660**)&this->staticReflectionTexture, *(RefObj_14155a660**)&(*(void**)&((BSWaterShaderMaterial*)other)->staticReflectionTexture));
+    AssignRef((RefObj_14155a660**)&this->normalTexture1, *(RefObj_14155a660**)&(*(void**)&((BSWaterShaderMaterial*)other)->normalTexture1));
+    AssignRef((RefObj_14155a660**)&this->normalTexture2, *(RefObj_14155a660**)&(*(void**)&((BSWaterShaderMaterial*)other)->normalTexture2));
+    AssignRef((RefObj_14155a660**)&this->normalTexture3, *(RefObj_14155a660**)&(*(void**)&((BSWaterShaderMaterial*)other)->normalTexture3));
+    AssignRef((RefObj_14155a660**)&this->normalTexture4, *(RefObj_14155a660**)&(*(void**)&((BSWaterShaderMaterial*)other)->normalTexture4));
 }
 
 // sub_14155a910  name: BSWaterShaderMaterial::DoIsCopy  // src: COMMONLIB (vtable slot 0x3: bool DoIsCopy(BSShaderMaterial* a_other) override)

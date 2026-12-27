@@ -169,20 +169,14 @@ static __forceinline bool try_lock(int* p) { return _InterlockedCompareExchange(
 struct Opaque_140cdd8e0_arg;
 // Opaque_140cdd8e0_unused: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140cdd8e0_unused;
-namespace {
-}
 // Opaque_140cdd930_arg: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140cdd930_arg;
 // Opaque_140cdd930_unused3: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140cdd930_unused3;
-namespace {
-}
 // Opaque_140cdd990_dispatchArg: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140cdd990_dispatchArg;
 // Opaque_140cdd990_unused: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140cdd990_unused;
-namespace {
-}
 // sub_140cdda20: returns (this->[+0x438] != 0); if non-null calls its vfunc+0x10, else zeroes *out (qword).
 namespace {
 // Struct_140cdda20_out: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -190,8 +184,6 @@ struct Struct_140cdda20_out {
     void* name;  // 00  // src: FO4_PDB (confidence: medium) (MemoryStats::pName)
 };
 static_assert(sizeof(Struct_140cdda20_out) == 0x8, "Struct_140cdda20_out layout");
-}
-namespace {
 }
 // Opaque_140cddb20_apInfoDest: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140cddb20_apInfoDest;
@@ -201,19 +193,6 @@ extern "C" unsigned long _tls_index;
 extern "C" void* GetPairs3Instance();  // 140cdeea0
 extern "C" void BSTEventSource_SendEvent_dec60(void*, void*);  // 140cdec60
 extern "C" unsigned MemoryManager_ProcessMemoryProblemImpl(Struct_14063b4b0*, void*, unsigned, void*);
-namespace {
-// Struct_140cde250_memoryManager: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140cde250_memoryManager {
-    unsigned char _pad_0[0x18];
-    unsigned char unk18[0x10];          // 18  src: SHAPE (embedded object: address only)
-    void* unk28;                        // 28
-    unsigned char _pad_30[0x400];
-    void* unk430;  // 430
-    unsigned char _pad_438[0x30];
-    unsigned long long unk468;  // 468
-};
-static_assert(sizeof(Struct_140cde250_memoryManager) == 0x470, "Struct_140cde250_memoryManager layout");
-}
 extern "C" __declspec(dllimport) void* malloc(unsigned long long);
 extern "C" __declspec(dllimport) void* _aligned_malloc(unsigned long long, unsigned long long);
 extern "C" char DAT_1432750d0;
@@ -877,9 +856,9 @@ unsigned MemoryManager::ProcessMemoryProblem(IMemoryStoreBase* second /* src: GU
 void* MemoryManager::Allocate(size_t size /* src: GUESS (medium) */, unsigned align /* src: GUESS (medium) */, bool aligned /* src: GUESS (medium) */) {
     SKD_FN(140cde250);
     void* zeroSizeSentinel = (*(void**)&IsZeroAlloc_pZeroAddress);  // src: GUESS (medium)
-    IMemoryHeap_140cde250* defaultHeap = (IMemoryHeap_140cde250*)((Struct_140cde250_memoryManager*)this)->unk28;  // src: GUESS (medium)
+    IMemoryHeap_140cde250* defaultHeap = (IMemoryHeap_140cde250*)((MemoryManager*)this)->heapsByContext[2];  // src: GUESS (medium)
     int threadSlot = core1_tlsAllocTag;  // src: GUESS (medium)
-    IMemoryHeap_140cde250* threadHeap = ((IMemoryHeap_140cde250**)(((Struct_140cde250_memoryManager*)this)->unk18))[(long long)threadSlot];  // src: GUESS (medium)
+    IMemoryHeap_140cde250* threadHeap = ((IMemoryHeap_140cde250**)(((unsigned char*)&((MemoryManager*)this)->heapsByContext)))[(long long)threadSlot];  // src: GUESS (medium)
     if (g_MemoryManager_Allocate_size_align_aligned_flag != 0 || defaultHeap == 0) {
         if (aligned)
             return _aligned_malloc(size, align);
@@ -897,7 +876,7 @@ void* MemoryManager::Allocate(size_t size /* src: GUESS (medium) */, unsigned al
         void* result = 0;  // src: GUESS (medium)
         // mm+0x449 is MemoryManager::allowPoolUse
         if (this->allowPoolUse != 0 && chosenHeap->IsPoolSize(size, threadSlot) && size <= 0x200) {
-            IMemoryHeap_140cde250* poolHeap = (IMemoryHeap_140cde250*)((Struct_140cde250_memoryManager*)this)->unk430;  // src: GUESS (medium)
+            IMemoryHeap_140cde250* poolHeap = (IMemoryHeap_140cde250*)((MemoryManager*)this)->smallBlockAllocator;  // src: GUESS (medium)
             if (poolHeap) {
                 result = poolHeap->TryAllocate(size, align);
                 if (result) return result;
@@ -913,7 +892,7 @@ void* MemoryManager::Allocate(size_t size /* src: GUESS (medium) */, unsigned al
             result = defaultHeap->Allocate(size, align);
             if (result) return result;
         }
-        ((Struct_140cde250_memoryManager*)this)->unk468 = size;
+        (*(unsigned long long*)&((MemoryManager*)this)->numMemoryProblemPassesRun) = size;
         oomState = MemoryManager_ProcessMemoryProblem(this, chosenHeap, oomState, &useCrtFallback);
         if (useCrtFallback) {
             if (aligned)
@@ -922,7 +901,7 @@ void* MemoryManager::Allocate(size_t size /* src: GUESS (medium) */, unsigned al
                 result = malloc(size);
         }
         if (this->allowPoolUse == 0 && size <= 0x200) {
-            IMemoryHeap_140cde250* poolHeap = (IMemoryHeap_140cde250*)((Struct_140cde250_memoryManager*)this)->unk430;  // src: GUESS (medium)
+            IMemoryHeap_140cde250* poolHeap = (IMemoryHeap_140cde250*)((MemoryManager*)this)->smallBlockAllocator;  // src: GUESS (medium)
             if (poolHeap)
                 result = poolHeap->Allocate(size, align);
         }

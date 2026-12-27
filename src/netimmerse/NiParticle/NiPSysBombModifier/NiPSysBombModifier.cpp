@@ -182,16 +182,6 @@ struct Struct_140fa7020_p_2 {
 };
 static_assert(sizeof(Struct_140fa7020_p_2) == 0x50, "Struct_140fa7020_p_2 layout");
 }
-namespace {
-// Struct_140fa7020_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140fa7020_p {
-    unsigned char _pad_0[0x38];
-    float unk38;                        // 38
-    float unk3C;                        // 3C
-    float unk40;                        // 40
-};
-static_assert(sizeof(Struct_140fa7020_p) == 0x44, "Struct_140fa7020_p layout");
-}
 extern "C" unsigned int DAT_14369a278;
 // 140fa12b0
 namespace {
@@ -578,14 +568,14 @@ NiPSysBombModifier* NiPSysBombModifier::CreateObject() {
     TagGuard g((unsigned*)&tls->allocTag);
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Struct_140fa7020_p* p = (Struct_140fa7020_p*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x58, 0, 0);
+    NiPSysBombModifier* p = (NiPSysBombModifier*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x58, 0, 0);
     if (p) {
         ((NiPSysModifier * (*)(NiPSysModifier * self)) NiPSysModifier_ctor_a12b0)((NiPSysModifier*)p);
         *(void**)p = NiPSysBombModifier_vftable;
         ((void**)p)[6] = 0;
-        p->unk38 = g_BSCubeMapCamera_SetFace_float;
-        p->unk3C = g_BSCubeMapCamera_SetFace_float_2;
-        p->unk40 = g_BSCubeMapCamera_SetFace_float_3;
+        p->bombAxis.x = g_BSCubeMapCamera_SetFace_float;
+        p->bombAxis.y = g_BSCubeMapCamera_SetFace_float_2;
+        p->bombAxis.z = g_BSCubeMapCamera_SetFace_float_3;
         *(unsigned long long*)((Struct_140fa7020_p_2*)p)->unk44 = 0;
         *(unsigned long long*)((Struct_140fa7020_p_2*)p)->unk4C = 0;
         return (NiPSysBombModifier*)p;

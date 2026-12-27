@@ -15,18 +15,6 @@ struct MemoryManager;
 struct NiStream;
 struct NiTriShape;
 
-namespace {
-// Struct_140f1b1c0_clone: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140f1b1c0_clone {
-    unsigned char _pad_0[0x108];
-    unsigned char unk108;  // 108
-    unsigned char _pad_109[0x2F];
-    int unk138;                         // 138
-    int unk13C;                         // 13C
-    int unk140;                         // 140
-};
-static_assert(sizeof(Struct_140f1b1c0_clone) == 0x144, "Struct_140f1b1c0_clone layout");
-}
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void sub_140f17b80(void* aw1, void* aw2, long long aw3);
 extern "C" NiTriShape* NiTriShape_ctor_183f0(void* a1);  // 140f183f0
@@ -99,12 +87,12 @@ NiObject* BSLODTriShape::CreateClone(void* cloning__p /* src: GUESS (high) */) {
     SKD_FN(140f1b1c0);
     __int64 cloning = (__int64)cloning__p;
     TagScope scope(0x3D);
-    Struct_140f1b1c0_clone* clone = (Struct_140f1b1c0_clone*)new BSLODTriShape_140f1b1c0();  // src: GUESS (medium)
+    BSLODTriShape* clone = (BSLODTriShape*)new BSLODTriShape_140f1b1c0();  // src: GUESS (medium)
     sub_140f17b80(this, clone, cloning);  // src: GUESS (low)
-    clone->unk138 = this->lod0TriangleCount;
-    clone->unk13C = this->lod1TriangleCount;
-    clone->unk140 = this->lod2TriangleCount;
-    clone->unk108 = this->lodMode;
+    clone->lod0TriangleCount = this->lod0TriangleCount;
+    clone->lod1TriangleCount = this->lod1TriangleCount;
+    clone->lod2TriangleCount = this->lod2TriangleCount;
+    clone->lodMode = this->lodMode;
     return (NiObject*)(clone);  // src: GUESS (low)
 }
 

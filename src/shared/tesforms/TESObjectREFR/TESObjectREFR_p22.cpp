@@ -371,21 +371,6 @@ struct Struct_1402f0380_self_2 {
 static_assert(sizeof(Struct_1402f0380_self_2) == 0x78, "Struct_1402f0380_self_2 layout");
 }
 namespace {
-// Struct_1402f0380_self: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1402f0380_self {
-    unsigned char _pad_0[0x1A];
-    unsigned char unk1A;  // 1A
-    unsigned char _pad_1B[0x2D];
-    float unk48;                        // 48
-    float unk4C;                        // 4C
-    float unk50;                        // 50
-    unsigned int unk54;                 // 54
-    unsigned int unk58;                 // 58
-    unsigned int unk5C;                 // 5C
-};
-static_assert(sizeof(Struct_1402f0380_self) == 0x60, "Struct_1402f0380_self layout");
-}
-namespace {
 // Struct_1402f0380_primBox: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402f0380_primBox {
     unsigned char _pad_0[0x8];
@@ -568,8 +553,6 @@ struct Struct_140300330_self {
 static_assert(sizeof(Struct_140300330_self) == 0x78, "Struct_140300330_self layout");
 }
 // sub_140301030: this+0x70 helper pair, optional callback on result->+0x10, then vtable[0x58](this, 0x20000)
-namespace {
-}
 // Opaque_140301030_callback: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140301030_callback;
 namespace {
@@ -585,8 +568,6 @@ extern "C" void BaseExtraList_GetExtraByType_0x57(void* a);  // 14016fc10
 extern "C" void EmptyFunction_b9630();  // 1404b9630
 extern "C" void sub_14016fd20(char* a);
 // sub_140301130: returns name string from sub_1401644e0(a1+0x70) via sub_140190a90, else default string.
-namespace {
-}
 extern "C" void* ExtraDataList_GetMapMarkerData(void* self);  // 1401644e0
 extern "C" void* MapMarkerData_GetLocationName(void* a);  // 140190a90
 extern "C" char DAT_141b58020[];
@@ -1035,12 +1016,12 @@ float* TESObjectREFR::GetBoundMax_1402ef0c0(float* out /* src: GUESS (high) */, 
 // sub_1402f0380: refresh cached sub-object at +0x70 from a1 fields, copy float/int state into it, and return the tail record's dword.
 unsigned long long TESObjectREFR::UpdateMultiBoundPrimitive() {
     SKD_FN(1402f0380);
-    Struct_1402f0380_self* self /* src: GUESS (high) */ = (Struct_1402f0380_self*)this;
+    TESObjectREFR* self /* src: GUESS (high) */ = (TESObjectREFR*)this;
     Struct_1402f0380_primBox* primBox = (Struct_1402f0380_primBox*)ExtraDataList_GetPrimitive(((Struct_1402f0380_self_2*)self)->unk70);  // src: GUESS (medium)
     if (primBox && ExtraDataList_GetMultiBoundData(((Struct_1402f0380_self_2*)self)->unk70) && primBox->unk08 != 2) {
         ExtraDataList_SetMultiBound(((Struct_1402f0380_self_2*)self)->unk70, nullptr);
-        Struct_1402f0380_xform* xform = (Struct_1402f0380_xform*)(*(void* (**)(void*, void*))(*(char**)primBox + 0x20))(primBox, &self->unk48);  // src: GUESS (low)
-        (*(void (**)(void*, void*))(*(char**)xform + 0x168))(xform, &self->unk54);
+        Struct_1402f0380_xform* xform = (Struct_1402f0380_xform*)(*(void* (**)(void*, void*))(*(char**)primBox + 0x20))(primBox, &self->data.angle.x);  // src: GUESS (low)
+        (*(void (**)(void*, void*))(*(char**)xform + 0x168))(xform, &(*(unsigned int*)&self->data.location.x));
         if ((*(unsigned int (**)(void*))(*(char**)xform + 0x128))(xform) == 2) {
             // ONE 0x24 matrix (retail rsp+0x28): mat0 (+0x0), mat1 (+0x10), mat2 (+0x20) - sub_140ede280 writes all of it
             struct {
@@ -1050,12 +1031,12 @@ unsigned long long TESObjectREFR::UpdateMultiBoundPrimitive() {
             Vec4& mat0 = matrixBuf1.a;  // src: GUESS (medium)
             Vec4& mat1 = matrixBuf1.b;  // src: GUESS (medium)
             unsigned int& mat2 = matrixBuf1.c;  // src: GUESS (medium)
-            char* flagSrc = (self->unk1A == 0x3e) ? (char*)self : 0;  // src: GUESS (low)
+            char* flagSrc = (self->formType == 0x3e) ? (char*)self : 0;  // src: GUESS (low)
             float rotX = 0.0f, rotY = 0.0f;  // src: GUESS (medium)
-            float posZ = self->unk50;  // src: GUESS (medium)
+            float posZ = self->data.angle.z;  // src: GUESS (medium)
             if (!flagSrc) {
-                rotY = self->unk4C;
-                rotX = self->unk48;
+                rotY = self->data.angle.y;
+                rotX = self->data.angle.x;
             }
             NiMatrix3_FromEulerAnglesXYZ(&matrixBuf1, rotX, rotY, posZ);
             (*(Vec4*)&xform->unk40) = mat0;
@@ -1098,16 +1079,16 @@ unsigned long long TESObjectREFR::UpdateMultiBoundPrimitive() {
     Struct_1402f0380_tail* tail = tailRaw;  // src: GUESS (medium)
     unsigned long long retVal = (unsigned long long)tailRaw;  // src: GUESS (medium)
     if (tailRaw) {
-        tail->unk10 = self->unk54;
-        tail->unk14 = self->unk58;
-        tail->unk18 = self->unk5C;
+        tail->unk10 = (*(unsigned int*)&self->data.location.x);
+        tail->unk14 = (*(unsigned int*)&self->data.location.y);
+        tail->unk18 = (*(unsigned int*)&self->data.location.z);
         tail->unk44 = 1;
-        char* flagSrc = (self->unk1A == 0x3e) ? (char*)self : 0;  // src: GUESS (low)
+        char* flagSrc = (self->formType == 0x3e) ? (char*)self : 0;  // src: GUESS (low)
         float rotX = 0.0f, rotY = 0.0f;  // src: GUESS (medium)
-        float posZ = self->unk50;  // src: GUESS (medium)
+        float posZ = self->data.angle.z;  // src: GUESS (medium)
         if (!flagSrc) {
-            rotY = self->unk4C;
-            rotX = self->unk48;
+            rotY = self->data.angle.y;
+            rotX = self->data.angle.x;
         }
         // ONE 0x24 matrix (retail rsp+0x50): tailMat0/tailMat1/tailMat2 as above
         struct {

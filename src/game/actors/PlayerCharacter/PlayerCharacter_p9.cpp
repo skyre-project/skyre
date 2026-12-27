@@ -520,16 +520,6 @@ struct Struct_14074afa0_rec {
 };
 static_assert(sizeof(Struct_14074afa0_rec) == 0x10, "Struct_14074afa0_rec layout");
 }
-namespace {
-// Struct_14074afa0_newArr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14074afa0_newArr {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
-    unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_14074afa0_newArr) == 0x18, "Struct_14074afa0_newArr layout");
-}
 // Opaque_14074afa0_guard: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14074afa0_guard;
 // Opaque_14074afa0_value: an object the code only passes on; src: SHAPE (class not known)
@@ -2468,14 +2458,14 @@ unsigned PlayerCharacter::RefreshQuestTargets() {
                 sub_1403d1900((char*)key, (char*)&valList, g_PlayerCharacter_RefreshQuestTargets_data, 0);
                 if (valList.size) {
                     if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-                    Struct_14074afa0_newArr* newArr = (Struct_14074afa0_newArr*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, 0);  // src: GUESS (medium) fresh 0x18-byte array
+                    clib::BSTArray<void>* newArr = (clib::BSTArray<void>*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, 0);  // src: GUESS (medium) fresh 0x18-byte array
                     if (newArr) {
                         BSTArrayHeapAllocator_ctor((char*)newArr);
-                        BSTArrayBase_ctor((char*)&newArr->unk10);
+                        BSTArrayBase_ctor((char*)&newArr->size);
                         void* f4[2];
                         f4[0] = vtbl_1417e16e8;
                         f4[1] = newArr;
-                        BSTArrayBase_InitialReserve(&newArr->unk10, f4, valList.size, 8);
+                        BSTArrayBase_InitialReserve(&newArr->size, f4, valList.size, 8);
                         if (valList.size) {
                             void** p = valList.data;
                             void** pe = p + valList.size;
@@ -2484,8 +2474,8 @@ unsigned PlayerCharacter::RefreshQuestTargets() {
                                     void* f5[2];
                                     f5[0] = vtbl_1417e16e8;
                                     f5[1] = newArr;
-                                    unsigned idx = BSTArrayBase_AddUninitialized((unsigned*)&newArr->unk10, f5, newArr->unk08, 8);
-                                    if (idx != 0xFFFFFFFFu) ((void**)newArr->unk00)[idx] = *p;
+                                    unsigned idx = BSTArrayBase_AddUninitialized((unsigned*)&newArr->size, f5, newArr->capacity, 8);
+                                    if (idx != 0xFFFFFFFFu) ((void**)newArr->data)[idx] = *p;
                                     ++p;
                                 } while (p != pe);
                             }

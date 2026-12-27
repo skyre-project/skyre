@@ -13,6 +13,7 @@
 #include <string.h>
 #include <stddef.h>
 #include "global_names.h"  // global names
+#include "types/CombatController.h"
 
 namespace {
 // Struct_14055f420_apThread_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -177,19 +178,6 @@ struct Opaque_140889430_thread;
 
 // Opaque_1408cf370_thread: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1408cf370_thread;
-
-namespace {
-// Struct_1408a7440_arg: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408a7440_arg {
-    unsigned char _pad_0[0x28];
-    unsigned int unk28;  // 28
-    unsigned char _pad_2C[0x9C];
-    unsigned int unkC8;  // C8
-    unsigned char _pad_CC[0x4];
-    void* unkD0;  // D0
-};
-static_assert(sizeof(Struct_1408a7440_arg) == 0xD8, "Struct_1408a7440_arg layout");
-}
 
 namespace {
 // Struct_1408a7440_ctx_unk158: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_1408a7440_ctx::unk158; class not known)
@@ -1582,15 +1570,15 @@ void CombatBehaviorTreeNodeObject::Enter_CombatBehaviorHide(void** apThread /* n
 
     Struct_1408a7440_tlsBlock* tlsBlock /* src: GUESS (low) */ = (Struct_1408a7440_tlsBlock*)((char**)__readgsqword(0x58))[_tls_index];
     Struct_1408a7440_ctx* ctx = tlsBlock->unk6A0;  // src: GUESS (low) per-thread AI context
-    Struct_1408a7440_arg* aiState /* src: GUESS (low) */ = (Struct_1408a7440_arg*)ctx->unk158->unk20;  // src: GUESS (confidence: low) (read off the code: member Struct_1408a7440_ctx_unk158::unk20 (char*, 8 bytes at +0x20))
+    CombatController* aiState /* src: GUESS (low) */ = (CombatController*)ctx->unk158->unk20;  // src: GUESS (confidence: low) (read off the code: member Struct_1408a7440_ctx_unk158::unk20 (char*, 8 bytes at +0x20))
 
     char* target;  // src: GUESS (medium) move target object
     unsigned int handle;  // src: GUESS (medium) target handle
-    if (aiState->unkC8 != 0) {
-        target = (char*)aiState->unkD0;
+    if (aiState->cacheCount != 0) {
+        target = (char*)aiState->cachedAttacker;
         handle = 0;
     } else {
-        handle = aiState->unk28;
+        handle = aiState->attackerHandle;
         target = nullptr;
     }
 
@@ -1616,7 +1604,7 @@ void CombatBehaviorTreeNodeObject::Enter_CombatBehaviorHide(void** apThread /* n
     }
 
     if (p_item->unk00 && (p_item->unk00->unk94 & 1) != 0) {
-        Struct_1408a7440_arg* arg = (Struct_1408a7440_arg*)ctx->unk158->unk20;  // src: GUESS (low) AI state argument
+        CombatController* arg = (CombatController*)ctx->unk158->unk20;  // src: GUESS (low) AI state argument
         CombatController_ForceStance((char*)arg, 1);
     }
 

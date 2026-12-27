@@ -41,21 +41,6 @@ static_assert(sizeof(Struct_1403f7a90_entry) == 0x58, "Struct_1403f7a90_entry la
 }
 
 namespace {
-// Struct_1403f7b30_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1403f7b30_entry {
-    void* unk00;                        // 00
-    int unk08;                          // 08
-    unsigned char _pad_C[0x4];
-    unsigned long long unk10;           // 10
-    void* unk18;                        // 18
-    int unk20;                          // 20
-    unsigned char _pad_24[0x4];
-    unsigned long long unk28;  // 28
-};
-static_assert(sizeof(Struct_1403f7b30_entry) == 0x30, "Struct_1403f7b30_entry layout");
-}
-
-namespace {
 // Struct_1403f7090_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403f7090_node {
     void* unk00;  // 00
@@ -235,8 +220,6 @@ struct Struct_1403f71f0_node {
 };
 static_assert(sizeof(Struct_1403f71f0_node) == 0x18, "Struct_1403f71f0_node layout");
 }
-namespace {
-}
 extern "C" void BGSZoneTargetListener_RemoveTargetFromZone_f7720(TESTrapListener* a1, void* node, int* val);
 namespace {
 // Struct_1403f76c0_unk10: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -376,20 +359,20 @@ TargetEntry* BGSZoneTargetListener::CreateTargetEntry(int* srcId /* src: GUESS (
 // Lazy-init MM singleton, allocate 0x30-byte ZoneEntry, init fields and vftable; returns null on alloc failure.
 ZoneEntry* BGSZoneTargetListener::CreateZoneEntry(int* priority /* src: GUESS (medium) */, Struct_14068a450* owner /* src: GUESS (low) */) {
     SKD_FN(1403f7b30);
-    Struct_1403f7b30_entry* entry;  // src: GUESS (high)
+    ZoneEntry* entry;  // src: GUESS (high)
     // one-time init of the MM singleton before first allocation
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    entry = (Struct_1403f7b30_entry*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x30, 0, false);  // src: GUESS (low)
+    entry = (ZoneEntry*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x30, 0, false);  // src: GUESS (low)
     if (!entry)
         return 0;
     // ZoneEntry is not in the header yet, so fields are written by raw offset
-    entry->unk20 = *priority;
-    entry->unk08 = 0;
-    entry->unk10 = 0;
-    entry->unk28 = 0;
-    entry->unk18 = owner;
-    entry->unk00 = ZoneEntry_vftable;
+    (*(int*)&entry->refHandle) = *priority;
+    (*(int*)&entry->unk08) = 0;
+    (*(unsigned long long*)&entry->unk10) = 0;
+    (*(unsigned long long*)&entry->targets) = 0;
+    entry->collidable = owner;
+    (*(void**)entry) = ZoneEntry_vftable;
     return (ZoneEntry*)(entry);  // src: GUESS (low)
 }
 

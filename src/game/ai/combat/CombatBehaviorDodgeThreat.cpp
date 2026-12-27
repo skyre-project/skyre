@@ -45,8 +45,6 @@ struct Struct_14087e6b0_ctx {
 static_assert(sizeof(Struct_14087e6b0_ctx) == 0xD8, "Struct_14087e6b0_ctx layout");
 }
 namespace {
-}
-namespace {
 // Struct_14087e6b0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14087e6b0_node {
     unsigned char _pad_0[0x10];
@@ -119,16 +117,6 @@ static_assert(sizeof(Struct_14087ea10_owner) == 0x18, "Struct_14087ea10_owner la
 }
 struct VObj;
 namespace {
-// Struct_14087ea10_self: a record only this function uses (the saved controller: two handles, an owner, two float pairs); fields as it accesses them (unk<offset>), size is the known prefix; src: SHAPE (class not known)
-struct Struct_14087ea10_self {
-    VObj* unk00;                        // 00
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only; saved through the scope helper)
-    VObj* unk10;                        // 10
-    Struct_14087ea10_owner* unk18;      // 18  optional owner
-    float waitTimer[2];                 // 20  // src: FO4_PDB (confidence: medium) (CombatBehaviorDodgeThreat::WaitTimer)
-    float checkThreatTimer[2];          // 28  // src: FO4_PDB (confidence: medium) (CombatBehaviorDodgeThreat::CheckThreatTimer)
-};
-static_assert(sizeof(Struct_14087ea10_self) == 0x30, "Struct_14087ea10_self layout");
 // Struct_14087ea10_scope_vtbl: the vtable of the scope helper's object as this function uses it (slot 0xC = save); src: SHAPE (class not known)
 struct Struct_14087ea10_scope_vtbl {
     void* _slots_0[0xC];
@@ -150,8 +138,6 @@ struct Scope {
 }
 struct BGSLoadGameBuffer;
 struct PathingStreamLoadGame;
-namespace {
-}
 namespace {
 // Struct_14087eab0_DAT_143254a78: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14087eab0_DAT_143254a78 {
@@ -335,16 +321,16 @@ void CombatBehaviorDodgeThreat::Update() {
 // sub_14087ea10: serialize two handles, two floats, an optional count, then dispatch vtable+0x60 on a scoped helper.
 void CombatBehaviorDodgeThreat::SaveGame(BGSSaveGameBuffer* stream /* src: GUESS (medium) */) {
     SKD_FN(14087ea10);
-    Struct_14087ea10_self* self /* src: GUESS (medium) */ = (Struct_14087ea10_self*)this;
-    CombatObject_Save(stream, self->unk00);
-    CombatObject_Save(stream, self->unk10);
-    AITimer_SaveGame(self->waitTimer, stream);
-    AITimer_SaveGame(self->checkThreatTimer, stream);
-    Struct_14087ea10_owner* owner = self->unk18;  // src: GUESS (medium) optional handle whose count is written
+    CombatBehaviorDodgeThreat* self /* src: GUESS (medium) */ = (CombatBehaviorDodgeThreat*)this;
+    CombatObject_Save(stream, (*(VObj**)&self->path));
+    CombatObject_Save(stream, (*(VObj**)&self->aimController));
+    AITimer_SaveGame(((float*)&self->waitTimer), stream);
+    AITimer_SaveGame(((float*)&self->checkThreatTimer), stream);
+    Struct_14087ea10_owner* owner = (*(Struct_14087ea10_owner**)&self->threat);  // src: GUESS (medium) optional handle whose count is written
     unsigned count = owner ? owner->unk10 : 0u;  // src: GUESS (medium) optional count, 0 when absent
     BGSSaveGameBuffer_SaveFormID_39a80(stream, count, 0u);
     Scope scope((void*)stream);  // src: GUESS (medium) scoped helper, released on exit
-    ((Struct_14087ea10_scope_vtbl*)scope.d[0])->unk60(scope.d, self->unk08);
+    ((Struct_14087ea10_scope_vtbl*)scope.d[0])->unk60(scope.d, ((unsigned char*)&self->pathingRequest));
 }
 
 // sub_14087eab0  name: CombatBehaviorDodgeThreat::LoadGame  // src: LE_MAP (?LoadGame@CombatBehaviorDodgeThreat@@QAEXPAVBGSLoadFormBuffer@@@Z, matched within its source file (tools: small pool), confidence: medium: score 10.3, gap 4.1)

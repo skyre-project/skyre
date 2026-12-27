@@ -237,33 +237,12 @@ struct Struct_1409228d0_reqList {
 static_assert(sizeof(Struct_1409228d0_reqList) == 0x38, "Struct_1409228d0_reqList layout");
 }
 namespace {
-// Struct_1409228d0_self_unk20: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_1409228d0_self::unk20; class not known)
+// Struct_1409228d0_self_unk20: a record only this function uses, as far as it is known; src: SHAPE (pointee of CraftingSubMenus__SmithingMenu::unk20; class not known)
 struct Struct_1409228d0_self_unk20 {
     unsigned char _pad_0[0xE1];
     signed char unkE1;  // E1
 };
 static_assert(sizeof(Struct_1409228d0_self_unk20) == 0xE2, "Struct_1409228d0_self_unk20 layout");
-}
-namespace {
-// Struct_1409228d0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1409228d0_self {
-    unsigned char _pad_0[0x20];
-    Struct_1409228d0_self_unk20* unk20;  // 20
-    unsigned char _pad_28[0x10];
-    void* unk38;                        // 38
-    unsigned char unk40;                // 40
-    unsigned char _pad_41[0x7];
-    void* unk48;  // 48
-    unsigned char _pad_50[0xB0];
-    Struct_1409228d0_unk100_el* unk100;  // 100
-    unsigned char _pad_108[0x8];
-    unsigned int unk110;  // 110
-    unsigned char _pad_114[0x40];
-    unsigned int unk154;                // 154
-    unsigned int unk158;                // 158
-    unsigned char _pad_15C[0x4];
-};
-static_assert(sizeof(Struct_1409228d0_self) == 0x160, "Struct_1409228d0_self layout");
 }
 namespace {
 // Struct_1409228d0_itemPtr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -758,13 +737,13 @@ void CraftingSubMenus__SmithingMenu::PopulateItemsList() {
 // CraftingSubMenus::SmithingMenu - improve selected item
 void CraftingSubMenus__SmithingMenu::FinishCraftItem() {
     SKD_FN(1409228d0);
-    Struct_1409228d0_self* self = (Struct_1409228d0_self*)this;
+    CraftingSubMenus__SmithingMenu* self = (CraftingSubMenus__SmithingMenu*)this;
     // index of the selected entry in the smithing list
-    unsigned int entryIndex = self->unk154;  // src: GUESS (medium)
-    if (entryIndex >= self->unk110)
+    unsigned int entryIndex = (*(unsigned int*)&self->selectedIndex);  // src: GUESS (medium)
+    if (entryIndex >= self->recipes.size)
         return;
 
-    Entry* entry = (Entry*)(self->unk100)[(size_t)entryIndex].unk00;
+    Entry* entry = (Entry*)((*(Struct_1409228d0_unk100_el**)&self->recipes.data))[(size_t)entryIndex].unk00;
     if ((entry->unk24 - entry->unk20) < kFloat_1_copy10)
         return;
     if (!entry->unk28 || !entry->unk29)
@@ -805,7 +784,7 @@ void CraftingSubMenus__SmithingMenu::FinishCraftItem() {
     player->OnArmorActorValueChanged();
 
     float skillDelta = sub_140421960(itemPtr->unk00, entry->unk1c, entry->unk18);  // src: GUESS (medium)
-    int skillIdx = self->unk20->unkE1;  // src: GUESS (medium)
+    int skillIdx = (*(Struct_1409228d0_self_unk20**)&self->furniture)->unkE1;  // src: GUESS (medium)
     if ((unsigned int)(skillIdx - 6) <= 0x11) {
         player = g_pPlayer;
         (*(void (**)(char*, int, float, void*, unsigned int))(*(void***)player + (0x7b8 / 8)))(
@@ -840,11 +819,11 @@ void CraftingSubMenus__SmithingMenu::FinishCraftItem() {
 
     CraftingSubMenus_SmithingMenu_RefreshItemList(self);
 
-    char resolve = ((self->unk40 & 0x8F) == 8);  // src: GUESS (low)
-    GFxValue_ObjectInterface_Invoke((void**)self->unk38, (char*)self->unk48, 0, str_UpdateItemDisplay, nullptr, 0, resolve);
+    char resolve = (((*(unsigned char*)&self->craftingMenu.type) & 0x8F) == 8);  // src: GUESS (low)
+    GFxValue_ObjectInterface_Invoke((void**)self->craftingMenu.objectInterface, (char*)(*(void**)&self->craftingMenu.value), 0, str_UpdateItemDisplay, nullptr, 0, resolve);
 
     // sound depends on the menu mode value at 0x158
-    Struct_1401bb0c0* soundName = (Struct_1401bb0c0*)((self->unk158 == 0x29) ? str_UISmithingImproveWeapon : str_UISmithingImproveArmor);  // src: GUESS (medium)
+    Struct_1401bb0c0* soundName = (Struct_1401bb0c0*)((self->smithingType == 0x29) ? str_UISmithingImproveWeapon : str_UISmithingImproveArmor);  // src: GUESS (medium)
     UIUtils_PlayMenuSound_920a0(soundName);
 }
 

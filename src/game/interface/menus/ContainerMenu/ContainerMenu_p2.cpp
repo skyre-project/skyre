@@ -706,25 +706,6 @@ struct Struct_1409112b0_owner {
 static_assert(sizeof(Struct_1409112b0_owner) == 0x50, "Struct_1409112b0_owner layout");
 }
 extern "C" void Inventory3DManager_LoadInventoryItem_3ddd0(Inventory3DManager* p, InventoryEntryData* x);  // 14093ddd0
-namespace {
-// Struct_140912a80_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140912a80_a1 {
-    unsigned char _pad_0[0x10];
-    unsigned char unk10[0x38];          // 10  src: SHAPE (embedded object: address only)
-    void* unk48;                        // 48
-    unsigned char _pad_50[0x10];
-    void* unk60;  // 60
-    unsigned char _pad_68[0x8];
-    unsigned int unk70;  // 70
-    unsigned char _pad_74[0x1C];
-    unsigned char unk90[0x24];          // 90  src: SHAPE (embedded object: address only)
-    int unkB4;                          // B4
-    unsigned char _pad_B8[0x1];
-    unsigned char unkB9;  // B9
-    unsigned char _pad_BA[0x6];
-};
-static_assert(sizeof(Struct_140912a80_a1) == 0xC0, "Struct_140912a80_a1 layout");
-}
 // Opaque_140912a80_pPlayer: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140912a80_pPlayer;
 namespace {
@@ -1745,8 +1726,8 @@ void ContainerMenu::UpdateItem3D() {
 // sub_140912a80: BarterMenu item list refresh, sort, and Scaleform InvalidateListData invoke
 void ContainerMenu::RefreshItemList() {
     SKD_FN(140912a80);
-    Struct_140912a80_a1* a1 = (Struct_140912a80_a1*)this;
-    if (a1->unk70 != 0) {
+    ContainerMenu* a1 = (ContainerMenu*)this;
+    if (a1->updatedObjects.size != 0) {
         sub_140913150(a1);
     } else {
         RefGuard_140912a80 refGuard;  // src: GUESS (medium)
@@ -1774,32 +1755,32 @@ void ContainerMenu::RefreshItemList() {
             ctx.invFlag = 0;
         }
 
-        ItemList_ClearItems((char*)a1->unk48);
+        ItemList_ClearItems((char*)a1->itemList);
         ctx.isContainer = 0;
         Opaque_140912a80_pPlayer* pPlayer = (Opaque_140912a80_pPlayer*)TESObjectREFR_GetInventoryChanges(g_pPlayer);  // src: GUESS (medium)
-        sub_140913eb0(a1->unk48, (void**)pPlayer, &ctx);
+        sub_140913eb0((*(void**)&a1->itemList), (void**)pPlayer, &ctx);
         ctx.isContainer = 1;
         InventoryChanges* pCont = TESObjectREFR_MakeInventoryChanges((long long)refForm);  // src: GUESS (medium)
-        sub_140913eb0(a1->unk48, pCont, &ctx);
+        sub_140913eb0((*(void**)&a1->itemList), pCont, &ctx);
     }
 
     ContainerMenu_UpdateDroppedItems(a1);
-    if (a1->unk60 != nullptr) {
-        BSTArrayHeapAllocator_Deallocate(&a1->unk60);
-        a1->unk70 = 0;
+    if (a1->updatedObjects.data != nullptr) {
+        BSTArrayHeapAllocator_Deallocate(&a1->updatedObjects.data);
+        a1->updatedObjects.size = 0;
     }
 
-    int sortType = a1->unkB4;  // src: GUESS (medium)
+    int sortType = (*(int*)&a1->sortType);  // src: GUESS (medium)
     switch (sortType) {
     case 0: {
         Temp56 temp56;  // src: GUESS (low)
-        ItemList_Update_ByFilter(a1->unk48, temp56.buf);
+        ItemList_Update_ByFilter((*(void**)&a1->itemList), temp56.buf);
         break;
     }
     case 1:
     case 2: {
         bool sortDesc = (sortType != 2);  // src: GUESS (low)
-        ItemList_140912a80* itemList = (ItemList_140912a80*)a1->unk48;  // src: GUESS (medium)
+        ItemList_140912a80* itemList = (ItemList_140912a80*)a1->itemList;  // src: GUESS (medium)
         GFxValue_ObjectInterface_RemoveElements(itemList->unk20, itemList->unk30, 0, -1);
         unsigned int n = itemList->count;  // src: GUESS (low)
         if (n > 1) {
@@ -1821,7 +1802,7 @@ void ContainerMenu::RefreshItemList() {
     case 3:
     case 4: {
         bool sortDesc = (sortType != 4);  // src: GUESS (low)
-        ItemList_140912a80* itemList = (ItemList_140912a80*)a1->unk48;  // src: GUESS (medium)
+        ItemList_140912a80* itemList = (ItemList_140912a80*)a1->itemList;  // src: GUESS (medium)
         GFxValue_ObjectInterface_RemoveElements(itemList->unk20, itemList->unk30, 0, -1);
         unsigned int n = itemList->count;  // src: GUESS (low)
         char** first = n ? itemList->items : nullptr;  // src: GUESS (low)
@@ -1857,7 +1838,7 @@ void ContainerMenu::RefreshItemList() {
     case 5:
     case 6: {
         bool sortDescAlt = (sortType != 6);  // src: GUESS (low)
-        ItemList_140912a80* itemList = (ItemList_140912a80*)a1->unk48;  // src: GUESS (medium)
+        ItemList_140912a80* itemList = (ItemList_140912a80*)a1->itemList;  // src: GUESS (medium)
         GFxValue_ObjectInterface_RemoveElements(itemList->unk20, itemList->unk30, 0, -1);
         unsigned int n = itemList->count;  // src: GUESS (low)
         char** first = n ? itemList->items : nullptr;  // src: GUESS (low)
@@ -1902,7 +1883,7 @@ void ContainerMenu::RefreshItemList() {
     filterArg.isMode3 = (ContainerMenu_eMode == 3);
     filterArg.handle = ContainerMenu_hContainerRef;
 
-    ItemList_140912a80* v32 = (ItemList_140912a80*)a1->unk48;  // src: GUESS (low)
+    ItemList_140912a80* v32 = (ItemList_140912a80*)a1->itemList;  // src: GUESS (low)
     if (!v32->flag50) {
         unsigned int n = v32->count;
         if (n) {
@@ -1914,13 +1895,13 @@ void ContainerMenu::RefreshItemList() {
         }
     }
 
-    ItemList_140912a80* v36 = (ItemList_140912a80*)a1->unk48;  // src: GUESS (low)
+    ItemList_140912a80* v36 = (ItemList_140912a80*)a1->itemList;  // src: GUESS (low)
     if (!v36->flag50) {
         ItemList_SetStealingFlags((char*)&v36->items, (char*)&filterArg);
     }
 
     Temp57 temp57;  // src: GUESS (low)
-    ItemList_140912a80* v37 = (ItemList_140912a80*)a1->unk48;  // src: GUESS (low)
+    ItemList_140912a80* v37 = (ItemList_140912a80*)a1->itemList;  // src: GUESS (low)
     if (!v37->flag50) {
         unsigned int n = v37->count;
         if (n) {
@@ -1933,11 +1914,11 @@ void ContainerMenu::RefreshItemList() {
     }
     BestInClassEquipment_MarkItems(temp57.buf);
 
-    if (!a1->unkB9) {
-        ItemList_FindSelectedItem(&a1->unk90, &a1->unk10, a1->unk48);
+    if (!(*(unsigned char*)&a1->pcControlsReady)) {
+        ItemList_FindSelectedItem(&a1->rememberedSelection, &a1->uiMovie, (*(void**)&a1->itemList));
     }
 
-    ItemList_140912a80* v41 = (ItemList_140912a80*)a1->unk48;  // src: GUESS (low)
+    ItemList_140912a80* v41 = (ItemList_140912a80*)a1->itemList;  // src: GUESS (low)
     Provider_140912a80 prov;  // src: GUESS (medium)
     prov.vtbl = vtbl_14196f560;
     EHVectorConstructorIterator(

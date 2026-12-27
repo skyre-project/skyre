@@ -25,36 +25,6 @@
 #include <math.h>
 
 namespace {
-// Struct_1402a0440_emitterState: the fields this code uses; src: SHAPE (29 accesses, class not known)
-struct Struct_1402a0440_emitterState {
-    unsigned char _pad_0[0xF10];
-    float unkF10;                       // F10
-    float unkF14;                       // F14
-    float unkF18;                       // F18
-    float unkF1C;                       // F1C
-    float unkF20;                       // F20
-    float unkF24;                       // F24
-    float unkF28;                       // F28
-    float unkF2C;                       // F2C
-    float unkF30;                       // F30
-    float unkF34;                       // F34
-    float unkF38;                       // F38
-    float unkF3C;                       // F3C
-    float unkF40;                       // F40
-    float unkF44;                       // F44
-    float unkF48;                       // F48
-    float unkF4C;                       // F4C
-    float unkF50;                       // F50
-    float unkF54;                       // F54
-    float unkF58;                       // F58
-    float unkF5C;                       // F5C
-    unsigned char _pad_F60[0x4];
-    float unkF64;  // F64
-};
-static_assert(sizeof(Struct_1402a0440_emitterState) == 0xF68, "Struct_1402a0440_emitterState layout");
-}
-
-namespace {
 // Struct_14029f130_threadBlock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14029f130_threadBlock {
     unsigned char _pad_0[0x768];
@@ -157,6 +127,7 @@ extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
 extern "C" bool BSTArrayHeapAllocator_Allocate(void** arr, unsigned want, int elemSize);  // 140ce0cd0
 #include "types/_nested.h"
 #include "global_names.h"  // global names
+#include "types/BSParticleShaderCubeEmitter.h"
 extern "C" bool BSTArrayHeapAllocator_Reallocate(void** arr, unsigned want, unsigned front, unsigned gap, unsigned tail, unsigned elemSz);  // 140ce0d50
 extern "C" int FormatString_27190(void* a, const char* fmt, ...);  // 140127190
 extern "C" char DAT_14181dcf0[];
@@ -722,47 +693,47 @@ void BGSShaderParticleGeometryData::UpdateShaderGeometry(BSGeometry* self, NiCam
     SKD_FN(1402a0440);
     if (!self || !sourceData) return;
     BSShaderProperty* obj = self->shaderProperty;
-    Struct_1402a0440_emitterState* emitterState = (Struct_1402a0440_emitterState*)((BSParticleShaderProperty*)obj)->particleEmitter;  // emitter state block, offsets below are into it (src: GUESS (low))
+    BSParticleShaderCubeEmitter* emitterState = (BSParticleShaderCubeEmitter*)((BSParticleShaderProperty*)obj)->particleEmitter;  // emitter state block, offsets below are into it (src: GUESS (low))
     float* emitterFloats = (float*)emitterState;  // src: GUESS (low)
     const float* srcFloats = (const float*)sourceData;  // src: GUESS (low)
-    float velX = emitterState->unkF4C + emitterState->unkF40;  // src: GUESS (low)
-    float velY = emitterState->unkF44 + emitterState->unkF50;  // src: GUESS (low)
-    float velZ = emitterState->unkF48 + emitterState->unkF54;  // src: GUESS (low)
-    float rotRate = emitterState->unkF5C;  // src: GUESS (low)
-    emitterState->unkF3C = velZ * 0.06666670f;
-    emitterState->unkF34 = velX * 0.06666670f;
-    emitterState->unkF38 = velY * 0.06666670f;
-    float posX = fmodf(((velX * dt) + emitterState->unkF1C) + period, period);  // src: GUESS (low)
-    float posY = fmodf(((velY * dt) + emitterState->unkF20) + period, period);  // src: GUESS (low)
-    float posZ = fmodf(((velZ * dt) + emitterState->unkF24) + period, period);  // src: GUESS (low)
-    emitterState->unkF1C = posX;
-    emitterState->unkF20 = posY;
-    emitterState->unkF24 = posZ;
-    emitterState->unkF58 = fmodf((rotRate * dt) + emitterState->unkF58, 6.2831855f);
+    float velX = emitterState->gravityVelocity.x + emitterState->windVelocity.x;  // src: GUESS (low)
+    float velY = emitterState->windVelocity.y + emitterState->gravityVelocity.y;  // src: GUESS (low)
+    float velZ = emitterState->windVelocity.z + emitterState->gravityVelocity.z;  // src: GUESS (low)
+    float rotRate = emitterState->rotationVelocity;  // src: GUESS (low)
+    emitterState->frameVelocityVector.z = velZ * 0.06666670f;
+    emitterState->frameVelocityVector.x = velX * 0.06666670f;
+    emitterState->frameVelocityVector.y = velY * 0.06666670f;
+    float posX = fmodf(((velX * dt) + emitterState->offsetVector.x) + period, period);  // src: GUESS (low)
+    float posY = fmodf(((velY * dt) + emitterState->offsetVector.y) + period, period);  // src: GUESS (low)
+    float posZ = fmodf(((velZ * dt) + emitterState->offsetVector.z) + period, period);  // src: GUESS (low)
+    emitterState->offsetVector.x = posX;
+    emitterState->offsetVector.y = posY;
+    emitterState->offsetVector.z = posZ;
+    emitterState->rotation = fmodf((rotRate * dt) + emitterState->rotation, 6.2831855f);
     if (angle != -1.0f && strength != -1.0f) {
         float fixedValue = g_HighProcessData_ctor_float_2;  // src: GUESS (low)
         __m128 sinCos = ((__m128(*)(float x))sincosf_a8050)(angle);  // src: GUESS (low)
-        emitterState->unkF40 = _mm_shuffle_ps(sinCos, sinCos, 1).m128_f32[0] * strength;
-        emitterState->unkF48 = fixedValue * strength;
-        emitterState->unkF44 = sinCos.m128_f32[0] * strength;
+        emitterState->windVelocity.x = _mm_shuffle_ps(sinCos, sinCos, 1).m128_f32[0] * strength;
+        emitterState->windVelocity.z = fixedValue * strength;
+        emitterState->windVelocity.y = sinCos.m128_f32[0] * strength;
     }
     float offX = fmodf(posX - srcFloats[0x28], period);  // src: GUESS (low)
     float offY = fmodf(posY - srcFloats[0x29], period);  // src: GUESS (low)
     float offZ = fmodf(posZ - srcFloats[0x2a], period);  // src: GUESS (low)
-    emitterState->unkF28 = offX;
-    emitterState->unkF2C = offY;
-    emitterState->unkF30 = offZ;
+    emitterState->compositeOffsetVector.x = offX;
+    emitterState->compositeOffsetVector.y = offY;
+    emitterState->compositeOffsetVector.z = offZ;
     float halfSpan0 = period * srcFloats[0x1f];  // src: GUESS (low)
     float halfSpan1 = period * srcFloats[0x22];  // src: GUESS (low)
     float halfSpan2 = period * srcFloats[0x25];  // src: GUESS (low)
-    emitterState->unkF10 = halfSpan0 * 0.5f;
-    emitterState->unkF14 = halfSpan1 * 0.5f;
-    emitterState->unkF18 = halfSpan2 * 0.5f;
+    emitterState->cameraOffsetVector.x = halfSpan0 * 0.5f;
+    emitterState->cameraOffsetVector.y = halfSpan1 * 0.5f;
+    emitterState->cameraOffsetVector.z = halfSpan2 * 0.5f;
     float frameCeilNew = ceilf(frameTime);  // src: GUESS (low)
-    float frameCeilOld = ceilf(emitterState->unkF64);  // src: GUESS (low)
+    float frameCeilOld = ceilf(emitterState->density);  // src: GUESS (low)
     // a change in whole-frame count invalidates the render passes
     if (frameCeilNew != frameCeilOld) obj->DoClearRenderPasses();
-    emitterState->unkF64 = frameTime;
+    emitterState->density = frameTime;
     (void)emitterFloats;
 }
 

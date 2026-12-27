@@ -34,24 +34,6 @@ struct Struct_140267860_out_2 {
 static_assert(sizeof(Struct_140267860_out_2) == 0x18, "Struct_140267860_out_2 layout");
 }
 namespace {
-// Struct_140267860_out: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140267860_out {
-    unsigned char unk00;  // 00
-    unsigned char _pad_1[0x7];
-    unsigned long long unk08;           // 08
-    unsigned char unk10;                // 10
-    unsigned char _pad_11[0x7];
-    unsigned long long unk18;           // 18
-    void* doorCell;                     // 20  // src: FO4_PDB (confidence: medium) (DoorLock::pDoorCell)
-    void* unk28;                        // 28
-    void* unk30;                        // 30
-    unsigned int ownershipRank;         // 38  // src: FO4_PDB (confidence: medium) (DoorLock::iOwnershipRank)
-    unsigned char _pad_3C[0x4];
-    void* ownershipGlobal;  // 40  // src: FO4_PDB (confidence: medium) (DoorLock::pOwnershipGlobal)
-};
-static_assert(sizeof(Struct_140267860_out) == 0x48, "Struct_140267860_out layout");
-}
-namespace {
 // Struct_140267860_srcRecord: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140267860_srcRecord {
     unsigned char unk00;  // 00
@@ -65,8 +47,6 @@ static_assert(sizeof(Struct_140267860_srcRecord) == 0x18, "Struct_140267860_srcR
 extern "C" TESObjectCELL* DoorTeleportData_GetTeleportCell(void* self);
 extern "C" void* TESObjectREFR_GetTeleport(TESObjectREFR* a);
 extern "C" void* TESObjectREFR_GetOwnershipGlobal(TESObjectREFR* self);
-namespace {
-}
 // Opaque_140267920_outPtr: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140267920_outPtr;
 namespace {
@@ -176,30 +156,30 @@ extern "C" int REFR_LOCK_GetLockLevel(REFR_LOCK* a, TESObjectREFR* b);
 // sub_140267860: builds a 0x48-byte record from a2 via helper calls; returns a1.
 char* DoorLock::Construct_140267860(TESObjectREFR* ref /* src: GUESS (medium) */) {
     SKD_FN(140267860);
-    Struct_140267860_out* out /* src: GUESS (medium) */ = (Struct_140267860_out*)this;
+    DoorLock* out /* src: GUESS (medium) */ = (DoorLock*)this;
     // Record fields are written at the offsets below (0x48 bytes total).
     out->unk00 = 0;
-    out->unk08 = 0;
-    out->unk10 = 0;
+    (*(unsigned long long*)&out->lockDataKey) = 0;
+    out->lockDataFlags = 0;
     *(unsigned long long*)((Struct_140267860_out_2*)out)->unk14 = 0;
     out->doorCell = ref->parentCell;
     void* handle = TESObjectREFR_GetTeleport(ref);  // src: GUESS (low)
     TESForm* handleRef = 0;  // src: GUESS (low)
     if (handle)
         handleRef = (TESForm*)DoorTeleportData_GetTeleportCell(handle);
-    out->unk28 = handleRef;
+    out->teleportDoorCell = handleRef;
     REFR_LOCK* srcRecord = (REFR_LOCK*)ref->GetLock();  // src: GUESS (medium)
     if (srcRecord) {
-        out->unk08 = (unsigned long long)srcRecord->key;
+        (*(unsigned long long*)&out->lockDataKey) = (unsigned long long)srcRecord->key;
         out->unk00 = srcRecord->baseLevel;
-        out->unk10 = srcRecord->flags;
+        out->lockDataFlags = srcRecord->flags;
     } else {
         *(unsigned long long*)out = 0;
-        out->unk08 = 0;
-        *(unsigned long long*)&out->unk10 = 0;
-        out->unk18 = 0;
+        (*(unsigned long long*)&out->lockDataKey) = 0;
+        *(unsigned long long*)&out->lockDataFlags = 0;
+        (*(unsigned long long*)&out->unk18) = 0;
     }
-    out->unk30 = ref->GetOwner();  // src: GUESS (low)
+    out->ownershipForm = ref->GetOwner();  // src: GUESS (low)
     out->ownershipRank = ref->GetOwnershipRank();  // src: GUESS (low)
     out->ownershipGlobal = TESObjectREFR_GetOwnershipGlobal(ref);  // src: GUESS (low)
     return (char*)out;  // src: GUESS (low)

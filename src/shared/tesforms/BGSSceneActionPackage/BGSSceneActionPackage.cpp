@@ -46,17 +46,6 @@ static_assert(sizeof(Struct_1403ac2e0_resolved_2) == 0x30, "Struct_1403ac2e0_res
 }
 
 namespace {
-// Struct_1403ab1f0_base: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1403ab1f0_base {
-    void* unk00;  // 00
-    unsigned char _pad_8[0x20];
-    unsigned char unk28[0x10];          // 28  src: SHAPE (embedded object: address only)
-    unsigned char unk38[0x8];           // 38  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1403ab1f0_base) == 0x40, "Struct_1403ab1f0_base layout");
-}
-
-namespace {
 // Struct_1403ac2e0_resolved: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403ac2e0_resolved {
     unsigned char _pad_0[0x20];
@@ -142,19 +131,19 @@ struct RefGuard_1403ac630 {
 // sub_1403ab1f0: BGSSceneAction-style ctor/teardown; sets vtable, optional free(0x40) when flag bit0 set.
 void* BGSSceneActionPackage::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1403ab1f0);
-    Struct_1403ab1f0_base* base = (Struct_1403ab1f0_base*)this;  // byte view; offsets 0x28 (packages) and 0x38 lie past the header (src: GUESS (low))
+    BGSSceneActionPackage* base = (BGSSceneActionPackage*)this;  // byte view; offsets 0x28 (packages) and 0x38 lie past the header (src: GUESS (low))
     try {
         char* tail;  // src: GUESS (low)
         if (this->packages.data) {
-            BSTArrayHeapAllocator_Deallocate((void**)&base->unk28);  // src: GUESS (low)
-            tail = (char*)&base->unk38;
+            BSTArrayHeapAllocator_Deallocate((void**)&base->packages);  // src: GUESS (low)
+            tail = (char*)&base->packages.size;
             this->packages.size = 0;
         } else {
-            tail = (char*)&base->unk38;
+            tail = (char*)&base->packages.size;
         }
         BSTArrayBase_dtor_e0ca0(tail);
-        BSTArrayHeapAllocator_dtor(&base->unk28);
-        base->unk00 = BGSSceneAction_vftable;
+        BSTArrayHeapAllocator_dtor(&base->packages);
+        (*(void**)base) = BGSSceneAction_vftable;
         if ((flags & 1) != 0)
             operator_delete_sized(base, 0x40);
         return base;  // src: GUESS (low)

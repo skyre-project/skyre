@@ -199,25 +199,6 @@ extern "C" float Actor_GetVATSTargetVisible(void* a, void*, float);  // 1406a07c
 struct Opaque_140339e10_unusedArg3;
 // Opaque_140339e90_unusedArg: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140339e90_unusedArg;
-namespace {
-// Struct_140342b90_self: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140342b90_self {
-    unsigned char _pad_0[0x1A];
-    unsigned char unk1A;  // 1A
-    unsigned char _pad_1B[0x5];
-    unsigned long long unk20;           // 20
-    unsigned long long unk28;           // 28
-    unsigned int unk30;                 // 30
-    unsigned char _pad_34[0x4];
-    unsigned long long unk38;           // 38
-    unsigned long long unk40;           // 40
-    unsigned long long unk48;           // 48
-    unsigned int unk50;                 // 50
-    unsigned char _pad_54[0x4];
-    unsigned long long unk58;  // 58
-};
-static_assert(sizeof(Struct_140342b90_self) == 0x60, "Struct_140342b90_self layout");
-}
 extern "C" __declspec(thread) char flag_tls600;
 struct Script;
 struct TESForm;
@@ -1435,17 +1416,17 @@ char Script::GetVATSFrontTargetVisibleConditionFunction(TESObjectREFR* self /* s
 // sub_140342b90 — initializes object fields and clears TLS byte at +0x600
 void Script::InitializeData() {
     SKD_FN(140342b90);
-    Struct_140342b90_self* self = (Struct_140342b90_self*)this;
-    self->unk20 = 0;
-    self->unk28 = 0;
-    self->unk30 = 0;
-    self->unk40 = 0;
-    self->unk38 = 0;
+    Script* self = (Script*)this;
+    (*(unsigned long long*)&self->header.variableCount) = 0;
+    (*(unsigned long long*)&self->header.dataSize) = 0;
+    (*(unsigned int*)&self->header.isQuestScript) = 0;
+    (*(unsigned long long*)&self->data) = 0;
+    (*(unsigned long long*)&self->text) = 0;
     flag_tls600 = 0;
-    self->unk58 = 0;
-    self->unk48 = 0;
-    self->unk50 = 0;
-    self->unk1A = 0x13;
+    (*(unsigned long long*)&self->parentQuest) = 0;
+    (*(unsigned long long*)&self->profilerTimer) = 0;
+    (*(unsigned int*)&self->questScriptGetSecondsBuffer) = 0;
+    self->formType = 0x13;
 }
 
 // sub_140342fd0  name: Script::CopyResultScript  // src: FO4_PDB (Script::CopyResultScript, obj order: same position between paired neighbours, sim 0.85)

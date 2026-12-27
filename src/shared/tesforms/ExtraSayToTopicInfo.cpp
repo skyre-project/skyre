@@ -6,21 +6,6 @@
 #include "global_names.h"  // global names
 struct DialogueItem;
 
-namespace {
-// Struct_140186e30_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140186e30_self {
-    unsigned char _pad_0[0x18];
-    unsigned char unk18;  // 18
-    unsigned char _pad_19[0x3];
-    unsigned int unk1C;  // 1C
-    unsigned char _pad_20[0x8];
-    unsigned int unk28;                 // 28
-    unsigned char unk2C;                // 2C
-    unsigned char _pad_2D[0x3];
-    unsigned int unk30;  // 30
-};
-static_assert(sizeof(Struct_140186e30_self) == 0x34, "Struct_140186e30_self layout");
-}
 extern "C" char vtbl_1417ed570[];
 extern "C" unsigned DAT_1420cc2f0;
 extern "C" unsigned char DAT_1420cc2f4;
@@ -38,16 +23,16 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 // (crash sub_140156dc0+0x19 in sub_14017e0e0, FrostflowAbyss).
 ExtraSayToTopicInfo* ExtraSayToTopicInfo::Construct_140186e30() {
     SKD_FN(140186e30);
-    Struct_140186e30_self* self /* src: GUESS (high) */ = (Struct_140186e30_self*)this;
+    ExtraSayToTopicInfo* self /* src: GUESS (high) */ = (ExtraSayToTopicInfo*)this;
     *(long long*)self = (long long)vtbl_1417ed570;
     ((ExtraSayToTopicInfo*)self)->next = nullptr;
-    self->unk28 = 0xffffffffu;
-    self->unk2C = 0;
-    self->unk30 = 0;
+    self->sound.soundID = 0xffffffffu;
+    (*(unsigned char*)&self->sound.assumeSuccess) = 0;
+    self->sound.state = 0;
     ((ExtraSayToTopicInfo*)self)->topic = nullptr;
     ((ExtraSayToTopicInfo*)self)->item = nullptr;
-    self->unk18 = 1;
-    self->unk1C = 0;
+    (*(unsigned char*)&self->voicePaused) = 1;
+    (*(unsigned int*)&self->subtitleSpeechDelay) = 0;
     ((ExtraSayToTopicInfo*)self)->exclusiveBranch = nullptr;
     return (ExtraSayToTopicInfo*)self;  // src: GUESS (low)
 }

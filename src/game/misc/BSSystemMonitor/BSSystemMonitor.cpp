@@ -16,21 +16,8 @@
 #include <new>
 #include "global_names.h"  // global names
 #include "types/_nested.h"
-namespace {
-// Struct_141594350_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141594350_self {
-    unsigned char _pad_0[0x8];
-    unsigned char unk08[0x10];          // 08  src: SHAPE (embedded object: address only)
-    unsigned char unk18[0x58];          // 18  src: SHAPE (embedded object: address only)
-    unsigned char unk70[0x28];          // 70  src: SHAPE (embedded object: address only)
-    unsigned char unk98[0x8];           // 98  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_141594350_self) == 0xA0, "Struct_141594350_self layout");
-}
 extern "C" void BSThread_Close(void* p);  // 140ce4190
 extern "C" long long BSSocket_Disconnect(void* p);  // 1415b9790
-namespace {
-}
 // Opaque_1415943b0_guard1: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1415943b0_guard1;
 extern "C" void crt_memcpy_s_0c240(void* dst, unsigned long long dstSize, const void* src, unsigned long long count);  // 14010c240
@@ -85,24 +72,6 @@ struct Struct_1415945b0_request {
 };
 static_assert(sizeof(Struct_1415945b0_request) == 0x8, "Struct_1415945b0_request layout");
 }
-namespace {
-}
-namespace {
-// Struct_141594640_queue_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_141594640_queue_2 {
-    unsigned char _pad_0[0x880F0];
-    unsigned char unk880F0[0x4000];     // 880F0  src: SHAPE (embedded object: address only)
-    unsigned int unk8C0F0;              // 8C0F0
-    unsigned char _pad_8C0F4[0x4];
-    unsigned int unk8C0F8;  // 8C0F8
-    unsigned char _pad_8C0FC[0x4];
-    unsigned char unk8C100[0x4010];     // 8C100  src: SHAPE (embedded object: address only)
-    unsigned char unk90110[0x8];        // 90110  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_141594640_queue_2) == 0x90118, "Struct_141594640_queue_2 layout");
-}
-namespace {
-}
 // Opaque_141594640_data0: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_141594640_data0;
 // Opaque_141594640_data1: an object the code only passes on; src: SHAPE (class not known)
@@ -131,8 +100,6 @@ struct Struct_1415947b0_autoLock {
 };
 static_assert(sizeof(Struct_1415947b0_autoLock) == 0x8, "Struct_1415947b0_autoLock layout");
 }
-namespace {
-}
 extern "C" long long BSPrecisionTimer_GetTimer();  // 140ce43d0
 extern "C" char DAT_143699270[];
 namespace {
@@ -149,8 +116,6 @@ extern "C" long long BSTEventSource_BSSysMonFrameCaptured_Notify(void* p, float*
 extern "C" char DAT_143699210[];
 extern "C" float DAT_1420ccad8;
 struct BSThread;
-namespace {
-}
 extern "C" bool BSThread_Initialize(BSThread* self, int stackSize);  // 140ce40a0
 extern "C" void BSThread_SetPriority(void*, int);  // 140ce4260
 extern "C" void* DAT_1436991f8;
@@ -483,8 +448,6 @@ struct Struct_141595200_self_unk70 {
 };
 static_assert(sizeof(Struct_141595200_self_unk70) == 0x10, "Struct_141595200_self_unk70 layout");
 }
-namespace {
-}
 extern "C" unsigned long long* MemoryManager_AutoScrapBuffer_ctor(unsigned long long* out, unsigned long long size, unsigned long long align);  // 140cddf40
 extern "C" void MemoryManager_AutoScrapBuffer_dtor(unsigned long long* pp);  // 140cddfd0
 extern "C" char* sub_141597930(char* a);
@@ -572,18 +535,6 @@ struct Struct_1415954f0_self_2 {
     unsigned char _pad_90111[0x3];
 };
 static_assert(sizeof(Struct_1415954f0_self_2) == 0x90114, "Struct_1415954f0_self_2 layout");
-}
-namespace {
-// Struct_1415954f0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1415954f0_self {
-    unsigned char _pad_0[0x8];
-    unsigned char clientMemOpMessageEvent[0x8];  // 08  src: SHAPE (embedded object: address only)  // src: FO4_PDB (confidence: medium) (BSSystemMonitor::ClientMemOpMessageEvent)
-    unsigned char unk10[0x60];                   // 10  src: SHAPE (embedded object: address only)
-    unsigned char unk70[0x18];                   // 70  src: SHAPE (embedded object: address only)
-    unsigned char unk88[0x58];                   // 88  src: SHAPE (embedded object: address only)
-    unsigned char unkE0;                         // E0
-};
-static_assert(sizeof(Struct_1415954f0_self) == 0xE1, "Struct_1415954f0_self layout");
 }
 // 141596970
 namespace {
@@ -696,25 +647,6 @@ struct Struct_1415940b0_self_2 {
 };
 static_assert(sizeof(Struct_1415940b0_self_2) == 0x90120, "Struct_1415940b0_self_2 layout");
 }
-namespace {
-// Struct_1415940b0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1415940b0_self {
-    unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
-    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
-    void* unk18;                        // 18
-    unsigned char _pad_20[0x48];
-    void* unk68;                        // 68
-    unsigned char unk70[0x18];          // 70  src: SHAPE (embedded object: address only)
-    unsigned long long unk88;           // 88
-    unsigned char unk90[0x8];           // 90  src: SHAPE (embedded object: address only)
-    void* unk98;                        // 98
-    unsigned char _pad_A0[0x48];
-    void* unkE8;                        // E8
-    unsigned char unkF0[0x8];           // F0  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1415940b0_self) == 0xF8, "Struct_1415940b0_self layout");
-}
 extern "C" BSThread* BSThread_ctor(void* p);  // 140ce3fa0
 extern "C" void** BSFixedString_ctor_b1040(void** dst, void* const* src);  // 140eb1040
 extern "C" BSSocketServer* BSSocketServer_ctor(char* a);  // 1415b9900
@@ -744,8 +676,6 @@ struct LockFreeQueue {
     volatile long head;
     volatile long tail;
 };
-}
-namespace {
 }
 extern "C" void* crt_memset(void*, int, size_t);  // 1415a97f8
 extern "C" void* BSSystemMonitor_ctor(BSSystemMonitor* self /* src: GUESS (high) */);  // 141596410
@@ -783,12 +713,12 @@ extern "C" char* BSFixedString_MoveAssign(void* a, void* b);
 // sub_141594350  name: BSSystemMonitor::Destroy  // src: FO4_PDB (BSSystemMonitor::Destroy, exact hash of the masked bytes, unique on both sides)
 long long BSSystemMonitor::Destroy() {
     SKD_FN(141594350);
-    Struct_141594350_self* self /* src: GUESS (low) */ = (Struct_141594350_self*)this;
+    BSSystemMonitor* self /* src: GUESS (low) */ = (BSSystemMonitor*)this;
     // Signal the event handle at +0x8 before tearing down the sub-objects at +0x98, +0x18 and +0x70.
-    SetEvent(*(HANDLE*)&self->unk08);
-    BSThread_Close(&self->unk98);
-    BSThread_Close(&self->unk18);
-    return BSSocket_Disconnect(&self->unk70);
+    SetEvent(*(HANDLE*)&self->clientMemOpMessageEvent);
+    BSThread_Close(&self->threadMemOps);
+    BSThread_Close(&self->threadSocket);
+    return BSSocket_Disconnect(&self->socket);
 }
 
 // sub_1415943b0  name: BSSystemMonitor::SendScreenshot  // src: FO4_PDB (order: between 141594350 and 141594850; position, no other candidate close, 1 direct neighbour paired; FO4 size 442, here 425)
@@ -876,21 +806,21 @@ void BSSystemMonitor::SendClientMemOpMessage(int code /* src: GUESS (low) */, vo
     BSSystemMonitor* queue /* src: GUESS (medium) */ = this;
     Opaque_141594640_data0* data0 /* src: GUESS (low) */ = (Opaque_141594640_data0*)data0__p;
     Opaque_141594640_data1* data1 /* src: GUESS (low) */ = (Opaque_141594640_data1*)data1__p;
-    char* pending = (char*)((Struct_141594640_queue_2*)queue)->unk90110;  // src: GUESS (medium) pending-count flag
+    char* pending = (char*)&((BSSystemMonitor*)queue)->sendMemOpMessages;  // src: GUESS (medium) pending-count flag
     Struct_141594640_entry* entry;  // src: GUESS (medium) entry allocated from the free list
     unsigned int headIdx;  // src: GUESS (medium) ring index read from queue
     unsigned int used;  // src: GUESS (medium) occupied slots in the ring
     void* eventHandle;  // src: GUESS (medium) event to signal
     if (!*pending)
         return;
-    entry = (Struct_141594640_entry*)BSTLocklessQueue_PtrMultiProdCons_Next(((Struct_141594640_queue_2*)queue)->unk8C100);
+    entry = (Struct_141594640_entry*)BSTLocklessQueue_PtrMultiProdCons_Next(((unsigned char*)&((BSSystemMonitor*)queue)->unk8C100));
     if (entry)
         goto LABEL_7;
     // free list empty: wake the consumer and wait until an entry is returned
     while (*pending) {
         SetEvent(queue->clientMemOpMessageEvent);
         WaitForSingleObjectEx(queue->messageAvailEvent, 100, 0);
-        entry = (Struct_141594640_entry*)BSTLocklessQueue_PtrMultiProdCons_Next(((Struct_141594640_queue_2*)queue)->unk8C100);
+        entry = (Struct_141594640_entry*)BSTLocklessQueue_PtrMultiProdCons_Next(((unsigned char*)&((BSSystemMonitor*)queue)->unk8C100));
         if (entry)
             goto LABEL_7;
     }
@@ -903,17 +833,17 @@ LABEL_7:
         entry->unk218 = code;
         entry->unk21C = data2;
         entry->unk00 = RtlCaptureStackBackTrace(4, g_BSSystemMonitor_SendClientMemOpMessage_int, (PVOID*)&entry->unk08, nullptr);
-        BSTLocklessQueue_PtrMultiProdCons_Add(((Struct_141594640_queue_2*)queue)->unk880F0, entry);
+        BSTLocklessQueue_PtrMultiProdCons_Add(((unsigned char*)&((BSSystemMonitor*)queue)->unk880F0), entry);
         // ring indices are 11 bits wide (0x800 slots); compute occupancy with wraparound
-        headIdx = ((Struct_141594640_queue_2*)queue)->unk8C0F0 & 0x7FF;
-        used = (((Struct_141594640_queue_2*)queue)->unk8C0F8 & 0x7FF) - headIdx;
-        if ((((Struct_141594640_queue_2*)queue)->unk8C0F8 & 0x7FF) < headIdx)
+        headIdx = ((BSSystemMonitor*)queue)->unk8C0F0 & 0x7FF;
+        used = (((BSSystemMonitor*)queue)->unk8C0F8 & 0x7FF) - headIdx;
+        if ((((BSSystemMonitor*)queue)->unk8C0F8 & 0x7FF) < headIdx)
             used += 0x800;
         if (used <= 0x400)
             return;
         eventHandle = queue->clientMemOpMessageEvent;
     } else {
-        BSTLocklessQueue_PtrMultiProdCons_Add(((Struct_141594640_queue_2*)queue)->unk8C100, entry);
+        BSTLocklessQueue_PtrMultiProdCons_Add(((unsigned char*)&((BSSystemMonitor*)queue)->unk8C100), entry);
         eventHandle = queue->messageAvailEvent;
     }
     SetEvent(eventHandle);
@@ -1176,7 +1106,7 @@ unsigned char BSSystemMonitor::DoSocketThreadProc() {
 // sub_1415954f0: drain queued 0x220-byte items into a 256-entry scrap batch buffer and flush via vfunc
 void BSSystemMonitor::DoMemOpsThreadProc() {
     SKD_FN(1415954f0);
-    Struct_1415954f0_self* self /* src: GUESS (medium) */ = (Struct_1415954f0_self*)this;
+    BSSystemMonitor* self /* src: GUESS (medium) */ = (BSSystemMonitor*)this;
     ScrapBuf buf(0x22010, 8);  // src: GUESS (medium) scrap batch storage
     Batch* batch = (Batch*)buf.ptr;  // src: GUESS (medium) 256-item batch view
     InitBatch(batch);
@@ -1189,13 +1119,13 @@ void BSSystemMonitor::DoMemOpsThreadProc() {
             batch->items[batch->count] = *(const Item*)queued;
             ++batch->count;
             ((__int64 (*)(long* a1, __int64 a2))BSTLocklessQueue_PtrMultiProdCons_Add)((long*)&((Struct_1415954f0_self_2*)self)->unk8C100, (__int64)queued);
-            SetEvent(*(HANDLE*)&self->unk10);
+            SetEvent(*(HANDLE*)&self->messageAvailEvent);
 
             if (batch->count == 0x100) {
                 {
-                    LockGuard g((volatile unsigned long*)&self->unk88);  // src: GUESS (medium) scope lock
+                    LockGuard g((volatile unsigned long*)&self->socketSendLock);  // src: GUESS (medium) scope lock
                     char dummy;  // src: GUESS (low) out-param for flush callback
-                    void* cb = &self->unk70;  // src: GUESS (medium) flush callback object
+                    void* cb = &self->socket;  // src: GUESS (medium) flush callback object
                     (*(void (**)(void*, char*, Batch*, unsigned int))(*(void**)cb))(cb, &dummy, batch, batch->byteSize);
                 }
                 InitBatch(batch);
@@ -1204,9 +1134,9 @@ void BSSystemMonitor::DoMemOpsThreadProc() {
 
         if (batch->count != 0) {
             {
-                LockGuard g((volatile unsigned long*)&self->unk88);  // src: GUESS (medium) scope lock
+                LockGuard g((volatile unsigned long*)&self->socketSendLock);  // src: GUESS (medium) scope lock
                 char dummy;  // src: GUESS (low) out-param for flush callback
-                void* cb = &self->unk70;  // src: GUESS (medium) flush callback object
+                void* cb = &self->socket;  // src: GUESS (medium) flush callback object
                 (*(void (**)(void*, char*, Batch*, unsigned int))(*(void**)cb))(cb, &dummy, batch, batch->byteSize);
             }
             InitBatch(batch);
@@ -1218,27 +1148,27 @@ void BSSystemMonitor::DoMemOpsThreadProc() {
 // sub_1415940b0: BSSystemMonitor constructor
 void* BSSystemMonitor::Construct_1415940b0() {
     SKD_FN(1415940b0);
-    Struct_1415940b0_self* self /* src: GUESS (medium) */ = (Struct_1415940b0_self*)this;
+    BSSystemMonitor* self /* src: GUESS (medium) */ = (BSSystemMonitor*)this;
     __assume(self != nullptr);
     g_BSSystemMonitor_ctor_940b0_ptr = self;
     Undo undo0 = {sub_141596560, (char*)self};  // src: GUESS (medium) rollback guard
-    *(HANDLE*)&self->unk08 = CreateEventA(nullptr, 0, 0, nullptr);
-    Undo undo1 = {sub_14060eef0, (char*)&self->unk08};  // src: GUESS (medium) rollback guard
-    *(HANDLE*)&self->unk10 = CreateEventA(nullptr, 0, 0, nullptr);
-    Undo undo2 = {sub_14060eef0, (char*)&self->unk10};  // src: GUESS (medium) rollback guard
+    *(HANDLE*)&self->clientMemOpMessageEvent = CreateEventA(nullptr, 0, 0, nullptr);
+    Undo undo1 = {sub_14060eef0, (char*)&self->clientMemOpMessageEvent};  // src: GUESS (medium) rollback guard
+    *(HANDLE*)&self->messageAvailEvent = CreateEventA(nullptr, 0, 0, nullptr);
+    Undo undo2 = {sub_14060eef0, (char*)&self->messageAvailEvent};  // src: GUESS (medium) rollback guard
 
     // SocketThread at +0x18: BSThread base, vtable, socket member +0x70, +0x88, array +0x90
-    BSThread_ctor(&self->unk18);  // BSThread::BSThread  // src: GUESS (low)
-    self->unk18 = vtbl_141b51730;
-    Undo undo3 = {BSThread_dtor_96570, (char*)&self->unk18};  // src: GUESS (medium) rollback guard
-    BSSocketServer_ctor((char*)&self->unk70);  // BSSocketServer::BSSocketServer  // src: GUESS (low)
-    self->unk88 = 0;
-    BSFixedString_ctor_b1040((void**)&self->unk90, &g_strNA);  // src: GUESS (low)
-    Undo undo4 = {BSFixedString_Release, (char*)&self->unk90};  // src: GUESS (medium) rollback guard
+    BSThread_ctor(&self->threadSocket);  // BSThread::BSThread  // src: GUESS (low)
+    self->threadSocket = vtbl_141b51730;
+    Undo undo3 = {BSThread_dtor_96570, (char*)&self->threadSocket};  // src: GUESS (medium) rollback guard
+    BSSocketServer_ctor((char*)&self->socket);  // BSSocketServer::BSSocketServer  // src: GUESS (low)
+    (*(unsigned long long*)&self->socketSendLock) = 0;
+    BSFixedString_ctor_b1040((void**)&self->versionString, &g_strNA);  // src: GUESS (low)
+    Undo undo4 = {BSFixedString_Release, (char*)&self->versionString};  // src: GUESS (medium) rollback guard
 
     // MemOpsThread at +0x98: BSThread base + vtable
-    BSThread_ctor(&self->unk98);  // BSThread::BSThread  // src: GUESS (low)
-    self->unk98 = vtbl_141b51750;
+    BSThread_ctor(&self->threadMemOps);  // BSThread::BSThread  // src: GUESS (low)
+    self->threadMemOps = vtbl_141b51750;
     undo4.p = nullptr;
     undo3.p = nullptr;
     undo2.p = nullptr;
@@ -1300,7 +1230,7 @@ void* BSSystemMonitor::Construct_1415940b0() {
 
     ((Struct_1415940b0_self_2*)self)->unk90110 = 0;
     ((Struct_1415940b0_self_2*)self)->unk90118 = 0;
-    self->unk68 = self;
+    self->threadSocketMonitor = self;
     self->unkE8 = self;
     return self;  // src: GUESS (low)
 }

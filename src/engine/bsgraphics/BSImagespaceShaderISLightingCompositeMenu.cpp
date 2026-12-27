@@ -3,18 +3,8 @@
 #include "types/BSImagespaceShader.h"
 #include "types/BSImagespaceShaderISLightingCompositeMenu.h"
 #include "global_names.h"  // global names
+#include "types/_nested.h"
 
-namespace {
-// Struct_1414fe2d0_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1414fe2d0_arr {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
-    unsigned char _pad_C[0x4];
-    unsigned int unk10;  // 10
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_1414fe2d0_arr) == 0x18, "Struct_1414fe2d0_arr layout");
-}
 struct PtrArr16;
 struct IAllocatorFunctor;
 extern "C" char vtbl_141b3aa48[];
@@ -57,7 +47,7 @@ extern "C" char str_141b3a8c8[];
 // texture name slots appended to the arrays at +0x150 / +0x168, finally sub_141565200.
 BSImagespaceShaderISLightingCompositeMenu* BSImagespaceShaderISLightingCompositeMenu::Construct() {
     SKD_FN(1414fe2d0);
-    Struct_1414fe2d0_arr* arr = (Struct_1414fe2d0_arr*)&this->psConstantNames;  // src: GUESS (low) parameter array slot
+    clib::BSTArray<void>* arr = (clib::BSTArray<void>*)&this->psConstantNames;  // src: GUESS (low) parameter array slot
     this->Ctor(str_ISLightingCompositeMenu);
     (*(void**)(this)) = vtbl_141b3aa48;
     (*(void**)&static_cast<NiBoneMatrixSetterI&>(*this)) = vtbl_141b3aac8;
@@ -66,75 +56,75 @@ BSImagespaceShaderISLightingCompositeMenu* BSImagespaceShaderISLightingComposite
     NiTArray_SetSize(&this->effectTextures, 9);
     this->name = str_BSImagespaceShaderISLightingCompositeMenu;
     this->originalShaderName = str_ISLigthingComposite;
-    arr = (Struct_1414fe2d0_arr*)&this->psConstantNames;
+    arr = (clib::BSTArray<void>*)&this->psConstantNames;
     {
         Functor f(((char*)arr));  // src: GUESS (low) grow functor
-        unsigned cnt = arr->unk08;  // src: GUESS (medium) current count
-        unsigned req = arr->unk10 + 2;  // src: GUESS (medium) required capacity
+        unsigned cnt = arr->capacity;  // src: GUESS (medium) current count
+        unsigned req = arr->size + 2;  // src: GUESS (medium) required capacity
         if (cnt > req)
             req = cnt;
-        BSTArrayBase_SetAllocSize(&arr->unk10, &f, arr->unk08, req, 8);
+        BSTArrayBase_SetAllocSize(&arr->size, &f, arr->capacity, req, 8);
     }
     {
         Functor f(((char*)arr));  // src: GUESS (low) grow functor
-        unsigned idx = BSTArrayBase_AddUninitialized(&arr->unk10, &f, arr->unk08, 8);  // src: GUESS (medium) new slot index
+        unsigned idx = BSTArrayBase_AddUninitialized(&arr->size, &f, arr->capacity, 8);  // src: GUESS (medium) new slot index
         if (idx != 0xFFFFFFFFu)
-            ((char**)arr->unk00)[idx] = str_FogParam;
+            ((char**)arr->data)[idx] = str_FogParam;
     }
     {
         Functor f(((char*)arr));  // src: GUESS (low) grow functor
-        unsigned idx = BSTArrayBase_AddUninitialized(&arr->unk10, &f, arr->unk08, 8);  // src: GUESS (medium) new slot index
+        unsigned idx = BSTArrayBase_AddUninitialized(&arr->size, &f, arr->capacity, 8);  // src: GUESS (medium) new slot index
         if (idx != 0xFFFFFFFFu)
-            ((char**)arr->unk00)[idx] = str_FogNearColor;
+            ((char**)arr->data)[idx] = str_FogNearColor;
     }
-    arr = (Struct_1414fe2d0_arr*)&this->samplerNames;
+    arr = (clib::BSTArray<void>*)&this->samplerNames;
     {
         Functor f(((char*)arr));  // src: GUESS (low) grow functor
-        unsigned idx = BSTArrayBase_AddUninitialized(&arr->unk10, &f, arr->unk08, 8);  // src: GUESS (medium) new slot index
+        unsigned idx = BSTArrayBase_AddUninitialized(&arr->size, &f, arr->capacity, 8);  // src: GUESS (medium) new slot index
         if (idx != 0xFFFFFFFFu)
-            ((char**)arr->unk00)[idx] = str_Albedo;
-    }
-    {
-        Functor f(((char*)arr));  // src: GUESS (low) grow functor
-        unsigned idx = BSTArrayBase_AddUninitialized(&arr->unk10, &f, arr->unk08, 8);  // src: GUESS (medium) new slot index
-        if (idx != 0xFFFFFFFFu)
-            ((char**)arr->unk00)[idx] = str_Diffuse;
+            ((char**)arr->data)[idx] = str_Albedo;
     }
     {
         Functor f(((char*)arr));  // src: GUESS (low) grow functor
-        unsigned idx = BSTArrayBase_AddUninitialized(&arr->unk10, &f, arr->unk08, 8);  // src: GUESS (medium) new slot index
+        unsigned idx = BSTArrayBase_AddUninitialized(&arr->size, &f, arr->capacity, 8);  // src: GUESS (medium) new slot index
         if (idx != 0xFFFFFFFFu)
-            ((char**)arr->unk00)[idx] = str_Specular;
+            ((char**)arr->data)[idx] = str_Diffuse;
     }
     {
         Functor f(((char*)arr));  // src: GUESS (low) grow functor
-        unsigned idx = BSTArrayBase_AddUninitialized(&arr->unk10, &f, arr->unk08, 8);  // src: GUESS (medium) new slot index
+        unsigned idx = BSTArrayBase_AddUninitialized(&arr->size, &f, arr->capacity, 8);  // src: GUESS (medium) new slot index
         if (idx != 0xFFFFFFFFu)
-            ((char**)arr->unk00)[idx] = str_SAO;
+            ((char**)arr->data)[idx] = str_Specular;
     }
     {
         Functor f(((char*)arr));  // src: GUESS (low) grow functor
-        unsigned idx = BSTArrayBase_AddUninitialized(&arr->unk10, &f, arr->unk08, 8);  // src: GUESS (medium) new slot index
+        unsigned idx = BSTArrayBase_AddUninitialized(&arr->size, &f, arr->capacity, 8);  // src: GUESS (medium) new slot index
         if (idx != 0xFFFFFFFFu)
-            ((char**)arr->unk00)[idx] = str_Fog;
+            ((char**)arr->data)[idx] = str_SAO;
     }
     {
         Functor f(((char*)arr));  // src: GUESS (low) grow functor
-        unsigned idx = BSTArrayBase_AddUninitialized(&arr->unk10, &f, arr->unk08, 8);  // src: GUESS (medium) new slot index
+        unsigned idx = BSTArrayBase_AddUninitialized(&arr->size, &f, arr->capacity, 8);  // src: GUESS (medium) new slot index
         if (idx != 0xFFFFFFFFu)
-            ((char**)arr->unk00)[idx] = str_DirDiffuse;
+            ((char**)arr->data)[idx] = str_Fog;
     }
     {
         Functor f(((char*)arr));  // src: GUESS (low) grow functor
-        unsigned idx = BSTArrayBase_AddUninitialized(&arr->unk10, &f, arr->unk08, 8);  // src: GUESS (medium) new slot index
+        unsigned idx = BSTArrayBase_AddUninitialized(&arr->size, &f, arr->capacity, 8);  // src: GUESS (medium) new slot index
         if (idx != 0xFFFFFFFFu)
-            ((char**)arr->unk00)[idx] = str_DirSpecular;
+            ((char**)arr->data)[idx] = str_DirDiffuse;
     }
     {
         Functor f(((char*)arr));  // src: GUESS (low) grow functor
-        unsigned idx = BSTArrayBase_AddUninitialized(&arr->unk10, &f, arr->unk08, 8);  // src: GUESS (medium) new slot index
+        unsigned idx = BSTArrayBase_AddUninitialized(&arr->size, &f, arr->capacity, 8);  // src: GUESS (medium) new slot index
         if (idx != 0xFFFFFFFFu)
-            ((char**)arr->unk00)[idx] = str_ShadowMask;
+            ((char**)arr->data)[idx] = str_DirSpecular;
+    }
+    {
+        Functor f(((char*)arr));  // src: GUESS (low) grow functor
+        unsigned idx = BSTArrayBase_AddUninitialized(&arr->size, &f, arr->capacity, 8);  // src: GUESS (medium) new slot index
+        if (idx != 0xFFFFFFFFu)
+            ((char**)arr->data)[idx] = str_ShadowMask;
     }
     *(unsigned short*)&this->skipsGeometrySetup = 0x1;  // 1A0 is a bool in the header; the 16-bit store is kept as written; src: GUESS (confidence: medium) (read off the code: member BSImagespaceShaderISLightingCompositeMenu (member skipsGeometrySetup))
     this->BSImagespaceShader::LoadShaders();

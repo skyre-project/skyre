@@ -1,6 +1,7 @@
 // name: CombatRecord::CombatRecord  // src: GUESS (confidence: low) (copy-constructor shape: copies scalar fields from src, then rebuilds an 8-byte-element array table; )
 #include <windows.h>
 #include "global_names.h"  // global names
+#include "types/_nested.h"
 
 namespace {
 // Struct_1408eed80_srcEntry: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -9,17 +10,6 @@ struct Struct_1408eed80_srcEntry {
     unsigned int unk04;  // 04
 };
 static_assert(sizeof(Struct_1408eed80_srcEntry) == 0x8, "Struct_1408eed80_srcEntry layout");
-}
-
-namespace {
-// Struct_1408eed80_table: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408eed80_table {
-    char* unk00;                        // 00
-    unsigned int unk08;                 // 08
-    unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1408eed80_table) == 0x18, "Struct_1408eed80_table layout");
 }
 
 namespace {
@@ -82,13 +72,13 @@ extern "C" char* sub_1408eed80(Struct_1408eed80_dst* dst /* src: GUESS (high) */
     dst->unk18 = src->unk18;
     dst->unk20 = src->unk20;
     *(double*)&dst->unk24 = (*(double*)&src->unk24);
-    Struct_1408eed80_table* table = (Struct_1408eed80_table*)&dst->unk30;  // src: GUESS (medium) (sub-object at +0x30)
+    clib::BSTArray<void>* table = (clib::BSTArray<void>*)&dst->unk30;  // src: GUESS (medium) (sub-object at +0x30)
     BSTArrayHeapAllocator_ctor(table);
-    BSTArrayBase_ctor(&table->unk10);
+    BSTArrayBase_ctor(&table->size);
     void* allocCtx[2];  // src: GUESS (medium) (allocator context for the element table)
     allocCtx[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     allocCtx[1] = table;
-    BSTArrayBase_InitialReserve(&table->unk10, &allocCtx, src->unk40, 8);
+    BSTArrayBase_InitialReserve(&table->size, &allocCtx, src->unk40, 8);
     allocCtx[0] = BSTArrayBase_IAllocatorFunctor_vftable;
     unsigned count = src->unk40;  // src: GUESS (medium) (element count)
     if (count) {
@@ -99,11 +89,11 @@ extern "C" char* sub_1408eed80(Struct_1408eed80_dst* dst /* src: GUESS (high) */
             slotCtx[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
             slotCtx[1] = table;
             // Reserves one slot in the table (known as BSTArrayBase::ReserveSlot).
-            unsigned slot = BSTArrayBase_AddUninitialized(&table->unk10, &slotCtx,  // src: GUESS (low)
-                                                          table->unk08, 8);  // src: GUESS (medium) (slot index)
+            unsigned slot = BSTArrayBase_AddUninitialized(&table->size, &slotCtx,  // src: GUESS (low)
+                                                          table->capacity, 8);  // src: GUESS (medium) (slot index)
             slotCtx[0] = BSTArrayBase_IAllocatorFunctor_vftable;
             if (slot != 0xFFFFFFFF) {
-                char* data = table->unk00;  // src: GUESS (medium) (element storage)
+                char* data = (*(char**)&table->data);  // src: GUESS (medium) (element storage)
                 *(unsigned*)(data + 8 * (unsigned long long)slot) = *(unsigned*)srcEntry;
                 *(unsigned*)(data + 8 * (unsigned long long)slot + 4) = srcEntry->unk04;
             }

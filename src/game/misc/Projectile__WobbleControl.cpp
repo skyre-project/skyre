@@ -26,17 +26,6 @@ struct Struct_1407f72c0_record {
 };
 static_assert(sizeof(Struct_1407f72c0_record) == 0x6C, "Struct_1407f72c0_record layout");
 }
-namespace {
-// Struct_1407f72c0_out: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1407f72c0_out {
-    unsigned char _pad_0[0x10];
-    unsigned char unk10[0x10];          // 10  src: SHAPE (embedded object: address only)
-    unsigned int unk20;                 // 20
-    unsigned char unk24[0x4];           // 24  src: SHAPE (embedded object: address only)
-    unsigned int projectileHandle;      // 28  // src: FO4_PDB (confidence: medium) (Projectile::WobbleControl::hProjectile)
-};
-static_assert(sizeof(Struct_1407f72c0_out) == 0x2C, "Struct_1407f72c0_out layout");
-}
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_d03f0(void* h, void* out);
 // 1405d03f0
 namespace {
@@ -75,8 +64,6 @@ struct Struct_1407f7360_transform {
 };
 static_assert(sizeof(Struct_1407f7360_transform) == 0x6C, "Struct_1407f7360_transform layout");
 }
-namespace {
-}
 extern "C" float* NiMatrix3_times(const void* A, void* out, const void* B);
 extern "C" float crt_sinf(float);
 extern "C" __m128 sincosf_a8050(float);
@@ -107,17 +94,14 @@ struct RefRel {
 };
 }
 // sub_1407f7530: computes float attenuation from a1+0x28 and a2; returns (v5 > 0), writes *a3.
-namespace {
-}
-
 // sub_1407f72c0  name: Projectile::WobbleControl::WobbleControl  // src: FO4_PDB (??0WobbleControl@Projectile@@QEAA@PEAV1@@Z, best candidate within its source file (tools: small pool), confidence: medium: score 8.1, 3.1 above the next one)
 // sub_1407f72c0: copies the 0x48/0x58/0x68 record of a handle's virtual result into a1 and releases the handle ref.
 char* Projectile__WobbleControl::WobbleControl(unsigned* key /* src: GUESS (medium) */) {
     SKD_FN(1407f72c0);
-    Struct_1407f72c0_out* out /* src: GUESS (medium) */ = (Struct_1407f72c0_out*)this;
-    unsigned* handle = (unsigned*)&out->unk24;  // src: GUESS (medium) handle slot inside the output record
+    Projectile__WobbleControl* out /* src: GUESS (medium) */ = (Projectile__WobbleControl*)this;
+    unsigned* handle = (unsigned*)&out->projectileHandle;  // src: GUESS (medium) handle slot inside the output record
     *handle = *key;
-    out->projectileHandle = 0;
+    (*(unsigned int*)&out->elapsedTime) = 0;
     char* refHolder = 0;  // src: GUESS (medium) receives the ref returned by sub_1405d03f0
     BSPointerHandleManagerInterface_GetSmartPointer_d03f0(handle, &refHolder);
     RefGuard guard;  // src: GUESS (medium) releases refHolder on scope exit

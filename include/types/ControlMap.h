@@ -33,7 +33,10 @@ struct ControlMap {
     uint8_t pad123;                           // 123  std::uint8_t
     uint32_t storedControls;                  // 124  // src: GUESS (confidence: high) (Takes the same mask bits as 0x120 unless it is 0x80000000, its empty value) (old: gamePadMapType)
     uint8_t byTextEntryCount;                 // 128  std::uint8_t  // src: FO4_PDB (confidence: high) ControlMap::byTextEntryCount (SetTextEntryMode counts it up and down, never below zero, in both games)
-    unsigned char _pad_129[0x7];
+    unsigned char _pad_129[0x1];
+    char unk12A;                        // 12A
+    unsigned char _pad_12B[0x1];
+    unsigned int unk12C;                // 12C
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void PushInputContext(int aeNewActiveContext /* name src: FO4_PDB */); // sub_140cef8a0

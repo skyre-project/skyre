@@ -95,17 +95,6 @@ struct Struct_1407b91d0_objA {
 };
 static_assert(sizeof(Struct_1407b91d0_objA) == 0x208, "Struct_1407b91d0_objA layout");
 }
-namespace {
-// Struct_1407b91d0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1407b91d0_self {
-    unsigned char _pad_0[0xE8];
-    unsigned char unkE8[0x4];           // E8  src: SHAPE (embedded object: address only)
-    unsigned int unkEC;                 // EC
-    unsigned char _pad_F0[0x4];
-    float unkF4;  // F4
-};
-static_assert(sizeof(Struct_1407b91d0_self) == 0xF8, "Struct_1407b91d0_self layout");
-}
 extern "C" char DAT_143275608[];
 namespace {
 struct Rel {
@@ -258,19 +247,19 @@ void DialoguePackage::SetSceneGenerated(char flag /* src: GUESS (medium) */) {
 // sub_1407b91d0: conditional float decrement on this+0xF4 gated by two handle checks; returns true when the gate fails.
 bool DialoguePackage::Update() {
     SKD_FN(1407b91d0);
-    Struct_1407b91d0_self* self /* src: GUESS (medium) */ = (Struct_1407b91d0_self*)this;
+    DialoguePackage* self /* src: GUESS (medium) */ = (DialoguePackage*)this;
     bool failed = false;  // src: GUESS (high)
     Rel handleA_ref;  // src: GUESS (low)
     handleA_ref.p = 0;
-    ((bool (*)(void* handle, void* out))sub_14018ff80)(&self->unkE8, &handleA_ref.p);  // src: GUESS (low)
+    ((bool (*)(void* handle, void* out))sub_14018ff80)(&self->actorHandle, &handleA_ref.p);  // src: GUESS (low)
     Rel handleB_ref;  // src: GUESS (low)
     handleB_ref.p = 0;
-    ((bool (*)(void* handle, void* out))sub_14018ff80)(&self->unkEC, &handleB_ref.p);  // src: GUESS (low)
+    ((bool (*)(void* handle, void* out))sub_14018ff80)(&self->targetActorHandle, &handleB_ref.p);  // src: GUESS (low)
     Struct_1407b91d0_objA* objB = (Struct_1407b91d0_objA*)handleB_ref.p;  // src: GUESS (medium)
     Struct_1407b91d0_objA* objA = (Struct_1407b91d0_objA*)handleA_ref.p;  // src: GUESS (medium)
-    if (objA && objB && ((objA->unk204 >> 4) & 1) && ((objB->unk204 >> 4) & 1) && (self->unkF4 >= 0.0f || (vcall((char*)objA) != 0 && vcall((char*)objB) == vcall((char*)objA))) && (!vcall((char*)objA) || !vcall((char*)objB))) {
+    if (objA && objB && ((objA->unk204 >> 4) & 1) && ((objB->unk204 >> 4) & 1) && ((*(float*)&self->eventWaitTimer) >= 0.0f || (vcall((char*)objA) != 0 && vcall((char*)objB) == vcall((char*)objA))) && (!vcall((char*)objA) || !vcall((char*)objB))) {
         // Gate passed: decrement the float at +0xF4 by the global constant.
-        self->unkF4 = self->unkF4 - *(float*)appTimer_2;
+        (*(float*)&self->eventWaitTimer) = (*(float*)&self->eventWaitTimer) - *(float*)appTimer_2;
     } else {
         failed = true;
     }

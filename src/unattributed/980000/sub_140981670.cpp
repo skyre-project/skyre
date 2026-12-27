@@ -11,36 +11,6 @@
 #include <string.h>
 #include "skd_ints.h"
 namespace {
-// Struct_140981670_rows: the fields this code uses; src: SHAPE (class not known)
-struct Struct_140981670_rows {
-    unsigned char _pad_0[0x2C];
-    float unk2C;  // 2C
-    unsigned char _pad_30[0x18];
-    float unk48;  // 48
-    unsigned char _pad_4C[0x4];
-    float unk50;                        // 50
-    float unk54;                        // 54
-    float unk58;                        // 58
-};
-}
-
-namespace {
-// Struct_140981670_self_d: the fields this code uses; src: SHAPE (6 accesses, class not known)
-struct Struct_140981670_self_d {
-    unsigned char _pad_0[0x24];
-    float unk24;  // 24
-    unsigned char _pad_28[0x4];
-    float unk2C;  // 2C
-    unsigned char _pad_30[0x18];
-    float unk48;  // 48
-    unsigned char _pad_4C[0x4];
-    float unk50;                        // 50
-    float unk54;                        // 54
-    float unk58;                        // 58
-};
-}
-
-namespace {
 // Struct_140981670_unk5C_b: the fields this code uses; src: SHAPE (6 accesses, class not known)
 struct Struct_140981670_unk5C_b {
     unsigned char _pad_0[0x4];
@@ -62,45 +32,6 @@ struct Struct_140981670_unk5C {
     float unk24;                        // 24
     float unk28;                        // 28
     float unk2C;                        // 2C
-};
-}
-
-namespace {
-// Struct_140981670_self_c: the fields this code uses; src: SHAPE (9 accesses, class not known)
-struct Struct_140981670_self_c {
-    unsigned char _pad_0[0x24];
-    float unk24;  // 24
-    unsigned char _pad_28[0x4];
-    float unk2C;  // 2C
-    unsigned char _pad_30[0x8];
-    float unk38;  // 38
-    unsigned char _pad_3C[0xC];
-    float unk48;  // 48
-    unsigned char _pad_4C[0x4];
-    float unk50;                        // 50
-    float unk54;                        // 54
-    float unk58;                        // 58
-};
-}
-
-namespace {
-// Struct_140981670_a0: the fields this code uses; src: SHAPE (20 accesses, class not known)
-struct Struct_140981670_a0 {
-    unsigned char _pad_0[0x24];
-    float unk24;  // 24
-    unsigned char _pad_28[0x4];
-    float unk2C;                        // 2C
-    float unk30;                        // 30
-    unsigned char _pad_34[0x4];
-    float unk38;                        // 38
-    float unk3C;                        // 3C
-    float unk40;                        // 40
-    float unk44;                        // 44
-    float unk48;                        // 48
-    float unk4C;                        // 4C
-    float unk50;                        // 50
-    float unk54;                        // 54
-    float unk58;                        // 58
 };
 }
 
@@ -204,37 +135,37 @@ extern "C" _A0xd9af04ff__StatsStarSelector* sub_140981670(Struct_140981670_self*
     ((Struct_140981670_self_b*)self)->unk99 = a9;
     self->unk90 = nullptr;
     ((Struct_140981670_self_b*)self)->unk98 = 0;
-    ((Struct_140981670_self_c*)self)->unk24 = hi;
+    ((_A0xd9af04ff__StatsStarSelector*)self)->directionY = hi;
     *(float*)&self->unk28 = lo;
     *(unsigned int*)&self->unk20 = 0;
-    float y = ((Struct_140981670_self_d*)self)->unk24;  // src: GUESS (medium)
+    float y = ((_A0xd9af04ff__StatsStarSelector*)self)->directionY;  // src: GUESS (medium)
     float x = *(float*)&self->unk28;  // src: GUESS (medium)
     float d0 = hi * ((Struct_140981670_unk5C_b*)self->unk5C)->unk04 + lo * ((Struct_140981670_unk5C_b*)self->unk5C)->unk08;  // src: GUESS (medium)
     float d2 = x * ((Struct_140981670_unk5C_b*)self->unk5C)->unk20 + y * ((Struct_140981670_unk5C_b*)self->unk5C)->unk1C;  // src: GUESS (medium)
     float d1 = x * ((Struct_140981670_unk5C_b*)self->unk5C)->unk14 + y * ((clib::NiMatrix3*)self->unk5C)->entry[1][1];  // src: GUESS (medium)
     *(float*)&self->unk20 = d0;
     *(float*)&self->unk28 = d2;
-    ((Struct_140981670_self_c*)self)->unk24 = d1;
+    ((_A0xd9af04ff__StatsStarSelector*)self)->directionY = d1;
     NiPoint3_Unitize((NiPoint3*)&self->unk20);
 
-    ((Struct_140981670_self_c*)self)->unk38 = axis[1] * axis[1] + axis[2] * axis[2];
-    ((Struct_140981670_a0*)self)->unk40 = -(axis[0] * axis[2]);
-    ((Struct_140981670_a0*)self)->unk3C = -(axis[0] * axis[1]);
+    ((_A0xd9af04ff__StatsStarSelector*)self)->unk38 = axis[1] * axis[1] + axis[2] * axis[2];
+    ((_A0xd9af04ff__StatsStarSelector*)self)->unk40 = -(axis[0] * axis[2]);
+    ((_A0xd9af04ff__StatsStarSelector*)self)->unk3C = -(axis[0] * axis[1]);
     float b2 = axis[2], b0 = axis[0], b1 = axis[1];  // src: GUESS (medium)
-    ((Struct_140981670_a0*)self)->unk44 = -(b0 * b1);
-    ((Struct_140981670_a0*)self)->unk4C = -(b1 * b2);
-    ((Struct_140981670_rows*)self)->unk48 = b0 * b0 + b2 * b2;
+    ((_A0xd9af04ff__StatsStarSelector*)self)->unk44 = -(b0 * b1);
+    ((_A0xd9af04ff__StatsStarSelector*)self)->unk4C = -(b1 * b2);
+    ((_A0xd9af04ff__StatsStarSelector*)self)->unk48 = b0 * b0 + b2 * b2;
     float c0 = axis[0], c1 = axis[1];  // src: GUESS (medium)
     float m50 = -(c0 * axis[2]);  // src: GUESS (medium)
-    ((Struct_140981670_rows*)self)->unk50 = m50;
+    ((_A0xd9af04ff__StatsStarSelector*)self)->unk50 = m50;
     float m54 = -(c1 * axis[2]);  // src: GUESS (medium)
-    ((Struct_140981670_rows*)self)->unk54 = m54;
+    ((_A0xd9af04ff__StatsStarSelector*)self)->unk54 = m54;
     float m58 = c0 * c0 + c1 * c1;  // src: GUESS (medium)
-    ((Struct_140981670_rows*)self)->unk58 = m58;
+    ((_A0xd9af04ff__StatsStarSelector*)self)->unk58 = m58;
     char* s = (char*)star->unk00;  // src: GUESS (medium)
     float p1 = pos[1], p0 = pos[0], p2 = pos[2];  // src: GUESS (medium)
-    ((Struct_140981670_rows*)self)->unk2C = (p1 * ((Struct_140981670_a0*)self)->unk3C + p0 * ((Struct_140981670_a0*)self)->unk38) + p2 * ((Struct_140981670_a0*)self)->unk40;
-    ((Struct_140981670_a0*)self)->unk30 = (p0 * ((Struct_140981670_a0*)self)->unk44 + p1 * ((Struct_140981670_a0*)self)->unk48) + p2 * ((Struct_140981670_a0*)self)->unk4C;
+    ((_A0xd9af04ff__StatsStarSelector*)self)->origin.x = (p1 * ((_A0xd9af04ff__StatsStarSelector*)self)->unk3C + p0 * ((_A0xd9af04ff__StatsStarSelector*)self)->unk38) + p2 * ((_A0xd9af04ff__StatsStarSelector*)self)->unk40;
+    ((_A0xd9af04ff__StatsStarSelector*)self)->origin.y = (p0 * ((_A0xd9af04ff__StatsStarSelector*)self)->unk44 + p1 * ((_A0xd9af04ff__StatsStarSelector*)self)->unk48) + p2 * ((_A0xd9af04ff__StatsStarSelector*)self)->unk4C;
     *(float*)&self->unk34 = (p0 * m50 + p1 * m54) + p2 * m58;
     if (s && _InterlockedExchangeAdd((volatile long*)&((Struct_140981670_s_b*)s)->unk20[0], -1) == 1)
         ((PolymorphicObject*)s)->DeletingDtor(1);

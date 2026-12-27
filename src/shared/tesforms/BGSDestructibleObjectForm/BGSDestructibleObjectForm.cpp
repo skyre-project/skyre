@@ -62,18 +62,6 @@ struct Struct_1401d2dc0_subObj {
 static_assert(sizeof(Struct_1401d2dc0_subObj) == 0x10, "Struct_1401d2dc0_subObj layout");
 }
 
-namespace {
-// Struct_1401d2af0_data: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1401d2af0_data {
-    unsigned char _pad_0[0x4];
-    char unk04;                         // 04
-    char unk05;                         // 05
-    unsigned char _pad_6[0x2];
-    void* unk08;  // 08
-};
-static_assert(sizeof(Struct_1401d2af0_data) == 0x10, "Struct_1401d2af0_data layout");
-}
-
 // Opaque_1401d2af0_ptrArray: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1401d2af0_ptrArray;
 
@@ -378,7 +366,7 @@ void BGSDestructibleObjectForm::CopyComponent(BaseFormComponent* rhs) {
         Opaque_1401d2af0_ptrArray* ptrArray = (Opaque_1401d2af0_ptrArray*)table->stagesArray;  // src: GUESS (medium)
         mm_ensure();
         MemoryManager_Instance_cbuffer.Deallocate(ptrArray, 0);
-        ((Struct_1401d2af0_data*)this->data)->unk08 = 0;
+        ((DestructibleObjectData*)this->data)->stagesArray = 0;
     } else {
         mm_ensure();
         Struct_1401d5ac0* newTable = (Struct_1401d5ac0*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);  // src: GUESS (medium)
@@ -393,13 +381,13 @@ void BGSDestructibleObjectForm::CopyComponent(BaseFormComponent* rhs) {
             this->data = nullptr;
         }
     }
-    ((Struct_1401d2af0_data*)this->data)->unk05 = srcTable->unk05;
+    (*(char*)&((DestructibleObjectData*)this->data)->flags) = srcTable->unk05;
     *(int*)this->data = srcTable->unk00;
-    ((Struct_1401d2af0_data*)this->data)->unk04 = srcTable->unk04;
+    (*(char*)&((DestructibleObjectData*)this->data)->numStages) = srcTable->unk04;
     DestructibleObjectData* t = this->data;
     if (!t->numStages)
         return;
-    ((Struct_1401d2af0_data*)this->data)->unk08 = BGSDestructibleObjectForm_AllocateStages(this, ((Struct_1401d2af0_data*)this->data)->unk04);
+    ((DestructibleObjectData*)this->data)->stagesArray = BGSDestructibleObjectForm_AllocateStages(this, (*(char*)&((DestructibleObjectData*)this->data)->numStages));
     unsigned stageIdx = 0;  // src: GUESS (medium)
     DestructibleObjectData* dstTable = this->data;  // src: GUESS (medium)
     if (!dstTable->numStages)

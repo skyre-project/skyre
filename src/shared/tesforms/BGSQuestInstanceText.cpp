@@ -164,18 +164,6 @@ __forceinline void call_f30(void* p /* src: GUESS (low) */) { BSTArrayHeapAlloca
 struct BGSSaveGameBuffer;
 struct TESForm;
 namespace {
-// Struct_140398f10_record_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140398f10_record_2 {
-    unsigned char _pad_0[0x20];
-    unsigned char unk20[0x18];          // 20  src: SHAPE (embedded object: address only)
-    unsigned char unk38[0x2];           // 38  src: SHAPE (embedded object: address only)
-    unsigned char unk3A[0x6];           // 3A  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140398f10_record_2) == 0x40, "Struct_140398f10_record_2 layout");
-}
-namespace {
-}
-namespace {
 // Struct_140398f10_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140398f10_entry {
     unsigned char _pad_0[0x4];
@@ -312,11 +300,7 @@ struct Struct_140399a90_entry {
 };
 static_assert(sizeof(Struct_140399a90_entry) == 0x10, "Struct_140399a90_entry layout");
 }
-namespace {
-}
 extern "C" unsigned long long BGSQuestInstanceText_AddAlias(void* a1, BGSBaseAlias* a2, TESQuest* a3);  // 140399680
-namespace {
-}
 // Opaque_140399b70_aux: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140399b70_aux;
 extern "C" unsigned int DAT_14369a278;
@@ -470,7 +454,7 @@ void BGSQuestInstanceText::SaveGame(BGSSaveGameBuffer* saveBuf /* src: GUESS (me
             entryOff += 8;
         } while (--remaining);
     }
-    char* secSlot = (char*)((Struct_140398f10_record_2*)this)->unk20;  // src: GUESS (medium)
+    char* secSlot = (char*)&((BGSQuestInstanceText*)this)->valueDatas;  // src: GUESS (medium)
     unsigned trailCount;  // src: GUESS (medium)
     if (secSlot == 0)
         trailCount = 0;
@@ -487,8 +471,8 @@ void BGSQuestInstanceText::SaveGame(BGSSaveGameBuffer* saveBuf /* src: GUESS (me
             entryOff += 0x10;
         } while (--remaining);
     }
-    put((char*)saveBuf, ((Struct_140398f10_record_2*)this)->unk38, 2);
-    put((char*)saveBuf, ((Struct_140398f10_record_2*)this)->unk3A, 1);
+    put((char*)saveBuf, ((unsigned char*)&((BGSQuestInstanceText*)this)->journalStage), 2);
+    put((char*)saveBuf, ((unsigned char*)&((BGSQuestInstanceText*)this)->unk3A), 1);
 }
 
 // sub_140399070  name: BGSQuestInstanceText::LoadGame  // src: LE_MAP (?LoadGame@BGSQuestInstanceText@@QAEXPAVBGSLoadFormBuffer@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)

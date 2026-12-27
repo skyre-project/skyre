@@ -3,28 +3,8 @@
 #include "types/BSImagespaceShader.h"
 #include "types/BSImagespaceShaderRadialBlurMedium.h"
 #include "global_names.h"  // global names
+#include "types/_nested.h"
 
-namespace {
-// Struct_1415048d0_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1415048d0_arr {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
-    unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1415048d0_arr) == 0x18, "Struct_1415048d0_arr layout");
-}
-
-namespace {
-// Struct_1415048d0_arr2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1415048d0_arr2 {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
-    unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1415048d0_arr2) == 0x18, "Struct_1415048d0_arr2 layout");
-}
 struct PtrArr16;
 struct IAllocatorFunctor;
 extern "C" char vtbl_141b37088[];
@@ -64,33 +44,33 @@ BSImagespaceShaderRadialBlurMedium* BSImagespaceShaderRadialBlurMedium::Construc
     this->name = str_BSImagespaceShaderRadialBlurMedium;
     this->originalShaderName = str_ISRadialBlur;
 
-    Struct_1415048d0_arr* arr = (Struct_1415048d0_arr*)&this->psConstantNames;  // src: GUESS (medium) (param/center array slot)
+    clib::BSTArray<void>* arr = (clib::BSTArray<void>*)&this->psConstantNames;  // src: GUESS (medium) (param/center array slot)
     unsigned cnt = this->psConstantNames.capacity;  // src: GUESS (medium) (current count)
     unsigned req = this->psConstantNames.size + 2;  // src: GUESS (medium) (required count, +2 slack)
     {
         Functor f(((char*)arr));  // src: GUESS (medium) (allocator functor over arr)
         if (cnt > req)
             req = cnt;
-        BSTArrayBase_SetAllocSize(&arr->unk10, &f, arr->unk08, req, 8);
+        BSTArrayBase_SetAllocSize(&arr->size, &f, arr->capacity, req, 8);
     }
     {
         Functor f(((char*)arr));  // src: GUESS (medium) (allocator functor over arr)
-        unsigned idx = BSTArrayBase_AddUninitialized(&arr->unk10, &f, arr->unk08, 8);  // src: GUESS (medium) (slot index)
+        unsigned idx = BSTArrayBase_AddUninitialized(&arr->size, &f, arr->capacity, 8);  // src: GUESS (medium) (slot index)
         if (idx != 0xFFFFFFFFu)
-            ((char**)arr->unk00)[idx] = str_Params;
+            ((char**)arr->data)[idx] = str_Params;
     }
     {
         Functor f(((char*)arr));  // src: GUESS (medium) (allocator functor over arr)
-        unsigned idx = BSTArrayBase_AddUninitialized(&arr->unk10, &f, arr->unk08, 8);  // src: GUESS (medium) (slot index)
+        unsigned idx = BSTArrayBase_AddUninitialized(&arr->size, &f, arr->capacity, 8);  // src: GUESS (medium) (slot index)
         if (idx != 0xFFFFFFFFu)
-            ((char**)arr->unk00)[idx] = str_Center;
+            ((char**)arr->data)[idx] = str_Center;
     }
     {
-        Struct_1415048d0_arr2* arr2 = (Struct_1415048d0_arr2*)&this->samplerNames;  // src: GUESS (medium) (second array slot)
+        clib::BSTArray<void>* arr2 = (clib::BSTArray<void>*)&this->samplerNames;  // src: GUESS (medium) (second array slot)
         Functor f(((char*)arr2));  // src: GUESS (medium) (allocator functor over arr2)
-        unsigned idx = BSTArrayBase_AddUninitialized(&arr2->unk10, &f, arr2->unk08, 8);  // src: GUESS (medium) (slot index)
+        unsigned idx = BSTArrayBase_AddUninitialized(&arr2->size, &f, arr2->capacity, 8);  // src: GUESS (medium) (slot index)
         if (idx != 0xFFFFFFFFu)
-            ((char**)arr2->unk00)[idx] = str_Image;
+            ((char**)arr2->data)[idx] = str_Image;
     }
     this->BSImagespaceShader::LoadShaders();
     return this;

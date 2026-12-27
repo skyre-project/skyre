@@ -351,16 +351,6 @@ extern "C" void* bhkRigidBody_ctor_f7c40(void* mem, void* cinfo);  // 1402f7c40
 extern "C" void NiQuaternion_FromRotation(float* q, void* matrix);  // 140ef9250
 extern "C" char vtbl_141828388[];
 namespace {
-// Struct_1402ed6a0_body: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1402ed6a0_body {
-    void* unk00;  // 00
-    unsigned char _pad_8[0x20];
-    unsigned char unk28[0x10];          // 28  src: SHAPE (embedded object: address only)
-    unsigned char unk38[0x8];           // 38  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1402ed6a0_body) == 0x40, "Struct_1402ed6a0_body layout");
-}
-namespace {
 // Struct_1402ed6a0_cinfo: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1402ed6a0_cinfo {
     unsigned char _pad_0[0x8];
@@ -1374,14 +1364,14 @@ void TESObjectREFR::BuildAcousticSpaceRigidBody() {
     *(unsigned*)cinfo = 0x50015;
     ((Struct_1402ed6a0_cinfo*)cinfo)->unk30 = 0x50015;
 
-    Struct_1402ed6a0_body* body = (Struct_1402ed6a0_body*)mmAlloc_1402ed6a0(0x40);  // src: GUESS (medium)
+    bhkRigidBody* body = (bhkRigidBody*)mmAlloc_1402ed6a0(0x40);  // src: GUESS (medium)
     if (body) {
         bhkWorldObject_ctor(body);
-        body->unk00 = vtbl_141827120;
+        (*(void**)body) = vtbl_141827120;
         ++g_TESObjectREFR_BuildAcousticSpaceRigidBody_count;
-        body->unk00 = vtbl_141828198;
-        BSTArrayHeapAllocator_ctor(&body->unk28);
-        BSTArrayBase_ctor(&body->unk38);
+        (*(void**)body) = vtbl_141828198;
+        BSTArrayHeapAllocator_ctor(&body->constraints);
+        BSTArrayBase_ctor(&body->constraints.size);
         bhkRigidBody_Init(body, cinfo);
         ++bhkRigidBody_iCount;
     } else {

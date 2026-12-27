@@ -76,6 +76,7 @@
 #include "global_names.h"  // global names
 #include "win_macro_names.h"
 #include "array_element.h"
+#include "types/BSAnimationGraphManager.h"
 
 namespace {
 // Struct_RefHold_p: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -119,21 +120,6 @@ struct Struct_1406b13d0_entry {
     void* unk00;  // 00
 };
 static_assert(sizeof(Struct_1406b13d0_entry) == 0x8, "Struct_1406b13d0_entry layout");
-}
-namespace {
-// Struct_1406b13d0_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1406b13d0_obj {
-    unsigned char _pad_0[0x40];
-    int unk40;  // 40
-    unsigned char _pad_44[0x4];
-    void* unk48;                        // 48
-    unsigned int unk50;                 // 50
-    unsigned char _pad_54[0x4C];
-    unsigned char unkA0[0x10];          // A0  src: SHAPE (embedded object: address only)
-    unsigned int unkB0;                 // B0
-    unsigned char _pad_B4[0x4];
-};
-static_assert(sizeof(Struct_1406b13d0_obj) == 0xB8, "Struct_1406b13d0_obj layout");
 }
 extern "C" unsigned char DAT_1420b6b98;
 extern "C" void** BSAutoLock_BSSpinLock_ctor(void** guard, volatile unsigned long* lock);  // 140199fa0
@@ -899,16 +885,16 @@ bool Actor::CanPlayAnimationGraphAction() {
         IAnimationGraphManagerHolder* holder = &static_cast<IAnimationGraphManagerHolder&>(*this);  // src: GUESS (low)
         if (holder->GetAnimationGraphManagerImpl(&refObj)) {
             bool variableFound = false;  // src: GUESS (medium)
-            Struct_1406b13d0_obj* obj = (Struct_1406b13d0_obj*)refObj;  // src: GUESS (medium)
+            BSAnimationGraphManager* obj = (BSAnimationGraphManager*)refObj;  // src: GUESS (medium)
             unsigned* tlsSlot = &core1_tlsAllocTag;
             unsigned oldTag = *tlsSlot;
             // mark this thread's TLS slot while the object lock is held
             *tlsSlot = 0x3A;
             {
-                LockGuard lk((volatile unsigned long*)&obj->unkA0);
-                unsigned int idx = obj->unkB0;  // src: GUESS (low)
-                if (idx < obj->unk50) {
-                    char* base = obj->unk40 < 0 ? (char*)&obj->unk48 : (char*)obj->unk48;
+                LockGuard lk((volatile unsigned long*)&obj->updateLock);
+                unsigned int idx = obj->activeGraph;  // src: GUESS (low)
+                if (idx < obj->graphs.size) {
+                    char* base = (*(int*)&obj->graphs.capacity) < 0 ? (char*)&obj->graphs.data : (char*)obj->graphs.data;
                     Struct_1406b13d0_entry* entry = ARRAY_ELEMENT(Struct_1406b13d0_entry, base, idx);
                     FixedStrings* s1 = FixedStrings_GetSingleton();
                     BShkbAnimationGraph_GetGraphVariableBool((char*)entry->unk00, (unsigned long long*)(&s1->bIsSynced), &variableFound, 0);

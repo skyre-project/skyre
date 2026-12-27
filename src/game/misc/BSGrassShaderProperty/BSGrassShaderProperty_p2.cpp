@@ -4,20 +4,9 @@
 #include "types/BSLightingShaderProperty.h"
 #include "types/BSGrassShaderProperty.h"
 #include "global_names.h"  // global names
+#include "types/_nested.h"
 struct BSLightingShaderProperty;
 struct NiCloningProcess;
-
-namespace {
-// Struct_14151dbf0_fadeArray: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14151dbf0_fadeArray {
-    char* unk00;                        // 00
-    unsigned int unk08;                 // 08
-    unsigned char _pad_C[0x4];
-    unsigned int unk10;  // 10
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_14151dbf0_fadeArray) == 0x18, "Struct_14151dbf0_fadeArray layout");
-}
 
 // Opaque_14151d650_a3: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14151d650_a3;
@@ -52,19 +41,19 @@ void BSGrassShaderProperty::GrowFadeAlphas(int count /* src: GUESS (high) */) {
             unsigned oldCount = this->fadeAlphas.size;  // src: GUESS (medium) (current element count)
             if ((unsigned)(count - 1) >= oldCount) {
                 unsigned added = (unsigned)count - oldCount;  // src: GUESS (medium) (number of new entries)
-                Struct_14151dbf0_fadeArray* fadeArray = (Struct_14151dbf0_fadeArray*)&this->fadeAlphas;  // src: GUESS (medium) (fadeAlphas BSTArray storage)
+                clib::BSTArray<void>* fadeArray = (clib::BSTArray<void>*)&this->fadeAlphas;  // src: GUESS (medium) (fadeAlphas BSTArray storage)
                 AllocFunctor allocator;  // src: GUESS (medium) (grow-callback functor)
                 allocator.vt = (void**)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
                 allocator.arr = (char*)fadeArray;
                 if (BSTArrayBase_SetAllocSize(&this->fadeAlphas.size, &allocator,
-                                              fadeArray->unk08, oldCount + added, 4)) {
-                    unsigned curSize = fadeArray->unk10;  // src: GUESS (medium) (current size before append)
-                    unsigned* dst = (unsigned*)(fadeArray->unk00) + curSize;  // src: GUESS (medium) (first new slot)
+                                              fadeArray->capacity, oldCount + added, 4)) {
+                    unsigned curSize = fadeArray->size;  // src: GUESS (medium) (current size before append)
+                    unsigned* dst = (unsigned*)((*(char**)&fadeArray->data)) + curSize;  // src: GUESS (medium) (first new slot)
                     if (added) {
                         for (unsigned k = added; k; --k)  // src: GUESS (low) (loop counter)
                             *dst++ = 0x3F800000u;  // 1.0f fill
                     }
-                    fadeArray->unk10 = fadeArray->unk10 + added;
+                    fadeArray->size = fadeArray->size + added;
                 }
             }
         } catch (...) {

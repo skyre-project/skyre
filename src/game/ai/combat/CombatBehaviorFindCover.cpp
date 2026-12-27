@@ -189,16 +189,6 @@ struct AllocOut {
 
 }
 struct BGSSaveGameBuffer;
-namespace {
-// Struct_1408d3bf0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408d3bf0_self {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
-    void* unk10;                        // 10
-    unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1408d3bf0_self) == 0x20, "Struct_1408d3bf0_self layout");
-}
 struct VObj;
 extern "C" void AITimer_SaveGame(void* self, BGSSaveGameBuffer* stream);
 extern "C" void CombatObject_Save(BGSSaveGameBuffer* stream, void* obj);
@@ -356,7 +346,7 @@ void CombatBehaviorFindCover::Update() {
 // sub_1408d3bf0: calls sub_140854fa0 on three pointer fields of a1, then tail-calls sub_140736e90 on a1+0x18.
 void CombatBehaviorFindCover::SaveGame(BGSSaveGameBuffer* stream /* src: GUESS (medium) */) {
     SKD_FN(1408d3bf0);
-    Struct_1408d3bf0_self* self /* src: GUESS (medium) */ = (Struct_1408d3bf0_self*)this;
+    CombatBehaviorFindCover* self /* src: GUESS (medium) */ = (CombatBehaviorFindCover*)this;
     CombatObject_Save(stream, self->unk00);
     CombatObject_Save(stream, self->unk08);
     CombatObject_Save(stream, self->unk10);

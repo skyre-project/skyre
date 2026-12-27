@@ -54,7 +54,13 @@ struct BSSystemMonitor {
     uint64_t unk118;                         // 118
     uint64_t unk120;                         // 120
     uint32_t unk128;                         // 128
-    unsigned char _pad_12C[0x8FFE4];
+    unsigned char _pad_12C[0x87FC4];
+    unsigned char unk880F0[0x4000];     // 880F0  src: SHAPE (its address only)
+    unsigned int unk8C0F0;              // 8C0F0
+    unsigned char _pad_8C0F4[0x4];
+    unsigned int unk8C0F8;              // 8C0F8
+    unsigned char _pad_8C0FC[0x4];
+    unsigned char unk8C100[0x4010];     // 8C100  src: SHAPE (its address only)
     bool sendMemOpMessages;                  // 90110  // src: FO4_PDB (confidence: high) BSSystemMonitor::bSendMemOpMessages (same message case: sets both events and the memory thread priority)
     bool unk90111;                           // 90111
 };

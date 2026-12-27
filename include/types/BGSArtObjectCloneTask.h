@@ -50,7 +50,8 @@ struct BGSArtObjectCloneTask : public BSQueuedResourceCollection {
 
     // flat union member was: const BGSArtObjectCloneTask_vtbl* vtbl;       // classhdr: vtable access
 
-    unsigned char _pad_88[0x8];
+    unsigned int unk88;                 // 88
+    unsigned char _pad_8C[0x4];
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void* Destruct();                        // sub_14025d170

@@ -89,6 +89,7 @@
 #include "types/TESForm.h"
 #include "skd_ints.h"
 #include "global_names.h"  // global names
+#include "types/TESClimate.h"
 
 namespace {
 // Struct_140154580_Obj27bb90_p: the fields this code uses; src: SHAPE (33 accesses, class not known)
@@ -226,20 +227,6 @@ struct Struct_140295300_obj {
     unsigned char unk48[0x8];  // 48  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140295300_obj) == 0x50, "Struct_140295300_obj layout");
-}
-
-namespace {
-// Struct_1402a5730_climate: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1402a5730_climate {
-    unsigned char _pad_0[0x1A];
-    char unk1A;  // 1A
-    unsigned char _pad_1B[0x5D];
-    int unk78;                          // 78
-    unsigned char unk7C[0x1];           // 7C  src: SHAPE (embedded object: address only)
-    char unk7D;                         // 7D
-    unsigned char _pad_7E[0x2];
-};
-static_assert(sizeof(Struct_1402a5730_climate) == 0x80, "Struct_1402a5730_climate layout");
 }
 
 namespace {
@@ -3373,10 +3360,10 @@ TESForm* ConcreteFormFactory::CreateImpl_TESClimate() {
     if (!climate)
         return 0;
     // Raw field initialisation; no TESClimate layout header is available yet.
-    ((Struct_1402a5730_climate*)climate)->unk1A = 0x37;
-    ((Struct_1402a5730_climate*)climate)->unk78 = 0;
-    *(short*)((Struct_1402a5730_climate*)climate)->unk7C = 0;
-    ((Struct_1402a5730_climate*)climate)->unk7D = 3;
+    (*(char*)&((TESClimate*)climate)->formType) = 0x37;
+    (*(int*)&((TESClimate*)climate)->timing.sunrise.begin) = 0;
+    *(short*)&((TESClimate*)climate)->timing.volatility = 0;
+    (*(char*)&((TESClimate*)climate)->timing.moonPhaseLength) = 3;
     return (TESForm*)(climate);  // src: GUESS (low)
 }
 

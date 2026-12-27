@@ -70,18 +70,6 @@ static_assert(sizeof(Struct_140538710_data_el) == 0x8, "Struct_140538710_data_el
 }
 
 namespace {
-// Struct_140538710_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140538710_arr {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
-    unsigned char _pad_C[0x4];
-    unsigned int unk10;  // 10
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_140538710_arr) == 0x18, "Struct_140538710_arr layout");
-}
-
-namespace {
 // Struct_140538710_e: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140538710_e {
     unsigned long long unk00;           // 00
@@ -447,22 +435,22 @@ unsigned BGSStoryManagerQuestNode::InitItemImpl_140538710() {
 
     // size the u32 array at +0xC8 to the count
     unsigned want = size;  // src: GUESS (medium) requested array size
-    Struct_140538710_arr* arr = (Struct_140538710_arr*)&this->childrenLastRun;  // src: GUESS (medium) u32 array holder
+    clib::BSTArray<void>* arr = (clib::BSTArray<void>*)&this->childrenLastRun;  // src: GUESS (medium) u32 array holder
     bool setSize = true;  // src: GUESS (medium) resize succeeded
-    if (want && want != arr->unk10 && want > arr->unk08) {
-        if (arr->unk08)
-            setSize = BSTArrayHeapAllocator_Reallocate((void**)arr, want, arr->unk10, 0, 0, 4);
+    if (want && want != arr->size && want > arr->capacity) {
+        if (arr->capacity)
+            setSize = BSTArrayHeapAllocator_Reallocate((void**)arr, want, arr->size, 0, 0, 4);
         else
             setSize = BSTArrayHeapAllocator_Allocate((void**)arr, want, 4);
     }
     if (setSize)
-        arr->unk10 = want;
+        arr->size = want;
 
     unsigned k = 0;  // src: GUESS (medium) zeroing index
     if (*cnt) {
         do {
             unsigned idx = k++;  // src: GUESS (low) element index
-            ((unsigned int*)arr->unk00)[idx] = 0;
+            ((unsigned int*)arr->data)[idx] = 0;
         } while (k < *cnt);
         unsigned i = 0;  // src: GUESS (medium) registration index
         if (*cnt) {

@@ -9,6 +9,12 @@
 struct TESObjectREFR;  // classhdr: method type
 struct BGSLocation;  // classhdr: method type
 struct BGSKillActorEvent {
+    // known in part: the members the code of this repository uses
+    unsigned int victimHandle;          // 00  src: GUESS (confidence: low) (named from its use)
+    unsigned int unk04;                 // 04
+    unsigned char _pad_8[0x8];
+    unsigned int unk10;                 // 10
+    unsigned int unk14;                 // 14
     SKD_METHOD unsigned long long* Construct_14052fce0(TESObjectREFR* firstRef /* src: GUESS (medium) */, TESObjectREFR* secondRef /* src: GUESS (medium) */, BGSLocation* extra /* src: GUESS (low) */, unsigned value1 /* src: GUESS (low) */, unsigned value2 /* src: GUESS (low) */); // sub_14052fce0
     static SKD_METHOD unsigned long long CreateMembers(); // sub_140530140
 };

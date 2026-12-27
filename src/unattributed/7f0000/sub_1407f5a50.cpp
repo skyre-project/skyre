@@ -9,17 +9,7 @@
 #include "types/NiAVObject.h"
 #include <intrin.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_1407f5a50_self_v: the fields this code uses; src: SHAPE (10 accesses, class not known)
-struct Struct_1407f5a50_self_v {
-    unsigned char _pad_0[0x10];
-    char* unk10;                        // 10
-    char* unk18;                        // 18
-    char* unk20;                        // 20
-};
-static_assert(sizeof(Struct_1407f5a50_self_v) == 0x28, "Struct_1407f5a50_self_v layout");
-}
+#include "types/MuzzleFlashEntry.h"
 
 struct BSFadeNode;
 
@@ -38,7 +28,7 @@ extern "C" void* DAT_143242650;
 extern "C" ShadowSceneNode* DAT_1420d68b0;
 extern "C" char TaskQueueInterface_ShouldUseTaskQueue();  // 1406e49e0
 extern "C" void TaskQueueInterface_QueueNodeDetach(void*, BSFadeNode*);  // 140667ad0
-extern "C" void sub_1407f5a50(Struct_1407f5a50_self_v* self) {
+extern "C" void sub_1407f5a50(MuzzleFlashEntry* self) {
     if (((Struct_1407f5a50_self*)self)->unk10 && *(void**)&((NiAVObject*)(((Struct_1407f5a50_self*)self)->unk10))->parent) {
         char useTaskQueue;  // src: GUESS (high)
         try {

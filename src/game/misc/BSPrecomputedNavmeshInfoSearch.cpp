@@ -5,22 +5,6 @@
 #include "global_names.h"  // global names
 
 namespace {
-// Struct_1411c8a20_this: the fields this code uses; src: SHAPE (5 accesses, class not known)
-struct Struct_1411c8a20_this {
-    unsigned char _pad_0[0x70];
-    unsigned int unk70;  // 70
-    unsigned char _pad_74[0xBC];
-    unsigned int unk130;  // 130
-    unsigned char _pad_134[0xBC];
-    signed char unk1F0;  // 1F0
-    unsigned char _pad_1F1[0xF];
-    int unk200;  // 200
-    unsigned char _pad_204[0x14];
-    int unk218;  // 218
-};
-}
-
-namespace {
 // Struct_1411c8a20_listHead: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1411c8a20_listHead {
     long long unk00;                    // 00
@@ -58,22 +42,22 @@ long long* BSPrecomputedNavmeshInfoSearch::Construct() {
     this->nodeMapGood = 0;
     *(void**)&this->nodeMapSentinel = g_BSNavmeshInfoSearch_ctor_data;
     *(void**)&this->nodeMapEntries = 0;
-    ((Struct_1411c8a20_this*)((long long*)this))->unk70 = 0xbf800000;
+    ((BSPrecomputedNavmeshInfoSearch*)((long long*)this))->searchQueueMaxFitness = 0xbf800000;
     memset((long long*)this + 0xf, 0, 0xa0);
     this->bestNodeSoFar = 0;
     this->lastSearchedNode = 0;
     this->startAStarNode = 0;
     long long* volatile guardSlot = (long long*)this + 0x26;  // src: GUESS (low) volatile slot, kept for codegen
-    ((Struct_1411c8a20_this*)((long long*)this))->unk130 = 0x80000000;
+    (*(unsigned int*)&((BSPrecomputedNavmeshInfoSearch*)((long long*)this))->connectedNodesCapacity) = 0x80000000;
     try {
         BSTArrayBase_ctor((long long*)this + 0x3d);
     } catch (...) { throw; }
-    ((Struct_1411c8a20_this*)((long long*)this))->unk1F0 = 0;
+    (*(signed char*)&((BSPrecomputedNavmeshInfoSearch*)((long long*)this))->isOnTaskletThread) = 0;
     *(long long*)&this->unk1F8 = 0;
-    ((Struct_1411c8a20_this*)((long long*)this))->unk200 = 0;
+    (*(int*)&((BSPrecomputedNavmeshInfoSearch*)((long long*)this))->unk200) = 0;
     this->startMesh = nullptr;
     *(long long*)&this->unk210 = 0;
-    ((Struct_1411c8a20_this*)((long long*)this))->unk218 = 0;
+    (*(int*)&((BSPrecomputedNavmeshInfoSearch*)((long long*)this))->unk218) = 0;
     this->goalMesh = nullptr;
     this->actorLockData = nullptr;
     *(short*)&this->sameSpace = 0;

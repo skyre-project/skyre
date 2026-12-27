@@ -68,20 +68,6 @@ static_assert(sizeof(Struct_140308250_this) == 0x468, "Struct_140308250_this lay
 }
 
 namespace {
-// Struct_140308290_this: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140308290_this {
-    unsigned char _pad_0[0x30];
-    unsigned char unk30[0x10];          // 30  src: SHAPE (embedded object: address only)
-    unsigned char unk40[0x10];          // 40  src: SHAPE (embedded object: address only)
-    unsigned char unk50[0x10];          // 50  src: SHAPE (embedded object: address only)
-    unsigned char unk60[0x200];         // 60  src: SHAPE (embedded object: address only)
-    unsigned char unk260[0x200];        // 260  src: SHAPE (embedded object: address only)
-    unsigned char unk460[0x8];          // 460  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140308290_this) == 0x468, "Struct_140308290_this layout");
-}
-
-namespace {
 // Struct_140309230_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140309230_this {
     unsigned char _pad_0[0x248];
@@ -450,7 +436,7 @@ bool TESWeather::Load(TESFile* mod) {
         while (1) {
             if (subrecordType <= 0x4D414E41) {
                 if (subrecordType == 0x4D414E41) {  // ANAM
-                    TESTexture_LoadTextureChunk(((Struct_140308290_this*)this)->unk40, (char*)mod);
+                    TESTexture_LoadTextureChunk(((unsigned char*)&((TESWeather*)this)->cloudTextures[32]), (char*)mod);
                     textureSlotMask |= 4;
                 } else if (subrecordType <= 0x434C4144) {
                     switch (subrecordType) {
@@ -563,11 +549,11 @@ bool TESWeather::Load(TESFile* mod) {
                 } else {
                     switch (subrecordType) {
                     case 0x4D414E42:  // NAMB
-                        TESTexture_LoadTextureChunk(((Struct_140308290_this*)this)->unk50, (char*)mod);
+                        TESTexture_LoadTextureChunk(((unsigned char*)&((TESWeather*)this)->cloudTextures[48]), (char*)mod);
                         textureSlotMask |= 8;
                         break;
                     case 0x4D414E43:  // NAMC
-                        TESTexture_LoadTextureChunk(((Struct_140308290_this*)this)->unk30, (char*)mod);
+                        TESTexture_LoadTextureChunk(((unsigned char*)&((TESWeather*)this)->cloudTextures[16]), (char*)mod);
                         textureSlotMask |= 2;
                         break;
                     case 0x4D414E44:  // NAMD
@@ -575,7 +561,7 @@ bool TESWeather::Load(TESFile* mod) {
                         textureSlotMask |= 1;
                         break;
                     case 0x4D414E45:  // NAME
-                        TESTexture_LoadTextureChunk(((Struct_140308290_this*)this)->unk60, (char*)mod);
+                        TESTexture_LoadTextureChunk(((unsigned char*)&((TESWeather*)this)->cloudTextures[64]), (char*)mod);
                         textureSlotMask |= 0x10;
                         break;
                     case 0x4D414E46: {  // NAMF
@@ -615,10 +601,10 @@ bool TESWeather::Load(TESFile* mod) {
                     }
                     case 0x4D414E4A:  // NAMJ
                         if (*(char*)&mod->isBigEndian)
-                            SwapDwords((char*)((Struct_140308290_this*)this)->unk460, 0x80);
-                        mod->ReadData(((Struct_140308290_this*)this)->unk460, 0x200);
+                            SwapDwords((char*)&((TESWeather*)this)->cloudLayerSpeedX[544], 0x80);
+                        mod->ReadData(((unsigned char*)&((TESWeather*)this)->cloudLayerSpeedX[544]), 0x200);
                         if (*(char*)&mod->isBigEndian)
-                            SwapDwords((char*)((Struct_140308290_this*)this)->unk460, 0x80);
+                            SwapDwords((char*)&((TESWeather*)this)->cloudLayerSpeedX[544], 0x80);
                         break;
                     case 0x4D414E4C:  // NAML
                         mod->ReadData(&this->numCloudLayers, 4);
@@ -656,10 +642,10 @@ bool TESWeather::Load(TESFile* mod) {
                         break;
                     case 0x4D414E50:  // NAMP
                         if (*(char*)&mod->isBigEndian)
-                            SwapDwords((char*)((Struct_140308290_this*)this)->unk260, 0x80);
-                        mod->ReadData(((Struct_140308290_this*)this)->unk260, 0x200);
+                            SwapDwords((char*)&((TESWeather*)this)->cloudLayerSpeedX[32], 0x80);
+                        mod->ReadData(((unsigned char*)&((TESWeather*)this)->cloudLayerSpeedX[32]), 0x200);
                         if (*(char*)&mod->isBigEndian)
-                            SwapDwords((char*)((Struct_140308290_this*)this)->unk260, 0x80);
+                            SwapDwords((char*)&((TESWeather*)this)->cloudLayerSpeedX[32], 0x80);
                         break;
                     case 0x4D414E51:  // NAMQ
                         mod->ReadData(this->cloudLayerSpeedX, 0x20);

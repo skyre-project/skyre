@@ -4,23 +4,6 @@
 // sub_1414dc6f0: conditional ScrapArray release at +0x60, then member teardown chain ending in tail call sub_140eb1100.
 struct BSScript__ByteCode__PackedInstructionStream;
 namespace {
-// Struct_1414dc6f0_base_3: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1414dc6f0_base_3 {
-    unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
-    unsigned char unk10[0x10];          // 10  src: SHAPE (embedded object: address only)
-    long long unk20;                    // 20
-    unsigned char _pad_28[0x18];
-    unsigned char unk40[0x8];           // 40  src: SHAPE (embedded object: address only)
-    unsigned char unk48[0x10];          // 48  src: SHAPE (embedded object: address only)
-    unsigned char unk58[0x8];           // 58  src: SHAPE (embedded object: address only)
-    unsigned char unk60[0x8];           // 60  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1414dc6f0_base_3) == 0x68, "Struct_1414dc6f0_base_3 layout");
-}
-namespace {
-}
-namespace {
 // Struct_1414dc6f0_base: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1414dc6f0_base {
     unsigned char _pad_0[0x68];
@@ -48,15 +31,15 @@ void BSScript__Internal__ScriptFunction__CreationParameters::Destruct_1414dc6f0(
     try {
         // release the ScrapArray at +0x60 only when the pointer at +0x68 is set
         if (base->lineNumbers.data) {
-            BSScrapArrayAllocator_Deallocate(((Struct_1414dc6f0_base_3*)base)->unk60);
+            BSScrapArrayAllocator_Deallocate(((unsigned char*)&((BSScript__Internal__ScriptFunction__CreationParameters*)base)->unk60));
             base->lineNumbers.size = 0;
         }
-        BSFixedString_Release(((Struct_1414dc6f0_base_3*)base)->unk58);
-        BSScript_ByteCode_PackedInstructionStream_dtor((BSScript__ByteCode__PackedInstructionStream*)((Struct_1414dc6f0_base_3*)base)->unk48);
-        BSFixedString_Release(((Struct_1414dc6f0_base_3*)base)->unk40);
-        BSScript_Internal_VDescTable_RemoveTable(&((Struct_1414dc6f0_base_3*)base)->unk20);
-        BSFixedString_Release(((Struct_1414dc6f0_base_3*)base)->unk10);
-        BSFixedString_Release(((Struct_1414dc6f0_base_3*)base)->unk08);
+        BSFixedString_Release(((unsigned char*)&((BSScript__Internal__ScriptFunction__CreationParameters*)base)->unk58));
+        BSScript_ByteCode_PackedInstructionStream_dtor((BSScript__ByteCode__PackedInstructionStream*)((unsigned char*)&((BSScript__Internal__ScriptFunction__CreationParameters*)base)->unk48));
+        BSFixedString_Release(((unsigned char*)&((BSScript__Internal__ScriptFunction__CreationParameters*)base)->unk40));
+        BSScript_Internal_VDescTable_RemoveTable(&((BSScript__Internal__ScriptFunction__CreationParameters*)base)->unk20);
+        BSFixedString_Release(((unsigned char*)&((BSScript__Internal__ScriptFunction__CreationParameters*)base)->unk10));
+        BSFixedString_Release(((unsigned char*)&((BSScript__Internal__ScriptFunction__CreationParameters*)base)->unk08));
         BSFixedString_Release(base);
     } catch (...) {
         throw;

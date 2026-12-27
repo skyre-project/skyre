@@ -74,7 +74,12 @@ struct BShkbAnimationGraph : public BSIRagdollDriver, public BSIntrusiveRefCount
     uint16_t pad52;                           // 62  std::uint16_t
     uint32_t pad54;                           // 64  std::uint32_t
     void* __vftable_BSTEventSource_;          // 68
-    unsigned char _pad_70[0x50];
+    unsigned char _pad_70[0x10];
+    unsigned char unk80[0x18];          // 80  src: SHAPE (its address only)
+    unsigned char unk98[0x18];          // 98  src: SHAPE (its address only)
+    unsigned long long unkB0;           // B0
+    char unkB8;                         // B8
+    unsigned char _pad_B9[0x7];
     clib::BV_BShkbAnimationGraph_characterInstance characterInstance; // C0  hkbCharacter (view: our accesses)
     clib::BSTArray<void> boneNodes;           // 160  BSTArray<BoneNodeEntry>
     clib::BSTArray<BShkFloatController*> fadeControllers; // 178  BSTArray<BShkFloatController*>

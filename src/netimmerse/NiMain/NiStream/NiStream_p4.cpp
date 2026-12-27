@@ -43,17 +43,6 @@ struct RefGuard {
     }
 };
 }
-namespace {
-// Struct_140ee43b0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140ee43b0_self {
-    unsigned char _pad_0[0x108];
-    unsigned char unk108[0x190];        // 108  src: SHAPE (embedded object: address only)
-    void* unk298;                       // 298
-    unsigned char _pad_2A0[0x3C];
-    unsigned char unk2DC[0x4];  // 2DC  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140ee43b0_self) == 0x2E0, "Struct_140ee43b0_self layout");
-}
 extern "C" long DAT_1420cedd0;
 extern "C" void* DAT_1420cedd8;
 extern "C" __declspec(dllimport) int strcpy_s(char* dst, size_t size, const char* src);
@@ -297,8 +286,6 @@ struct Struct_140ee7140_stream {
 };
 static_assert(sizeof(Struct_140ee7140_stream) == 0x18, "Struct_140ee7140_stream layout");
 }
-namespace {
-}
 extern "C" __declspec(dllimport) int strcat_s(char* dst, unsigned long long n, const char* src);
 extern "C" char DAT_141a47478[];
 namespace {
@@ -418,14 +405,14 @@ void NiStream::RemoveChild(void* target__p) {
 // sub_140ee43b0: dispatch virtual (+0x78 or +0x18) storing byte at +0x2DC, vcall +0x38, interlocked-increment counter, ReleaseSemaphore, return counter.
 unsigned int NiStream::ExecuteAndSignalCompletion() {
     SKD_FN(140ee43b0);
-    Struct_140ee43b0_self* self /* src: GUESS (high) */ = (Struct_140ee43b0_self*)this;
+    NiStream* self /* src: GUESS (high) */ = (NiStream*)this;
     char dispatchResult;  // src: GUESS (medium)
     // Object has a non-null field at +0x298: use the +0x78 virtual; otherwise the +0x18 virtual with the sub-object at +0x108.
-    if (self->unk298)
+    if ((*(void**)&self->iStr))
         dispatchResult = (*(char (**)(void*))(*(char**)self + 0x78))(self);
     else
-        dispatchResult = (*(char (**)(void*, void*))(*(char**)self + 0x18))(self, &self->unk108);
-    *(char*)&self->unk2DC = dispatchResult;
+        dispatchResult = (*(char (**)(void*, void*))(*(char**)self + 0x18))(self, &self->inputFilePath);
+    *(char*)&self->backgroundLoadExitStatus = dispatchResult;
     (*(void (**)(void*))(*(char**)self + 0x38))(self);
     // Bump the global counter and signal the semaphore; return the new count.
     _InterlockedIncrement(&g_ExecuteAndSignalCompletion_int);

@@ -3,18 +3,8 @@
 #include "types/BSImagespaceShader.h"
 #include "types/BSImagespaceShaderNonHDRBlur15.h"
 #include "global_names.h"  // global names
+#include "types/_nested.h"
 
-namespace {
-// Struct_141503610_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141503610_arr {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
-    unsigned char _pad_C[0x4];
-    unsigned int unk10;  // 10
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_141503610_arr) == 0x18, "Struct_141503610_arr layout");
-}
 struct PtrArr16;
 struct IAllocatorFunctor;
 extern "C" char vtbl_141b33ce8[];
@@ -61,7 +51,7 @@ extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a
 // texture name slots appended to the arrays at +0x150 / +0x168, finally sub_141565200.
 BSImagespaceShaderNonHDRBlur15* BSImagespaceShaderNonHDRBlur15::Construct() {
     SKD_FN(141503610);
-    Struct_141503610_arr* arr = (Struct_141503610_arr*)&this->psConstantNames;  // src: GUESS (medium)
+    clib::BSTArray<void>* arr = (clib::BSTArray<void>*)&this->psConstantNames;  // src: GUESS (medium)
     this->Ctor(str_ISNonHDRBlur15);
     (*(void**)(this)) = vtbl_141b33ce8;
     (*(void**)&static_cast<NiBoneMatrixSetterI&>(*this)) = vtbl_141b33d68;
@@ -70,117 +60,117 @@ BSImagespaceShaderNonHDRBlur15* BSImagespaceShaderNonHDRBlur15::Construct() {
     NiTArray_SetSize((PtrArr16*)&this->effectTextures, 2);
     this->name = str_BSImageSpaceShaderNonHDRBlur15;
     this->originalShaderName = str_ISBlur;
-    arr = (Struct_141503610_arr*)&this->psConstantNames;
+    arr = (clib::BSTArray<void>*)&this->psConstantNames;
     {
         Functor f(((char*)arr));
-        unsigned cnt = arr->unk08;
-        unsigned req = arr->unk10 + 16;
+        unsigned cnt = arr->capacity;
+        unsigned req = arr->size + 16;
         if (cnt > req)
             req = cnt;
-        BSTArrayBase_SetAllocSize((unsigned*)&arr->unk10, (IAllocatorFunctor*)&f, arr->unk08, req, 8);
+        BSTArrayBase_SetAllocSize((unsigned*)&arr->size, (IAllocatorFunctor*)&f, arr->capacity, req, 8);
     }
     {
         Functor f(((char*)arr));
-        unsigned idx = BSTArrayBase_AddUninitialized((unsigned*)&arr->unk10, (IAllocatorFunctor*)&f, arr->unk08, 8);
+        unsigned idx = BSTArrayBase_AddUninitialized((unsigned*)&arr->size, (IAllocatorFunctor*)&f, arr->capacity, 8);
         if (idx != 0xFFFFFFFFu)
-            ((char**)arr->unk00)[idx] = str_BlurScale;
+            ((char**)arr->data)[idx] = str_BlurScale;
     }
     {
         Functor f(((char*)arr));
-        unsigned idx = BSTArrayBase_AddUninitialized((unsigned*)&arr->unk10, (IAllocatorFunctor*)&f, arr->unk08, 8);
+        unsigned idx = BSTArrayBase_AddUninitialized((unsigned*)&arr->size, (IAllocatorFunctor*)&f, arr->capacity, 8);
         if (idx != 0xFFFFFFFFu)
-            ((char**)arr->unk00)[idx] = str_BlurOffsets;
+            ((char**)arr->data)[idx] = str_BlurOffsets;
     }
     {
         Functor f(((char*)arr));
-        unsigned idx = BSTArrayBase_AddUninitialized((unsigned*)&arr->unk10, (IAllocatorFunctor*)&f, arr->unk08, 8);
+        unsigned idx = BSTArrayBase_AddUninitialized((unsigned*)&arr->size, (IAllocatorFunctor*)&f, arr->capacity, 8);
         if (idx != 0xFFFFFFFFu)
-            ((char**)arr->unk00)[idx] = str_BlurOffsets1;
+            ((char**)arr->data)[idx] = str_BlurOffsets1;
     }
     {
         Functor f(((char*)arr));
-        unsigned idx = BSTArrayBase_AddUninitialized((unsigned*)&arr->unk10, (IAllocatorFunctor*)&f, arr->unk08, 8);
+        unsigned idx = BSTArrayBase_AddUninitialized((unsigned*)&arr->size, (IAllocatorFunctor*)&f, arr->capacity, 8);
         if (idx != 0xFFFFFFFFu)
-            ((char**)arr->unk00)[idx] = str_BlurOffsets2;
+            ((char**)arr->data)[idx] = str_BlurOffsets2;
     }
     {
         Functor f(((char*)arr));
-        unsigned idx = BSTArrayBase_AddUninitialized((unsigned*)&arr->unk10, (IAllocatorFunctor*)&f, arr->unk08, 8);
+        unsigned idx = BSTArrayBase_AddUninitialized((unsigned*)&arr->size, (IAllocatorFunctor*)&f, arr->capacity, 8);
         if (idx != 0xFFFFFFFFu)
-            ((char**)arr->unk00)[idx] = str_BlurOffsets3;
+            ((char**)arr->data)[idx] = str_BlurOffsets3;
     }
     {
         Functor f(((char*)arr));
-        unsigned idx = BSTArrayBase_AddUninitialized((unsigned*)&arr->unk10, (IAllocatorFunctor*)&f, arr->unk08, 8);
+        unsigned idx = BSTArrayBase_AddUninitialized((unsigned*)&arr->size, (IAllocatorFunctor*)&f, arr->capacity, 8);
         if (idx != 0xFFFFFFFFu)
-            ((char**)arr->unk00)[idx] = str_BlurOffsets4;
+            ((char**)arr->data)[idx] = str_BlurOffsets4;
     }
     {
         Functor f(((char*)arr));
-        unsigned idx = BSTArrayBase_AddUninitialized((unsigned*)&arr->unk10, (IAllocatorFunctor*)&f, arr->unk08, 8);
+        unsigned idx = BSTArrayBase_AddUninitialized((unsigned*)&arr->size, (IAllocatorFunctor*)&f, arr->capacity, 8);
         if (idx != 0xFFFFFFFFu)
-            ((char**)arr->unk00)[idx] = str_BlurOffsets5;
+            ((char**)arr->data)[idx] = str_BlurOffsets5;
     }
     {
         Functor f(((char*)arr));
-        unsigned idx = BSTArrayBase_AddUninitialized((unsigned*)&arr->unk10, (IAllocatorFunctor*)&f, arr->unk08, 8);
+        unsigned idx = BSTArrayBase_AddUninitialized((unsigned*)&arr->size, (IAllocatorFunctor*)&f, arr->capacity, 8);
         if (idx != 0xFFFFFFFFu)
-            ((char**)arr->unk00)[idx] = str_BlurOffsets6;
+            ((char**)arr->data)[idx] = str_BlurOffsets6;
     }
     {
         Functor f(((char*)arr));
-        unsigned idx = BSTArrayBase_AddUninitialized((unsigned*)&arr->unk10, (IAllocatorFunctor*)&f, arr->unk08, 8);
+        unsigned idx = BSTArrayBase_AddUninitialized((unsigned*)&arr->size, (IAllocatorFunctor*)&f, arr->capacity, 8);
         if (idx != 0xFFFFFFFFu)
-            ((char**)arr->unk00)[idx] = str_BlurOffsets7;
+            ((char**)arr->data)[idx] = str_BlurOffsets7;
     }
     {
         Functor f(((char*)arr));
-        unsigned idx = BSTArrayBase_AddUninitialized((unsigned*)&arr->unk10, (IAllocatorFunctor*)&f, arr->unk08, 8);
+        unsigned idx = BSTArrayBase_AddUninitialized((unsigned*)&arr->size, (IAllocatorFunctor*)&f, arr->capacity, 8);
         if (idx != 0xFFFFFFFFu)
-            ((char**)arr->unk00)[idx] = str_BlurOffsets8;
+            ((char**)arr->data)[idx] = str_BlurOffsets8;
     }
     {
         Functor f(((char*)arr));
-        unsigned idx = BSTArrayBase_AddUninitialized((unsigned*)&arr->unk10, (IAllocatorFunctor*)&f, arr->unk08, 8);
+        unsigned idx = BSTArrayBase_AddUninitialized((unsigned*)&arr->size, (IAllocatorFunctor*)&f, arr->capacity, 8);
         if (idx != 0xFFFFFFFFu)
-            ((char**)arr->unk00)[idx] = str_BlurOffsets9;
+            ((char**)arr->data)[idx] = str_BlurOffsets9;
     }
     {
         Functor f(((char*)arr));
-        unsigned idx = BSTArrayBase_AddUninitialized((unsigned*)&arr->unk10, (IAllocatorFunctor*)&f, arr->unk08, 8);
+        unsigned idx = BSTArrayBase_AddUninitialized((unsigned*)&arr->size, (IAllocatorFunctor*)&f, arr->capacity, 8);
         if (idx != 0xFFFFFFFFu)
-            ((char**)arr->unk00)[idx] = str_BlurOffsets10;
+            ((char**)arr->data)[idx] = str_BlurOffsets10;
     }
     {
         Functor f(((char*)arr));
-        unsigned idx = BSTArrayBase_AddUninitialized((unsigned*)&arr->unk10, (IAllocatorFunctor*)&f, arr->unk08, 8);
+        unsigned idx = BSTArrayBase_AddUninitialized((unsigned*)&arr->size, (IAllocatorFunctor*)&f, arr->capacity, 8);
         if (idx != 0xFFFFFFFFu)
-            ((char**)arr->unk00)[idx] = str_BlurOffsets11;
+            ((char**)arr->data)[idx] = str_BlurOffsets11;
     }
     {
         Functor f(((char*)arr));
-        unsigned idx = BSTArrayBase_AddUninitialized((unsigned*)&arr->unk10, (IAllocatorFunctor*)&f, arr->unk08, 8);
+        unsigned idx = BSTArrayBase_AddUninitialized((unsigned*)&arr->size, (IAllocatorFunctor*)&f, arr->capacity, 8);
         if (idx != 0xFFFFFFFFu)
-            ((char**)arr->unk00)[idx] = str_BlurOffsets12;
+            ((char**)arr->data)[idx] = str_BlurOffsets12;
     }
     {
         Functor f(((char*)arr));
-        unsigned idx = BSTArrayBase_AddUninitialized((unsigned*)&arr->unk10, (IAllocatorFunctor*)&f, arr->unk08, 8);
+        unsigned idx = BSTArrayBase_AddUninitialized((unsigned*)&arr->size, (IAllocatorFunctor*)&f, arr->capacity, 8);
         if (idx != 0xFFFFFFFFu)
-            ((char**)arr->unk00)[idx] = str_BlurOffsets13;
+            ((char**)arr->data)[idx] = str_BlurOffsets13;
     }
     {
         Functor f(((char*)arr));
-        unsigned idx = BSTArrayBase_AddUninitialized((unsigned*)&arr->unk10, (IAllocatorFunctor*)&f, arr->unk08, 8);
+        unsigned idx = BSTArrayBase_AddUninitialized((unsigned*)&arr->size, (IAllocatorFunctor*)&f, arr->capacity, 8);
         if (idx != 0xFFFFFFFFu)
-            ((char**)arr->unk00)[idx] = str_BlurOffsets14;
+            ((char**)arr->data)[idx] = str_BlurOffsets14;
     }
-    arr = (Struct_141503610_arr*)&this->samplerNames;
+    arr = (clib::BSTArray<void>*)&this->samplerNames;
     {
         Functor f(((char*)arr));
-        unsigned idx = BSTArrayBase_AddUninitialized((unsigned*)&arr->unk10, (IAllocatorFunctor*)&f, arr->unk08, 8);
+        unsigned idx = BSTArrayBase_AddUninitialized((unsigned*)&arr->size, (IAllocatorFunctor*)&f, arr->capacity, 8);
         if (idx != 0xFFFFFFFFu)
-            ((char**)arr->unk00)[idx] = str_Image;
+            ((char**)arr->data)[idx] = str_Image;
     }
     this->version = 0x5;  // unk130 written as 32-bit; keep width
     this->BSImagespaceShader::LoadShaders();

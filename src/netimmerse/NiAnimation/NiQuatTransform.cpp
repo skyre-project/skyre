@@ -12,19 +12,6 @@ extern "C" int NiQuaternion_LoadBinary(void* p, NiStream* q);
 extern "C" void NiPoint3_SaveBinary(void* dst, NiStream* ctx);
 extern "C" int NiQuaternion_SaveBinary(void* dst, NiStream* ctx);
 struct NiQuaternion;
-namespace {
-// Struct_140f5fc20_dst: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140f5fc20_dst {
-    float unk00;                        // 00
-    float unk04;                        // 04
-    float unk08;                        // 08
-    unsigned char unk0C[0x4];           // 0C  src: SHAPE (embedded object: address only)
-    unsigned int unk10;                 // 10
-    unsigned char _pad_14[0x8];
-    float unk1C;  // 1C
-};
-static_assert(sizeof(Struct_140f5fc20_dst) == 0x20, "Struct_140f5fc20_dst layout");
-}
 extern "C" NiQuaternion* NiQuaternion_UnitInverse(void*, void*);
 
 // sub_140f60100  name: NiQuatTransform::LoadBinary  // src: FO4_PDB (NiQuatTransform::LoadBinary, grow rv6 G1)
@@ -62,7 +49,7 @@ long long NiQuatTransform::SaveBinary(NiStream* kStream /* name src: FO4_PDB */)
 void NiQuatTransform::Invert(void* dst__p) {
     SKD_FN(140f5fc20);
     float* src /* src: GUESS (low) */ = (float*)this;
-    Struct_140f5fc20_dst* dst /* src: GUESS (low) */ = (Struct_140f5fc20_dst*)dst__p;
+    NiQuatTransform* dst /* src: GUESS (low) */ = (NiQuatTransform*)dst__p;
     unsigned negmaxBits = 0xFF7FFFFF;  // src: GUESS (high) bit pattern of -FLT_MAX
     float negmax = *(float*)&negmaxBits;
     float scale = src[7];  // src: GUESS (medium)
@@ -71,13 +58,13 @@ void NiQuatTransform::Invert(void* dst__p) {
         invScale = negmax;
     else
         invScale = 1.0f / scale;
-    dst->unk1C = invScale;
+    dst->scale = invScale;
     if (src[4] == negmax) {
         dst->unk10 = 0xFF7FFFFF;
     } else {
         float tmp[4];  // src: GUESS (low) scratch for the callee's output
         __m128 vec = _mm_loadu_ps((float*)NiQuaternion_UnitInverse(tmp, src + 3));  // src: GUESS (low)
-        _mm_storeu_ps((float*)&dst->unk0C, vec);
+        _mm_storeu_ps((float*)&dst->rotate, vec);
     }
     float x = *src;  // src: GUESS (medium)
     if (x == negmax) {
@@ -86,6 +73,6 @@ void NiQuatTransform::Invert(void* dst__p) {
         float z = src[2];  // src: GUESS (medium)
         dst->unk04 = -src[1];
         dst->unk08 = -z;
-        dst->unk00 = -x;
+        dst->translate = -x;
     }
 }

@@ -1,16 +1,6 @@
 // name: SaveElementCount  // src: GUESS (confidence: low) (writes a u32 difference of two fields likely end-begin count to stream, honoring a byte-swap flag, t)
 #include <intrin.h>
-
-namespace {
-// Struct_1409c8e10_stream: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1409c8e10_stream {
-    unsigned char _pad_0[0xC];
-    unsigned char unk0C[0x4];           // 0C  src: SHAPE (embedded object: address only)
-    char* unk10;                        // 10
-    unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1409c8e10_stream) == 0x20, "Struct_1409c8e10_stream layout");
-}
+#include "types/BSStorage.h"
 
 namespace {
 // Struct_1409c8e10_buf: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -44,13 +34,13 @@ extern "C" unsigned char sub_1409c8e10(Struct_1409c8e10_self* self /* src: GUESS
         Stream* owner;
     };
     unsigned int value = self->unk14 - self->unk18;  // src: GUESS (medium)
-    if (*((char*)((Struct_1409c8e10_stream*)stream)->unk0C) != 0)
+    if (*((char*)&((BSStorage*)stream)->swapBytes) != 0)
         value = _byteswap_ulong(value);  // stream flag at +0xC selects big-endian
     int status;  // src: GUESS (medium)
-    if (*((char*)((Struct_1409c8e10_stream*)stream)->unk18) && ((Struct_1409c8e10_stream*)stream)->unk10) {
+    if (*((char*)&((BSStorage*)stream)->useStreamBuffer) && (*(char**)&((BSStorage*)stream)->streamBuffer)) {
         status = BSStorage_PrepareStreamBuffer(stream, 4);
         if (status == 0) {
-            Struct_1409c8e10_buf* buf = (Struct_1409c8e10_buf*)((Struct_1409c8e10_stream*)stream)->unk10;  // src: GUESS (low)
+            Struct_1409c8e10_buf* buf = (Struct_1409c8e10_buf*)((BSStorage*)stream)->streamBuffer;  // src: GUESS (low)
             *(unsigned int*)buf->unk10 = value;
             *(char**)&buf->unk10 += 4;
         }

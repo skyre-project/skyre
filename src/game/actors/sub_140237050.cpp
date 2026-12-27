@@ -3,6 +3,7 @@
 #include "types/_nested.h"
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "types/InventoryEntryData.h"
 struct InventoryEntryData;
 
 namespace {
@@ -12,18 +13,6 @@ struct Struct_140237050_node {
     void* unk08;  // 08
 };
 static_assert(sizeof(Struct_140237050_node) == 0x10, "Struct_140237050_node layout");
-}
-
-namespace {
-// Struct_140237050_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140237050_entry {
-    int unk00;  // 00
-    unsigned char _pad_4[0x4];
-    char* unk08;                        // 08
-    int unk10;                          // 10
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_140237050_entry) == 0x18, "Struct_140237050_entry layout");
 }
 
 namespace {
@@ -63,16 +52,16 @@ extern "C" void sub_140237050(int*** entryLists /* src: GUESS (low) */, clib::BS
     if (outArray->data)
         outArray->size = 0;
     for (Struct_140237050_node* node = (Struct_140237050_node*)*entryLists; node; node = (Struct_140237050_node*)*(int***)&node->unk08) {  // src: GUESS (low) node walks the outer list
-        Struct_140237050_entry* entry = (Struct_140237050_entry*)*(int**)node;  // src: GUESS (low) entry from node head
+        InventoryEntryData* entry = (InventoryEntryData*)*(int**)node;  // src: GUESS (low) entry from node head
         if (!entry)
             break;
-        Struct_140237050_entryExtras* entryExtras = (Struct_140237050_entryExtras*)entry->unk08;  // src: GUESS (low) extra-data list of entry
+        Struct_140237050_entryExtras* entryExtras = (Struct_140237050_entryExtras*)entry->extraLists;  // src: GUESS (low) extra-data list of entry
         Struct_140237050_cur* cur = (Struct_140237050_cur*)entryExtras;  // src: GUESS (low) iterator over extras
         while (cur && cur->unk00) {
             unsigned char matched = ExtraDataList_HasLeveledItem(cur->unk00);  // src: GUESS (low) predicate result
             cur = (Struct_140237050_cur*)cur->unk08;
             if (matched) {
-                if (entry->unk10 < 0)
+                if (entry->countDelta < 0)
                     ItemChange_SetWorn((InventoryEntryData*)entry, 0, 0, 1);
                 break;
             }

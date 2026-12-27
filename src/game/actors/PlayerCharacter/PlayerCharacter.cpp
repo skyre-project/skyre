@@ -337,21 +337,6 @@ static_assert(sizeof(Struct_1407397e0_weaponForm) == 0x1B, "Struct_1407397e0_wea
 }
 
 namespace {
-// Struct_14073f670_a1_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14073f670_a1_2 {
-    unsigned char _pad_0[0x3FC];
-    unsigned char unk3FC[0x30];         // 3FC  src: SHAPE (embedded object: address only)
-    unsigned char unk42C[0x38];         // 42C  src: SHAPE (embedded object: address only)
-    unsigned char unk464[0x150];        // 464  src: SHAPE (embedded object: address only)
-    unsigned char unk5B4[0x30];         // 5B4  src: SHAPE (embedded object: address only)
-    unsigned char unk5E4[0x200];        // 5E4  src: SHAPE (embedded object: address only)
-    unsigned char unk7E4[0xF8];         // 7E4  src: SHAPE (embedded object: address only)
-    unsigned char unk8DC[0x4];          // 8DC  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_14073f670_a1_2) == 0x8E0, "Struct_14073f670_a1_2 layout");
-}
-
-namespace {
 // Struct_140742410_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140742410_this {
     unsigned char _pad_0[0x7DC];
@@ -804,18 +789,6 @@ struct Struct_140754110_v12 {
     Struct_140754110_v13* unk30;  // 30
 };
 static_assert(sizeof(Struct_140754110_v12) == 0x38, "Struct_140754110_v12 layout");
-}
-
-namespace {
-// Struct_140754790_handle: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140754790_handle {
-    unsigned int unk00;                 // 00
-    unsigned char unk04;                // 04
-    unsigned char _pad_5[0x3];
-    unsigned int unk08;  // 08
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_140754790_handle) == 0x10, "Struct_140754790_handle layout");
 }
 
 namespace {
@@ -2018,16 +1991,16 @@ char* PlayerCharacter::Construct() {
     a1->unk2D8 = vtbl_14192a328;
 
     a1->unk3E8 = 0;
-    *(uint64_t*)((Struct_14073f670_a1_2*)a1)->unk3FC = 0;
+    *(uint64_t*)&((PlayerCharacter*)a1)->crimeGoldMap.capacity = 0;
     this->crimeGoldMap.good = 0;
     this->crimeGoldMap.sentinel = g_PlayerCharacter_ctor_data_5;
     this->crimeGoldMap.entries = nullptr;
-    *(uint64_t*)((Struct_14073f670_a1_2*)a1)->unk42C = 0;
+    *(uint64_t*)&((PlayerCharacter*)a1)->stolenItemValueMap.capacity = 0;
     this->stolenItemValueMap.good = 0;
     this->stolenItemValueMap.sentinel = g_PlayerCharacter_ctor_data_4;
     this->stolenItemValueMap.entries = nullptr;
     this->commandWaitMarker = 0;
-    *(uint64_t*)((Struct_14073f670_a1_2*)a1)->unk464 = 0;
+    *(uint64_t*)&((PlayerCharacter*)a1)->factionOwnerFriendsMap.capacity = 0;
     this->factionOwnerFriendsMap.good = 0;
     this->factionOwnerFriendsMap.sentinel = g_PlayerCharacter_ctor_data_3;
     this->factionOwnerFriendsMap.entries = nullptr;
@@ -2058,11 +2031,11 @@ char* PlayerCharacter::Construct() {
 
     new ((char*)&a1->unk590) BSTArr();
 
-    *(uint64_t*)((Struct_14073f670_a1_2*)a1)->unk5B4 = 0;
+    *(uint64_t*)&((PlayerCharacter*)a1)->questTargets.capacity = 0;
     this->questTargets.good = 0;
     this->questTargets.sentinel = g_PlayerCharacter_ctor_data_2;
     this->questTargets.entries = nullptr;
-    *(uint64_t*)((Struct_14073f670_a1_2*)a1)->unk5E4 = 0;
+    *(uint64_t*)&((PlayerCharacter*)a1)->currentSayOnceInfosMap.capacity = 0;
     this->currentSayOnceInfosMap.good = 0;
     this->currentSayOnceInfosMap.sentinel = g_PlayerCharacter_ctor_data;
     this->currentSayOnceInfosMap.entries = nullptr;
@@ -2115,7 +2088,7 @@ char* PlayerCharacter::Construct() {
     this->currentPrisonFaction = nullptr;
     this->jailSentence = 0;
     this->unk738 = nullptr;
-    *(uint64_t*)((Struct_14073f670_a1_2*)a1)->unk7E4 = 0;
+    *(uint64_t*)&((PlayerCharacter*)a1)->mapMarkerIterator = 0;
 
     a1->unk7EC = 0xBF800000;
     a1->unk7F0 = BSUntypedPointerHandle_16_10_hNull;
@@ -2167,7 +2140,7 @@ char* PlayerCharacter::Construct() {
     new ((char*)&a1->unk8A8) LockStruct();
 
     this->grabbedObject = BSUntypedPointerHandle_16_10_hNull;
-    *(uint64_t*)((Struct_14073f670_a1_2*)a1)->unk8DC = 0;
+    *(uint64_t*)&((PlayerCharacter*)a1)->grabObjectWeight = 0;
     a1->unk8E4 = 0x40A00000;
     this->sleepSeconds = 0;
     this->largeBiped = nullptr;
@@ -3699,7 +3672,7 @@ void PlayerCharacter::SetSelectedIndex(int index /* src: GUESS (medium) */) {
 void PlayerCharacter::PlayMagicFailureSound(unsigned kind /* src: GUESS (medium) */) {
     SKD_FN(140754790);
     int off = (kind == 0xB) ? 0x6B0 : 0x6A4;  // slot offset chosen by kind  // src: GUESS (medium)
-    Struct_140754790_handle* handle = (Struct_140754790_handle*)(((char*)this) + off);  // sound handle inside the player  // src: GUESS (low)
+    clib::BSSoundHandle* handle = (clib::BSSoundHandle*)(((char*)this) + off);  // sound handle inside the player  // src: GUESS (low)
     if (BSSoundHandle_IsValid((int*)handle /* src: GUESS (low) */)) {
         BSSoundHandle_Stop((int*)handle);  // src: GUESS (low)
         BSSoundHandle_SetPosition_c99c0((int*)handle, this->data.location.x, this->data.location.y, this->data.location.z);  // src: GUESS (low)
@@ -3712,9 +3685,9 @@ void PlayerCharacter::PlayMagicFailureSound(unsigned kind /* src: GUESS (medium)
     if (record) {
         alignas(8) char buf[12];  // sub_1406a1be0 writes {u32; u8 @4; u32 @8}  // src: GUESS (medium)
         Struct_140754790_copied* copied = (Struct_140754790_copied*)this->PlayASound((unsigned*)buf, record->formID, nullptr, 1);  // src: GUESS (low)
-        handle->unk00 = *(unsigned*)copied;
-        handle->unk04 = copied->unk04;
-        handle->unk08 = copied->unk08;
+        handle->soundID = *(unsigned*)copied;
+        (*(unsigned char*)&handle->assumeSuccess) = copied->unk04;
+        handle->state = copied->unk08;
     }
 }
 

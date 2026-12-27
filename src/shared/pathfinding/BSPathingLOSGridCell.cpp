@@ -26,22 +26,6 @@ struct Struct_141201cd0_key {
 };
 static_assert(sizeof(Struct_141201cd0_key) == 0x8, "Struct_141201cd0_key layout");
 }
-namespace {
-// Struct_141201cd0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141201cd0_self {
-    unsigned char _pad_0[0x8];
-    unsigned char unk08;  // 08
-    unsigned char _pad_9[0x7];
-    void* unk10;  // 10
-    unsigned char _pad_18[0x8];
-    unsigned int unk20;  // 20
-    unsigned char _pad_24[0x4];
-    void* navMeshInfo;                  // 28  // src: FO4_PDB (confidence: medium) (BSPathingLOSGridCell::pNavMeshInfo)
-    unsigned int unk30;                 // 30
-    unsigned char _pad_34[0x4];
-};
-static_assert(sizeof(Struct_141201cd0_self) == 0x38, "Struct_141201cd0_self layout");
-}
 extern "C" long long sub_141203070(void* p, unsigned int id);
 extern "C" bool BSNavmeshInfo_GetNavMesh(void* self, void* out);
 extern "C" void* BSNavmesh_GetTrianglesForGridCell(BSNavmesh* self, unsigned int idx);
@@ -65,22 +49,6 @@ struct Struct_141201e10_source {
     void* unk00;  // 00
 };
 static_assert(sizeof(Struct_141201e10_source) == 0x8, "Struct_141201e10_source layout");
-}
-namespace {
-// Struct_141201e10_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141201e10_self {
-    unsigned char _pad_0[0x8];
-    bool allSeen;  // 08  // src: FO4_PDB (confidence: high) (BSPathingLOSGridCell::bAllSeen)
-    unsigned char _pad_9[0x7];
-    void* unk10;  // 10
-    unsigned char _pad_18[0x8];
-    unsigned int unk20;  // 20
-    unsigned char _pad_24[0x4];
-    void* navMeshInfo;                  // 28  // src: FO4_PDB (confidence: medium) (BSPathingLOSGridCell::pNavMeshInfo)
-    unsigned int unk30;                 // 30
-    unsigned char _pad_34[0x4];
-};
-static_assert(sizeof(Struct_141201e10_self) == 0x38, "Struct_141201e10_self layout");
 }
 // 140ce0ed0
 namespace {
@@ -113,22 +81,6 @@ struct Struct_141201f60_ref {
     unsigned char _pad_2A[0x6];
 };
 static_assert(sizeof(Struct_141201f60_ref) == 0x30, "Struct_141201f60_ref layout");
-}
-namespace {
-// Struct_141201f60_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141201f60_self {
-    unsigned char _pad_0[0x8];
-    char allSeen;  // 08  // src: FO4_PDB (confidence: medium) (BSPathingLOSGridCell::bAllSeen)
-    unsigned char _pad_9[0x7];
-    void* unk10;  // 10
-    unsigned char _pad_18[0x8];
-    unsigned int unk20;  // 20
-    unsigned char _pad_24[0x4];
-    void* navMeshInfo;                  // 28  // src: FO4_PDB (confidence: medium) (BSPathingLOSGridCell::pNavMeshInfo)
-    unsigned int unk30;                 // 30
-    unsigned char _pad_34[0x4];
-};
-static_assert(sizeof(Struct_141201f60_self) == 0x38, "Struct_141201f60_self layout");
 }
 // 1411e70c0
 namespace {
@@ -269,7 +221,7 @@ BSPathingLOSGridCell* BSPathingLOSGridCell::DeletingDtor(unsigned int freeFlags 
 // sub_141201cd0: resolve table entry, fill/clear per-index bytes, release temp ref via RAII guard
 long long BSPathingLOSGridCell::SetLOSMapFromSeenTriangles(void* key__p) {
     SKD_FN(141201cd0);
-    Struct_141201cd0_self* self /* src: GUESS (medium) */ = (Struct_141201cd0_self*)this;
+    BSPathingLOSGridCell* self /* src: GUESS (medium) */ = (BSPathingLOSGridCell*)this;
     Struct_141201cd0_key* key /* src: GUESS (low) */ = (Struct_141201cd0_key*)key__p;
     long long entry = sub_141203070(key->unk00, *(unsigned int*)(self->navMeshInfo));  // src: GUESS (medium)
     if (!entry)
@@ -288,23 +240,23 @@ long long BSPathingLOSGridCell::SetLOSMapFromSeenTriangles(void* key__p) {
             ok = 0;
             goto L21;
         }
-        slot = (Struct_1412014f0*)BSNavmesh_GetTrianglesForGridCell((BSNavmesh*)t.p, self->unk30);
+        slot = (Struct_1412014f0*)BSNavmesh_GetTrianglesForGridCell((BSNavmesh*)t.p, self->navMeshGridCellIndex);
         slotCopy = slot;
         if (!slot) {
             ok = 0;
             goto L21;
         }
-        count = self->unk20;
+        count = self->seenTriangleList.size;
         if (count) {
             n = slot->unk10;
             if (count < n)
-                n = self->unk20;
+                n = self->seenTriangleList.size;
             if (n) {
                 remain = n;
                 // copy source bytes into the destination indices
                 do {
                     *(char*)((unsigned long long)*(unsigned short*)((char*)slotCopy->unk00 + 2 * i) + base) =
-                        *(char*)(i + (char*)self->unk10);
+                        *(char*)(i + (char*)self->seenTriangleList.data);
                     ++i;
                     --remain;
                 } while (remain);
@@ -313,7 +265,7 @@ long long BSPathingLOSGridCell::SetLOSMapFromSeenTriangles(void* key__p) {
             }
             goto L19;
         }
-        if (!self->unk08) {
+        if (!self->allSeen) {
             // clear marker bytes equal to 0x7F
             if (slot->unk10) {
                 do {
@@ -345,7 +297,7 @@ long long BSPathingLOSGridCell::SetLOSMapFromSeenTriangles(void* key__p) {
 // sub_141201e10: populate index mapping array from table entry
 bool BSPathingLOSGridCell::SetSeenTrianglesFromLOSMap(void* source__p) {
     SKD_FN(141201e10);
-    Struct_141201e10_self* self /* src: GUESS (medium) */ = (Struct_141201e10_self*)this;
+    BSPathingLOSGridCell* self /* src: GUESS (medium) */ = (BSPathingLOSGridCell*)this;
     Struct_141201e10_source* source /* src: GUESS (low) */ = (Struct_141201e10_source*)source__p;
     long long indexBase = sub_141203070(source->unk00, *(unsigned int*)self->navMeshInfo);  // src: GUESS (medium)
     if (!indexBase)
@@ -354,32 +306,32 @@ bool BSPathingLOSGridCell::SetSeenTrianglesFromLOSMap(void* source__p) {
     RefGuard guard;  // src: GUESS (medium)
     bool ok;  // src: GUESS (medium)
     if (BSNavmeshInfo_GetNavMesh(self->navMeshInfo, &guard.p)) {
-        TableEntry* entry = (TableEntry*)BSNavmesh_GetTrianglesForGridCell((BSNavmesh*)guard.p, self->unk30);  // src: GUESS (medium)
+        TableEntry* entry = (TableEntry*)BSNavmesh_GetTrianglesForGridCell((BSNavmesh*)guard.p, self->navMeshGridCellIndex);  // src: GUESS (medium)
         if (entry) {
-            if (self->unk10)
-                self->unk20 = 0;
-            BSTArray_char_BSTArrayHeapAllocator_SetSize(&self->unk10, entry->count);
-            self->allSeen = true;
+            if (self->seenTriangleList.data)
+                self->seenTriangleList.size = 0;
+            BSTArray_char_BSTArrayHeapAllocator_SetSize(&self->seenTriangleList.data, entry->count);
+            (*(bool*)&self->allSeen) = true;
             unsigned int i = 0;  // src: GUESS (low)
             bool allValid = true;  // src: GUESS (medium)
             if (entry->count != 0) {
                 do {
                     uint16_t idx = entry->indices[i];  // src: GUESS (low)
                     uint8_t val = *(uint8_t*)(indexBase + idx);  // src: GUESS (low)
-                    ((uint8_t*)self->unk10)[i] = val;
-                    uint8_t c = ((uint8_t*)self->unk10)[i];  // src: GUESS (low)
+                    ((uint8_t*)self->seenTriangleList.data)[i] = val;
+                    uint8_t c = ((uint8_t*)self->seenTriangleList.data)[i];  // src: GUESS (low)
                     if ((uint8_t)(c - 1) > 0x7Du) {
-                        self->allSeen = false;
+                        (*(bool*)&self->allSeen) = false;
                         allValid = false;
                     } else {
-                        allValid = self->allSeen;
+                        allValid = (*(bool*)&self->allSeen);
                     }
                     ++i;
                 } while (i < entry->count);
             }
-            if (allValid && self->unk10) {
-                BSTArrayHeapAllocator_Deallocate(&self->unk10);
-                self->unk20 = 0;
+            if (allValid && self->seenTriangleList.data) {
+                BSTArrayHeapAllocator_Deallocate(&self->seenTriangleList.data);
+                self->seenTriangleList.size = 0;
             }
             ok = true;
         } else {
@@ -395,18 +347,18 @@ bool BSPathingLOSGridCell::SetSeenTrianglesFromLOSMap(void* source__p) {
 // sub_141201f60: flag check, 16-bit key search in a handle-owned table selected by a1+0x28, returns table byte>0.
 char BSPathingLOSGridCell::IsLocationSeen(void* ref__p) {
     SKD_FN(141201f60);
-    Struct_141201f60_self* self /* src: GUESS (high) */ = (Struct_141201f60_self*)this;
+    BSPathingLOSGridCell* self /* src: GUESS (high) */ = (BSPathingLOSGridCell*)this;
     Struct_141201f60_ref* ref /* src: GUESS (medium) */ = (Struct_141201f60_ref*)ref__p;
-    if (self->allSeen)
+    if ((*(char*)&self->allSeen))
         return 1;
     unsigned int idx = 0;  // src: GUESS (medium)
     bool result = false;  // src: GUESS (medium)
     RelGuard guard;  // src: GUESS (medium)
     guard.p = 0;
     if (BSNavmeshInfo_GetNavMesh(self->navMeshInfo, &guard.p)) {
-        Struct_1412014f0* table = (Struct_1412014f0*)BSNavmesh_GetTrianglesForGridCell((BSNavmesh*)guard.p, self->unk30);  // src: GUESS (medium)
+        Struct_1412014f0* table = (Struct_1412014f0*)BSNavmesh_GetTrianglesForGridCell((BSNavmesh*)guard.p, self->navMeshGridCellIndex);  // src: GUESS (medium)
         unsigned int count = table->unk10;  // src: GUESS (medium)
-        if (count == self->unk20 && count) {
+        if (count == self->seenTriangleList.size && count) {
             char* keys = (char*)table->unk00;  // src: GUESS (medium)
             short key = ref->unk28;  // src: GUESS (medium)
             // linear search of 16-bit keys; idx ends up as the matching slot
@@ -414,7 +366,7 @@ char BSPathingLOSGridCell::IsLocationSeen(void* ref__p) {
                 if (++idx >= count)
                     goto done;
             }
-            result = *(signed char*)(idx + (char*)self->unk10) > 0;
+            result = *(signed char*)(idx + (char*)self->seenTriangleList.data) > 0;
         }
     }
 done:

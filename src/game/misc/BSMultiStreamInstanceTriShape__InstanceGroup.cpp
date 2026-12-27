@@ -13,17 +13,6 @@
 #include <stdint.h>
 #include <new>
 #include "global_names.h"  // global names
-namespace {
-// Struct_140fe4070_this: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140fe4070_this {
-    unsigned char _pad_0[0x40];
-    void* unk40;                        // 40
-    int unk48;                          // 48
-    int unk4C;                          // 4C
-    char unk50;                         // 50
-    unsigned char _pad_51[0x7];
-};
-}
 struct MemoryManager;
 typedef unsigned long long u64;
 extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);
@@ -108,16 +97,16 @@ BSMultiBoundAABB* BSMultiStreamInstanceTriShape__InstanceGroup::InstanceGroup(in
     *(int*)&self->size.x = sizeIn[0];
     *(int*)&self->size.y = sizeIn[1];
     *(int*)&self->size.z = sizeIn[2];
-    ((Struct_140fe4070_this*)self)->unk48 = field48;
-    ((Struct_140fe4070_this*)self)->unk4C = count4C;
-    ((Struct_140fe4070_this*)self)->unk50 = flag;
+    ((BSMultiStreamInstanceTriShape__InstanceGroup*)self)->unk48 = field48;
+    ((BSMultiStreamInstanceTriShape__InstanceGroup*)self)->unk4C = count4C;
+    ((BSMultiStreamInstanceTriShape__InstanceGroup*)self)->unk50 = flag;
     unsigned byteCount = 2 * scale * count4C;  // size of the buffer to allocate (src: GUESS (low))
     if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
     ScrapHeap* mgr = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, 0);  // src: GUESS (low)
     u64 heapBlock = (u64)mgr->Allocate(0x40000, 8);  // src: GUESS (medium)
     BSIOStreamTraits_Read(buffer + 8, (void*)heapBlock, byteCount);  // src: GUESS (low)
-    ((Struct_140fe4070_this*)self)->unk40 = (*(void* (**)(void*, unsigned, void*, int, long long))(*(char**)IRendererResourceManager_pInstance + 0xf0))(IRendererResourceManager_pInstance, byteCount, (void*)heapBlock, 0, -2LL);
+    ((BSMultiStreamInstanceTriShape__InstanceGroup*)self)->unk40 = (*(void* (**)(void*, unsigned, void*, int, long long))(*(char**)IRendererResourceManager_pInstance + 0xf0))(IRendererResourceManager_pInstance, byteCount, (void*)heapBlock, 0, -2LL);
     if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
     ScrapHeap* mgr2 = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, 0);  // src: GUESS (low)

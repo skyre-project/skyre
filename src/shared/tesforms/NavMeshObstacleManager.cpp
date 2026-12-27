@@ -79,9 +79,6 @@ struct Struct_1404c9730_unk18 {
 }
 
 namespace {
-}
-
-namespace {
 // Struct_1404cb8f0_unk10_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_1404cb8f0_unk10_el {
     unsigned char unk00[0x18];  // 00
@@ -478,16 +475,6 @@ __forceinline void WaitIdle(char* mgr /* src: GUESS (medium) */) {
 }
 
 }
-namespace {
-// Struct_1404ca890_lockedArray: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1404ca890_lockedArray {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
-    unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1404ca890_lockedArray) == 0x18, "Struct_1404ca890_lockedArray layout");
-}
 extern "C" unsigned int DAT_1431ecc88;
 extern "C" volatile long DAT_1431ecc8c;
 extern "C" void* vtbl_1417e16e8[];
@@ -584,16 +571,6 @@ struct RefGuard_1404caab0 {
         }
     }
 };
-}
-namespace {
-// Struct_1404cabe0_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1404cabe0_arr {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
-    unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1404cabe0_arr) == 0x18, "Struct_1404cabe0_arr layout");
 }
 struct IAllocatorFunctor_1404cabe0;
 namespace {
@@ -1229,8 +1206,6 @@ struct ObstaclePtr {
 // Opaque_1404cad50_key: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1404cad50_key;
 namespace {
-}
-namespace {
 struct LockGuard_1404cad50 {
     LockGuard_1404cad50() { ((void (*)(void* lock))BSReadWriteLock_LockForRead)(((char*)UpdateLock)); }
     ~LockGuard_1404cad50() { BSReadWriteLock_UnlockForRead(((char*)UpdateLock)); }
@@ -1299,8 +1274,6 @@ struct AllocFunctor_1404cb8f0 {
     void* vtbl;  // src: GUESS (medium)
     void* arr;  // src: GUESS (medium)
 };
-}
-namespace {
 }
 struct NiAVObject;
 // Opaque_1404d0a00_dispatchResult: an object the code only passes on; src: SHAPE (class not known)
@@ -1920,14 +1893,14 @@ void NavMeshObstacleManager::AddObstacleToUpdateList(u64 value /* src: GUESS (lo
     SpinLockGuard lock(&g_NavMeshObstacleManager_lock);
 
     // BSTArray header sits at this+0x88: +0x0 data, +0x8 capacity, +0x10 allocator/size.
-    Struct_1404ca890_lockedArray* lockedArray = (Struct_1404ca890_lockedArray*)&this->obstaclesToAddToUpdates;  // src: GUESS (medium)
+    clib::BSTArray<void>* lockedArray = (clib::BSTArray<void>*)&this->obstaclesToAddToUpdates;  // src: GUESS (medium)
     unsigned index;  // src: GUESS (medium)
     {
         IAllocatorFunctor allocFunctor(((char*)lockedArray));  // src: GUESS (medium)
-        index = BSTArrayBase_AddUninitialized((unsigned*)&lockedArray->unk10, &allocFunctor, lockedArray->unk08, 8);
+        index = BSTArrayBase_AddUninitialized((unsigned*)&lockedArray->size, &allocFunctor, lockedArray->capacity, 8);
     }
     if (index != 0xFFFFFFFF) {
-        ((uint64_t*)lockedArray->unk00)[index] = value;
+        ((uint64_t*)lockedArray->data)[index] = value;
     }
 }
 
@@ -1978,13 +1951,13 @@ unsigned long NavMeshObstacleManager::AddProcessedTask(ObstacleTaskData* item /*
     TagScope_1404cabe0 tag(0x4f);  // src: GUESS (medium) allocation tag scope for this push
     unsigned* lock = (unsigned*)&this->processedTaskLock;  // src: GUESS (high) recursive lock words
     BSRecursiveLock_Lock(lock, 0);
-    Struct_1404cabe0_arr* arr = (Struct_1404cabe0_arr*)&this->processedTasks;  // src: GUESS (high) BSTArray base
+    clib::BSTArray<void>* arr = (clib::BSTArray<void>*)&this->processedTasks;  // src: GUESS (high) BSTArray base
     AllocFunctor f;  // src: GUESS (medium) allocator functor passed to grow routine
     f.vtbl = vtbl_1417e16e8;
     f.arr = arr;
-    unsigned idx = ((unsigned (*)(unsigned* size, IAllocatorFunctor_1404cabe0* alloc, unsigned cap, unsigned arg))BSTArrayBase_AddUninitialized)((unsigned*)&arr->unk10, (IAllocatorFunctor_1404cabe0*)&f, arr->unk08, 8);  // src: GUESS (medium) index of new slot
+    unsigned idx = ((unsigned (*)(unsigned* size, IAllocatorFunctor_1404cabe0* alloc, unsigned cap, unsigned arg))BSTArrayBase_AddUninitialized)((unsigned*)&arr->size, (IAllocatorFunctor_1404cabe0*)&f, arr->capacity, 8);  // src: GUESS (medium) index of new slot
     if (idx != 0xFFFFFFFFu)
-        ((void**)arr->unk00)[idx] = item;
+        ((void**)arr->data)[idx] = item;
     _mm_lfence();
     DWORD tid = GetCurrentThreadId();  // src: GUESS (high) owner thread id
     if (lock[0] == tid) {

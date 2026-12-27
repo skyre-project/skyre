@@ -69,7 +69,11 @@ struct MovementPlannerAgentNavmeshBounds : public MovementAgent {
     void* boundPolygons;                      // 60  // src: GUESS (confidence: medium) (inline or heap array of 0xA8-byte polygons that CheckVelocity tests rays on)
     unsigned char _pad_68[0x240];
     uint32_t obstaclePolygonCount;            // 2A8  std::uint32_t  // src: GUESS (confidence: medium) (number of obstacle polygons destroyed and then taken over by Adopt)
-    unsigned char _pad_2AC[0x54];
+    unsigned char _pad_2AC[0x34];
+    int unk2E0;                         // 2E0
+    unsigned char _pad_2E4[0xC];
+    float unk2F0;                       // 2F0
+    unsigned char _pad_2F4[0xC];
     uint32_t currentObstaclesSize;            // 300  std::uint32_t  // src: FO4_PDB (confidence: high) MovementPlannerAgentNavmeshBounds::CurrentObstacles.iSize (obstacle count tested by CheckVelocity in both games)
     unsigned char _pad_304[0x4];
     void* path;                               // 308  // src: FO4_PDB +0x308 (old: unk308)

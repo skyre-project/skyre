@@ -103,17 +103,6 @@ static_assert(sizeof(Struct_1402da3d0_vtbl) == 0x180, "Struct_1402da3d0_vtbl lay
 }
 
 namespace {
-// Struct_1402da3d0_r: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1402da3d0_r {
-    unsigned char _pad_0[0x48];
-    float unk48;                        // 48
-    float unk4C;                        // 4C
-    float unk50;                        // 50
-};
-static_assert(sizeof(Struct_1402da3d0_r) == 0x54, "Struct_1402da3d0_r layout");
-}
-
-namespace {
 // Struct_1402da3d0_vtbl_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1402da3d0_vtbl_2 {
     unsigned char _pad_0[0x8];
@@ -1041,11 +1030,11 @@ void* TESObjectCELL::GetOrCreateRoomForRef(unsigned* handlePtr, bool flag) {
             (*(void (**)(RefObj*))((Struct_1402da3d0_vtbl*)portal->vtbl)->unk178)(portal);
             return portal;
         }
-        Struct_1402da3d0_r* r = (Struct_1402da3d0_r*)refGuard.p;
+        TESObjectREFR* r = (TESObjectREFR*)refGuard.p;
         float pos[3];
-        pos[0] = r->unk48;
-        pos[1] = r->unk4C;
-        pos[2] = r->unk50;
+        pos[0] = r->data.angle.x;
+        pos[1] = r->data.angle.y;
+        pos[2] = r->data.angle.z;
         shape = (Struct_1402da3d0_shape*)(*(char* (**)(unsigned long long, float*))(*(char**)factory + 0x20))(factory, pos);
         NiPointer_At18_Set(roomNode, shape);
         if (!shape) {

@@ -12,17 +12,6 @@
 #include <intrin.h>
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_140f7aca0_otherBytes: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140f7aca0_otherBytes {
-    unsigned char _pad_0[0x30];
-    float unk30;                        // 30
-    float unk34;                        // 34
-    float unk38;                        // 38
-    int unk3C;                          // 3C
-};
-static_assert(sizeof(Struct_140f7aca0_otherBytes) == 0x40, "Struct_140f7aca0_otherBytes layout");
-}
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" volatile int DAT_14369ac98;
@@ -145,10 +134,10 @@ bool NiBSplinePoint3Interpolator::IsEqual(NiObject* other__p /* src: GUESS (medi
     SKD_FN(140f7aca0);
     NiBSplineInterpolator* other = (NiBSplineInterpolator*)other__p;
     // Raw byte views: the +0x30..+0x3c fields are read as floats/dwords, not as the header's uint32_t members.
-    Struct_140f7aca0_otherBytes* otherBytes = (Struct_140f7aca0_otherBytes*)other;  // src: GUESS (medium)
+    NiBSplinePoint3Interpolator* otherBytes = (NiBSplinePoint3Interpolator*)other;  // src: GUESS (medium)
     if (!this->NiBSplineInterpolator::IsEqual(other))
         return false;
-    return otherBytes->unk30 == this->point3Value.x && otherBytes->unk34 == this->point3Value.y && otherBytes->unk38 == this->point3Value.z && otherBytes->unk3C == (int)this->point3CPHandle;
+    return otherBytes->point3Value.x == this->point3Value.x && otherBytes->point3Value.y == this->point3Value.y && otherBytes->point3Value.z == this->point3Value.z && (*(int*)&otherBytes->point3CPHandle) == (int)this->point3CPHandle;
 }
 
 // sub_140f7add0  name: NiBSplinePoint3Interpolator::NiBSplinePoint3Interpolator  // src: FO4_PDB (NiBSplinePoint3Interpolator::NiBSplinePoint3Interpolator, Diaphora partial match (Same low complexity and names, ratio 0.891), agrees with candidate rank 1)

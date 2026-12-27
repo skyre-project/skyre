@@ -2,20 +2,10 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14148bb00: serializes a tagged variant value (object, string, int, float, bool) to a stream
 #include "types/Struct_14148b8f0.h"
+#include "types/BSStorage.h"
 #include <intrin.h>
 #include <stdint.h>
 #include <string.h>
-
-namespace {
-// Struct_14148bb00_s: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14148bb00_s {
-    unsigned char _pad_0[0xC];
-    unsigned char unk0C[0x4];           // 0C  src: SHAPE (embedded object: address only)
-    void* unk10;                        // 10
-    unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_14148bb00_s) == 0x20, "Struct_14148bb00_s layout");
-}
 
 namespace {
 // Struct_14148bb00_sub: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -71,12 +61,12 @@ extern "C" void sub_14148bb00(Struct_14148b8f0* serializer /* src: GUESS (medium
         BSScript_BoundScript_SimpleValue_AsInt(a2, &intValue);
         volatile unsigned int curIntValue = (unsigned int)intValue;
         Stream* s = (Stream*)serializer->unk00;
-        if (*((char*)((Struct_14148bb00_s*)s)->unk0C)) {
+        if (*((char*)&((BSStorage*)s)->swapBytes)) {
             curIntValue = _byteswap_ulong(curIntValue);
         }
-        if (*((char*)((Struct_14148bb00_s*)s)->unk18) && ((Struct_14148bb00_s*)s)->unk10) {
+        if (*((char*)&((BSStorage*)s)->useStreamBuffer) && (*(void**)&((BSStorage*)s)->streamBuffer)) {
             if (!BSStorage_PrepareStreamBuffer(s, 4)) {
-                Struct_14148bb00_sub* sub = (Struct_14148bb00_sub*)*(char**)&((Struct_14148bb00_s*)s)->unk10;
+                Struct_14148bb00_sub* sub = (Struct_14148bb00_sub*)*(char**)&(*(void**)&((BSStorage*)s)->streamBuffer);
                 *(unsigned int*)sub->unk10 = curIntValue;
                 *(char**)&sub->unk10 += 4;
             }
@@ -90,12 +80,12 @@ extern "C" void sub_14148bb00(Struct_14148b8f0* serializer /* src: GUESS (medium
         BSScript_BoundScript_SimpleValue_AsFloat(a2, &floatValue);
         volatile float savedFloatValue = floatValue;
         Stream* s = (Stream*)serializer->unk00;
-        if (*((char*)((Struct_14148bb00_s*)s)->unk0C)) {
+        if (*((char*)&((BSStorage*)s)->swapBytes)) {
             *(volatile unsigned int*)&savedFloatValue = _byteswap_ulong(*(volatile unsigned int*)&savedFloatValue);
         }
-        if (*((char*)((Struct_14148bb00_s*)s)->unk18) && ((Struct_14148bb00_s*)s)->unk10) {
+        if (*((char*)&((BSStorage*)s)->useStreamBuffer) && (*(void**)&((BSStorage*)s)->streamBuffer)) {
             if (!BSStorage_PrepareStreamBuffer(s, 4)) {
-                Struct_14148bb00_sub* sub = (Struct_14148bb00_sub*)*(char**)&((Struct_14148bb00_s*)s)->unk10;
+                Struct_14148bb00_sub* sub = (Struct_14148bb00_sub*)*(char**)&(*(void**)&((BSStorage*)s)->streamBuffer);
                 float* ptr = (float*)sub->unk10;
                 *ptr = savedFloatValue;
                 sub->unk10 = ptr + 1;

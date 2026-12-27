@@ -628,19 +628,6 @@ __forceinline BGSDecalNode* DecalNodeBelow(NiNode* parent, BSTempEffectSimpleDec
 }
 extern "C" void* BSTempEffectSimpleDecal_ProcessShapeTriangles(BSTempEffectSimpleDecal* effect /* src: GUESS (low) */, void* result /* src: GUESS (low) */);  // 1404b3210
 // sub_1404b3650: six-stage chained dispatch over sub-objects at this+0x98..0xE8, short-circuiting on zero
-namespace {
-// Struct_1404b3650_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1404b3650_self {
-    unsigned char _pad_0[0x98];
-    unsigned char unk98[0x10];          // 98  src: SHAPE (embedded object: address only)
-    unsigned char unkA8[0x10];          // A8  src: SHAPE (embedded object: address only)
-    unsigned char unkB8[0x10];          // B8  src: SHAPE (embedded object: address only)
-    unsigned char unkC8[0x10];          // C8  src: SHAPE (embedded object: address only)
-    unsigned char unkD8[0x10];          // D8  src: SHAPE (embedded object: address only)
-    unsigned char unkE8[0x8];           // E8  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1404b3650_self) == 0xF0, "Struct_1404b3650_self layout");
-}
 // Opaque_1404b3650_inA: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1404b3650_inA;
 // Opaque_1404b3650_inB: an object the code only passes on; src: SHAPE (class not known)
@@ -1339,7 +1326,7 @@ void* BSTempEffectSimpleDecal::ClipMesh(void* source /* src: GUESS (low) */) {
 // sub_1404b3650: six-stage chained dispatch over sub-objects at this+0x98..0xE8, short-circuiting on zero
 int BSTempEffectSimpleDecal::ClipPolygon(int seed /* src: GUESS (low) */, void* inA__p, void* inB__p, void* inC__p, void* outA__p, void* outB__p, void* outC__p) {
     SKD_FN(1404b3650);
-    Struct_1404b3650_self* self /* src: GUESS (high) */ = (Struct_1404b3650_self*)this;
+    BSTempEffectSimpleDecal* self /* src: GUESS (high) */ = (BSTempEffectSimpleDecal*)this;
     Opaque_1404b3650_inA* inA /* src: GUESS (low) */ = (Opaque_1404b3650_inA*)inA__p;
     Opaque_1404b3650_inB* inB /* src: GUESS (low) */ = (Opaque_1404b3650_inB*)inB__p;
     Opaque_1404b3650_inC* inC /* src: GUESS (low) */ = (Opaque_1404b3650_inC*)inC__p;
@@ -1350,17 +1337,17 @@ int BSTempEffectSimpleDecal::ClipPolygon(int seed /* src: GUESS (low) */, void* 
     char buf144[144];  // src: GUESS (low) scratch, 144 bytes
     char buf152[152];  // src: GUESS (low) scratch, 152 bytes
     // each stage's status feeds the next; a zero status aborts the chain
-    int status = ClipPolygonToPlane(&self->unk98, seed, inA, inB, inC, buf48, buf152, buf144);  // src: GUESS (low)
+    int status = ClipPolygonToPlane(&self->planes, seed, inA, inB, inC, buf48, buf152, buf144);  // src: GUESS (low)
     if (status) {
-        status = ClipPolygonToPlane(&self->unkA8, status, buf48, buf152, buf144, outA, outB, outC);  // src: GUESS (low)
+        status = ClipPolygonToPlane(&self->planes.cullingPlanes[1].normal.x, status, buf48, buf152, buf144, outA, outB, outC);  // src: GUESS (low)
         if (status) {
-            status = ClipPolygonToPlane(&self->unkB8, status, outA, outB, outC, buf48, buf152, buf144);  // src: GUESS (low)
+            status = ClipPolygonToPlane(&self->planes.cullingPlanes[2].normal.x, status, outA, outB, outC, buf48, buf152, buf144);  // src: GUESS (low)
             if (status) {
-                status = ClipPolygonToPlane(&self->unkC8, status, buf48, buf152, buf144, outA, outB, outC);  // src: GUESS (low)
+                status = ClipPolygonToPlane(&self->planes.cullingPlanes[3].normal.x, status, buf48, buf152, buf144, outA, outB, outC);  // src: GUESS (low)
                 if (status) {
-                    status = ClipPolygonToPlane(&self->unkE8, status, outA, outB, outC, buf48, buf152, buf144);  // src: GUESS (low)
+                    status = ClipPolygonToPlane(&self->planes.cullingPlanes[5].normal.x, status, outA, outB, outC, buf48, buf152, buf144);  // src: GUESS (low)
                     if (status)
-                        return ClipPolygonToPlane(&self->unkD8, status, buf48, buf152, buf144, outA, outB, outC);  // src: GUESS (low)
+                        return ClipPolygonToPlane(&self->planes.cullingPlanes[4].normal.x, status, buf48, buf152, buf144, outA, outB, outC);  // src: GUESS (low)
                 }
             }
         }

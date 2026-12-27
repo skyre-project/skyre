@@ -51,21 +51,6 @@ struct Struct_141208400_unk38 {
 };
 }
 namespace {
-// Struct_1411b6cf0_this: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1411b6cf0_this {
-    unsigned char _pad_0[0x4];
-    int unk04;                          // 04
-    int unk08;                          // 08
-    unsigned char _pad_C[0x4];
-    void* unk10;                        // 10
-    void* unk18;                        // 18
-    void* unk20;                        // 20
-    unsigned short unk28;               // 28
-    char unk2A;                         // 2A
-    unsigned char _pad_2B[0x5];
-};
-}
-namespace {
 // Struct_1411b6cf0_handle: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1411b6cf0_handle {
     void* unk00;  // 00
@@ -186,18 +171,6 @@ static_assert(sizeof(Struct_1411b6900_self) == 0x30, "Struct_1411b6900_self layo
 }
 struct FindTriangleForLocationFilterCheckDeltaZ;
 struct BSPathingLocation;
-namespace {
-// Struct_1411b6950_record: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1411b6950_record {
-    unsigned char _pad_0[0x10];
-    long long unk10;                    // 10
-    long long unk18;                    // 18
-    long long unk20;                    // 20
-    short triangle;                     // 28  // src: FO4_PDB (confidence: medium) (BSPathingLocation::usTriangle)
-    unsigned char _pad_2A[0x6];
-};
-static_assert(sizeof(Struct_1411b6950_record) == 0x30, "Struct_1411b6950_record layout");
-}
 namespace {
 // Struct_1411b6950_oldHandle: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411b6950_oldHandle {
@@ -524,8 +497,8 @@ void* BSPathingLocation::SetLocationAndCell(int* arLocation /* name src: FO4_PDB
     SKD_FN(1411b6cf0);
     PathingCoverLocation* self = (PathingCoverLocation*)this;
     *(int*)self = arLocation[0];
-    ((Struct_1411b6cf0_this*)self)->unk04 = arLocation[1];
-    ((Struct_1411b6cf0_this*)self)->unk08 = arLocation[2];
+    (*(int*)&((BSPathingLocation*)self)->location.y) = arLocation[1];
+    (*(int*)&((BSPathingLocation*)self)->location.z) = arLocation[2];
     self->unk28 = 0xFFFF;
     self->unk2A = 0;
     BSPathingCell* newRef = (BSPathingCell*)*aspCell;  // src: GUESS (medium)
@@ -679,14 +652,14 @@ char* BSPathingLocation::Construct_1411b6900(unsigned* src /* src: GUESS (medium
 // finalises via sub_1411b83e0. Returns param_1 (the filled record).
 unsigned* BSPathingLocation::Construct_1411b6950(unsigned* point /* src: GUESS (medium) */, void* context__p, long long worldspace /* src: GUESS (low) */) {
     SKD_FN(1411b6950);
-    Struct_1411b6950_record* record /* src: GUESS (medium) */ = (Struct_1411b6950_record*)this;
+    BSPathingLocation* record /* src: GUESS (medium) */ = (BSPathingLocation*)this;
     Struct_1411b6950_context* context /* src: GUESS (medium) */ = (Struct_1411b6950_context*)context__p;
     *(unsigned*)record = *point;
     ((unsigned*)record)[1] = point[1];
     ((unsigned*)record)[2] = point[2];
-    record->unk10 = 0;
-    record->unk18 = 0;
-    record->unk20 = 0;
+    (*(long long*)&record->navMesh) = 0;
+    (*(long long*)&record->navMeshes) = 0;
+    (*(long long*)&record->pathingCell) = 0;
     ((unsigned*)record)[10] = 0xffff;
 
     s64* navNode = 0;  // src: GUESS (medium) navmesh node out-param, refcounted
@@ -695,16 +668,16 @@ unsigned* BSPathingLocation::Construct_1411b6950(unsigned* point /* src: GUESS (
         if (navNode != 0) {
             // retail calls the thunk sub_1411e2eb0, which sets r8 = (*(long long*)&DAT_1431ec8d8) + 8 and jumps here
             short triIndex = BSNavmesh_FindClosestValidTriangle(navNode, (BSPathingLocation*)point, (FindTriangleForLocationFilterCheckDeltaZ*)&((Pathing*)(*(long long*)&BSPathing_pInstance))->__vftable_BSTSingletonExplicit_);  // src: GUESS (medium) containing triangle index, -1 if none
-            record->triangle = triIndex;
+            (*(short*)&record->triangle) = triIndex;
             if (triIndex != -1) {
-                record->unk10 = context->unk10;
-                record->unk18 = 0;
+                (*(long long*)&record->navMesh) = context->unk10;
+                (*(long long*)&record->navMeshes) = 0;
                 long long* newHandle = (long long*)context->unk20;  // src: GUESS (medium) new refcounted handle
-                Struct_1411b6950_oldHandle* oldHandle = (Struct_1411b6950_oldHandle*)*(long long**)&record->unk20;  // src: GUESS (medium) previously held handle
+                Struct_1411b6950_oldHandle* oldHandle = (Struct_1411b6950_oldHandle*)*(long long**)&(*(long long*)&record->pathingCell);  // src: GUESS (medium) previously held handle
                 if (newHandle != (long long*)oldHandle) {
                     if (newHandle != 0)
                         _InterlockedExchangeAdd((long*)&((BSPathingCell*)newHandle)->_refCount, 1);
-                    *(long long**)&record->unk20 = newHandle;
+                    *(long long**)&(*(long long*)&record->pathingCell) = newHandle;
                     if (oldHandle != 0) {
                         int refBefore = _InterlockedExchangeAdd((long*)&oldHandle->unk08, -1);  // src: GUESS (medium) release old handle
                         if (refBefore == 1)
@@ -715,14 +688,14 @@ unsigned* BSPathingLocation::Construct_1411b6950(unsigned* point /* src: GUESS (
         }
     }
 
-    if (record->triangle == -1 && context->unk20 != nullptr) {
+    if ((*(short*)&record->triangle) == -1 && context->unk20 != nullptr) {
         char found = ((VF)(*(const BSPathingCellManager_vtbl**)BSPathingCellManager_pInstance)->GetPathingCell)(  // src: GUESS (low); class: GUESS (confidence: medium) (read, not recorded)
-            BSPathingCellManager_pInstance, point, (long long*)&context->unk20, (unsigned int*)&record->unk20);  // src: GUESS (medium) global navmesh info lookup
+            BSPathingCellManager_pInstance, point, (long long*)&context->unk20, (unsigned int*)&(*(long long*)&record->pathingCell));  // src: GUESS (medium) global navmesh info lookup
         if (found != '\0') {
             long long navInfo = ((VF)(*(const BSPathing_vtbl**)(*(long long*)&BSPathing_pInstance))->GetPotentialNavMeshInfoForLocation)(  // class: GUESS (confidence: medium) (read, not recorded)
-                (*(long long*)&BSPathing_pInstance), record->unk20);  // src: GUESS (medium) navmesh info from global map
-            record->unk18 = navInfo;
-            BSPathingLocation_SetupData(record, point, &record->unk20);  // src: GUESS (low)
+                (*(long long*)&BSPathing_pInstance), (*(long long*)&record->pathingCell));  // src: GUESS (medium) navmesh info from global map
+            (*(long long*)&record->navMeshes) = navInfo;
+            BSPathingLocation_SetupData(record, point, &(*(long long*)&record->pathingCell));  // src: GUESS (low)
         }
     }
 

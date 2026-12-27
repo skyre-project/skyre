@@ -43,7 +43,13 @@ struct CombatPathT_Standard_Ref : public CombatPathT {
     // flat union member was: const CombatPathT_Standard_Ref_vtbl* vtbl;    // classhdr: vtable access
 
     uint32_t destination;                     // 48  std::uint32_t  // src: GUESS (confidence: high) (passed to CombatPathDestinationRef LoadGame and Update)
-    unsigned char _pad_4C[0x20];
+    unsigned char _pad_4C[0x4];
+    float unk50;                        // 50
+    float unk54;                        // 54
+    float unk58;                        // 58
+    unsigned char _pad_5C[0x4];
+    long long unk60;                    // 60
+    float unk68;                        // 68
     float unk6C;                              // 6C
     float unk70;                              // 70
     unsigned char _pad_74[0x4];

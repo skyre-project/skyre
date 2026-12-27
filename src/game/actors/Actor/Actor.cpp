@@ -198,6 +198,9 @@
 #include "types/bhkUtilFunctions.h"
 #include "types/BSTAnimationGraphDataChannel.h"
 #include "array_element.h"
+#include "types/CombatPathT_Generic_SearchWander_Standard_None.h"
+#include "types/BSAnimationUpdateData.h"
+#include "types/CombatPathT_Generic_FindTargetLocation_Standard_Ref.h"
 
 namespace {
 // Struct_1406c4e20_g_ActorValueList_ctor_pTable_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -497,9 +500,6 @@ static_assert(sizeof(Struct_1408ed2d0_unk08) == 0x8, "Struct_1408ed2d0_unk08 lay
 }
 
 namespace {
-}
-
-namespace {
 // Struct_140694850_cell_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140694850_cell_2 {
     unsigned char _pad_0[0x30];
@@ -515,12 +515,6 @@ struct Struct_1406b6300_desc_2 {
     unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_1406b6300_desc_2) == 0x10, "Struct_1406b6300_desc_2 layout");
-}
-
-namespace {
-}
-
-namespace {
 }
 
 namespace {
@@ -659,24 +653,6 @@ struct Struct_1406b60d0_animHolder {
     char* unkC0;                        // C0
 };
 static_assert(sizeof(Struct_1406b60d0_animHolder) == 0xC8, "Struct_1406b60d0_animHolder layout");
-}
-
-namespace {
-// Struct_1406b6300_desc: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1406b6300_desc {
-    unsigned char _pad_0[0x10];
-    char* unk10;                        // 10
-    char* unk18;                        // 18
-    char* unk20;                        // 20
-    unsigned short unk28;               // 28
-    unsigned char unk2A;                // 2A
-    char unk2B;                         // 2B
-    bool unk2C;                         // 2C
-    bool unk2D;                         // 2D
-    bool unk2E;                         // 2E
-    unsigned char _pad_2F[0x1];
-};
-static_assert(sizeof(Struct_1406b6300_desc) == 0x30, "Struct_1406b6300_desc layout");
 }
 
 namespace {
@@ -910,18 +886,6 @@ static_assert(sizeof(Struct_1406b1290_selfBase) == 0xD8, "Struct_1406b1290_selfB
 }
 
 namespace {
-// Struct_1406c4ef0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1406c4ef0_self {
-    unsigned char _pad_0[0xE8];
-    unsigned char unkE8[0x10];          // E8  src: SHAPE (embedded object: address only)
-    unsigned char unkF8[0x18];          // F8  src: SHAPE (embedded object: address only)
-    unsigned char unk110[0x40];         // 110  src: SHAPE (embedded object: address only)
-    unsigned char unk150[0x8];          // 150  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1406c4ef0_self) == 0x158, "Struct_1406c4ef0_self layout");
-}
-
-namespace {
 // Struct_1406c9b20_mgr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406c9b20_mgr {
     unsigned char _pad_0[0x2C0];
@@ -973,59 +937,6 @@ struct Struct_14078ca60_form {
     unsigned int unk10;                 // 10
 };
 static_assert(sizeof(Struct_14078ca60_form) == 0x14, "Struct_14078ca60_form layout");
-}
-
-namespace {
-// Struct_1408875c0_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408875c0_obj {
-    char* unk00;                        // 00
-    unsigned char _pad_8[0x18];
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
-    unsigned char unk28[0x10];          // 28  src: SHAPE (embedded object: address only)
-    unsigned long long unk38;           // 38
-    unsigned long long unk40;           // 40
-    unsigned short unk48;               // 48
-    unsigned char _pad_4A[0x6];
-    unsigned int unk50;                 // 50
-    unsigned int unk54;                 // 54
-    unsigned int unk58;                 // 58
-    unsigned char _pad_5C[0x4];
-    char* unk60;                        // 60
-    unsigned long long unk68;           // 68
-    unsigned char unk70[0x18];          // 70  src: SHAPE (embedded object: address only)
-    unsigned int unk88;                 // 88
-    unsigned char _pad_8C[0x4];
-    unsigned int unk90;                 // 90
-    unsigned int unk94;                 // 94
-    unsigned int unk98;                 // 98
-    unsigned char _pad_9C[0x4];
-    unsigned long long unkA0;           // A0
-    unsigned int unkA8;                 // A8
-    unsigned char unkAC[0x4];           // AC  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1408875c0_obj) == 0xB0, "Struct_1408875c0_obj layout");
-}
-
-namespace {
-// Struct_1408cdfe0_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408cdfe0_obj {
-    void* unk00;                        // 00
-    unsigned char _pad_8[0x18];
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
-    unsigned char unk28[0x10];          // 28  src: SHAPE (embedded object: address only)
-    long long unk38;                    // 38
-    int unk40;                          // 40
-    unsigned char _pad_44[0x4];
-    char* unk48;                        // 48
-    float unk50;                        // 50
-    float unk54;                        // 54
-    float unk58;                        // 58
-    unsigned char _pad_5C[0x4];
-    char* unk60;                        // 60
-    char* unk68;                        // 68
-    unsigned char unk70[0x8];           // 70  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1408cdfe0_obj) == 0x78, "Struct_1408cdfe0_obj layout");
 }
 
 namespace {
@@ -1272,9 +1183,6 @@ static_assert(sizeof(Struct_14067be00_vtbl) == 0x80, "Struct_14067be00_vtbl layo
 }
 
 namespace {
-}
-
-namespace {
 // Struct_140681de0_v48: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140681de0_v48 {
     unsigned char _pad_0[0xE8];
@@ -1473,12 +1381,6 @@ static_assert(sizeof(Struct_14069de30_form) == 0x78, "Struct_14069de30_form layo
 }
 
 namespace {
-}
-
-namespace {
-}
-
-namespace {
 // Struct_1406a2010_actorChar: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1406a2010_actorChar {
     unsigned char _pad_0[0xE8];
@@ -1569,20 +1471,6 @@ struct Struct_140676930_lVar7 {
     unsigned char unk70[0x8];           // 70  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140676930_lVar7) == 0x78, "Struct_140676930_lVar7 layout");
-}
-
-namespace {
-// Struct_140681de0_v10: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140681de0_v10 {
-    unsigned char _pad_0[0xE8];
-    unsigned int unkE8;                 // E8
-    unsigned char _pad_EC[0xC];
-    char* unkF8;                        // F8
-    unsigned char _pad_100[0x18];
-    int unk118;                         // 118
-    unsigned char _pad_11C[0x4];
-};
-static_assert(sizeof(Struct_140681de0_v10) == 0x120, "Struct_140681de0_v10 layout");
 }
 
 namespace {
@@ -2182,9 +2070,6 @@ static_assert(sizeof(Struct_1406ca380_processValue) == 0x30, "Struct_1406ca380_p
 }
 
 namespace {
-}
-
-namespace {
 // Struct_1406d4b90_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406d4b90_slot {
     unsigned char _pad_0[0x1A8];
@@ -2493,9 +2378,6 @@ static_assert(sizeof(Struct_1406c8a80_owner) == 0x1A0, "Struct_1406c8a80_owner l
 
 
 namespace {
-}
-
-namespace {
 // Struct_1406d5210_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1406d5210_self {
     unsigned char _pad_0[0x18];
@@ -2657,13 +2539,6 @@ struct Node { void* d; Node* next; };
 struct Opaque_140675d00_data;
 // Opaque_1406b5780_record: an object the code only passes on, never accesses (what sub_1404d71a0 builds); src: SHAPE (opaque placeholder, class not known)
 struct Opaque_1406b5780_record;
-// Struct_1406a1be0_sound: a record only this function uses (the 12-byte sound handle the caller passes: id, flag byte at +4, state at +8); fields as it accesses them (unk<offset>); src: SHAPE (class not known)
-struct Struct_1406a1be0_sound {
-    unsigned int unk00;                 // 00
-    unsigned char unk04;                // 04
-    unsigned char _pad_5[0x3];
-    unsigned int unk08;                 // 08
-};
 // Struct_1406bdda0_handleEntry: a record only this function uses (one 0x10-byte entry of the handle table at DAT_1421a4280: flags/key, object); fields as it accesses them (unk<offset>); src: SHAPE (class not known)
 struct Struct_1406bdda0_handleEntry {
     unsigned int unk00;                 // 00
@@ -8821,7 +8696,7 @@ void Actor::EvaluatePackage(char immediate /* src: COMMONLIB */, char resetAI /*
 char Actor::StealAlarm(TESObjectREFR* a2, TESObjectWEAP* a3, int a4, int a5, char* a6, char a7) {
     SKD_FN(140681de0);
   char v7 = 0;
-  Struct_140681de0_v10* v10 = (Struct_140681de0_v10*)this;
+  Actor* v10 = (Actor*)this;
   s64 v57 = 0;
   Actor* v70 = 0;
   char* v11 = 0;
@@ -8866,9 +8741,9 @@ char Actor::StealAlarm(TESObjectREFR* a2, TESObjectWEAP* a3, int a4, int a5, cha
   v7 = (char)(uintptr_t)(char*)g_pPlayer;
   for (;;) {
     if ((char*)v10 == ((char*)TESObjectREFR_pPlayerRefr) && ((*(unsigned char*)&g_pPlayer->playerFlags.goToJailQueued) & 4) == 0) return v7;
-    if ((v10->unkE8 & 0x4000000) == 0) break;
+    if ((v10->boolBits & 0x4000000) == 0) break;
     a7 = 1;
-    v10 = (Struct_140681de0_v10*)g_pPlayer;
+    v10 = (Actor*)g_pPlayer;
     ((unsigned*)&v57)[1] = 0;
     if (!g_pPlayer->currentProcess) return v7;
   }
@@ -9002,23 +8877,23 @@ L64:
     ExtraDataList_AddToPlayerCrimeList((char*)&v27->extraList, v21, Calendar_GetHour((const Struct_140645ef0*)(*(char**)&Calendar_pInstance)));
   }
 
-  if (v10->unkE8 & 0x8000) {
+  if (v10->boolBits & 0x8000) {
     v35 = true;
-    v36 = v10->unk118;
+    v36 = v10->thiefCrimeStamp;
     if (v36 > 0 && (v36 & 0x1FF) != (int)Calendar_GetDay(((char*)Calendar_pInstance))) {
       v35 = false;
-      v10->unkE8 &= ~0x8000u;
+      v10->boolBits &= ~0x8000u;
     }
     v37 = 0;
     if (!v35) v37 = v88;
     v38 = v37;
   } else {
     if (!PlayerCharacter_IsActionInList((char*)g_pPlayer, (char*)4)) {
-      v10->unkE8 |= 0x8000u;
+      v10->boolBits |= 0x8000u;
       Struct_140645ef0* v39 = (Struct_140645ef0*)(*(char**)&Calendar_pInstance);
       v40 = 0x10u * (unsigned)Calendar_GetYear((char*)v39);
       v41 = (v40 | sub_140645fa0(v39)) << 9;
-      v10->unk118 = v41 | (unsigned)(int)Calendar_GetDay((char*)v39);
+      v10->thiefCrimeStamp = v41 | (unsigned)(int)Calendar_GetDay((char*)v39);
       v27 = v60;
     }
     v38 = v88;
@@ -9118,7 +8993,7 @@ L64:
     }
     if (v55) {
       v27->AddCrimeTrackingFactionCrimeGold((Struct_14068fb70*)v21);
-      if (v21->crimeFaction) AIProcess_CallforHelp(v10->unkF8, (char*)v10, (char*)v21);
+      if (v21->crimeFaction) AIProcess_CallforHelp((*(char**)&v10->currentProcess), (char*)v10, (char*)v21);
     } else if ((char*)v10 == ((char*)TESObjectREFR_pPlayerRefr)) {
       v52 = (TESFaction*)BGSLocation_GetUnreportedCrimeFactionForRef((char*)g_pPlayer);
       if (v52) g_pPlayer->AddStolenItemValue((unsigned long long)v52, v56);
@@ -12670,7 +12545,7 @@ void Actor::StopCurrentDialogue() {
 unsigned* Actor::PlayASound(unsigned* soundRec /* src: GUESS (medium) */, unsigned slot /* src: GUESS (low) */, Opaque_1406a1be0_unused* unused /* src: GUESS (high) */, unsigned flags /* src: GUESS (medium) */) {
     SKD_FN(1406a1be0);
   soundRec[0] = 0xFFFFFFFFu;
-  ((Struct_1406a1be0_sound*)soundRec)->unk04 = 0;
+  (*(unsigned char*)&((clib::BSSoundHandle*)soundRec)->assumeSuccess) = 0;
   soundRec[2] = 0;
   BSAudioManager_GetSoundHandleByNumericID(((void* (*)())BSAudioManager_GetSingleton_ca610)(), soundRec, slot, flags);  // src: GUESS (low)
   NiAVObject* node3D = this->Get3D1(0);  // src: GUESS (medium)
@@ -14501,7 +14376,7 @@ bool Actor::GetGraphVariableImpl1(void* variableName /* src: GUESS (high) */, vo
 // sub_1406b6300: populates an actor/reference state descriptor struct at rdx from the object at rcx
 void Actor::ModifyAnimationUpdateData(BSAnimationUpdateData* desc__p /* src: GUESS (low) */) {
     SKD_FN(1406b6300);
-    Struct_1406b6300_desc* desc = (Struct_1406b6300_desc*)desc__p;
+    BSAnimationUpdateData* desc = (BSAnimationUpdateData*)desc__p;
     if (Actor_ModifyAnimationUpdateData_guard > boot_tls2a08) {
         crt_Init_thread_header(&Actor_ModifyAnimationUpdateData_guard);
         if (Actor_ModifyAnimationUpdateData_guard == -1) {
@@ -14532,15 +14407,15 @@ void Actor::ModifyAnimationUpdateData(BSAnimationUpdateData* desc__p /* src: GUE
         desc->unk2C = recentlyUpdated;
     }
 
-    desc->unk10 = (char*)this;
+    (*(char**)&desc->refr) = (char*)this;
     *(void (**)(void))((Struct_1406b6300_desc_2*)desc)->unk08 = sub_1406b2320;
-    desc->unk18 = Main_WorldRootCamera() ? (Main_WorldRootCamera() + 0xA0) : nullptr;
-    desc->unk20 = (char*)&(*(void**)&static_cast<IPostAnimationChannelUpdateFunctor&>(*this));
+    (*(char**)&desc->optionalEyePosition) = Main_WorldRootCamera() ? (Main_WorldRootCamera() + 0xA0) : nullptr;
+    (*(char**)&desc->updateFunctor) = (char*)&(*(void**)&static_cast<IPostAnimationChannelUpdateFunctor&>(*this));
     desc->unk2D = bUseSPUGenerate_Animation != 0 && !this->ShouldBeRagdolled();
 
     bool flag2A;  // src: GUESS (low)
     uint32_t flags = this->boolFlags;  // src: GUESS (medium) (copy of boolFlags)
-    if (desc->unk2A != 0 || test_bit(flags, 17) || test_bit(flags, 29)) {
+    if ((*(unsigned char*)&desc->forceUpdate) != 0 || test_bit(flags, 17) || test_bit(flags, 29)) {
         flag2A = true;
     } else {
         BGSDefaultObjectManager_func();
@@ -14553,19 +14428,19 @@ void Actor::ModifyAnimationUpdateData(BSAnimationUpdateData* desc__p /* src: GUE
             flag2A = false;
         }
     }
-    *(bool*)&desc->unk2A = flag2A;
+    *(bool*)&(*(unsigned char*)&desc->forceUpdate) = flag2A;
 
-    desc->unk28 = 0;
+    desc->flags = 0;
     if (this->ShouldBeRagdolled()) {
-        desc->unk28 = 0xFFFF;
+        desc->flags = 0xFFFF;
     } else if ((this->actorState1.lifeState & 0x3C000u) == 0xC000u) {
-        desc->unk28 = iMinBonesToGenerateWhileSitting_Animation;
+        desc->flags = iMinBonesToGenerateWhileSitting_Animation;
     } else if (test_bit(this->boolFlags, 23)) {
-        desc->unk28 = 3;
+        desc->flags = 3;
     }
 
     this->boolFlags &= ~0x20000u;
-    desc->unk2B = sub_1406b13d0(this);
+    (*(char*)&desc->unk2B) = sub_1406b13d0(this);
 
     unsigned keyBuf;  // src: GUESS (low)
     Struct_14054f690* strTable = (Struct_14054f690*)BGSSynchronizedAnimationManager_pInstance;  // src: GUESS (low)
@@ -14867,9 +14742,9 @@ float Actor::GetPermanentActorValue_1406c4e20(int actorValue /* src: GUESS (high
 // sub_1406c4ef0: compute and cache actor value float
 float Actor::GetBaseActorValue_1406c4ef0(int actorValue /* src: GUESS (high) */) {
     SKD_FN(1406c4ef0);
-    Struct_1406c4ef0_self* self /* src: GUESS (high) */ = (Struct_1406c4ef0_self*)this;
+    Actor* self /* src: GUESS (high) */ = (Actor*)this;
     intptr_t idx = actorValue;  // src: GUESS (medium) actor value index
-    unsigned char** cache = (unsigned char**)&self->unk150;  // src: GUESS (low) cache slot at +0x150
+    unsigned char** cache = (unsigned char**)&self->movementController;  // src: GUESS (low) cache slot at +0x150
     float val = 0.0f;  // src: GUESS (medium) cached result
 
     // Cached value first, then the fallback lookup
@@ -17774,7 +17649,7 @@ CombatPath* Actor::sub_1408875c0(Struct_1408875c0* goalSrc /* src: GUESS (medium
     SKD_FN(1408875c0);
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Struct_1408875c0_obj* obj = (Struct_1408875c0_obj*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xB8, 0, false);  // src: GUESS (medium)
+    CombatPathT_Generic_FindTargetLocation_Standard_Ref* obj = (CombatPathT_Generic_FindTargetLocation_Standard_Ref*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xB8, 0, false);  // src: GUESS (medium)
     if (obj) {
         uint64_t g0 = goalSrc->unk00;  // src: GUESS (low)
         uint16_t g8 = goalSrc->unk08;  // src: GUESS (low)
@@ -17788,26 +17663,26 @@ CombatPath* Actor::sub_1408875c0(Struct_1408875c0* goalSrc /* src: GUESS (medium
         __m128i dest = _mm_loadu_si128((const __m128i*)posSrc);  // src: GUESS (low)
 
         ((CombatPath*)obj)->Construct(this);
-        obj->unk38 = 0;
-        obj->unk40 = g0;
+        (*(unsigned long long*)&obj->request) = 0;
+        (*(unsigned long long*)&obj->unk40) = g0;
         obj->unk48 = g8;
         obj->unk50 = g10;
         obj->unk54 = g14;
         obj->unk58 = g18;
-        obj->unk60 = (char*)ref;
+        (*(char**)&obj->unk60) = (char*)ref;
         if (ref)
             _InterlockedIncrement((volatile long*)&ref->_refCount);
-        obj->unk60 = (char*)ref;
+        (*(char**)&obj->unk60) = (char*)ref;
         obj->unk68 = g28;
-        _mm_storeu_si128((__m128i*)&obj->unk70, dest);
-        obj->unk88 = *(uint32_t*)policySrc;
+        _mm_storeu_si128((__m128i*)&obj->searchPolicy, dest);
+        obj->destination = *(uint32_t*)policySrc;
         obj->unk90 = *(uint32_t*)&((Struct_1408875c0_policySrc*)policySrc)->unk08;
         obj->unk94 = *(uint32_t*)&((Struct_1408875c0_policySrc*)policySrc)->unk0C;
         obj->unk98 = *(uint32_t*)&((Struct_1408875c0_policySrc*)policySrc)->unk10;
         obj->unkA0 = *(uint64_t*)&((Struct_1408875c0_policySrc*)policySrc)->unk18;
         obj->unkA8 = *(uint32_t*)&((Struct_1408875c0_policySrc*)policySrc)->unk20;
         memcpy((char*)&obj->unkAC, (char*)((Struct_1408875c0_policySrc*)policySrc)->unk24, 8);  // unaligned tail copy
-        obj->unk00 = vtbl_1419549c8;
+        (*(char**)obj) = vtbl_1419549c8;
 
         // the by-value goal temporary dies here
         if (ref && _InterlockedExchangeAdd((volatile long*)&ref->_refCount, -1) == 1)
@@ -17822,12 +17697,12 @@ CombatPath* Actor::sub_1408875c0(Struct_1408875c0* goalSrc /* src: GUESS (medium
 // sub_1408cdfe0: copy-construct a 0x88-byte ref-counted object from a2/a3 with cleanup guard.
 long long Actor::Create(int* srcSnap /* src: GUESS (medium) */, Opaque_1408cdfe0_srcBytes* srcBytes /* src: GUESS (medium) */, Opaque_1408cdfe0_unusedArg* unusedArg /* src: GUESS (low) */, unsigned int flags /* src: GUESS (low) */) {
     SKD_FN(1408cdfe0);
-    Struct_1408cdfe0_obj* obj;  // src: GUESS (medium) new 0x88-byte object
+    CombatPathT_Generic_SearchWander_Standard_None* obj;  // src: GUESS (medium) new 0x88-byte object
     {
         Guard g;
         if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit((volatile int*)&(*(int*)&MemoryManager_Instance_uiinitFence));  // MemoryManager::OneTimeInit
-        obj = (Struct_1408cdfe0_obj*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x88, 0, false);  // MemoryManager::GetThreadScrapHeap (allocate 0x88)
+        obj = (CombatPathT_Generic_SearchWander_Standard_None*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x88, 0, false);  // MemoryManager::GetThreadScrapHeap (allocate 0x88)
         if (obj) {
             g.rc = 0;
             int srcInt = srcSnap[0];  // src: GUESS (low) int at +0
@@ -17849,18 +17724,18 @@ long long Actor::Create(int* srcSnap /* src: GUESS (medium) */, Opaque_1408cdfe0
             memcpy(g.s.h, srcBytes, 16);
             g.armed = 1;
             ((CombatPath*)obj)->Construct(this);  // CombatPath::CombatPath
-            obj->unk38 = 0;
-            obj->unk40 = srcInt;
-            obj->unk48 = (char*)srcRefA;
+            (*(long long*)&obj->request) = 0;
+            (*(int*)&obj->unk40) = srcInt;
+            (*(char**)&obj->searchVolume) = (char*)srcRefA;
             if (srcRefA) _InterlockedIncrement((volatile long*)&srcRefA->unk80);
-            obj->unk50 = srcF1;
-            obj->unk54 = srcF2;
-            obj->unk58 = srcF3;
-            obj->unk60 = srcRefB;
+            (*(float*)&obj->goalPosition) = srcF1;
+            (*(float*)&obj->goalPositionY) = srcF2;
+            (*(float*)&obj->goalPositionZ) = srcF3;
+            (*(char**)&obj->losMap) = srcRefB;
             if (srcRefB) _InterlockedIncrement((volatile long*)(srcRefB + 0x70));
-            obj->unk68 = srcRefC;
-            memcpy((char*)&obj->unk70, g.s.h, 16);
-            obj->unk00 = (void*)CombatPathT_CombatPathingGoalPolicySearchWander_CombatPathingSearchPolicyStand_vftable;
+            (*(char**)&obj->navmeshSearch) = srcRefC;
+            memcpy((char*)&obj->searchPolicy, g.s.h, 16);
+            (*(void**)obj) = (void*)CombatPathT_CombatPathingGoalPolicySearchWander_CombatPathingSearchPolicyStand_vftable;
         } else {
             obj = 0;
         }

@@ -29,18 +29,8 @@
 #include "task_msg_ref28_spin_guard.h"
 #include "global_names.h"  // global names
 #include "types/TESNPC.h"
-
-namespace {
-// Struct_140277b10_boundData: the fields this code uses; src: SHAPE (10 accesses, class not known)
-struct Struct_140277b10_boundData {
-    unsigned char _pad_0[0x2];
-    unsigned short unk02;               // 02
-    unsigned short unk04;               // 04
-    unsigned short unk06;               // 06
-    unsigned short unk08;               // 08
-    unsigned short unk0A;               // 0A
-};
-}
+#include "types/NiControllerManager.h"
+#include "types/_nested.h"
 
 namespace {
 // Struct_140277e20_unk40: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -175,19 +165,6 @@ struct Struct_140277e20_v77 {
     char* unk28;  // 28
 };
 static_assert(sizeof(Struct_140277e20_v77) == 0x30, "Struct_140277e20_v77 layout");
-}
-
-namespace {
-// Struct_140277e20_v17: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140277e20_v17 {
-    unsigned char _pad_0[0x7C];
-    unsigned int unk7C;  // 7C
-    unsigned char _pad_80[0x8];
-    void* unk88;  // 88
-    unsigned char _pad_90[0x8];
-    char* unk98;  // 98
-};
-static_assert(sizeof(Struct_140277e20_v17) == 0xA0, "Struct_140277e20_v17 layout");
 }
 
 // Opaque_140277e20_v81: an object the code only passes on; src: SHAPE (class not known)
@@ -542,12 +519,12 @@ void TESBoundObject::LoadObjectBound(TESFile* mod) {
         mod->ReadData(&this->boundData, 0xc);
         // OBND payload is big-endian when the file is flagged; swap each int16 half.
         if (mod->isBigEndian != 0) {
-            ((Struct_140277b10_boundData*)(&this->boundData))->unk06 = _rotr16(((Struct_140277b10_boundData*)(&this->boundData))->unk06, 8);
-            ((Struct_140277b10_boundData*)(&this->boundData))->unk08 = _rotr16(((Struct_140277b10_boundData*)(&this->boundData))->unk08, 8);
-            ((Struct_140277b10_boundData*)(&this->boundData))->unk0A = _rotr16(((Struct_140277b10_boundData*)(&this->boundData))->unk0A, 8);
+            (*(unsigned short*)&((clib::TESBoundObject__BOUND_DATA*)(&this->boundData))->boundMax.x) = _rotr16((*(unsigned short*)&((clib::TESBoundObject__BOUND_DATA*)(&this->boundData))->boundMax.x), 8);
+            (*(unsigned short*)&((clib::TESBoundObject__BOUND_DATA*)(&this->boundData))->boundMax.y) = _rotr16((*(unsigned short*)&((clib::TESBoundObject__BOUND_DATA*)(&this->boundData))->boundMax.y), 8);
+            (*(unsigned short*)&((clib::TESBoundObject__BOUND_DATA*)(&this->boundData))->boundMax.z) = _rotr16((*(unsigned short*)&((clib::TESBoundObject__BOUND_DATA*)(&this->boundData))->boundMax.z), 8);
             *(unsigned short*)(((unsigned char*)&this->boundData) + 0) = _rotr16(*(unsigned short*)(((unsigned char*)&this->boundData) + 0), 8);
-            ((Struct_140277b10_boundData*)(&this->boundData))->unk02 = _rotr16(((Struct_140277b10_boundData*)(&this->boundData))->unk02, 8);
-            ((Struct_140277b10_boundData*)(&this->boundData))->unk04 = _rotr16(((Struct_140277b10_boundData*)(&this->boundData))->unk04, 8);
+            (*(unsigned short*)&((clib::TESBoundObject__BOUND_DATA*)(&this->boundData))->boundMin.y) = _rotr16((*(unsigned short*)&((clib::TESBoundObject__BOUND_DATA*)(&this->boundData))->boundMin.y), 8);
+            (*(unsigned short*)&((clib::TESBoundObject__BOUND_DATA*)(&this->boundData))->boundMin.z) = _rotr16((*(unsigned short*)&((clib::TESBoundObject__BOUND_DATA*)(&this->boundData))->boundMin.z), 8);
         }
     }
 }
@@ -619,14 +596,14 @@ NiAVObject* TESBoundObject::Clone3D(char* ref /* src: GUESS (high) */, char a3) 
             BSDismemberSkinInstance* v16 = (BSDismemberSkinInstance*)(v15->unk00)->unk18;
             if (!v16)
                 goto L39;
-            Struct_140277e20_v17* v17 = (Struct_140277e20_v17*)NiDynamicCast(NiControllerManager_ms_RTTI, v16);
+            NiControllerManager* v17 = (NiControllerManager*)NiDynamicCast(NiControllerManager_ms_RTTI, v16);
             if (!v17)
                 goto L39;
             BSFixedString_ctor_b1040(&v80, &FixedStrings_GetSingleton()->unequip);
             BSCRC32_CRC_8Bytes(&hash, v80);
-            char* tbl = v17->unk98;
+            char* tbl = (*(char**)&v17->stringMap.entries);
             if (tbl) {
-                unsigned long long idx = (unsigned long long)(unsigned)(v17->unk7C - 1) & hash;
+                unsigned long long idx = (unsigned long long)(unsigned)(v17->stringMap.capacity - 1) & hash;
                 Struct_140277e20_e* e = &((Struct_140277e20_e*)tbl)[idx];
                 if (e->unk10) {
                     for (;;) {
@@ -635,7 +612,7 @@ NiAVObject* TESBoundObject::Clone3D(char* ref /* src: GUESS (high) */, char a3) 
                             break;
                         }
                         e = e->unk10;
-                        if ((char**)e == (char**)v17->unk88)
+                        if ((char**)e == (char**)v17->stringMap.sentinel)
                             break;
                     }
                 }

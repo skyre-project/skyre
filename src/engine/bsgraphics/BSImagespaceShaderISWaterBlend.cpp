@@ -3,18 +3,8 @@
 #include "types/BSImagespaceShader.h"
 #include "types/BSImagespaceShaderISWaterBlend.h"
 #include "global_names.h"  // global names
+#include "types/_nested.h"
 
-namespace {
-// Struct_1415026d0_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1415026d0_arr {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
-    unsigned char _pad_C[0x4];
-    unsigned int unk10;  // 10
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_1415026d0_arr) == 0x18, "Struct_1415026d0_arr layout");
-}
 struct PtrArr16;
 struct IAllocatorFunctor;
 extern "C" char vtbl_141b3d1e8[];
@@ -49,7 +39,7 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 // texture name slots appended to the arrays at +0x150 / +0x168, finally sub_141565200.
 BSImagespaceShaderISWaterBlend* BSImagespaceShaderISWaterBlend::Construct() {
     SKD_FN(1415026d0);
-    Struct_1415026d0_arr* arr = (Struct_1415026d0_arr*)&this->psConstantNames;  // src: GUESS (medium) param array at +0x150
+    clib::BSTArray<void>* arr = (clib::BSTArray<void>*)&this->psConstantNames;  // src: GUESS (medium) param array at +0x150
     this->Ctor(str_ISWaterBlend);
     (*(void**)(this)) = vtbl_141b3d1e8;
     (*(void**)&static_cast<NiBoneMatrixSetterI&>(*this)) = vtbl_141b3d268;
@@ -58,51 +48,51 @@ BSImagespaceShaderISWaterBlend* BSImagespaceShaderISWaterBlend::Construct() {
     NiTArray_SetSize(&this->effectTextures, 6);
     this->name = str_BSImagespaceShaderISWaterBlend;
     this->originalShaderName = str_ISWaterBlend;
-    arr = (Struct_1415026d0_arr*)&this->psConstantNames;
+    arr = (clib::BSTArray<void>*)&this->psConstantNames;
     {
         Functor f(((char*)arr));
-        unsigned cnt = arr->unk08;  // src: GUESS (low) current count
-        unsigned req = arr->unk10 + 1;  // src: GUESS (low) requested capacity
+        unsigned cnt = arr->capacity;  // src: GUESS (low) current count
+        unsigned req = arr->size + 1;  // src: GUESS (low) requested capacity
         if (cnt > req)
             req = cnt;
-        BSTArrayBase_SetAllocSize(&arr->unk10, &f, arr->unk08, req, 8);
+        BSTArrayBase_SetAllocSize(&arr->size, &f, arr->capacity, req, 8);
     }
     {
         Functor f(((char*)arr));
-        unsigned idx = BSTArrayBase_AddUninitialized(&arr->unk10, &f, arr->unk08, 8);  // src: GUESS (low) new slot index
+        unsigned idx = BSTArrayBase_AddUninitialized(&arr->size, &f, arr->capacity, 8);  // src: GUESS (low) new slot index
         if (idx != 0xFFFFFFFFu)
-            ((char**)arr->unk00)[idx] = str_NearFarMenuDistanceFactor;
+            ((char**)arr->data)[idx] = str_NearFarMenuDistanceFactor;
     }
-    arr = (Struct_1415026d0_arr*)&this->samplerNames;
+    arr = (clib::BSTArray<void>*)&this->samplerNames;
     {
         Functor f(((char*)arr));
-        unsigned idx = BSTArrayBase_AddUninitialized(&arr->unk10, &f, arr->unk08, 8);  // src: GUESS (low) new slot index
+        unsigned idx = BSTArrayBase_AddUninitialized(&arr->size, &f, arr->capacity, 8);  // src: GUESS (low) new slot index
         if (idx != 0xFFFFFFFFu)
-            ((char**)arr->unk00)[idx] = str_source;
-    }
-    {
-        Functor f(((char*)arr));
-        unsigned idx = BSTArrayBase_AddUninitialized(&arr->unk10, &f, arr->unk08, 8);  // src: GUESS (low) new slot index
-        if (idx != 0xFFFFFFFFu)
-            ((char**)arr->unk00)[idx] = str_waterHistory;
+            ((char**)arr->data)[idx] = str_source;
     }
     {
         Functor f(((char*)arr));
-        unsigned idx = BSTArrayBase_AddUninitialized(&arr->unk10, &f, arr->unk08, 8);  // src: GUESS (low) new slot index
+        unsigned idx = BSTArrayBase_AddUninitialized(&arr->size, &f, arr->capacity, 8);  // src: GUESS (low) new slot index
         if (idx != 0xFFFFFFFFu)
-            ((char**)arr->unk00)[idx] = str_motionBuffer;
+            ((char**)arr->data)[idx] = str_waterHistory;
     }
     {
         Functor f(((char*)arr));
-        unsigned idx = BSTArrayBase_AddUninitialized(&arr->unk10, &f, arr->unk08, 8);  // src: GUESS (low) new slot index
+        unsigned idx = BSTArrayBase_AddUninitialized(&arr->size, &f, arr->capacity, 8);  // src: GUESS (low) new slot index
         if (idx != 0xFFFFFFFFu)
-            ((char**)arr->unk00)[idx] = str_depthBuffer;
+            ((char**)arr->data)[idx] = str_motionBuffer;
     }
     {
         Functor f(((char*)arr));
-        unsigned idx = BSTArrayBase_AddUninitialized(&arr->unk10, &f, arr->unk08, 8);  // src: GUESS (low) new slot index
+        unsigned idx = BSTArrayBase_AddUninitialized(&arr->size, &f, arr->capacity, 8);  // src: GUESS (low) new slot index
         if (idx != 0xFFFFFFFFu)
-            ((char**)arr->unk00)[idx] = str_waterMask;
+            ((char**)arr->data)[idx] = str_depthBuffer;
+    }
+    {
+        Functor f(((char*)arr));
+        unsigned idx = BSTArrayBase_AddUninitialized(&arr->size, &f, arr->capacity, 8);  // src: GUESS (low) new slot index
+        if (idx != 0xFFFFFFFFu)
+            ((char**)arr->data)[idx] = str_waterMask;
     }
     *(unsigned short*)&this->skipsGeometrySetup = 0x1;
     this->BSImagespaceShader::LoadShaders();

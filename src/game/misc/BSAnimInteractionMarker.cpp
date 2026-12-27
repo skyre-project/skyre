@@ -28,18 +28,6 @@ extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memory
 // 140ef9b50
 typedef void (*Init2Fn)(char*, void*);
 struct NiCloningProcess;
-namespace {
-// Struct_140ff4270_dst: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140ff4270_dst {
-    unsigned char _pad_0[0x18];
-    unsigned int unk18;                 // 18
-    unsigned int unk1C;                 // 1C
-    unsigned int unk20;                 // 20
-    unsigned short unk24;               // 24
-    unsigned char _pad_26[0x2];
-};
-static_assert(sizeof(Struct_140ff4270_dst) == 0x28, "Struct_140ff4270_dst layout");
-}
 extern "C" void NiExtraData_CopyMembers(NiExtraData* src, NiExtraData* dst, NiCloningProcess*);
 
 // sub_140ff42b0  name: BSAnimInteractionMarker::LoadBinary  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x18 of NiObject; 196 of 201 other sourced functions in this slot have the name)
@@ -169,14 +157,14 @@ BSAnimInteractionMarker* BSAnimInteractionMarker::Create_140ff45a0() {
 // earlier name: copy_0x24_header_fields  // src: GUESS (confidence: low) (copies fields at 0x18..0x24 after base copy)
 unsigned short BSAnimInteractionMarker::CopyExtendedHeaderFields(void* dst__p, NiCloningProcess* extra /* src: GUESS (low) */) {
     SKD_FN(140ff4270);
-    Struct_140ff4270_dst* src /* src: GUESS (medium) */ = (Struct_140ff4270_dst*)this;
-    Struct_140ff4270_dst* dst /* src: GUESS (medium) */ = (Struct_140ff4270_dst*)dst__p;
+    BSAnimInteractionMarker* src /* src: GUESS (medium) */ = (BSAnimInteractionMarker*)this;
+    BSAnimInteractionMarker* dst /* src: GUESS (medium) */ = (BSAnimInteractionMarker*)dst__p;
     // base copy first; it also writes the destination it receives
     NiExtraData_CopyMembers((NiExtraData*)src, (NiExtraData*)dst, extra);
-    dst->unk18 = src->unk18;
-    dst->unk1C = src->unk1C;
-    dst->unk20 = src->unk20;
-    unsigned short value16 = src->unk24;  // src: GUESS (low)
-    dst->unk24 = value16;
+    (*(unsigned int*)&dst->markerOffset.x) = (*(unsigned int*)&src->markerOffset.x);
+    (*(unsigned int*)&dst->markerOffset.y) = (*(unsigned int*)&src->markerOffset.y);
+    (*(unsigned int*)&dst->markerOffset.z) = (*(unsigned int*)&src->markerOffset.z);
+    unsigned short value16 = src->markerAngle;  // src: GUESS (low)
+    dst->markerAngle = value16;
     return value16;  // src: GUESS (low)
 }

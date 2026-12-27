@@ -226,18 +226,6 @@ static_assert(sizeof(Struct_14157f080_e) == 0xE0, "Struct_14157f080_e layout");
 }
 
 namespace {
-// Struct_14157f080_lc: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14157f080_lc {
-    unsigned char _pad_0[0x48];
-    unsigned char unk48[0x24];          // 48  src: SHAPE (embedded object: address only)
-    float unk6C;                        // 6C
-    float unk70;                        // 70
-    float unk74;                        // 74
-};
-static_assert(sizeof(Struct_14157f080_lc) == 0x78, "Struct_14157f080_lc layout");
-}
-
-namespace {
 // Struct_14157f080_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14157f080_node {
     unsigned char _pad_0[0x7C];
@@ -559,11 +547,11 @@ bool BSShadowDirectionalLight::UpdateCamera(NiCamera* viewCamera) {
     pos.y = viewCamera->world.translate.y;
     pos.z = viewCamera->world.translate.z;
     {
-        Struct_14157f080_lc* lc = (Struct_14157f080_lc*)this->fullFrustumCamera;
-        lc->unk6C = pos.x - Dx * 15000.0f;
-        lc->unk70 = pos.y - Dy * 15000.0f;
-        lc->unk74 = pos.z - Dz * 15000.0f;
-        lc = (Struct_14157f080_lc*)this->fullFrustumCamera;
+        NiAVObject* lc = (NiAVObject*)this->fullFrustumCamera;
+        lc->local.translate.x = pos.x - Dx * 15000.0f;
+        lc->local.translate.y = pos.y - Dy * 15000.0f;
+        lc->local.translate.z = pos.z - Dz * 15000.0f;
+        lc = (NiAVObject*)this->fullFrustumCamera;
         rot[0] = Dx;
         rot[1] = Ux;
         rot[2] = Rx;
@@ -573,7 +561,7 @@ bool BSShadowDirectionalLight::UpdateCamera(NiCamera* viewCamera) {
         rot[6] = Dz;
         rot[7] = Uz;
         rot[8] = Rz;
-        memcpy(&lc->unk48, rot, 0x24);
+        memcpy(&lc->local, rot, 0x24);
     }
     NiFrustum_ctor_f89f0(frust1, 0.0f, 1.0f, 1.0f, 0.0f, 10.0f, 15000.0f, true);
     NiCamera_SetViewFrustum((char*)this->fullFrustumCamera, frust1);

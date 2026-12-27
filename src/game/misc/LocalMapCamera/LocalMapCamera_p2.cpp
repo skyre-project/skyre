@@ -16,16 +16,6 @@ struct Struct_1402495e0_base_2 {
 static_assert(sizeof(Struct_1402495e0_base_2) == 0x8, "Struct_1402495e0_base_2 layout");
 }
 
-namespace {
-// Struct_1402495e0_base: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1402495e0_base {
-    unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
-    unsigned char unk10[0x30];          // 10  src: SHAPE (embedded object: address only)
-    unsigned char unk40[0x8];           // 40  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1402495e0_base) == 0x48, "Struct_1402495e0_base layout");
-}
 struct NiAVObject;
 extern "C" void NiAVObject_Update(NiAVObject* self, NiUpdateData* arg);  // 140ee0930
 extern "C" __m128 sincosf_a8050(float x);  // 1415a8050
@@ -65,11 +55,11 @@ void LocalMapCamera::SetZRotation(float angle /* src: GUESS (medium) */) {
 // sub_1402495e0  name: LocalMapCamera::~LocalMapCamera  // src: GUESS (confidence: medium) (releases four refcounted members in reverse order, matching a destructor body; no vtable reset shown)
 void LocalMapCamera::Destruct_1402495e0() {
     SKD_FN(1402495e0);
-    Struct_1402495e0_base* base = (Struct_1402495e0_base*)this;  // src: GUESS (high)
+    LocalMapCamera* base = (LocalMapCamera*)this;  // src: GUESS (high)
     try {
-        release_ref((char**)&base->unk40);
-        release_ref((char**)&base->unk10);
-        release_ref((char**)&base->unk08);
+        release_ref((char**)&base->maxExtent.z);
+        release_ref((char**)&base->translationInput);
+        release_ref((char**)&base->rotationInput);
         release_ref(&((Struct_1402495e0_base_2*)base)->unk00);
     } catch (...) {
         throw;

@@ -56,18 +56,6 @@ extern "C" void NiPosData_GetSequenceData(NiPosData* src, float x, float y, void
 extern "C" void NiKeyBasedInterpolator_dtor_6e600(void** a);  // 140f6e600
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 namespace {
-// Struct_140f84f30_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140f84f30_a1 {
-    unsigned char _pad_0[0x18];
-    float unk18;                        // 18
-    float unk1C;                        // 1C
-    float unk20;                        // 20
-    unsigned char _pad_24[0x4];
-    unsigned long long unk28;  // 28
-};
-static_assert(sizeof(Struct_140f84f30_a1) == 0x30, "Struct_140f84f30_a1 layout");
-}
-namespace {
 // Struct_140f84f70_vtbl: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140f84f70_vtbl {
     unsigned char _pad_0[0x8];
@@ -380,8 +368,8 @@ unsigned int NiPoint3Interpolator::GetKeyStride_140f84f10() {
 // sub_140f84f30: check null at +0x28 and vec3 at +0x18 != DAT_1420cf2c0
 bool NiPoint3Interpolator::GetChannelPosed_140f84f30() {
     SKD_FN(140f84f30);
-    const Struct_140f84f30_a1* a1 = (const Struct_140f84f30_a1*)this;
-    if ((const uint64_t)a1->unk28 == 0 &&
+    const NiPoint3Interpolator* a1 = (const NiPoint3Interpolator*)this;
+    if ((const uint64_t)(*(unsigned long long*)&a1->point3Data) == 0 &&
         (*(const float*)((const char*)a1 + 0x18) != NiInterpolator_INVALID_POINT3 ||
          *(const float*)((const char*)a1 + 0x1c) != g_NiBlendPoint3Interpolator_Update3_float ||
          *(const float*)((const char*)a1 + 0x20) != g_NiBlendPoint3Interpolator_Update3_float_2)) {

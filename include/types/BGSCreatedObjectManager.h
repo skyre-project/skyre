@@ -17,6 +17,11 @@ struct TESForm;  // classhdr: method type
 struct MagicItem;  // classhdr: method type
 struct Struct_14063e910;  // classhdr: method type
 struct BGSCreatedObjectManager {
+    // known in part: the members the code of this repository uses
+    unsigned char _pad_0[0x40];
+    unsigned char unk40[0x30];          // 40  src: SHAPE (its address only)
+    unsigned char unk70[0x28];          // 70  src: SHAPE (its address only)
+    unsigned char unk98[0x8];           // 98  src: SHAPE (its address only)
     // virtual functions in retail slot order (implicit vtable pointer at 00)
 
     // ---- class methods (classhdr.py) ----

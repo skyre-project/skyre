@@ -22,6 +22,7 @@
 #include "types/NiLight.h"
 #include "types/BSLight.h"
 #include "types/BSShadowLight.h"
+#include "types/ImageSpaceManager.h"
 
 namespace {
 // Struct_1409894d0_scene: the fields this code uses; src: SHAPE (2 accesses, class not known)
@@ -49,18 +50,6 @@ struct Struct_1409894d0_scene_c {
     unsigned long long unk160;  // 160
     unsigned char _pad_168[0x10];
     signed char unk178;  // 178
-};
-}
-
-namespace {
-// Struct_1409894d0_scene_d: the fields this code uses; src: SHAPE (4 accesses, class not known)
-struct Struct_1409894d0_scene_d {
-    unsigned char _pad_0[0x12C];
-    signed char unk12C;                 // 12C
-    signed char unk12D;                 // 12D
-    unsigned char _pad_12E[0x1A];
-    void* unk148;                       // 148
-    unsigned int unk150;                // 150
 };
 }
 
@@ -181,18 +170,6 @@ struct Struct_1409899c0_DAT_143230740 {
     char* unk128;  // 128
 };
 static_assert(sizeof(Struct_1409899c0_DAT_143230740) == 0x130, "Struct_1409899c0_DAT_143230740 layout");
-}
-namespace {
-// Struct_1409899c0_DAT_1433d40a0: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1409899c0_DAT_1433d40a0 {
-    unsigned char _pad_0[0xB0];
-    char* unkB0;  // B0
-    unsigned char _pad_B8[0x128];
-    char* unk1E0;  // 1E0
-    unsigned char _pad_1E8[0x8];
-    char* unk1F0;  // 1F0
-};
-static_assert(sizeof(Struct_1409899c0_DAT_1433d40a0) == 0x1F8, "Struct_1409899c0_DAT_1433d40a0 layout");
 }
 namespace {
 // Struct_1409899c0_stateBlock_2: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -617,10 +594,10 @@ unsigned UI3DSceneManager::CreateUICamera() {
     container->sceneGraphIndex = 1;
     BSShaderManager_SetShadowSceneNode((void*)1, container);
     ((Struct_1409894d0_scene_c*)*(void**)&((UI3DSceneManager*)scene)->shaderAccumulator)->unk148 = *(void**)&((UI3DSceneManager*)scene)->shadowSceneNode;
-    ((Struct_1409894d0_scene_d*)*(void**)&((UI3DSceneManager*)scene)->sp3dInterfaceAccum)->unk148 = *(void**)&((UI3DSceneManager*)scene)->shadowSceneNode;
-    ((Struct_1409894d0_scene_d*)*(void**)&((UI3DSceneManager*)scene)->sp3dInterfaceAccum)->unk12C = 0;
-    ((Struct_1409894d0_scene_d*)*(void**)&((UI3DSceneManager*)scene)->sp3dInterfaceAccum)->unk12D = 0;
-    ((Struct_1409894d0_scene_d*)*(void**)&((UI3DSceneManager*)scene)->sp3dInterfaceAccum)->unk150 = 0xC;
+    (*(void**)&((BSShaderAccumulator*)*(void**)&((UI3DSceneManager*)scene)->sp3dInterfaceAccum)->activeShadowSceneNode) = *(void**)&((UI3DSceneManager*)scene)->shadowSceneNode;
+    (*(signed char*)&((BSShaderAccumulator*)*(void**)&((UI3DSceneManager*)scene)->sp3dInterfaceAccum)->drawDecals) = 0;
+    (*(signed char*)&((BSShaderAccumulator*)*(void**)&((UI3DSceneManager*)scene)->sp3dInterfaceAccum)->drawBlendedDecals) = 0;
+    ((BSShaderAccumulator*)*(void**)&((UI3DSceneManager*)scene)->sp3dInterfaceAccum)->renderMode = 0xC;
     void** slot = scene + 7;  // src: GUESS (medium)
     s64 remaining = 8;  // src: GUESS (high)
     do {
@@ -633,9 +610,6 @@ unsigned UI3DSceneManager::CreateUICamera() {
     ((Struct_1409894d0_scene_c*)*(void**)&((UI3DSceneManager*)scene)->shaderAccumulator)->unk178 = 0;
     ((Struct_1409894d0_scene_c*)*(void**)&((UI3DSceneManager*)scene)->shaderAccumulator)->unk160 = 0xFFFF;
     return oldTag;
-}
-
-namespace {
 }
 
 // sub_1409899c0  name: UI3DSceneManager::DrawUIElements  // src: LE_MAP (?DrawUIElements@UI3DSceneManager@@QAEXW4INTERFACE_LIGHT_SCHEME@@PAVNiCamera@@@Z, matched by call graph: the one unmatched callee of a matched caller)
@@ -707,7 +681,7 @@ void UI3DSceneManager::DrawUIElements(int a2, NiCamera* a3, bool a4) {
     g_ToggleEarlyZ_Execute_flag = prevFlag00;
 
     // shadow path is only taken when the scene node's flag is set
-    bool shadowEnabled = (((Struct_14101e4e0*)(((Struct_1409899c0_DAT_1433d40a0*)ImageSpaceManager_pInstance)->unk1F0))->unk18 != 0 && a2 != 6 && a2 != 3);  // src: GUESS (low)
+    bool shadowEnabled = (((Struct_14101e4e0*)((*(char**)&((ImageSpaceManager*)ImageSpaceManager_pInstance)->BSImagespaceShaderISTemporalAA)))->unk18 != 0 && a2 != 6 && a2 != 3);  // src: GUESS (low)
     sub_14101cb50(g_BSGraphics_ShadowSampleSet, a3, shadowEnabled, 1);
     UpdatePreviousFrameHistory(g_BSGraphics_ShadowSampleSet);
     unsigned int shadowFlags = shadowEnabled;  // src: GUESS (low)
@@ -813,7 +787,7 @@ void UI3DSceneManager::DrawUIElements(int a2, NiCamera* a3, bool a4) {
             g_UI3DSceneManager_DrawUIElements_int_2 = 0xFF;
             g_BSGraphics_RenderLocalMap_pStateCache |= 8u;
         }
-        Struct_1409899c0_stateBlock* stateBlock = (Struct_1409899c0_stateBlock*)((Struct_1409899c0_DAT_1433d40a0*)ImageSpaceManager_pInstance)->unk1E0;  // src: GUESS (medium)
+        Struct_1409899c0_stateBlock* stateBlock = (Struct_1409899c0_stateBlock*)((ImageSpaceManager*)ImageSpaceManager_pInstance)->BSImagespaceShaderISSimpleColor;  // src: GUESS (medium)
         *(unsigned long long*)((Struct_1409899c0_stateBlock_2*)stateBlock)->unk14 = 0x3F800000ULL;
         stateBlock->unk1C = 0;
         stateBlock->unk20 = 0x3F800000;
@@ -825,7 +799,7 @@ void UI3DSceneManager::DrawUIElements(int a2, NiCamera* a3, bool a4) {
         }
     }
 
-    Opaque_1409899c0_pendingJob* pendingJob = (Opaque_1409899c0_pendingJob*)((Struct_1409899c0_DAT_1433d40a0*)ImageSpaceManager_pInstance)->unkB0;  // src: GUESS (low)
+    Opaque_1409899c0_pendingJob* pendingJob = (Opaque_1409899c0_pendingJob*)((ImageSpaceManager*)ImageSpaceManager_pInstance)->overrideBaseData;  // src: GUESS (low)
     char savedFlag148 = ((Struct_1409899c0_ret*)(ImageSpaceManager_GetDepthOfFieldParams(ImageSpaceManager_pInstance)))->unk148;  // src: GUESS (low)
     ((Struct_1409899c0_ret*)(ImageSpaceManager_GetDepthOfFieldParams(ImageSpaceManager_pInstance)))->unk148 = 0;
     if (pendingJob) {
@@ -835,7 +809,7 @@ void UI3DSceneManager::DrawUIElements(int a2, NiCamera* a3, bool a4) {
         ImageSpaceManager_RenderEffectPasses(ImageSpaceManager_pInstance, 1, 0, 0);
         renderResult = 0;
     } else if (shadowEnabled && a2 != 4) {
-        ((Struct_14101e4e0*)(((Struct_1409899c0_DAT_1433d40a0*)ImageSpaceManager_pInstance)->unk1F0))->unk2C = 2;
+        ((Struct_14101e4e0*)((*(char**)&((ImageSpaceManager*)ImageSpaceManager_pInstance)->BSImagespaceShaderISTemporalAA)))->unk2C = 2;
     }
     ((Struct_1409899c0_ret*)(ImageSpaceManager_GetDepthOfFieldParams(ImageSpaceManager_pInstance)))->unk148 = savedFlag148;
 
@@ -857,7 +831,7 @@ void UI3DSceneManager::DrawUIElements(int a2, NiCamera* a3, bool a4) {
             }
         }
         if (!pendingJob) {
-            renderResult = sub_141544da0(((Struct_1409899c0_DAT_1433d40a0*)ImageSpaceManager_pInstance)->unk1F0, sel0, sel1);
+            renderResult = sub_141544da0((*(char**)&((ImageSpaceManager*)ImageSpaceManager_pInstance)->BSImagespaceShaderISTemporalAA), sel0, sel1);
             BSGraphics_State_FlushDeferredState(0);
         }
         if (renderResult) {

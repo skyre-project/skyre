@@ -10,18 +10,6 @@
 extern "C" char DAT_1417e5f20[];
 extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 extern "C" char DAT_1417e9a98[];
-namespace {
-// Struct_1401812d0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1401812d0_a1 {
-    unsigned char _pad_0[0x10];
-    unsigned long long unk10;           // 10
-    unsigned long long unk18;           // 18
-    unsigned long long unk20;           // 20
-    unsigned long long unk28;           // 28
-};
-static_assert(sizeof(Struct_1401812d0_a1) == 0x30, "Struct_1401812d0_a1 layout");
-}
-
 // sub_14017dbf0  name: ExtraStartingPosition::~ExtraStartingPosition  // src: COMMONLIB (vtable slot 0x0: virtual ~ExtraStartingPosition())
 // BSExtraData scalar deleting dtor: set vtable, conditionally free (size 0x30), return this.
 ExtraStartingPosition* ExtraStartingPosition::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
@@ -60,8 +48,8 @@ ExtraStartingPosition* ExtraStartingPosition::Construct(TESObjectREFR* src /* sr
 // sub_1401812d0: inequality comparison of two records at offsets +0x28, +0x10, +0x18, +0x20
 unsigned int ExtraStartingPosition::IsNotEqual_1401812d0(BSExtraData* rhs) {
     SKD_FN(1401812d0);
-    const Struct_1401812d0_a1* a1 = (const Struct_1401812d0_a1*)this;
-    if (((const uint64_t*)rhs)[5] != (const uint64_t)a1->unk28 || (const uint64_t)a1->unk10 != ((const uint64_t*)rhs)[2] || (const uint64_t)a1->unk18 != ((const uint64_t*)rhs)[3] || (const uint64_t)a1->unk20 != ((const uint64_t*)rhs)[4])
+    const ExtraStartingPosition* a1 = (const ExtraStartingPosition*)this;
+    if (((const uint64_t*)rhs)[5] != (const uint64_t)(*(unsigned long long*)&a1->location) || (const uint64_t)(*(unsigned long long*)&a1->startPosition.pos.x) != ((const uint64_t*)rhs)[2] || (const uint64_t)(*(unsigned long long*)&a1->startPosition.pos.z) != ((const uint64_t*)rhs)[3] || (const uint64_t)(*(unsigned long long*)&a1->startPosition.rot.y) != ((const uint64_t*)rhs)[4])
         return (unsigned int)(bool)(true);
     return (unsigned int)(bool)(false);
 }

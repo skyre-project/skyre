@@ -94,24 +94,6 @@ extern "C" float DAT_14331c458;
 extern "C" float DAT_14331c45c;
 extern "C" float DAT_14331c460;
 namespace {
-}
-namespace {
-// Struct_1411ec320_bounds: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1411ec320_bounds {
-    float unk00;                        // 00
-    float unk04;                        // 04
-    float unk08;                        // 08
-    float unk0C;                        // 0C
-    float unk10;                        // 10
-    float unk14;                        // 14
-    unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
-    unsigned char vertices[0x8];        // 20  src: SHAPE (embedded object: address only)  // src: FO4_PDB (confidence: medium) (BSNavmeshBounds::pVertices)
-    unsigned short numTriangles;        // 28  // src: FO4_PDB (confidence: medium) (BSNavmeshBounds::uiNumTriangles)
-    unsigned char _pad_2A[0x2];
-};
-static_assert(sizeof(Struct_1411ec320_bounds) == 0x2C, "Struct_1411ec320_bounds layout");
-}
-namespace {
 struct Pt {
     float x, y, z;
 };
@@ -501,15 +483,15 @@ void BSNavmeshBounds::CopyTo(void* dst__p) {
 // Point-in-bounds and triangle-mesh test
 bool BSNavmeshBounds::IsPointInBounds(void* point__p) {
     SKD_FN(1411ec320);
-    const Struct_1411ec320_bounds* bounds /* src: GUESS (medium) */ = (const Struct_1411ec320_bounds*)this;
+    const BSNavmeshBounds* bounds /* src: GUESS (medium) */ = (const BSNavmeshBounds*)this;
     const Pt* point /* src: GUESS (medium) */ = (const Pt*)point__p;
     float outDz;  // src: GUESS (low)
-    if (point->x < *(const float*)((const char*)bounds + 0x00) || point->x > bounds->unk0C)
+    if (point->x < *(const float*)((const char*)bounds + 0x00) || point->x > bounds->boundingBoxMax.x)
         return false;
-    if (point->y < bounds->unk04 || point->y > bounds->unk10)
+    if (point->y < bounds->boundingBoxMin.y || point->y > bounds->boundingBoxMax.y)
         return false;
     float tolerance = dword_141B5BF44;  // src: GUESS (medium)
-    if (point->z < bounds->unk08 - tolerance || point->z > bounds->unk14 + tolerance)
+    if (point->z < bounds->boundingBoxMin.z - tolerance || point->z > bounds->boundingBoxMax.z + tolerance)
         return false;
     if (*(const Pt* const*)&bounds->vertices == nullptr)
         return true;
@@ -520,7 +502,7 @@ bool BSNavmeshBounds::IsPointInBounds(void* point__p) {
         do {
             if (hitFound)
                 break;
-            const uint16_t* indices = *(const uint16_t* const*)&bounds->unk18;  // src: GUESS (medium)
+            const uint16_t* indices = *(const uint16_t* const*)&bounds->triangles;  // src: GUESS (medium)
             const Pt* vertices = *(const Pt* const*)&bounds->vertices;  // src: GUESS (medium)
             size_t baseIdx = (size_t)triIndex * 3;  // src: GUESS (medium)
             hitFound = ((bool (*)(void* a /* src: GUESS (low) */, void* b /* src: GUESS (low) */, void* c /* src: GUESS (low) */, void* p /* src: GUESS (low) */, void* outDz /* src: GUESS (low) */, float above /* src: GUESS (low) */, float below /* src: GUESS (low) */))BSNavmeshMath_IsPointInsideTriangle)(  // src: GUESS (low)

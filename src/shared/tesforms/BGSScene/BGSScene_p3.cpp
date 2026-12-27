@@ -14,15 +14,6 @@
 #include "types/IAnimationGraphManagerHolder.h"
 #include <math.h>
 #include "global_names.h"  // global names
-namespace {
-// Struct_1403a7de0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1403a7de0_self {
-    unsigned char _pad_0[0xB5];
-    unsigned char unkB5[0x1];           // B5  src: SHAPE (embedded object: address only)
-    unsigned char unkB6[0x1];           // B6  src: SHAPE (embedded object: address only)
-    unsigned char unkB7[0x1];           // B7  src: SHAPE (embedded object: address only)
-};
-}
 extern "C" int BGSScene_GetReferencesSceneID(void* self, TESObjectREFR* p);
 extern "C" void BGSScene_ProcessActions_a9420(void* self);
 extern "C" void BGSScene_SetSceneActive(void* self, int a);
@@ -62,17 +53,17 @@ void BGSScene::EvaluateOutsideActorAction(Actor* item /* src: GUESS (low) */, in
         if (!flag || !self->flags) {
             *((char*)&self->pad12) = 1;
             switch (slot) {
-            case 1: *((char*)((Struct_1403a7de0_self*)self)->unkB6) = 1; break;
-            case 2: *((char*)((Struct_1403a7de0_self*)self)->unkB7) = 1; break;
+            case 1: *((char*)&((BGSScene*)self)->isPausedForCombat) = 1; break;
+            case 2: *((char*)&((BGSScene*)self)->isPausedForPlayerDialogue) = 1; break;
             case 3: *((char*)&static_cast<ActorValueOwner&>(*self)) = 1; break;
             }
         } else {
             switch (slot) {
-            case 1: *((char*)((Struct_1403a7de0_self*)self)->unkB6) = 0; break;
-            case 2: *((char*)((Struct_1403a7de0_self*)self)->unkB7) = 0; break;
+            case 1: *((char*)&((BGSScene*)self)->isPausedForCombat) = 0; break;
+            case 2: *((char*)&((BGSScene*)self)->isPausedForPlayerDialogue) = 0; break;
             case 3: *((char*)&static_cast<ActorValueOwner&>(*self)) = 0; break;
             }
-            if (!*((char*)((Struct_1403a7de0_self*)self)->unkB6) && !*((char*)((Struct_1403a7de0_self*)self)->unkB7) && !*((char*)&static_cast<ActorValueOwner&>(*self)) && !*((char*)((Struct_1403a7de0_self*)self)->unkB5)) {
+            if (!*((char*)&((BGSScene*)self)->isPausedForCombat) && !*((char*)&((BGSScene*)self)->isPausedForPlayerDialogue) && !*((char*)&static_cast<ActorValueOwner&>(*self)) && !*((char*)&((BGSScene*)self)->isRandomScene)) {
                 *((char*)&self->pad12) = 0;
                 BGSScene_ProcessActions_a9420(self);
             }

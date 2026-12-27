@@ -9,17 +9,7 @@
 #include "types/MemoryManager.h"
 #include <stddef.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_14027e540_addonArray: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14027e540_addonArray {
-    char* unk00;                        // 00
-    unsigned int unk08;                 // 08
-    unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_14027e540_addonArray) == 0x18, "Struct_14027e540_addonArray layout");
-}
+#include "types/_nested.h"
 
 namespace {
 struct Struct_14027eb80_head;
@@ -58,7 +48,7 @@ extern "C" volatile int DAT_14369ac98;
 // Copies a BSTArray (+0x208) from src into self, reserving slots via sub_140ce0a20, then copies the +0x200 field.
 unsigned int TESObjectARMO::CopyHelper(TESObjectARMO* src /* src: GUESS (high) */) {
     SKD_FN(14027e540);
-    Struct_14027e540_addonArray* addonArray = (Struct_14027e540_addonArray*)&this->armorAddons;  // src: GUESS (medium)
+    clib::BSTArray<void>* addonArray = (clib::BSTArray<void>*)&this->armorAddons;  // src: GUESS (medium)
     unsigned itemIndex = 0;  // src: GUESS (medium)
     if (this->armorAddons.data)
         this->armorAddons.size = 0;
@@ -69,10 +59,10 @@ unsigned int TESObjectARMO::CopyHelper(TESObjectARMO* src /* src: GUESS (high) *
             {
                 // Allocator functor bound to the addon array; its destructor resets the vtable.
                 AllocFn allocator(BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable, (char*)addonArray);  // src: GUESS (medium)
-                slot = BSTArrayBase_AddUninitialized((unsigned*)&addonArray->unk10, (IAllocatorFunctor*)&allocator, addonArray->unk08, 8);
+                slot = BSTArrayBase_AddUninitialized((unsigned*)&addonArray->size, (IAllocatorFunctor*)&allocator, addonArray->capacity, 8);
             }
             if (slot != 0xFFFFFFFFu)
-                ((void**)addonArray->unk00)[slot] = ((void**)srcItems)[itemIndex];
+                ((void**)addonArray->data)[slot] = ((void**)srcItems)[itemIndex];
             itemIndex = itemIndex + 1;
         } while (itemIndex < src->armorAddons.size);
         unsigned rating = src->armorRating;  // src: GUESS (medium)

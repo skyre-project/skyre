@@ -34,25 +34,6 @@ struct Struct_1407b1fb0_procMgr_h {
 }
 
 namespace {
-// Struct_1407b19c0_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1407b19c0_p {
-    void* unk00;  // 00
-    unsigned char _pad_8[0x10];
-    unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
-    unsigned char unk28[0x8];           // 28  src: SHAPE (embedded object: address only)
-    unsigned char unk30[0x8];           // 30  src: SHAPE (embedded object: address only)
-    unsigned char unk38[0x8];           // 38  src: SHAPE (embedded object: address only)
-    unsigned char unk40[0x8];           // 40  src: SHAPE (embedded object: address only)
-    unsigned char unk48[0x8];           // 48  src: SHAPE (embedded object: address only)
-    unsigned char unk50[0x10];          // 50  src: SHAPE (embedded object: address only)
-    unsigned char unk60[0x28];          // 60  src: SHAPE (embedded object: address only)
-    unsigned char unk88[0x8];           // 88  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1407b19c0_p) == 0x90, "Struct_1407b19c0_p layout");
-}
-
-namespace {
 // Struct_1407b24e0_vt: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407b24e0_vt {
     unsigned char _pad_0[0x2E0];
@@ -159,8 +140,6 @@ struct Struct_1407b20d0_a3 {
 };
 static_assert(sizeof(Struct_1407b20d0_a3) == 0x20, "Struct_1407b20d0_a3 layout");
 }
-namespace {
-}
 extern "C" void* InputEvent_QUserEvent_7eed0(void);  // 14017eed0
 extern "C" char** ButtonEvent_Init(char* self, int a2, int a3, float a4, float a5);  // 140cfb060
 extern "C" void* BSFixedString_ctor_b1040(void* dst, void* src);  // 140eb1040
@@ -194,18 +173,18 @@ struct ButtonEvent_1407b20d0 {
 // Constructs PlayerInputHandler-like object: 10 sub-object ctors, vtable store, optional sized delete (0xC0).
 void* AttackBlockHandler::DeletingDtor(unsigned int freeFlag /* src: GUESS (medium) */) {
     SKD_FN(1407b19c0);
-    Struct_1407b19c0_p* p = (Struct_1407b19c0_p*)this;  // src: GUESS (high) raw byte view of this for sub-object offsets
-    callCtor(&p->unk88);
-    callCtor(&p->unk60);
-    callCtor(&p->unk50);
-    callCtor(&p->unk48);
-    callCtor(&p->unk40);
-    callCtor(&p->unk38);
-    callCtor(&p->unk30);
-    callCtor(&p->unk28);
-    callCtor(&p->unk20);
-    callCtor(&p->unk18);
-    p->unk00 = PlayerInputHandler_vftable;
+    AttackBlockHandler* p = (AttackBlockHandler*)this;  // src: GUESS (high) raw byte view of this for sub-object offsets
+    callCtor(&p->unk7C[12]);
+    callCtor(&p->awaitedReleaseEvent);
+    callCtor(&p->gestureDropShield);
+    callCtor(&p->gestureRaiseShield);
+    callCtor(&p->gesturePunchRight);
+    callCtor(&p->gesturePunchLeft);
+    callCtor(&p->gestureEngageRR);
+    callCtor(&p->attackType);
+    callCtor(&p->controlID);
+    callCtor(&p->gestureEngageLL);
+    (*(void**)p) = PlayerInputHandler_vftable;
     if ((freeFlag & 1) != 0)
         ((Fn2)operator_delete_sized)(p, 0xc0);
     return p;

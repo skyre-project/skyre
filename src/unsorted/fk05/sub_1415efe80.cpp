@@ -3,6 +3,7 @@
 #include "types/Struct_1415efe80.h"
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "types/UI_Manager.h"
 
 namespace {
 // Struct_1415efe80_item: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -15,33 +16,6 @@ struct Struct_1415efe80_item {
     unsigned char _pad_59[0x7];
 };
 static_assert(sizeof(Struct_1415efe80_item) == 0x60, "Struct_1415efe80_item layout");
-}
-
-namespace {
-// Struct_1415efe80_mgr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1415efe80_mgr {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
-    unsigned char _pad_10[0x8];
-    void* unk18;                        // 18
-    void* unk20;                        // 20
-    void* unk28;                        // 28
-    void* unk30;                        // 30
-    void* unk38;                        // 38
-    void* unk40;                        // 40
-    void* unk48;                        // 48
-    void* unk50;                        // 50
-    void* unk58;                        // 58
-    void* unk60;                        // 60
-    void* unk68;                        // 68
-    void* unk70;                        // 70
-    unsigned char _pad_78[0x8];
-    char* unk80;  // 80
-    unsigned char _pad_88[0x8];
-    void* unk90;                        // 90
-    char* unk98;                        // 98
-};
-static_assert(sizeof(Struct_1415efe80_mgr) == 0xA0, "Struct_1415efe80_mgr layout");
 }
 
 // Opaque_1415efe80_child: an object the code only passes on; src: SHAPE (class not known)
@@ -68,8 +42,8 @@ __forceinline void CallUpdate(void* obj, float dt) {
 
 extern "C" void sub_1415efe80(void* a1, float a2) {
     (void)a1;
-    Struct_1415efe80_mgr* mgr = (Struct_1415efe80_mgr*)g_MemoryManager_Shutdown_bb9b0_pGlobalMgr;
-    int32_t* stackBegin = (int32_t*)mgr->unk00;
+    UI_Manager* mgr = (UI_Manager*)g_MemoryManager_Shutdown_bb9b0_pGlobalMgr;
+    int32_t* stackBegin = (int32_t*)(*(void**)&mgr->unk00);
     int32_t* stackEnd = (int32_t*)mgr->unk08;
     intptr_t count = stackEnd - stackBegin;
     if ((uintptr_t)count > 1) {
@@ -79,93 +53,93 @@ extern "C" void sub_1415efe80(void* a1, float a2) {
         case 2:
             switch (prev) {
             case 0:
-                CallUpdate(mgr->unk18, a2);
+                CallUpdate((*(void**)&mgr->unk18), a2);
                 break;
             case 1:
-                CallUpdate(mgr->unk30, a2);
+                CallUpdate((*(void**)&mgr->unk30), a2);
                 break;
             case 3:
-                CallUpdate(mgr->unk40, a2);
+                CallUpdate((*(void**)&mgr->unk40), a2);
                 break;
             case 5:
-                CallUpdate(mgr->unk28, a2);
+                CallUpdate((*(void**)&mgr->unk28), a2);
                 break;
             case 4:
-                CallUpdate(mgr->unk20, a2);
+                CallUpdate((*(void**)&mgr->unk20), a2);
                 break;
             case 9:
-                CallUpdate(mgr->unk48, a2);
+                CallUpdate((*(void**)&mgr->unk48), a2);
                 break;
             default:
                 break;
             }
-            CallUpdate(mgr->unk38, a2);
+            CallUpdate((*(void**)&mgr->unk38), a2);
             break;
         case 6:
             switch (prev) {
             case 0:
-                CallUpdate(mgr->unk18, a2);
+                CallUpdate((*(void**)&mgr->unk18), a2);
                 break;
             case 1:
-                CallUpdate(mgr->unk30, a2);
+                CallUpdate((*(void**)&mgr->unk30), a2);
                 break;
             case 3:
-                CallUpdate(mgr->unk40, a2);
+                CallUpdate((*(void**)&mgr->unk40), a2);
                 break;
             case 5:
-                CallUpdate(mgr->unk28, a2);
+                CallUpdate((*(void**)&mgr->unk28), a2);
                 break;
             case 4:
-                CallUpdate(mgr->unk20, a2);
+                CallUpdate((*(void**)&mgr->unk20), a2);
                 break;
             case 9:
-                CallUpdate(mgr->unk48, a2);
+                CallUpdate((*(void**)&mgr->unk48), a2);
                 break;
             default:
                 break;
             }
-            CallUpdate(mgr->unk58, a2);
+            CallUpdate((*(void**)&mgr->unk58), a2);
             break;
         case 7:
             switch (prev) {
             case 0:
-                CallUpdate(mgr->unk18, a2);
+                CallUpdate((*(void**)&mgr->unk18), a2);
                 break;
             case 1:
-                CallUpdate(mgr->unk30, a2);
+                CallUpdate((*(void**)&mgr->unk30), a2);
                 break;
             case 3:
-                CallUpdate(mgr->unk40, a2);
+                CallUpdate((*(void**)&mgr->unk40), a2);
                 break;
             case 5:
-                CallUpdate(mgr->unk28, a2);
+                CallUpdate((*(void**)&mgr->unk28), a2);
                 break;
             case 4:
-                CallUpdate(mgr->unk20, a2);
+                CallUpdate((*(void**)&mgr->unk20), a2);
                 break;
             case 9:
-                CallUpdate(mgr->unk48, a2);
+                CallUpdate((*(void**)&mgr->unk48), a2);
                 break;
             default:
                 break;
             }
-            CallUpdate(mgr->unk60, a2);
+            CallUpdate((*(void**)&mgr->unk60), a2);
             break;
         case 8:
             if ((int32_t)prev == 3) {
-                CallUpdate(mgr->unk40, a2);
+                CallUpdate((*(void**)&mgr->unk40), a2);
             }
-            CallUpdate(mgr->unk50, a2);
+            CallUpdate((*(void**)&mgr->unk50), a2);
             break;
         default:
             break;
         }
     }
 
-    CallUpdate(mgr->unk70, a2);
-    CallUpdate(mgr->unk68, a2);
+    CallUpdate((*(void**)&mgr->unk70), a2);
+    CallUpdate((*(void**)&mgr->unk68), a2);
 
-    Struct_1415efe80* timerObj = (Struct_1415efe80*)mgr->unk80;
+    Struct_1415efe80* timerObj = (Struct_1415efe80*)(*(char**)&mgr->unk80);
     if (timerObj) {
         float t1 = a2 + timerObj->unk314;
         timerObj->unk318 = a2 + timerObj->unk318;
@@ -180,16 +154,16 @@ extern "C" void sub_1415efe80(void* a1, float a2) {
         }
     }
 
-    intptr_t listCount = ((char**)mgr->unk98 - (char**)mgr->unk90);
+    intptr_t listCount = ((char**)(*(char**)&mgr->unk98) - (char**)(*(void**)&mgr->unk90));
     if (listCount) {
         for (int32_t i = (int32_t)listCount - 1; i >= 0; --i) {
-            char** listBase = (char**)mgr->unk90;
+            char** listBase = (char**)(*(void**)&mgr->unk90);
             Struct_1415efe80_item* item = (Struct_1415efe80_item*)listBase[i];
             if (item->unk58 != 0) {
                 char** dst = listBase + i;
                 char** src = dst + 1;
-                crt_memmove(dst, src, mgr->unk98 - (char*)src);
-                mgr->unk98 -= 8;
+                crt_memmove(dst, src, (*(char**)&mgr->unk98) - (char*)src);
+                (*(char**)&mgr->unk98) -= 8;
                 (*(void(__fastcall**)(char*, uint32_t))(*(char**)item + 0x00))((char*)item, 1);
             } else {
                 auto fn = *(long long(__fastcall**)(char*, float))(*(char**)item + 0x18);

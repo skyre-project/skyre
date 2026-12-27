@@ -14,22 +14,9 @@
 #include "global_names.h"  // global names
 extern "C" void BSFixedString_Release(clib::BSFixedString* str);
 typedef long long (*sub_140eb1100_fn)(void*);
-namespace {
-// Struct_140f56fd0_fields: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140f56fd0_fields {
-    unsigned char _pad_0[0x8];
-    long long unk08;                    // 08
-    long long unk10;                    // 10
-    long long unk18;                    // 18
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140f56fd0_fields) == 0x28, "Struct_140f56fd0_fields layout");
-}
 struct BSStringPool__Entry;
 extern "C" void* BSFixedString_ctor_b0f90(void* out, const char* str);
 extern "C" char* BSFixedString_MoveAssign(void* a, void* b);
-namespace {
-}
 namespace {
 // Struct_140f5b5c0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f5b5c0_self {
@@ -74,12 +61,12 @@ long long NiControllerSequence__IDTag::Destruct_140f5b0e0() {
 // Visits five 8-byte fields of `fields` through the visitor's virtual slot +0x40 (last call returns its result).
 long long NiControllerSequence__IDTag::RegisterStreamables(NiStream* visitor /* src: FO4_PDB */ /* src: GUESS (medium) */) {
     SKD_FN(140f56fd0);
-    Struct_140f56fd0_fields* fields /* src: GUESS (medium) */ = (Struct_140f56fd0_fields*)this;
+    NiControllerSequence__IDTag* fields /* src: GUESS (medium) */ = (NiControllerSequence__IDTag*)this;
     visitor->RegisterFixedString((long long*)fields);
-    visitor->RegisterFixedString(&fields->unk08);
-    visitor->RegisterFixedString(&fields->unk10);
-    visitor->RegisterFixedString(&fields->unk18);
-    return ((long long (*)(void*, void*))(*(NiStream_vtbl**)visitor)->RegisterFixedString)(visitor, &fields->unk20);
+    visitor->RegisterFixedString(&(*(long long*)&fields->propertyType));
+    visitor->RegisterFixedString(&(*(long long*)&fields->ctlrType));
+    visitor->RegisterFixedString(&(*(long long*)&fields->ctlrID));
+    return ((long long (*)(void*, void*))(*(NiStream_vtbl**)visitor)->RegisterFixedString)(visitor, &fields->interpolatorID);
 }
 
 // sub_140f570a0  name: NiControllerSequence::IDTag::SaveBinary  // src: FO4_PDB (NiControllerSequence::IDTag::SaveBinary, Diaphora partial match (Local affinity, ratio 0.799), agrees with candidate rank 1)

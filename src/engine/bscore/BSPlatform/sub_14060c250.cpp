@@ -1,19 +1,8 @@
 // name: BSPlatform::PopulateContentIDsAndResolve  // src: GUESS (confidence: medium) (rebuilds an id array from items via ReserveSlot, then calls sub_14060c100 to start resolution)
 // sub_14060c250: populate content ID array and start batch resolution
 #include "types/Struct_14060c100.h"
+#include "types/_nested.h"
 #include <stdint.h>
-
-namespace {
-// Struct_14060c250_idArray: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14060c250_idArray {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
-    unsigned char _pad_C[0x4];
-    unsigned int unk10;  // 10
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_14060c250_idArray) == 0x18, "Struct_14060c250_idArray layout");
-}
 
 namespace {
 // Struct_14060c250_item: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -52,11 +41,11 @@ struct FunctorGuard {
 extern "C" void sub_14060c250(Struct_14060c100* self /* src: GUESS (medium) */) {
     unsigned int count = self->unk18;  // src: GUESS (medium)
     if (count && self->unk38 == -1) {
-        Struct_14060c250_idArray* idArray = (Struct_14060c250_idArray*)&self->unk40;  // src: GUESS (low)
-        if (idArray->unk00) {
+        clib::BSTArray<void>* idArray = (clib::BSTArray<void>*)&self->unk40;  // src: GUESS (low)
+        if (idArray->data) {
             // Release the previous array before rebuilding it.
             BSTArrayHeapAllocator_Deallocate(idArray);
-            idArray->unk10 = 0;
+            idArray->size = 0;
             count = self->unk18;
         }
         unsigned int i = 0;  // src: GUESS (high)
@@ -66,10 +55,10 @@ extern "C" void sub_14060c250(Struct_14060c100* self /* src: GUESS (medium) */) 
                 unsigned int idx;  // src: GUESS (medium)
                 {
                     FunctorGuard fg(vtbl_1417e16e8, (char*)idArray);  // src: GUESS (medium)
-                    idx = BSTArrayBase_AddUninitialized(&idArray->unk10, &fg.f, idArray->unk08, 8);
+                    idx = BSTArrayBase_AddUninitialized(&idArray->size, &fg.f, idArray->capacity, 8);
                 }
                 if (idx != 0xFFFFFFFF) {
-                    ((uint64_t*)idArray->unk00)[idx] = item->unk08;
+                    ((uint64_t*)idArray->data)[idx] = item->unk08;
                 }
                 ++i;
             } while (i < self->unk18);

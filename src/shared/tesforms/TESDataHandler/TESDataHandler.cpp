@@ -25,17 +25,6 @@
 #include "types/TESWorldSpace.h"
 
 namespace {
-// Struct_1401bdd00_item: the fields this code uses; src: SHAPE (4 accesses, class not known)
-struct Struct_1401bdd00_item {
-    unsigned char _pad_0[0x58];
-    unsigned char unk58[0x104];         // 58
-    signed char unk15C;                 // 15C
-    unsigned char unk15D[0x8];          // 15D
-};
-static_assert(sizeof(Struct_1401bdd00_item) == 0x165, "Struct_1401bdd00_item layout");
-}
-
-namespace {
 // Struct_1401bdd00_skyrimPlugin: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401bdd00_skyrimPlugin {
     unsigned char _pad_0[0x58];
@@ -558,14 +547,14 @@ char TESDataHandler::BuildFileList(const char* pdirectory /* name src: FO4_PDB *
         while (char* item = cur->item) {
             char fullPath[272];
             char* p = fullPath;
-            char ch = ((Struct_1401bdd00_item*)item)->unk15C;
-            for (const char* q = (char*)((Struct_1401bdd00_item*)item)->unk15D; ch; ch = *q++) {
+            char ch = (*(signed char*)&((TESFile*)item)->path[0]);
+            for (const char* q = (char*)&((TESFile*)item)->path[1]; ch; ch = *q++) {
                 if (ch == '\\' || ch == '/')
                     ch = kInt8_92;
                 *p++ = ch;
             }
             *p = '\0';
-            strcat_s(fullPath, 0x104, (char*)((Struct_1401bdd00_item*)item)->unk58);
+            strcat_s(fullPath, 0x104, (char*)&((TESFile*)item)->fileName);
 
             {
                 FileCheck fc(fullPath);
@@ -627,7 +616,7 @@ char TESDataHandler::BuildFileList(const char* pdirectory /* name src: FO4_PDB *
             char* item = cur->item;
             if (item == nullptr)
                 break;
-            if (_stricmp("update.esm", (char*)((Struct_1401bdd00_item*)item)->unk58) == 0) {
+            if (_stricmp("update.esm", (char*)&((TESFile*)item)->fileName) == 0) {
                 updatePlugin = (Opaque_1401bdd00_updatePlugin*)item;
                 if (item != nullptr)
                     TESFile_SetChecked(item, 1);

@@ -5,27 +5,6 @@
 #include <emmintrin.h>
 #include "global_names.h"  // global names
 namespace {
-// Struct_140201f30_self_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140201f30_self_2 {
-    float unk00;                        // 00
-    float unk04;                        // 04
-    float unk08;                        // 08
-    float unk0C;                        // 0C
-    float unk10;                        // 10
-    float unk14;                        // 14
-    float unk18;                        // 18
-    float unk1C;                        // 1C
-    float unk20;                        // 20
-    unsigned int unk24;                 // 24
-    unsigned char _pad_28[0x24];
-    unsigned char unk4C[0x58];          // 4C  src: SHAPE (embedded object: address only)
-    unsigned char unkA4[0x15];          // A4  src: SHAPE (embedded object: address only)
-    unsigned char unkB9[0x4];           // B9  src: SHAPE (embedded object: address only)
-    unsigned char unkBD[0x3];           // BD  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140201f30_self_2) == 0xC0, "Struct_140201f30_self_2 layout");
-}
-namespace {
 // Struct_140201f30_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140201f30_self {
     unsigned long long unk00;           // 00
@@ -84,24 +63,24 @@ char* DECAL_CREATION_DATA::Construct_140201f30() {
     self->unk10 = 0;
     self->unk18 = 0;
     self->unk20 = 0;
-    *(unsigned long long*)((Struct_140201f30_self_2*)self)->unkA4 = 0;
+    *(unsigned long long*)&((DECAL_CREATION_DATA*)self)->unkA4 = 0;
     self->unkAC = 0;
     self->unk28 = 0;
-    ((Struct_140201f30_self_2*)self)->unk00 = NiPoint3_ZERO;
-    ((Struct_140201f30_self_2*)self)->unk04 = g_HighProcessData_ctor_float;
-    ((Struct_140201f30_self_2*)self)->unk08 = g_HighProcessData_ctor_float_2;
-    ((Struct_140201f30_self_2*)self)->unk0C = NiPoint3_ZERO;
-    ((Struct_140201f30_self_2*)self)->unk10 = g_HighProcessData_ctor_float;
-    ((Struct_140201f30_self_2*)self)->unk14 = g_HighProcessData_ctor_float_2;
-    ((Struct_140201f30_self_2*)self)->unk18 = NiPoint3_ZERO;
-    ((Struct_140201f30_self_2*)self)->unk1C = g_HighProcessData_ctor_float;
-    ((Struct_140201f30_self_2*)self)->unk20 = g_HighProcessData_ctor_float_2;
-    ((Struct_140201f30_self_2*)self)->unk24 = BSUntypedPointerHandle_16_10_hNull;
+    ((DECAL_CREATION_DATA*)self)->unk00 = NiPoint3_ZERO;
+    ((DECAL_CREATION_DATA*)self)->unk04 = g_HighProcessData_ctor_float;
+    ((DECAL_CREATION_DATA*)self)->unk08 = g_HighProcessData_ctor_float_2;
+    ((DECAL_CREATION_DATA*)self)->unk0C = NiPoint3_ZERO;
+    ((DECAL_CREATION_DATA*)self)->unk10 = g_HighProcessData_ctor_float;
+    ((DECAL_CREATION_DATA*)self)->unk14 = g_HighProcessData_ctor_float_2;
+    ((DECAL_CREATION_DATA*)self)->unk18 = NiPoint3_ZERO;
+    ((DECAL_CREATION_DATA*)self)->unk1C = g_HighProcessData_ctor_float;
+    ((DECAL_CREATION_DATA*)self)->unk20 = g_HighProcessData_ctor_float_2;
+    ((DECAL_CREATION_DATA*)self)->unk24 = BSUntypedPointerHandle_16_10_hNull;
     self->unk30 = 0;
     self->unk38 = 0;
     self->unk40 = 0;
     self->index = 0xffffffffu;
-    *(unsigned long long*)((Struct_140201f30_self_2*)self)->unk4C = 0;
+    *(unsigned long long*)&((DECAL_CREATION_DATA*)self)->unk4C = 0;
     self->unk54 = 0;
     {
         unsigned long long a = NiMatrix3_IDENTITY[0], b = NiMatrix3_IDENTITY[1];
@@ -117,18 +96,18 @@ char* DECAL_CREATION_DATA::Construct_140201f30() {
     float f = kFloat_1_copy10;  // src: GUESS (low)
     self->unk78 = t;
     __m128 v = _mm_unpacklo_ps(_mm_set_ss(f), _mm_set_ss(f));  // src: GUESS (low)
-    _mm_storel_pi((__m64*)((Struct_140201f30_self_2*)self)->unkA4, v);
+    _mm_storel_pi((__m64*)&((DECAL_CREATION_DATA*)self)->unkA4, v);
     *(float*)&self->unkAC = one;
     self->unkB4 = 0x10000;
     self->unk80 = 0;
     self->unk88 = 0;
-    *(unsigned int*)((Struct_140201f30_self_2*)self)->unkB9 = 0;
+    *(unsigned int*)&((DECAL_CREATION_DATA*)self)->unkB9 = 0;
     self->unk90 = 0;
     self->unkB8 = 1;
     self->specular = 0x40800000;
     self->decalEpsilon = 0x41700000;
     self->placementRadius = 0x41800000;
-    *(unsigned short*)((Struct_140201f30_self_2*)self)->unkBD = 0;
+    *(unsigned short*)&((DECAL_CREATION_DATA*)self)->unkBD = 0;
     self->unkB0 = 0;
     self->unkBF = 0;
     self->unkC0 = 0;

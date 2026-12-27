@@ -9,8 +9,6 @@
 #include "types/BGSLoadGameBuffer.h"
 #include "global_names.h"  // global names
 struct TESObjectREFR;
-namespace {
-}
 extern "C" unsigned int* CreateRefHandle(void* param_1, TESObjectREFR* param_2);
 extern "C" int DAT_14219e55c;
 namespace {
@@ -63,17 +61,6 @@ struct Struct_1408db0f0_owner {
     unsigned char _pad_84[0x4];
 };
 static_assert(sizeof(Struct_1408db0f0_owner) == 0x88, "Struct_1408db0f0_owner layout");
-}
-namespace {
-// Struct_1408db240_dst: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1408db240_dst {
-    unsigned char _pad_0[0x8];
-    unsigned char landingRefHandle[0x4];  // 08  src: SHAPE (embedded object: address only)  // src: FO4_PDB (confidence: medium) (CombatPathRequestLanding::hLandingRef)
-    unsigned char heading[0x4];           // 0C  src: SHAPE (embedded object: address only)  // src: FO4_PDB (confidence: medium) (CombatPathRequestLanding::fHeading)
-    unsigned char landingType[0x4];       // 10  src: SHAPE (embedded object: address only)  // src: FO4_PDB (confidence: medium) (CombatPathRequestLanding::eLandingType)
-    unsigned char searchRadius[0x4];      // 14  src: SHAPE (embedded object: address only)  // src: FO4_PDB (confidence: medium) (CombatPathRequestLanding::fSearchRadius)
-};
-static_assert(sizeof(Struct_1408db240_dst) == 0x18, "Struct_1408db240_dst layout");
 }
 extern "C" void CombatPathRequest_CombatPathingRequestAdapter_LoadGame(void* p, BGSLoadGameBuffer*);
 
@@ -130,15 +117,15 @@ void CombatPathRequestLanding::SetupRequest(CombatPathT* source /* src: GUESS (l
 // sub_1408db240: calls sub_1408ddb60, conditionally sub_14017a940 (vtbl+8 >= 2), then three sub_140637e70 stores into a1[2..5].
 void CombatPathRequestLanding::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer /* name src: FO4_PDB */) {
     SKD_FN(1408db240);
-    Struct_1408db240_dst* dst /* src: GUESS (medium) */ = (Struct_1408db240_dst*)this;
+    CombatPathRequestLanding* dst /* src: GUESS (medium) */ = (CombatPathRequestLanding*)this;
     // sub_1408ddb60 = CombatPathT::AssignGuardedRef
     CombatPathRequest_CombatPathingRequestAdapter_LoadGame(dst, apLoadGameBuffer);
     // version gate: newer save versions carry an extra block at dst+8
     // sub_14017a940 = LoadGame_ReadRefHandle
     if (apLoadGameBuffer->GetVersion() >= 2u)
-        apLoadGameBuffer->LoadFormID_14017a940((unsigned*)dst->landingRefHandle);
+        apLoadGameBuffer->LoadFormID_14017a940((unsigned*)&dst->landingRefHandle);
     // sub_140637e70 = BGSLoadGameBuffer::LoadDataEndian
-    apLoadGameBuffer->LoadDataEndian(dst->heading, 4u);
-    apLoadGameBuffer->LoadDataEndian(dst->landingType, 4u);
-    apLoadGameBuffer->LoadDataEndian(dst->searchRadius, 4u);
+    apLoadGameBuffer->LoadDataEndian(((unsigned char*)&dst->heading), 4u);
+    apLoadGameBuffer->LoadDataEndian(((unsigned char*)&dst->landingType), 4u);
+    apLoadGameBuffer->LoadDataEndian(((unsigned char*)&dst->searchRadius), 4u);
 }

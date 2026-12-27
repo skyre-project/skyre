@@ -55,28 +55,6 @@ extern "C" void AITimeStamp_LoadGame(void* p, BGSLoadGameBuffer* s);  // 140736f
 extern "C" void NiRefObject_dtor_54f30(NiRefObject* p);  // 140854f30
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 // sub_140863860: seed a local buffer with 0xFF, call sub_140863ac0 to fill it; if it succeeds, return sub_140565570(buf, a2), else 0.
-namespace {
-// Struct_140863860_ctx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140863860_ctx {
-    unsigned char _pad_0[0x18];
-    float unk18;                        // 18
-    float unk1C;                        // 1C
-    float unk20;                        // 20
-    float unk24;                        // 24
-    float unk28;                        // 28
-    float unk2C;                        // 2C
-    float unk30;                        // 30
-    unsigned char _pad_34[0x4];
-    float unk38;                        // 38
-    float unk3C;                        // 3C
-    unsigned char _pad_40[0x18];
-    float unk58;                        // 58
-    float unk5C;                        // 5C
-    float unk60;                        // 60
-    unsigned char _pad_64[0x4];
-};
-static_assert(sizeof(Struct_140863860_ctx) == 0x68, "Struct_140863860_ctx layout");
-}
 extern "C" long long DispatchShapePairTest(void* p, void* q);
 extern "C" bool CombatThreat_CreateCollisionShape(void* a1, float a2, void* out);
 // Opaque_140863ac0_out: an object the code only passes on; src: SHAPE (class not known)
@@ -280,7 +258,7 @@ CombatThreat* CombatThreat::DeletingDtor(unsigned int flags /* src: GUESS (high)
 // sub_140863860: seed a local buffer with 0xFF, call sub_140863ac0 to fill it; if it succeeds, return sub_140565570(buf, a2), else 0.
 char CombatThreat::CheckCollision(unsigned int* key /* src: GUESS (low) */, float threshold /* src: GUESS (low) */) {
     SKD_FN(140863860);
-    Struct_140863860_ctx* ctx /* src: GUESS (low) */ = (Struct_140863860_ctx*)this;
+    CombatThreat* ctx /* src: GUESS (low) */ = (CombatThreat*)this;
     unsigned int buf[18];  // src: GUESS (medium) scratch buffer, filled by sub_140863ac0
     *(unsigned char*)buf = 0xFF;
     if (CombatThreat_CreateCollisionShape(ctx, threshold, buf))

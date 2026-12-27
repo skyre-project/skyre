@@ -28,20 +28,6 @@ struct Struct_141003440_particleBase {
 };
 }
 
-namespace {
-// Struct_141002dd0_clone: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_141002dd0_clone {
-    unsigned char _pad_0[0x30];
-    unsigned int unk30;                 // 30
-    unsigned int unk34;                 // 34
-    unsigned int unk38;                 // 38
-    unsigned int unk3C;                 // 3C
-    unsigned int unk40;                 // 40
-    unsigned int unk44;                 // 44
-    unsigned int unk48;                 // 48
-};
-static_assert(sizeof(Struct_141002dd0_clone) == 0x4C, "Struct_141002dd0_clone layout");
-}
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" volatile int DAT_14369ac98;
@@ -129,15 +115,15 @@ NiObject* BSPSysSubTexModifier::CreateClone(void* cloning__p /* src: GUESS (medi
     SKD_FN(141002dd0);
     NiCloningProcess* cloning = (NiCloningProcess*)cloning__p;
     TagScope scope(0x3D);  // src: GUESS (medium)
-    Struct_141002dd0_clone* clone = (Struct_141002dd0_clone*)(new BSPSysSubTexModifier_141002dd0());  // src: GUESS (medium)
+    BSPSysSubTexModifier* clone = (BSPSysSubTexModifier*)(new BSPSysSubTexModifier_141002dd0());  // src: GUESS (medium)
     this->CopyMembers((NiPSysModifier*)clone, cloning);  // base-class copy (NiPSysModifier::CopyMembers); src: GUESS (low)
-    clone->unk30 = *(uint32_t*)&this->startFrame;
-    clone->unk34 = *(uint32_t*)&this->startFrameFudge;
-    clone->unk38 = *(uint32_t*)&this->endFrame;
-    clone->unk3C = *(uint32_t*)&this->loopStartFrame;
-    clone->unk40 = *(uint32_t*)&this->loopStartFrameFudge;
-    clone->unk44 = *(uint32_t*)&this->frameCount;
-    clone->unk48 = *(uint32_t*)&this->frameCountFudge;
+    (*(unsigned int*)&clone->startFrame) = *(uint32_t*)&this->startFrame;
+    (*(unsigned int*)&clone->startFrameFudge) = *(uint32_t*)&this->startFrameFudge;
+    (*(unsigned int*)&clone->endFrame) = *(uint32_t*)&this->endFrame;
+    (*(unsigned int*)&clone->loopStartFrame) = *(uint32_t*)&this->loopStartFrame;
+    (*(unsigned int*)&clone->loopStartFrameFudge) = *(uint32_t*)&this->loopStartFrameFudge;
+    (*(unsigned int*)&clone->frameCount) = *(uint32_t*)&this->frameCount;
+    (*(unsigned int*)&clone->frameCountFudge) = *(uint32_t*)&this->frameCountFudge;
     return (NiObject*)(clone);  // src: GUESS (low)
 }
 

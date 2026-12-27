@@ -30,21 +30,6 @@ struct Struct_140ceeaa0_inner {
 };
 static_assert(sizeof(Struct_140ceeaa0_inner) == 0x58, "Struct_140ceeaa0_inner layout");
 }
-namespace {
-// Struct_140ceeaa0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140ceeaa0_self {
-    unsigned char _pad_0[0x110];
-    unsigned int unk110;                // 110
-    unsigned char _pad_114[0xC];
-    int unk120;                         // 120
-    unsigned int unk124;                // 124
-    unsigned short unk128;              // 128
-    char unk12A;                        // 12A
-    unsigned char _pad_12B[0x1];
-    unsigned int unk12C;                // 12C
-};
-static_assert(sizeof(Struct_140ceeaa0_self) == 0x130, "Struct_140ceeaa0_self layout");
-}
 extern "C" char* DAT_1431a5690;
 extern "C" void* DAT_1432048d0;
 extern "C" char DAT_1432757a0[];
@@ -597,21 +582,21 @@ char* ControlMap::Construct_140ceeaa0() {
   ((Struct_140ceeaa0_inner*)inner)->unk50 = 0;
   PAIR((char*)&((ControlMap*)self)->linkedMappings.capacity);
   PAIR((char*)&((ControlMap*)self)->contextPriorityStack.capacity);
-  ((Struct_140ceeaa0_self*)self)->unk120 = -1;
-  ((Struct_140ceeaa0_self*)self)->unk124 = 0x80000000u;
-  ((Struct_140ceeaa0_self*)self)->unk128 = 0;
-  ((Struct_140ceeaa0_self*)self)->unk12A = 0;
+  (*(int*)&((ControlMap*)self)->enabledControls) = -1;
+  ((ControlMap*)self)->storedControls = 0x80000000u;
+  (*(unsigned short*)&((ControlMap*)self)->byTextEntryCount) = 0;
+  ((ControlMap*)self)->unk12A = 0;
   if (!g_pUserEvents)
     g_pUserEvents = UserEvents_ctor(g_UserEvents);
   crt_memset((char*)&((ControlMap*)self)->controlMap[0], 0, 0x90);  // src: GUESS (low)
   void* args[2];  // src: GUESS (medium) -- functor and bound pointer passed to the array reserve
   args[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
   args[1] = (char*)&((ControlMap*)self)->contextPriorityStack.capacity;
-  EHCALL(BSTArrayBase_SetAllocSize((char*)&((ControlMap*)self)->contextStackSize, args, *(unsigned*)&((Struct_140ceeaa0_self*)self)->unk110, 0xA, 4));  // src: GUESS (low)
+  EHCALL(BSTArrayBase_SetAllocSize((char*)&((ControlMap*)self)->contextStackSize, args, *(unsigned*)&((ControlMap*)self)->contextPriorityStack.size, 0xA, 4));  // src: GUESS (low)
   ControlMap_DoLoadControlMapFile(self, sControlsDefinitionFile_value, 7);  // src: GUESS (low)
   ControlMap_LoadRemappingsFromFile(self);  // src: GUESS (low)
   ControlMap_ResolveLinkedMappings(self);  // src: GUESS (low)
-  ((Struct_140ceeaa0_self*)self)->unk12C = 0;
+  ((ControlMap*)self)->unk12C = 0;
   return self;  // src: GUESS (low)
 }
 

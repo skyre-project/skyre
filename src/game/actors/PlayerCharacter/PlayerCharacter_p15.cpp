@@ -308,18 +308,6 @@ extern "C" char str_WarHorseMode[];
 struct Actor;
 struct ImageSpaceModifierInstanceForm;
 struct Sun;
-namespace {
-// Struct_140761b60_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140761b60_self {
-    unsigned char _pad_0[0xAEC];
-    float unkAEC;                       // AEC
-    long long unkAF0;                   // AF0
-    unsigned char _pad_AF8[0xF5];
-    char unkBED;  // BED
-    unsigned char _pad_BEE[0x2];
-};
-static_assert(sizeof(Struct_140761b60_self) == 0xBF0, "Struct_140761b60_self layout");
-}
 struct M3;
 struct V3 {
     float x, y, z;
@@ -737,7 +725,7 @@ void PlayerCharacter::ResetFKDefaults() {
 // Per-frame directional check: normalize a vector, test against a dot threshold, and run a timer/callback at self+0xaec.
 char PlayerCharacter::UpdateSunGlare(float deltaTime /* src: GUESS (medium) */) {
     SKD_FN(140761b60);
-    Struct_140761b60_self* self /* src: GUESS (high) */ = (Struct_140761b60_self*)this;
+    PlayerCharacter* self /* src: GUESS (high) */ = (PlayerCharacter*)this;
     TES* tes = g_tes;  // src: GUESS (high)
     char ret = (char)(long long)((char*)tes);  // src: GUESS (low)
     Sky* sky;  // src: GUESS (high)
@@ -780,27 +768,27 @@ char PlayerCharacter::UpdateSunGlare(float deltaTime /* src: GUESS (medium) */) 
         NiMatrix3_FromEulerAnglesZXY(rotMatrix, angleA, angleB, 0.0f);
         dot = ((rotMatrix[4] * dir.y) + (rotMatrix[1] * dir.x)) + rotMatrix[7] * dir.z;
         if (dot <= fPlayerSunGazeDelta_Gameplay) goto L15;
-        ret = self->unkBED;
+        ret = (*(char*)&self->playerFlags.dragonRideTargetLocked);
         if (!(ret & 2)) {
             ret |= 2;
-            self->unkAEC = fPlayerSunGazeStartTimer_GamePlay;
-            self->unkBED = ret;
+            self->sunGazeTimer = fPlayerSunGazeStartTimer_GamePlay;
+            (*(char*)&self->playerFlags.dragonRideTargetLocked) = ret;
             return ret;  // src: GUESS (low)
         }
-        timer = self->unkAEC;
+        timer = self->sunGazeTimer;
         if (timer > 0.0f) {
             timerNext = timer - deltaTime;
-            self->unkAEC = timerNext;
+            self->sunGazeTimer = timerNext;
             if (!(timerNext > 0.0f)) {
-                ret = (char)(long long)ImageSpaceModifierInstanceForm_Trigger_a3940((void*)self->unkAF0, kFloat_1_copy10, 0);  // src: GUESS (low)
+                ret = (char)(long long)ImageSpaceModifierInstanceForm_Trigger_a3940((void*)(*(long long*)&self->sunGazeImageSpaceModifier), kFloat_1_copy10, 0);  // src: GUESS (low)
                 goto L16;
             }
         }
         goto done;
     L15:
-        self->unkBED &= 0xfd;
+        (*(char*)&self->playerFlags.dragonRideTargetLocked) &= 0xfd;
     L16:
-        *(int*)&self->unkAEC = 0;
+        *(int*)&self->sunGazeTimer = 0;
     }
 done:
     return ret;  // src: GUESS (low)

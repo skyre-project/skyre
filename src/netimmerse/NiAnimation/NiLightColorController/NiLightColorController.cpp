@@ -13,18 +13,7 @@
 #include "types/MemoryManager.h"
 #include <stddef.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_140f7eaf0_ret: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140f7eaf0_ret {
-    unsigned char _pad_0[0x110];
-    double unk110;                      // 110
-    unsigned int unk118;                // 118
-    unsigned char unk11C[0x8];          // 11C  src: SHAPE (embedded object: address only)
-    unsigned int unk124;                // 124
-};
-static_assert(sizeof(Struct_140f7eaf0_ret) == 0x128, "Struct_140f7eaf0_ret layout");
-}
+#include "types/NiLight.h"
 
 namespace {
 // Struct_140f7eaf0_kValue: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -323,16 +312,16 @@ char NiLightColorController::InterpTargetIsCorrectType(void* pkTarget /* name sr
 // Selects one of two 12-byte (float,float,dword) records under this->+0x38 and copies it to out.
 long long NiLightColorController::GetTargetPoint3Value(float* kValue /* name src: FO4_PDB */) {
     SKD_FN(140f7eaf0);
-    Struct_140f7eaf0_ret* ret = (Struct_140f7eaf0_ret*)*(long long*)&this->target;  // src: GUESS (medium)
+    NiLight* ret = (NiLight*)*(long long*)&this->target;  // src: GUESS (medium)
     if (ret) {
         DF pair;  // src: GUESS (low)
         // targetColorFlags bit 0 selects which of the two record pairs under target is read
         if (this->targetColorFlags & 1) {
-            pair.d = ret->unk110;
-            ret = (Struct_140f7eaf0_ret*)ret->unk118;
+            pair.d = (*(double*)&ret->ambient.red);
+            ret = (NiLight*)(*(unsigned int*)&ret->ambient.blue);
         } else {
-            pair.d = *(double*)ret->unk11C;
-            ret = (Struct_140f7eaf0_ret*)ret->unk124;
+            pair.d = *(double*)&ret->diffuse;
+            ret = (NiLight*)(*(unsigned int*)&ret->diffuse.blue);
         }
         kValue[0] = pair.f[0];
         ((Struct_140f7eaf0_kValue*)kValue)->unk08 = (unsigned int)(long long)ret;

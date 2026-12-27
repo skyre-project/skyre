@@ -9,21 +9,6 @@
 #include <windows.h>
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_140fc0dc0_dst: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140fc0dc0_dst {
-    unsigned char _pad_0[0x30];
-    unsigned long long unk30;           // 30
-    unsigned int unk38;                 // 38
-    unsigned int unk3C;                 // 3C
-    unsigned char unk40;                // 40
-    unsigned char _pad_41[0x3];
-    unsigned int unk44;                 // 44
-    unsigned int unk48;                 // 48
-    unsigned char _pad_4C[0x4];
-};
-static_assert(sizeof(Struct_140fc0dc0_dst) == 0x50, "Struct_140fc0dc0_dst layout");
-}
 struct Opaque_140fc0f20_value;
 
 namespace {
@@ -55,13 +40,13 @@ unsigned long long NiPSysFieldModifier::CopyFields(char* dst /* src: GUESS (medi
     SKD_FN(140fc0dc0);
     this->CopyMembers((NiPSysModifier*)dst, ctx);
     // copy the trailing fields that the base copy above does not handle
-    ((Struct_140fc0dc0_dst*)dst)->unk30 = (unsigned long long)this->fieldObj;
-    ((Struct_140fc0dc0_dst*)dst)->unk38 = *(unsigned int*)&this->magnitude;
-    ((Struct_140fc0dc0_dst*)dst)->unk3C = *(unsigned int*)&this->attenuation;
-    ((Struct_140fc0dc0_dst*)dst)->unk40 = this->useMaxDistance;
-    ((Struct_140fc0dc0_dst*)dst)->unk44 = *(unsigned int*)&this->maxDistance;
+    (*(unsigned long long*)&((NiPSysFieldModifier*)dst)->fieldObj) = (unsigned long long)this->fieldObj;
+    (*(unsigned int*)&((NiPSysFieldModifier*)dst)->magnitude) = *(unsigned int*)&this->magnitude;
+    (*(unsigned int*)&((NiPSysFieldModifier*)dst)->attenuation) = *(unsigned int*)&this->attenuation;
+    ((NiPSysFieldModifier*)dst)->useMaxDistance = this->useMaxDistance;
+    (*(unsigned int*)&((NiPSysFieldModifier*)dst)->maxDistance) = *(unsigned int*)&this->maxDistance;
     unsigned int value = *(unsigned int*)&this->maxDistanceSqr;  // src: GUESS (low)
-    ((Struct_140fc0dc0_dst*)dst)->unk48 = value;
+    (*(unsigned int*)&((NiPSysFieldModifier*)dst)->maxDistanceSqr) = value;
     return value;  // src: GUESS (low)
 }
 

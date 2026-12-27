@@ -10,19 +10,6 @@
 #include "global_names.h"  // global names
 
 namespace {
-// Struct_14125cf90_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14125cf90_self {
-    char* unk00;  // 00
-    unsigned char _pad_8[0x80];
-    unsigned char unk88[0x10];          // 88  src: SHAPE (embedded object: address only)
-    unsigned char unk98[0x18];          // 98  src: SHAPE (embedded object: address only)
-    unsigned char unkB0[0x88];          // B0  src: SHAPE (embedded object: address only)
-    unsigned char unk138[0x8];          // 138  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_14125cf90_self) == 0x140, "Struct_14125cf90_self layout");
-}
-
-namespace {
 // Struct_14125cf90_src: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14125cf90_src {
     unsigned char _pad_0[0x7C1];
@@ -387,16 +374,16 @@ BSPlatform__BSUserContent* BSPlatform__BSUserContent::BSUserContentCollection(lo
 // BSPlatform::BSUserContent ctor: base init, vptr set, copy flags/pointer from a2, sub-object init.
 BSPlatform__BSUserContent* BSPlatform__BSUserContent::BSUserContent_14125cf90(char* src /* src: GUESS (medium) */) {
     SKD_FN(14125cf90);
-    Struct_14125cf90_self* self /* src: GUESS (high) */ = (Struct_14125cf90_self*)this;
+    BSPlatform__BSUserContent* self /* src: GUESS (high) */ = (BSPlatform__BSUserContent*)this;
     BaseInit baseInit(((char*)self));  // src: GUESS (low) RAII guard around base-class init
-    self->unk00 = BSPlatform_BSUserContent_vftable;
+    (*(char**)self) = BSPlatform_BSUserContent_vftable;
     sub_14126ae70(self, src);
     this->unk10C = ((Struct_14125cf90_src*)src)->unk7C7;
     this->unk10D = ((Struct_14125cf90_src*)src)->unk7C1;
     this->unk10E = ((Struct_14125cf90_src*)src)->unk7C3;
     this->unk104 = ((Struct_14125cf90_src*)src)->unk7C8;
     this->unkF8 = ((Struct_14125cf90_src*)src)->unk5748;
-    GetDownloadInfo_92260(src, &self->unk88, &self->unk98, &self->unkB0, &self->unk138);
+    GetDownloadInfo_92260(src, &self->downloadFilePath, &self->version, &self->unkB0, &self->unk138);
     return (BSPlatform__BSUserContent*)self;
 }
 

@@ -19,6 +19,7 @@
 #include <stdint.h>
 #include "global_names.h"  // global names
 #include "types/NiCloningProcess.h"
+#include "types/NiFrustum.h"
 
 namespace {
 // Struct_140224660_RD_stream: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -60,9 +61,6 @@ static_assert(sizeof(Struct_140224660_unk00) == 0x2A0C, "Struct_140224660_unk00 
 }
 
 namespace {
-}
-
-namespace {
 // Struct_140935fb0_DAT_1432566d0: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140935fb0_DAT_1432566d0 {
     unsigned long long unk00;           // 00
@@ -90,28 +88,6 @@ struct Struct_140eeeed0_this {
     float unk140;  // 140
 };
 static_assert(sizeof(Struct_140eeeed0_this) == 0x144, "Struct_140eeeed0_this layout");
-}
-
-namespace {
-// Struct_140eef130_this: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140eef130_this {
-    unsigned char _pad_0[0x178];
-    unsigned char unk178[0x4];          // 178  src: SHAPE (embedded object: address only)
-    unsigned char unk17C[0x4];          // 17C  src: SHAPE (embedded object: address only)
-    unsigned char unk180[0x8];          // 180  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140eef130_this) == 0x188, "Struct_140eef130_this layout");
-}
-
-namespace {
-// Struct_140ef0050_this: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140ef0050_this {
-    unsigned char _pad_0[0x178];
-    float unk178;                       // 178
-    float unk17C;                       // 17C
-    float unk180;                       // 180
-};
-static_assert(sizeof(Struct_140ef0050_this) == 0x184, "Struct_140ef0050_this layout");
 }
 
 namespace {
@@ -235,20 +211,6 @@ struct TagScope_140eef900 {
 }
 // sub_140eefae0: copy a 0x19-byte settings block (a2) into this+0x150..+0x168; the float at
 // +0x160 is a2+0x10 clamped below by a2+0x14 / this[+0x170] and then by this[+0x16c].
-namespace {
-// Struct_140eefae0_src: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140eefae0_src {
-    int unk00;                          // 00
-    int unk04;                          // 04
-    int unk08;                          // 08
-    int unk0C;                          // 0C
-    float unk10;                        // 10
-    float unk14;                        // 14
-    unsigned char unk18;                // 18
-    unsigned char _pad_19[0x7];
-};
-static_assert(sizeof(Struct_140eefae0_src) == 0x20, "Struct_140eefae0_src layout");
-}
 namespace {
 // Struct_140eefae0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140eefae0_self {
@@ -486,9 +448,9 @@ void NiCamera::LoadBinary(NiStream* stream__p /* src: GUESS (medium) */) {
     RD(&flag, 1);
     this->viewFrustum.bOrtho = flag != 0;
     RD((char*)&this->port, 4);
-    RD((char*)((Struct_140eef130_this*)this)->unk178, 4);
-    RD((char*)((Struct_140eef130_this*)this)->unk17C, 4);
-    RD((char*)((Struct_140eef130_this*)this)->unk180, 4);
+    RD((char*)&((NiCamera*)this)->port[1], 4);
+    RD((char*)&((NiCamera*)this)->port[2], 4);
+    RD((char*)&((NiCamera*)this)->port[3], 4);
     RD((char*)&this->lodAdjust, 4);
     NiStream_ReadLinkID(stream);
     NiStream_ReadMultipleLinkIDs(stream);
@@ -557,9 +519,9 @@ void NiCamera::SaveBinary(NiStream* stream__p /* src: GUESS (medium) */) {
     flag = this->viewFrustum.bOrtho;
     WR(&flag, 1);
     WR((char*)&this->port, 4);
-    WR((char*)((Struct_140eef130_this*)this)->unk178, 4);
-    WR((char*)((Struct_140eef130_this*)this)->unk17C, 4);
-    WR((char*)((Struct_140eef130_this*)this)->unk180, 4);
+    WR((char*)&((NiCamera*)this)->port[1], 4);
+    WR((char*)&((NiCamera*)this)->port[2], 4);
+    WR((char*)&((NiCamera*)this)->port[3], 4);
     WR((char*)&this->lodAdjust, 4);
     (*(void (**)(char*, int))(*(char***)stream + 0x60 / 8))(stream, 0);
     zero2 = 0;
@@ -616,8 +578,8 @@ NiCamera* NiCamera::Construct() {
 // Writes the ray origin to a5 and the ray direction (or ortho point) to a4; false if outside the frustum.
 bool NiCamera::WindowPointToRay(int x /* src: GUESS (high) */, int y /* src: GUESS (high) */, float* outB /* src: GUESS (medium) */, float* outA /* src: GUESS (medium) */, float width /* src: GUESS (high) */, float height /* src: GUESS (high) */) {
     SKD_FN(140ef0050);
-    float left = *(float*)&this->port, right = ((Struct_140ef0050_this*)this)->unk178;  // src: GUESS (medium)
-    float top = ((Struct_140ef0050_this*)this)->unk17C, bottom = ((Struct_140ef0050_this*)this)->unk180;  // src: GUESS (medium)
+    float left = *(float*)&this->port, right = ((NiCamera*)this)->port[1];  // src: GUESS (medium)
+    float top = ((NiCamera*)this)->port[2], bottom = ((NiCamera*)this)->port[3];  // src: GUESS (medium)
     float fx = (float)x / width;  // src: GUESS (medium)
     if (fx > right || fx < left) return false;
     float fy = kFloat_1_copy10 - (float)y / height;  // src: GUESS (medium)
@@ -693,10 +655,10 @@ NiCamera* NiCamera::CreateObject() {
 void NiCamera::SetViewFrustum(void* src__p) {
     SKD_FN(140eefae0);
     Struct_140eefae0_self* self = (Struct_140eefae0_self*)this;
-    const Struct_140eefae0_src* src = (const Struct_140eefae0_src*)src__p;
-    float value = src->unk10;  // src: GUESS (medium) (raw setting, clamped below)
+    const NiFrustum* src = (const NiFrustum*)src__p;
+    float value = src->fNear;  // src: GUESS (medium) (raw setting, clamped below)
     self->unk160 = value;
-    float minFromRatio = src->unk14 / self->unk170;  // src: GUESS (low) (ratio of two floats)
+    float minFromRatio = src->fFar / self->unk170;  // src: GUESS (low) (ratio of two floats)
     if (!(value >= minFromRatio)) {
         self->unk160 = minFromRatio;
         value = minFromRatio;
@@ -704,12 +666,12 @@ void NiCamera::SetViewFrustum(void* src__p) {
     float floorLimit = self->unk16C;  // src: GUESS (low) (second lower bound on the stored value)
     if (!(value >= floorLimit))
         self->unk160 = floorLimit;
-    self->unk150 = src->unk00;
-    self->unk154 = src->unk04;
-    self->unk158 = src->unk08;
-    self->unk15C = src->unk0C;
-    self->unk164 = *(const int*)&src->unk14;
-    self->unk168 = src->unk18;
+    self->unk150 = (*(int*)&src->fLeft);
+    self->unk154 = (*(int*)&src->fRight);
+    self->unk158 = (*(int*)&src->fTop);
+    self->unk15C = (*(int*)&src->fBottom);
+    self->unk164 = *(const int*)&src->fFar;
+    self->unk168 = (*(unsigned char*)&src->bOrtho);
 }
 
 // sub_140ef0300  name: NiCamera::ViewPointToRay  // src: FO4_PDB (order: between 140ef0050 and 140ef04b0; bytes alike, no other candidate close, 1 direct neighbour paired; FO4 size 417, here 426)

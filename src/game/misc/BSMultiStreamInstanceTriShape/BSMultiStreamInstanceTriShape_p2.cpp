@@ -17,6 +17,7 @@
 #include "skd_ints.h"
 #include "types/BSMultiStreamInstanceTriShape__InstanceGroup.h"
 #include "global_names.h"  // global names
+#include "types/_nested.h"
 
 namespace {
 // Struct_140fe2ff0_a2: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -25,18 +26,6 @@ struct Struct_140fe2ff0_a2 {
     unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140fe2ff0_a2) == 0x10, "Struct_140fe2ff0_a2 layout");
-}
-
-namespace {
-// Struct_140fe2ff0_groups: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140fe2ff0_groups {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
-    unsigned char _pad_C[0x4];
-    unsigned int unk10;  // 10
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_140fe2ff0_groups) == 0x18, "Struct_140fe2ff0_groups layout");
 }
 
 // Opaque_140fe2ff0_a2: an object the code only passes on; src: SHAPE (class not known)
@@ -266,14 +255,14 @@ unsigned BSMultiStreamInstanceTriShape::AddGroup(Opaque_140fe2ff0_a2* a2) {
     while (_InterlockedCompareExchange(&(*(volatile long*)&BSMultiStreamInstanceTriShape_AddGroupLock), 1, 0))
         Sleep(0);
     _mm_mfence();
-    Struct_140fe2ff0_groups* groups = (Struct_140fe2ff0_groups*)&this->instanceGroups;  // src: GUESS (medium)
+    clib::BSTArray<void>* groups = (clib::BSTArray<void>*)&this->instanceGroups;  // src: GUESS (medium)
     unsigned slot = 0xFFFFFFFF;  // src: GUESS (medium)
-    unsigned count = groups->unk10;  // src: GUESS (medium)
+    unsigned count = groups->size;  // src: GUESS (medium)
     unsigned long long idx = 0;  // src: GUESS (medium)
     if (count) {
         while (slot == 0xFFFFFFFF) {
             slot = idx;
-            if (((void**)groups->unk00)[idx])
+            if (((void**)groups->data)[idx])
                 slot = 0xFFFFFFFF;
             idx = (unsigned)(idx + 1);
             if ((unsigned)idx >= count)
@@ -284,16 +273,16 @@ unsigned BSMultiStreamInstanceTriShape::AddGroup(Opaque_140fe2ff0_a2* a2) {
 LABEL_13:
     if (slot != 0xFFFFFFFF) {
     LABEL_16:
-        ((void**)groups->unk00)[slot] = inst;
+        ((void**)groups->data)[slot] = inst;
         goto LABEL_17;
     }
     f.v13[0] = (unsigned long long)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     f.v13[1] = (unsigned long long)groups;
     {
-        unsigned newSlot = BSTArrayBase_AddUninitialized(&groups->unk10, (IAllocatorFunctor*)f.v13, groups->unk08, 8u);  // src: GUESS (medium)
+        unsigned newSlot = BSTArrayBase_AddUninitialized(&groups->size, (IAllocatorFunctor*)f.v13, groups->capacity, 8u);  // src: GUESS (medium)
         slot = newSlot;
         if (newSlot != 0xFFFFFFFF)
-            ((void**)groups->unk00)[newSlot] = inst;
+            ((void**)groups->data)[newSlot] = inst;
     }
 LABEL_17:
     this->flags |= 0x800u;

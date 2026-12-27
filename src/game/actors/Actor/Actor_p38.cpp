@@ -416,17 +416,6 @@ struct Struct_1406bcea0_ctrlObj {
 static_assert(sizeof(Struct_1406bcea0_ctrlObj) == 0x438, "Struct_1406bcea0_ctrlObj layout");
 }
 namespace {
-// Struct_1406bcea0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1406bcea0_self {
-    unsigned char _pad_0[0x8];
-    unsigned char unk08[0xF8];          // 08  src: SHAPE (embedded object: address only)
-    unsigned int unk100;                // 100
-    unsigned char _pad_104[0x4];
-    unsigned char unk108[0x8];  // 108  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1406bcea0_self) == 0x110, "Struct_1406bcea0_self layout");
-}
-namespace {
 // Struct_1406bcea0_smallArr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406bcea0_smallArr {
     int unk00;  // 00
@@ -764,8 +753,6 @@ static_assert(sizeof(Struct_1406ccbd0_self) == 0x40, "Struct_1406ccbd0_self layo
 }
 // Opaque_1406cf450_subObject: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1406cf450_subObject;
-namespace {
-}
 extern "C" unsigned int* AIProcess_GetBleedoutAttacker(void* rcx, void* rdx);  // 140727eb0
 extern "C" unsigned int DAT_14219e55c;
 namespace {
@@ -1201,7 +1188,7 @@ bool Actor::TestField27B() {
 // sub_1406bcea0: adds a ref-counted target to self's small-array and registers self on the target's controller
 void Actor::AddTrackedRef(void* ref__p) {
     SKD_FN(1406bcea0);
-    Struct_1406bcea0_self* self /* src: GUESS (high) */ = (Struct_1406bcea0_self*)this;
+    Actor* self /* src: GUESS (high) */ = (Actor*)this;
     RefObj* ref /* src: GUESS (medium) */ = (RefObj*)ref__p;
     RefArg arg;
     arg.p = ref;
@@ -1209,10 +1196,10 @@ void Actor::AddTrackedRef(void* ref__p) {
         _InterlockedIncrement(&ref->refCount);
 
     {
-        SpinLockGuard lockGuard((volatile unsigned long*)&self->unk108);  // src: GUESS (medium) lock guard over the list
-        Struct_1406bcea0_smallArr* smallArr = (Struct_1406bcea0_smallArr*)&self->unk08;  // src: GUESS (medium) inline/heap small-array header
+        SpinLockGuard lockGuard((volatile unsigned long*)&self->myKiller);  // src: GUESS (medium) lock guard over the list
+        Struct_1406bcea0_smallArr* smallArr = (Struct_1406bcea0_smallArr*)&self->sourceFiles;  // src: GUESS (medium) inline/heap small-array header
         unsigned int foundIdx = 0xFFFFFFFF;  // src: GUESS (medium) index of ref in the list, or -1
-        unsigned int count = self->unk100;  // src: GUESS (medium) element count
+        unsigned int count = self->dialogueItemTarget;  // src: GUESS (medium) element count
         unsigned int i = 0;  // src: GUESS (high) loop index
         if (count) {
             do {
@@ -1232,7 +1219,7 @@ void Actor::AddTrackedRef(void* ref__p) {
             {
                 SmallAllocFunctor allocFunc((&smallArr->unk00));  // src: GUESS (medium) allocator for the grow call
                 unsigned int capacity = (unsigned int)smallArr->unk00 & 0x7FFFFFFFu;  // src: GUESS (medium) current capacity
-                allocIdx = BSTArrayBase_AddUninitialized(&self->unk100, &allocFunc.base, capacity, 8);
+                allocIdx = BSTArrayBase_AddUninitialized(&self->dialogueItemTarget, &allocFunc.base, capacity, 8);
             }
             if (allocIdx != 0xFFFFFFFF) {
                 RefObj** items;  // src: GUESS (medium) element storage

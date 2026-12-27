@@ -1186,21 +1186,6 @@ extern "C" void BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 1
 extern "C" void* DefaultAllocator_Allocate(void* self, unsigned long long size);  // 140ce3e60
 extern "C" void BSTScatterTable_SetAt_3d7a0(char* self, unsigned long long* key, unsigned long long* out, unsigned* idx);  // 14123d7a0
 extern "C" char DAT_1418dddd0[];
-namespace {
-// Struct_141238da0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141238da0_self {
-    unsigned char _pad_0[0x220];
-    unsigned char unk220[0x20];         // 220  src: SHAPE (embedded object: address only)
-    unsigned char unk240[0x20];         // 240  src: SHAPE (embedded object: address only)
-    unsigned char unk260[0x20];         // 260  src: SHAPE (embedded object: address only)
-    unsigned char unk280[0x20];         // 280  src: SHAPE (embedded object: address only)
-    unsigned char unk2A0[0x20];         // 2A0  src: SHAPE (embedded object: address only)
-    unsigned char unk2C0[0x20];         // 2C0  src: SHAPE (embedded object: address only)
-    unsigned long long startPov;        // 2E0  // src: FO4_PDB (confidence: medium) (BSPathSmootherPOVSearch::pStartPov)
-    unsigned long long goalPov;         // 2E8  // src: FO4_PDB (confidence: medium) (BSPathSmootherPOVSearch::pGoalPov)
-};
-static_assert(sizeof(Struct_141238da0_self) == 0x2F0, "Struct_141238da0_self layout");
-}
 extern "C" void ScrapArray_Clear_3ce60(void* self /* src: GUESS (high) */, char b /* src: GUESS (medium) */);
 namespace {
 // Struct_141238eb0_unk2E0: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -2519,26 +2504,26 @@ LABEL_40:
 // sub_141238da0: releases six sub-objects at +0x220..+0x2c0, then frees/zeroes the pointers at +0x2e0 and +0x2e8 via the heap manager.
 void BSPathSmootherPOVSearch::ClearPOVList() {
     SKD_FN(141238da0);
-    Struct_141238da0_self* self /* src: GUESS (high) */ = (Struct_141238da0_self*)this;
+    BSPathSmootherPOVSearch* self /* src: GUESS (high) */ = (BSPathSmootherPOVSearch*)this;
     try {
-        ScrapArray_Clear_3ce60(&self->unk220, true);
-        ScrapArray_Clear_3ce60(&self->unk240, true);
-        ScrapArray_Clear_3ce60(&self->unk260, true);
-        ScrapArray_Clear_3ce60(&self->unk280, true);
-        ScrapArray_Clear_3ce60(&self->unk2A0, true);
-        ScrapArray_Clear_3ce60(&self->unk2C0, true);
-        unsigned long long oldPtrE0 = self->startPov;  // src: GUESS (low) pointer value read before release
+        ScrapArray_Clear_3ce60(&self->leftPOVs, true);
+        ScrapArray_Clear_3ce60(&self->rightPOVs, true);
+        ScrapArray_Clear_3ce60(&self->avoidNodePOVs, true);
+        ScrapArray_Clear_3ce60(&self->startEdgeHelperPOVs, true);
+        ScrapArray_Clear_3ce60(&self->goalEdgeHelperPOVs, true);
+        ScrapArray_Clear_3ce60(&self->avoidNodeHelpers, true);
+        unsigned long long oldPtrE0 = (*(unsigned long long*)&self->startPov);  // src: GUESS (low) pointer value read before release
         if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
         ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr);  // src: GUESS (medium) heap manager lookup result
         heap->Deallocate(oldPtrE0);  // ScrapHeap::Deallocate
-        self->startPov = 0;
-        unsigned long long oldPtrE8 = self->goalPov;  // src: GUESS (low) pointer value read before release
+        (*(unsigned long long*)&self->startPov) = 0;
+        unsigned long long oldPtrE8 = (*(unsigned long long*)&self->goalPov);  // src: GUESS (low) pointer value read before release
         if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
         ScrapHeap* heap2 = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr);  // src: GUESS (medium) heap manager lookup result
         heap2->Deallocate(oldPtrE8);  // ScrapHeap::Deallocate
-        self->goalPov = 0;
+        (*(unsigned long long*)&self->goalPov) = 0;
     } catch (...) {
         throw;
     }

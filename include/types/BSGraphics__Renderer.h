@@ -67,13 +67,26 @@ struct BSGraphics__Renderer {
     char appFullScreen;                      // 30  // src: FO4_PDB (confidence: high) Renderer::Data.bAppFullScreen (set in ResizeWindow and gates leaving full screen in SetWindowActiveState)
     unsigned char _pad_31[0x1];
     char unk32;                              // 32
-    unsigned char _pad_33[0x15];
+    unsigned char _pad_33[0x1];
+    char unk34;                         // 34
+    unsigned char _pad_35[0x3];
+    int unk38;                          // 38
+    int unk3C;                          // 3C
+    unsigned char _pad_40[0x8];
     void* device;                            // 48  // src: FO4_PDB (confidence: high) Renderer::Data.pDevice (passed as the device to CaptureTexture in both games)
     void* context;                           // 50  // src: FO4_PDB (confidence: high) Renderer::Data.pContext (passed as the context to CaptureTexture in both games)
     uint64_t windowHandle;                   // 58  // src: GUESS (confidence: high) (HWND passed to ShowWindow and compared with the foreground window)
-    unsigned char _pad_60[0x10];
+    unsigned char _pad_60[0x8];
+    int unk68;                          // 68
+    int unk6C;                          // 6C
     void* swapChain;                         // 70  // src: GUESS (confidence: high) (SetFullscreenState of the swap chain is called on it)
-    unsigned char _pad_78[0x2770];
+    unsigned char _pad_78[0x9F8];
+    unsigned char unkA70[0x8A0];        // A70  src: SHAPE (its address only)
+    unsigned char unk1310[0x90];        // 1310  src: SHAPE (its address only)
+    unsigned char unk13A0[0x270];       // 13A0  src: SHAPE (its address only)
+    unsigned char unk1610[0xC0];        // 1610  src: SHAPE (its address only)
+    unsigned char unk16D0[0x8];         // 16D0  src: SHAPE (its address only)
+    unsigned char _pad_16D8[0x1110];
     bool stencilClearValue;                  // 27E8  // src: GUESS (confidence: high) (passed as the stencil value of ClearDepthStencilView)
 };
 static_assert(offsetof(BSGraphics__Renderer, stencilClearValue) == 0x27E8, "BSGraphics__Renderer layout");

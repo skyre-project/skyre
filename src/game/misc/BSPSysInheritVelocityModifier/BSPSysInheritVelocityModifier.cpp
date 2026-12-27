@@ -98,16 +98,6 @@ extern "C" void BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 1
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 struct NiCloningProcess;
 struct NiPSysModifier;
-namespace {
-// Struct_140fbfb20_dst: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140fbfb20_dst {
-    unsigned char _pad_0[0x54];
-    unsigned int unk54;                 // 54
-    unsigned int unk58;                 // 58
-    unsigned int unk5C;                 // 5C
-};
-static_assert(sizeof(Struct_140fbfb20_dst) == 0x60, "Struct_140fbfb20_dst layout");
-}
 extern "C" void NiPSysModifier_CopyMembers(NiPSysModifier* src, NiPSysModifier* dst, NiCloningProcess*);
 struct MemoryManager;
 namespace {
@@ -377,13 +367,13 @@ BSPSysInheritVelocityModifier* BSPSysInheritVelocityModifier::DeletingDtor(unsig
 // Calls sub_140fa0f00 then copies dwords +0x54,+0x58,+0x5c from src to dst; returns the +0x5c value.
 unsigned int BSPSysInheritVelocityModifier::CopyMembers_140fbfb20(void* apDest__p, NiCloningProcess* arCloning /* name src: FO4_PDB */) {
     SKD_FN(140fbfb20);
-    Struct_140fbfb20_dst* src /* src: GUESS (medium) */ = (Struct_140fbfb20_dst*)this;
-    Struct_140fbfb20_dst* apDest /* name src: FO4_PDB */ = (Struct_140fbfb20_dst*)apDest__p;
+    BSPSysInheritVelocityModifier* src /* src: GUESS (medium) */ = (BSPSysInheritVelocityModifier*)this;
+    BSPSysInheritVelocityModifier* apDest /* name src: FO4_PDB */ = (BSPSysInheritVelocityModifier*)apDest__p;
     NiPSysModifier_CopyMembers((NiPSysModifier*)src, (NiPSysModifier*)apDest, arCloning);
-    apDest->unk54 = src->unk54;
-    apDest->unk58 = src->unk58;
-    unsigned int value = src->unk5C;  // src: GUESS (medium)
-    apDest->unk5C = value;
+    (*(unsigned int*)&apDest->chanceToInherit) = (*(unsigned int*)&src->chanceToInherit);
+    (*(unsigned int*)&apDest->velocityMultiplier) = (*(unsigned int*)&src->velocityMultiplier);
+    unsigned int value = (*(unsigned int*)&src->velocityVariation);  // src: GUESS (medium)
+    (*(unsigned int*)&apDest->velocityVariation) = value;
     return value;  // src: GUESS (low)
 }
 

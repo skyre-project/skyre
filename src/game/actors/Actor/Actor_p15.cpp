@@ -69,9 +69,7 @@
 #include "global_names.h"  // global names
 #include "types/CombatUtilities.h"
 #include "types/MiddleHighUtil.h"
-
-namespace {
-}
+#include "types/IngredientItem.h"
 
 namespace {
 // Struct_RefG_1406d2f90_p: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -589,19 +587,6 @@ extern "C" void TESShout_Unload(char* self);  // 140388080
 extern "C" char* CombatController_SetInventoryDirty(char* a, char* b);  // 140561c00
 extern "C" void ScriptEventSourceHolder_SendEquipEvent(char* self, char** p2, int a, short c, int b, char d);  // 1406c2af0
 extern "C" void* BaseExtraList_GetExtraByType_0x47(void* p);  // 140164140
-namespace {
-// Struct_1406d5550_alchemyItem: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1406d5550_alchemyItem {
-    unsigned char _pad_0[0x58];
-    char* unk58;  // 58
-    unsigned char _pad_60[0x8];
-    unsigned int unk68;  // 68
-    unsigned char _pad_6C[0xCC];
-    unsigned short unk138;  // 138
-    unsigned char _pad_13A[0x6];
-};
-static_assert(sizeof(Struct_1406d5550_alchemyItem) == 0x140, "Struct_1406d5550_alchemyItem layout");
-}
 namespace {
 // Struct_1406d5550_DAT_14219e5c0: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1406d5550_DAT_14219e5c0 {
@@ -1477,22 +1462,22 @@ void Actor::Eat(char* alchemyItem /* src: GUESS (medium) */, ExtraDataList* extr
     if (((char*)this) == ((char*)TESObjectREFR_pPlayerRefr) && alchemyItem[0x1a] == 0x1e) {
         float learnCount = 1.0f;  // src: GUESS (medium) -- skill-derived float out-param
         BGSEntryPoint_HandleEntryPoint(0x48, this, alchemyItem, &learnCount);
-        knownEffectMask = ((Struct_1406d5550_alchemyItem*)alchemyItem)->unk138;
+        knownEffectMask = (*(unsigned short*)&((IngredientItem*)alchemyItem)->gamedata);
         int truncCount = learnCount;  // src: GUESS (medium) -- integer part
         float fraction = learnCount - (float)truncCount;  // src: GUESS (medium) -- fractional part
         float roundedCount = truncCount + (fraction >= 0.5f);  // src: GUESS (medium) -- round half up
         if (roundedCount <= 0.0f) roundedCount = 0.0f;
         unsigned newEffectCount = (unsigned)(long long)roundedCount;  // src: GUESS (medium) -- capped below
-        if (((Struct_1406d5550_alchemyItem*)alchemyItem)->unk68 < newEffectCount) newEffectCount = ((Struct_1406d5550_alchemyItem*)alchemyItem)->unk68;
+        if (((IngredientItem*)alchemyItem)->effects.size < newEffectCount) newEffectCount = ((IngredientItem*)alchemyItem)->effects.size;
         if (newEffectCount != 0) {
             unsigned effectBit = 1;  // src: GUESS (high) -- single-bit cursor over knownEffectMask
             unsigned effectIndex = 0;  // src: GUESS (medium) -- loop counter
             unsigned long long effectOffset = 0;  // src: GUESS (medium) -- 8-byte stride into effect list
             do {
-                if ((effectBit & ((Struct_1406d5550_alchemyItem*)alchemyItem)->unk138) == 0) {
+                if ((effectBit & (*(unsigned short*)&((IngredientItem*)alchemyItem)->gamedata)) == 0) {
                     char msgBuf[0x104];  // src: GUESS (medium) -- UI message buffer
                     IngredientItem_SetIngredientEffectLearned(alchemyItem, effectIndex);
-                    TESForm* effectForm = (TESForm*)(*(void**)(*(char**)(((Struct_1406d5550_alchemyItem*)alchemyItem)->unk58 + effectOffset) + 0x10));  // src: GUESS (medium)
+                    TESForm* effectForm = (TESForm*)(*(void**)(*(char**)((*(char**)&((IngredientItem*)alchemyItem)->effects.data) + effectOffset) + 0x10));  // src: GUESS (medium)
                     const char* itemName = TESForm_GetFullName(alchemyItem);  // src: GUESS (medium)
                     const char* effectName = effectForm->GetFullName();  // src: GUESS (medium)
                     crt_sprintf_s_18990(msgBuf, 0x104, sDiscoveredIngredientEffectEating, effectName, itemName);
@@ -1507,13 +1492,13 @@ void Actor::Eat(char* alchemyItem /* src: GUESS (medium) */, ExtraDataList* extr
         unsigned newEffectIndex = Setting_iIngredientUseEffectThreshold_Init_4efd0(alchemyItem, iIngredientWortcraftUses);  // src: GUESS (low)
         if (newEffectIndex != 0xffffffff) {
             char msgBuf[0x104];  // src: GUESS (medium) -- UI message buffer
-            TESForm* effectForm = (TESForm*)(*(void**)(*(char**)(((Struct_1406d5550_alchemyItem*)alchemyItem)->unk58 + (unsigned long long)newEffectIndex * 8) + 0x10));  // src: GUESS (medium)
+            TESForm* effectForm = (TESForm*)(*(void**)(*(char**)((*(char**)&((IngredientItem*)alchemyItem)->effects.data) + (unsigned long long)newEffectIndex * 8) + 0x10));  // src: GUESS (medium)
             const char* itemName = TESForm_GetFullName(alchemyItem);  // src: GUESS (medium)
             const char* effectName = effectForm->GetFullName();  // src: GUESS (medium)
             crt_sprintf_s_18990(msgBuf, 0x104, sDiscoveredIngredientEffectEating, effectName, itemName);
             ((void (*)(const char*, const char*, char))SendHUDMessage_ShowHUDMessage)(msgBuf, str_UIAlchemyLearnEffect, 1);
         }
-        if (knownBefore < ((Struct_1406d5550_alchemyItem*)alchemyItem)->unk138) {
+        if (knownBefore < (*(unsigned short*)&((IngredientItem*)alchemyItem)->gamedata)) {
             unsigned negOneBits = 0xbf800000;  // src: GUESS (high) -- IEEE-754 bit pattern of -1.0f
             pendingLearnScale = *(float*)&negOneBits;
         }

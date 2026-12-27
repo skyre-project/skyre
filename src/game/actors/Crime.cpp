@@ -43,56 +43,13 @@ static_assert(sizeof(Struct_1407b6cb0_subobj28) == 0x18, "Struct_1407b6cb0_subob
 extern "C" char* BSTArrayBase_ctor(void* a);  // 140ce0970
 extern "C" char* BSTArrayHeapAllocator_ctor(void* a);  // 140ce0cb0
 extern "C" unsigned int* BSReadWriteLock_ctor(void* p);  // 140ce3230
-namespace {
-// Struct_1407b6d60_self: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1407b6d60_self {
-    unsigned char _pad_0[0x8];
-    unsigned long long unk08;           // 08
-    char unk10;                         // 10
-    unsigned char _pad_11[0x7];
-    void* unk18;  // 18
-    unsigned char _pad_20[0x20];
-    void* unk40;  // 40
-    unsigned char _pad_48[0x4];
-    char unk4C;  // 4C
-    unsigned char _pad_4D[0x13];
-    unsigned long long unk60;           // 60
-    char unk68;                         // 68
-    unsigned char _pad_69[0x1];
-    unsigned short unk6A;  // 6A
-    unsigned char _pad_6C[0x4];
-};
-static_assert(sizeof(Struct_1407b6d60_self) == 0x70, "Struct_1407b6d60_self layout");
-}
 extern "C" ProcessLists* DAT_14219e570;
 extern "C" char* DAT_1421a05d0;
 extern "C" unsigned DAT_14324430c;
 extern "C" int Calendar_GetYear(Struct_140645ef0*);
 extern "C" unsigned sub_140645fa0(Struct_140645ef0*);
 extern "C" char Calendar_GetDay(Struct_140645ef0*);  // 140645fc0
-namespace {
-// Struct_1407b7180_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1407b7180_self {
-    unsigned char _pad_0[0x28];
-    void* unk28;  // 28
-    unsigned char _pad_30[0x8];
-    unsigned int unk38;  // 38
-    unsigned char _pad_3C[0x30];
-    unsigned char lock[0x4];  // 6C  src: SHAPE (embedded object: address only)  // src: FO4_PDB (confidence: medium) (Crime::Lock)
-};
-static_assert(sizeof(Struct_1407b7180_self) == 0x70, "Struct_1407b7180_self layout");
-}
 BSA33_DEFINE_LOCKG(LockG, BSReadWriteLock_LockForRead, BSReadWriteLock_UnlockForRead)
-namespace {
-// Struct_1407b7210_self: the fields this code uses; src: SHAPE (3 accesses, class not known)
-struct Struct_1407b7210_self {
-    int unk00;  // 00
-    unsigned char _pad_4[0x24];
-    unsigned char unk28[0x44];          // 28
-    unsigned char lock[0x8];            // 6C  // src: FO4_PDB (confidence: medium) (Crime::Lock)
-};
-static_assert(sizeof(Struct_1407b7210_self) == 0x74, "Struct_1407b7210_self layout");
-}
 namespace {
 // Struct_1407b7210_list: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407b7210_list {
@@ -194,40 +151,6 @@ __forceinline void ReleaseRef(TESObjectREFR* r) {
     if (r && (_InterlockedDecrement((volatile long*)&r->_refCount) & 0x3ff) == 0)
         ((NiRefObject*)(&static_cast<BSHandleRefObject&>(*r)))->DeleteThis();
 }
-}
-namespace {
-// Struct_1407b7830_self_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1407b7830_self_2 {
-    unsigned char unk00[0x4];           // 00  src: SHAPE (embedded object: address only)
-    unsigned char unk04[0xC];           // 04  src: SHAPE (embedded object: address only)
-    unsigned char unk10[0x10];          // 10  src: SHAPE (embedded object: address only)
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
-    unsigned char unk28[0x20];          // 28  src: SHAPE (embedded object: address only)
-    unsigned char unk48[0x4];           // 48  src: SHAPE (embedded object: address only)
-    unsigned char unk4C[0x4];           // 4C  src: SHAPE (embedded object: address only)
-    unsigned char unk50[0x4];           // 50  src: SHAPE (embedded object: address only)
-    float unk54;                        // 54
-    unsigned char unk58[0x10];          // 58  src: SHAPE (embedded object: address only)
-    unsigned char unk68[0x2];           // 68  src: SHAPE (embedded object: address only)
-    unsigned char unk6A[0x2];           // 6A  src: SHAPE (embedded object: address only)
-    unsigned int unk6C;                 // 6C
-};
-static_assert(sizeof(Struct_1407b7830_self_2) == 0x70, "Struct_1407b7830_self_2 layout");
-}
-namespace {
-// Struct_1407b7830_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1407b7830_self {
-    unsigned char _pad_0[0x8];
-    unsigned int unk08;                 // 08
-    unsigned int unk0C;                 // 0C
-    unsigned char _pad_10[0x8];
-    unsigned long long objectStolen;  // 18  // src: FO4_PDB (confidence: medium) (Crime::pObjectStolen)
-    unsigned char _pad_20[0x20];
-    unsigned long long ownership;  // 40  // src: FO4_PDB (confidence: medium) (Crime::pOwnership)
-    unsigned char _pad_48[0x18];
-    unsigned long long crimeFaction;  // 60  // src: FO4_PDB (confidence: medium) (Crime::pCrimeFaction)
-};
-static_assert(sizeof(Struct_1407b7830_self) == 0x68, "Struct_1407b7830_self layout");
 }
 struct BGSSaveGameBuffer;
 extern "C" unsigned long long BGSSaveGameBuffer_SaveFormID_39b00(BGSSaveGameBuffer*, const TESForm*, int);  // 140639b00
@@ -386,8 +309,8 @@ Struct_1407b6cb0* Crime::Construct_1407b6cb0() {
 // and pack a flags dword at +0x50 from three queries on DAT_1421a05d0.
 unsigned* Crime::Construct_1407b6d60(unsigned id /* src: GUESS (medium) record id */, unsigned* p3 /* src: GUESS (low) first identity source */, unsigned* p4 /* src: GUESS (low) second identity source */, TESObjectWEAP* p5 /* src: GUESS (low) stored pointer */, unsigned p6 /* src: GUESS (low) stored dword */, void* p7 /* src: GUESS (low) stored pointer */) {
     SKD_FN(1407b6d60);
-    Struct_1407b6d60_self* self = (Struct_1407b6d60_self*)this;
-    self->unk08 = 0;
+    Crime* self = (Crime*)this;
+    (*(unsigned long long*)&self->unk08) = 0;
     try {
         ((void (*)(void*))BSTArrayHeapAllocator_ctor)((unsigned*)self + 10);
     } catch (...) { throw; }
@@ -399,17 +322,17 @@ unsigned* Crime::Construct_1407b6d60(unsigned id /* src: GUESS (medium) record i
     ((unsigned*)self)[1] = id;
     ((unsigned*)self)[0] = 0;
     ((unsigned*)self)[3] = *p4;
-    *(unsigned int*)&self->unk08 = *p3;
+    *(unsigned int*)&(*(unsigned long long*)&self->unk08) = *p3;
     self->unk10 = 0;
-    self->unk18 = p5;
+    self->objectStolen = p5;
     ((unsigned*)self)[8] = p6;
-    self->unk40 = p7;
+    self->ownership = p7;
     int seqNum = (ProcessLists_pInstance->nextCrimeNumber);  // src: GUESS (medium) sequence number from global counter
     ProcessLists_pInstance->nextCrimeNumber = seqNum + 1;
     ((unsigned*)self)[0x12] = seqNum;
     self->unk4C = 0;
     ((unsigned*)self)[0x16] = 0;
-    self->unk60 = 0;
+    self->crimeFaction = 0;
     Struct_140645ef0* queryObj = (Struct_140645ef0*)Calendar_pInstance;  // src: GUESS (medium) query target for the flag packing below
     int stateA = Calendar_GetYear(queryObj);  // src: GUESS (low) first query result
     unsigned stateB = sub_140645fa0(queryObj);  // src: GUESS (low) second query result
@@ -426,8 +349,8 @@ unsigned* Crime::Construct_1407b6d60(unsigned id /* src: GUESS (medium) record i
 // for *key; returns whether it was found.
 bool Crime::DoesActorKnowaboutCrime(int* key /* src: GUESS (high) */) {
     SKD_FN(1407b7180);
-    Struct_1407b7180_self* self = (Struct_1407b7180_self*)this;
-    LockG lockGuard(((char*)&self->lock));  // src: GUESS (medium) -- RAII read lock held for the scan
+    Crime* self = (Crime*)this;
+    LockG lockGuard(((char*)&self->unk6C));  // src: GUESS (medium) -- RAII read lock held for the scan
     bool found = false;  // src: GUESS (high)
     unsigned count = self->unk38;  // src: GUESS (high) -- element count
     int* arr = (int*)self->unk28;  // src: GUESS (high) -- dword array data
@@ -445,9 +368,9 @@ bool Crime::DoesActorKnowaboutCrime(int* key /* src: GUESS (high) */) {
 // (heap allocator) unless an equal value is already present; bumps the element count at +0 on insert.
 void Crime::AddtoActorKnowList(unsigned* value /* src: GUESS (medium) */) {
     SKD_FN(1407b7210);
-    Struct_1407b7210_self* self = (Struct_1407b7210_self*)this;
-    Lk lockGuard(self->lock);  // src: GUESS (medium)
-    Struct_1407b7210_list* list = (Struct_1407b7210_list*)self->unk28;  // src: GUESS (medium)
+    Crime* self = (Crime*)this;
+    Lk lockGuard(((unsigned char*)&self->unk6C));  // src: GUESS (medium)
+    Struct_1407b7210_list* list = (Struct_1407b7210_list*)&self->unk28;  // src: GUESS (medium)
     int matchIndex = -1;  // src: GUESS (medium)
     unsigned idx = 0;  // src: GUESS (medium)
     unsigned count = *(unsigned int*)&list->unk10;  // src: GUESS (medium)
@@ -601,15 +524,15 @@ unsigned char Crime::ShouldCrimeBeRemoved() {
 // sub_1407b7830: serializes a combat/detection entry into BGSSaveGameBuffer
 void Crime::SaveGame(BGSSaveGameBuffer* buf) {
     SKD_FN(1407b7830);
-    Struct_1407b7830_self* self = (Struct_1407b7830_self*)this;
-    SaveData(buf, ((Struct_1407b7830_self_2*)self)->unk00, 4);
-    SaveData(buf, ((Struct_1407b7830_self_2*)self)->unk04, 4);
-    SaveData(buf, ((Struct_1407b7830_self_2*)self)->unk10, 1);
-    SaveData(buf, ((Struct_1407b7830_self_2*)self)->unk20, 4);
-    SaveData(buf, ((Struct_1407b7830_self_2*)self)->unk48, 4);
-    SaveData(buf, ((Struct_1407b7830_self_2*)self)->unk4C, 1);
-    SaveData(buf, ((Struct_1407b7830_self_2*)self)->unk50, 4);
-    AITimeStamp_SaveGame(&((Struct_1407b7830_self_2*)self)->unk54, buf);
+    Crime* self = (Crime*)this;
+    SaveData(buf, ((unsigned char*)&((Crime*)self)->unk00), 4);
+    SaveData(buf, ((unsigned char*)&((Crime*)self)->unk04), 4);
+    SaveData(buf, ((unsigned char*)&((Crime*)self)->unk10), 1);
+    SaveData(buf, ((unsigned char*)&((Crime*)self)->unk20), 4);
+    SaveData(buf, ((unsigned char*)&((Crime*)self)->unk48), 4);
+    SaveData(buf, ((unsigned char*)&((Crime*)self)->unk4C), 1);
+    SaveData(buf, ((unsigned char*)&((Crime*)self)->unk50), 4);
+    AITimeStamp_SaveGame(&((Crime*)self)->unk54, buf);
 
     {
         unsigned h = self->unk08;
@@ -623,12 +546,12 @@ void Crime::SaveGame(BGSSaveGameBuffer* buf) {
         buf->WriteObjectHandle(&h, 0);
     }
 
-    SaveForm(buf, self->objectStolen);
-    SaveForm(buf, self->ownership);
+    SaveForm(buf, (*(unsigned long long*)&self->objectStolen));
+    SaveForm(buf, (*(unsigned long long*)&self->ownership));
 
     {
-        LockGuard lg((unsigned*)&((Struct_1407b7830_self_2*)self)->unk6C);
-        HandleArr* arr = (HandleArr*)((Struct_1407b7830_self_2*)self)->unk28;
+        LockGuard lg((unsigned*)&((Crime*)self)->unk6C);
+        HandleArr* arr = (HandleArr*)&((Crime*)self)->unk28;
         unsigned count = GetArrSize(arr);
         buf->SaveVariableSizedValue(count, nullptr, nullptr);
         for (unsigned i = 0; i < count; ++i) {
@@ -639,10 +562,10 @@ void Crime::SaveGame(BGSSaveGameBuffer* buf) {
         }
     }
 
-    SaveData(buf, ((Struct_1407b7830_self_2*)self)->unk58, 4);
+    SaveData(buf, ((unsigned char*)&((Crime*)self)->unk58), 4);
     SaveForm(buf, self->crimeFaction);
-    SaveData(buf, ((Struct_1407b7830_self_2*)self)->unk68, 1);
-    SaveData(buf, ((Struct_1407b7830_self_2*)self)->unk6A, 2);
+    SaveData(buf, ((unsigned char*)&((Crime*)self)->unk68), 1);
+    SaveData(buf, ((unsigned char*)&((Crime*)self)->unk6A), 2);
 }
 
 // sub_1407b7ad0  name: Crime::LoadGame  // src: FO4_PDB (order: between 1407b6e80 and 1407b7e30; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 585, here 763)

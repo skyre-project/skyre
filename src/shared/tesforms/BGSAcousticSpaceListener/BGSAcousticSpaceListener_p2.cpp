@@ -205,21 +205,6 @@ struct Struct_1403f62d0_listener_2 {
 };
 static_assert(sizeof(Struct_1403f62d0_listener_2) == 0x30, "Struct_1403f62d0_listener_2 layout");
 }
-namespace {
-// Struct_1403f62d0_listener: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1403f62d0_listener {
-    char* unk00;                        // 00
-    unsigned int unk08;                 // 08
-    unsigned char _pad_C[0x4];
-    unsigned long long unk10;  // 10
-    unsigned char _pad_18[0x1C];
-    unsigned int unk34;                 // 34
-    char* unk38;                        // 38
-    unsigned char _pad_40[0x8];
-    unsigned long long unk48;  // 48
-};
-static_assert(sizeof(Struct_1403f62d0_listener) == 0x50, "Struct_1403f62d0_listener layout");
-}
 extern "C" void* DAT_1431e0ab0;
 namespace {
 struct TlsTagScope {
@@ -541,15 +526,15 @@ BGSAcousticSpaceListener* BGSAcousticSpaceListener::GetSingleton() {
         // MemoryManager::GetThreadScrapHeap allocates the 0x50-byte listener object
         instance = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x50, 0, 0);  // src: GUESS (low)
         if (instance) {
-            Struct_1403f62d0_listener* listener = (Struct_1403f62d0_listener*)instance;  // src: GUESS (medium) object viewed as bytes for field init
-            listener->unk10 = 0;
+            BGSAcousticSpaceListener* listener = (BGSAcousticSpaceListener*)instance;  // src: GUESS (medium) object viewed as bytes for field init
+            (*(unsigned long long*)&listener->trackedObjects) = 0;
             listener->unk08 = 0;
             ((char*)listener)[0xc] = 1;
-            listener->unk00 = BGSAcousticSpaceListener_vftable;
+            (*(char**)listener) = BGSAcousticSpaceListener_vftable;
             *(unsigned long long*)((Struct_1403f62d0_listener_2*)listener)->unk2C = 0;
-            listener->unk34 = 0;
-            listener->unk38 = g_BGSAcousticSpaceListener_data;
-            listener->unk48 = 0;
+            listener->pendingRemovals.good = 0;
+            (*(char**)&listener->pendingRemovals.sentinel) = g_BGSAcousticSpaceListener_data;
+            (*(unsigned long long*)&listener->pendingRemovals.entries) = 0;
             ((char*)listener)[0x18] = 1;
         } else {
             instance = 0;

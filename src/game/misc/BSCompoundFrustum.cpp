@@ -50,74 +50,6 @@ struct Struct_140ff74e0_unk18_el_b {
 }
 
 namespace {
-// Struct_140ff74e0_dstArr: the fields this code uses; src: SHAPE (27 accesses, class not known)
-struct Struct_140ff74e0_dstArr {
-    unsigned char _pad_0[0x4];
-    unsigned int unk04;                 // 04
-    unsigned int unk08;                 // 08
-    unsigned int unk0C;                 // 0C
-    unsigned int unk10;                 // 10
-    unsigned int unk14;                 // 14
-    unsigned int unk18;                 // 18
-    unsigned int unk1C;                 // 1C
-    unsigned int unk20;                 // 20
-    unsigned int unk24;                 // 24
-    unsigned int unk28;                 // 28
-    unsigned int unk2C;                 // 2C
-    unsigned int unk30;                 // 30
-    unsigned int unk34;                 // 34
-    unsigned int unk38;                 // 38
-    unsigned int unk3C;                 // 3C
-    unsigned int unk40;                 // 40
-    unsigned int unk44;                 // 44
-    unsigned int unk48;                 // 48
-    unsigned int unk4C;                 // 4C
-    unsigned int unk50;                 // 50
-    unsigned int unk54;                 // 54
-    unsigned int unk58;                 // 58
-    unsigned int unk5C;                 // 5C
-    unsigned int unk60;                 // 60
-    unsigned int unk64;                 // 64
-    unsigned int unk68;                 // 68
-    unsigned int unk6C;                 // 6C
-};
-}
-
-namespace {
-// Struct_140ff74e0_srcArr: the fields this code uses; src: SHAPE (27 accesses, class not known)
-struct Struct_140ff74e0_srcArr {
-    unsigned char _pad_0[0x4];
-    unsigned int unk04;                 // 04
-    unsigned int unk08;                 // 08
-    unsigned int unk0C;                 // 0C
-    unsigned int unk10;                 // 10
-    unsigned int unk14;                 // 14
-    unsigned int unk18;                 // 18
-    unsigned int unk1C;                 // 1C
-    unsigned int unk20;                 // 20
-    unsigned int unk24;                 // 24
-    unsigned int unk28;                 // 28
-    unsigned int unk2C;                 // 2C
-    unsigned int unk30;                 // 30
-    unsigned int unk34;                 // 34
-    unsigned int unk38;                 // 38
-    unsigned int unk3C;                 // 3C
-    unsigned int unk40;                 // 40
-    unsigned int unk44;                 // 44
-    unsigned int unk48;                 // 48
-    unsigned int unk4C;                 // 4C
-    unsigned int unk50;                 // 50
-    unsigned int unk54;                 // 54
-    unsigned int unk58;                 // 58
-    unsigned int unk5C;                 // 5C
-    unsigned int unk60;                 // 60
-    unsigned int unk64;                 // 64
-    unsigned int unk68;                 // 68
-    unsigned int unk6C;                 // 6C
-};
-}
-
-namespace {
 // Struct_140ff79c0_unk18_el: the fields this code uses; src: SHAPE (16 accesses, class not known)
 struct Struct_140ff79c0_unk18_el {
     int unk00;                          // 00
@@ -546,8 +478,6 @@ struct Struct_140ff8cf0_self {
 };
 static_assert(sizeof(Struct_140ff8cf0_self) == 0xC0, "Struct_140ff8cf0_self layout");
 }
-namespace {
-}
 // Opaque_140ff8e30_from: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140ff8e30_from;
 // Opaque_140ff8e30_to: an object the code only passes on; src: SHAPE (class not known)
@@ -841,33 +771,33 @@ void BSCompoundFrustum::CopyMembers(void* dstObj__p) {
             char* srcArr = (char*)((Struct_140ff74e0_srcObj*)this)->unk00;  // src: GUESS (medium) element array of source
             char* dstArr = (char*)dstObj->unk00;  // src: GUESS (medium) element array of destination
             *(unsigned*)(dstArr + off) = *(unsigned*)(srcArr + off);
-            ((Struct_140ff74e0_dstArr*)((char*)dstArr + off))->unk04 = ((Struct_140ff74e0_srcArr*)((char*)srcArr + off))->unk04;
-            ((Struct_140ff74e0_dstArr*)((char*)dstArr + off))->unk08 = ((Struct_140ff74e0_srcArr*)((char*)srcArr + off))->unk08;
-            ((Struct_140ff74e0_dstArr*)((char*)dstArr + off))->unk0C = ((Struct_140ff74e0_srcArr*)((char*)srcArr + off))->unk0C;
-            ((Struct_140ff74e0_dstArr*)((char*)dstArr + off))->unk10 = ((Struct_140ff74e0_srcArr*)((char*)srcArr + off))->unk10;
-            ((Struct_140ff74e0_dstArr*)((char*)dstArr + off))->unk14 = ((Struct_140ff74e0_srcArr*)((char*)srcArr + off))->unk14;
-            ((Struct_140ff74e0_dstArr*)((char*)dstArr + off))->unk18 = ((Struct_140ff74e0_srcArr*)((char*)srcArr + off))->unk18;
-            ((Struct_140ff74e0_dstArr*)((char*)dstArr + off))->unk1C = ((Struct_140ff74e0_srcArr*)((char*)srcArr + off))->unk1C;
-            ((Struct_140ff74e0_dstArr*)((char*)dstArr + off))->unk20 = ((Struct_140ff74e0_srcArr*)((char*)srcArr + off))->unk20;
-            ((Struct_140ff74e0_dstArr*)((char*)dstArr + off))->unk24 = ((Struct_140ff74e0_srcArr*)((char*)srcArr + off))->unk24;
-            ((Struct_140ff74e0_dstArr*)((char*)dstArr + off))->unk28 = ((Struct_140ff74e0_srcArr*)((char*)srcArr + off))->unk28;
-            ((Struct_140ff74e0_dstArr*)((char*)dstArr + off))->unk2C = ((Struct_140ff74e0_srcArr*)((char*)srcArr + off))->unk2C;
-            ((Struct_140ff74e0_dstArr*)((char*)dstArr + off))->unk30 = ((Struct_140ff74e0_srcArr*)((char*)srcArr + off))->unk30;
-            ((Struct_140ff74e0_dstArr*)((char*)dstArr + off))->unk34 = ((Struct_140ff74e0_srcArr*)((char*)srcArr + off))->unk34;
-            ((Struct_140ff74e0_dstArr*)((char*)dstArr + off))->unk38 = ((Struct_140ff74e0_srcArr*)((char*)srcArr + off))->unk38;
-            ((Struct_140ff74e0_dstArr*)((char*)dstArr + off))->unk3C = ((Struct_140ff74e0_srcArr*)((char*)srcArr + off))->unk3C;
-            ((Struct_140ff74e0_dstArr*)((char*)dstArr + off))->unk40 = ((Struct_140ff74e0_srcArr*)((char*)srcArr + off))->unk40;
-            ((Struct_140ff74e0_dstArr*)((char*)dstArr + off))->unk44 = ((Struct_140ff74e0_srcArr*)((char*)srcArr + off))->unk44;
-            ((Struct_140ff74e0_dstArr*)((char*)dstArr + off))->unk48 = ((Struct_140ff74e0_srcArr*)((char*)srcArr + off))->unk48;
-            ((Struct_140ff74e0_dstArr*)((char*)dstArr + off))->unk4C = ((Struct_140ff74e0_srcArr*)((char*)srcArr + off))->unk4C;
-            ((Struct_140ff74e0_dstArr*)((char*)dstArr + off))->unk50 = ((Struct_140ff74e0_srcArr*)((char*)srcArr + off))->unk50;
-            ((Struct_140ff74e0_dstArr*)((char*)dstArr + off))->unk54 = ((Struct_140ff74e0_srcArr*)((char*)srcArr + off))->unk54;
-            ((Struct_140ff74e0_dstArr*)((char*)dstArr + off))->unk58 = ((Struct_140ff74e0_srcArr*)((char*)srcArr + off))->unk58;
-            ((Struct_140ff74e0_dstArr*)((char*)dstArr + off))->unk5C = ((Struct_140ff74e0_srcArr*)((char*)srcArr + off))->unk5C;
-            ((Struct_140ff74e0_dstArr*)((char*)dstArr + off))->unk60 = ((Struct_140ff74e0_srcArr*)((char*)srcArr + off))->unk60;
-            ((Struct_140ff74e0_dstArr*)((char*)dstArr + off))->unk64 = ((Struct_140ff74e0_srcArr*)((char*)srcArr + off))->unk64;
-            ((Struct_140ff74e0_dstArr*)((char*)dstArr + off))->unk68 = ((Struct_140ff74e0_srcArr*)((char*)srcArr + off))->unk68;
-            ((Struct_140ff74e0_dstArr*)((char*)dstArr + off))->unk6C = ((Struct_140ff74e0_srcArr*)((char*)srcArr + off))->unk6C;
+            (*(unsigned int*)&((clib::NiFrustumPlanes*)((char*)dstArr + off))->cullingPlanes[0].normal.y) = (*(unsigned int*)&((clib::NiFrustumPlanes*)((char*)srcArr + off))->cullingPlanes[0].normal.y);
+            (*(unsigned int*)&((clib::NiFrustumPlanes*)((char*)dstArr + off))->cullingPlanes[0].normal.z) = (*(unsigned int*)&((clib::NiFrustumPlanes*)((char*)srcArr + off))->cullingPlanes[0].normal.z);
+            (*(unsigned int*)&((clib::NiFrustumPlanes*)((char*)dstArr + off))->cullingPlanes[0].constant) = (*(unsigned int*)&((clib::NiFrustumPlanes*)((char*)srcArr + off))->cullingPlanes[0].constant);
+            (*(unsigned int*)&((clib::NiFrustumPlanes*)((char*)dstArr + off))->cullingPlanes[1].normal.x) = (*(unsigned int*)&((clib::NiFrustumPlanes*)((char*)srcArr + off))->cullingPlanes[1].normal.x);
+            (*(unsigned int*)&((clib::NiFrustumPlanes*)((char*)dstArr + off))->cullingPlanes[1].normal.y) = (*(unsigned int*)&((clib::NiFrustumPlanes*)((char*)srcArr + off))->cullingPlanes[1].normal.y);
+            (*(unsigned int*)&((clib::NiFrustumPlanes*)((char*)dstArr + off))->cullingPlanes[1].normal.z) = (*(unsigned int*)&((clib::NiFrustumPlanes*)((char*)srcArr + off))->cullingPlanes[1].normal.z);
+            (*(unsigned int*)&((clib::NiFrustumPlanes*)((char*)dstArr + off))->cullingPlanes[1].constant) = (*(unsigned int*)&((clib::NiFrustumPlanes*)((char*)srcArr + off))->cullingPlanes[1].constant);
+            (*(unsigned int*)&((clib::NiFrustumPlanes*)((char*)dstArr + off))->cullingPlanes[2].normal.x) = (*(unsigned int*)&((clib::NiFrustumPlanes*)((char*)srcArr + off))->cullingPlanes[2].normal.x);
+            (*(unsigned int*)&((clib::NiFrustumPlanes*)((char*)dstArr + off))->cullingPlanes[2].normal.y) = (*(unsigned int*)&((clib::NiFrustumPlanes*)((char*)srcArr + off))->cullingPlanes[2].normal.y);
+            (*(unsigned int*)&((clib::NiFrustumPlanes*)((char*)dstArr + off))->cullingPlanes[2].normal.z) = (*(unsigned int*)&((clib::NiFrustumPlanes*)((char*)srcArr + off))->cullingPlanes[2].normal.z);
+            (*(unsigned int*)&((clib::NiFrustumPlanes*)((char*)dstArr + off))->cullingPlanes[2].constant) = (*(unsigned int*)&((clib::NiFrustumPlanes*)((char*)srcArr + off))->cullingPlanes[2].constant);
+            (*(unsigned int*)&((clib::NiFrustumPlanes*)((char*)dstArr + off))->cullingPlanes[3].normal.x) = (*(unsigned int*)&((clib::NiFrustumPlanes*)((char*)srcArr + off))->cullingPlanes[3].normal.x);
+            (*(unsigned int*)&((clib::NiFrustumPlanes*)((char*)dstArr + off))->cullingPlanes[3].normal.y) = (*(unsigned int*)&((clib::NiFrustumPlanes*)((char*)srcArr + off))->cullingPlanes[3].normal.y);
+            (*(unsigned int*)&((clib::NiFrustumPlanes*)((char*)dstArr + off))->cullingPlanes[3].normal.z) = (*(unsigned int*)&((clib::NiFrustumPlanes*)((char*)srcArr + off))->cullingPlanes[3].normal.z);
+            (*(unsigned int*)&((clib::NiFrustumPlanes*)((char*)dstArr + off))->cullingPlanes[3].constant) = (*(unsigned int*)&((clib::NiFrustumPlanes*)((char*)srcArr + off))->cullingPlanes[3].constant);
+            (*(unsigned int*)&((clib::NiFrustumPlanes*)((char*)dstArr + off))->cullingPlanes[4].normal.x) = (*(unsigned int*)&((clib::NiFrustumPlanes*)((char*)srcArr + off))->cullingPlanes[4].normal.x);
+            (*(unsigned int*)&((clib::NiFrustumPlanes*)((char*)dstArr + off))->cullingPlanes[4].normal.y) = (*(unsigned int*)&((clib::NiFrustumPlanes*)((char*)srcArr + off))->cullingPlanes[4].normal.y);
+            (*(unsigned int*)&((clib::NiFrustumPlanes*)((char*)dstArr + off))->cullingPlanes[4].normal.z) = (*(unsigned int*)&((clib::NiFrustumPlanes*)((char*)srcArr + off))->cullingPlanes[4].normal.z);
+            (*(unsigned int*)&((clib::NiFrustumPlanes*)((char*)dstArr + off))->cullingPlanes[4].constant) = (*(unsigned int*)&((clib::NiFrustumPlanes*)((char*)srcArr + off))->cullingPlanes[4].constant);
+            (*(unsigned int*)&((clib::NiFrustumPlanes*)((char*)dstArr + off))->cullingPlanes[5].normal.x) = (*(unsigned int*)&((clib::NiFrustumPlanes*)((char*)srcArr + off))->cullingPlanes[5].normal.x);
+            (*(unsigned int*)&((clib::NiFrustumPlanes*)((char*)dstArr + off))->cullingPlanes[5].normal.y) = (*(unsigned int*)&((clib::NiFrustumPlanes*)((char*)srcArr + off))->cullingPlanes[5].normal.y);
+            (*(unsigned int*)&((clib::NiFrustumPlanes*)((char*)dstArr + off))->cullingPlanes[5].normal.z) = (*(unsigned int*)&((clib::NiFrustumPlanes*)((char*)srcArr + off))->cullingPlanes[5].normal.z);
+            (*(unsigned int*)&((clib::NiFrustumPlanes*)((char*)dstArr + off))->cullingPlanes[5].constant) = (*(unsigned int*)&((clib::NiFrustumPlanes*)((char*)srcArr + off))->cullingPlanes[5].constant);
+            ((clib::NiFrustumPlanes*)((char*)dstArr + off))->activePlanes = ((clib::NiFrustumPlanes*)((char*)srcArr + off))->activePlanes;
+            ((clib::NiFrustumPlanes*)((char*)dstArr + off))->basePlaneStates = ((clib::NiFrustumPlanes*)((char*)srcArr + off))->basePlaneStates;
+            ((clib::NiFrustumPlanes*)((char*)dstArr + off))->unk68 = ((clib::NiFrustumPlanes*)((char*)srcArr + off))->unk68;
+            ((clib::NiFrustumPlanes*)((char*)dstArr + off))->unk6C = ((clib::NiFrustumPlanes*)((char*)srcArr + off))->unk6C;
         } while (elemIdx < ((Struct_140ff74e0_srcObj*)this)->unk10);
     }
 }

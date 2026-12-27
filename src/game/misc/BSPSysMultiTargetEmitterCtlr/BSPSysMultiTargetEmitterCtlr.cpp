@@ -128,33 +128,6 @@ struct Struct_140ff53a0_mgr {
 };
 static_assert(sizeof(Struct_140ff53a0_mgr) == 0x162, "Struct_140ff53a0_mgr layout");
 }
-namespace {
-// Struct_140ff53a0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140ff53a0_self {
-    unsigned char _pad_0[0x10];
-    unsigned short unk10;  // 10
-    unsigned char _pad_12[0x2];
-    float unk14;                        // 14
-    float unk18;                        // 18
-    unsigned char _pad_1C[0x4];
-    float unk20;                        // 20
-    float unk24;                        // 24
-    float unk28;                        // 28
-    float unk2C;                        // 2C
-    float unk30;                        // 30
-    unsigned char _pad_34[0x4];
-    Struct_140ff53a0_obj38* unk38;  // 38
-    unsigned char _pad_40[0x8];
-    void* unk48;  // 48
-    unsigned char _pad_50[0x8];
-    void* unk58;  // 58
-    unsigned char _pad_60[0x10];
-    float unk70;  // 70
-    unsigned char _pad_74[0x1C];
-    Struct_140ff53a0_mgr* unk90;  // 90
-};
-static_assert(sizeof(Struct_140ff53a0_self) == 0x98, "Struct_140ff53a0_self layout");
-}
 extern "C" uint8_t NiBlendInterpolator_GetHighestWeightedIndex(void* obj);
 extern "C" void BSPSysMultiTargetEmitterCtlr_EmitParticles(void* self, float a2, float a3, float a4, float a5, float a6, float a7);
 extern "C" float crt_fmodf(float x, float y);
@@ -380,26 +353,26 @@ BSPSysMultiTargetEmitterCtlr* BSPSysMultiTargetEmitterCtlr::CreateObject() {
 // sub_140ff53a0: updates controller scaled time and steps the target evaluator
 void BSPSysMultiTargetEmitterCtlr::Update_140ff53a0(float* timePtr /* src: GUESS (medium) */) {
     SKD_FN(140ff53a0);
-    Struct_140ff53a0_self* self /* src: GUESS (high) */ = (Struct_140ff53a0_self*)this;
-    Struct_140ff53a0_mgr* mgr = self->unk90;  // src: GUESS (medium) master particle system at 0x90
+    BSPSysMultiTargetEmitterCtlr* self /* src: GUESS (high) */ = (BSPSysMultiTargetEmitterCtlr*)this;
+    Struct_140ff53a0_mgr* mgr = (*(Struct_140ff53a0_mgr**)&self->masterParticleSystem);  // src: GUESS (medium) master particle system at 0x90
     if (mgr->unk160 == 0) {
-        self->unk28 = *timePtr;
+        self->lastTime = *timePtr;
         return;
     }
 
-    float lastTime = self->unk28;  // src: GUESS (medium) lastTime at 0x28
+    float lastTime = self->lastTime;  // src: GUESS (medium) lastTime at 0x28
     if (lastTime > *timePtr) {
-        *(uint32_t*)&self->unk70 = 0xFF7FFFFFu;
+        *(uint32_t*)&self->lastScaledTime = 0xFF7FFFFFu;
     }
 
-    if (self->unk38 == nullptr) {
+    if ((*(Struct_140ff53a0_obj38**)&self->target) == nullptr) {
         return;
     }
-    if (self->unk58 == nullptr) {
+    if ((*(void**)&self->modifier) == nullptr) {
         return;
     }
 
-    uint16_t flags = self->unk10;  // src: GUESS (medium) flags at 0x10
+    uint16_t flags = self->flags;  // src: GUESS (medium) flags at 0x10
     if (((uint8_t)(flags >> 3) & 1) == 0) {
         return;
     }
@@ -410,8 +383,8 @@ void BSPSysMultiTargetEmitterCtlr::Update_140ff53a0(float* timePtr /* src: GUESS
     }
 
     float negMax = kFloat_NegMax;  // src: GUESS (low) sentinel value
-    if (self->unk24 == negMax) {
-        self->unk24 = curTime;
+    if (self->startTime == negMax) {
+        self->startTime = curTime;
         curTime = *timePtr;
     }
 
@@ -422,39 +395,39 @@ void BSPSysMultiTargetEmitterCtlr::Update_140ff53a0(float* timePtr /* src: GUESS
         delta = curTime - lastTime;
     }
 
-    float freq = self->unk14;  // src: GUESS (medium) frequency at 0x14
-    float hiKey = self->unk20;  // src: GUESS (medium) hiKeyTime at 0x20
-    float acc = delta * freq + self->unk2C;  // src: GUESS (medium) weightedLastTime at 0x2C
-    self->unk2C = acc;
-    float scaled = acc + self->unk18;  // src: GUESS (medium) phase at 0x18
-    self->unk30 = scaled;
-    self->unk28 = *timePtr;
+    float freq = self->frequency;  // src: GUESS (medium) frequency at 0x14
+    float hiKey = self->hiKeyTime;  // src: GUESS (medium) hiKeyTime at 0x20
+    float acc = delta * freq + self->weightedLastTime;  // src: GUESS (medium) weightedLastTime at 0x2C
+    self->weightedLastTime = acc;
+    float scaled = acc + self->phase;  // src: GUESS (medium) phase at 0x18
+    self->scaledTime = scaled;
+    self->lastTime = *timePtr;
 
     float modTime;  // src: GUESS (medium) scaled time wrapped into key range
     if (hiKey == 0.0f) {
-        *(uint32_t*)&self->unk30 = 0;
+        *(uint32_t*)&self->scaledTime = 0;
         modTime = 0.0f;
     } else {
         modTime = crt_fmodf(scaled, hiKey);
-        self->unk30 = modTime;
+        self->scaledTime = modTime;
         if (modTime < 0.0f) {
             modTime = modTime + hiKey;
-            self->unk30 = modTime;
+            self->scaledTime = modTime;
         }
     }
 
-    if (self->unk70 == negMax) {
+    if (self->lastScaledTime == negMax) {
         if (modTime <= 0.0f) {
-            self->unk70 = modTime;
+            self->lastScaledTime = modTime;
             return;
         }
-        *(uint32_t*)&self->unk70 = 0;
+        *(uint32_t*)&self->lastScaledTime = 0;
     }
 
-    InterpolatorObject* target = (InterpolatorObject*)self->unk48;  // src: GUESS (medium) interpolator at 0x48
+    InterpolatorObject* target = (InterpolatorObject*)self->interpolator;  // src: GUESS (medium) interpolator at 0x48
     InterpolatorObject* evalObj = DynamicCast<(const NiRTTI*)NiFloatInterpolator_ms_RTTI>(target);  // src: GUESS (medium) evaluator object
     if (!evalObj) {
-        InterpolatorObject* multi = DynamicCast<(const NiRTTI*)NiBlendFloatInterpolator_ms_RTTI>((InterpolatorObject*)self->unk48);  // src: GUESS (low) multi-target evaluator
+        InterpolatorObject* multi = DynamicCast<(const NiRTTI*)NiBlendFloatInterpolator_ms_RTTI>((InterpolatorObject*)self->interpolator);  // src: GUESS (low) multi-target evaluator
         if (multi) {
             uint8_t idx = NiBlendInterpolator_GetHighestWeightedIndex(multi);  // src: GUESS (low) target index
             if (idx != kInt8_255) {
@@ -472,17 +445,17 @@ void BSPSysMultiTargetEmitterCtlr::Update_140ff53a0(float* timePtr /* src: GUESS
         }
     }
 
-    Struct_140ff53a0_obj38* obj38 = self->unk38;  // src: GUESS (medium) target object at 0x38
+    Struct_140ff53a0_obj38* obj38 = (*(Struct_140ff53a0_obj38**)&self->target);  // src: GUESS (medium) target object at 0x38
     bool wrapped = false;  // src: GUESS (medium) time wrapped past hiKeyTime
-    float curScaled = self->unk30;  // src: GUESS (medium) current scaled time
-    float prevScaled = self->unk70;  // src: GUESS (medium) previous scaled time
+    float curScaled = self->scaledTime;  // src: GUESS (medium) current scaled time
+    float prevScaled = self->lastScaledTime;  // src: GUESS (medium) previous scaled time
     float off18c = obj38->unk18C;  // src: GUESS (low) offset from target
     float diff;  // src: GUESS (medium) scaled time delta
     if (curScaled > prevScaled) {
         diff = curScaled - prevScaled;
     } else {
         wrapped = true;
-        diff = (self->unk20 - prevScaled) + curScaled;
+        diff = (self->hiKeyTime - prevScaled) + curScaled;
     }
 
     if (evalObj) {
@@ -490,11 +463,11 @@ void BSPSysMultiTargetEmitterCtlr::Update_140ff53a0(float* timePtr /* src: GUESS
         typedef bool (*VFunc148)(InterpolatorObject*, float, void*, float*);
         VFunc148 fn = ((VFunc148)((const NiInterpolator_vtbl*)evalObj->vtbl)->Update5);  // class: GUESS (confidence: medium) (read, not recorded)
         if (fn(evalObj, 0.0f, obj38, &fBirthRate)) {
-            float totalHi = self->unk20;  // src: GUESS (medium) hiKeyTime
-            float endVal = wrapped ? totalHi : self->unk30;  // src: GUESS (low) end of range
-            BSPSysMultiTargetEmitterCtlr_EmitParticles(self, diff + off18c, endVal, self->unk70, 0.0f, totalHi, fBirthRate);
+            float totalHi = self->hiKeyTime;  // src: GUESS (medium) hiKeyTime
+            float endVal = wrapped ? totalHi : self->scaledTime;  // src: GUESS (low) end of range
+            BSPSysMultiTargetEmitterCtlr_EmitParticles(self, diff + off18c, endVal, self->lastScaledTime, 0.0f, totalHi, fBirthRate);
         }
     }
 
-    self->unk70 = self->unk30;
+    self->lastScaledTime = self->scaledTime;
 }

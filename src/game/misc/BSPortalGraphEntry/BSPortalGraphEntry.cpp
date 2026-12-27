@@ -47,29 +47,6 @@ static_assert(sizeof(Struct_140fd96a0_entries) == 0x18, "Struct_140fd96a0_entrie
 }
 
 namespace {
-// Struct_140fd92c0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140fd92c0_self {
-    unsigned char _pad_0[0x8];
-    int unk08;                          // 08
-    unsigned char _pad_C[0x4];
-    long long unk10;                    // 10
-    unsigned char unk18[0x18];          // 18  src: SHAPE (embedded object: address only)
-    long long unk30;                    // 30
-    unsigned char _pad_38[0x14];
-    int unk4C;                          // 4C
-    void* unk50;                        // 50
-    unsigned char _pad_58[0x8];
-    long long unk60;                    // 60
-    unsigned char unk68[0xC8];          // 68  src: SHAPE (embedded object: address only)
-    unsigned short unk130;              // 130
-    unsigned char _pad_132[0x6];
-    int unk138;                         // 138
-    unsigned char _pad_13C[0x4];
-};
-static_assert(sizeof(Struct_140fd92c0_self) == 0x140, "Struct_140fd92c0_self layout");
-}
-
-namespace {
 // Struct_140fd9900_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140fd9900_entry {
     long long unk00;                    // 00
@@ -157,19 +134,6 @@ struct Struct_140fd99a0_chainEnd {
 };
 static_assert(sizeof(Struct_140fd99a0_chainEnd) == 0x18, "Struct_140fd99a0_chainEnd layout");
 }
-namespace {
-// Struct_140fd99a0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140fd99a0_self {
-    unsigned char _pad_0[0x44];
-    unsigned int unk44;                 // 44
-    unsigned int unk48;                 // 48
-    unsigned char _pad_4C[0x4];
-    Struct_140fd99a0_chainEnd* unk50;   // 50
-    unsigned char _pad_58[0x8];
-    void* unk60;                        // 60
-};
-static_assert(sizeof(Struct_140fd99a0_self) == 0x68, "Struct_140fd99a0_self layout");
-}
 extern "C" __declspec(dllimport) int* __cdecl _errno(void);
 extern "C" __declspec(dllimport) void __cdecl _invalid_parameter_noinfo(void);
 namespace {
@@ -185,23 +149,23 @@ struct HashLock {
 // +0x30/+0x44 = 0, +0x4c = 0, +0x50 = &DAT_1420cf700, +0x60 = 0, sub_140ff70f0(self+0x68), u16 @+0x130 = 0x101, +0x10 = 0, +0x138 = 0. Returns self.
 BSPortalGraphEntry* BSPortalGraphEntry::Construct() {
     SKD_FN(140fd92c0);
-    Struct_140fd92c0_self* self = (Struct_140fd92c0_self*)this;
+    BSPortalGraphEntry* self = (BSPortalGraphEntry*)this;
   *(void**)self = vtbl_1417fffb8;
-  self->unk08 = 0;
+  (*(int*)&self->_refCount) = 0;
   _InterlockedIncrement(&NiRefObject_ms_uiObjects);
   *(void**)self = vtbl_141a6ba60;
-  char* subobj18 = (char*)&self->unk18;  // src: GUESS (medium) (sub-object passed to sub_140ce0cb0)
+  char* subobj18 = (char*)&self->multiBoundRoomAccumList;  // src: GUESS (medium) (sub-object passed to sub_140ce0cb0)
   EHCALL(BSTArrayHeapAllocator_ctor(subobj18));
   EHCALL(BSTArrayBase_ctor(subobj18 + 0x10));
-  self->unk30 = 0;
+  (*(long long*)&self->multiBoundRoomRoot) = 0;
   *(long long*)((Struct_140fd92c0_self_2*)self)->unk44 = 0;
-  self->unk4C = 0;
-  self->unk50 = BSTScatterTableKernel_QTerminatorAddr_deadbeef_19;
-  self->unk60 = 0;
-  BSCompoundFrustum_ctor(&self->unk68);
-  self->unk130 = 0x101;
-  self->unk10 = 0;
-  self->unk138 = 0;
+  (*(int*)&self->visibilityMap.good) = 0;
+  self->visibilityMap.sentinel = BSTScatterTableKernel_QTerminatorAddr_deadbeef_19;
+  (*(long long*)&self->visibilityMap.entries) = 0;
+  BSCompoundFrustum_ctor(&self->compoundFrustum);
+  (*(unsigned short*)&self->visibleUnboundSpace) = 0x101;
+  (*(long long*)&self->portalGraph) = 0;
+  (*(int*)&self->cellId) = 0;
   return (BSPortalGraphEntry*)self;
 }
 
@@ -444,27 +408,27 @@ long long BSPortalGraphEntry::SetPortalGraph(BSPortalGraph* portalGraph /* src: 
 // Looks up key in the locked hash table at self, unlinks its node, and frees the removed value outside the lock.
 void BSPortalGraphEntry::RemoveVisibilityFromMap(unsigned long long key /* src: GUESS (medium) */) {
     SKD_FN(140fd99a0);
-    Struct_140fd99a0_self* self /* src: GUESS (medium) */ = (Struct_140fd99a0_self*)this;
+    BSPortalGraphEntry* self /* src: GUESS (medium) */ = (BSPortalGraphEntry*)this;
     Opaque_140fd99a0_removedValue* removedValue = 0;  // src: GUESS (high) value unlinked from the table, freed after unlock
     {
         HashLock guard(VisMapLock);  // src: GUESS (high) RAII lock held for the lookup
         unsigned int hash;  // src: GUESS (high) hash of key, from sub_140ce25f0
         ((unsigned long long (*)(void* out /* src: GUESS (medium) */, unsigned long long key /* src: GUESS (medium) */))BSCRC32_CRC_8Bytes)(&hash, key);
-        char* table = (char*)self->unk60;  // src: GUESS (medium) bucket array
+        char* table = (char*)self->visibilityMap.entries;  // src: GUESS (medium) bucket array
         if (table) {
-            unsigned int bucket = hash & (self->unk44 - 1);  // src: GUESS (medium) bucket index, mask is size-1
+            unsigned int bucket = hash & (self->visibilityMap.capacity - 1);  // src: GUESS (medium) bucket index, mask is size-1
             Struct_140fd99a0_chainEnd* node = (Struct_140fd99a0_chainEnd*)(table + (unsigned long long)bucket * 0x18);  // src: GUESS (medium) first node in bucket
             if (node->unk10) {
                 Struct_140fd99a0_chainEnd* prev = 0;  // src: GUESS (medium) node before the current one
                 while (node->unk00 != key) {
                     prev = node;
                     node = node->unk10;
-                    if ((char*)node == (char*)self->unk50)
+                    if ((char*)node == (char*)self->visibilityMap.sentinel)
                         goto done;
                 }
                 removedValue = (Opaque_140fd99a0_removedValue*)node->unk08;
                 Struct_140fd99a0_chainEnd* next = node->unk10;  // src: GUESS (medium) successor of the removed node
-                char* chainEnd = (char*)self->unk50;  // src: GUESS (medium) chain sentinel
+                char* chainEnd = (char*)self->visibilityMap.sentinel;  // src: GUESS (medium) chain sentinel
                 if ((char*)next == chainEnd) {
                     if (prev)
                         *(char**)&prev->unk10 = chainEnd;
@@ -483,7 +447,7 @@ void BSPortalGraphEntry::RemoveVisibilityFromMap(unsigned long long key /* src: 
                     }
                     next->unk10 = 0;
                 }
-                ++self->unk48;
+                ++self->visibilityMap.free;
             }
         }
 done:;

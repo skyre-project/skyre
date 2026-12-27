@@ -13,6 +13,7 @@
 #include "skd_ints.h"
 #include <windows.h>
 #include "global_names.h"  // global names
+#include "types/NiParticleInfo.h"
 
 namespace {
 // Struct_140faadf0_cursor: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -37,23 +38,6 @@ struct Struct_140faadf0_rotationAxes_el {
     unsigned char _pad_8[0x4];
 };
 static_assert(sizeof(Struct_140faadf0_rotationAxes_el) == 0xC, "Struct_140faadf0_rotationAxes_el layout");
-}
-
-namespace {
-// Struct_140fab3c0_dstEntry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140fab3c0_dstEntry {
-    unsigned int unk00;                 // 00
-    unsigned int unk04;                 // 04
-    unsigned int unk08;                 // 08
-    unsigned int unk0C;                 // 0C
-    unsigned int unk10;                 // 10
-    unsigned int unk14;                 // 14
-    unsigned short unk18;               // 18
-    unsigned short unk1A;               // 1A
-    unsigned short unk1C;               // 1C
-    unsigned short unk1E;               // 1E
-};
-static_assert(sizeof(Struct_140fab3c0_dstEntry) == 0x20, "Struct_140fab3c0_dstEntry layout");
 }
 
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
@@ -307,14 +291,14 @@ __int64 NiPSysData::RemoveParticle_140fab3c0(unsigned short usParticle /* name s
     __int64 ret;  // src: GUESS (low)
     if (usParticle != lastIndex) {
         char* particles = (char*)this->particleInfo;  // src: GUESS (medium)
-        Struct_140fab3c0_dstEntry* srcEntry = &((Struct_140fab3c0_dstEntry*)particles)[lastIndex];  // src: GUESS (medium)
-        Struct_140fab3c0_dstEntry* dstEntry = &((Struct_140fab3c0_dstEntry*)particles)[usParticle];  // src: GUESS (medium)
-        dstEntry->unk00 = srcEntry->unk00;
-        dstEntry->unk04 = srcEntry->unk04;
-        dstEntry->unk08 = srcEntry->unk08;
-        dstEntry->unk0C = srcEntry->unk0C;
-        dstEntry->unk10 = srcEntry->unk10;
-        dstEntry->unk14 = srcEntry->unk14;
+        NiParticleInfo* srcEntry = &((NiParticleInfo*)particles)[lastIndex];  // src: GUESS (medium)
+        NiParticleInfo* dstEntry = &((NiParticleInfo*)particles)[usParticle];  // src: GUESS (medium)
+        (*(unsigned int*)&dstEntry->unk00) = (*(unsigned int*)&srcEntry->unk00);
+        (*(unsigned int*)&dstEntry->unk04) = (*(unsigned int*)&srcEntry->unk04);
+        (*(unsigned int*)&dstEntry->unk08) = (*(unsigned int*)&srcEntry->unk08);
+        (*(unsigned int*)&dstEntry->unk0C) = (*(unsigned int*)&srcEntry->unk0C);
+        (*(unsigned int*)&dstEntry->unk10) = (*(unsigned int*)&srcEntry->unk10);
+        (*(unsigned int*)&dstEntry->unk14) = (*(unsigned int*)&srcEntry->unk14);
         dstEntry->unk18 = srcEntry->unk18;
         dstEntry->unk1A = srcEntry->unk1A;
         dstEntry->unk1C = srcEntry->unk1C;

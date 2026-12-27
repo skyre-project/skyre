@@ -185,20 +185,6 @@ struct Struct_1401fbec0_tlsBase_2 {
 static_assert(sizeof(Struct_1401fbec0_tlsBase_2) == 0x5E0, "Struct_1401fbec0_tlsBase_2 layout");
 }
 namespace {
-// Struct_1401fbec0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1401fbec0_self {
-    unsigned char _pad_0[0xC];
-    unsigned int unk0C;  // 0C
-    unsigned char _pad_10[0x18];
-    long long unk28;                    // 28
-    unsigned char unk30[0x10];          // 30  src: SHAPE (embedded object: address only)
-    unsigned char unk40[0x38];          // 40  src: SHAPE (embedded object: address only)
-    int unk78;                          // 78
-    unsigned char _pad_7C[0x4];
-};
-static_assert(sizeof(Struct_1401fbec0_self) == 0x80, "Struct_1401fbec0_self layout");
-}
-namespace {
 // Struct_1401fbec0_tlsBase: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401fbec0_tlsBase {
     unsigned char _pad_0[0x670];
@@ -447,15 +433,15 @@ void BGSConstructFormsInAllFilesMap::AddReference_1401fba60(TESForm* target /* s
 // sub_1401fbec0: TLS-flag-guarded array maintenance on self (+0x30/+0x40 arrays); returns TLS flag word ptr.
 unsigned* BGSConstructFormsInAllFilesMap::ConstructForms(bool enable /* src: GUESS (low) */) {
     SKD_FN(1401fbec0);
-    Struct_1401fbec0_self* self /* src: GUESS (medium) */ = (Struct_1401fbec0_self*)this;
+    clib::BGSConstructFormsInAllFilesMap* self /* src: GUESS (medium) */ = (clib::BGSConstructFormsInAllFilesMap*)this;
     Struct_1401fbec0_tlsBase* tlsBase = (Struct_1401fbec0_tlsBase*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium) (TLS slot base)
     unsigned* flag = (unsigned*)&tlsBase->unk670;  // src: GUESS (medium) (TLS flag word, returned)
     FlagGuard g;  // src: GUESS (medium) (RAII restore of TLS flag)
     g.p = flag;
     g.old = (tlsBase->unk670 & 1) == 0;
     *flag |= 1u;
-    int reqSize = self->unk78;  // src: GUESS (low) (passed as req to sub_140ce0c10)
-    char* arr = (char*)&self->unk40;  // src: GUESS (medium) (3 entries, stride 0x18)
+    int reqSize = (*(int*)&self->count);  // src: GUESS (low) (passed as req to sub_140ce0c10)
+    char* arr = (char*)&self->constructedForms.data[0].size;  // src: GUESS (medium) (3 entries, stride 0x18)
     void* callArgs[2];  // src: GUESS (low) (alloc vtbl + pointer)
     int loopCount = 3;  // src: GUESS (high) (3 iterations)
     do {
@@ -469,13 +455,13 @@ unsigned* BGSConstructFormsInAllFilesMap::ConstructForms(bool enable /* src: GUE
     Struct_1401fbec0_tlsSaved* savedSlot = tlsSaved;  // src: GUESS (low)
     unsigned char savedByte = tlsSaved->unk00;  // src: GUESS (low)
     tlsSaved->unk00 = 1;
-    long long* arrA = (long long*)&self->unk30;  // src: GUESS (medium) (array of 0x18-byte entries)
+    long long* arrA = (long long*)&self->constructedForms;  // src: GUESS (medium) (array of 0x18-byte entries)
     long long* it = nullptr;  // src: GUESS (medium) (iterator over arrA entries)
     long long* endIt = nullptr;  // src: GUESS (medium) (end of entries)
     unsigned long long endAddr = 0;  // src: GUESS (low)
-    long long begin = self->unk28;  // src: GUESS (medium)
+    long long begin = (*(long long*)&self->files.entries);  // src: GUESS (medium)
     if (begin) {
-        endAddr = begin + 0x18LL * self->unk0C;
+        endAddr = begin + 0x18LL * self->files.capacity;
         unsigned char found = 0;  // src: GUESS (low) (stop flag)
         it = (long long*)begin;
         do {
@@ -485,18 +471,18 @@ unsigned* BGSConstructFormsInAllFilesMap::ConstructForms(bool enable /* src: GUE
             else
                 it += 3;
         } while (!found);
-        endIt = (long long*)&((Struct_1401fbec0_begin_el*)begin)[self->unk0C];
+        endIt = (long long*)&((Struct_1401fbec0_begin_el*)begin)[self->files.capacity];
     }
     while (it != endIt) {
         long long entryB = ((Struct_1401fbec0_it*)it)->unk08;  // src: GUESS (low)
         TESFile* dup = TESFile_GetThreadSafeFile((TESFile*)*it, 0x4000u);  // src: GUESS (medium) (TESFile::GetThreadSafeFile result)
-        BGSConstructFormsInFileMap_ConstructForms((void*)entryB, dup, &self->unk30);
+        BGSConstructFormsInFileMap_ConstructForms((void*)entryB, dup, &self->constructedForms);
         do
             it += 3;
         while ((unsigned long long)it < endAddr && !((Struct_1401fbec0_it*)it)->unk10);
     }
     savedSlot->unk00 = savedByte;
-    long long* arrB = (long long*)&self->unk30;  // src: GUESS (medium)
+    long long* arrB = (long long*)&self->constructedForms;  // src: GUESS (medium)
     int countB = 3;  // src: GUESS (high) (3 iterations)
     do {
         unsigned n = *((unsigned*)arrB + 4);  // src: GUESS (low) (entry count)

@@ -1171,8 +1171,6 @@ struct Struct_140782740_node {
 static_assert(sizeof(Struct_140782740_node) == 0x10, "Struct_140782740_node layout");
 }
 namespace {
-}
-namespace {
 // Struct_140782b50_handleArray: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140782b50_handleArray {
     void* unk00;                        // 00
@@ -1724,19 +1722,6 @@ __forceinline void CopyWithLock(RefArray& arr, char* dstField, unsigned int* loc
     }
 }
 
-}
-namespace {
-// Struct_1407874d0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1407874d0_self {
-    unsigned char _pad_0[0xE8];
-    unsigned char unkE8[0x18];          // E8  src: SHAPE (embedded object: address only)
-    unsigned char unk100[0x8];          // 100  src: SHAPE (embedded object: address only)
-    unsigned char unk108[0x18];         // 108  src: SHAPE (embedded object: address only)
-    unsigned char unk120[0x8];          // 120  src: SHAPE (embedded object: address only)
-    unsigned char unk128[0x18];         // 128  src: SHAPE (embedded object: address only)
-    unsigned char unk140[0x8];          // 140  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1407874d0_self) == 0x148, "Struct_1407874d0_self layout");
 }
 // 1401b4d80
 namespace {
@@ -3720,15 +3705,15 @@ void ProcessLists::LoadTempEffects(BGSLoadGameBuffer* stream /* src: GUESS (high
 // Iterates three spinlock-guarded listener arrays and dispatches vfunc +0x178 when vfunc +0x150 is true.
 void ProcessLists::FinishLoadTempEffects(BGSLoadGameBuffer* arg /* src: GUESS (medium) */) {
     SKD_FN(1407874d0);
-    Struct_1407874d0_self* self /* src: GUESS (medium) */ = (Struct_1407874d0_self*)this;
-    SpinLockGuard_1407874d0 guard((*(SpinLock*)&self->unk100));  // src: GUESS (medium)
-    ProcessArray(*(Array*)&self->unkE8, arg);
+    ProcessLists* self /* src: GUESS (medium) */ = (ProcessLists*)this;
+    SpinLockGuard_1407874d0 guard((*(SpinLock*)&self->globalEffectsLock));  // src: GUESS (medium)
+    ProcessArray(*(Array*)&self->globalTempEffects, arg);
 
-    guard.Set_1407874d0(*(SpinLock*)&self->unk120);
-    ProcessArray(*(Array*)&self->unk108, arg);
+    guard.Set_1407874d0(*(SpinLock*)&self->magicEffectsLock);
+    ProcessArray(*(Array*)&self->magicEffects, arg);
 
-    guard.Set_1407874d0(*(SpinLock*)&self->unk140);
-    ProcessArray(*(Array*)&self->unk128, arg);
+    guard.Set_1407874d0(*(SpinLock*)&self->interfaceEffectsLock);
+    ProcessArray(*(Array*)&self->interfaceEffects, arg);
 }
 
 // sub_140787c50  name: ProcessLists::GetActorsWithinRangeOfPointFilter  // src: LE_MAP (?GetActorsWithinRangeOfPointFilter@ProcessLists@@QBEXABVNiPoint3@@MAAV?$BSScrapArray@V?$NiPointer@VActor@@@@@@AAVGetActorsFilter@1@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)

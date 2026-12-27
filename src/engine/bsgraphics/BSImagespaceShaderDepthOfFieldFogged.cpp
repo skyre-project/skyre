@@ -4,18 +4,8 @@
 #include "types/BSImagespaceShaderDepthOfFieldFogged.h"
 #include <windows.h>
 #include "global_names.h"  // global names
+#include "types/_nested.h"
 
-namespace {
-// Struct_1414f81d0_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1414f81d0_arr {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
-    unsigned char _pad_C[0x4];
-    unsigned int unk10;  // 10
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_1414f81d0_arr) == 0x18, "Struct_1414f81d0_arr layout");
-}
 struct PtrArr16;
 struct IAllocatorFunctor;
 extern "C" char vtbl_141b35020[];
@@ -55,7 +45,7 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 // texture name slots appended to the arrays at +0x150 / +0x168, finally sub_141565200.
 BSImagespaceShaderDepthOfFieldFogged* BSImagespaceShaderDepthOfFieldFogged::Construct() {
     SKD_FN(1414f81d0);
-    Struct_1414f81d0_arr* arr = (Struct_1414f81d0_arr*)&this->psConstantNames;
+    clib::BSTArray<void>* arr = (clib::BSTArray<void>*)&this->psConstantNames;
     this->Ctor(str_ISDepthOfFieldFogged);
     *(char**)this = vtbl_141b35020;
     *(char**)&static_cast<NiBoneMatrixSetterI&>(*this) = vtbl_141b350a0;
@@ -64,75 +54,75 @@ BSImagespaceShaderDepthOfFieldFogged* BSImagespaceShaderDepthOfFieldFogged::Cons
     NiTArray_SetSize(&this->effectTextures, 5);
     this->name = str_BSImagespaceShaderDepthOfFieldFogged;
     this->originalShaderName = str_ISDepthOfField;
-    arr = (Struct_1414f81d0_arr*)&this->psConstantNames;
+    arr = (clib::BSTArray<void>*)&this->psConstantNames;
     {
         Functor f(((char*)arr));
-        unsigned cnt = arr->unk08;
-        unsigned req = arr->unk10 + 6;
+        unsigned cnt = arr->capacity;
+        unsigned req = arr->size + 6;
         if (cnt > req)
             req = cnt;
-        BSTArrayBase_SetAllocSize(&arr->unk10, &f, arr->unk08, req, 8);
+        BSTArrayBase_SetAllocSize(&arr->size, &f, arr->capacity, req, 8);
     }
     {
         Functor f(((char*)arr));
-        unsigned idx = BSTArrayBase_AddUninitialized(&arr->unk10, &f, arr->unk08, 8);
+        unsigned idx = BSTArrayBase_AddUninitialized(&arr->size, &f, arr->capacity, 8);
         if (idx != 0xFFFFFFFFu)
-            ((char**)arr->unk00)[idx] = str_invScreenRes;
+            ((char**)arr->data)[idx] = str_invScreenRes;
     }
     {
         Functor f(((char*)arr));
-        unsigned idx = BSTArrayBase_AddUninitialized(&arr->unk10, &f, arr->unk08, 8);
+        unsigned idx = BSTArrayBase_AddUninitialized(&arr->size, &f, arr->capacity, 8);
         if (idx != 0xFFFFFFFFu)
-            ((char**)arr->unk00)[idx] = str_params;
+            ((char**)arr->data)[idx] = str_params;
     }
     {
         Functor f(((char*)arr));
-        unsigned idx = BSTArrayBase_AddUninitialized(&arr->unk10, &f, arr->unk08, 8);
+        unsigned idx = BSTArrayBase_AddUninitialized(&arr->size, &f, arr->capacity, 8);
         if (idx != 0xFFFFFFFFu)
-            ((char**)arr->unk00)[idx] = str_params2;
+            ((char**)arr->data)[idx] = str_params2;
     }
     {
         Functor f(((char*)arr));
-        unsigned idx = BSTArrayBase_AddUninitialized(&arr->unk10, &f, arr->unk08, 8);
+        unsigned idx = BSTArrayBase_AddUninitialized(&arr->size, &f, arr->capacity, 8);
         if (idx != 0xFFFFFFFFu)
-            ((char**)arr->unk00)[idx] = str_params3;
+            ((char**)arr->data)[idx] = str_params3;
     }
     {
         Functor f(((char*)arr));
-        unsigned idx = BSTArrayBase_AddUninitialized(&arr->unk10, &f, arr->unk08, 8);
+        unsigned idx = BSTArrayBase_AddUninitialized(&arr->size, &f, arr->capacity, 8);
         if (idx != 0xFFFFFFFFu)
-            ((char**)arr->unk00)[idx] = str_params4;
+            ((char**)arr->data)[idx] = str_params4;
     }
     {
         Functor f(((char*)arr));
-        unsigned idx = BSTArrayBase_AddUninitialized(&arr->unk10, &f, arr->unk08, 8);
+        unsigned idx = BSTArrayBase_AddUninitialized(&arr->size, &f, arr->capacity, 8);
         if (idx != 0xFFFFFFFFu)
-            ((char**)arr->unk00)[idx] = str_params5;
+            ((char**)arr->data)[idx] = str_params5;
     }
-    arr = (Struct_1414f81d0_arr*)&this->samplerNames;
+    arr = (clib::BSTArray<void>*)&this->samplerNames;
     {
         Functor f(((char*)arr));
-        unsigned idx = BSTArrayBase_AddUninitialized(&arr->unk10, &f, arr->unk08, 8);
+        unsigned idx = BSTArrayBase_AddUninitialized(&arr->size, &f, arr->capacity, 8);
         if (idx != 0xFFFFFFFFu)
-            ((char**)arr->unk00)[idx] = str_Image;
-    }
-    {
-        Functor f(((char*)arr));
-        unsigned idx = BSTArrayBase_AddUninitialized(&arr->unk10, &f, arr->unk08, 8);
-        if (idx != 0xFFFFFFFFu)
-            ((char**)arr->unk00)[idx] = str_Blurred;
+            ((char**)arr->data)[idx] = str_Image;
     }
     {
         Functor f(((char*)arr));
-        unsigned idx = BSTArrayBase_AddUninitialized(&arr->unk10, &f, arr->unk08, 8);
+        unsigned idx = BSTArrayBase_AddUninitialized(&arr->size, &f, arr->capacity, 8);
         if (idx != 0xFFFFFFFFu)
-            ((char**)arr->unk00)[idx] = str_Depth;
+            ((char**)arr->data)[idx] = str_Blurred;
     }
     {
         Functor f(((char*)arr));
-        unsigned idx = BSTArrayBase_AddUninitialized(&arr->unk10, &f, arr->unk08, 8);
+        unsigned idx = BSTArrayBase_AddUninitialized(&arr->size, &f, arr->capacity, 8);
         if (idx != 0xFFFFFFFFu)
-            ((char**)arr->unk00)[idx] = str_AvgDepth;
+            ((char**)arr->data)[idx] = str_Depth;
+    }
+    {
+        Functor f(((char*)arr));
+        unsigned idx = BSTArrayBase_AddUninitialized(&arr->size, &f, arr->capacity, 8);
+        if (idx != 0xFFFFFFFFu)
+            ((char**)arr->data)[idx] = str_AvgDepth;
     }
     this->version = 0x1;
     this->BSImagespaceShader::LoadShaders();

@@ -93,6 +93,7 @@
 #include "bs_spin_lock.h"
 #include "global_names.h"  // global names
 #include "types/ViewCaster.h"
+#include "types/_nested.h"
 
 namespace {
 // Struct_140756e50_this_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -467,17 +468,6 @@ struct Struct_1407549e0_prevLink {
     Struct_1407549e0_cur* unk08;  // 08
 };
 static_assert(sizeof(Struct_1407549e0_prevLink) == 0x10, "Struct_1407549e0_prevLink layout");
-}
-
-namespace {
-// Struct_140776a80_results: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140776a80_results {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
-    unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140776a80_results) == 0x18, "Struct_140776a80_results layout");
 }
 
 namespace {
@@ -5426,8 +5416,8 @@ void PlayerCharacter::StopPlayerCombat() {
 // sub_140776a80  name: PlayerCharacter::CollectMatchingRefFormIDs  // src: GUESS (confidence: low) (clears and appends 32-bit values into the BSTArray at +0x9E8 from refs matched in a global table)
 void PlayerCharacter::CollectMatchingRefFormIDs() {
     SKD_FN(140776a80);
-    Struct_140776a80_results* results = (Struct_140776a80_results*)&this->actorsToDisplayOnTheHUDArray;  // src: GUESS (medium) BSTArray<uint32_t> at +0x9E8
-    if (results->unk00)
+    clib::BSTArray<void>* results = (clib::BSTArray<void>*)&this->actorsToDisplayOnTheHUDArray;  // src: GUESS (medium) BSTArray<uint32_t> at +0x9E8
+    if (results->data)
         this->actorsToDisplayOnTheHUDArray.size = 0;
     Struct_140776a80_table* table = (Struct_140776a80_table*)pCombatManager;  // src: GUESS (medium) global form table
     Struct_140776a80_table* tableCopy = table;  // src: GUESS (low) restored after the callee call
@@ -5454,10 +5444,10 @@ void PlayerCharacter::CollectMatchingRefFormIDs() {
                                 void* allocCtx[2];  // src: GUESS (medium) allocator functor context
                                 allocCtx[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
                                 allocCtx[1] = results;
-                                unsigned slot = BSTArrayBase_AddUninitialized((unsigned*)&results->unk10,  // src: GUESS (low)
-                                                                              allocCtx, results->unk08, 4);  // src: GUESS (medium) append slot index
+                                unsigned slot = BSTArrayBase_AddUninitialized((unsigned*)&results->size,  // src: GUESS (low)
+                                                                              allocCtx, results->capacity, 4);  // src: GUESS (medium) append slot index
                                 allocCtx[0] = BSTArrayBase_IAllocatorFunctor_vftable;
-                                ((unsigned*)results->unk00)[(size_t)slot] = *valuePtr;
+                                ((unsigned*)results->data)[(size_t)slot] = *valuePtr;
                             }
                         }
                         ++j;

@@ -24,9 +24,7 @@
 #include "xaudio27.h"
 #include "global_names.h"  // global names
 #include "array_element.h"
-
-namespace {
-}
+#include "types/_nested.h"
 
 namespace {
 // Struct_140cd95f0_BSAudioManager_GetSingleton_ca610: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -175,17 +173,6 @@ struct Struct_140cda2e0_position {
     unsigned int unk08;                 // 08
 };
 static_assert(sizeof(Struct_140cda2e0_position) == 0xC, "Struct_140cda2e0_position layout");
-}
-
-namespace {
-// Struct_140cd8e00_coneData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140cd8e00_coneData {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
-    unsigned long long unk18;           // 18
-};
-static_assert(sizeof(Struct_140cd8e00_coneData) == 0x20, "Struct_140cd8e00_coneData layout");
 }
 
 namespace {
@@ -488,17 +475,17 @@ BSXAudio2GameSound* BSXAudio2GameSound::Construct_140cd8e00(unsigned* ctorParam 
     ((Struct_140cd8e00_this*)this)->unk190 = 0;
     ((Struct_140cd8e00_this*)this)->unk198 = 0;
     // cone block at +0x1E8, pointer stored into the level vector at +0x168
-    Struct_140cd8e00_coneData* coneData /* src: GUESS (low) */ = (Struct_140cd8e00_coneData*)&this->cone;
-    coneData->unk00 = 0;
-    coneData->unk08 = 0;
-    coneData->unk10 = 0;
-    coneData->unk18 = 0;
+    clib::X3DAUDIO_CONE* coneData /* src: GUESS (low) */ = (clib::X3DAUDIO_CONE*)&this->cone;
+    (*(unsigned long long*)&coneData->InnerAngle) = 0;
+    (*(unsigned long long*)&coneData->InnerVolume) = 0;
+    (*(unsigned long long*)&coneData->InnerLPF) = 0;
+    (*(unsigned long long*)&coneData->InnerReverb) = 0;
     *(char**)&this->emitter.pCone = (char*)coneData;
-    *(unsigned int*)&coneData->unk08 = 0x3F800000;
+    *(unsigned int*)&(*(unsigned long long*)&coneData->InnerVolume) = 0x3F800000;
     ((Struct_140cd8e00_coneData_2*)coneData)->unk0C = 0x3F800000;
-    *(unsigned int*)&coneData->unk10 = 0x3F800000;
+    *(unsigned int*)&(*(unsigned long long*)&coneData->InnerLPF) = 0x3F800000;
     ((Struct_140cd8e00_coneData_2*)coneData)->unk14 = 0x3F800000;
-    *(unsigned int*)&coneData->unk18 = 0x3F800000;
+    *(unsigned int*)&(*(unsigned long long*)&coneData->InnerReverb) = 0x3F800000;
     ((Struct_140cd8e00_coneData_2*)coneData)->unk1C = 0x3F800000;
     this->emitter.InnerRadius = 69.99f;
     this->emitter.InnerRadiusAngle = 3.1415927f;

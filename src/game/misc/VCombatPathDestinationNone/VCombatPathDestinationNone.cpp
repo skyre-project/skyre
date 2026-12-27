@@ -5,6 +5,7 @@
 #include <windows.h>
 #include <intrin.h>
 #include "global_names.h"  // global names
+#include "types/_nested.h"
 
 namespace {
 // Struct_1408ce460_dstData: the fields this code uses; src: SHAPE (3 accesses, class not known)
@@ -47,16 +48,6 @@ struct Struct_1408ce460_srcElem {
 };
 static_assert(sizeof(Struct_1408ce460_srcElem) == 0xC, "Struct_1408ce460_srcElem layout");
 }
-namespace {
-// Struct_1408ce460_dstArray: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408ce460_dstArray {
-    char* unk00;                        // 00
-    unsigned int unk08;                 // 08
-    unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1408ce460_dstArray) == 0x18, "Struct_1408ce460_dstArray layout");
-}
 struct IAllocatorFunctor;
 extern "C" char* BSTArrayBase_ctor(void* a);
 extern "C" char BSTArrayBase_InitialReserve(void* /*unused*/, void* obj, unsigned int n, unsigned int a);
@@ -82,14 +73,14 @@ Struct_1408ce460* VCombatPathDestinationNone::Construct_1408ce460(Struct_1408ce4
     Struct_1408ce460_refHolder* refHolder = (Struct_1408ce460_refHolder*)*(char**)&src->unk08;  // src: GUESS (medium) refcounted object at +0x08
     if (refHolder)
         _InterlockedIncrement((volatile long*)&refHolder->unk80);
-    Struct_1408ce460_dstArray* dstArray = (Struct_1408ce460_dstArray*)&self->unk10;  // src: GUESS (medium) inline array sub-object at +0x10
+    clib::BSTArray<void>* dstArray = (clib::BSTArray<void>*)&self->unk10;  // src: GUESS (medium) inline array sub-object at +0x10
     BSTArrayHeapAllocator_ctor(dstArray);
-    BSTArrayBase_ctor(&dstArray->unk10);
+    BSTArrayBase_ctor(&dstArray->size);
     {
         Functor allocFunctor;  // src: GUESS (medium) temp functor for array reserve
         allocFunctor.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
         allocFunctor.arr = dstArray;
-        BSTArrayBase_InitialReserve(&dstArray->unk10, &allocFunctor, src->unk20, 0xC);
+        BSTArrayBase_InitialReserve(&dstArray->size, &allocFunctor, src->unk20, 0xC);
     }
     unsigned srcCount = src->unk20;  // src: GUESS (medium) element count
     if (srcCount) {
@@ -100,10 +91,10 @@ Struct_1408ce460* VCombatPathDestinationNone::Construct_1408ce460(Struct_1408ce4
                 Functor slotFunctor;  // src: GUESS (medium) per-record allocator functor
                 slotFunctor.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
                 slotFunctor.arr = dstArray;
-                unsigned slot = BSTArrayBase_AddUninitialized(&dstArray->unk10, &slotFunctor,  // src: GUESS (low)
-                                                              dstArray->unk08, 0xC);  // src: GUESS (low) allocated slot index
+                unsigned slot = BSTArrayBase_AddUninitialized(&dstArray->size, &slotFunctor,  // src: GUESS (low)
+                                                              dstArray->capacity, 0xC);  // src: GUESS (low) allocated slot index
                 if (slot != 0xFFFFFFFF) {
-                    char* dstData = dstArray->unk00;  // src: GUESS (medium) record storage
+                    char* dstData = (*(char**)&dstArray->data);  // src: GUESS (medium) record storage
                     unsigned long long index3 = (unsigned long long)slot * 3;  // src: GUESS (low) slot * 12 bytes
                     ((Struct_1408ce460_dstData*)(&((unsigned int*)dstData)[index3]))->unk00 = *(unsigned*)srcElem;
                     ((Struct_1408ce460_dstData*)(&((unsigned int*)dstData)[index3]))->unk04 = srcElem->unk04;

@@ -53,19 +53,6 @@ static_assert(sizeof(Struct_14048f1d0_ref) == 0x1B, "Struct_14048f1d0_ref layout
 }
 
 namespace {
-// Struct_14048f1d0_other: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14048f1d0_other {
-    unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
-    unsigned char _pad_14[0x40];
-    float unk54;                        // 54
-    float unk58;                        // 58
-    float unk5C;                        // 5C
-};
-static_assert(sizeof(Struct_14048f1d0_other) == 0x60, "Struct_14048f1d0_other layout");
-}
-
-namespace {
 // Struct_14048f1d0_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14048f1d0_unk00 {
     unsigned char _pad_0[0x30];
@@ -541,13 +528,13 @@ void BGSProcedureUseMagic::ProcessHigh(Struct_1404696e0* ctx /* src: GUESS (high
                         while ((char*)it < end && !it->unk08);
                         Struct_14048f1d0_ref* ref = nullptr;
                         BSPointerHandleManagerInterface_GetSmartPointer(&h, (char**)&ref);
-                        Struct_14048f1d0_other* other = (Struct_14048f1d0_other*)(ref->unk1A == 0x3E ? (char*)ref : nullptr);
-                        if (other && (char*)other != ((char*)actor) && (char*)other != tref && !((other->unk10 >> 0xB) & 1) &&
+                        Actor* other = (Actor*)(ref->unk1A == 0x3E ? (char*)ref : nullptr);
+                        if (other && (char*)other != ((char*)actor) && (char*)other != tref && !((other->formFlags >> 0xB) & 1) &&
                             !((bool (*)(char*, int))vt((char*)other)[0x4C8 / 8])((char*)other, 0)) {
                             float d[3];
-                            d[0] = other->unk54 - actor->data.location.x;
-                            d[1] = other->unk58 - actor->data.location.y;
-                            d[2] = other->unk5C - actor->data.location.z;
+                            d[0] = other->data.location.x - actor->data.location.x;
+                            d[1] = other->data.location.y - actor->data.location.y;
+                            d[2] = other->data.location.z - actor->data.location.z;
                             float sq = d[1] * d[1] + d[0] * d[0] + d[2] * d[2];
                             if (!(sq >= range)) {
                                 float ang = NiPoint3_GetZAngleFromVector(d) - ((float (*)(char*, int))vt((char*)actor)[0x520 / 8])((char*)actor, 0);

@@ -206,31 +206,6 @@ static_assert(sizeof(Struct_1403d5ef0_base) == 0x1B, "Struct_1403d5ef0_base layo
 }
 
 namespace {
-// Struct_1403d5ef0_f: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1403d5ef0_f {
-    unsigned char _pad_0[0x40];
-    void* unk40;  // 40
-    unsigned char _pad_48[0x8];
-    unsigned int unk50;  // 50
-    unsigned char _pad_54[0x4];
-    char* unk58;  // 58
-    unsigned char _pad_60[0x8];
-    void* unk68;  // 68
-    unsigned char _pad_70[0x8];
-    unsigned int unk78;  // 78
-    unsigned char _pad_7C[0x4];
-    char* unk80;  // 80
-    unsigned char _pad_88[0x8];
-    unsigned int unk90;  // 90
-    unsigned char _pad_94[0x4];
-    char* unk98;  // 98
-    unsigned char _pad_A0[0x1];
-    unsigned char unkA1[0x7];  // A1  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1403d5ef0_f) == 0xA8, "Struct_1403d5ef0_f layout");
-}
-
-namespace {
 // Struct_1403d5ef0_src: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403d5ef0_src {
     unsigned long long unk00;           // 00
@@ -334,6 +309,7 @@ extern "C" void TESDataHandler_ProcessFormBucketWithTimeBudget(char* a1, unsigne
 #include <stdint.h>
 #include "global_names.h"  // global names
 #include "types/Struct_1403daa10_DAT_14209ce50_el.h"
+#include "types/ConditionCheckParams.h"
 namespace {
 // Struct_1403d5ef0_f_b: the fields this code uses; src: SHAPE (class not known)
 struct Struct_1403d5ef0_f_b {
@@ -695,34 +671,6 @@ struct TagScope {
 extern "C" void BSPointerHandleManagerInterface_Destroy(void* p);  // 1403df5c0
 extern "C" void HandleTable_ReleaseHandle(unsigned* h);  // 1401c7bb0
 extern "C" char* DAT_1431e0778;
-namespace {
-// Struct_1403d89a0_DAT_1431e07a0: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1403d89a0_DAT_1431e07a0 {
-    unsigned char _pad_0[0x40];
-    unsigned long long unk40;           // 40
-    unsigned long long unk48;           // 48
-    unsigned int unk50;                 // 50
-    unsigned char _pad_54[0x4];
-    unsigned long long unk58;           // 58
-    unsigned int unk60;                 // 60
-    unsigned char unk64;                // 64
-    unsigned char _pad_65[0x3];
-    unsigned long long unk68;  // 68
-    unsigned char _pad_70[0x8];
-    unsigned int unk78;  // 78
-    unsigned char _pad_7C[0x4];
-    unsigned long long unk80;  // 80
-    unsigned char _pad_88[0x8];
-    unsigned int unk90;  // 90
-    unsigned char _pad_94[0x4];
-    unsigned long long unk98;           // 98
-    unsigned char unkA0;                // A0
-    unsigned char unkA1[0x2];           // A1  src: SHAPE (embedded object: address only)
-    unsigned char unkA3;                // A3
-    unsigned char _pad_A4[0x4];
-};
-static_assert(sizeof(Struct_1403d89a0_DAT_1431e07a0) == 0xA8, "Struct_1403d89a0_DAT_1431e07a0 layout");
-}
 namespace {
 // Struct_1403da250_item: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403da250_item {
@@ -1782,7 +1730,7 @@ unsigned* TESQuest::FillRefAlias(unsigned* a2, BGSRefAlias* a3, Struct_1403d7b90
         if (hit) {
             BGSLocation_FinishLoadingLocation_9bd10((char*)&hit->unk08, (char*)&((Struct_1403d5ef0_f_v*)f)->unk68[0]);
             BSTArray_QuestAliasRecord_Assign((char*)&hit->unk20, (char*)&((Struct_1403d5ef0_f_v*)f)->unk80[0]);
-            *(unsigned short*)((Struct_1403d5ef0_f*)f)->unkA1 = 0x101;
+            *(unsigned short*)&((ConditionCheckParams*)f)->unkA1 = 0x101;
             ((Struct_1403d5ef0_f_v*)f)->unkA0 = 1;
         } else {
             ((Struct_1403d5ef0_f_v*)f)->unkA3 = 1;
@@ -1794,7 +1742,7 @@ unsigned* TESQuest::FillRefAlias(unsigned* a2, BGSRefAlias* a3, Struct_1403d7b90
         char* cell = 0;
         TESWorldSpace* wi = 0;
         unsigned coords = 0x7fff7fff;
-        unsigned id = ((Struct_1403d5ef0_f*)f)->unk50;
+        unsigned id = ((ConditionCheckParams*)f)->unk50;
         if (id) {
             char* ref = 0;
             TESForm* form = TESForm_GetFormByNumericID(id);
@@ -1805,7 +1753,7 @@ unsigned* TESQuest::FillRefAlias(unsigned* a2, BGSRefAlias* a3, Struct_1403d7b90
                     ref = r;
                 }
             }
-            ((Struct_1403d5ef0_f*)f)->unk58 = ref;
+            ((ConditionCheckParams*)f)->unk58 = ref;
             if (ref) {
                 got = true;
                 ((Struct_1403d5ef0_f_v*)f)->unk64 = 0;
@@ -1818,7 +1766,7 @@ unsigned* TESQuest::FillRefAlias(unsigned* a2, BGSRefAlias* a3, Struct_1403d7b90
         }
         if (!got)
             ResetState((TESTopic*)f, (char*)a3, (char*)this);
-        ((Struct_1403d5ef0_f*)f)->unk40 = a5;
+        ((ConditionCheckParams*)f)->unk40 = a5;
         if (!((Struct_1403d5ef0_f_v*)f)->unkA2) {
             TES* tes = g_tes;
             char* ctx = f;
@@ -1872,7 +1820,7 @@ unsigned* TESQuest::FillRefAlias(unsigned* a2, BGSRefAlias* a3, Struct_1403d7b90
             ResetState((TESTopic*)f, (char*)a3, (char*)this);
             continue;
         }
-        if (((Struct_1403d5ef0_f*)f)->unk50)
+        if (((ConditionCheckParams*)f)->unk50)
             break;
         if (!((Struct_1403d5ef0_f_v*)f)->unkA2) {
             ((Struct_1403d5ef0_f_v*)f)->unkA2 = 1;
@@ -1890,7 +1838,7 @@ unsigned* TESQuest::FillRefAlias(unsigned* a2, BGSRefAlias* a3, Struct_1403d7b90
         } else {
             Dc300Args s = {f, (char*)a3, (char*)this, a5};
             TESDataHandler_ProcessFormBucketWithTimeBudget((char*)g_pTESDataHandler, 0x68, (char**)&s);
-            if (!((Struct_1403d5ef0_f*)f)->unk98)
+            if (!((ConditionCheckParams*)f)->unk98)
                 ((Struct_1403d5ef0_f_v*)f)->unkA1 = 1;
         }
     }
@@ -1924,13 +1872,13 @@ unsigned* TESQuest::FillRefAlias(unsigned* a2, BGSRefAlias* a3, Struct_1403d7b90
     if (a3->flags & 0x2000) {
         float best = *(float*)kFloat_Max;
         unsigned pick = INVALID_HANDLE;
-        for (unsigned i = 0; i < ((Struct_1403d5ef0_f*)f)->unk78; ++i) {
+        for (unsigned i = 0; i < ((ConditionCheckParams*)f)->unk78; ++i) {
             char* ref = 0;
-            BSPointerHandleManagerInterface_GetSmartPointer((unsigned int*)((Struct_1403d5ef0_f*)f)->unk68 + i, &ref);
+            BSPointerHandleManagerInterface_GetSmartPointer((unsigned int*)((ConditionCheckParams*)f)->unk68 + i, &ref);
             if (ref && ((a3->flags & 8) || !this->HasAliasWithFormID(((Struct_1403d5ef0_ref*)ref)->unk14))) {
                 float d = TESObjectREFR_GetDistanceSqFromReference(ref, (char*)g_pPlayer, false, false);
                 if (!(d >= best)) {
-                    pick = ((unsigned int*)((Struct_1403d5ef0_f*)f)->unk68)[i];
+                    pick = ((unsigned int*)((ConditionCheckParams*)f)->unk68)[i];
                     best = d;
                 }
             }
@@ -1941,14 +1889,14 @@ unsigned* TESQuest::FillRefAlias(unsigned* a2, BGSRefAlias* a3, Struct_1403d7b90
         return a2;
     }
 
-    unsigned n = ((Struct_1403d5ef0_f*)f)->unk90 + ((Struct_1403d5ef0_f*)f)->unk78;
+    unsigned n = ((ConditionCheckParams*)f)->unk90 + ((ConditionCheckParams*)f)->unk78;
     while (n) {
         if (*a2 != INVALID_HANDLE)
             break;
         unsigned idx = BSRandom_UnsignedInt(GetSharedRandomGenerator(), n);
-        unsigned hc = ((Struct_1403d5ef0_f*)f)->unk78;
+        unsigned hc = ((ConditionCheckParams*)f)->unk78;
         if (idx < hc) {
-            *a2 = ((unsigned int*)((Struct_1403d5ef0_f*)f)->unk68)[idx];
+            *a2 = ((unsigned int*)((ConditionCheckParams*)f)->unk68)[idx];
             char* ref = 0;
             BSPointerHandleManagerInterface_GetSmartPointer(a2, &ref);
             if (!(ref && ((a3->flags & 8) || !this->HasAliasWithFormID(((Struct_1403d5ef0_ref*)ref)->unk14)))) {
@@ -1959,7 +1907,7 @@ unsigned* TESQuest::FillRefAlias(unsigned* a2, BGSRefAlias* a3, Struct_1403d7b90
             ReleaseRef(ref);
         } else {
             unsigned j = idx - hc;
-            Struct_1403d5ef0_e* e = (Struct_1403d5ef0_e*)&((TESForm*)(((Struct_1403d5ef0_f*)f)->unk80))[(unsigned long long)j];
+            Struct_1403d5ef0_e* e = (Struct_1403d5ef0_e*)&((TESForm*)(((ConditionCheckParams*)f)->unk80))[(unsigned long long)j];
             if ((a3->flags & 8) || !this->HasAliasWithFormID(*(int*)e)) {
                 unsigned saved = core1_tlsAllocTag;
                 core1_tlsAllocTag = 0x67;
@@ -1978,11 +1926,11 @@ unsigned* TESQuest::FillRefAlias(unsigned* a2, BGSRefAlias* a3, Struct_1403d7b90
                 FinishTempRef(r, e->unk10, a2, &h, &cell, &out);
                 core1_tlsAllocTag = saved;
             } else {
-                unsigned size = ((Struct_1403d5ef0_f*)f)->unk90;
+                unsigned size = ((ConditionCheckParams*)f)->unk90;
                 unsigned rem = size - j - 1;
                 unsigned c = rem < 1 ? rem : 1;
-                BSTArrayBase_MoveItems((char*)&((Struct_1403d5ef0_f_v*)f)->unk90[0], ((Struct_1403d5ef0_f*)f)->unk80, j, size - c, c, 0x20);
-                --((Struct_1403d5ef0_f*)f)->unk90;
+                BSTArrayBase_MoveItems((char*)&((Struct_1403d5ef0_f_v*)f)->unk90[0], ((ConditionCheckParams*)f)->unk80, j, size - c, c, 0x20);
+                --((ConditionCheckParams*)f)->unk90;
                 --n;
             }
         }
@@ -2440,43 +2388,43 @@ void TESQuest::DestroyAliasTestCharacter() {
 void TESQuest::ClearConditionalAliasStateData() {
     SKD_FN(1403d89a0);
     ((unsigned int (*)(char* block /* src: GUESS (medium) */))ConditionCheckParams_Clear)(g_ConditionCheckParams);
-    ((Struct_1403d89a0_DAT_1431e07a0*)g_ConditionCheckParams)->unk48 = 0;
-    ((Struct_1403d89a0_DAT_1431e07a0*)g_ConditionCheckParams)->unk40 = 0;
-    ((Struct_1403d89a0_DAT_1431e07a0*)g_ConditionCheckParams)->unk50 = 0;
-    ((Struct_1403d89a0_DAT_1431e07a0*)g_ConditionCheckParams)->unk58 = 0;
-    ((Struct_1403d89a0_DAT_1431e07a0*)g_ConditionCheckParams)->unk60 = 0;
-    ((Struct_1403d89a0_DAT_1431e07a0*)g_ConditionCheckParams)->unk64 = 0;
-    *(unsigned short*)((Struct_1403d89a0_DAT_1431e07a0*)g_ConditionCheckParams)->unkA1 = 0;
-    ((Struct_1403d89a0_DAT_1431e07a0*)g_ConditionCheckParams)->unkA0 = 0;
-    ((Struct_1403d89a0_DAT_1431e07a0*)g_ConditionCheckParams)->unkA3 = 0;
-    if (((Struct_1403d89a0_DAT_1431e07a0*)g_ConditionCheckParams)->unk68) {
-        ((void (*)(void** holder /* src: GUESS (medium) */))BSTArrayHeapAllocator_Deallocate)((void**)&((Struct_1403d89a0_DAT_1431e07a0*)g_ConditionCheckParams)->unk68);
-        ((Struct_1403d89a0_DAT_1431e07a0*)g_ConditionCheckParams)->unk78 = 0;
+    ((ConditionCheckParams*)g_ConditionCheckParams)->unk48 = 0;
+    (*(unsigned long long*)&((ConditionCheckParams*)g_ConditionCheckParams)->unk40) = 0;
+    ((ConditionCheckParams*)g_ConditionCheckParams)->unk50 = 0;
+    (*(unsigned long long*)&((ConditionCheckParams*)g_ConditionCheckParams)->unk58) = 0;
+    ((ConditionCheckParams*)g_ConditionCheckParams)->unk60 = 0;
+    ((ConditionCheckParams*)g_ConditionCheckParams)->unk64 = 0;
+    *(unsigned short*)&((ConditionCheckParams*)g_ConditionCheckParams)->unkA1 = 0;
+    ((ConditionCheckParams*)g_ConditionCheckParams)->unkA0 = 0;
+    ((ConditionCheckParams*)g_ConditionCheckParams)->unkA3 = 0;
+    if ((*(unsigned long long*)&((ConditionCheckParams*)g_ConditionCheckParams)->unk68)) {
+        ((void (*)(void** holder /* src: GUESS (medium) */))BSTArrayHeapAllocator_Deallocate)((void**)&(*(unsigned long long*)&((ConditionCheckParams*)g_ConditionCheckParams)->unk68));
+        ((ConditionCheckParams*)g_ConditionCheckParams)->unk78 = 0;
     }
-    if (((Struct_1403d89a0_DAT_1431e07a0*)g_ConditionCheckParams)->unk80) {
-        ((void (*)(void** holder /* src: GUESS (medium) */))BSTArrayHeapAllocator_Deallocate)((void**)&((Struct_1403d89a0_DAT_1431e07a0*)g_ConditionCheckParams)->unk80);
-        ((Struct_1403d89a0_DAT_1431e07a0*)g_ConditionCheckParams)->unk90 = 0;
+    if ((*(unsigned long long*)&((ConditionCheckParams*)g_ConditionCheckParams)->unk80)) {
+        ((void (*)(void** holder /* src: GUESS (medium) */))BSTArrayHeapAllocator_Deallocate)((void**)&(*(unsigned long long*)&((ConditionCheckParams*)g_ConditionCheckParams)->unk80));
+        ((ConditionCheckParams*)g_ConditionCheckParams)->unk90 = 0;
     }
-    ((Struct_1403d89a0_DAT_1431e07a0*)g_ConditionCheckParams)->unk98 = 0;
+    (*(unsigned long long*)&((ConditionCheckParams*)g_ConditionCheckParams)->unk98) = 0;
     ((unsigned int (*)(char* block /* src: GUESS (medium) */))ConditionCheckParams_Clear)(g_ConditionCheckParams_2);
-    ((Struct_1403d89a0_DAT_1431e07a0*)g_ConditionCheckParams_2)->unk48 = 0;
-    ((Struct_1403d89a0_DAT_1431e07a0*)g_ConditionCheckParams_2)->unk40 = 0;
-    ((Struct_1403d89a0_DAT_1431e07a0*)g_ConditionCheckParams_2)->unk50 = 0;
-    ((Struct_1403d89a0_DAT_1431e07a0*)g_ConditionCheckParams_2)->unk58 = 0;
-    ((Struct_1403d89a0_DAT_1431e07a0*)g_ConditionCheckParams_2)->unk60 = 0;
-    ((Struct_1403d89a0_DAT_1431e07a0*)g_ConditionCheckParams_2)->unk64 = 0;
-    *(unsigned short*)((Struct_1403d89a0_DAT_1431e07a0*)g_ConditionCheckParams_2)->unkA1 = 0;
-    ((Struct_1403d89a0_DAT_1431e07a0*)g_ConditionCheckParams_2)->unkA0 = 0;
-    ((Struct_1403d89a0_DAT_1431e07a0*)g_ConditionCheckParams_2)->unkA3 = 0;
-    if (((Struct_1403d89a0_DAT_1431e07a0*)g_ConditionCheckParams_2)->unk68) {
-        ((void (*)(void** holder /* src: GUESS (medium) */))BSTArrayHeapAllocator_Deallocate)((void**)&((Struct_1403d89a0_DAT_1431e07a0*)g_ConditionCheckParams_2)->unk68);
-        ((Struct_1403d89a0_DAT_1431e07a0*)g_ConditionCheckParams_2)->unk78 = 0;
+    ((ConditionCheckParams*)g_ConditionCheckParams_2)->unk48 = 0;
+    (*(unsigned long long*)&((ConditionCheckParams*)g_ConditionCheckParams_2)->unk40) = 0;
+    ((ConditionCheckParams*)g_ConditionCheckParams_2)->unk50 = 0;
+    (*(unsigned long long*)&((ConditionCheckParams*)g_ConditionCheckParams_2)->unk58) = 0;
+    ((ConditionCheckParams*)g_ConditionCheckParams_2)->unk60 = 0;
+    ((ConditionCheckParams*)g_ConditionCheckParams_2)->unk64 = 0;
+    *(unsigned short*)&((ConditionCheckParams*)g_ConditionCheckParams_2)->unkA1 = 0;
+    ((ConditionCheckParams*)g_ConditionCheckParams_2)->unkA0 = 0;
+    ((ConditionCheckParams*)g_ConditionCheckParams_2)->unkA3 = 0;
+    if ((*(unsigned long long*)&((ConditionCheckParams*)g_ConditionCheckParams_2)->unk68)) {
+        ((void (*)(void** holder /* src: GUESS (medium) */))BSTArrayHeapAllocator_Deallocate)((void**)&(*(unsigned long long*)&((ConditionCheckParams*)g_ConditionCheckParams_2)->unk68));
+        ((ConditionCheckParams*)g_ConditionCheckParams_2)->unk78 = 0;
     }
-    if (((Struct_1403d89a0_DAT_1431e07a0*)g_ConditionCheckParams_2)->unk80) {
-        ((void (*)(void** holder /* src: GUESS (medium) */))BSTArrayHeapAllocator_Deallocate)((void**)&((Struct_1403d89a0_DAT_1431e07a0*)g_ConditionCheckParams_2)->unk80);
-        ((Struct_1403d89a0_DAT_1431e07a0*)g_ConditionCheckParams_2)->unk90 = 0;
+    if ((*(unsigned long long*)&((ConditionCheckParams*)g_ConditionCheckParams_2)->unk80)) {
+        ((void (*)(void** holder /* src: GUESS (medium) */))BSTArrayHeapAllocator_Deallocate)((void**)&(*(unsigned long long*)&((ConditionCheckParams*)g_ConditionCheckParams_2)->unk80));
+        ((ConditionCheckParams*)g_ConditionCheckParams_2)->unk90 = 0;
     }
-    ((Struct_1403d89a0_DAT_1431e07a0*)g_ConditionCheckParams_2)->unk98 = 0;
+    (*(unsigned long long*)&((ConditionCheckParams*)g_ConditionCheckParams_2)->unk98) = 0;
 }
 
 // sub_1403da250  name: TESQuest::CollectUniqueReferences  // src: GUESS (confidence: low) (loops six arrays at +0x178, dedups items into out via FindInArray and BSTArray ReserveSlot)

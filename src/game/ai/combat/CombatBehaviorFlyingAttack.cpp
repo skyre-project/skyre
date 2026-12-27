@@ -47,8 +47,6 @@ struct Struct_1408ac6e0_vt_2 {
 };
 static_assert(sizeof(Struct_1408ac6e0_vt_2) == 0x30, "Struct_1408ac6e0_vt_2 layout");
 }
-namespace {
-}
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(unsigned* handle, char** out);  // 1402676c0
 extern "C" bool Actor_ShouldAttackKillActor(char* self, char* other);  // 1406c9200
 extern "C" void* CombatTargetSelectorFixed_ctor(void* mem, void* a2, char* a3, int a4);  // 140862a40
@@ -141,17 +139,6 @@ struct Struct_1408acd10_self_2 {
 };
 static_assert(sizeof(Struct_1408acd10_self_2) == 0x8, "Struct_1408acd10_self_2 layout");
 }
-namespace {
-// Struct_1408acd10_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408acd10_self {
-    unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
-    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
-    unsigned char targetLocation[0xC];  // 18  src: SHAPE (embedded object: address only)  // src: FO4_PDB (confidence: medium) (CombatBehaviorFlyingAttack::TargetLocation)
-    float unk24;                        // 24
-};
-static_assert(sizeof(Struct_1408acd10_self) == 0x28, "Struct_1408acd10_self layout");
-}
 extern "C" void AITimer_LoadGame(void* self, BGSLoadGameBuffer* stream);  // 140736f20
 extern "C" CombatProjectileAimController* sub_140855090(BGSLoadGameBuffer* stream);
 namespace {
@@ -237,21 +224,6 @@ struct Struct_1408ac9f0_info {
     unsigned char _pad_24[0x4];
 };
 static_assert(sizeof(Struct_1408ac9f0_info) == 0x28, "Struct_1408ac9f0_info layout");
-}
-namespace {
-// Struct_1408ac9f0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408ac9f0_self {
-    Struct_1408ac9f0_p1* unk00;         // 00
-    Struct_1408ac9f0_info* unk08;       // 08
-    unsigned char _pad_10[0x8];
-    float unk18;                        // 18
-    float unk1C;                        // 1C
-    float unk20;                        // 20
-    float unk24;                        // 24
-    float unk28;                        // 28
-    unsigned char _pad_2C[0x4];
-};
-static_assert(sizeof(Struct_1408ac9f0_self) == 0x30, "Struct_1408ac9f0_self layout");
 }
 namespace {
 // Struct_1408ac9f0_target: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -408,12 +380,12 @@ void CombatBehaviorFlyingAttack::Enter() {
 // Reads three refcounted pointers from a stream into slots, then reads float block and 12 bytes.
 void CombatBehaviorFlyingAttack::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer /* name src: FO4_PDB */) {
     SKD_FN(1408acd10);
-    Struct_1408acd10_self* self = (Struct_1408acd10_self*)this;
+    CombatBehaviorFlyingAttack* self = (CombatBehaviorFlyingAttack*)this;
     // Three refcounted slots at +0x0, +0x8, +0x10, read in order from the stream.
     AssignRef((RefObj_1408acd10**)&((Struct_1408acd10_self_2*)self)->unk00, (RefObj_1408acd10*)sub_140855090(apLoadGameBuffer));
-    AssignRef((RefObj_1408acd10**)&self->unk08, (RefObj_1408acd10*)sub_140855090(apLoadGameBuffer));
-    AssignRef((RefObj_1408acd10**)&self->unk10, (RefObj_1408acd10*)sub_140855090(apLoadGameBuffer));
-    AITimer_LoadGame(&self->unk24, apLoadGameBuffer);
+    AssignRef((RefObj_1408acd10**)&self->targetSelector, (RefObj_1408acd10*)sub_140855090(apLoadGameBuffer));
+    AssignRef((RefObj_1408acd10**)&self->disableActionController, (RefObj_1408acd10*)sub_140855090(apLoadGameBuffer));
+    AITimer_LoadGame(&self->checkTargetTimerStartTime, apLoadGameBuffer);
     apLoadGameBuffer->LoadDataEndian(&self->targetLocation, 0xC);  // BGSLoadGameBuffer::LoadDataEndian
 }
 
@@ -423,18 +395,18 @@ void CombatBehaviorFlyingAttack::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer /*
 // without a path it ends once the dragon's flight action is done.
 void CombatBehaviorFlyingAttack::Update() {
     SKD_FN(1408ac9f0);
-    Struct_1408ac9f0_self* self = (Struct_1408ac9f0_self*)this;
-    char* p0 = (char*)self->unk00;
+    CombatBehaviorFlyingAttack* self = (CombatBehaviorFlyingAttack*)this;
+    char* p0 = (char*)self->path;
     if (p0) {
         CombatPath_Update(p0);
-        Struct_1408ac9f0_p1* p1 = self->unk00;
+        Struct_1408ac9f0_p1* p1 = (*(Struct_1408ac9f0_p1**)&self->path);
         int state = p1->unk14;
         if (state == 5) {
             char* mgr = tls_6a0;
             CombatBehaviorThread_SetStatus(mgr, (char*)1);
             CombatBehaviorThread_Ascend(mgr);
         } else if ((unsigned)(state - 1) <= 2) {
-            if (AITimer_fTimer - self->unk24 > self->unk28) {
+            if (AITimer_fTimer - self->checkTargetTimerStartTime > (*(float*)&self->checkTargetTimerTargetTime)) {
                 Struct_1408ac9f0_mgr* mgr = (Struct_1408ac9f0_mgr*)tls_6a0;
                 Struct_1408ac9f0_sub* sub = (Struct_1408ac9f0_sub*)((Struct_1408ac9f0_unk158*)mgr->unk158)->unk20;
                 RefKey key;
@@ -447,24 +419,24 @@ void CombatBehaviorFlyingAttack::Update() {
                 }
                 ResolvedRef ref(key);
                 Struct_1408ac9f0_target* target = (Struct_1408ac9f0_target*)ref.raw;
-                Struct_1408ac9f0_info* info = self->unk08;
+                Struct_1408ac9f0_info* info = (*(Struct_1408ac9f0_info**)&self->targetSelector);
                 unsigned char flags = info->unk20 >> 1;
                 if ((~flags & 1) == 0) {
                     CombatBehaviorThread_Ascend((char*)mgr);
                 } else {
                     float thresh = fCombatFlyingAttackTargetDistanceThreshold;
-                    float dz = target->unk5C - self->unk20;
-                    float dy = target->unk58 - self->unk1C;
-                    float dx = target->unk54 - self->unk18;
+                    float dz = target->unk5C - (*(float*)&self->targetLocationZ);
+                    float dy = target->unk58 - (*(float*)&self->targetLocationY);
+                    float dx = target->unk54 - (*(float*)&self->targetLocation);
                     if (dx * dx + dy * dy + dz * dz > thresh * thresh) {
                         CombatBehaviorThread_Ascend((char*)mgr);
                     }
                 }
-                self->unk24 = AITimer_fTimer;
-                *(unsigned int*)&self->unk28 = 0x3F000000u;
+                self->checkTargetTimerStartTime = AITimer_fTimer;
+                *(unsigned int*)&(*(float*)&self->checkTargetTimerTargetTime) = 0x3F000000u;
             }
         } else if (p1) {
-            self->unk00 = nullptr;
+            (*(Struct_1408ac9f0_p1**)&self->path) = nullptr;
             if (p1) {
                 if (_InterlockedExchangeAdd((volatile long*)((Struct_1408ac9f0_p1_2*)p1)->unk08, -1) == 1) {
                     ((NiRefObject*)p1)->DeleteThis();

@@ -24,22 +24,6 @@ struct Pathing;
 struct PlayerCharacter;
 // Opaque_140792650_trav__p: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140792650_trav__p;
-namespace {
-// Struct_140792650_reqBase: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140792650_reqBase {
-    unsigned char _pad_0[0x58];
-    unsigned char unk58[0x2B];          // 58  src: SHAPE (embedded object: address only)
-    char unk83;                         // 83
-    unsigned char _pad_84[0x36];
-    unsigned short unkBA;  // BA
-    unsigned char _pad_BC[0x4];
-    float unkC0;                        // C0
-    float unkC4;                        // C4
-    unsigned char _pad_C8[0x8];
-    unsigned int unkD0;  // D0
-    unsigned char _pad_D4[0x4];
-};
-}
 extern "C" Pathing* DAT_1431df208;
 extern "C" PlayerCharacter* DAT_143230778;
 extern "C" unsigned DAT_143230774;
@@ -175,10 +159,10 @@ void ActorMover::BuildRequest(Actor* self, char** req /* src: GUESS (medium) */,
         PosGuard g(posTmp);
         BSPathingLocation_assign((char*)&((BSPathingRequest*)(*req))->start.location.location.x, startPos);
     }
-    Struct_140792650_reqBase* reqBase = (Struct_140792650_reqBase*)*req;  // src: GUESS (medium)
-    char keepFlag = reqBase->unk83;  // src: GUESS (high)
-    BSPathingLocation_assign(&reqBase->unk58, dest);
-    reqBase->unk83 = keepFlag;
+    BSPathingRequest* reqBase = (BSPathingRequest*)*req;  // src: GUESS (medium)
+    char keepFlag = (*(char*)&reqBase->goal.location.clientData);  // src: GUESS (high)
+    BSPathingLocation_assign(&reqBase->goal.location.location.x, dest);
+    (*(char*)&reqBase->goal.location.clientData) = keepFlag;
     if (tolerance > 0.0f) {
         ((BSPathingRequest*)(*req))->goal.goalRadius = tolerance;
     } else {
@@ -223,9 +207,9 @@ void ActorMover::BuildRequest(Actor* self, char** req /* src: GUESS (medium) */,
         radius = Actor_GetActorWidthOrRefDiameter(self) * 0.5f;
     else
         radius = self->GetFlightRadius();
-    Struct_140792650_reqBase* reqRad = (Struct_140792650_reqBase*)*req;  // src: GUESS (low)
-    reqRad->unkC0 = radius;
-    reqRad->unkC4 = Actor_GetHeight(self);
+    BSPathingRequest* reqRad = (BSPathingRequest*)*req;  // src: GUESS (low)
+    reqRad->actorAttributes.radius = radius;
+    reqRad->actorAttributes.height = Actor_GetHeight(self);
     unsigned formId;  // src: GUESS (medium)
     ((Actor*)self)->GetActorHandle(&formId);
     bool isPlayer = g_pPlayer->IsActorFollowingPlayer(self);  // src: GUESS (high)
@@ -243,24 +227,24 @@ void ActorMover::BuildRequest(Actor* self, char** req /* src: GUESS (medium) */,
     }
     unsigned noSwimBit = ~(self->race->data.flags >> 20) & 1;  // src: GUESS (low)
     ((BSPathingRequest*)(*req))->actorAttributes.data = (noSwimBit * 4 + 8) | (((BSPathingRequest*)(*req))->actorAttributes.data & 0xfffffff3);
-    Struct_140792650_reqBase* reqFlags = (Struct_140792650_reqBase*)*req;  // src: GUESS (low)
+    BSPathingRequest* reqFlags = (BSPathingRequest*)*req;  // src: GUESS (low)
     if (sub_140673b20(self))
-        reqFlags->unkD0 |= 0x10;
+        reqFlags->actorAttributes.data |= 0x10;
     else
-        reqFlags->unkD0 &= 0xffffffef;
-    reqFlags = (Struct_140792650_reqBase*)*req;
+        reqFlags->actorAttributes.data &= 0xffffffef;
+    reqFlags = (BSPathingRequest*)*req;
     if (Actor_IsAllowedToSwim(self))
-        reqFlags->unkD0 |= 0x20;
+        reqFlags->actorAttributes.data |= 0x20;
     else
-        reqFlags->unkD0 &= 0xffffffdf;
-    reqFlags = (Struct_140792650_reqBase*)*req;
+        reqFlags->actorAttributes.data &= 0xffffffdf;
+    reqFlags = (BSPathingRequest*)*req;
     if (Actor_DoesFly(self))
-        reqFlags->unkD0 |= 0x40;
+        reqFlags->actorAttributes.data |= 0x40;
     else
-        reqFlags->unkD0 &= 0xffffffbf;
-    reqFlags = (Struct_140792650_reqBase*)*req;
+        reqFlags->actorAttributes.data &= 0xffffffbf;
+    reqFlags = (BSPathingRequest*)*req;
     if (sub_140673b90(self))
-        reqFlags->unkBA |= 0x20;
+        reqFlags->searchParameters.flags |= 0x20;
     else
-        reqFlags->unkBA &= 0xffdf;
+        reqFlags->searchParameters.flags &= 0xffdf;
 }

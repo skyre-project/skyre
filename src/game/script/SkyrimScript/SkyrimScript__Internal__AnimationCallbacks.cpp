@@ -142,17 +142,6 @@ struct Struct_1409aeb20_cur {
 };
 static_assert(sizeof(Struct_1409aeb20_cur) == 0x18, "Struct_1409aeb20_cur layout");
 }
-namespace {
-// Struct_1409aeb20_obj: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1409aeb20_obj {
-    unsigned char _pad_0[0x38];
-    unsigned int unk38;  // 38
-    unsigned char _pad_3C[0x10];
-    unsigned int unk4C;                 // 4C
-    unsigned int unk50;                 // 50
-};
-static_assert(sizeof(Struct_1409aeb20_obj) == 0x54, "Struct_1409aeb20_obj layout");
-}
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" FixedStrings* FixedStrings_GetSingleton(void);
 extern "C" unsigned int SkyrimScript_Internal_CallbackList_ReceivedEvent(void* a1);
@@ -523,8 +512,8 @@ void SkyrimScript__Internal__AnimationCallbacks::ReceivedEvent(BSAnimationGraphE
         RefObj* obj = ptr.p;
         if (ok && obj) {
             SkyrimScript_Internal_CallbackList_ReceivedEvent(obj);
-            if (((Struct_1409aeb20_obj*)obj)->unk38 == 0) {
-                if (((Struct_1409aeb20_obj*)obj)->unk4C == ((Struct_1409aeb20_obj*)obj)->unk50) {
+            if (((SkyrimScript__Internal__CallbackList*)obj)->pendingLatentReturns.size == 0) {
+                if (((SkyrimScript__Internal__CallbackList*)obj)->registeredHandles.capacity == ((SkyrimScript__Internal__CallbackList*)obj)->registeredHandles.free) {
                     TagScope_1409aeb20 tag(0x14);
                     BSTHashMap_erase(map, a2);
                 }

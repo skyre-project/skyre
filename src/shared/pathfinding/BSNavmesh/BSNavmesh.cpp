@@ -307,18 +307,6 @@ static_assert(sizeof(Struct_1411e75a0_entry) == 0x1C, "Struct_1411e75a0_entry la
 }
 
 namespace {
-// Struct_1411df610_indexArray: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1411df610_indexArray {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
-    unsigned char _pad_C[0x4];
-    unsigned int unk10;  // 10
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_1411df610_indexArray) == 0x18, "Struct_1411df610_indexArray layout");
-}
-
-namespace {
 // Struct_1411dfcf0_oldRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411dfcf0_oldRef {
     char* unk00;                        // 00
@@ -884,16 +872,6 @@ struct ScrapArr_1411e75a0 {
 };
 }
 extern "C" char sub_1411e7a20(void* a1, void* a2);
-namespace {
-// Struct_1411df2c0_recordArray: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1411df2c0_recordArray {
-    char* unk00;                        // 00
-    unsigned int unk08;                 // 08
-    unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1411df2c0_recordArray) == 0x18, "Struct_1411df2c0_recordArray layout");
-}
 // Opaque_1411df2c0_data: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1411df2c0_data;
 struct IAllocatorFunctor_1411df2c0;
@@ -1020,18 +998,18 @@ void BSNavmesh::DeleteExtraEdgeInfo(unsigned short removeIdx /* src: GUESS (medi
 // any of the 0xFBE0000 bits set, append the entry index (u16) to the BSTArray<u16> at this+0x88.
 void BSNavmesh::RebuildFilteredIndexList() {
     SKD_FN(1411df610);
-    Struct_1411df610_indexArray* indexArray = (Struct_1411df610_indexArray*)&this->coverArray;  // src: GUESS (medium) BSTArray<u16> at +0x88
+    clib::BSTArray<void>* indexArray = (clib::BSTArray<void>*)&this->coverArray;  // src: GUESS (medium) BSTArray<u16> at +0x88
     unsigned index = 0;  // src: GUESS (medium) entry index, u16 when used
-    if (indexArray->unk00)
-        indexArray->unk10 = 0;  // src: GUESS (medium) reset array count when heap is set
+    if (indexArray->data)
+        indexArray->size = 0;  // src: GUESS (medium) reset array count when heap is set
     unsigned count = this->triangles.size;  // src: GUESS (medium) entry count
     if (count) {
         do {
             int flags = ((Struct_1411df610_data_el*)this->triangles.data)[(unsigned short)index].unk0C;  // src: GUESS (medium) entry flag word
             if ((flags & 0x20) == 0 && (flags & 0xFBE0000) != 0) {
                 AllocFunctor allocator(((char*)indexArray));  // src: GUESS (medium) grow functor for the array
-                unsigned newIndex = BSTArrayBase_AddUninitialized(&indexArray->unk10, &allocator, indexArray->unk08, 2u);  // src: GUESS (low) slot returned by grow
-                ((unsigned short*)indexArray->unk00)[(unsigned long long)newIndex] = index;
+                unsigned newIndex = BSTArrayBase_AddUninitialized(&indexArray->size, &allocator, indexArray->capacity, 2u);  // src: GUESS (low) slot returned by grow
+                ((unsigned short*)indexArray->data)[(unsigned long long)newIndex] = index;
             }
             ++index;
         } while (index < count);
@@ -2269,13 +2247,13 @@ unsigned BSNavmesh::AppendRecord(unsigned* record /* src: GUESS (medium) */) {
     SKD_FN(1411df2c0);
     unsigned saved = core1_tlsAllocTag;  // src: GUESS (high) (previous allocation tag, restored on exit)
     core1_tlsAllocTag = 0x4c;
-    Struct_1411df2c0_recordArray* recordArray = (Struct_1411df2c0_recordArray*)&this->vertices;  // src: GUESS (medium) (BSTArray at +0x10)
+    clib::BSTArray<void>* recordArray = (clib::BSTArray<void>*)&this->vertices;  // src: GUESS (medium) (BSTArray at +0x10)
     void* allocFunctor[4];  // src: GUESS (medium) (inline heap functor: vtbl, array ptr)
     allocFunctor[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     allocFunctor[1] = recordArray;
-    unsigned idx = BSTArrayBase_AddUninitialized((unsigned*)&recordArray->unk10, allocFunctor, recordArray->unk08, 0xc);  // src: GUESS (medium) (slot index from grow/append call)
+    unsigned idx = BSTArrayBase_AddUninitialized((unsigned*)&recordArray->size, allocFunctor, recordArray->capacity, 0xc);  // src: GUESS (medium) (slot index from grow/append call)
     if (idx != 0xFFFFFFFFu) {
-        Opaque_1411df2c0_data* data = (Opaque_1411df2c0_data*)recordArray->unk00;  // src: GUESS (medium) (array data pointer)
+        Opaque_1411df2c0_data* data = (Opaque_1411df2c0_data*)recordArray->data;  // src: GUESS (medium) (array data pointer)
         unsigned long long off = 3ull * idx;  // src: GUESS (medium) (dword offset of the 3-dword slot)
         ((unsigned*)data)[off] = record[0];
         ((unsigned*)data)[off + 1] = record[1];

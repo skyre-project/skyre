@@ -18,6 +18,7 @@
 #include "types/BGSStoryTeller.h"
 #include "types/Struct_1403ba390.h"
 #include "global_names.h"  // global names
+#include "types/_nested.h"
 
 namespace {
 // Struct_140537440_entry_2: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -55,18 +56,6 @@ struct Struct_140537440_entry2 {
     void* unk08;  // 08
 };
 static_assert(sizeof(Struct_140537440_entry2) == 0x10, "Struct_140537440_entry2 layout");
-}
-
-namespace {
-// Struct_1405371c0_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1405371c0_arr {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
-    unsigned char _pad_C[0x4];
-    unsigned int unk10;  // 10
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_1405371c0_arr) == 0x18, "Struct_1405371c0_arr layout");
 }
 
 namespace {
@@ -587,10 +576,10 @@ unsigned BGSStoryManagerQuestFinder::VisitQuest(TESQuest* a2) {
             ((BGSStoryManager*)BGSStoryEventManager_pInstance)->AddLogEntry(10, (int*)self->event, a2, (long long)self->lastQuestParent, 0, 0.0f, 0.0f);
         } else {
             ((BGSStoryManager*)BGSStoryEventManager_pInstance)->AddLogEntry(11, (int*)self->event, a2, (long long)self->lastQuestParent, 0, 0.0f, 0.0f);
-            Struct_1405371c0_arr* arr = (Struct_1405371c0_arr*)&this->cursorAncestry;  // src: GUESS (medium)
-            if (arr->unk00) {
+            clib::BSTArray<void>* arr = (clib::BSTArray<void>*)&this->cursorAncestry;  // src: GUESS (medium)
+            if (arr->data) {
                 BSTArrayHeapAllocator_Deallocate((void**)arr);
-                arr->unk10 = 0;
+                arr->size = 0;
             }
             self->currentCursorDepth = -1;
             if ((long long)a2 == TESQuest_pCurrPartialQuest) {
@@ -598,10 +587,10 @@ unsigned BGSStoryManagerQuestFinder::VisitQuest(TESQuest* a2) {
                 unsigned idx;  // src: GUESS (medium)
                 {
                     HeapFunctor fn(((char*)arr));
-                    idx = BSTArrayBase_AddUninitialized(&arr->unk10, &fn, arr->unk08, 8);
+                    idx = BSTArrayBase_AddUninitialized(&arr->size, &fn, arr->capacity, 8);
                 }
                 if (idx != 0xFFFFFFFFu) {
-                    ((long long*)(arr->unk00))[idx] = (long long)a2;
+                    ((long long*)(arr->data))[idx] = (long long)a2;
                 }
             }
             for (BGSStoryManagerQuestNode* cur = self->lastQuestParent; cur; cur = (BGSStoryManagerQuestNode*)cur->parent) {  // src: GUESS (medium)
@@ -611,10 +600,10 @@ unsigned BGSStoryManagerQuestFinder::VisitQuest(TESQuest* a2) {
                 unsigned idx;  // src: GUESS (medium)
                 {
                     HeapFunctor fn(((char*)arr));
-                    idx = BSTArrayBase_AddUninitialized(&arr->unk10, &fn, arr->unk08, 8);
+                    idx = BSTArrayBase_AddUninitialized(&arr->size, &fn, arr->capacity, 8);
                 }
                 if (idx != 0xFFFFFFFFu) {
-                    ((char**)(arr->unk00))[idx] = (char*)cur;
+                    ((char**)(arr->data))[idx] = (char*)cur;
                 }
             }
             result = 1;

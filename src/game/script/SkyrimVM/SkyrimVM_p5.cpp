@@ -1206,16 +1206,6 @@ __forceinline void ReleaseSpin(volatile long* lockWord /* src: GUESS (medium) */
     }
 }
 }
-namespace {
-// Struct_1409e6610_itemArray: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1409e6610_itemArray {
-    unsigned long long unk00;           // 00
-    unsigned int unk08;                 // 08
-    unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1409e6610_itemArray) == 0x18, "Struct_1409e6610_itemArray layout");
-}
 struct IAllocatorFunctor;
 extern "C" bool SkyrimScript_ReadFormIDFromSave(BSMemStorage* a1, int* a2);  // 1409cfa00
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
@@ -2536,14 +2526,14 @@ bool SkyrimVM::Load(BSScript__IHandleReaderWriter* reader /* src: GUESS (low) */
             SmartPtr_1409e6610 itemRef(new RefItem(key, fieldB, fieldC, flagA));  // src: GUESS (low)
             itemRef.p->f1c = flagB;
 
-            Struct_1409e6610_itemArray* itemArray = (Struct_1409e6610_itemArray*)&this->queuedLOSEventChecks;  // src: GUESS (medium)
+            clib::BSTArray<void>* itemArray = (clib::BSTArray<void>*)&this->queuedLOSEventChecks;  // src: GUESS (medium)
             unsigned int slot;  // src: GUESS (low)
             {
                 IAllocatorFunctor allocFunctor(((char*)itemArray));  // src: GUESS (medium)
-                slot = BSTArrayBase_AddUninitialized((unsigned*)&itemArray->unk10, &allocFunctor, itemArray->unk08, 8);
+                slot = BSTArrayBase_AddUninitialized((unsigned*)&itemArray->size, &allocFunctor, itemArray->capacity, 8);
             }
             if (slot != 0xFFFFFFFFu) {
-                ((RefItem**)(itemArray->unk00))[slot] = itemRef.p;
+                ((RefItem**)((*(unsigned long long*)&itemArray->data)))[slot] = itemRef.p;
                 _InterlockedIncrement(&itemRef.p->refCount);
             }
             (*(void(__fastcall**)(void*, uint64_t))(*(uint64_t*)subObj + 0x48))(subObj, key);

@@ -11,17 +11,6 @@
 #include "types/NiCloningProcess.h"
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_140f19ea0_clone: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140f19ea0_clone {
-    unsigned char _pad_0[0x18];
-    int unk18;                          // 18
-    int unk1C;                          // 1C
-    int unk20;                          // 20
-    int unk24;                          // 24
-};
-static_assert(sizeof(Struct_140f19ea0_clone) == 0x28, "Struct_140f19ea0_clone layout");
-}
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void NiExtraData_CopyMembers(char* src, char* dst, NiCloningProcess* aw3);  // 140ef9840
 extern "C" void* NiExtraData_ctor_f9a70(void** self);  // 140ef9a70
@@ -87,12 +76,12 @@ NiObject* NiVectorExtraData::CreateClone(void* cloning__p /* src: GUESS (medium)
     SKD_FN(140f19ea0);
     NiCloningProcess* cloning = (NiCloningProcess*)cloning__p;
     TagScope scope(0x3E);  // src: GUESS (low)
-    Struct_140f19ea0_clone* clone = (Struct_140f19ea0_clone*)new NiVectorExtraData_140f19ea0();  // src: GUESS (medium)
+    NiVectorExtraData* clone = (NiVectorExtraData*)new NiVectorExtraData_140f19ea0();  // src: GUESS (medium)
     NiExtraData_CopyMembers((char*)this, (char*)clone, cloning);  // src: GUESS (low)
-    clone->unk18 = this->vectorX;
-    clone->unk1C = *(uint32_t*)&this->vectorY;
-    clone->unk20 = this->vectorZ;
-    clone->unk24 = this->vectorW;
+    (*(int*)&clone->vectorX) = this->vectorX;
+    (*(int*)&clone->vectorY) = *(uint32_t*)&this->vectorY;
+    (*(int*)&clone->vectorZ) = this->vectorZ;
+    (*(int*)&clone->vectorW) = this->vectorW;
     return (NiObject*)(clone);  // src: GUESS (low)
 }
 
