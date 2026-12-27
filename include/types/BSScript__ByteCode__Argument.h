@@ -17,7 +17,7 @@ struct BSScript__ByteCode__Argument {
     static SKD_METHOD unsigned* CreateStringLiteral(unsigned* value /* src: GUESS (medium) */, void* str /* src: GUESS (medium) */); // sub_1414a22b0
     static SKD_METHOD unsigned long long ReadBitStream(unsigned* token /* src: GUESS (medium) */, long long* stream /* src: GUESS (medium) */, unsigned width6 /* src: GUESS (low) */, unsigned width7 /* src: GUESS (low) */); // sub_1414a23a0
     static SKD_METHOD unsigned __int64 WriteBitStream(void* buffer__p, int* tagged /* src: GUESS (medium) */, unsigned int bits6 /* src: GUESS (low) */, unsigned int bits7 /* src: GUESS (low) */); // sub_1414a25e0
-    static SKD_METHOD __int64 ReleaseBitStream(void* stream__p, unsigned int skipA /* src: GUESS (low) */, unsigned int skipB /* src: GUESS (low) */); // sub_1414a2730
+    static SKD_METHOD void ReleaseBitStream(void* stream__p, unsigned int skipA /* src: GUESS (low) */, unsigned int skipB /* src: GUESS (low) */); // sub_1414a2730
     static SKD_METHOD void SkipBitStream(__int64* stream /* src: GUESS (medium) */, unsigned int fixedWidth /* src: GUESS (low) */, unsigned int altWidth /* src: GUESS (low) */); // sub_1414a28c0
     SKD_METHOD unsigned GetBitStreamSize(int width6 /* src: GUESS (medium) */, int width7 /* src: GUESS (medium) */); // sub_1414a29f0
     SKD_METHOD bool WriteToStorage(Struct_1414ab550* ctx /* src: GUESS (low) */, void* stream__p); // sub_1414a2b60

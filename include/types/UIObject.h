@@ -7,5 +7,5 @@
 #include "skd.h"
 
 struct UIObject {
-    SKD_METHOD unsigned int HitTest(const float* pt, void* out__p); // sub_141620110
+    SKD_METHOD bool HitTest(const float* pt, void* out__p); // sub_141620110
 };

@@ -10,14 +10,18 @@ extern "C" char DAT_141843150[];
 extern "C" char DAT_14184089c[];
 extern "C" char DAT_141840898[];
 
+namespace {
+struct SsaoBlurToggle {
+    unsigned char _pad_0[0x50];
+    bool enabled;  // 50
+};
+}
+
 // Toggles the SSAO debug flag at obj+0x50 and prints its new ON/OFF state.
-extern "C" char sub_14037da30() {
-    const char* stateText;  // src: GUESS (medium) (holds the ON/OFF string printed after the toggle)
-    stateText = str_ON;
-    *(char*)(((char*)ImageSpaceManager_pInstance->BSImagespaceShaderISSAOBlurH) + 0x50) =
-        (*(char*)(((char*)ImageSpaceManager_pInstance->BSImagespaceShaderISSAOBlurH) + 0x50) == 0);
-    if (*(char*)(((char*)ImageSpaceManager_pInstance->BSImagespaceShaderISSAOBlurH) + 0x50))
-        stateText = str_OFF;
-    ConsoleLog_PrintLine(g_pConsoleLog, str_ScalableAmbientObscuranceIsNowS, stateText);
-    return 1;
+// body: MUDCRAB (leaves/GlobalToggleHandler.cpp)
+extern "C" bool sub_14037da30() {
+    ((SsaoBlurToggle*)ImageSpaceManager_pInstance->BSImagespaceShaderISSAOBlurH)->enabled = !((SsaoBlurToggle*)ImageSpaceManager_pInstance->BSImagespaceShaderISSAOBlurH)->enabled;
+    ConsoleLog_PrintLine(g_pConsoleLog, str_ScalableAmbientObscuranceIsNowS,
+        ((SsaoBlurToggle*)ImageSpaceManager_pInstance->BSImagespaceShaderISSAOBlurH)->enabled ? str_ON : str_OFF);
+    return true;
 }

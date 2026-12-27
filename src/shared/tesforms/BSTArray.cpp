@@ -14,9 +14,9 @@
 #include <stdint.h>
 #include "field_vcall_ref_lock_dyn_cast.h"
 #include "global_names.h"  // global names
-extern "C" void BSTArrayHeapAllocator_Deallocate(void*);
-extern "C" void BSTArrayHeapAllocator_dtor(void*);
-extern "C" void BSTArrayBase_dtor_e0ca0(void*);
+extern "C" void BSTArrayHeapAllocator_Deallocate(void*) throw(...);
+extern "C" void BSTArrayHeapAllocator_dtor(void*) noexcept;
+extern "C" void BSTArrayBase_dtor_e0ca0(void*) throw(...);
 // 140ce0ca0
 namespace {
 struct Base {
@@ -78,7 +78,7 @@ struct Struct_140540f60_record {
 static_assert(sizeof(Struct_140540f60_record) == 0x28, "Struct_140540f60_record layout");
 }
 #define EHCALL(x) try { x; } catch (...) { throw; }
-extern "C" void FreeBlockAndNull(void* pp);
+extern "C" void FreeBlockAndNull(void* pp) throw(...);
 struct BSSaveDataSystemUtility__Entry;
 extern "C" char BSTArrayBase_InitialReserve(void* /*unused*/, void* obj, unsigned int n, unsigned int a);
 extern "C" BSSaveDataSystemUtility__Entry* BSSaveDataSystemUtility_Entry_ctor(BSSaveDataSystemUtility__Entry* a);
@@ -92,7 +92,7 @@ struct AllocFn {
     ~AllocFn() { vt = BSTArrayBase_IAllocatorFunctor_vftable; }
 };
 }
-extern "C" void BSFixedString_Release(void* str);
+extern "C" void BSFixedString_Release(void* str) throw(...);
 // 140eb1100
 typedef void (*fn_p1)(void*);
 typedef long long (*fn_ret)(void*);
@@ -122,9 +122,9 @@ struct Hold {
 }
 // Opaque_140a74470_self: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140a74470_self;
-extern "C" void BSTArray_BSFixedString_dtor(void* self);
-extern "C" void FreeBlockAndNull_Member08(void* a);
-extern "C" void BSPlatform_ContentId_dtor(void* self);
+extern "C" void BSTArray_BSFixedString_dtor(void* self) throw(...);
+extern "C" void FreeBlockAndNull_Member08(void* a) throw(...);
+extern "C" void BSPlatform_ContentId_dtor(void* self) throw(...);
 // 14125ad10
 namespace {
 
@@ -160,17 +160,17 @@ struct Elem {
 struct AllocBase {
     void* data;
     uint64_t cap;
-    __forceinline ~AllocBase() { ((void (*)())BSTArrayHeapAllocator_dtor)(); }
+    __forceinline ~AllocBase() { BSTArrayHeapAllocator_dtor(this); }
 };
 
 struct SizeBase {
     uint32_t size;
     uint32_t pad;
-    __forceinline ~SizeBase() { ((void (*)())BSTArrayBase_dtor_e0ca0)(); }
+    __forceinline ~SizeBase() { BSTArrayBase_dtor_e0ca0(this); }
 };
 
 struct Array : AllocBase, SizeBase {
-    __forceinline ~Array() {
+    __forceinline ~Array() throw(...) {
         Elem* p = (Elem*)data;
         if (p) {
             uint32_t n = size;
@@ -192,7 +192,7 @@ struct Array : AllocBase, SizeBase {
 namespace {
 struct ScrapArray;
 }
-extern "C" void BSScrapArrayAllocator_Deallocate(void* arr);
+extern "C" void BSScrapArrayAllocator_Deallocate(void* arr) throw(...);
 // 140eb1100
 namespace {
 struct Base_140bd7bf0 {
@@ -538,63 +538,99 @@ void BSTArray::Destruct_1407676d0() {
   BSTArrayHeapAllocator_dtor(self);
 }
 
+namespace {
+struct Block14093b810 {
+    void* block;
+    unsigned long long unk08;
+    ~Block14093b810() { FreeBlockAndNull(&block); }
+};
+struct Element14093b810 {
+    Block14093b810 first;
+    Block14093b810 second;
+};
+struct ArrayBuffer14093b810 {
+    void* data;
+    unsigned int capacity;
+    unsigned int unk0C;
+    ~ArrayBuffer14093b810()  { BSTArrayHeapAllocator_dtor(this); }
+};
+struct ArrayCount14093b810 {
+    unsigned int size;
+    ~ArrayCount14093b810()  { BSTArrayBase_dtor_e0ca0(this); }
+};
+struct Array14093b810 : ArrayBuffer14093b810, ArrayCount14093b810 {
+    ~Array14093b810() throw(...) {
+        if (data) {
+            const unsigned int count = size;
+            Element14093b810* element = (Element14093b810*)data;
+            for (unsigned int i = 0; i < count; ++i) {
+                element->~Element14093b810();
+                ++element;
+            }
+            BSTArrayHeapAllocator_Deallocate(this);
+            size = 0;
+        }
+    }
+};
+}
+
 // sub_14093b810  name: BSTArray::~BSTArray  // src: GUESS (confidence: high) (destroys the items of 0x20 bytes, sets the size to 0 and frees the block)
 // sub_14093b810: clear array of 0x20-byte records at self->[0] (count at +0x10), release holder, tail-call sub_140ce0f30
-long long BSTArray::Destruct_14093b810() {
+// body: MUDCRAB (bscore/PairArray_58eb10.cpp)
+void BSTArray::Destruct_14093b810() noexcept {
     SKD_FN(14093b810);
-    clib::BSTArray<void>* self = (clib::BSTArray<void>*)this;
-  void** records = (void**)self->data;  // src: GUESS (medium)
-  unsigned* countPtr = (unsigned*)&self->size;  // src: GUESS (medium)
-  if (records) {
-    if (*countPtr) {
-      unsigned long long remaining = *countPtr;  // src: GUESS (high)
-      do {
-        // each 0x20-byte record holds two pointers to release (at +0x0 and +0x10)
-        FreeBlockAndNull(records + 2);
-        FreeBlockAndNull(records);
-        records += 4;
-        --remaining;
-      } while (remaining);
+    ((Array14093b810*)this)->~Array14093b810();
+}
+
+namespace {
+struct Element1409cac50 {
+    unsigned char unk00[0x10];
+    Struct_1409cac50_refObj* ref;
+    // drop the refcount; on last release, call the object's slot-0 destructor
+    ~Element1409cac50() {
+        Struct_1409cac50_refObj* p = ref;
+        if (p && _InterlockedExchangeAdd((volatile long*)&p->unk08, -1) == 1)
+            ((PolymorphicObject*)p)->DeletingDtor(1);
     }
-    // release the array buffer, then reset the count
-    BSTArrayHeapAllocator_Deallocate(self);
-    *countPtr = 0;
-  }
-  BSTArrayBase_dtor_e0ca0(countPtr);
-  return ((long long (*)(void*))BSTArrayHeapAllocator_dtor)(self);
+};
+struct ArrayBuffer1409cac50 {
+    void* data;
+    unsigned int capacity;
+    unsigned int unk0C;
+    ~ArrayBuffer1409cac50() { BSTArrayHeapAllocator_dtor(this); }
+};
+struct ArrayCount1409cac50 {
+    unsigned int size;
+    ~ArrayCount1409cac50() { BSTArrayBase_dtor_e0ca0(this); }
+};
+struct Array1409cac50 : ArrayBuffer1409cac50, ArrayCount1409cac50 {
+    ~Array1409cac50() throw(...) {
+        if (data) {
+            const unsigned int count = size;
+            Element1409cac50* element = (Element1409cac50*)data;
+            for (unsigned int i = 0; i < count; ++i) {
+                element->~Element1409cac50();
+                ++element;
+            }
+            BSTArrayHeapAllocator_Deallocate(this);
+            size = 0;
+        }
+    }
+};
 }
 
 // sub_1409cac50  name: BSTArray::~BSTArray  // src: GUESS (confidence: high) (releases the smart pointer in each item of 0x18 bytes, sets the size to 0 and frees the block)
 // Releases refcounted entries of a 0x18-stride array at self+0x0/+0x10, resets count, calls sub_140ce0ca0, then tail-calls sub_140ce0f30.
-void BSTArray::Destruct_1409cac50() {
+// body: MUDCRAB (unmapped/support/Array9cac50_9cac50.cpp)
+void BSTArray::Destruct_1409cac50() noexcept {
     SKD_FN(1409cac50);
-    clib::BSTArray<void>* self = (clib::BSTArray<void>*)this;
-  Hold h = {(void**)self};
-  clib::BSTArray<void>* base = self;
-  unsigned int* count = &base->size;  // src: GUESS (medium) entry count at +0x10
-  if (self->data) {
-    if (*count) {
-      char* entry = (char*)((Struct_1409cac50_data*)self->data)->unk10;  // src: GUESS (medium) first entry's refcounted pointer
-      unsigned int remaining = *count;  // src: GUESS (medium) loop counter
-      do {
-        Struct_1409cac50_refObj* refObj = (Struct_1409cac50_refObj*)*(void**)entry;  // src: GUESS (low) refcounted object
-        // Drop the refcount; on last release, call the object's slot-0 destructor.
-        if (refObj && _InterlockedExchangeAdd((volatile long*)&refObj->unk08, -1) == 1)
-          ((PolymorphicObject*)refObj)->DeletingDtor(1);
-        entry += 0x18;
-        --remaining;
-      } while (remaining);
-    }
-    BSTArrayHeapAllocator_Deallocate(self);
-    *count = 0;
-  }
-  BSTArrayBase_dtor_e0ca0(count);
-  ((void (*)())BSTArrayHeapAllocator_dtor)();
+    ((Array1409cac50*)this)->~Array1409cac50();
 }
 
 // sub_140a74470  name: BSTArray::~BSTArray  // src: GUESS (confidence: medium) (loops destructing 0x80-byte elements, frees buffer via sub_140ce0ed0, zeroes size; a templated dtor)
 // sub_140a74470: BSTArray<Elem0x80>::~BSTArray dtor
-void BSTArray::Destruct_140a74470() {
+// body: MUDCRAB (bscore/Paira74470.cpp)
+void BSTArray::Destruct_140a74470() noexcept {
     SKD_FN(140a74470);
     Opaque_140a74470_self* self = (Opaque_140a74470_self*)this;
     ((Array*)self)->Array::~Array();

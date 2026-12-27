@@ -60,7 +60,7 @@ extern "C" void BSTArrayBase_MoveItems(void* sizeField, char* data, int dst, int
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* sizeField, void* allocFunctor, unsigned capacity, unsigned elemSize);  // 140ce0a20
 extern "C" char* BSTArrayBase_dtor_e0ca0(void* sizeField);  // 140ce0ca0: BSTArray size field dtor
 extern "C" char* BSTArrayHeapAllocator_ctor(char* array);  // 140ce0cb0: BSTArrayHeapAllocator ctor
-extern "C" void BSTArrayHeapAllocator_Deallocate(void** data);  // 140ce0ed0: BSTArrayHeapAllocator::Free
+extern "C" void BSTArrayHeapAllocator_Deallocate(void** data) throw(...);  // 140ce0ed0: BSTArrayHeapAllocator::Free
 extern "C" void BSTArrayHeapAllocator_dtor(void* array);  // 140ce0f30: BSTArrayHeapAllocator dtor
 extern "C" void operator_delete_sized(void* p, unsigned long long size);  // 1415a743c: operator delete(p, size)
 extern "C" char DAT_141831f70[];  // BGSListForm::vftable
@@ -92,29 +92,46 @@ BGSListForm* BGSListForm::Construct() {
     return this;
 }
 
-// sub_14031fd40  name: BGSListForm::ClearData  // src: COMMONLIB (vtable slot 0x5: void ClearData() override)
-void BGSListForm::ClearData() {
-    SKD_FN(14031fd40);
-    unsigned* tag = &core1_tlsAllocTag;
-    unsigned saved = *tag;
-    *tag = 0x65;
-    if (forms.data) {
-        BSTArrayHeapAllocator_Deallocate(&forms.data);
-        forms.size = 0;
+namespace {
+struct AllocTag14031fd40 {
+    unsigned old;
+    AllocTag14031fd40(unsigned v) {
+        old = core1_tlsAllocTag;
+        core1_tlsAllocTag = v;
     }
-    scriptAddedFormCount = 0;
-    clib::BSTArray<uint32_t>* temp = scriptAddedTempForms;
-    if (temp) {
-        if (temp->data) {
-            BSTArrayHeapAllocator_Deallocate(&temp->data);
-            temp->size = 0;
+    ~AllocTag14031fd40() { core1_tlsAllocTag = old; }
+};
+struct ListBuffer14031fd40 {
+    void* data;
+    unsigned int capacity;
+    unsigned int unk0C;
+    ~ListBuffer14031fd40() { BSTArrayHeapAllocator_dtor(this); }
+};
+struct ListCount14031fd40 {
+    unsigned int size;
+    ~ListCount14031fd40() { BSTArrayBase_dtor_e0ca0(this); }
+};
+struct FormList14031fd40 : ListBuffer14031fd40, ListCount14031fd40 {
+    void Clear() {
+        if (data) {
+            BSTArrayHeapAllocator_Deallocate((void**)this);
+            size = 0;
         }
-        BSTArrayBase_dtor_e0ca0(&temp->size);
-        BSTArrayHeapAllocator_dtor(temp);
-        operator_delete_sized(temp, 0x18);
     }
+    static void operator delete(void* p, size_t size) { operator_delete_sized(p, size); }
+    ~FormList14031fd40() { Clear(); }
+};
+}
+
+// sub_14031fd40  name: BGSListForm::ClearData  // src: COMMONLIB (vtable slot 0x5: void ClearData() override)
+// body: MUDCRAB (skyrim_shared/forms/BGSListForm_31fd40.cpp)
+void BGSListForm::ClearData() throw(...) {
+    SKD_FN(14031fd40);
+    AllocTag14031fd40 tag(0x65);  // thread-local allocation tag
+    ((FormList14031fd40*)&forms)->Clear();
+    scriptAddedFormCount = 0;
+    delete (FormList14031fd40*)scriptAddedTempForms;
     scriptAddedTempForms = nullptr;
-    *tag = saved;
 }
 
 // sub_14031fe00  name: BGSListForm::Load  // src: COMMONLIB (vtable slot 0x6: bool Load(TESFile* a_mod) override)

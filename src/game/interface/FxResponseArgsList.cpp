@@ -10,8 +10,8 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 extern "C" GMemoryHeap* DAT_143275ae0;
 extern "C" char DAT_14196f398[];
 extern "C" char vtbl_14196f3b0[];
-extern "C" unsigned long long GFxValueArray_PushBack(void* a1, const void* a2);  // 140905790
-extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, void* t, void* p);  // 140cf6890
+extern "C" unsigned long long GFxValueArray_PushBack(void* a1, const void* a2) throw(...);  // 140905790
+extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, void* t, void* p) throw(...);  // 140cf6890
 namespace {
 struct TempVal {
     void* p0;
@@ -30,11 +30,24 @@ struct MemberArr {
     uint64_t a;
     uint64_t b;
     uint64_t c;
-    __forceinline MemberArr() : a(0), b(0), c(0) {
-        TempVal tv;
-        GFxValueArray_PushBack(this, &tv);
+    __forceinline MemberArr() : a(0), b(0), c(0) {}
+    __forceinline ~MemberArr() {
+        ReleaseGFxValueArray((void*)a, (long long)c);
+        GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, (void*)a);
     }
-    __forceinline ~MemberArr() {}
+};
+struct ListBase_1409725e0 {
+    void* vtbl;
+    __forceinline ListBase_1409725e0() { vtbl = vtbl_14196f3b0; }
+    __forceinline ~ListBase_1409725e0() {}
+};
+// the list: vtable, then the array of values; starts with one default value
+struct List_1409725e0 : ListBase_1409725e0 {
+    MemberArr members;  // 08
+    __forceinline List_1409725e0() {
+        TempVal tv;
+        GFxValueArray_PushBack(&members, &tv);
+    }
 };
 }
 
@@ -51,16 +64,11 @@ FxResponseArgsList* FxResponseArgsList::DeletingDtor(unsigned int freeSelf /* sr
     return this;
 }
 
+// body: MUDCRAB (unmapped/support/Owner9725e0.cpp)
 // sub_1409725e0  name: FxResponseArgsList::FxResponseArgsList  // src: GUESS (confidence: high) (sets vtable pointer, zeroes member array, initializes GFxValue temp; constructor shape)
 // sub_1409725e0: FxResponseArgsList constructor
 FxResponseArgsList* FxResponseArgsList::Construct() {
     SKD_FN(1409725e0);
-    *((void**)this) = vtbl_14196f3b0;
-    MemberArr* members = (MemberArr*)((void**)this + 1);  // src: GUESS (medium) (object placed right after the vtable pointer)
-    members->a = 0;
-    members->b = 0;
-    members->c = 0;
-    TempVal tv;  // src: GUESS (low)
-    GFxValueArray_PushBack(members, &tv);
-    return this;  // src: GUESS (low)
+    ((List_1409725e0*)this)->List_1409725e0::List_1409725e0();
+    return this;
 }

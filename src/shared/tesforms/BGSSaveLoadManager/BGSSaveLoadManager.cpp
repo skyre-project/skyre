@@ -325,7 +325,7 @@ struct GuardDummy {
     ~GuardDummy() {}
 };
 }
-extern "C" char sub_14159b440(__int64 obj, bool flag);
+extern "C" void sub_14159b440(__int64 obj, bool flag);
 extern "C" char DAT_1420b5500;
 namespace {
 struct BSStr {

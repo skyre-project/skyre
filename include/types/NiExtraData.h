@@ -97,7 +97,7 @@ struct NiExtraData : public NiObject {
     clib::BSFixedString name;                 // 10  BSFixedString
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD NiExtraData* Construct_140ef9a70();      // sub_140ef9a70
+    __declspec(noinline) NiExtraData* Construct_140ef9a70() throw(...); // sub_140ef9a70
     SKD_METHOD NiExtraData* Construct_140ef9aa0(void* name /* src: GUESS (medium) */); // sub_140ef9aa0
     SKD_METHOD NiExtraData* DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_140ef9c50
     SKD_METHOD void Destruct_140ef9b00();               // sub_140ef9b00

@@ -49,7 +49,7 @@ struct CombatTargetSelector : public CombatObject {
     SKD_METHOD CombatTargetSelector* Construct(long long target /* src: GUESS (medium) */, int aePriority /* name src: FO4_PDB */);           // sub_140861ce0
     SKD_METHOD void** Destruct();                       // sub_140861d50
     SKD_METHOD unsigned GetTypeId();                    // sub_140861f40
-    SKD_METHOD CombatTargetSelector* DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */);       // sub_140862b70
+    __declspec(noinline) CombatTargetSelector* DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */);       // sub_140862b70
 };
 
 static_assert(sizeof(CombatTargetSelector) == 0x28, "CombatTargetSelector layout");

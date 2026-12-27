@@ -51,13 +51,13 @@ struct BGSTypedItem {
     SKD_METHOD BGSTypedItem* DeletingDtor_BGSProcedureKeepAnEyeOnExecState(unsigned int freeFlags /* src: GUESS (medium) */); // sub_1404581d0
     SKD_METHOD BGSTypedItem* DeletingDtor_BGSProcedureSayExecState(unsigned int flags /* src: GUESS (medium) */); // sub_140458200
     SKD_METHOD BGSTypedItem* DeletingDtor_BGSProcedureTreeRandom(unsigned int flags /* src: GUESS (medium) */); // sub_140458230
-    SKD_METHOD BGSTypedItem* DeletingDtor_BGSProcedureTreeRandomExecState(unsigned int flags /* src: GUESS (medium) */); // sub_140458270
+    __declspec(noinline) BGSTypedItem* DeletingDtor_BGSProcedureTreeRandomExecState(unsigned int flags /* src: GUESS (medium) */) noexcept; // sub_140458270
     SKD_METHOD BGSTypedItem* DeletingDtor_BGSProcedureTreeSequence(unsigned int flags /* src: GUESS (medium) */); // sub_1404582d0
     SKD_METHOD BGSTypedItem* DeletingDtor_BGSProcedureTreeSequenceExecState(unsigned int deleteFlag /* src: GUESS (medium) */); // sub_140458310
     SKD_METHOD BGSTypedItem* DeletingDtor_BGSProcedureTreeSimultaneous(unsigned int flags /* src: GUESS (medium) */); // sub_140458370
     SKD_METHOD BGSTypedItem* DeletingDtor_BGSProcedureTreeSimultaneousExecState(unsigned int deleteFlags /* src: GUESS (medium) */); // sub_1404583b0
     SKD_METHOD BGSTypedItem* DeletingDtor_BGSProcedureTreeStacked(unsigned int deleteFlags /* src: GUESS (high) */); // sub_1404583e0
-    SKD_METHOD BGSTypedItem* DeletingDtor_BGSProcedureTreeStackedExecState(unsigned int flags /* src: GUESS (medium) */); // sub_140458420
+    __declspec(noinline) BGSTypedItem* DeletingDtor_BGSProcedureTreeStackedExecState(unsigned int flags /* src: GUESS (medium) */) noexcept; // sub_140458420
     SKD_METHOD BGSTypedItem* DeletingDtor_BGSProcedureWaitExecState(unsigned int flags /* src: GUESS (medium) */); // sub_140458480
     SKD_METHOD BGSTypedItem* DeletingDtor_BGSProcedureAcquireExecState(unsigned int deleteFlag /* src: GUESS (medium) */); // sub_14045ebf0
     SKD_METHOD BGSTypedItem* DeletingDtor_BGSProcedureActivateExecState(unsigned int flags /* src: GUESS (high) */); // sub_140461850

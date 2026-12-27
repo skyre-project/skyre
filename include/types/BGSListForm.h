@@ -90,7 +90,7 @@ static_assert(sizeof(BGSListForm_vtbl) == 0x1D8, "BGSListForm vtable");
 struct BGSListForm : public TESForm {
     // virtual functions in retail slot order (implicit vtable pointer at 00)
     virtual ~BGSListForm();                      // slot 000
-    virtual SKD_METHOD void ClearData() override;       // slot 005  sub_14031fd40
+    virtual __declspec(noinline) void ClearData() throw(...) override;       // slot 005  sub_14031fd40
     virtual SKD_METHOD bool Load(TESFile* mod) override; // slot 006  sub_14031fe00
     virtual SKD_METHOD void SaveGame(BGSSaveFormBuffer* buf) override; // slot 00E  sub_140320770
     virtual SKD_METHOD void LoadGame(BGSLoadFormBuffer* buf) override; // slot 00F  sub_140320860

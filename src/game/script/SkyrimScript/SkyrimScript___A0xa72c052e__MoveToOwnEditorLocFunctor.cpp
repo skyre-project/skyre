@@ -117,7 +117,7 @@ unsigned int SkyrimScript___A0xa72c052e__MoveToOwnEditorLocFunctor::ValidateAndR
 }
 
 // sub_140a4ffa0  name: SkyrimScript::`anonymous namespace'::MoveToOwnEditorLocFunctor::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of SkyrimScript::DelayFunctor; 1 of 1 other functions with a known name in this slot have it; the LE vtable of the class too)
-SkyrimScript___A0xa72c052e__MoveToOwnEditorLocFunctor* SkyrimScript___A0xa72c052e__MoveToOwnEditorLocFunctor::Destruct_140a4ffa0(char flags /* src: GUESS (medium) */) {
+SkyrimScript___A0xa72c052e__MoveToOwnEditorLocFunctor* SkyrimScript___A0xa72c052e__MoveToOwnEditorLocFunctor::Destruct_140a4ffa0(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140a4ffa0);
     // Held pointer at +0x18; drop one reference and destroy the object when it was the last.
     BSScript__IVirtualMachine* held = (BSScript__IVirtualMachine*)this->vm;  // src: GUESS (medium)

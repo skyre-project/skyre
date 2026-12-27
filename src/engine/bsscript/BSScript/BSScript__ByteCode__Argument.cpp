@@ -41,7 +41,7 @@ struct FS {
     ~FS() { BSFixedString_Release(this); }  // releases the held string handle
 };
 }
-extern "C" unsigned BitReader_ReadBits(long long*, long long);  // 1414a3ab0
+extern "C" unsigned long long BitReader_ReadBits(long long*, long long);  // 1414a3ab0
 extern "C" void* BSFixedString_ctor_b1040(void*, void*);  // 140eb1040
 // Switch-dispatched encoder: emits a tagged value (kind in *a2) through sub_1414a3b10; default returns kind-1.
 namespace {
@@ -367,74 +367,73 @@ unsigned __int64 BSScript__ByteCode__Argument::WriteBitStream(void* buffer__p, i
 }
 
 // sub_1414a2730  name: BSScript::ByteCode::Argument::ReleaseBitStream  // src: FO4_PDB (order: between 1414a2200 and 1414a28c0; bytes alike, no other candidate close, 1 direct neighbour paired; FO4 size 388, here 380)
+namespace {
+struct ArgStream_14a2730 {
+    const unsigned long long* words;  // 00
+    unsigned long long offset;        // 08
+};
+// Takes the given number of bits (fewer than 64) from the stream and moves it on.
+template <unsigned long long bits>
+__forceinline unsigned long long ReadBits_14a2730(ArgStream_14a2730& stream) {
+    unsigned long long end = stream.offset + bits;
+    const unsigned long long* words = stream.words;
+    unsigned long long value = *words >> stream.offset;
+    if (end > 64)
+        value += words[1] << (64 - stream.offset);
+    stream.offset = end & 63;
+    stream.words = words + (end >> 6);
+    return value & ((1ull << bits) - 1);
+}
+__forceinline void Skip_14a2730(ArgStream_14a2730& stream, long long bits) {
+    long long end = stream.offset + bits;
+    stream.words += end >> 6;
+    stream.offset = end & 63;
+}
+struct ArgString_14a2730 {
+    unsigned long long value;
+    __forceinline ArgString_14a2730() : value(0) {}
+    __forceinline ~ArgString_14a2730() { BSFixedString_Release(&value); }
+};
+}
+
+// body: MUDCRAB (unmapped/support/Argument_14a2730.cpp)
 // sub_1414a2730: bit-stream reader step; decodes a 3-bit tag and advances the cursor (a1: buf ptr +0, bit off +8).
 // static
-__int64 BSScript__ByteCode__Argument::ReleaseBitStream(void* stream__p, unsigned int skipA /* src: GUESS (low) */, unsigned int skipB /* src: GUESS (low) */) {
+void BSScript__ByteCode__Argument::ReleaseBitStream(void* stream__p, unsigned int skipA /* src: GUESS (low) */, unsigned int skipB /* src: GUESS (low) */) {
     SKD_FN(1414a2730);
-    Struct_1414a2730_stream* stream /* src: GUESS (medium) */ = (Struct_1414a2730_stream*)stream__p;
-    unsigned __int64 skipA64 = skipA;  // src: GUESS (low)
-    unsigned __int64 skipB64 = skipB;  // src: GUESS (low)
-    Struct_1414a2730_buf* buf = (Struct_1414a2730_buf*)stream->unk00;  // src: GUESS (medium)
-    __int64 bitOff = stream->unk08;  // src: GUESS (medium)
-    unsigned __int64 endBit = (unsigned __int64)bitOff + 3;  // src: GUESS (medium)
-    unsigned __int64 window = buf->unk00 >> bitOff;  // src: GUESS (medium)
-    if (endBit > 0x40)
-        window += buf->unk08 << (0x40 - (unsigned char)bitOff);
-    int tag = window & 7;  // src: GUESS (medium)
-    unsigned __int64 bitIdx = endBit & 0x3f;  // src: GUESS (medium)
-    stream->unk08 = endBit & 0x3f;
-    unsigned __int64* curWord = &((unsigned __int64*)buf)[endBit >> 6];  // src: GUESS (medium)
-    stream->unk00 = (__int64)curWord;
-    __int64 retVal = 0;  // src: GUESS (medium)
-    __int64 newBit = 0;  // src: GUESS (medium)
-    switch (tag) {
+    ArgStream_14a2730& stream = *(ArgStream_14a2730*)stream__p;
+    switch ((int)ReadBits_14a2730<3>(stream)) {
     case 1:
     case 2: {
-        unsigned __int64 val = curWord[0] >> bitIdx;  // src: GUESS (low)
-        if (bitIdx + 0x3e > 0x40)
-            val += curWord[1] << (0x40 - bitIdx);
-        stream->unk08 = (bitIdx + 0x3e) & 0x3f;
-        stream->unk00 = (__int64)&curWord[(bitIdx + 0x3e) >> 6];
-        unsigned __int64 packed = 4 * val;  // src: GUESS (low)
-        return ((__int64 (*)(unsigned __int64*))BSFixedString_Release)(&packed);
+        // The string is read into a handle of its own, which lives to the end of the case; its destructor releases it.
+        // The stream holds the pooled pointer without its two low bits.
+        ArgString_14a2730 poolString;
+        poolString.value = ReadBits_14a2730<62>(stream) << 2;
+        break;
     }
     case 3: {
-        __int64 r1 = ((unsigned long long (*)(void*, unsigned long long))BitReader_ReadBits)(stream, 6);  // src: GUESS (low)
-        retVal = r1;
-        if (!(r1 & 0x20)) {
-            unsigned int t = (unsigned int)((unsigned long long (*)(void*, unsigned long long))BitReader_ReadBits)(stream, 9) << 5;  // src: GUESS (low)
-            t += (unsigned int)r1;
-            retVal = t;
-            if (!(t & 0x2000)) {
-                newBit = stream->unk08 + 0x13;
-                retVal = 8 * (newBit >> 6);
-                stream->unk00 += retVal;
-                goto LABEL_15;
-            }
-        }
-        return retVal;  // src: GUESS (low)
+        unsigned low = (unsigned)BitReader_ReadBits((long long*)&stream, 6);
+        if (low & 0x20)
+            break;
+        unsigned index = ((unsigned)BitReader_ReadBits((long long*)&stream, 9) << 5) + low;
+        if (index & 0x2000)
+            break;
+        Skip_14a2730(stream, 19);
+        break;
     }
     case 4:
-        newBit = bitIdx + 0x20;
-        goto LABEL_14;
+        Skip_14a2730(stream, 32);
+        break;
     case 5:
-        newBit = bitIdx + 1;
-        goto LABEL_14;
+        Skip_14a2730(stream, 1);
+        break;
     case 6:
-        newBit = bitIdx + skipA64;
-        goto LABEL_14;
+        Skip_14a2730(stream, skipA);
+        break;
     case 7:
-        newBit = bitIdx + skipB64;
-        goto LABEL_14;
-    default:
-        return (__int64)(unsigned int)(tag - 1);
+        Skip_14a2730(stream, skipB);
+        break;
     }
-LABEL_14:
-    retVal = (__int64)&curWord[(unsigned __int64)newBit >> 6];
-    stream->unk00 = retVal;
-LABEL_15:
-    stream->unk08 = newBit & 0x3f;
-    return retVal;  // src: GUESS (low)
 }
 
 namespace {

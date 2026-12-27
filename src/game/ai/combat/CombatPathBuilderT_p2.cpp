@@ -330,10 +330,10 @@ extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memory
 extern "C" void MemoryManager_OneTimeInit(char* mm, volatile int* once);  // 140cde810
 extern "C" void CombatPathingGoalPolicyFindTargetLocation_Setup(void* p, void* q);  // 14085cce0
 extern "C" void CombatPathingSearchPolicyStandard_InitFromActor(CombatNavmeshSearchState* a1, const CombatNavmeshSearchT* a2);  // 1408e4420
-extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
-extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));  // 1415a7e5c
+extern "C" void operator_delete_sized(void* block, unsigned int size) throw(...);  // 1415a743c
+extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*)) throw(...);  // 1415a7e5c
 extern "C" void CombatRayCastPath_dtor(void*);  // 140860a70
-extern "C" void BSPathingLocation_dtor_b6ab0(void*);  // 1411b6ab0
+extern "C" void BSPathingLocation_dtor_b6ab0(void*) throw(...);  // 1411b6ab0
 extern "C" char DAT_14195b558[];
 extern "C" float DAT_14331c458;
 extern "C" float DAT_14331c45c;
@@ -389,22 +389,37 @@ void* CombatPathBuilderT::CreateSearch() {
     return search;  // src: GUESS (low)
 }
 
+namespace {
+// The builder's parts, destroyed outermost first: the two ray cast paths, the location, the base builder.
+struct BuilderBase_1408588c0 {
+    unsigned char head[0x50];
+    __forceinline ~BuilderBase_1408588c0() { ((CombatPathBuilder*)this)->Destruct(); }
+};
+struct BuilderLocation_1408588c0 {
+    unsigned char bytes[0x40];
+    __forceinline ~BuilderLocation_1408588c0() { BSPathingLocation_dtor_b6ab0(this); }
+};
+struct BuilderPaths_1408588c0 {
+    unsigned char bytes[0x110];
+    __forceinline ~BuilderPaths_1408588c0() { CRT_EHVectorDestructorIterator(bytes, 0x88, 2, CombatRayCastPath_dtor); }
+};
+struct StandardBuilder_1408588c0 : BuilderBase_1408588c0 {
+    BuilderLocation_1408588c0 location;  // 50
+    BuilderPaths_1408588c0 paths;        // 90
+    static __forceinline void operator delete(void* block) { operator_delete_sized(block, 0x1a0); }
+};
+}
+
+// body: MUDCRAB (skyrim/ai/combat/CombatPathBuilderStandard_8588c0.cpp)
 // sub_1408588c0  name: CombatPathBuilderT<CombatPathBuilderStandard,CombatPathingGoalPolicyFindTargetLocation,CombatPathingSearchPolicyStandard>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IPathBuilder; the LE vtable of the class has the same number of slots and this function there; 4 of 4 other sourced functions in this slot have the name)
 // sub_1408588c0: scalar deleting destructor (array dtor at +0x90, member dtor +0x50, base dtor, optional sized delete 0x1a0)
 CombatPathBuilderT* CombatPathBuilderT::DeletingDtor_CombatPathBuilderStandard_CombatPathingGoalPolicyFindTargetLocation(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(1408588c0);
-    try {
-        // destroy the 2-element array at +0x90 (0x88 bytes each), then the member at +0x50
-        CRT_EHVectorDestructorIterator(((Struct_1408588c0_this*)this)->unk90, 0x88, 2, CombatRayCastPath_dtor);  // src: GUESS (low)
-        BSPathingLocation_dtor_b6ab0(((Struct_1408588c0_this*)this)->unk50);  // src: GUESS (low)
-        ((CombatPathBuilder*)this)->Destruct();  // src: GUESS (low)
-        // bit 0 of the flags requests the sized delete
-        if ((deleteFlags & 1) != 0)
-            operator_delete_sized(this, 0x1a0);
-        return this;  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    ((StandardBuilder_1408588c0*)this)->~StandardBuilder_1408588c0();
+    // bit 0 of the flags requests the sized delete
+    if ((deleteFlags & 1) != 0)
+        StandardBuilder_1408588c0::operator delete(this);
+    return this;  // src: GUESS (low)
 }
 
 // sub_1408885e0  name: CombatPathBuilderT<CombatPathBuilderOpen,CombatPathingGoalPolicyRetreat,CombatPathingSearchPolicyStandard>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IPathBuilder; the LE vtable of the class has the same number of slots and this function there; 4 of 4 other sourced functions in this slot have the name)
@@ -418,18 +433,37 @@ CombatPathBuilderT* CombatPathBuilderT::DeletingDtor_CombatPathBuilderOpen_Comba
     return this;  // src: GUESS (low)
 }
 
+namespace {
+// The builder's parts, destroyed outermost first: the two ray cast paths, the location, the base builder.
+struct BuilderBase_140888620 {
+    unsigned char head[0x50];
+    __forceinline ~BuilderBase_140888620() { ((CombatPathBuilder*)this)->Destruct(); }
+};
+struct BuilderLocation_140888620 {
+    unsigned char bytes[0x40];
+    __forceinline ~BuilderLocation_140888620() { BSPathingLocation_dtor_b6ab0(this); }
+};
+struct BuilderPaths_140888620 {
+    unsigned char bytes[0x110];
+    __forceinline ~BuilderPaths_140888620() { CRT_EHVectorDestructorIterator(bytes, 0x88, 2, CombatRayCastPath_dtor); }
+};
+struct StandardBuilder_140888620 : BuilderBase_140888620 {
+    BuilderLocation_140888620 location;  // 50
+    BuilderPaths_140888620 paths;        // 90
+    static __forceinline void operator delete(void* block) { operator_delete_sized(block, 0x1a0); }
+};
+}
+
+// body: MUDCRAB (skyrim/ai/combat/CombatPathBuilderStandard_8588c0.cpp)
 // sub_140888620  name: CombatPathBuilderT<CombatPathBuilderStandard,CombatPathingGoalPolicyStandard,CombatPathingSearchPolicyStandard>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IPathBuilder; the LE vtable of the class has the same number of slots and this function there; 4 of 4 other sourced functions in this slot have the name)
 // sub_140888620: teardown of object (vec-dtor +0x90, member dtor +0x50, base dtor, optional delete 0x1A0 bytes)
 CombatPathBuilderT* CombatPathBuilderT::DeletingDtor_CombatPathBuilderStandard_CombatPathingGoalPolicyStandard(unsigned int freeMemory /* src: GUESS (medium) */) {
     SKD_FN(140888620);
-    // Destroy the 2-element array at +0x90 before the rest of the object
-    CRT_EHVectorDestructorIterator(((Struct_1408588c0_this*)this)->unk90, 0x88, 2, CombatRayCastPath_dtor);
-    BSPathingLocation_dtor_b6ab0(((Struct_1408588c0_this*)this)->unk50);
-    ((CombatPathBuilder*)this)->Destruct();
-    // Scalar-deleting variant: free the object storage only when the flag bit is set
+    ((StandardBuilder_140888620*)this)->~StandardBuilder_140888620();
+    // bit 0 of the flags requests the sized delete
     if ((freeMemory & 1) != 0)
-        operator_delete_sized(this, 0x1a0);
-    return this;
+        StandardBuilder_140888620::operator delete(this);
+    return this;  // src: GUESS (low)
 }
 
 // sub_140888e30  name: CombatPathBuilderT<CombatPathBuilderOpen,CombatPathingGoalPolicyRetreat,CombatPathingSearchPolicyStandard>::CreateSearch  // src: LE_MAP (?CreateSearch@?$CombatPathBuilderT@VCombatPathBuilderOpen@@VCombatPathingGoalPolicyRetreat@@VCombatPathingSearchPolicyStandard@@@@UAEPAVCombatNavmeshSearch@@XZ, matched by vtable slot 0x2 of ?$CombatPathBuilderT@VCombatPathBuilderOpen@@VCombatPathingGoalPolicyRetreat@@VCombatPathingSearchPolicyStandard@@)
@@ -720,16 +754,36 @@ void* CombatPathBuilderT::CreateSearch_CombatPathBuilderStandard_CombatPathingGo
     return search;  // src: GUESS (low)
 }
 
+namespace {
+// The builder's parts, destroyed outermost first: the two ray cast paths, the location, the base builder.
+struct BuilderBase_1408bd5f0 {
+    unsigned char head[0x50];
+    __forceinline ~BuilderBase_1408bd5f0() { ((CombatPathBuilder*)this)->Destruct(); }
+};
+struct BuilderLocation_1408bd5f0 {
+    unsigned char bytes[0x40];
+    __forceinline ~BuilderLocation_1408bd5f0() { BSPathingLocation_dtor_b6ab0(this); }
+};
+struct BuilderPaths_1408bd5f0 {
+    unsigned char bytes[0x110];
+    __forceinline ~BuilderPaths_1408bd5f0() { CRT_EHVectorDestructorIterator(bytes, 0x88, 2, CombatRayCastPath_dtor); }
+};
+struct StandardBuilder_1408bd5f0 : BuilderBase_1408bd5f0 {
+    BuilderLocation_1408bd5f0 location;  // 50
+    BuilderPaths_1408bd5f0 paths;        // 90
+    static __forceinline void operator delete(void* block) { operator_delete_sized(block, 0x1a0); }
+};
+}
+
+// body: MUDCRAB (skyrim/ai/combat/CombatPathBuilderStandard_8588c0.cpp)
 // sub_1408bd5f0  name: CombatPathBuilderT<CombatPathBuilderStandard,CombatPathingGoalPolicyReturnToCombatArea,CombatPathingSearchPolicyStandard>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IPathBuilder; the LE vtable of the class has the same number of slots and this function there; 4 of 4 other sourced functions in this slot have the name)
 // sub_1408bd5f0: scalar deleting destructor (vector-dtor array at +0x90, member at +0x50, base dtor, optional sized free 0x1a0)
 CombatPathBuilderT* CombatPathBuilderT::DeletingDtor_CombatPathBuilderStandard_CombatPathingGoalPolicyReturnToCombatArea(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(1408bd5f0);
-    CRT_EHVectorDestructorIterator(((Struct_1408588c0_this*)this)->unk90, 0x88, 2, CombatRayCastPath_dtor);  // src: GUESS (low)
-    BSPathingLocation_dtor_b6ab0(((Struct_1408588c0_this*)this)->unk50);  // src: GUESS (low)
-    ((CombatPathBuilder*)this)->Destruct();  // src: GUESS (low)
-    // bit 0 requests freeing the object memory (sized delete, 0x1a0 bytes)
-    if (deleteFlags & 1)
-        operator_delete_sized(this, 0x1a0);
+    ((StandardBuilder_1408bd5f0*)this)->~StandardBuilder_1408bd5f0();
+    // bit 0 of the flags requests the sized delete
+    if ((deleteFlags & 1) != 0)
+        StandardBuilder_1408bd5f0::operator delete(this);
     return this;  // src: GUESS (low)
 }
 

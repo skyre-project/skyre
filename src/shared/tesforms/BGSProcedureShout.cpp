@@ -375,21 +375,17 @@ void* BGSProcedureShout::InitExecState(char** args /* src: GUESS (low) */) {
 
 // sub_1404838c0  name: BGSProcedureShout::InitActorLocation  // src: LE_MAP (?InitActorLocation@BGSProcedureShout@@UBEXAAVBGSProcessContext@@AAVBGSVisitProceduresInitActorLocation@@@Z, matched by vtable slot 0xa of BGSProcedureShout)
 // sub_1404838c0: dispatch on a2->+8->+0x18 virtual check, then vtbl+0x48 or sub_1404964b0.
-__int64 BGSProcedureShout::InitActorLocation(Struct_1404838c0* context /* src: GUESS (low) */, void* target /* src: GUESS (low) */) {
+// body: MUDCRAB (unmapped/support/Function_4838c0.cpp)
+void BGSProcedureShout::InitActorLocation(Struct_1404838c0* context /* src: GUESS (low) */, void* target /* src: GUESS (low) */) {
     SKD_FN(1404838c0);
     Struct_1404838c0_source* source = (Struct_1404838c0_source*)context->unk08;  // src: GUESS (low) -- context+8 holds the source record
     void* checkObj = source->unk18;  // src: GUESS (medium) -- object checked by vfunc 0x90
-    __int64 outResult = 0;  // src: GUESS (low)
     // Fall back to this's vfunc 9 unless the source object's check passes.
-    if (!checkObj || (outResult = (*(unsigned char (**)(void*))(*(char**)checkObj + 0x90))(checkObj), !(unsigned char)outResult))
-        outResult = ((__int64 (*)(void*, void*))(*(const BGSProcedureShout_vtbl**)this)->InitExecState)(this, context);
+    if (!checkObj || !(*(bool (**)(void*))(*(char**)checkObj + 0x90))(checkObj))
+        ((__int64 (*)(void*, void*))(*(const BGSProcedureShout_vtbl**)this)->InitExecState)(this, context);
     void* checkObj2 = source->unk18;  // src: GUESS (medium) -- reloaded after the virtual call
-    if (checkObj2) {
-        outResult = (*(unsigned char (**)(void*))(*(char**)checkObj2 + 0x90))(checkObj2);
-        if ((unsigned char)outResult)
-            return BGSVisitProceduresInitActorLocation_SetInitialLocation(target, source->unk18);
-    }
-    return outResult;  // src: GUESS (low)
+    if (checkObj2 && (*(bool (**)(void*))(*(char**)checkObj2 + 0x90))(checkObj2))
+        BGSVisitProceduresInitActorLocation_SetInitialLocation(target, source->unk18);
 }
 
 // sub_140483950  name: BGSProcedureShout::Process  // src: LE_MAP (?Process@BGSProcedureShout@@UBEXAAVBGSProcessContext@@@Z, matched by vtable slot 0xc of BGSProcedureShout)

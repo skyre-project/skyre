@@ -71,7 +71,7 @@ struct ContentMenu {
     unsigned char _pad_152[0x6];
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD ContentMenu* Construct();                // sub_14056fac0
+    __declspec(noinline) ContentMenu* Construct();                // sub_14056fac0
     SKD_METHOD long long Destruct();                    // sub_14056fc10
     SKD_METHOD void OnLoginFailed(unsigned int error /* src: GUESS (high) */, int detail /* src: GUESS (medium) */); // sub_140573950
 };

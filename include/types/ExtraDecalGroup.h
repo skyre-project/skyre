@@ -35,7 +35,7 @@ struct ExtraDecalGroup : public BSExtraData {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_14017c710
-    SKD_METHOD void Destruct();                         // sub_14018c0c0
+    __declspec(noinline) void Destruct() noexcept;                         // sub_14018c0c0
 };
 
 static_assert(sizeof(ExtraDecalGroup) == 0x18, "ExtraDecalGroup layout");

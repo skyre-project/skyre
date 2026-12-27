@@ -286,7 +286,7 @@ extern "C" DWORD sub_1404429a0(void* a2);
 extern "C" unsigned int sub_140533990(char* a, void* a2);
 extern "C" void BGSStoryTeller_Revert(char* self, void* a2);  // 14053baf0
 extern "C" void BGSSynchronizedAnimationManager_Clear(char* self);  // 140550c40
-extern "C" long long TESAudio_Revert(void* a2);  // 1405e9e30
+extern "C" void TESAudio_Revert(void* a2);  // 1405e9e30
 extern "C" unsigned int sub_1405f14b0(char* a, void* a2);
 extern "C" void Calendar_SetRawDaysPassed(char* self);  // 140646bb0
 extern "C" void EmptyFunction_5ca40(void* a1, void* a2);  // 14065ca40

@@ -13,9 +13,10 @@ extern "C" bool ReturnFalse_ad760(void* path);
 // GetModuleFileNameA on the main module, cut after the last '\' (or '/'), then normalise the
 // result with sub_140ead760.  Fails (false) when the call fails or the path was truncated.
 // static
+// body: MUDCRAB (unmapped/support/FreeFunction_ead8c0.cpp)
 bool NiPath::GetExecutableDirectory(char* buf /* src: GUESS (high) */, size_t size /* src: GUESS (high) */) {
     SKD_FN(140ead8c0);
-    unsigned long written = GetModuleFileNameA(GetModuleHandleA(0), buf, size);  // src: GUESS (high)
+    size_t written = GetModuleFileNameA(GetModuleHandleA(0), buf, size);  // src: GUESS (high)
     if (written == 0) return false;
     if (written == size) return false;  // truncated
     Struct_1401f2c80* lastSep = (Struct_1401f2c80*)crt_strrchr_a97fe(buf, 0x5c);  // src: GUESS (high) backslash search

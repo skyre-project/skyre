@@ -128,7 +128,7 @@ struct NiVisController : public NiBoolInterpController {
     SKD_METHOD NiVisController* Construct_140f8a310();            // sub_140f8a310
     SKD_METHOD char Update(char* timeAndFlags /* src: GUESS (low) */);           // sub_140f8a340
     SKD_METHOD char InterpTargetIsCorrectType(char* pkTarget /* name src: FO4_PDB */);           // sub_140f8a460
-    SKD_METHOD NiVisController* DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */);       // sub_140f8a580
+    __declspec(noinline) NiVisController* DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) noexcept;       // sub_140f8a580
     static SKD_METHOD NiVisController* CreateObject();  // sub_140f8a260
 };
 

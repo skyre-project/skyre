@@ -24,23 +24,43 @@ static_assert(sizeof(Struct_1410af5e0_owner) == 0x28, "Struct_1410af5e0_owner la
 
 extern "C" char DAT_1420bce08[];
 
-extern "C" void sub_1410af5e0(Struct_1410af5e0_owner* owner /* src: GUESS (low) */) {
-    try {
-        owner->unk20 = 0;
-        int capacity = owner->unk24;  // src: GUESS (medium) capacity of array at +0x18
-        if (capacity >= 0) {
-            ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(owner->unk18, (unsigned int)((capacity & 0x3fffffff) << 4));
-        }
-        owner->unk18 = 0;
-        owner->unk24 = 0x80000000u;
-        owner->unk10 = 0;
-        int capacity2 = owner->unk14;  // src: GUESS (medium) capacity of array at +0x8
-        if (capacity2 >= 0) {
-            ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(owner->unk08, (unsigned int)((capacity2 & 0x3fffffff) << 4));
-        }
-        owner->unk08 = 0;
-        owner->unk14 = 0x80000000u;
-    } catch (...) {
-        throw;
+namespace {
+// BufferReturn_1410af5e0: gives one buffer back to the container heap when its scope ends
+struct BufferReturn_1410af5e0 {
+    void* block;
+    int count;
+
+    BufferReturn_1410af5e0(void* a_block, int a_count) : block(a_block), count(a_count) {}
+    ~BufferReturn_1410af5e0() {
+        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(block, count * 16);
     }
+};
+
+// ItemArray_1410af5e0: one owned array of the owner, seen by reference; its destructor gives the buffer back
+struct ItemArray_1410af5e0 {
+    void*& items;
+    int& count;
+    int& capacityAndFlags;
+
+    static constexpr int kDontFree = static_cast<int>(0x80000000u);
+    static constexpr int kCapacityMask = 0x3fffffff;
+
+    ~ItemArray_1410af5e0() {
+        count = 0;
+        if (capacityAndFlags >= 0) {
+            BufferReturn_1410af5e0 give(items, GetCapacity());
+        }
+        items = nullptr;
+        capacityAndFlags = kDontFree;
+    }
+
+    int GetCapacity() const { return capacityAndFlags & kCapacityMask; }
+};
+}
+
+// body: MUDCRAB (bshavok/Item16Array_10af5e0.cpp)
+extern "C" void sub_1410af5e0(Struct_1410af5e0_owner* owner /* src: GUESS (low) */) {
+    // declared first, so the second array (+0x18) is given back first
+    ItemArray_1410af5e0 first{owner->unk08, owner->unk10, owner->unk14};
+    ItemArray_1410af5e0 second{owner->unk18, owner->unk20, owner->unk24};
 }

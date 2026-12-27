@@ -973,9 +973,12 @@ __int64 TESForm::ReleaseRootHandleAndChildren(Opaque_140310d90_a2* a2 /* src: GU
     return result;
 }
 
+static __forceinline bool TestBit1406204c0(unsigned value, unsigned bit) { return (value >> bit) & 1; }
+
 // sub_1406204c0  name: TESForm::ClassifyFormFlags  // src: GUESS (confidence: low) (takes self TESForm and a flag word, branches on formType and bit masks, returns small category codes)
 // sub_1406204c0 -- classify a form flag word: kind=*(self+0x1a); if sub_1402e3a80(kind): 5 if sub_1401c3680(DAT_14219ded8, id), 6 if flags&0x2000008, 4 if flags&6;
 // else if kind==0x3c and flags bit30: 1 if bit29, else (~(flags>>24)>>4 &1)|2. Default 0.
+// body: MUDCRAB (unmapped/support/BGSChangeFlags_6204c0.cpp)
 unsigned TESForm::ClassifyFormFlags(unsigned flags /* src: GUESS (high) */) {
     SKD_FN(1406204c0);
     unsigned kind = this->formType;  // src: GUESS (medium)
@@ -985,9 +988,10 @@ unsigned TESForm::ClassifyFormFlags(unsigned flags /* src: GUESS (high) */) {
         if ((flags & 0x2000008) != 0) return 6;
         if ((flags & 6) != 0) return 4;
     } else {
-        if (kind == 0x3c && ((flags >> 0x1e) & 1) != 0) {
-            if (((flags >> 0x1d) & 1) != 0) return 1;
-            return (unsigned char)(~((unsigned char)(flags >> 0x18) >> 4) & 1 | 2);
+        if (kind == 0x3c && TestBit1406204c0(flags, 30)) {
+            if (TestBit1406204c0(flags, 29)) return 1;
+            else if (TestBit1406204c0(flags, 28)) return 2;
+            else return 3;
         }
     }
     return 0;

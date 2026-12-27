@@ -14,7 +14,7 @@ struct BGSProcedureBase__ParameterArray {
     SKD_METHOD void SetPointerMode(Struct_14044bcd0* context /* src: GUESS (low) */); // sub_14045c4f0
     SKD_METHOD void SetIndexMode(Struct_14044bcd0* ctx /* src: GUESS (low) */); // sub_14045c550
     SKD_METHOD long long SetParam(unsigned int index /* src: GUESS (medium) */, long long value /* src: GUESS (medium) */); // sub_14045c5b0
-    SKD_METHOD long long SetParamByUID(unsigned int index /* src: GUESS (medium) */, char value /* src: GUESS (medium) */); // sub_14045c600
+    SKD_METHOD long long SetParamByUID(unsigned int index /* src: GUESS (medium) */, unsigned char value /* src: GUESS (medium) */); // sub_14045c600
     SKD_METHOD long long Copy(clib::BSTArray<void>* apSource /* name src: FO4_PDB */); // sub_14045c280
     SKD_METHOD long long GetParam(unsigned index /* src: GUESS (medium) */, Struct_14044bcd0* ctx /* src: GUESS (low) */); // sub_14045c380
 

@@ -26,7 +26,7 @@ struct HitResult {
 }
 
 // sub_141620110  name: UIObject::HitTest  // src: GUESS (confidence: medium) (walks parent chain subtracting minX/minY, range-checks point against own bounds, writes hit node and)
-unsigned int UIObject::HitTest(const float* pt, void* out__p) {
+bool UIObject::HitTest(const float* pt, void* out__p) {
     SKD_FN(141620110);
     LoadOrderEntry_CC* self_141620110 = (LoadOrderEntry_CC*)this;
     Node* self = (Node*)self_141620110;
@@ -39,8 +39,8 @@ unsigned int UIObject::HitTest(const float* pt, void* out__p) {
         y -= cur->minY;
     }
     if (x > self->maxX || x < self->minX || y > self->maxY || y < self->minY)
-        return (unsigned int)(bool)(false);
+        return false;
     out->node = self;
     out->data14 = self->data50;
-    return (unsigned int)(bool)(true);
+    return true;
 }

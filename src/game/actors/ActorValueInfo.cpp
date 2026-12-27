@@ -631,22 +631,27 @@ void ActorValueInfo::GetOrCreateSkillPerkTreeNode() {
 
 // sub_1404434d0  name: ActorValueInfo::HasImplicitBaseValue  // src: FO4_PDB (?HasImplicitBaseValue@ActorValueInfo@@QEBA_NAEAM@Z, best candidate within its source file (tools: small pool), confidence: low: score 7.7, 3.5 above the next one)
 // sub_1404434d0: reads entry flags at +0x60 from table DAT_14219dec8 and writes 0.0f / 1.0f / 100.0f to *out.
+namespace {
+__forceinline bool HasFlagBit(unsigned int flags, unsigned int bit) { return (flags >> bit) & 1; }
+}
+
+// body: MUDCRAB (unmapped/support/FreeFunction_4434d0.cpp)
 bool ActorValueInfo::HasImplicitBaseValue(float* outValue /* src: GUESS (medium) */) {
     SKD_FN(1404434d0);
     int entryIndex /* src: GUESS (medium) */ = (int)this;
     if (entryIndex == -1)
         return false;
 
-    *outValue = 0.0f;
     bool found = false;  // src: GUESS (low)
-    Entry* entry = ((Entry**)((Struct_1404434d0_g_ActorValueList_ctor_pTable_h*)g_ActorValueList_ctor_pTable)->unk08)[(int64_t)entryIndex];  // src: GUESS (medium)
-    if (entry->b15) {
+    *outValue = 0.0f;
+    Entry* entry = ((Entry**)((Struct_1404434d0_g_ActorValueList_ctor_pTable_h*)g_ActorValueList_ctor_pTable)->unk08)[entryIndex];  // src: GUESS (medium)
+    const unsigned int flags = *(unsigned int*)&entry->pad[0x60];
+    if (HasFlagBit(flags, 15)) {
         found = true;
-    } else if (entry->b16) {
-        found = true;
+    } else if (HasFlagBit(flags, 16)) {
         *outValue = 1.0f;
-        return found;  // src: GUESS (low)
-    } else if (entry->b17) {
+        found = true;
+    } else if (HasFlagBit(flags, 17)) {
         *outValue = 100.0f;
         found = true;
     }

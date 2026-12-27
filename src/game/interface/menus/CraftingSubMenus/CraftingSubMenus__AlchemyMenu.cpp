@@ -195,8 +195,8 @@ struct TempArr {
 };
 
 }
-extern "C" void CraftingSubMenus_AlchemyMenu_dtor(void*);  // 14091c000
-extern "C" void crt_global_delete(void* block, unsigned int size);  // 141177a80
+extern "C" void CraftingSubMenus_AlchemyMenu_dtor(void*) throw(...);  // 14091c000
+extern "C" void crt_global_delete(void* block, unsigned int size) throw(...);  // 141177a80
 extern "C" GMemoryHeap* DAT_143275ae0;
 extern "C" void MenuConfirm_SetTrue();  // 140905d10
 extern "C" void MenuConfirm_SetFalse();  // 140905d20
@@ -498,7 +498,8 @@ CraftingSubMenus__AlchemyMenu* CraftingSubMenus__AlchemyMenu::AlchemyMenu(long l
 
 // sub_14091d180  name: CraftingSubMenus::AlchemyMenu::`scalar deleting destructor'  // src: LE_MAP (??_GAlchemyMenu@CraftingSubMenus@@UAEPAXI@Z, matched by vtable slot 0x0 of CraftingSubMenus::AlchemyMenu)
 // sub_14091d180: calls sub_14091c000(a1); if (a2&1) { if (!(a2&4)) vcall[0x60] on global; else sub_141177a80(a1,0x1A0); } returns a1
-CraftingSubMenus__AlchemyMenu* CraftingSubMenus__AlchemyMenu::Open(char flags /* src: GUESS (low) */) {
+// body: MUDCRAB (unmapped/support/Obj91d180.cpp)
+CraftingSubMenus__AlchemyMenu* CraftingSubMenus__AlchemyMenu::Open(unsigned int flags /* src: GUESS (low) */) noexcept {
     SKD_FN(14091d180);
     CraftingSubMenus__AlchemyMenu* self /* src: GUESS (low) */ = this;
     CraftingSubMenus_AlchemyMenu_dtor(self);  // src: GUESS (low)

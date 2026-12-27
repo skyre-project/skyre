@@ -261,7 +261,7 @@ extern "C" void ConditionCheckParams_InitFromForm(char* self, char* form);  // 1
 extern "C" bool TESCondition_IsTrue_a6e70(char* conds, char* params);  // 1404a6e70
 extern "C" bool TESQuest_IsFormReserved(unsigned a1);  // 1403d5810
 extern "C" unsigned char TESObjectREFR_GetRefRespawns(char* self);  // 1402f3830
-extern "C" long long Calendar_GetHoursPassed(char* self);  // 140646040
+extern "C" unsigned int Calendar_GetHoursPassed(char* self);  // 140646040
 extern "C" unsigned char Actor_ShouldReset(char* self, unsigned a, char flag);  // 1406a0e40
 extern "C" void BSCRC32_CRC_4Bytes(unsigned* out, unsigned long long key);  // 140ce2570
 extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
@@ -2573,16 +2573,14 @@ long long TESQuest::CollectInstanceData() {
 
 // sub_1403d5610  name: TESQuest::CanLocBeAlias  // src: FO4_PDB (order: between 1403d4fa0 and 1403d82d0; same size, bytes alike, no other candidate close, 1 direct neighbour paired; FO4 size 98, here 98)
 // static
+// body: MUDCRAB (skyrim_shared/world/BGSLocation_3d5610.cpp)
 bool TESQuest::CanLocBeAlias(BGSLocation* self, char skipFormIDCheck /* src: GUESS (medium) */, char skipKeyCheck /* src: GUESS (low) */) {
     SKD_FN(1403d5610);
     if (self) {
-        if (!skipFormIDCheck && ((unsigned char (*)(unsigned int v))TESQuest_IsFormReserved)(self->formID))
+        if (!skipFormIDCheck && TESQuest_IsFormReserved(self->formID))
             return false;
-        if (!skipKeyCheck) {
-            unsigned int key = ((unsigned int (*)(void* p))Calendar_GetHoursPassed)((*(void**)&Calendar_pInstance));  // src: GUESS (low)
-            if (self->CheckLocationCleared(key, 0))
-                return false;
-        }
+        if (!skipKeyCheck && self->CheckLocationCleared(Calendar_GetHoursPassed((char*)(*(void**)&Calendar_pInstance)), 0))
+            return false;
     }
     return true;
 }

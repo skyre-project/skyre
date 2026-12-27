@@ -2033,7 +2033,7 @@ __forceinline char* tlsBlk() {
 }
 }
 extern "C" bool ConditionalChildSelector_Validate(CombatBehaviorTreeNodeObjectBase* self);  // 140870170
-extern "C" long long sub_14086fd70(void* a1);
+extern "C" bool sub_14086fd70(void* a1);
 namespace {
 struct OffGuard {
     char* p;

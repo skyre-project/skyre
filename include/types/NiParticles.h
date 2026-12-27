@@ -131,7 +131,7 @@ struct NiParticles : public BSGeometry {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD char RegisterStreamables_140f05220(NiStream* stream); // sub_140f05220
     SKD_METHOD NiParticles* Construct_140f05470(volatile signed __int32* newData /* src: GUESS (medium) */); // sub_140f05470
-    SKD_METHOD void Destruct();                         // sub_140f05520
+    __declspec(noinline) void Destruct() noexcept;                         // sub_140f05520
     SKD_METHOD NiParticles* Construct_140f05720();      // sub_140f05720
     SKD_METHOD NiParticles* DeletingDtor(unsigned int freeMemory /* src: GUESS (medium) */);       // sub_140f05890
     SKD_METHOD void* CreateClone_140f04cc0(NiCloningProcess* a2); // sub_140f04cc0

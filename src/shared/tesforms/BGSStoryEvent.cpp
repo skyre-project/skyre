@@ -1,5 +1,6 @@
 // BGSStoryEvent: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSStoryEvent.h
+#include <string.h>
 #include "types/BGSStoryEvent.h"
 #include "types/BGSStoryEventManager.h"
 #include "types/BGSLoadGameBuffer.h"
@@ -223,36 +224,21 @@ void BGSStoryEvent::LoadGame(BGSLoadGameBuffer* loadBuf /* src: GUESS (medium) *
     }
 }
 
+static __forceinline void Assign140532790(QuestAliasLoadContext* dst, const int* src) {
+    dst->aliasId = src[0];
+    dst->aliasFlags = src[1];
+    memcpy_s((char*)dst + 8, 0x30, src + 2, 0x30);  // the 48-byte payload
+}
+
 // sub_140532790  name: BGSStoryEvent::BGSStoryEvent  // src: LE_MAP (??0BGSStoryEvent@@QAE@ABV0@@Z, best candidate within its source file (tools: small pool), confidence: low: score 7.6, 4.5 above the next one)
 // sub_140532790: copy 8-byte header + 48-byte payload from a2 into a1; on null/invalid, set errno=EINVAL and call invalid_parameter_noinfo.
+// body: MUDCRAB (skyrim_shared/quest/BGSStoryEvent_532790.cpp)
 QuestAliasLoadContext* BGSStoryEvent::Construct_140532790(int* src /* src: GUESS (medium) */) {
     SKD_FN(140532790);
     QuestAliasLoadContext* dst /* src: GUESS (medium) */ = (QuestAliasLoadContext*)this;
     dst->aliasId = src[0];
     dst->aliasFlags = src[1];
-    dst->aliasId = src[0];
-    int srcField1 = src[1];  // src: GUESS (low)
-    int* srcPayload = src + 2;  // src: GUESS (medium)
-    dst->aliasFlags = srcField1;
-    char* dstPayload = (char*)((long long)dst + 8);  // src: GUESS (medium)
-    if ((long long)dst != -8) {
-        if (srcPayload) {
-            _mm_storeu_si128((__m128i*)dstPayload, _mm_loadu_si128((const __m128i*)srcPayload));
-            _mm_storeu_si128((__m128i*)&dst->unk18, _mm_loadu_si128((const __m128i*)(srcPayload + 4)));
-            _mm_storeu_si128((__m128i*)&dst->unk28, _mm_loadu_si128((const __m128i*)(srcPayload + 8)));
-            return dst;  // src: GUESS (low)
-        }
-        // zero the 48-byte payload when the source pointer is null
-        *(long long*)dstPayload = 0;
-        dst->unk10 = 0;
-        dst->unk18 = 0;
-        dst->unk20 = 0;
-        dst->unk28 = 0;
-        dst->unk30 = 0;
-    }
-    // invalid destination: errno = EINVAL, then report invalid parameter
-    *sub_1000000000001a1() = 0x16;
-    sub_1000000000001a3();
+    Assign140532790(dst, src);
     return dst;  // src: GUESS (low)
 }
 

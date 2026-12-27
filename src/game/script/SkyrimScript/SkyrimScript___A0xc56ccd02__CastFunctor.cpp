@@ -273,7 +273,7 @@ L16:
 
 // sub_140a33630  name: SkyrimScript::`anonymous namespace'::CastFunctor::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of SkyrimScript::DelayFunctor; 1 of 1 other functions with a known name in this slot have it; the LE vtable of the class too)
 // sub_140a33630: release refcounted member at +0x28, base dtor, conditional delete (size 0x30); returns this.
-SkyrimScript___A0xc56ccd02__CastFunctor* SkyrimScript___A0xc56ccd02__CastFunctor::Destruct_140a33630(char flags /* src: GUESS (medium) */) {
+SkyrimScript___A0xc56ccd02__CastFunctor* SkyrimScript___A0xc56ccd02__CastFunctor::Destruct_140a33630(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140a33630);
     // member at slot 5 (+0x28) is a refcounted object; drop one reference
     BSScript__IVirtualMachine* refCounted = (BSScript__IVirtualMachine*)this->vm;  // src: GUESS (medium)

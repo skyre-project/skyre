@@ -468,31 +468,35 @@ long long BGSStoryManager::RemoveEventNode(unsigned long long key) {
     return ret;  // src: GUESS (low)
 }
 
-// sub_140534d30  name: BGSStoryManager::ClearData  // src: FO4_PDB (order: between 1405346c0 and 140535200; bytes alike, no other candidate close, 1 direct neighbour paired; FO4 size 119, here 121)
-// sub_140534d30: iterate 0x18-byte entries at a1->+0x40 (count a1->+0x24), release non-null slots, store count to +0x28/+0x2c, clear +0x10.
-void BGSStoryManager::ClearData() {
-    SKD_FN(140534d30);
-    BGSStoryManager* self /* src: GUESS (high) */ = this;
-    Struct_140534d30_entry* entry = (Struct_140534d30_entry*)self->eventBranchMap.entries;  // src: GUESS (medium)
-    unsigned remaining;  // src: GUESS (medium)
-    if (entry) {
-        remaining = self->eventBranchMap.capacity;
-        if (remaining) {
-            do {
-                --remaining;
-                if (entry->unk10) {
-                    EmptyFunction_353d0(entry, ((Struct_140534d30_entry_2*)entry)->unk08);
-                    entry->unk10 = 0;
-                }
-                ++entry;
-            } while (remaining);
-            remaining = self->eventBranchMap.capacity;
+namespace {
+
+// Destroys the used slots of the event-branch table, marks every slot free and sets both free counters.
+void ClearScatterTable_140534d30(clib::BSTScatterTable& table) {
+    if (table.entries) {
+        Struct_140534d30_entry* entry = (Struct_140534d30_entry*)table.entries;  // src: GUESS (medium)
+        unsigned remaining = table.capacity;  // src: GUESS (medium)
+        while (remaining != 0) {
+            --remaining;
+            if (entry->unk10) {
+                EmptyFunction_353d0(entry, ((Struct_140534d30_entry_2*)entry)->unk08);
+                entry->unk10 = 0;
+            }
+            ++entry;
         }
     } else {
-        self->eventBranchMap.capacity = 0;
-        remaining = 0;
+        table.capacity = 0;
     }
-    self->eventBranchMap.free = remaining;
-    self->eventBranchMap.good = remaining;
-    self->root = 0;
+    table.free = table.capacity;
+    table.good = table.capacity;
+}
+
+}  // namespace
+
+// sub_140534d30  name: BGSStoryManager::ClearData  // src: FO4_PDB (order: between 1405346c0 and 140535200; bytes alike, no other candidate close, 1 direct neighbour paired; FO4 size 119, here 121)
+// sub_140534d30: iterate 0x18-byte entries at a1->+0x40 (count a1->+0x24), release non-null slots, store count to +0x28/+0x2c, clear +0x10.
+// body: MUDCRAB (unmapped/support/Obj534d30_534d30.cpp)
+void BGSStoryManager::ClearData() {
+    SKD_FN(140534d30);
+    ClearScatterTable_140534d30(eventBranchMap);
+    root = 0;
 }

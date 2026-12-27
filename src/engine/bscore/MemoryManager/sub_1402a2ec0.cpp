@@ -1,139 +1,97 @@
 // name: BSTScatterTable::Resize  // src: GUESS (confidence: medium) (doubles capacity, reallocates bucket array, rehashes entries from old table, frees old array)
 // sub_1402a2ec0: BSTScatterTable grow/rehash (24-byte entries, 32-bit key)
 #include "types/MemoryManager.h"
+#include "types/_nested.h"
 #include <stdint.h>
 #include <string.h>
 #include "global_names.h"  // global names
-struct MemoryManager;
-
+extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
+extern "C" void BSCRC32_CRC_4Bytes(unsigned* out, unsigned key);  // 140ce2570: 32-bit key hash
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
-extern "C" void BSCRC32_CRC_4Bytes(void* out, unsigned long long key);  // 140ce2570
-
-extern "C" __declspec(dllimport) int* _errno(void);
-extern "C" __declspec(dllimport) void _invalid_parameter_noinfo(void);
-
 namespace {
-
-struct Entry {
-    uint32_t key;
-    uint32_t pad4;
-    uint64_t val;
-    Entry* next;
+struct ScatterEntry32 {
+    unsigned int key;
+    unsigned long long value;
+    ScatterEntry32* next;
 };
-
-struct Table {
-    uint32_t pad0;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeOffset;
-    Entry* sentinel;
-    uint64_t pad18;
-    Entry* table;
-};
-
-}  // namespace
-
-extern "C" void sub_1402a2ec0(Table* self) {
-    uint32_t oldCap = self->capacity;
-    Entry* oldTable = self->table;
-    uint32_t newCap = oldCap ? (oldCap * 2) : 8;
-
-    // once-init guard for the memory manager (2 = ready)
-    if (MemoryManager_Instance_uiinitFence != 2) {
+__forceinline MemoryManager& ReadyMemoryManager32() {
+    if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    }
-    // allocate the new bucket array (24 bytes per entry)
-    Entry* newTable = (Entry*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 24ULL * newCap, 0, false);
-
-    self->table = newTable;
-    self->capacity = newCap;
-    self->freeCount = newCap;
-    self->freeOffset = newCap;
-
-    // clear every entry's next link in the new table
-    if (newTable && newCap) {
-        Entry** p = &newTable[0].next;
-        uint32_t cnt = newCap;
+    return MemoryManager_Instance_cbuffer;
+}
+// The next empty slot, searching down from the free cursor.
+__forceinline ScatterEntry32* TakeFreeEntry32(clib::BSTScatterTableBody* table, ScatterEntry32* entries) {
+    ScatterEntry32* found = 0;
+    const unsigned int freeCount = table->free;
+    if (freeCount) {
+        const unsigned int mask = table->capacity - 1;
         do {
-            *p = nullptr;
-            p += 3;
-            --cnt;
-        } while (cnt);
+            table->good = (table->good - 1) & mask;
+            ScatterEntry32* candidate = &entries[table->good];
+            if (!candidate->next)
+                found = candidate;
+        } while (!found);
+        table->free = freeCount - 1;
     }
+    return found;
+}
+}
 
-    // re-insert live entries from the old table
-    if (oldTable) {
-        Entry* cur = oldTable;
-        for (; oldCap; ++cur) {
-            --oldCap;
-            if (cur->next != nullptr) {
-                unsigned h1;
-                BSCRC32_CRC_4Bytes(&h1, cur->key);
-                Entry* tbl = self->table;
-                if (tbl) {
-                    uint32_t mask = self->capacity - 1;
-                    Entry* slot = &tbl[h1 & mask];
-                    if (slot->next == nullptr) {
-                        *slot = *cur;
-                        slot->next = self->sentinel;
-                        --self->freeCount;
+// body: MUDCRAB (unmapped/support/FreeFunction_2a2ec0.cpp)
+extern "C" void sub_1402a2ec0(clib::BSTScatterTableBody* table) {
+    unsigned int oldSize = table->capacity;
+    ScatterEntry32* oldEntries = (ScatterEntry32*)table->entries;
+    const unsigned int newSize = oldSize ? (oldSize * 2) : 8;
+    ScatterEntry32* newEntries = (ScatterEntry32*)MemoryManager_Allocate_size_align_aligned(&ReadyMemoryManager32(), sizeof(ScatterEntry32) * newSize, 0, false);
+    table->entries = newEntries;
+    table->capacity = newSize;
+    table->free = newSize;
+    table->good = newSize;
+    if (newEntries) {
+        ScatterEntry32* init = newEntries;
+        for (unsigned int i = newSize; i != 0; --i) {
+            init->next = 0;
+            ++init;
+        }
+    }
+    if (oldEntries) {
+        ScatterEntry32* entry = oldEntries;
+        while (oldSize--) {
+            if (entry->next) {
+                unsigned int hash;
+                BSCRC32_CRC_4Bytes(&hash, entry->key);
+                ScatterEntry32* entries = (ScatterEntry32*)table->entries;
+                if (entries) {
+                    ScatterEntry32* dest = &entries[hash & (table->capacity - 1)];
+                    if (!dest->next) {
+                        memcpy_s(dest, sizeof(ScatterEntry32), entry, sizeof(ScatterEntry32));
+                        dest->next = (ScatterEntry32*)table->sentinel;
+                        --table->free;
                     } else {
-                        // collision: scan downward for a free slot
-                        uint32_t fc = self->freeCount;
-                        Entry* freeSlot = nullptr;
-                        if (fc) {
-                            uint32_t fo = self->freeOffset;
-                            do {
-                                fo = (fo - 1) & mask;
-                                self->freeOffset = fo;
-                                Entry* cand = &tbl[fo];
-                                if (cand->next != nullptr) {
-                                    cand = freeSlot;
-                                }
-                                freeSlot = cand;
-                            } while (!freeSlot);
-                            self->freeCount = fc - 1;
-                        }
-                        unsigned h2;
-                        BSCRC32_CRC_4Bytes(&h2, slot->key);
-                        Entry* head = &tbl[h2 & (self->capacity - 1)];
-                        if (slot == head) {
-                            if (freeSlot) {
-                                *freeSlot = *cur;
-                            } else {
-                                *_errno() = 22;
-                                _invalid_parameter_noinfo();
-                            }
-                            freeSlot->next = slot->next;
-                            slot->next = freeSlot;
+                        ScatterEntry32* added = TakeFreeEntry32(table, entries);
+                        unsigned int destHash;
+                        BSCRC32_CRC_4Bytes(&destHash, dest->key);
+                        ScatterEntry32* home = &entries[destHash & (table->capacity - 1)];
+                        if (dest == home) {
+                            memcpy_s(added, sizeof(ScatterEntry32), entry, sizeof(ScatterEntry32));
+                            added->next = dest->next;
+                            dest->next = added;
                         } else {
-                            // occupant is not in its home bucket: move it out
-                            Entry* next = head->next;
-                            while (next != slot) {
-                                head = next;
-                                next = next->next;
-                            }
-                            if (freeSlot) {
-                                *freeSlot = *slot;
-                            } else {
-                                *_errno() = 22;
-                                _invalid_parameter_noinfo();
-                            }
-                            head->next = freeSlot;
-                            *slot = *cur;
-                            slot->next = self->sentinel;
+                            ScatterEntry32* prev = home;
+                            while (prev->next != dest)
+                                prev = prev->next;
+                            memcpy_s(added, sizeof(ScatterEntry32), dest, sizeof(ScatterEntry32));
+                            prev->next = added;
+                            memcpy_s(dest, sizeof(ScatterEntry32), entry, sizeof(ScatterEntry32));
+                            dest->next = (ScatterEntry32*)table->sentinel;
                         }
                     }
                 }
             }
+            ++entry;
         }
-        // release the old bucket array
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(oldTable, false);
+        ReadyMemoryManager32().Deallocate(oldEntries, false);
     }
 }

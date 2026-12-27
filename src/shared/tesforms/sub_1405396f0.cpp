@@ -29,33 +29,60 @@ static_assert(sizeof(Struct_1405396f0_elements) == 0x20, "Struct_1405396f0_eleme
 }
 extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
-extern "C" void EmptyFunction_39a00(void*, void*);  // 140539a00
-extern "C" void sub_1405396f0(clib::BSTScatterTableBody* self) noexcept {
-    Struct_1405396f0_elements* elements = (Struct_1405396f0_elements*)self->entries;  // src: GUESS (medium) (storage pointer at +0x20)
-    s64 zero = 0;  // src: GUESS (high) (constant zero written back to header)
-    if (elements != 0) {
-        int count = self->capacity;  // src: GUESS (medium) (element count at +4)
-        if (count != 0) {
-            do {
-                count = count - 1;
-                // element has a live payload at +0x10: destroy it and clear the slot
-                if (elements->unk10 != 0) {
-                    EmptyFunction_39a00(elements, &elements->unk08);
-                    elements->unk10 = zero;
-                }
-                elements = (Struct_1405396f0_elements*)(&elements->unk18);
-            } while (count != 0);
-            elements = (Struct_1405396f0_elements*)self->entries;
-        }
-        // one-time init guard for the memory manager heap
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        // MemoryManager::Deallocate(heap, storage, 0): frees the element storage
-        MemoryManager_Instance_cbuffer.Deallocate(elements, 0);
-        *(long long*)((Struct_1405396f0_self*)self)->unk04 = zero;
-        *(long long*)&self->entries = zero;
-        self->good = (int)zero;
-        return;
+extern "C" void EmptyFunction_39a00(void*, void*) throw(...);  // 140539a00
+namespace {
+// a BSTScatterTable instance: 0x18-byte entries, live while next is set
+struct ScatterEntry405396f0 {
+    unsigned long long key;
+    unsigned long long value;
+    ScatterEntry405396f0* next;
+};
+struct ScatterTable405396f0 {
+    unsigned int unk00;
+    unsigned int capacity;
+    unsigned int freeCount;
+    unsigned int lastFree;
+    void* sentinel;
+    void* unk18;
+    ScatterEntry405396f0* entries;
+
+    void ReleaseEntries() {
+        ScatterEntry405396f0* storage = entries;
+        // one-time init of the allocator before freeing the array
+        if (*(int*)&MemoryManager_Instance_uiinitFence != 2)
+            MemoryManager_Instance_cbuffer.OneTimeInit((volatile int*)&MemoryManager_Instance_uiinitFence);
+        MemoryManager_Instance_cbuffer.Deallocate(storage, false);
     }
-    *(long long*)((Struct_1405396f0_self*)self)->unk04 = zero;
-    self->good = (int)zero;
+    // destroy the occupied entries and optionally free the entry array
+    void ClearEach(bool releaseStorage) {
+        ScatterEntry405396f0* entry = entries;
+        if (entry) {
+            unsigned int count = capacity;
+            while (count--) {
+                if (entry->next) {
+                    EmptyFunction_39a00(entry, &entry->value);
+                    entry->next = 0;
+                }
+                ++entry;
+            }
+            if (releaseStorage) {
+                ReleaseEntries();
+                capacity = 0;
+                freeCount = 0;
+                entries = 0;
+                lastFree = 0;
+                return;
+            }
+        } else {
+            capacity = 0;
+        }
+        freeCount = capacity;
+        lastFree = capacity;
+    }
+};
+}
+
+// body: MUDCRAB (bsscript/Key5396f0.cpp)
+extern "C" void sub_1405396f0(clib::BSTScatterTableBody* self) noexcept {
+    ((ScatterTable405396f0*)self)->ClearEach(true);
 }

@@ -15,9 +15,16 @@ static_assert(sizeof(Struct_140f986d0_obj) == 0x10, "Struct_140f986d0_obj layout
 // Opaque_140f986d0_obj: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140f986d0_obj;
 
+namespace {
+// WriteKeyTime_140f986d0: writes the 4-byte time (the key's first field) through the stream's write function; src: GUESS (low)
+void WriteKeyTime_140f986d0(NiBinaryStream* out, const void* key) {
+    unsigned int componentSize = 4;
+    out->_absoluteCurrentPos += ((unsigned int (*)(NiBinaryStream*, const void*, unsigned int, unsigned int*, unsigned int))out->_writeFn)(out, key, 4, &componentSize, 1);
+}
+}
+
+// body: MUDCRAB (unmapped/support/FreeFunction_f986d0.cpp)
 extern "C" long long sub_140f986d0(Opaque_140f986d0_obj* obj /* src: GUESS (medium) */, NiStream* stream /* src: GUESS (medium) */) {
-    NiBinaryStream* outStream = stream->oStr;  // src: GUESS (low)
-    int count = 4;  // src: GUESS (low) passed by address as an in/out int
-    *(int*)&outStream->_absoluteCurrentPos += ((int (*)(void*, void*, int, int*, int))outStream->_writeFn)(outStream, obj, 4, &count, 1);
+    WriteKeyTime_140f986d0(stream->oStr, obj);  // src: GUESS (low)
     return stream->SaveFixedString((long long*)((Struct_140f986d0_obj*)obj)->unk08);
 }

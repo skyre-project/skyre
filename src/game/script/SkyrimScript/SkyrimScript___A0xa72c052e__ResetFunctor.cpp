@@ -165,7 +165,7 @@ bool SkyrimScript___A0xa72c052e__ResetFunctor::Matches(void* a2) {
 }
 
 // sub_140a51360  name: SkyrimScript::`anonymous namespace'::ResetFunctor::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of SkyrimScript::DelayFunctor; the LE vtable of the class has the same number of slots and this function there; 8 of 8 other sourced functions in this slot have the name)
-SkyrimScript___A0xa72c052e__ResetFunctor* SkyrimScript___A0xa72c052e__ResetFunctor::sub_140a51360(char flags /* src: GUESS (medium) */) {
+SkyrimScript___A0xa72c052e__ResetFunctor* SkyrimScript___A0xa72c052e__ResetFunctor::sub_140a51360(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140a51360);
     BSScript__IVirtualMachine* held = (BSScript__IVirtualMachine*)this->vm;  // src: GUESS (medium) member at +0x18 is refcounted
     if (held && _InterlockedExchangeAdd((volatile long*)&held->_refCount, -1) == 1)

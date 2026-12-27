@@ -26,8 +26,8 @@ extern "C" char DAT_1417fffb8[];
 extern "C" char DAT_141955910[];
 extern "C" volatile long DAT_14331c620;
 extern "C" void CombatController_AddTargetSelector(char* self, CombatTargetSelector* val);  // 140561900
-extern "C" void sub_140561970(void* obj, void* arg);
-extern "C" void** NiRefObject_dtor_54f30(NiRefObject* self);  // 140854f30
+extern "C" void sub_140561970(void* obj, void* arg) throw(...);
+extern "C" void** NiRefObject_dtor_54f30(NiRefObject* self) throw(...);  // 140854f30
 extern "C" bool sub_14018ff80(unsigned* handle, char** out);
 extern "C" void CombatObject_SaveGame();  // 140854f80
 namespace {
@@ -107,7 +107,7 @@ extern "C" void QuickSortCombatTargets(CandArray* arr, void* cmp, unsigned lo, u
 extern "C" bool CombatUtilities_CheckEncounterZoneBoundary(void* a, void* b);  // 14086ac60
 extern "C" void BSTSmallArrayHeapAllocatorCore_Deallocate(CandArray* arr);  // 140ce2900
 extern "C" void BSTArrayBase_dtor_e0ca0(unsigned* size);  // 140ce0ca0
-extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
+extern "C" void operator_delete_sized(void* block, unsigned int size) throw(...);  // 1415a743c
 
 // sub_140861ce0  name: CombatTargetSelector::CombatTargetSelector  // src: FO4_PDB (CombatTargetSelector::CombatTargetSelector, vtref sim 0.84)
 // CombatTargetSelector ctor: sets NiRefObject/CombatTargetSelector vtables, fields, calls sub_140561900(target, this).
@@ -371,17 +371,31 @@ unsigned* CombatTargetSelector::SelectTarget(unsigned* chosen /* src: GUESS (hig
     return chosen;
 }
 
+namespace {
+struct TargetSelectorBase_140862b70 {
+    void* vtbl;
+    unsigned char rest[0x8];
+    __forceinline ~TargetSelectorBase_140862b70() { NiRefObject_dtor_54f30((NiRefObject*)this); }
+};
+struct TargetSelector_140862b70 : TargetSelectorBase_140862b70 {
+    Opaque_140861d50_ownedObj* owner;  // 10
+    // sub_140561970 is Actor::RemoveCombatTarget; the selector leaves its owner before the base dtor runs
+    __forceinline ~TargetSelector_140862b70() {
+        vtbl = CombatTargetSelector_vftable;
+        if (owner)
+            sub_140561970(owner, this);
+    }
+    static __forceinline void operator delete(void* block) { operator_delete_sized(block, 0x28); }
+};
+}
+
+// body: MUDCRAB (skyrim/ai/combat/CombatTargetSelector_862b70.cpp)
 // sub_140862b70  name: CombatTargetSelector::`scalar deleting destructor'  // src: LE_MAP (??_GCombatTargetSelector@@UAEPAXI@Z, matched by vtable slot 0x0 of CombatTargetSelector)
 // CombatTargetSelector scalar deleting destructor: set vptr, release member at +0x10, base dtor, optional free(0x28).
 CombatTargetSelector* CombatTargetSelector::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(140862b70);
-    (*(void**)this) = CombatTargetSelector_vftable;
-    Opaque_140861d50_ownedObj* owned = (Opaque_140861d50_ownedObj*)this->combatController;  // src: GUESS (medium)
-    // sub_140561970 is Actor::RemoveCombatTarget; detach the owned target before the base dtor runs
-    if (owned)
-        sub_140561970(owned, this);
-    NiRefObject_dtor_54f30(this);
+    ((TargetSelector_140862b70*)this)->~TargetSelector_140862b70();
     if ((deleteFlags & 1) != 0)
-        operator_delete_sized(this, 0x28);
+        TargetSelector_140862b70::operator delete(this);
     return this;
 }

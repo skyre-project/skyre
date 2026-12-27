@@ -40,8 +40,8 @@ struct Struct_1408eab60_p {
 static_assert(sizeof(Struct_1408eab60_p) == 0x10, "Struct_1408eab60_p layout");
 }
 extern "C" void CombatPath_Queue(void* self);  // 1408d8fd0
-extern "C" void CombatPath_dtor_d8c20(CombatPath* p1, void* p2, void* p3, void* p4);  // 1408d8c20
-extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
+extern "C" void CombatPath_dtor_d8c20(CombatPath* p1, void* p2, void* p3, void* p4) throw(...);  // 1408d8c20
+extern "C" void operator_delete_sized(void* block, unsigned long long size) throw(...);  // 1415a743c
 extern "C" void sub_1408f0eb0(void* self, BGSSaveGameBuffer* w);
 extern "C" void sub_1408f0c90(void* slot, BGSLoadGameBuffer* src);
 extern "C" void* DAT_143254a80;
@@ -72,7 +72,7 @@ void* CombatPathT_Standard_Ref::SaveGame_1408eaa50(BGSSaveGameBuffer* buf /* src
 }
 // sub_1408eaa90  name: CombatPathT<CombatPathRequestStandard,CombatPathDestinationRef>::LoadGame  // src: LE_MAP (by vtable slot, confidence: high: slot 0x4 of CombatObject; the LE vtable of the class has the same number of slots and this function there; 48 of 48 other sourced functions in this slot have the name)
 // sub_1408eaa90: init three sub-objects, then conditionally call sub_1408d8fd0 when state==6
-void* CombatPathT_Standard_Ref::LoadGame_1408eaa90(BGSLoadGameBuffer* r /* src: GUESS (low) */) {
+void CombatPathT_Standard_Ref::LoadGame_1408eaa90(BGSLoadGameBuffer* r /* src: GUESS (low) */) {
     SKD_FN(1408eaa90);
     // base class load first
     ((CombatPath*)this)->CombatPath::LoadGame(r);
@@ -82,23 +82,21 @@ void* CombatPathT_Standard_Ref::LoadGame_1408eaa90(BGSLoadGameBuffer* r /* src: 
     if ((int)this->state == 6) {
         CombatPath_Queue(this);
     }
-    return 0;
 }
+// body: MUDCRAB (skyrim/ai/TargetedPath_85e850.cpp)
 // sub_1408eaae0  name: CombatPathT<CombatPathRequestStandard,CombatPathDestinationRef>::UpdateDestination  // src: LE_MAP (by vtable slot, confidence: high: slot 0x6 of CombatPath; the LE vtable of the class has the same number of slots and this function there; 4 of 4 other sourced functions in this slot have the name)
 // sub_1408eaae0: dispatch on sub_1408dbeb0 result; case 0 sets [+0x14]=5, case 1 runs da4d0 then d9000
-int CombatPathT_Standard_Ref::Update_1408eaae0() {
+void CombatPathT_Standard_Ref::Update_1408eaae0() {
     SKD_FN(1408eaae0);
-    // result is 0-based: 0 = case 0, 1 = case 1
-    int dispatch = ((CombatPathDestinationRef*)((CombatPath*)&this->destination))->Update((CombatPath*)this) - 1;  // src: GUESS (medium)
-    if (dispatch) {
-        if (dispatch == 1) {
-            sub_1408da4d0(this);
-            ((CombatPath*)this)->Start();  // CombatPath::Start
-        }
-    } else {
+    switch (((CombatPathDestinationRef*)((CombatPath*)&this->destination))->Update((CombatPath*)this)) {
+    case 1:  // the target is gone
         this->state = 5;
+        break;
+    case 2:  // the target was checked: move on
+        sub_1408da4d0(this);
+        ((CombatPath*)this)->Start();  // CombatPath::Start
+        break;
     }
-    return dispatch;  // src: GUESS (low)
 }
 // sub_1408eab60  name: CombatPathT<CombatPathRequestStandard,CombatPathDestinationRef>::QueueRequest  // src: LE_MAP (by vtable slot, confidence: high: slot 0xa of CombatPath; the LE vtable of the same class and base has the same number of slots (13) and this function there)
 // sub_1408eab60: copies refcounted ptr at this+0x38, calls sub_1408dc9d0 with it, releases the ref, returns the call's bool.
@@ -111,20 +109,40 @@ unsigned int CombatPathT_Standard_Ref::ProcessHeldTargetRef() {
     bool callResult = ((bool (*)(void*, void*, void**))CombatPathManager_QueueRequest)(CombatPathManager_pInstance, this, &guard.p);  // src: GUESS (medium) result of the helper call
     return (unsigned int)(bool)(callResult);
 }
+namespace {
+// The path's parts, as its deleting destructor takes them apart: the held request, then the base path.
+struct PathBase_1408eabf0 {
+    void* vtbl;
+    unsigned char rest[0x30];
+    __forceinline ~PathBase_1408eabf0() { ((void (*)(char*))CombatPath_dtor_d8c20)((char*)this); }
+};
+struct PathRequestRef_1408eabf0 {
+    PolymorphicObject* ptr;
+    // the last owner also runs the object's deleting destructor
+    __forceinline ~PathRequestRef_1408eabf0() {
+        PolymorphicObject* held = ptr;
+        if (held && _InterlockedExchangeAdd((volatile long*)((char*)held + 8), -1) == 1)
+            held->DeletingDtor(1);
+    }
+};
+struct RefPath_1408eabf0 : PathBase_1408eabf0 {
+    PathRequestRef_1408eabf0 request;  // 38
+    __forceinline ~RefPath_1408eabf0() {
+        vtbl = CombatPathT_CombatPathRequestStandard_CombatPathDestinationRef_vftable;
+        ((CombatPath*)this)->Stop();
+    }
+    static __forceinline void operator delete(void* block) { operator_delete_sized(block, 0x78); }
+};
+}
+
+// body: MUDCRAB (skyrim/ai/RefPathDeletingDtor.cpp)
 // sub_1408eabf0  name: CombatPathT<CombatPathRequestStandard,CombatPathDestinationRef>::`scalar deleting destructor'  // src: LE_MAP (??_G?$CombatPathT@VCombatPathRequestStandard@@VCombatPathDestinationRef@@@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$CombatPathT@VCombatPathRequestStandard@@VCombatPathDestinationRef@@)
 // Scalar deleting dtor for CombatPathT<CombatPathRequestStandard,CombatPathDestinationRef>.
-long long CombatPathT_Standard_Ref::Destruct_1408eabf0(char deleteFlags /* src: GUESS (high) */) {
+long long CombatPathT_Standard_Ref::Destruct_1408eabf0(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(1408eabf0);
-    // Install this class's vtable before tearing down members.
-    (*(void**)this) = CombatPathT_CombatPathRequestStandard_CombatPathDestinationRef_vftable;
-    ((CombatPath*)this)->Stop();
-    char* sharedObj = (char*)this->request;  // src: GUESS (medium)
-    // Drop one reference; the last owner also runs the object's deleting dtor.
-    if (sharedObj && _InterlockedExchangeAdd((volatile long*)&((Struct_CombatPathT_Standard_Ref_request*)sharedObj)->unk08[0], -1) == 1)
-        ((PolymorphicObject*)sharedObj)->DeletingDtor(1);
-    ((void (*)(char*))CombatPath_dtor_d8c20)((char*)this);
+    ((RefPath_1408eabf0*)this)->~RefPath_1408eabf0();
     // Bit 0 requests freeing the memory block (size 0x78).
     if ((deleteFlags & 1) != 0)
-        operator_delete_sized(this, 0x78);
+        RefPath_1408eabf0::operator delete(this);
     return (long long)this;
 }

@@ -1,6 +1,7 @@
 // BSStringUtilities: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSStringUtilities.h
 #include "types/BSStringUtilities.h"
+#include <cstring>
 #include <intrin.h>
 #include "skd_ints.h"
 
@@ -32,51 +33,32 @@ bool BSStringUtilities::IsNumericString(const char* str /* src: GUESS (high) */)
 
 // sub_140ce7820  name: BSStringUtilities::FindStrippedEnds  // src: FO4_PDB (?FindStrippedEnds@BSStringUtilities@@YA_NPEBDAEA_K1@Z, best candidate within its source file (tools: small pool), confidence: medium: score 8.9, 4.0 above the next one)
 // static
-char BSStringUtilities::FindStrippedEnds(char* str /* src: GUESS (high) */, u64* firstIndex /* src: GUESS (medium) */, u64* lastIndex /* src: GUESS (medium) */) {
+// body: MUDCRAB (unmapped/support/FreeFunction_ce7820.cpp)
+bool BSStringUtilities::FindStrippedEnds(char* str /* src: GUESS (high) */, u64* firstIndex /* src: GUESS (medium) */, u64* lastIndex /* src: GUESS (medium) */) {
     SKD_FN(140ce7820);
-    u64 length;  // src: GUESS (high) strlen result
-    u64 lastNonWs;  // src: GUESS (medium) highest index of a non-whitespace char seen
-    u64 firstNonWs;  // src: GUESS (medium) lowest index of a non-whitespace char seen
-    u64 i;  // src: GUESS (high) loop index
-    long long wsMask;  // src: GUESS (high) bitmask of whitespace chars (bits 9, 10, 13, 32)
-    unsigned char ch;  // src: GUESS (high) current character
-    u64 minCandidate;  // src: GUESS (medium) new firstNonWs candidate
-    u64 maxCandidate;  // src: GUESS (medium) new lastNonWs candidate
-    char result;  // src: GUESS (high) return value
-    if (!str)
-        goto LABEL_17;
-    length = 0xFFFFFFFFFFFFFFFFULL;
-    do
-        ++length;
-    while (str[length]);
-    lastNonWs = 0;
-    firstNonWs = length;
-    i = 0;
-    if (length) {
-        wsMask = 0x100002600LL;
-        do {
-            ch = (unsigned char)str[i];
-            // Non-whitespace: byte above 0x20, or outside the whitespace mask.
-            if (ch > 0x20u || !_bittest64(&wsMask, (char)ch)) {
-                minCandidate = i;
-                if (firstNonWs < i)
-                    minCandidate = firstNonWs;
-                firstNonWs = minCandidate;
-                maxCandidate = i;
-                if (lastNonWs > i)
-                    maxCandidate = lastNonWs;
-                lastNonWs = maxCandidate;
+    bool found = false;  // src: GUESS (high) return value
+    if (str) {
+        const u64 length = std::strlen(str);
+        u64 last = 0;  // src: GUESS (medium) highest index of a non-whitespace char seen
+        u64 first = length;  // src: GUESS (medium) lowest index of a non-whitespace char seen
+        for (u64 index = 0; index < length; ++index) {  // src: GUESS (high) loop index
+            switch (str[index]) {
+            case '\t':
+            case '\n':
+            case '\r':
+            case ' ':
+                break;
+            default:
+                first = first < index ? first : index;
+                last = last > index ? last : index;
+                break;
             }
-            ++i;
-        } while (i < length);
-        if (firstNonWs <= lastNonWs && firstNonWs < length) {
-            *firstIndex = firstNonWs;
-            *lastIndex = lastNonWs;
-            result = 1;
-            return result;
+        }
+        if (first <= last && first < length) {
+            *firstIndex = first;
+            *lastIndex = last;
+            found = true;
         }
     }
-LABEL_17:
-    result = 0;
-    return result;
+    return found;
 }

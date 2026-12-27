@@ -163,12 +163,13 @@ NiBSplineCompFloatInterpolator* NiBSplineCompFloatInterpolator::Construct_140f78
 
 // sub_140f78fa0  name: NiBSplineCompFloatInterpolator::Update  // src: LE_MAP (?Update@NiBSplineCompFloatInterpolator@@UAE_NMPAVNiObjectNET@@AAM@Z, matched within its source file (tools: small pool), confidence: high: second source: both programs; CommonLib: NiBSplineCompFloatInterpolator::Update5)
 // sub_140f78fa0: float-keyed lookup/update on a record; calls sub_140f77460 when the key differs and the index is valid.
-unsigned int NiBSplineCompFloatInterpolator::Update(float time /* src: GUESS (high) */, void* unkArg3 /* src: GUESS (low) */, int* outValue /* src: GUESS (medium) */) {
+// body: MUDCRAB (gamebryo/nianimation/NiBSplineCompFloatInterpolator_f78fa0.cpp)
+bool NiBSplineCompFloatInterpolator::Update(float time /* src: GUESS (high) */, void* unkArg3 /* src: GUESS (low) */, int* outValue /* src: GUESS (medium) */) {
     SKD_FN(140f78fa0);
     // Same key as last call: reuse the cached value and skip the update.
     if (time == this->lastTime) {
         *outValue = *(int*)&this->floatValue;
-        return 1;
+        return true;
     }
     int handle = this->floatCPHandle;  // src: GUESS (medium)
     if (handle != 0xFFFF) {
@@ -178,7 +179,7 @@ unsigned int NiBSplineCompFloatInterpolator::Update(float time /* src: GUESS (hi
     }
     *outValue = *(int*)&this->floatValue;
     this->lastTime = time;
-    return 1;
+    return true;
 }
 
 // sub_140f791a0  name: NiBSplineCompFloatInterpolator::~NiBSplineCompFloatInterpolator  // src: FNV_XBOX_PDB (vtable slot 0x0 of NiBSplineCompFloatInterpolator, by order between named slots)

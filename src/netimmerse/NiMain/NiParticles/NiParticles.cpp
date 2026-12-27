@@ -296,7 +296,7 @@ NiParticles* NiParticles::Construct_140f05470(volatile signed __int32* newData /
 }
 
 // sub_140f05520  name: NiParticles::~NiParticles  // src: FO4_PDB (order: between 140f05260 and 140f055e0; position, no other candidate close, 2 direct neighbours paired; FO4 size 94, here 115)
-void NiParticles::Destruct() {
+void NiParticles::Destruct() noexcept {
     SKD_FN(140f05520);
     (*(void**)this) = NiParticles_vftable;
     if (this->rendererData) {

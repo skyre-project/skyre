@@ -24,66 +24,79 @@ struct Map {
 extern "C" void BSCRC32_CRC_4Bytes(unsigned*, int);  // 140ce2570
 extern "C" void BSScatterTable_Grow_0dd40(void*);  // 14080dd40
 
+namespace {
+
+// Insert-or-assign helper: fills an entry and links it to the given next entry.
+void SetEntry_14080d6f0(Entry* slot, const int& key, const u64& value, Entry* next)
+{
+    slot->key = key;
+    slot->value = value;
+    slot->next = next;
+}
+
+// Takes a free entry from the pool, scanning the cursor downward; null when the pool is empty.
+Entry* GetNewEntry_14080d6f0(Map* m, Entry* table)
+{
+    Entry* result = nullptr;
+    const unsigned available = m->freeCount;
+    if (available != 0) {
+        const unsigned mask = m->cap - 1;
+        do {
+            m->freeCursor = (m->freeCursor - 1) & mask;
+            Entry* candidate = &table[m->freeCursor];
+            if (candidate->next == nullptr) {
+                result = candidate;
+            }
+        } while (result == nullptr);
+        m->freeCount = available - 1;
+    }
+    return result;
+}
+
+}  // namespace
+
+// body: MUDCRAB (unmapped/support/Function_80d6f0.cpp)
 extern "C" bool sub_14080d6f0(Map* m /* src: GUESS (high) */, int* pkey /* src: GUESS (high) */, u64* pval /* src: GUESS (high) */) {
     unsigned hashOut[2];  // src: GUESS (medium)
     BSCRC32_CRC_4Bytes(hashOut, *pkey);
-    u64 hash = hashOut[0];  // src: GUESS (medium)
+    const unsigned hash = hashOut[0];  // src: GUESS (medium)
     for (;;) {
         Entry* table = m->entries;  // src: GUESS (medium)
-        if (table) {
-            unsigned mask = m->cap - 1;
-            Entry* slot = &table[(u64)mask & hash];  // src: GUESS (medium)
-            if (slot->next == 0) {
-                Entry* s = m->sentinel;
-                slot->key = *pkey;
-                slot->value = *pval;
-                slot->next = s;
+        if (table != nullptr) {
+            Entry* bucket = &table[hash & (m->cap - 1)];  // src: GUESS (medium)
+            if (bucket->next == nullptr) {
+                SetEntry_14080d6f0(bucket, *pkey, *pval, m->sentinel);
                 m->freeCount = m->freeCount - 1;
                 return true;
             }
-            Entry* cur = slot;  // src: GUESS (medium)
+
+            Entry* cursor = bucket;  // src: GUESS (medium)
             do {
-                if (cur->key == *pkey) {
-                    cur->value = *pval;
+                if (cursor->key == *pkey) {
+                    cursor->value = *pval;
                     return true;
                 }
-                cur = cur->next;
-            } while (cur != m->sentinel);
-            if (m->freeCount != 0) {
-                unsigned freeIdx = m->freeCursor;  // src: GUESS (medium)
-                Entry* freeSlot = 0;  // src: GUESS (medium)
-                Entry* candidate;  // src: GUESS (low)
-                do {
-                    freeIdx = (freeIdx - 1) & mask;
-                    m->freeCursor = freeIdx;
-                    candidate = &table[freeIdx];
-                    if (candidate->next != 0) candidate = freeSlot;
-                    freeSlot = candidate;
-                } while (candidate == 0);
-                m->freeCount = m->freeCount - 1;
-                if (freeSlot != 0) {
-                    // Relocate the colliding occupant if it does not belong in its current slot.
-                    unsigned occHash[4];  // src: GUESS (medium)
-                    BSCRC32_CRC_4Bytes(occHash, slot->key);
-                    Entry* occHome = &table[(m->cap - 1) & (u64)occHash[0]];  // src: GUESS (medium)
-                    if (slot == occHome) {
-                        Entry* oldNext = slot->next;  // src: GUESS (medium)
-                        freeSlot->key = *pkey;
-                        freeSlot->value = *pval;
-                        freeSlot->next = oldNext;
-                        slot->next = freeSlot;
-                    } else {
-                        Entry* prev = occHome;  // src: GUESS (low)
-                        for (Entry* walk = occHome->next; walk != slot; walk = walk->next) prev = walk;  // src: GUESS (low)
-                        *freeSlot = *slot;
-                        prev->next = freeSlot;
-                        Entry* s = m->sentinel;
-                        slot->key = *pkey;
-                        slot->value = *pval;
-                        slot->next = s;
+                cursor = cursor->next;
+            } while (cursor != m->sentinel);
+
+            Entry* freeSlot = GetNewEntry_14080d6f0(m, table);  // src: GUESS (medium)
+            if (freeSlot != nullptr) {
+                unsigned occHash[4];  // src: GUESS (medium)
+                BSCRC32_CRC_4Bytes(occHash, bucket->key);
+                Entry* home = &table[(m->cap - 1) & occHash[0]];  // src: GUESS (medium)
+                if (bucket == home) {
+                    SetEntry_14080d6f0(freeSlot, *pkey, *pval, bucket->next);
+                    bucket->next = freeSlot;
+                } else {
+                    Entry* prev = home;  // src: GUESS (low)
+                    while (prev->next != bucket) {
+                        prev = prev->next;
                     }
-                    return true;
+                    *freeSlot = *bucket;
+                    prev->next = freeSlot;
+                    SetEntry_14080d6f0(bucket, *pkey, *pval, m->sentinel);
                 }
+                return true;
             }
         }
         BSScatterTable_Grow_0dd40(m);

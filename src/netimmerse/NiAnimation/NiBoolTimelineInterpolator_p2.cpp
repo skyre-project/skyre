@@ -29,21 +29,42 @@ struct TagScope {
 };
 }
 
-// sub_140f764e0  name: NiBoolTimelineInterpolator::Create  // src: GUESS (confidence: medium) (0x38-byte alloc, vtbl store, TLS tag scope)
-// Allocates and initializes a NiBoolTimelineInterpolator under a TLS tag scope; returns it or nullptr.
-// static
-NiBoolTimelineInterpolator* NiBoolTimelineInterpolator::Create_140f764e0() {
-    SKD_FN(140f764e0);
-    TagScope tag;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    NiBoolTimelineInterpolator* interp = (NiBoolTimelineInterpolator*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x38, 0, false);  // src: GUESS (medium)
-    if (interp) {
+extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+namespace {
+struct AllocTag140f764e0 {
+    unsigned old;
+    AllocTag140f764e0(unsigned v) {
+        old = core1_tlsAllocTag;
+        core1_tlsAllocTag = v;
+    }
+    ~AllocTag140f764e0() { core1_tlsAllocTag = old; }
+};
+}
+namespace {
+struct FactoryBlock140f764e0 {
+    unsigned char bytes[0x38];
+    static __forceinline void* operator new(size_t size) {
+        if (*(int*)&MemoryManager_Instance_uiinitFence != 2)
+            MemoryManager_Instance_cbuffer.OneTimeInit((int*)&MemoryManager_Instance_uiinitFence);
+        return ((void* (*)(MemoryManager*, unsigned long long, unsigned int, bool))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, size, 0, false);
+    }
+    static void operator delete(void* p) { MemoryManager_Instance_cbuffer.Deallocate(p, false); }
+    FactoryBlock140f764e0() {
+        NiBoolTimelineInterpolator* interp = (NiBoolTimelineInterpolator*)this;
         interp->Construct_140f75a80(0);  // NiBoolInterpolator base ctor (known name)  // src: GUESS (low)
         *(void**)interp = NiBoolTimelineInterpolator_vftable;
         interp->previousIdx = 0;
         interp->previousValue = 0;
-        return interp;  // src: GUESS (low)
     }
-    return nullptr;
+};
+}
+
+// sub_140f764e0  name: NiBoolTimelineInterpolator::Create  // src: GUESS (confidence: medium) (0x38-byte alloc, vtbl store, TLS tag scope)
+// Allocates and initializes a NiBoolTimelineInterpolator under a TLS tag scope; returns it or nullptr.
+// static
+// body: MUDCRAB (unmapped/support/FreeFunction_f761f0.cpp)
+NiBoolTimelineInterpolator* NiBoolTimelineInterpolator::Create_140f764e0() throw(...) {
+    SKD_FN(140f764e0);
+    AllocTag140f764e0 tag(0x3f);  // thread-local allocation tag
+    return (NiBoolTimelineInterpolator*)new FactoryBlock140f764e0;
 }

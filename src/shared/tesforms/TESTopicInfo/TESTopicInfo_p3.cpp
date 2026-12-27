@@ -205,7 +205,7 @@ static_assert(sizeof(Struct_1403f2630_list) == 0x8, "Struct_1403f2630_list layou
 namespace {
 // Struct_1403f2930_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403f2930_node {
-    long long unk00;                    // 00
+    const void* unk00;                  // 00
     long long unk08;                    // 08
     Struct_1403f2930_node* unk10;       // 10
 };
@@ -326,7 +326,7 @@ extern "C" TESTopicKeyEntry* sub_1403f4a40(TESTopicInfo*);
 extern "C" void BSSimpleList_delete_f4560(void*, int);  // 1403f4560
 extern "C" void TESTopicInfo_RemoveDataInfo(void*, void*);  // 1403f5740
 extern "C" char DAT_14209df38[];
-extern "C" void EmptyFunction_f47b0(void*, void*);  // 1403f47b0
+extern "C" void EmptyFunction_f47b0(void*, void*) throw(...);  // 1403f47b0
 extern "C" void EmptyFunction_f47d0();  // 1403f47d0
 namespace {
 struct ScopeGuard {
@@ -335,7 +335,7 @@ struct ScopeGuard {
     ~ScopeGuard() { _InterlockedExchange(&sink, 1); }
 };
 }
-extern "C" void EmptyFunction_f47e0(void*, void*);  // 1403f47e0
+extern "C" void EmptyFunction_f47e0(void*, void*) throw(...);  // 1403f47e0
 namespace {
 // Struct_1403f4a40_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403f4a40_node {
@@ -652,23 +652,30 @@ long long TESTopicInfo::GetFavorSkillBonus() {
 
 // sub_1403f2930  name: BSTHashMap_Find  // src: GUESS (confidence: medium) (hashes 64-bit key, masks power-of-two bucket count, walks chain, returns value or 0)
 // sub_1403f2930 -- global hash-map lookup (buckets DAT_14209e008, count DAT_14209dfec, end DAT_14209dff8, 0x18-byte nodes {key,val,next}); returns the value for `key` or 0.
+// body: MUDCRAB (skyrim_shared/dialogue/TESTopicInfo_3f2930.cpp)
 BGSSoundOutput* TESTopicInfo::sub_1403f2930() {
     SKD_FN(1403f2930);
     BGSSoundOutput* result = 0;  // src: GUESS (medium) (value returned on miss) [retyped result -> BGSSoundOutput: GUESS (confidence: low), read off the code]
+    const void* key = this;
     unsigned hash;  // src: GUESS (medium) (hash of key from helper)
-    BSCRC32_CRC_8Bytes(&hash, (unsigned long long)this);
-    if (g_TESTopicInfo_InitItemImpl_ptr_3 != nullptr) {
+    BSCRC32_CRC_8Bytes(&hash, (unsigned long long)key);
+    Struct_1403f2930_node* table = (Struct_1403f2930_node*)g_TESTopicInfo_InitItemImpl_ptr_3;
+    if (table) {
         // bucket count is a power of two, so masking selects the bucket
         unsigned long long bucket = (unsigned long long)(g_TESTopicInfo_InitItemImpl_int - 1u) & hash;  // src: GUESS (medium) (bucket index from mask)
-        Struct_1403f2930_node* node = (Struct_1403f2930_node*)&((Struct_1403f2930_g_TESTopicInfo_InitItemImpl_ptr_3_el*)g_TESTopicInfo_InitItemImpl_ptr_3)[bucket];  // src: GUESS (medium) (first node of the bucket chain)
-        // slot +0x10 is the chain link; zero means the bucket is empty
-        if (((Struct_1403f2930_g_TESTopicInfo_InitItemImpl_ptr_3_el*)g_TESTopicInfo_InitItemImpl_ptr_3)[bucket].unk10 != (long long)result) {
+        Struct_1403f2930_node* entry = &table[bucket];  // src: GUESS (medium) (first node of the bucket chain)
+        // the link in the bucket slot is zero when the bucket is empty
+        if (entry->unk10) {
             char* end = g_TESTopicInfo_InitItemImpl_ptr_2;  // src: GUESS (medium) (chain terminator sentinel)
-            while (node->unk00 != (long long)this) {
-                node = node->unk10;
-                if ((char*)node == end) return result;
-            }
-            result = (BGSSoundOutput*)node->unk08;
+            bool found = false;
+            do {
+                if (entry->unk00 == key) {
+                    result = (BGSSoundOutput*)entry->unk08;
+                    found = true;
+                } else {
+                    entry = entry->unk10;
+                }
+            } while (!found && (char*)entry != end);
         }
     }
     return result;
@@ -846,39 +853,67 @@ L15:
     }
 }
 
+namespace {
+// a BSTScatterTable instance: 0x18-byte entries, live while next is set
+struct ScatterEntry403f4130 {
+    unsigned long long key;
+    unsigned long long value;
+    ScatterEntry403f4130* next;
+};
+struct ScatterTable403f4130 {
+    unsigned int unk00;
+    unsigned int capacity;
+    unsigned int freeCount;
+    unsigned int lastFree;
+    void* sentinel;
+    void* unk18;
+    ScatterEntry403f4130* entries;
+
+    void ReleaseEntries() {
+        ScatterEntry403f4130* storage = entries;
+        // one-time init of the allocator before freeing the array
+        if (*(int*)&MemoryManager_Instance_uiinitFence != 2)
+            MemoryManager_Instance_cbuffer.OneTimeInit((volatile int*)&MemoryManager_Instance_uiinitFence);
+        MemoryManager_Instance_cbuffer.Deallocate(storage, false);
+    }
+    // destroy the occupied entries and optionally free the entry array
+    void ClearEach(bool releaseStorage) {
+        ScatterEntry403f4130* entry = entries;
+        if (entry) {
+            unsigned int count = capacity;
+            while (count--) {
+                if (entry->next) {
+                    EmptyFunction_f47b0(entry, &entry->value);
+                    entry->next = 0;
+                }
+                ++entry;
+            }
+            if (releaseStorage) {
+                ReleaseEntries();
+                capacity = 0;
+                freeCount = 0;
+                entries = 0;
+                lastFree = 0;
+                return;
+            }
+        } else {
+            capacity = 0;
+        }
+        freeCount = capacity;
+        lastFree = capacity;
+    }
+};
+}
+
 // sub_1403f4130  name: TESTopicInfo::ClearResponseData  // src: GUESS (confidence: medium) (clears counted 0x18-byte array at +0x20, destroys live payloads, frees via MemoryManager::Deallocate)
 // sub_1403f4130: cloned from sub_14020ade0 (same instruction shape; address references re-pointed by shapeclone.py)
 // sub_1403f4130 -- clear a counted array of 0x18-byte elements (count at +4, storage at +0x20):
 // for each element with a live payload (+0x10) destroy it (sub_1403f47b0(elem, elem+8)) and null
 // it, then free the storage through the memory manager and zero the header.
+// body: MUDCRAB (bsscript/Key3f4130.cpp)
 void TESTopicInfo::ClearResponseData() noexcept {
     SKD_FN(1403f4130);
-    Struct_1403f4130_arr* arr = (Struct_1403f4130_arr*)*(long long*)&this->parentTopic;  // src: GUESS (medium) element storage pointer
-    long long zero = 0;  // src: GUESS (high) constant zero used to clear fields
-    if (arr != 0) {
-        int n = ((Struct_1403f4130_this*)this)->unk04;  // src: GUESS (high) element count
-        if (n != 0) {
-            do {
-                n = n - 1;
-                // destroy only elements whose payload is live
-                if (arr->unk10 != 0) {
-                    EmptyFunction_f47b0(arr, &arr->unk08);
-                    arr->unk10 = zero;
-                }
-                arr = (Struct_1403f4130_arr*)(&arr->unk18);
-            } while (n != 0);
-            arr = (Struct_1403f4130_arr*)*(long long*)&this->parentTopic;
-        }
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        // free the storage, then zero the array header
-        MemoryManager_Instance_cbuffer.Deallocate(arr, 0);
-        *(long long*)&((Struct_1403f4130_this*)this)->unk04 = zero;
-        *(long long*)&this->parentTopic = zero;
-        ((Struct_1403f4130_this*)this)->unk0C = zero;
-        return;
-    }
-    *(long long*)&((Struct_1403f4130_this*)this)->unk04 = zero;
-    ((Struct_1403f4130_this*)this)->unk0C = zero;
+    ((ScatterTable403f4130*)this)->ClearEach(true);
 }
 
 // sub_1403f42b0  name: TESTopicInfo::ClearEntryArray  // src: GUESS (confidence: medium) (clears entry array at +0x20, then frees it)
@@ -916,39 +951,67 @@ void TESTopicInfo::ClearEntryArray() {
     }
 }
 
+namespace {
+// a BSTScatterTable instance: 0x18-byte entries, live while next is set
+struct ScatterEntry403f4370 {
+    unsigned long long key;
+    unsigned long long value;
+    ScatterEntry403f4370* next;
+};
+struct ScatterTable403f4370 {
+    unsigned int unk00;
+    unsigned int capacity;
+    unsigned int freeCount;
+    unsigned int lastFree;
+    void* sentinel;
+    void* unk18;
+    ScatterEntry403f4370* entries;
+
+    void ReleaseEntries() {
+        ScatterEntry403f4370* storage = entries;
+        // one-time init of the allocator before freeing the array
+        if (*(int*)&MemoryManager_Instance_uiinitFence != 2)
+            MemoryManager_Instance_cbuffer.OneTimeInit((volatile int*)&MemoryManager_Instance_uiinitFence);
+        MemoryManager_Instance_cbuffer.Deallocate(storage, false);
+    }
+    // destroy the occupied entries and optionally free the entry array
+    void ClearEach(bool releaseStorage) {
+        ScatterEntry403f4370* entry = entries;
+        if (entry) {
+            unsigned int count = capacity;
+            while (count--) {
+                if (entry->next) {
+                    EmptyFunction_f47e0(entry, &entry->value);
+                    entry->next = 0;
+                }
+                ++entry;
+            }
+            if (releaseStorage) {
+                ReleaseEntries();
+                capacity = 0;
+                freeCount = 0;
+                entries = 0;
+                lastFree = 0;
+                return;
+            }
+        } else {
+            capacity = 0;
+        }
+        freeCount = capacity;
+        lastFree = capacity;
+    }
+};
+}
+
 // sub_1403f4370  name: TESTopicInfo::ClearEntryArray  // src: GUESS (confidence: medium) (destroys each element's payload, frees storage via MemoryManager::Deallocate, zeroes count and heade)
 // sub_1403f4370: cloned from sub_14020ade0 (same instruction shape; address references re-pointed by shapeclone.py)
 // sub_1403f4370 -- clear a counted array of 0x18-byte elements (count at +4, storage at +0x20):
 // for each element with a live payload (+0x10) destroy it (sub_1403f47e0(elem, elem+8)) and null
 // it, then free the storage through the memory manager and zero the header.
+// body: MUDCRAB (bsscript/Key3f4370.cpp)
 void TESTopicInfo::ClearEntryArray_1403f4370() noexcept {
     SKD_FN(1403f4370);
-    Struct_1403f4370_elements* elements = (Struct_1403f4370_elements*)*(long long*)&this->parentTopic;  // src: GUESS (medium) (array storage pointer read from header)
-    long long zero = 0;  // src: GUESS (high) (constant zero used to clear fields)
-    if (elements != 0) {
-        int count = ((Struct_1403f4130_this*)this)->unk04;  // src: GUESS (medium) (element count at +4)
-        if (count != 0) {
-            do {
-                count = count - 1;
-                // destroy only elements that still own a payload
-                if (elements->unk10 != 0) {
-                    EmptyFunction_f47e0(elements, &elements->unk08);
-                    elements->unk10 = zero;
-                }
-                elements = (Struct_1403f4370_elements*)(&elements->unk18);
-            } while (count != 0);
-            elements = (Struct_1403f4370_elements*)*(long long*)&this->parentTopic;
-        }
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        // sub_140cde6a0 is MemoryManager::Deallocate
-        MemoryManager_Instance_cbuffer.Deallocate(elements, 0);
-        *(long long*)&((Struct_1403f4130_this*)this)->unk04 = zero;
-        *(long long*)&this->parentTopic = zero;
-        ((Struct_1403f4130_this*)this)->unk0C = zero;
-        return;
-    }
-    *(long long*)&((Struct_1403f4130_this*)this)->unk04 = zero;
-    ((Struct_1403f4130_this*)this)->unk0C = zero;
+    ((ScatterTable403f4370*)this)->ClearEach(true);
 }
 
 // sub_1403f4a40  name: TESTopicInfo_FindByKey  // src: GUESS (confidence: low) (64-bit key hashed via CRC32, bucket chain walked, value at node+8 returned or 0)

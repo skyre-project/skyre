@@ -16,6 +16,20 @@ struct TESObjectCELL;  // classhdr: method type
 struct SpatialQuadNode;  // classhdr: method type
 struct Struct_1405175a0;  // classhdr: method type
 struct NiNode;  // classhdr: method type
+
+// Two floats, laid out like one point of the box test.
+struct Point2_14051a070 {
+    Point2_14051a070 operator-(const Point2_14051a070& other) const {
+        Point2_14051a070 difference = *this;
+        difference.x -= other.x;
+        difference.y -= other.y;
+        return difference;
+    }
+
+    float x;
+    float y;
+};
+
 struct BGSTerrainNode {
     // virtual functions in retail slot order (implicit vtable pointer at 00)
 
@@ -57,7 +71,7 @@ struct BGSTerrainNode {
     SKD_METHOD bool CheckNodeIntersectsViewFrustum2D(); // sub_140519970
     SKD_METHOD char ShouldSplitObjects(void* probe__p); // sub_140519cf0
     SKD_METHOD char CheckNodeVisible(TESObjectCELL* cell /* src: GUESS (medium) */, char flag /* src: GUESS (low) */); // sub_140519e30
-    SKD_METHOD bool CheckBoxOnPositiveSideOfLine(float* point /* src: GUESS (medium) */, void* packedDir__p, float* edges /* src: GUESS (medium) */); // sub_14051a070
+    SKD_METHOD bool CheckBoxOnPositiveSideOfLine(const Point2_14051a070& point /* src: GUESS (medium) */, const Point2_14051a070& packedDir__p, const Point2_14051a070* edges /* src: GUESS (medium) */); // sub_14051a070
     SKD_METHOD bool IsWithinDistanceThreshold(void* other__p); // sub_140519dd0
     SKD_METHOD bool IsAboveGlobalThreshold(void* other__p); // sub_140519e00
 };

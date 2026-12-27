@@ -363,8 +363,8 @@ struct CombatInventoryItemMagicT {
     SKD_METHOD bool CheckShouldEquip_CombatInventoryItemMagic_CombatMagicCasterOffensive(CombatController* controller /* src: GUESS (low) (header CheckBusy takes a void* controller) */); // sub_140849760
     SKD_METHOD CombatInventoryItemMagicT* DeletingDtor_CombatInventoryItemMagic_CombatMagicCasterOffensive(unsigned int flags /* src: GUESS (medium) */); // sub_1408497f0
     SKD_METHOD CombatInventoryItemMagicT* DeletingDtor_CombatInventoryItemPotion_CombatMagicCasterScript(unsigned int flags /* src: GUESS (medium) */); // sub_14083c970
-    SKD_METHOD CombatInventoryItemMagicT* Clone_CombatInventoryItemPotion_CombatMagicCasterSummon(); // sub_140846490
-    SKD_METHOD void* Clone_CombatInventoryItemMagic_CombatMagicCasterWard(); // sub_140848900
+    __declspec(noinline) CombatInventoryItemMagicT* Clone_CombatInventoryItemPotion_CombatMagicCasterSummon(); // sub_140846490
+    __declspec(noinline) void* Clone_CombatInventoryItemMagic_CombatMagicCasterWard(); // sub_140848900
     SKD_METHOD CombatInventoryItemMagicT* DeletingDtor_CombatInventoryItemMagic_CombatMagicCasterWard(unsigned int deleteFlag /* src: GUESS (high) */); // sub_140848b10
     SKD_METHOD CombatInventoryItemMagicT* Construct_14084c8b0(volatile long* refObj /* src: GUESS (medium) */); // sub_14084c8b0
     SKD_METHOD CombatInventoryItemMagicT* Construct_14084ca00(volatile long* sharedRef /* src: GUESS (medium) */); // sub_14084ca00

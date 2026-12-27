@@ -250,13 +250,14 @@ void ScriptCompiler::ScriptError(ScriptCompileContext* self /* src: GUESS (low) 
 // sub_14034a230 -- map an id to its 0x50-byte table row: [0x100,0x2c0] -> table at 0x14208d130, [0x1000,0x12e0] -> 0x14207ea90;
 // otherwise null.
 // static
+// body: MUDCRAB (unmapped/support/Obj34a230.cpp)
 ScriptCommandDefinition* ScriptCompiler::GetFunctionDef(int id) {
     SKD_FN(14034a230);
-    unsigned firstRow = (unsigned)id - 0x100;  // src: GUESS (medium) row index into first table
-    if (firstRow <= 0x1c0) return (ScriptCommandDefinition*)(((char*)scriptConsole) + (long long)(int)firstRow * 0x50);
-    unsigned secondRow = (unsigned)id - 0x1000;  // src: GUESS (medium) row index into second table
-    if (secondRow > 0x2e0) return nullptr;
-    return (ScriptCommandDefinition*)(((char*)scriptFunctions) + (long long)(int)secondRow * 0x50);
+    if (id >= 0x100 && id <= 0x2c0)
+        return (ScriptCommandDefinition*)(((char*)scriptConsole) + (long long)((int)id - 0x100) * 0x50);
+    if (id >= 0x1000 && id <= 0x12e0)
+        return (ScriptCommandDefinition*)(((char*)scriptFunctions) + (long long)((int)id - 0x1000) * 0x50);
+    return nullptr;
 }
 
 // sub_14034b150  name: ScriptCompiler::GetNextExpression  // src: LE_MAP (?GetNextExpression@ScriptCompiler@@IAE?AW4SCRIPT_OUTPUT@@PAVScriptCompileData@@@Z, matched by unique string "Syntax Error.  No condition specified for 'if' o...")
@@ -373,66 +374,48 @@ int ScriptCompiler::GetNextExpression(void* st__p) {
 // alnum or '"'), ';' comments and CR/LF; trims trailing blanks. Blank lines bump
 // lineNumber and continue. Returns the number of source bytes consumed, or 0 at
 // end of text / on a too-long line (error 0x10 recorded on the line).
-// static
+// body: MUDCRAB (bsscript/ScriptCompiler_34b550.cpp)
 int ScriptCompiler::GetNextLine(void* apCompileData__p, void* pScriptLine__p) {
     SKD_FN(14034b550);
     CompileState* apCompileData /* name src: FO4_PDB */ = (CompileState*)apCompileData__p;
     Record41C* pScriptLine /* name src: FO4_PDB */ = (Record41C*)pScriptLine__p;
-    const u8* src = reinterpret_cast<const u8*>(apCompileData->text) + apCompileData->textOffset;  // src: GUESS (medium) source cursor into script text
+    const char* src = reinterpret_cast<const char*>(apCompileData->text) + apCompileData->textOffset;  // src: GUESS (medium) source cursor into script text
     bool leading = true;  // src: GUESS (high) still skipping leading junk
     int consumed = 0;  // src: GUESS (high) bytes of source consumed
-    u64 i = 0;  // src: GUESS (high) index into src
-    u8 c;  // src: GUESS (high) current character
     for (;;) {
-        c = src[i];
-        ++consumed;
-        ++i;
-        if (c != 0 && c != '\n') {
-            if (c == '\r')
-                goto crlf;
-            if (c != ';') {
-                if (pScriptLine->textLen + 1 >= 0x200) {
-                    ScriptCompiler::ScriptError((ScriptCompileContext*)apCompileData, "Max script line length (%d characters) exceeded.", 0x200);
-                    pScriptLine->unk418 = 0x10;
-                    return 0;
-                }
-                if (isalnum(c) || c == '"')
-                    leading = false;
-                else if (leading)
-                    continue;
-                pScriptLine->text[pScriptLine->textLen] = c;
-                ++pScriptLine->textLen;
+        char c = src[consumed++];
+        switch (c) {
+        case 0:
+        case '\n':
+            break;
+        case ';':
+            while (c != 0 && c != '\n')
+                c = src[consumed++];
+        case '\r':
+            if (c != 0 && src[consumed] == '\n')
+                ++consumed;
+            break;
+        default:
+            if (pScriptLine->textLen + 1 >= 0x200) {
+                ScriptCompiler::ScriptError((ScriptCompileContext*)apCompileData, "Max script line length (%d characters) exceeded.", 0x200);
+                pScriptLine->unk418 = 0x10;
+                return 0;
+            }
+            if (isalnum(static_cast<unsigned char>(c)) || c == '"')
+                leading = false;
+            else if (leading)
                 continue;
-            }
-            do {
-                if (c == '\n')
-                    goto crlf;
-                c = src[i];
-                ++consumed;
-                ++i;
-            } while (c);
-            goto eol;
-        crlf:
-            if (c && src[i] == '\n') {
-                ++consumed;
-                ++i;
-            }
+            pScriptLine->text[pScriptLine->textLen++] = c;
+            continue;
         }
-    eol:
         if (!leading) {
-            while (pScriptLine->textLen) {
-                u32 k = pScriptLine->textLen - 1;  // src: GUESS (medium) index of last character
-                char t = pScriptLine->text[k];  // src: GUESS (medium) last character on the line
-                if (t != ' ' && t != '	')
-                    break;
-                pScriptLine->textLen = k;
-                pScriptLine->text[k] = 0;
-            }
+            while (pScriptLine->textLen && (pScriptLine->text[pScriptLine->textLen - 1] == ' ' || pScriptLine->text[pScriptLine->textLen - 1] == '\t'))
+                pScriptLine->text[--pScriptLine->textLen] = 0;
             if (pScriptLine->textLen) {
                 pScriptLine->text[pScriptLine->textLen] = 0;
                 return consumed;
             }
-        } else if (!c) {
+        } else if (c == 0) {
             return 0;
         }
         ++pScriptLine->lineNumber;
@@ -611,38 +594,35 @@ int ScriptCompiler::CountBlockLines(void* apCompileData__p, int* apStartingLine 
 // Scans the three CommandInfo tables (long or short name, case-insensitive);
 // on a hit marks the token type 'X' and stores the command opcode.
 // static
+// body: MUDCRAB (unmapped/support/FreeFunction_34be50.cpp)
 bool ScriptCompiler::GetFunction(void* tok__p) {
     SKD_FN(14034be50);
     Token* tok = (Token*)tok__p;
-    u32 op;
     for (int i = 0; i < 16; ++i) {
         if (!_stricmp(g_pszBegin[i].longName, tok->text) ||
             !_stricmp(g_pszBegin[i].shortName, tok->text)) {
             tok->type = 'X';
-            op = g_pszBegin[i].opcode;
-            goto found;
+            tok->opcode = g_pszBegin[i].opcode;
+            return true;
         }
     }
     for (int i = 0; i < 737; ++i) {
         if (!_stricmp(tok->text, scriptFunctions[i].longName) ||
             !_stricmp(tok->text, scriptFunctions[i].shortName)) {
             tok->type = 'X';
-            op = scriptFunctions[i].opcode;
-            goto found;
+            tok->opcode = scriptFunctions[i].opcode;
+            return true;
         }
     }
     for (int i = 0; i < 449; ++i) {
         if (!_stricmp(tok->text, scriptConsole[i].longName) ||
             !_stricmp(tok->text, scriptConsole[i].shortName)) {
             tok->type = 'X';
-            op = scriptConsole[i].opcode;
-            goto found;
+            tok->opcode = scriptConsole[i].opcode;
+            return true;
         }
     }
     return false;
-found:
-    tok->opcode = op;
-    return true;
 }
 
 // sub_14034c3e0  name: ScriptCompiler::CheckParentheses  // src: FO4_PDB (ScriptCompiler::CheckParentheses, Diaphora partial match (Same nodes, edges, loops and strongly connected components, ratio 0.938), agrees with candidate rank 1)

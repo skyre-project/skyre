@@ -3159,17 +3159,29 @@ ConcreteFormFactory* ConcreteFormFactory::DeletingDtor_BGSLocation(unsigned int 
     return this;  // src: GUESS (low)
 }
 
+namespace {
+struct FormFactoryBase14029e500 {
+    void* vtbl;
+    ~FormFactoryBase14029e500() { vtbl = IFormFactory_vftable; }
+};
+struct LocationRefTypeFactory14029e500 : FormFactoryBase14029e500 {
+    ~LocationRefTypeFactory14029e500() {
+        vtbl = ConcreteFormFactory_BGSLocationRefType_5_vftable;
+        IFormFactory_UnregisterFormFactory(5u);
+    }
+};
+}
+
 // sub_14029e500  name: ConcreteFormFactory<BGSLocationRefType,5>::`scalar deleting destructor'  // src: LE_MAP (??_G?$ConcreteFormFactory@VBGSLocationRefType@@$04@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$ConcreteFormFactory@VBGSLocationRefType@@$04)
 // ConcreteFormFactory<BGSLocationRefType,5> scalar deleting dtor (frees 0x10-byte block if flag bit0)
-ConcreteFormFactory* ConcreteFormFactory::DeletingDtor_BGSLocationRefType(unsigned int flags /* src: GUESS (high) */) {
+// body: MUDCRAB (skyrim_shared/forms/ConcreteFormFactory_BGSLocationRefType_5__29e500.cpp)
+ConcreteFormFactory* ConcreteFormFactory::DeletingDtor_BGSLocationRefType(unsigned int flags /* src: GUESS (high) */) noexcept {
     SKD_FN(14029e500);
-    *((void**)this) = ConcreteFormFactory_BGSLocationRefType_5_vftable;
-    IFormFactory_UnregisterFormFactory(5u);
-    *((void**)this) = IFormFactory_vftable;
+    ((LocationRefTypeFactory14029e500*)this)->~LocationRefTypeFactory14029e500();
     // bit0 of flags requests freeing the object's 0x10-byte block
     if ((flags & 1) != 0)
         reinterpret_cast<void (*)(void*, unsigned int)>(&operator_delete_sized)(this, 0x10u);
-    return this;  // src: GUESS (low)
+    return this;
 }
 
 // sub_14029e760  name: ConcreteFormFactory<BGSReferenceEffect,57>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IFormFactory; the name our header has for it from CommonLib; LE: Create)
@@ -4221,26 +4233,32 @@ ConcreteFormFactory* ConcreteFormFactory::DeletingDtor_BGSSoundCategory(unsigned
     return this;
 }
 
-// sub_140329fe0  name: ConcreteFormFactory<BGSSoundDescriptorForm,128>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IFormFactory; the name our header has for it from CommonLib; LE: Create)
-// sub_140329fe0: lazy-init MM guard, allocate 0x30-byte BGSSoundDescriptorForm-like object, run base ctor, set vtables/flags.
-TESForm* ConcreteFormFactory::CreateImpl_BGSSoundDescriptorForm() {
-    SKD_FN(140329fe0);
-    try {
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        // Allocate the 0x30-byte object from the memory manager; null means allocation failed.
-        BGSSoundDescriptorForm* form = (BGSSoundDescriptorForm*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x30, 0, 0);  // src: GUESS (medium)
-        if (!form)
-            return 0;
+namespace {
+struct SoundDescriptorBlock140329fe0 {
+    unsigned char bytes[0x30];
+    static __forceinline void* operator new(size_t size) {
+        if (*(int*)&MemoryManager_Instance_uiinitFence != 2)
+            MemoryManager_Instance_cbuffer.OneTimeInit((int*)&MemoryManager_Instance_uiinitFence);
+        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, size, 0, false);
+    }
+    static void operator delete(void* p) { MemoryManager_Instance_cbuffer.Deallocate(p, false); }
+    SoundDescriptorBlock140329fe0() {
+        BGSSoundDescriptorForm* form = (BGSSoundDescriptorForm*)this;
         form->TESForm::Construct();  // src: GUESS (low)
         *(void**)form = BGSSoundDescriptorForm_vftable;
         *(void**)&static_cast<BSISoundDescriptor&>(*form) = BGSSoundDescriptorForm_vftable_BSISoundDescriptor;
         form->soundDescriptor = 0;
         form->formType = 0x80;
-        return form;  // src: GUESS (low)
-    } catch (...) {
-        throw;
     }
+};
+}
+
+// sub_140329fe0  name: ConcreteFormFactory<BGSSoundDescriptorForm,128>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IFormFactory; the name our header has for it from CommonLib; LE: Create)
+// sub_140329fe0: lazy-init MM guard, allocate 0x30-byte BGSSoundDescriptorForm-like object, run base ctor, set vtables/flags.
+// body: MUDCRAB (leaves/EhCreateDerived1.cpp)
+TESForm* ConcreteFormFactory::CreateImpl_BGSSoundDescriptorForm() throw(...) {
+    SKD_FN(140329fe0);
+    return (BGSSoundDescriptorForm*)new SoundDescriptorBlock140329fe0;
 }
 
 // sub_14032a090  name: ConcreteFormFactory<BGSSoundDescriptorForm,128>::`scalar deleting destructor'  // src: GUESS (confidence: high) (by vtable slot: slot 0x0 of IFormFactory; 67 of 67 other sourced functions in this slot have the name)

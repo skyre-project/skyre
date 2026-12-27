@@ -7,63 +7,42 @@
 #include "types/MemoryManager.h"
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_140cd24e0_entryArray_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140cd24e0_entryArray_2 {
-    unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140cd24e0_entryArray_2) == 0x10, "Struct_140cd24e0_entryArray_2 layout");
-}
-
-namespace {
-// Struct_140cd24e0_entryArray: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140cd24e0_entryArray {
-    unsigned char _pad_0[0x10];
-    long long unk10;  // 10
-};
-static_assert(sizeof(Struct_140cd24e0_entryArray) == 0x18, "Struct_140cd24e0_entryArray layout");
-}
-
-namespace {
-// Struct_140cd24e0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140cd24e0_self {
-    unsigned char _pad_0[0x4];
-    unsigned char unk04[0x4];  // 04  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140cd24e0_self) == 0x8, "Struct_140cd24e0_self layout");
-}
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 extern "C" void EmptyFunction_d34e0(void* entry /* src: GUESS (medium) */, void* val /* src: GUESS (medium) */);  // 140cd34e0
 
-extern "C" void sub_140cd24e0(clib::BSTScatterTableBody* self) {
-    try {
-        Struct_140cd24e0_entryArray* entryArray = (Struct_140cd24e0_entryArray*)self->entries;  // src: GUESS (medium) entry array
-        if (entryArray) {
-            int remainingCount = self->capacity;  // src: GUESS (medium) capacity
-            if (remainingCount) {
-                do {
-                    --remainingCount;
-                    // occupied entry: link at +0x10 is non-zero
-                    if (entryArray->unk10) {
-                        EmptyFunction_d34e0(entryArray, ((Struct_140cd24e0_entryArray_2*)entryArray)->unk08);
-                        entryArray->unk10 = 0;
-                    }
-                    ++entryArray;
-                } while (remainingCount);
-                entryArray = (Struct_140cd24e0_entryArray*)self->entries;
+struct ScatterEntry18 { unsigned long long key; unsigned long long value; ScatterEntry18* next; };
+template <class Visit>
+__forceinline void ClearScatterBody18(clib::BSTScatterTableBody* self, Visit visit, bool releaseStorage) {
+    ScatterEntry18* entry = (ScatterEntry18*)self->entries;
+    if (entry) {
+        auto count = self->capacity;
+        while (count--) {
+            if (entry->next) {
+                visit(&entry->key, &entry->value);
+                entry->next = 0;
             }
-            if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(entryArray, 0);
-            *(long long*)((Struct_140cd24e0_self*)self)->unk04 = 0;
+            ++entry;
+        }
+        if (releaseStorage) {
+            void* storage = self->entries;
+            if (MemoryManager_Instance_uiinitFence != 2)
+                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
+            MemoryManager_Instance_cbuffer.Deallocate(storage, false);
+            self->capacity = 0;
+            self->free = 0;
             self->entries = 0;
             self->good = 0;
-        } else {
-            *(long long*)((Struct_140cd24e0_self*)self)->unk04 = 0;
-            self->good = 0;
+            return;
         }
-    } catch (...) {
-        throw;
+    } else {
+        self->capacity = 0;
     }
+    self->free = self->capacity;
+    self->good = self->capacity;
+}
+
+// body: MUDCRAB (bsscript/Keycd24e0.cpp)
+extern "C" void sub_140cd24e0(clib::BSTScatterTableBody* self) noexcept {
+    ClearScatterBody18(self, [](unsigned long long* key, unsigned long long* value) { EmptyFunction_d34e0(key, value); }, true);
 }

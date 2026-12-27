@@ -34,35 +34,63 @@ struct Struct_1401fd5b0_self {
 };
 static_assert(sizeof(Struct_1401fd5b0_self) == 0x28, "Struct_1401fd5b0_self layout");
 }
-extern "C" void EmptyFunction_fdc00(void*, void*);  // 1401fdc00
+extern "C" void EmptyFunction_fdc00(void*, void*) throw(...);  // 1401fdc00
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 
-extern "C" void sub_1401fd5b0(Struct_1401fd5b0_self* self) {
-    Struct_1401fd5b0_elements* elements = (Struct_1401fd5b0_elements*)self->unk20;  // src: GUESS (medium)
-    if (elements) {
-        unsigned remaining = self->unk04;  // src: GUESS (high)
-        if (remaining) {
-            do {
-                --remaining;
-                // Element slot at +0x10 is set: run its cleanup and clear it.
-                if (elements->unk10) {
-                    EmptyFunction_fdc00(elements, ((Struct_1401fd5b0_elements_2*)elements)->unk08);
-                    elements->unk10 = 0;
-                }
-                ++elements;
-            } while (remaining);
-            elements = (Struct_1401fd5b0_elements*)self->unk20;
-        }
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        // MemoryManager::Deallocate on the array buffer.
-        MemoryManager_Instance_cbuffer.Deallocate(elements, false);
-        *(uint64_t*)&self->unk04 = 0;
-        self->unk20 = 0;
-        self->unk0C = 0;
-    } else {
-        *(uint64_t*)&self->unk04 = 0;
-        self->unk0C = 0;
+namespace {
+// a BSTScatterTable instance: 0x18-byte entries, live while next is set
+struct ScatterEntry401fd5b0 {
+    unsigned long long key;
+    unsigned long long value;
+    ScatterEntry401fd5b0* next;
+};
+struct ScatterTable401fd5b0 {
+    unsigned int unk00;
+    unsigned int capacity;
+    unsigned int freeCount;
+    unsigned int lastFree;
+    void* sentinel;
+    void* unk18;
+    ScatterEntry401fd5b0* entries;
+
+    void ReleaseEntries() {
+        ScatterEntry401fd5b0* storage = entries;
+        // one-time init of the allocator before freeing the array
+        if (*(int*)&MemoryManager_Instance_uiinitFence != 2)
+            MemoryManager_Instance_cbuffer.OneTimeInit((volatile int*)&MemoryManager_Instance_uiinitFence);
+        MemoryManager_Instance_cbuffer.Deallocate(storage, false);
     }
+    // destroy the occupied entries and optionally free the entry array
+    void ClearEach(bool releaseStorage) {
+        ScatterEntry401fd5b0* entry = entries;
+        if (entry) {
+            unsigned int count = capacity;
+            while (count--) {
+                if (entry->next) {
+                    EmptyFunction_fdc00(entry, &entry->value);
+                    entry->next = 0;
+                }
+                ++entry;
+            }
+            if (releaseStorage) {
+                ReleaseEntries();
+                capacity = 0;
+                freeCount = 0;
+                entries = 0;
+                lastFree = 0;
+                return;
+            }
+        } else {
+            capacity = 0;
+        }
+        freeCount = capacity;
+        lastFree = capacity;
+    }
+};
+}
+
+// body: MUDCRAB (bsscript/Key1fd5b0.cpp)
+extern "C" void sub_1401fd5b0(Struct_1401fd5b0_self* self) noexcept {
+    ((ScatterTable401fd5b0*)self)->ClearEach(true);
 }

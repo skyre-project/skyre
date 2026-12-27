@@ -20,9 +20,9 @@ struct BSTArray {
     SKD_METHOD char* Construct_14062b820(unsigned int capacity /* src: GUESS (medium) */, unsigned int count /* src: GUESS (medium) */); // sub_14062b820
     SKD_METHOD long long Destruct_14062bbc0();          // sub_14062bbc0
     SKD_METHOD void Destruct_1407676d0();               // sub_1407676d0
-    SKD_METHOD long long Destruct_14093b810();          // sub_14093b810
-    SKD_METHOD void Destruct_1409cac50();               // sub_1409cac50
-    SKD_METHOD void Destruct_140a74470();               // sub_140a74470
+    __declspec(noinline) void Destruct_14093b810() noexcept;          // sub_14093b810
+    __declspec(noinline) void Destruct_1409cac50() noexcept;               // sub_1409cac50
+    __declspec(noinline) void Destruct_140a74470() noexcept;               // sub_140a74470
     SKD_METHOD void Destruct_140bd7bf0();               // sub_140bd7bf0
     SKD_METHOD void Destruct_140ce1bc0();               // sub_140ce1bc0
     SKD_METHOD void Destruct_140ceb420();               // sub_140ceb420

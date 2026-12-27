@@ -3,175 +3,98 @@
 // free cursor +0xc, end marker +0x10): allocates 2x (or 8) nodes from the global manager, re-inserts every live node and frees the old block.
 // The unchecked-iterator error paths (_errno = EINVAL + _invalid_parameter_noinfo) and the v12==0 store at 0x10 are kept as in retail.
 // sub_140cde250 = MemoryManager::GetThreadScrapHeap, sub_140cde6a0 = MemoryManager::Deallocate (global DAT_14369a810 is the MemoryManager).
-#include "record_of.h"
 #include "types/MemoryManager.h"
 #include "types/_nested.h"
-#include <emmintrin.h>
-
-namespace {
-// Struct_Holder_cap_el: the fields this code uses; src: SHAPE (3 accesses, class not known)
-struct Struct_Holder_cap_el {
-    unsigned char unk00[0x18];  // 00
-};
-}
-
-namespace {
-// Struct_1414cb850_newNodes: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1414cb850_newNodes {
-    unsigned char _pad_0[0x10];
-    long long unk10;  // 10
-};
-static_assert(sizeof(Struct_1414cb850_newNodes) == 0x18, "Struct_1414cb850_newNodes layout");
-}
-
-namespace {
-// Struct_1414cb850_candidate: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1414cb850_candidate {
-    unsigned char _pad_0[0x10];
-    long long unk10;  // 10
-};
-static_assert(sizeof(Struct_1414cb850_candidate) == 0x18, "Struct_1414cb850_candidate layout");
-}
-
-namespace {
-// Struct_1414cb850_chainHead: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1414cb850_chainHead {
-    unsigned char _pad_0[0x10];
-    long long unk10;  // 10
-};
-static_assert(sizeof(Struct_1414cb850_chainHead) == 0x18, "Struct_1414cb850_chainHead layout");
-}
-
-namespace {
-// Struct_1414cb850_next: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1414cb850_next {
-    unsigned char _pad_0[0x10];
-    long long unk10;  // 10
-};
-static_assert(sizeof(Struct_1414cb850_next) == 0x18, "Struct_1414cb850_next layout");
-}
-
-namespace {
-// Struct_1414cb850_bucket: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1414cb850_bucket {
-    unsigned int unk00;  // 00
-    unsigned char _pad_4[0xC];
-    long long unk10;  // 10
-};
-static_assert(sizeof(Struct_1414cb850_bucket) == 0x18, "Struct_1414cb850_bucket layout");
-}
-
-namespace {
-// Struct_1414cb850_freeNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1414cb850_freeNode {
-    unsigned char _pad_0[0x10];
-    long long unk10;  // 10
-};
-static_assert(sizeof(Struct_1414cb850_freeNode) == 0x18, "Struct_1414cb850_freeNode layout");
-}
-
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" __declspec(dllimport) int* __cdecl _errno(void);
-extern "C" __declspec(dllimport) void __cdecl _invalid_parameter_noinfo(void);
-
 #include <stdint.h>
+#include <string.h>
 #include "global_names.h"  // global names
-struct MemoryManager;
-extern "C" void BSCRC32_CRC_4Bytes(unsigned* out, unsigned key);  // 140ce2570
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
+extern "C" void BSCRC32_CRC_4Bytes(unsigned* out, unsigned key);  // 140ce2570: 32-bit key hash
+extern "C" MemoryManager DAT_14369a810;
+extern "C" int DAT_14369ac98;
 
-extern "C" void sub_1414cb850(clib::BSTScatterTableBody* table /* src: GUESS (medium) */) {
-    int oldCapacity = table->capacity;  // src: GUESS (high)
-    int* oldNodes = (int*)table->entries;  // src: GUESS (high)
-    unsigned newCapacity = 2 * oldCapacity;  // src: GUESS (high)
-    if (!oldCapacity)
-        newCapacity = 8;
+namespace {
+struct ScatterEntry32 {
+    unsigned int key;
+    unsigned long long value;
+    ScatterEntry32* next;
+};
+__forceinline MemoryManager& ReadyMemoryManager32() {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Struct_1414cb850_newNodes* newNodes = (Struct_1414cb850_newNodes*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18LL * newCapacity, 0, 0);  // src: GUESS (high)
-    table->entries = newNodes;
-    table->capacity = newCapacity;
-    table->free = newCapacity;
-    table->good = newCapacity;
-    if (newNodes && newCapacity) {
-        long long* nextField = &newNodes->unk10;  // src: GUESS (medium)
+    return MemoryManager_Instance_cbuffer;
+}
+// The next empty slot, searching down from the free cursor.
+__forceinline ScatterEntry32* TakeFreeEntry32(clib::BSTScatterTableBody* table, ScatterEntry32* entries) {
+    ScatterEntry32* found = 0;
+    const unsigned int freeCount = table->free;
+    if (freeCount) {
+        const unsigned int mask = table->capacity - 1;
         do {
-            *nextField = 0;
-            nextField += 3;
-            --newCapacity;
-        } while (newCapacity);
+            table->good = (table->good - 1) & mask;
+            ScatterEntry32* candidate = &entries[table->good];
+            if (!candidate->next)
+                found = candidate;
+        } while (!found);
+        table->free = freeCount - 1;
     }
-    if (oldNodes) {
-        for (int* oldNode = oldNodes; oldCapacity; oldNode += 6) {  // src: GUESS (medium)
-            --oldCapacity;
-            if (*(long long*)&((HashTableSlot*)oldNode)->next) {
-                unsigned hash;  // src: GUESS (medium)
-                BSCRC32_CRC_4Bytes(&hash, *oldNode);
-                char* nodes = (char*)table->entries;  // src: GUESS (medium)
-                if (nodes) {
-                    int mask = table->capacity - 1;  // src: GUESS (high)
-                    Struct_1414cb850_bucket* bucket = (Struct_1414cb850_bucket*)&((Struct_Holder_cap_el*)nodes)[(hash & (unsigned)mask)];  // src: GUESS (medium)
-                    if (bucket->unk10) {
-                        int freeCount = table->free;  // src: GUESS (high)
-                        Struct_1414cb850_freeNode* freeNode = 0;  // src: GUESS (medium)
-                        if (freeCount) {
-                            unsigned freeCursor = table->good;  // src: GUESS (high)
-                            Struct_1414cb850_candidate* candidate;  // src: GUESS (medium)
-                            do {
-                                freeCursor = mask & (freeCursor - 1);
-                                table->good = freeCursor;
-                                candidate = (Struct_1414cb850_candidate*)&((Struct_Holder_cap_el*)nodes)[freeCursor];
-                                if (candidate->unk10)
-                                    candidate = (Struct_1414cb850_candidate*)freeNode;
-                                freeNode = (Struct_1414cb850_freeNode*)candidate;
-                            } while (!candidate);
-                            table->free = freeCount - 1;
-                        }
-                        unsigned bucketHash;  // src: GUESS (medium)
-                        BSCRC32_CRC_4Bytes(&bucketHash, bucket->unk00);
-                        Struct_1414cb850_chainHead* chainHead = (Struct_1414cb850_chainHead*)&((Struct_Holder_cap_el*)nodes)[(bucketHash & (unsigned)(table->capacity - 1))];  // src: GUESS (medium)
-                        if ((char*)bucket == (char*)chainHead) {
-                            if (freeNode) {
-                                _mm_storeu_si128((__m128i*)freeNode, _mm_loadu_si128((const __m128i*)oldNode));
-                                freeNode->unk10 = *(long long*)&((HashTableSlot*)oldNode)->next;
-                                freeNode->unk10 = bucket->unk10;
-                                bucket->unk10 = (long long)freeNode;
-                            } else {
-                                *_errno() = 0x16;
-                                _invalid_parameter_noinfo();
-                                *(long long*)((char*)0x10) = bucket->unk10;
-                                bucket->unk10 = 0;
-                            }
-                        } else {
-                            Struct_1414cb850_next* next = (Struct_1414cb850_next*)chainHead->unk10;  // src: GUESS (medium)
-                            while ((long long)next != (long long)bucket) {
-                                chainHead = (Struct_1414cb850_chainHead*)next;
-                                next = (Struct_1414cb850_next*)next->unk10;
-                            }
-                            if (freeNode) {
-                                _mm_storeu_si128((__m128i*)freeNode, _mm_loadu_si128((const __m128i*)bucket));
-                                freeNode->unk10 = bucket->unk10;
-                            } else {
-                                *_errno() = 0x16;
-                                _invalid_parameter_noinfo();
-                            }
-                            chainHead->unk10 = (long long)freeNode;
-                            _mm_storeu_si128((__m128i*)bucket, _mm_loadu_si128((const __m128i*)oldNode));
-                            bucket->unk10 = *(long long*)&((HashTableSlot*)oldNode)->next;
-                            bucket->unk10 = (long long)table->sentinel;
-                        }
+    return found;
+}
+}
+
+// body: MUDCRAB (unmapped/support/FreeFunction_14cb850.cpp)
+extern "C" void sub_1414cb850(clib::BSTScatterTableBody* table) {
+    unsigned int oldSize = table->capacity;
+    ScatterEntry32* oldEntries = (ScatterEntry32*)table->entries;
+    const unsigned int newSize = oldSize ? (oldSize * 2) : 8;
+    ScatterEntry32* newEntries = (ScatterEntry32*)MemoryManager_Allocate_size_align_aligned(&ReadyMemoryManager32(), sizeof(ScatterEntry32) * newSize, 0, false);
+    table->entries = newEntries;
+    table->capacity = newSize;
+    table->free = newSize;
+    table->good = newSize;
+    if (newEntries) {
+        ScatterEntry32* init = newEntries;
+        for (unsigned int i = newSize; i != 0; --i) {
+            init->next = 0;
+            ++init;
+        }
+    }
+    if (oldEntries) {
+        ScatterEntry32* entry = oldEntries;
+        while (oldSize--) {
+            if (entry->next) {
+                unsigned int hash;
+                BSCRC32_CRC_4Bytes(&hash, entry->key);
+                ScatterEntry32* entries = (ScatterEntry32*)table->entries;
+                if (entries) {
+                    ScatterEntry32* dest = &entries[hash & (table->capacity - 1)];
+                    if (!dest->next) {
+                        memcpy_s(dest, sizeof(ScatterEntry32), entry, sizeof(ScatterEntry32));
+                        dest->next = (ScatterEntry32*)table->sentinel;
+                        --table->free;
                     } else {
-                        _mm_storeu_si128((__m128i*)bucket, _mm_loadu_si128((const __m128i*)oldNode));
-                        bucket->unk10 = *(long long*)&((HashTableSlot*)oldNode)->next;
-                        bucket->unk10 = (long long)table->sentinel;
-                        --*(int*)&table->free;
+                        ScatterEntry32* added = TakeFreeEntry32(table, entries);
+                        unsigned int destHash;
+                        BSCRC32_CRC_4Bytes(&destHash, dest->key);
+                        ScatterEntry32* home = &entries[destHash & (table->capacity - 1)];
+                        if (dest == home) {
+                            memcpy_s(added, sizeof(ScatterEntry32), entry, sizeof(ScatterEntry32));
+                            added->next = dest->next;
+                            dest->next = added;
+                        } else {
+                            ScatterEntry32* prev = home;
+                            while (prev->next != dest)
+                                prev = prev->next;
+                            memcpy_s(added, sizeof(ScatterEntry32), dest, sizeof(ScatterEntry32));
+                            prev->next = added;
+                            memcpy_s(dest, sizeof(ScatterEntry32), entry, sizeof(ScatterEntry32));
+                            dest->next = (ScatterEntry32*)table->sentinel;
+                        }
                     }
                 }
             }
+            ++entry;
         }
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(oldNodes, 0);
+        ReadyMemoryManager32().Deallocate(oldEntries, false);
     }
 }

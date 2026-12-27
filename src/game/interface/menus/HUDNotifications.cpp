@@ -134,7 +134,7 @@ extern "C" long long* GFxValue_assign(long long* a, long long* b);  // 1405759c0
 extern "C" bool GFxValue_ObjectInterface_GetMember(Struct_140cf5a40* ctx, void* obj, void* x, char* var, bool flag);
 extern "C" void GFxValue_ObjectInterface_SetArraySize(void* a, void* b, unsigned int c);  // 140cf72b0
 extern "C" char DAT_141976d20[];
-extern "C" long long BSTArray_dtor_3b810(void* self);  // 14093b810
+extern "C" void BSTArray_dtor_3b810(void* self);  // 14093b810
 extern "C" void BSFixedString_Release(BSStringPool__Entry* str);  // 140eb1100
 extern "C" void FreeBlockAndNull(void** pp);  // 14010d6a0
 extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0

@@ -113,11 +113,11 @@ static_assert(sizeof(Struct_1401dfc30_self) == 0x90, "Struct_1401dfc30_self layo
 struct Opaque_1401df4c0_castResult;
 extern "C" char DAT_1417f90c0[];
 extern "C" char DAT_1417df548[];
-extern "C" void TESTexture_dtor_46420();  // 140146420
-extern "C" void BGSMessageIcon_dtor_d91a0(void* self);  // 1401d91a0
-extern "C" void TESModel_dtor_ea9e0(void** self);  // 1401ea9e0
-extern "C" void BGSModelMaterialSwap_dtor(void** self);  // 1401ecd30
-extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));  // 1415a7e5c
+extern "C" void TESTexture_dtor_46420() throw(...);  // 140146420
+extern "C" void BGSMessageIcon_dtor_d91a0(void* self) throw(...);  // 1401d91a0
+extern "C" void TESModel_dtor_ea9e0(void** self) throw(...);  // 1401ea9e0
+extern "C" void BGSModelMaterialSwap_dtor(void** self) throw(...);  // 1401ecd30
+extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*)) throw(...);  // 1415a7e5c
 extern "C" void* RTDynamicCast_a97da(void* obj, long long zero, void* from, void* to, int flags);  // 1415a97da
 extern "C" char DAT_1420db9a8[];
 extern "C" char DAT_1420ded08[];
@@ -128,7 +128,7 @@ __forceinline void vcall10(void* obj /* src: GUESS (medium) */) {
     ((void (*)(void*))(*(const BaseFormComponent_vtbl**)obj)->ClearDataComponent)(obj);  // class: GUESS (confidence: medium) (read, not recorded)
 }
 }
-extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
+extern "C" void operator_delete_sized(void* block, unsigned int size) throw(...);  // 1415a743c
 extern "C" long long TESModelTextureSwap_InitItem(void* a, void* b);  // 1401ed110
 namespace {
 // Struct_1401df680_bipedForm_el: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -233,7 +233,7 @@ char* TESBipedModelForm::GetWorldTESModel(int index /* src: GUESS (medium) */) {
 
 // sub_1401dfc30  name: TESBipedModelForm::~TESBipedModelForm  // src: COMMONLIB (vtable slot 0x0: ~TESBipedModelForm() override)
 // sub_1401dfc30: TESBipedModelForm ctor (member init + optional sized delete when a2&1)
-TESBipedModelForm* TESBipedModelForm::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
+TESBipedModelForm* TESBipedModelForm::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) noexcept {
     SKD_FN(1401dfc30);
     TESBipedModelForm* self = this;  // this object, same address as obj  // src: GUESS (high)
     *(void**)self = TESBipedModelForm_vftable;  // first vtable pointer (ctor stage 1)

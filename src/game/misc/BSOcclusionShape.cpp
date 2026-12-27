@@ -115,39 +115,73 @@ BSOcclusionShape* BSOcclusionShape::DeletingDtor(unsigned int freeFlag /* src: G
     return this;  // src: GUESS (low)
 }
 
+namespace {
+// Vector_140fdb830 / Plane_140fdb830 / PlaneSet_140fdb830: the layout this test reads, the same bytes as the float arrays
+struct Vector_140fdb830 {
+    float x;  // 00
+    float y;  // 04
+    float z;  // 08
+};
+
+// dot product: the y term, the x term, then the z term
+inline float Dot_140fdb830(const Vector_140fdb830& a, const Vector_140fdb830& b) {
+    return a.y * b.y + a.x * b.x + a.z * b.z;
+}
+
+struct Plane_140fdb830 {
+    // signed distance of a point from the plane
+    float Distance(Vector_140fdb830 p) const {
+        return (normal.y * p.y + normal.x * p.x + normal.z * p.z) - constant;
+    }
+
+    Vector_140fdb830 normal;  // 00
+    float constant;           // 0C
+};
+
+// the number of planes in a set
+constexpr int kPlaneCount_140fdb830 = 6;
+
+// six planes at stride 0x10 and the mask of the planes in use
+struct PlaneSet_140fdb830 {
+    Plane_140fdb830 planes[kPlaneCount_140fdb830];  // 00
+    unsigned activePlanes;                          // 60
+};
+static_assert(offsetof(PlaneSet_140fdb830, activePlanes) == 0x60, "activePlanes offset");
+}
+
 // sub_140fdb830  name: BSOcclusionShape::TestLineSegmentAllPlanes  // src: FO4_PDB (BSOcclusionShape::TestLineSegmentAllPlanes, Diaphora partial match (Same nodes, edges, loops and strongly connected components, ratio 0.874), agrees with candidate rank 1)
 // sub_140fdb830 -- segment (a1->a2) vs plane (a3: normal xyz, d) hit test; the hit point must lie inside every
 // plane of a4 selected by the mask at a4+0x60 (planes at a4+4.., stride 0x10).
 // static
+// body: MUDCRAB (unmapped/support/Ownerfdb830_fdb830.cpp)
 char BSOcclusionShape::TestLineSegmentAllPlanes(float* akPoint0 /* name src: FO4_PDB */, float* akPoint1 /* name src: FO4_PDB */, float* akPlane0 /* name src: FO4_PDB */, Struct_140fdb980* akPlanes /* name src: FO4_PDB */) {
     SKD_FN(140fdb830);
-    float dirX = akPoint1[0] - akPoint0[0];  // src: GUESS (high)
-    float dirY = akPoint1[1] - akPoint0[1];  // src: GUESS (high)
-    float dirZ = akPoint1[2] - akPoint0[2];  // src: GUESS (high)
-    float denom = (akPlane0[1] * dirY + akPlane0[0] * dirX) + akPlane0[2] * dirZ;  // src: GUESS (high)
-    if (denom != 0.0f) {
-        // Parametric t of the segment at the plane intersection, must be within [0, 1].
-        float t = (akPlane0[3] - ((akPlane0[1] * akPoint0[1] + akPlane0[0] * akPoint0[0]) + akPlane0[2] * akPoint0[2])) / denom;  // src: GUESS (high)
-        if (t >= 0.0f && t <= 1.0f) {
-            float* volPlane = &akPlanes->unk08;  // src: GUESS (medium)
-            float hitX = dirX * t + akPoint0[0];  // src: GUESS (high)
-            float hitY = dirY * t + akPoint0[1];  // src: GUESS (high)
-            float hitZ = dirZ * t + akPoint0[2];  // src: GUESS (high)
-            unsigned mask = akPlanes->unk60;  // src: GUESS (medium)
-            unsigned bit = 1;  // src: GUESS (medium) (single-bit selector walking the mask)
-            for (long long i = 0; i < 6; ++i) {  // src: GUESS (medium)
-                if (mask & bit) {
-                    // Hit point must be on the inner side of every selected plane.
-                    float d = ((hitY * volPlane[-1] + hitX * volPlane[-2]) + hitZ * volPlane[0]) - volPlane[1];  // src: GUESS (medium)
-                    if (!(d > -0.001f)) return 0;
-                }
-                bit += bit;
-                volPlane += 4;
-            }
-            return 1;
+    const Vector_140fdb830& start = *reinterpret_cast<const Vector_140fdb830*>(akPoint0);
+    const Vector_140fdb830& end = *reinterpret_cast<const Vector_140fdb830*>(akPoint1);
+    const Plane_140fdb830& plane = *reinterpret_cast<const Plane_140fdb830*>(akPlane0);
+    const PlaneSet_140fdb830& planes = *reinterpret_cast<const PlaneSet_140fdb830*>(akPlanes);
+
+    const Vector_140fdb830 direction = { end.x - start.x, end.y - start.y, end.z - start.z };
+    const float denominator = Dot_140fdb830(plane.normal, direction);
+    if (denominator == 0.0f)
+        return 0;
+
+    // Parametric t of the segment at the plane intersection, must be within [0, 1].
+    const float t = (plane.constant - Dot_140fdb830(start, plane.normal)) / denominator;
+    if (t < 0.0f || t > 1.0f)
+        return 0;
+
+    const Vector_140fdb830 point = { direction.x * t + start.x, direction.y * t + start.y, direction.z * t + start.z };
+    constexpr float kTolerance = -0.001f;
+    unsigned bit = 1;
+    for (int i = 0; i < kPlaneCount_140fdb830; ++i, bit += bit) {
+        if (planes.activePlanes & bit) {
+            // Hit point must be on the inner side of every selected plane.
+            if (planes.planes[i].Distance(point) <= kTolerance)
+                return 0;
         }
     }
-    return 0;
+    return 1;
 }
 
 // sub_140fdb980  name: BSOcclusionShape::TestQuadVisible  // src: LE_MAP (?TestQuadVisible@BSOcclusionShape@@SA_NABVNiFrustumPlanes@@PAVNiPoint3@@PA_N@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)

@@ -3,7 +3,7 @@
 #include <stdint.h>
 
 extern "C" void FreeBlockAndNull(void* pp);  // 14010d6a0
-extern "C" long long BSTArray_dtor_3b810(void* self);  // 14093b810
+extern "C" void BSTArray_dtor_3b810(void* self);  // 14093b810
 extern "C" void BSTArrayBase_dtor_e0ca0();  // 140ce0ca0
 extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0
 extern "C" void BSTArrayHeapAllocator_dtor();  // 140ce0f30

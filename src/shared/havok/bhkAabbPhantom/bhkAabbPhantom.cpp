@@ -195,7 +195,8 @@ void* bhkAabbPhantom::Create(void* extra /* src: GUESS (low) */) {
 
 // sub_1410834a0  name: bhkAabbPhantom::LoadBinary  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x18 of NiObject; 196 of 201 other sourced functions in this slot have the name)
 // sub_1410834a0: call base init, fetch record via vtable+0x178, byte-swap fields if a2->flag20D != 1
-unsigned int* bhkAabbPhantom::LoadBinary_1410834a0(NiStream* data /* src: GUESS (low) */) {
+// body: MUDCRAB (unmapped/support/Obj10834a0.cpp)
+void bhkAabbPhantom::LoadBinary_1410834a0(NiStream* data /* src: GUESS (low) */) {
     SKD_FN(1410834a0);
     unsigned int* record;  // src: GUESS (medium)
     unsigned int* fields;  // src: GUESS (medium)
@@ -213,15 +214,14 @@ unsigned int* bhkAabbPhantom::LoadBinary_1410834a0(NiStream* data /* src: GUESS 
         fields[0xC] = _byteswap_ulong(fields[0xC]);
         fields[0xD] = _byteswap_ulong(fields[0xD]);
         fields[0xE] = _byteswap_ulong(fields[0xE]);
-        record = (unsigned int*)(uintptr_t)_byteswap_ulong(fields[0xF]);
-        fields[0xF] = (unsigned int)(uintptr_t)record;
+        fields[0xF] = _byteswap_ulong(fields[0xF]);
     }
-    return record;  // src: GUESS (low)
 }
 
 // sub_141083530  name: bhkAabbPhantom::SaveBinary  // src: FNV_XBOX_PDB (vtable slot 0x1b of bhkAabbPhantom, by order between named slots)
 // sub_141083530: vfunc(+0x178) fetch, conditional byte-swap of header dwords around sub_141047980
-long long bhkAabbPhantom::SaveBinary_141083530(NiStream* saveInfo /* src: GUESS (low) */) {
+// body: MUDCRAB (unmapped/support/Function_1083530.cpp)
+void bhkAabbPhantom::SaveBinary_141083530(NiStream* saveInfo /* src: GUESS (low) */) {
     SKD_FN(141083530);
     char scratch;  // src: GUESS (low)  // out-param for the vfunc, value unused
     // vfunc +0x178 returns a pointer to the dword header block
@@ -238,7 +238,7 @@ long long bhkAabbPhantom::SaveBinary_141083530(NiStream* saveInfo /* src: GUESS 
         hdr[0xE] = _byteswap_ulong(hdr[0xE]);
         hdr[0xF] = _byteswap_ulong(hdr[0xF]);
     }
-    long long result = bhkWorldObject_SaveBinary(this, saveInfo);
+    bhkWorldObject_SaveBinary(this, saveInfo);
     if (((unsigned char*)saveInfo)[0x20C] != 1) {
         hdrAfter[0x10] = _byteswap_ulong(hdrAfter[0x10]);
         hdrAfter[0x11] = _byteswap_ulong(hdrAfter[0x11]);
@@ -247,10 +247,8 @@ long long bhkAabbPhantom::SaveBinary_141083530(NiStream* saveInfo /* src: GUESS 
         hdrAfter[0xC] = _byteswap_ulong(hdrAfter[0xC]);
         hdrAfter[0xD] = _byteswap_ulong(hdrAfter[0xD]);
         hdrAfter[0xE] = _byteswap_ulong(hdrAfter[0xE]);
-        result = _byteswap_ulong(hdrAfter[0xF]);
-        hdrAfter[0xF] = result;
+        hdrAfter[0xF] = _byteswap_ulong(hdrAfter[0xF]);
     }
-    return result;
 }
 
 // sub_141083610  name: bhkAabbPhantom::CreateCinfo  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x2f of bhkSerializable; the LE vtable of the class has another number of slots; between two known ones equally many are open, and this is the function there)

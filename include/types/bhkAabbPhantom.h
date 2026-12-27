@@ -114,8 +114,8 @@ struct bhkAabbPhantom : public bhkPhantom {
     SKD_METHOD bhkAabbPhantom* DeletingDtor(unsigned int a2);       // sub_1402f91f0
     SKD_METHOD void Destruct();                         // sub_1410832a0
     SKD_METHOD void* Create(void* extra /* src: GUESS (low) */); // sub_1410833b0
-    SKD_METHOD unsigned int* LoadBinary_1410834a0(NiStream* data /* src: GUESS (low) */); // sub_1410834a0
-    SKD_METHOD long long SaveBinary_141083530(NiStream* saveInfo /* src: GUESS (low) */); // sub_141083530
+    SKD_METHOD void LoadBinary_1410834a0(NiStream* data /* src: GUESS (low) */); // sub_1410834a0
+    SKD_METHOD void SaveBinary_141083530(NiStream* saveInfo /* src: GUESS (low) */); // sub_141083530
     SKD_METHOD bhkSerializable* GetOrCreateCinfo(bool* created /* src: GUESS (high) */); // sub_141083610
     SKD_METHOD void ReleaseSerializable(char freeBuffer /* src: GUESS (low) */); // sub_1410837a0
     SKD_METHOD void Init(unsigned* desc /* src: GUESS (medium) (init data: size at [0], payload at +0x30) */);             // sub_1410838a0

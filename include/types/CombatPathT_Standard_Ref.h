@@ -56,10 +56,10 @@ struct CombatPathT_Standard_Ref : public CombatPathT {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void* SaveGame_1408eaa50(BGSSaveGameBuffer* buf /* src: GUESS (medium) */); // sub_1408eaa50
-    SKD_METHOD void* LoadGame_1408eaa90(BGSLoadGameBuffer* r /* src: GUESS (low) */); // sub_1408eaa90
-    SKD_METHOD int Update_1408eaae0();                  // sub_1408eaae0
+    SKD_METHOD void LoadGame_1408eaa90(BGSLoadGameBuffer* r /* src: GUESS (low) */); // sub_1408eaa90
+    SKD_METHOD void Update_1408eaae0();                  // sub_1408eaae0
     SKD_METHOD unsigned int ProcessHeldTargetRef();     // sub_1408eab60
-    SKD_METHOD long long Destruct_1408eabf0(char deleteFlags /* src: GUESS (high) */); // sub_1408eabf0
+    __declspec(noinline) long long Destruct_1408eabf0(unsigned int deleteFlags /* src: GUESS (high) */); // sub_1408eabf0
 };
 
 static_assert(sizeof(CombatPathT_Standard_Ref) == 0x78, "CombatPathT_Standard_Ref layout");

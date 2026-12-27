@@ -33,34 +33,63 @@ struct Struct_1401fd670_self {
 };
 static_assert(sizeof(Struct_1401fd670_self) == 0x28, "Struct_1401fd670_self layout");
 }
-extern "C" void EmptyFunction_fdc10(void*, void*);  // 1401fdc10
+extern "C" void EmptyFunction_fdc10(void*, void*) throw(...);  // 1401fdc10
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 
-extern "C" void sub_1401fd670(Struct_1401fd670_self* self /* src: GUESS (medium) */) {
-    Struct_1401fd670_entry* entry = (Struct_1401fd670_entry*)self->unk20;  // src: GUESS (medium) array cursor over 0x18-byte entries
-    if (entry) {
-        int remaining = self->unk04;  // src: GUESS (medium) entry count
-        if (remaining) {
-            do {
-                --remaining;
-                if (entry->unk10) {
-                    EmptyFunction_fdc10(entry, ((Struct_1401fd670_entry_2*)entry)->unk08);
-                    entry->unk10 = 0;
+namespace {
+// a BSTScatterTable instance: 0x18-byte entries, live while next is set
+struct ScatterEntry401fd670 {
+    unsigned long long key;
+    unsigned long long value;
+    ScatterEntry401fd670* next;
+};
+struct ScatterTable401fd670 {
+    unsigned int unk00;
+    unsigned int capacity;
+    unsigned int freeCount;
+    unsigned int lastFree;
+    void* sentinel;
+    void* unk18;
+    ScatterEntry401fd670* entries;
+
+    void ReleaseEntries() {
+        ScatterEntry401fd670* storage = entries;
+        // one-time init of the allocator before freeing the array
+        if (*(int*)&MemoryManager_Instance_uiinitFence != 2)
+            MemoryManager_Instance_cbuffer.OneTimeInit((volatile int*)&MemoryManager_Instance_uiinitFence);
+        MemoryManager_Instance_cbuffer.Deallocate(storage, false);
+    }
+    // destroy the occupied entries and optionally free the entry array
+    void ClearEach(bool releaseStorage) {
+        ScatterEntry401fd670* entry = entries;
+        if (entry) {
+            unsigned int count = capacity;
+            while (count--) {
+                if (entry->next) {
+                    EmptyFunction_fdc10(entry, &entry->value);
+                    entry->next = 0;
                 }
                 ++entry;
-            } while (remaining);
-            entry = (Struct_1401fd670_entry*)self->unk20;
+            }
+            if (releaseStorage) {
+                ReleaseEntries();
+                capacity = 0;
+                freeCount = 0;
+                entries = 0;
+                lastFree = 0;
+                return;
+            }
+        } else {
+            capacity = 0;
         }
-        // one-time init guard for the pool's memory manager
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(entry, false);  // MemoryManager::Deallocate
-        *(unsigned long long*)&self->unk04 = 0;
-        self->unk20 = 0;
-        self->unk0C = 0;
-    } else {
-        *(unsigned long long*)&self->unk04 = 0;
-        self->unk0C = 0;
+        freeCount = capacity;
+        lastFree = capacity;
     }
+};
+}
+
+// body: MUDCRAB (bsscript/Key1fd670.cpp)
+extern "C" void sub_1401fd670(Struct_1401fd670_self* self /* src: GUESS (medium) */) noexcept {
+    ((ScatterTable401fd670*)self)->ClearEach(true);
 }

@@ -1819,17 +1819,27 @@ void* CombatBehaviorTreeNodeObject::Enter_CombatBehaviorLand(void* apThread /* n
     return CombatBehaviorLand_Enter(*(char**)apThread + ((Struct_14055f420_apThread*)apThread)->unk120);
 }
 
+namespace {
+// What ReserveAdvance writes back: the reserved place on the thread's stack.
+struct StackPos_14055f110 {
+    unsigned long long unk00;
+    unsigned int offset;  // 08
+    unsigned int unk0C;
+};
+}
+
+// body: MUDCRAB (unmapped/support/Function_8b0640.cpp)
 // sub_1408b0640  name: CombatBehaviorTreeNodeObject<CombatBehaviorOrbit>::Enter  // src: LE_MAP (?Enter@?$CombatBehaviorTreeNodeObject@VCombatBehaviorOrbit@@@@UBEXPAVCombatBehaviorThread@@@Z, matched by vtable slot 0x2 of ?$CombatBehaviorTreeNodeObject@VCombatBehaviorOrbit@@)
 // sub_1408b0640: zero two qwords at (*a2 + dword from helper), then tail-call sub_1408aa590 on (*a2 + a2->u32[0x120]).
 void CombatBehaviorTreeNodeObject::Enter_CombatBehaviorOrbit(void* apThread /* name src: FO4_PDB */) {
     SKD_FN(1408b0640);
-    (void)((void*)this);
-    unsigned char scratch[16];  // src: GUESS (medium) (helper output buffer)
-    ByteBuffer_ReserveAdvance((void**)apThread, (Struct_14055f110*)scratch, 0x10);
-    unsigned offset = ((Struct_14055f460_out*)scratch)->unk08;  // src: GUESS (medium) (dword read from helper output)
-    char* base = *(char**)apThread;  // src: GUESS (medium) (first qword of owner)
-    *(unsigned long long*)(base + offset) = 0;
-    ((Struct_1408b0640_base*)((char*)base + offset))->unk08 = 0;
+    {
+        StackPos_14055f110 pos;
+        ByteBuffer_ReserveAdvance((void**)apThread, (Struct_14055f110*)&pos, 0x10);
+        unsigned long long* slot = (unsigned long long*)(*(char**)apThread + pos.offset);
+        slot[0] = 0;
+        slot[1] = 0;
+    }
     CombatBehaviorOrbit_Enter(*(char**)apThread + ((Struct_14055f420_apThread*)apThread)->unk120);
 }
 
@@ -1924,15 +1934,17 @@ void** CombatBehaviorTreeNodeObject::Enter_CombatBehaviorAttackLow(void** apThre
     return ((void**)ByteBuffer_ReserveAdvance(apThread, (Struct_14055f110*)outBuf, 1));
 }
 
+// body: MUDCRAB (unmapped/support/Function_8b3b50.cpp)
 // sub_1408b3b50  name: CombatBehaviorTreeNodeObject<CombatBehaviorPursueTarget>::Enter  // src: LE_MAP (?Enter@?$CombatBehaviorTreeNodeObject@VCombatBehaviorPursueTarget@@@@UBEXPAVCombatBehaviorThread@@@Z, matched by vtable slot 0x2 of ?$CombatBehaviorTreeNodeObject@VCombatBehaviorPursueTarget@@)
 // Reserves 8 bytes via ByteBuffer::ReserveAdvance, zeroes a qword at the returned offset, then tail-calls CombatController::UpdateCombatPath.
 long long CombatBehaviorTreeNodeObject::Enter_CombatBehaviorPursueTarget(char* apThread /* name src: FO4_PDB */) {
     SKD_FN(1408b3b50);
-    unsigned long long buf[2];  // out buffer for ReserveAdvance (src: GUESS (low))
-    (void)((void*)this);
-    ByteBuffer_ReserveAdvance((void**)apThread, (Struct_14055f110*)buf, 8);
-    unsigned offset = ((Struct_14055f460_out*)buf)->unk08;  // out value from sub_14055f110, used as a byte offset (src: GUESS (low))
-    *(unsigned long long*)(*(char**)apThread + offset) = 0;
+    {
+        StackPos_14055f110 pos;
+        ByteBuffer_ReserveAdvance((void**)apThread, (Struct_14055f110*)&pos, 8);
+        unsigned long long* slot = (unsigned long long*)(*(char**)apThread + pos.offset);
+        slot[0] = 0;
+    }
     return CombatBehaviorPursueTarget_Enter(*(char**)apThread + ((Struct_14055f420_apThread*)apThread)->unk120);
 }
 
@@ -2091,13 +2103,25 @@ unsigned long long* CombatBehaviorTreeNodeObject::Enter(unsigned long long* apTh
 }
 
 // sub_1408c1c30  name: CombatBehaviorTreeNodeObject<CombatBehaviorExitWater>::Enter  // src: LE_MAP (?Enter@?$CombatBehaviorTreeNodeObject@VCombatBehaviorExitWater@@@@UBEXPAVCombatBehaviorThread@@@Z, matched by vtable slot 0x2 of ?$CombatBehaviorTreeNodeObject@VCombatBehaviorExitWater@@)
+namespace {
+struct StackEntry_1408c1c30 {
+    unsigned long long unk00;  // 00
+    unsigned int unk08;        // 08
+    unsigned int unk0C;        // 0C
+};
+static_assert(sizeof(StackEntry_1408c1c30) == 0x10, "StackEntry_1408c1c30 size");
+}  // namespace
+
+// body: MUDCRAB (unmapped/support/Function_8c1c30.cpp)
 __int64 CombatBehaviorTreeNodeObject::Enter_CombatBehaviorExitWater(void** target /* src: GUESS (low) */) {
     SKD_FN(1408c1c30);
-    unsigned long long slot[2];  // src: GUESS (low) -- sub_14055f110 writes {ptr; u32 offset @+8}; retail reads the offset from +8
-    ByteBuffer_ReserveAdvance(target, (Struct_14055f110*)slot, 8);
-    unsigned offset = ((unsigned*)slot)[2];  // src: GUESS (medium)
-    char* base = (char*)*target;  // src: GUESS (medium)
-    *(unsigned long long*)(base + offset) = 0;
+    unsigned int offset;
+    {
+        StackEntry_1408c1c30 entry;
+        ByteBuffer_ReserveAdvance(target, (Struct_14055f110*)&entry, 8);
+        offset = entry.unk08;
+    }
+    *(unsigned long long*)((char*)*target + offset) = 0;
     return VCombatObject_StartCombatPath((char*)*target + ((Struct_14055f420_apThread*)target)->unk120);
 }
 
@@ -2139,27 +2163,32 @@ CombatBehaviorTreeNodeObject* CombatBehaviorTreeNodeObject::DeletingDtor_CombatB
     return this;
 }
 
+// body: MUDCRAB (unmapped/support/Function_8c5e00.cpp)
 // sub_1408c5e00  name: CombatBehaviorTreeNodeObject<CombatBehaviorMaintainOptimalRange>::Enter  // src: LE_MAP (?Enter@?$CombatBehaviorTreeNodeObject@VCombatBehaviorMaintainOptimalRange@@@@UBEXPAVCombatBehaviorThread@@@Z, matched by vtable slot 0x2 of ?$CombatBehaviorTreeNodeObject@VCombatBehaviorMaintainOptimalRange@@)
 // sub_1408c5e00: fill 16-byte out-buffer via sub_14055f110, zero two qwords at base+off, tail-call sub_1408c45b0
 __int64 CombatBehaviorTreeNodeObject::Enter_CombatBehaviorMaintainOptimalRange(__int64 apThread /* name src: FO4_PDB */) {
     SKD_FN(1408c5e00);
-    unsigned long long outBuf[2];  // src: GUESS (medium) 16-byte out-buffer filled by sub_14055f110
-    // ByteBuffer::ReserveAdvance: reserves 16 bytes and writes the reserved offset into outBuf+8
-    ByteBuffer_ReserveAdvance((void**)apThread, (Struct_14055f110*)outBuf, 0x10);
-    unsigned int offset = ((Struct_14055f460_out*)outBuf)->unk08;  // src: GUESS (medium) offset read from out-buffer
-    *(unsigned long long*)(*(char**)apThread + offset) = 0;
-    ((Struct_1408c5e00_apThread*)((char*)(*(char**)apThread) + offset))->unk08 = 0;
-    // Tail call into CombatBehaviorThread::StartCombatPath with the block address
+    {
+        StackPos_14055f110 pos;
+        ByteBuffer_ReserveAdvance((void**)apThread, (Struct_14055f110*)&pos, 0x10);
+        unsigned long long* slot = (unsigned long long*)(*(char**)apThread + pos.offset);
+        slot[0] = 0;
+        slot[1] = 0;
+    }
     return CombatBehaviorMaintainOptimalRange_Enter((__int64*)(*(char**)apThread + ((Struct_14055f420_apThread*)apThread)->unk120));
 }
 
+// body: MUDCRAB (unmapped/support/Function_8c5e40.cpp)
 // sub_1408c5e40  name: CombatBehaviorTreeNodeObject<CombatBehaviorStrafe>::Enter  // src: LE_MAP (?Enter@?$CombatBehaviorTreeNodeObject@VCombatBehaviorStrafe@@@@UBEXPAVCombatBehaviorThread@@@Z, matched by vtable slot 0x2 of ?$CombatBehaviorTreeNodeObject@VCombatBehaviorStrafe@@)
 // sub_1408c5e40: call sub_14055f110 to fill a scratch buffer, zero a qword at (*self + buf[2]), tail-call sub_1408c40a0(*self + self->off120).
 long long CombatBehaviorTreeNodeObject::Enter_CombatBehaviorStrafe(void** apThread /* name src: FO4_PDB */) {
     SKD_FN(1408c5e40);
-    unsigned int scratch[4];  // src: GUESS (medium) // filled by ByteBuffer reserve; scratch[2] is a byte offset
-    ByteBuffer_ReserveAdvance(apThread, (Struct_14055f110*)scratch, 8);
-    *(unsigned long long*)((char*)*apThread + scratch[2]) = 0;
+    {
+        StackPos_14055f110 pos;
+        ByteBuffer_ReserveAdvance((void**)apThread, (Struct_14055f110*)&pos, 8);
+        unsigned long long* slot = (unsigned long long*)(*(char**)apThread + pos.offset);
+        slot[0] = 0;
+    }
     return CombatBehaviorStrafe_Enter((char*)*apThread + ((Struct_14055f420_apThread*)apThread)->unk120);
 }
 

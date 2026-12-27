@@ -32,38 +32,48 @@ struct Struct_14080d8e0_self {
 static_assert(sizeof(Struct_14080d8e0_self) == 0x1820, "Struct_14080d8e0_self layout");
 }
 
-extern "C" void EmptyFunction_0dc80(void* rcx, void* rdx);  // 14080dc80
+extern "C" void EmptyFunction_0dc80(void* rcx, void* rdx) throw(...);  // 14080dc80
 
 namespace {
-struct DummyGuard {
-    ~DummyGuard() {}
-};
-}  // namespace
-
-extern "C" void sub_14080d8e0(Struct_14080d8e0_self* self /* src: GUESS (medium) */) {
-    DummyGuard g;
-    Struct_14080d8e0_entry* entry = (Struct_14080d8e0_entry*)self->unk1818;  // src: GUESS (medium) entry array base
-    if (entry) {
-        unsigned remaining = self->unk04;  // src: GUESS (medium) entry count
-        if (remaining) {
-            do {
-                --remaining;
-                if (entry->unk10 != nullptr) {
-                    try {
-                        EmptyFunction_0dc80(entry, ((Struct_14080d8e0_entry_2*)entry)->unk08);
-                    } catch (...) {
-                        throw;
-                    }
-                    entry->unk10 = nullptr;
-                }
-                ++entry;
-            } while (remaining);
+// One slot of the map: in use when it has a next entry.
+struct MapEntry_14080d8e0 {
+    void* key;
+    void* value;
+    MapEntry_14080d8e0* next;
+    __forceinline void Destroy() {
+        if (next) {
+            EmptyFunction_0dc80(this, &value);
+            next = 0;
         }
-        *(unsigned long long*)&self->unk04 = 0;
-        self->unk1818 = nullptr;
-        self->unk0C = 0;
+    }
+};
+struct Map_14080d8e0 {
+    unsigned int pad00;
+    unsigned int capacity;    // 04
+    unsigned int freeCount;   // 08
+    unsigned int freeCursor;  // 0C
+    unsigned char buffer[0x1808];
+    MapEntry_14080d8e0* entries;  // 1818
+};
+}
+
+// body: MUDCRAB (unmapped/support/StaticHashMap_3253b0.cpp)
+extern "C" void sub_14080d8e0(Map_14080d8e0* self) noexcept {
+    if (self->entries) {
+        MapEntry_14080d8e0* entry = self->entries;
+        unsigned int left = self->capacity;
+        while (left) {
+            --left;
+            entry->Destroy();
+            ++entry;
+        }
+        self->capacity = 0;
+        self->entries = 0;
+        self->freeCount = self->capacity;
+        self->freeCursor = self->capacity;
     } else {
-        *(unsigned long long*)&self->unk04 = 0;
-        self->unk0C = 0;
+        self->capacity = 0;
+        self->freeCount = 0;
+        self->freeCursor = 0;
     }
 }

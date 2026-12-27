@@ -5,15 +5,10 @@
 #include "global_names.h"  // global names
 extern "C" void* DAT_1432119f0;
 
+// body: MUDCRAB (skyrim_shared/audio/NonDialogSubCategory_5e84d0.cpp)
 extern "C" unsigned short sub_1405e84d0(_A0x64c0a5c9__NonDialogSubCategory* self /* src: GUESS (low) */) {
-    unsigned short baseValue;  // src: GUESS (low)
     BSISoundCategory* obj = (BSISoundCategory*)NonDialogSubCategory_pNonDialogVoiceCategory;  // src: GUESS (medium)
-    if (obj)
-        baseValue = obj->GetCategoryAttenuation();
-    else
-        baseValue = 0;
-    unsigned short total = baseValue + self->attenuation;  // src: GUESS (medium)
-    if (total > 0x2710u)  // clamp to 10000
-        return 0x2710;
-    return total;  // src: GUESS (low)
+    const unsigned short parentValue = obj ? obj->GetCategoryAttenuation() : 0;
+    const unsigned short total = self->attenuation + parentValue;
+    return total > 0x2710 ? 0x2710 : total;  // clamp to 10000
 }

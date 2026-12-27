@@ -25,5 +25,5 @@ struct TESAudio {
     static SKD_METHOD void ClearAcousticSpace(BGSAcousticSpace* self /* src: GUESS (medium) */); // sub_1405e9880
     static SKD_METHOD BGSSoundDescriptorForm* GetNoActivationSound(); // sub_1405e9ae0
     static SKD_METHOD long long LoadGame(BGSLoadGameBuffer* loadBuffer /* src: GUESS (high) */); // sub_1405e9d80
-    static SKD_METHOD long long Revert();               // sub_1405e9e30
+    static SKD_METHOD void Revert();               // sub_1405e9e30
 };

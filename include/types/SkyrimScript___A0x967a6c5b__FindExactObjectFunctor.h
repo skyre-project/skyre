@@ -20,7 +20,7 @@ struct SkyrimScript___A0x967a6c5b__FindExactObjectFunctor {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD unsigned int sub_1409c0b50(char* other /* src: GUESS (medium) */); // sub_1409c0b50
-    SKD_METHOD SkyrimScript___A0x967a6c5b__FindExactObjectFunctor* Destruct_1409c0c00(char flags /* src: GUESS (medium) */); // sub_1409c0c00
+    SKD_METHOD SkyrimScript___A0x967a6c5b__FindExactObjectFunctor* Destruct_1409c0c00(unsigned int flags /* src: GUESS (medium) */); // sub_1409c0c00
 };
 
 static_assert(sizeof(SkyrimScript___A0x967a6c5b__FindExactObjectFunctor) == 0x18, "SkyrimScript___A0x967a6c5b__FindExactObjectFunctor layout");

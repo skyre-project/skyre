@@ -45,17 +45,21 @@ extern "C" unsigned DAT_14369a278;
 
 // sub_140f8c040  name: BSRotAccumTransfInterpolator::LinkObject  // src: FO4_PDB (BSRotAccumTransfInterpolator::LinkObject, vttail_end sim 0.65)
 // sub_140f8c040: call helper, conditionally copy 16 bytes from nested pointer into a1+0x48, return a1->+0x38
+// body: MUDCRAB (gamebryo/nimain/BSRotAccumTransfInterpolator_f8c040.cpp)
 long long BSRotAccumTransfInterpolator::LinkObject() {
     SKD_FN(140f8c040);
     NiTransformData* nested;  // src: GUESS (medium) (value loaded from this->unk38)
     NiTransformInterpolator_LinkObject();
     nested = this->data;
+    unsigned numKeys = 0;
+    void* keys = nullptr;
     if (nested) {
-        // Copy 16 bytes only when the nested object's count field is nonzero.
-        if (nested->numRotKeys)
-            _mm_storeu_ps((float*)((long long)this + 0x48),
-                          _mm_loadu_ps((float*)((long long)nested->rotKeys + 4)));
+        numKeys = nested->numRotKeys;
+        keys = nested->rotKeys;
     }
+    // Copy the first key's value (16 bytes) only when there is at least one key.
+    if (numKeys != 0)
+        _mm_storeu_ps((float*)((long long)this + 0x48), _mm_loadu_ps((float*)((long long)keys + 4)));
     return (long long)nested;  // src: GUESS (low)
 }
 

@@ -176,23 +176,35 @@ char NiVisController::InterpTargetIsCorrectType(char* pkTarget /* name src: FO4_
     return 1;
 }
 
+namespace {
+struct ControllerBase140f8a580 {
+    ~ControllerBase140f8a580() { ((NiVisController*)this)->dtor(); }
+};
+struct InterpolatorRef140f8a580 {
+    NiBoolInterpolator* object;
+    ~InterpolatorRef140f8a580() {
+        NiBoolInterpolator* p = object;
+        if (p && _InterlockedExchangeAdd((volatile long*)p + 2, 0xFFFFFFFF) == 1)
+            p->DeleteThis();
+    }
+};
+struct VisController140f8a580 : ControllerBase140f8a580 {
+    unsigned char unk00[0x48];
+    InterpolatorRef140f8a580 interpolator;
+    ~VisController140f8a580() {}
+};
+}
+
 // sub_140f8a580  name: NiVisController::~NiVisController  // src: FNV_XBOX_PDB (vtable slot 0x0 of NiVisController, by order between named slots)
 // sub_140f8a580: refcounted-member release + base dtor + conditional scalar delete (size 0x50); returns this
-NiVisController* NiVisController::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) {
+// body: MUDCRAB (leaves/BaseRefPtrDeletingDtor.cpp)
+NiVisController* NiVisController::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) noexcept {
     SKD_FN(140f8a580);
-    NiVisController* const visCtrl = this;  // src: GUESS (medium)
-    try {
-        NiBoolInterpolator* boolInterp = (NiBoolInterpolator*)visCtrl->interpolator;  // src: GUESS (medium)
-        if (boolInterp && _InterlockedExchangeAdd((volatile long*)boolInterp + 2, 0xFFFFFFFF) == 1)
-            boolInterp->DeleteThis();
-        this->dtor();
-        // bit 0 set: this object was heap-allocated and must be freed (size 0x50)
-        if ((deleteFlags & 1) != 0)
-            operator_delete_sized(this, 0x50);
-        return this;
-    } catch (...) {
-        throw;
-    }
+    ((VisController140f8a580*)this)->~VisController140f8a580();
+    // bit 0 set: this object was heap-allocated and must be freed (size 0x50)
+    if ((deleteFlags & 1) != 0)
+        operator_delete_sized(this, 0x50);
+    return this;
 }
 
 // sub_140f8a260  name: NiVisController::CreateObject  // src: FO4_PDB (order: between 140f8a130 and 140f8a310; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 165, here 170)

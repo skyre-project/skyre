@@ -44,7 +44,7 @@ struct TESBipedModelForm : public BaseFormComponent {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void** Destruct();                       // sub_1401df2e0
     SKD_METHOD char* GetWorldTESModel(int index /* src: GUESS (medium) */); // sub_1401df8d0
-    SKD_METHOD TESBipedModelForm* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1401dfc30
+    __declspec(noinline) TESBipedModelForm* DeletingDtor(unsigned int flags /* src: GUESS (medium) */) noexcept;       // sub_1401dfc30
     SKD_METHOD long long InitComponent(TESObjectARMO* apOwner /* name src: FO4_PDB */); // sub_1401df480
     SKD_METHOD void* Construct();                       // sub_1401df1d0
     static SKD_METHOD TESBipedModelForm* GetMessageIcon(TESForm* self, TESObjectREFR* refr /* src: GUESS (medium) */); // sub_1401df680

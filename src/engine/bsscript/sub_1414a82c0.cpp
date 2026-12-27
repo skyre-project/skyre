@@ -26,35 +26,54 @@ struct Struct_1414a82c0_value {
 };
 static_assert(sizeof(Struct_1414a82c0_value) == 0x20, "Struct_1414a82c0_value layout");
 }
-extern "C" void EmptyFunction_a8760(void*, void*);  // 1414a8760
-extern "C" void BSFixedString_Release(void*);  // 140eb1100
-extern "C" void ScrapHeap_Deallocate(void*, void*);  // 140cdfc60
-#define T(x) try { x } catch (...) { throw; }
-extern "C" void sub_1414a82c0(char* table /* src: GUESS (medium) scatter table being cleared */) {
-  char* entry = ((Struct_1414a82c0_table*)table)->unk20;  // src: GUESS (medium) entry array base
-  if (entry) {
-    int remaining = ((Struct_1414a82c0_table*)table)->unk04;  // src: GUESS (medium) capacity/count field
-    if (remaining) {
-      Struct_1414a82c0_value* value = (Struct_1414a82c0_value*)(entry + 8);  // src: GUESS (medium) value slot inside entry
-      do {
-        --remaining;
-        if (value->unk10) {
-          T(EmptyFunction_a8760(entry, value);)
-          value->unk10 = 0;  // clear the next link of this live entry
-          T(BSFixedString_Release(value);)
-          T(BSFixedString_Release(entry);)
+extern "C" void EmptyFunction_a8760(void*, void*) throw(...);  // 1414a8760
+extern "C" void BSFixedString_Release(void*) throw(...);  // 140eb1100
+extern "C" void ScrapHeap_Deallocate(void*, void*) throw(...);  // 140cdfc60
+namespace {
+// One slot of the map: in use when it has a next entry. The value starts with a string.
+struct ScrapMapEntry20 {
+    void* key;
+    void* value;
+    void* unk10;
+    ScrapMapEntry20* next;
+    __forceinline void Destroy() {
+        if (next) {
+            EmptyFunction_a8760(this, &value);
+            next = 0;
+            BSFixedString_Release(&value);
+            BSFixedString_Release(this);
         }
-        entry += 0x20;
-        ++value;
-      } while (remaining);
-      entry = ((Struct_1414a82c0_table*)table)->unk20;
     }
-    T(ScrapHeap_Deallocate(((Struct_1414a82c0_table*)table)->unk18, entry);)  // free array via table allocator
-    *(long long*)&((Struct_1414a82c0_table*)table)->unk04 = 0;
-    ((Struct_1414a82c0_table*)table)->unk20 = nullptr;
-    ((Struct_1414a82c0_table*)table)->unk0C = 0;
-  } else {
-    *(long long*)&((Struct_1414a82c0_table*)table)->unk04 = 0;
-    ((Struct_1414a82c0_table*)table)->unk0C = 0;
-  }
+};
+struct ScrapMap20 {
+    unsigned int pad00;
+    unsigned int capacity;    // 04
+    unsigned int freeCount;   // 08
+    unsigned int freeCursor;  // 0C
+    void* sentinel;           // 10
+    void* heap;               // 18
+    ScrapMapEntry20* entries;  // 20
+};
+}
+
+// body: MUDCRAB (unmapped/support/ScatterTable_9bff00.cpp)
+extern "C" void sub_1414a82c0(ScrapMap20* self) noexcept {
+    if (self->entries) {
+        ScrapMapEntry20* entry = self->entries;
+        unsigned int left = self->capacity;
+        while (left) {
+            --left;
+            entry->Destroy();
+            ++entry;
+        }
+        ScrapHeap_Deallocate(self->heap, self->entries);
+        self->capacity = 0;
+        self->entries = 0;
+        self->freeCount = self->capacity;
+        self->freeCursor = self->capacity;
+    } else {
+        self->capacity = 0;
+        self->freeCount = 0;
+        self->freeCursor = 0;
+    }
 }

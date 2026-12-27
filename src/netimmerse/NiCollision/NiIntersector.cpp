@@ -96,25 +96,27 @@ NiIntersector* NiIntersector::DeletingDtor(unsigned int flags /* src: GUESS (med
     return this;  // src: GUESS (low)
 }
 
+namespace {
+// ResetBounds_140f43660: sets the six floats at 0x24 (contactPointX first) to FLT_MAX.
+__forceinline void ResetBounds_140f43660(uint32_t* words) {
+    for (int i = 0; i < 6; ++i)
+        words[i] = 0x7F7FFFFFu;
+}
+}
+
 // sub_140f43660  name: NiIntersector::NiIntersector  // src: FO4_PDB (NiIntersector::NiIntersector, Diaphora partial match (Local affinity, ratio 0.908), agrees with candidate rank 1)
 // sub_140f43660: NiIntersector constructor
+// body: MUDCRAB (unmapped/support/Objectf43660.cpp)
 NiIntersector* NiIntersector::Construct_140f43660(float value0 /* src: GUESS (low) */, float value1 /* src: GUESS (low) */, float value2 /* src: GUESS (low) */, int a5) {
     SKD_FN(140f43660);
-    NiIntersector* p = this;
-    *(void**)p = vtbl_141a51490;
-    *(uint32_t*)&p->contactPointX = 0x7F7FFFFFu;
-    ((Struct_140f43660_p*)p)->unk28 = 0x7F7FFFFFu;
-    ((Struct_140f43660_p*)p)->unk2C = 0x7F7FFFFFu;
-    ((Struct_140f43660_p*)p)->unk30 = 0x7F7FFFFFu;
-    ((Struct_140f43660_p*)p)->unk34 = 0x7F7FFFFFu;
-    ((Struct_140f43660_p*)p)->unk38 = 0x7F7FFFFFu;
-    float inv = 1.0f / value1;
-    p->maxIterations = a5;
-    p->intersectionType = 0;
-    *(uint32_t*)&p->contactTime = 0x7F7FFFFFu;
-    p->maxTime = value0;
-    p->invDerivativeTimeStep = inv;
-    p->derivativeTimeStep = value1;
-    p->pseudodistanceThreshold = value2;
+    *(void**)this = vtbl_141a51490;
+    ResetBounds_140f43660((uint32_t*)&this->contactPointX);
+    this->maxIterations = a5;
+    this->intersectionType = 0;
+    *(uint32_t*)&this->contactTime = 0x7F7FFFFFu;
+    this->maxTime = value0;
+    this->invDerivativeTimeStep = 1.0f / value1;
+    this->derivativeTimeStep = value1;
+    this->pseudodistanceThreshold = value2;
     return this;
 }

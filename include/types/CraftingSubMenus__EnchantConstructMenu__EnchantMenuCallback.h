@@ -30,7 +30,7 @@ struct CraftingSubMenus__EnchantConstructMenu__EnchantMenuCallback : public IMes
     void* subMenu;                            // 10  EnchantConstructMenu*
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD CraftingSubMenus__EnchantConstructMenu__EnchantMenuCallback* Destruct_14091d710(char flags /* src: GUESS (high) */); // sub_14091d710
+    __declspec(noinline) CraftingSubMenus__EnchantConstructMenu__EnchantMenuCallback* Destruct_14091d710(unsigned int flags /* src: GUESS (high) */); // sub_14091d710
 };
 
 static_assert(sizeof(CraftingSubMenus__EnchantConstructMenu__EnchantMenuCallback) == 0x18, "CraftingSubMenus__EnchantConstructMenu__EnchantMenuCallback layout");

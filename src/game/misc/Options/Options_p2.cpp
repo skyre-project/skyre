@@ -169,14 +169,20 @@ long long Options::CreateYesNoDialog(long long a2, Struct_1416049c0* a3__p, void
 
 // sub_141604c00  name: Options::UpdateCreationsMusicText  // src: GUESS (confidence: medium) (selects on/off text key from a flag, interns it, sets button text at self+0x98)
 // sub_141604c00: sets the Creations music-off/on text key and forwards it to sub_1415f2210 via self+0x98
+// body: MUDCRAB (skyrim/interface/UI_SettingRow1604c00.cpp)
 void Options::UpdateCreationsMusicText() {
     SKD_FN(141604c00);
-    unsigned long long flagBits;  // src: GUESS (low)
+    union {
+        bool flag;
+        void* raw;
+    } value;
+    value.flag = false;
+    // set only when needed, as the original does
+    if (!g_MemoryManager_InitFunctorNodes_flag)
+        value.flag = true;
+    ((void (*)(unsigned, void*))sub_1415c1cc0)(0x23, value.raw);  // the original passes two arguments
     // 0x98 is not a named field of Options, so it is read by raw byte offset
-    *(unsigned char*)&flagBits = g_MemoryManager_InitFunctorNodes_flag == 0;
-    sub_1415c1cc0(0x23, (void*)flagBits, nullptr, 0);
-    u64* textKey = StringInternMap_GetOrInsert(g_MemoryManager_InitFunctorNodes_flag ? str_CreationsTurnMusicOff : str_CreationsTurnMusicOn);  // src: GUESS (medium)
-    UI_Button3_SetText(((char*)this->unk98), (const char*)textKey);
+    UI_Button3_SetText(((char*)this->unk98), (const char*)StringInternMap_GetOrInsert(!g_MemoryManager_InitFunctorNodes_flag ? str_CreationsTurnMusicOn : str_CreationsTurnMusicOff));
 }
 
 // sub_141604e20  name: Options::RegisterCreationsSurePrompt  // src: GUESS (confidence: medium) (setting name string in Options folder)

@@ -277,7 +277,7 @@ static_assert(sizeof(Struct_140624ec0_mgr) == 0x268, "Struct_140624ec0_mgr layou
 }
 extern "C" void MemoryManager_CleanCompactingStore(MemoryManager* self, unsigned char a);
 extern "C" void BSSaveDataRequest_SetField8(void* a, unsigned int b);
-extern "C" char sub_14159b440(void* a, char b);
+extern "C" void sub_14159b440(void* a, char b);
 extern "C" char DAT_141b58020[];
 extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;

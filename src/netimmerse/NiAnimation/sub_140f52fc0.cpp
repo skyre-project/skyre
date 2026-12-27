@@ -32,41 +32,63 @@ struct Struct_140f52fc0_self {
 static_assert(sizeof(Struct_140f52fc0_self) == 0x8, "Struct_140f52fc0_self layout");
 }
 
-extern "C" void BSFixedString_Release(void* str);  // 140eb1100: BSFixedString::Release
-extern "C" void EmptyFunction_53990(void*, void*);  // 140f53990
+extern "C" void BSFixedString_Release(void* str) throw(...);  // 140eb1100: BSFixedString::Release
+extern "C" void EmptyFunction_53990(void*, void*) throw(...);  // 140f53990
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 
-extern "C" void sub_140f52fc0(clib::BSTScatterTableBody* self /* src: GUESS (medium) */) {
-    try {
-        Struct_140f52fc0_entry* entry = (Struct_140f52fc0_entry*)self->entries;  // src: GUESS (medium) array base
-        if (entry) {
-            int remaining = self->capacity;  // src: GUESS (medium) entry count
-            if (remaining) {
-                do {
-                    --remaining;
-                    // release only slots whose +0x10 pointer is live
-                    if (entry->unk10) {
-                        EmptyFunction_53990(entry, ((Struct_140f52fc0_entry_2*)entry)->unk08);
-                        entry->unk10 = 0;
-                        BSFixedString_Release(entry);
-                    }
-                    ++entry;
-                } while (remaining);
-                entry = (Struct_140f52fc0_entry*)self->entries;
-            }
-            // one-time init of the memory manager before freeing the buffer
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(entry, false);
-            *(unsigned long long*)((Struct_140f52fc0_self*)self)->unk04 = 0;
-            self->entries = 0;
-            self->good = 0;
-        } else {
-            *(unsigned long long*)((Struct_140f52fc0_self*)self)->unk04 = 0;
-            self->good = 0;
-        }
-    } catch (...) {
-        throw;
+namespace {
+struct ScatterEntry40f52fc0 {
+    unsigned long long key;  // a BSFixedString
+    unsigned long long value;
+    ScatterEntry40f52fc0* next;
+};
+struct ScatterTable40f52fc0 {
+    unsigned int unk00;
+    unsigned int capacity;
+    unsigned int freeCount;
+    unsigned int lastFree;
+    void* sentinel;
+    void* unk18;
+    ScatterEntry40f52fc0* entries;
+
+    void ReleaseEntries() {
+        ScatterEntry40f52fc0* storage = entries;
+        // one-time init of the allocator before freeing the array
+        if (*(int*)&MemoryManager_Instance_uiinitFence != 2)
+            MemoryManager_Instance_cbuffer.OneTimeInit((volatile int*)&MemoryManager_Instance_uiinitFence);
+        MemoryManager_Instance_cbuffer.Deallocate(storage, false);
     }
+    void ClearEach(bool releaseStorage) {
+        ScatterEntry40f52fc0* entry = entries;
+        if (entry) {
+            unsigned int count = capacity;
+            while (count--) {
+                if (entry->next) {
+                    EmptyFunction_53990(entry, &entry->value);
+                    entry->next = 0;
+                    BSFixedString_Release(&entry->key);
+                }
+                ++entry;
+            }
+            if (releaseStorage) {
+                ReleaseEntries();
+                capacity = 0;
+                freeCount = 0;
+                entries = 0;
+                lastFree = 0;
+                return;
+            }
+        } else {
+            capacity = 0;
+        }
+        freeCount = capacity;
+        lastFree = capacity;
+    }
+};
+}
+
+// body: MUDCRAB (unmapped/support/ScatterTable_f52fc0.cpp)
+extern "C" void sub_140f52fc0(clib::BSTScatterTableBody* self /* src: GUESS (medium) */) noexcept {
+    ((ScatterTable40f52fc0*)self)->ClearEach(true);
 }

@@ -78,7 +78,7 @@ struct bhkThreadMemorySource : public hkMemoryAllocator, public IMemoryHeap {
     uint32_t padD4;                           // D4  std::uint32_t
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD void Destruct();                         // sub_1410e1a10
+    __declspec(noinline) void Destruct() noexcept;                         // sub_1410e1a10
     SKD_METHOD void* bufAlloc(int* reqNumBytesInOut /* src: COMMONLIB (vtable slot 0x3 reqNumBytesInOut) */);           // sub_1410e1c80
     SKD_METHOD void* bufRealloc(void* ptrOld /* src: GUESS (high) */, int oldNumBytes /* src: GUESS (high) */, int* reqNumBytesInOut /* src: GUESS (high) */);           // sub_1410e1e30
     SKD_METHOD void blockAllocBatch(void** ptrsOut /* src: GUESS (high) */, int numPtrs /* src: GUESS (high) */, int blockSize /* src: GUESS (high) */);           // sub_1410e1f20

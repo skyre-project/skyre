@@ -319,7 +319,8 @@ long long bhkSpringAction::Init_1410c0ea0(char* data /* src: GUESS (low) */) {
 }
 
 // sub_1410c0ff0  name: bhkSpringAction::LoadBinary  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x18 of NiObject; 196 of 201 other sourced functions in this slot have the name)
-long long bhkSpringAction::SwapDataEndian(NiStream* input /* src: GUESS (low) */) {
+// body: MUDCRAB (unmapped/support/Obj10c0ff0.cpp)
+unsigned int bhkSpringAction::SwapDataEndian(NiStream* input /* src: GUESS (low) */) {
     SKD_FN(1410c0ff0);
     // base-class load (bhkBinaryAction::LoadBinary) runs first
     long long loadResult = bhkBinaryAction_LoadBinary(this, input);  // src: GUESS (medium)
@@ -337,9 +338,7 @@ long long bhkSpringAction::SwapDataEndian(NiStream* input /* src: GUESS (low) */
         data[0xF] = _byteswap_ulong(data[0xF]);
         data[0x10] = _byteswap_ulong(data[0x10]);
         data[0x11] = _byteswap_ulong(data[0x11]);
-        unsigned int last = _byteswap_ulong(data[0x12]);  // src: GUESS (medium)
-        data[0x12] = last;
-        loadResult = last;
+        return data[0x12] = _byteswap_ulong(data[0x12]);  // src: GUESS (medium)
     }
     return loadResult;  // src: GUESS (low)
 }
@@ -430,30 +429,45 @@ bhkSpringAction* bhkSpringAction::Create_1410c0aa0() {
     return spring;
 }
 
+namespace {
+struct AllocTag1410c1240 {
+    unsigned old;
+    AllocTag1410c1240(unsigned v) {
+        old = core1_tlsAllocTag;
+        core1_tlsAllocTag = v;
+    }
+    ~AllocTag1410c1240() { core1_tlsAllocTag = old; }
+};
+}
+namespace {
+struct FactoryBlock1410c1240 {
+    unsigned char bytes[0x20];
+    static __forceinline void* operator new(size_t size) {
+        if (*(int*)&MemoryManager_Instance_uiinitFence != 2)
+            MemoryManager_Instance_cbuffer.OneTimeInit((int*)&MemoryManager_Instance_uiinitFence);
+        return ((void* (*)(MemoryManager*, unsigned long long, unsigned int, bool))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, size, 0, false);
+    }
+    static void operator delete(void* p) { MemoryManager_Instance_cbuffer.Deallocate(p, false); }
+    FactoryBlock1410c1240() {
+        void** obj = (void**)this;
+        ((bhkRefObject*)this)->Construct();  // src: GUESS (low) base ctor
+        obj[3] = nullptr;
+        obj[0] = bhkAction_vftable;
+        ++bhkAction_iCount;
+        obj[0] = bhkBinaryAction_vftable;
+        ++g_bhkAngularDashpotAction_ctor_count;
+        obj[0] = bhkSpringAction_vftable;
+        ++g_bhkSpringAction_count;
+    }
+};
+}
+
 // sub_1410c1240  name: bhkSpringAction::Create  // src: GUESS (confidence: medium) (allocates 0x20 bytes, runs bhkRefObject ctor, chains three vtable stores, returns object or null)
 // sub_1410c1240: allocate 0x20-byte bhkAction object under TLS tag guard, construct it, set vtables (bhkAction -> bhkBinaryAction -> bhkSpringAction), return it or null.
 // static
-bhkSpringAction* bhkSpringAction::Create_1410c1240() {
+// body: MUDCRAB (leaves/EhContextCreateDerived6.cpp)
+bhkSpringAction* bhkSpringAction::Create_1410c1240() throw(...) {
     SKD_FN(1410c1240);
-    unsigned tlsIndex = g_tls_index;  // src: GUESS (medium) TLS slot index
-    ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[tlsIndex];  // src: GUESS (medium) per-thread block
-    TagScope_1410c1240 tagGuard((int*)&tlsBase->allocTag);  // src: GUESS (low) RAII guard; sets tag 0x31 for the duration of the call
-    void** obj = nullptr;  // src: GUESS (high) returned object
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    bhkRefObject* allocated = (bhkRefObject*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);  // src: GUESS (low) [retyped allocated -> bhkRefObject: GUESS (confidence: medium), read off the code]
-    obj = (void**)allocated;
-    if (allocated) {
-        allocated->Construct();  // src: GUESS (low) base ctor
-        obj[3] = nullptr;
-        *(void* volatile*)obj = bhkAction_vftable;
-        ++bhkAction_iCount;
-        *(void* volatile*)obj = bhkBinaryAction_vftable;
-        ++g_bhkAngularDashpotAction_ctor_count;
-        *(void* volatile*)obj = bhkSpringAction_vftable;
-        ++g_bhkSpringAction_count;
-    } else {
-        obj = nullptr;
-    }
-    return (bhkSpringAction*)obj;  // src: GUESS (low)
+    AllocTag1410c1240 tag(0x31);  // thread-local allocation tag
+    return (bhkSpringAction*)new FactoryBlock1410c1240;
 }
