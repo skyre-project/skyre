@@ -22,7 +22,7 @@ struct Struct_140e3c060_prevNode {
 static_assert(sizeof(Struct_140e3c060_prevNode) == 0x40, "Struct_140e3c060_prevNode layout");
 }
 
-extern "C" StyledTextContextRecord* sub_140e3e8f0(void* p1);
+extern "C" StyledTextContextRecord* GFxStyledText_GetAllocator(void* p1);  // 140e3e8f0
 extern "C" void GArrayDataBase_ResizeNoConstruct(void* v, void* a, unsigned long long n);  // 140e44f80
 extern "C" long long Scaleform_Render_Text_Paragraph_ctor(void* a, void* b, StyledTextContextRecord* c);  // 140e3b390
 
@@ -46,7 +46,7 @@ extern "C" void* sub_140e3c060(GFxStyledText* self, Struct_140e426f0* payload /*
         }
         tailOffset = prevLen + prevOffset;
     }
-    StyledTextContextRecord* ctx = sub_140e3e8f0(self);  // src: GUESS (low) (context used by node init)
+    StyledTextContextRecord* ctx = GFxStyledText_GetAllocator(self);  // src: GUESS (low) (context used by node init)
     void* allocator = ctx->textBuffer;  // src: GUESS (low) (allocator object at ctx+0x30)
     // Alloc(size=0x48, info=0) through the allocator's vtable slot 0x50
     Opaque_140e3c060_node* node = (Opaque_140e3c060_node*)(*(void* (**)(void*, unsigned long long, void*))(*(char**)allocator + 0x50))(allocator, 0x48, 0);  // src: GUESS (low) (new node allocated from allocator)

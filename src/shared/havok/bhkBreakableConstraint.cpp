@@ -49,7 +49,7 @@ extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memory
 extern "C" bhkRefObject* bhkRefObject_ctor(void** self);  // 141082510
 extern "C" void SpinLock_Acquire(void);  // 141082bf0
 extern "C" void SpinLock_Release(void);  // 141082ca0
-extern "C" void sub_141091ca0(bhkSerializable* target /* src: GUESS (low) */, void* obj /* src: GUESS (low) */, void* data /* src: GUESS (low) */);
+extern "C" void bhkConstraint_CopyMembers(bhkSerializable* target /* src: GUESS (low) */, void* obj /* src: GUESS (low) */, void* data /* src: GUESS (low) */);  // 141091ca0
 namespace {
 struct TagScope {
     int* slot;  // src: GUESS (medium)
@@ -65,7 +65,7 @@ struct TagScope {
 }
 typedef unsigned long long u64;
 extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
-extern "C" void sub_141092320(bhkRefObject* self, char* p);
+extern "C" void bhkConstraint_GetCinfo(bhkRefObject* self, char* p);  // 141092320
 extern "C" char DAT_141a900f8[];
 namespace {
 struct TagGuard {
@@ -147,7 +147,7 @@ void** bhkBreakableConstraint::Create(void* initData /* src: GUESS (low) */) {
         constraint = nullptr;
     }
     SpinLock_Acquire();
-    sub_141091ca0(this, constraint, initData);  // src: GUESS (low)
+    bhkConstraint_CopyMembers(this, constraint, initData);  // src: GUESS (low)
     SpinLock_Release();
     return constraint;  // src: GUESS (low)
 }
@@ -174,7 +174,7 @@ __int64 bhkBreakableConstraint::GetOrCreatePrismaticCinfo(bool* isNull /* src: G
         if (this->referencedObject) {
             u64 r = (u64)&cinfo->unk08;  // src: GUESS (low) intermediate pointer value
             char* refPtr = r ? (char*)(r - 8) : 0;  // src: GUESS (low) back-offset pointer passed to the ref update
-            sub_141092320(this, refPtr);
+            bhkConstraint_GetCinfo(this, refPtr);
         }
     }
     return (long long)this->serializable;

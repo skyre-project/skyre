@@ -570,7 +570,7 @@ struct Struct_1403c5b80_srcBytes {
 };
 static_assert(sizeof(Struct_1403c5b80_srcBytes) == 0x20, "Struct_1403c5b80_srcBytes layout");
 }
-extern "C" void sub_1403c5960(TESNPC* param_1, long long param_2, unsigned long long param_3, long long* param_4, unsigned* param_5);
+extern "C" void TESNPC_CopyHeadPartsFrom(TESNPC* param_1, long long param_2, unsigned long long param_3, long long* param_4, unsigned* param_5);  // 1403c5960
 namespace {
 // Struct_1403c66f0_nodeA: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403c66f0_nodeA {
@@ -632,7 +632,7 @@ __forceinline void InsertSorted(char*& head, char* nodeArg) {
     }
 }
 }
-extern "C" float sub_1403cc660(char* t);
+extern "C" float RaceTintingTemplateEntry_GetDefaultTintingValue(char* t);  // 1403cc660
 extern "C" float DAT_141b5bdd0;
 extern "C" char DAT_1420b06b8;
 namespace {
@@ -1933,7 +1933,7 @@ void TESNPC::CopyHeadPartsFrom(Struct_1403c5b80* src__p) {
         long long data = srcBytes->unk08;  // src: GUESS (low) element pointer at +0x8
         // numHeadParts is written back below; the flag is passed by address so the callee can update it
         unsigned flag = (unsigned char)this->numHeadParts;  // src: GUESS (medium)
-        ::sub_1403c5960(this, data, count, (long long*)&this->headParts, &flag);
+        ::TESNPC_CopyHeadPartsFrom(this, data, count, (long long*)&this->headParts, &flag);
         this->numHeadParts = *(unsigned char*)&flag;
     }
 }
@@ -2074,7 +2074,7 @@ float TESNPC::GetFaceMorphValue(unsigned short id /* src: GUESS (medium) */) {
         // race lookup returns a record pointer; NULL means no morph value here
         Struct_1403c87b0_raceRecord* raceRecord = (Struct_1403c87b0_raceRecord*)race->GetTintingTemplateEntryByID(id);  // src: GUESS (medium)
         if (raceRecord)
-            return sub_1403cc660((char*)raceRecord);
+            return RaceTintingTemplateEntry_GetDefaultTintingValue((char*)raceRecord);
     }
     return result;
 }
@@ -2582,7 +2582,7 @@ unsigned char TESNPC::CopyHeadPartsFrom(long long arg2 /* src: GUESS (low) */, u
     SKD_FN(1403c5b30);
     // +0x240 is numHeadParts (int8_t) in the header, but it is used here as an unsigned byte flag
     unsigned flags = *((unsigned char*)&this->numHeadParts);  // src: GUESS (medium)
-    ((void (*)(TESNPC* list /* src: GUESS (low) */, long long index /* src: GUESS (low) */, unsigned long long count /* src: GUESS (low) */, long long* items /* src: GUESS (low) */, unsigned* flag /* src: GUESS (low) */))::sub_1403c5960)(this, arg2, arg3, (long long*)&this->headParts, &flags);
+    ((void (*)(TESNPC* list /* src: GUESS (low) */, long long index /* src: GUESS (low) */, unsigned long long count /* src: GUESS (low) */, long long* items /* src: GUESS (low) */, unsigned* flag /* src: GUESS (low) */))::TESNPC_CopyHeadPartsFrom)(this, arg2, arg3, (long long*)&this->headParts, &flags);
     unsigned char ret = flags;  // src: GUESS (medium)
     this->numHeadParts = (unsigned char)flags;
     return ret;  // src: GUESS (low)
@@ -2655,7 +2655,7 @@ void TESNPC::RebuildNodeListExcludingMatch(int nodeId /* src: GUESS (high) */) {
 
     if (arr2.size) {
         unsigned int outCount = newCount;  // src: GUESS (low) in/out count for rebuild
-        ::sub_1403c5960(this, (long long)arr2.data, arr2.size, arrPtr, &outCount);
+        ::TESNPC_CopyHeadPartsFrom(this, (long long)arr2.data, arr2.size, arrPtr, &outCount);
         this->numHeadParts = (unsigned char)outCount;
     }
 }

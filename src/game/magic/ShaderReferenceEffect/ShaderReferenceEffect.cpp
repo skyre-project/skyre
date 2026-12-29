@@ -605,7 +605,7 @@ extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 extern "C" float DAT_141b5bdd0;
 extern "C" void __cdecl NiPointer_Release_9adc0(void* a);  // 14019adc0
-extern "C" void sub_14020ade0(char* self) noexcept;
+extern "C" void NiCloningProcess_TableType_NiObject_NiObject_dtor(char* self) noexcept;  // 14020ade0
 extern "C" void BSTArrayBase_ClearAndDeallocate(char* self);  // 14020aea0
 extern "C" void sub_14020c650(char* node);
 extern "C" void* TESEffectShader_CreateEffectShaderData(void* a1, BSFadeNode* a2, void* a3, void* a4, void* a5);  // 14026c0f0
@@ -2030,7 +2030,7 @@ void ShaderReferenceEffect::StartParticleShaders() {
                                         _InterlockedIncrement((volatile long*)&v61->_refCount);
                                     }
                                     BSTArrayBase_ClearAndDeallocate((char*)&cp.b0);
-                                    sub_14020ade0((char*)&cp.a0);
+                                    NiCloningProcess_TableType_NiObject_NiObject_dtor((char*)&cp.a0);
                                 }
                             }
                             sub_14020c650((char*)chosen);

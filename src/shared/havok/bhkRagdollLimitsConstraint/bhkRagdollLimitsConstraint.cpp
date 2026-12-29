@@ -39,7 +39,7 @@ extern "C" char DAT_141864f78[];
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void SpinLock_Acquire(void);  // 141082bf0
 extern "C" void SpinLock_Release(void);  // 141082ca0
-extern "C" void sub_141091ca0(bhkSerializable* a, void* b, void* c);
+extern "C" void bhkConstraint_CopyMembers(bhkSerializable* a, void* b, void* c);  // 141091ca0
 namespace {
 struct TagScope {
     unsigned* p;
@@ -50,7 +50,7 @@ struct TagScope {
 }
 extern "C" char DAT_141a8f778[];
 extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
-extern "C" void sub_141092320(bhkRefObject* self, char* p);
+extern "C" void bhkConstraint_GetCinfo(bhkRefObject* self, char* p);  // 141092320
 namespace {
 // Saves and sets a per-thread tag slot for the call's duration; restores it on exit.
 struct TagScope_1410ba570 {
@@ -148,7 +148,7 @@ void** bhkRagdollLimitsConstraint::CreateAndAttachRuntimeObject(void* context /*
     }
 
     SpinLock_Acquire();
-    sub_141091ca0(this, obj, context);  // src: GUESS (low)
+    bhkConstraint_CopyMembers(this, obj, context);  // src: GUESS (low)
     SpinLock_Release();
     return (void**)obj;  // src: GUESS (low)
 }
@@ -174,7 +174,7 @@ __int64 bhkRagdollLimitsConstraint::GetOrCreateCinfo(bool* wasNull /* src: GUESS
         *(uint64_t*)&this->serializable = payload;
         if (this->referencedObject) {
             char* cinfoBase = payload ? (char*)(payload - 8) : nullptr;  // src: GUESS (medium)
-            sub_141092320(this, cinfoBase);
+            bhkConstraint_GetCinfo(this, cinfoBase);
         }
     }
     return (long long)this->serializable;

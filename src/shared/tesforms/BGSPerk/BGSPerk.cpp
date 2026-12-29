@@ -82,7 +82,7 @@ extern "C" char vtbl_141857218[];
 extern "C" char vtbl_1418571b0[];
 extern "C" void TESForm_LoadForm(char* a, char* b);  // 1401e6900
 extern "C" void TESCondition_Load(char* a1, TESFile* a2);  // 1404a6870
-extern "C" void sub_1401e12f0(char* a1, TESFile* a2);
+extern "C" void TESDescription_LoadDescriptionData(char* a1, TESFile* a2);  // 1401e12f0
 extern "C" unsigned long long* MemoryManager_AutoScrapBuffer_ctor(unsigned long long* out, unsigned long long size, unsigned long long align);  // 140cddf40
 extern "C" void MemoryManager_AutoScrapBuffer_dtor(unsigned long long* pp);  // 140cddfd0
 extern "C" void TESFullName_LoadFullNameChunk(char* self, TESFile* rec);  // 1401e83d0
@@ -260,7 +260,7 @@ bool BGSPerk::Load(TESFile* mod) {
             }
             break;
         case 0x43534544:  // DESC
-            ::sub_1401e12f0(this ? (char*)&static_cast<TESDescription&>(*this) : 0, mod);
+            ::TESDescription_LoadDescriptionData(this ? (char*)&static_cast<TESDescription&>(*this) : 0, mod);
             break;
         case 0x44414D56:  // VMAD
             this->LoadVMData(mod);

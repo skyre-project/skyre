@@ -47,7 +47,7 @@ extern "C" unsigned* BSPointerHandleManagerInterface_GetHandle(unsigned* out, TE
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(unsigned* handle, char** out);  // 1402676c0
 extern "C" float ActorValueOwner_GetClampedActorValue(char* self, int idx);  // 140447180
 extern "C" int Calendar_GetYear(char* self);  // 140645ef0
-extern "C" int sub_140645fa0(char* self);
+extern "C" int Calendar_GetMonth(char* self);  // 140645fa0
 extern "C" char Calendar_GetDay(char* self);  // 140645fc0
 extern "C" float Calendar_GetHour(char* self);  // 140645fe0
 extern "C" TESFaction* Actor_GetCrimeTrackingFaction(TESObjectREFR* self);  // 14067ea40
@@ -220,7 +220,7 @@ extern "C" void sub_1406827e0(Actor* self /* src: GUESS (medium) */, TESForm* of
         victimActor->boolBits = flags | 0x8000u;
         Struct_140645ef0* timeSource = (Struct_140645ef0*)Calendar_pInstance;  // src: GUESS (low)
         int timeHi = Calendar_GetYear((char*)timeSource) << 4;  // src: GUESS (low)
-        int packedTime = (timeHi | sub_140645fa0((char*)timeSource)) << 9;  // src: GUESS (low)
+        int packedTime = (timeHi | Calendar_GetMonth((char*)timeSource)) << 9;  // src: GUESS (low)
         victimActor->thiefCrimeStamp = packedTime | (int)Calendar_GetDay((char*)timeSource);
     }
 

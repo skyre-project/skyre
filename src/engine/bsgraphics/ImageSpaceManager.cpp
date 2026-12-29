@@ -871,7 +871,7 @@ struct Struct_1414edb70_container {
 static_assert(sizeof(Struct_1414edb70_container) == 0x18, "Struct_1414edb70_container layout");
 }
 extern "C" long long ReleaseRefCountedSlot_54ed0(void* a1);  // 141554ed0
-extern "C" void sub_141554f40(void* self, int a2) throw(...);
+extern "C" void ImageSpaceTexture_SetTextureRenderTarget(void* self, int a2) throw(...);  // 141554f40
 extern "C" __m128i DAT_141b3d490;
 namespace {
 struct TagScope_1414ee1c0 {
@@ -895,7 +895,7 @@ struct EntryObj {
         ptr = nullptr;
         data = _mm_load_si128(&kMask_F000);
         flag = 0;
-        sub_141554f40(this, a);
+        ImageSpaceTexture_SetTextureRenderTarget(this, a);
     }
     __forceinline ~EntryObj() {
         ReleaseRefCountedSlot_54ed0(&ptr);
@@ -1034,7 +1034,7 @@ static_assert(sizeof(EntryRaw) == 0x20, "EntryRaw layout");
 struct Guard1 {
     EntryRaw* e;
     __forceinline Guard1(EntryRaw* p, int a) : e(p) {
-        ((void (*)(void* self, int flags /* src: GUESS (low) */))sub_141554f40)(e, a);
+        ((void (*)(void* self, int flags /* src: GUESS (low) */))ImageSpaceTexture_SetTextureRenderTarget)(e, a);
     }
     __forceinline ~Guard1() {
         ((long long (*)(void* slot /* src: GUESS (medium) */))ReleaseRefCountedSlot_54ed0)(&e->ptr);
@@ -1833,9 +1833,9 @@ void ImageSpaceManager::BindSlotsAndInvokeTarget(ImageSpaceEffect* target /* src
     Entry entry1;  // src: GUESS (medium)
     Entry entry2;  // src: GUESS (medium)
     Entry entry0;  // src: GUESS (medium)
-    sub_141554f40(&entry1, slotA);
-    sub_141554f40(&entry2, slotB);
-    sub_141554f40(&entry0, slotC);
+    ImageSpaceTexture_SetTextureRenderTarget(&entry1, slotA);
+    ImageSpaceTexture_SetTextureRenderTarget(&entry2, slotB);
+    ImageSpaceTexture_SetTextureRenderTarget(&entry0, slotC);
     if (target) {
         // Bind entries 0..2 on the target, call its vtable slot 1, then clear the bindings.
         target->SetEffectTexture(0, reinterpret_cast<char*>(&entry0), 0);
@@ -1861,7 +1861,7 @@ void ImageSpaceManager::BSGraphics_BindTargetAndRender(unsigned int index /* src
     Entry_1414ee590 e1;
     Entry_1414ee590 e0;
     BSTSmartPointer_Assign_54fe0(&e1, value);
-    ((void (*)(void* self, int flag /* src: GUESS (low) */))sub_141554f40)(&e0, flag);
+    ((void (*)(void* self, int flag /* src: GUESS (low) */))ImageSpaceTexture_SetTextureRenderTarget)(&e0, flag);
     if (target) {
         target->SetEffectTexture(0, reinterpret_cast<char*>(&e0), 0);
         target->SetEffectTexture(1, reinterpret_cast<char*>(&e1), 0);
@@ -1886,7 +1886,7 @@ void ImageSpaceManager::BindAndDispatchTarget(unsigned int index /* src: GUESS (
     Entry_1414ee6d0 e0;  // src: GUESS (low)
     ((void (*)(void* self, NiSourceTexture* p))BSTSmartPointer_Assign_54fe0)(&e1, (NiSourceTexture*)src1);
     ((void (*)(void* self, NiSourceTexture* p))BSTSmartPointer_Assign_54fe0)(&e2, (NiSourceTexture*)src2);
-    sub_141554f40(&e0, value);
+    ImageSpaceTexture_SetTextureRenderTarget(&e0, value);
     if (target) {
         // Bind the three entries to the target's slots 0..2 before dispatch.
         target->SetEffectTexture(0, reinterpret_cast<char*>(&e0), 0);

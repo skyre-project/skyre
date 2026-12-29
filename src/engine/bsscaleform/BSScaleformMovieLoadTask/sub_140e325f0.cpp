@@ -18,7 +18,7 @@ extern "C" void GMatrix2D_Transform(const void* mat, void* outPt, const void* in
 extern "C" GFxDrawingContext* GFxDrawingContext_ctor(GFxDrawingContext* a1);  // 140e06900
 extern "C" void sub_140e06d70(void* self);
 extern "C" void GFxDrawingContext_LineTo(void* self, float a2, float a3);  // 140e07070
-extern "C" void sub_140e070a0(void* self, float a2, float a3);
+extern "C" void GFxDrawingContext_MoveTo(void* self, float a2, float a3);  // 140e070a0
 extern "C" int GFxDrawingContext_SetFill(void* a1, int a2);  // 140e07370
 
 namespace {
@@ -101,7 +101,7 @@ extern "C" void sub_140e325f0(
     switch (mode) {
     case 1:
     case 2:
-        sub_140e070a0(self->unk100, minX, minY);
+        GFxDrawingContext_MoveTo(self->unk100, minX, minY);
         GFxDrawingContext_LineTo(self->unk100, maxX, minY);
         GFxDrawingContext_LineTo(self->unk100, maxX, maxY);
         GFxDrawingContext_LineTo(self->unk100, minX, maxY);
@@ -127,7 +127,7 @@ extern "C" void sub_140e325f0(
                 float fx = floorf(tmp2.x + 0.5f);  // src: GUESS (low)
                 pt.x = fx;
                 pt.y = floorf(tmp2.y + 0.5f);
-                sub_140e070a0(self->unk100, fx, minY);
+                GFxDrawingContext_MoveTo(self->unk100, fx, minY);
                 GFxDrawingContext_LineTo(self->unk100, span + pt.x, minY);
                 GFxDrawingContext_LineTo(self->unk100, span + pt.x, maxY);
                 GFxDrawingContext_LineTo(self->unk100, pt.x, maxY);
@@ -158,7 +158,7 @@ extern "C" void sub_140e325f0(
                     pt.x = fx;
                     float fy = floorf(tmp2.y + 0.5f);  // src: GUESS (low)
                     pt.y = fy;
-                    sub_140e070a0(self->unk100, fx, fy);
+                    GFxDrawingContext_MoveTo(self->unk100, fx, fy);
                     GFxDrawingContext_LineTo(self->unk100, pt.x + cellStep, pt.y);
                     GFxDrawingContext_LineTo(self->unk100, pt.x + cellStep, pt.y + height);
                     GFxDrawingContext_LineTo(self->unk100, pt.x, pt.y + height);

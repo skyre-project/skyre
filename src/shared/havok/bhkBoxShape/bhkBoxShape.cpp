@@ -76,7 +76,7 @@ typedef uint64_t u64;
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" float DAT_1419ba670[4];
 extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
-extern "C" hkReferencedObject* sub_141083d00(bhkRefObject* obj /* src: GUESS (low) */, float* out /* src: GUESS (low) */);
+extern "C" hkReferencedObject* bhkConvexShape_GetCinfo(bhkRefObject* obj /* src: GUESS (low) */, float* out /* src: GUESS (low) */);  // 141083d00
 namespace {
 struct TagScope_1410893f0 {
     unsigned old;
@@ -221,7 +221,7 @@ bhkSerializable* bhkBoxShape::GetOrCreateSerializable(bool* isNull /* src: GUESS
         Desc32* d = new Desc32();  // src: GUESS (medium) (new descriptor)
         this->serializable = reinterpret_cast<bhkSerializable*>(d);
         if (this->referencedObject) {
-            sub_141083d00(this, (float*)d);
+            bhkConvexShape_GetCinfo(this, (float*)d);
             Struct_1410893f0_refObj* refObj = (Struct_1410893f0_refObj*)this->referencedObject;  // src: GUESS (medium) (ref object base)
             // fall back to the static default when there is no ref object
             const float* src = refObj ? (const float*)&refObj->unk30 : kVec4_Zero_copy2;  // src: GUESS (medium) (float source)

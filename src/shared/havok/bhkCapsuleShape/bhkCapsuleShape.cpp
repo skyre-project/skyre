@@ -111,7 +111,7 @@ struct Struct_141088f50_refBytes {
 static_assert(sizeof(Struct_141088f50_refBytes) == 0x34, "Struct_141088f50_refBytes layout");
 }
 extern "C" char DAT_1419ba670[];
-extern "C" hkReferencedObject* sub_141083d00(bhkRefObject* a1, void* a2);
+extern "C" hkReferencedObject* bhkConvexShape_GetCinfo(bhkRefObject* a1, void* a2);  // 141083d00
 
 // sub_1410883b0  name: bhkCapsuleShape::~bhkCapsuleShape  // src: GUESS (confidence: medium) (sets the bhkCapsuleShape vtable, calls the base destructor, decrements a global counter, then tail-c)
 // sub_1410883b0: bhkCapsuleShape deleting-dtor body: set vptr, call base dtor, decrement global, tail-call free
@@ -332,7 +332,7 @@ bhkCapsuleShape* bhkCapsuleShape::DeletingDtor(unsigned int flags /* src: GUESS 
 void* bhkCapsuleShape::GetCapsuleData(float* outF /* src: GUESS (medium) */) {
     SKD_FN(141088f50);
     bhkRefObject* self /* src: GUESS (high) */ = (bhkRefObject*)this;  // src: GUESS (confidence: low) (read off the code: out -> float*)
-    sub_141083d00(self, outF);
+    bhkConvexShape_GetCinfo(self, outF);
     Struct_141088f50_refBytes* refBytes = (Struct_141088f50_refBytes*)self->referencedObject;  // src: GUESS (medium)
     float* srcA = refBytes ? (float*)&refBytes->unk30 : (float*)kVec4_Zero_copy2;  // src: GUESS (medium)
     _mm_store_ss(outF + 4, _mm_load_ss(srcA + 0));

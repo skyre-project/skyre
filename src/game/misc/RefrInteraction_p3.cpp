@@ -2121,7 +2121,7 @@ extern "C" BGSDefaultObjectManager* BGSDefaultObjectManager_func();  // 1401c853
 // 1406790a0
 struct ActionInput;
 extern "C" void ActionInput_dtor_f3900(ActionInput* self);  // 1401f3900
-extern "C" void sub_14023fea0(void* self);
+extern "C" void ActionOutput_ctor(void* self);  // 14023fea0
 extern "C" void AIProcess_SetMiddleHigh320(char* a, char* b);  // 140725b00
 extern "C" void* ActionInput_ctor(ActionInput* self, int value, Actor* refA, BGSKeyword* extra, char* refB);  // 1401f3a20
 extern "C" void SitSleepIdleHandlerHelper_SetActorSitSleepState(AIProcess* self, Actor* actor, int newState, unsigned* handle, unsigned flags);  // 1407246a0
@@ -2229,7 +2229,7 @@ struct Action {  // TESActionData: makes the actor play one of the engine's acti
         BGSDefaultObjectManager* const objects = BGSDefaultObjectManager_func();
         BGSKeyword* const action = objects->objectInit[number] ? (BGSKeyword*)objects->objects[number] : nullptr;
         ((ActionInput*)this)->Construct(0, actor, action, nullptr);
-        sub_14023fea0(events);
+        ActionOutput_ctor(events);
         unk58 = 0;
         vtbl = vtbl_1418058f8;
     }
@@ -2324,7 +2324,7 @@ struct Struct_14078c720_refB {
 static_assert(sizeof(Struct_14078c720_refB) == 0x30, "Struct_14078c720_refB layout");
 }
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(void* handle, void* out);  // 14017ebe0
-extern "C" bool sub_14018ff80(void* handle, void* out);
+extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_8ff80(void* handle, void* out);  // 14018ff80
 // sub_14078c850: virtual +0x60 call; if this->flag(+0x18) then tail-call virtual +0x40, else return first result
 namespace {
 // Struct_14078c850_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -2465,7 +2465,7 @@ long long RefrInteraction::SaveGame(BGSSaveGameBuffer* saveBuffer /* src: GUESS 
     saveBuffer->SaveDataEndian(&saveValue, 4);
     int handleA = self->pad14;  // src: GUESS (low)
     TESObjectREFR* resolvedA = 0;  // src: GUESS (low)
-    sub_14018ff80(&handleA, &resolvedA);
+    BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&handleA, &resolvedA);
     TESObjectREFR* refA = resolvedA;  // src: GUESS (low)
     saveBuffer->WriteTag3((unsigned long long)refA);
     if (refA && ((_InterlockedExchangeAdd((volatile long*)&refA->_refCount, -1) - 1) & 0x3ff) == 0)

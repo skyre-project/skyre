@@ -221,7 +221,7 @@ extern "C" int DAT_14331c600;
 extern "C" unsigned char DAT_1420cedf4;
 extern "C" void* vtbl_141a72018[];
 extern "C" void* vtbl_141866280[];
-extern "C" void sub_14020ade0(char* self) noexcept;
+extern "C" void NiCloningProcess_TableType_NiObject_NiObject_dtor(char* self) noexcept;  // 14020ade0
 extern "C" void BSTArrayBase_ClearAndDeallocate(char* self);  // 14020aea0
 extern "C" char BSTaskletManager_CreateTaskGroup(BSWin32TaskletManager* self, void** out);  // 140ec39f0
 extern "C" unsigned char BSTaskletManager_OpenTaskGroup(char* a, char* b);  // 140ec3a30
@@ -368,7 +368,7 @@ struct NiCloningProcess;
 struct NiObject;
 // Opaque_140ffc740_ctx: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140ffc740_ctx;
-extern "C" long long NiTimeController_CopyMembers(void* a, void* b, void* c);
+extern "C" long long NiTimeController_CopyMembers(void* a, void* b, void* c);  // 140ef7cf0
 namespace {
 // Struct_140ffdb70_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ffdb70_self {
@@ -697,7 +697,7 @@ struct CloningProcess : NiCloningProcess {
     }
     __forceinline ~CloningProcess() {
         BSTArrayBase_ClearAndDeallocate((char*)&processMap.pad08);
-        sub_14020ade0((char*)&cloneMap.pad08);
+        NiCloningProcess_TableType_NiObject_NiObject_dtor((char*)&cloneMap.pad08);
     }
 };
 

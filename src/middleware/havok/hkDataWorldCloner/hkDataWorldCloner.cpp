@@ -56,33 +56,33 @@ struct Opaque_140cbdcf0_res;
 struct Opaque_140cbdcf0_s_elem;
 // Opaque_140cbdcf0_v55: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140cbdcf0_v55;
-extern "C" long long hkContainerTempAllocator_Allocator_bufAlloc(long long a1, long long a2);
-extern "C" __int64 hkContainerTempAllocator_Allocator_bufFree(__int64 a1, __int64 a2, unsigned int a3);
-extern "C" void hkRefPtr_Release(void* a);
+extern "C" long long hkContainerTempAllocator_Allocator_bufAlloc(long long a1, long long a2);  // 140aa3b00
+extern "C" __int64 hkContainerTempAllocator_Allocator_bufFree(__int64 a1, __int64 a2, unsigned int a3);  // 140aa3b30
+extern "C" void hkRefPtr_Release(void* a);  // 140c5aa10
 extern "C" void sub_140c5aec0(char* a, char* b);
-extern "C" void hkDataArray_Value_assign_5af00(char* a, float b);
+extern "C" void hkDataArray_Value_assign_5af00(char* a, float b);  // 140c5af00
 extern "C" void sub_140c5af50(char* a, void* b);
-extern "C" void hkDataArray_Value_assign_const_char(char* a, void* b);
-extern "C" void hkDataArray_Value_asInt(char* a);
-extern "C" void hkDataArray_Value_asReal(char* a);
-extern "C" char* hkDataArray_Value_asObject(char* a1, char* a2);
-extern "C" char* hkDataArray_Value_asArray(char* a1, char* a2);
-extern "C" void hkDataArray_Value_asString(char* a);
-extern "C" void hkDataArray_Value_asVec(char* a);
-extern "C" void hkDataArray_Value_setVec(char* a, void* b, int c);
-extern "C" void sub_140c5b120(void* a);
-extern "C" void hkDataArray_getSize(char* a);
+extern "C" void hkDataArray_Value_assign_const_char(char* a, void* b);  // 140c5af70
+extern "C" void hkDataArray_Value_asInt(char* a);  // 140c5afb0
+extern "C" void hkDataArray_Value_asReal(char* a);  // 140c5aff0
+extern "C" char* hkDataArray_Value_asObject(char* a1, char* a2);  // 140c5b010
+extern "C" char* hkDataArray_Value_asArray(char* a1, char* a2);  // 140c5b050
+extern "C" void hkDataArray_Value_asString(char* a);  // 140c5b090
+extern "C" void hkDataArray_Value_asVec(char* a);  // 140c5b0b0
+extern "C" void hkDataArray_Value_setVec(char* a, void* b, int c);  // 140c5b0e0
+extern "C" void hkDataArray_dtor(void* a);  // 140c5b120
+extern "C" void hkDataArray_getSize(char* a);  // 140c5b160
 extern "C" void sub_140c5b180(char* a);
-extern "C" char* hkDataArray_at(char* a, char* b, char* c);
-extern "C" char* hkDataArray_at_const(char* a, char* b, char* c);
-extern "C" void hkDataArray_getType(char* a);
-extern "C" char* hkDataArray_getClass(char** a1, char* a2);
-extern "C" char* hkDataArray_swizzleObjectMember(char** a1, char* a2, char* a3);
-extern "C" void hkDataClass_dtor();
-extern "C" void hkDataClass_getNumMembers(char* a);
-extern "C" long long hkDataClass_getAllMemberInfo(char** a1, char** a2);
-extern "C" long long* hkDataWorldCloner_cloneObject(long long* a1, long long* a2, long long* a3);
-extern "C" __int64 hkDataWorldCloner_cloneArrayItem(char* a1, char* a2, char* a3);
+extern "C" char* hkDataArray_at(char* a, char* b, char* c);  // 140c5b1a0
+extern "C" char* hkDataArray_at_const(char* a, char* b, char* c);  // 140c5b1c0
+extern "C" void hkDataArray_getType(char* a);  // 140c5b1e0
+extern "C" char* hkDataArray_getClass(char** a1, char* a2);  // 140c5b1f0
+extern "C" char* hkDataArray_swizzleObjectMember(char** a1, char* a2, char* a3);  // 140c5b220
+extern "C" void hkDataClass_dtor();  // 140c5b3e0
+extern "C" void hkDataClass_getNumMembers(char* a);  // 140c5b530
+extern "C" long long hkDataClass_getAllMemberInfo(char** a1, char** a2);  // 140c5b560
+extern "C" long long* hkDataWorldCloner_cloneObject(long long* a1, long long* a2, long long* a3);  // 140cbea60
+extern "C" __int64 hkDataWorldCloner_cloneArrayItem(char* a1, char* a2, char* a3);  // 140cbebd0
 extern "C" void* DAT_1420bce00;
 namespace {
 
@@ -301,13 +301,13 @@ void hkDataWorldCloner::copyArray(void* a2__p, void* a3__p, int a4) {
                                 char* s_sub = hkDataArray_at((char*)&v52, v66, (char*)(uintptr_t)ii);
                                 hkDataWorldCloner_cloneArrayItem((char*)((Opaque_140cbdcf0_a1*)this), (char*)&v56, s_sub);
                             }
-                            sub_140c5b120(&v52);
-                            sub_140c5b120(&v57);
+                            hkDataArray_dtor(&v52);
+                            hkDataArray_dtor(&v57);
                             ++idx;
                         } while (idx < a4);
                     }
-                    sub_140c5b120(&v58);
-                    sub_140c5b120(&v59);
+                    hkDataArray_dtor(&v58);
+                    hkDataArray_dtor(&v59);
                 } else if (flags != 0) {
                     hkDataArray_swizzleObjectMember((char**)a2, (char*)&v53, *(char**)(base + offset));
                     hkDataArray_swizzleObjectMember((char**)a3, (char*)&v60, *(char**)(base + offset));
@@ -317,8 +317,8 @@ void hkDataWorldCloner::copyArray(void* a2__p, void* a3__p, int a4) {
                         char* s_sub = hkDataArray_at((char*)&v60, v62, (char*)(uintptr_t)ii);
                         hkDataWorldCloner_cloneArrayItem((char*)((Opaque_140cbdcf0_a1*)this), (char*)&v56, s_sub);
                     }
-                    sub_140c5b120(&v60);
-                    sub_140c5b120(&v53);
+                    hkDataArray_dtor(&v60);
+                    hkDataArray_dtor(&v53);
                 }
                 offset += 0x30;
                 --v54;

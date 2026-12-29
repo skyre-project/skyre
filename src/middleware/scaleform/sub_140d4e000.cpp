@@ -150,7 +150,7 @@ static_assert(sizeof(Struct_140d4e000_v7) == 0xF0, "Struct_140d4e000_v7 layout")
 extern "C" unsigned long long* GString_ctor_fc640(unsigned long long* self, unsigned long long* src);  // 140cfc640
 extern "C" void GString_ctor_fc9d0(unsigned long long* self);  // 140cfc9d0
 extern "C" unsigned long long GString_GetLength(unsigned long long* p);  // 140cfeb40
-extern "C" unsigned long long* sub_140cff5f0(unsigned long long* param_1, unsigned long long* param_2);
+extern "C" unsigned long long* GString_ToLower(unsigned long long* param_1, unsigned long long* param_2);  // 140cff5f0
 extern "C" void* GString_Substring(unsigned long long* a1, void** a2, unsigned long long a3, unsigned long long a4);  // 140cff530
 extern "C" void GString_Clear(unsigned long long* s);  // 140cfe280
 extern "C" void GString_AppendString_fdd30(unsigned long long* self, const char* s, long long n);  // 140cfdd30
@@ -351,7 +351,7 @@ extern "C" long long sub_140d4e000(GFxMovieRoot* self, Struct_140d3f930* pentry,
         if ((((unsigned char)((GString__DataDesc*)(v67 & ~3ULL))->Data[0] - 0x49) & 0xDF) != 0) {
             imageUrl = false;
         } else {
-            sub_140cff5f0(&v67, &v78);
+            GString_ToLower(&v67, &v78);
             u64* shortPrefixPtr = (u64*)GString_Substring(&v78, (void**)&shortPrefix, 0, 6);
             const char* lit = "img://";
             unsigned long long idx = 0;

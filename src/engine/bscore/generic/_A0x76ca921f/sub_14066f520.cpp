@@ -4,7 +4,7 @@
 #include "types/TESForm.h"
 #include "global_names.h"  // global names
 extern "C" TESForm* BGSDefaultObjectManager_GetDefaultObject(int index);  // 140154440
-extern "C" int sub_14024a2a0(void* key, char notify);
+extern "C" int MiscStatManager_Increment(void* key, char notify);  // 14024a2a0
 extern "C" char DAT_1431a5158[];
 extern "C" char DAT_1431a5160[];
 extern "C" char DAT_1431a5170[];
@@ -19,27 +19,27 @@ extern "C" int sub_14066f520(_A0x76ca921f__ActorKillToMiscStatHandler* tableEntr
     TESForm* formIdxDB = BGSDefaultObjectManager_GetDefaultObject(0xdb);  // src: GUESS (low) (form looked up by index 0xdb)
     TESForm* formIdxDC = BGSDefaultObjectManager_GetDefaultObject(0xdc);  // src: GUESS (low) (form looked up by index 0xdc)
     if (form == formIdx9D) {
-        sub_14024a2a0((long long*)TESTrackedEvents_strPeopleKilled, 0);
+        MiscStatManager_Increment((long long*)TESTrackedEvents_strPeopleKilled, 0);
         tableEntry->hasCountedKill = 1;
         return 1;
     }
     if (form == formIdxDA) {
-        sub_14024a2a0((long long*)TESTrackedEvents_strAnimalsKilled, 0);
+        MiscStatManager_Increment((long long*)TESTrackedEvents_strAnimalsKilled, 0);
         tableEntry->hasCountedKill = 1;
         return 1;
     }
     if (form == formIdx9C) {
-        sub_14024a2a0((long long*)TESTrackedEvents_strUndeadKilled, 0);
+        MiscStatManager_Increment((long long*)TESTrackedEvents_strUndeadKilled, 0);
         tableEntry->hasCountedKill = 1;
         return 1;
     }
     if (form == formIdxDB) {
-        sub_14024a2a0((long long*)TESTrackedEvents_strDaedraKilled, 0);
+        MiscStatManager_Increment((long long*)TESTrackedEvents_strDaedraKilled, 0);
         tableEntry->hasCountedKill = 1;
         return 1;
     }
     if (form == formIdxDC) {
-        sub_14024a2a0((long long*)TESTrackedEvents_strAutomatonsKilled, 0);
+        MiscStatManager_Increment((long long*)TESTrackedEvents_strAutomatonsKilled, 0);
         tableEntry->hasCountedKill = 1;
     }
     return 1;

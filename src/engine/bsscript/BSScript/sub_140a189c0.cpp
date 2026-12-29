@@ -10,7 +10,7 @@ struct BSScript__Stack;
 struct Opaque_140a189c0_handleObj2;
 struct Opaque_140a189c0_handleObj;
 
-extern "C" unsigned int* sub_141490780(void* p);
+extern "C" unsigned int* BSScript_Variable_AsObjectReference(void* p);  // 141490780
 extern "C" long long BSScript_Stack_GetStackFrameVariable(BSScript__Stack* self, void* a, void* b, unsigned int idx);  // 14149e860
 extern "C" SkyrimScript__HandlePolicy* DAT_1433d3750;
 
@@ -29,12 +29,12 @@ extern "C" long long sub_140a189c0(BSScript__StackFrame* self /* src: GUESS (med
             entryType = 0xB;
     }
     if (entryType == 1) {
-        BSScript__Object* handleBits = (BSScript__Object*)(*(unsigned long long*)sub_141490780(entry));  // src: GUESS (low)
+        BSScript__Object* handleBits = (BSScript__Object*)(*(unsigned long long*)BSScript_Variable_AsObjectReference(entry));  // src: GUESS (low)
         if (handleBits) {
             Opaque_140a189c0_handleObj* handleObj = (Opaque_140a189c0_handleObj*)(handleBits->GetHandle());  // src: GUESS (medium)
             // vtable slot +0x8 gates the dispatch
             if (BSScript_Object_pHandlePolicy->HandleIsType(5, (uint64_t)handleObj)) {
-                BSScript__Object* handleBits2 = (BSScript__Object*)(*(unsigned long long*)sub_141490780(entry));  // src: GUESS (low)
+                BSScript__Object* handleBits2 = (BSScript__Object*)(*(unsigned long long*)BSScript_Variable_AsObjectReference(entry));  // src: GUESS (low)
                 if (handleBits2) {
                     Opaque_140a189c0_handleObj2* handleObj2 = (Opaque_140a189c0_handleObj2*)(handleBits2->GetHandle());  // src: GUESS (low)
                     if (BSScript_Object_pHandlePolicy->IsHandleLoaded((uint64_t)handleObj2)) {

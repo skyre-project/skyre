@@ -112,7 +112,7 @@ struct RefRelease {
 }
 extern "C" void NiAVObject_Update(NiAVObject* self, void* arg);  // 140ee0930
 extern "C" float DAT_1417ed6a8;
-extern "C" void* sub_140228e10(char* s, char flag);
+extern "C" void* InventoryEntryData_GetWornExtra(char* s, char flag);  // 140228e10
 extern "C" NiNode* AIProcess_GetWeaponBone_21400(AIProcess* self, long long* p);  // 140721400
 extern "C" unsigned long long sub_140721460(AIProcess* self, long long* p2);
 extern "C" void* BSShaderUtil_FindBloodDecalGeometry(char* s);  // 1415153b0
@@ -282,7 +282,7 @@ long long WeaponEnchantmentController::SetAttachRoot() {
         AIProcess* targetProcess = (AIProcess*)(*(char**)&actor->currentProcess);  // src: GUESS (medium)
         bool isFirstPerson = (((char*)actor) == ((char*)TESObjectREFR_pPlayerRefr)) && !actor->Is3rdPersonVisible();  // src: GUESS (medium)
         *(unsigned char*)&this->firstPerson = isFirstPerson;
-        if (weapon->unk19D == 7 || sub_140228e10((char*)weaponRef, 1)) {
+        if (weapon->unk19D == 7 || InventoryEntryData_GetWornExtra((char*)weaponRef, 1)) {
             Actor* targetPtr = this->target;  // src: GUESS (low)
             long long nodeSrc = ((long long (*)(void*, unsigned int))(*(const Actor_vtbl**)targetPtr)->GetBiped1)(targetPtr, *(unsigned char*)&this->firstPerson);  // src: GUESS (low)
             ret = (Struct_1405dcfd0_ret*)sub_140721460(targetProcess, (long long*)nodeSrc);

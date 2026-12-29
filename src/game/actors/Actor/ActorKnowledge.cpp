@@ -81,7 +81,7 @@ struct TagScope_1407c4340 {
 };
 
 }
-extern "C" void sub_14018ff80(void*, void*);
+extern "C" void BSPointerHandleManagerInterface_GetSmartPointer_8ff80(void*, void*);  // 14018ff80
 extern "C" unsigned Actor_CalculateFactionFightReaction(void*, void*, int);  // 14069cad0
 BSA33_DEFINE_REFG20()
 namespace {
@@ -283,11 +283,11 @@ unsigned ActorKnowledge::CalculateFightReaction() {
     this->factionFightReaction = 0;
     RefG20 firstRef;  // src: GUESS (medium)
     firstRef.p = 0;
-    sub_14018ff80(&this->owner, &firstRef.p);
+    BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&this->owner, &firstRef.p);
     if (firstRef.p != 0) {
         RefG20 secondRef;  // src: GUESS (medium)
         secondRef.p = 0;
-        sub_14018ff80(&this->target, &secondRef.p);
+        BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&this->target, &secondRef.p);
         this->factionFightReaction = Actor_CalculateFactionFightReaction(firstRef.p, secondRef.p, 0);
     }
     return this->factionFightReaction;

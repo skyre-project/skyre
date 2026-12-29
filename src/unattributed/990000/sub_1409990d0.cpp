@@ -16,12 +16,12 @@ struct Struct_1409990d0_base {
 };
 static_assert(sizeof(Struct_1409990d0_base) == 0x38, "Struct_1409990d0_base layout");
 }
-extern "C" void* sub_14020d030(void* self);
+extern "C" void* BGSLocalizedString_ctor(void* self);  // 14020d030
 extern "C" void* sub_1409990d0(Struct_1409990d0_base* self /* src: GUESS (high) */) {
     Struct_1409990d0_base* base = self;  // src: GUESS (medium) (alias of self for byte-offset field access)
     base->unk00 = 0;
     base->unk08 = 0;
-    sub_14020d030(&base->unk10);
+    BGSLocalizedString_ctor(&base->unk10);
     base->unk18 = 0;
     base->unk20 = -1;
     base->unk28 = 0;

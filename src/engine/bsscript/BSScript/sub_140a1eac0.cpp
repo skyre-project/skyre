@@ -4,7 +4,7 @@
 #include "types/BSScript__Object.h"
 #include "global_names.h"  // global names
 // sub_140a1eac0: tag-gated lookup; checks two vfuncs on the global object and tail-calls +0x40.
-extern "C" unsigned int* sub_141490780(void* p);
+extern "C" unsigned int* BSScript_Variable_AsObjectReference(void* p);  // 141490780
 extern "C" SkyrimScript__HandlePolicy* DAT_1433d3750;
 
 extern "C" long long sub_140a1eac0(int* entry /* src: GUESS (low) */) {
@@ -16,13 +16,13 @@ extern "C" long long sub_140a1eac0(int* entry /* src: GUESS (low) */) {
         if (flagged) tag = 0xB;
     }
     if (tag != 1) return 0;
-    BSScript__Object* handle = (BSScript__Object*)(*(unsigned long long*)sub_141490780(entry));  // src: GUESS (medium)
+    BSScript__Object* handle = (BSScript__Object*)(*(unsigned long long*)BSScript_Variable_AsObjectReference(entry));  // src: GUESS (medium)
     if (!handle) return 0;
     char* globalVtbl = *(char**)BSScript_Object_pHandlePolicy;  // src: GUESS (high)
     void* handleObj = handle->GetHandle();  // src: GUESS (medium)
     // Vfunc +8 gates the second lookup; same global object is used for the tail call.
     if (((unsigned char (*)(void*, unsigned int, void*))((const SkyrimScript__HandlePolicy_vtbl*)globalVtbl)->HandleIsType)(BSScript_Object_pHandlePolicy, 0x82, handleObj)) {
-        BSScript__Object* handle2 = (BSScript__Object*)(*(unsigned long long*)sub_141490780(entry));  // src: GUESS (medium)
+        BSScript__Object* handle2 = (BSScript__Object*)(*(unsigned long long*)BSScript_Variable_AsObjectReference(entry));  // src: GUESS (medium)
         if (handle2) {
             void* refObj = handle2->GetHandle();  // src: GUESS (medium)
             if (BSScript_Object_pHandlePolicy->IsHandleLoaded((uint64_t)refObj)) {

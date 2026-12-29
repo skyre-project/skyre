@@ -12,12 +12,12 @@ struct Struct_1404508f0_entry {
 };
 static_assert(sizeof(Struct_1404508f0_entry) == 0x18, "Struct_1404508f0_entry layout");
 }
-extern "C" Struct_1404524f0* sub_140450ac0(void);
+extern "C" Struct_1404524f0* BSTSingletonImplicit_QInstance_50ac0(void);  // 140450ac0
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(void* out, unsigned long long key);  // 140ce25f0
 
 // Hash-bucket lookup keyed by *keyPtr; on hit, invokes vfunc[1] on the stored value.
 extern "C" long long sub_1404508f0(u64* keyPtr /* src: GUESS (medium) */) {
-    Struct_1404524f0* self = sub_140450ac0();  // src: GUESS (medium)
+    Struct_1404524f0* self = BSTSingletonImplicit_QInstance_50ac0();  // src: GUESS (medium)
     unsigned hash;  // src: GUESS (medium)
     BSCRC32_CRC_8Bytes(&hash, *keyPtr);
     char* buckets = (char*)self->unk1820;  // src: GUESS (medium)

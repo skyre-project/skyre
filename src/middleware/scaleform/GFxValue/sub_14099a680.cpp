@@ -59,7 +59,7 @@ struct IAllocatorFunctor;
 extern "C" char DAT_1417e16e8[];
 extern "C" char DAT_1417e1408[];
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle, char** out);  // 14017ebe0
-extern "C" void* sub_14020d030(void* self);
+extern "C" void* BGSLocalizedString_ctor(void* self);  // 14020d030
 extern "C" void TESObjectREFR_GetTeleport(char* a);  // 140301090
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 extern "C" char** BSFixedString_assign_b11e0(char** self, char** other);  // 140eb11e0
@@ -97,7 +97,7 @@ extern "C" __int64 sub_14099a680(Struct_14099a680_a1* object /* src: GUESS (low)
         rec->unk00 = 0;
         rec->unk08 = unk08;
         char** unk10 = (char**)&rec->unk10;
-        sub_14020d030(&rec->unk10);
+        BGSLocalizedString_ctor(&rec->unk10);
         rec->unk18 = a3;
         rec->unk1C = a4;
         rec->unk20 = -1;

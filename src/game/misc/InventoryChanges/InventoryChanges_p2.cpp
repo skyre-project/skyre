@@ -328,7 +328,7 @@ extern "C" void InventoryChanges_SetFavorite(InvChanges* changes, InvEntry* entr
 extern "C" void* InventoryChanges_EntryList_dtor(void* node, unsigned flags);  // 140240480
 extern "C" void BSSimpleList_Append_40b70(ListNode* list, InvEntry** entry, void* fn, Opaque_140240b70_arg* arg);
 extern "C" unsigned* BSPointerHandleManagerInterface_GetHandle(unsigned* out, char* ref);  // 140240f50
-extern "C" bool sub_1402410c0(char* list, unsigned type);
+extern "C" bool ExtraDataList_HasExtra(char* list, unsigned type);  // 1402410c0
 extern "C" void BSTEventSource_SendEvent_41620(char* source, ItemSoldEvent* event);  // 140241620
 extern "C" void TESObjectREFR_SetScale(char* ref, float scale);  // 1402e6f80
 extern "C" bool TESObjectREFR_RemoveWornItem(char* ref, char* item, int count, char* list);  // 1402e8300
@@ -1007,7 +1007,7 @@ unsigned* InventoryChanges::RemoveItem(unsigned* outHandle, char* ref, char* ite
                         // ---- the list is worn: unequip it, then retry the removal ----
                         unsigned n = ExtraDataList_GetCount_7ee40(xl);
                         bool forgetList = n <= 1 ||
-                                          (n == 2 && (ExtraDataList_GetCount_648f0(xl) > 1 || ExtraDataList_HasLeveledItem((BaseExtraList*)xl) || sub_1402410c0(xl, 0x8e)));
+                                          (n == 2 && (ExtraDataList_GetCount_648f0(xl) > 1 || ExtraDataList_HasLeveledItem((BaseExtraList*)xl) || ExtraDataList_HasExtra(xl, 0x8e)));
                         char* wornA = FirstMatching(entry, false, true);
                         char* wornB = FirstMatching(entry, false, false);
                         Actor* actor = (Actor*)((ref && FormType(ref) == kActorType) ? ref : nullptr);
@@ -1373,7 +1373,7 @@ unsigned* InventoryChanges::RemoveItem(unsigned* outHandle, char* ref, char* ite
                             const short c = ExtraDataList_GetCount_648f0(xl);
                             if (ExtraDataList_GetCount_7ee40(xl) <= 1 ||
                                 (ExtraDataList_GetCount_7ee40(xl) == 2 &&
-                                 (c > 1 || ExtraDataList_HasLeveledItem((BaseExtraList*)xl) || sub_1402410c0(xl, 0x8e))))
+                                 (c > 1 || ExtraDataList_HasLeveledItem((BaseExtraList*)xl) || ExtraDataList_HasExtra(xl, 0x8e))))
                                 extraList = nullptr;
                             const int ci = c;
                             if (TESObjectREFR_RemoveWornItem(ref, entry->object, c, xl)) {

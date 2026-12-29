@@ -254,7 +254,7 @@ void TESContainer_ctor(void*); void TESContainer_dtor_e0000(void*);
 void TESSpellList_ctor(void*); void TESSpellList_dtor_f0a90(void*);
 void TESAIForm_ctor(void*); void TESAIForm_dtor_de7b0(void*);
 void BaseFormComponent_dtor_46400(void*); void TESFullName_ctor_4c680(void*);
-void sub_14020d030(void*); void BSFixedString_Release_Thunk_4c670(void*);
+void BGSLocalizedString_ctor(void*); void BSFixedString_Release_Thunk_4c670(void*);
 void ActorValueOwner_dtor_cb640(void*);
 void BGSDestructibleObjectForm_ctor(void*); void BGSDestructibleObjectForm_dtor_d26f0(void*);
 void BGSSkinForm_ctor(void*); void BaseFormComponent_dtor_cb650(void*);
@@ -284,7 +284,7 @@ COMPONENT(C128, 0x10, BGSAttackDataForm_ctor, BGSAttackDataForm_dtor_d1a10)     
 COMPONENT(C138, 0x18, BGSPerkRankArray_ctor, TESActorBase_dtor_cb6e0)        // +0x138
 COMPONENT(C150, 0x10, TESRaceForm_ctor, BaseFormComponent_dtor_7d3e0)        // +0x150
 COMPONENT(C160, 0x28, BGSOverridePackCollection_ctor, BaseFormComponent_dtor_daab0)        // +0x160
-struct FixedStr { void* s; __forceinline FixedStr() { sub_14020d030(this); } __forceinline ~FixedStr() { BSFixedString_Release_Thunk_4c670(this); } };
+struct FixedStr { void* s; __forceinline FixedStr() { BGSLocalizedString_ctor(this); } __forceinline ~FixedStr() { BSFixedString_Release_Thunk_4c670(this); } };
 struct FormComponent { void* vtbl; __forceinline FormComponent() { vtbl = vtbl_1417e1430; } __forceinline ~FormComponent() { BaseFormComponent_dtor_46400(this); } };
 struct FullName : FormComponent { FixedStr name; __forceinline FullName() {} __forceinline ~FullName() { TESFullName_ctor_4c680(this); } };
 struct AVOwner { void* vtbl; __forceinline AVOwner() { vtbl = vtbl_14185e6d0; } __forceinline ~AVOwner() { ActorValueOwner_dtor_cb640(this); } };

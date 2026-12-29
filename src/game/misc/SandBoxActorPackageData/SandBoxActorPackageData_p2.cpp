@@ -387,7 +387,7 @@ struct Struct_1407bed40_ownerData {
 };
 static_assert(sizeof(Struct_1407bed40_ownerData) == 0x30, "Struct_1407bed40_ownerData layout");
 }
-extern "C" bool sub_14018ff80(unsigned* handle, char** out);
+extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_8ff80(unsigned* handle, char** out);  // 14018ff80
 extern "C" bool BGSIdleCollection_HasIdleForActor(char* self, void* p2, TESObjectREFR* p3);  // 1401d81c0
 extern "C" unsigned long long BSTArray_PushBack_c00f0(char* a1, unsigned* a2);  // 1407c00f0
 extern "C" BSFurnitureMarkerNode* BSFurnitureMarkerNode_FindBSFurnitureMarkerNode(char* a1);  // 140ff13d0
@@ -1169,7 +1169,7 @@ char SandBoxActorPackageData::EvaluateReferenceforUse(TESObjectREFR* visitor /* 
     char* queue = (char*)ctx->unk08;  // src: GUESS (medium) output list at ctx+8, entries written at +0x28
     unsigned handle = ctx->unk00;  // src: GUESS (medium) form handle read from ctx
     RefGuard_1407bed40 g40;
-    sub_14018ff80(&handle, &g40.p);
+    BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&handle, &g40.p);
     TESObjectREFR* owner = (TESObjectREFR*)(g40.p);  // src: GUESS (low) actor-like object that owns the container
     if (queue && owner && owner->data.objectReference) {
         unsigned itemHandle;  // src: GUESS (low)

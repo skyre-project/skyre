@@ -68,7 +68,7 @@ static_assert(sizeof(Struct_1408f7110_horseData) == 0x190, "Struct_1408f7110_hor
 extern "C" char DAT_14196ce48[];
 extern "C" char DAT_14196ced0[];
 extern "C" int DAT_14219e55c;
-extern "C" bool sub_14018ff80(unsigned* handle, char** out);
+extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_8ff80(unsigned* handle, char** out);  // 14018ff80
 namespace {
 struct RefGuard {
     char* target;  // src: GUESS (low)
@@ -197,7 +197,7 @@ void HorseCameraState::Begin() {
     SKD_FN(1408f6c50);
     this->Begin_1408fd390();
     char* out = nullptr;  // src: GUESS (medium)
-    sub_14018ff80(&this->horseRefHandle, &out);
+    BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&this->horseRefHandle, &out);
     RefGuard ref{out};  // src: GUESS (medium)
     float direction;  // src: GUESS (medium)
     if (out) {
@@ -242,7 +242,7 @@ void HorseCameraState::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (high) */) 
     ((Fn5v)BGSSaveGameBuffer_SaveDataEndian)((char*)buf, &this->atMaxHorseAngle, 1, 1, 0);
     unsigned handle = this->horseRefHandle;  // src: GUESS (high)
     char* refPtr = 0;  // src: GUESS (medium)
-    sub_14018ff80(&handle, &refPtr);
+    BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&handle, &refPtr);
     char* heldRef = refPtr;  // src: GUESS (medium)
     ((Fn3v)BGSSaveGameBuffer_SaveFormID_39b00)((char*)buf, (unsigned long long)refPtr, 0);
     {
@@ -279,7 +279,7 @@ int HorseCameraState::LoadGame_1408f6eb0(BGSLoadGameBuffer* buf /* src: GUESS (h
     self->horseRefHandle = handleValue;
     buf->LoadDataEndian(&state->horseCurrentDirection, 4u);
     smartPtr = 0;
-    success = sub_14018ff80(&state->horseRefHandle, (char**)&smartPtr);  // src: GUESS (low)
+    success = BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&state->horseRefHandle, (char**)&smartPtr);  // src: GUESS (low)
     TESObjectREFR* handleObj = smartPtr;  // src: GUESS (medium)
     if (success)
         PlayerCamera_pInstance->SetCameraTarget(smartPtr);
@@ -316,7 +316,7 @@ void HorseCameraState::ProcessWeaponDrawnChange(bool drawn /* src: COMMONLIB (vt
         return;
     }
     char* refObj = 0;  // src: GUESS (medium)
-    sub_14018ff80(&this->horseRefHandle, &refObj);
+    BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&this->horseRefHandle, &refObj);
     Rel g;  // src: GUESS (low)
     g.obj = refObj;
     Struct_1408f7010_refObjCopy* refObjCopy = (Struct_1408f7010_refObjCopy*)refObj;  // src: GUESS (medium)
@@ -339,7 +339,7 @@ unsigned long long HorseCameraState::Init() {
     SKD_FN(1408f7110);
     TESObjectREFR* smartPtr = 0;  // src: GUESS (medium) out of GetSmartPointer on horseRefHandle
     try {
-        sub_14018ff80(&this->horseRefHandle, (char**)&smartPtr);
+        BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&this->horseRefHandle, (char**)&smartPtr);
         Struct_1408f7010_refObjCopy* horseRef = (Struct_1408f7010_refObjCopy*)smartPtr;  // src: GUESS (medium) resolved horse reference
         if (horseRef) {
             Struct_1408f7110_horseData* horseData = (Struct_1408f7110_horseData*)horseRef->unk1F8;  // src: GUESS (low) horse reference data block
@@ -423,7 +423,7 @@ void HorseCameraState::UpdateRotation_1408f7360() {
     RefGuard_1408f7360 g2;  // src: GUESS (medium) guard for resolved target
     char* target = nullptr;  // src: GUESS (medium) out-handle result
     if (((bool (*)(char* a, __int64 aw2))PlayerCamera_GetCameraTarget)((char*)this->camera, (__int64)&g1.p)) {
-        bool ok = sub_14018ff80(&this->horseRefHandle, &target);  // src: GUESS (medium)
+        bool ok = BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&this->horseRefHandle, &target);  // src: GUESS (medium)
         Actor* obj = (Actor*)target;  // src: GUESS (medium) resolved object
         g2.p = target;
         if (ok) {

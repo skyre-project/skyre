@@ -13,7 +13,7 @@
 #include "types/ImageSpaceManager.h"
 extern "C" char DAT_141b4a7b0[];
 extern "C" unsigned long long sub_1415550a0(char* a);
-extern "C" void sub_1415550d0(char* handle);
+extern "C" void ImageSpaceTexture_ClearTexture(char* handle);  // 1415550d0
 extern "C" __int64 ReleaseRefCountedSlot_54ed0(volatile long** refSlot);  // 141554ed0
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" int DAT_14369ac98;
@@ -57,7 +57,7 @@ static_assert(sizeof(Struct_1415655b0_ownerBase) == 0x164, "Struct_1415655b0_own
 }
 extern "C" void crt_NiFree(void* p);  // 140eaca30
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
-extern "C" long long sub_141554f40(void* self, int n);
+extern "C" long long ImageSpaceTexture_SetTextureRenderTarget(void* self, int n);  // 141554f40
 extern "C" char DAT_143698b31;
 namespace {
 struct Cell {
@@ -123,7 +123,7 @@ void ImageSpaceEffectRefraction::Destruct() {
         }
         // +0x90 is a RefHandle: release it if it is bound, then release its ref-counted slot.
         if (sub_1415550a0((char*)&this->refractionNormalBuffer))
-            sub_1415550d0((char*)&this->refractionNormalBuffer);
+            ImageSpaceTexture_ClearTexture((char*)&this->refractionNormalBuffer);
         ReleaseRefCountedSlot_54ed0((volatile long**)&this->refractionNormalBuffer.texture);
     } catch (...) {
         throw;
@@ -210,7 +210,7 @@ long long ImageSpaceEffectRefraction::Setup(char* a2__p /* src: GUESS (medium) *
         if (!ownerBase)
             ownerSub = 0;
         this->SetEffect(0, (__int64)ownerSub, target, 0);
-        long long result = sub_141554f40(&this->refractionNormalBuffer, 0xd);  // src: GUESS (medium)
+        long long result = ImageSpaceTexture_SetTextureRenderTarget(&this->refractionNormalBuffer, 0xd);  // src: GUESS (medium)
         ImageSpaceEffectRefraction_bActive = 0;
         return result;
     } catch (...) { throw; }
@@ -273,7 +273,7 @@ ImageSpaceEffectRefraction* ImageSpaceEffectRefraction::DeletingDtor(unsigned in
         paramSlot->unk00 = 0;
     }
     if (sub_1415550a0((char*)&this->refractionNormalBuffer))  // src: GUESS (low)
-        sub_1415550d0((char*)&this->refractionNormalBuffer);  // src: GUESS (low)
+        ImageSpaceTexture_ClearTexture((char*)&this->refractionNormalBuffer);  // src: GUESS (low)
     ReleaseRefCountedSlot_54ed0((volatile long**)&this->refractionNormalBuffer.texture);  // src: GUESS (low)
     this->ImageSpaceEffect::Destruct();  // src: GUESS (low)
     if (freeFlags & 1)

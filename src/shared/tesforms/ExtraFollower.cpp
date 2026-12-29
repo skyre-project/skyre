@@ -43,7 +43,7 @@ extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
 extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 extern "C" char DAT_1417e5f20[];
-extern "C" bool sub_14018ff80(void*, void*);
+extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_8ff80(void*, void*);  // 14018ff80
 extern "C" void BSTArrayBase_MoveItems(void*, long long, unsigned long long, unsigned, unsigned, int);  // 140ce0980
 
 // sub_14017b260  name: ExtraFollower::ExtraFollower  // src: LE_MAP (matched by hand, confidence: medium: body, callers; ExtraFollower::ExtraFollower: sets the vtable of ExtraFollower and empty members; the functions that store a value in this extra or merge two lists make it)
@@ -91,7 +91,7 @@ void ExtraFollower::RemoveNonFollowers(Actor* predicateArg /* src: GUESS (medium
     if (cursor != endPtr) {
         do {
             Actor* resolved = 0;  // src: GUESS (medium) -- ref resolved from the current slot [retyped resolved -> Actor: GUESS (confidence: low), read off the code]
-            sub_14018ff80((void*)cursor, &resolved);
+            BSPointerHandleManagerInterface_GetSmartPointer_8ff80((void*)cursor, &resolved);
             long long ref = (long long)resolved;  // src: GUESS (medium) -- copy of resolved ref, released at loop end
             if (resolved == 0 || resolved->IsFollowing(predicateArg) == 0) {
                 // entry is dropped: erase it from the this

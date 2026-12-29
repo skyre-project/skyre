@@ -84,11 +84,11 @@ struct Opaque_1406a58b0_loc;
 struct Opaque_1404634d0_mgr3;
 extern "C" char* BGSTopicSubtypeUnion_ctor(char* a) throw(...);  // 1403ae540
 extern "C" char DAT_1418ca2b0[];
-extern "C" bool sub_14018ff80(unsigned* handle, char** out);
-extern "C" void* sub_140449860(void);
+extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_8ff80(unsigned* handle, char** out);  // 14018ff80
+extern "C" void* BSTSingletonImplicit_QInstance(void);  // 140449860
 extern "C" void* sub_14045adc0(void);
 extern "C" u64 BSTScatterTable_Lookup_5d070(char* self, u64* keyPtr);  // 14045d070
-extern "C" unsigned long long sub_140461a70(char* self, unsigned long long* pkey);
+extern "C" unsigned long long BSTFactoryManager_GetFactory(char* self, unsigned long long* pkey);  // 140461a70
 extern "C" void Actor_EndInterruptPackage(char* self, char quick);  // 140687080
 extern "C" void* Actor_GetCurrentPackage_a15c0(char* a);  // 1406a15c0
 extern "C" int Actor_GetProcessLevel_af250(char* self);  // 1406af250
@@ -355,7 +355,7 @@ BGSProcedureDialogueActivateExecState* BGSProcedureDialogueActivateExecState::Co
 int BGSProcedureDialogueActivateExecState::RecycleChildren() {
     SKD_FN(140462fe0);
     char* resolved = 0;  // src: GUESS (medium)
-    char ret = sub_14018ff80(&this->actorToSpeakToHandle, &resolved);  // src: GUESS (medium)
+    char ret = BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&this->actorToSpeakToHandle, &resolved);  // src: GUESS (medium)
     Struct_140462fe0_held* held = (Struct_140462fe0_held*)resolved;  // src: GUESS (medium)
     if (held) {
         TESPackage* pkg = (TESPackage*)Actor_GetCurrentPackage_a15c0((char*)held);  // src: GUESS (medium)
@@ -365,8 +365,8 @@ int BGSProcedureDialogueActivateExecState::RecycleChildren() {
     IAIWorldLocation* obj = this->waitLocation;  // src: GUESS (low)
     if (obj) {
         char* key = ((char* (*)(char*))(*(IAIWorldLocation_vtbl**)obj)->QType)((char*)obj);  // src: GUESS (low)
-        void* mgr = sub_140449860();  // src: GUESS (low)
-        unsigned long long found = sub_140461a70((char*)mgr, (unsigned long long*)key);  // src: GUESS (low)
+        void* mgr = BSTSingletonImplicit_QInstance();  // src: GUESS (low)
+        unsigned long long found = BSTFactoryManager_GetFactory((char*)mgr, (unsigned long long*)key);  // src: GUESS (low)
         if (found) {
             char* foundObj = (char*)found;  // src: GUESS (low)
             ret = ((unsigned long long (*)(char*, char*))(*(const IBSTCreator_vtbl**)foundObj)->Destroy)(foundObj, (char*)obj);
@@ -375,8 +375,8 @@ int BGSProcedureDialogueActivateExecState::RecycleChildren() {
     obj = (IAIWorldLocation*)this->targetTriggerLocation;
     if (obj) {
         char* key = ((char* (*)(char*))(*(IAIWorldLocation_vtbl**)obj)->QType)((char*)obj);  // src: GUESS (low)
-        void* mgr = sub_140449860();  // src: GUESS (low)
-        unsigned long long found = sub_140461a70((char*)mgr, (unsigned long long*)key);  // src: GUESS (low)
+        void* mgr = BSTSingletonImplicit_QInstance();  // src: GUESS (low)
+        unsigned long long found = BSTFactoryManager_GetFactory((char*)mgr, (unsigned long long*)key);  // src: GUESS (low)
         if (found) {
             char* foundObj = (char*)found;  // src: GUESS (low)
             ret = ((unsigned long long (*)(char*, char*))(*(const IBSTCreator_vtbl**)foundObj)->Destroy)(foundObj, (char*)obj);
@@ -419,7 +419,7 @@ int BGSProcedureDialogueActivateExecState::ExecuteState(char*** handleSlot /* sr
             TESObjectREFR* resolved = 0;  // src: GUESS (low) out-param of handle lookup
             Actor* actor = (Actor*)(**handleSlot);  // src: GUESS (medium)
             if (actor->currentProcess) {
-                sub_14018ff80(&this->actorToSpeakToHandle, (char**)&resolved);
+                BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&this->actorToSpeakToHandle, (char**)&resolved);
                 target = resolved;
                 if (target) {
                     unsigned targetFlags = target->formFlags;  // src: GUESS (low)
@@ -484,7 +484,7 @@ void BGSProcedureDialogueActivateExecState::SaveGame(BGSSaveGameBuffer* buf /* s
     char* handlePtr = nullptr;  // src: GUESS (medium) out-pointer filled by the lookup
     {
         RefGuard g{nullptr};  // src: GUESS (low) scope guard that releases the looked-up ref
-        sub_14018ff80(&handle, &handlePtr);
+        BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&handle, &handlePtr);
         g.p = handlePtr;
         buf->WriteTag3((unsigned long long)handlePtr);
     }
@@ -518,7 +518,7 @@ void BGSProcedureDialogueActivateExecState::LoadGame(BGSLoadGameBuffer* stream /
         FixedStr s1;  // src: GUESS (medium)
         stream->LoadStringA_140637c30(&s1.data);
         IAIWorldLocation* obj1 = 0;  // src: GUESS (medium)
-        Struct_1404634d0_mgr* mgr = (Struct_1404634d0_mgr*)sub_140449860();  // src: GUESS (low)
+        Struct_1404634d0_mgr* mgr = (Struct_1404634d0_mgr*)BSTSingletonImplicit_QInstance();  // src: GUESS (low)
         unsigned int hash1;  // src: GUESS (low)
         BSCRC32_CRC_8Bytes(&hash1, s1.data);
         char* table = mgr->unk1A0;  // src: GUESS (medium)
@@ -545,7 +545,7 @@ void BGSProcedureDialogueActivateExecState::LoadGame(BGSLoadGameBuffer* stream /
         FixedStr s2;  // src: GUESS (medium)
         stream->LoadStringA_140637c30(&s2.data);
         void* obj2 = 0;  // src: GUESS (medium)
-        Struct_1404634d0_mgr* mgr = (Struct_1404634d0_mgr*)sub_140449860();  // src: GUESS (low)
+        Struct_1404634d0_mgr* mgr = (Struct_1404634d0_mgr*)BSTSingletonImplicit_QInstance();  // src: GUESS (low)
         unsigned int hash2;  // src: GUESS (low)
         BSCRC32_CRC_8Bytes(&hash2, s2.data);
         char* table = mgr->unk1A0;  // src: GUESS (medium)
@@ -671,7 +671,7 @@ void BGSProcedureDialogueActivateExecState::ProcessHigh(char** ctx /* src: GUESS
 
     HandleRef hTarget;
     unsigned* targetHandle = &this->actorToSpeakToHandle;  // src: GUESS (medium) target handle slot
-    sub_14018ff80(targetHandle, &hTarget.p);
+    BSPointerHandleManagerInterface_GetSmartPointer_8ff80(targetHandle, &hTarget.p);
     Actor* target = (Actor*)(hTarget.p);  // src: GUESS (medium) resolved target
     if (!target) {
         BGSProcessContext_SetNodeFailed((char*)ctx);
@@ -852,7 +852,7 @@ void BGSProcedureDialogueActivateExecState::ProcessHigh(char** ctx /* src: GUESS
     } else {
         if (this->sceneRequested) {
             HandleRef h50;
-            sub_14018ff80(targetHandle, &h50.p);
+            BSPointerHandleManagerInterface_GetSmartPointer_8ff80(targetHandle, &h50.p);
             Actor* v34 = (Actor*)(h50.p);
             if (v34) {
                 TESPackage* v35 = (TESPackage*)Actor_GetCurrentPackage_a15c0((char*)v34);
@@ -898,7 +898,7 @@ long long BGSProcedureDialogueActivateExecState::ProcessLow(Struct_14045c070* re
     long long retVal;  // src: GUESS (low)
     long long eventData[4];  // src: GUESS (low)
     if (actor->currentProcess) {
-        ((bool (*)(void* handle, void* out))sub_14018ff80)(&ctx->unk20, &found);
+        ((bool (*)(void* handle, void* out))BSPointerHandleManagerInterface_GetSmartPointer_8ff80)(&ctx->unk20, &found);
         obj = found;
         if (obj) {
             unsigned formFlags = obj->formFlags;  // src: GUESS (high)

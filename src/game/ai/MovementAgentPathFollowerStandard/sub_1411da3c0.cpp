@@ -68,7 +68,7 @@ extern "C" char DAT_1417e1408[];
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);  // 140ce0a20
 extern "C" unsigned char BSTArrayBase_SetAllocSize(void* minp, void* alloc, unsigned int cur, unsigned int req, int extra);  // 140ce0c10
 extern "C" void* BSPathingLocation_assign(void* self, const void* src);  // 1411b6ae0
-extern "C" void* sub_141203c80(void* dst, void* src);
+extern "C" void* BSPathingNode_ctor_03c80(void* dst, void* src);  // 141203c80
 extern "C" void* BSVirtualPathingNode_assign(void* dst, const void* src);  // 1411dc840
 extern "C" bool BSTArray_SetCount_dcf10(void* arr, unsigned int n);  // 1411dcf10
 
@@ -133,7 +133,7 @@ extern "C" char sub_1411da3c0(unsigned* srcArr /* src: GUESS (medium) */, clib::
                     unsigned newIdx = BSTArrayBase_AddUninitialized(&dstArr->size, allocArgs2, dstArr->capacity, 0x48);  // src: GUESS (medium)
                     allocArgs2[0] = BSTArrayBase_IAllocatorFunctor_vftable;
                     if (newIdx != 0xFFFFFFFFu)
-                        sub_141203c80((char*)&((Struct_1411da3c0_dstArr_el*)(*(char**)dstArr))[(size_t)newIdx], srcCur);
+                        BSPathingNode_ctor_03c80((char*)&((Struct_1411da3c0_dstArr_el*)(*(char**)dstArr))[(size_t)newIdx], srcCur);
                 } else {
                     Opaque_1411da3c0_dstAt* dstAt = (Opaque_1411da3c0_dstAt*)&((Struct_1411da3c0_dstArr_el*)(*(char**)dstArr))[(size_t)j];  // src: GUESS (medium)
                     j = j + 1;

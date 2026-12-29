@@ -119,7 +119,7 @@ extern "C" float DAT_1418215d4;
 extern "C" float DAT_142077670;
 extern "C" float DAT_142077688;
 extern "C" char TESObjectREFR_RemoveAddonNodes(void* a1);  // 1402e5fe0
-extern "C" char sub_14104ca70(void* obj, unsigned char b, unsigned char force);
+extern "C" char bhkWorld_RemoveObjects(void* obj, unsigned char b, unsigned char force);  // 14104ca70
 extern "C" BGSAddonNode* TESDataHandler_GetAddonNode(void* mgr, unsigned int id);  // 1401ba9d0
 extern "C" long long BSFixedString_length(char* const* self);  // 140eb1380
 extern "C" TESDataHandler* DAT_14219ded8;

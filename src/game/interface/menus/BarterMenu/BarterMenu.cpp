@@ -120,7 +120,7 @@ extern "C" unsigned int DAT_143255bc4;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 extern "C" void FreeBlockAndNull(void** pp);  // 14010d6a0
-extern "C" bool sub_14018ff80(unsigned* handle, char** out);
+extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_8ff80(unsigned* handle, char** out);  // 14018ff80
 extern "C" void UIMessageQueue_AddMessage(char* self, void* src, int type, void* data);  // 1401b47f0
 extern "C" void BGSEntryPoint_HandleEntryPoint(int id_, Obj* obj, ...);  // 14038cff0
 extern "C" void Barter_ComputeSpeechMultipliers(float val, float* buyMult, float* sellMult);  // 140420be0
@@ -300,7 +300,7 @@ struct Provider_140901f10;
 extern "C" int InventoryChanges_GetGoldAmount(char* a1);  // 140239b70
 extern "C" const char* TESNPC_GetShortName(char* self);  // 1403bf1a0
 extern "C" long long* GFxValue_assign(long long* a, long long* b);  // 1405759c0
-extern "C" int sub_14068be50(char* p1);
+extern "C" int TESObjectREFR_GetGoldAmount(char* p1);  // 14068be50
 extern "C" void InventoryMenu_PopulatePlayerStats(char* a1);  // 140966d10
 extern "C" char vtbl_14196f5f0[];
 namespace {
@@ -751,7 +751,7 @@ __int64 BarterMenu::ProcessMessage(UIMessage* a2) {
         Barter_ComputeSpeechMultipliers(factor, &buyMult, &sellMult);
 
         TESObjectREFR* actor = nullptr;
-        sub_14018ff80(&BarterMenu_hVendorRef, (char**)&actor);
+        BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&BarterMenu_hVendorRef, (char**)&actor);
         BGSEntryPoint_HandleEntryPoint(8, (Obj*)g_pPlayer, (char*)actor, &buyMult);
         BGSEntryPoint_HandleEntryPoint(0x3C, (Obj*)g_pPlayer, (char*)actor, &sellMult);
 
@@ -1024,7 +1024,7 @@ void BarterMenu::UpdatePlayerInfo() {
     SKD_FN(140901f10);
     Provider_140901f10 resp;  // src: GUESS (high) (FxResponseArgs<4> payload)
 
-    int playerLevel = sub_14068be50(g_pPlayer);  // src: GUESS (medium) (level getter result)
+    int playerLevel = TESObjectREFR_GetGoldAmount(g_pPlayer);  // src: GUESS (medium) (level getter result)
     this->playerLevel = playerLevel;
     {
         GFxValue tmp((double)playerLevel);  // src: GUESS (high) (temporary GFxValue for Add_140901f10)
@@ -1043,7 +1043,7 @@ void BarterMenu::UpdatePlayerInfo() {
     }
 
     ObjectHandlePtr hObj;  // src: GUESS (medium) (smart pointer handle to player ref)
-    sub_14018ff80(&(BarterMenu_hVendorRef), &hObj.p);
+    BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&(BarterMenu_hVendorRef), &hObj.p);
     TESObjectREFR* obj = (TESObjectREFR*)hObj.p;  // src: GUESS (medium) (resolved player object)
     const char* name = TESNPC_GetShortName((char*)obj->data.objectReference);  // src: GUESS (medium) (player name string)
     {
@@ -1103,7 +1103,7 @@ long long BarterMenu::SetCategoriesList() {
     if (bit6(args.a.flags))
         ((void (*)(void* unused, void* t, void* p))GFxValue_ObjectInterface_ObjectRelease)(args.a.p, &args.a.p, args.a.extra);
     smartHandle = 0;
-    ((bool (*)(void* handle, void* out))sub_14018ff80)(&(*(unsigned*)&BarterMenu_hVendorRef), &smartHandle);
+    ((bool (*)(void* handle, void* out))BSPointerHandleManagerInterface_GetSmartPointer_8ff80)(&(*(unsigned*)&BarterMenu_hVendorRef), &smartHandle);
     char* handleBase = smartHandle;  // src: GUESS (medium)
     void* fullName = reinterpret_cast<void* (*)(long long)>(TESObjectREFR_GetDisplayFullName)((long long)smartHandle);  // src: GUESS (medium)
     // merchant display name entry

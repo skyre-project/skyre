@@ -70,7 +70,7 @@ static_assert(sizeof(Struct_140fb2a20_item) == 0x18, "Struct_140fb2a20_item layo
 }
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void NiPSysModifierFloatCtlr_CopyMembers();  // 140fc0920
-extern "C" void** sub_140fc0d30(void** self);
+extern "C" void** NiPSysModifierFloatCtlr_ctor(void** self);  // 140fc0d30
 extern "C" unsigned int DAT_14369a278;
 extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
@@ -108,7 +108,7 @@ void** NiPSysInitialRotSpeedVarCtlr::CreateClone(long long ctx /* src: GUESS (lo
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     void** obj = (void**)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x60, 0, 0);  // src: GUESS (medium)
     if (obj) {
-        ::sub_140fc0d30(obj);  // src: GUESS (low)
+        ::NiPSysModifierFloatCtlr_ctor(obj);  // src: GUESS (low)
         *obj = NiPSysInitialRotSpeedVarCtlr_vftable;
     } else {
         obj = nullptr;
@@ -196,7 +196,7 @@ NiPSysInitialRotSpeedVarCtlr* NiPSysInitialRotSpeedVarCtlr::CreateObject() {
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);  // one-time init of the memory manager
     void** ctrl = (void**)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x60, 0, false);  // src: GUESS (high) allocated NiPSysInitialRotSpeedVarCtlr storage
     if (ctrl) {
-        ((NiPSysModifierFloatCtlr * (*)(NiPSysModifierFloatCtlr * self)) sub_140fc0d30)((NiPSysModifierFloatCtlr*)ctrl);  // constructor (src: GUESS (low))
+        ((NiPSysModifierFloatCtlr * (*)(NiPSysModifierFloatCtlr * self)) NiPSysModifierFloatCtlr_ctor)((NiPSysModifierFloatCtlr*)ctrl);  // constructor (src: GUESS (low))
         *ctrl = NiPSysInitialRotSpeedVarCtlr_vftable;  // set vtable
         return (NiPSysInitialRotSpeedVarCtlr*)ctrl;  // src: GUESS (low)
     }

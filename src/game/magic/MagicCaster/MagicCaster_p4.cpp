@@ -8,7 +8,7 @@
 struct Actor;
 struct TESObjectREFR;
 extern "C" float sub_1406874a0(void* a);
-extern "C" float sub_140866600(TESObjectREFR* a, Actor* b, char flag, void* c);
+extern "C" float CombatUtilities_GetDistanceBetweenFacingActors(TESObjectREFR* a, Actor* b, char flag, void* c);  // 140866600
 extern "C" float DAT_1420a71f0;
 extern "C" float DAT_1417ed6a8;
 extern "C" float DAT_141b5be28;
@@ -28,7 +28,7 @@ void MagicCaster::CheckPotentialTouchTarget(Actor* candidate /* src: GUESS (medi
     } else {
         threshold = fCombatDistance;
     }
-    if (sub_140866600(casterRef /* src: GUESS (low) */, candidate, 0, 0) <= threshold) {
+    if (CombatUtilities_GetDistanceBetweenFacingActors(casterRef /* src: GUESS (low) */, candidate, 0, 0) <= threshold) {
         float scoreOut = kFloat_Max;  // src: GUESS (low)
         float score = scoreOut;  // src: GUESS (medium)
         if (outCaster) {

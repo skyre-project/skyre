@@ -276,7 +276,7 @@ extern "C" unsigned sub_1401e8420(TESForm* form);
 extern "C" void* BSUtilities_GetObjectByName(void* node, void* a, char b);  // 140fddac0
 extern "C" void BSFlattenedBoneTree_ConvertNodeTree(void* node);  // 140ef4390
 extern "C" void BSTArrayBase_ClearAndDeallocate(char* self);  // 14020aea0
-extern "C" void sub_14020ade0(char* self) noexcept;
+extern "C" void NiCloningProcess_TableType_NiObject_NiObject_dtor(char* self) noexcept;  // 14020ade0
 extern "C" float crt_cosf(float x);  // 1415a98e8
 extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char* fmt, ...);  // 140118990
 extern "C" __declspec(dllimport) int __cdecl strcpy_s(char* dst, unsigned long long n, const char* src);
@@ -322,7 +322,7 @@ __forceinline void ctxInit(Struct_14019ce40_ctxInit_c* c, float scale) {
 }
 __forceinline void ctxTerm(char* c) {
     BSTArrayBase_ClearAndDeallocate(c + 0x38);
-    sub_14020ade0(c + 8);
+    NiCloningProcess_TableType_NiObject_NiObject_dtor(c + 8);
 }
 __forceinline void zeroXfTail(Struct_14019ce40_zeroXfTail_xf* xf) {
     *(long long*)&xf->unk24[0] = 0;

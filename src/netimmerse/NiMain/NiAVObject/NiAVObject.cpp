@@ -637,7 +637,7 @@ extern "C" float DAT_141b5bdc4;
 extern "C" volatile long DAT_143337a68;
 extern "C" char DAT_143337a70[];
 extern "C" volatile long DAT_1433389f8;
-extern "C" unsigned int sub_1410527f0(NiAVObject*, int kind /* src: GUESS (low) */);
+extern "C" unsigned int bhkUtilFunctions_ReplaceConstraints(NiAVObject*, int kind /* src: GUESS (low) */);  // 1410527f0
 
 namespace {
 struct Node1402fa190_141052e20 {

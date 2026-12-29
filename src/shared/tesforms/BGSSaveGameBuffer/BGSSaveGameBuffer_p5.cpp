@@ -5,7 +5,7 @@
 #include <intrin.h>
 struct BGSSaveGameBuffer;
 struct TESForm;
-extern "C" bool sub_14018ff80(void* handle, void* out);
+extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_8ff80(void* handle, void* out);  // 14018ff80
 extern "C" unsigned long long BGSSaveGameBuffer_SaveFormID_39b00(BGSSaveGameBuffer*, const TESForm*, int);  // 140639b00
 namespace {
 struct RefGuard {
@@ -26,7 +26,7 @@ struct RefGuard {
 void BGSSaveGameBuffer::WriteObjectHandle(unsigned* handle /* src: GUESS (medium) */, unsigned arg3 /* src: GUESS (low) */) {
     SKD_FN(140442be0);
     char* smartPtr = 0;  // src: GUESS (medium)
-    sub_14018ff80(handle, &smartPtr);
+    BSPointerHandleManagerInterface_GetSmartPointer_8ff80(handle, &smartPtr);
     RefGuard g = {smartPtr};  // src: GUESS (low)
     ((void (*)(char*, unsigned long long, unsigned))BGSSaveGameBuffer_SaveFormID_39b00)((char*)this, (unsigned long long)g.p, arg3);
 }

@@ -401,7 +401,7 @@ struct SceneEvent {
 }
 extern "C" float DAT_1417ed6a8;
 extern "C" float DAT_143275608;
-extern "C" void* sub_1404a6660(char* self, void* a, void* b, char* p);
+extern "C" void* ConditionCheckParams_ctor_a6660(char* self, void* a, void* b, char* p);  // 1404a6660
 extern "C" char TESCondition_IsTrue_a6e70(void*, void*);  // 1404a6e70
 extern "C" char BGSScenePhase_StartPhase(void*, void*, unsigned);  // 1403adcc0
 extern "C" char BGSScenePhase_EndPhase(void*, void*, unsigned, char);  // 1403ade60
@@ -1210,7 +1210,7 @@ void BGSScene::RunScene() {
         *(uint32_t*)&this->aiWalkAwayTimerForConversation = 0x7f7fffffu;
         if ((this->flags >> 3) & 1) {
             char condBuf[64];  // src: GUESS (low)
-            sub_1404a6660(condBuf, 0, 0, (char*)this);
+            ConditionCheckParams_ctor_a6660(condBuf, 0, 0, (char*)this);
             if (TESCondition_IsTrue_a6e70(&this->conditions, condBuf)) {
                 // wrap to the first step (ProcessActions)
                 this->startPhase = 0;

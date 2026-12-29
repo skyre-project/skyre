@@ -59,9 +59,9 @@ extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
 extern "C" long long* GASValue_ToStringImpl(char* v, long long* out, long long ctx, int base, char noMeta);  // 140d0ead0
 extern "C" void GFxTextFormat_SetEnabled(char* self, unsigned char v);  // 140e00240
 extern "C" char* GFxTextFormat_SetFontList_003e0(char* a1, const char* a2, unsigned long long a3);  // 140e003e0
-extern "C" void sub_140e00740(char* self, unsigned char v);
+extern "C" void GFxTextFormat_SetItalic(char* self, unsigned char v);  // 140e00740
 extern "C" void sub_140e007d0(char* self, unsigned char v);
-extern "C" void sub_140e00970(char* self, unsigned char v);
+extern "C" void GFxTextFormat_SetUnderline(char* self, unsigned char v);  // 140e00970
 
 extern "C" void sub_140e56780(Struct_140e56780_a1* a1, const char*** a2, char* a3) {
     Obj* strObj;
@@ -97,13 +97,13 @@ extern "C" void sub_140e56780(Struct_140e56780_a1* a1, const char*** a2, char* a
         if ((unsigned int)len < 4)
             n1 = (unsigned int)len;
         if (strncmp("normal", val, n1) == 0) {
-            sub_140e00740((char*)&a1->unk10->unk68, 0);
+            GFxTextFormat_SetItalic((char*)&a1->unk10->unk68, 0);
         } else {
             size_t n2 = 9;
             if ((unsigned int)len < 9)
                 n2 = (unsigned int)len;
             if (strncmp("italic", val, n2) == 0)
-                sub_140e00740((char*)&a1->unk10->unk68, 1);
+                GFxTextFormat_SetItalic((char*)&a1->unk10->unk68, 1);
         }
     } else if (strcmp(key, "fontWeight") == 0) {
         if ((unsigned int)len < min6)
@@ -181,13 +181,13 @@ extern "C" void sub_140e56780(Struct_140e56780_a1* a1, const char*** a2, char* a
         if ((unsigned int)len < 4)
             n1 = (unsigned int)len;
         if (strncmp("none", val, n1) == 0) {
-            sub_140e00970((char*)&a1->unk10->unk68, 0);
+            GFxTextFormat_SetUnderline((char*)&a1->unk10->unk68, 0);
         } else {
             size_t n2 = 9;
             if ((unsigned int)len < 9)
                 n2 = (unsigned int)len;
             if (strncmp("underline", val, n2) == 0)
-                sub_140e00970((char*)&a1->unk10->unk68, 1);
+                GFxTextFormat_SetUnderline((char*)&a1->unk10->unk68, 1);
         }
     } else if (strcmp(key, "textIndent") == 0) {
         float v = G_strtod(val, &endPtr);

@@ -47,7 +47,7 @@ struct Struct_1409feda0_FindShape_shape {
 static_assert(sizeof(Struct_1409feda0_FindShape_shape) == 0x1C, "Struct_1409feda0_FindShape_shape layout");
 }
 
-extern "C" bool sub_14018ff80(unsigned* handle, char** out);
+extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_8ff80(unsigned* handle, char** out);  // 14018ff80
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(unsigned* handle, char** out);  // 14017ed00
 extern "C" void bhkCollisionFilter_SetLayerCollisionMask(char* self, int layer, unsigned long long mask);  // 14107cb70
 extern "C" void* hkLifoAllocator_allocateFromNewSlab(void* lifo, int n);  // 140aa31a0
@@ -256,7 +256,7 @@ __forceinline void PlacePile(TESObjectREFR* actor, void* pileBase) {
 extern "C" unsigned long long* sub_1409feda0(SkyrimScript___A0x0d8d4b7e__AttachAshPileFunctor* call, unsigned long long* result) {
     using namespace ash_pile;
     ReferencePointer actor;
-    sub_14018ff80(&call->targetActorHandle, (char**)&actor.p);
+    BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&call->targetActorHandle, (char**)&actor.p);
     if (!actor.p)
         ((BSScript__IVirtualMachine*)call->vm)->PostErrorToLogger_2("Cannot turn a None actor into an ash pile", call->stackID, kError);  // class: GUESS (confidence: medium) (read, not recorded)
     else if (!call->ashObject)

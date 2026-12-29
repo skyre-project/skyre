@@ -54,7 +54,7 @@ struct Struct_1403ca230_args {
 static_assert(sizeof(Struct_1403ca230_args) == 0x18, "Struct_1403ca230_args layout");
 }
 extern "C" long long* TESForm_ctor(long long* self);  // 1401e3020
-extern "C" void* sub_14020d030(void* self);
+extern "C" void* BGSLocalizedString_ctor(void* self);  // 14020d030
 extern "C" void* BGSModelMaterialSwap_ctor(void* self);  // 1401ecce0
 extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
@@ -80,7 +80,7 @@ struct FullName {
     char* str;
     __forceinline FullName() {
         vt = vtbl_1417e1430;
-        sub_14020d030(&str);
+        BGSLocalizedString_ctor(&str);
     }
     __forceinline ~FullName() { BSFixedString_Release(&str); }
 };

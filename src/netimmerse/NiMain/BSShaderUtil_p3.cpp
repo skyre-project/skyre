@@ -14,17 +14,17 @@
 #include "types/ScrapHeap.h"
 #include "global_names.h"  // global names
 using clib::NiPoint3;
-extern "C" __m128 sincosf_a8050(float angle);
-extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* manager, const char* name);
-extern "C" void* ScrapHeap_Allocate(ScrapHeap* heap, size_t size, size_t alignment);
-extern "C" void ScrapHeap_Deallocate(ScrapHeap* heap, void* block);
-extern "C" NiNode* NiNode_Ctor(void* memory, unsigned short childCount);
-extern "C" void NiObjectNET_ctor(void* memory);
-extern "C" BSEffectShaderProperty* BSEffectShaderProperty_ctor(void* memory);
-extern "C" void BSShaderProperty_SetFlags(BSShaderProperty* self, int flag, bool isOn);
-extern "C" NiAVObject* NiObject_Clone_dc920(NiAVObject* self, NiCloningProcess* cloning);
-extern "C" void sub_14020ade0(void* map);
-extern "C" void BSTArrayBase_ClearAndDeallocate(void* map);
+extern "C" __m128 sincosf_a8050(float angle);  // 1415a8050
+extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* manager, const char* name);  // 140cdd7e0
+extern "C" void* ScrapHeap_Allocate(ScrapHeap* heap, size_t size, size_t alignment);  // 140cdf660
+extern "C" void ScrapHeap_Deallocate(ScrapHeap* heap, void* block);  // 140cdfc60
+extern "C" NiNode* NiNode_Ctor(void* memory, unsigned short childCount);  // 140ee1940
+extern "C" void NiObjectNET_ctor(void* memory);  // 140eeb940
+extern "C" BSEffectShaderProperty* BSEffectShaderProperty_ctor(void* memory);  // 141529a00
+extern "C" void BSShaderProperty_SetFlags(BSShaderProperty* self, int flag, bool isOn);  // 1414e7ef0
+extern "C" NiAVObject* NiObject_Clone_dc920(NiAVObject* self, NiCloningProcess* cloning);  // 140edc920
+extern "C" void NiCloningProcess_TableType_NiObject_NiObject_dtor(void* map);  // 14020ade0
+extern "C" void BSTArrayBase_ClearAndDeallocate(void* map);  // 14020aea0
 extern "C" BSTriShape* BSTriShape_Create(int triangleCount, const unsigned short* indices, unsigned vertexCount, const NiPoint3* positions, const void* uv0,
                                          const void* uv1, const void* normals, const void* tangents, const void* bitangents, const void* colors,
                                          const void* boneWeights, const void* boneIndices, const void* extra0, const void* extra1,
@@ -94,7 +94,7 @@ struct CloningProcess : NiCloningProcess {
     }
     __forceinline ~CloningProcess() {
         BSTArrayBase_ClearAndDeallocate(&processMap.pad08);
-        sub_14020ade0(&cloneMap.pad08);
+        NiCloningProcess_TableType_NiObject_NiObject_dtor(&cloneMap.pad08);
     }
     static __forceinline void Clear(clib::BSTScatterTable& table, void* end) {
         table.capacity = table.free = table.good = 0;

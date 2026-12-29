@@ -88,7 +88,7 @@ extern "C" unsigned CombatInventoryItemMagicT_GetObjectType_4f880(void);  // 140
 extern "C" unsigned CombatInventoryItemMagicT_GetObjectType_500f0();  // 1408500f0
 extern "C" unsigned CombatInventoryItemMagicT_GetObjectType_4e7a0(void);  // 14084e7a0
 extern "C" unsigned CombatInventoryItemMagicT_GetObjectType_4f010(void);  // 14084f010
-extern "C" void* sub_14080dc90(void);
+extern "C" void* BSTSingletonImplicit_QInstance_0dc90(void);  // 14080dc90
 extern "C" bool BSScatterTable_Insert_0d6f0(void*, void*, void*, void*);  // 14080d6f0
 // 14080d6f0
 namespace {
@@ -96,7 +96,7 @@ typedef bool (*RegFn4)(Map*, int*, u64*, void*);
 __forceinline void reg_factory(unsigned* key /* src: GUESS (medium) */,
                                void** val /* src: GUESS (medium) */,
                                void* scratch /* src: GUESS (low) */) {
-    BSScatterTable_Insert_0d6f0((char*)sub_14080dc90() + 8, key, val, scratch);
+    BSScatterTable_Insert_0d6f0((char*)BSTSingletonImplicit_QInstance_0dc90() + 8, key, val, scratch);
 }
 }
 

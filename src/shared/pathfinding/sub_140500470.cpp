@@ -87,7 +87,7 @@ extern "C" char vtbl_1417e1408[];  // BSTArrayBase::IAllocatorFunctor
 
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(unsigned* handle, char** out);  // 14017ed00
 extern "C" float Actor_GetCurrentSpeed(Actor* actor);  // 140685d70
-extern "C" float sub_1411d6ba0(IMovementState* a1, float a2);
+extern "C" float IMovementState_DenormalizeRotationSpeed(IMovementState* a1, float a2);  // 1411d6ba0
 extern "C" void NiMatrix3_FromEulerAnglesZXY(float* out, float a, float b, float c);  // 140edf900: matrix from euler angles
 extern "C" float acosf_a98fa(float x);  // 1415a98fa: acosf
 extern "C" __m128 sincosf_a8050(float x);  // 1415a8050: sincosf: {sin, cos}
@@ -199,7 +199,7 @@ extern "C" void sub_140500470(void** builder, Opaque_140500470_outPoints* outPoi
             Struct_140500470_f8* f8 = (Struct_140500470_f8*)*(char**)((char*)*builder + 0xf8);
             if (f8) {
                 float k = ((float (*)(char*))((void**)f8->unk00)[5])((char*)f8);
-                turnRate = sub_1411d6ba0(move, k);
+                turnRate = IMovementState_DenormalizeRotationSpeed(move, k);
                 if (turnRate == 0.0f) turnRate = 1.5707964f;
             }
         }

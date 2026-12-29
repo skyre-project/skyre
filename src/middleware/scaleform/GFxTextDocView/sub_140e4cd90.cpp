@@ -40,7 +40,7 @@ struct Struct_140e4cd90_self {
 static_assert(sizeof(Struct_140e4cd90_self) == 0x1D0, "Struct_140e4cd90_self layout");
 }
 extern "C" void Scaleform_Render_Text_DocView_Format(long long param_1);  // 140e4b740
-extern "C" int sub_140e332c0(void* p);
+extern "C" int GFxTextLineBuffer_GetVScrollOffsetInTwips(void* p);  // 140e332c0
 extern "C" void* Scaleform_Render_Text_LineBuffer_FindLineAtYOffset(void* p1, void* p2, float a3);  // 140e32ce0
 extern "C" unsigned long long Scaleform_Render_Text_DocView_GetCursorPosInLineByOffset(GFxTextDocView* a1, unsigned a2, float a3);  // 140e4cf30
 
@@ -62,7 +62,7 @@ extern "C" long long sub_140e4cd90(GFxTextDocView* self /* src: GUESS (medium) *
     float localX /* src: GUESS (low) */ = cursorX - offX;
     float localY /* src: GUESS (low) */ = cursorY - offY;
     long long listBase /* src: GUESS (low) */ = (long long)&self->LineBuffer_Lines;
-    int count /* src: GUESS (medium) */ = sub_140e332c0((void*)listBase);
+    int count /* src: GUESS (medium) */ = GFxTextLineBuffer_GetVScrollOffsetInTwips((void*)listBase);
     Ent entry;  // src: GUESS (low)
     Scaleform_Render_Text_LineBuffer_FindLineAtYOffset((void*)listBase, &entry, (float)(long long)(unsigned int)count + localY);  // src: GUESS (low)
     Struct_140e4cd90_entryPtr* entryPtr /* src: GUESS (low) */ = (Struct_140e4cd90_entryPtr*)entry.p;

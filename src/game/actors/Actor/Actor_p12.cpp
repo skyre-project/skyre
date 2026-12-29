@@ -118,7 +118,7 @@ static_assert(sizeof(Struct_1406a4530_defaultObjMgr) == 0xC18, "Struct_1406a4530
 typedef long long (*VF)(...);
 extern "C" void Actor_SetFlyState(...);  // 1406ae9c0
 extern "C" void ActorMediator_DoAction(long long, void*);  // 1406dfbc0
-extern "C" void sub_14023fea0(void*);
+extern "C" void ActionOutput_ctor(void*);  // 14023fea0
 extern "C" void ActionInput_dtor_f3900(void*);  // 1401f3900
 extern "C" void BSFixedString_assign_b11e0(void*, long long);  // 140eb11e0
 extern "C" void BSFixedString_Release(void*);  // 140eb1100
@@ -523,7 +523,7 @@ struct PlayerCharacter;
 struct TESFaction;
 struct TESObjectREFR;
 extern "C" extern unsigned DAT_14219e55c;
-extern "C" char sub_140285a30(Actor* self);
+extern "C" char Actor_IsOnHorse(Actor* self);  // 140285a30
 extern "C" char TESObjectREFR_GetInteraction(Actor* self, void* out);  // 1402e6710
 extern "C" unsigned char RefrInteraction_EndInteraction(void* holder, unsigned n);  // 14078cce0
 namespace {
@@ -784,7 +784,7 @@ void Actor::StartFlight(int mode /* src: GUESS (low) */) {
     Struct_1406a4530_furnitureRef* furnitureRef;  // src: GUESS (medium)
 
     ActionInput_ctor(&req, 0, (long long)this, target, 0);
-    sub_14023fea0(reqBuf40);
+    ActionOutput_ctor(reqBuf40);
     reqFlags10 = 0;
     reqBase[0] = vtbl_1418058f8;
     furnitureRef = 0;
@@ -849,7 +849,7 @@ long long Actor::StartFlightAction() {
             char(&reqDesc)[0x28] = req.s30;  // src: GUESS (medium)
             int& reqFlags = req.f58;  // src: GUESS (medium)
             ((void (*)(void* self, int flag, Actor* a, void* b, char* c))ActionInput_ctor)(&req, 0, this, extra, (char*)smart2);
-            ((Obj * (*)(Obj * self)) sub_14023fea0)((Obj*)reqName);
+            ((Obj * (*)(Obj * self)) ActionOutput_ctor)((Obj*)reqName);
             reqFlags = 0;
             reqBase[0] = (unsigned long long)TESActionData_vftable;
             Struct_1406a4840_ptr1* ptr1 = smart1;  // src: GUESS (low)
@@ -920,7 +920,7 @@ void Actor::StartHover() {
     v17 = 0;
     Struct_1406a4c70_v18* v18 = 0;
     ((void (*)(void* buf, int zero, Actor* self, long long r9, long long pad))ActionInput_ctor)(&req, 0, this, r9, 0);
-    ((Obj * (*)(Obj * self)) sub_14023fea0)((Obj*)v15);
+    ((Obj * (*)(Obj * self)) ActionOutput_ctor)((Obj*)v15);
     v14[0] = TESActionData_vftable;
     ActorMover* r = this->GetCurrentActorMover();
     ((bool (*)(ActorMover* self, void** out))ActorMover_GetCurrentRequest)(r, (void**)&v18);
@@ -1484,7 +1484,7 @@ unsigned char Actor::Dismount(unsigned n /* src: GUESS (low) */) {
     PlayerCharacter* self = (PlayerCharacter*)this;
     TagScope tag(0x68);  // src: GUESS (low)
     unsigned char result = 0;  // src: GUESS (medium)
-    if (sub_140285a30(self)) {
+    if (Actor_IsOnHorse(self)) {
         Holder h;  // src: GUESS (medium)
         h.p = 0;
         if (TESObjectREFR_GetInteraction(self, &h.p)) {

@@ -1881,7 +1881,7 @@ __forceinline void releaseRef(char* ref /* src: GUESS (medium) */) {
 }
 
 }
-extern "C" char sub_1402410c0(char* self, unsigned a);
+extern "C" char ExtraDataList_HasExtra(char* self, unsigned a);  // 1402410c0
 extern "C" void BSTArray_int_PushBackUnique(int** arr, int* val);  // 1402db830
 namespace {
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
@@ -5456,7 +5456,7 @@ bool TESObjectCELL::AddMovingRef(int* lookupKey /* src: GUESS (low) */) {
     BSPointerHandleManagerInterface_GetSmartPointer((unsigned*)lookupKey, (char**)&lookupResult);
     TESObjectREFR* target = lookupResult;  // src: GUESS (low)
     bool result;  // src: GUESS (medium)
-    if (this->loadedData && target && (target->Get3D2() || ((pSaveLoadGame->globalFlags) & 2) != 0) && sub_1402410c0((char*)&target->extraList, 0xA1)) {
+    if (this->loadedData && target && (target->Get3D2() || ((pSaveLoadGame->globalFlags) & 2) != 0) && ExtraDataList_HasExtra((char*)&target->extraList, 0xA1)) {
         result = true;
         // append the handle to the array at lightingTemplate+0x118, unique push
         BSTArray_int_PushBackUnique((int**)(char*)&this->loadedData->movingRefs, lookupKey);

@@ -54,7 +54,7 @@ struct RefGuard {
     }
 };
 }
-extern "C" bool sub_1409d1ad0(void* a, void* b);
+extern "C" bool SkyrimScript_SaveObjectReferenceHandle(void* a, void* b);  // 1409d1ad0
 extern "C" bool SkyrimScript_LoadObjectReferenceHandle(void* a, void* b);  // 1409d1b80
 extern "C" SkyrimVM* DAT_1421a36e0;
 extern "C" void SkyrimScript_DelayFunctor_dtor_b2650(void** a);  // 1409b2650
@@ -136,9 +136,9 @@ bool SkyrimScript___A0xa72c052e__ResetFunctor::Save(void* other /* src: GUESS (l
     // Each check short-circuits: any failure returns false immediately.
     if (!((SkyrimScript__DelayFunctor*)this)->Save(other))
         return false;
-    if (!sub_1409d1ad0(other, &this->objectToResetHandle[0]))
+    if (!SkyrimScript_SaveObjectReferenceHandle(other, &this->objectToResetHandle[0]))
         return false;
-    if (!sub_1409d1ad0(other, &this->targetObjectHandle[0]))
+    if (!SkyrimScript_SaveObjectReferenceHandle(other, &this->targetObjectHandle[0]))
         return false;
     return true;
 }

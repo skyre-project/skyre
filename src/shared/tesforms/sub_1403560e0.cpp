@@ -65,8 +65,8 @@ extern "C" unsigned* TESObjectREFR_CreateReference(unsigned* out, unsigned char 
 extern "C" void TESObjectREFR_SetLocationOnReference(TESObjectREFR* self, const float* pos);  // 1402f0ef0
 extern "C" bool Script_ParseParameters(char* params, char* data, unsigned* off, TESObjectREFR* a4, long long a5, Script* script, long long ctx, ...);  // 140344ca0
 extern "C" long long BSTHashMap_Find_f2930(long long key);  // 1403f2930
-extern "C" void sub_1405ec640(char* self);
-extern "C" void sub_1405ec750(char* self);
+extern "C" void DialogueItem_dtor(char* self);  // 1405ec640
+extern "C" void DialogueItem_FirstResponse(char* self);  // 1405ec750
 extern "C" void DialogueItem_RunResult(char* self, unsigned a, bool b);  // 1405ec7b0
 extern "C" bool Actor_GetEssential(Actor* self, bool alt);  // 140674000
 extern "C" unsigned int Actor_GetCurrentProcessType(Actor* self);  // 140675520
@@ -179,10 +179,10 @@ extern "C" bool sub_1403560e0(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, 
             (Actor_GetEssential(actor, true) && ((actor->actorState1.lifeState & 0x1E00000) == 0xE00000))) {
             DialogueItem* entry = item->CreateDialogueItem(actor, nullptr, nullptr, nullptr, nullptr);  // src: GUESS (medium) item entry
             if (entry) {
-                sub_1405ec750((char*)entry);
+                DialogueItem_FirstResponse((char*)entry);
                 DialogueItem_RunResult((char*)entry, 0, false);
                 DialogueItem_RunResult((char*)entry, 1, false);
-                sub_1405ec640((char*)entry);
+                DialogueItem_dtor((char*)entry);
                 operator_delete_sized(entry, 0x48);
             }
         } else {

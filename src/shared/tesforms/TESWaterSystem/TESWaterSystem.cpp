@@ -575,7 +575,7 @@ extern "C" int DAT_14331c600;
 extern "C" unsigned char DAT_1420cedf4;
 extern "C" NiAVObject* NiObject_Clone_dc920(NiAVObject* factory, void* desc);  // 140edc920
 extern "C" void BSTArrayBase_ClearAndDeallocate(void* p);  // 14020aea0
-extern "C" void sub_14020ade0(void* p);
+extern "C" void NiCloningProcess_TableType_NiObject_NiObject_dtor(void* p);  // 14020ade0
 extern "C" void* BSWaterShaderProperty_ctor(void* mem);  // 14152c530
 #pragma pack(push, 1)
 namespace {
@@ -586,7 +586,7 @@ struct SubA {
     void* vt;
     void* pad;
     unsigned long long q2;
-    ~SubA() { sub_14020ade0(this); }
+    ~SubA() { NiCloningProcess_TableType_NiObject_NiObject_dtor(this); }
 };
 struct SubB {
     unsigned u0;
@@ -620,7 +620,7 @@ struct Helper {
     Helper() { BSWaterShaderProperty_ctor(this); }
 };
 }
-extern "C" void sub_14052e790(BSFadeNode* a, void* b);
+extern "C" void BSVisit_TraverseScenegraphAVObjects_DoRemoveWater(BSFadeNode* a, void* b);  // 14052e790
 namespace {
 // Struct_14052c670_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14052c670_owner {
@@ -1891,7 +1891,7 @@ char* TESWaterSystem::CreateWaterObject(unsigned* position /* src: GUESS (high) 
 void TESWaterSystem::RemoveWaterRecurse(BSFadeNode* input /* src: GUESS (low) */) {
     SKD_FN(14052c060);
     unsigned long long scratch16[2];  // src: GUESS (medium) 16-byte output buffer, result discarded
-    sub_14052e790(input, scratch16);
+    BSVisit_TraverseScenegraphAVObjects_DoRemoveWater(input, scratch16);
 }
 
 // sub_14052c670  name: TESWaterSystem::GetWaterGeometry  // src: FO4_PDB (order: between 14052c460 and 14052d0d0; same size, bytes alike, no other candidate close, 2 direct neighbours paired; FO4 size 118, here 118)

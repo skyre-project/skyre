@@ -92,7 +92,7 @@ struct Struct_1407948d0_entry {
 static_assert(sizeof(Struct_1407948d0_entry) == 0x20, "Struct_1407948d0_entry layout");
 }
 
-extern "C" bool sub_14018ff80(void* handle, void* out);
+extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_8ff80(void* handle, void* out);  // 14018ff80
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);  // 140ce0a20
 
 extern "C" char DAT_1417efb40[];
@@ -115,7 +115,7 @@ struct RefGuard {
 
 extern "C" char sub_1407948d0(s64* holder /* src: GUESS (medium) */, unsigned* handle /* src: GUESS (high) */) {
     TESObjectREFR* record = 0;  // src: GUESS (high) out-pointer of sub_14018ff80
-    sub_14018ff80(handle, &record);
+    BSPointerHandleManagerInterface_GetSmartPointer_8ff80(handle, &record);
     RefGuard guard = {(char*)record};  // src: GUESS (high) releases the record ref on exit
     if (record) {
         Struct_1407948d0_array* array = (Struct_1407948d0_array*)(*holder);  // src: GUESS (high) container object

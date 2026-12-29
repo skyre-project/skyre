@@ -68,7 +68,7 @@ extern "C" long long GFxCharacter_GetPerspective3D(char* a1, char a2);  // 140d3
 extern "C" long long GFxCharacter_GetView3D(char* a1, char a2);  // 140d35730
 extern "C" void GFxCharacter_GetWorldMatrix3D(void* a1, void* a2);  // 140d35810
 extern "C" void GFxCharacter_GetWorldMatrix_35960(char* self, unsigned* out);  // 140d35960
-extern "C" unsigned char sub_140d35f00(void* a1, char a2);
+extern "C" unsigned char GFxASCharacter_IsUsedAsMask(void* a1, char a2);  // 140d35f00
 extern "C" void* GFxDisplayContext_ctor_ef7d0(void* a1, __int64 a2, __int64 a3, __int64 a4, float a5, void* a6, void* a7, unsigned char a8);  // 140def7d0
 extern "C" long long GFxDisplayContext_dtor(void* self);  // 140def990
 
@@ -179,7 +179,7 @@ extern "C" void sub_140d46660(GFxMovieRoot* self) {
                         NiMatrix4_SetIdentity(worldMatrix);
 
                         if (sub) {
-                            if (sub_140d35f00(sub, 1)) {
+                            if (GFxASCharacter_IsUsedAsMask(sub, 1)) {
                                 ctx.field_08 = g_MapMenu_GetVisibleRect_vector;
                                 GFxCharacter_GetWorldMatrix3D(sub, worldMatrix);
                                 ctx.field_80 = worldMatrix;

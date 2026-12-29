@@ -43,7 +43,7 @@ extern "C" unsigned int NiCollisionData_TestCollisionProcessing(NiCollisionData*
 extern "C" void NiCollisionData_CreateOBB(NiCollisionData*, unsigned int);  // 140f23fd0
 extern "C" long long NiCollisionData_TestOBBCollisions(void* a1, float a2, void* a3, void* a4, void* a5, int a6, int a7);  // 140f24010
 extern "C" unsigned int NiCollisionData_GetCollisionTestType(char* a1, NiCollisionTarget* a2);  // 140f241d0
-extern "C" char sub_140f247c0(float a1, NiAVObject* a2, NiAVObject* a3);
+extern "C" char NiCollisionUtils_BoundingVolumeTestIntersect(float a1, NiAVObject* a2, NiAVObject* a3);  // 140f247c0
 extern "C" long long sub_140f24aa0(float f, void* a2, NiCollisionTarget* a3, void* a4);
 extern "C" char sub_140f24da0(float a1, NiCollisionRecord* a2, void* a3, void* a4);
 
@@ -99,7 +99,7 @@ extern "C" unsigned int sub_140f21120(float distance /* src: GUESS (low) */, Str
     case 3u:
     case 8u:
     case 9u: {
-        if (sub_140f247c0(distance, (NiAVObject*)nodeA, (NiAVObject*)nodeB)) {
+        if (NiCollisionUtils_BoundingVolumeTestIntersect(distance, (NiAVObject*)nodeA, (NiAVObject*)nodeB)) {
             hitFlag->unk00 = 1;
             Struct_140f21120_c1* c1 = (Struct_140f21120_c1*)nodeA->unk40;  // src: GUESS (medium)
             CollisionPairContext* c2 = nodeB->listNode;  // src: GUESS (medium)
@@ -127,7 +127,7 @@ extern "C" unsigned int sub_140f21120(float distance /* src: GUESS (low) */, Str
     case 6u:
         return (unsigned char)sub_140f24da0(distance, (NiCollisionRecord*)nodeA, nodeB, hitFlag);
     case 7u: {
-        if (!sub_140f247c0(distance, (NiAVObject*)nodeA, (NiAVObject*)nodeB))
+        if (!NiCollisionUtils_BoundingVolumeTestIntersect(distance, (NiAVObject*)nodeA, (NiAVObject*)nodeB))
             return 0;
         hitFlag->unk00 = 1;
         Struct_140f21120_c1* c1 = (Struct_140f21120_c1*)nodeA->unk40;  // src: GUESS (medium)

@@ -99,10 +99,10 @@ __forceinline long long* SetSlot(char* hdr /* src: GUESS (medium) */, unsigned s
 }
 extern "C" unsigned BSGraphics_State_FlushDeferredState(char a1);  // 141010de0
 extern "C" __int64 ReleaseRefCountedSlot_54ed0(volatile long** a1);  // 141554ed0
-extern "C" void sub_141554f40(void* self, int a2);
-extern "C" void sub_141555030(void* a1, int* a2, int* a3);
+extern "C" void ImageSpaceTexture_SetTextureRenderTarget(void* self, int a2);  // 141554f40
+extern "C" void ImageSpaceTexture_GetDimensions(void* a1, int* a2, int* a3);  // 141555030
 extern "C" unsigned int sub_1415550b0(char* a);
-extern "C" void sub_1415550d0(void* handle);
+extern "C" void ImageSpaceTexture_ClearTexture(void* handle);  // 1415550d0
 extern "C" void* ImageSpaceTextureRef_assign(void* a1, void* a2);  // 1415552e0
 extern "C" char DAT_1420d7608[];
 extern "C" int DAT_1420d7610;
@@ -272,10 +272,10 @@ struct Texture {  // ImageSpaceTexture; src: COMMONLIB (the names)
         return *this;
     }
     __forceinline char* Ref() { return (char*)this; }
-    __forceinline void SetTarget(int target) { sub_141554f40(this, target); }
+    __forceinline void SetTarget(int target) { ImageSpaceTexture_SetTextureRenderTarget(this, target); }
     __forceinline Size GetSize() {
         Size size = {0, 0};
-        sub_141555030(this, &size.width, &size.height);
+        ImageSpaceTexture_GetDimensions(this, &size.width, &size.height);
         return size;
     }
 };
@@ -329,7 +329,7 @@ void ImageSpaceEffectHDR::Render(BSTriShape* screen, ImageSpaceEffectParam* para
     using namespace hdr;
     if (this->paramsChanged) this->paramsChanged = this->UpdateParams(param);
     if (g_ImageSpaceEffectHDR_flag) {  // bClearAdaptedLight; src: LE_MAP
-        if (IsAdaptedLightThere()) sub_1415550d0(g_ImageSpaceEffectHDR_data);
+        if (IsAdaptedLightThere()) ImageSpaceTexture_ClearTexture(g_ImageSpaceEffectHDR_data);
         g_ImageSpaceEffectHDR_flag = false;
     }
     Texture source, target, smallScene, blurSwap, bloom;
@@ -413,7 +413,7 @@ bool ImageSpaceEffectHDR::UpdateParams() {
     SKD_FN(14153d860);
     if ((ImageSpaceEffectHDR_bEditor) != 0) {
         if ((g_ImageSpaceEffectHDR_int) >= 0) {
-            sub_1415550d0(g_ImageSpaceEffectHDR_data);
+            ImageSpaceTexture_ClearTexture(g_ImageSpaceEffectHDR_data);
         }
         g_ImageSpaceEffectHDR_flag = 0;
     }
@@ -524,7 +524,7 @@ void* ImageSpaceEffectHDR::DeletingDtor(unsigned int flags /* src: GUESS (medium
 void ImageSpaceEffectHDR::Shutdown() {
     SKD_FN(14153dd00);
     if (g_ImageSpaceEffectHDR_int >= 0)
-        sub_1415550d0(g_ImageSpaceEffectHDR_data);
+        ImageSpaceTexture_ClearTexture(g_ImageSpaceEffectHDR_data);
     g_ImageSpaceEffectHDR_flag = 0;
 }
 
@@ -534,6 +534,6 @@ void ImageSpaceEffectHDR::Shutdown() {
 void ImageSpaceEffectHDR::ClearAdaptedLight() {
     SKD_FN(14153d830);
     if (g_ImageSpaceEffectHDR_int >= 0)
-        sub_1415550d0(g_ImageSpaceEffectHDR_data);
+        ImageSpaceTexture_ClearTexture(g_ImageSpaceEffectHDR_data);
     (*(unsigned char*)&g_ImageSpaceEffectHDR_flag) = 0;  // clears the global flag after the optional call
 }

@@ -16,8 +16,8 @@ extern "C" void bhkCollisionBox_dtor_c92b0(void* a) throw(...);  // 1410c92b0
 extern "C" void crt_global_delete(void* block, int size) throw(...);  // 141177a80
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
-extern "C" void sub_141047f70(bhkRefObject* self, NiAVObject* target, int id);
-extern "C" NiAVObject* sub_141048140(void* self, int id);
+extern "C" void bhkWorldObject_SetAVObject(bhkRefObject* self, NiAVObject* target, int id);  // 141047f70
+extern "C" NiAVObject* bhkWorldObject_GetAVObject(void* self, int id);  // 141048140
 extern "C" unsigned int hkColor_rgbFromChars(void* a, void* b, void* c, void* d);  // 140aa53f0
 extern "C" void EmptyFunction_824a0(void*, unsigned int);  // 1410824a0
 
@@ -62,7 +62,7 @@ void bhkCollisionBox::InitCharController(char* outFlags /* src: GUESS (low) */, 
     this->charController = (bhkCharacterController*)controller;
     if (controller) {
         // slot 0x80 of the controller's vtable resolves the target node
-        sub_141047f70(this, sub_141048140(((bhkCharacterController*)controller)->GetBodyImpl(), 0), 0);
+        bhkWorldObject_SetAVObject(this, bhkWorldObject_GetAVObject(((bhkCharacterController*)controller)->GetBodyImpl(), 0), 0);
     }
 }
 

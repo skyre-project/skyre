@@ -8,9 +8,9 @@ extern "C" void hkDataArray_CallVirtualSlot1(char* a);  // 140c5b0d0
 extern "C" void hkDataArray_getSize(char* a);  // 140c5b160
 extern "C" char* hkDataArray_at(char* a, char* b, char* c);  // 140c5b1a0
 extern "C" char* hkDataArray_Value_asArray(char* a, char* b);  // 140c5b050
-extern "C" void sub_140c5b120(char* a);
+extern "C" void hkDataArray_dtor(char* a);  // 140c5b120
 extern "C" char* hkDataArray_Value_asObject(char* a, char* b);  // 140c5b010
-extern "C" int sub_140c5ae30(char* a);
+extern "C" int hkDataObject_isNull(char* a);  // 140c5ae30
 extern "C" void hkRefPtr_Release(char* a);  // 140c5aa10
 
 extern "C" unsigned int sub_140c6fc70(unsigned int* value /* src: GUESS (low) */) {
@@ -18,7 +18,7 @@ extern "C" unsigned int sub_140c6fc70(unsigned int* value /* src: GUESS (low) */
     if ((((unsigned int (*)(char*))hkDataArray_CallVirtualSlot1)(self) & 0x10) != 0) {
         char* v3 = hkDataArray_Value_asArray(self, (char*)&self);
         unsigned int isNonEmptyArray = ((unsigned int (*)(char*))hkDataArray_getSize)(v3);
-        sub_140c5b120((char*)&self);
+        hkDataArray_dtor((char*)&self);
         return isNonEmptyArray;
     } else if ((((unsigned int (*)(char*))hkDataArray_CallVirtualSlot1)(self) & 0x20) != 0) {
         long long v13;
@@ -38,7 +38,7 @@ extern "C" unsigned int sub_140c6fc70(unsigned int* value /* src: GUESS (low) */
             isComplex = 1;
         }
     done:
-        sub_140c5b120((char*)&v13);
+        hkDataArray_dtor((char*)&v13);
         return isComplex;
     } else {
         unsigned int result;
@@ -61,7 +61,7 @@ extern "C" unsigned int sub_140c6fc70(unsigned int* value /* src: GUESS (low) */
         case 9u: {
             long long objectStorage;
             char* objectHandle = hkDataArray_Value_asObject(self, (char*)&objectStorage);
-            unsigned int isNonNull = !sub_140c5ae30(objectHandle);
+            unsigned int isNonNull = !hkDataObject_isNull(objectHandle);
             hkRefPtr_Release((char*)&objectStorage);
             result = isNonNull;
             break;

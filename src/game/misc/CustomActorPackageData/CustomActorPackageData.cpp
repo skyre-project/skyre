@@ -60,7 +60,7 @@ extern "C" void BGSPackageDataList_Copy(Struct_14044b5a0* self, long long* src) 
 extern "C" void* sub_14045adc0(void);  // 14045adc0
 extern "C" u64 BSTScatterTable_Lookup_5d070(char* self, u64* keyPtr);  // 14045d070
 extern "C" void ActorPackageData_dtor(void** a);  // 1406e0fe0
-extern "C" void sub_14044b580(void* p);
+extern "C" void BGSPackageDataList_dtor(void* p);  // 14044b580
 extern "C" char DAT_141935cc8[];
 extern "C" bool TESForm_IsCreated(char* self);  // 1401e6010
 extern "C" void BGSSaveGameBuffer_SaveString(BGSSaveGameBuffer* self, const char* text, unsigned flags);  // 140639b90
@@ -98,7 +98,7 @@ extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a
 struct DataList_1407b8810 {
     unsigned char bytes[0x18];
     DataList_1407b8810() { BGSPackageDataList_ctor(this); }
-    ~DataList_1407b8810() { sub_14044b580(this); }
+    ~DataList_1407b8810() { BGSPackageDataList_dtor(this); }
 };
 struct DataBase_1407b8810 {
     void* vfptr;                                  // 00
@@ -138,7 +138,7 @@ void CustomActorPackageData::Destruct() {
             (*(void (**)(void*, void*))(*(char**)released + 0x10))((void*)released, packageRef);
     }
     this->procedureExecState = nullptr;
-    sub_14044b580(&this->packageData[0]);
+    BGSPackageDataList_dtor(&this->packageData[0]);
     ActorPackageData_dtor((void**)this);
 }
 
@@ -288,7 +288,7 @@ CustomActorPackageData* CustomActorPackageData::DeletingDtor(unsigned int freeFl
             handle->Destroy(held);
     }
     this->procedureExecState = 0;
-    sub_14044b580(&self->packageData[0]);
+    BGSPackageDataList_dtor(&self->packageData[0]);
     ActorPackageData_dtor((void**)self);
     if (freeFlag & 1)
         operator_delete_sized(self, 0x28);

@@ -452,7 +452,7 @@ struct Entry {
 }
 using ni_math::Point3;
 struct NearbyActor;
-extern "C" bool sub_14018ff80(void* handle, void* actor);
+extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_8ff80(void* handle, void* actor);  // 14018ff80
 extern "C" void CombatUtilities_CalculateAnticipatedLocation(TESObjectREFR* actor, float time, void* position);  // 140869020
 #define SLOTS8(n) virtual void vf##n##0(); virtual void vf##n##1(); virtual void vf##n##2(); virtual void vf##n##3(); \
                   virtual void vf##n##4(); virtual void vf##n##5(); virtual void vf##n##6(); virtual void vf##n##7();
@@ -1478,7 +1478,7 @@ int CombatManager::FindLocalActorsInRadius(void* place__p, float radius, float l
         const unsigned handle = entry->actor;
         const unsigned long long groups = entry->groups;
         NearbyActor* actor = nullptr;
-        sub_14018ff80((void*)&handle, &actor);
+        BSPointerHandleManagerInterface_GetSmartPointer_8ff80((void*)&handle, &actor);
         if (!actor) {
             entry = self->actors->Erase(entry);
             continue;
@@ -1847,7 +1847,7 @@ long long CombatManager::SaveGame(BGSSaveGameBuffer* saveBuf /* src: GUESS (medi
     unsigned key = 0;  // src: GUESS (medium)
     if (cur) key = *(unsigned*)cur;
     TESObjectREFR* out = 0;  // src: GUESS (medium)
-    ((bool (*)(unsigned* handle, char** out))sub_14018ff80)(&key, (char**)&out);
+    ((bool (*)(unsigned* handle, char** out))BSPointerHandleManagerInterface_GetSmartPointer_8ff80)(&key, (char**)&out);
     BGSSaveGameBuffer_SaveFormID_39b00(saveBuf, out, 0);
     if (out && ((_InterlockedExchangeAdd((volatile long*)&out->_refCount, -1) - 1) & 0x3FF) == 0)
       (*(void(__fastcall**)(void*))(*(long long*)&static_cast<BSHandleRefObject&>(*out) + 8))(&static_cast<BSHandleRefObject&>(*out));

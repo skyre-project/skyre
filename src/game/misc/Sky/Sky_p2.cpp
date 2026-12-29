@@ -271,7 +271,7 @@ extern "C" int BSFixedString_length(char* const* self);  // 140eb1380
 extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned reserve);  // 14010d710
 extern "C" void* BSString_Append_497e0(void* self, const char* s);  // 1401497e0
 extern "C" unsigned long long BSShaderManager_GetTexture(char* sourceName, char flags, void** outHandle, char useAltDefault);  // 1414ec0a0
-extern "C" void sub_14041a070(char* obj, unsigned slot, void* tex);
+extern "C" void BSSkyShaderProperty_SetTexture(char* obj, unsigned slot, void* tex);  // 14041a070
 extern "C" void NiAVObject_Update(NiAVObject* self, void* arg);  // 140ee0930
 namespace {
 // 16-byte BSString local: {char* data, ...}; its destructor frees the buffer through the heap manager.
@@ -354,8 +354,8 @@ __forceinline char* srcPtr(char* arr /* src: GUESS (low) */, unsigned idx /* src
 extern "C" char DAT_14331d6f0[];
 extern "C" char DAT_14331d6f4[];
 extern "C" char DAT_14331d6f8[];
-extern "C" BGSLightingTemplate* sub_140419c80(Sky* self);
-extern "C" BGSLightingTemplate* sub_140419b30(Sky* self);
+extern "C" BGSLightingTemplate* Sky_GetPreviousRoomLightingTemplate(Sky* self);  // 140419c80
+extern "C" BGSLightingTemplate* Sky_GetCurrentRoomLightingTemplate(Sky* self);  // 140419b30
 // GetLightingColors
 namespace {
 struct Color3 {
@@ -781,7 +781,7 @@ void Sky::HandleClimateChange() {
                 load_entry(nameStr, entry, (void**)&texture);
                 haveTexture = texture;
                 if (texture)
-                    sub_14041a070(texTarget, 0, texture);
+                    BSSkyShaderProperty_SetTexture(texTarget, 0, texture);
                 release_ref(texture);
             }
             Struct_140414fe0_flagNode* flagNode = (Struct_140414fe0_flagNode*)this->sun->sunBaseNode;  // src: GUESS (low)
@@ -800,7 +800,7 @@ void Sky::HandleClimateChange() {
                 load_entry(nameStr, entry, (void**)&texture);
                 haveTexture = texture;
                 if (texture)
-                    sub_14041a070(texTarget, 0, texture);
+                    BSSkyShaderProperty_SetTexture(texTarget, 0, texture);
                 release_ref(texture);
             }
             Struct_140414fe0_flagNode* flagNode = (Struct_140414fe0_flagNode*)this->sun->sunGlareNode;  // src: GUESS (low)
@@ -1021,8 +1021,8 @@ void Sky::UpdateColorsFromTemplate() {
         const float zb = *(float*)g_TESObjectLIGH_GenDynamic_float;  // src: GUESS (low)
         Color3 a0 = {zr, zg, zb}, a1 = {zr, zg, zb}, a2 = {zr, zg, zb}, a3 = {zr, zg, zb};  // src: GUESS (low)
         Color3 b0 = {zr, zg, zb}, b1 = {zr, zg, zb}, b2 = {zr, zg, zb}, b3 = {zr, zg, zb};  // src: GUESS (low)
-        this->GetColorsFromTemplate(sub_140419c80(this), (clib::BSTArray<void>*)&a0, &a1, &a2, (Struct_140416ca0*)&a3);
-        this->GetColorsFromTemplate(sub_140419b30(this), (clib::BSTArray<void>*)&b0, &b1, &b2, (Struct_140416ca0*)&b3);
+        this->GetColorsFromTemplate(Sky_GetPreviousRoomLightingTemplate(this), (clib::BSTArray<void>*)&a0, &a1, &a2, (Struct_140416ca0*)&a3);
+        this->GetColorsFromTemplate(Sky_GetCurrentRoomLightingTemplate(this), (clib::BSTArray<void>*)&b0, &b1, &b2, (Struct_140416ca0*)&b3);
 
         float t = this->lightingTransition;  // src: GUESS (medium)
         Color3 c;  // src: GUESS (low)
@@ -1049,7 +1049,7 @@ void Sky::UpdateColorsFromTemplate() {
         c.b = (b3.b - a3.b) * t + a3.b;
         *(Color3*)((Struct_140415d50_this*)this)->unk138 = c;
     } else {
-        this->GetColorsFromTemplate(sub_140419b30(this), (clib::BSTArray<void>*)out0, &this->skyColor[3], &this->skyColor[1], (Struct_140416ca0*)&this->skyColor[12]);
+        this->GetColorsFromTemplate(Sky_GetCurrentRoomLightingTemplate(this), (clib::BSTArray<void>*)out0, &this->skyColor[3], &this->skyColor[1], (Struct_140416ca0*)&this->skyColor[12]);
     }
     *(Color3*)&this->skyColor[9].red = *out0;
 }
@@ -1068,9 +1068,9 @@ void Sky::UpdateFogFromTemplate() {
         float clampFrom = 0.0f;  // src: GUESS (low)
         float clampTo = 0.0f;  // src: GUESS (low)
         // first source: weather-side params, second: climate-side; lerp between them
-        BGSLightingTemplate* srcA = sub_140419c80(this);  // src: GUESS (low)
+        BGSLightingTemplate* srcA = Sky_GetPreviousRoomLightingTemplate(this);  // src: GUESS (low)
         this->GetFogValuesFromTemplate(srcA, &nearFrom, &farFrom, &powerFrom, &clampFrom);
-        BGSLightingTemplate* srcB = sub_140419b30(this);  // src: GUESS (low)
+        BGSLightingTemplate* srcB = Sky_GetCurrentRoomLightingTemplate(this);  // src: GUESS (low)
         this->GetFogValuesFromTemplate(srcB, &nearTo, &farTo, &powerTo, &clampTo);
         float farDelta = farTo - farFrom;  // src: GUESS (low)
         this->fogNear = (float)((float)(nearTo - nearFrom) * this->lightingTransition) + nearFrom;
@@ -1081,8 +1081,8 @@ void Sky::UpdateFogFromTemplate() {
         this->fogClamp = clampValue;
     } else {
         // no lerp: take the first non-null source, clamp fog distances to a limit
-        long long climateSrc = (long long)sub_140419b30(this);  // src: GUESS (low)
-        long long fogSrc = (long long)sub_140419c80(this);  // src: GUESS (low)
+        long long climateSrc = (long long)Sky_GetCurrentRoomLightingTemplate(this);  // src: GUESS (low)
+        long long fogSrc = (long long)Sky_GetPreviousRoomLightingTemplate(this);  // src: GUESS (low)
         if (climateSrc)
             fogSrc = climateSrc;
         float farLimit = BGSLightingTemplate_GetFogFar((char*)fogSrc);  // src: GUESS (low)
@@ -1110,10 +1110,10 @@ void Sky::UpdateLightFadeFromTemplate() {
     float endY;  // src: GUESS (low)
     float lerpY;  // src: GUESS (low)
     if (this->lightingTransition <= 0.0f) {
-        if (sub_140419b30(this)) {
-            BGSLightingTemplate* actorA = sub_140419b30(this);  // src: GUESS (low)
+        if (Sky_GetCurrentRoomLightingTemplate(this)) {
+            BGSLightingTemplate* actorA = Sky_GetCurrentRoomLightingTemplate(this);  // src: GUESS (low)
             blendX = BGSLightingTemplate_GetLightFadeStart((char*)actorA);
-            BGSLightingTemplate* actorB = sub_140419b30(this);  // src: GUESS (low)
+            BGSLightingTemplate* actorB = Sky_GetCurrentRoomLightingTemplate(this);  // src: GUESS (low)
             blendY = BGSLightingTemplate_GetLightFadeEnd((char*)actorB);
         } else {
             TESObjectCELL* interior = g_tes->interiorCell;  // src: GUESS (medium)
@@ -1133,10 +1133,10 @@ void Sky::UpdateLightFadeFromTemplate() {
         }
         BSShaderManager_fLightLODEndSquared = blendY * blendY;
     } else {
-        if (sub_140419c80(this)) {
-            BGSLightingTemplate* actorC = sub_140419c80(this);  // src: GUESS (low)
+        if (Sky_GetPreviousRoomLightingTemplate(this)) {
+            BGSLightingTemplate* actorC = Sky_GetPreviousRoomLightingTemplate(this);  // src: GUESS (low)
             startX = BGSLightingTemplate_GetLightFadeStart((char*)actorC);
-            BGSLightingTemplate* actorD = sub_140419c80(this);  // src: GUESS (low)
+            BGSLightingTemplate* actorD = Sky_GetPreviousRoomLightingTemplate(this);  // src: GUESS (low)
             startY = BGSLightingTemplate_GetLightFadeEnd((char*)actorD);
         } else {
             TESObjectCELL* interiorB = g_tes->interiorCell;  // src: GUESS (medium)
@@ -1154,10 +1154,10 @@ void Sky::UpdateLightFadeFromTemplate() {
                 }
             }
         }
-        if (sub_140419b30(this)) {
-            BGSLightingTemplate* actorE = sub_140419b30(this);  // src: GUESS (low)
+        if (Sky_GetCurrentRoomLightingTemplate(this)) {
+            BGSLightingTemplate* actorE = Sky_GetCurrentRoomLightingTemplate(this);  // src: GUESS (low)
             endX = BGSLightingTemplate_GetLightFadeStart((char*)actorE);
-            BGSLightingTemplate* actorF = sub_140419b30(this);  // src: GUESS (low)
+            BGSLightingTemplate* actorF = Sky_GetCurrentRoomLightingTemplate(this);  // src: GUESS (low)
             endY = BGSLightingTemplate_GetLightFadeEnd((char*)actorF);
         } else {
             TESObjectCELL* interiorC = g_tes->interiorCell;  // src: GUESS (medium)
@@ -1388,7 +1388,7 @@ void Sky::ReloadAllTextures() {
                 load_entry_1404173f0(s, e, (void**)&out1);
                 got = out1;
                 if (out1)
-                    sub_14041a070(geom, 0, out1);
+                    BSSkyShaderProperty_SetTexture(geom, 0, out1);
             } else {
                 assign_tex(geom, g_pNiSourceTexture_9);
             }
@@ -1402,7 +1402,7 @@ void Sky::ReloadAllTextures() {
                 load_entry_1404173f0(s, e, (void**)&out2);
                 got = out2;
                 if (out2)
-                    sub_14041a070(geom, 0, out2);
+                    BSSkyShaderProperty_SetTexture(geom, 0, out2);
                 release_ref_1404173f0(out2);
             } else {
                 assign_tex(geom, g_pNiSourceTexture_9);

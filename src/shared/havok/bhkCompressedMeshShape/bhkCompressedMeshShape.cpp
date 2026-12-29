@@ -221,7 +221,7 @@ struct bhkCompressedMeshShapeObj {
 // sub_1410a9d30: lazily allocates/attaches a 0x30-byte record at owner[3] under a TLS tag scope; reports whether it was null in *wasNull.
 typedef unsigned long long u64;
 extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
-extern "C" void sub_141082fb0(u64* self /* src: GUESS (low) */, void* obj /* src: GUESS (low) */);
+extern "C" void bhkShape_GetCinfo(u64* self /* src: GUESS (low) */, void* obj /* src: GUESS (low) */);  // 141082fb0
 extern "C" unsigned int DAT_14369a278;
 extern "C" char DAT_141829440[];
 namespace {
@@ -454,7 +454,7 @@ long long bhkCompressedMeshShape::CreateCinfo(bool* wasNull /* src: GUESS (high)
         }
         *(u64*)&owner->serializable = (u64)block;
         if (owner->referencedObject) {
-            sub_141082fb0((u64*)owner, block);
+            bhkShape_GetCinfo((u64*)owner, block);
             Struct_1410a9d30_source* source = (Struct_1410a9d30_source*)owner->referencedObject;  // src: GUESS (low)
             NiRefObject* oldRef = (NiRefObject*)block->unk08;  // src: GUESS (low)
             volatile long* newRef = (volatile long*)owner->data;  // src: GUESS (low)

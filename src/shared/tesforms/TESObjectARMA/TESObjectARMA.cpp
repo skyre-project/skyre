@@ -241,7 +241,7 @@ extern "C" char desc_1420dc358[];
 extern "C" char desc_1420dbd30[];
 extern "C" void* RTDynamicCast_a97da(void* obj, long vfdelta, void* from, void* to, int isRef);  // 1415a97da
 extern "C" void BGSBipedObjectForm_InitComponent(void* a, void* b);  // 1401d2100
-extern "C" void sub_1401ef7a0(void* a, TESForm* b);
+extern "C" void TESRaceForm_InitComponent(void* a, TESForm* b);  // 1401ef7a0
 extern "C" void TESModelTextureSwap_InitItem(void* a, void* b);  // 1401ed110
 extern "C" TESFile* TESForm_GetFile(TESForm* p, unsigned int idx);  // 1401e5ae0
 extern "C" void TESForm_AddCompileIndex(unsigned int* out, void* x);  // 1401e6d00
@@ -593,7 +593,7 @@ void TESObjectARMA::InitItemImpl() {
         return;
     }
     BGSBipedObjectForm_InitComponent(((Struct_14027cad0_this*)this)->unk30, this);
-    sub_1401ef7a0(((Struct_14027cad0_this*)this)->unk20, this);
+    TESRaceForm_InitComponent(((Struct_14027cad0_this*)this)->unk20, this);
     unsigned long long idx = 0;  // src: GUESS (medium) loop index over additionalRaces
     int* formPair = (int*)&this->skinTextureSwapLists[0];  // src: GUESS (medium) walks the +0x140 id pairs
     char* slot = (char*)this->bipedModel1stPersons;  // src: GUESS (medium) biped model slot, stride 0x38

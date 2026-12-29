@@ -46,13 +46,13 @@ extern "C" void sub_140d4fb80(int* self);
 extern "C" void sub_140e06d70(char* a1);
 extern "C" void* GFxDrawingContext_Clear(char* a1);  // 140e06d90
 extern "C" void GFxDrawingContext_LineTo(char* self, float a2, float a3);  // 140e07070
-extern "C" void sub_140e070a0(char* self, float a2, float a3);
+extern "C" void GFxDrawingContext_MoveTo(char* self, float a2, float a3);  // 140e070a0
 extern "C" int GFxDrawingContext_SetFill(char* a1, int a2);  // 140e07370
 extern "C" void sub_140e07500(char* a1, bool a2);
 extern "C" __int64 Scaleform_Render_Text_LineBuffer_FindLineByTextPos(__int64* a1, __int64 a2, unsigned __int64 a3);  // 140e32e40
-extern "C" uint64_t sub_140e331c0(Struct_140e087c0* a1);
+extern "C" uint64_t GFxTextLineBuffer_Line_GetFormatData(Struct_140e087c0* a1);  // 140e331c0
 extern "C" int sub_140e33200(uintptr_t a1);
-extern "C" uint32_t sub_140e332c0(const Container* self);
+extern "C" uint32_t GFxTextLineBuffer_GetVScrollOffsetInTwips(const Container* self);  // 140e332c0
 extern "C" bool Scaleform_Render_Text_LineBuffer_IsLineVisible(void* a1, unsigned int a2, float a3);  // 140e33470
 extern "C" void GFxTextLineBuffer_GlyphIterator_UpdateDesc(char* s);  // 140e33f40
 extern "C" int sub_140e76fb0(uintptr_t a1);
@@ -178,7 +178,7 @@ LABEL_2:
 
         while (arr && (uint64_t)lineIdx < arr->unk08 && (int32_t)lineIdx >= 0 && curRem != 0) {
             Struct_140e087c0* line = (Struct_140e087c0*)((uintptr_t*)arr->unk00)[lineIdx];
-            uint32_t cval = sub_140e332c0((const Container*)lineContainer);
+            uint32_t cval = GFxTextLineBuffer_GetVScrollOffsetInTwips((const Container*)lineContainer);
             if (Scaleform_Render_Text_LineBuffer_IsLineVisible(lineContainer, lineIdx, -(float)cval)) {
                 uint32_t flags0 = line->unk00;
                 uint32_t off24 = line->unk08 & 0xFFFFFFu;
@@ -211,7 +211,7 @@ LABEL_2:
                 } else {
                     uint32_t count1 = isShort ? line->unk1C : line->unk04;
                     uintptr_t glyphs1 = (uintptr_t)line + (isShort ? 0x1E : 0x2A);
-                    uint64_t extra1 = sub_140e331c0(line);
+                    uint64_t extra1 = GFxTextLineBuffer_Line_GetFormatData(line);
 
                     xAccum = 0;
                     GlyphIter gi1;
@@ -279,7 +279,7 @@ LABEL_2:
                 uint8_t isShort2 = flags0 >> 31;
                 uint32_t count2 = isShort2 ? line->unk1C : line->unk04;
                 uintptr_t glyphs2 = (uintptr_t)line + (isShort2 ? 0x1E : 0x2A);
-                uint64_t extra2 = sub_140e331c0(line);
+                uint64_t extra2 = GFxTextLineBuffer_Line_GetFormatData(line);
 
                 GlyphIter gi2;
                 gi2.f30 = 0xFFFFFFFFFFFFFFFFULL;
@@ -401,7 +401,7 @@ LABEL_2:
                                 curColor = col;
                                 GFxDrawingContext_SetFill(canvas, col);
                             }
-                            sub_140e070a0(canvas, prevX1, prevY1);
+                            GFxDrawingContext_MoveTo(canvas, prevX1, prevY1);
                             GFxDrawingContext_LineTo(canvas, px2, prevY1);
                             GFxDrawingContext_LineTo(canvas, px2, prevY2);
                             GFxDrawingContext_LineTo(canvas, prevX1, prevY2);
@@ -461,7 +461,7 @@ LABEL_2:
                         curColor = col;
                         GFxDrawingContext_SetFill(canvas, col);
                     }
-                    sub_140e070a0(canvas, boxX1, boxY1);
+                    GFxDrawingContext_MoveTo(canvas, boxX1, boxY1);
                     GFxDrawingContext_LineTo(canvas, boxX2, boxY1);
                     GFxDrawingContext_LineTo(canvas, boxX2, boxY2);
                     GFxDrawingContext_LineTo(canvas, boxX1, boxY2);

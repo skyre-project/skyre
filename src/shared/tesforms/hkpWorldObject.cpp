@@ -46,7 +46,7 @@ struct Struct_140526820_worldBase {
 static_assert(sizeof(Struct_140526820_worldBase) == 0x438, "Struct_140526820_worldBase layout");
 }
 extern "C" void sub_140b4b0c0(void* self);
-extern "C" unsigned char* sub_140b4b240(hkpEntity* self, void* v);
+extern "C" unsigned char* hkpEntity_isActive(hkpEntity* self, void* v);  // 140b4b240
 extern "C" unsigned int DAT_143204030;
 extern "C" float DAT_14320400c;
 extern "C" char DAT_143204010[];
@@ -82,7 +82,7 @@ bool hkpWorldObject::UpdateWaterActivation(float threshold /* src: GUESS (medium
     float distSq = _mm_cvtss_f32(_mm_shuffle_ps(sq, sq, 0xAA))  // src: GUESS (medium)
                    + (_mm_cvtss_f32(_mm_shuffle_ps(sq, sq, 0x55)) + _mm_cvtss_f32(sq));
     if (g_BGSWaterCollisionManager_Update_float < distSq) {
-        if (node->unk22 && *sub_140b4b240((hkpEntity*)this, &distSq)) {
+        if (node->unk22 && *hkpEntity_isActive((hkpEntity*)this, &distSq)) {
             Struct_140526820_worldBase* worldBase = (Struct_140526820_worldBase*)this->world;  // src: GUESS (medium)
             if (worldBase) {
                 // Notify the world's listener before and after the state change.

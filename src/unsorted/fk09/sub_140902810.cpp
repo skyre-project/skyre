@@ -63,7 +63,7 @@ struct Entry {
 
 extern "C" TESForm* ExtraDataList_GetOwner(void* self);  // 140164570
 extern "C" unsigned int ExtraDataList_GetCount_648f0(BaseExtraList* self);  // 1401648f0
-extern "C" bool sub_14018ff80(unsigned* handle, char** out);
+extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_8ff80(unsigned* handle, char** out);  // 14018ff80
 extern "C" void TESDataHandler_CreateBarterContainer(TESDataHandler* mgr, char* ref);  // 1401c22f0
 extern "C" long long* ExtraDataList_dtor_c6f30(long long* list, unsigned flag) noexcept;  // 1401c6f30
 extern "C" void InventoryEntryData_dtor(void* self);  // 140228110
@@ -155,7 +155,7 @@ extern "C" void sub_140902810(BarterMenu* a1) {
     FilterCtx ctx;
     unsigned int hTmp = BarterMenu_hVendorRef;
     Opaque_140902810_pRef* pRef = (Opaque_140902810_pRef*)&ctx.ref.p;
-    sub_14018ff80(&hTmp, (char**)pRef);
+    BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&hTmp, (char**)pRef);
     ctx.flag0 = 0;
 
     char* g1 = g_pPlayer + 0xB8;
@@ -292,7 +292,7 @@ extern "C" void sub_140902810(BarterMenu* a1) {
     ItemList_RemoveItemsByFilter((char*)self->itemList, &a1);
 
     RefHolder ref2;
-    sub_14018ff80(&BarterMenu_hVendorRef, &ref2.p);
+    BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&BarterMenu_hVendorRef, &ref2.p);
     TESDataHandler_CreateBarterContainer(g_pTESDataHandler, ref2.p);
     ctx.flag0 = 1;
     ItemList_AddItemsOfContainer((char*)self->itemList, ((char*)g_pTESDataHandler->merchantInventory), &ctx.ref.p);

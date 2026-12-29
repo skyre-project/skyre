@@ -293,7 +293,7 @@ struct NodeWrapper {
 
 }
 extern "C" char DAT_1418d5730[];
-extern "C" void sub_14044b580(void* p);
+extern "C" void BGSPackageDataList_dtor(void* p);  // 14044b580
 struct Opaque_14049f2b0_arg;
 // Opaque_14044cfe0_owner: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14044cfe0_owner;
@@ -709,7 +709,7 @@ TESCustomPackageData* TESCustomPackageData::DeletingDtor(unsigned int deleteFlag
         BSTArray_dtor_9fd40(((Struct_14049fec0_nameMap*)nameMap)->unk08);
         operator_delete_sized(nameMap, 0x20);
     }
-    sub_14044b580(&this->data);  // destroy data member (BGSPackageDataList)
+    BGSPackageDataList_dtor(&this->data);  // destroy data member (BGSPackageDataList)
     (*(void**)this) = TESPackageData_vftable;  // vtable: base class
     if ((deleteFlags & 1) != 0)
         operator_delete_sized(this, 0x40);

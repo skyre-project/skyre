@@ -63,7 +63,7 @@ struct Opaque_14086afe0_params;
 #pragma comment(linker, "/alternatename:sub_1406797a0_ret=Actor_GetLevel")
 extern "C" unsigned char CombatUtilities_IsActorUsingUnarmed(Actor* self);  // 140868da0
 extern "C" float CombatUtilities_CalculateItemMaxRange(Actor* a1, TESBoundObject* a2, Opaque_14086afe0_params* a3);
-extern "C" float sub_1408669a0(Actor* p1, Actor* p2);
+extern "C" float CombatUtilities_GetAttackerTargetExtents(Actor* p1, Actor* p2);  // 1408669a0
 namespace {
 // Struct_140836f60_inventory: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140836f60_inventory {
@@ -248,7 +248,7 @@ float CombatMagicCasterArmor::CalculatePhysicalAttackRange(Actor* self, Actor* o
     if (weapon || CombatUtilities_IsActorUsingUnarmed(self)) {
         float partial = CombatUtilities_CalculateItemMaxRange(self, (TESBoundObject*)weapon, 0);  // src: GUESS (medium)
         if (partial > 0.0f) {
-            total = ::sub_1408669a0(self, other);
+            total = ::CombatUtilities_GetAttackerTargetExtents(self, other);
         }
         return partial + total;
     }

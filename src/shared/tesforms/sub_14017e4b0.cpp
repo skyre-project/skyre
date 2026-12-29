@@ -4,7 +4,7 @@
 #include <stdint.h>
 #include "global_names.h"  // global names
 
-extern "C" void* sub_14017bdc0(void* dst, void* src);
+extern "C" void* NiPointer_BSHandleRefObject_assign(void* dst, void* src);  // 14017bdc0
 extern "C" void BSReadWriteLock_LockForWrite(void* lock);  // 140ce32d0
 extern "C" void BSReadWriteLock_UnlockForWrite(void* lock);  // 140ce3520
 
@@ -63,7 +63,7 @@ extern "C" uint32_t* sub_14017e4b0(uint32_t* outHandle /* src: GUESS (medium) */
                     uint32_t newFlags = ((oldFlags + 0x100000u) & 0x3F00000u) | (oldFlags & 0xFC0FFFFFu) | 0x4000000u;
                     table[head].flags = newFlags;
                     *outHandle = (newFlags & 0x3F00000u) | g_BSPointerHandleManager_GetHandle_int;
-                    sub_14017bdc0(&table[head].ptr, (long long*)((uintptr_t)ref + 0x20));
+                    NiPointer_BSHandleRefObject_assign(&table[head].ptr, (long long*)((uintptr_t)ref + 0x20));
                     uint32_t idx = g_BSPointerHandleManager_GetHandle_int;
                     ref->_refCount &= 0x3FFu;
                     ref->_refCount |= (idx << 11) | 0x400u;

@@ -26,7 +26,7 @@ extern "C" char DAT_141a8ed38[];
 extern "C" int DAT_143338998;
 extern "C" void** bhkConstraint_dtor_91830(bhkConstraint* self) throw(...);  // 141091830
 extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
-extern "C" void sub_141092320(bhkRefObject* self, void* p);
+extern "C" void bhkConstraint_GetCinfo(bhkRefObject* self, void* p);  // 141092320
 extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" char DAT_141a8ed08[];
@@ -52,8 +52,8 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 extern "C" int DAT_143337a68;
 extern "C" char DAT_141864f78[];
 struct MemoryManager;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
-extern "C" bhkRefObject* bhkRefObject_ctor(bhkRefObject* self);
+extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
+extern "C" bhkRefObject* bhkRefObject_ctor(bhkRefObject* self);  // 141082510
 // 141082510
 namespace {
 struct TagScope_1410b7a80 {
@@ -107,7 +107,7 @@ uint64_t bhkHingeLimitsConstraint::GetOrCreateCInfo(bool* outIsNull /* src: GUES
             char* base = (char*)cinfo;  // src: GUESS (low)
             if ((char*)((Struct_1410b7c50_cinfo*)cinfo)->unk08 == nullptr)
                 base = nullptr;
-            sub_141092320(this, base);
+            bhkConstraint_GetCinfo(this, base);
         }
     }
     return (uint64_t)this->serializable;

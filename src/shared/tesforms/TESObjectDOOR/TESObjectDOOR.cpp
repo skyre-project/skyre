@@ -183,7 +183,7 @@ extern "C" unsigned int BGSOpenCloseForm_GetOpenState(TESObjectREFR* a1);  // 14
 extern "C" char TESObjectDOOR_CanActorIgnoreLock_844d0(long long a1, Actor* a2, unsigned char a3, char a4);  // 1402844d0
 extern "C" void* TESObjectDOOR_FindRandomTeleportTarget(char* a1, char* a2, char* a3);  // 140284d90
 extern "C" void TESObjectDOOR_LinkRandomTeleportDoors(TESObjectREFR* a1, TESObjectREFR* a2);  // 140285080
-extern "C" bool sub_140285a30(Actor* self);
+extern "C" bool Actor_IsOnHorse(Actor* self);  // 140285a30
 extern "C" void TESObjectREFR_SetLocationOnReference(TESObjectREFR* self, const float* pos);  // 1402f0ef0
 extern "C" void TESObjectREFR_ActivateRef(char* a1, char* a2, int a3, int a4, int a5, char a6);  // 1402f11b0
 extern "C" void* TESObjectREFR_GetTeleport(char* a);  // 140301090
@@ -529,7 +529,7 @@ struct Opaque_1402846b0_biped;
 // Opaque_1402846b0_listA: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1402846b0_listA;
 typedef char* P;
-extern "C" void* sub_14020d030(void* self);
+extern "C" void* BGSLocalizedString_ctor(void* self);  // 14020d030
 extern "C" char* SkipIDTagPrefix(char** p);  // 14020d100
 extern "C" P TESObjectREFR_FindReferenceFor3D(P node);  // 1402eece0
 extern "C" char** BSFixedString_assign_b11e0(char** self, char** other);  // 140eb11e0
@@ -891,7 +891,7 @@ __forceinline bool IsHeldBack(Actor* actor, char* process, bool isTeleport) {
     char handle[8];
     refhandle::ReferencePointer forced;
     if (*AIProcess_GetOccupiedFurniture(process, handle) != 0 && (*(const unsigned*)&actor->actorState1 & kSitSleepState)) return true;
-    if (!sub_140285a30(actor) || !isTeleport) return false;
+    if (!Actor_IsOnHorse(actor) || !isTeleport) return false;
     if (!IsPlayer(actor)) return true;
     unsigned forcedHandle = g_pPlayer->forceActivateRef;
     BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&forcedHandle, (char**)&forced.object);
@@ -1569,7 +1569,7 @@ long long TESObjectDOOR::AutoDoorCallback(BSFadeNode* refHandle /* src: GUESS (l
         if (((TESBoundObject*)node->data.objectReference)->formType == 0x1d) {
             if (((node->formFlags) >> 0x17 & 1) == 0) {
                 if (!(char)node->TESObjectREFR::GetInaccessible()) {
-                    if (forceFlag && sub_140285a30(g_pPlayer)) {
+                    if (forceFlag && Actor_IsOnHorse(g_pPlayer)) {
                         SendHUDMessage_ShowHUDMessage((const char*)sNotAllowedToUseAutoDoorsWhileonHorse, 0, true);
                     } else {
                         PlayerCharacter* playerActor = g_pPlayer;  // src: GUESS (low)
@@ -1601,7 +1601,7 @@ long long TESObjectDOOR::AutoDoorCallback(BSFadeNode* refHandle /* src: GUESS (l
                                             useDefault = forceFlag;
                                         }
                                         Opaque_1402846b0_biped* biped = (Opaque_1402846b0_biped*)TESObjectREFR_GetTeleport((char*)node);  // src: GUESS (medium)
-                                        sub_14020d030(dispatchSlots);
+                                        BGSLocalizedString_ctor(dispatchSlots);
                                         if (useDefault) {
                                             if (biped) {
                                                 Opaque_1402846b0_listA* listA = (Opaque_1402846b0_listA*)ExtraDataList_GetTeleportName((char*)&node->extraList);  // src: GUESS (low)

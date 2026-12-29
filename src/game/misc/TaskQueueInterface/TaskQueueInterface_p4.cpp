@@ -355,7 +355,7 @@ extern "C" void BipedAnim_AttachBipedAmmo(char* mgr, char* form);  // 14021ad80
 extern "C" void BipedAnim_AttachBipedTorch(char* a1, char* a2, bool a3);  // 14021b110
 extern "C" void Actor_CreateBlood(char* actor, float a2, char* msg);  // 14069e1e0
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(unsigned* handle, char** out);  // 1402676c0
-extern "C" bool sub_14018ff80(unsigned* handle, char** out);
+extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_8ff80(unsigned* handle, char** out);  // 14018ff80
 extern "C" void Actor_CreateBloodOnWeapon(char* a1, float a2, char* a3, char* a4);  // 14069f4e0
 extern "C" void HitData_ctor_ef9e0(char* self);  // 1407ef9e0
 extern "C" void operator_delete_sized(void* p, unsigned long long size);  // 1415a743c
@@ -380,7 +380,7 @@ extern "C" void Actor_HitMe(char* self, char* hd);  // 1406ca640
 extern "C" char* TESObjectREFR_FindReferenceFor3D(char* node);  // 1402eece0
 extern "C" char* TESObjectCELL_GetbhkWorld(char* self);  // 1402be9b0
 extern "C" bool bhkWorld_Activate(char* target, unsigned char val, unsigned char flag, char force);  // 14104cd50
-extern "C" char sub_14104ca70(char* obj, unsigned char b, unsigned char force);
+extern "C" char bhkWorld_RemoveObjects(char* obj, unsigned char b, unsigned char force);  // 14104ca70
 extern "C" void BSThreadStagesManager_WaitOnThreadStage(long long a, int b);  // 140ec1dd0
 extern "C" void TESObjectREFR_AttachWeapon(char* ref, char* arg, bool flag);  // 1402ef830
 extern "C" char* AIProcess_GetCurrentWeapon(char* self, char which);  // 140720660
@@ -413,7 +413,7 @@ extern "C" void Actor_SetHeading_740b0(char* self, float a2);  // 1406740b0
 extern "C" void Actor_ForceUpdateCCPitchAndRollUsingNavmesh(char* a1);  // 1406776e0
 extern "C" bool bhkWorld_SetMotion(char* obj, int value, unsigned char b, char force, unsigned char extra);  // 14104cb90
 extern "C" void bhkUtilFunctions_SetLayer(char* p1, unsigned int p2);  // 141053280
-extern "C" void sub_14066cea0(char* a, int v);
+extern "C" void bhkWorldObject_SetCollisionFilter(char* a, int v);  // 14066cea0
 extern "C" void bhkUtilFunctions_SetLayerAndGroup(char* p1, unsigned int p2, unsigned int p3);  // 1410532a0
 extern "C" void bhkUtilFunctions_ScaleDynamicMass(char* p1, float p2);  // 141053300
 extern "C" long long Actor_SetHavokWeapon_c7e50(char* a1, bool a2, int a3);  // 1406c7e50
@@ -772,7 +772,7 @@ unsigned TaskQueueInterface::TaskUnpackFunc(ShaderReferenceEffect* a1) {
     case 0xa: {
         unsigned h = a1->_refCount;
         Struct_140669920_actor* actor = 0;
-        sub_14018ff80(&h, (char**)&actor);
+        BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&h, (char**)&actor);
         if (actor) {
             float f10 = a1->lifetime;
             float f20 = a1->age;
@@ -974,7 +974,7 @@ unsigned TaskQueueInterface::TaskUnpackFunc(ShaderReferenceEffect* a1) {
         if (!obj)
             break;
         bhkWorld_Activate(obj, 1, 1, 0);
-        sub_14104ca70(obj, 1, 0);
+        bhkWorld_RemoveObjects(obj, 1, 0);
         NiRelease(obj);
         break;
     }
@@ -1200,7 +1200,7 @@ unsigned TaskQueueInterface::TaskUnpackFunc(ShaderReferenceEffect* a1) {
         unsigned h = a1->_refCount;
         float f = a1->lifetime;
         char* actor = 0;
-        sub_14018ff80(&h, &actor);
+        BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&h, &actor);
         if (actor)
             ((void (*)(char*, float))(*(const Actor_vtbl**)actor)->SetSize)(actor, f);  // class: GUESS (confidence: medium) (read, not recorded)
         if (actor)
@@ -1232,7 +1232,7 @@ unsigned TaskQueueInterface::TaskUnpackFunc(ShaderReferenceEffect* a1) {
         unsigned cur = 0;
         if (x && y)
             cur = y->unk2C;
-        sub_14066cea0((char*)obj, ((cur ^ ((*(unsigned int*)&a1->lifetime))) & 0x7f) ^ cur);
+        bhkWorldObject_SetCollisionFilter((char*)obj, ((cur ^ ((*(unsigned int*)&a1->lifetime))) & 0x7f) ^ cur);
         NiRelease((char*)obj);
         break;
     }
@@ -1240,7 +1240,7 @@ unsigned TaskQueueInterface::TaskUnpackFunc(ShaderReferenceEffect* a1) {
         char* obj = (*(char**)&a1->_refCount);
         if (!obj)
             break;
-        sub_14066cea0(obj, (*(int*)&a1->lifetime));
+        bhkWorldObject_SetCollisionFilter(obj, (*(int*)&a1->lifetime));
         NiRelease(obj);
         break;
     }
@@ -1267,7 +1267,7 @@ unsigned TaskQueueInterface::TaskUnpackFunc(ShaderReferenceEffect* a1) {
             cur ^= (cur ^ lo) & 0x7f;
         if (hi)
             cur = (hi << 16) | (unsigned short)cur;
-        sub_14066cea0((char*)obj, cur);
+        bhkWorldObject_SetCollisionFilter((char*)obj, cur);
         NiRelease((char*)obj);
         break;
     }
@@ -1338,7 +1338,7 @@ unsigned TaskQueueInterface::TaskUnpackFunc(ShaderReferenceEffect* a1) {
         char* node = (*(char**)&a1->lifetime);
         if (node) {
             if (!((void* (*)(char*))VF(ref, SlotOf(TESObjectREFR, Get3D2)))(ref))  // class: GUESS (confidence: medium) (read, not recorded)
-                sub_14104ca70(node, 1, 0);
+                bhkWorld_RemoveObjects(node, 1, 0);
             NiRelease(node);
         }
         if (!ref)
@@ -1414,7 +1414,7 @@ unsigned TaskQueueInterface::TaskUnpackFunc(ShaderReferenceEffect* a1) {
         unsigned h = a1->_refCount;
         MagicItem* arg = (MagicItem*)(*(char**)&a1->lifetime);
         char* actor = 0;
-        sub_14018ff80(&h, &actor);
+        BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&h, &actor);
         if (actor)
             Actor_RemoveSpell(actor, arg);
         if (actor)
@@ -1425,7 +1425,7 @@ unsigned TaskQueueInterface::TaskUnpackFunc(ShaderReferenceEffect* a1) {
         unsigned h = a1->_refCount;
         SpellItem* key = (SpellItem*)(*(char**)&a1->lifetime);
         char* actor = 0;
-        sub_14018ff80(&h, &actor);
+        BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&h, &actor);
         if (actor) {
             unsigned inv = *(unsigned*)BSUntypedPointerHandle_16_10_hNull;
             MagicTarget_Dispel_d0ed0(actor + 0xa0, key, &inv, 0);
@@ -1728,7 +1728,7 @@ unsigned TaskQueueInterface::TaskUnpackFunc(ShaderReferenceEffect* a1) {
     case 0x5f: {
         unsigned h = a1->_refCount;
         char* actor = 0;
-        sub_14018ff80(&h, &actor);
+        BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&h, &actor);
         if (actor) {
             char* obj = (*(char**)&a1->lifetime);
             if (obj)
@@ -1756,10 +1756,10 @@ unsigned TaskQueueInterface::TaskUnpackFunc(ShaderReferenceEffect* a1) {
             unsigned b;
         } hs = {a1->_refCount, ((*(unsigned int*)&a1->lifetime))};
         char* actor = 0;
-        sub_14018ff80(&hs.a, &actor);
+        BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&hs.a, &actor);
         if (actor) {
             char* other = 0;
-            sub_14018ff80(&hs.b, &other);
+            BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&hs.b, &other);
             Actor_Disarm(actor, other);
             if (other)
                 HRelease(other);

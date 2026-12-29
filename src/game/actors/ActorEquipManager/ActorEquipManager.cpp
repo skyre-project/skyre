@@ -79,7 +79,7 @@ extern "C" char BGSEquipSlot_CheckForSlotConflict(BGSEquipSlot* self, void* x); 
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" void AIProcess_GetItemsInSlot(AIProcess* self, BGSEquipSlot* key, char* out);  // 1406eb000
 extern "C" void* TESObjectREFR_GetInventoryChanges(char* actor);  // 14022b2c0
-extern "C" BaseExtraList* sub_140228e10(InventoryEntryData* entry, char flag);
+extern "C" BaseExtraList* InventoryEntryData_GetWornExtra(InventoryEntryData* entry, char flag);  // 140228e10
 extern "C" void DisplacedItems_AddDisplacedItem(SavedEquipEntry* list, long long form, BaseExtraList* entry, long long a4);  // 1406dde60
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, void* functor, unsigned cap, unsigned elemSize);  // 140ce0a20
 extern "C" void BSScrapArrayAllocator_Deallocate(char* arr);  // 140ce11f0
@@ -185,7 +185,7 @@ extern "C" unsigned DAT_14369a278;
 extern "C" void* DAT_1420ac038;
 extern "C" void* DAT_1420ac080;
 extern "C" char str_141b58f80[];
-extern "C" bool sub_1402286c0(long long* ev, char key);
+extern "C" bool InventoryEntryData_HasExtra(long long* ev, char key);  // 1402286c0
 extern "C" void SendHUDMessage_ShowHUDMessage(void* obj, const char* name, bool flag);  // 140991a30
 extern "C" long long BGSEquipSlot_GetEitherHandSlot();  // 14038fa50
 extern "C" bool sub_1406de4c0(char* a1, Actor* a2, TESForm* v5, long long v22);
@@ -225,7 +225,7 @@ struct BGSEquipSlot;
 struct SpellItem;
 struct TESBoundObject;
 struct Self;
-extern "C" void Actor_EquipObject_de040(void* a, Actor* b, void* c, ActorEquipCache* d);
+extern "C" void Actor_EquipObject_de040(void* a, Actor* b, void* c, ActorEquipCache* d);  // 1406de040
 
 // sub_1406dc220  name: ActorEquipManager::EquipObject  // src: FO4_PDB (?EquipObject@ActorEquipManager@@QEAA_NPEAVActor@@AEBVBGSObjectInstance@@IIPEBVBGSEquipSlot@@_N3333@Z, matched within its source file (tools: small pool), confidence: medium: score 11.5, gap 4.1)
 // sub_1406dc220 -- find first usable list entry of c, build a request record and dispatch via sub_1406de920
@@ -349,7 +349,7 @@ void ActorEquipManager::EquipSummonedWeapon(Actor* actor /* src: GUESS (high) */
                 InventoryChanges* inv = (InventoryChanges*)TESObjectREFR_GetInventoryChanges((char*)actor);  // src: GUESS (medium) (actor inventory)
                 InventoryEntryData* entry = (InventoryEntryData*)inv->GetObjectInList(form, 1, 0);  // src: GUESS (medium) (inventory entry for form)
                 if (entry) {
-                    BaseExtraList* data = sub_140228e10(entry, 0);  // src: GUESS (low) (entry data)
+                    BaseExtraList* data = InventoryEntryData_GetWornExtra(entry, 0);  // src: GUESS (low) (entry data)
                     DisplacedItems_AddDisplacedItem(list, (long long)form, data, 0);
                 }
             }
@@ -409,8 +409,8 @@ void ActorEquipManager::UnequipItem(Actor* actor /* src: GUESS (low) */, Invento
         return;
 
     // Lookups keyed by the slot info: flag 1 and flag 0 variants (InventoryEntryData::GetWornExtra)
-    BaseExtraList* formWithFlag1 = sub_140228e10(slotInfo, 1);  // src: GUESS (low)
-    BaseExtraList* formWithFlag0 = sub_140228e10(slotInfo, 0);  // src: GUESS (low)
+    BaseExtraList* formWithFlag1 = InventoryEntryData_GetWornExtra(slotInfo, 1);  // src: GUESS (low)
+    BaseExtraList* formWithFlag0 = InventoryEntryData_GetWornExtra(slotInfo, 0);  // src: GUESS (low)
     unsigned int extraCount;  // src: GUESS (low)
     if (form->formType == 0x2A)
         extraCount = InventoryEntryData_GetCountDelta((char*)slotInfo);
@@ -570,8 +570,8 @@ void ActorEquipManager::ToggleEquipItem(Actor* eventSource /* src: GUESS (low) *
     SKD_FN(1406dd100);
     Struct_1406de5c0* manager /* src: GUESS (low) */ = (Struct_1406de5c0*)this;
     TESForm* form = (TESForm*)ev->unk00;  // src: GUESS (medium)
-    BaseExtraList* primaryItem = (BaseExtraList*)((long long (*)(long long* ev, char which))sub_140228e10)((long long*)ev, 1);  // src: GUESS (low)
-    BaseExtraList* secondaryItem = (BaseExtraList*)((long long (*)(long long* ev, char which))sub_140228e10)((long long*)ev, 0);  // src: GUESS (low) [retyped secondaryItem -> BaseExtraList: GUESS (confidence: low), read off the code]
+    BaseExtraList* primaryItem = (BaseExtraList*)((long long (*)(long long* ev, char which))InventoryEntryData_GetWornExtra)((long long*)ev, 1);  // src: GUESS (low)
+    BaseExtraList* secondaryItem = (BaseExtraList*)((long long (*)(long long* ev, char which))InventoryEntryData_GetWornExtra)((long long*)ev, 0);  // src: GUESS (low) [retyped secondaryItem -> BaseExtraList: GUESS (confidence: low), read off the code]
     int ammoCount;  // src: GUESS (low)
     if (form->formType == FormType::kAmmo)
         ammoCount = ((int (*)(long long* ev))InventoryEntryData_GetCountDelta)((long long*)ev);
@@ -579,7 +579,7 @@ void ActorEquipManager::ToggleEquipItem(Actor* eventSource /* src: GUESS (low) *
         ammoCount = 1;
 
     // Cancel key on the main menu object: route to the menu-cancel shortcut.
-    if (eventSource && ((long long)eventSource) == ((long long)TESObjectREFR_pPlayerRefr) && sub_1402286c0((long long*)ev, 0x3d)) {
+    if (eventSource && ((long long)eventSource) == ((long long)TESObjectREFR_pPlayerRefr) && InventoryEntryData_HasExtra((long long*)ev, 0x3d)) {
         if (primaryItem || secondaryItem)
             SendHUDMessage_ShowHUDMessage(sCantUnequipGeneric, str_141b58f80, true);
         else

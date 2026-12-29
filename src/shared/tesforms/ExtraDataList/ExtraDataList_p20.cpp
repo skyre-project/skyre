@@ -454,7 +454,7 @@ struct Struct_14016ddf0_node {
 static_assert(sizeof(Struct_14016ddf0_node) == 0x19, "Struct_14016ddf0_node layout");
 }
 extern "C" void ExtraDataList_RemoveExtraDataIfPresent(void* self);  // 14016df10
-extern "C" bool sub_1405ec750(DialogueItem* v);
+extern "C" bool DialogueItem_FirstResponse(DialogueItem* v);  // 1405ec750
 extern "C" void sub_140186f70(void* node, void* v);
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 namespace {
@@ -1782,7 +1782,7 @@ void ExtraDataList::SetExtraSayToTopicDialogueItem(DialogueItem* extraValue /* s
     if (extraValue == 0) {
         ExtraDataList_RemoveExtraDataIfPresent(self);
     } else {
-        sub_1405ec750(extraValue);
+        DialogueItem_FirstResponse(extraValue);
         Struct_14016ddf0_node* node = (Struct_14016ddf0_node*)((BSExtraData * (*)(void* self, unsigned long long type)) BaseExtraList_GetExtraByType)(self, 0x71);  // existing type 0x71 node, if any  // src: GUESS (medium)
         if (node != 0) {
             sub_140186f70(node, extraValue);

@@ -94,7 +94,7 @@ extern "C" void IMovementInterface_dtor_15fa0(void** interfaceVptr /* src: GUESS
 extern "C" void* IMovementSetSprinting_QClassType(void* self, void** src /* src: GUESS (low) */);  // 14079ad20
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned key);  // 1401e5860
 extern "C" unsigned* Actor_GetActorHandle(char* obj, unsigned* out);  // 140687400
-extern "C" bool sub_14018ff80(unsigned* handle, char** out);
+extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_8ff80(unsigned* handle, char** out);  // 14018ff80
 struct BSStringPool__Entry;
 extern "C" bool Actor_ComputeMovementType(Actor* a1, char* a2, char* a3);  // 1406ae380
 extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
@@ -236,7 +236,7 @@ extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a
 extern "C" char DAT_14324fdc8[];
 extern "C" int DAT_14324fdd0;
 extern "C" void dtor_14179de70(void);
-extern "C" void* BSFixedString_ctor_b0f90(void* out, const char* str);
+extern "C" void* BSFixedString_ctor_b0f90(void* out, const char* str);  // 140eb0f90
 
 // sub_1407a5a70  name: MovementHandlerAgentSprintActionTrigger::MovementHandlerAgentSprintActionTrigger  // src: FO4_PDB (MovementHandlerAgentSprintActionTrigger::MovementHandlerAgentSprintActionTrigger, exact hash of the masked bytes, unique on both sides)
 // sub_1407a5a70: MovementHandlerAgentSprintActionTrigger ctor (base ctor + vtables + field zeroing), returns this
@@ -332,7 +332,7 @@ void MovementHandlerAgentSprintActionTrigger::UpdateSmallDelta(void** targetRef 
     bool wantsSprint = self->unk25 != 0 || self->unk24 != 0;  // src: GUESS (medium)
 
     char* resolvedRef = nullptr;  // src: GUESS (medium)
-    sub_14018ff80((unsigned*)&self->unk14, &resolvedRef);
+    BSPointerHandleManagerInterface_GetSmartPointer_8ff80((unsigned*)&self->unk14, &resolvedRef);
     RefGuard g{resolvedRef};
     Actor* actorRef = (Actor*)resolvedRef;  // src: GUESS (medium)
 
@@ -471,7 +471,7 @@ void MovementHandlerAgentSprintActionTrigger::DoSprintAction(bool sprinting /* s
 
     RefGuard_1407a61e0 ref;  // src: GUESS (medium)
     ref.p = nullptr;
-    sub_14018ff80(&this->actor, &ref.p);
+    BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&this->actor, &ref.p);
     Opaque_1407a61e0_actor* actor = (Opaque_1407a61e0_actor*)ref.p;  // src: GUESS (medium)
     if (actor) {
         TESActionDataWrap data(2, (char*)actor, (void*)action);  // src: GUESS (medium)

@@ -138,7 +138,7 @@ extern "C" extern char* DAT_143230778;
 extern "C" void* MemoryManager_Allocate_0b9f0(unsigned long long size);  // 14010b9f0
 extern "C" void ExtraDataList_AddToPlayerCrimeList(char* list, void* item, float val);  // 140161c50
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(unsigned* handle, char** out);  // 14017ed00
-extern "C" bool sub_14018ff80(unsigned* handle, char** out);
+extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_8ff80(unsigned* handle, char** out);  // 14018ff80
 extern "C" unsigned* BSPointerHandleManagerInterface_GetHandle(unsigned* out, char* obj);  // 140240f50
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(unsigned* handle, char** out);  // 1402676c0
 extern "C" int* TESObjectREFR_GetHandle_6d8a0(int* out, char* obj);  // 14036d8a0
@@ -987,7 +987,7 @@ __forceinline void TellWitnesses(Actor* victim, Actor* attacker, CrimeRecord* cr
     for (unsigned int i = 0; i < found.size; ++i) {
         unsigned int handle = found.data[i];
         RefPtr pointer;
-        sub_14018ff80(&handle, &pointer.p);
+        BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&handle, &pointer.p);
         Actor* const witness = (Actor*)pointer.p;
         if (!witness || witness == victim || !IsNoticedBy(witness, attacker))
             continue;

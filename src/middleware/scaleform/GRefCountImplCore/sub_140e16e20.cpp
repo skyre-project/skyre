@@ -82,7 +82,7 @@ extern "C" long long GFxPathPacker_CurveToAbs(void* path, int x, int y, int ax, 
 extern "C" void sub_140e291b0(char* path, int x, int y);
 extern "C" void GFxPathPacker_Pack(void* path, void* a, void* b);  // 140e29220
 extern "C" void sub_140e2b4b0(void* path);
-extern "C" void sub_140e2b620(void* path, unsigned int x, unsigned int y, int flags);
+extern "C" void GFxPathPacker_SetMoveTo(void* path, unsigned int x, unsigned int y, int flags);  // 140e2b620
 
 namespace {
 __forceinline int Scale(int v, int unitsPerEm) { return (v << 10) / unitsPerEm; }
@@ -127,7 +127,7 @@ extern "C" char* sub_140e16e20(Struct_140e16e20_font* font /* src: GUESS (medium
         int y = reader.y;
         int x = reader.x;
         path.unk00 = 1;
-        sub_140e2b620(&path, Scale(x, unitsPerEm), Scale(y, unitsPerEm), 0);
+        GFxPathPacker_SetMoveTo(&path, Scale(x, unitsPerEm), Scale(y, unitsPerEm), 0);
 
         unsigned int edges = reader.edgeCount;
         if (edges != 0) {

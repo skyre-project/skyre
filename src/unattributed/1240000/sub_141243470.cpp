@@ -47,7 +47,7 @@ static_assert(sizeof(Struct_141243470_start) == 0x28, "Struct_141243470_start la
 }
 
 extern "C" unsigned char NodeAndTangentFunctor_WaterNodeAndTangentModifyFunctor_call(void* a1, void* a2, int a3, void* a4, void* a5);  // 1412438f0
-extern "C" float sub_141244080(void* a1);
+extern "C" float AngleSinCosArc_GetAngleLength(void* a1);  // 141244080
 extern "C" __m128 sincosf_a8050(float x);  // 1415a8050
 extern "C" long long BSPathSmootherRayCast_SimpleCheckArcAgainstNavMesh(long long a1, long long a2, long long a3, long long a4);  // 14120b960
 extern "C" __m128 DAT_141b5c730;  // sign mask
@@ -82,7 +82,7 @@ extern "C" bool sub_141243470(Struct_141243470_ctx* ctx /* src: GUESS (low) */, 
     unsigned char resolved = 1;  // src: GUESS (high)
     Struct_141243470_start* start = startRec;  // src: GUESS (medium)
     NodeAndTangentFunctor_WaterNodeAndTangentModifyFunctor_call(ctx, arc, arc->unk10, mesh, startRec);
-    float arcLen = sub_141244080(arc);  // src: GUESS (medium)
+    float arcLen = AngleSinCosArc_GetAngleLength(arc);  // src: GUESS (medium)
     if (arcLen > maxStep) {
         int flag = arc->unk10;  // src: GUESS (medium)
         unsigned stepCount = (unsigned)(long long)(arcLen / maxStep);  // src: GUESS (medium)

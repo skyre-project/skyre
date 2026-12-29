@@ -51,7 +51,7 @@ static_assert(sizeof(Struct_140a014e0_record) == 0x18, "Struct_140a014e0_record 
 
 // Opaque_140a01410_src: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140a01410_src;
-extern "C" bool sub_14018ff80(unsigned* handle /* src: GUESS (low) */, char** out /* src: GUESS (low) */);
+extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_8ff80(unsigned* handle /* src: GUESS (low) */, char** out /* src: GUESS (low) */);  // 14018ff80
 extern "C" void Actor_InitPackageLocations_867d0(char* a /* src: GUESS (low) */, char* b /* src: GUESS (low) */);  // 1406867d0
 extern "C" void* BSScript_GetNoneVariable(void);  // 1409f1e30
 extern "C" void BSScript_Variable_Assign(unsigned long long* dst /* src: GUESS (low) */, unsigned long long* src /* src: GUESS (low) */);  // 141491b00
@@ -94,7 +94,7 @@ unsigned long long* SkyrimScript___A0x0d8d4b7e__MoveToPackLocFunctor::GetReferen
     SKD_FN(140a01410);
     char* refPtr = 0;  // src: GUESS (medium)
     // Resolve the handle at +0x10 to a smart pointer; released by guard on exit.
-    sub_14018ff80(&this->actorToMoveHandle, &refPtr);
+    BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&this->actorToMoveHandle, &refPtr);
     RefRelease guard = {refPtr};  // src: GUESS (medium)
     if (refPtr || !*(unsigned long long*)0xF8) {
         Actor_InitPackageLocations_867d0(refPtr, 0);

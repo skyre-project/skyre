@@ -52,7 +52,7 @@ struct RectF {
 };
 }  // namespace
 
-extern "C" unsigned int sub_140e332c0(const void* self);
+extern "C" unsigned int GFxTextLineBuffer_GetVScrollOffsetInTwips(const void* self);  // 140e332c0
 extern "C" long long GFxTextDocView_GetViewRect(void* a1);  // 140e4df10
 extern "C" bool sub_140e50e80(BSTask* a1, unsigned long long a2, void* a3, void* a4, void* a5, bool a6, void* a7);
 
@@ -61,7 +61,7 @@ extern "C" bool sub_140e511a0(BSTask* a1, uint64_t a2, float* a3, uint32_t* a4, 
     if (res) {
         Struct_140e511a0_p* p = (Struct_140e511a0_p*)*(uintptr_t*)&a1->unk10;
         uint32_t offX = p->unk84;
-        uint32_t offY = sub_140e332c0((const Container*)&p->unk48[0]);
+        uint32_t offY = GFxTextLineBuffer_GetVScrollOffsetInTwips((const Container*)&p->unk48[0]);
 
         RectF* r = (RectF*)a3;
         r->OffsetBy(-(float)offX, -(float)offY);

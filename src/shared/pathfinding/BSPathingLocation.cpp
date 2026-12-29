@@ -267,7 +267,7 @@ extern "C" void BSTArray_CopyTo_b8840(void*, void*);  // 1411b8840
 extern "C" bool BSNavmesh_FindClosestTriangleForLocation_e3200(void*, void*, void*, unsigned short*, bool*);  // 1411e3200
 extern "C" void BSNavmesh_ComputeTriangleZForLocation(void*, unsigned short, void*, float*);  // 1411e3a50
 extern "C" void BSNavmesh_FindInterectingEdge2(void*, void*, unsigned short, int, void*, void*);  // 1411e5450
-extern "C" bool sub_1411e38d0(void*, unsigned short, void*, void*, int*);
+extern "C" bool BSNavmesh_IsPointInsideTriangle_e38d0(void*, unsigned short, void*, void*, int*);  // 1411e38d0
 extern "C" void BSScrapArrayAllocator_Deallocate(void*);  // 140ce11f0
 extern "C" void BSTArrayBase_dtor_e0ca0(void*);  // 140ce0ca0
 namespace {
@@ -472,7 +472,7 @@ struct Struct_1411b81e0_self {
 };
 static_assert(sizeof(Struct_1411b81e0_self) == 0x30, "Struct_1411b81e0_self layout");
 }
-extern "C" char sub_1411b8ac0(BSPathingStreamRead* ar, void* p);
+extern "C" char BSTPathingFactoryManager_Read(BSPathingStreamRead* ar, void* p);  // 1411b8ac0
 extern "C" void* DAT_1431ecc58;
 namespace {
 // Struct_1411b8320_fields: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -1039,7 +1039,7 @@ bool BSPathingLocation::ResolveToClosestNavmeshAndTriangle(FindTriangleForLocati
                 f.a = 0x7f7fffff;
                 f.b = 0x7f7fffff;
                 int out = 0;
-                if (sub_1411e38d0(m.p, loc->tri, loc, &f, &out)) {
+                if (BSNavmesh_IsPointInsideTriangle_e38d0(m.p, loc->tri, loc, &f, &out)) {
                     BSNavmesh_ComputeTriangleZForLocation(m.p, loc->tri, loc, &loc->z);
                 } else {
                     loc->x = c[0];
@@ -1236,7 +1236,7 @@ __int64 BSPathingLocation::Read(PathingStreamLoadGame* aStream /* name src: FO4_
     ((void (*)(void*, void*))(*(PathingStreamLoadGame_vtbl**)(aStream))->DoRead_1)(aStream, self);
     ((void (*)(void*, void*))(*(PathingStreamLoadGame_vtbl**)(aStream))->DoRead_1)(aStream, &self->unk04);
     ((void (*)(void*, void*))(*(PathingStreamLoadGame_vtbl**)(aStream))->DoRead_1)(aStream, &self->unk08);
-    sub_1411b8ac0(aStream, &self->unk20);
+    BSTPathingFactoryManager_Read(aStream, &self->unk20);
 
     // Drop the ref at +0x20 if the handle is no longer valid (vslot 0x38 check).
     refPtr = (BSPathingCell*)self->unk20;

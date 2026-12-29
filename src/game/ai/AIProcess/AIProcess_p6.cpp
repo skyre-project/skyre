@@ -119,7 +119,7 @@ extern "C" void Actor_AddUniqueToFormArray(long long a, unsigned long long b);  
 extern "C" void AIProcess_InitiateCombatInterruptOverridePackage_MiddleHigh(AIProcess* a, long long* b, long long c, TESObjectREFR* d);  // 140732c80
 extern "C" unsigned short ActorState_DoGetMoveMode(long long);  // 1406e14f0
 extern "C" unsigned short ActorState_GetMoveModeForMaxSpeed(long long, unsigned char);  // 1406e1410
-extern "C" PackageProcedureNodeState* sub_1407220d0(AIProcess*);
+extern "C" PackageProcedureNodeState* AIProcess_GetActorPackage(AIProcess*);  // 1407220d0
 namespace {
 // Struct_1406f5e80_high: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1406f5e80_high {
@@ -158,7 +158,7 @@ struct Struct_1406f70a0_pkg {
 };
 static_assert(sizeof(Struct_1406f70a0_pkg) == 0xE4, "Struct_1406f70a0_pkg layout");
 }
-extern "C" bool sub_14018ff80(unsigned* handle, char** out);
+extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_8ff80(unsigned* handle, char** out);  // 14018ff80
 extern "C" bool Actor_IsinDialogue(Actor* self);  // 1406a15e0
 extern "C" bool BSSoundHandle_IsValid(int* self);  // 140cc9730
 namespace {
@@ -352,7 +352,7 @@ inline void F(char* buf, char* form) { BGSSaveGameBuffer_SaveFormID_39b00(buf, f
 inline void writeRefr(char* buf, unsigned h) {
     unsigned handle = h;
     RefPtr r;
-    sub_14018ff80(&handle, &r.p);
+    BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&handle, &r.p);
     F(buf, r.p);
 }
 
@@ -934,7 +934,7 @@ unsigned int AIProcess::CalculateMoveMode(Actor* ref /* src: GUESS (low) */, flo
     if (*(long long*)&this->high == 0) return response;
 
     response = ActorState_DoGetMoveMode((long long)&static_cast<ActorState&>(*ref));
-    PackageProcedureNodeState* linkedNode = sub_1407220d0(this);  // src: GUESS (low)
+    PackageProcedureNodeState* linkedNode = AIProcess_GetActorPackage(this);  // src: GUESS (low)
     unsigned int refFlags = ref->actorState1.lifeState;  // src: GUESS (medium)
     if ((refFlags & 0x1e00000) == 0xc00000 || (refFlags & 0x1e00000) == 0x600000)
         return 0;
@@ -1142,7 +1142,7 @@ char AIProcess::IsTalking(Actor* target /* src: GUESS (medium) */) {
     if (!pkg || (char)pkg->packData.packType != 0x1C)
         return 0;
     TESObjectREFR* resolved = 0;  // src: GUESS (medium)
-    sub_14018ff80(&((Struct_1406f70a0_pkg*)pkg)->unkE0, (char**)&resolved);
+    BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&((Struct_1406f70a0_pkg*)pkg)->unkE0, (char**)&resolved);
     bool matches = ((char*)resolved == (char*)target);  // src: GUESS (high)
     if (resolved) {
         BSHandleRefObject* smartPtr = &static_cast<BSHandleRefObject&>(*resolved);  // src: GUESS (medium)

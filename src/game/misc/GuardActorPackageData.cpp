@@ -46,7 +46,7 @@ extern "C" float DAT_14209eb28;
 extern "C" void PackageTarget_dtor(void* self);  // 1404a5a20
 extern "C" void ActorPackageData_dtor(void** obj /* src: GUESS (medium) */);  // 1406e0fe0
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
-extern "C" bool sub_14018ff80(unsigned* handle /* src: GUESS (medium) */, char** out /* src: GUESS (medium) */);
+extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_8ff80(unsigned* handle /* src: GUESS (medium) */, char** out /* src: GUESS (medium) */);  // 14018ff80
 extern "C" void* PackageTarget_SaveGame(unsigned char* obj /* src: GUESS (medium) */, BGSSaveGameBuffer* buf /* src: GUESS (medium) */);  // 1404a6380
 namespace {
 struct RefRel {
@@ -80,7 +80,7 @@ struct Struct_1407bbf70_self {
 static_assert(sizeof(Struct_1407bbf70_self) == 0x30, "Struct_1407bbf70_self layout");
 }
 struct MemoryManager;
-extern "C" void PackageTarget_Copy(void* dst, void* src);
+extern "C" void PackageTarget_Copy(void* dst, void* src);  // 1404a5d10
 
 // sub_1407bbb50  name: GuardActorPackageData::GuardActorPackageData  // src: FO4_PDB (??0GuardActorPackageData@@QEAA@XZ, best candidate within its source file (tools: small pool), confidence: medium: score 9.9, 9.6 above the next one)
 // sub_1407bbb50: GuardActorPackageData constructor; +0xC / +0x14 come from two retail constants.
@@ -122,7 +122,7 @@ void* GuardActorPackageData::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (medi
     buf->SaveDataEndian(&this->warningCount, 4u);
     unsigned handle = this->guardWarnedActorHandle;  // src: GUESS (medium)
     char* outPtr = 0;  // src: GUESS (low)
-    sub_14018ff80(&handle, &outPtr);
+    BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&handle, &outPtr);
     char* refPtr = outPtr;  // src: GUESS (medium)
     {
         RefRel g = {refPtr};  // src: GUESS (low)

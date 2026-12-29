@@ -198,7 +198,7 @@ struct TagScope {
 }
 typedef uint64_t u64;
 extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
-extern "C" void sub_141083d00(bhkRefObject* self, char* p);
+extern "C" void bhkConvexShape_GetCinfo(bhkRefObject* self, char* p);  // 141083d00
 extern "C" float DAT_1433378e4;
 extern "C" char DAT_1419ba670[];
 namespace {
@@ -448,7 +448,7 @@ long long bhkConvexTranslateShape::GetOrCreateTranslateRecord(bool* isNull /* sr
         }
         *(char**)&this->serializable = (char*)record;
         if (this->referencedObject) {
-            sub_141083d00(this, (char*)record);
+            bhkConvexShape_GetCinfo(this, (char*)record);
             u64 field30 = 0;  // src: GUESS (low)
             hkReferencedObject* refObj = this->referencedObject;  // src: GUESS (low)
             if (refObj)

@@ -45,7 +45,7 @@ extern "C" void BSFixedString_Release(void* p);  // 140eb1100
 extern "C" unsigned int* BSSystemFile_ctor_bfd70(void* self, const void* a2, void* a3, void* a4, bool a5, void* a6);  // 140ebfd70
 extern "C" void BSSystemFile_dtor(void* self);  // 140ebfdc0
 extern "C" int BSSystemFile_DoGetSize(void* self, void* out);  // 140ec0710
-extern "C" BSGameDataSystemUtility* sub_1415999d0(void);
+extern "C" BSGameDataSystemUtility* BSGameDataSystemUtility_QInstance(void);  // 1415999d0
 extern "C" void sub_140a6cb50(void* self, void* a2, void* a3, const char* a4, void* a5, void* a6, unsigned char a7);
 
 extern "C" char vtbl_1417e1408[];
@@ -118,7 +118,7 @@ extern "C" void sub_140a6a3a0(Struct_140a67f20* self /* src: GUESS (low) */, con
             path.ptr = nullptr;
             *(uint32_t*)&path.len = 0;
 
-            BSGameDataSystemUtility* tls = sub_1415999d0();
+            BSGameDataSystemUtility* tls = BSGameDataSystemUtility_QInstance();
             BSString_Format_c9390(path.buf, "%sdata/", (char*)(&tls->modsStagingDirectory));
 
             size_t offset = (size_t)idx * 8;

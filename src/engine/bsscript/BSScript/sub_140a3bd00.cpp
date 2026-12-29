@@ -6,7 +6,7 @@
 #include "global_names.h"  // global names
 struct Opaque_140a3bd00_handle;
 struct Opaque_140a3bd00_handle2;
-extern "C" unsigned int* sub_141490780(void* p);
+extern "C" unsigned int* BSScript_Variable_AsObjectReference(void* p);  // 141490780
 extern "C" SkyrimScript__HandlePolicy* DAT_1433d3750;
 
 extern "C" TESLevItem* sub_140a3bd00(int* variant /* src: GUESS (low) */) {
@@ -19,12 +19,12 @@ extern "C" TESLevItem* sub_140a3bd00(int* variant /* src: GUESS (low) */) {
     }
     if (kind != 1)
         return nullptr;
-    BSScript__Object* obj = (BSScript__Object*)(*(void**)sub_141490780(variant));  // src: GUESS (medium)
+    BSScript__Object* obj = (BSScript__Object*)(*(void**)BSScript_Variable_AsObjectReference(variant));  // src: GUESS (medium)
     if (!obj)
         return nullptr;
     Opaque_140a3bd00_handle* handle = (Opaque_140a3bd00_handle*)(obj->GetHandle());  // src: GUESS (medium)
     if (BSScript_Object_pHandlePolicy->HandleIsType(0x35, (uint64_t)handle)) {
-        BSScript__Object* obj2 = (BSScript__Object*)(*(void**)sub_141490780(variant));  // src: GUESS (medium)
+        BSScript__Object* obj2 = (BSScript__Object*)(*(void**)BSScript_Variable_AsObjectReference(variant));  // src: GUESS (medium)
         if (obj2) {
             Opaque_140a3bd00_handle2* handle2 = (Opaque_140a3bd00_handle2*)(obj2->GetHandle());  // src: GUESS (medium)
             if (BSScript_Object_pHandlePolicy->IsHandleLoaded((uint64_t)handle2))

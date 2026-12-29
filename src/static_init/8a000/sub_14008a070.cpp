@@ -8,7 +8,7 @@
 // Template family: thunks differ only in the key getter, creator slot, vftable and dtor.
 extern "C" {
 int   PathingRequestRotate_GetClassType();
-char* sub_1404fa1b0();                                           // path-builder manager singleton
+char* BSTSingletonImplicit_QInstance_fa1b0();                                           // path-builder manager singleton
 void  BSTScatterTable_Insert_f34a0(void* table, int* key, void** creator, char* out);   // table register
 extern void* DAT_1431eea28;                                      // static creator object (vftable slot)
 extern const char vtbl_1418e0580[];                                   // factory vftable
@@ -23,7 +23,7 @@ extern "C" void sub_14008a070()
         int key = PathingRequestRotate_GetClassType();
         DAT_1431eea28 = (void*)vtbl_1418e0580;
         void* creator = &DAT_1431eea28;
-        try { BSTScatterTable_Insert_f34a0(sub_1404fa1b0() + 8, &key, &creator, &out); } catch (...) { throw; }
+        try { BSTScatterTable_Insert_f34a0(BSTSingletonImplicit_QInstance_fa1b0() + 8, &key, &creator, &out); } catch (...) { throw; }
     }
     atexit(dtor_14178def0);
 }

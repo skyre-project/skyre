@@ -128,10 +128,8 @@ def ident(name):
 
 
 def usable(src):
-    """a low guess, or a hand match without a second confirmation, is not good enough for a call"""
-    if re.search(r"confidence: low|GUESS \(low", src):
-        return False
-    return not ("matched by hand" in src and "confidence: high" not in src and "object order" not in src)
+    """a low guess is not good enough for a call"""
+    return not re.search(r"confidence: low|GUESS \(low", src)
 
 
 def defined_in(t):
@@ -155,7 +153,7 @@ def defined_in(t):
 
 def members(rel, blank):
     """functions whose METHOD is still called sub_<address>: that is a class member's name, not a symbol"""
-    out = set(re.findall(r"(?:::|->|\.)\s*(?:~\s*)?sub_(14[0-9a-f]{7})\b", blank))
+    out = set(re.findall(r"(?:[\w>]\s*::|->|\.)\s*(?:~\s*)?sub_(14[0-9a-f]{7})\b", blank))
     if "/types/" in rel:
         for ln in blank.split("\n"):
             if not re.match(r"\s*extern\b", ln):

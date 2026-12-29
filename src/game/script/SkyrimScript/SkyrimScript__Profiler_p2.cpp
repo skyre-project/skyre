@@ -130,7 +130,7 @@ extern "C" void BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 1
 extern "C" void BSLog_WriteEntry(long long handler, long long args, int flag);  // 140ffa1a0
 extern "C" void BSScript_Variable_Cleanup(void* argv);  // 141491a00
 extern "C" void** BSFixedString_ctor_b1040(void** dst, void* const* src);  // 140eb1040
-extern "C" long long** sub_141490780(void* argv);
+extern "C" long long** BSScript_Variable_AsObjectReference(void* argv);  // 141490780
 extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
 extern "C" SkyrimVM* DAT_1421a36e0;
 extern "C" MemoryManager DAT_14369a810;
@@ -561,7 +561,7 @@ long long SkyrimScript__Profiler::DispatchEvent(long long a2, unsigned a3, int a
             v41 = (long long**)v25;
             v9 = v36;
         }
-        BSScript__Object* v26 = (BSScript__Object*)*sub_141490780(&args);  // src: GUESS (confidence: low) (read off the code: v26 -> BSScript__Object)
+        BSScript__Object* v26 = (BSScript__Object*)*BSScript_Variable_AsObjectReference(&args);  // src: GUESS (confidence: low) (read off the code: v26 -> BSScript__Object)
         if (v26) {
             v26->IncRef();
             long long v27 = (long long)v26->GetHandle();
@@ -629,7 +629,7 @@ void SkyrimScript__Profiler::FormatDiagnosticString(const char* sourceName /* sr
 
     FixedStrGuard strGuard(&g_strNone);
 
-    char* rec = *(char**)((unsigned* (*)(unsigned* p))sub_141490780)(refKey); // src: GUESS (low)
+    char* rec = *(char**)((unsigned* (*)(unsigned* p))BSScript_Variable_AsObjectReference)(refKey); // src: GUESS (low)
     RecGuard recGuard(rec);
     if (rec) {
         SkyrimScript__HandlePolicy* mgr = (SkyrimScript__HandlePolicy*)BSScript_Object_pHandlePolicy;

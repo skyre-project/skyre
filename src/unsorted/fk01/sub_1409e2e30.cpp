@@ -113,7 +113,7 @@ struct Struct_1409e2e30_h {
 static_assert(sizeof(Struct_1409e2e30_h) == 0x1240, "Struct_1409e2e30_h layout");
 }
 
-extern "C" void sub_140485830(char* self, void* p);
+extern "C" void BSTEventSource_RemoveListener(char* self, void* p);  // 140485830
 extern "C" void BSTEventSource_RemoveSink_0b2e0(char* self, void* p);  // 14060b2e0
 extern "C" void sub_1407749c0(char* a1, unsigned long long a2);
 extern "C" void BSTEventSource_UnregisterSink_b5680(char* self, void* p);  // 1407b5680
@@ -236,7 +236,7 @@ extern "C" void sub_1409e2e30(Struct_1409e2e30_a1* a1) {
     h = (Struct_1409e2e30_h*)ScriptEventSourceHolder::GetSingleton();
     sub_1409fad30((char*)&h->unkDC0, a1 ? (long long)&a1->unk130 : 0);
     h = (Struct_1409e2e30_h*)ScriptEventSourceHolder::GetSingleton();
-    sub_140485830((char*)&h->unkE18, a1 ? (void*)&a1->unk138 : 0);
+    BSTEventSource_RemoveListener((char*)&h->unkE18, a1 ? (void*)&a1->unk138 : 0);
     h = (Struct_1409e2e30_h*)ScriptEventSourceHolder::GetSingleton();
     sub_1409fb030((char*)&h->unkEC8, a1 ? (long long)&a1->unk140 : 0);
     h = (Struct_1409e2e30_h*)ScriptEventSourceHolder::GetSingleton();

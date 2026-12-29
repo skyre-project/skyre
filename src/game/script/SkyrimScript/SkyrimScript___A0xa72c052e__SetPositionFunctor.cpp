@@ -69,7 +69,7 @@ struct RefRelease {
     }
 };
 }
-extern "C" bool sub_1409d1ad0(void* a, void* b);
+extern "C" bool SkyrimScript_SaveObjectReferenceHandle(void* a, void* b);  // 1409d1ad0
 extern "C" int BinaryWriter_WriteFloat(void* ctx, float f);  // 140a29800
 extern "C" unsigned char SkyrimScript_LoadObjectReferenceHandle(void* a, void* b);  // 1409d1b80
 extern "C" SkyrimVM* DAT_1421a36e0;
@@ -112,7 +112,7 @@ bool SkyrimScript___A0xa72c052e__SetPositionFunctor::Save(void* target /* src: G
     if (!((SkyrimScript__DelayFunctor*)this)->Save(target))
         return false;
     // sub_1409d1ad0 = SkyrimScript_IsHandleNumericIDAbsent (comment only)
-    if (!sub_1409d1ad0(target, &this->targetHandle[0]))
+    if (!SkyrimScript_SaveObjectReferenceHandle(target, &this->targetHandle[0]))
         return false;
     // sub_140a29800 = BinaryWriter::WriteFloat (comment only)
     if (BinaryWriter_WriteFloat(target, this->position.x))

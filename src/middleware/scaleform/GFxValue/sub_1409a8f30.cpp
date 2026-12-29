@@ -29,7 +29,7 @@ extern "C" char GFxValue_ObjectInterface_GetElement(void** a1, void* a2, int a3,
 extern "C" void GFxValue_ObjectInterface_ObjectAddRef(void* /*unused*/, char* tag, int* obj);  // 140cf6830
 extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, char* t, int* p);  // 140cf6890
 extern "C" bool GFxValue_ObjectInterface_SetMember(void** self, char* slot2, void* key, void* arg, char resolve);  // 140cf8350
-extern "C" bool sub_140cf97b0(char* self);
+extern "C" bool BSInputManager_QUsingGamepad(char* self);  // 140cf97b0
 
 extern "C" float DAT_1418a6e14;
 extern "C" float DAT_1418a6e18;
@@ -148,7 +148,7 @@ extern "C" void sub_1409a8f30(Struct_1409a8f30_a1* a1) {
         val.SetNumber(1.0);
         elem.SetMember(str_ID_2, val);
         float defSens;
-        if (sub_140cf97b0(g_Main_ctor_ptr)) {
+        if (BSInputManager_QUsingGamepad(g_Main_ctor_ptr)) {
             float sens = Clamp01((fGamepadHeadingSensitivity_Controls - fGamepadHeadingSensitivityMin_Controls) / (fGamepadHeadingSensitivityMax_Controls - fGamepadHeadingSensitivityMin_Controls));
             val.SetNumber(sens);
             elem.SetMember(DAT_141978594, val);

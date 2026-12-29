@@ -139,7 +139,7 @@ extern "C" void* sub_1404a57e0(void* v);
 extern "C" void* ByteSwapWordPair(void* v);  // 1404a5800
 extern "C" void* PackageTarget_ctor(void* mem);  // 1404a5820
 extern "C" void* TESPackage_CopyPackageTarget(void* obj, void* v);  // 1404a5840
-extern "C" void* sub_1404a5930(void* obj, void* v);
+extern "C" void* PackageTarget_ctor_a5930(void* obj, void* v);  // 1404a5930
 extern "C" void PackageTarget_dtor(void* obj);  // 1404a5a20
 extern "C" void PackageTarget_Copy(void* list, void* obj);  // 1404a5d10
 extern "C" void TESCondition_Load(char* conds, TESFile* rec);  // 1404a6870
@@ -260,9 +260,9 @@ void* TESObjectREFR_GetLinkedRef(void*, int);
 bool ExtraDataList_IsInRunOnceDayPackageList(void*, void*);
 float PackageSchedule_GetPackageStartTime(void*);
 char Calendar_GetDay(void*);
-int sub_140645fa0(void*);
+int Calendar_GetMonth(void*);
 float Calendar_GetHour(void*);
-extern "C" void sub_1404a6660(void*, Actor*, void*, TESPackage*);
+extern "C" void ConditionCheckParams_ctor_a6660(void*, Actor*, void*, TESPackage*);  // 1404a6660
 void* PackageTarget_GetTargReference(void*, void*);
 void BSPointerHandleManagerInterface_GetSmartPointer_7ed00(void*, void*);
 bool TESCondition_IsTrue_a6e70(void*, void*);
@@ -414,7 +414,7 @@ bool TESPackage::Load(TESFile* mod) {
                 mod->ReadData(&v, 0xc);
                 if (isBE((char*)mod)) ByteSwapWordPair(&v);
                 Tmp t;
-                sub_1404a5930(&t, &v);
+                PackageTarget_ctor_a5930(&t, &v);
                 PackageTarget_Copy(ptdList((char*)this), &t);
                 PackageTarget_dtor(&t);
                 goto next;
@@ -437,7 +437,7 @@ bool TESPackage::Load(TESFile* mod) {
                         operator_delete_sized(old, 0x18);
                     }
                     void* m = MemoryManager_Allocate_0b9f0(0x18);
-                    d->unk08 = m ? sub_1404a5930(m, &v) : 0;
+                    d->unk08 = m ? PackageTarget_ctor_a5930(m, &v) : 0;
                 }
                 goto next;
             }
@@ -807,12 +807,12 @@ sched: {
         int dayOfMonth = Calendar_GetDay(Calendar_pInstance) - 1;  // src: GUESS (medium)
         if (dayOfMonth < 0) dayOfMonth = 0x1e;
         dayCarried = (this->packSched.psData.date) == dayOfMonth;
-        int monthOfYear = sub_140645fa0(Calendar_pInstance) - 1;  // src: GUESS (medium)
+        int monthOfYear = Calendar_GetMonth(Calendar_pInstance) - 1;  // src: GUESS (medium)
         if (monthOfYear < 0) monthOfYear = 0xc;
         if ((this->packSched.psData.month) == monthOfYear) monthCarried = true;
     }
     unsigned char month = (this->packSched.psData.month);  // src: GUESS (medium)
-    if (month != 0xff && (signed char)month != sub_140645fa0(Calendar_pInstance) && !monthCarried) return false;
+    if (month != 0xff && (signed char)month != Calendar_GetMonth(Calendar_pInstance) && !monthCarried) return false;
     unsigned char day = (this->packSched.psData.date);  // src: GUESS (medium)
     if (day && day != (unsigned char)Calendar_GetDay(Calendar_pInstance) && !dayCarried) return false;
     if ((*(unsigned char*)&this->packSched.psData.dayOfWeek) != 0xff && !this->IsitDayofTheWeek(false) && !overHour) return false;
@@ -833,7 +833,7 @@ sched: {
     }
 }
     Ctx evalCtx;  // src: GUESS (medium)
-    sub_1404a6660(&evalCtx, actor, 0, this);
+    ConditionCheckParams_ctor_a6660(&evalCtx, actor, 0, this);
     if (this->packTarg) {
         RefPtr targetRef;  // src: GUESS (medium)
         targetRef.p = 0;

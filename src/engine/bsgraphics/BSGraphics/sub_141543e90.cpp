@@ -69,7 +69,7 @@ extern "C" unsigned int BSRandom_UnsignedInt(void* rng, unsigned int n);  // 140
 extern "C" void BSGraphics_Renderer_SetRenderTarget(void* unused, unsigned int slot, int v, int mode, char flush);  // 1410155b0
 extern "C" unsigned int ImageSpaceEffectTemporalAA_GetHistoryTarget();  // 14153c900
 extern "C" long long ReleaseRefCountedSlot_54ed0(void* a1);  // 141554ed0
-extern "C" void sub_141554f40(void* self, int a2);
+extern "C" void ImageSpaceTexture_SetTextureRenderTarget(void* self, int a2);  // 141554f40
 extern "C" long long BSImagespaceShader_Render_65090(void* a1, void* a2);  // 141565090
 extern "C" void sub_14158c2a0(BSImagespaceShaderISSILRawInd* a1, void* a2);
 extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
@@ -348,9 +348,9 @@ extern "C" unsigned int sub_141543e90(Struct_141543d00* self /* src: GUESS (medi
     TempEntry t2;
     TempEntry t3;
 
-    sub_141554f40(&t1, slotBase + 0x46);
-    sub_141554f40(&t2, (int)g_ConfigureIL_Execute_flag + 0x44);
-    sub_141554f40(&t3, 0x4A);
+    ImageSpaceTexture_SetTextureRenderTarget(&t1, slotBase + 0x46);
+    ImageSpaceTexture_SetTextureRenderTarget(&t2, (int)g_ConfigureIL_Execute_flag + 0x44);
+    ImageSpaceTexture_SetTextureRenderTarget(&t3, 0x4A);
 
     renderer->SetEffectTexture(0, (char*)&t2, 0);
     renderer->SetEffectTexture(1, (char*)&t1, 0);

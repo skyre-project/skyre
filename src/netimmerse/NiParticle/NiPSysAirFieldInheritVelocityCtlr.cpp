@@ -87,7 +87,7 @@ extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a
 struct MemoryManager;
 struct NiPSysModifierFloatCtlr;
 extern "C" unsigned int DAT_14369a278;
-extern "C" NiPSysModifierFloatCtlr* sub_140fc0d30(NiPSysModifierFloatCtlr* self /* src: GUESS (medium) */);
+extern "C" NiPSysModifierFloatCtlr* NiPSysModifierFloatCtlr_ctor(NiPSysModifierFloatCtlr* self /* src: GUESS (medium) */);  // 140fc0d30
 namespace {
 struct TagScope_140fa46c0 {
     unsigned int* slot;
@@ -188,7 +188,7 @@ NiPSysAirFieldInheritVelocityCtlr* NiPSysAirFieldInheritVelocityCtlr::CreateObje
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     ctlr = (void**)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x60, 0, 0);  // MemoryManager::GetThreadScrapHeap (src: GUESS (low))
     if (ctlr) {
-        sub_140fc0d30((NiPSysModifierFloatCtlr*)ctlr);  // src: GUESS (low)
+        NiPSysModifierFloatCtlr_ctor((NiPSysModifierFloatCtlr*)ctlr);  // src: GUESS (low)
         *ctlr = NiPSysAirFieldInheritVelocityCtlr_vftable;
     } else {
         ctlr = nullptr;

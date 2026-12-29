@@ -34,7 +34,7 @@ extern "C" char* DAT_14219e5c0;
 extern "C" char DAT_141a9a238[];
 extern "C" void GFxValue_ctor_75550(void*);  // 140575550
 extern "C" void GFxValue_Release(void*);  // 140575960
-extern "C" bool sub_140cf97b0(void* self);
+extern "C" bool BSInputManager_QUsingGamepad(void* self);  // 140cf97b0
 extern "C" bool UI_GetMenuOpen_69530(void* self, void* p2);  // 141169530
 extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, void* t, void* p);  // 140cf6890
 extern "C" void GFxMovieView_InvokeNoReturn(void* self, const char* name, void* args, int count);  // 140d00380
@@ -70,7 +70,7 @@ void IMenu::SetVisible(char show /* src: GUESS (medium) */) {
 // then adjusts a1's flag word at +0x1C (bit 2) and notifies the interface controller (sub_1401b47f0).
 long long IMenu::SetControllerTypeOnMovie(char* movie /* src: GUESS (medium) */) {
     SKD_FN(14116ef00);
-    bool platformFlag = sub_140cf97b0(g_Main_ctor_ptr);  // src: GUESS (medium) - platform flag queried from the global
+    bool platformFlag = BSInputManager_QUsingGamepad(g_Main_ctor_ptr);  // src: GUESS (medium) - platform flag queried from the global
     // Only push _root.SetPlatform if the movie exposes the invoke vtable slot.
     if (movie && ((GFxMovieView*)movie)->vtbl->IsAvailable((GFxMovieView*)movie, str_RootSetPlatform)) {
         Elem args[2];  // src: GUESS (medium) - GFxValue argument array

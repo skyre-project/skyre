@@ -11,7 +11,7 @@ struct Opaque_140a1e1f0_ctx;
 struct Opaque_140a1e1f0_obj;
 // sub_140a1e1f0: type-checked vtable dispatch into a2 callback with TLS-guarded lazy init; returns success flag
 struct Variant;
-extern "C" unsigned int* sub_141490780(void* p);
+extern "C" unsigned int* BSScript_Variable_AsObjectReference(void* p);  // 141490780
 extern "C" void BSScript_Variable_Cleanup(void* v);  // 141491a00
 extern "C" void BSScript_Variable_Assign(void* dst, void* src);  // 141491b00
 extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
@@ -37,12 +37,12 @@ extern "C" unsigned char sub_140a1e1f0(int* varData /* src: GUESS (low) */, void
     bool found = false;  // src: GUESS (medium)
     Opaque_140a1e1f0_obj* obj = 0;  // src: GUESS (medium)
     if (kind == 1) {
-        BSScript__Object* ptr = (BSScript__Object*)(*(void**)sub_141490780(varData));  // src: GUESS (low)
+        BSScript__Object* ptr = (BSScript__Object*)(*(void**)BSScript_Variable_AsObjectReference(varData));  // src: GUESS (low)
         if (ptr) {
             char* vtbl = *(char**)BSScript_Object_pHandlePolicy;  // src: GUESS (low)
             void* key = ptr->GetHandle();  // src: GUESS (low)
             if (((unsigned char (*)(void*, unsigned int, void*))((const SkyrimScript__HandlePolicy_vtbl*)vtbl)->HandleIsType)(BSScript_Object_pHandlePolicy, 0x38u, key)) {
-                BSScript__Object* ptr2 = (BSScript__Object*)(*(void**)sub_141490780(varData));  // src: GUESS (low)
+                BSScript__Object* ptr2 = (BSScript__Object*)(*(void**)BSScript_Variable_AsObjectReference(varData));  // src: GUESS (low)
                 if (ptr2) {
                     void* key2 = ptr2->GetHandle();  // src: GUESS (low)
                     char* vtbl2 = *(char**)BSScript_Object_pHandlePolicy;  // src: GUESS (low)

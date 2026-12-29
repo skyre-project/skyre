@@ -85,7 +85,7 @@ extern "C" char DAT_14331f530[];
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 struct MemoryManager;
 struct NiPSysModifierFloatCtlr;
-extern "C" NiPSysModifierFloatCtlr* sub_140fc0d30(NiPSysModifierFloatCtlr* self /* src: GUESS (medium) */);
+extern "C" NiPSysModifierFloatCtlr* NiPSysModifierFloatCtlr_ctor(NiPSysModifierFloatCtlr* self /* src: GUESS (medium) */);  // 140fc0d30
 namespace {
 struct TagScope {
     int* slot;
@@ -197,7 +197,7 @@ NiPSysFieldAttenuationCtlr* NiPSysFieldAttenuationCtlr::CreateObject() {
         MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
     void** ctlr = (void**)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x60ull, 0u, false);  // src: GUESS (medium)
     if (ctlr) {
-        sub_140fc0d30((NiPSysModifierFloatCtlr*)ctlr);  // src: GUESS (low)
+        NiPSysModifierFloatCtlr_ctor((NiPSysModifierFloatCtlr*)ctlr);  // src: GUESS (low)
         *ctlr = NiPSysFieldAttenuationCtlr_vftable;
     } else {
         ctlr = nullptr;

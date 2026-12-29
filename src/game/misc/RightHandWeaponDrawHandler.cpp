@@ -12,7 +12,7 @@
 struct Actor;
 struct TESObjectWEAP;
 struct PlayerCharacter;
-extern "C" bool sub_140285a30(Actor* self);
+extern "C" bool Actor_IsOnHorse(Actor* self);  // 140285a30
 extern "C" TESObjectWEAP* Actor_GetCurrentWeapon(Actor*, unsigned long long);  // 1406ca140
 extern "C" void AIProcess_MiddleHigh_Forward(void*, void*);  // 140728500
 extern "C" void SendHUDMessage_PushHUDMode(const void* a);  // 140935090
@@ -55,9 +55,9 @@ char RightHandWeaponDrawHandler::executeHandler(Actor* actor /* src: GUESS (medi
             sub_140741820(g_pPlayer);
     }
     PlayerCamera* playerCamera = PlayerCamera_pInstance;  // src: GUESS (medium)
-    if (*((Actor*)actor)->GetActorHandle(&a.v) == playerCamera->cameraTarget || sub_140285a30(actor))
+    if (*((Actor*)actor)->GetActorHandle(&a.v) == playerCamera->cameraTarget || Actor_IsOnHorse(actor))
         PlayerCamera_pInstance->UpdateThirdPerson(true);  // PlayerCamera::UpdateThirdPerson
-    if (((char*)actor) == TESObjectREFR_pPlayerRefr && sub_140285a30((Actor*)g_pPlayer))
+    if (((char*)actor) == TESObjectREFR_pPlayerRefr && Actor_IsOnHorse((Actor*)g_pPlayer))
         SendHUDMessage_PushHUDMode(str_WarHorseMode_copy2);  // SendHUDMessage::PushHUDMode
     return 1;
 }

@@ -10,7 +10,7 @@
 #include <stdint.h>
 #include "global_names.h"  // global names
 
-extern "C" void* sub_1415999d0(void);
+extern "C" void* BSGameDataSystemUtility_QInstance(void);  // 1415999d0
 extern "C" int FormatString_27190(void* a, const char* fmt, ...);  // 140127190
 extern "C" int BSString_Format_c9390(char* self0, const char* fmt, ...);  // 1401c9390
 extern "C" bool Script_ParseParameters(char* params, char* data, unsigned* off, TESObjectREFR* a4, long long a5, Script* script, char* ctx, ...);  // 140344ca0
@@ -55,12 +55,12 @@ extern "C" bool sub_14037fa50(SCRIPT_PARAMETER* params, SCRIPT_FUNCTION__ScriptD
 
     BSString dirStr;
     const char* subDir1 = off_1420B4760;
-    BSWin32GameDataSystemUtility* base1 = (BSWin32GameDataSystemUtility*)sub_1415999d0();
+    BSWin32GameDataSystemUtility* base1 = (BSWin32GameDataSystemUtility*)BSGameDataSystemUtility_QInstance();
     FormatString_27190(&dirStr, "%s%s/", (char*)&base1->modsStagingDirectory, subDir1);
 
     FixedBuf manifestBuf;
     const char* subDir2 = off_1420B4760;
-    BSWin32GameDataSystemUtility* base2 = (BSWin32GameDataSystemUtility*)sub_1415999d0();
+    BSWin32GameDataSystemUtility* base2 = (BSWin32GameDataSystemUtility*)BSGameDataSystemUtility_QInstance();
     BSString_Format_c9390(manifestBuf.buf, "%s%s/%s.manifest", (char*)&base2->modsStagingDirectory, subDir2, nameBuf);
 
     FixedBuf ckmBuf;

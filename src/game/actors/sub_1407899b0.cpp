@@ -3,14 +3,14 @@
 #include "types/TESObjectREFR.h"
 #include <intrin.h>
 
-extern "C" bool sub_14018ff80(void* handle, void* out);
+extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_8ff80(void* handle, void* out);  // 14018ff80
 extern "C" bool Actor_UpdateSkyCellSkin(void* obj);  // 140675e50
 
 extern "C" int sub_1407899b0(int handleBits /* src: GUESS (medium) */) {
     try {
         unsigned handleId = handleBits;  // src: GUESS (medium) handle id copied from argument
         TESObjectREFR* resolvedPtr = 0;  // src: GUESS (medium) out-param of BSPointerHandleManagerInterface::GetSmartPointer
-        bool status = sub_14018ff80(&handleId, &resolvedPtr);  // src: GUESS (medium) result of handle lookup
+        bool status = BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&handleId, &resolvedPtr);  // src: GUESS (medium) result of handle lookup
         TESObjectREFR* obj = resolvedPtr;  // src: GUESS (medium) object resolved from the handle
         if (obj)
             status = Actor_UpdateSkyCellSkin(obj);  // src: GUESS (low)

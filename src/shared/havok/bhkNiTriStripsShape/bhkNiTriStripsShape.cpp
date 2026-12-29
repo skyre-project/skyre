@@ -312,7 +312,7 @@ struct TagScope_14108b670 {
     ~TagScope_14108b670() { *slot = old; }
 };
 }
-extern "C" long long sub_141082fb0(bhkRefObject* a1, void* a2);
+extern "C" long long bhkShape_GetCinfo(bhkRefObject* a1, void* a2);  // 141082fb0
 extern "C" long long hkNiTriStripsShape_CopyShapeData(void* a1, void* a2);  // 141084920
 
 // sub_14108a470  name: bhkNiTriStripsShape::LoadBinary  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x18 of NiObject; 196 of 201 other sourced functions in this slot have the name)
@@ -749,7 +749,7 @@ bhkNiTriStripsShape* bhkNiTriStripsShape::Create_14108b670() {
 long long bhkNiTriStripsShape::CopyCinfo(unsigned int* dst /* src: GUESS (low) */) {
     SKD_FN(14108b610);
     bhkRefObject* self = (bhkRefObject*)this;
-    s64 result = sub_141082fb0(self, dst);  // src: GUESS (medium) status from base call
+    s64 result = bhkShape_GetCinfo(self, dst);  // src: GUESS (medium) status from base call
     hkReferencedObject* refObj = self->referencedObject;  // src: GUESS (medium) referenced havok object
     if (refObj)
         return hkNiTriStripsShape_CopyShapeData(refObj, dst);

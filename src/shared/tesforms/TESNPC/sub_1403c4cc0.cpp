@@ -23,7 +23,7 @@ static_assert(sizeof(Struct_1403c4cc0_ref) == 0x48, "Struct_1403c4cc0_ref layout
 extern "C" char DAT_14185f358[];
 extern "C" char DAT_14209c9c0;
 
-extern "C" TESRace* sub_1401ef880(void* a);  // GetFormSourceFiles
+extern "C" TESRace* TESRaceForm_GetFormRace(void* a);  // 1401ef880: GetFormSourceFiles
 extern "C" void BipedAnim_dtor(BipedAnim* self);  // 140217d30: BipedAnim::Dtor
 extern "C" unsigned long long TESObjectREFR_GetInventoryChanges(char* a);  // 14022b2c0
 extern "C" void sub_140237410(InventoryChanges* listp, void* visitor, unsigned int type);  // InventoryChanges::VisitEntriesByType
@@ -44,7 +44,7 @@ extern "C" void sub_1403c4cc0(Opaque_1403c4cc0_owner* owner /* src: GUESS (mediu
         if (ref) {
             if (*rcHolder) {
                 InventoryChanges* visitList = (InventoryChanges*)TESObjectREFR_GetInventoryChanges((char*)ref);  // src: GUESS (medium)
-                TESRace* ownerData = sub_1401ef880(ref->unk40);  // src: GUESS (medium)
+                TESRace* ownerData = TESRaceForm_GetFormRace(ref->unk40);  // src: GUESS (medium)
                 if (visitList) {
                     InitWornVis visitor;  // src: GUESS (medium)
                     visitor.vt = InitWornVisitor_vftable;

@@ -33,8 +33,8 @@ extern "C" int DAT_14369ac98;
 struct MemoryManager;
 struct NiPSysModifierFloatCtlr;
 extern "C" char DAT_141a632d0[];
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
-extern "C" NiPSysModifierFloatCtlr* sub_140fc0d30(NiPSysModifierFloatCtlr* self /* src: GUESS (low) */);
+extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
+extern "C" NiPSysModifierFloatCtlr* NiPSysModifierFloatCtlr_ctor(NiPSysModifierFloatCtlr* self /* src: GUESS (low) */);  // 140fc0d30
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" char DAT_141a63cd0[];
 // 140cde250
@@ -76,7 +76,7 @@ NiPSysEmitterDeclinationVarCtlr* NiParticle::Create() {
     void** obj;  // src: GUESS (medium)
     if (allocation) {
         obj = (void**)allocation;
-        sub_140fc0d30((NiPSysModifierFloatCtlr*)obj);  // src: GUESS (low)
+        NiPSysModifierFloatCtlr_ctor((NiPSysModifierFloatCtlr*)obj);  // src: GUESS (low)
         *obj = NiPSysEmitterDeclinationVarCtlr_vftable;
     } else {
         obj = nullptr;

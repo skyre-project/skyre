@@ -29,7 +29,7 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 extern "C" char DAT_1418ecbc8[];
 extern "C" PlayerCharacter* DAT_143230778;  // class: PlayerCharacter (te: singleton (methods retail calls on it + heap scan))
 extern "C" char DAT_1420b89e8;
-extern "C" bool sub_140285a30(Actor* self);
+extern "C" bool Actor_IsOnHorse(Actor* self);  // 140285a30
 extern "C" bhkCharacterController* Actor_GetCharController(Actor* a);  // 140675310
 extern "C" bool ActorState_DoGetMoveModeBits(ActorState* a, void* b);  // 1406e1530
 extern "C" char sub_14075d500(char* self, bool v);
@@ -68,7 +68,7 @@ char JumpHandler::ProcessButton(ButtonEvent* event /* src: GUESS (medium) */) {
         }
     } else if (value != 0.0f && event->heldDownSecs == 0.0f &&
                ((((Struct_1407b3150_g_pPlayer*)(Actor_GetCharController(g_pPlayer)))->unk218 & 0x400) != 0 ||
-                (state = sub_140285a30(g_pPlayer)) != 0)) {
+                (state = Actor_IsOnHorse(g_pPlayer)) != 0)) {
         state = Actor_GetWantSprinting(g_pPlayer);  // src: GUESS (low)
         if (!state) {
             state = ActorState_DoGetMoveModeBits(&static_cast<ActorState&>(*g_pPlayer), (char*)0x100);  // src: GUESS (low)

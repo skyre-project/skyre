@@ -433,7 +433,7 @@ struct Struct_1410b4230_out {
 };
 static_assert(sizeof(Struct_1410b4230_out) == 0x50, "Struct_1410b4230_out layout");
 }
-extern "C" unsigned long long sub_141082fb0(bhkRefObject*, void*);
+extern "C" unsigned long long bhkShape_GetCinfo(bhkRefObject*, void*);  // 141082fb0
 extern "C" char DAT_14325a850[];
 namespace {
 __forceinline void stf(char* p, __m128 v) { _mm_store_ss((float*)p, v); }
@@ -866,7 +866,7 @@ void** bhkTransformShape::Create_1410b4330() {
 void* bhkTransformShape::GetTransform_1410b4230(Struct_1410b4230* out /* src: GUESS (medium) */) {
     SKD_FN(1410b4230);
     bhkRefObject* self /* src: GUESS (high) */ = (bhkRefObject*)this;
-    sub_141082fb0(self, out);
+    bhkShape_GetCinfo(self, out);
     void* refField28 = self->referencedObject;  // src: GUESS (low)
     if (refField28)
         refField28 = ((hkpTransformShape*)refField28)->childShape.childShape;

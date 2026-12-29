@@ -175,7 +175,7 @@ struct RetGuard {
 };
 
 }
-extern "C" bool sub_1409d1ad0(void* a1, void* a2);
+extern "C" bool SkyrimScript_SaveObjectReferenceHandle(void* a1, void* a2);  // 1409d1ad0
 extern "C" int BinaryWriter_WriteFloat(void* a1, float v);  // 140a29800
 extern "C" unsigned char SkyrimScript_LoadObjectReferenceHandle(void* a, void* b);  // 1409d1b80
 extern "C" SkyrimVM* DAT_1421a36e0;
@@ -246,7 +246,7 @@ bool SkyrimScript___A0xa72c052e__ApplyHavokImpulseFunctor::Save(void* target /* 
     SKD_FN(140a43f50);
     if (!((SkyrimScript__DelayFunctor*)this)->Save(target))
         return false;
-    if (!sub_1409d1ad0(target, &this->refHandle[0]))
+    if (!SkyrimScript_SaveObjectReferenceHandle(target, &this->refHandle[0]))
         return false;
     if (BinaryWriter_WriteFloat(target, this->impulseAxis.x) != 0)
         return false;

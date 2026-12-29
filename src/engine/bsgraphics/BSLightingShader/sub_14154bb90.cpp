@@ -51,7 +51,7 @@ extern "C" ShadowSceneNode* DAT_1420d68b0;  // class: ShadowSceneNode (te: heap 
 extern "C" float DAT_14331c458[3];
 extern "C" int DAT_1433d3db0;
 
-extern "C" unsigned long long sub_14154d070(void*);
+extern "C" unsigned long long BSRenderPass_QLights(void*);  // 14154d070
 extern "C" void* D3DXVec3TransformCoord_a9ca2(void*, const void*, const void*);  // 1415a9ca2
 
 namespace {
@@ -76,7 +76,7 @@ extern "C" void sub_14154bb90(LightingConstantBuffer* lightCB /* src: GUESS (low
 
     if (lightCount > 0) {
         for (; lightIndex < lightCount; ++lightIndex, pPos += 4, pColor += 4, ++pShadow) {
-            void** list = (void**)sub_14154d070(renderCtx);  // src: GUESS (low)
+            void** list = (void**)BSRenderPass_QLights(renderCtx);  // src: GUESS (low)
             Struct_14154bb90_light* light = (Struct_14154bb90_light*)list[lightIndex + 1];  // src: GUESS (low)
             Struct_14154bb90_lightData* lightData = (Struct_14154bb90_lightData*)light->unk48;  // src: GUESS (low)
 

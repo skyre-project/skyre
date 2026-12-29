@@ -4,7 +4,7 @@
 #include "skd_ints.h"
 
 extern "C" int G_towlower(int c);  // 140cfc3e0
-extern "C" void sub_140e00970(void* obj, bool enable);
+extern "C" void GFxTextFormat_SetUnderline(void* obj, bool enable);  // 140e00970
 
 namespace {
 struct ElemArray {
@@ -70,7 +70,7 @@ extern "C" void sub_140e364b0(void* unused /* src: GUESS (high) */, ElemArray* e
             if (cmp1 == 0) {
                 if (elems->size > 0) {
                     do {
-                        sub_140e00970(elems->data[i], false);
+                        GFxTextFormat_SetUnderline(elems->data[i], false);
                         ++i;
                     } while (i < elems->size);
                 }
@@ -102,7 +102,7 @@ extern "C" void sub_140e364b0(void* unused /* src: GUESS (high) */, ElemArray* e
             }
             if (cmp2 == 0 && elems->size > 0) {
                 do {
-                    sub_140e00970(elems->data[i], true);
+                    GFxTextFormat_SetUnderline(elems->data[i], true);
                     ++i;
                 } while (i < elems->size);
             }

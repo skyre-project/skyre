@@ -161,7 +161,7 @@ extern "C" void sub_140639f00_x(char* buf, const void* src, unsigned n, unsigned
 #pragma comment(linker, "/alternatename:sub_140639f00_x=sub_140639f00")
 extern "C" void sub_140639b00_x(char* s, unsigned long long other, unsigned r8);
 #pragma comment(linker, "/alternatename:sub_140639b00_x=sub_140639b00")
-extern "C" bool sub_14018ff80(unsigned* handle, char** out);
+extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_8ff80(unsigned* handle, char** out);  // 14018ff80
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned key);  // 1401e5860
 extern "C" uint32_t* BSPointerHandleManager_GetHandle(uint32_t* outHandle, TESObjectREFR* ref);  // 14017e4b0
 extern "C" char DAT_1420db9f8[];
@@ -364,7 +364,7 @@ long long Hazard::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer /* name src: FO4_
     sub_140639b00_x((char*)apSaveGameBuffer, (unsigned long long)this->hazard, 0u);
     int handle = this->ownerActor;  // src: GUESS (low)
     TESObjectREFR* smartPtr = 0;  // src: GUESS (low)
-    sub_14018ff80((unsigned*)&handle, (char**)&smartPtr);
+    BSPointerHandleManagerInterface_GetSmartPointer_8ff80((unsigned*)&handle, (char**)&smartPtr);
     g.p = (char*)smartPtr;
     sub_140639b00_x((char*)apSaveGameBuffer, (unsigned long long)smartPtr, 0u);
     return 0;

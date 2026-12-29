@@ -533,7 +533,7 @@ struct KeyGuard {
 }
 typedef char (*BoolVirt)(void*);
 extern "C" char CombatPathManager_GetPath_dcdd0(long long, void*, void*, void*, long long);  // 1408dcdd0
-extern "C" bool sub_14018ff80(unsigned* handle, char** out);
+extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_8ff80(unsigned* handle, char** out);  // 14018ff80
 extern "C" long long* Actor_QMovementControllerNPC(long long);  // 1406a51b0
 extern "C" void BSPathingSolution_dtor(MovementControllerAI* self);  // 1411d7300
 extern "C" void MemoryManager_FreeBlock_0ba70(void*, long long);  // 14010ba70
@@ -691,7 +691,7 @@ namespace {
 struct ActorHandleRef {
     char* p;
     __forceinline ActorHandleRef(unsigned* handle) : p(nullptr) {
-        sub_14018ff80(handle, &p);
+        BSPointerHandleManagerInterface_GetSmartPointer_8ff80(handle, &p);
     }
     __forceinline ~ActorHandleRef() {
         if (p) {
@@ -978,7 +978,7 @@ void CombatPath::Start() {
             int* taskData = 0;  // src: GUESS (medium) -- PathingTaskData, freed with size 0xB0
             if (CombatPathManager_GetPath_dcdd0(CombatPathManager_pInstance, this, &pathData, &taskData, -2) != 0) {
                 long long nodeRef = 0;  // src: GUESS (medium)
-                sub_14018ff80((unsigned*)&this->actor, (char**)&nodeRef);
+                BSPointerHandleManagerInterface_GetSmartPointer_8ff80((unsigned*)&this->actor, (char**)&nodeRef);
                 Struct_1408d9000_node* node = (Struct_1408d9000_node*)nodeRef;  // src: GUESS (medium)
                 if (nodeRef != 0) {
                     s64* h = Actor_QMovementControllerNPC(nodeRef);  // src: GUESS (low)
@@ -1011,7 +1011,7 @@ void CombatPath::Start() {
     } else {
         if (((VfChar)(*(const CombatPath_vtbl**)this)->StartRequest)(this) != 0 && (int)this->state == 0) {
             long long nodeRef = 0;  // src: GUESS (medium)
-            sub_14018ff80((unsigned*)&this->actor, (char**)&nodeRef);
+            BSPointerHandleManagerInterface_GetSmartPointer_8ff80((unsigned*)&this->actor, (char**)&nodeRef);
             Struct_1408d9000_node* node = (Struct_1408d9000_node*)nodeRef;  // src: GUESS (medium)
             long long* n = Actor_QMovementControllerNPC(nodeRef);  // src: GUESS (low)
             ((void (*)(void*, bool))(*(const MovementControllerNPC_vtbl**)(*n))->SetSprinting)((void*)*n, (int)this->speed == 4);  // class: RECORDED (receiver seen in the original game)
@@ -1118,7 +1118,7 @@ void CombatPath::SetAccelerationDecelerationMult(float accelScale /* src: GUESS 
     if (movementObj)
         _InterlockedIncrement((long*)&movementObj->unk08);
     smartPtr = 0;
-    sub_14018ff80(&this->actor, &smartPtr);
+    BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&this->actor, &smartPtr);
     if (!movement)
         goto L21;
     handleObj = (Struct_1408d9950_handleObj*)smartPtr;
@@ -1178,7 +1178,7 @@ void CombatPath::SaveGame(BGSSaveGameBuffer* buf) {
     unsigned id = this->actor;  // src: GUESS (medium)
     {
         FormRef r;
-        sub_14018ff80(&id, &r.p);
+        BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&id, &r.p);
         BGSSaveGameBuffer_SaveFormID_39b00(buf, r.p, 0);
     }
     BGSSaveGameBuffer_SaveDataEndian(buf, &this->state, 4, 4, 0);
@@ -1244,7 +1244,7 @@ char CombatPath::UpdateTargetFromHandle() {
     MovementControllerAI* ptrOut;  // src: GUESS (low) out-param for GetSmartPointer
     long refCountAfter;  // src: GUESS (low) result of decrement
 
-    result = sub_14018ff80(&self->actor, &handleOut);
+    result = BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&self->actor, &handleOut);
     ref = (Actor*)handleOut;
     if (ref) {
         entry = (CombatPathingRequest*)self->UpdateCurrentRequest();
@@ -1304,7 +1304,7 @@ void CombatPath::Update() {
     if ((unsigned)(state - 1) <= 2) {
         RefGuard_1408d8da0 ref;  // src: GUESS (medium) ref-counted holder of the target
         ref.p = 0;
-        sub_14018ff80(&this->actor, &ref.p);
+        BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&this->actor, &ref.p);
         Opaque_1408d8da0_holder* holder = (Opaque_1408d8da0_holder*)ref.p;  // src: GUESS (medium) resolved target holder
         if (holder != 0) {
             CombatPathingRequest* target = sub_1408ede90(this);  // src: GUESS (medium) object locked with inc/dec
@@ -1391,7 +1391,7 @@ long long CombatPath::GetPathDestination(void* dst__p) {
 void CombatPath::SetSpeed(float f) {
     SKD_FN(1408d9610);
     TESObjectREFR* out = 0;  // src: GUESS (medium) smart-pointer result of the handle lookup
-    sub_14018ff80(&this->actor, (char**)&out);
+    BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&this->actor, (char**)&out);
     TESObjectREFR* object = out;  // src: GUESS (medium) looked-up object; refcount at +0x28
     if (object) {
         float r = IMovementState_NormalizeSpeed(&static_cast<ActorState&>(*(Actor*)object), f);  // src: GUESS (low) updated value (ActorState base at +0xC0)

@@ -25,7 +25,7 @@ extern "C" char DAT_1417e2ea0[];
 extern "C" char DAT_1417e3230[];
 extern "C" char DAT_1417e3268[];
 
-extern "C" void* sub_14020d030(void* self);
+extern "C" void* BGSLocalizedString_ctor(void* self);  // 14020d030
 extern "C" char* BGSKeywordForm_ctor(char* a);  // 1401d85e0
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
@@ -35,7 +35,7 @@ extern "C" char* sub_14014fff0(Struct_14014fff0_a1* a1)
     MagicItem* const self_ = (MagicItem*)a1;
     self_->TESBoundObject::Construct();
     a1->unk30 = TESFullName_vftable;
-    sub_14020d030((char*)&a1->unk38);
+    BGSLocalizedString_ctor((char*)&a1->unk38);
     BGSKeywordForm_ctor((char*)&a1->unk40);
     a1->unk00 = MagicItem_vftable;
     a1->unk30 = MagicItem_vftable_TESFullName;

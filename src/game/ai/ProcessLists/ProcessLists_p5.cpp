@@ -37,7 +37,7 @@ struct Lk {
 }
 // Opaque_140ebb1b0_c: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140ebb1b0_c;
-extern "C" bool sub_14018ff80(unsigned* handle, char** out);
+extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_8ff80(unsigned* handle, char** out);  // 14018ff80
 extern "C" char* JobListManager_GetJobList(char* a);  // 14060e940
 extern "C" float Calendar_GetHour(void* a);  // 140645fe0
 extern "C" char* Actor_QMovementControllerNPC(char* a);  // 1406a51b0
@@ -226,7 +226,7 @@ void ProcessLists::UpdateNonHighActors(float timeScale /* src: GUESS (low) */, c
         if ((char)this->runSchedules != 0) {
             for (unsigned* queueItem = BSTLocklessQueue_PtrMultiProdCons_BSPointerHandle_2048_0_Next(g_ProcessLists_lock); queueItem != nullptr; queueItem = BSTLocklessQueue_PtrMultiProdCons_BSPointerHandle_2048_0_Next(g_ProcessLists_lock)) {  // src: GUESS (medium)
                 RefPtr ref;
-                sub_14018ff80(queueItem, &ref.p);
+                BSPointerHandleManagerInterface_GetSmartPointer_8ff80(queueItem, &ref.p);
                 char* target = ref.p;  // src: GUESS (low)
                 if (target && *(void**)Actor_QMovementControllerNPC(target) != nullptr) {
                     MovementControllerNPC_ProcessMessages(*(char**)Actor_QMovementControllerNPC(target));

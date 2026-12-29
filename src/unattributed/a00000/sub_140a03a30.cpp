@@ -34,7 +34,7 @@ extern "C" void* vtbl_1418058f8;
 extern "C" void dtor_14173c080(void);
 extern "C" void ActionInput_dtor_f3900(ActionInput* self);  // 1401f3900
 extern "C" ActionInput* ActionInput_ctor(ActionInput* self, int a2, void* a3, BGSKeyword* a4, void* a5);  // 1401f3a20
-extern "C" void* sub_14023fea0(void* self);
+extern "C" void* ActionOutput_ctor(void* self);  // 14023fea0
 extern "C" BGSDefaultObjectManager* BGSDefaultObjectManager_ctor(void* self);  // 14031b830
 extern "C" void TESActionData_Process(char* a);  // 14078db80
 extern "C" long long PlayerControls_DoAction(PlayerControls* param_1, int param_2, unsigned int param_3);  // 1407ae440
@@ -51,7 +51,7 @@ struct BGSActionData : ActionInput {
 
     __forceinline BGSActionData(int a2, long long a3, long long a4) {
         ActionInput_ctor(this, a2, (void*)a3, (BGSKeyword*)a4, 0);
-        sub_14023fea0(&obj);
+        ActionOutput_ctor(&obj);
         v9 = 0;
     }
     __forceinline ~BGSActionData() {

@@ -37,7 +37,7 @@ struct VGuard {
 }
 extern "C" void* InputEvent_QUserEvent_7eed0(void);  // 14017eed0
 extern "C" long long BSScript_TypeTraits_TESObjectREFR_ExtractFromVariable(unsigned* self);  // 140a56b20
-extern "C" void* sub_141490600(Variant* v);
+extern "C" void* BSScript_Variable_AsStringReference(Variant* v);  // 141490600
 namespace {
 struct VariantGuard {
     unsigned long long d[3];
@@ -143,7 +143,7 @@ unsigned int NativeFunction2::MarshallAndDispatch_TESObjectREFR_StringInt(int* d
     unsigned char success = 1;  // src: GUESS (low)
     if (((Struct_140a59a20_frame*)frame)->unk38) {
         Variant* resolved = (Variant*)BSScript_Stack_GetStackFrameVariable((char*)*frame, frame, nullptr, slot);  // src: GUESS (low) [retyped resolved -> Variant: GUESS (confidence: low), read off the code]
-        resultObj = sub_141490600(resolved);
+        resultObj = BSScript_Variable_AsStringReference(resolved);
     } else {
         resultObj = InputEvent_QUserEvent_7eed0();
     }

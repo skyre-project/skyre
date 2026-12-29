@@ -250,7 +250,7 @@ extern "C" int PathingRequestFlyLand_GetClassType(void);  // 1404f6ed0
 extern "C" char* PathingRequestFlyLand_ctor_f6d00(char* self);  // 1404f6d00
 extern "C" char* PathingRequestFly_ctor_f5230(char* self);  // 1404f5230
 extern "C" unsigned char TESObjectREFR_IsDragonCrashMarker(char* p1);  // 1402e66e0
-extern "C" void* sub_1407220d0(AIProcess* a1);
+extern "C" void* AIProcess_GetActorPackage(AIProcess* a1);  // 1407220d0
 extern "C" void Actor_MakeMovementParametersRun(Actor* actor, char** out);  // 1406a6750
 extern "C" void SetRefCountedFieldF8(char* req, char** a2);  // 14071f940
 extern "C" unsigned* AIProcess_GetGenericLocation(char* self, unsigned* out);  // 1406ea950
@@ -1017,7 +1017,7 @@ label216:
     label401:
         rq->goal.location.clientData = (rq->goal.location.clientData & 0xfe) | 2;
         {
-            void* ex = sub_1407220d0(this);
+            void* ex = AIProcess_GetActorPackage(this);
             if (ex && (((Struct_14070ae70_ex*)ex)->unk24 & 0x2000)) {
                 Opaque_14070ae70_mp* mp = 0;
                 a2->MakeMovementParametersRun((Opaque_1406a6750_outParams__p*)&mp);
@@ -1119,7 +1119,7 @@ label422:
             if ((!v15 || !TESObjectREFR_IsFurniture_ffa40((char*)v15)) && Actor_IsInSittingSleepingState(a2, 0))
                 a2->InitiateGetUpPackage();
         } else {
-            void* ex = sub_1407220d0(this);
+            void* ex = AIProcess_GetActorPackage(this);
             unsigned speed;
             if (ex && (((Struct_14070ae70_ex*)ex)->unk24 & 0x2000)) {
                 unsigned char lo = ((Struct_14070ae70_ex*)ex)->unk2B;

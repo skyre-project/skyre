@@ -25,7 +25,7 @@ extern "C" char DAT_141974998[];
 extern "C" char DAT_1419749e8[];
 extern "C" char DAT_14185ec08[];
 extern "C" char* DAT_14219e5c0;
-extern "C" void sub_1403cd9e0(void* a, void** b);
+extern "C" void BSTEventSource_UnregisterSink(void* a, void** b);  // 1403cd9e0
 extern "C" void BSTArray_BSString_dtor(char* self);  // 140144690
 extern "C" unsigned int DAT_14369a278;
 extern "C" char DAT_1432563f9;
@@ -345,14 +345,14 @@ extern "C" char* DAT_14219d5f0;
 extern "C" char DAT_14219ddc9;
 extern "C" char DAT_14219ddca;
 extern "C" int DAT_14219deb8;
-extern "C" BGSDefaultObjectManager* BGSDefaultObjectManager_ctor(void* self);
-extern "C" unsigned int BSAudioUtil_ClampFadeTimeSeconds(float x);
-extern "C" unsigned BSAudioUtil_ClampAttenDecibels(float x);
-extern "C" char* InitPointerHolder(void* a, void* b);
+extern "C" BGSDefaultObjectManager* BGSDefaultObjectManager_ctor(void* self);  // 14031b830
+extern "C" unsigned int BSAudioUtil_ClampFadeTimeSeconds(float x);  // 140cd4860
+extern "C" unsigned BSAudioUtil_ClampAttenDecibels(float x);  // 140cd48c0
+extern "C" char* InitPointerHolder(void* a, void* b);  // 140cd48e0
 extern "C" void sub_140cd4a70(void* a1, void* a2, unsigned short a3);
-extern "C" int crt_atexit(void (*func)(void));
-extern "C" void crt_Init_thread_footer(void* guard);
-extern "C" void crt_Init_thread_header(void* guard);
+extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
+extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
+extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
 extern "C" void dtor_14173c080(void);
 namespace {
 
@@ -427,7 +427,7 @@ void DialogueMenu::Construct_14092a530() {
     try {
         (*(void**)this) = DialogueMenu_vftable;
         (*(void**)((char*)(this) + 0x30)) = DialogueMenu_vftable_BSTEventSink;
-        ::sub_1403cd9e0(UI_pInstance + 8, &(*(void**)((char*)(this) + 0x30)));
+        ::BSTEventSource_UnregisterSink(UI_pInstance + 8, &(*(void**)((char*)(this) + 0x30)));
         BSTArray_BSString_dtor((char*)&this->lastTopicTexts);
         (*(void**)((char*)(this) + 0x30)) = BSTEventSink_MenuOpenCloseEvent_vftable;
     } catch (...) {

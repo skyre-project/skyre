@@ -57,7 +57,7 @@ extern "C" int PackageLocation_GetLocType(char* a);  // 1404a3480
 extern "C" TESForm* PackageTarget_GetTargObject(long long rcx);  // 1404a5b20
 extern "C" unsigned int PackageTarget_GetTargObjectType(long long rcx);  // 1404a5b40
 extern "C" unsigned* PackageTarget_GetTargReference(long long rcx, void* rdx);  // 1404a6610
-extern "C" Struct_1403ba390* sub_1404a6660(char* self, void* a, void* b, TESPackage* p);
+extern "C" Struct_1403ba390* ConditionCheckParams_ctor_a6660(char* self, void* a, void* b, TESPackage* p);  // 1404a6660
 extern "C" bool TESCondition_IsTrue_a6e70(char* rcx, void* rdx);  // 1404a6e70
 extern "C" unsigned char Calendar_GetDay(void* rcx);  // 140645fc0
 extern "C" void Actor_UnlockLockDoorsProcedure(long long* self);  // 14067f6f0
@@ -70,7 +70,7 @@ extern "C" bool AIProcess_VisitProcedureTree(AIProcess* actor, void* arg, char* 
 extern "C" void QuickSortPointerArray_ef930(char* self, CmpFn cmp, unsigned int param3, unsigned int param4);  // 1406ef930
 extern "C" void AIProcess_SetSandboxLocation(char* a, char* b);  // 1406f2230
 extern "C" void AIProcess_ProcessGuard(AIProcess* rcx, char* rdx);  // 1407016d0
-extern "C" char* sub_1407220d0(AIProcess* rcx);
+extern "C" char* AIProcess_GetActorPackage(AIProcess* rcx);  // 1407220d0
 extern "C" long long* AIProcess_ClearCurrentDataforProcess(long long param_1, long long param_2, long long param_3, long long param_4);  // 140726820
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" void BSTArrayBase_dtor_e0ca0();  // 140ce0ca0
@@ -162,7 +162,7 @@ void AIProcess::UpdateMissedPackages(TESObjectREFR* actor /* src: GUESS (medium)
 
                 this->lowProcessFlags &= 0x7f;
                 char v68[0x50];
-                sub_1404a6660(v68, actor, g46.p, pkg);
+                ConditionCheckParams_ctor_a6660(v68, actor, g46.p, pkg);
 
                 if (TESCondition_IsTrue_a6e70((char*)&pkg->packConditions, v68)) {
                     if (forceUpdate) {
@@ -280,7 +280,7 @@ void AIProcess::UpdateMissedPackages(TESObjectREFR* actor /* src: GUESS (medium)
                         break;
                     }
                     case 18: {
-                        PackageProcedureNodeState* v34 = (PackageProcedureNodeState*)sub_1407220d0(this);
+                        PackageProcedureNodeState* v34 = (PackageProcedureNodeState*)AIProcess_GetActorPackage(this);
                         VisitorGuard vis;
                         AIProcess_VisitProcedureTree(this, actor, (char*)v34, &vis, appTimer_2, true, false);
                         char* p1 = vis.ptr1;
@@ -292,7 +292,7 @@ void AIProcess::UpdateMissedPackages(TESObjectREFR* actor /* src: GUESS (medium)
                             v21 = ((long long* (*)(char*))(*(const IAIWorldLocation_vtbl**)p1)->GetWorldSpace)(p1);
                             v7 = false;
                         } else if (p2) {
-                            PackageProcedureNodeState* st = (PackageProcedureNodeState*)sub_1407220d0(this);
+                            PackageProcedureNodeState* st = (PackageProcedureNodeState*)AIProcess_GetActorPackage(this);
                             long long v37 = (long long)st->ownerNode;
                             long long v38 = (long long)pkg->ownerQuest;
                             long long v63[3];

@@ -59,7 +59,7 @@ extern "C" void hkpWorld_updateCollisionFilterOnEntity(char* self, hkpEntity* ob
 extern "C" void hkpWorld_unlock(char* a);  // 140b58b80
 extern "C" void hkpWorld_lock(char* a);  // 140b58b50
 extern "C" void hkbSharedEventQueue_Enqueue(char* self, void* k, char* p, char* q);  // 140acaf90
-extern "C" char* sub_140acae70(char* a);
+extern "C" char* hkbContext_getWorld(char* a);  // 140acae70
 extern "C" char* sub_140acaec0(char* a);
 extern "C" long long hkbAttachmentManager_detach(char* a, char* b, char* c);  // 140afc2a0
 extern "C" void hkpRigidBody_setMotionType(char* a, int b, int c, unsigned);  // 140b4d3f0
@@ -97,8 +97,8 @@ extern "C" long long sub_140b05bb0(hkbAttachmentModifier* self, Struct_140b05bb0
                 }
                 char* reloadedWorld = (char*)entity->world;
                 entity->collidable.broadPhaseHandle.collisionFilterInfo = self->oldFilterInfo;
-                if (reloadedWorld == sub_140acae70((char*)a2)) {
-                    char* attacheeWorld = sub_140acae70((char*)a2);
+                if (reloadedWorld == hkbContext_getWorld((char*)a2)) {
+                    char* attacheeWorld = hkbContext_getWorld((char*)a2);
                     hkpWorld_updateCollisionFilterOnEntity(attacheeWorld, entity, 0, 1);
                 }
                 hkpWorld_unlock((char*)entity->world);
@@ -125,7 +125,7 @@ extern "C" long long sub_140b05bb0(hkbAttachmentModifier* self, Struct_140b05bb0
                 hkbSharedEventQueue_Enqueue((char*)a2, &k, unk28, unkB8);
             }
         }
-        char* attacherNode = sub_140acae70((char*)a2);
+        char* attacherNode = hkbContext_getWorld((char*)a2);
         char* attacherContext = sub_140acaec0((char*)a2);
         result = (Struct_140b05bb0_result*)hkbAttachmentManager_detach(attacherContext, attacherNode, (char*)self->attachment);
         self->attachment = 0;

@@ -54,7 +54,7 @@ extern "C" void sub_140cd0db0(char* a1);
 extern "C" char* InitPointerHolder(char* a, char* b);  // 140cd48e0
 extern "C" void UIMessageQueue_ReleaseMenuSound(long long* a1, ...);  // 140cd4ac0
 extern "C" void SetGlobal_ee6e0(unsigned char a);  // 140cee6e0
-extern "C" bool sub_140cf97b0(char* self);
+extern "C" bool BSInputManager_QUsingGamepad(char* self);  // 140cf97b0
 
 extern "C" float DAT_142077c00;
 extern "C" float DAT_142077c18;
@@ -115,7 +115,7 @@ extern "C" void sub_1409ab260(CallbackArgs* cb /* src: GUESS (medium) */) {
         bInvertYValues_Controls = (args[1].val == 1.0);
         break;
     case 1: {
-        bool b = sub_140cf97b0(g_Main_ctor_ptr);
+        bool b = BSInputManager_QUsingGamepad(g_Main_ctor_ptr);
         float v = cb->args[1].val;
         if (b)
             fGamepadHeadingSensitivity_Controls = (fGamepadHeadingSensitivityMax_Controls - fGamepadHeadingSensitivityMin_Controls) * v + fGamepadHeadingSensitivityMin_Controls;

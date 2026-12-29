@@ -75,7 +75,7 @@ extern "C" char DAT_141a3ebc8[];
 
 extern "C" void RefCountImpl_AddRef(void* a);  // 140cf31e0
 extern "C" void GRefCountNTSImpl_Release(void* a);  // 140cf3270
-extern "C" void sub_140e84800(void* a);
+extern "C" void GRectPacker_ctor(void* a);  // 140e84800
 extern "C" char* sub_140e853c0(char* a);
 extern "C" void sub_140e2cae0(void* a, void* b);
 
@@ -101,7 +101,7 @@ extern "C" void sub_140e2c900(void* a1, void* a2, void* object /* src: GUESS (lo
                 RefCountImpl_AddRef(a5);
             v13->unk40 = a5;
             v13->unk48 = a7;
-            sub_140e84800(&v13->unk50);
+            GRectPacker_ctor(&v13->unk50);
             sub_140e853c0((char*)&v13->unk108);
             v13->unk1A8 = 0x3f800000;
             v13->unk1AC = 0x3d800000;

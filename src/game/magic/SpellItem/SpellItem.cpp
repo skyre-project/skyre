@@ -162,7 +162,7 @@ extern "C" float MagicFormulas_AdjustMagicSpellCost(void* o, float x, int n);  /
 extern "C" float ActorValueOwner_GetClampedActorValue(char* self, int idx);  // 140447180
 extern "C" float EffectItem_GetCost(char* effect /* src: GUESS (medium) */, char* context /* src: GUESS (low) */);  // 140148a60
 extern "C" char DAT_142076028[];
-extern "C" void sub_1401e12f0(void* dst, TESFile* s);
+extern "C" void TESDescription_LoadDescriptionData(void* dst, TESFile* s);  // 1401e12f0
 extern "C" char DAT_1417df548[];
 extern "C" void BaseFormComponent_dtor_d8f60(void** a);  // 1401d8f60
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
@@ -430,7 +430,7 @@ void SpellItem::LoadMagicItemChunk(TESFile* mod /* src: GUESS (high) */, unsigne
         *(uint64_t*)&this->menuDispObject = val;
     } else if (tag == 0x43534544u) {
         // DESC: 0xB0 is the TESDescription sub-object of SpellItem
-        ::sub_1401e12f0(this ? (&static_cast<TESDescription&>(*this)) : nullptr, mod);
+        ::TESDescription_LoadDescriptionData(this ? (&static_cast<TESDescription&>(*this)) : nullptr, mod);
     } else if (tag == 0x50595445u) {
         // ETYP: read a 4-byte value and pass it to the equip-type sub-object's virtual slot 5
         volatile unsigned int val = 0;  // src: GUESS (medium)

@@ -50,7 +50,7 @@ static_assert(sizeof(Struct_1405c4bb0_casterPtr) == 0x30, "Struct_1405c4bb0_cast
 }
 
 extern "C" char DAT_1418f68d0[];
-extern "C" bool sub_14018ff80(unsigned* handle, char** out);
+extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_8ff80(unsigned* handle, char** out);  // 14018ff80
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(unsigned* handle, char** out);  // 1402676c0
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned key);  // 1401e5860
 extern "C" void ActiveEffect_ClearTargetImpl();  // 1405bcc10
@@ -135,7 +135,7 @@ void CommandEffect::Destruct() {
 void CommandEffect::ClearTargetImpl() {
     SKD_FN(1405c47a0);
     RefPtr commanded;  // src: GUESS (medium)
-    sub_14018ff80(&this->commandedActor, &commanded.p);
+    BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&this->commandedActor, &commanded.p);
     unsigned casterHandle = this->caster;  // src: GUESS (medium)
     RefPtr caster;  // src: GUESS (medium)
     BSPointerHandleManagerInterface_GetSmartPointer_676c0(&casterHandle, &caster.p);
@@ -196,7 +196,7 @@ void CommandEffect::Update() {
     SKD_FN(1405c4970);
     // Resolve the commanded actor handle (+0x90) and the caster handle (+0x34).
     RefGuard commandedGuard;  // src: GUESS (medium)
-    sub_14018ff80(&this->commandedActor, &commandedGuard.p);
+    BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&this->commandedActor, &commandedGuard.p);
 
     unsigned casterHandle = this->caster;  // src: GUESS (medium)
     RefGuard casterGuard;  // src: GUESS (medium)
@@ -228,7 +228,7 @@ void CommandEffect::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer /* name src: FO
     TESObjectREFR* smartObj = 0;  // src: GUESS (medium)
     TESObjectREFR* obj;  // src: GUESS (medium)
     try {
-        sub_14018ff80(&handle, (char**)&smartObj);
+        BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&handle, (char**)&smartObj);
         obj = smartObj;
         apSaveGameBuffer->WriteTag3((unsigned long long)smartObj);
         if (obj) {
@@ -268,7 +268,7 @@ unsigned long long CommandEffect::FinishLoadGame(BGSLoadGameBuffer* buf /* src: 
     SKD_FN(1405c4bb0);
     // commandedActor handle (offset 0x90) resolved to a smart pointer
     long long commandedPtr = 0;  // src: GUESS (medium)
-    sub_14018ff80(&this->commandedActor, (char**)&commandedPtr);
+    BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&this->commandedActor, (char**)&commandedPtr);
     int casterHandle = this->caster;  // src: GUESS (high)
     long long casterPtr = 0;  // src: GUESS (medium)
     BSPointerHandleManagerInterface_GetSmartPointer_676c0((unsigned*)&casterHandle, (char**)&casterPtr);
@@ -302,7 +302,7 @@ char CommandEffect::Start_1405c4c90() {
     unsigned casterHandle;  // src: GUESS (high) copy of this->caster for the lookup
     char result = 0;  // src: GUESS (high) returned value
     try {
-        sub_14018ff80(&this->commandedActor, &commandedRef);
+        BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&this->commandedActor, &commandedRef);
         casterHandle = this->caster;
         casterRef = 0;
         result = BSPointerHandleManagerInterface_GetSmartPointer_676c0(&casterHandle, &casterRef);
@@ -337,7 +337,7 @@ char CommandEffect::Finish_1405c4d80() {
     Actor* commandedRef = 0;  // src: GUESS (medium) [retyped commandedRef -> Actor: GUESS (confidence: medium), read off the code]
     char* casterRef = 0;  // src: GUESS (medium)
     char status;  // src: GUESS (low)
-    sub_14018ff80(&this->commandedActor, (char**)&commandedRef);
+    BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&this->commandedActor, (char**)&commandedRef);
     casterHandle = this->caster;
     casterRef = 0;
     status = BSPointerHandleManagerInterface_GetSmartPointer_676c0(&casterHandle, &casterRef);  // src: GUESS (low)

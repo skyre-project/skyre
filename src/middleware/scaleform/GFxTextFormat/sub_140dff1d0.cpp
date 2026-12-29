@@ -110,7 +110,7 @@ static_assert(sizeof(Struct_140dff1d0_secondFmt) == 0x48, "Struct_140dff1d0_seco
 
 extern "C" void GFxValue_ctor_fcc30(void* out, long long ctx);  // 140cfcc30
 extern "C" void GFxTextFormat_SetFontList_00300(char* self, void* src);  // 140e00300
-extern "C" char* sub_140dfebb0(GFxTextFormatRecord* self);
+extern "C" char* GFxTextFormat_GetFontList(GFxTextFormatRecord* self);  // 140dfebb0
 extern "C" int GString_CompareNoCase(const char* a, const char* b);  // 140cfe2f0: _stricmp
 extern "C" int* GFxTextFormat_GetImageDesc(GFxTextFormatRecord* a1);  // 140dfeb20
 extern "C" void sub_140d4fb80(int* self);
@@ -234,7 +234,7 @@ extern "C" char* sub_140dff1d0(GFxTextFormatRecord* firstFmt /* src: GUESS (medi
     if ((firstFlags & 4) != 0 && (*(unsigned char*)&secondFmt->unk42 & 4) != 0 &&
         !GString_CompareNoCase((const char*)((firstFmt->unk08 & 0xfffffffffffffffcULL) + 0xc),
                                (const char*)((secondFmt->unk08 & 0xfffffffffffffffcULL) + 0xc))) {
-        char* tmpStr = sub_140dfebb0(secondFmt);  // src: GUESS (medium)
+        char* tmpStr = GFxTextFormat_GetFontList(secondFmt);  // src: GUESS (medium)
         GFxTextFormat_SetFontList_00300((char*)&L, tmpStr);
     }
     if ((firstFmt->unk42 & 0x800) != 0 && (secondFmt->unk42 & 0x800) != 0) {

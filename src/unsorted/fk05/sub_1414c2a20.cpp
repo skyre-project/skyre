@@ -48,7 +48,7 @@ struct IAllocatorFunctor;
 
 extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);  // 140ce0a20
-extern "C" void sub_1414c7a60(void* a1);
+extern "C" void BSScript_Internal_SuspendedStack_dtor(void* a1);  // 1414c7a60
 extern "C" void BSTArray_RemoveRange_ccb40(void* a1, unsigned int a2, unsigned int a3);  // 1414ccb40
 
 namespace {
@@ -141,7 +141,7 @@ extern "C" PairElem* sub_1414c2a20(PairArray* a1, Struct_1414c2a20_a2* a2, bool 
                             if (rem < 1)
                                 moveCnt = rem;
                             uint32_t uPos = pos;
-                            sub_1414c7a60(a1->data + uPos);
+                            BSScript_Internal_SuspendedStack_dtor(a1->data + uPos);
                             BSTArrayBase_MoveItems(
                                 &a1->size,
                                 a1->data,

@@ -115,7 +115,7 @@ extern "C" bool BSTScatterTable_int_int_InsertOrAssign(char* a1, unsigned* a2, u
 extern "C" bool TESObjectREFR_IsReferenceFormType(unsigned type);  // 1402e3a80
 extern "C" bool TESObjectREFR_GetPermanentlyPersistent(char* a);  // 1402e4b10
 extern "C" char* TESWorldSpace_GetCellFromWorldCoord(char* ws, float* pos);  // 14030e8d0
-extern "C" unsigned* sub_140612e20(unsigned* a1, unsigned a2, unsigned a3, int a4, bool a5);
+extern "C" unsigned* BGSChangeFlags_GetUnrevertibleChanges(unsigned* a1, unsigned a2, unsigned a3, int a4, bool a5);  // 140612e20
 extern "C" unsigned long long* BGSSaveLoadChangesMap_GetChangeBuffer(char* self, unsigned long long* a2, unsigned a3);  // 1406134a0
 extern "C" void SaveGameWarning(const char* fmt, ...);  // 140614100
 extern "C" void BGSSaveLoadFormIDMap_Swap(char* a1, char* a2);  // 140615110
@@ -886,7 +886,7 @@ extern "C" char DAT_1417efb40[];
 extern "C" char DAT_1417e1408[];
 extern "C" BGSSaveLoadManager* DAT_143223e60;
 extern "C" unsigned DAT_141a41400;
-extern "C" int sub_14159aa60(void* a1, const char* name, char* out);
+extern "C" int BGSSaveLoadManager_GetFullFileName(void* a1, const char* name, char* out);  // 14159aa60
 extern "C" char BGSSaveLoadManager_GetMinorVersion(void* mgr);  // 140623460
 extern "C" int SaveGameDataToFileFunction(char* stream, void* p, unsigned n);  // 140614140
 extern "C" char* BGSSaveGameBuffer_ctor(char* a);  // 140639900
@@ -1048,7 +1048,7 @@ unsigned BGSSaveLoadGame::CheckInitialData(NiBinaryStream* readCtx /* src: GUESS
             if (ready || keepRef) {
                 if (refKind == 5) {
                     if (form) {
-                        sub_140612e20(&slotOut.d, oldFlags, changeFlags, formType, true);
+                        BGSChangeFlags_GetUnrevertibleChanges(&slotOut.d, oldFlags, changeFlags, formType, true);
                         if (slotOut.d) {
                             BGSSaveLoadGame_DeleteForm((long long)this, (char*)form);
                             form = nullptr;
@@ -1231,7 +1231,7 @@ void BGSSaveLoadGame::RevertCurrentChanges(BGSSaveLoadChangesMap* newMap /* src:
             ((Struct_140615690_b_2*)buf.b)->unk48 |= 4;
             form->Revert((BGSLoadFormBuffer*)buf.b);
             unsigned idv[2];  // src: GUESS (low) retail rbp+0x67 (8-byte slot)
-            ((unsigned* (*)(unsigned* a1, unsigned a2, unsigned short a3, int a4, bool a5))sub_140612e20)(idv, rec.flags, 0, form->formType, false);
+            ((unsigned* (*)(unsigned* a1, unsigned a2, unsigned short a3, int a4, bool a5))BGSChangeFlags_GetUnrevertibleChanges)(idv, rec.flags, 0, form->formType, false);
             if (idv[0]) {
                 bool ok = BGSSaveLoadGame_HandleUnrevertibleChanges((long long)self, (char**)&formSlot, idv[0], true);  // src: GUESS (low) re-register result
                 form = formSlot;
@@ -2122,7 +2122,7 @@ unsigned* BGSSaveLoadGame::SaveGame(void* stream__p) {
         saveName = (const char*)stream->unkBB0;
     char saveNameBuf[272];  // src: GUESS (low)
     char gameNameBuf[336];  // src: GUESS (low)
-    sub_14159aa60(BSWin32SaveDataSystemUtility::GetSingleton(), saveName, saveNameBuf);
+    BGSSaveLoadManager_GetFullFileName(BSWin32SaveDataSystemUtility::GetSingleton(), saveName, saveNameBuf);
     pSaveLoadManager->GetVersionInfo(gameNameBuf, 0x104);
     ((int (*)(char* self, const char* fmt, ...))sub_14061f980)((char*)&mgr->history, "***Saving game: %s (%s)", saveNameBuf, gameNameBuf);
     char flagByte = BGSSaveLoadManager_GetMinorVersion(pSaveLoadManager);  // src: GUESS (low)

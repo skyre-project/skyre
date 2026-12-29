@@ -143,7 +143,7 @@ extern "C" void BSTArrayBase_MoveItems(void* self, char* base, int dstIdx, int s
 extern "C" void FreeBlockAndNull_Member08(char* a);  // 140ce7b10
 extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
 extern "C" char* BSFixedString_MoveAssign(char* a, char* b);  // 140eb1250
-extern "C" void* sub_1415999d0(void);
+extern "C" void* BSGameDataSystemUtility_QInstance(void);  // 1415999d0
 extern "C" void operator_delete_sized(__int64 aw1);  // 1415a743c
 extern "C" char* crt_strrchr_a97fe(const char* str, int c);  // 1415a97fe
 extern "C" void* vtbl_1417e16e8;
@@ -335,7 +335,7 @@ unsigned int InstalledContent::AddEntry(void* inputs__p, void* srcRec__p, char* 
         val16 = sub_140a68fd0(g_Main_Init_ptr, ((Rec_140608d30 * (*)(Rec_140608d30 * dst, const Rec_140608d30* src)) BSPlatform_ContentId_ContentId_Copy)(&tr, srcRec));
     }
 
-    const BSGameDataSystemUtility* baseStr = (BSGameDataSystemUtility*)((const char*)sub_1415999d0() + 0x454);
+    const BSGameDataSystemUtility* baseStr = (BSGameDataSystemUtility*)((const char*)BSGameDataSystemUtility_QInstance() + 0x454);
     unsigned int idx = 0;
     if (inputs->size) {
         while (!IsPluginFileExtension(inputs->data[idx])) {
@@ -360,7 +360,7 @@ unsigned int InstalledContent::AddEntry(void* inputs__p, void* srcRec__p, char* 
             } pb;
             pb.ptr = nullptr;
             pb.len = 0;
-            const BSGameDataSystemUtility* pBase = (BSGameDataSystemUtility*)((const char*)sub_1415999d0() + 0x454);
+            const BSGameDataSystemUtility* pBase = (BSGameDataSystemUtility*)((const char*)BSGameDataSystemUtility_QInstance() + 0x454);
             BSString_Format_c9390(pb.buf, "%sdata/", (const char*)pBase);
 
             if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)

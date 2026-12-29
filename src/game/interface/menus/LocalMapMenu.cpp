@@ -99,43 +99,43 @@ struct MemoryManager;
 struct ScrapHeap;
 struct IAllocatorFunctor;
 struct ScrapArray;
-extern "C" TESForm* BGSDefaultObjectManager_GetDefaultObject(int index);
-extern "C" void* MapMarkerData_ctor(void* self);
-extern "C" __int64 MapMarkerData_SetLocationName(__int64 a1, __int64 a2);
-extern "C" void sub_140190b10(char* self, char flag);
-extern "C" bool MapMarkerData_GetTravelLoc(char* a);
-extern "C" unsigned int MapMarkerData_SetMarkerType(char* a, char* b);
-extern "C" void** BSAutoLock_BSSpinLock_ctor(void** guard, volatile unsigned long* lock);
-extern "C" char* SkipIDTagPrefix(char** p);
-extern "C" unsigned long long GridCellArray_Get(char* a, char* b, char* c);
+extern "C" TESForm* BGSDefaultObjectManager_GetDefaultObject(int index);  // 140154440
+extern "C" void* MapMarkerData_ctor(void* self);  // 140190870
+extern "C" __int64 MapMarkerData_SetLocationName(__int64 a1, __int64 a2);  // 140190aa0
+extern "C" void MapMarkerData_SetVisible(char* self, char flag);  // 140190b10
+extern "C" bool MapMarkerData_GetTravelLoc(char* a);  // 140190b40
+extern "C" unsigned int MapMarkerData_SetMarkerType(char* a, char* b);  // 140190bd0
+extern "C" void** BSAutoLock_BSSpinLock_ctor(void** guard, volatile unsigned long* lock);  // 140199fa0
+extern "C" char* SkipIDTagPrefix(char** p);  // 14020d100
+extern "C" unsigned long long GridCellArray_Get(char* a, char* b, char* c);  // 140227120
 extern "C" float sub_140277ad0(void* a1);
-extern "C" unsigned int TESObjectCELL_GetSeenValue(float* a1);
-extern "C" unsigned BSTArray_AppendAndInit(char* a1, int* a2, int a3, int a4);
-extern "C" void LocalMapMenu_CollectCellMarkers(void* a1, void* a2);
-extern "C" TESFullName* TESFullName_ctor_95970(void* a1, void* a2);
+extern "C" unsigned int TESObjectCELL_GetSeenValue(float* a1);  // 1402c9140
+extern "C" unsigned BSTArray_AppendAndInit(char* a1, int* a2, int a3, int a4);  // 1409956a0
+extern "C" void LocalMapMenu_CollectCellMarkers(void* a1, void* a2);  // 140995750
+extern "C" TESFullName* TESFullName_ctor_95970(void* a1, void* a2);  // 140995970
 extern "C" void sub_140995be0(char** a1);
 extern "C" char* sub_140999120(char* a1, int* a2, TESFullName* a3, int a4);
 extern "C" char* sub_140999200(char* a1, unsigned* a2, int a3, int a4, char* a5);
-extern "C" void MapMenu_AddMarkersWithoutDuplicates(TargetList* a1, InputArray* a2, int a3);
+extern "C" void MapMenu_AddMarkersWithoutDuplicates(TargetList* a1, InputArray* a2, int a3);  // 140999330
 extern "C" int* sub_140999c60(int* a1, long long* a2);
 extern "C" unsigned sub_14099a3b0(char* a1);
 extern "C" char* sub_14099a4d0(char* a);
-extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);
-extern "C" char* BSTArrayBase_ctor(char* a);
-extern "C" char BSTArrayBase_InitialReserve(void* /*unused*/, void*** obj, unsigned int n, unsigned int a);
-extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);
-extern "C" void BSTArrayBase_dtor_e0ca0(void* self);
-extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);
-extern "C" void BSScrapArrayAllocator_Deallocate(ScrapArray* arr);
-extern "C" unsigned char GFxValue_ObjectInterface_Invoke(void** self, char* slot2, long long extra, const char* name, char* recs, unsigned count, char resolve);
-extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, char* t, int* p);
-extern "C" char GFxValue_ObjectInterface_RemoveElements(void* unused, char* o, unsigned start, int count);
-extern "C" char GFxValue_ObjectInterface_SetArraySize(__int64 a1, __int64 a2, unsigned int a3);
-extern "C" char GFxValue_ObjectInterface_SetElement(__int64* a1, __int64 a2, unsigned int a3, __int64 a4);
-extern "C" bool GFxValue_ObjectInterface_SetMember(void** self, char* slot2, void* key, void* arg, char resolve);
-extern "C" void** BSFixedString_ctor_b1040(void** dst, void* const* src);
-extern "C" void BSFixedString_Release(char** str);
-extern "C" void operator_delete_sized(__int64 aw1, size_t sz);
+extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
+extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
+extern "C" char BSTArrayBase_InitialReserve(void* /*unused*/, void*** obj, unsigned int n, unsigned int a);  // 140ce09f0
+extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
+extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
+extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
+extern "C" void BSScrapArrayAllocator_Deallocate(ScrapArray* arr);  // 140ce11f0
+extern "C" unsigned char GFxValue_ObjectInterface_Invoke(void** self, char* slot2, long long extra, const char* name, char* recs, unsigned count, char resolve);  // 140cf6160
+extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, char* t, int* p);  // 140cf6890
+extern "C" char GFxValue_ObjectInterface_RemoveElements(void* unused, char* o, unsigned start, int count);  // 140cf6f40
+extern "C" char GFxValue_ObjectInterface_SetArraySize(__int64 a1, __int64 a2, unsigned int a3);  // 140cf72b0
+extern "C" char GFxValue_ObjectInterface_SetElement(__int64* a1, __int64 a2, unsigned int a3, __int64 a4);  // 140cf8100
+extern "C" bool GFxValue_ObjectInterface_SetMember(void** self, char* slot2, void* key, void* arg, char resolve);  // 140cf8350
+extern "C" void** BSFixedString_ctor_b1040(void** dst, void* const* src);  // 140eb1040
+extern "C" void BSFixedString_Release(char** str);  // 140eb1100
+extern "C" void operator_delete_sized(__int64 aw1, size_t sz);  // 1415a743c
 extern "C" void* vtbl_1417e1408;
 extern "C" void* vtbl_1417e1430;
 extern "C" void* vtbl_1417e16e8;
@@ -223,8 +223,8 @@ struct BSScaleformManager;
 extern "C" BSScaleformManager* DAT_14369b060;
 extern "C" unsigned int DAT_1433363c4;
 extern "C" unsigned int DAT_1433363c8;
-extern "C" float GetAspectRatioAdjustedValue_703b0(void*);
-extern "C" float GetAspectRatioAdjustedValue_70400(void*);
+extern "C" float GetAspectRatioAdjustedValue_703b0(void*);  // 1411703b0
+extern "C" float GetAspectRatioAdjustedValue_70400(void*);  // 141170400
 
 // sub_140993880  name: LocalMapMenu::ResetMarkers  // src: LE_MAP (?ResetMarkers@LocalMapMenu@@QAEXXZ, matched by unique string "PlayerLocationMarkerType")
 // Reconstructs sub_140993880 (MapMenu marker list rebuild and GFx array update).
@@ -501,7 +501,7 @@ after_markers:
     FullNameObj fnSrc;
     MapMarkerData_ctor(&fnSrc);
     MapMarkerData_SetMarkerType((char*)&fnSrc, (char*)0x42);
-    sub_140190b10((char*)&fnSrc, 1);
+    MapMarkerData_SetVisible((char*)&fnSrc, 1);
     MapMarkerData_SetLocationName((__int64)&fnSrc, (__int64)sCurrentLocation);
 
     {

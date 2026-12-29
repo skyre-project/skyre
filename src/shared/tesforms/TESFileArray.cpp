@@ -23,8 +23,8 @@ struct Struct_1401e2170_entry {
 static_assert(sizeof(Struct_1401e2170_entry) == 0xC, "Struct_1401e2170_entry layout");
 }
 extern "C" char vtbl_1417e16e8[];
-extern "C" long long* TESFileArray_ctor(void*, void*, void*);
-extern "C" unsigned int BSTArrayBase_AddUninitialized(void*, void*, unsigned int, unsigned int);
+extern "C" long long* TESFileArray_ctor(void*, void*, void*);  // 1401e26c0
+extern "C" unsigned int BSTArrayBase_AddUninitialized(void*, void*, unsigned int, unsigned int);  // 140ce0a20
 // 140ce0a20
 namespace {
 struct Functor {
@@ -51,10 +51,10 @@ struct Struct_1401e2300_cand {
 };
 static_assert(sizeof(Struct_1401e2300_cand) == 0xC, "Struct_1401e2300_cand layout");
 }
-extern "C" unsigned long long* MemoryManager_AutoScrapBuffer_ctor(void*, unsigned long long, unsigned long long);
-extern "C" void MemoryManager_AutoScrapBuffer_dtor(void*);
-extern "C" void sub_1401e2d10(FormEntryArray*);
-extern "C" void* TESFileArray_GetOrCreate(void*, unsigned int);
+extern "C" unsigned long long* MemoryManager_AutoScrapBuffer_ctor(void*, unsigned long long, unsigned long long);  // 140cddf40
+extern "C" void MemoryManager_AutoScrapBuffer_dtor(void*);  // 140cddfd0
+extern "C" void BSStaticArray_TESFile_AllocateElements(FormEntryArray*);  // 1401e2d10
+extern "C" void* TESFileArray_GetOrCreate(void*, unsigned int);  // 1401e29b0
 // 140ce0a20
 namespace {
 struct Functor_1401e2300 {
@@ -84,7 +84,7 @@ struct Node_1401e2300 {
 struct TESFile;
 namespace {
 }
-extern "C" bool TESFile_GetMaster(TESFile*);
+extern "C" bool TESFile_GetMaster(TESFile*);  // 1401ce3e0
 // 1401e29b0
 namespace {
 struct Scrap_1401e2580 {
@@ -118,7 +118,7 @@ struct Rec {
         if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         return ((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);
     }
-    Rec(unsigned int n) : data(0), count(n) { sub_1401e2d10((FormEntryArray*)this); }
+    Rec(unsigned int n) : data(0), count(n) { BSStaticArray_TESFile_AllocateElements((FormEntryArray*)this); }
 };
 struct AllocFn {
     void* vt;
@@ -239,7 +239,7 @@ char** TESFileArray::Remove(char* item /* src: GUESS (medium) */) {
         unsigned newCount = list->capacity - 1;  // src: GUESS (medium)
         if (newCount) {
             node->n = newCount;
-            sub_1401e2d10((FormEntryArray*)node);
+            BSStaticArray_TESFile_AllocateElements((FormEntryArray*)node);
         }
         unsigned curCount = list->capacity;  // src: GUESS (medium)
         if (curCount) {
@@ -325,7 +325,7 @@ long long* TESFileArray::Construct_1401e26c0(void* inArray__p, long long appendV
     unsigned newCount = sizeDelta + srcCount;  // src: GUESS (medium) new element count
     if (newCount != 0) {
         outArray->count = newCount;
-        sub_1401e2d10(outArray);  // src: GUESS (low)
+        BSStaticArray_TESFile_AllocateElements(outArray);  // src: GUESS (low)
         srcCount = *(long long*)&inArray->unk08;
     }
     if (srcCount != 0) {

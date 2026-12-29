@@ -325,7 +325,7 @@ char* TESCustomPackageData_GetProcedureTree(void*);
 void* ActorPackage_GetProcedureExecState(void*);
 void  ActorPackage_SetProcedureExecState(void*, void*);
 int   Actor_GetProcessLevel_af250(void* actor);
-void* sub_1407220d0(void*);
+void* AIProcess_GetActorPackage(void*);
 }
 namespace {
 struct TagScope {
@@ -464,7 +464,7 @@ extern "C" char BGSSynchronizedAnimationManager_IsReferenceInSynchronizedScene(l
 extern "C" void* ActionInput_ctor(ActionInput* self, int value, Actor* refA, BGSKeyword* extra, char* refB);  // 1401f3a20
 extern "C" void AIProcess_StopCurrentIdle(AIProcess*, Actor*, int);  // 1406f0e30
 extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
-extern "C" void sub_14023fea0(void *);
+extern "C" void ActionOutput_ctor(void *);  // 14023fea0
 extern "C" long long TESCondition_IsTrue_a6e20(long long, TESObjectREFR*, long long);  // 1404a6e20
 extern "C" unsigned char AIProcess_LoadAnimationAndSetupCallbackOrPlayIdle(AIProcess*, Actor*, unsigned, void *, char);  // 140703360
 extern "C" void BSFixedString_assign_b11e0(void *, long long);  // 140eb11e0
@@ -847,7 +847,7 @@ bool AIProcess::VisitProcedureTree(Actor* arg /* src: GUESS (medium) */, char* s
             c.again = false;
             ((void (*)(char*, Eval*))(*(IProcedureTreeItem_vtbl**)proc)->Process)((char*)proc, &e);
             ++n;
-            same = sub_1407220d0(this) == state;
+            same = AIProcess_GetActorPackage(this) == state;
             if (!c.again || n >= 20) {
                 if (same && c.done) r = true;
                 goto out;
@@ -1264,7 +1264,7 @@ unsigned long long AIProcess::SetupSpecialIdle(Actor* actor /* src: GUESS (mediu
 
     refHandle = BGSDefaultObjectManager_GetDefaultObject(actionType);
     ((ActionInput*)&obj)->Construct(2, actor, (BGSKeyword*)refHandle, (char*)actionHandle);
-    sub_14023fea0(obj.s80);
+    ActionOutput_ctor(obj.s80);
     objFlags = 0;
     objVtblSlots[0] = vtbl_1418058f8;
     if (target == nullptr) {
@@ -1330,7 +1330,7 @@ struct ActionRequest {
 
     __forceinline ActionRequest(Actor* actor, long long action, char* target) {
         ActionInput_ctor((ActionInput*)this, 0, actor, (BGSKeyword*)action, target);
-        sub_14023fea0(events);
+        ActionOutput_ctor(events);
         flags = 0;
         vtbl = vtbl_1418058f8;
     }

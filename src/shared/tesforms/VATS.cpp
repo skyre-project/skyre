@@ -78,7 +78,7 @@ extern "C" float DAT_141b5be28;
 extern "C" char DAT_1432755f0[];
 extern "C" char DAT_1417e16e8[];
 extern "C" unsigned DAT_143230774;
-extern "C" void sub_140808760(VATS* p1);
+extern "C" void VATS_ClearCommandList(VATS* p1);  // 140808760
 extern "C" unsigned char BSTimer_SetGlobalTimeMultiplier(char* self, float scale, bool force);  // 140ce3970
 extern "C" void HitData_ctor_ef7d0(char* p);  // 1407ef7d0
 extern "C" long long VATS_SetMode(char* p, unsigned n);  // 140805d50
@@ -612,7 +612,7 @@ __forceinline void EndPlayback(VATS* vats) {
         return;
     if (!canEnd)
         return;
-    sub_140808760(vats);
+    VATS_ClearCommandList(vats);
     fEndVATSDelay = fVATSPlaybackDelay;
     SetGameSpeed(1.0f);
 }
@@ -864,7 +864,7 @@ L5:
             goto L9;
     }
     if (refresh) {
-        sub_140808760(this);
+        VATS_ClearCommandList(this);
         fEndVATSDelay = fVATSPlaybackDelay;
         BSTimer_SetGlobalTimeMultiplier(g_appTimer, kFloat_1_copy10, false);
     }
@@ -944,7 +944,7 @@ void VATS::QuitVATSPlayback(bool forceUpdate /* src: GUESS (medium) */, bool com
             if (resetThreshold)
                 fEndVATSDelay = kFloat_Neg100;
         } else {
-            sub_140808760(this);
+            VATS_ClearCommandList(this);
             fEndVATSDelay = fVATSPlaybackDelay;
             BSTimer_SetGlobalTimeMultiplier(g_appTimer, kFloat_1_copy10, false);
         }

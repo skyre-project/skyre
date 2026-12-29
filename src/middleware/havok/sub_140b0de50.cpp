@@ -78,8 +78,8 @@ extern "C" void hkQuaternionf_setShortestRotation(__m128* out, __m128* from, __m
 extern "C" void* hkLifoAllocator_allocateFromNewSlab(void* lifo, int size);  // 140aa31a0
 extern "C" void hkLifoAllocator_slowBlockFree(void* lifo, char* p, int size);  // 140aa3430
 extern "C" void hkQuaternion_setAxisAngle(__m128* out, __m128* axis, float angle);  // 140aa46d0
-extern "C" __m128* sub_140acaea0(long long* ctx);
-extern "C" long long sub_140ad7f70(long long character);
+extern "C" __m128* hkbContext_getWorldUpWS(long long* ctx);  // 140acaea0
+extern "C" long long hkbCharacter_getRaycastInterface(long long character);  // 140ad7f70
 extern "C" char sub_140b0ec40(long long a1, __m128* points, int count, __m128* up, __m128* out);
 extern "C" char sub_140b0f310(long long a1, __m128* points, int count, __m128* a, __m128* b, __m128* out);
 
@@ -170,7 +170,7 @@ extern "C" void sub_140b0de50(hkbFootIkModifier* a1, void** a2, __m128* a3, __m1
             fwdSlot = rot(*rotp, *(__m128*)&((Struct_140b0de50_x40*)(((Struct_140b0de50_x50*)(*(char**)((long long)*a2 + 0x50)))->unk40))->unk40[0]);
         __m128 fwd = fwdSlot;  // xmm7
 
-        __m128 P = *sub_140acaea0((long long*)a2);
+        __m128 P = *hkbContext_getWorldUpWS((long long*)a2);
         __m128 c = _mm_sub_ps(_mm_mul_ps(SH(P, 0xc9), upD2), _mm_mul_ps(SH(P, 0xd2), upC9));
         float len2 = _mm_cvtss_f32(dot3(_mm_mul_ps(c, c)));  // [rbp+0xb0]
         if (len2 >= kFloat_1p192093em7) {  // comiss; jb -> out (below or unordered)
@@ -194,13 +194,13 @@ extern "C" void sub_140b0de50(hkbFootIkModifier* a1, void** a2, __m128* a3, __m1
                 }
             }
 
-            __m128 P2 = *sub_140acaea0((long long*)a2);
+            __m128 P2 = *hkbContext_getWorldUpWS((long long*)a2);
             float d0 = a1->sidewaysSampleWidth;
             __m128 side = _mm_sub_ps(_mm_mul_ps(SH(P2, 0xd2), SH(right, 0xc9)), _mm_mul_ps(SH(P2, 0xc9), SH(right, 0xd2)));  // xmm6
             fwdSlot = side;  // [rsp+0x50]
             if (!(!(d0 < 0.0f) && !(d0 > 0.0f))) {  // ucomiss 0, [a1+0xd0]; je skips (equal or unordered)
-                __m128 offA = _mm_mul_ps(SH(_mm_load_ss((float*)&a1->raycastDistanceUp), 0), *sub_140acaea0((long long*)a2));  // xmm10
-                __m128 offB = _mm_mul_ps(SH(_mm_xor_ps(_mm_load_ss((float*)&a1->raycastDistanceDown), kMask_AllS_copy3), 0), *sub_140acaea0((long long*)a2));  // xmm11
+                __m128 offA = _mm_mul_ps(SH(_mm_load_ss((float*)&a1->raycastDistanceUp), 0), *hkbContext_getWorldUpWS((long long*)a2));  // xmm10
+                __m128 offB = _mm_mul_ps(SH(_mm_xor_ps(_mm_load_ss((float*)&a1->raycastDistanceDown), kMask_AllS_copy3), 0), *hkbContext_getWorldUpWS((long long*)a2));  // xmm11
                 __m128 step = _mm_mul_ps(SH(_mm_load_ss((float*)&a1->sidewaysSampleWidth), 0), fwdSlot);  // xmm6
                 Struct_140b0de50_hit* hit = (Struct_140b0de50_hit*)lifoAlloc(0x80);  // r14
                 __m128* hp = (__m128*)lifoAlloc(0x80);  // r15
@@ -214,7 +214,7 @@ extern "C" void sub_140b0de50(hkbFootIkModifier* a1, void** a2, __m128* a3, __m1
                     __m128 from = _mm_add_ps(base, offA);  // [rsp+0x40]
                     __m128 normal = kVec4_Zero_copy2;  // [rbp-0x70]
                     char result[8];  // [rbp+0xb0]
-                    long long rc = sub_140ad7f70(character);
+                    long long rc = hkbCharacter_getRaycastInterface(character);
                     char* r = (*(RayCastFn*)(*(char**)rc + 8))(rc, result, &from, &to, a1->collisionFilterInfo, &fraction, &normal);
                     if (*r) {
                         *o = from;

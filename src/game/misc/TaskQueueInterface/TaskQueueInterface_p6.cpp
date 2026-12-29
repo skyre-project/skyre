@@ -11,14 +11,14 @@ struct Struct_140667e60_refObj {
 };
 static_assert(sizeof(Struct_140667e60_refObj) == 0x2C, "Struct_140667e60_refObj layout");
 }
-extern "C" void* sub_1407ef890(void*, const void*);
+extern "C" void* HitData_ctor(void*, const void*);  // 1407ef890
 namespace {
 struct Obj90 {
     char b[0x90];
     static void* operator new(size_t n) { return MMAlloc(n); }
     static void operator delete(void* p) { MMFree(p); }
     // constructs a TaskQueueMessageData from arg (sub_1407ef890)
-    __declspec(noinline) Obj90(void* a) { sub_1407ef890(this, a); }
+    __declspec(noinline) Obj90(void* a) { HitData_ctor(this, a); }
 };
 }
 

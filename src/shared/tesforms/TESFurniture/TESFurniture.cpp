@@ -200,7 +200,7 @@ extern "C" void PlayerCamera_StartFurnitureMode(void* a, void* b);  // 1408f95b0
 extern "C" void MessageBoxMenu_Create_625f0(void* mgr, void* cb, int a, int b, int c, void* d, void* e, void* f);  // 1409625f0
 extern "C" void SleepWaitMenu_ToggleOpenSleepWaitMenu(bool flag);  // 1409753a0
 extern "C" void ActionInput_ctor(void* self, unsigned type, void* actor, BGSKeyword* keyword, void* extra);  // 1401f3a20
-extern "C" void sub_14023fea0(void* self);
+extern "C" void ActionOutput_ctor(void* self);  // 14023fea0
 extern "C" void TESIdleManager_GetIdleToPlay_b9040(void* mgr, void* data);  // 1403b9040
 extern "C" long long BSFixedString_length(void* handle);  // 140eb1380
 extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
@@ -643,7 +643,7 @@ char TESFurniture::Activate(TESObjectREFR* targetRef, TESObjectREFR* activatorRe
     BGSKeyword* actionForm = (BGSKeyword*)BGSDefaultObjectManager_GetDefaultObject(0x37);  // src: GUESS (low)
     long long obj[12];  // src: GUESS (medium)
     ActionInput_ctor(obj, 2, targetRef, actionForm, 0);
-    sub_14023fea0(((Struct_14026f340_obj*)obj)->unk28);
+    ActionOutput_ctor(((Struct_14026f340_obj*)obj)->unk28);
     obj[0] = (long long)BGSActionData_vftable;
     ((Struct_14026f340_obj*)obj)->unk58 = 0;
     TESIdleManager_GetIdleToPlay_b9040(TESIdleManager_pInstance, obj);

@@ -17,7 +17,7 @@ struct Struct_1406da750_ref {
 static_assert(sizeof(Struct_1406da750_ref) == 0xAC, "Struct_1406da750_ref layout");
 }
 
-extern "C" bool sub_14018ff80(void* handle, void* out);
+extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_8ff80(void* handle, void* out);  // 14018ff80
 extern "C" EffectSetting* ActiveEffect_QEffectSetting(ActiveEffect* a);  // 1405bb090
 extern "C" void ActiveEffect_Dispel(ActiveEffect* self, char force);  // 1405bb3b0
 extern "C" char DAT_142076030[];
@@ -44,7 +44,7 @@ extern "C" unsigned int sub_1406da750(_A0xf43600f6__CheckSummonedActorEffect* ho
         else
             handleId = BSUntypedPointerHandle_16_10_hNull;
         smartPtr = 0;
-        sub_14018ff80(&handleId, &smartPtr);
+        BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&handleId, &smartPtr);
         char* tempRef = smartPtr;  // src: GUESS (low)
         RefRel refGuard;  // src: GUESS (low) - releases the temporary handle ref on scope exit
         refGuard.p = tempRef;

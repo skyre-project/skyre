@@ -419,7 +419,7 @@ struct CallbackProcessor {
 };
 
 }
-extern "C" char sub_140cf9840(void*);
+extern "C" char BSInputManager_IsGamepadConnected(void*);  // 140cf9840
 extern "C" char* Actor_GetLookingAtLocation(void* a1, float* out3);  // 140692c20
 extern "C" __m128 sincosf_a8050(float x);  // 1415a8050
 extern "C" float* NiMatrix3_times(const float* A, float* out, const float* B);  // 1401d6580
@@ -1929,7 +1929,7 @@ char RaceSexMenu::IsTargetValid(int* obj /* src: GUESS (medium) */) {
     if (kind != 1)
         return 0;
     // sub_140cf9840 is HasActiveInputDevice
-    return sub_140cf9840(g_Main_ctor_ptr) == 0;
+    return BSInputManager_IsGamepadConnected(g_Main_ctor_ptr) == 0;
 }
 
 // sub_14096b140  name: RaceSexMenu::ProcessThumbstick  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x5 of MenuEventHandler; CommonLib's name; its number is 0x3: this build has two more slots here, the order follows from the event types the functions read)

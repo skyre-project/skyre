@@ -120,7 +120,7 @@ struct Struct_1402e57b0_obj {
 static_assert(sizeof(Struct_1402e57b0_obj) == 0x18, "Struct_1402e57b0_obj layout");
 }
 extern "C" char DAT_143337888[];
-extern "C" char* sub_140b4b240(void* tagValue /* src: GUESS (low) */, void* out /* src: GUESS (low) */);
+extern "C" char* hkpEntity_isActive(void* tagValue /* src: GUESS (low) */, void* out /* src: GUESS (low) */);  // 140b4b240
 extern "C" bool TESObjectREFR_IsHavokStillActive(Struct_1402e57b0_node* node);
 struct BGSAddonNode;
 struct NiAVObject;
@@ -771,7 +771,7 @@ bool TESObjectREFR::IsHavokStillActive(void* node__p) {
         }
         if (found && obj->unk10) {
             u64 tmp = 0;  // src: GUESS (low)
-            char* tagName = sub_140b4b240(obj->unk10, &tmp);  // src: GUESS (low)
+            char* tagName = hkpEntity_isActive(obj->unk10, &tmp);  // src: GUESS (low)
             if (*tagName != 0)
                 return true;
         }

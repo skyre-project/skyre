@@ -47,7 +47,7 @@ struct Opaque_1405c6f60_ctx;
 
 // Opaque_1405c7100_smartPtr: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1405c7100_smartPtr;
-extern "C" bool sub_14018ff80(unsigned* handle, char** out);
+extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_8ff80(unsigned* handle, char** out);  // 14018ff80
 extern "C" float DAT_1417e2820;
 extern "C" float DAT_141b5be28;
 namespace {
@@ -147,7 +147,7 @@ void GrabActorEffect::ModifyActorValue(Actor* actor /* src: COMMONLIB (ModifyAct
     this->ValueModifierEffect::ModifyActorValue(actor, value, -1);
 
     RefGuard targetGuard;  // src: GUESS (medium) (scoped lifetime for handle result)
-    sub_14018ff80(&this->grabbedActor, &targetGuard.refPtr);
+    BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&this->grabbedActor, &targetGuard.refPtr);
 
     Actor* grabbedActor = (Actor*)targetGuard.refPtr;  // src: GUESS (high) (handle read from this+0xA0 = grabbedActor)
     if (grabbedActor) {
@@ -220,7 +220,7 @@ void GrabActorEffect::Update(float delta /* src: GUESS (high) */) {
     SKD_FN(1405c7100);
     RefGuard_1405c7100 grabRef;  // src: GUESS (low)
     // grabbedActor handle at +0xA0 resolves to the grabbed actor's smart pointer
-    sub_14018ff80(&this->grabbedActor, &grabRef.p);  // src: GUESS (low)
+    BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&this->grabbedActor, &grabRef.p);  // src: GUESS (low)
 
     Opaque_1405c7100_smartPtr* smartPtr = (Opaque_1405c7100_smartPtr*)grabRef.p;  // src: GUESS (medium)
     if (smartPtr) {
@@ -276,7 +276,7 @@ void GrabActorEffect::Finish() {
         float z = obj1->data.location.z;  // src: GUESS (medium)
 
         RefGuard_1405c7250 g2;  // src: GUESS (low)
-        sub_14018ff80(&this->grabbedActor, &g2.p);
+        BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&this->grabbedActor, &g2.p);
         Actor* obj2 = (Actor*)(g2.p);  // src: GUESS (low)
 
         if (obj2) {

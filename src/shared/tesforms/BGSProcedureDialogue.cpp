@@ -10,7 +10,7 @@
 struct Actor;
 extern "C" long long Actor_GetProcessLevel_af250(Actor* actor);  // 1406af250
 extern "C" void BGSProcedureDialogueExecState_ProcessHigh(void* a1, void* a2);  // 1404620b0
-extern "C" bool sub_14018ff80(void* handle, void* out);
+extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_8ff80(void* handle, void* out);  // 14018ff80
 extern "C" void Actor_EndInterruptPackage(Actor* self, char quick);  // 140687080
 extern "C" void BGSProcessContext_SetNodeSucceeded(void* a1);  // 1404965e0
 namespace {
@@ -76,11 +76,11 @@ void BGSProcedureDialogue::Process(void** arContext /* name src: FO4_PDB */) {
         return;
 
     RefPtr refA;  // src: GUESS (low)
-    sub_14018ff80(&procData->unk0C, &refA.p);
+    BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&procData->unk0C, &refA.p);
     if (refA.p)
         Actor_EndInterruptPackage((Actor*)refA.p, 0);  // likely Actor::EndInterruptPackage on the first speaker
     RefPtr refB;  // src: GUESS (low)
-    sub_14018ff80(&procData->unk10, &refB.p);
+    BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&procData->unk10, &refB.p);
     if (refB.p)
         Actor_EndInterruptPackage((Actor*)refB.p, 0);  // likely Actor::EndInterruptPackage on the second speaker
     procData->unk28 = 1;  // marks the procedure data done

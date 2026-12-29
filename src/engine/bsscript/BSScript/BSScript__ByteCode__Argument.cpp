@@ -86,7 +86,7 @@ struct Stream {
 extern "C" void* InputEvent_QUserEvent_7eed0(void);  // 14017eed0
 extern "C" int BSStorage_PrepareStreamBuffer(void* s, unsigned long long n);  // 1402fec00
 extern "C" unsigned long long BSStorage_Write_unsigned_char(void* a1, char a2);  // 1409ebe00
-extern "C" unsigned char sub_1414ab620(void* a1, void* a2, void* a3);
+extern "C" unsigned char BSScript_Internal_WritableStringTable_WriteString_ab620(void* a1, void* a2, void* a3);  // 1414ab620
 extern "C" bool BSScript_Internal_WritableStringTable_WriteStringCI(void* a1, void* a2, void* a3);  // 1414ab680
 // 1414ab680
 namespace {
@@ -565,7 +565,7 @@ bool BSScript__ByteCode__Argument::WriteToStorage(Struct_1414ab550* ctx /* src: 
         ScopedStr s2;  // src: GUESS (low)
         char** src = (variant->type == 2) ? (char**)&variant->valBuffer : (char**)GetEmptyUserEvent();  // src: GUESS (low)
         BSFixedString_assign_b11e0(&s2.ptr, src);
-        ok = (err == 0) && (sub_1414ab620(ctx, stream, &s2.ptr) != 0);
+        ok = (err == 0) && (BSScript_Internal_WritableStringTable_WriteString_ab620(ctx, stream, &s2.ptr) != 0);
         return ok;
     }
     case 3: {

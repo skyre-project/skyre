@@ -8,7 +8,7 @@
 #include "global_names.h"  // global names
 struct BSScript__Stack;
 extern "C" long long BSScript_Stack_GetStackFrameVariable(BSScript__Stack* self, void* a, void* b, unsigned int idx);  // 14149e860
-extern "C" unsigned int* sub_141490780(void* p);
+extern "C" unsigned int* BSScript_Variable_AsObjectReference(void* p);  // 141490780
 extern "C" SkyrimScript__HandlePolicy* DAT_1433d3750;
 
 extern "C" long long sub_140a165c0(BSScript__StackFrame* self /* src: GUESS (medium) */, unsigned index /* src: GUESS (high) */, unsigned extraArg /* src: GUESS (low) */) {
@@ -26,12 +26,12 @@ extern "C" long long sub_140a165c0(BSScript__StackFrame* self /* src: GUESS (med
             kind = 0xB;
     }
     if (kind == 1) {
-        BSScript__Object* targetObj = (BSScript__Object*)*(char**)sub_141490780(valueType);  // src: GUESS (medium)
+        BSScript__Object* targetObj = (BSScript__Object*)*(char**)BSScript_Variable_AsObjectReference(valueType);  // src: GUESS (medium)
         if (targetObj) {
             char* dispatchTable = *(char**)BSScript_Object_pHandlePolicy;  // src: GUESS (high)
             void* targetHandle = targetObj->GetHandle();  // src: GUESS (medium)
             if (((unsigned char (*)(void*, unsigned int, void*))((const SkyrimScript__HandlePolicy_vtbl*)dispatchTable)->HandleIsType)(BSScript_Object_pHandlePolicy, 0x68, targetHandle)) {
-                BSScript__Object* targetObj2 = (BSScript__Object*)*(char**)sub_141490780(valueType);  // src: GUESS (medium)
+                BSScript__Object* targetObj2 = (BSScript__Object*)*(char**)BSScript_Variable_AsObjectReference(valueType);  // src: GUESS (medium)
                 if (targetObj2) {
                     void* targetHandle2 = targetObj2->GetHandle();  // src: GUESS (medium)
                     if (((BSScript__IObjectHandlePolicy*)BSScript_Object_pHandlePolicy)->IsHandleLoaded((uint64_t)targetHandle2)) {

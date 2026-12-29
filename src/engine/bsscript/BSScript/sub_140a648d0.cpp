@@ -7,7 +7,7 @@
 #include "types/BSScript__Object.h"
 #include "global_names.h"  // global names
 
-extern "C" unsigned int* sub_141490780(void* p);
+extern "C" unsigned int* BSScript_Variable_AsObjectReference(void* p);  // 141490780
 extern "C" SkyrimScript__HandlePolicy* DAT_1433d3750;
 
 extern "C" TESWeather* sub_140a648d0(int* srcPtr /* src: GUESS (medium) (first dword is a type code) */) {
@@ -19,14 +19,14 @@ extern "C" TESWeather* sub_140a648d0(int* srcPtr /* src: GUESS (medium) (first d
     }
     if (typeCode != 1)
         return nullptr;
-    BSScript__Object* ownerObj = (BSScript__Object*)(*(void**)sub_141490780(srcPtr));  // src: GUESS (low) (object held by source)
+    BSScript__Object* ownerObj = (BSScript__Object*)(*(void**)BSScript_Variable_AsObjectReference(srcPtr));  // src: GUESS (low) (object held by source)
     if (!ownerObj)
         return nullptr;
     SkyrimScript__HandlePolicy* serviceObj = BSScript_Object_pHandlePolicy;  // src: GUESS (medium) (global service object)
     char* serviceVtbl = *(char**)serviceObj;  // src: GUESS (medium) (vtable of service object)
     void* handle = ownerObj->GetHandle();  // src: GUESS (medium) (handle of owner)
     if (((unsigned char (*)(void*, int, void*))((const SkyrimScript__HandlePolicy_vtbl*)serviceVtbl)->HandleIsType)(BSScript_Object_pHandlePolicy, 0x36, handle)) {
-        BSScript__Object* ownerObj2 = (BSScript__Object*)(*(void**)sub_141490780(srcPtr));  // src: GUESS (low) (re-fetched owner)
+        BSScript__Object* ownerObj2 = (BSScript__Object*)(*(void**)BSScript_Variable_AsObjectReference(srcPtr));  // src: GUESS (low) (re-fetched owner)
         if (ownerObj2) {
             void* handle2 = ownerObj2->GetHandle();  // src: GUESS (low) (handle of re-fetched owner)
             if (BSScript_Object_pHandlePolicy->IsHandleLoaded((uint64_t)handle2)) {

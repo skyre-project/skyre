@@ -25,7 +25,7 @@ struct Variant {
 }
 
 extern "C" void* InputEvent_QUserEvent_7eed0(void);  // 14017eed0
-extern "C" void* sub_141490600(void* v);
+extern "C" void* BSScript_Variable_AsStringReference(void* v);  // 141490600
 extern "C" void BSScript_Variable_Cleanup(void* v);  // 141491a00
 extern "C" void BSScript_Variable_Assign(void* dst, void* src);  // 141491b00
 extern "C" unsigned int BSScript_Stack_GetPageForFrame(void* self, const void* addr);  // 14149e7f0
@@ -52,7 +52,7 @@ extern "C" bool sub_140a2cb60(NativeFunction2* nativeFunction, s64 unusedArg /* 
     void* arg0;
     if (pendingScriptNode->size > 0) {
         Variant* stackFrameVariable = (Variant*)BSScript_Stack_GetStackFrameVariable((BSScript__Stack*)pendingScriptNode->parent, pendingScriptNode, 0, page);
-        arg0 = sub_141490600(stackFrameVariable);
+        arg0 = BSScript_Variable_AsStringReference(stackFrameVariable);
     } else {
         arg0 = InputEvent_QUserEvent_7eed0();
     }

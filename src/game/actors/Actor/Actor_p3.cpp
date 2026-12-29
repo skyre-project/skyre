@@ -153,7 +153,7 @@ extern "C" float sub_140421400(int);
 extern "C" float AIProcess_GetBreathTimer(AIProcess*);  // 1406f5220
 extern "C" bhkCharacterController* AIProcess_GetCharController(void*);  // 140722110
 extern "C" float bhkCharacterController_GetFallDistance(bhkCharacterController*);  // 141064a70
-extern "C" float sub_1406bd530(TESObjectREFR*, float, float);
+extern "C" float CalcFallingDamage(TESObjectREFR*, float, float);  // 1406bd530
 // Opaque_14067de40_taskQueue: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14067de40_taskQueue;
 extern "C" void* DAT_1431df300;
@@ -163,7 +163,7 @@ extern "C" void TaskQueueInterface_PostAddRefMessage(void*, Actor*);  // 140668d
 extern "C" char TESAIForm_TestAiDataBit20(void*);  // 1401dede0
 extern "C" unsigned TESAIForm_GetAggroRadius(void*, unsigned);  // 1401dee20
 extern "C" char AIProcess_GetCommandState(void*);  // 1406f5120
-extern "C" char* sub_1407220d0(AIProcess*);
+extern "C" char* AIProcess_GetActorPackage(AIProcess*);  // 1407220d0
 namespace {
 // Struct_1406a1cb0_soundHandle: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1406a1cb0_soundHandle {
@@ -525,7 +525,7 @@ void Actor::TakeRagdollFallDamage() {
         bhkCharacterController* processData = AIProcess_GetCharController(this->currentProcess);  // src: GUESS (low)
         if (processData) {
             float remainingTime = bhkCharacterController_GetFallDistance(processData);  // bhkCharacterState::GetRemainingTime  // src: GUESS (medium)
-            float scaled = sub_1406bd530(this, remainingTime, 0.25f);  // Actor::ComputeExcessScaledValue  // src: GUESS (low)
+            float scaled = CalcFallingDamage(this, remainingTime, 0.25f);  // Actor::ComputeExcessScaledValue  // src: GUESS (low)
             if (scaled > 0.0f) this->DoDamage(scaled, 0, 0);  // Actor::DoDamage
         }
     }
@@ -555,7 +555,7 @@ bool Actor::IsTargetInAggroRadius(TESObjectREFR* other /* src: GUESS (medium) */
             if (process) {
                 x = (PackageProcedureNodeState*)&process->currentPackage;
                 if (process->currentPackage.package == nullptr) x = 0;
-                if (((unsigned char*)&this->boolFlags)[2] & 1) x = (PackageProcedureNodeState*)sub_1407220d0(process);
+                if (((unsigned char*)&this->boolFlags)[2] & 1) x = (PackageProcedureNodeState*)AIProcess_GetActorPackage(process);
                 if (x && ((*(unsigned char*)&x->unk28 >> 6) & 1) == 0) return false;
             }
             unsigned radius = 0;  // src: GUESS (medium)

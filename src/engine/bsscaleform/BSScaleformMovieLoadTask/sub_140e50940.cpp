@@ -30,7 +30,7 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 
 extern "C" char* Scaleform_Render_Text_DocView_CreateHighlighterManager(void* p);  // 140e48c80
 extern "C" bool GFxTextHighlighter_FreeHighlighter(BSScaleformLoadedMovieRecord* obj, int v);  // 140e76d50
-extern "C" long long sub_140e3e8c0(void* self, void* p);
+extern "C" long long GFxTextParagraph_TextBuffer_Free(void* self, void* p);  // 140e3e8c0
 extern "C" void DestroyEntryArray(void* v);  // 140e3b6a0
 extern "C" void GFxTextParagraphFormat_FreeTabStops(void* self);  // 140dfeaf0
 extern "C" void EmptyFunction_3b7a0();  // 140e3b7a0
@@ -48,7 +48,7 @@ extern "C" void sub_140e50940(GVClass_141a3f438* task /* src: GUESS (high) */) {
         GFxTextHighlighter_FreeHighlighter(handle, *flagIter++);
         --remaining;
     } while (remaining);
-    sub_140e3e8c0(&(task->unk28), (task->unk20));
+    GFxTextParagraph_TextBuffer_Free(&(task->unk28), (task->unk20));
     DestroyEntryArray(&((Struct_140e50940_task*)task)->unk48);
     int* holder = (int*)task->unk40;  // src: GUESS (medium)
     if (holder) {

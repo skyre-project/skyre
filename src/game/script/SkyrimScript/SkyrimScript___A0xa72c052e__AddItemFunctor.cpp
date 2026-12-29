@@ -72,7 +72,7 @@ __forceinline void Msg(void* obj, const char* m, unsigned w, int lvl) {
     ((void (*)(void*, const char*, unsigned, int))(*(const BSScript__IVirtualMachine_vtbl**)obj)->PostErrorToLogger_2)(obj, m, w, lvl);  // class: GUESS (confidence: medium) (read, not recorded)
 }
 }
-extern "C" bool sub_1409d1ad0(BSMemStorage* a, void* b);
+extern "C" bool SkyrimScript_SaveObjectReferenceHandle(BSMemStorage* a, void* b);  // 1409d1ad0
 struct SaveStorageWrapper;
 extern "C" bool GameScript_WriteFormIDToSave(void* a, unsigned v);  // 1409cf9b0
 extern "C" int BSStream_WriteUInt32(SaveStorageWrapper* self, unsigned value);  // 1409b0ce0
@@ -134,7 +134,7 @@ L11: {
 char SkyrimScript___A0xa72c052e__AddItemFunctor::Save(BSMemStorage* writer /* src: GUESS (low) */) {
     SKD_FN(140a41720);
     bool flag;  // src: GUESS (medium)
-    if (((SkyrimScript__DelayFunctor*)this)->Save(writer) && sub_1409d1ad0(writer, &this->containerHandle[0]) && GameScript_WriteFormIDToSave(writer, this->itemOrSourceContainerFormID) && !BSStream_WriteUInt32((SaveStorageWrapper*)writer, this->count)) {
+    if (((SkyrimScript__DelayFunctor*)this)->Save(writer) && SkyrimScript_SaveObjectReferenceHandle(writer, &this->containerHandle[0]) && GameScript_WriteFormIDToSave(writer, this->itemOrSourceContainerFormID) && !BSStream_WriteUInt32((SaveStorageWrapper*)writer, this->count)) {
         flag = this->silent != 0;
         // Fast path: writer already has a buffer; append the flag byte directly.
         if (writer->useStreamBuffer && writer->streamBuffer) {

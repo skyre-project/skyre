@@ -18,7 +18,7 @@ extern "C" int crt_memmove_s_0c1d0(void* dest, unsigned long long destSize, cons
 extern "C" void crt_memcpy_s_0c240(void* dst, unsigned long long dstSize, const void* src, unsigned long long count);  // 14010c240
 extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char* fmt, ...);  // 140118990
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
-extern "C" BSSysInfoSystemUtility* sub_14159dfc0(void);
+extern "C" BSSysInfoSystemUtility* BSSysInfoSystemUtility_QInstance(void);  // 14159dfc0
 extern "C" long long Localization_ResolveLanguageId(BSSysInfoSystemUtility* a1);  // 14159e110
 
 extern "C" const char* DAT_1420acc80;
@@ -51,7 +51,7 @@ extern "C" void sub_140936680(const char* text /* src: GUESS (medium) */, int pa
     if (!msg)
         return;
 
-    BSSysInfoSystemUtility* langMgr = sub_14159dfc0();  // src: GUESS (medium)
+    BSSysInfoSystemUtility* langMgr = BSSysInfoSystemUtility_QInstance();  // src: GUESS (medium)
     char msgBuf[0x104];  // src: GUESS (medium) formatted notification text
     if ((unsigned int)Localization_ResolveLanguageId(langMgr) == 8) {
         crt_sprintf_s_18990(msgBuf, 0x104, "%s %s", sDiscoveredText, text);

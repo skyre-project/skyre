@@ -115,7 +115,7 @@ static_assert(sizeof(Struct_1404aee40_tr) == 0xA0, "Struct_1404aee40_tr layout")
 }
 extern "C" void** NiPointer_NiAVObject_assign(void** self, NiAVObject* p);  // 14019b940
 extern "C" int TES_GetUnusedCachedParticleObject(TES* self, long long key, long long** pp);  // 1401a9080
-extern "C" void sub_14020ade0(char* self) noexcept;
+extern "C" void NiCloningProcess_TableType_NiObject_NiObject_dtor(char* self) noexcept;  // 14020ade0
 extern "C" void BSTArrayBase_ClearAndDeallocate(char* self);  // 14020aea0
 extern "C" unsigned char TESObjectREFR_AddMasterParticleAddonNodes(char* p1);  // 1402e5e10
 extern "C" float BSTempEffectParticle_GetControllerLifetime(BSTempEffectParticle* a, long long* obj);  // 1404af850
@@ -176,7 +176,7 @@ struct MapA {
     unsigned long long f20;
     unsigned long long pad28;
     __forceinline MapA() : f4(0), fC(0), f10(g_TESBoundObject_Clone3D_77e20_data_2), f20(0) {}
-    __forceinline ~MapA() noexcept { sub_14020ade0((char*)this); }
+    __forceinline ~MapA() noexcept { NiCloningProcess_TableType_NiObject_NiObject_dtor((char*)this); }
 };
 #pragma pack(pop)
 static_assert(sizeof(MapA) == 0x30, "MapA layout");

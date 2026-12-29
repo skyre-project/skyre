@@ -290,7 +290,7 @@ void* sub_14066f6e0(void*);
 void* sub_1406e1c80(void*);
 void* sub_1407d7ce0(void*);
 void sub_14063bcf0();
-void* sub_14063e520(void*);
+void* BGSCreatedObjectManager_ctor(void*);
 void BGSPackageProcedureSDM_InitSDM();
 void* sub_1405ee360(void*);
 void* sub_140805ae0(void*);
@@ -308,7 +308,7 @@ void* FOCollisionListener_ctor(void*);
 char* BSWin32SystemUtility_func();
 void sub_141599110(void*, void*, void*, void*, unsigned char, unsigned char, void*, void*);
 void EmptyFunction_08060(void*);
-extern "C" void SystemUtilityEventNotificationCallback(int a1);
+extern "C" void SystemUtilityEventNotificationCallback(int a1);  // 14065f070
 void sub_14065f240();  // 14065f070
 char* sub_14159daf0();
 void* SettingT_RegSettingCollection_InitCollection();
@@ -328,7 +328,7 @@ void InitJobThreads(void*, void*, unsigned);
 void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);
 void sub_140eb2e50(void*, const char*, unsigned, int);
 void FileFinder_AddPath(void*, const char*);
-char* sub_1415999d0();
+char* BSGameDataSystemUtility_QInstance();
 void sub_14155c650();
 void sub_140fdc6e0(unsigned char, unsigned char, unsigned char, unsigned char, void (*)(), void*);
 void MessageBoxA_5f6e0();
@@ -357,7 +357,7 @@ void Main_InitSceneGraph(void*);
 void* BSScaleformManager_ctor(void*);
 void sub_14116e2b0(void*);
 void* sub_140989140(void*);
-void* sub_14098c910(void*);
+void* UIBlurManager_ctor(void*);
 void* sub_14098ee80(void*);
 void* sub_14093d7b0(void*);
 void UI3DSceneManager_CreateUICamera(void*);
@@ -764,7 +764,7 @@ bool Main::Init_140652ab0() {
     if (!g_ActorMediator_ptr) g_ActorMediator_ptr = sub_1406e1c80(g_Main_Init_data_10);
     if (!AnimationObjects_pInstance) AnimationObjects_pInstance = sub_1407d7ce0(g_Main_Init_data_9);
     sub_14063bcf0();
-    if (!BGSCreatedObjectManager_pInstance) BGSCreatedObjectManager_pInstance = sub_14063e520(g_BGSCreatedObjectManager);
+    if (!BGSCreatedObjectManager_pInstance) BGSCreatedObjectManager_pInstance = BGSCreatedObjectManager_ctor(g_BGSCreatedObjectManager);
     BGSPackageProcedureSDM_InitSDM();
     if (!MenuTopicManager_pInstance) MenuTopicManager_pInstance = sub_1405ee360(g_MenuTopicManager);
     if (!VATS_pInstance) VATS_pInstance = sub_140805ae0(g_tesforms_SingletonObj);
@@ -862,7 +862,7 @@ bool Main::Init_140652ab0() {
     }
     if (FileFinder_pFinder) FileFinder_AddPath(FileFinder_pFinder, "DATA");
     BSWin32SystemUtility_func();
-    BSGameDataSystemUtility* ini = (BSGameDataSystemUtility*)sub_1415999d0();  // src: GUESS (medium) INI collection
+    BSGameDataSystemUtility* ini = (BSGameDataSystemUtility*)BSGameDataSystemUtility_QInstance();  // src: GUESS (medium) INI collection
     unsigned na = ini->addedSearchPaths.size;  // src: GUESS (medium) entry count
     if (na) {
         const char** a = (const char**)ini->addedSearchPaths.data;  // src: GUESS (low) entry array
@@ -961,7 +961,7 @@ bool Main::Init_140652ab0() {
         if (!g_pInterfaceStrings) g_pInterfaceStrings = InterfaceStrings_ctor(g_InterfaceStrings);
         sub_14116e2b0(g_pUIMessageQueue);
         if (!UI3DSceneManager_pInstance) UI3DSceneManager_pInstance = sub_140989140(g_Main_Init_data_3);
-        if (!g_pUIBlurManager) g_pUIBlurManager = sub_14098c910(g_UIBlurManager);
+        if (!g_pUIBlurManager) g_pUIBlurManager = UIBlurManager_ctor(g_UIBlurManager);
         if (!UISaveLoadManager_pInstance) UISaveLoadManager_pInstance = sub_14098ee80(g_UISaveLoadManager);
         if (!g_pMagicFavorites) {
             g_pMagicFavorites = g_MagicFavorites;

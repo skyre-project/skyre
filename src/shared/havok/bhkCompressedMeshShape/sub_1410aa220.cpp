@@ -47,11 +47,11 @@ struct Struct_1410aa220_out {
 static_assert(sizeof(Struct_1410aa220_out) == 0x28, "Struct_1410aa220_out layout");
 }
 
-extern "C" unsigned long long sub_141082fb0(bhkRefObject*, void*);
+extern "C" unsigned long long bhkShape_GetCinfo(bhkRefObject*, void*);  // 141082fb0
 
 // Copies a refcounted pointer from self->data into out+8 and fills out from self->referencedObject (+0x10).
 extern "C" unsigned int sub_1410aa220(bhkCompressedMeshShape* self, Struct_1410aa220_out* out /* src: GUESS (medium) */) {
-    sub_141082fb0(self, out);
+    bhkShape_GetCinfo(self, out);
     NiRefObject* oldPtr = (NiRefObject*)out->unk08;  // src: GUESS (medium) previous refcounted pointer at out+8
     volatile bhkCompressedMeshShapeData* newPtr = self->data;  // src: GUESS (medium) new pointer from self->data
     Struct_1410aa220_refObj* refObj = (Struct_1410aa220_refObj*)self->referencedObject;  // src: GUESS (medium) referencedObject, read at +0x40 and +0x120

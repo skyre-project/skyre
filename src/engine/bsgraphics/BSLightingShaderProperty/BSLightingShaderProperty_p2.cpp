@@ -31,8 +31,8 @@
 extern "C" void sub_14154acd0(void* mgr, unsigned int flags);
 extern "C" void* DAT_143436400;
 extern "C" __int64 BSTHashMap_u32_u32_IncrementCount(__int64 a1, unsigned int a2);  // 1414e8390
-extern "C" void BSLightingShaderProperty_SetRefractionRecurse(NiObject* self, unsigned char a2, float a3, unsigned char a4);
-extern "C" void BSShaderProperty_SetFlags(BSShaderProperty* self, int a2, unsigned char a3);
+extern "C" void BSLightingShaderProperty_SetRefractionRecurse(NiObject* self, unsigned char a2, float a3, unsigned char a4);  // 141519b70
+extern "C" void BSShaderProperty_SetFlags(BSShaderProperty* self, int a2, unsigned char a3);  // 1414e7ef0
 extern "C" char DAT_1433d49d8[];
 #define F(name) (*(float*)name)
 extern "C" char DAT_1420d6bb8[];
@@ -68,7 +68,7 @@ struct Struct_141519430_ancestor {
 };
 static_assert(sizeof(Struct_141519430_ancestor) == 0x38, "Struct_141519430_ancestor layout");
 }
-extern "C" long long DebugPrint_Stripped_c9850(void*, void*, const void*, void*);
+extern "C" long long DebugPrint_Stripped_c9850(void*, void*, const void*, void*);  // 1401c9850
 extern "C" float DAT_14331d6f0[3];
 namespace {
 __forceinline bool has(unsigned long long f, unsigned long long m) { return (f & m) > 0; }
@@ -85,8 +85,8 @@ struct BSRenderPass;
 struct BSShader;
 struct BSShaderProperty;
 extern "C" long long DAT_143698b60;
-extern "C" void BSShaderProperty_RenderPassArray_Clear(void* a1);
-extern "C" BSRenderPass* BSShaderProperty_RenderPassArray_Add(void* a1, BSShader* a2, BSShaderProperty* a3, BSGeometry* a4, int a5, char a6, void* a7, void* a8, void* a9, void* a10);
+extern "C" void BSShaderProperty_RenderPassArray_Clear(void* a1);  // 1414e77f0
+extern "C" BSRenderPass* BSShaderProperty_RenderPassArray_Add(void* a1, BSShader* a2, BSShaderProperty* a3, BSGeometry* a4, int a5, char a6, void* a7, void* a8, void* a9, void* a10);  // 1414e78e0
 // 1414e78e0
 namespace {
 struct TagScope_14151bf00 {
@@ -98,7 +98,7 @@ struct TagScope_14151bf00 {
 struct BSTriShape;
 struct BSUtilityShader;
 extern "C" long long sub_141555350(BSRenderPass* a1, void* a2, void* a3, void* a4, int a5, unsigned char a6, void* a7);
-extern "C" void* BSShader_MakeRenderPass(BSShader* a1, BSShaderProperty* a2, BSTriShape* a3, int a4, unsigned char a5, void* a6);
+extern "C" void* BSShader_MakeRenderPass(BSShader* a1, BSShaderProperty* a2, BSTriShape* a3, int a4, unsigned char a5, void* a6);  // 141555820
 // 141555820
 namespace {
 struct TagScope_14151c0e0 {
@@ -144,7 +144,7 @@ struct Struct_14151c3b0_renderPass {
 static_assert(sizeof(Struct_14151c3b0_renderPass) == 0x28, "Struct_14151c3b0_renderPass layout");
 }
 extern "C" unsigned int sub_141569380(BSShaderLightData* a, void* b);
-extern "C" long long sub_14151d030(BSLightingShaderProperty* a1, int a2);
+extern "C" long long BSLightingShaderProperty_AddTechniqueBase(BSLightingShaderProperty* a1, int a2);  // 14151d030
 
 // sub_141519380  name: BSLightingShaderProperty::FlushPendingFlags  // src: GUESS (confidence: medium) (flushes unk12C to the BSLightingShader global manager, then resets it to the 0xFFFFFFFF sentinel)
 // Clears pending flags in the object at +0x12c, calling sub_14154acd0 on the global manager for each change.
@@ -440,34 +440,34 @@ char BSLightingShaderProperty::NeedsLightingUpdate() {
 long long BSLightingShaderProperty::AddGlobalTechniquesToMap(BSLightingShaderProperty* owner /* src: GUESS (low) */) {
     SKD_FN(14151cbc0);
     for (unsigned int i = 0; i < 8; ++i) {  // src: GUESS (low) loop index over 8 variants
-        sub_14151d030(this, i);
-        sub_14151d030(this, i | 0x200000);
-        sub_14151d030(this, i | 0x400000);
+        BSLightingShaderProperty_AddTechniqueBase(this, i);
+        BSLightingShaderProperty_AddTechniqueBase(this, i | 0x200000);
+        BSLightingShaderProperty_AddTechniqueBase(this, i | 0x400000);
         unsigned int variantBits = i | 0x6000;  // src: GUESS (low)
-        sub_14151d030(this, variantBits);
-        sub_14151d030(this, variantBits | 0x200000);
-        sub_14151d030(this, variantBits | 0x400000);
+        BSLightingShaderProperty_AddTechniqueBase(this, variantBits);
+        BSLightingShaderProperty_AddTechniqueBase(this, variantBits | 0x200000);
+        BSLightingShaderProperty_AddTechniqueBase(this, variantBits | 0x400000);
     }
 
-    sub_14151d030(this, 0x5400606);
-    sub_14151d030(this, 0x5406606);
-    sub_14151d030(this, 0x5400406);
-    sub_14151d030(this, 0x5406406);
+    BSLightingShaderProperty_AddTechniqueBase(this, 0x5400606);
+    BSLightingShaderProperty_AddTechniqueBase(this, 0x5406606);
+    BSLightingShaderProperty_AddTechniqueBase(this, 0x5400406);
+    BSLightingShaderProperty_AddTechniqueBase(this, 0x5406406);
 
     owner->RegisterFlagVariants(7);
 
-    sub_14151d030(this, 0x8000001);
-    sub_14151d030(this, 0x8000201);
-    sub_14151d030(this, 0x8200201);
-    sub_14151d030(this, 0x8006001);
-    sub_14151d030(this, 0x8006201);
-    sub_14151d030(this, 0x8206201);
-    sub_14151d030(this, 0x13000001);
-    sub_14151d030(this, 0x13000201);
-    sub_14151d030(this, 0x13200201);
-    sub_14151d030(this, 0x13006001);
-    sub_14151d030(this, 0x13006201);
-    sub_14151d030(this, 0x13206201);
+    BSLightingShaderProperty_AddTechniqueBase(this, 0x8000001);
+    BSLightingShaderProperty_AddTechniqueBase(this, 0x8000201);
+    BSLightingShaderProperty_AddTechniqueBase(this, 0x8200201);
+    BSLightingShaderProperty_AddTechniqueBase(this, 0x8006001);
+    BSLightingShaderProperty_AddTechniqueBase(this, 0x8006201);
+    BSLightingShaderProperty_AddTechniqueBase(this, 0x8206201);
+    BSLightingShaderProperty_AddTechniqueBase(this, 0x13000001);
+    BSLightingShaderProperty_AddTechniqueBase(this, 0x13000201);
+    BSLightingShaderProperty_AddTechniqueBase(this, 0x13200201);
+    BSLightingShaderProperty_AddTechniqueBase(this, 0x13006001);
+    BSLightingShaderProperty_AddTechniqueBase(this, 0x13006201);
+    BSLightingShaderProperty_AddTechniqueBase(this, 0x13206201);
 
     ((long long (*)(void* a1, unsigned int a2))BSTHashMap_u32_u32_IncrementCount)(owner, 0x203B);
     ((long long (*)(void* a1, unsigned int a2))BSTHashMap_u32_u32_IncrementCount)(owner, 0x403B);
@@ -536,12 +536,12 @@ long long BSLightingShaderProperty::AddGlobalTechniquesToMap(BSLightingShaderPro
 long long BSLightingShaderProperty::AddTechniqueLightSet(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14151cfd0);
     unsigned int savedFlags = flags;  // src: GUESS (medium)
-    ((long long (*)(BSLightingShaderProperty* self, unsigned int flags))sub_14151d030)(this, flags);
-    s64 result = ((long long (*)(BSLightingShaderProperty* self, unsigned int flags))sub_14151d030)(this, savedFlags | 0x6000u);  // src: GUESS (medium)
+    ((long long (*)(BSLightingShaderProperty* self, unsigned int flags))BSLightingShaderProperty_AddTechniqueBase)(this, flags);
+    s64 result = ((long long (*)(BSLightingShaderProperty* self, unsigned int flags))BSLightingShaderProperty_AddTechniqueBase)(this, savedFlags | 0x6000u);  // src: GUESS (medium)
     if ((savedFlags & 0x200u) != 0) {
         unsigned int clearedFlags = savedFlags & 0xFFFFFDFFu;  // src: GUESS (medium)
-        ((long long (*)(BSLightingShaderProperty* self, unsigned int flags))sub_14151d030)(this, clearedFlags);
-        return ((long long (*)(BSLightingShaderProperty* self, unsigned int flags))sub_14151d030)(this, clearedFlags | 0x6000u);
+        ((long long (*)(BSLightingShaderProperty* self, unsigned int flags))BSLightingShaderProperty_AddTechniqueBase)(this, clearedFlags);
+        return ((long long (*)(BSLightingShaderProperty* self, unsigned int flags))BSLightingShaderProperty_AddTechniqueBase)(this, clearedFlags | 0x6000u);
     }
     return result;
 }

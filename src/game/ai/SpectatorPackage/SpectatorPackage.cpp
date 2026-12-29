@@ -123,7 +123,7 @@ struct Ref {
 extern "C" unsigned int DAT_143275610;
 extern "C" void BGSSaveGameBuffer_SaveDataEndian(BGSSaveGameBuffer* buf, const void* src, unsigned n, unsigned a4, unsigned a5);  // 140639f00
 extern "C" void BGSSaveGameBuffer_SaveVariableSizedValue(BGSSaveGameBuffer* buf, unsigned v);  // 140639cd0
-extern "C" bool sub_14018ff80(unsigned* handle, char** out);
+extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_8ff80(unsigned* handle, char** out);  // 14018ff80
 extern "C" unsigned long long BGSSaveGameBuffer_SaveFormID_39b00(BGSSaveGameBuffer* s, unsigned long long other, unsigned a3);  // 140639b00
 namespace {
 struct RefPtr {  // NiPointer<TESObjectREFR>: BSHandleRefObject at +0x20, count (low 10 bits) at +0x28
@@ -342,13 +342,13 @@ void SpectatorPackage::SaveGame(BGSSaveFormBuffer* buf /* src: GUESS (medium) sa
         {
             unsigned handle = e->unk00;  // src: GUESS (medium) first reference handle
             RefPtr ref;  // src: GUESS (medium) resolved first reference
-            sub_14018ff80(&handle, &ref.p);
+            BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&handle, &ref.p);
             BGSSaveGameBuffer_SaveFormID_39b00(buf, (unsigned long long)ref.p, 0);
         }
         {
             unsigned handle = e->unk04;  // src: GUESS (medium) second reference handle
             RefPtr ref;  // src: GUESS (medium) resolved second reference
-            sub_14018ff80(&handle, &ref.p);
+            BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&handle, &ref.p);
             BGSSaveGameBuffer_SaveFormID_39b00(buf, (unsigned long long)ref.p, 0);
         }
         off += 0x40;

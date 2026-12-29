@@ -7,7 +7,7 @@ extern "C" void* hkClass_getMember_b19d0(void* self, int idx);  // 140ab19d0
 extern "C" int hkClassMember_getArrayMemberSize_b0fc0(void* a);  // 140ab0fc0
 extern "C" void* hkDataObject_at_5ad80(void* a, void* b, void* c);  // 140c5ad80
 extern "C" void hkDataObject_Value_asArray(void* a, void* b);  // 140c5ac30
-extern "C" void sub_140c5b120(char* a);
+extern "C" void hkDataArray_dtor(char* a);  // 140c5b120
 extern "C" void hkDataArray_getSize(char* a);  // 140c5b160
 
 struct Opaque_140c66110_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
@@ -24,7 +24,7 @@ extern "C" unsigned int sub_140c66110(Opaque_140c66110_a1* object /* src: GUESS 
             int arrayMemberSize = hkClassMember_getArrayMemberSize_b0fc0(v6);
             int cnt = reinterpret_cast<int (*)(char*)>(hkDataArray_getSize)((char*)&v11);
             sum += (unsigned int)((cnt * arrayMemberSize + 0xF) & 0xFFFFFFF0);
-            sub_140c5b120((char*)&v11);
+            hkDataArray_dtor((char*)&v11);
         }
     }
     return sum;

@@ -28,11 +28,11 @@
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "global_names.h"  // global names
 extern "C" void* DAT_1431df300;
-extern "C" unsigned long long AIProcess_GetEquippedLeftHand(char* a);
-extern "C" unsigned long long AIProcess_GetEquippedRightHand(char* a);
-extern "C" bool sub_140285a30(Actor* self);
-extern "C" void AIProcess_MiddleHigh_Forward(char* a);
-extern "C" void SendHUDMessage_PopHUDMode(char* a);
+extern "C" unsigned long long AIProcess_GetEquippedLeftHand(char* a);  // 1406eb4a0
+extern "C" unsigned long long AIProcess_GetEquippedRightHand(char* a);  // 1406eb4b0
+extern "C" bool Actor_IsOnHorse(Actor* self);  // 140285a30
+extern "C" void AIProcess_MiddleHigh_Forward(char* a);  // 140728500
+extern "C" void SendHUDMessage_PopHUDMode(char* a);  // 1409350a0
 extern "C" char* DAT_1431a5478;
 extern "C" PlayerCharacter* DAT_143230778;
 extern "C" int DAT_14219e55c;
@@ -94,11 +94,11 @@ char WeaponHandlerHelper::WeaponSheatheHandler(Actor* self) {
     }
     char result;  // src: GUESS (medium)
     // refresh the third-person camera when the target changed or the actor can't act
-    if (targetHandle == camera->cameraTarget || (result = sub_140285a30(self)) != 0) {
+    if (targetHandle == camera->cameraTarget || (result = Actor_IsOnHorse(self)) != 0) {
         result = ((PlayerCamera*)PlayerCamera_pInstance)->UpdateThirdPerson(0);
     }
     if ((char*)self == ((char*)TESObjectREFR_pPlayerRefr)) {
-        result = sub_140285a30(g_pPlayer);
+        result = Actor_IsOnHorse(g_pPlayer);
         if (result) {
             SendHUDMessage_PopHUDMode(str_WarHorseMode_copy2);
             return result;

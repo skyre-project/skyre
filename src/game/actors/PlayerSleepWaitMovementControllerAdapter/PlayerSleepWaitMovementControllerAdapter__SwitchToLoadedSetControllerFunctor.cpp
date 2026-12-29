@@ -16,7 +16,7 @@ struct Struct_140650d00_obj {
 };
 static_assert(sizeof(Struct_140650d00_obj) == 0x130, "Struct_140650d00_obj layout");
 }
-extern "C" bool sub_14018ff80(unsigned* handle, char** out);
+extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_8ff80(unsigned* handle, char** out);  // 14018ff80
 extern "C" bool Actor_MoveToSafePoint(char* self, bool force);  // 140693c70
 extern "C" char* Actor_QMovementControllerNPC(char* a);  // 1406a51b0
 namespace {
@@ -57,7 +57,7 @@ char PlayerSleepWaitMovementControllerAdapter__SwitchToLoadedSetControllerFuncto
     SKD_FN(140650d00);
     (void)((void*)this);
     HandleGuard hg;  // src: GUESS (medium) holds the resolved handle target
-    sub_14018ff80(handle, &hg.p);
+    BSPointerHandleManagerInterface_GetSmartPointer_8ff80(handle, &hg.p);
     if (hg.p) {
         char* raw = *(char**)Actor_QMovementControllerNPC(hg.p);  // src: GUESS (medium) object pointer from handle
         RefPtr sp(raw);  // src: GUESS (medium) keeps the object alive for this scope

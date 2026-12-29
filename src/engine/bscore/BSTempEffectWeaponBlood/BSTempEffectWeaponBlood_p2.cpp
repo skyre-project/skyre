@@ -89,11 +89,11 @@ static_assert(sizeof(Struct_1404b5b30_tbl) == 0x28, "Struct_1404b5b30_tbl layout
 extern "C" char DAT_1420b2f68[];
 extern "C" char vtbl_1418d82b0[];
 extern "C" ProcessLists* DAT_14219e570;
-extern "C" BSTempEffect* BSTempEffect_ctor_a9860(BSTempEffect* self, TESObjectCELL* obj, float f);
-extern "C" void BSShaderUtil_EnableBloodDecalGeometry(NiAVObject* obj, unsigned char b);
-extern "C" void sub_1415153e0(NiAVObject* obj, float f);
-extern "C" void ProcessLists_AddTempEffect(ProcessLists* mgr, BSTempEffect* eff);
-extern "C" void BSTScatterTable_Insert_b6290(void* tbl, void* key, void* val, char* flag);
+extern "C" BSTempEffect* BSTempEffect_ctor_a9860(BSTempEffect* self, TESObjectCELL* obj, float f);  // 1404a9860
+extern "C" void BSShaderUtil_EnableBloodDecalGeometry(NiAVObject* obj, unsigned char b);  // 141515380
+extern "C" void BSShaderUtil_SetWeaponBloodAmount(NiAVObject* obj, float f);  // 1415153e0
+extern "C" void ProcessLists_AddTempEffect(ProcessLists* mgr, BSTempEffect* eff);  // 140784ad0
+extern "C" void BSTScatterTable_Insert_b6290(void* tbl, void* key, void* val, char* flag);  // 1404b6290
 // 1404b6290
 namespace {
 struct Eff {
@@ -111,7 +111,7 @@ struct Eff {
         if (key) _InterlockedIncrement((volatile long*)((Struct_1404b5b30_Eff_key*)key)->unk08);
         s->alphaThreshold = 0.0f;
         BSShaderUtil_EnableBloodDecalGeometry((NiAVObject*)s->weapon3D, true);
-        sub_1415153e0((NiAVObject*)s->weapon3D, 0.0f);
+        BSShaderUtil_SetWeaponBloodAmount((NiAVObject*)s->weapon3D, 0.0f);
         ProcessLists_AddTempEffect(ProcessLists_pInstance, (BSTempEffect*)s);
     }
 };

@@ -20,7 +20,7 @@ extern "C" void* DAT_143275ae0;
 
 extern "C" void* GLongFormatter_GLongFormatter_UInt(void* a1, void* a2, unsigned int a3);  // 140d6fef0
 extern "C" void GMsgFormat_AddFormatter(void* self, void* obj, unsigned char flag);  // 140d70d40
-extern "C" char sub_140d72dd0(void* a1);
+extern "C" char GMsgFormat_NextFormatter(void* a1);  // 140d72dd0
 
 namespace {
 struct EmbeddedArena {
@@ -32,7 +32,7 @@ struct EmbeddedArena {
 }  // namespace
 
 extern "C" void sub_140e57020(Struct_140e57020_a1* a1, unsigned int* a2) {
-    if (sub_140d72dd0(a1)) {
+    if (GMsgFormat_NextFormatter(a1)) {
         EmbeddedArena* arena = (EmbeddedArena*)&a1->unk1E0;
         do {
             char* mem;
@@ -54,7 +54,7 @@ extern "C" void sub_140e57020(Struct_140e57020_a1* a1, unsigned int* a2) {
             }
             Opaque_140e57020_obj* obj = (Opaque_140e57020_obj*)(mem ? (char*)GLongFormatter_GLongFormatter_UInt(mem, a1, *a2) : 0);
             GMsgFormat_AddFormatter(a1, obj, 1);
-        } while (sub_140d72dd0(a1));
+        } while (GMsgFormat_NextFormatter(a1));
     }
     ++((char*)a1)[9];
 }

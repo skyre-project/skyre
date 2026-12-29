@@ -196,7 +196,7 @@ extern "C" void* sub_1403bb6e0(char* dst, const char* src);
 extern "C" char CreatureSounds_LoadCreatureSound(char* a1, TESFile* a2, unsigned a3);  // 1403aeea0
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, void* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 extern "C" long long TESFile_ReadUInt32_46260(TESFile* file, unsigned* out);  // 140146260
-extern "C" void* sub_1401e0610(char* a1, unsigned int* a2);
+extern "C" void* TESContainer_AddObject(char* a1, unsigned int* a2);  // 1401e0610
 extern "C" long long BGSLocalizedString_LoadChunk(char* out, TESFile* file);  // 14020d450
 extern "C" long long BGSAttackDataForm_Load(long long a1, TESForm* a2, TESFile* a3);  // 1401d1b50
 extern "C" char TESSpellList_AddSpell_f1ab0(void* a1, void* a2);  // 1401f1ab0
@@ -691,7 +691,7 @@ extern "C" char DAT_1417e16e8[];
 extern "C" char DAT_1417e1408[];
 extern "C" char DAT_141b5bdd0[];
 extern "C" int TESActorBase_GetSex(char* a);  // 1403afeb0
-extern "C" float sub_1403cc660(char* t);
+extern "C" float RaceTintingTemplateEntry_GetDefaultTintingValue(char* t);  // 1403cc660
 extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
 extern "C" char BGSSaveLoadGame_GetChange(void* g, void* obj, unsigned mask);  // 140616dc0
 // = BGSSaveLoadGame::GetChange
@@ -781,7 +781,7 @@ struct Struct_1403beed0_owner {
 static_assert(sizeof(Struct_1403beed0_owner) == 0x310, "Struct_1403beed0_owner layout");
 }
 extern "C" void BGSAudio_PlayOneShot_598c0(const BGSSoundDescriptorForm*, unsigned int, void*, NiAVObject*);  // 1405598c0
-extern "C" void sub_1403cd9e0(void*, void*);
+extern "C" void BSTEventSource_UnregisterSink(void*, void*);  // 1403cd9e0
 extern "C" InterfaceStrings* DAT_1421a05c8;
 extern "C" char* DAT_14219e5c0;
 struct BGSHeadPart;
@@ -797,7 +797,7 @@ struct IAllocatorFunctor_1403bf7f0;
 struct ScrapArray;
 extern "C" bool BGSHeadPart_GetMustHeadPartBeUnique(int a1);  // 140390a50
 extern "C" void TESNPC_ClearHeadParts_c5850(TESNPC* self);  // 1403c5850
-extern "C" void sub_1403c5960(TESNPC* param_1, void* param_2, unsigned long long param_3, void* param_4, void* param_5);
+extern "C" void TESNPC_CopyHeadPartsFrom(TESNPC* param_1, void* param_2, unsigned long long param_3, void* param_4, void* param_5);  // 1403c5960
 extern "C" bool TESRace_GetHasDefaultHeadPart(void* a1, int a2, const BGSHeadPart* a3);  // 1403e6c80
 extern "C" bool BSTArrayBase_InsertUninitialized(void* count, void* alloc, void* data, unsigned int cap, unsigned int index, int elem);  // 140ce0ab0
 namespace {
@@ -1208,7 +1208,7 @@ char TESNPC::Load_1403bc130(TESFile* mod) {
                     v[0] = _byteswap_ulong(v[0]);
                     v[1] = _byteswap_ulong(v[1]);
                 }
-                TESNPC_Load_plastloaded = (char*)::sub_1401e0610((char*)&(*(void**)&static_cast<TESContainer&>(*this)), v);
+                TESNPC_Load_plastloaded = (char*)::TESContainer_AddObject((char*)&(*(void**)&static_cast<TESContainer&>(*this)), v);
             } else if (t == 0x54434f43) {
                 unsigned n = ReadU32Zero((char*)mod);
                 if (n && !this->containerObjects) {
@@ -1952,7 +1952,7 @@ void* TESNPC::BuildFaceTintEntries(clib::BSTArray<void>* outList /* src: GUESS (
                                     else
                                         level = 0xFFFFFFFFu;
                                     rec->unk08 = level;
-                                    magnitude = sub_1403cc660((char*)src);
+                                    magnitude = RaceTintingTemplateEntry_GetDefaultTintingValue((char*)src);
                                     rec->unk0C = magnitude;
                                 }
                             LABEL_30:
@@ -2107,7 +2107,7 @@ BSEventNotifyControl TESNPC::ProcessEvent_1403beed0(MenuOpenCloseEvent* a_event 
         }
         if (dispatchArg == 0x188)
             dispatchArg = 0;
-        sub_1403cd9e0((char*)&((UI*)UI_pInstance)->sinks.data, (void*)dispatchArg);  // BSTEventSource::RemoveSink
+        BSTEventSource_UnregisterSink((char*)&((UI*)UI_pInstance)->sinks.data, (void*)dispatchArg);  // BSTEventSource::RemoveSink
     }
     return BSEventNotifyControl::kContinue;
 }
@@ -2167,7 +2167,7 @@ bool TESNPC::AddHeadPart(BGSHeadPart* headPart, bool addExtraParts /* src: GUESS
     TESNPC_ClearHeadParts_c5850((TESNPC*)((Struct_14043d490*)this));
     if (vec.base.size) {
         unsigned int v22 = ((Struct_14043d490*)this)->unk240;
-        sub_1403c5960((TESNPC*)((Struct_14043d490*)this), vec.alloc.data, vec.base.size, &((Struct_14043d490*)this)->unk238, &v22);
+        TESNPC_CopyHeadPartsFrom((TESNPC*)((Struct_14043d490*)this), vec.alloc.data, vec.base.size, &((Struct_14043d490*)this)->unk238, &v22);
         ((Struct_14043d490*)this)->unk240 = v22;
     }
 
@@ -2199,7 +2199,7 @@ void TESNPC::RemoveHeadPart(void* a2__p) {
         TESNPC_ClearHeadParts_c5850(this);
         if (arr.base.size) {
             unsigned int newCount = (unsigned char)this->numHeadParts;
-            sub_1403c5960(
+            TESNPC_CopyHeadPartsFrom(
                 this,
                 arr.data,
                 arr.base.size,

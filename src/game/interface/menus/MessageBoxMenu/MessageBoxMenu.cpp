@@ -58,7 +58,7 @@ struct UIMessageQueue;
 // Opaque_140962940_buttons: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140962940_buttons;
 extern "C" void IMenu_ctor(char* self);  // 14116ed40
-extern "C" bool sub_140cf97b0(char* self);
+extern "C" bool BSInputManager_QUsingGamepad(char* self);  // 140cf97b0
 extern "C" char DAT_14197c788[];
 extern "C" char DAT_14197c478[];
 extern "C" BSScaleformManager* DAT_14369b060;
@@ -215,7 +215,7 @@ MessageBoxMenu* MessageBoxMenu::Construct() {
     this->menuFlags = 0x11;
     this->inputContext = 1;
     // extra flag bits are added when gamepad input is not active
-    if (!sub_140cf97b0((char*)g_Main_ctor_ptr))
+    if (!BSInputManager_QUsingGamepad((char*)g_Main_ctor_ptr))
         this->menuFlags |= 0x404u;
     // publish this menu instance to the global slot
     g_pMessageBoxMenu = self;
@@ -548,7 +548,7 @@ IMenu* MessageBoxMenu::Create_140964260() {
         menu->menuFlags = 0x11;
         menu->inputContext = 1;
         // Flag bits 0x404 are added only when the gamepad is not active.
-        if (!((bool (*)(void* self))sub_140cf97b0)(g_Main_ctor_ptr))
+        if (!((bool (*)(void* self))BSInputManager_QUsingGamepad)(g_Main_ctor_ptr))
             menu->menuFlags |= 0x404u;
         g_pMessageBoxMenu = menu;
     } else {

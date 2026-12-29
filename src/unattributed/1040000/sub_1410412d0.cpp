@@ -7,7 +7,7 @@ using namespace bc;
 using bc7::EncodeParams;
 
 extern "C" void BC7_GeneratePaletteQuantized(const void* self, const uint8_t* modeIndex, size_t indexMode, const Ends8* ends, Color8* palette);  // 141040040: BC7::GeneratePaletteQuantized
-extern "C" float sub_141044190(const Color8* pixel, const Color8* palette, uint8_t indexBits, uint8_t secondIndexBits, size_t* index, size_t* secondIndex);  // the error
+extern "C" float DirectX_ComputeError(const Color8* pixel, const Color8* palette, uint8_t indexBits, uint8_t secondIndexBits, size_t* index, size_t* secondIndex);  // 141044190: the error
 
 namespace {
 __forceinline void Swap(uint8_t& a, uint8_t& b) {
@@ -37,7 +37,7 @@ extern "C" void sub_1410412d0(const void* self, const EncodeParams* params, size
     }
     for (size_t i = 0; i < 16; ++i) {
         const uint8_t region = regions[i];
-        errors[region] += sub_141044190(&params->pixels[i], palettes[region], indexBits, secondIndexBits, &indices[i], &secondIndices[i]);
+        errors[region] += DirectX_ComputeError(&params->pixels[i], palettes[region], indexBits, secondIndexBits, &indices[i], &secondIndices[i]);
     }
 
     for (size_t region = 0; region <= lastRegion; ++region) {

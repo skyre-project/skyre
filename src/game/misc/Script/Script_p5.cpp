@@ -391,7 +391,7 @@ struct Struct_1403379c0_actor {
 }
 extern "C" double DAT_141829418;
 extern "C" const char* TESForm_GetFullName(void* form);  // 1401e8460
-extern "C" bool sub_140285a30(char* self);
+extern "C" bool Actor_IsOnHorse(char* self);  // 140285a30
 extern "C" char str_141837de8[];
 extern "C" char str_141837df8[];
 // Opaque_140337b60_unusedArg2: an object the code only passes on; src: SHAPE (class not known)
@@ -1567,7 +1567,7 @@ bool Script::IsSneakingConditionFunction(TESForm* self, void* unusedA /* src: GU
         actor = (Struct_1403379c0_actor*)refr;
 
     // Byte-offset flag checks at +0xC0 on the actor's state block.
-    if (ActorState_DoGetMoveModeBits((char*)&actor->unkC0, (char*)0x200) && !ActorState_DoGetMoveModeBits((char*)&actor->unkC0, (char*)0x400) && !sub_140285a30((char*)actor)) {
+    if (ActorState_DoGetMoveModeBits((char*)&actor->unkC0, (char*)0x200) && !ActorState_DoGetMoveModeBits((char*)&actor->unkC0, (char*)0x400) && !Actor_IsOnHorse((char*)actor)) {
         *outScore = 1.0;
     }
 
@@ -1726,7 +1726,7 @@ char Script::IsActorRidingMountConditionFunction(TESForm* self, void* ctx__p, vo
     if (self) {
         if (self->formType == 0x3E)
             target = (Actor*)self;
-        if (target && sub_140285a30((char*)target))
+        if (target && Actor_IsOnHorse((char*)target))
             *((unsigned long long*)outValue) = 0x3FF0000000000000ULL;  // IEEE-754 bits of 1.0
     }
     return 1;

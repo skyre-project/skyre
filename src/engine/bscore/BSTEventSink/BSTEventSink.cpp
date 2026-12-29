@@ -535,7 +535,7 @@ __forceinline void release_slot(void** slot) {
     }
 }
 }
-extern "C" void sub_14031b800(void* self);
+extern "C" void DefaultObjectsReadyEvent_UnregisterSink(void* self);  // 14031b800
 extern "C" char DAT_1419844a0[];
 extern "C" UIBlurManager* DAT_143230018;
 extern "C" char DAT_141988088[];
@@ -1921,7 +1921,7 @@ void** BSTEventSink::Construct_14098c970() {
     SKD_FN(14098c970);
     try {
         *((void**)this) = UIBlurManager_vftable;
-        sub_14031b800(this);
+        DefaultObjectsReadyEvent_UnregisterSink(this);
     } catch (...) {
         throw;
     }

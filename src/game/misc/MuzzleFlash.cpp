@@ -57,9 +57,9 @@ struct Struct_1407f5c70_self {
 };
 static_assert(sizeof(Struct_1407f5c70_self) == 0x30, "Struct_1407f5c70_self layout");
 }
-extern "C" unsigned char TESObjectREFR_AddMasterParticleAddonNodes(NiNode* p1);
-extern "C" unsigned char TESObjectREFR_RemoveMasterParticleAddonNodes(NiNode* self);
-extern "C" void sub_1407f5dd0(ReferenceEffectLightAttachment* self, TESObjectREFR* obj);
+extern "C" unsigned char TESObjectREFR_AddMasterParticleAddonNodes(NiNode* p1);  // 1402e5e10
+extern "C" unsigned char TESObjectREFR_RemoveMasterParticleAddonNodes(NiNode* self);  // 1402e5f10
+extern "C" void MuzzleFlash_Position3D(ReferenceEffectLightAttachment* self, TESObjectREFR* obj);  // 1407f5dd0
 extern "C" ShadowSceneNode* DAT_1420d68b0;
 extern "C" char* DAT_1431a5720;
 extern "C" float DAT_1420ccac8;
@@ -83,11 +83,11 @@ struct Struct_1407f5dd0_unk18 {
 };
 static_assert(sizeof(Struct_1407f5dd0_unk18) == 0x80, "Struct_1407f5dd0_unk18 layout");
 }
-extern "C" char TaskQueueInterface_ShouldUseTaskQueue();
-extern "C" NiNode* TESObjectCELL_Get3D(TESObjectCELL*);
-extern "C" float* NiTransform_times(void*, void*, void*);
-extern "C" void TaskQueueInterface_QueueNodeAttach(void*, NiAVObject*, NiNode*, unsigned char, unsigned char);
-extern "C" void NiAVObject_Update(NiAVObject*, NiUpdateData*);
+extern "C" char TaskQueueInterface_ShouldUseTaskQueue();  // 1406e49e0
+extern "C" NiNode* TESObjectCELL_Get3D(TESObjectCELL*);  // 1402be360
+extern "C" float* NiTransform_times(void*, void*, void*);  // 1403059a0
+extern "C" void TaskQueueInterface_QueueNodeAttach(void*, NiAVObject*, NiNode*, unsigned char, unsigned char);  // 140667a80
+extern "C" void NiAVObject_Update(NiAVObject*, NiUpdateData*);  // 140ee0930
 extern "C" void* DAT_143242650;
 extern "C" char* DAT_143230778;
 namespace {
@@ -105,7 +105,7 @@ void MuzzleFlash::Update(float dt /* src: GUESS (high) */, TESObjectREFR* obj /*
     ReferenceEffectLightAttachment* self /* src: GUESS (high) */ = (ReferenceEffectLightAttachment*)this;
     float step = dt;  // src: GUESS (medium)
     if (self->attachNode) {
-        sub_1407f5dd0(self, obj);
+        MuzzleFlash_Position3D(self, obj);
         LightAttachParentNode* owner = self->attachNode;  // src: GUESS (medium)
         unsigned flags = owner->flags;  // src: GUESS (medium)
         unsigned newFlags = self->flags ? (flags & 0xFFFFFFFEu) : (flags | 1u);  // src: GUESS (medium)

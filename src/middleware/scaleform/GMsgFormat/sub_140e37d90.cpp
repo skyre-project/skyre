@@ -25,13 +25,13 @@ struct Struct_140e37d90_pool {
 static_assert(sizeof(Struct_140e37d90_pool) == 0x218, "Struct_140e37d90_pool layout");
 }
 
-extern "C" char sub_140d72dd0(char* self);
+extern "C" char GMsgFormat_NextFormatter(char* self);  // 140d72dd0
 extern "C" char* sub_140d6fc60(char* a, char* b, char* c);
 extern "C" void GMsgFormat_AddFormatter(char* self, char* obj, unsigned char flag);  // 140d70d40
 extern "C" char* DAT_143275ae0;
 
 extern "C" int sub_140e37d90(Struct_140e37d90_self* self /* src: GUESS (high) */, char* seed /* src: GUESS (low) */) {
-    char ok = sub_140d72dd0((char*)self);  // src: GUESS (medium) -- status returned by the pool check
+    char ok = GMsgFormat_NextFormatter((char*)self);  // src: GUESS (medium) -- status returned by the pool check
     if (ok) {
         Struct_140e37d90_pool* pool = (Struct_140e37d90_pool*)&self->unk1E0;  // src: GUESS (medium) -- pool sub-object at +0x1e0
         do {
@@ -57,7 +57,7 @@ extern "C" int sub_140e37d90(Struct_140e37d90_self* self /* src: GUESS (high) */
             else
                 item = 0;
             GMsgFormat_AddFormatter((char*)self, item, 1);
-            ok = sub_140d72dd0((char*)self);  // src: GUESS (low)
+            ok = GMsgFormat_NextFormatter((char*)self);  // src: GUESS (low)
         } while (ok);
     }
     ++self->unk09;

@@ -26,14 +26,14 @@ static_assert(sizeof(Struct_140b14fb0_v9) == 0x16, "Struct_140b14fb0_v9 layout")
 extern "C" char DAT_141865ba0[];
 extern "C" char DAT_141864da0[];
 
-extern "C" char* sub_140acae70(void* a);
+extern "C" char* hkbContext_getWorld(void* a);  // 140acae70
 extern "C" void hkpWorld_lock(char* a);  // 140b58b50
 extern "C" void hkbProxyModifier_computeDesiredVelocity(char* a, void* b, char* c, void* d);  // 140b15190
 extern "C" void hkbProxyModifier_integrateProxy(char* a, void* b, void* c);  // 140b15490
 extern "C" void hkbProxyModifier_applyVerticalDisplacement(char* a, void* b, char* c);  // 140b15630
 extern "C" void hkbProxyModifier_setProxyRotation(hkbProxyModifier* a, void* b, char* c);  // 140b157b0
 extern "C" void hkpCharacterProxy_setLinearVelocity(char* a, void* b);  // 140b9dde0
-extern "C" char* sub_140acaea0(void* a);
+extern "C" char* hkbContext_getWorldUpWS(void* a);  // 140acaea0
 extern "C" void hkpCharacterProxy_checkSupport_WithOwnCollector(char* a, void* b, void* c);  // 140b9d2b0
 extern "C" void hkpWorld_unlock(char* a);  // 140b58b80
 extern "C" void sub_140b9dda0(char* a, char* b);
@@ -61,7 +61,7 @@ extern "C" void sub_140b14fb0(hkbProxyModifier* self, Opaque_140b14fb0_a2* a2, v
     static_assert(sizeof(slf_v15_t4) <= 0x1, "splitlocal_fix: v19 overruns its retail slot");
 
     if (self->timestep > 0.0f) {
-        char* v6 = sub_140acae70(a2);
+        char* v6 = hkbContext_getWorld(a2);
         hkpWorld_lock(v6);
         if (self->followWorldFromModel) {
             Struct_140b14fb0_v9* trackHeader = (Struct_140b14fb0_v9*)*a3;
@@ -85,11 +85,11 @@ extern "C" void sub_140b14fb0(hkbProxyModifier* self, Opaque_140b14fb0_a2* a2, v
         supportInfo[0] = 2;
         supportVelocity = 0;
         surfaceDistance = 0;
-        __m128* alignedOwnerBlock = (__m128*)sub_140acaea0(a2);
+        __m128* alignedOwnerBlock = (__m128*)hkbContext_getWorldUpWS(a2);
         char* reloadedCharacterProxy = (char*)self->characterProxy;
         vel = _mm_xor_ps(*alignedOwnerBlock, *(__m128*)kMask_AllS);
         hkpCharacterProxy_checkSupport_WithOwnCollector(reloadedCharacterProxy, &vel, supportInfo);
-        char* rootNode = sub_140acae70(a2);
+        char* rootNode = hkbContext_getWorld(a2);
         hkpWorld_unlock(rootNode);
         self->isTouchingGround = (supportInfo[0] == 2);
     }

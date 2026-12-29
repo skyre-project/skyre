@@ -377,7 +377,7 @@ extern "C" int ExtraDataList_GetRank(void* sub);  // 140164600
 extern "C" BGSListForm* ExtraDataList_GetLockList(void* self);  // 1401645a0
 extern "C" unsigned int BGSListForm_QSizeOfArray(char* form /* src: GUESS (low) */);  // 140320390
 struct Pathing;
-extern "C" bool sub_1402be800(TESObjectCELL* self, TESObjectREFR* other);
+extern "C" bool TESObjectCELL_GetActorInLockList(TESObjectCELL* self, TESObjectREFR* other);  // 1402be800
 extern "C" char Pathing_GetPathingCell_daf00(Pathing* self, TESObjectCELL* cell, long long outParam);  // 1404daf00
 extern "C" void sub_1402cec80(char* self, void** args);
 extern "C" Pathing* DAT_1431df208;
@@ -1110,7 +1110,7 @@ char TESObjectCELL::GetHasLockList() {
 // sub_1402be8b0: gate on sub_1402be800, look up object via sub_1404daf00, dispatch into sub_1402cec80, then release the held ref.
 unsigned char TESObjectCELL::IsLastLockListActorLeaving(Actor* other /* src: GUESS (high) */) {
     SKD_FN(1402be8b0);
-    bool gate_passed = ::sub_1402be800(this, other);  // src: GUESS (medium)
+    bool gate_passed = ::TESObjectCELL_GetActorInLockList(this, other);  // src: GUESS (medium)
     unsigned char ret = gate_passed;  // src: GUESS (medium)
     if (gate_passed) {
         long long held_ref = 0;  // src: GUESS (medium)

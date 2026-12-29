@@ -370,7 +370,7 @@ extern "C" char DAT_14180b330[];
 extern "C" char DAT_14180b358[];
 extern "C" char DAT_14180b390[];
 extern "C" char DAT_14180b3b8[];
-extern "C" TESObjectMISC* sub_1402866c0(TESObjectMISC* self);
+extern "C" TESObjectMISC* TESObjectMISC_ctor(TESObjectMISC* self);  // 1402866c0
 extern "C" TESDescription* TESDescription_ctor(TESDescription* self);  // 1401e1200
 extern "C" unsigned int TESForm_SetInitialized(char* a, char* b);  // 1401e60b0
 extern "C" char* TESQualityForm_ctor(char* a);  // 1401ef610
@@ -489,7 +489,7 @@ extern "C" char DAT_14180dda0[];
 extern "C" char DAT_14180ddc8[];
 extern "C" char DAT_14180e068[];
 extern "C" char* BGSDestructibleObjectForm_ctor(char* subobj);  // 1401d26d0
-extern "C" void* sub_14020d030(void* self);
+extern "C" void* BGSLocalizedString_ctor(void* self);  // 14020d030
 extern "C" void TESObjectSTAT_ctor(char* self);  // 140287460
 extern "C" char DAT_14180db98[];
 extern "C" void TESForm_dtor_e3350(void*);  // 1401e3350
@@ -554,7 +554,7 @@ extern "C" void* TESObjectACTI_ctor(TESObjectACTI* self);  // 140279580
 extern "C" unsigned int TESObjectACTI_InitializeData(char* a);  // 140279750
 extern "C" char DAT_14180f2a0[];
 extern "C" char* BGSKeywordForm_ctor(char* a);  // 1401d85e0
-extern "C" BGSMessageIcon* sub_1401d9150(BGSMessageIcon* self);
+extern "C" BGSMessageIcon* BGSMessageIcon_ctor(BGSMessageIcon* self);  // 1401d9150
 extern "C" char* BGSPickupPutdownSounds_ctor(char* a);  // 1401db6b0
 extern "C" void* TESIcon_ctor(TESIcon* self);  // 1401e85b0
 extern "C" char* TESValueForm_ctor(char* a);  // 1401f3480
@@ -585,7 +585,7 @@ struct Obj268480 {
         TESAmmo* base /* src: GUESS (medium) */ = (TESAmmo*)reinterpret_cast<char*>(this);
         ((TESBoundObject*)base)->TESBoundObject::Construct();
         *(void**)&static_cast<TESFullName&>(*base) = vtbl_1417e1430;
-        sub_14020d030(&base->fullName);
+        BGSLocalizedString_ctor(&base->fullName);
         BGSModelMaterialSwap_ctor((TESModelTextureSwap*)&static_cast<TESModelTextureSwap&>(*base));
         ((TESIcon*)&static_cast<TESIcon&>(*base))->Construct();
         ((BGSMessageIcon*)&static_cast<BGSMessageIcon&>(*base))->Construct();
@@ -606,7 +606,7 @@ struct Obj268480 {
         *(void**)&static_cast<BGSPickupPutdownSounds&>(*base) = vtbl_141810028;
         *(void**)&static_cast<TESDescription&>(*base) = vtbl_141810050;
         *(void**)&static_cast<BGSKeywordForm&>(*base) = vtbl_141810078;
-        sub_14020d030(&base->shortDesc);
+        BGSLocalizedString_ctor(&base->shortDesc);
         base->formType = 0x2a;
         base->data_110.projectile = nullptr;
         *(uint64_t*)&base->data_110.flags = 0;
@@ -749,7 +749,7 @@ struct FullA {
 };
 struct FullB {
     char d[8];
-    FullB() { sub_14020d030(this); }
+    FullB() { BGSLocalizedString_ctor(this); }
 };
 struct Full : FullA {
     FullB name;
@@ -768,7 +768,7 @@ struct M78 {
 };
 struct M88 {
     char d[0x18];
-    M88() { sub_1401d9150((BGSMessageIcon*)this); }
+    M88() { BGSMessageIcon_ctor((BGSMessageIcon*)this); }
     ~M88() { BGSMessageIcon_dtor_d91a0(this); }
 };
 struct Ma0 {
@@ -945,7 +945,7 @@ struct TFB {
 };
 struct TF : TFB {
     char m[8];
-    TF() { sub_14020d030(m); }
+    TF() { BGSLocalizedString_ctor(m); }
     ~TF() { TESFullName_ctor_4c680(this); }
 };
 struct C {
@@ -1021,7 +1021,7 @@ struct Base0_140286410 {
 };
 struct Str08 {
     char pad[0x08];
-    __forceinline Str08() { sub_14020d030(this); }
+    __forceinline Str08() { BGSLocalizedString_ctor(this); }
     __forceinline ~Str08() {}
 };
 struct Base30 {
@@ -1057,7 +1057,7 @@ struct BaseA8 {
 };
 struct BaseB8 {
     char pad[0x18];
-    __forceinline BaseB8() { sub_1401d9150((BGSMessageIcon*)this); }
+    __forceinline BaseB8() { BGSMessageIcon_ctor((BGSMessageIcon*)this); }
     __forceinline ~BaseB8() {}
 };
 struct BaseD0 {
@@ -1351,7 +1351,7 @@ struct Base1 {
 };
 struct FullNameStr {
     void* p;
-    __forceinline FullNameStr() { sub_14020d030(this); }
+    __forceinline FullNameStr() { BGSLocalizedString_ctor(this); }
     __forceinline ~FullNameStr() {}
 };
 struct Base2 {
@@ -1413,7 +1413,7 @@ struct Base1_140395670 {
 };
 struct FullNameStr_140395670 {
     void* p;
-    __forceinline FullNameStr_140395670() { sub_14020d030(this); }
+    __forceinline FullNameStr_140395670() { BGSLocalizedString_ctor(this); }
     __forceinline ~FullNameStr_140395670() {}
 };
 struct Base2_140395670 {
@@ -1722,7 +1722,7 @@ TESForm* ConcreteFormFactory::CreateImpl_BGSApparatus() {
         BGSApparatus* apparatus = (BGSApparatus*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x120, 0, false);  // src: GUESS (medium)
         if (!apparatus)
             return 0;
-        sub_1402866c0(apparatus);  // TESForm_ConstructComposite; src: GUESS (low)
+        TESObjectMISC_ctor(apparatus);  // TESForm_ConstructComposite; src: GUESS (low)
         TESQualityForm_ctor((char*)&static_cast<TESQualityForm&>(*apparatus));  // src: GUESS (low)
         TESDescription_ctor((&static_cast<TESDescription&>(*apparatus)));  // TESDescription::TESDescription; src: GUESS (low)
         (*(void**)apparatus) = BGSApparatus_vftable;
@@ -1955,7 +1955,7 @@ TESForm* ConcreteFormFactory::CreateImpl_BGSMovableStatic() {
     obj = (BGSMovableStatic*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xB0, 0, 0);
     if (obj) {
         *(void**)obj = TESFullName_vftable;
-        sub_14020d030(&obj->fullName);
+        BGSLocalizedString_ctor(&obj->fullName);
         BGSDestructibleObjectForm_ctor((char*)&static_cast<BGSDestructibleObjectForm&>(*obj));
         TESObjectSTAT_ctor((char*)&static_cast<TESObjectSTAT&>(*obj));
         *(void**)obj = BGSMovableStatic_vftable;
@@ -2018,7 +2018,7 @@ TESForm* ConcreteFormFactory::CreateImpl_BGSProjectile() {
         return 0;
     projectile->TESBoundObject::Construct();  // src: GUESS (low)
     *(void**)&static_cast<TESFullName&>(*projectile) = vtbl_1417e1430;
-    sub_14020d030(&projectile->fullName);  // src: GUESS (low)
+    BGSLocalizedString_ctor(&projectile->fullName);  // src: GUESS (low)
     TESModel_ctor((void**)&static_cast<TESModel&>(*projectile));  // src: GUESS (low)
     *(void**)&static_cast<BGSPreloadable&>(*projectile) = vtbl_14180c3b8;
     BGSDestructibleObjectForm_ctor((char*)&static_cast<BGSDestructibleObjectForm&>(*projectile));  // src: GUESS (low)
@@ -2388,7 +2388,7 @@ TESForm* ConcreteFormFactory::CreateImpl_TESKey() {
         obj = (TESObjectMISC*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x100, 0, false);  // src: GUESS (low)
         if (!obj)
             return 0;
-        sub_1402866c0(obj);  // src: GUESS (low)
+        TESObjectMISC_ctor(obj);  // src: GUESS (low)
         // install a vtable pointer for the primary object and each embedded base
         (*(void**)obj) = vtbl_1418123f0;
         *(void**)&static_cast<TESFullName&>(*obj) = vtbl_1418126a8;
@@ -2582,7 +2582,7 @@ TESForm* ConcreteFormFactory::CreateImpl_TESObjectACTI() {
     if (alloc) {
         alloc->Construct();  // src: GUESS (low)
         *(void**)&static_cast<TESFullName&>(*form) = vtbl_1417e1430;
-        sub_14020d030(&form->fullName);  // src: GUESS (low)
+        BGSLocalizedString_ctor(&form->fullName);  // src: GUESS (low)
         BGSModelMaterialSwap_ctor(&static_cast<TESModelTextureSwap&>(*form));  // src: GUESS (low)
         BGSDestructibleObjectForm_ctor((char*)&static_cast<BGSDestructibleObjectForm&>(*form));  // src: GUESS (low)
         *(void**)&static_cast<BGSOpenCloseForm&>(*form) = vtbl_141815150;
@@ -2743,7 +2743,7 @@ TESForm* ConcreteFormFactory::CreateImpl_TESObjectBOOK() {
         return 0;
     book->TESBoundObject::Construct();  // src: GUESS (low)
     *(void**)&static_cast<TESFullName&>(*book) = TESFullName_vftable;
-    sub_14020d030(&book->fullName);  // src: GUESS (low)
+    BGSLocalizedString_ctor(&book->fullName);  // src: GUESS (low)
     BGSModelMaterialSwap_ctor(&static_cast<TESModelTextureSwap&>(*book));  // src: GUESS (low)
     TESIcon_ctor((&static_cast<TESIcon&>(*book)));  // src: GUESS (low)
     TESValueForm_ctor((char*)&static_cast<TESValueForm&>(*book));  // src: GUESS (low)
@@ -2803,7 +2803,7 @@ TESForm* ConcreteFormFactory::CreateImpl_TESObjectCONT() {
     obj->TESBoundAnimObject::Construct();  // src: GUESS (low)
     TESContainer_ctor((char*)&static_cast<TESContainer&>(*obj));  // src: GUESS (low)
     *(void**)&static_cast<TESFullName&>(*obj) = vtbl_1417e1430;
-    sub_14020d030(&obj->fullName);  // src: GUESS (low)
+    BGSLocalizedString_ctor(&obj->fullName);  // src: GUESS (low)
     BGSModelMaterialSwap_ctor(&static_cast<TESModelTextureSwap&>(*obj));  // src: GUESS (low)
     TESWeightForm_ctor((char*)&static_cast<TESWeightForm&>(*obj));  // src: GUESS (low)
     BGSDestructibleObjectForm_ctor((char*)&((Struct_1402810f0_obj*)obj)->unkA0);  // src: GUESS (low)
@@ -2928,7 +2928,7 @@ TESForm* ConcreteFormFactory::CreateImpl_TESObjectTREE() {
     TESModel_ctor((void**)&static_cast<TESModel&>(*tree));  // src: GUESS (low)
     Struct_140287a00_member58* member58 = (Struct_140287a00_member58*)&static_cast<TESFullName&>(*tree);  // src: GUESS (low)
     member58->unk00 = vtbl_1417e1430;
-    sub_14020d030(&member58->unk08);
+    BGSLocalizedString_ctor(&member58->unk08);
     TESProduceForm_ctor((char*)&static_cast<TESProduceForm&>(*tree));  // src: GUESS (low)
     *(void**)tree = vtbl_141819390;
     *(void**)&static_cast<TESModel&>(*tree) = vtbl_141819630;
@@ -3004,7 +3004,7 @@ TESForm* ConcreteFormFactory::CreateImpl_TESSoulGem() {
         TESSoulGem* soulGem = (TESSoulGem*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x110, 0, false);  // src: GUESS (medium)
         if (!soulGem)
             return 0;
-        sub_1402866c0(soulGem);  // src: GUESS (low)
+        TESObjectMISC_ctor(soulGem);  // src: GUESS (low)
         // 0x00 is the vtable pointer; the remaining writes are field defaults.
         (*(void**)soulGem) = TESSoulGem_vftable;
         *(void**)&static_cast<TESFullName&>(*soulGem) = TESSoulGem_vftable_TESFullName;
@@ -3126,7 +3126,7 @@ TESForm* ConcreteFormFactory::CreateImpl_BGSLocation() {
             return 0;
         location->TESForm::Construct();  // src: GUESS (low)
         *(void**)&static_cast<TESFullName&>(*location) = TESFullName_vftable;
-        sub_14020d030(&location->fullName);  // src: GUESS (low)
+        BGSLocalizedString_ctor(&location->fullName);  // src: GUESS (low)
         BGSKeywordForm_ctor((char*)&static_cast<BGSKeywordForm&>(*location));  // src: GUESS (low)
         (*(void**)location) = BGSLocation_vftable;
         *(void**)&static_cast<TESFullName&>(*location) = BGSLocation_vftable_TESFullName;
@@ -4094,7 +4094,7 @@ TESForm* ConcreteFormFactory::CreateImpl_BGSMessage() {
         if (alloc) {
             alloc->TESForm::Construct();  // TESForm::TESForm base at offset 0 // src: GUESS (low)
             *(void**)&static_cast<TESFullName&>(*msg) = TESFullName_vftable;
-            sub_14020d030(&msg->fullName);  // TESBoundObject base at +0x28 // src: GUESS (low)
+            BGSLocalizedString_ctor(&msg->fullName);  // TESBoundObject base at +0x28 // src: GUESS (low)
             (&static_cast<TESDescription&>(*msg))->Construct();  // TESDescription base at +0x30 // src: GUESS (low)
             *(void**)msg = BGSMessage_vftable;
             *(void**)&static_cast<TESFullName&>(*msg) = BGSMessage_vftable_TESFullName;
@@ -4215,7 +4215,7 @@ TESForm* ConcreteFormFactory::CreateImpl_BGSSoundCategory() {
             // embedded sub-object at +0x20, its vtable and +0x28 member are set up below
             Struct_140329070_embedded* embedded = (Struct_140329070_embedded*)&static_cast<TESFullName&>(*category);  // src: GUESS (medium) (sub-object at offset 0x20)
             embedded->unk00 = TESFullName_vftable;
-            sub_14020d030(&embedded->unk08);
+            BGSLocalizedString_ctor(&embedded->unk08);
             *(void**)category = BGSSoundCategory_vftable;
             embedded->unk00 = BGSSoundCategory_vftable_TESFullName;
             *(void**)&static_cast<BSISoundCategory&>(*category) = BGSSoundCategory_vftable_BSISoundCategory;
@@ -4384,7 +4384,7 @@ TESForm* ConcreteFormFactory::CreateImpl_TESLoadScreen() {
         TESCondition_ctor((char*)&obj->conditions);  // src: GUESS (low)
         obj->loadNIFData = 0;
         // bound-object sub-object at +0x30 (TESBoundObject::TESBoundObject per known names)
-        sub_14020d030(&obj->loadingText);  // src: GUESS (low)
+        BGSLocalizedString_ctor(&obj->loadingText);  // src: GUESS (low)
         obj->formType = 0x51;
         TESForm_SetInitialized((char*)obj, (char*)1);  // src: GUESS (low)
         return obj;  // src: GUESS (low)
@@ -4450,7 +4450,7 @@ TESForm* ConcreteFormFactory::CreateImpl_TESShout() {
     Struct_1403875f0_obj* obj = (Struct_1403875f0_obj*)allocated;  // src: GUESS (medium)
     ((TESForm*)obj)->TESForm::Construct();  // src: GUESS (low)
     obj->unk20 = TESFullName_vftable;
-    sub_14020d030(&obj->unk28);  // src: GUESS (low)
+    BGSLocalizedString_ctor(&obj->unk28);  // src: GUESS (low)
     BGSMenuDisplayObject_ctor((char*)&obj->unk30);  // src: GUESS (low)
     ((char* (*)(char* self /* src: GUESS (low) */))BGSEquipType_ctor)((char*)&obj->unk40);  // src: GUESS (low)
     ((TESDescription*)&obj->unk50)->Construct();  // src: GUESS (low)
@@ -4645,7 +4645,7 @@ TESForm* ConcreteFormFactory::CreateImpl_BGSHeadPart() {
         return obj;  // src: GUESS (low)
     obj->TESForm::Construct();  // src: GUESS (low)
     *(void**)&static_cast<TESFullName&>(*obj) = TESFullName_vftable;
-    sub_14020d030(&obj->fullName);  // src: GUESS (low)
+    BGSLocalizedString_ctor(&obj->fullName);  // src: GUESS (low)
     BGSModelMaterialSwap_ctor(&static_cast<TESModelTextureSwap&>(*obj));  // src: GUESS (low)
     *(void**)obj = BGSHeadPart_vftable;
     *(void**)&static_cast<TESFullName&>(*obj) = BGSHeadPart_vftable_TESFullName;
@@ -4882,7 +4882,7 @@ TESForm* ConcreteFormFactory::CreateImpl_TESClass() {
         obj->TESForm::Construct();  // src: GUESS (low)
         Struct_1403b2510_inner* inner = (Struct_1403b2510_inner*)&static_cast<TESFullName&>(*obj);  // src: GUESS (low) embedded sub-object at +0x20
         inner->unk00 = vtbl_1417e1430;
-        sub_14020d030(&inner->unk08);
+        BGSLocalizedString_ctor(&inner->unk08);
         (&static_cast<TESDescription&>(*obj))->Construct();  // src: GUESS (low)
         TESTexture_ctor((char*)&static_cast<TESTexture&>(*obj));  // src: GUESS (low)
         *(void**)obj = vtbl_14185b410;
@@ -4930,7 +4930,7 @@ TESForm* ConcreteFormFactory::CreateImpl_TESEyes() {
             return 0;
         obj->TESForm::Construct();  // src: GUESS (low)
         *(void**)&static_cast<TESFullName&>(*obj) = vtbl_1417e1430;
-        sub_14020d030(&obj->fullName);  // src: GUESS (low)
+        BGSLocalizedString_ctor(&obj->fullName);  // src: GUESS (low)
         TESTexture_ctor((char*)&static_cast<TESTexture&>(*obj));  // src: GUESS (low)
         *(void**)obj = vtbl_14185b858;
         *(void**)&static_cast<TESFullName&>(*obj) = vtbl_14185ba38;
@@ -4971,7 +4971,7 @@ long long ConcreteFormFactory::CreateImpl_TESFaction() {
         return 0;
     faction->TESForm::Construct();
     *(void**)&static_cast<TESFullName&>(*faction) = vtbl_1417e1430;
-    sub_14020d030(&faction->fullName);
+    BGSLocalizedString_ctor(&faction->fullName);
     TESReactionForm_ctor(&static_cast<TESReactionForm&>(*faction));
     *(void**)faction = vtbl_14185be90;
     *(void**)&static_cast<TESFullName&>(*faction) = vtbl_14185c070;

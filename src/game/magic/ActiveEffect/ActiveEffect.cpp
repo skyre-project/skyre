@@ -154,7 +154,7 @@ struct Visitor {
 struct MemoryManager;
 extern "C" void ActiveEffect_EvaluateConditions_bb470(ActiveEffect* self, float delta, char forceUpdate);  // 1405bb470
 extern "C" void ActiveEffect_StopHitEffects(ActiveEffect* self);  // 1405bac30
-extern "C" bool sub_14018ff80(unsigned* handle, char** out);
+extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_8ff80(unsigned* handle, char** out);  // 14018ff80
 extern "C" void BGSSaveGameBuffer_SaveFormID_39b00(char* s, unsigned long long other, unsigned flags);  // 140639b00
 extern "C" void BGSSaveGameBuffer_SaveDataEndian(char* buf, const void* src, unsigned n, unsigned elementSize, unsigned flags);  // 140639f00
 extern "C" void BGSSaveGameBuffer_SaveFormID_39a80(BGSSaveGameBuffer* s, unsigned v, unsigned z);  // 140639a80
@@ -693,7 +693,7 @@ void ActiveEffect::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (medium) */) {
     savedFlags = this->flags & 0xFFFFF3FFu;
     Put((char*)buf, &savedFlags, 4);
     casterHandle = this->caster;
-    sub_14018ff80(&casterHandle, (char**)&handleObj);
+    BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&casterHandle, (char**)&handleObj);
     TESObjectREFR* refObj = handleObj;  // src: GUESS (low)
     ((void (*)(char*, unsigned long long, unsigned))BGSSaveGameBuffer_SaveFormID_39b00)((char*)buf, (unsigned long long)refObj, 0);
     if (refObj) {

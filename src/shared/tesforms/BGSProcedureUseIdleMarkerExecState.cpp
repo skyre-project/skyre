@@ -288,8 +288,8 @@ extern "C" void BGSProcessContext_SetNodeSucceeded(void* a);  // 1404965e0
 extern "C" unsigned long long AIProcess_SetupSpecialIdle(long long param_1, Actor* param_2, unsigned param_3, TESForm* param_4, char param_5, char param_6, long long param_7);  // 1406f0a20
 extern "C" bool sub_1406f12b0(void* a);
 extern "C" void AIProcess_SetIdleTimer(char* a, float b);  // 1406f5500
-extern "C" unsigned int sub_1406ff0e0(void* a);
-extern "C" TESForm* sub_1406ff3e0(void* a);
+extern "C" unsigned int AIProcess_GetCurrentHeadTrackType(void* a);  // 1406ff0e0
+extern "C" TESForm* AIProcess_GetCurrentProcessIdle(void* a);  // 1406ff3e0
 extern "C" float* AIProcess_GetHeadNode(AIProcess* a);  // 140727440
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" char BSTArrayBase_InitialReserve(void* /*unused*/, void*** obj, unsigned int n, unsigned int a);  // 140ce09f0
@@ -676,7 +676,7 @@ void BGSProcedureUseIdleMarkerExecState::UpdateAtTarget(char*** actorHandle /* s
     if (!furnitureRef)
         return;
 
-    if (sub_1406ff0e0(process /* src: GUESS (low) */) == 2 && (actor->boolBits >> 22) & 1) {
+    if (AIProcess_GetCurrentHeadTrackType(process /* src: GUESS (low) */) == 2 && (actor->boolBits >> 22) & 1) {
         float* targetPos = AIProcess_GetHeadNode(process);  // src: GUESS (low)
         if (targetPos) {
             float delta[4];  // src: GUESS (low)
@@ -720,7 +720,7 @@ void BGSProcedureUseIdleMarkerExecState::UpdateAtTarget(char*** actorHandle /* s
             allowIdle = (baseForm->unk60 & 4) == 0;
     }
 
-    if (sub_1406ff3e0(process /* src: GUESS (low) */)) {
+    if (AIProcess_GetCurrentProcessIdle(process /* src: GUESS (low) */)) {
         process->StopCurrentIdle(actor, 0);  // src: GUESS (low)
         return;
     }

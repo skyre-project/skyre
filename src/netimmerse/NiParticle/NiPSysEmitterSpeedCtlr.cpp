@@ -74,7 +74,7 @@ extern "C" char DAT_14331f1a0[];
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 struct MemoryManager;
 struct NiPSysModifierFloatCtlr;
-extern "C" NiPSysModifierFloatCtlr* sub_140fc0d30(NiPSysModifierFloatCtlr* self);
+extern "C" NiPSysModifierFloatCtlr* NiPSysModifierFloatCtlr_ctor(NiPSysModifierFloatCtlr* self);  // 140fc0d30
 namespace {
 extern "C" __declspec(thread) unsigned cellaudit_tls768;  // module TLS +0x768: the allocation-tag word
 
@@ -193,7 +193,7 @@ NiPSysEmitterSpeedCtlr* NiPSysEmitterSpeedCtlr::CreateObject() {
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     void** particle = (void**)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x60, 0, false);  // src: GUESS (low)
     if (particle) {
-        sub_140fc0d30((NiPSysModifierFloatCtlr*)particle);  // src: GUESS (low)
+        NiPSysModifierFloatCtlr_ctor((NiPSysModifierFloatCtlr*)particle);  // src: GUESS (low)
         *particle = NiPSysEmitterSpeedCtlr_vftable;  // vtable pointer for the new object
         return (NiPSysEmitterSpeedCtlr*)particle;  // src: GUESS (low)
     }

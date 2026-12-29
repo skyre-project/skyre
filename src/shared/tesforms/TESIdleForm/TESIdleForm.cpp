@@ -192,7 +192,7 @@ extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
 extern "C" void BSTArrayHeapAllocator_dtor(void* self);  // 140ce0f30
 extern "C" void BSScrapArray_Push_baf10(clib::BSScrapArray<void>* self, s64* value);  // 1403baf10
 extern "C" void TESCondition_IsTrue_a6e20(void* p1, void* p2, void* p3);  // 1404a6e20
-extern "C" void sub_1404a6660(void*, long long, long long, char*);
+extern "C" void ConditionCheckParams_ctor_a6660(void*, long long, long long, char*);  // 1404a6660
 extern "C" char TESCondition_EvaluateChain(void*, void*, void*);  // 1403ba390
 // Opaque_1403b7650_child: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1403b7650_child;
@@ -721,7 +721,7 @@ void TESIdleForm::VisitIdleTree_1403ba2c0(long long* rec /* src: GUESS (medium) 
     if (this && rec[2] != 0) {
         char keyBuf[64];  // src: GUESS (medium) lookup key built by sub_1404a6660
         TESIdleForm* selfPtr = this;  // src: GUESS (medium) this pointer handed to sub_1403baf10 by address
-        sub_1404a6660(keyBuf, rec[0], rec[1], 0);
+        ConditionCheckParams_ctor_a6660(keyBuf, rec[0], rec[1], 0);
         long long rec3Copy = rec[3];  // src: GUESS (low) copy of rec[3] passed by address
         if (TESCondition_EvaluateChain(&this->conditions, keyBuf, &rec3Copy)) {
             if (BSFixedString_length((char* const*)&this->animEventName) != 0) BSScrapArray_Push_baf10((clib::BSScrapArray<void>*)rec[2], (s64*)&selfPtr);

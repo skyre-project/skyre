@@ -115,7 +115,7 @@ extern "C" IOManager* DAT_14331f570;
 extern "C" void ExtraDataList_RemoveTrespassPackage(void* extraList);  // 14016ea60
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(uint32_t* handle, TESObjectREFR** reference);  // 14017ebe0
 extern "C" uint64_t TES_ShowLoadingMenu(bool show, BGSLocation* location, bool unk, bool unk2);  // 1401a6540
-extern "C" bool sub_140285a30(Actor* actor);
+extern "C" bool Actor_IsOnHorse(Actor* actor);  // 140285a30
 extern "C" int TESObjectCELL_GetDataX(const TESObjectCELL* cell);  // 1402bc620
 extern "C" int TESObjectCELL_GetDataY(const TESObjectCELL* cell);  // 1402bc640
 extern "C" bool TESObjectREFR_IsFurniture_ffa40(TESObjectREFR* reference);  // 1402ffa40
@@ -323,7 +323,7 @@ static __forceinline bool HandleRequest(PlayerCharacter* self) {
     FlagsOf(self).requests |= kIsBeingMoved;
     Main_DoBeforeNewOrLoad();
     sub_140935710();
-    if (!sub_140285a30(g_pPlayer))
+    if (!Actor_IsOnHorse(g_pPlayer))
         g_pPlayer->StopInteractingQuick(1);
 
     bool isNear = false;
@@ -449,7 +449,7 @@ bool PlayerCharacter::HandlePositionPlayerRequest() {
     SKD_FN(140743090);
     const game::AllocationTag tag(kTagOfThis);
     TESObjectREFR* jailMarker = nullptr;
-    if ((FlagsOf(this).requests & kGoesToJail) && !sub_140285a30(this)) {
+    if ((FlagsOf(this).requests & kGoesToJail) && !Actor_IsOnHorse(this)) {
         if (this->jailSentence != 0) {
             PlayerCharacter_GoToInteriorPrison(this);
         } else {

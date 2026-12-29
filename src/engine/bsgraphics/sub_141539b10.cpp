@@ -75,7 +75,7 @@ extern "C" unsigned char sub_14153b0c0();
 extern "C" void* BSShader_MakeRenderPass(BSShader* a1, BSShaderProperty* a2, BSTriShape* a3, int a4, unsigned char a5, void* a6);  // 141555820
 extern "C" void BSRenderPass_ClearRenderPass(BSRenderPass* a1);  // 141555920
 extern "C" BSSpinLockState* BSGraphics_GetThreadRenderContext();  // 141555990
-extern "C" long long sub_141560340(BSRenderPass* a1, unsigned int a2, unsigned char a3, unsigned int a4);
+extern "C" long long BSBatchRenderer_RenderPassImmediately(BSRenderPass* a1, unsigned int a2, unsigned char a3, unsigned int a4);  // 141560340
 extern "C" long long BSBatchRenderer_EndPass();  // 1415608d0
 
 extern "C" unsigned int DAT_141b436a0[];
@@ -161,7 +161,7 @@ extern "C" char* sub_141539b10() {
                 g_BSGraphics_RenderLocalMap_int = newValue;
                 g_BSGraphics_RenderLocalMap_pStateCache |= 0x80u;
             }
-            sub_141560340((BSRenderPass*)renderCmd, renderCmd->unk18, 0, 0);
+            BSBatchRenderer_RenderPassImmediately((BSRenderPass*)renderCmd, renderCmd->unk18, 0, 0);
             BSRenderPass_ClearRenderPass((BSRenderPass*)renderCmd);
             BSBatchRenderer_EndPass();
         } else {
@@ -189,7 +189,7 @@ extern "C" char* sub_141539b10() {
                 g_BSGraphics_RenderLocalMap_int = newValue;
                 g_BSGraphics_RenderLocalMap_pStateCache |= 0x80u;
             }
-            sub_141560340((BSRenderPass*)renderCmd, renderCmd->unk18, 0, 0);
+            BSBatchRenderer_RenderPassImmediately((BSRenderPass*)renderCmd, renderCmd->unk18, 0, 0);
             BSRenderPass_ClearRenderPass((BSRenderPass*)renderCmd);
             BSBatchRenderer_EndPass();
         }

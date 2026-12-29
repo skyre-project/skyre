@@ -7,7 +7,7 @@
 struct TESObjectREFR;
 
 extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char* fmt, ...);  // 140118990
-extern "C" int sub_14068be50(TESObjectREFR* p1);
+extern "C" int TESObjectREFR_GetGoldAmount(TESObjectREFR* p1);  // 14068be50
 extern "C" float sub_1406c9f00(void* a);
 extern "C" void PlayerCharacter_GetInventoryEncumbrance(char* a1, float* a2, float* a3);  // 140742970
 extern "C" bool IsSurvivalModeEnabled();  // 1409924d0
@@ -104,7 +104,7 @@ extern "C" void sub_140966d10(GFxObj* gfxObj /* src: GUESS (medium) */) {
     val.SetNumber(maxEnc);
     gfxObj->SetMember("maxEncumbrance", &val);
 
-    val.SetNumber(sub_14068be50((TESObjectREFR*)g_pPlayer));
+    val.SetNumber(TESObjectREFR_GetGoldAmount((TESObjectREFR*)g_pPlayer));
     gfxObj->SetMember("gold", &val);
 
     // Actor value owner lives at +0xB8 of the player; vtable slot 1 reads the value

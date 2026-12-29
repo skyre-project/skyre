@@ -111,43 +111,43 @@ struct GFxVal {
 }
 // namespace
 typedef long long longlong;
-extern "C" void GRefCountNTSImpl_Release(RefCountObj* self);
-extern "C" void GRefCountBaseGC_323_ReleaseInternal(char* self);
-extern "C" uint64_t* GFxValue_ctor_fcc30(uint64_t* a1, uint64_t a2);
-extern "C" unsigned long long* GASStringManager_CreateConstStringNode(char* pool, const char* str, size_t len, unsigned flags);
-extern "C" void GASStringNode_ReleaseNode(Obj* o);
-extern "C" void GASValue_dtor(char* a);
-extern "C" char* GASFnCall_Arg(char* self, int depth);
-extern "C" bool GASFnCall_CheckThisPtr(void** self, int id);
-extern "C" void GASValue_DropRefs(unsigned char* self);
-extern "C" void GASValue_SetAsObject(char* var, GASObject* obj);
-extern "C" void GASFnCall_ThisPtrError(char* a, char* b, __int64 aw3, __int64 aw4);
-extern "C" double GASValue_ToNumber(Val* v, GASEnvironment* env);
-extern "C" long long* GASValue_ToStringImpl(char* v, long long* out, long long ctx, int base, char noMeta);
-extern "C" void** GASObject_ctor_10f50(void** self, char* ctx);
-extern "C" char* GASEnvironment_GetMovieRoot(char* a);
-extern "C" void GFxTextFormat_dtor(char* self);
+extern "C" void GRefCountNTSImpl_Release(RefCountObj* self);  // 140cf3270
+extern "C" void GRefCountBaseGC_323_ReleaseInternal(char* self);  // 140cf6c80
+extern "C" uint64_t* GFxValue_ctor_fcc30(uint64_t* a1, uint64_t a2);  // 140cfcc30
+extern "C" unsigned long long* GASStringManager_CreateConstStringNode(char* pool, const char* str, size_t len, unsigned flags);  // 140d09b20
+extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
+extern "C" void GASValue_dtor(char* a);  // 140d0be30
+extern "C" char* GASFnCall_Arg(char* self, int depth);  // 140d0c7f0
+extern "C" bool GASFnCall_CheckThisPtr(void** self, int id);  // 140d0c840
+extern "C" void GASValue_DropRefs(unsigned char* self);  // 140d0cd70
+extern "C" void GASValue_SetAsObject(char* var, GASObject* obj);  // 140d0d6d0
+extern "C" void GASFnCall_ThisPtrError(char* a, char* b, __int64 aw3, __int64 aw4);  // 140d0dd80
+extern "C" double GASValue_ToNumber(Val* v, GASEnvironment* env);  // 140d0e090
+extern "C" long long* GASValue_ToStringImpl(char* v, long long* out, long long ctx, int base, char noMeta);  // 140d0ead0
+extern "C" void** GASObject_ctor_10f50(void** self, char* ctx);  // 140d10f50
+extern "C" char* GASEnvironment_GetMovieRoot(char* a);  // 140d27d70
+extern "C" void GFxTextFormat_dtor(char* self);  // 140d403b0
 extern "C" long long sub_140d48da0(GFxMovieRoot* a1);
 extern "C" void sub_140d4fb80(int* self);
-extern "C" void* GFxTextFormat_assign(void* a1, void* a2);
-extern "C" long long GFxFontManager_CreateFontHandle(void* a1, const char* s, unsigned a3, char split, void* a5);
-extern "C" char* GFxTextParagraphFormat_assign(char* dst, char* src);
-extern "C" void GFxTextParagraphFormat_FreeTabStops(char* self);
-extern "C" char* sub_140dfebb0(char* self);
-extern "C" void GFxTextFormat_InitByDefaultValues(char* self);
-extern "C" void GFxTextParagraphFormat_InitByDefaultValues(char* self);
-extern "C" unsigned int* GFxTextFormat_Merge(long long param_1, unsigned int* param_2, Struct_140d403b0* param_3);
-extern "C" Fmt* GFxTextParagraphFormat_Merge(Fmt* self, Fmt* out, Fmt* other);
-extern "C" void GFxStyledText_SetDefaultParagraphFormat_450a0(char* self, void* x);
-extern "C" void GFxStyledText_SetDefaultTextFormat_45180(void* self, void* src);
-extern "C" char* GFxTextDocView_ctor(char* self, void* doc, char* fontMgr, void* log);
-extern "C" void Scaleform_Render_Text_DocView_Format(longlong param_1);
-extern "C" float GFxTextDocView_GetTextHeight(char* self);
-extern "C" float GFxTextDocView_GetTextWidth(GFxTextDocView* self);
-extern "C" void GDocView_SetAutoSizeX(GFxTextDocView* a1);
-extern "C" unsigned char GDocView_SetAutoSizeY(GFxTextDocView* self);
-extern "C" void GFxTextDocView_SetText_4ffd0(GFxTextDocView* self, void* a, void* b);
-extern "C" void Scaleform_Render_Text_DocView_SetViewRect(char* self, float* r, int mode);
+extern "C" void* GFxTextFormat_assign(void* a1, void* a2);  // 140d8e400
+extern "C" long long GFxFontManager_CreateFontHandle(void* a1, const char* s, unsigned a3, char split, void* a5);  // 140dfb120
+extern "C" char* GFxTextParagraphFormat_assign(char* dst, char* src);  // 140dfd750
+extern "C" void GFxTextParagraphFormat_FreeTabStops(char* self);  // 140dfeaf0
+extern "C" char* GFxTextFormat_GetFontList(char* self);  // 140dfebb0
+extern "C" void GFxTextFormat_InitByDefaultValues(char* self);  // 140dff030
+extern "C" void GFxTextParagraphFormat_InitByDefaultValues(char* self);  // 140dff170
+extern "C" unsigned int* GFxTextFormat_Merge(long long param_1, unsigned int* param_2, Struct_140d403b0* param_3);  // 140dffb60
+extern "C" Fmt* GFxTextParagraphFormat_Merge(Fmt* self, Fmt* out, Fmt* other);  // 140e00070
+extern "C" void GFxStyledText_SetDefaultParagraphFormat_450a0(char* self, void* x);  // 140e450a0
+extern "C" void GFxStyledText_SetDefaultTextFormat_45180(void* self, void* src);  // 140e45180
+extern "C" char* GFxTextDocView_ctor(char* self, void* doc, char* fontMgr, void* log);  // 140e474a0
+extern "C" void Scaleform_Render_Text_DocView_Format(longlong param_1);  // 140e4b740
+extern "C" float GFxTextDocView_GetTextHeight(char* self);  // 140e4de60
+extern "C" float GFxTextDocView_GetTextWidth(GFxTextDocView* self);  // 140e4dea0
+extern "C" void GDocView_SetAutoSizeX(GFxTextDocView* a1);  // 140e4fab0
+extern "C" unsigned char GDocView_SetAutoSizeY(GFxTextDocView* self);  // 140e4fad0
+extern "C" void GFxTextDocView_SetText_4ffd0(GFxTextDocView* self, void* a, void* b);  // 140e4ffd0
+extern "C" void Scaleform_Render_Text_DocView_SetViewRect(char* self, float* r, int mode);  // 140e500c0
 extern "C" unsigned char sub_140e50300(GFxTextDocView* a1);
 
 // sub_140dc7270  name: GASTextFormatProto::GetTextExtent  // src: SCALEFORM_SDK (same string literals 0.655, 20 matched callees agree; declared void GASTextFormatProto::GetTextExtent(GASFnCall const &))
@@ -318,7 +318,7 @@ void GASTextFormatProto::GetTextExtent(GASFnCall* a1) {
 
     unsigned int b0 = tf.f40 & 1;
     unsigned int b1 = (tf.f40 >> 1) & 1;
-    Struct_140cfea00* fontStr = (Struct_140cfea00*)sub_140dfebb0((char*)&tf);
+    Struct_140cfea00* fontStr = (Struct_140cfea00*)GFxTextFormat_GetFontList((char*)&tf);
     Struct_140d4fb80* fontHandle = (Struct_140d4fb80*)(GFxFontManager_CreateFontHandle(
         docView->pFontManager,
         (const char*)((fontStr->unk00 & ~3ULL) + 0xC),

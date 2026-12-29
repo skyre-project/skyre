@@ -140,7 +140,7 @@ char TESObjectREFR_GetEditorDead(void* ref);
 char DoorTeleportData_InitItem(void* obj, void* ref);
 char MapMarkerData_GetTravelLoc(void* obj);
 char MapMarkerData_GetVisible(void* obj);
-void sub_140190b50(void* obj, int a);
+void MapMarkerData_SetTravelLoc(void* obj, int a);
 void* ExtraPoison_QPoison(void* extra);
 void ExtraPoison_SetPoison(void* extra, void* v);
 char TESObjectREFR_CheckEnableParentLoop(void* ref);
@@ -308,7 +308,7 @@ void ExtraDataList::InitItem(TESForm* ref) {
         case 0x2c: {
             char* o = *(char**)&n->unk10[0];
             if (MapMarkerData_GetTravelLoc(o) != 0 && MapMarkerData_GetVisible(o) == 0)
-                sub_140190b50(o, 0);
+                MapMarkerData_SetTravelLoc(o, 0);
             break;
         }
         case 0x36: {

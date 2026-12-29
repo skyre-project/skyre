@@ -29,7 +29,7 @@ extern "C" Journal_QuestsTab* Journal_QuestsTab_ctor(Journal_QuestsTab* questsTa
 extern "C" Journal_SystemTab* Journal_SystemTab_ctor(Journal_SystemTab* systemTab /* src: GUESS (medium) */);  // 1409a5d20
 extern "C" long long JournalTab_InitTab(JournalTab* target /* src: GUESS (low) */, void* object /* src: GUESS (low) */, void* owner /* src: GUESS (low) */);  // 1409ad7b0
 extern "C" void MenuControls_RegisterHandler(MenuControls* inputMgr /* src: GUESS (medium) */, MenuEventHandler* handler /* src: GUESS (medium) */);  // 14095f4b0
-extern "C" void sub_1401b5440(void* eventSource /* src: GUESS (medium) */, void* sink /* src: GUESS (medium) */);
+extern "C" void BSTEventSource_AddEventSink(void* eventSource /* src: GUESS (medium) */, void* sink /* src: GUESS (medium) */);  // 1401b5440
 extern "C" void SendHUDMessage_PushHUDMode(const void* hudMode /* src: GUESS (medium) */);  // 140935090
 extern "C" bool UI_QPauseMenuDisabled(void* obj /* src: GUESS (low) */);  // 1411696e0
 extern "C" BSWin32SystemUtility* BSWin32SystemUtility_func(void);  // 141598ef0
@@ -91,7 +91,7 @@ JournalMenu* JournalMenu::Construct() {
         this->inputContext = 0xC;
         this->depthPriority = 5;
         BSWin32SystemUtility* sysUtil = BSWin32SystemUtility_func();  // src: GUESS (medium) (returns BSWin32SystemUtility singleton)
-        sub_1401b5440(&sysUtil->sinks, &static_cast<BSTEventSinkT<BSSystemEvent>&>(*this));  // register event sink on singleton
+        BSTEventSource_AddEventSink(&sysUtil->sinks, &static_cast<BSTEventSinkT<BSSystemEvent>&>(*this));  // register event sink on singleton
         g_pUIBlurManager->IncrementBlurCount();
     }
     return this;

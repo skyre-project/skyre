@@ -93,7 +93,7 @@ static_assert(sizeof(Struct_140ad42b0_sub50) == 0x48, "Struct_140ad42b0_sub50 la
 
 extern "C" void* hkaFootPlacementIkSolver_Setup_ctor(void* cinfo);  // 140a9dc60
 extern "C" void* hkaFootPlacementIkSolver_ctor(void* mem, const void* cinfo);  // 140a9dd40
-extern "C" __m128* sub_140acaea0(void* obj);
+extern "C" __m128* hkbContext_getWorldUpWS(void* obj);  // 140acaea0
 
 extern "C" void* DAT_14325bb88;
 extern "C" unsigned int DAT_14325a844;
@@ -197,7 +197,7 @@ extern "C" void sub_140ad42b0(Struct_140ad42b0* a1, void** a2, void* a3) {
                 cinfo.vec_10 = *(__m128*)&((Struct_140ad42b0_elems*)((char*)desc->elems + inOff))->unk10[0];
                 __m128 v20 = *(__m128*)&((Struct_140ad42b0_elems*)((char*)desc->elems + inOff))->unk20[0];
                 cinfo.vec_20 = v20;
-                cinfo.vec_30 = *sub_140acaea0(a2);
+                cinfo.vec_30 = *hkbContext_getWorldUpWS(a2);
                 Struct_140ad5030* r = (Struct_140ad5030*)*a2;
                 Struct_140ad42b0_s50* s50 = (Struct_140ad42b0_s50*)r->unk50;
                 Struct_140ad42b0_s40* s40 = s50->unk40;

@@ -158,7 +158,7 @@ extern "C" void Actor_GetCurrentPathingRequest(Actor* self, char** out);  // 140
 extern "C" void* BSTArrayHeapAllocator_ctor(void* a);  // 140ce0cb0
 extern "C" void* BSTArrayBase_ctor(void* a);  // 140ce0970
 extern "C" unsigned sub_140852300(char* self, char* key, void* out);
-extern "C" bool sub_14018ff80(unsigned* handle, char** out);
+extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_8ff80(unsigned* handle, char** out);  // 14018ff80
 extern "C" int Actor_GetProcessLevel_af250(char* self);  // 1406af250
 extern "C" unsigned char Actor_IsInCombatantFaction(char* self);  // 1406c8d10
 extern "C" unsigned char Actor_AreCombatTargetsInCombatantFaction(char* self);  // 1406c8d50
@@ -367,7 +367,7 @@ void BGSProcedureFollowExecState::ProcessHigh(Struct_1404797c0* ctx, char forceF
                     unsigned i = 0;
                     do {
                         char* r = 0;  // rbp+0x80
-                        sub_14018ff80(&arr.data[i], &r);
+                        BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&arr.data[i], &r);
                         if (r && !Actor_GetProcessLevel_af250(r) && (!Actor_IsInCombatantFaction(r) || !Actor_AreCombatTargetsInCombatantFaction(r))) {
                             if (AIProcess_EnterCombat(proc, actor, r, 0))
                                 found = 1;

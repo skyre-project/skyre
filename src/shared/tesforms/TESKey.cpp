@@ -8,7 +8,7 @@
 struct BGSDefaultObjectManager;
 struct TESForm;
 struct TESObjectMISC;
-extern "C" TESObjectMISC* sub_1402866c0(TESObjectMISC* p);
+extern "C" TESObjectMISC* TESObjectMISC_ctor(TESObjectMISC* p);  // 1402866c0
 extern "C" unsigned int TESForm_SetInitialized(TESForm* a, void* b);  // 1401e60b0
 extern "C" char DAT_1418123f0[];
 extern "C" char DAT_1418126a8[];
@@ -39,7 +39,7 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 TESKey* TESKey::Construct() {
     SKD_FN(140270cb0);
     try {
-        ::sub_1402866c0(this);
+        ::TESObjectMISC_ctor(this);
         (*(void**)this) = TESKey_vftable;
         (*(void**)&static_cast<TESFullName&>(*this)) = TESKey_vftable_TESFullName;
         (*(void**)&static_cast<TESModelTextureSwap&>(*this)) = TESKey_vftable_TESModelTextureSwap;

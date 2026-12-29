@@ -15,7 +15,7 @@ struct Struct_1405ec390_list {
 static_assert(sizeof(Struct_1405ec390_list) == 0x18, "Struct_1405ec390_list layout");
 }
 extern "C" unsigned char sub_1403f0ab0(void* a);
-extern "C" void sub_1405ec640(DialogueItem* self);
+extern "C" void DialogueItem_dtor(DialogueItem* self);  // 1405ec640
 extern "C" void operator_delete_sized(void* p, unsigned long long size);  // 1415a743c
 extern "C" void sub_1403f0b00(LinkedNodeListEntry* a, void* b, Opaque_1403f0b00_cbArg* c);
 
@@ -25,7 +25,7 @@ extern "C" void sub_1405ec390(Struct_1405ec390_list* list /* src: GUESS (medium)
             // list->head: first node is freed before the link is reset
             DialogueItem* node = (DialogueItem*)(list->unk00);  // src: GUESS (medium)
             if (node) {
-                sub_1405ec640(node);
+                DialogueItem_dtor(node);
                 operator_delete_sized(node, 0x48);
             }
             // list->tail: detach and free the next node in the chain

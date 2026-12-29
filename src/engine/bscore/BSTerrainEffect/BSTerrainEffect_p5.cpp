@@ -22,7 +22,7 @@ extern "C" void BSTArrayBase_dtor_e0ca0();  // 140ce0ca0
 extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0
 extern "C" void BSTArrayHeapAllocator_dtor();  // 140ce0f30
 extern "C" void NiAVObject_AttachParent(NiAVObject* self, NiNode* newOwner);  // 140ee0ef0
-extern "C" char sub_14104ca70(NiAVObject* obj, unsigned char b, unsigned char force);
+extern "C" char bhkWorld_RemoveObjects(NiAVObject* obj, unsigned char b, unsigned char force);  // 14104ca70
 extern "C" void** BSTempEffect_dtor_a98e0(char* self);  // 1404a98e0
 namespace {
 // Releases a refcounted object; calls its vtable slot 1 when the count drops to zero.
@@ -47,7 +47,7 @@ void** BSTerrainEffect::ReleaseResources() {
         if (target) {
             NiAVObject_AttachParent(target, 0);
             if (this->physicsWorld) {
-                sub_14104ca70(this->model, 1, 0);
+                bhkWorld_RemoveObjects(this->model, 1, 0);
             }
         }
     }

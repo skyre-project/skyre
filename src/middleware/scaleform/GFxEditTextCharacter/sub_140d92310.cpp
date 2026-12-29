@@ -93,9 +93,9 @@ extern "C" {
 void GFxTextFormat_InitByDefaultValues(void* a2);
 void GFxTextParagraphFormat_InitByDefaultValues(void* a3);
 void GFxResourceBinding_GetResourceData(long long owner, void* out, long long key);
-void sub_140e005f0(void* a2, long long font, long long idx);
+void GFxTextFormat_SetFontName(void* a2, long long font, long long idx);
 void GFxTextFormat_SetEnabled(void* a2, bool flag);
-void sub_140e00740(void* a2, unsigned char flag);
+void GFxTextFormat_SetItalic(void* a2, unsigned char flag);
 void GFxTextFormat_SetImageDesc(void* a2, long long obj);
 void RefCountImpl_AddRef(long long p);
 void RefCountImpl_Release(long long p);
@@ -139,11 +139,11 @@ extern "C" long long sub_140d92310(GFxEditTextCharacter* textField /* src: GUESS
                     goto LABEL_21;
                 void* fontObj = v30[3];
                 long long fontHandle = (*(VFn0*)(*(char**)fontObj + 0x78))(fontObj);  // src: GUESS (low)
-                sub_140e005f0(effectRec, fontHandle, -1ll);
+                GFxTextFormat_SetFontName(effectRec, fontHandle, -1ll);
                 if (*(char*)&((Struct_GFxEditTextCharacter_unk110*)textField->unk110)->unk70 >= 0) {
                     Struct_140d92310_fontFlagsObj* fontFlagsObj = (Struct_140d92310_fontFlagsObj*)fontRes->unk18;  // src: GUESS (low)
                     GFxTextFormat_SetEnabled(effectRec, (fontFlagsObj->unk1C & 2) != 0);
-                    sub_140e00740(effectRec, *(unsigned char*)&((Struct_140d4fb80_unk18*)fontRes->unk18)->unk1C & 1);
+                    GFxTextFormat_SetItalic(effectRec, *(unsigned char*)&((Struct_140d4fb80_unk18*)fontRes->unk18)->unk1C & 1);
                     if ((((Struct_GFxEditTextCharacter_unk110*)textField->unk110)->unk71 & 1) == 0 &&
                         (*(unsigned*)&((Struct_140d4fb80_unk18*)fontRes->unk18)->unk1C & 0x40) == 0) {
                         int tag = 0x146;

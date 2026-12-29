@@ -621,7 +621,7 @@ extern "C" __declspec(thread) int boot_tls2a08;
 extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
 extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
 extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" bool sub_14018ff80(void* handle, void* out);
+extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_8ff80(void* handle, void* out);  // 14018ff80
 extern "C" volatile unsigned DAT_1432442a0;
 extern "C" volatile long DAT_1432442a4;
 extern "C" BGSSaveLoadGame* DAT_143223e18;
@@ -776,7 +776,7 @@ extern "C" bool sub_1407be890(SandBoxActorPackageData* data, Actor* actor, bool 
 extern "C" bool SandBoxActorPackageData_ShouldPickNewProcedure(SandBoxActorPackageData* data, TESObjectREFR* actor);  // 1407be8d0
 extern "C" void Actor_ClearLookAtTarget(Actor* actor);  // 1406a6c90
 extern "C" void SandBoxActorPackageData_PickProcedure(void* data, Actor* actor, TESPackage* pkg);  // 1407bdea0
-extern "C" void sub_1407319d0(AIProcess* self, void* actor, void* ref);
+extern "C" void AIProcess_ProcessEat_MiddleHigh(AIProcess* self, void* actor, void* ref);  // 1407319d0
 namespace {
 typedef void (*ReleaseFn)(char*);
 typedef void (*DtorFn)(char*, int);
@@ -1633,7 +1633,7 @@ void AIProcess::SetCommandingActor(unsigned* ownerHandle /* src: GUESS (high) */
     }
     Ref oldOwner;  // src: GUESS (medium)
     oldOwner.p = 0;
-    sub_14018ff80(&middleHighData->commandingActor, &oldOwner.p);
+    BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&middleHighData->commandingActor, &oldOwner.p);
     if (oldOwner.p) {
       MagicTargetEffectContainer* controller = (MagicTargetEffectContainer*)(((Struct_140726ce0_p*)oldOwner.p)->unkF8);  // src: GUESS (medium)
       if (controller)
@@ -1646,7 +1646,7 @@ void AIProcess::SetCommandingActor(unsigned* ownerHandle /* src: GUESS (high) */
     this->middleHigh->commandingActor = *ownerHandle;
     Ref newOwner;  // src: GUESS (medium)
     newOwner.p = 0;
-    sub_14018ff80(ownerHandle, &newOwner.p);
+    BSPointerHandleManagerInterface_GetSmartPointer_8ff80(ownerHandle, &newOwner.p);
     if (newOwner.p) {
       MagicTargetEffectContainer* controller = (MagicTargetEffectContainer*)(((Struct_140726ce0_p*)newOwner.p)->unkF8);  // src: GUESS (medium)
       if (controller)
@@ -2430,7 +2430,7 @@ void AIProcess::ProcessSandBox_MiddleHigh(Actor* actor) {
         unsigned hq = data->locationHandle;
         Actor* q = nullptr;
         BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&hq, &q);
-        ::sub_1407319d0(this, actor, q);
+        ::AIProcess_ProcessEat_MiddleHigh(this, actor, q);
         RefRelease((char*)q);
         done = true;
       } else if (s == 4 || s == 5) {

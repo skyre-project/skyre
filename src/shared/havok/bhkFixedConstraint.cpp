@@ -20,7 +20,7 @@ extern "C" void* sub_1410c3770(bhkGenericConstraint* self) throw(...);
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void SpinLock_Acquire(void);  // 141082bf0
 extern "C" void SpinLock_Release(void);  // 141082ca0
-extern "C" void sub_141091ca0(bhkSerializable* a, void* b, void* c);
+extern "C" void bhkConstraint_CopyMembers(bhkSerializable* a, void* b, void* c);  // 141091ca0
 extern "C" unsigned int DAT_14369a278;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
@@ -40,7 +40,7 @@ typedef uint64_t u64;
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" char vtbl_141a7dba8[];
 extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
-extern "C" void sub_141092320(bhkRefObject* a1, char* a2);
+extern "C" void bhkConstraint_GetCinfo(bhkRefObject* a1, char* a2);  // 141092320
 namespace {
 struct TagScope_1410b8930 {
     unsigned* slot;
@@ -70,7 +70,7 @@ struct TagScope_1410b8a30 {
 }
 extern "C" void operator_delete_sized(void* block, unsigned int size) throw(...);  // 1415a743c
 struct MemoryManager;
-extern "C" bhkRefObject* bhkRefObject_ctor(bhkRefObject* self /* src: GUESS (medium) */);
+extern "C" bhkRefObject* bhkRefObject_ctor(bhkRefObject* self /* src: GUESS (medium) */);  // 141082510
 // 141082510
 namespace {
 struct TagScope_1410b8430 {
@@ -120,7 +120,7 @@ void** bhkFixedConstraint::CreateRefObject(void* init /* src: GUESS (low) */) {
         obj = nullptr;
     }
     SpinLock_Acquire();
-    sub_141091ca0(this, obj, init);  // src: GUESS (low)
+    bhkConstraint_CopyMembers(this, obj, init);  // src: GUESS (low)
     SpinLock_Release();
     return (void**)obj;  // src: GUESS (low)
 }
@@ -148,7 +148,7 @@ bhkSerializable* bhkFixedConstraint::GetOrCreateSerializable(bool* wasNull /* sr
         *(void**)&this->serializable = cinfo;
         if (this->referencedObject) {
             char* base = cinfo ? (cinfo - 8) : nullptr;  // src: GUESS (low)
-            sub_141092320(this, base);
+            bhkConstraint_GetCinfo(this, base);
         }
     }
     return this->serializable;

@@ -8,7 +8,7 @@
 #include "global_names.h"  // global names
 extern "C" char DAT_1433d3750[];
 extern "C" unsigned int* BSScript_Stack_GetStackFrameVariable(void* tbl, void* self, unsigned int idx, unsigned int tag);  // 14149e860
-extern "C" unsigned int* sub_141490780(void* entry);
+extern "C" unsigned int* BSScript_Variable_AsObjectReference(void* entry);  // 141490780
 extern "C" unsigned long long BSScript_Object_GetHandle(void* obj);  // 14148e250
 
 extern "C" TESObjectREFR* sub_1409fdfd0(BSScript__StackFrame* self, unsigned int idx /* src: GUESS (medium) */, unsigned int tag /* src: GUESS (medium) */) {
@@ -24,13 +24,13 @@ extern "C" TESObjectREFR* sub_1409fdfd0(BSScript__StackFrame* self, unsigned int
         entryKind = isHighKind ? 0xb : 1;
     }
     if (entryKind == 1) {
-        long long* subObj = (long long*)sub_141490780(entry);  // src: GUESS (medium)
+        long long* subObj = (long long*)BSScript_Variable_AsObjectReference(entry);  // src: GUESS (medium)
         if (*subObj != 0) {
             SkyrimScript__HandlePolicy* policyService = (SkyrimScript__HandlePolicy*)(*(void**)BSScript_Object_pHandlePolicy);  // src: GUESS (medium)
             unsigned long long handle = BSScript_Object_GetHandle((void*)*subObj);  // retail 0x1409fe034: rcx = *sub  // src: GUESS (medium)
             char passesFilter = ((char (*)(void*, unsigned int, unsigned long long))((const BSScript__IObjectHandlePolicy_vtbl*)(*(void***)policyService))->HandleIsType)(*(void**)BSScript_Object_pHandlePolicy, 0x3d, handle);  // src: GUESS (low); class: RECORDED (receiver seen in the original game)
             if (passesFilter) {
-                subObj = (long long*)sub_141490780(entry);
+                subObj = (long long*)BSScript_Variable_AsObjectReference(entry);
                 if (*subObj != 0) {
                     handle = BSScript_Object_GetHandle((void*)*subObj);  // retail 0x1409fe06e: rcx = *sub
                     char isValid = ((BSScript__IObjectHandlePolicy*)(*(void**)BSScript_Object_pHandlePolicy))->IsHandleLoaded(handle);  // src: GUESS (low)

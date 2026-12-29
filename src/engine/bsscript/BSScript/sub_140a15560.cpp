@@ -4,7 +4,7 @@
 #include "types/BGSRefAlias.h"
 #include "types/BSScript__Object.h"
 #include "global_names.h"  // global names
-extern "C" unsigned int* sub_141490780(void* value /* src: GUESS (low) */);
+extern "C" unsigned int* BSScript_Variable_AsObjectReference(void* value /* src: GUESS (low) */);  // 141490780
 extern "C" SkyrimScript__HandlePolicy* DAT_1433d3750;
 
 extern "C" BGSRefAlias* sub_140a15560(int* value /* src: GUESS (low) */) {
@@ -16,12 +16,12 @@ extern "C" BGSRefAlias* sub_140a15560(int* value /* src: GUESS (low) */) {
         if (wide) kind = 0xB;
     }
     if (kind != 1) return nullptr;  // only the object tag carries a handle
-    BSScript__Object* obj = (BSScript__Object*)(*(void**)sub_141490780(value));  // src: GUESS (medium) object held by value
+    BSScript__Object* obj = (BSScript__Object*)(*(void**)BSScript_Variable_AsObjectReference(value));  // src: GUESS (medium) object held by value
     if (!obj) return nullptr;
     char* vt = *(char**)BSScript_Object_pHandlePolicy;  // src: GUESS (medium) vtable of the global
     void* handle = obj->GetHandle();  // src: GUESS (high) BSScript::Object::GetHandle
     if (!((bool (*)(void*, int, void*))((const SkyrimScript__HandlePolicy_vtbl*)vt)->HandleIsType)(BSScript_Object_pHandlePolicy, 0x8b, handle)) return nullptr;
-    BSScript__Object* obj2 = (BSScript__Object*)(*(void**)sub_141490780(value));  // src: GUESS (medium) second fetch of same object
+    BSScript__Object* obj2 = (BSScript__Object*)(*(void**)BSScript_Variable_AsObjectReference(value));  // src: GUESS (medium) second fetch of same object
     if (!obj2) return nullptr;
     void* handle2 = obj2->GetHandle();  // src: GUESS (high) BSScript::Object::GetHandle
     if (!((BSScript__IObjectHandlePolicy*)BSScript_Object_pHandlePolicy)->IsHandleLoaded((uint64_t)handle2)) return nullptr;

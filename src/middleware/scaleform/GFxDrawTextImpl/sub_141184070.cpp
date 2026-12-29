@@ -21,7 +21,7 @@ extern "C" unsigned int* GFxTextFormat_Merge(long long param_1, unsigned int* pa
 extern "C" void GFxStyledText_SetDefaultTextFormat_45180(char* self, void* src);  // 140e45180
 extern "C" void sub_140d4fb80(int* self);
 extern "C" void GFxTextFormat_SetEnabled(char* self, unsigned char v);  // 140e00240
-extern "C" void sub_140e00740(char* self, unsigned char v);
+extern "C" void GFxTextFormat_SetItalic(char* self, unsigned char v);  // 140e00740
 namespace {
 struct TextFmt_141184070 {
     int f0;
@@ -77,16 +77,16 @@ extern "C" void sub_141184070(GFxDrawTextImpl* self, int mode /* src: GUESS (med
     // mode bits: bit 0 -> first style flag, bit 1 -> second style flag
     if (mode == 0) {
         GFxTextFormat_SetEnabled((char*)&styleFmt, 0);
-        sub_140e00740((char*)&styleFmt, 0);
+        GFxTextFormat_SetItalic((char*)&styleFmt, 0);
     } else if (mode == 1) {
         GFxTextFormat_SetEnabled((char*)&styleFmt, 1);
-        sub_140e00740((char*)&styleFmt, 0);
+        GFxTextFormat_SetItalic((char*)&styleFmt, 0);
     } else if (mode == 2) {
         GFxTextFormat_SetEnabled((char*)&styleFmt, 0);
-        sub_140e00740((char*)&styleFmt, 1);
+        GFxTextFormat_SetItalic((char*)&styleFmt, 1);
     } else if (mode == 3) {
         GFxTextFormat_SetEnabled((char*)&styleFmt, 1);
-        sub_140e00740((char*)&styleFmt, 1);
+        GFxTextFormat_SetItalic((char*)&styleFmt, 1);
     }
 
     GFxTextDocView_SetTextFormat((char*)((self->unk18)), (char*)&styleFmt, key, adj);

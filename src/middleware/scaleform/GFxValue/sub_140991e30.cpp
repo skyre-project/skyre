@@ -16,7 +16,7 @@ extern "C" void* GFxValue_ctor_75550(char* self);  // 140575550
 extern "C" unsigned GFxValue_Release(char* a1);  // 140575960
 extern "C" void GFxValue_ObjectInterface_ObjectAddRef(void* /*unused*/, char* tag, int* obj);  // 140cf6830
 extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, char* t, int* p);  // 140cf6890
-extern "C" bool sub_140cf97b0(char* self);
+extern "C" bool BSInputManager_QUsingGamepad(char* self);  // 140cf97b0
 extern "C" bool ControlMap_GetButtonNameFromUserEvent(char* self, char** key, unsigned int mode, char** out);  // 140cefd90
 extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140eb0f90
 extern "C" void BSFixedString_Release(char** str);  // 140eb1100
@@ -115,7 +115,7 @@ extern "C" void sub_140991e30(Struct_140991e30_a1* a1) {
     GString out;
     GFxValue val;
 
-    if (sub_140cf97b0(g_Main_ctor_ptr)) {
+    if (BSInputManager_QUsingGamepad(g_Main_ctor_ptr)) {
         ControlMap_GetButtonNameFromUserEvent(ControlMap_pInstance, &key.p, 2, &out.p);
     } else if (!ControlMap_GetButtonNameFromUserEvent(ControlMap_pInstance, &key.p, 0, &out.p)) {
         ControlMap_GetButtonNameFromUserEvent(ControlMap_pInstance, &key.p, 1, &out.p);

@@ -5,7 +5,7 @@
 #include "global_names.h"  // global names
 extern "C" int BSCRC32_GenerateCRC_e2240(unsigned* out, const char* s, int mode);  // 140ce2240
 extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void* sub_1407a6e20(void);
+extern "C" void* BSTSingletonImplicit_QInstance_a6e20(void);  // 1407a6e20
 extern "C" void BSTScatterTable_Insert_a6be0(Struct_1407a6be0* p, void* idx, void* fac, void* out);
 extern "C" void sub_1417b79a0(void);
 
@@ -33,7 +33,7 @@ extern "C" __int64 sub_1400f58e0(__int64 unusedArg /* src: GUESS (low) */) {
         char inserted;
         DAT_1433511d0 = (void*)DAT_141aca198;
         void** factory = (void**)&DAT_1433511d0;
-        Struct_1407a6be0* factoryTable = (Struct_1407a6be0*)((char*)sub_1407a6e20() + 8);  // src: GUESS (confidence: low) (read off the code: v2 -> Struct_1407a6be0)
+        Struct_1407a6be0* factoryTable = (Struct_1407a6be0*)((char*)BSTSingletonImplicit_QInstance_a6e20() + 8);  // src: GUESS (confidence: low) (read off the code: v2 -> Struct_1407a6be0)
         BSTScatterTable_Insert_a6be0(factoryTable, &v5, &factory, &inserted);
     }
     return crt_atexit(sub_1417b79a0);

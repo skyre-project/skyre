@@ -86,7 +86,7 @@ extern "C" void sub_1407b4d10(void* p);
 extern "C" char* sub_1407b1790(char* self, char* other);
 extern "C" float* NiQuaternion_UnitInverse(float* out, const float* in);  // 140ef8d30
 extern "C" bool NiMatrix3_ToEulerAnglesZXY(float* m, float* a, float* b, float* c);  // 140edf800
-extern "C" bool sub_140285a30(char* self);
+extern "C" bool Actor_IsOnHorse(char* self);  // 140285a30
 extern "C" void Actor_AdjustLookPitch(char* a1, float v);  // 140693050
 extern "C" void Actor_ModHeading(char* a, float f);  // 140674210
 extern "C" bool sub_1407b5200(void* a1, void* a2);
@@ -94,9 +94,9 @@ extern "C" UserEvents* DAT_1432048d0;  // class: UserEvents (qw1: typed_globals.
 struct Actor;
 struct ActorState;
 struct MagicCaster;
-extern "C" MagicCaster* Actor_GetMagicCasterAt(Actor* a, int b);
-extern "C" bool ActorState_DoGetMoveModeBits(ActorState* a, void* b);
-extern "C" bool MagicItem_CanCastUnderwater(MagicItem* self);
+extern "C" MagicCaster* Actor_GetMagicCasterAt(Actor* a, int b);  // 1406d4d20
+extern "C" bool ActorState_DoGetMoveModeBits(ActorState* a, void* b);  // 1406e1530
+extern "C" bool MagicItem_CanCastUnderwater(MagicItem* self);  // 1401502e0
 namespace {
 // Struct_1407b4d10_built: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407b4d10_built {
@@ -150,8 +150,8 @@ struct Struct_1407b4d10_out {
 };
 static_assert(sizeof(Struct_1407b4d10_out) == 0xB8, "Struct_1407b4d10_out layout");
 }
-extern "C" SixaxisEvent* AttackBlockHandler_ctor(char* out, int ctorArg2 /* src: GUESS (low) */, int ctorArg3 /* src: GUESS (low) */, int ctorArg4 /* src: GUESS (low) */);
-extern "C" char* BSFixedString_MoveAssign(void* dst /* src: GUESS (low) */, void* src /* src: GUESS (low) */);
+extern "C" SixaxisEvent* AttackBlockHandler_ctor(char* out, int ctorArg2 /* src: GUESS (low) */, int ctorArg3 /* src: GUESS (low) */, int ctorArg4 /* src: GUESS (low) */);  // 1407b1380
+extern "C" char* BSFixedString_MoveAssign(void* dst /* src: GUESS (low) */, void* src /* src: GUESS (low) */);  // 140eb1250
 
 // sub_1407b1bc0  name: LookHandler::~LookHandler  // src: COMMONLIB (vtable slot 0x0: ~LookHandler() override)
 // PlayerInputHandler ctor (base InputEvent at +0x18, member at +0x30), optional deleting dtor with size 0xb8
@@ -302,7 +302,7 @@ run:
         y *= cap;
     }
 
-    if (!sub_140285a30(g_pPlayer))
+    if (!Actor_IsOnHorse(g_pPlayer))
         Actor_AdjustLookPitch(g_pPlayer, x);
     Actor_ModHeading(g_pPlayer, y);
     data->hasUserInput = 1;

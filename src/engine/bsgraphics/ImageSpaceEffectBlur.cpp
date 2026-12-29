@@ -90,7 +90,7 @@ struct Shared {
 };
 }
 extern "C" void ImageSpaceShaderParam_SetPixelConstant_2b1b0(ImageSpaceShaderParam* constBuffer /* src: GUESS (low) */, int index, const void* src, int nbytes);  // 14152b1b0
-extern "C" void sub_141555030(void* texture /* src: GUESS (low) */, int* w, int* h);
+extern "C" void ImageSpaceTexture_GetDimensions(void* texture /* src: GUESS (low) */, int* w, int* h);  // 141555030
 extern "C" char DAT_1420d7558[];
 extern "C" char DAT_143698f20[];
 extern "C" char DAT_143699010[];
@@ -226,7 +226,7 @@ char ImageSpaceEffectBlur::UpdateParams() {
     // retail passes the addresses of two 8-byte stack slots; only the low dword is written/read
     int wSlot[2];  // src: GUESS (medium)
     int hSlot[2];  // src: GUESS (medium)
-    sub_141555030(((Struct_1415836d0_data*)this->effectTextures.data)->unk10, wSlot, hSlot);
+    ImageSpaceTexture_GetDimensions(((Struct_1415836d0_data*)this->effectTextures.data)->unk10, wSlot, hSlot);
 
     int level = this->radius;  // src: GUESS (medium)
     int rowB = level > 7 ? 7 : level;  // src: GUESS (medium)

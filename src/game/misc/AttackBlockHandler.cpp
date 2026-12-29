@@ -107,7 +107,7 @@ struct ButtonEventLocal {
 };
 
 }
-extern "C" bool sub_140285a30(Actor* self);
+extern "C" bool Actor_IsOnHorse(Actor* self);  // 140285a30
 extern "C" char Actor_IsBlocking(Actor* self);  // 1406aef60
 extern "C" void* Actor_GetCurrentShield(void* self);  // 1406ca230
 extern "C" bool sub_1406cb9f0(char* a);
@@ -372,7 +372,7 @@ __forceinline bool IsTwoHanded(int type) { return (unsigned)(type - kTwoHandSwor
 
 __forceinline int LeftType() { return (int16_t)BGSEquipType_GetEquipTypeID((char*)AIProcess_GetEquippedLeftHand((char*)g_pPlayer->currentProcess)); }
 __forceinline int RightType() { return (int16_t)BGSEquipType_GetEquipTypeID((char*)AIProcess_GetEquippedRightHand((char*)g_pPlayer->currentProcess)); }
-__forceinline bool IsMounted() { return sub_140285a30(g_pPlayer); }
+__forceinline bool IsMounted() { return Actor_IsOnHorse(g_pPlayer); }
 __forceinline bool IsShooting() { return sub_1406cb9f0((char*)g_pPlayer); }
 __forceinline void Send(Action action) { PlayerControls_DoAction(PlayerControls_pInstance, action, 2); }
 

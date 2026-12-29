@@ -69,7 +69,7 @@ extern "C" long long GFxCharacter_GetPerspective3D(char* a1, char a2);  // 140d3
 extern "C" long long GFxCharacter_GetView3D(char* a1, char a2);  // 140d35730
 extern "C" void GFxCharacter_GetWorldMatrix3D(void* a1, void* a2);  // 140d35810
 extern "C" void GFxCharacter_GetWorldMatrix_35960(char* self, unsigned* out);  // 140d35960
-extern "C" bool sub_140d35f00(char* self, char a2);
+extern "C" bool GFxASCharacter_IsUsedAsMask(char* self, char a2);  // 140d35f00
 extern "C" long long GFx_SpriteGetTarget(GASFnCall* self);  // 140d606c0
 extern "C" void GScreenToWorld_GetWorldPoint(void* a1, float* a2);  // 140def570
 
@@ -126,7 +126,7 @@ extern "C" void sub_140d57860(GASFnCall* a1) {
         }
 
         Struct_140d57860_root* root = (Struct_140d57860_root*)(*(char*(__fastcall**)(char*))(*(uint64_t*)v3 + 0xA8))((char*)v3);
-        if (sub_140d35f00((char*)v3, 1) && root) {
+        if (GFxASCharacter_IsUsedAsMask((char*)v3, 1) && root) {
             float ny = (pt[1] - root->unkBC * 20.0f) / (root->unkD4 - root->unkCC);
             float dx = root->unkD0 - root->unkC8;
             float nx = ((pt[0] - root->unkB8 * 20.0f) / dx - 0.5f) * 2.0f;
@@ -215,7 +215,7 @@ extern "C" void sub_140d57860(GASFnCall* a1) {
             (*(void(__fastcall**)(char*, RectF*, float*))(*(uint64_t*)target + 0x68))(target, &bounds2, mat2d);
             if (bounds2.x2 != bounds2.x1 || bounds2.y2 != bounds2.y1) {
                 RectF r1;
-                if (sub_140d35f00((char*)v3, 1)) {
+                if (GFxASCharacter_IsUsedAsMask((char*)v3, 1)) {
                     float m3d[16];
                     NiMatrix4_SetIdentity((char*)m3d);
                     GFxCharacter_GetWorldMatrix3D(v3, m3d);
@@ -234,7 +234,7 @@ extern "C" void sub_140d57860(GASFnCall* a1) {
                 float r1_x1 = r1.x1;
 
                 RectF r2;
-                if (sub_140d35f00(target, 1)) {
+                if (GFxASCharacter_IsUsedAsMask(target, 1)) {
                     float m3d[16];
                     NiMatrix4_SetIdentity((char*)m3d);
                     GFxCharacter_GetWorldMatrix3D(target, m3d);

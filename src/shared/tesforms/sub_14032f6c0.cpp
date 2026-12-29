@@ -29,7 +29,7 @@ extern "C" char* DAT_143230778;
 
 extern "C" char* VATS_GetFirstQueuedCommand(char* a1);  // 140806d70
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle, char** out);  // 14017ebe0
-extern "C" float sub_140866600(char* a, char* b, char flag, char* c);
+extern "C" float CombatUtilities_GetDistanceBetweenFacingActors(char* a, char* b, char flag, char* c);  // 140866600
 extern "C" bool Actor_GetIsDualCasting(char* a1);  // 1406d6b30
 extern "C" MagicCaster* Actor_GetMagicCasterAt(char* a1, int a2);  // 1406d4d20
 extern "C" char* EffectSetting_GetProjectile(unsigned long long a1, bool a2);  // 14014b6a0
@@ -97,7 +97,7 @@ extern "C" unsigned int sub_14032f6c0(TESObjectREFR* self /* src: GUESS (low) */
             break;
 
         case 4:
-            *result = sub_140866600(g_pPlayer, (char*)refOut, 0, nullptr);
+            *result = CombatUtilities_GetDistanceBetweenFacingActors(g_pPlayer, (char*)refOut, 0, nullptr);
             handled = true;
             break;
 

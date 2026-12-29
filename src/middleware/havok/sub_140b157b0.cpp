@@ -51,8 +51,8 @@ extern "C" void hkRotation_set(float* out, const float* quat);  // 140aa3f40
 extern "C" void hkRotation_renormalize(void* p);  // 140aa4160
 extern "C" void hkQuaternion_set(unsigned* param_1, float* param_2);  // 140aa4730
 extern "C" void hkpShapePhantom_SetTransform(char* a1, float* a2);  // 140b65e30
-extern "C" char* sub_140acae70(void* a1);
-extern "C" __m128* sub_140acaea0(void* a1);
+extern "C" char* hkbContext_getWorld(void* a1);  // 140acae70
+extern "C" __m128* hkbContext_getWorldUpWS(void* a1);  // 140acaea0
 extern "C" void hkpWorld_getClosestPoints(void* a1, void* a2, void* a3, void* a4);  // 140b5a190
 extern "C" float acosf_a98fa(float x);  // 1415a98fa
 
@@ -122,10 +122,10 @@ extern "C" void sub_140b157b0(hkbProxyModifier* a1, Opaque_140b157b0_a2* a2, Str
         collector.size = 0;
         collector.capacityAndFlags = 0x80000008;
 
-        hkpWorld* w1 = (hkpWorld*)sub_140acae70(a2);
+        hkpWorld* w1 = (hkpWorld*)hkbContext_getWorld(a2);
         Struct_140b157b0_body2* body2 = (Struct_140b157b0_body2*)a1->phantom;
         void* env = w1->collisionInput;
-        char* w2 = sub_140acae70(a2);
+        char* w2 = hkbContext_getWorld(a2);
         hkpWorld_getClosestPoints(w2, &body2->unk20, env, &collector);
 
         int count = collector.size;
@@ -142,7 +142,7 @@ extern "C" void sub_140b157b0(hkbProxyModifier* a1, Opaque_140b157b0_a2* a2, Str
 
                 while (true) {
                     CdPoint* pts = collector.data;
-                    __m128* upPtr = sub_140acaea0(a2);
+                    __m128* upPtr = hkbContext_getWorldUpWS(a2);
                     __m128 prod = _mm_mul_ps(*upPtr, *(__m128*)&((Struct_140b157b0_pts*)((char*)pts + offset))->unk10[0]);
                     __m128 y = _mm_shuffle_ps(prod, prod, 0x55);
                     __m128 xy = _mm_add_ss(y, prod);

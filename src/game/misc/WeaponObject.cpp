@@ -33,7 +33,7 @@ struct TagScope {
 extern "C" char vtbl_141a82a78[];
 struct NiAVObject;
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
-extern "C" char sub_14104ca70(NiAVObject* self, unsigned char b, unsigned char force);
+extern "C" char bhkWorld_RemoveObjects(NiAVObject* self, unsigned char b, unsigned char force);  // 14104ca70
 extern "C" void bhkBlendCollisionObject_dtor_8cdb0(void* a);  // 14108cdb0
 namespace {
 struct TagScope_14107fb20 {
@@ -71,16 +71,16 @@ struct WeaponObject_141080ce0 : Base {
         // Temporarily set the TLS tag while the held object is released.
         *slot = 0x45;
         if (unk10)
-            sub_14104ca70((NiAVObject*)unk10, 1, 1);
+            bhkWorld_RemoveObjects((NiAVObject*)unk10, 1, 1);
         *slot = old;
     }
 };
 static_assert(__builtin_offsetof(WeaponObject_141080ce0, unk10) == 0x10, "WeaponObject_141080ce0 layout");
 }
 struct NiUpdateData;
-extern "C" void* BSFixedString_ctor_b0f90(void* out, const char* str);
-extern "C" void BSFixedString_Release(void* str);
-extern "C" void NiAVObject_Update(NiAVObject* self, NiUpdateData* arg);
+extern "C" void* BSFixedString_ctor_b0f90(void* out, const char* str);  // 140eb0f90
+extern "C" void BSFixedString_Release(void* str);  // 140eb1100
+extern "C" void NiAVObject_Update(NiAVObject* self, NiUpdateData* arg);  // 140ee0930
 namespace {
 struct TmpStr {
   char* p;
@@ -100,12 +100,12 @@ extern "C" char DAT_143337678[];
 extern "C" char* DAT_1433377e0;
 extern "C" int DAT_1433377e8;
 extern "C" __declspec(thread) int boot_tls2a08;
-extern "C" NiNode* BSUtilities_GetObjectByName(void* obj, void* key, bool fallback);
-extern "C" void WeaponObject_Constrain(unsigned char a1, int a2, void* a3, void* a4, char a5);
-extern "C" int crt_atexit(void (*func)(void));
-extern "C" void crt_Init_thread_footer(void* guard);
-extern "C" void crt_Init_thread_header(void* guard);
-extern "C" void BSFixedString_Release_On_b4ec0();
+extern "C" NiNode* BSUtilities_GetObjectByName(void* obj, void* key, bool fallback);  // 140fddac0
+extern "C" void WeaponObject_Constrain(unsigned char a1, int a2, void* a3, void* a4, char a5);  // 1410800b0
+extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
+extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
+extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
+extern "C" void BSFixedString_Release_On_b4ec0();  // 1417b4ec0
 // 1417b4ec0
 namespace {
 struct InitGuard {
@@ -189,12 +189,12 @@ template <class T> __forceinline T* DynamicCast(const RuntimeType* wanted, T* ob
     return nullptr;
 }
 }
-extern "C" CollisionObject* NiNode_FindCollisionObject(SceneNode* node);
-extern "C" RigidBody* bhkCollisionObject_func(CollisionObject* object);
+extern "C" CollisionObject* NiNode_FindCollisionObject(SceneNode* node);  // 141052030
+extern "C" RigidBody* bhkCollisionObject_func(CollisionObject* object);  // 1402fa190
 extern "C" const RuntimeType DAT_143337690;
-extern "C" void GetTransformRecursive(void* node, void* above, void* transform);
-extern "C" float* NiTransform_times(void* a, void* result, void* b);
-extern "C" void NiQuaternion_FromRotation(void* quaternion, const void* rotation);
+extern "C" void GetTransformRecursive(void* node, void* above, void* transform);  // 141080c30
+extern "C" float* NiTransform_times(void* a, void* result, void* b);  // 1403059a0
+extern "C" void NiQuaternion_FromRotation(void* quaternion, const void* rotation);  // 140ef9250
 
 // sub_14107fa10  name: WeaponObject::CreateClone  // src: LE_MAP (by vtable slot, confidence: high: slot 0x17 of NiObject; 214 of 214 other sourced functions in this slot have the name)
 // sub_14107fa10: TLS-tagged allocate+construct WeaponObject (0x48 bytes), then sub_14108ca00(a1, obj, a2); returns obj.
@@ -234,7 +234,7 @@ void WeaponObject::Destruct() {
         TagScope_14107fb20 scope(0x45);
         NiNode* child = (NiNode*)this->sceneObject;  // src: GUESS (medium)
         if (child) {
-            sub_14104ca70(child, 1, 1);
+            bhkWorld_RemoveObjects(child, 1, 1);
         }
     }
     bhkBlendCollisionObject_dtor_8cdb0(this);

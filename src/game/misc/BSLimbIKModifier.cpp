@@ -172,7 +172,7 @@ extern "C" void* hkbGeneratorOutputUtils_getPoseLocalSpace(long long* out, void*
 extern "C" __m128* hkaPose_calculateBoneModelSpace(void* pose, int bone);  // 140aa0650
 extern "C" void hkVector4_setTransformedPos_a7390(__m128* o, const void* xf, const __m128* v);  // 140aa7390
 extern "C" void hkQuaternion_RotatePointAboutAxis(__m128* o, const void* xf, const __m128* v);  // 140aa7430
-extern "C" __m128* sub_140acaea0(void* ctx);
+extern "C" __m128* hkbContext_getWorldUpWS(void* ctx);  // 140acaea0
 extern "C" float BSLimbIKModifier_ComputeClampedWeight(float a, float b);  // 140bbea80
 extern "C" bool* hkaSkeletonUtils_getBoneChain(bool* ok, void* skel, short from, short to, void* out);  // 140bf2560
 extern "C" void hkQuaternion_setAxisAngle(__m128* out, const __m128* axis, float angle);  // 140aa46d0
@@ -316,7 +316,7 @@ struct Struct_140bb9aa0_self {
 };
 static_assert(sizeof(Struct_140bb9aa0_self) == 0x78, "Struct_140bb9aa0_self layout");
 }
-extern "C" hkbNode* hkbNode_ctor(hkbNode* self, const hkbNode* src);
+extern "C" hkbNode* hkbNode_ctor(hkbNode* self, const hkbNode* src);  // 140adbd30
 extern "C" char DAT_1419de6c8[];
 // BSLimbIKModifier ctor: init hkbNode base fields, sub-object at +0x38, then BSLimbIKModifier fields/vtable.
 namespace {
@@ -349,7 +349,7 @@ struct Struct_140bb8750_self {
 };
 static_assert(sizeof(Struct_140bb8750_self) == 0x78, "Struct_140bb8750_self layout");
 }
-extern "C" char* hkStringPtr_ctor_a76c0(void* subObject /* src: GUESS (low) */);
+extern "C" char* hkStringPtr_ctor_a76c0(void* subObject /* src: GUESS (low) */);  // 140aa76c0
 
 // sub_140bb87f0  name: BSLimbIKModifier::BSLimbIKModifier  // src: LE_MAP (??0BSLimbIKModifier@@QAE@VhkFinishLoadedObjectFlag@@@Z, matched within its source file (tools: small pool), confidence: medium: score 12.4, gap 6.7)
 // sub_140bb87f0: BSLimbIKModifier ctor (hkbNode base init, fields, final vtable); returns this.
@@ -465,7 +465,7 @@ void BSLimbIKModifier::modify_140bb8930(hkbContext* ctx /* src: FO4_PDB */ /* sr
                 a2w.data[o] = SetXYZ(a1w.data[o], a2w.data[o]);
                 a2w.data[o].m128_f32[2] = h + a2w.data[o].m128_f32[2];
                 a3w.data[o] = SetXYZ(a2w.data[o], a3w.data[o]);
-                __m128* vel = sub_140acaea0(ctx);
+                __m128* vel = hkbContext_getWorldUpWS(ctx);
                 a3w.data[o] = _mm_sub_ps(a3w.data[o], _mm_mul_ps(*vel, vsv));
                 bmax = _mm_max_ps(bmax, a2w.data[o]);
                 bmin = _mm_min_ps(bmin, a3w.data[o]);

@@ -105,7 +105,7 @@ struct Arg {
 extern "C" char DAT_141829988[];
 extern "C" BGSSaveLoadGame* DAT_143223e18;  // class: BGSSaveLoadGame (te: EVID1: alloc 0x348 + ctor 0x140615280 stored here; COMMONLIB BGSSaveLoadGame::GetSingleton, sizeof 0x348)
 extern "C" void AnimationStreamSaveGame_dtor(void** a);  // 1407d95c0
-extern "C" void sub_140553030(char* self, void* ref, bool flag);
+extern "C" void IAnimationGraphManagerHolder_SaveAnimationGraphManager(char* self, void* ref, bool flag);  // 140553030
 namespace {
 struct Guard {
     void* v[2];
@@ -296,7 +296,7 @@ void SummonPlacementEffect::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (high)
         uint32_t startPos = buf->bufferPosition;  // src: GUESS (medium)
         bool flag = ((pSaveLoadGame->globalFlags) >> 2) & 1;  // src: GUESS (low)
         // 0x48 is the SimpleAnimationGraphManagerHolder sub-object inside the effect.
-        ::sub_140553030((char*)&(*(void**)&static_cast<SimpleAnimationGraphManagerHolder&>(*this)), guard.v, flag);
+        ::IAnimationGraphManagerHolder_SaveAnimationGraphManager((char*)&(*(void**)&static_cast<SimpleAnimationGraphManagerHolder&>(*this)), guard.v, flag);
         uint32_t written = buf->bufferPosition - startPos;  // src: GUESS (medium)
         buf->WriteVariableSizedInt(written, sizeOffset);
     }

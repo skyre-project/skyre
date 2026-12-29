@@ -619,7 +619,7 @@ inline void releaseReq(Request* p) {
 extern "C" char DAT_1417f6430[];
 extern "C" TESFile* TESDataHandler_GetListFile(char* self, const char* name);  // 1401bd730
 extern "C" unsigned int TESFile_SetChecked(char* a, char* b);  // 1401ce4e0
-extern "C" BSGameDataSystemUtility* sub_1415999d0(void);
+extern "C" BSGameDataSystemUtility* BSGameDataSystemUtility_QInstance(void);  // 1415999d0
 extern "C" void TESFile_AddToDataHandler(TESFile* self);  // 1401cc730
 extern "C" void sub_1411f3a00(Struct_1411f2e50* p);
 extern "C" bool ReturnTrue_66a40();  // 140a66a40
@@ -847,7 +847,7 @@ struct EventSource;
 extern "C" void BSThread_Close(void* a1);  // 140ce4190
 extern "C" void* sub_140967680(void* a1);
 extern "C" void BSTEventSource_RemoveEventSink_b5f10(EventSource* self, void* sink);  // 1401b5f10
-extern "C" void sub_1406309a0(void* self, void* a2);
+extern "C" void BSTEventSource_UnregisterSink_309a0(void* self, void* a2);  // 1406309a0
 extern "C" void BSThread_dtor_e3fe0(char* self) noexcept;  // 140ce3fe0
 extern "C" void sub_14062bb20(void** a1);
 extern "C" void BSTScatterTable_BSFixedString_BSFixedString_dtor(char* self);  // 14062c000
@@ -970,7 +970,7 @@ struct BGSSaveLoadManager_14062dd90 {
         char* sys = (char*)BSWin32SystemUtility_func();
         BSTEventSource_RemoveEventSink_b5f10((EventSource*)&((BSWin32SystemUtility*)sys)->sinks.data, &s2);
         char* sd = (char*)BSWin32SaveDataSystemUtility::GetSingleton();
-        sub_1406309a0((char*)&((BSWin32SaveDataSystemUtility*)sd)->sinks.data, this);
+        BSTEventSource_UnregisterSink_309a0((char*)&((BSWin32SaveDataSystemUtility*)sd)->sinks.data, this);
         BGSSaveLoadManager_ClearSaveEntries((BGSSaveLoadManager*)this, (clib::BSTArray<void>*)&m100);
         char* p = m2B8;
         if (p) {
@@ -1889,7 +1889,7 @@ void* BGSSaveLoadManager::LoadSaveFiles() {
             if (!existing) {
                 pathStr = 0;
                 pathLen = 0;
-                BSGameDataSystemUtility* dataBuf = sub_1415999d0();  // src: GUESS (low) (buffer owner)
+                BSGameDataSystemUtility* dataBuf = BSGameDataSystemUtility_QInstance();  // src: GUESS (low) (buffer owner)
                 BSString_Format_c9390(pathRec, str_SData, (char*)&dataBuf->modsStagingDirectory);
                 if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
                     MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));

@@ -3,7 +3,7 @@
 #include "types/BSScript__IObjectHandlePolicy.h"
 #include "types/BSScript__Object.h"
 #include "global_names.h"  // global names
-extern "C" unsigned int* sub_141490780(void* p);
+extern "C" unsigned int* BSScript_Variable_AsObjectReference(void* p);  // 141490780
 extern "C" void* DAT_1433d3750;
 
 // the type word of a script value: a raw type below 0x10, else a class pointer (low bit set: an array of that class)
@@ -27,9 +27,9 @@ extern "C" long long sub_140a2efd0(int* handle /* src: GUESS (low) */) {
     BSScript__IObjectHandlePolicy*& policy = *(BSScript__IObjectHandlePolicy**)&BSScript_Object_pHandlePolicy;
     long long result = 0;
     if (((ScriptTypeInfo*)handle)->GetRawType() == 1) {
-        BSScript__Object* object = *(BSScript__Object**)sub_141490780(handle);  // src: GUESS (medium)
+        BSScript__Object* object = *(BSScript__Object**)BSScript_Variable_AsObjectReference(handle);  // src: GUESS (medium)
         if (object && policy->HandleIsType(0x1e, (uint64_t)object->GetHandle())) {
-            BSScript__Object* held = *(BSScript__Object**)sub_141490780(handle);  // src: GUESS (medium)
+            BSScript__Object* held = *(BSScript__Object**)BSScript_Variable_AsObjectReference(handle);  // src: GUESS (medium)
             if (held) {
                 uint64_t handle = (uint64_t)held->GetHandle();
                 if (policy->IsHandleLoaded(handle))

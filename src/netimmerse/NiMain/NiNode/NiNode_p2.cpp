@@ -191,7 +191,7 @@ struct RelPtr {
 }
 extern "C" void NiAVObject_ctor(void*);  // 140ee10b0
 extern "C" void NiAVObject_dtor_e0890(void*);  // 140ee0890
-extern "C" void* sub_140ee3470(unsigned);
+extern "C" void* NiTNewInterface_NiPointer_NiAVObject_Allocate(unsigned);  // 140ee3470
 extern "C" void NiTObjectArray_NiPointer_NiAVObject_delete(void*, unsigned);  // 140ee32a0
 extern "C" char vtbl_141a46540[];
 extern "C" char vtbl_141a46520[];
@@ -208,7 +208,7 @@ struct Arr {
         f14 = 0x10000;
         num = 0;
         void* p = 0;
-        if (n != 0) p = sub_140ee3470(n);
+        if (n != 0) p = NiTNewInterface_NiPointer_NiAVObject_Allocate(n);
         data = p;
         vt = vtbl_141a46530;
     }

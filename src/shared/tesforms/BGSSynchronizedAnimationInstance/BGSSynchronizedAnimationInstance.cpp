@@ -103,7 +103,7 @@ extern "C" void BSReadWriteLock_LockForWrite(volatile unsigned long* lock);  // 
 extern "C" void BSReadWriteLock_UnlockForWrite(char* lock);  // 140ce3520
 extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140eb0f90
 extern "C" void* bhkWorldObject_GetCollidable(bhkRefObject* self);  // 141047b20
-extern "C" void sub_141047ba0(void* self);
+extern "C" void bhkWorldObject_UpdateCFilter(void* self);  // 141047ba0
 extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
 extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
 extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
@@ -518,7 +518,7 @@ __forceinline void SimulateAgain(Actor* actor) {
     }
     if (HavokCollidableRecord* const collidable = (HavokCollidableRecord*)bhkWorldObject_GetCollidable(body))
         collidable->collisionFilterInfo = filter;
-    sub_141047ba0(body);
+    bhkWorldObject_UpdateCFilter(body);
 }
 
 }  // namespace paired_animation

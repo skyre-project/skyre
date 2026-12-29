@@ -2,10 +2,10 @@
 // sub_1404b8c30: conditionally invokes sub_14104ca70(a2, 1, 0) if *(void**)(a1 + 8) is non-null.
 #include "types/_A0xfb1f2ecb__PhysicsWorldHandler.h"
 #include "types/NiAVObject.h"
-extern "C" char sub_14104ca70(NiAVObject* obj, unsigned char b, unsigned char force);
+extern "C" char bhkWorld_RemoveObjects(NiAVObject* obj, unsigned char b, unsigned char force);  // 14104ca70
 
 extern "C" void sub_1404b8c30(_A0xfb1f2ecb__PhysicsWorldHandler* a1, NiAVObject* a2) {
     if (a1->world) {
-        sub_14104ca70(a2, 1, 0);
+        bhkWorld_RemoveObjects(a2, 1, 0);
     }
 }

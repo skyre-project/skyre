@@ -5,7 +5,7 @@
 // atexit()s the dtor stub.  VA 0x1400add30, 108 bytes.
 extern "C" {
 unsigned int CombatCoverSearchResult_GetObjectType_16e00();                 // class-id accessor
-char* sub_14080dc90();                        // factory manager accessor
+char* BSTSingletonImplicit_QInstance_0dc90();                        // factory manager accessor
 void BSScatterTable_Insert_0d6f0(void* table, unsigned int* id, void** creator, void* out);
 extern const void* DAT_1432543d8;
 extern const char vtbl_1419453f8[];
@@ -19,7 +19,7 @@ extern "C" void sub_1400add30() {
     DAT_1432543d8 = vtbl_1419453f8;
     void* creator = &DAT_1432543d8;
     char out[8];
-    try { BSScatterTable_Insert_0d6f0(sub_14080dc90() + 8, &id, &creator, out); } catch (...) { throw; }
+    try { BSScatterTable_Insert_0d6f0(BSTSingletonImplicit_QInstance_0dc90() + 8, &id, &creator, out); } catch (...) { throw; }
   }
   DAT_1432543d8 = vtbl_141945438;
   crt_atexit(dtor_1417a1390);

@@ -12,7 +12,7 @@ struct Struct_14066d640_flag {
 };
 static_assert(sizeof(Struct_14066d640_flag) == 0x8, "Struct_14066d640_flag layout");
 }
-extern "C" int sub_14024a2a0(long long* key, char notify);
+extern "C" int MiscStatManager_Increment(long long* key, char notify);  // 14024a2a0
 extern "C" long long DAT_1431a51e0;
 extern "C" long long DAT_1431a51f0;
 
@@ -22,8 +22,8 @@ BSEventNotifyControl WordLearnedToMiscStatHandler::ProcessEvent(void* flag__p) {
     SKD_FN(14066d640);
     _A0x76ca921f__ordLearnedToMiscStatHandler* self /* src: GUESS (high) */ = (_A0x76ca921f__ordLearnedToMiscStatHandler*)this;
     Struct_14066d640_flag* flag /* src: GUESS (medium) */ = (Struct_14066d640_flag*)flag__p;
-    sub_14024a2a0(&TESTrackedEvents_strWordsOfPowerLearned, 1);
+    MiscStatManager_Increment(&TESTrackedEvents_strWordsOfPowerLearned, 1);
     if (flag->unk00)
-        sub_14024a2a0(&TESTrackedEvents_strShoutsLearned, 1);
+        MiscStatManager_Increment(&TESTrackedEvents_strShoutsLearned, 1);
     return BSEventNotifyControl::kContinue;
 }

@@ -361,7 +361,7 @@ struct Struct_140f22630_unk40 {
 };
 static_assert(sizeof(Struct_140f22630_unk40) == 0x34, "Struct_140f22630_unk40 layout");
 }
-extern "C" char sub_140f247c0(float fTime /* src: GUESS (high) */, NiAVObject* refA /* src: GUESS (low) */, NiAVObject* refB /* src: GUESS (low) */);
+extern "C" char NiCollisionUtils_BoundingVolumeTestIntersect(float fTime /* src: GUESS (high) */, NiAVObject* refA /* src: GUESS (low) */, NiAVObject* refB /* src: GUESS (low) */);  // 140f247c0
 extern "C" unsigned int NiCollisionData_TestCollisionProcessing(NiCollisionData* a /* src: GUESS (low) */, void* b /* src: GUESS (low) */, void* c /* src: GUESS (low) */);  // 140f23d90
 struct NiCollisionRecord;
 namespace {
@@ -1004,7 +1004,7 @@ char NiCollisionTraversals::FindIntersectionsTriBasedGeom(float* origin /* src: 
 // static
 long long NiCollisionTraversals::Test_NIBOUNDvsNIBOUND(float fTime /* src: GUESS (high) */, Struct_140f22630* refA /* src: GUESS (low) */, Struct_140f229a0* refB /* src: GUESS (low) */, bool* outFlag /* src: GUESS (high) */) {
     SKD_FN(140f22630);
-    if (!sub_140f247c0(fTime, (NiAVObject*)refA, (NiAVObject*)refB))
+    if (!NiCollisionUtils_BoundingVolumeTestIntersect(fTime, (NiAVObject*)refA, (NiAVObject*)refB))
         return 0;
     *outFlag = 1;
     unsigned int collideResult = NiCollisionData_TestCollisionProcessing(  // src: GUESS (medium)
@@ -1068,7 +1068,7 @@ long long NiCollisionTraversals::Test_TRIvsABV(float fTime /* src: GUESS (medium
 // static
 long long NiCollisionTraversals::Test_ABVvsABV(float fTime /* src: GUESS (high) */, Struct_140f22630* objA /* src: GUESS (low) */, Struct_140f229a0* objB /* src: GUESS (low) */, char* hitFlag /* src: GUESS (medium) */) {
     SKD_FN(140f229a0);
-    if (!((char (*)(float t, NiAVObject* b, NiAVObject* c))sub_140f247c0)(fTime, (NiAVObject*)objA, (NiAVObject*)objB))
+    if (!((char (*)(float t, NiAVObject* b, NiAVObject* c))NiCollisionUtils_BoundingVolumeTestIntersect)(fTime, (NiAVObject*)objA, (NiAVObject*)objB))
         return 0;
     *hitFlag = 1;
     unsigned int cmpResult = ((unsigned int (*)(NiCollisionData* a, void* b, void* c))NiCollisionData_TestCollisionProcessing)((NiCollisionData*)objA->unk40,  // src: GUESS (low)

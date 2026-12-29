@@ -103,8 +103,8 @@ struct StackFrame {
 }
 extern "C" void* InputEvent_QUserEvent_7eed0(void);  // 14017eed0
 extern "C" void* BSScript_Object_GetHandle(char* self);  // 14148e250
-extern "C" void* sub_141490600(void* v);
-extern "C" unsigned* sub_141490780(unsigned* p);
+extern "C" void* BSScript_Variable_AsStringReference(void* v);  // 141490600
+extern "C" unsigned* BSScript_Variable_AsObjectReference(unsigned* p);  // 141490780
 extern "C" void* DAT_1433d3750;
 namespace {
 struct TempVar {
@@ -258,13 +258,13 @@ bool NativeFunction8::MarshallAndDispatch(void* base, void* vm, unsigned stackID
         unsigned* var0 = (unsigned*)BSScript_Stack_GetStackFrameVariable(*frame, frame, nullptr, baseOffset);  // src: GUESS (medium)
         arg0 = 0;
         if (GetVarType(var0) == 1) {
-            char* obj = *(char**)sub_141490780(var0);  // src: GUESS (medium)
+            char* obj = *(char**)BSScript_Variable_AsObjectReference(var0);  // src: GUESS (medium)
             if (obj) {
                 SkyrimScript__HandlePolicy* policy = (SkyrimScript__HandlePolicy*)BSScript_Object_pHandlePolicy;  // src: GUESS (medium)
                 void** vtbl = *(void***)policy;  // src: GUESS (medium)
                 void* typeInfo = BSScript_Object_GetHandle(obj);  // src: GUESS (medium)
                 if (((bool (*)(void*, unsigned int, void*))((const BSScript__IObjectHandlePolicy_vtbl*)vtbl)->HandleIsType)(BSScript_Object_pHandlePolicy, 0x65, typeInfo)) {
-                    BSScript__Object* obj2 = (BSScript__Object*)*(char**)sub_141490780(var0);  // src: GUESS (medium)
+                    BSScript__Object* obj2 = (BSScript__Object*)*(char**)BSScript_Variable_AsObjectReference(var0);  // src: GUESS (medium)
                     if (obj2) {
                         void* handle = obj2->GetHandle();  // src: GUESS (medium)
                         SkyrimScript__HandlePolicy* policy2 = (SkyrimScript__HandlePolicy*)BSScript_Object_pHandlePolicy;  // src: GUESS (medium)
@@ -282,7 +282,7 @@ bool NativeFunction8::MarshallAndDispatch(void* base, void* vm, unsigned stackID
     // arg1: BSFixedString; empty string when the argument is absent
     void* arg1;
     if (count > 1)
-        arg1 = sub_141490600((void*)BSScript_Stack_GetStackFrameVariable(*frame, frame, (void*)1, baseOffset));
+        arg1 = BSScript_Variable_AsStringReference((void*)BSScript_Stack_GetStackFrameVariable(*frame, frame, (void*)1, baseOffset));
     else
         arg1 = InputEvent_QUserEvent_7eed0();
     count = ((Struct_140a5ca40_frame*)frame)->unk38;

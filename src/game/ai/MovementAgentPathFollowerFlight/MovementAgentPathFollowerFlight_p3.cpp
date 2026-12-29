@@ -51,7 +51,7 @@ static_assert(sizeof(Struct_141228b80_curPath) == 0xA8, "Struct_141228b80_curPat
 }
 extern "C" void BSTArrayBase_InitialReserve(void* base, void* functor, unsigned newCap, unsigned elemSize);  // 140ce09f0
 extern "C" void CurveSampler_ResampleWithArcLength(void* spline, void* points, unsigned flags);  // 1415743c0
-extern "C" float sub_141574900(void* spline);
+extern "C" float BSBezierCurve_QApproximateLength(void* spline);  // 141574900
 namespace {
 struct P3 {
     float x, y, z;
@@ -144,7 +144,7 @@ void MovementAgentPathFollowerFlight::NextCurve(const float* pos /* src: GUESS (
         float* endPoint = (float*)this->request;  // src: GUESS (low)
         float* splineLast = (float*)this->curve.data + 3ull * (splineCount - 1);  // src: GUESS (medium)
         if (endPoint[0x16] == splineLast[0] && endPoint[0x17] == splineLast[1] && endPoint[0x18] == splineLast[2])
-            this->approximateSolutionDistance = sub_141574900(&this->curve) + this->solutionDistanceTraveled;
+            this->approximateSolutionDistance = BSBezierCurve_QApproximateLength(&this->curve) + this->solutionDistanceTraveled;
     }
     *(unsigned int*)&this->stateCurveDistanceTraveled = 0;
 }

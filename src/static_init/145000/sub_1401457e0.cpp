@@ -9,7 +9,7 @@ extern "C" char* MagicItem_ctor(char* a1);  // 14014fff0
 extern "C" void MagicItem_InitializeData();  // 1401500b0
 extern "C" char* BGSDestructibleObjectForm_ctor(char* a);  // 1401d26d0
 extern "C" char* BGSEquipType_ctor(char* a);  // 1401d7200
-extern "C" void* sub_1401d9150(void** a1);
+extern "C" void* BGSMessageIcon_ctor(void** a1);  // 1401d9150
 extern "C" char* BGSPickupPutdownSounds_ctor(char* a);  // 1401db6b0
 extern "C" void* TESIcon_ctor(void** p);  // 1401e85b0
 extern "C" void* BGSModelMaterialSwap_ctor(void* self);  // 1401ecce0
@@ -57,7 +57,7 @@ struct B2 {
 
 struct B3 {
     char pad[0x18];
-    __forceinline B3() { sub_1401d9150((void**)this); }
+    __forceinline B3() { BGSMessageIcon_ctor((void**)this); }
     __forceinline ~B3() { dtor_1401d9150(this); }
 };
 

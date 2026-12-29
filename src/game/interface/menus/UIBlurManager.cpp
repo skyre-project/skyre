@@ -6,7 +6,7 @@
 struct ImageSpaceModifierInstanceForm;
 struct NiAVObject;
 struct UIBlurManager;
-extern "C" void* sub_14031b7d0(UIBlurManager* self);
+extern "C" void* DefaultObjectsReadyEvent_RegisterSink(UIBlurManager* self);  // 14031b7d0
 extern "C" char DAT_1419844a0[];
 extern "C" void* DAT_143230018;
 extern "C" ImageSpaceModifierInstanceForm* ImageSpaceModifierInstanceForm_Trigger_a3940(void* param_1, float param_2, NiAVObject* param_3);  // 1402a3940
@@ -24,7 +24,7 @@ UIBlurManager* UIBlurManager::Construct() {
             g_pUIBlurManager = (void*)(selfPlus8 - 8);
         *(void**)this = UIBlurManager_vftable;
         this->blurCount = 0;
-        sub_14031b7d0(this);
+        DefaultObjectsReadyEvent_RegisterSink(this);
         return this;
     } catch (...) {
         throw;

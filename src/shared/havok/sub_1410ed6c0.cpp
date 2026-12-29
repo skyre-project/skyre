@@ -30,12 +30,12 @@ struct Struct_1410ed6c0_src {
 static_assert(sizeof(Struct_1410ed6c0_src) == 0x80, "Struct_1410ed6c0_src layout");
 }
 
-extern "C" void sub_141092320(bhkRefObject* a, void* b);
+extern "C" void bhkConstraint_GetCinfo(bhkRefObject* a, void* b);  // 141092320
 extern "C" void hkArrayUtil_reserve(void* alloc, void* d, int count, int elemSize);  // 140aa36f0
 extern "C" char DAT_1420bce08[];
 
 extern "C" void sub_1410ed6c0(bhkRefObject* self, hkBallSocketChainCinfo* dst /* src: GUESS (medium) */) {
-    sub_141092320(self, dst);
+    bhkConstraint_GetCinfo(self, dst);
     hkReferencedObject* src = self->referencedObject;  // src: GUESS (medium) -- source element array owner
     if (src) {
         int dstCount = (((Struct_1410ed6c0_dst*)dst)->unk34) & 0x3FFFFFFF;  // src: GUESS (medium) -- count masked to 30 bits

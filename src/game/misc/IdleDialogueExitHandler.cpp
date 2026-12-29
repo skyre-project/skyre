@@ -29,7 +29,7 @@ struct Struct_1407cf2a0_refObj {
 static_assert(sizeof(Struct_1407cf2a0_refObj) == 0x30, "Struct_1407cf2a0_refObj layout");
 }
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(void* handle, void* out);  // 14017ed00
-extern "C" TESForm* sub_1406ff3e0(AIProcess* p);
+extern "C" TESForm* AIProcess_GetCurrentProcessIdle(AIProcess* p);  // 1406ff3e0
 extern "C" unsigned int* sub_1406ff420(AIProcess* p, void* out);
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 extern "C" char DAT_141937e30[];
@@ -39,7 +39,7 @@ char IdleDialogueExitHandler::executeHandler(Actor* ctx /* src: GUESS (low) */) 
     SKD_FN(1407cf2a0);
     AIProcess* target = ctx->currentProcess;
     if (target) {
-        TESForm* specialIdle = sub_1406ff3e0(target);  // src: GUESS (medium)
+        TESForm* specialIdle = AIProcess_GetCurrentProcessIdle(target);  // src: GUESS (medium)
         int outIdx;  // src: GUESS (low)
         char* smartPtrHandle = (char*)sub_1406ff420(target, &outIdx);  // src: GUESS (medium)
         Struct_1407cf2a0_refObj* result = 0;  // src: GUESS (medium)

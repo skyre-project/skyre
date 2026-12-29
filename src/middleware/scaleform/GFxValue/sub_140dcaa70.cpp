@@ -54,7 +54,7 @@ extern "C" void* GASValue_ctor_0b700(void* p1, void* p2);  // 140d0b700
 extern "C" unsigned long long* GASStringManager_CreateConstStringNode(char* pool, const char* str, unsigned long long len, unsigned flags);  // 140d09b20
 extern "C" void GASStringNode_ReleaseNode(void* o);  // 140d0a7e0
 extern "C" void GASValue_dtor(void* a);  // 140d0be30
-extern "C" char* sub_140dfebb0(char* self);
+extern "C" char* GFxTextFormat_GetFontList(char* self);  // 140dfebb0
 extern "C" void** GASStringManager_CreateStringNode_0a130(long long p1, char* p2, unsigned long long p3);  // 140d0a130
 extern "C" unsigned long long GString_GetLength(unsigned long long* p);  // 140cfeb40
 
@@ -161,7 +161,7 @@ extern "C" void sub_140dcaa70(GASTextFormatObject* a1, GASStringContext* a2, GFx
         bool present = (*(unsigned char*)&a3->unk42 & 4) != 0;
         unsigned long long tagged = 0;
         if (present)
-            tagged = *(unsigned long long*)sub_140dfebb0((char*)a3);
+            tagged = *(unsigned long long*)GFxTextFormat_GetFontList((char*)a3);
         strProp((char*)a1, (long long*)a2, present, &tagged, "font", 4, &v73, &flagsDw);
     }
     {

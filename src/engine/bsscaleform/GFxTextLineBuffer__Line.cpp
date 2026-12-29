@@ -33,8 +33,8 @@ struct Struct_140e087c0_dst {
 };
 static_assert(sizeof(Struct_140e087c0_dst) == 0x98, "Struct_140e087c0_dst layout");
 }
-extern "C" unsigned long long sub_140e331c0(void*);
-extern "C" void GFxTextLineBuffer_GlyphIterator_UpdateDesc(void*);
+extern "C" unsigned long long GFxTextLineBuffer_Line_GetFormatData(void*);  // 140e331c0
+extern "C" void GFxTextLineBuffer_GlyphIterator_UpdateDesc(void*);  // 140e33f40
 namespace {
 // Struct_140e331c0_header: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e331c0_header {
@@ -57,7 +57,7 @@ long long* GFxTextLineBuffer__Line::Begin(Struct_140e2f7d0* dst /* src: GUESS (m
     bool inl = (self->unk00 >> 31) != 0;  // src: GUESS (medium) (bit31 of +0 is the inline flag)
     unsigned n = inl ? (unsigned)self->unk1C : (unsigned)self->unk04;  // src: GUESS (medium) (element count)
     s64 off = inl ? 0x1e : 0x2a;  // src: GUESS (medium) (begin offset into src)
-    long long id = sub_140e331c0(self);  // src: GUESS (low) (id returned by callee)
+    long long id = GFxTextLineBuffer_Line_GetFormatData(self);  // src: GUESS (low) (id returned by callee)
     dst->unk30 = -1;
     dst->unk40 = -1;
     dst->unk38 = 0;

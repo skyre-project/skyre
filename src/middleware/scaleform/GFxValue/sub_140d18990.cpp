@@ -44,7 +44,7 @@ struct Val {
 }
 
 extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
-extern "C" double sub_140d0b210();
+extern "C" double GASNumberUtil_NaN();  // 140d0b210
 extern "C" Val* GASFnCall_Arg(char* a1, unsigned int idx);  // 140d0c7f0
 extern "C" void GASValue_DropRefs(unsigned char* self);  // 140d0cd70
 extern "C" unsigned int GASValue_ToInt32(Val* a1, char* a2);  // 140d0dfc0
@@ -68,7 +68,7 @@ extern "C" void sub_140d18990(Struct_140d18990_a1* a1) {
         Val* arg1 = GASFnCall_Arg((char*)a1, 1);
         radix = GASValue_ToInt32(arg1, (char*)a1->unk30);
         if (radix < 2 || (offset = 0, radix > 36)) {
-            double nanVal = sub_140d0b210();
+            double nanVal = GASNumberUtil_NaN();
             Struct_140d18990_retVal* retVal = (Struct_140d18990_retVal*)a1->unk08;
             if (*(unsigned char*)retVal >= 5u)
                 GASValue_DropRefs((unsigned char*)retVal);
@@ -94,7 +94,7 @@ extern "C" void sub_140d18990(Struct_140d18990_a1* a1) {
         char* endPtr = nullptr;
         int32_t parsed = crt_strtol(s->str + offset, &endPtr, radix);
         if (raw + offset == endPtr && radix != 8) {
-            double nanVal = sub_140d0b210();
+            double nanVal = GASNumberUtil_NaN();
             GASValue_SetNumber((unsigned char*)a1->unk08, nanVal);
         } else {
             Struct_140d18990_retVal* retVal = (Struct_140d18990_retVal*)a1->unk08;

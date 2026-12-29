@@ -543,7 +543,7 @@ static_assert(sizeof(Struct_140679330_refObj) == 0x48, "Struct_140679330_refObj 
 extern "C" bool TESFurniture_CanSitOn(TESFurniture* p);  // 14026e680
 extern "C" bool TESFurniture_CanSleepOn(TESFurniture* p);  // 14026e6a0
 extern "C" bool sub_14026e6c0(TESFurniture* p);
-extern "C" char sub_140285a30(Actor*);
+extern "C" char Actor_IsOnHorse(Actor*);  // 140285a30
 extern "C" char DAT_143244368[];
 extern "C" float DAT_14219e5f0;
 extern "C" float DAT_1420a1048;
@@ -1421,7 +1421,7 @@ bool Actor::IsCurrentProcessTargetOfClass(int expectedClass /* src: GUESS (mediu
 bool Actor::IsInSittingSleepingState(char force /* src: GUESS (medium) skip the veto check when set */) {
     SKD_FN(140679460);
     if (force == 0) {
-        if (sub_140285a30(this) != 0) return false;
+        if (Actor_IsOnHorse(this) != 0) return false;
     }
     uint32_t flags = this->actorState1.lifeState;  // src: GUESS (medium) raw state word at +0xc8
     if ((flags & 0x3c000) != 0) {

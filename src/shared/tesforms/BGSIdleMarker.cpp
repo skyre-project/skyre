@@ -62,7 +62,7 @@ struct Scratch {
     ~Scratch() { MemoryManager_AutoScrapBuffer_dtor(&p); }
 };
 }
-extern "C" void sub_1401d7900(char* a, BGSIdleMarker* b);
+extern "C" void BGSIdleCollection_InitItem(char* a, BGSIdleMarker* b);  // 1401d7900
 extern "C" long long BSFixedString_length(char* const* self);  // 140eb1380
 extern "C" char DAT_1420b6148;
 extern "C" char DAT_141855bf8[];
@@ -215,7 +215,7 @@ long long BGSIdleMarker::InitItemImpl_140391910() {
     unsigned int flags = this->formFlags;  // src: GUESS (medium) form flags word at +0x10
     if (flags & 8)
         return flags >> 3;
-    ::sub_1401d7900((char*)&(*(void**)&static_cast<BGSIdleCollection&>(*this)), this);
+    ::BGSIdleCollection_InitItem((char*)&(*(void**)&static_cast<BGSIdleCollection&>(*this)), this);
     if (bLoadMarkers_Display) {
         if (!BSFixedString_length((char* const*)&this->model)) {
             TESModel* obj = (TESModel*)&(*(void**)&static_cast<TESModel&>(*this));  // src: GUESS (medium) embedded TESModel subobject

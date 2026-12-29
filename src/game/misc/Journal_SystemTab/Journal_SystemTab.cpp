@@ -67,9 +67,9 @@ extern "C" char DAT_141973850[];
 extern "C" UISaveLoadManager* DAT_1431e0140;
 extern "C" void GRefCountImplCore_dtor_f3100(void** a);  // 140cf3100
 extern "C" void sub_14093d020(void* a, void* b) throw(...);
-extern "C" void sub_1405b9a40(void* a, void* b) throw(...);
+extern "C" void BSTEventSource_UnregisterSink_b9a40(void* a, void* b) throw(...);  // 1405b9a40
 extern "C" void sub_1405b9bd0(void* a, void* b) throw(...);
-extern "C" void sub_1406309a0(void* a, void* b) throw(...);
+extern "C" void BSTEventSource_UnregisterSink_309a0(void* a, void* b) throw(...);  // 1406309a0
 extern "C" void sub_14098f390(void* a) throw(...);
 extern "C" GMemoryHeap* DAT_143275ae0;
 extern "C" char str_141988b80[];
@@ -158,12 +158,12 @@ struct Provider;
 extern "C" unsigned int DAT_14369a278;
 extern "C" char DAT_14196f560[];
 extern "C" char str_141988c98[];
-extern "C" void SendUIMessage_6eb60(char* self, int n, bool flag);
-extern "C" void FxValue_AssignAndInvokeCall(void* ctx, void* val, Provider* prov, void* unused);
-extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));
-extern "C" void __cdecl EHVectorConstructorIterator(void* ptr, unsigned long long size, unsigned long long count, void(__cdecl* ctor)(void*), void(__cdecl* dtor)(void*));
-extern "C" void __cdecl GFxValue_ctor_75550(void*);
-extern "C" void __cdecl GFxValue_Release(void*);
+extern "C" void SendUIMessage_6eb60(char* self, int n, bool flag);  // 14116eb60
+extern "C" void FxValue_AssignAndInvokeCall(void* ctx, void* val, Provider* prov, void* unused);  // 14117a9d0
+extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));  // 1415a7e5c
+extern "C" void __cdecl EHVectorConstructorIterator(void* ptr, unsigned long long size, unsigned long long count, void(__cdecl* ctor)(void*), void(__cdecl* dtor)(void*));  // 1415a7fc4
+extern "C" void __cdecl GFxValue_ctor_75550(void*);  // 140575550
+extern "C" void __cdecl GFxValue_Release(void*);  // 140575960
 // 140575960
 namespace {
 struct TagScope {
@@ -185,10 +185,10 @@ static_assert(offsetof(Args, d) == 0x8 && offsetof(Args, n) == 0x20 && sizeof(Ar
 struct Opaque_1409a78d0_a2;
 struct BGSSaveLoadManager;
 extern "C" void sub_1406233b0(char* a, unsigned char b);
-extern "C" __int64 BGSSaveLoadManager_QueueSaveLoadTask(BGSSaveLoadManager* self, unsigned int cacheKey);
-extern "C" unsigned char MessageBoxMenu_Create_625f0(long long param_1, long long param_2, unsigned char param_3, unsigned param_4, unsigned param_5, long long param_6, ...);
-extern "C" unsigned short BSSaveDataEvent_GetResult(char* a);
-extern "C" unsigned short BSSaveDataEvent_GetKind(char* a);
+extern "C" __int64 BGSSaveLoadManager_QueueSaveLoadTask(BGSSaveLoadManager* self, unsigned int cacheKey);  // 140625850
+extern "C" unsigned char MessageBoxMenu_Create_625f0(long long param_1, long long param_2, unsigned char param_3, unsigned param_4, unsigned param_5, long long param_6, ...);  // 1409625f0
+extern "C" unsigned short BSSaveDataEvent_GetResult(char* a);  // 14159b3e0
+extern "C" unsigned short BSSaveDataEvent_GetKind(char* a);  // 14159b3f0
 extern "C" char* sub_14159b4e0(char* a);
 extern "C" unsigned short sub_14159b4f0(char* a);
 extern "C" unsigned short sub_14159b500(char* a);
@@ -205,10 +205,10 @@ extern "C" unsigned short sub_140cfac60(void* a);
 extern "C" unsigned short sub_140cfac70(void* a);
 struct Journal_SystemTab;
 struct Opaque_1409a7f38_a1;
-extern "C" Journal_SystemTab* Journal_SystemTab_dtor_a7f90(Journal_SystemTab* a1, char a2);
-extern "C" void Journal_SystemTab_RequestInputMappings();
-extern "C" long long Journal_InputMapping_StartRemap(char* a1);
-extern "C" void Journal_InputMapping_ResetToDefaults();
+extern "C" Journal_SystemTab* Journal_SystemTab_dtor_a7f90(Journal_SystemTab* a1, char a2);  // 1409a7f90
+extern "C" void Journal_SystemTab_RequestInputMappings();  // 1409a8580
+extern "C" long long Journal_InputMapping_StartRemap(char* a1);  // 1409a8620
+extern "C" void Journal_InputMapping_ResetToDefaults();  // 1409a8730
 extern "C" char sub_1409a8790(char* a1);
 extern "C" char DAT_141988ea0[];
 extern "C" char DAT_141988eb8[];
@@ -271,11 +271,11 @@ void Journal_SystemTab::Destruct() noexcept {
         (*(void**)&static_cast<BSTEventSinkT<BGSSaveLoadManagerEvent>&>(*this)) = Journal_SystemTab_vftable_BSTEventSink_3;
         (*(void**)&static_cast<BSTEventSinkT<BSRemoteGamepadEvent>&>(*this)) = Journal_SystemTab_vftable_BSTEventSink_4;
         ::sub_14093d020(((char*)g_Main_ctor_ptr) + 0x98, &(*(void**)&static_cast<BSTEventSinkT<BSRemoteGamepadEvent>&>(*this)));
-        ::sub_1405b9a40((char*)&pSaveLoadManager->sinks.data, &(*(void**)&static_cast<BSTEventSinkT<BGSSaveLoadManagerEvent>&>(*this)));
+        ::BSTEventSource_UnregisterSink_b9a40((char*)&pSaveLoadManager->sinks.data, &(*(void**)&static_cast<BSTEventSinkT<BGSSaveLoadManagerEvent>&>(*this)));
         BSGamerProfile* sinkOwner = (BSGamerProfile*)BSWin32GamerProfile_GetSingleton();  // src: GUESS (low)
         ::sub_1405b9bd0(&sinkOwner->profileEventSource, &(*(void**)&static_cast<BSTEventSinkT<BSGamerProfileEvent>&>(*this)));
         BSWin32SaveDataSystemUtility* utility = BSWin32SaveDataSystemUtility::GetSingleton();  // src: GUESS (medium)
-        ::sub_1406309a0(&utility->sinks, &(*(void**)&static_cast<BSTEventSinkT<BSSaveDataEvent>&>(*this)));  // +8 is the sinks array
+        ::BSTEventSource_UnregisterSink_309a0(&utility->sinks, &(*(void**)&static_cast<BSTEventSinkT<BSSaveDataEvent>&>(*this)));  // +8 is the sinks array
         sub_14098f390(UISaveLoadManager_pInstance);
         g_Journal_SystemTab_ptr = 0;
         (*(void**)&static_cast<BSTEventSinkT<BSRemoteGamepadEvent>&>(*this)) = BSTEventSink_BSRemoteGamepadEvent_vftable;
@@ -342,11 +342,11 @@ Journal_SystemTab* Journal_SystemTab::DeletingDtor(unsigned int flags /* src: GU
     (*(void**)&static_cast<BSTEventSinkT<BGSSaveLoadManagerEvent>&>(*this)) = Journal_SystemTab_vftable_BSTEventSink_3;
     (*(void**)&static_cast<BSTEventSinkT<BSRemoteGamepadEvent>&>(*this)) = Journal_SystemTab_vftable_BSTEventSink_4;
     ::sub_14093d020(((Struct_1409a5d20_DAT_143204b30*)g_Main_ctor_ptr)->unk98, &(*(void**)&static_cast<BSTEventSinkT<BSRemoteGamepadEvent>&>(*this)));  // src: GUESS (low)
-    ::sub_1405b9a40(&pSaveLoadManager->sinks, &(*(void**)&static_cast<BSTEventSinkT<BGSSaveLoadManagerEvent>&>(*this)));  // src: GUESS (low)
+    ::BSTEventSource_UnregisterSink_b9a40(&pSaveLoadManager->sinks, &(*(void**)&static_cast<BSTEventSinkT<BGSSaveLoadManagerEvent>&>(*this)));  // src: GUESS (low)
     BSGamerProfile* sinkHost = (BSGamerProfile*)BSWin32GamerProfile_GetSingleton();  // src: GUESS (low)
     ::sub_1405b9bd0(&sinkHost->profileEventSource, &(*(void**)&static_cast<BSTEventSinkT<BSGamerProfileEvent>&>(*this)));  // src: GUESS (low)
     BSWin32SaveDataSystemUtility* saveUtil = BSWin32SaveDataSystemUtility::GetSingleton();  // src: GUESS (medium)
-    ::sub_1406309a0(&saveUtil->sinks, &(*(void**)&static_cast<BSTEventSinkT<BSSaveDataEvent>&>(*this)));  // src: GUESS (low)
+    ::BSTEventSource_UnregisterSink_309a0(&saveUtil->sinks, &(*(void**)&static_cast<BSTEventSinkT<BSSaveDataEvent>&>(*this)));  // src: GUESS (low)
     sub_14098f390(UISaveLoadManager_pInstance);
     g_Journal_SystemTab_ptr = 0;
     (*(void**)&static_cast<BSTEventSinkT<BSRemoteGamepadEvent>&>(*this)) = BSTEventSink_BSRemoteGamepadEvent_vftable;

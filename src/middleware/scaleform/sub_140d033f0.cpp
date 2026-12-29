@@ -34,10 +34,10 @@ constexpr size_t kSizeOfDoubleFormatter = 0x1A8;
 
 extern "C" void* sub_140d6fc90(void* memory, GMsgFormat* format, double value);  // GDoubleFormatter's constructor
 extern "C" void GMsgFormat_AddFormatter(GMsgFormat* self, void* formatter, bool isOwner);  // 140d70d40: GMsgFormat::Bind
-extern "C" bool sub_140d72dd0(GMsgFormat* self);  // looks for the next place of this argument
+extern "C" bool GMsgFormat_NextFormatter(GMsgFormat* self);  // 140d72dd0: looks for the next place of this argument
 
 extern "C" void sub_140d033f0(GMsgFormat* self, const float* value) {
-    while (sub_140d72dd0(self)) {
+    while (GMsgFormat_NextFormatter(self)) {
         void* memory = ((StackPool*)self->MemPool)->Allocate(kSizeOfDoubleFormatter);
         void* formatter = memory ? sub_140d6fc90(memory, self, *value) : nullptr;
         GMsgFormat_AddFormatter(self, formatter, true);

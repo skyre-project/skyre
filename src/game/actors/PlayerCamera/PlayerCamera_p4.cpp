@@ -113,7 +113,7 @@ extern "C" PlayerControls* DAT_1431a5698;
 extern "C" unsigned int DAT_143230774;
 extern "C" PlayerCharacter* DAT_143230778;
 extern "C" void sub_1408fc9b0(void*, u32, int);
-extern "C" bool sub_14018ff80(void*, HRef*);
+extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_8ff80(void*, HRef*);  // 14018ff80
 extern "C" void* AIProcess_GetOccupiedFurniture(void*, void*);  // 140725300
 extern "C" void BSPointerHandleManagerInterface_GetSmartPointer_7ed00(void*, HRef*);  // 14017ed00
 extern "C" char DAT_1420ba3f0;
@@ -202,7 +202,7 @@ void PlayerCamera::StopFurnitureMode(bool force /* src: GUESS (high) */) {
         if (idx != 0xffffffff) sub_1408fc9b0(&this->tempReturnStates, idx, 1);
     } else if (!force && this->cameraStates[9]) {
         HRef owner;  // src: GUESS (medium) owner ref from +0x3c handle
-        if (sub_14018ff80(&this->cameraTarget, &owner) && ((Struct_1408f9710_owner_p*)owner.p)->unkF8) {
+        if (BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&this->cameraTarget, &owner) && ((Struct_1408f9710_owner_p*)owner.p)->unkF8) {
             char tmp[16];  // src: GUESS (low) scratch buffer for handle lookup
             void* handle = AIProcess_GetOccupiedFurniture(((Struct_1408f9710_owner_p*)owner.p)->unkF8, tmp);  // src: GUESS (medium) process target handle
             HRef targetRef;  // src: GUESS (medium) resolved target ref

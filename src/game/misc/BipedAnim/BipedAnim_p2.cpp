@@ -281,7 +281,7 @@ struct BSStringPool__Entry;
 struct Struct_14017be10;
 extern "C" void BSTempEffectWeaponBlood_ClearEffectForWeapon(long long);  // 1404b5d00
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle, Struct_14017be10* out);  // 14017ebe0
-extern "C" void sub_140218560(BipedAnim*, long long);
+extern "C" void BipedAnim_RecursivelyRemoveAllDecalPlacementVectorDataFromWeaponBone(BipedAnim*, long long);  // 140218560
 extern "C" bool TaskQueueInterface_ShouldUseTaskQueue();  // 1406e49e0
 extern "C" void BipedAnim_RunBiped3DDetach(void*, long long);  // 140217f70
 extern "C" void TaskQueueInterface_QueueBiped3DDetach(long long, void*, long long);  // 140667b50
@@ -639,7 +639,7 @@ struct RefGuard_1402fe0f0 {
 struct NiAVObject;
 struct ProcessLists_140217f70;
 struct ShadowSceneNode;
-extern "C" char sub_14104ca70(NiAVObject*, unsigned char, unsigned char);
+extern "C" char bhkWorld_RemoveObjects(NiAVObject*, unsigned char, unsigned char);  // 14104ca70
 namespace {
 // Struct_14021aaa0_mgr_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14021aaa0_mgr_2 {
@@ -797,7 +797,7 @@ extern "C" char DAT_1433d3c88[];
 extern "C" int DAT_14331c600;
 extern "C" unsigned char DAT_1420cedf4;
 extern "C" void TESModelTextureSwap_SwapTextures(TESModelTextureSwap* src, NiNode* dst);  // 1401ed800
-extern "C" void sub_14020ade0(void* self) noexcept;
+extern "C" void NiCloningProcess_TableType_NiObject_NiObject_dtor(void* self) noexcept;  // 14020ade0
 extern "C" void BSTArrayBase_ClearAndDeallocate(void* self);  // 14020aea0
 extern "C" NiObject* NiObject_Clone_dc920(NiObject* self, NiCloningProcess* x);  // 140edc920
 extern "C" unsigned char sub_140fde7a0(NiObject* p);
@@ -806,7 +806,7 @@ extern "C" void BSFadeNode_SetLODMultType(void* a, void* b);  // 1414e6a10
 namespace {
 struct GuardA {
     char d[0x30];
-    ~GuardA() { sub_14020ade0(d); }
+    ~GuardA() { NiCloningProcess_TableType_NiObject_NiObject_dtor(d); }
 };
 struct GuardB {
     char d[0x70];
@@ -824,7 +824,7 @@ struct Struct_14021bfa0_form {
 static_assert(sizeof(Struct_14021bfa0_form) == 0x18, "Struct_14021bfa0_form layout");
 }
 extern "C" void BipedAnim_AddAddonNodes(void* a, void* b, int c, void* d, void* e);  // 14021ca40
-extern "C" NiNode* sub_14021ce30(BipedAnim* a1, NiNode* a2, int a3, bool a4, char a5, void* a6);
+extern "C" NiNode* BipedAnim_ApplySkinnedObjects(BipedAnim* a1, NiNode* a2, int a3, bool a4, char a5, void* a6);  // 14021ce30
 extern "C" void sub_14021f3b0(NiNode* a1, void* a2, void* a3, void* a4, int a5);
 extern "C" void BipedAnim_Release(BipedAnim* p);  // 14021fcf0
 extern "C" char str_141b58020[];
@@ -1489,7 +1489,7 @@ void DetachModel(BipedAnim* biped, clib::BIPOBJECT* part) {
     BSTempEffectWeaponBlood_ClearEffectForWeapon((long long)part->partClone);
     refhandle::ReferencePointer owner;
     BSPointerHandleManagerInterface_GetSmartPointer(&biped->actorRef, (Struct_14017be10*)&owner.object);
-    ::sub_140218560(biped, (long long)part->partClone);
+    ::BipedAnim_RecursivelyRemoveAllDecalPlacementVectorDataFromWeaponBone(biped, (long long)part->partClone);
 
     const unsigned char kStaff = 8;  // src: COMMONLIB (WEAPON_TYPE)
     const TESForm* const item = part->item;
@@ -2152,7 +2152,7 @@ void BipedAnim::RunBiped3DDetach(unsigned* id /* src: GUESS (medium) */, NiAVObj
     SKD_FN(140217f70);
     if (!obj) return;
     unsigned refId;  // src: GUESS (medium) copy of *id passed to the manager
-    sub_14104ca70(obj, true, 1);
+    bhkWorld_RemoveObjects(obj, true, 1);
     // NiAVObject::RemoveDecals, only when the object has a parent
     if (obj->parent) obj->RemoveDecals(&refId);
     refId = *id;
@@ -2332,7 +2332,7 @@ void BipedAnim::AttachHelmet(char* extra /* src: GUESS (low) */, NiNode* slotNod
             if (ref == player) {
                 flag = ((unsigned char (*)(PlayerCharacter* a, void* b))PlayerCharacter_Is1stPersonBiped)((PlayerCharacter*)player, &subSelf.p) != 0;
             }
-            NiNode* node = sub_14021ce30((BipedAnim*)self, slotNode, idx, flag, 0, extra);  // src: GUESS (medium)
+            NiNode* node = BipedAnim_ApplySkinnedObjects((BipedAnim*)self, slotNode, idx, flag, 0, extra);  // src: GUESS (medium)
             if (!node) {
                 node = slotNode;
                 sub_14021f3b0(((BipedAnim*)self)->root, slotNode, 0, &subSelf.p, idx);  // src: GUESS (confidence: medium) (read off the code: member BipedAnim)

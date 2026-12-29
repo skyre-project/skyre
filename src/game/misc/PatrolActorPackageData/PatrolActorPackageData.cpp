@@ -145,7 +145,7 @@ extern "C" unsigned char PatrolActorPackageData_SetCurrentReference(char* a1, in
 extern "C" void PatrolActorPackageData_StartAtNearestPoint(char* a1, char* a2, unsigned char a3, unsigned char a4);  // 1407bcf70
 extern "C" int dword_14219E55C;
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle, char** out);  // 14017ebe0
-extern "C" bool sub_14018ff80(unsigned* handle, char** out);
+extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_8ff80(unsigned* handle, char** out);  // 14018ff80
 extern "C" bool ExtraDataList_GetPatrolRefCanBeUsedBy(ExtraDataList* self, Actor* filter);  // 14016e240
 extern "C" void BGSSaveGameBuffer_SaveFormID_39b00(BGSSaveGameBuffer* s, unsigned long long other, unsigned z);  // 140639b00
 extern "C" void BGSSaveGameBuffer_SaveVariableSizedValue(BGSSaveGameBuffer* buf, unsigned v);  // 140639cd0
@@ -369,7 +369,7 @@ unsigned char PatrolActorPackageData::SetNextReferenceForPatrol(char forward /* 
                         Struct_1407bc2c0_managed* managed;  // src: GUESS (medium)
                         if (entryForm) {
                             managed = 0;
-                            sub_14018ff80(&self->actor, (char**)&managed);
+                            BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&self->actor, (char**)&managed);
                             flags |= 1;
                             if (ExtraDataList_GetPatrolRefCanBeUsedBy((ExtraDataList*)entryForm, (Actor*)managed))
                                 keep = false;
@@ -560,7 +560,7 @@ void PatrolActorPackageData::InitLoadGame(void** actorSlot /* src: GUESS (low) *
     int curPoint = this->currentReference;  // src: GUESS (medium) (current patrol point index)
     {
         RefPtr probeRef;  // src: GUESS (low)
-        sub_14018ff80(actorHandle, &probeRef.p);
+        BSPointerHandleManagerInterface_GetSmartPointer_8ff80(actorHandle, &probeRef.p);
         unsigned arraySize = this->references.size;  // src: GUESS (low)
         int lastIndex = arraySize - 1;  // src: GUESS (medium)
         int clampedIndex = 0;  // src: GUESS (medium)
@@ -595,7 +595,7 @@ bool PatrolActorPackageData::SetCurrentReference(int index /* src: GUESS (medium
     char* target = nullptr;  // src: GUESS (medium)
     RefGuard targetGuard{nullptr};  // src: GUESS (medium)
     // GetSmartPointer resolves the handle at this+0x10 to the target
-    sub_14018ff80(&this->actor, &target);
+    BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&this->actor, &target);
     targetGuard.p = target;
 
     int count = this->references.size;  // src: GUESS (low)
@@ -643,7 +643,7 @@ bool PatrolActorPackageData::SetCurrentReference(int index /* src: GUESS (medium
 void PatrolActorPackageData::StartAtNearestPoint(float* pos /* src: GUESS (medium) */, bool pingPong /* src: GUESS (low) */, bool force /* src: GUESS (low) */) {
     SKD_FN(1407bcf70);
     RefPtr_1407bcf70 target;  // src: GUESS (medium)
-    sub_14018ff80(&this->actor, &target.p);
+    BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&this->actor, &target.p);
     if (!target.p) {
         return;
     }

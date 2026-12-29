@@ -59,22 +59,22 @@ namespace {
 struct ScrapArray;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
-extern "C" void crt_memcpy_s_0c240(void* dst, size_t dstSize, const void* src, size_t count);
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);
-extern "C" char* BSTArrayBase_ctor(char* a);
-extern "C" void BSTArrayBase_dtor_e0ca0(void*);
-extern "C" void BSScrapArrayAllocator_Deallocate(ScrapArray* arr);
-extern "C" char sub_1411b8ac0(PathingStreamMasterFileRead* a1, void** a2);
-extern "C" void* BSCompressedNavmeshBounds_FromBSNavmeshBounds(char* a1, char* a2);
-extern "C" void __cdecl EHVectorConstructorIterator(void* ptr, unsigned long long size, unsigned long long count, void(__cdecl* ctor)(void*), void(__cdecl* dtor)(void*));
-extern "C" void BSTSmartPointer_ctor(void* p);
-extern "C" void BSTSmartPointer_Release_c3850(void* p);
+extern "C" void crt_memcpy_s_0c240(void* dst, size_t dstSize, const void* src, size_t count);  // 14010c240
+extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
+extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
+extern "C" void BSTArrayBase_dtor_e0ca0(void*);  // 140ce0ca0
+extern "C" void BSScrapArrayAllocator_Deallocate(ScrapArray* arr);  // 140ce11f0
+extern "C" char BSTPathingFactoryManager_Read(PathingStreamMasterFileRead* a1, void** a2);  // 1411b8ac0
+extern "C" void* BSCompressedNavmeshBounds_FromBSNavmeshBounds(char* a1, char* a2);  // 1411ecc00
+extern "C" void __cdecl EHVectorConstructorIterator(void* ptr, unsigned long long size, unsigned long long count, void(__cdecl* ctor)(void*), void(__cdecl* dtor)(void*));  // 1415a7fc4
+extern "C" void BSTSmartPointer_ctor(void* p);  // 1404c3770
+extern "C" void BSTSmartPointer_Release_c3850(void* p);  // 1404c3850
 extern "C" void sub_1411eae60(PathingStreamMasterFileRead* a, void* b);
 extern "C" void sub_1411eb1f0(BSPathingStreamRead* a, void* b);
-extern "C" void BSNavmeshBounds_ctor(void* a);
-extern "C" void BSNavmeshBounds_Read(void* a, void* b);
+extern "C" void BSNavmeshBounds_ctor(void* a);  // 1411ebd20
+extern "C" void BSNavmeshBounds_Read(void* a, void* b);  // 1411ebe20
 extern "C" Struct_1411ecb00* BSCompressedNavmeshBounds_ctor(Struct_1411ecb00* a);
-extern "C" void BSNavmeshBounds_dtor(void* a);
+extern "C" void BSNavmeshBounds_dtor(void* a);  // 1411ebd60
 // Opaque_1411ea4e0_subField30: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1411ea4e0_subField30;
 namespace {
@@ -99,11 +99,11 @@ struct Struct_1411ea4e0_rec {
 static_assert(sizeof(Struct_1411ea4e0_rec) == 0x48, "Struct_1411ea4e0_rec layout");
 }
 struct IAllocatorFunctor;
-extern "C" char BSTArrayBase_InitialReserve(void* /*unused*/, void*** obj, unsigned int n, unsigned int a);
-extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);
+extern "C" char BSTArrayBase_InitialReserve(void* /*unused*/, void*** obj, unsigned int n, unsigned int a);  // 140ce09f0
+extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 struct ScrapArray_1411ea4e0;
-extern "C" void BSNavmeshBounds_Write(char* a1, void* a2);
-extern "C" unsigned long long BSCompressedNavmeshBounds_ToBSNavmeshBounds(char* a1, char* a2);
+extern "C" void BSNavmeshBounds_Write(char* a1, void* a2);  // 1411ec0b0
+extern "C" unsigned long long BSCompressedNavmeshBounds_ToBSNavmeshBounds(char* a1, char* a2);  // 1411ece40
 extern "C" char vtbl_1417e1408[];
 extern "C" char vtbl_1417efb40[];
 struct ScrapArray_1411ea4e0 {
@@ -249,11 +249,11 @@ struct Opaque_1411eab00_newObj;
 struct MemoryManager;
 namespace {
 }
-extern "C" void operator_delete_sized(void* block, unsigned long long size);
-extern "C" void BSCompressedNavmeshBounds_dtor(void* p);
+extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
+extern "C" void BSCompressedNavmeshBounds_dtor(void* p);  // 1411ecb70
 // Opaque_1404c5d80_ids: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1404c5d80_ids;
-extern "C" void* MemoryManager_Allocate_0ba30(unsigned long long size);
+extern "C" void* MemoryManager_Allocate_0ba30(unsigned long long size);  // 14010ba30
 namespace {
 // Saturating count * 4: returns ~0 on overflow so the allocator fails instead of wrapping.
 __forceinline unsigned long long SatMul4(unsigned int v) {
@@ -289,7 +289,7 @@ struct Struct_1411eaad0_context {
 };
 static_assert(sizeof(Struct_1411eaad0_context) == 0x30, "Struct_1411eaad0_context layout");
 }
-extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char* fmt, ...);
+extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char* fmt, ...);  // 140118990
 
 // sub_1411ea0e0  name: BSNavmeshInfo::Read  // src: FO4_PDB (BSNavmeshInfo::Read, grow rv6 G1)
 // sub_1411ea0e0: deserialize a record (counts, two index arrays, refcounted pointer array, optional sub-object) from archive a2 into a1.
@@ -438,7 +438,7 @@ void BSNavmeshInfo::Read(PathingStreamMasterFileRead* arc /* src: GUESS (medium)
     } else {
         rec->bounds = 0;
     }
-    sub_1411b8ac0(arc, (void**)&rec->cell);
+    BSTPathingFactoryManager_Read(arc, (void**)&rec->cell);
 
     void** v22 = (void**)v25[1];
     if (v25[1]) {

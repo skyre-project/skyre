@@ -149,7 +149,7 @@ struct Struct_141492470_handleKey {
 };
 static_assert(sizeof(Struct_141492470_handleKey) == 0x8, "Struct_141492470_handleKey layout");
 }
-extern "C" long long* sub_141496460(void* out, void* obj);
+extern "C" long long* BSTSmartPointer_assign_96460(void* out, void* obj);  // 141496460
 extern "C" ScriptObjectTypeEntry* BSScript_ObjectTypeInfo_FindLinkedState(Struct_141492010* a1, unsigned long long v);  // 1414966d0
 extern "C" long long DAT_1433d37b8;
 struct BSScript__ObjectTypeInfo;
@@ -625,7 +625,7 @@ char BSScript__ObjectTypeInfo::GetStaticFunction(void* handleKey__p, void** outR
             break;
         }
     }
-    sub_141496460(outRef, match);
+    BSTSmartPointer_assign_96460(outRef, match);
     return 1;
 }
 
@@ -734,7 +734,7 @@ __int64 BSScript__ObjectTypeInfo::GetStateFunction(void* key__p, void* handle__p
                     break;
                 }
             }
-            sub_141496460(outRef, found);
+            BSTSmartPointer_assign_96460(outRef, found);
             return 1;
         }
     }

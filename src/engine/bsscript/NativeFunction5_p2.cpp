@@ -21,7 +21,7 @@ struct Variant {
 };
 }
 extern "C" void* InputEvent_QUserEvent_7eed0(void);  // 14017eed0
-extern "C" void* sub_141490600(void* v);
+extern "C" void* BSScript_Variable_AsStringReference(void* v);  // 141490600
 extern "C" void BSScript_Variable_Cleanup(void* v);  // 141491a00
 extern "C" void BSScript_Variable_Assign(void* dst, void* src);  // 141491b00
 extern "C" unsigned int BSScript_Stack_GetPageForFrame(void* self, const void* a);  // 14149e7f0
@@ -70,7 +70,7 @@ bool NativeFunction5::InvokeStringBool4(void* target /* src: GUESS (low) */, voi
     void* arg0;  // src: GUESS (medium)
     if (((Struct_140a2e1f0_frame*)frame)->unk38 > 0) {
         Variant* argVal = (Variant*)BSScript_Stack_GetStackFrameVariable((BSScript__Stack*)*frame, frame, nullptr, base);  // src: GUESS (medium)
-        arg0 = sub_141490600(argVal);
+        arg0 = BSScript_Variable_AsStringReference(argVal);
     } else {
         arg0 = InputEvent_QUserEvent_7eed0();
     }

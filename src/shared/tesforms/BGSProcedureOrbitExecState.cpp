@@ -106,8 +106,8 @@ static_assert(sizeof(Struct_140478cb0_node) == 0x18, "Struct_140478cb0_node layo
 }
 extern "C" char DAT_1418ce548[];
 extern "C" char DAT_1418c6910[];
-extern "C" void* sub_140449860(void);
-extern "C" unsigned long long sub_140461a70(char* self, unsigned long long* pkey);
+extern "C" void* BSTSingletonImplicit_QInstance(void);  // 140449860
+extern "C" unsigned long long BSTFactoryManager_GetFactory(char* self, unsigned long long* pkey);  // 140461a70
 extern "C" void BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
 extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
 extern "C" void* BSTSmartPointer_PathingRequest_assign(char** self, char* n);  // 140467bc0
@@ -141,8 +141,8 @@ void** BGSProcedureOrbitExecState::Destruct() {
     char* child = (char*)((void**)this)[1];  // src: GUESS (medium) (held object released below)
     if (child) {
         Opaque_140478ac0_key* key = (Opaque_140478ac0_key*)(*(void* (**)(void*))(*(char**)child + 0x98))(child);  // src: GUESS (low) (result passed as lookup key)
-        Opaque_140478ac0_mgr* mgr = (Opaque_140478ac0_mgr*)sub_140449860();  // src: GUESS (low) (global manager lookup)
-        unsigned long long handle = sub_140461a70((char*)mgr, (unsigned long long*)key);  // src: GUESS (low) (handle from manager lookup)
+        Opaque_140478ac0_mgr* mgr = (Opaque_140478ac0_mgr*)BSTSingletonImplicit_QInstance();  // src: GUESS (low) (global manager lookup)
+        unsigned long long handle = BSTFactoryManager_GetFactory((char*)mgr, (unsigned long long*)key);  // src: GUESS (low) (handle from manager lookup)
         if (handle)
             (*(void (**)(void*, void*))(*(char**)handle + 0x10))((void*)handle, child);
     }
@@ -161,8 +161,8 @@ void BGSProcedureOrbitExecState::RecycleChildren() {
     char* target = (char*)this->targetLocation;  // src: GUESS (medium)
     if (target) {
         unsigned long long key = (*(unsigned long long (**)(char*))(*(char**)target + 0x98))(target);  // src: GUESS (medium)
-        Opaque_140478b70_mgr* mgr = (Opaque_140478b70_mgr*)sub_140449860();  // src: GUESS (medium)
-        char* handler = (char*)sub_140461a70((char*)mgr, (unsigned long long*)key);  // src: GUESS (medium)
+        Opaque_140478b70_mgr* mgr = (Opaque_140478b70_mgr*)BSTSingletonImplicit_QInstance();  // src: GUESS (medium)
+        char* handler = (char*)BSTFactoryManager_GetFactory((char*)mgr, (unsigned long long*)key);  // src: GUESS (medium)
         if (handler)
             (*(void (**)(char*, char*))(*(char**)handler + 0x10))(handler, target);
         this->targetLocation = nullptr;
@@ -209,7 +209,7 @@ void BGSProcedureOrbitExecState::LoadGame(BGSLoadGameBuffer* stream /* src: GUES
         keyBuf[0] = 0;
         stream->LoadStringA_140637c30(keyBuf);
         resolved = 0;
-        hashOwner = (Struct_140478cb0_hashOwner*)sub_140449860();
+        hashOwner = (Struct_140478cb0_hashOwner*)BSTSingletonImplicit_QInstance();
         BSCRC32_CRC_8Bytes(&hashIdx, keyBuf[0]);
         buckets = hashOwner->unk1A0;
         if (buckets) {
@@ -297,8 +297,8 @@ unsigned long long* BGSProcedureOrbitExecState::DeletingDtor(unsigned int freeFl
     if (refObject) {
         // unregister the referenced object from the manager's map before releasing it
         Opaque_1404790a0_key* key = (Opaque_1404790a0_key*)(*(void* (**)(void*))(*(char**)refObject + 0x98))(refObject);  // src: GUESS (medium)
-        Opaque_1404790a0_manager* manager = (Opaque_1404790a0_manager*)sub_140449860();  // src: GUESS (low)
-        unsigned long long result = sub_140461a70((char*)manager, (unsigned long long*)key);  // src: GUESS (low)
+        Opaque_1404790a0_manager* manager = (Opaque_1404790a0_manager*)BSTSingletonImplicit_QInstance();  // src: GUESS (low)
+        unsigned long long result = BSTFactoryManager_GetFactory((char*)manager, (unsigned long long*)key);  // src: GUESS (low)
         if (result)
             ((IBSTCreator*)result)->Destroy(refObject);
     }

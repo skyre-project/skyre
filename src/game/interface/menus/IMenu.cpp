@@ -70,10 +70,10 @@ extern "C" void MessageBoxMenu_RemoveMessageFromQueue(void* a1, void* a2);  // 1
 struct GFxValue;
 extern "C" void GFxValue_ObjectInterface_ObjectAddRef(void* /*unused*/, char* tag, int* obj);  // 140cf6830
 extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, GFxValue* t, int* p);  // 140cf6890
-extern "C" bool sub_140cf97b0(char* self);
+extern "C" bool BSInputManager_QUsingGamepad(char* self);  // 140cf97b0
 extern "C" void FxValue_AssignAndInvokeCall(void* ctx, void* val, Provider* prov, void* unused);  // 14117a9d0
 extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));  // 1415a7e5c
-extern "C" void __cdecl EHVectorConstructorIterator(void* ptr, unsigned long long size, unsigned long long count, void(__cdecl* ctor)(void*), void(__cdecl* dtor)(void*));
+extern "C" void __cdecl EHVectorConstructorIterator(void* ptr, unsigned long long size, unsigned long long count, void(__cdecl* ctor)(void*), void(__cdecl* dtor)(void*));  // 1415a7fc4
 extern "C" char vtbl_1418ef390[];
 extern "C" char vtbl_141a9a1f0[];
 extern "C" char vtbl_141973850[];
@@ -104,8 +104,8 @@ static_assert(sizeof(Struct_14116f2a0_unk10) == 0x18, "Struct_14116f2a0_unk10 la
 }
 // Opaque_14116f2a0_rawMem: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14116f2a0_rawMem;
-extern "C" void* FxDelegate_ctor(void*);
-extern "C" long long FxDelegate_RegisterHandler(FxDelegate*, void*);
+extern "C" void* FxDelegate_ctor(void*);  // 14117a900
+extern "C" long long FxDelegate_RegisterHandler(FxDelegate*, void*);  // 14117a940
 extern "C" long long sub_14117b8c0(void*);
 namespace {
 struct TagScope_14116f2a0 {

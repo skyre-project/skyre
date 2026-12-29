@@ -495,7 +495,7 @@ extern "C" TESWaterSystem* DAT_1421a05e8;
 extern "C" void bhkRigidBody_EndianSwap(char* a1);  // 141056660
 extern "C" unsigned NiStream_ReadMultipleLinkIDs(NiStream* self);  // 140ee51a0
 extern "C" void* bhkRigidBody_ApplyScale(void* self, float f);  // 1410565d0
-extern "C" void* sub_140b4d460(void* p);
+extern "C" void* hkpRigidBody_getStoredDynamicMotion(void* p);  // 140b4d460
 extern "C" float DAT_141b5bf14;
 extern "C" float DAT_141b5bde4;
 struct NiStream_141056a60;
@@ -617,7 +617,7 @@ __forceinline void warnOld(char* a2, char* BArg) {
 
 }
 extern "C" void* bhkWorldObject_GetCollidable(char* self);  // 141047b20
-extern "C" void sub_141047ba0(void* self);
+extern "C" void bhkWorldObject_UpdateCFilter(void* self);  // 141047ba0
 extern "C" __int64 sub_141047be0(void* a1, void* a2, void* a3);
 extern "C" float DAT_141b5be28;
 extern "C" unsigned long long* hkpWorldObject_GetProperty_47d80(unsigned long long* out, char* self, int key);  // 141047d80
@@ -746,7 +746,7 @@ struct Struct_1410586b0_entry {
 };
 static_assert(sizeof(Struct_1410586b0_entry) == 0x28, "Struct_1410586b0_entry layout");
 }
-extern "C" long long hkpRigidBody_setMotionType(void* refObj /* src: GUESS (low) */, int newState /* src: GUESS (low) */, int flagA /* src: GUESS (low) */, int flagB /* src: GUESS (low) */);
+extern "C" long long hkpRigidBody_setMotionType(void* refObj /* src: GUESS (low) */, int newState /* src: GUESS (low) */, int flagA /* src: GUESS (low) */, int flagB /* src: GUESS (low) */);  // 140b4d3f0
 extern "C" float sub_14105c9d0(bhkRefObject* self /* src: GUESS (medium) */);
 extern "C" char DAT_143263fc0[];
 extern "C" long DAT_143337688;
@@ -790,7 +790,7 @@ struct TagScope_141056de0 {
 }
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
+extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 namespace {
 // Struct_14105a3e0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14105a3e0_entry {
@@ -860,7 +860,7 @@ void* bhkRigidBody::LoadBinary_1410568d0(NiStream* stream) {
         hkpMotion* target = 0;  // src: GUESS (low) [retyped target -> hkpMotion: GUESS (confidence: medium), read off the code]
         int skip = 0;  // src: GUESS (low) early-out flag
         if (refObj)
-            target = (hkpMotion*)sub_140b4d460(refObj);  // src: GUESS (low)
+            target = (hkpMotion*)hkpRigidBody_getStoredDynamicMotion(refObj);  // src: GUESS (low)
         if (!target) {
             Struct_1410568d0_ref* ref = (Struct_1410568d0_ref*)this->referencedObject;  // src: GUESS (low)
             if (ref)
@@ -1243,7 +1243,7 @@ void bhkRigidBody::CloneNodeHierarchy(char* dstNode /* src: GUESS (medium) */, c
             dstObj->broadPhaseHandle.collisionFilterInfo = dstFlags;
         }
         // bhkWorldObject::UpdateCFilter
-        sub_141047ba0(dstNode);
+        bhkWorldObject_UpdateCFilter(dstNode);
     }
     unsigned idx = 0;  // src: GUESS (high)
     if (this->constraints.size) {

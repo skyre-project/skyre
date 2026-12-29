@@ -28,7 +28,7 @@ extern "C" volatile long DAT_14331c620;
 extern "C" void CombatController_AddTargetSelector(char* self, CombatTargetSelector* val);  // 140561900
 extern "C" void sub_140561970(void* obj, void* arg) throw(...);
 extern "C" void** NiRefObject_dtor_54f30(NiRefObject* self) throw(...);  // 140854f30
-extern "C" bool sub_14018ff80(unsigned* handle, char** out);
+extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_8ff80(unsigned* handle, char** out);  // 14018ff80
 extern "C" void CombatObject_SaveGame();  // 140854f80
 namespace {
 struct RefRelease {
@@ -153,7 +153,7 @@ void CombatTargetSelector::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer /* name 
     CombatObject_SaveGame();
     unsigned handle = this->target;  // src: GUESS (medium)
     unsigned long long smartRef = 0;  // src: GUESS (medium)
-    sub_14018ff80(&handle, (char**)&smartRef);
+    BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&handle, (char**)&smartRef);
     {
         RefRelease g;  // src: GUESS (low)
         g.p = (char*)smartRef;

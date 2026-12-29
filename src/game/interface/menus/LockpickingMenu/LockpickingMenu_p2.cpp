@@ -186,7 +186,7 @@ extern "C" char DAT_14185ec08[];
 extern "C" char DAT_1418f02e0[];
 extern "C" char* DAT_14219e5c0;
 extern "C" TESObjectREFR* DAT_143257ff0;
-extern "C" void sub_1403cd9e0(char* subobject /* src: GUESS (low) */, char* slot /* src: GUESS (low) */);
+extern "C" void BSTEventSource_UnregisterSink(char* subobject /* src: GUESS (low) */, char* slot /* src: GUESS (low) */);  // 1403cd9e0
 extern "C" void sub_14020c650(char* node);
 extern "C" void LockpickingMenu_RotateLockInputHelper(void* self, float v);  // 1409502f0
 extern "C" void LockpickingMenu_RotateLockpick(void* self, float v);  // 14094fad0
@@ -396,7 +396,7 @@ extern "C" unsigned BSRandom_UnsignedInt(unsigned* rng, unsigned n);  // 140ce44
 extern "C" void* ExtraDataList_GetSeedIndex(void* self);  // 140164c20
 extern "C" char DAT_14327560c[];
 extern "C" char NiControllerSequence_Activate(char* self, char a, char b, float c, float d, char* e, char g);  // 140f57d50
-extern "C" bool sub_140cf97b0(char* self);
+extern "C" bool BSInputManager_QUsingGamepad(char* self);  // 140cf97b0
 extern "C" void TutorialMenu_OpenTutorialMenu(int param_1);  // 140987240
 extern "C" float DAT_141b5be28;
 extern "C" char* DAT_143204b30;
@@ -491,7 +491,7 @@ void LockpickingMenu::Destruct() {
     (*(char**)this) = LockpickingMenu_vftable;
     *(char**)&static_cast<MenuEventHandler&>(*this) = LockpickingMenu_vftable_MenuEventHandler;
     *(char**)&static_cast<BSTEventSinkT<MenuOpenCloseEvent>&>(*this) = LockpickingMenu_vftable_BSTEventSink;
-    sub_1403cd9e0(UI_pInstance + 8, (char*)&static_cast<BSTEventSinkT<MenuOpenCloseEvent>&>(*this));
+    BSTEventSource_UnregisterSink(UI_pInstance + 8, (char*)&static_cast<BSTEventSinkT<MenuOpenCloseEvent>&>(*this));
     this->CleanupMenu();
     LockpickingMenu_pLockTarget_S = 0;
     sub_14020c650((char*)this->pickModel.entry);
@@ -920,7 +920,7 @@ void LockpickingMenu::OnAnimationFinished(char* key /* src: GUESS (medium) */) {
     // Slot at +0x90: play its sequence, then open the tutorial with an offset id.
     if (key == (char*)this->lockIntro) {
         NiControllerSequence_Activate((char*)this->lockRotate, 0, 1, kFloat_1_copy10, 0.0f, 0, 0);
-        int enabled = sub_140cf97b0(g_Main_ctor_ptr) != 0;  // src: GUESS (low)
+        int enabled = BSInputManager_QUsingGamepad(g_Main_ctor_ptr) != 0;  // src: GUESS (low)
         TutorialMenu_OpenTutorialMenu(enabled + 0xED);
         *((char*)&this->tutorialMenuOpening) = 1;
         // Slot at +0xA8: play the second cached sequence only.

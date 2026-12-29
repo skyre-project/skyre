@@ -37,7 +37,7 @@ extern "C" void hkDataClass_getName(char* a);  // 140c5b400
 extern "C" void Writer_writeMembersCommon(char* a1, char* a2, char* a3);  // 140c6b6c0
 extern "C" __int64 Writer_writeInt(__int64 a1, __int64 a2);  // 140c6d4a0
 
-extern "C" int sub_140c5ae30(void* a);
+extern "C" int hkDataObject_isNull(void* a);  // 140c5ae30
 extern "C" int hkMapBase_getWithDefault_6bf10(void* a, void* b, unsigned int c);  // 140c6bf10
 extern "C" long long hkRefPtr_Release(void* a);  // 140c5aa10
 
@@ -51,7 +51,7 @@ extern "C" long long sub_140c6d530(Struct_140c6b6c0* self /* src: GUESS (medium)
     void* v7;
     char* v5;
 
-    if (self->unk88 == 0 || sub_140c5ae30(object) || (hkDataObject_getHandle((void**)object, &v9), v10 = v9, objectIndex = hkMapBase_getWithDefault_6bf10(((Struct_140c6d530_a1*)self)->unk90, &v10, 0xFFFFFFFF), objectIndex == -1)) {
+    if (self->unk88 == 0 || hkDataObject_isNull(object) || (hkDataObject_getHandle((void**)object, &v9), v10 = v9, objectIndex = hkMapBase_getWithDefault_6bf10(((Struct_140c6d530_a1*)self)->unk90, &v10, 0xFFFFFFFF), objectIndex == -1)) {
         hkDataObject_ctor_5a910((char*)&v11, object);
     } else {
         hkRefPtr_ctor((char*)&v11, *((char***)self->unkA0)[objectIndex]);

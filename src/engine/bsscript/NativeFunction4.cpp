@@ -53,7 +53,7 @@ extern "C" void BSScript_NF_util_NativeFunctionBase_dtor(BSScript__NF_util__Nati
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 extern "C" void* BSScript_TypeTraits_Actor_ExtractFromVariable(void* base, void* vm);  // 140a0d920
 struct Struct_14149c7d0;
-extern "C" unsigned* sub_141490780(unsigned* p);
+extern "C" unsigned* BSScript_Variable_AsObjectReference(unsigned* p);  // 141490780
 extern "C" void BSScript_Variable_Cleanup(void* variant);  // 141491a00
 extern "C" void BSScript_Variable_Assign(unsigned long long* dst, unsigned long long* src);  // 141491b00
 extern "C" unsigned BSScript_Stack_GetPageForFrame(Struct_14149c7d0* self, unsigned long long addr);  // 14149e7f0
@@ -88,7 +88,7 @@ struct Variant {
 };
 extern "C" void* InputEvent_QUserEvent_7eed0(void);  // 14017eed0
 extern "C" __int64 BSScript_TypeTraits_BGSMessage_ExtractFromVariable(int* a1);  // 140a1a660
-extern "C" void* sub_141490600(Variant* v);
+extern "C" void* BSScript_Variable_AsStringReference(Variant* v);  // 141490600
 extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
 extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
 extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
@@ -253,13 +253,13 @@ bool NativeFunction4::MarshallAndDispatch(void* base /* src: GUESS (medium) */, 
         unsigned* v = (unsigned*)BSScript_Stack_GetStackFrameVariable(*frame, frame, (void*)1, baseOffset);  // src: GUESS (low)
         arg1 = 0;
         if (GetVarType(v) == 1) {
-            BSScript__Object* obj = (BSScript__Object*)*(char**)sub_141490780(v);  // src: GUESS (low) (object payload of the variant) [retyped obj -> BSScript__Object: GUESS (confidence: medium), read off the code]
+            BSScript__Object* obj = (BSScript__Object*)*(char**)BSScript_Variable_AsObjectReference(v);  // src: GUESS (low) (object payload of the variant) [retyped obj -> BSScript__Object: GUESS (confidence: medium), read off the code]
             if (obj) {
                 SkyrimScript__HandlePolicy* policy = (SkyrimScript__HandlePolicy*)BSScript_Object_pHandlePolicy;  // src: GUESS (low) (type/handle policy object)
                 void** vtbl = *(void***)policy;
                 void* typeInfo = obj->GetHandle();  // src: GUESS (low)
                 if (((bool (*)(void*, unsigned, void*))vtbl[1])(BSScript_Object_pHandlePolicy, 0x5B, typeInfo)) {
-                    BSScript__Object* obj2 = (BSScript__Object*)*(char**)sub_141490780(v);  // src: GUESS (low)
+                    BSScript__Object* obj2 = (BSScript__Object*)*(char**)BSScript_Variable_AsObjectReference(v);  // src: GUESS (low)
                     if (obj2) {
                         void* handle = obj2->GetHandle();  // src: GUESS (low)
                         SkyrimScript__HandlePolicy* policy2 = (SkyrimScript__HandlePolicy*)BSScript_Object_pHandlePolicy;
@@ -329,7 +329,7 @@ unsigned int NativeFunction4::Invoke(int* selfHandle /* src: GUESS (medium) hand
     void* arg0;  // src: GUESS (medium) first callback argument
     if (count > 0) {
         Variant* argVar0 = (Variant*)BSScript_Stack_GetStackFrameVariable(*frame, frame, nullptr, page);  // src: GUESS (medium) argument 0 variant
-        arg0 = sub_141490600(argVar0);
+        arg0 = BSScript_Variable_AsStringReference(argVar0);
     } else {
         arg0 = InputEvent_QUserEvent_7eed0();
     }

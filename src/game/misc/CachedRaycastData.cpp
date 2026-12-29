@@ -92,7 +92,7 @@ struct Struct_14054b280_state {
 };
 static_assert(sizeof(Struct_14054b280_state) == 0x110, "Struct_14054b280_state layout");
 }
-extern "C" void sub_14054b280(void* self, int* outGroup);
+extern "C" void CachedRaycastData_ExtractCastInfo(void* self, int* outGroup);  // 14054b280
 extern "C" void bhkWorld_LockForRead(char* a);  // 14104fca0
 extern "C" void bhkWorld_UnlockForRead(char* a);  // 14104fcc0
 #include "skd_ints.h"
@@ -221,7 +221,7 @@ bool* CachedRaycastData::castRay(bool* outHit /* src: GUESS (medium) */, Opaque_
     const __m128* start /* src: GUESS (medium) */ = (const __m128*)start__p;
     const __m128* end /* src: GUESS (medium) */ = (const __m128*)end__p;
     int group = this->refrHandle;
-    ::sub_14054b280(this, &group);
+    ::CachedRaycastData_ExtractCastInfo(this, &group);
 
     unsigned int filterInfo = (this->group << 16) | 0x2Bu;  // src: GUESS (medium)
     bhkCollisionFilter_SetLayerCollisionMask(bhkCollisionFilter_pInstance, 0x2B, 0x10002200Eull);

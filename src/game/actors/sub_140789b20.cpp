@@ -10,7 +10,7 @@ struct AIProcess;
 struct Actor;
 struct PlayerCharacter;
 
-extern "C" bool sub_14018ff80(void* handle, void* out);
+extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_8ff80(void* handle, void* out);  // 14018ff80
 extern "C" unsigned char Actor_GetCommandState(Actor* a);  // 140687f30
 extern "C" unsigned char AIProcess_GetGreetingFlag(AIProcess* a);  // 1406f5250
 extern "C" bool Actor_IsTalking(Actor* a);  // 1406754b0
@@ -32,7 +32,7 @@ struct RefRelease {
 extern "C" bool sub_140789b20(unsigned* handle /* src: GUESS (medium) */) {
     bool gated = false;  // src: GUESS (medium) (result of the checks below)
     TESObjectREFR* objPtr = nullptr;  // src: GUESS (medium) (raw pointer filled by handle lookup)
-    sub_14018ff80(handle, &objPtr);
+    BSPointerHandleManagerInterface_GetSmartPointer_8ff80(handle, &objPtr);
     Actor* actor = (Actor*)objPtr;  // src: GUESS (medium) (typed view of the looked-up object)
     RefRelease releaseGuard;  // src: GUESS (medium) (RAII release of the looked-up ref)
     releaseGuard.ref = (char*)actor;

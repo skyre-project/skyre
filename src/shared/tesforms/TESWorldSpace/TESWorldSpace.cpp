@@ -328,7 +328,7 @@ struct Lock {
 extern "C" bool TESForm_IsDefaultForm_e6620(char* obj /* src: GUESS (medium) */);  // 1401e6620
 extern "C" TESModel* TESModel_ctor(void** self);  // 1401ea8e0
 extern "C" TESTexture* TESTexture_ctor(char* self);  // 1401f2950
-extern "C" void* sub_14020d030(void* self);
+extern "C" void* BGSLocalizedString_ctor(void* self);  // 14020d030
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
 struct MemoryManager;
@@ -362,7 +362,7 @@ extern "C" unsigned int TESForm_SetInitialized(char* a, char* b);  // 1401e60b0
 extern "C" void TESForm_LoadForm(char* a, char* b);  // 1401e6900
 extern "C" void TESFullName_LoadFullNameChunk(char* self, TESFile* rec);  // 1401e83d0
 extern "C" void TESModel_LoadModelChunk(long long* self, TESFile* rec);  // 1401eade0
-extern "C" void* sub_1401f3420(char* a1, const char* a2);
+extern "C" void* TESTexture_SetTextureName(char* a1, const char* a2);  // 1401f3420
 extern "C" void BGSLargeRefData_LoadChunk(char* self, TESFile* rec);  // 14028ffb0
 extern "C" void TESWorldSpace_ValidateMapOffsetBlock(void* buf, unsigned size);  // 140313400
 extern "C" unsigned long long* MemoryManager_AutoScrapBuffer_ctor(unsigned long long* out, unsigned long long size, unsigned long long align);  // 140cddf40
@@ -1190,7 +1190,7 @@ TESWorldSpace* TESWorldSpace::Construct_14030acd0() {
     TESModel* const modelPart = this;
     this->TESForm::Construct();
     *(const void**)fullNamePart = TESFullName_vftable;
-    sub_14020d030(&this->fullName);
+    BGSLocalizedString_ctor(&this->fullName);
     TESModel_ctor((void**)modelPart);
     *(const void**)this = TESWorldSpace_vftable;
     *(const void**)fullNamePart = TESWorldSpace_vftable_TESFullName;
@@ -1587,7 +1587,7 @@ bool TESWorldSpace::Load(TESFile* mod) {
                 ScrapBuf buf(sz);
                 char* p = (char*)buf.ptr;
                 mod->ReadData(p, sz);
-                sub_1401f3420((char*)&this->canopyShadowTexture, p);
+                TESTexture_SetTextureName((char*)&this->canopyShadowTexture, p);
             }
             break;
         }

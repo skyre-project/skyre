@@ -34,7 +34,7 @@ extern "C" int DAT_143338b10;
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void SpinLock_Acquire(void);  // 141082bf0
 extern "C" void SpinLock_Release(void);  // 141082ca0
-extern "C" void sub_141091ca0(bhkSerializable* self, void** obj, void* arg);
+extern "C" void bhkConstraint_CopyMembers(bhkSerializable* self, void** obj, void* arg);  // 141091ca0
 extern "C" unsigned int DAT_14369a278;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
@@ -53,7 +53,7 @@ struct TlsTag {
 }
 typedef unsigned long long u64;
 extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
-extern "C" void sub_141092320(bhkRefObject* self /* src: GUESS (medium) */, char* owner /* src: GUESS (low) */);
+extern "C" void bhkConstraint_GetCinfo(bhkRefObject* self /* src: GUESS (medium) */, char* owner /* src: GUESS (low) */);  // 141092320
 extern "C" char DAT_141a7db78[];
 namespace {
 struct TagGuard {
@@ -126,7 +126,7 @@ void** bhkGenericConstraint::CreateAndAttachRefObject(void* arg /* src: GUESS (l
         obj = nullptr;
     }
     SpinLock_Acquire();
-    sub_141091ca0(this, (void**)obj, arg);
+    bhkConstraint_CopyMembers(this, (void**)obj, arg);
     SpinLock_Release();
     return (void**)obj;
 }
@@ -153,7 +153,7 @@ bhkSerializable* bhkGenericConstraint::GetOrCreateCinfo(bool* wasNull /* src: GU
         if (this->referencedObject) {
             u64 tagged = (u64)&block->unk08;  // src: GUESS (low)
             char* ownerBase = tagged ? (char*)(tagged - 8) : 0;  // src: GUESS (low)
-            sub_141092320(this, ownerBase);
+            bhkConstraint_GetCinfo(this, ownerBase);
         }
     }
     return this->serializable;

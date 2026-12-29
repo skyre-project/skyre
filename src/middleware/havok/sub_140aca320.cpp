@@ -16,7 +16,7 @@ static_assert(sizeof(Struct_140aca320_v10) == 0x18, "Struct_140aca320_v10 layout
 }
 extern "C" void hkbRagdollDriver_initRagdollPoseAndVelocity(hkbRagdollDriver* a1, long long a2, long long a3, float a4);  // 140ac96d0
 extern "C" void sub_140acb120();
-extern "C" long long sub_140acae70(long long a);
+extern "C" long long hkbContext_getWorld(long long a);  // 140acae70
 extern "C" void sub_140bf0ed0(long long* s);
 extern "C" unsigned long long sub_140bf1230(char* a);
 extern "C" long long hkaRagdollRigidBodyController_ctor(long long a, long long b);  // 140bf0bb0
@@ -47,7 +47,7 @@ extern "C" void sub_140aca320(hkbRagdollDriver* self, long long a2, long long a3
             Struct_140aca320_v10* v10 = (Struct_140aca320_v10*)**(long long**)&self->ragdoll->rigidBodies.data;
             if (!v10 || !v10->unk10) {
                 ((void (*)(long long))sub_140acb120)(a2);
-                long long v11 = sub_140acae70(a2);
+                long long v11 = hkbContext_getWorld(a2);
                 hkaRagdollInstance_InitRagdollInstance((long long)self->ragdoll, v11, true);
                 ((void (*)(long long))sub_140acb120)(a2);
             }

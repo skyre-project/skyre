@@ -43,7 +43,7 @@ extern "C" int DAT_143337a68;
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void SpinLock_Acquire(void);  // 141082bf0
 extern "C" void SpinLock_Release(void);  // 141082ca0
-extern "C" void sub_141091ca0(bhkSerializable* a, bhkConstraint* b, void* c);
+extern "C" void bhkConstraint_CopyMembers(bhkSerializable* a, bhkConstraint* b, void* c);  // 141091ca0
 namespace {
 struct TagScope {
     int* p;
@@ -59,7 +59,7 @@ struct TagScope {
 typedef unsigned long long u64;
 extern "C" char DAT_141941550[];
 extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
-extern "C" void sub_141092320(bhkRefObject* self, void* v);
+extern "C" void bhkConstraint_GetCinfo(bhkRefObject* self, void* v);  // 141092320
 namespace {
 struct TagScope_1410a0070 {
     int* p;
@@ -146,7 +146,7 @@ bhkHingeConstraint* bhkHingeConstraint::Create(void* param2 /* src: GUESS (low) 
         hinge = nullptr;
     }
     SpinLock_Acquire();
-    sub_141091ca0(this, hinge, param2);
+    bhkConstraint_CopyMembers(this, hinge, param2);
     SpinLock_Release();
     return hinge;  // hinge is null when the allocation failed
 }
@@ -174,7 +174,7 @@ unsigned long long bhkHingeConstraint::GetOrCreateCinfo(bool* wasNull /* src: GU
             hkConstraintCinfo* refTarget = (hkConstraintCinfo*)hinge;  // src: GUESS (low)
             if ((&hinge->unk08) == nullptr)
                 refTarget = nullptr;
-            sub_141092320(this, refTarget);
+            bhkConstraint_GetCinfo(this, refTarget);
         }
     }
     return (u64)this->serializable;

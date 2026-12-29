@@ -52,7 +52,7 @@ extern "C" __int64 hkContainerTempAllocator_Allocator_bufFree(__int64 a1, __int6
 extern "C" void hkRefPtr_Release(void* a);  // 140c5aa10
 extern "C" __m128i* hkDataObject_getHandle(void** a1, __m128i* a2);  // 140c5adb0
 extern "C" char* hkDataObject_getClass(char** a1, char* a2);  // 140c5ae00
-extern "C" int sub_140c5ae30(void* a);
+extern "C" int hkDataObject_isNull(void* a);  // 140c5ae30
 extern "C" int sub_140c5ae40(char* a);
 extern "C" int sub_140c5ae50(char* a, int idx);
 extern "C" int sub_140c5ae60(char* a, int idx);
@@ -110,7 +110,7 @@ extern "C" void sub_140c6c9d0(Struct_140c6b6c0* a1, void* a2, void** a3, uint32_
         if (low != 0 || high != 0) {
             (*(void (**)(void*, void**, WorkItem*))(*(char**)a2 + 0x50))(a2, &v29, &item);
             sub_140c6b8f0((char*)&a1->unk88, (char*)&v24, (char*)&v29);
-            if (!sub_140c5ae30(&v24)) {
+            if (!hkDataObject_isNull(&v24)) {
                 v33 = *hkDataObject_getHandle(&v24, &v37);
                 if (hkMapBase_getWithDefault_6bf10((char*)((Struct_140c6c9d0_a1*)a1)->unk58, (long long*)&v33, 0xFFFFFFFFu) == 0xFFFFFFFFu) {
                     hkDataObject_getClass((char**)&v24, (char*)&v28);

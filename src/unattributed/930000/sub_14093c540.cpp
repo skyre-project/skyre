@@ -16,7 +16,7 @@ struct TESObjectREFR;
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(void* handle, void* out);  // 14017ebe0
 extern "C" void* TESObjectREFR_GetTeleport(TESObjectREFR* obj);  // 140301090
 extern "C" float NiPoint3_GetUnclampedZAngleFromVector(void* v);  // 140edbe70
-extern "C" long long sub_140909030(GFxValue* slot, double v);
+extern "C" long long GFxValue_SetNumber(GFxValue* slot, double v);  // 140909030
 
 extern "C" PlayerCharacter* DAT_143230778;
 extern "C" int DAT_1420a85b8;
@@ -103,9 +103,9 @@ extern "C" bool sub_14093c540(Struct_14093b0b0* self /* src: GUESS (medium) */, 
         if (ang < 0.0f)
             ang = ang + 6.2831855f;
         unsigned entryIdx = self->unk14BC;  // src: GUESS (medium)
-        sub_140909030(ARRAY_ELEMENT(GFxValue, entries, (4 * entryIdx)), ang * 57.295776f);
-        sub_140909030(ARRAY_ELEMENT(GFxValue, entries, (4 * self->unk14BC + 1)), fadeValue);
-        sub_140909030(ARRAY_ELEMENT(GFxValue, entries, (4 * self->unk14BC + 2)), refKind);
+        GFxValue_SetNumber(ARRAY_ELEMENT(GFxValue, entries, (4 * entryIdx)), ang * 57.295776f);
+        GFxValue_SetNumber(ARRAY_ELEMENT(GFxValue, entries, (4 * self->unk14BC + 1)), fadeValue);
+        GFxValue_SetNumber(ARRAY_ELEMENT(GFxValue, entries, (4 * self->unk14BC + 2)), refKind);
         float slotHi, slotLo;  // src: GUESS (low)
         if (isSpecialRef) {
             slotHi = fMapQuestMarkerMinPercentSize;
@@ -114,7 +114,7 @@ extern "C" bool sub_14093c540(Struct_14093b0b0* self /* src: GUESS (medium) */, 
             slotHi = fMapMarkerMinPercentSize;
             slotLo = fMapMarkerMaxPercentSize;
         }
-        sub_140909030(ARRAY_ELEMENT(GFxValue, entries, (4 * self->unk14BC + 3)), slotHi - (slotLo - slotHi) * fade);
+        GFxValue_SetNumber(ARRAY_ELEMENT(GFxValue, entries, (4 * self->unk14BC + 3)), slotHi - (slotLo - slotHi) * fade);
         self->unk14BC += 1;
         added = true;
     }

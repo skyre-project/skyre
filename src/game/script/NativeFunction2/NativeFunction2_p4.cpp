@@ -16,7 +16,7 @@ struct Variant {
 extern "C" void* InputEvent_QUserEvent_7eed0(void);  // 14017eed0
 extern "C" unsigned long long sub_1409fdfd0(unsigned long long* self, unsigned int idx, unsigned int tag);
 extern "C" __int64 BSScript_TypeTraits_TESForm_ExtractFromVariable(unsigned* a1);  // 140a391c0
-extern "C" void* sub_141490600(void* v);
+extern "C" void* BSScript_Variable_AsStringReference(void* v);  // 141490600
 extern "C" void BSScript_Variable_Cleanup(void* v);  // 141491a00
 extern "C" void BSScript_Variable_Assign(void* dst, void* src);  // 141491b00
 extern "C" unsigned int BSScript_Stack_GetPageForFrame(void* a1, const void* a2);  // 14149e7f0
@@ -54,7 +54,7 @@ unsigned int NativeFunction2::MarshallAndDispatch_140a39c00(unsigned* handle /* 
     void* arg1;  // src: GUESS (medium)
     if (frame->size > 1u) {
         Variant* v = (Variant*)BSScript_Stack_GetStackFrameVariable((BSScript__Stack*)frame->parent, frame, (void*)1, tag);  // src: GUESS (medium)
-        arg1 = sub_141490600(v);
+        arg1 = BSScript_Variable_AsStringReference(v);
     } else {
         arg1 = InputEvent_QUserEvent_7eed0();
     }

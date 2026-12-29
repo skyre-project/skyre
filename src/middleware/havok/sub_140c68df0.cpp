@@ -48,7 +48,7 @@ extern "C" void hkDataArray_Value_assign_hkInt64(void* item, unsigned long long 
 extern "C" void hkDataArray_Value_setVec(void* item, void* v, int n);  // 140c5b0e0
 extern "C" void hkDataArray_Value_assign_const_char(void* item, void* s);  // 140c5af70
 extern "C" void* hkDataArray_Value_asArray(void* item, void* out);  // 140c5b050
-extern "C" void sub_140c5b120(void* handle);
+extern "C" void hkDataArray_dtor(void* handle);  // 140c5b120
 extern "C" void sub_140c5b180(void* arr, int n);
 extern "C" void* hkDataArray_getClass(void* arr, void* cls);  // 140c5b1f0
 extern "C" void* hkDataArray_swizzleObjectMember(void* arr, void* out, void* name);  // 140c5b220
@@ -310,10 +310,10 @@ extern "C" void sub_140c68df0(Struct_140c68df0_reader* reader, void** arr, int n
                     void* sub;
                     hkDataArray_Value_asArray(hkDataArray_at(&col, &it, i), &sub);
                     sub_140c68df0(reader, &sub, ((Member*)members.data)[k].tupleCount);
-                    sub_140c5b120(&sub);
+                    hkDataArray_dtor(&sub);
                 }
             }
-            sub_140c5b120(&col);
+            hkDataArray_dtor(&col);
         }
 
         // ~hkLocalArray<Member>

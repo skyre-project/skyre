@@ -42,7 +42,7 @@ struct Struct_140d73010_alloc {
 static_assert(sizeof(Struct_140d73010_alloc) == 0x48, "Struct_140d73010_alloc layout");
 }
 
-extern "C" void* sub_140d6fa40(size_t size, void* heap);
+extern "C" void* GStackMemPool_512_8_GMemPoolImmediateFree_Alloc(size_t size, void* heap);  // 140d6fa40
 extern "C" void GNumericBase_ReadPrintFormat(void* self, const void* str);  // 140d73eb0
 extern "C" char GMsgFormat_ReplaceFormatter(char* a1, unsigned long long a2, unsigned long long a3, unsigned char a4);  // 140d74140
 extern "C" char vtbl_141a2d290[];
@@ -146,7 +146,7 @@ extern "C" void sub_140d73010(GDoubleFormatter* a1, const StringDataPtr* a2) {
         }
         case 's':
             if (v9[1] == 'w') {
-                Struct_140d73010_alloc* alloc = (Struct_140d73010_alloc*)sub_140d6fa40(0x48, ((Struct_140d73010_unk08*)a1->pParentFmt)->unk1E0);
+                Struct_140d73010_alloc* alloc = (Struct_140d73010_alloc*)GStackMemPool_512_8_GMemPoolImmediateFree_Alloc(0x48, ((Struct_140d73010_unk08*)a1->pParentFmt)->unk1E0);
                 if (alloc) {
                     double d = a1->Value;
                     double adj = (d > 0.0) ? (d + 0.5) : (d - 0.5);

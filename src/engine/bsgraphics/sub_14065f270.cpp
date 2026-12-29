@@ -20,7 +20,7 @@ extern "C" void BSGraphics_Renderer_RequestWindowResize(void* self, int cx, int 
 extern "C" void BSGraphics_Renderer_SetWindowActiveState(void* self, bool active);  // 141008be0
 extern "C" int SetCursorVisibility(void* self, unsigned char flag);  // 14117a5e0
 extern "C" void sub_140cf9790(void* self, bool flag);
-extern "C" bool sub_140cf9840(void* self);
+extern "C" bool BSInputManager_IsGamepadConnected(void* self);  // 140cf9840
 
 extern "C" LRESULT sub_14065f270(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam) {
     int cx;  // src: GUESS (medium)  client width for resize
@@ -81,7 +81,7 @@ extern "C" LRESULT sub_14065f270(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lPar
         return 0;
 
     case WM_SYSCOMMAND:  // 0x112
-        if (g_Main_ctor_ptr && sub_140cf9840(g_Main_ctor_ptr)) {
+        if (g_Main_ctor_ptr && BSInputManager_IsGamepadConnected(g_Main_ctor_ptr)) {
             unsigned int cmd = (unsigned short)wParam;  // src: GUESS (medium)  SC_* command id
             if (cmd == SC_SCREENSAVE || cmd == SC_MONITORPOWER)
                 return 0;

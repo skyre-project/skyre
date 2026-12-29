@@ -18,7 +18,7 @@ struct Struct_140a0d920_vt {
 };
 static_assert(sizeof(Struct_140a0d920_vt) == 0x10, "Struct_140a0d920_vt layout");
 }
-extern "C" unsigned int* sub_141490780(void*);
+extern "C" unsigned int* BSScript_Variable_AsObjectReference(void*);  // 141490780
 extern "C" void* BSScript_Object_GetHandle(BSScript__Object*);  // 14148e250
 extern "C" void* DAT_1433d3750;
 
@@ -39,12 +39,12 @@ typedef long long (*Vfn8)(void*, int, void*);
 
 extern "C" Character* sub_140a0d920(unsigned* self /* src: GUESS (medium) */) {
     if (KindOf(self) == 1) {
-        void** refSlot = (void**)sub_141490780(self);  // src: GUESS (medium)
+        void** refSlot = (void**)BSScript_Variable_AsObjectReference(self);  // src: GUESS (medium)
         if (*refSlot != 0) {
             Struct_140a0d920_vt* vt = (Struct_140a0d920_vt*)*(char**)BSScript_Object_pHandlePolicy;  // src: GUESS (medium)
             void* handle = BSScript_Object_GetHandle((BSScript__Object*)*refSlot);  // src: GUESS (medium)
             if (((char (*)(void*, int, void*))((const BSScript__IObjectHandlePolicy_vtbl*)vt)->HandleIsType)(BSScript_Object_pHandlePolicy, 0x3e, handle)) {  // class: GUESS (confidence: medium) (read, not recorded)
-                refSlot = (void**)sub_141490780(self);
+                refSlot = (void**)BSScript_Variable_AsObjectReference(self);
                 if (*refSlot != 0) {
                     void* handle2 = BSScript_Object_GetHandle((BSScript__Object*)*refSlot);  // src: GUESS (medium)
                     if (((BSScript__IObjectHandlePolicy*)BSScript_Object_pHandlePolicy)->IsHandleLoaded((uint64_t)handle2))

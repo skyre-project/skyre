@@ -136,7 +136,7 @@ struct Pair {
 }
 extern "C" char DAT_141ac1130[];
 extern "C" char DAT_141b29938[];
-extern "C" void sub_1414c7a60(char* a1);
+extern "C" void BSScript_Internal_SuspendedStack_dtor(char* a1);  // 1414c7a60
 extern "C" char* BSScript_Stack_CopyAssign(char* a1, char* a2);  // 1414c7f60
 namespace {
 // RefCounted: the queued object (BSAnimationGraphManager); only its intrusive reference count; src: SHAPE
@@ -261,7 +261,7 @@ unsigned int BSTCommonStaticMessageQueue::PopInternal_1414c9ce0(char* out /* src
         return 0;
     Opaque_1414c9ce0_slot* slot = (Opaque_1414c9ce0_slot*)((Struct_1414c9ce0_this_el*)this)[((unsigned long long)((Struct_1411f7d70_this*)this)->unk818 + 1)].unk00;  // src: GUESS (medium) 16-byte slot after head
     BSScript_Stack_CopyAssign(out, (char*)slot);
-    sub_1414c7a60((char*)slot);
+    BSScript_Internal_SuspendedStack_dtor((char*)slot);
     unsigned newHead = (((Struct_1411f7d70_this*)this)->unk818 + 1) & 0x7f;  // src: GUESS (high) head wraps mod 0x80
     --((Struct_1411f7d70_this*)this)->unk810;
     ((Struct_1411f7d70_this*)this)->unk818 = newHead;

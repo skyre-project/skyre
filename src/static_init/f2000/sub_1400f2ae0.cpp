@@ -6,7 +6,7 @@
 
 extern "C" int BSCRC32_GenerateCRC_e2240(unsigned* out, const char* s, int mode);  // 140ce2240
 extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" char* sub_1407a6e20(void* a);
+extern "C" char* BSTSingletonImplicit_QInstance_a6e20(void* a);  // 1407a6e20
 extern "C" void BSTScatterTable_Insert_a6be0(void* a, unsigned* b, void** c, char* d);  // 1407a6be0
 extern "C" void sub_1417b6a90(void);
 
@@ -30,7 +30,7 @@ extern "C" int sub_1400f2ae0(void* a1) {
         v5 = (unsigned)messageID;
         DAT_143350a88 = (void*)DAT_141ac4770;
         factory = &DAT_143350a88;
-        BSTScatterTable_Insert_a6be0((void*)(sub_1407a6e20(a1) + 8), &v5, (void**)&factory, &inserted);
+        BSTScatterTable_Insert_a6be0((void*)(BSTSingletonImplicit_QInstance_a6e20(a1) + 8), &v5, (void**)&factory, &inserted);
         DAT_143350a88 = (void*)DAT_141ac47b0;
     } catch (...) {
         throw;

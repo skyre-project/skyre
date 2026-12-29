@@ -9,7 +9,7 @@ struct BGSPackageDataPointerTemplate;
 extern "C" void PackageTarget_dtor();  // 1404a5a20
 extern "C" void sub_1404a57e0(void* p);
 extern "C" void ByteSwapWordPair(void* p);  // 1404a5800
-extern "C" void* sub_1404a5930(void* out, void* in);
+extern "C" void* PackageTarget_ctor_a5930(void* out, void* in);  // 1404a5930
 extern "C" void* TESPackage_CopyPackageTarget(void* out, void* in);  // 1404a5840
 namespace {
 // (fix 2026-10-27 split-local: retail buf @rsp+0x20 size 0x10 as ONE object; sub_1401cdd10 fills 0xc / 0x10 bytes of it)
@@ -38,7 +38,7 @@ void BGSPackageDataTargetSelector::InternalLoad(TESFile* apFile /* name src: FO4
         if (apFile->isBigEndian)
             ByteSwapWordPair(&buf);
         apFile->NextChunk();
-        src = (Struct_1404a5840*)sub_1404a5930(scratch, &buf);
+        src = (Struct_1404a5840*)PackageTarget_ctor_a5930(scratch, &buf);
     } else {
         if (subRecordType != 0x54445450)
             return;

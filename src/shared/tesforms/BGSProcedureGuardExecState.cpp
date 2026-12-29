@@ -53,8 +53,8 @@ struct Struct_140473c90_node {
 static_assert(sizeof(Struct_140473c90_node) == 0x18, "Struct_140473c90_node layout");
 }
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
-extern "C" void* sub_140449860(void);
-extern "C" unsigned long long sub_140461a70(char* self, unsigned long long* pkey);
+extern "C" void* BSTSingletonImplicit_QInstance(void);  // 140449860
+extern "C" unsigned long long BSTFactoryManager_GetFactory(char* self, unsigned long long* pkey);  // 140461a70
 extern "C" char DAT_1418c75b0[];
 extern "C" char DAT_1418c6910[];
 extern "C" void BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
@@ -88,8 +88,8 @@ void** BGSProcedureGuardExecState::Destruct() {
         if (child) {
             // vtbl slot 0x98: returns the key used to look up the notify target
             Opaque_140473ae0_key* key = (Opaque_140473ae0_key*)((unsigned long long (*)(void*))(*(IAIWorldLocation_vtbl**)child)->QType)(child);  // src: GUESS (medium)
-            Opaque_140473ae0_manager* manager = (Opaque_140473ae0_manager*)sub_140449860();  // src: GUESS (low)
-            BSTDerivedCreator* result = (BSTDerivedCreator*)sub_140461a70((char*)manager, (unsigned long long*)key);  // src: GUESS (medium)
+            Opaque_140473ae0_manager* manager = (Opaque_140473ae0_manager*)BSTSingletonImplicit_QInstance();  // src: GUESS (low)
+            BSTDerivedCreator* result = (BSTDerivedCreator*)BSTFactoryManager_GetFactory((char*)manager, (unsigned long long*)key);  // src: GUESS (medium)
             if (result)
                 result->Destroy(child);
         }
@@ -109,8 +109,8 @@ void BGSProcedureGuardExecState::RecycleChildren() {
     if (execState) {
         // vfunc 0x98 yields the key used to look up the handler
         Opaque_140473b70_lookupKey* lookupKey = (Opaque_140473b70_lookupKey*)((void* (*)(void*))(*(IAIWorldLocation_vtbl**)execState)->QType)(execState);  // src: GUESS (medium)
-        Opaque_140473b70_manager* manager = (Opaque_140473b70_manager*)sub_140449860();  // src: GUESS (medium)
-        IAIWorldLocation* handler = (IAIWorldLocation*)sub_140461a70((char*)manager, (unsigned long long*)lookupKey);  // src: GUESS (medium) handler object (vfunc 2 releases execState)
+        Opaque_140473b70_manager* manager = (Opaque_140473b70_manager*)BSTSingletonImplicit_QInstance();  // src: GUESS (medium)
+        IAIWorldLocation* handler = (IAIWorldLocation*)BSTFactoryManager_GetFactory((char*)manager, (unsigned long long*)lookupKey);  // src: GUESS (medium) handler object (vfunc 2 releases execState)
         if (handler)
             ((void (*)(void*, void*))(*(IAIWorldLocation_vtbl**)handler)->RecycleChildren)(handler, execState);
         this->warnAndAttackArea = 0;
@@ -147,7 +147,7 @@ void BGSProcedureGuardExecState::LoadGame(BGSLoadGameBuffer* reader /* src: GUES
         keyGuard.st = 0xFFFFFFFFFFFFFFFEULL;
         keyGuard.key = 0;
         reader->LoadStringA_140637c30(&keyGuard.key);
-        Struct_140473c90_manager* manager = (Struct_140473c90_manager*)sub_140449860();  // src: GUESS (low)
+        Struct_140473c90_manager* manager = (Struct_140473c90_manager*)BSTSingletonImplicit_QInstance();  // src: GUESS (low)
         unsigned hash;  // src: GUESS (medium)
         BSCRC32_CRC_8Bytes(&hash, keyGuard.key);
         char* table = (char*)manager->unk1A0;  // src: GUESS (medium)

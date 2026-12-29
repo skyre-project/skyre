@@ -7,7 +7,7 @@
 #include "global_names.h"  // global names
 extern "C" char DAT_141a27538[];
 extern "C" char DAT_14190ac28[];
-extern "C" void sub_1406309a0(void* sinkList /* src: GUESS (low) */, void* owner /* src: GUESS (low) */);
+extern "C" void BSTEventSource_UnregisterSink_309a0(void* sinkList /* src: GUESS (low) */, void* owner /* src: GUESS (low) */);  // 1406309a0
 extern "C" void sub_140d02f90(void* base /* src: GUESS (low) */);
 namespace {
 struct EhGuard {
@@ -24,7 +24,7 @@ void** BSGamerProfile::Destruct() {
     EhGuard guard((void**)this);  // src: GUESS (medium) -- EH cleanup guard for the ctor
     *((void**)this) = BSGamerProfile_vftable;
     BSWin32SaveDataSystemUtility* singleton = BSWin32SaveDataSystemUtility::GetSingleton();  // src: GUESS (high) -- singleton, sinks used below
-    sub_1406309a0(&singleton->sinks, this);
+    BSTEventSource_UnregisterSink_309a0(&singleton->sinks, this);
     sub_140d02f90((void**)this + 1);
     *((void**)this) = BSTEventSink_BSSaveDataEvent_vftable;
     return (void**)BSTEventSink_BSSaveDataEvent_vftable;

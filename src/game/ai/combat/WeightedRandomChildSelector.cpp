@@ -5,7 +5,7 @@
 #include "placeholder_slots.h"
 struct Opaque_14086ffb0_otherResult;
 extern "C" void* CombatBehaviorTreeValueNode_float_GetClassType();  // 140871420
-extern "C" bool sub_14086fa60(void* self /* src: GUESS (low) */, void* other /* src: GUESS (low) */);
+extern "C" bool ChildSelectorBase_ValidateChildren(void* self /* src: GUESS (low) */, void* other /* src: GUESS (low) */);  // 14086fa60
 extern "C" void BGSLoadGameBuffer_LoadDataEndian();  // 140637e70
 
 // sub_14086ffb0  name: WeightedRandomChildSelector::Validate  // src: FO4_PDB (?Validate@WeightedRandomChildSelector@@SA_NPEBVCombatBehaviorTreeNode@@@Z, matched within its source file (tools: small pool), confidence: medium: score 10.0, gap 7.1)
@@ -14,7 +14,7 @@ extern "C" void BGSLoadGameBuffer_LoadDataEndian();  // 140637e70
 bool WeightedRandomChildSelector::Validate(CombatBehaviorTreeNode* self /* src: GUESS (low) */) {
     SKD_FN(14086ffb0);
     Opaque_14086ffb0_otherResult* otherResult = (Opaque_14086ffb0_otherResult*)(CombatBehaviorTreeValueNode_float_GetClassType());  // src: GUESS (low)
-    return sub_14086fa60(self, otherResult);
+    return ChildSelectorBase_ValidateChildren(self, otherResult);
 }
 
 // sub_14086ff90  name: WeightedRandomChildSelector::LoadGame  // src: FO4_PDB (WeightedRandomChildSelector::LoadGame; confidence: high; stands at the same place in 2 paired functions; size 1.0)

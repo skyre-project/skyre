@@ -374,7 +374,7 @@ struct Struct_1402e2150_statsRec {
 };
 static_assert(sizeof(Struct_1402e2150_statsRec) == 0x28, "Struct_1402e2150_statsRec layout");
 }
-extern "C" void* sub_140b4b240(hkpEntity* a, void* out);
+extern "C" void* hkpEntity_isActive(hkpEntity* a, void* out);  // 140b4b240
 struct MemoryManager;
 extern "C" unsigned int DAT_14369a278;
 extern "C" char DAT_141828388[];
@@ -859,7 +859,7 @@ void bhkCollisionObject::UpdateReferenceStatistics(void* counters__p) {
             if (((char*)this) == (char*)statsRec->unk20)
                 statsRec->unk00 |= 2u;
             hkpEntity* baseForm = (hkpEntity*)match->referencedObject;  // src: GUESS (low)
-            if (baseForm && *(unsigned char*)sub_140b4b240(baseForm, &probe))
+            if (baseForm && *(unsigned char*)hkpEntity_isActive(baseForm, &probe))
                 ++statsRec->unk04;
             else
                 ++statsRec->unk08;

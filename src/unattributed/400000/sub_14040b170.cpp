@@ -5,7 +5,7 @@
 #include "types/CrosshairPickData.h"
 #include "types/bhkRefObject.h"
 extern "C" HavokCollidableRecord* bhkWorldObject_GetCollidable(bhkRefObject* self);  // 141047b20
-extern "C" void sub_141047ba0(void* self);
+extern "C" void bhkWorldObject_UpdateCFilter(void* self);  // 141047ba0
 
 // sub_14040b170: cache value at +0x30, pack (value<<16)|lo16(src+0x4c) into target+0x2c, then tail-call sub_141047ba0.
 extern "C" void sub_14040b170(CrosshairPickData* self /* src: GUESS (medium) */, int value /* src: GUESS (medium) */) {
@@ -21,5 +21,5 @@ extern "C" void sub_14040b170(CrosshairPickData* self /* src: GUESS (medium) */,
     hkpCollidable* target = (hkpCollidable*)bhkWorldObject_GetCollidable(obj);  // src: GUESS (medium)
     if (target)
         target->broadPhaseHandle.collisionFilterInfo = ((unsigned int)value << 0x10) | (unsigned short)srcBits;
-    sub_141047ba0(obj);  // src: GUESS (low)
+    bhkWorldObject_UpdateCFilter(obj);  // src: GUESS (low)
 }

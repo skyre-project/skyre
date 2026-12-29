@@ -4,7 +4,7 @@
 #include <stdint.h>
 
 extern "C" void Scaleform_Render_Text_DocView_Format(long long param_1);  // 140e4b740
-extern "C" int sub_140e332c0(void* p);
+extern "C" int GFxTextLineBuffer_GetVScrollOffsetInTwips(void* p);  // 140e332c0
 extern "C" char Scaleform_Render_Text_LineBuffer_IsLineVisible(void* p, unsigned int idx, float v);  // 140e33470
 
 extern "C" unsigned int sub_140e4c7b0(GFxTextDocView* self /* src: GUESS (high) */) {
@@ -14,7 +14,7 @@ extern "C" unsigned int sub_140e4c7b0(GFxTextDocView* self /* src: GUESS (high) 
         Scaleform_Render_Text_DocView_Format((long long)self);
         *(char*)&self->RTFlags &= 0xFC;
     }
-    int extent = sub_140e332c0(&self->LineBuffer_Lines);  // src: GUESS (low)
+    int extent = GFxTextLineBuffer_GetVScrollOffsetInTwips(&self->LineBuffer_Lines);  // src: GUESS (low)
     unsigned int index = self->LineBuffer_Geom_FirstVisibleLinePos;  // src: GUESS (medium)
     unsigned char flags = self->LineBuffer_Geom_Flags;  // src: GUESS (medium)
     unsigned int lastAccepted = 0;  // src: GUESS (medium)

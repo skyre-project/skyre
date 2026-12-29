@@ -70,7 +70,7 @@ extern "C" char DAT_14331f140[];
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 struct MemoryManager;
 struct NiPSysModifierFloatCtlr;
-extern "C" NiPSysModifierFloatCtlr* sub_140fc0d30(NiPSysModifierFloatCtlr* self);
+extern "C" NiPSysModifierFloatCtlr* NiPSysModifierFloatCtlr_ctor(NiPSysModifierFloatCtlr* self);  // 140fc0d30
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 // module TLS +0x768
 namespace {
@@ -180,7 +180,7 @@ NiPSysGravityStrengthCtlr* NiPSysGravityStrengthCtlr::CreateObject() {
         MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
     void** object = (void**)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x60, 0, false);  // src: GUESS (medium) (allocated block, stored and returned)
     if (object) {
-        sub_140fc0d30((NiPSysModifierFloatCtlr*)object);  // src: GUESS (low)
+        NiPSysModifierFloatCtlr_ctor((NiPSysModifierFloatCtlr*)object);  // src: GUESS (low)
         *object = NiPSysGravityStrengthCtlr_vftable;
         return (NiPSysGravityStrengthCtlr*)object;  // src: GUESS (low)
     }

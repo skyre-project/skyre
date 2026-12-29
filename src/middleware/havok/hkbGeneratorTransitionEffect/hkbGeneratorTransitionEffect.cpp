@@ -97,7 +97,7 @@ extern "C" void hkString_memCpy(char* a, char* b, char* c);  // 140aa5f70
 extern "C" char* hkbBehaviorGraph_getNodeClone_ce660(char* a, char* b);  // 140ace660
 extern "C" int hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(char* a, char* b, int c);  // 140aa6960
 extern "C" void hkbBehaviorGraph_startEchoOnSubgraph_ce230(char* a, float b, char* c);  // 140ace230
-extern "C" void sub_140b29ef0(char* a, char* b, float* c);
+extern "C" void hkbGeneratorTransitionEffectUtils_getCappedBlendInAndBlendOutDuration(char* a, char* b, float* c);  // 140b29ef0
 extern "C" void hkbBehaviorGraph_setActiveGeneratorLocalTime(char* a, char* b, float c);  // 140acdfe0
 extern "C" long long hkbTransitionEffect_getSelfTransitionMode(void* a, long long b, long long c);  // 140b00220
 // sub_140b1cff0: checks whether timer at +0x78 > 0, (+0x7c - +0x78) <= 0, and state byte at +0x88 == 3.
@@ -241,7 +241,7 @@ void* hkbGeneratorTransitionEffect::updateSync(char* contextPtr /* src: GUESS (m
             char v26;
             char v26_room[0x10];
         };  // stackobj: retail rsp0+0x10 next 0x18 room 0x18; sub_140b29ef0 touches 0x4 through it
-        sub_140b29ef0((char*)this, &v26, &v25);
+        hkbGeneratorTransitionEffectUtils_getCappedBlendInAndBlendOutDuration((char*)this, &v26, &v25);
         bool reset = true;
         if (v25 > 0.0f) {
             Struct_140b1cdd0_v18* toGenerator = (Struct_140b1cdd0_v18*)this->toGenerator;
@@ -286,7 +286,7 @@ long long hkbGeneratorTransitionEffect::updateInternal(long long a2) {
             char v5_room[0x10];
         };  // stackobj: retail rsp0+0x18 next 0x10 room 0x10; sub_140b29ef0 touches 0x4 through it
         float v4;
-        result = ((long long (*)(void* a, char* b, float* c))sub_140b29ef0)(this, &v5, &v4);
+        result = ((long long (*)(void* a, char* b, float* c))hkbGeneratorTransitionEffectUtils_getCappedBlendInAndBlendOutDuration)(this, &v5, &v4);
         if ((this->duration - this->timeInTransition) < v4) {
             this->toGeneratorState = 1;
             this->updateActiveNodes = 1;

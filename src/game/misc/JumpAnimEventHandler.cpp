@@ -6,7 +6,7 @@
 #include "types/Actor.h"
 #include "global_names.h"  // global names
 struct Actor;
-extern "C" bool sub_140285a30(Actor* self);
+extern "C" bool Actor_IsOnHorse(Actor* self);  // 140285a30
 extern "C" bhkCharacterController* Actor_GetCharController(Actor* a);  // 140675310
 extern "C" unsigned int hkpCharacterContext_getState(void* a);  // 140b97880
 extern "C" void bhkCharacterController_Jump(bhkCharacterController* self, float v);  // 1410645e0
@@ -20,7 +20,7 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 char JumpAnimEventHandler::executeHandler(Actor* actor /* src: GUESS (high) */) {
     SKD_FN(1407cf1e0);
     bhkCharacterController* controller = Actor_GetCharController(actor);  // src: GUESS (low)
-    if (controller && controller->GetWorldImpl() && !sub_140285a30(actor)) {
+    if (controller && controller->GetWorldImpl() && !Actor_IsOnHorse(actor)) {
         float jumpHeight = actor->GetScale();  // src: GUESS (medium)
         jumpHeight *= fJumpHeightMin;
         unsigned int jumpState = hkpCharacterContext_getState(&controller->context);  // src: GUESS (low)

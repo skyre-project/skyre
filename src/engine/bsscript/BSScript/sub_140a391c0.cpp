@@ -5,7 +5,7 @@
 #include "types/TESForm.h"
 #include "types/BSScript__Object.h"
 #include "global_names.h"  // global names
-extern "C" unsigned int* sub_141490780(void* p);
+extern "C" unsigned int* BSScript_Variable_AsObjectReference(void* p);  // 141490780
 extern "C" char* DAT_1433d3750;
 
 extern "C" TESForm* sub_140a391c0(unsigned* variant /* src: GUESS (low) */) {
@@ -19,13 +19,13 @@ extern "C" TESForm* sub_140a391c0(unsigned* variant /* src: GUESS (low) */) {
     }
     if (tag != 1)
         return nullptr;
-    BSScript__Object* obj = (BSScript__Object*)(*(void**)sub_141490780(variant));  // src: GUESS (low) (payload pointer)
+    BSScript__Object* obj = (BSScript__Object*)(*(void**)BSScript_Variable_AsObjectReference(variant));  // src: GUESS (low) (payload pointer)
     if (!obj)
         return nullptr;
     char* vtbl = *(char**)BSScript_Object_pHandlePolicy;  // src: GUESS (medium) (service object vtable)
     void* key = obj->GetHandle();  // src: GUESS (low) (handle from object)
     if (((unsigned char (*)(char*, void*, void*))((const SkyrimScript__HandlePolicy_vtbl*)vtbl)->HandleIsType)(BSScript_Object_pHandlePolicy, 0, key)) {
-        BSScript__Object* obj2 = (BSScript__Object*)(*(void**)sub_141490780(variant));  // src: GUESS (low) (second payload read)
+        BSScript__Object* obj2 = (BSScript__Object*)(*(void**)BSScript_Variable_AsObjectReference(variant));  // src: GUESS (low) (second payload read)
         if (obj2) {
             void* key2 = obj2->GetHandle();  // src: GUESS (low) (handle from second object)
             if (((BSScript__IObjectHandlePolicy*)BSScript_Object_pHandlePolicy)->IsHandleLoaded((uint64_t)key2)) {

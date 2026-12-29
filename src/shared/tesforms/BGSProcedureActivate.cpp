@@ -60,7 +60,7 @@ extern "C" __int64 BGSProcedureActivateExecState_SetLocationFromTarget(void* sel
 extern "C" __int64 BGSVisitProceduresInitActorLocation_SetInitialLocation(void* dst /* src: GUESS (low) */, void* src /* src: GUESS (low) */);  // 1404964b0
 extern "C" void BGSProcessContext_SetNodeFailed(char* a);  // 140496600
 extern "C" int Actor_GetProcessLevel_af250(char* a);  // 1406af250
-extern "C" long long sub_14045f920(char* a, char* b);
+extern "C" long long BGSProcedureActivateExecState_ProcessHigh(char* a, char* b);  // 14045f920
 extern "C" long long BGSProcedureActivateExecState_ProcessLow(char* a, char* b);  // 140460f40
 extern "C" char DAT_1418c97a8[];
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
@@ -155,7 +155,7 @@ long long BGSProcedureActivate::Process(char* arContext /* name src: FO4_PDB */)
     if (processLevel < 0)
         return processLevel;
     if (processLevel <= 1)
-        return sub_14045f920((char*)state, arContext);
+        return BGSProcedureActivateExecState_ProcessHigh((char*)state, arContext);
     if (processLevel <= 3)
         return BGSProcedureActivateExecState_ProcessLow((char*)state, arContext);
     return processLevel;

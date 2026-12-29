@@ -18,13 +18,13 @@ struct Struct_1411dca70_array {
 };
 static_assert(sizeof(Struct_1411dca70_array) == 0x8, "Struct_1411dca70_array layout");
 }
-extern "C" void* sub_141203c50(void* p);
+extern "C" void* BSPathingNode_ctor(void* p);  // 141203c50
 extern "C" void sub_1411dca70(Struct_1411dca70_array* array /* src: GUESS (medium) */, unsigned index /* src: GUESS (medium) */, unsigned count /* src: GUESS (medium) */) {
     if (count) {
         u64 remaining = count;  // src: GUESS (high)
         char* elem = (char*)(array->unk00)[index].unk00;  // src: GUESS (medium)
         do {
-            sub_141203c50(elem);
+            BSPathingNode_ctor(elem);
             elem += 0x48;
             --remaining;
         } while (remaining);

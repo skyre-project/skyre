@@ -5,10 +5,10 @@
 #include <stdint.h>
 #include "skd.h"
 #include "global_names.h"  // global names
-extern "C" int sub_14024a2a0(void* key, char notify);
-extern "C" void BSFixedString_Release(void* str);
-extern "C" void* BSFixedString_assign_b11e0(void* self, void* other);
-extern "C" long long BSFixedString_length(void* self);
+extern "C" int MiscStatManager_Increment(void* key, char notify);  // 14024a2a0
+extern "C" void BSFixedString_Release(void* str);  // 140eb1100
+extern "C" void* BSFixedString_assign_b11e0(void* self, void* other);  // 140eb11e0
+extern "C" long long BSFixedString_length(void* self);  // 140eb1380
 extern "C" int sub_14024a230(void* self, int v);
 extern "C" char DAT_1431a5100[];
 extern "C" char DAT_1431a5110[];
@@ -77,8 +77,8 @@ BSEventNotifyControl QuestStatusToMiscStatHandler::ProcessEvent(int* req /* src:
             }
         } else {
             if ((unsigned int)BSFixedString_length(&t.v))
-                sub_14024a2a0(&t.v, 0);
-            sub_14024a2a0(&TESTrackedEvents_strQuestsCompleted, 1);
+                MiscStatManager_Increment(&t.v, 0);
+            MiscStatManager_Increment(&TESTrackedEvents_strQuestsCompleted, 1);
         }
     }
     return BSEventNotifyControl::kContinue;

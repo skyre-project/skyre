@@ -58,12 +58,12 @@ extern "C" char DAT_14324430c[];
 extern "C" char DAT_1420a1f48[];
 extern "C" char DAT_1420a16a8[];
 extern "C" char DAT_1420a16c0[];
-extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(unsigned* handle /* src: GUESS (high) */, char** out /* src: GUESS (high) */);
-extern "C" float CombatUtilities_CalculateAttackRange(char* ref1 /* src: GUESS (low) */, char* ref2 /* src: GUESS (low) */);
-extern "C" float Actor_CalculateViewDelta(char* self /* src: GUESS (low) */, float* pos /* src: GUESS (low) */);
-extern "C" float MapRangeClamped(float value /* src: GUESS (low) */, float lo /* src: GUESS (low) */, float hi /* src: GUESS (low) */, float outLo /* src: GUESS (low) */, float outHi /* src: GUESS (low) */);
-extern "C" float sub_1408669a0(char* ref1 /* src: GUESS (low) */, char* ref2 /* src: GUESS (low) */);
-extern "C" float CombatUtilities_CalculateDistanceSquared_6a730(void* ref1 /* src: GUESS (low) */, void* ref2 /* src: GUESS (low) */);
+extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(unsigned* handle /* src: GUESS (high) */, char** out /* src: GUESS (high) */);  // 1402676c0
+extern "C" float CombatUtilities_CalculateAttackRange(char* ref1 /* src: GUESS (low) */, char* ref2 /* src: GUESS (low) */);  // 14086b240
+extern "C" float Actor_CalculateViewDelta(char* self /* src: GUESS (low) */, float* pos /* src: GUESS (low) */);  // 1406a32c0
+extern "C" float MapRangeClamped(float value /* src: GUESS (low) */, float lo /* src: GUESS (low) */, float hi /* src: GUESS (low) */, float outLo /* src: GUESS (low) */, float outHi /* src: GUESS (low) */);  // 1408f1b90
+extern "C" float CombatUtilities_GetAttackerTargetExtents(char* ref1 /* src: GUESS (low) */, char* ref2 /* src: GUESS (low) */);  // 1408669a0
+extern "C" float CombatUtilities_CalculateDistanceSquared_6a730(void* ref1 /* src: GUESS (low) */, void* ref2 /* src: GUESS (low) */);  // 14086a730
 // 14086a730: GetDistanceBetweenPoints
 namespace {
 __forceinline void ReleaseRef(char* refPtr /* src: GUESS (medium) */) {  // NiPointer-style handle ref: count & 0x3ff at +0x28, vtable at +0x20
@@ -129,7 +129,7 @@ unsigned int CombatState::CheckShouldHide() {
         float ang = Actor_CalculateViewDelta((char*)target, &attacker->data.location.x);  // src: GUESS (medium) wrapped heading difference
         if (!(ang >= *(float*)&sixthPi)) {
             float bonus = MapRangeClamped(ang, 0.0f, *(float*)&sixthPi, *(float*)fCombatHideCheckViewConeDistanceMax, *(float*)fCombatHideCheckViewConeDistanceMin);  // src: GUESS (low) remapped angle bonus
-            float reach = sub_1408669a0((char*)target, (char*)attacker);  // src: GUESS (medium) combined radius
+            float reach = CombatUtilities_GetAttackerTargetExtents((char*)target, (char*)attacker);  // src: GUESS (medium) combined radius
             float limit = CombatUtilities_CalculateDistanceSquared_6a730(target, attacker);  // src: GUESS (medium) squared distance to compare
             reach += bonus;
             result = reach * reach > limit;

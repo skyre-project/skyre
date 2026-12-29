@@ -210,7 +210,7 @@ struct LookB : Ref28 {
 #define F_(T, p, o) (*(T*)((char*)(p) + (o)))
 extern "C" void BSPointerHandleManager_GetHandle(void*, TESObjectREFR*);  // 14017e4b0
 extern "C" void TESObjectREFR_SetTargeted(void*, char);  // 1402e4920
-extern "C" void sub_14018ff80(void*, void*);
+extern "C" void BSPointerHandleManagerInterface_GetSmartPointer_8ff80(void*, void*);  // 14018ff80
 extern "C" void BSTArray_SpectatorThreatInfo_BSTArrayHeapAllocator_SetSize(void*, unsigned);  // 1407c2cd0
 namespace {
 struct Ref {
@@ -220,7 +220,7 @@ struct Ref {
         if (k == 0)
             BSPointerHandleManagerInterface_GetSmartPointer_676c0((unsigned*)src, &p);
         else
-            sub_14018ff80(src, &p);
+            BSPointerHandleManagerInterface_GetSmartPointer_8ff80(src, &p);
     }
     __forceinline ~Ref() {
         if (p) {

@@ -112,7 +112,7 @@ extern "C" char* hkCachedHashMap_isValid(StrMap* m, char* valid, long long it); 
 extern "C" unsigned long long hkCachedHashMap_remove_b5d60(StrMap* m, const char* key);  // 140ab5d60
 extern "C" void** hkDataClass_ctor(void** h, void* p);  // 140c5b3d0
 extern "C" void hkDataClass_dtor(void** h);  // 140c5b3e0
-extern "C" int sub_140c5b3f0(void** h);
+extern "C" int hkDataClass_isNull(void** h);  // 140c5b3f0
 extern "C" hkDataWorldDict* hkDataWorldDict_ctor_5b870(void* dict);  // 140c5b870
 extern "C" void** hkDataWorldDict_dtor_5b960(void* dict);  // 140c5b960
 extern "C" void* hkDataWorldDict_newClass(void* dict, TempClassDesc* desc);  // 140c5ba10
@@ -292,7 +292,7 @@ extern "C" unsigned int sub_140c738e0(PatchManager* a1, hkDataWorld* a2, hkClass
 
         void* handle;  // rbp+0x270
         hkDataClass_ctor(&handle, hkDataWorldDict_findClass(dict, target));
-        if (sub_140c5b3f0(&handle)) {
+        if (hkDataClass_isNull(&handle)) {
             TempClassDesc desc;  // rbp-0x8
             desc.version = p->newVersion;
             desc.members.data = 0;

@@ -17,7 +17,7 @@ struct TESModel;
 extern "C" BGSPickupPutdownSounds* BGSPickupPutdownSounds_ctor(BGSPickupPutdownSounds* a);  // 1401db6b0
 extern "C" TESIcon* TESIcon_ctor(TESIcon* p);  // 1401e85b0
 extern "C" TESModel* TESModel_ctor(TESModel* self);  // 1401ea8e0
-extern "C" void* sub_14020d030(void* self);
+extern "C" void* BGSLocalizedString_ctor(void* self);  // 14020d030
 extern "C" TESBoundObject* TESBoundObject_ctor(TESBoundObject* self);  // 140276920
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 
@@ -50,7 +50,7 @@ struct Base1 {
 
 struct FullNameStr {
     void* str;
-    __forceinline FullNameStr() { sub_14020d030(this); }
+    __forceinline FullNameStr() { BGSLocalizedString_ctor(this); }
     __forceinline ~FullNameStr() { dtor_140394010_0(this); }
 };
 

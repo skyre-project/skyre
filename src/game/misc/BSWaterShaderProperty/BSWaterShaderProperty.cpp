@@ -76,7 +76,7 @@ extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
 extern "C" void BSTArrayHeapAllocator_dtor();  // 140ce0f30
 extern "C" void** BSAutoLock_BSSpinLock_ctor(void** guard, volatile unsigned long* lock);  // 140199fa0
 extern "C" BSRenderPass* BSShaderProperty_RenderPassArray_Add(long long* chainHead, BSShader* renderArg2, BSShaderProperty* renderArg3, BSGeometry* renderArg4, int renderArg5, char renderArg6, s64 extraArg0, s64 extraArg1, s64 extraArg2, s64 extraArg3);  // 1414e78e0
-extern "C" void sub_141555390(char* a1, unsigned char a2, char* a3);
+extern "C" void BSRenderPass_SetLights(char* a1, unsigned char a2, char* a3);  // 141555390
 extern "C" void* BSShader_MakeRenderPass(void* a1, BSShaderProperty* a2, void* a3, int a4, unsigned char a5, void* a6);  // 141555820
 extern "C" volatile unsigned long* BSGraphics_GetThreadRenderContext();  // 141555990
 extern "C" int BSShaderProperty_GetRenderPassCount(void* a1);  // 141569320
@@ -154,7 +154,7 @@ struct Struct_14152cde0_p {
 };
 static_assert(sizeof(Struct_14152cde0_p) == 0x90, "Struct_14152cde0_p layout");
 }
-extern "C" long long BSTHashMap_u32_u32_IncrementCount(void* a1, unsigned int key);
+extern "C" long long BSTHashMap_u32_u32_IncrementCount(void* a1, unsigned int key);  // 1414e8390
 
 // sub_14152c0b0  name: BSWaterShaderProperty::CreateClone  // src: COMMONLIB (vtable slot 0x17: NiObject* CreateClone(NiCloningProcess& a_cloning) override)
 NiObject* BSWaterShaderProperty::CreateClone(NiCloningProcess* arCloneData /* name src: FO4_PDB */) {
@@ -429,7 +429,7 @@ __forceinline void AddLightPass(BSWaterShaderProperty* property, BSGeometry* geo
         const unsigned int numOthers = numLights - 1 > kMaxLights ? kMaxLights : numLights - 1;
         const unsigned int features = ColorFeatures(water) | feature::kNormalTexCoord | (water & kWading ? feature::kWading : 0);
         BSRenderPass* const pass = AddPass(property, geometry, Technique(numOthers, features));
-        sub_141555390((char*)pass, (unsigned char)numLights, (char*)lights);
+        BSRenderPass_SetLights((char*)pass, (unsigned char)numLights, (char*)lights);
     }
     ((BSShaderLightData*)property->lightData)->lightState = 0;
 }

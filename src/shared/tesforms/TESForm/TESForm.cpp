@@ -1342,7 +1342,7 @@ extern "C" char DAT_141838890[];
 extern "C" unsigned char Actor_IsGhost(char* self);  // 1406756b0
 extern "C" char DAT_141837d40[];
 extern "C" const char* TESForm_GetFullName(void* form);  // 1401e8460
-extern "C" bool sub_140285a30(char* self);
+extern "C" bool Actor_IsOnHorse(char* self);  // 140285a30
 extern "C" char str_141837de8[];
 extern "C" char str_141837df8[];
 extern "C" char DAT_141837e5c[];

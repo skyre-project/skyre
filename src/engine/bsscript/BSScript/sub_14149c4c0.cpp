@@ -52,7 +52,7 @@ struct InsertState {
 extern "C" Struct_14149c4c0_node* AllocateFromScrapHeap(Struct_14149c4c0_set* allocator, size_t size);  // 140ce3f70
 extern "C" bool BTreeNode_InsertRecursive_8fcf0(Struct_14149c4c0_set* set, Struct_14149c4c0_node* node, int* wasSplit, SplitNode* split, const uint64_t* key,
                                                 const uint64_t* value, InsertState* state, bool overwrite);
-extern "C" void** sub_141490780(const ScriptVariable* variable);  // the address of the object pointer in a variable
+extern "C" void** BSScript_Variable_AsObjectReference(const ScriptVariable* variable);  // 141490780: the address of the object pointer in a variable
 extern "C" unsigned BSScript_Object_CountReferencesToTarget(void* object, const void* target, Struct_14149c4c0_set* visited, int depth);  // 14148f100
 
 namespace {
@@ -133,7 +133,7 @@ extern "C" unsigned sub_14149c4c0(const Struct_14149c4c0_array* array /* src: GU
         const ScriptVariable& element = array->elements[i];  // src: GUESS (high)
         if (!HasValue(element) || KindOf(element) != kObjectType) continue;
 
-        void** object = sub_141490780(&element);  // src: GUESS (high)
+        void** object = BSScript_Variable_AsObjectReference(&element);  // src: GUESS (high)
         if (*object == target) {
             ++references;
         } else if (depth != 0) {

@@ -575,8 +575,8 @@ extern "C" float BGSLightingTemplate_GetLightFadeEnd(char* a);  // 140295940
 extern "C" int TESObjectCELL_GetDataAmbientColor(char* a1, float* a2);  // 1402bbe40
 extern "C" void TESObjectCELL_GetAmbientColor(char* a1, float* a2);  // 1402bc1b0
 extern "C" void TESObjectCELL_GetLandColorRGB(char* a1, float* a2);  // 1402bc240
-extern "C" BGSLightingTemplate* sub_140419b30(char* a1);
-extern "C" BGSLightingTemplate* sub_140419c80(char* a1);
+extern "C" BGSLightingTemplate* Sky_GetCurrentRoomLightingTemplate(char* a1);  // 140419b30
+extern "C" BGSLightingTemplate* Sky_GetPreviousRoomLightingTemplate(char* a1);  // 140419c80
 extern "C" void BGSLightingTemplate_GetDataAmbientColor(char* a1, float* a2);  // 140295610
 extern "C" void BGSLightingTemplate_GetDataDirectionalColor(char* a1, float* a2);  // 140295690
 extern "C" void BGSLightingTemplate_UnpackPackedColorRGB(char* a1, float* a2);  // 1402957a0
@@ -584,7 +584,7 @@ extern "C" void BGSLightingTemplate_UnpackPackedRGBToFloat3(char* a1, float* a2)
 extern "C" float TESObjectCELL_GetLightFadeStart(char* a1);  // 1402bc540
 extern "C" float TESObjectCELL_GetLightFadeEnd(char* a1);  // 1402bc5b0
 extern "C" void TESObjectCELL_GetDataDirectionalAmbientColors(char* a1, void* a2, void* a3, float* a4);  // 1402bc790
-extern "C" void sub_140415d50(char* a1);
+extern "C" void Sky_UpdateColorsFromTemplate(char* a1);  // 140415d50
 extern "C" void Sky_FillColorBlend(char* a1, void* a2, void* a3, float a4, int* a5, int* a6);  // 140416760
 extern "C" void Sky_GetDirectionalAmbientColorsFromTemplate(char* a1, void* a2, BGSLightingTemplate* a3, float a4, void* a5, void* a6, float* a7);  // 140416fc0
 extern "C" void BSShaderManager_SetDirectionalAmbientColors(void* a1, void* a2, float a3);  // 1414ec3b0
@@ -1544,10 +1544,10 @@ uint32_t Sky::UpdateColors() {
         Vec3 v74 = {};
         float v90 = 1.0f;
 
-        if (sub_140419b30(((char*)this)) || sub_140419c80(((char*)this))) {
-            ::sub_140415d50(((char*)this));
-            BGSLightingTemplate* p2 = sub_140419c80(((char*)this));
-            BGSLightingTemplate* p1 = sub_140419b30(((char*)this));
+        if (Sky_GetCurrentRoomLightingTemplate(((char*)this)) || Sky_GetPreviousRoomLightingTemplate(((char*)this))) {
+            ::Sky_UpdateColorsFromTemplate(((char*)this));
+            BGSLightingTemplate* p2 = Sky_GetPreviousRoomLightingTemplate(((char*)this));
+            BGSLightingTemplate* p1 = Sky_GetCurrentRoomLightingTemplate(((char*)this));
             Sky_GetDirectionalAmbientColorsFromTemplate(((char*)this), p1, p2, *(float*)&this->lightingTransition, &blk, &v74, &v90);
             BSShaderManager_SetDirectionalAmbientColors(&blk, &v74, v90);
             this->UpdateLightFadeFromTemplate();
@@ -1724,10 +1724,10 @@ uint32_t Sky::UpdateColors() {
         *(uint64_t*)&this->sunSpecularColor.red = *(uint64_t*)&this->skyColor[4].red;
         *(uint32_t*)&this->sunSpecularColor.blue = *(uint32_t*)&this->skyColor[4].blue;
 
-        if (sub_140419b30(((char*)this)) || sub_140419c80(((char*)this))) {
-            ::sub_140415d50(((char*)this));
-            BGSLightingTemplate* p2 = sub_140419c80(((char*)this));
-            BGSLightingTemplate* p1 = sub_140419b30(((char*)this));
+        if (Sky_GetCurrentRoomLightingTemplate(((char*)this)) || Sky_GetPreviousRoomLightingTemplate(((char*)this))) {
+            ::Sky_UpdateColorsFromTemplate(((char*)this));
+            BGSLightingTemplate* p2 = Sky_GetPreviousRoomLightingTemplate(((char*)this));
+            BGSLightingTemplate* p1 = Sky_GetCurrentRoomLightingTemplate(((char*)this));
             Sky_GetDirectionalAmbientColorsFromTemplate(((char*)this), p1, p2, *(float*)&this->lightingTransition, &blk, &v83, &v92);
             BSShaderManager_SetDirectionalAmbientColors(&blk, &v83, v92);
             this->UpdateLightFadeFromTemplate();
@@ -1786,7 +1786,7 @@ void Sky::UpdateFog() {
     bool tail = true;
 
     if (this->currentWeather && this->mode == 3) {
-        if (!sub_140419b30((char*)this) && !sub_140419c80((char*)this)) {
+        if (!Sky_GetCurrentRoomLightingTemplate((char*)this) && !Sky_GetPreviousRoomLightingTemplate((char*)this)) {
             float keyA = Sky_GetBeginSunriseColors(this);  // src: GUESS (low)
             float keyB = this->GetSunriseEnd();  // src: GUESS (low)
             float keyC = this->GetSunsetBegin();  // src: GUESS (low)
@@ -1847,7 +1847,7 @@ void Sky::UpdateFog() {
         *(unsigned int*)&this->fogFar = 0x48200040;
         *(unsigned int*)&this->fogPower = 0x3f800000;
         *(unsigned int*)&this->fogClamp = 0x3f800000;
-    } else if (sub_140419b30((char*)this) || sub_140419c80((char*)this)) {
+    } else if (Sky_GetCurrentRoomLightingTemplate((char*)this) || Sky_GetPreviousRoomLightingTemplate((char*)this)) {
         Sky_UpdateFogFromTemplate(selfAsFloat);
     } else {
         TESObjectCELL* cellData;  // src: GUESS (medium)

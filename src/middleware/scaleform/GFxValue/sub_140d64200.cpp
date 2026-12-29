@@ -74,7 +74,7 @@ extern "C" long long GFxCharacter_GetPerspective3D(char* a1, char a2);  // 140d3
 extern "C" long long GFxCharacter_GetView3D(char* a1, char a2);  // 140d35730
 extern "C" void GFxCharacter_GetWorldMatrix3D(void* a1, void* a2);  // 140d35810
 extern "C" void GFxCharacter_GetWorldMatrix_35960(char* self, unsigned* out);  // 140d35960
-extern "C" bool sub_140d35f00(void* a1, bool a2);
+extern "C" bool GFxASCharacter_IsUsedAsMask(void* a1, bool a2);  // 140d35f00
 extern "C" void GFxSprite_CalculatePTTestMask(GFxSprite* a1, void* a2, float* a3);  // 140d5d2c0
 extern "C" void GScreenToWorld_GetWorldPoint(void* a1, float* a2);  // 140def570
 extern "C" long long GFxDrawingContext_DefPointTestLocal(void* a1, long long a2, unsigned char a3, long long a4);  // 140e06ec0
@@ -161,7 +161,7 @@ extern "C" bool sub_140d64200(GFxSprite* a1, float* a2, uint8_t a3) {
             if (hitArr.size != 0 && (hitArr.data[idx] == 0 || child->unk94 > 0)) {
                 continue;
             }
-            if (sub_140d35f00(child, true)) {
+            if (GFxASCharacter_IsUsedAsMask(child, true)) {
                 long long m3d = GFxCharacter_GetPerspective3D((char*)child, 0);
                 long long persp = GFxCharacter_GetView3D((char*)child, 0);
                 if (m3d != 0) {

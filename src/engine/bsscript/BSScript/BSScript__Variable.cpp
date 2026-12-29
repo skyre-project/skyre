@@ -123,8 +123,8 @@ extern "C" __declspec(thread) unsigned g_tlsTag768;
 }
 // Opaque_141490ac0_valueObj: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_141490ac0_valueObj;
-extern "C" void* sub_141490600(void* v);
-extern "C" void sub_1414ab2b0(void* a1, void* a2);
+extern "C" void* BSScript_Variable_AsStringReference(void* v);  // 141490600
+extern "C" void BSScript_Internal_WritableStringTable_AddToStringTableCI(void* a1, void* a2);  // 1414ab2b0
 extern "C" unsigned long long BSScriptHashTable_FindOrInsert(void* a, void* b);  // 1414aafe0
 struct BSScript__ObjectTypeInfo;
 struct CompiledScriptStringTable;
@@ -224,7 +224,7 @@ extern "C" __declspec(thread) int boot_tls2a08;
 extern "C" __declspec(dllimport) int __cdecl strncpy_s(char* dst, unsigned long long size, const char* src,
                                                        unsigned long long count);
 extern "C" void* BSScript_Object_GetHandle(BSScript__Object* obj);  // 14148e250
-extern "C" unsigned int* sub_141490780(void* var);
+extern "C" unsigned int* BSScript_Variable_AsObjectReference(void* var);  // 141490780
 extern "C" void BSScript_Array_CastToString(long long arr, char* buf, unsigned size, unsigned char flag);  // 14149bd30
 extern "C" void dtor_1417c03e0(void);
 extern "C" void* DAT_1433d3750;
@@ -272,11 +272,11 @@ struct Struct_141490c60_var {
 };
 static_assert(sizeof(Struct_141490c60_var) == 0xC, "Struct_141490c60_var layout");
 }
-extern "C" int BSStorage_PrepareStreamBuffer(void* stream, unsigned n);
-extern "C" long long* BSScript_Variable_AsArrayReference(void* var);
-extern "C" bool BSScript_Internal_WritableStringTable_WriteString(void* helper, void* stream, void* str);
-extern "C" bool BSScript_Internal_WritableStringTable_WriteStringCI(void* helper, void* stream, void* name);
-extern "C" int BSStorage_Write_unsigned_int64(void* stream, unsigned long long handle);
+extern "C" int BSStorage_PrepareStreamBuffer(void* stream, unsigned n);  // 1402fec00
+extern "C" long long* BSScript_Variable_AsArrayReference(void* var);  // 1414909a0
+extern "C" bool BSScript_Internal_WritableStringTable_WriteString(void* helper, void* stream, void* str);  // 1414ab550
+extern "C" bool BSScript_Internal_WritableStringTable_WriteStringCI(void* helper, void* stream, void* name);  // 1414ab680
+extern "C" int BSStorage_Write_unsigned_int64(void* stream, unsigned long long handle);  // 141491d90
 
 // sub_141490410  name: BSScript::Variable::SetToNone  // src: LE_MAP (?SetToNone@Variable@BSScript@@QAEXXZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // sub_141490410: reset a Variant's payload (qword at +8) to its zero value according to its base kind
@@ -491,7 +491,7 @@ LABEL_7:
         }
         if ((unsigned int)payloadWord == 2) {
             // Handle-typed value: resolve the object and release it through the visitor.
-            Opaque_141490ac0_valueObj* valueObj = (Opaque_141490ac0_valueObj*)sub_141490600(value);  // src: GUESS (medium) resolved from tagged value
+            Opaque_141490ac0_valueObj* valueObj = (Opaque_141490ac0_valueObj*)BSScript_Variable_AsStringReference(value);  // src: GUESS (medium) resolved from tagged value
             Struct_1414aafe0* ownerObj = (Struct_1414aafe0*)((void* (*)(void*))(*(BSScript__IVMSaveLoadInterface_vtbl**)visitor)->GetWritableStringTable2)(visitor);  // src: GUESS (medium) vtbl+0x88 accessor
             BSScriptHashTable_FindOrInsert(ownerObj, valueObj);
         }
@@ -505,7 +505,7 @@ LABEL_35:
     if (!isNull) {
         // Pointer payload: pass the target and the object at +8 to the release helper.
         Struct_1414aafe0* target = (Struct_1414aafe0*)((void* (*)(void*))(*(BSScript__IVMSaveLoadInterface_vtbl**)visitor)->GetWritableStringTable2)(visitor);  // src: GUESS (medium) vtbl+0x88 accessor
-        sub_1414ab2b0(target, (void*)(ptr + 8));
+        BSScript_Internal_WritableStringTable_AddToStringTableCI(target, (void*)(ptr + 8));
     }
 }
 
@@ -706,7 +706,7 @@ void BSScript__Variable::CastToString(char* buf /* src: GUESS (high) */, unsigne
             text = g_pszNone_2;
             goto copy;
         case 1: {
-            s64* objVar = (s64*)sub_141490780(this);  // src: GUESS (medium)
+            s64* objVar = (s64*)BSScript_Variable_AsObjectReference(this);  // src: GUESS (medium)
             if (!*objVar) {
                 text = g_pszNone_2;
                 goto copy;
@@ -735,12 +735,12 @@ void BSScript__Variable::CastToString(char* buf /* src: GUESS (high) */, unsigne
         }
         case 2: {
             if (!quoteStr) {
-                text = (const char*)*((long long* (*)(void* var))sub_141490600)(this);
+                text = (const char*)*((long long* (*)(void* var))BSScript_Variable_AsStringReference)(this);
                 goto copy;
             }
             if (bufSize >= 3) {
                 char* strVal = 0;  // src: GUESS (medium)
-                BSFixedString_ctor_b1040(&strVal, ((long long* (*)(void* var))sub_141490600)(this));
+                BSFixedString_ctor_b1040(&strVal, ((long long* (*)(void* var))BSScript_Variable_AsStringReference)(this));
                 if (strVal) {
                     u64 strLen = -1;  // src: GUESS (medium)
                     do
@@ -914,7 +914,7 @@ bool BSScript__Variable::WriteVariable(BSMemStorage* stream /* src: GUESS (high)
                         wrote = true;
                 }
             }
-            BSScript__Object* obj = (BSScript__Object*)*((unsigned long long* (*)(void* var))sub_141490780)(var);
+            BSScript__Object* obj = (BSScript__Object*)*((unsigned long long* (*)(void* var))BSScript_Variable_AsObjectReference)(var);
             if (obj)
                 obj->IncRef();
             void* handle = 0;
@@ -931,7 +931,7 @@ bool BSScript__Variable::WriteVariable(BSMemStorage* stream /* src: GUESS (high)
         }
         if (k == 1) {
             if (!status) {
-                void* str = sub_141490600(var);
+                void* str = BSScript_Variable_AsStringReference(var);
                 void* h = ((void* (*)(void*))(*(BSScript__IVMSaveLoadInterface_vtbl**)ctx)->GetWritableStringTable)(ctx);
                 if (BSScript_Internal_WritableStringTable_WriteString(h, stream, str))
                     return true;

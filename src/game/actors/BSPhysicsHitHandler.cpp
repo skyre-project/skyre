@@ -99,12 +99,12 @@ extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId(void
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" char DAT_1420b8ba8;
 extern "C" unsigned DAT_14219e55c;
-extern "C" bool sub_14018ff80(unsigned* handle, char** out);
-extern "C" char Actor_ShouldBeRagdolled(void* self);
+extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_8ff80(unsigned* handle, char** out);  // 14018ff80
+extern "C" char Actor_ShouldBeRagdolled(void* self);  // 140687c20
 extern "C" void sub_1406b7c40(IAnimationGraphManagerHolder* self, void* arg);
-extern "C" void** BSAutoLock_BSSpinLock_ctor(void** guard, volatile unsigned long* lock);
+extern "C" void** BSAutoLock_BSSpinLock_ctor(void** guard, volatile unsigned long* lock);  // 140199fa0
 extern "C" long long sub_140555fd0(char* flag, long long** pp);
-extern "C" NiNode* TESObjectREFR_Get3D2(char* ref);
+extern "C" NiNode* TESObjectREFR_Get3D2(char* ref);  // 1402ebce0
 extern "C" void sub_1406b8190(IAnimationGraphManagerHolder* self, void* arg);
 namespace {
 inline char* SlotBase(char* arrayArg /* src: GUESS (high) */) {
@@ -160,7 +160,7 @@ bool BSPhysicsHitHandler::Hit(unsigned* handle /* src: GUESS (medium) */, unsign
             if (found == 0xFFFFFFFF) {
                 if (empty == found) return false;
                 Struct_1407dc2e0_actor* actor = 0;
-                sub_14018ff80(handle, (char**)&actor);
+                BSPointerHandleManagerInterface_GetSmartPointer_8ff80(handle, (char**)&actor);
                 Struct_1407dc2e0_obj* obj = 0;
                 if (actor) {
                     if (!Actor_ShouldBeRagdolled(actor) && (actor->unkC8 & 0x3C000) == 0) {

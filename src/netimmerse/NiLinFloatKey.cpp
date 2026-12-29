@@ -15,21 +15,21 @@
 struct MemoryManager;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
-extern "C" int NiFloatKey_LoadBinary(void* a1, NiStream* a2);
-extern "C" void __cdecl EHVectorConstructorIterator(void* ptr, unsigned long long size, unsigned long long count, void(__cdecl* ctor)(void*), void(__cdecl* dtor)(void*));
-extern "C" void sub_1402a8af0(void* p);
-extern "C" void EmptyFunction_a8bb0(void* p);
-extern "C" void NiFloatKey_SaveBinary(Struct_140f60230* a1, long long a2);
-extern "C" bool NiAnimationKey_OkayToInsert(float a1, void* a2, unsigned int a3, void* a4, unsigned char a5);
-extern "C" float NiFloatKey_GenInterpDefault(float a1, float* a2, int a3, unsigned int a4, unsigned char a5);
-extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));
-extern "C" void operator_delete_array_sized(__int64 aw1);
+extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
+extern "C" int NiFloatKey_LoadBinary(void* a1, NiStream* a2);  // 140f6eb80
+extern "C" void __cdecl EHVectorConstructorIterator(void* ptr, unsigned long long size, unsigned long long count, void(__cdecl* ctor)(void*), void(__cdecl* dtor)(void*));  // 1415a7fc4
+extern "C" void NiLinFloatKey_ctor(void* p);  // 1402a8af0
+extern "C" void EmptyFunction_a8bb0(void* p);  // 1402a8bb0
+extern "C" void NiFloatKey_SaveBinary(Struct_140f60230* a1, long long a2);  // 140f6ebf0
+extern "C" bool NiAnimationKey_OkayToInsert(float a1, void* a2, unsigned int a3, void* a4, unsigned char a5);  // 140f60810
+extern "C" float NiFloatKey_GenInterpDefault(float a1, float* a2, int a3, unsigned int a4, unsigned char a5);  // 140f6ee80
+extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));  // 1415a7e5c
+extern "C" void operator_delete_array_sized(__int64 aw1);  // 1415a7f50
 namespace {
 struct Elem8 {
     float time;  // src: GUESS (medium) key time, first 4 bytes
     float value;  // src: GUESS (medium) key value, second 4 bytes
-    Elem8() { ((char* (*)(char* self))sub_1402a8af0)((char*)this); }
+    Elem8() { ((char* (*)(char* self))NiLinFloatKey_ctor)((char*)this); }
     ~Elem8() noexcept { EmptyFunction_a8bb0(this); }
     static void* operator new[](size_t sz) {
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -71,7 +71,7 @@ unsigned long long* NiLinFloatKey::CreateFromStream(BSStream* self /* src: GUESS
     if (raw) {
         *raw = count64;
         arr = raw + 1;
-        EHVectorConstructorIterator(arr, 8, count64, sub_1402a8af0, EmptyFunction_a8bb0);  // src: GUESS (low)
+        EHVectorConstructorIterator(arr, 8, count64, NiLinFloatKey_ctor, EmptyFunction_a8bb0);  // src: GUESS (low)
     } else {
         arr = nullptr;
     }
@@ -123,7 +123,7 @@ unsigned long long* NiLinFloatKey::CreateArray(unsigned int count /* src: GUESS 
         return nullptr;
     *block = elemCount;
     unsigned long long* body = block + 1;  // src: GUESS (high)
-    EHVectorConstructorIterator(body, 8, elemCount, sub_1402a8af0, EmptyFunction_a8bb0);  // src: GUESS (low)
+    EHVectorConstructorIterator(body, 8, elemCount, NiLinFloatKey_ctor, EmptyFunction_a8bb0);  // src: GUESS (low)
     return body;  // src: GUESS (low)
 }
 

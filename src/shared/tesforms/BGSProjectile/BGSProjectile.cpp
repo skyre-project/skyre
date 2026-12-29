@@ -167,7 +167,7 @@ void e29b_resolve_plain(char* rec /* src: GUESS (low) */, unsigned int fieldOff 
 }
 }
 extern "C" bool TESDataHandler_IsFormIDCreated(char* a, char* b);  // 1401c3680
-extern "C" void sub_14020ade0(char* self) noexcept;
+extern "C" void NiCloningProcess_TableType_NiObject_NiObject_dtor(char* self) noexcept;  // 14020ade0
 extern "C" void BSTArrayBase_ClearAndDeallocate(char* self);  // 14020aea0
 extern "C" char* BSSimpleList_Clear_21d10(char* a1);  // 140221d10
 extern "C" long long sub_140222540(long long a1, long long a2);
@@ -201,7 +201,7 @@ struct SubObj1 {
         f20 = 0;
     }
     __forceinline ~SubObj1() noexcept {
-        sub_14020ade0((char*)this);
+        NiCloningProcess_TableType_NiObject_NiObject_dtor((char*)this);
     }
 };
 

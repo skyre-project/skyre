@@ -51,7 +51,7 @@ struct TagScope {
 }
 extern "C" char DAT_1420d23f8[];
 extern "C" void* hkpConstraintInstance_addConstraintListener(hkpConstraintInstance* a1, void* a2);  // 140b63b30
-extern "C" long long* sub_140b63bc0(hkpConstraintInstance* a1, void* a2);
+extern "C" long long* hkpConstraintInstance_removeConstraintListener(hkpConstraintInstance* a1, void* a2);  // 140b63bc0
 extern "C" long long hkpConstraintInstance_setEnabled(hkpConstraintInstance* a, bool b);  // 140b64290
 
 // sub_1410918c0  name: bhkConstraint::SetReferencedObject  // src: GUESS (confidence: medium) (compares new ref with self+0x10, releases old inner handle, then calls the bhkRefObject setter)
@@ -111,7 +111,7 @@ bool bhkConstraint::sub_141091af0(bool flag /* src: GUESS (medium) */) {
         for (long long i = 0; i < (long long)count; ++i, ++p, ++idx) {  // src: GUESS (high)
             if (*p == (void*)g_bhkConstraintDisabler) {
                 if (idx != -1)
-                    sub_140b63bc0(inst, g_bhkConstraintDisabler);
+                    hkpConstraintInstance_removeConstraintListener(inst, g_bhkConstraintDisabler);
                 break;
             }
         }

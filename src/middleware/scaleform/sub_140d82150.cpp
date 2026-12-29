@@ -98,7 +98,7 @@ static_assert(sizeof(Struct_140d82150_v25) == 0x20, "Struct_140d82150_v25 layout
 struct Obj;
 
 extern "C" void GString_CompareNoCase();  // 140cfe2f0
-extern "C" unsigned long long* sub_140cff5f0(unsigned long long* param_1, unsigned long long* param_2);
+extern "C" unsigned long long* GString_ToLower(unsigned long long* param_1, unsigned long long* param_2);  // 140cff5f0
 extern "C" void GFxResource_AddRef_077d0(void* self);  // 140d077d0
 extern "C" void GFxResource_Release_07fb0(void** self);  // 140d07fb0
 extern "C" void GFxLogBase_LogError_FromSubobject(char* p, void* a, ...);  // 140d4c270
@@ -196,7 +196,7 @@ extern "C" void sub_140d82150(GFxMovieDefImpl__BindTaskData* self, Struct_140d82
 AFTER_LOCK:
     bool wasInList = false;
     recursive = 0;
-    sub_140cff5f0(&pimport->unk18, &v37);
+    GString_ToLower(&pimport->unk18, &v37);
     if (crt_strstr_a97e6(((GString__DataDesc*)(v37 & ~3ULL))->Data, "_glyphs")) {
         wasInList = true;
         recursive = 1;

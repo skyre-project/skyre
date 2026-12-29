@@ -26,7 +26,7 @@ extern "C" char DAT_1420b8350[];
 extern "C" char DAT_1420b8368[];
 extern "C" bool Actor_HasCastableSpell(Actor* self, int idx);  // 1406d6d00
 extern "C" bool Actor_IsOnFlyingMount(Actor* self);  // 1406abb10
-extern "C" bool sub_140285a30(Actor* self);
+extern "C" bool Actor_IsOnHorse(Actor* self);  // 140285a30
 extern "C" long long PlayerControls_DoAction(long long param_1, int param_2, unsigned param_3);  // 1407ae440
 extern "C" void AttackBlockHandler_HandleMagicEvent(AttackBlockHandler* self, ButtonEvent* p, int flag);  // 1407b3fe0
 extern "C" void AttackBlockHandler_HandlePowerAttacks(AttackBlockHandler* self, float heldDownSecs);  // 1407b41f0
@@ -67,7 +67,7 @@ char AttackBlockHandler::ProcessButtonEvent_1407b3c80(ButtonEvent* p /* src: GUE
     if (result) {
         if ((global->actorState2.weaponState & 0x100) == 0) {
             // Actor::IsOnFlyingMount gate, else the state check below
-            if (global->IsOnMount() || !sub_140285a30(global)) {
+            if (global->IsOnMount() || !Actor_IsOnHorse(global)) {
                 this->HandleMagicEvent(event, 0);
                 return 0;
             }
@@ -136,7 +136,7 @@ char AttackBlockHandler::ProcessAttackRequest(float* request /* src: GUESS (low)
                 logTag = 0x2d;
             }
             PlayerControls_DoAction(((long long)PlayerControls_pInstance), logTag, 2);
-            bool found = ((bool (*)(char* self))sub_140285a30)(((char*)g_pPlayer));  // src: GUESS (medium)
+            bool found = ((bool (*)(char* self))Actor_IsOnHorse)(((char*)g_pPlayer));  // src: GUESS (medium)
             if (found) {
                 PlayerControls_DoAction(((long long)PlayerControls_pInstance), 0x2f, 2);
                 DWORD tick = GetTickCount();  // src: GUESS (medium)

@@ -31,19 +31,19 @@ struct Struct_140229db0_140229db0 {
     void* unk08;  // 08
 };
 }
-extern "C" float ExtraDataList_GetCurrentCharge(void* list);
-extern "C" unsigned TESEnchantableForm_GetFormBaseCharge(void* form, BaseExtraList* b);
-extern "C" char ExtraDataList_HasQuestObjectAlias(void*);
-extern "C" ExtraTextDisplayData* ExtraDataList_GetTextData(long long);
-extern "C" char sub_1402410c0(long long, int);
-extern "C" float ExtraDataList_GetHealthPerc(long long);
-extern "C" void* MemoryManager_Allocate_0b9f0(unsigned long long);
-extern "C" void ExtraDataList_Add(long long, void*);
-extern "C" char* ExtraTextDisplayData_GetDisplayName(void*, TESForm*, float);
+extern "C" float ExtraDataList_GetCurrentCharge(void* list);  // 140164950
+extern "C" unsigned TESEnchantableForm_GetFormBaseCharge(void* form, BaseExtraList* b);  // 1401e2040
+extern "C" char ExtraDataList_HasQuestObjectAlias(void*);  // 140172d30
+extern "C" ExtraTextDisplayData* ExtraDataList_GetTextData(long long);  // 140162e90
+extern "C" char ExtraDataList_HasExtra(long long, int);  // 1402410c0
+extern "C" float ExtraDataList_GetHealthPerc(long long);  // 1401648c0
+extern "C" void* MemoryManager_Allocate_0b9f0(unsigned long long);  // 14010b9f0
+extern "C" void ExtraDataList_Add(long long, void*);  // 14017e0e0
+extern "C" char* ExtraTextDisplayData_GetDisplayName(void*, TESForm*, float);  // 140189740
 extern "C" char vtbl_1417ea638[];
 extern "C" char* DAT_1420acda0;
-extern "C" void ExtraDataList_dtor_57470(void*);
-extern "C" void operator_delete_sized(void* block, unsigned int size);
+extern "C" void ExtraDataList_dtor_57470(void*);  // 140157470
+extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 namespace {
 // Struct_140229db0_cur: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140229db0_cur {
@@ -51,9 +51,9 @@ struct Struct_140229db0_cur {
     void* unk08;                        // 08
 };
 }
-extern "C" BaseExtraList* ExtraDataList_ctor(void* p);
-extern "C" void ExtraDataList_SetOwnership(ExtraDataList* p, TESForm* item);
-extern "C" void ExtraDataList_dtor_c6f30(void* node, int flag);
+extern "C" BaseExtraList* ExtraDataList_ctor(void* p);  // 140157420
+extern "C" void ExtraDataList_SetOwnership(ExtraDataList* p, TESForm* item);  // 14015fda0
+extern "C" void ExtraDataList_dtor_c6f30(void* node, int flag);  // 1401c6f30
 namespace {
 __forceinline void* mmAlloc(unsigned long long sz) {
     if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
@@ -125,7 +125,7 @@ char* ItemChange::GetDisplayFullName() {
     void** displayData = 0;  // src: GUESS (medium)
     if (extraList != 0 && (extraList->unk08 != nullptr || (displayData = 0, extraList->unk00 != nullptr))) {
         displayData = (void**)ExtraDataList_GetTextData((long long)extraList->unk00);
-        char hasScaleFlag = sub_1402410c0(*(long long*)self->extraLists, 0x25);  // src: GUESS (low)
+        char hasScaleFlag = ExtraDataList_HasExtra(*(long long*)self->extraLists, 0x25);  // src: GUESS (low)
         if (hasScaleFlag != '\0')
             nameScale = ExtraDataList_GetHealthPerc(*(long long*)self->extraLists);
         if (displayData == 0) {

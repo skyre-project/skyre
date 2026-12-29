@@ -66,7 +66,7 @@ extern "C" BSShadowLight* ShadowSceneNode_GetShadowLight_0fee0(ShadowSceneNode* 
 extern "C" void* BSShader_MakeRenderPass(BSShader* a1, BSShaderProperty* a2, BSTriShape* a3, int a4, unsigned char a5, void* a6);  // 141555820
 extern "C" void BSRenderPass_ClearRenderPass(BSRenderPass* a1);  // 141555920
 extern "C" BSSpinLockState* BSGraphics_GetThreadRenderContext();  // 141555990
-extern "C" long long sub_141560340(BSRenderPass* a1, unsigned int a2, unsigned char a3, unsigned int a4);
+extern "C" long long BSBatchRenderer_RenderPassImmediately(BSRenderPass* a1, unsigned int a2, unsigned char a3, unsigned int a4);  // 141560340
 extern "C" long long BSBatchRenderer_EndPass();  // 1415608d0
 
 extern "C" uint32_t DAT_1419843e0[];
@@ -164,7 +164,7 @@ extern "C" float sub_14098a3c0() {
                 g_BSGraphics_RenderLocalMap_pStateCache |= 0x80u;
             }
 
-            sub_141560340((BSRenderPass*)ctx, ctx->unk18, 0, 0);
+            BSBatchRenderer_RenderPassImmediately((BSRenderPass*)ctx, ctx->unk18, 0, 0);
             BSRenderPass_ClearRenderPass((BSRenderPass*)ctx);
             BSBatchRenderer_EndPass();
 

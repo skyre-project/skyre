@@ -31,7 +31,7 @@ struct Struct_1403ffb10_self {
 };
 static_assert(sizeof(Struct_1403ffb10_self) == 0x230, "Struct_1403ffb10_self layout");
 }
-extern "C" void sub_141047ba0(bhkWorldObject*);
+extern "C" void bhkWorldObject_UpdateCFilter(bhkWorldObject*);  // 141047ba0
 extern "C" void sub_1403ffb10(Struct_1403ffb10_self* self, unsigned v) {
     bhkWorldObject* o = (bhkWorldObject*)self->unk220;
     unsigned old = 0;
@@ -41,5 +41,5 @@ extern "C" void sub_1403ffb10(Struct_1403ffb10_self* self, unsigned v) {
     self->unk22C = v;
     HavokCollidableRecord* r = o->GetCollidable();
     if (r) r->collisionFilterInfo = (v << 16) | (unsigned short)old;
-    sub_141047ba0(o);
+    bhkWorldObject_UpdateCFilter(o);
 }

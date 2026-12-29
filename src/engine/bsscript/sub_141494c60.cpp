@@ -79,7 +79,7 @@ extern "C" int crt_sprintf_s_18990(char* buffer, size_t size, const char* format
 extern "C" NamedState* BSScript_ObjectTypeInfo_FindLinkedState(ObjectTypeInfo* self, const char* name);  // 1414966d0: finds a state
 extern "C" Function** BSScript_ObjectTypeInfo_BinarySearch(ObjectTypeInfo* self, Function** functions, unsigned int count, const char* name);  // 141495500: finds a function
 extern "C" bool BSScript_SignaturesMatch(Function* left, Function* right);  // 141496bb0: same signature?
-extern "C" void sub_141496460(Function** target, Function* source);  // BSTSmartPointer::operator=
+extern "C" void BSTSmartPointer_assign_96460(Function** target, Function* source);  // 141496460: BSTSmartPointer::operator=
 
 struct ErrorLog {
     SkyrimScript__Logger* logger;
@@ -97,7 +97,7 @@ static __forceinline bool Replace(Function** existing, Function* function, Error
                                   const char* mismatchMessage, Arguments... arguments) {
     const bool fits = existing && BSScript_SignaturesMatch(function, *existing);
     if (fits)
-        sub_141496460(existing, function);
+        BSTSmartPointer_assign_96460(existing, function);
     else
         log.Add(kError, existing ? mismatchMessage : notFoundMessage, arguments...);
     return fits;
@@ -150,7 +150,7 @@ static __forceinline void AddUnlinked(ObjectTypeInfo* self, Function* function, 
             log.Add(kWarning, "warning: Replacing native function %s on unlinked object %s.", *name, self->name);
         else
             log.Add(kWarning, "warning: Replacing native function %s on unlinked object %s, and the signature is changing.", *name, self->name);
-        sub_141496460(&other->function, function);
+        BSTSmartPointer_assign_96460(&other->function, function);
         return;
     }
 

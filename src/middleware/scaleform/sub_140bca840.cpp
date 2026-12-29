@@ -51,7 +51,7 @@ typedef unsigned long long u64;
 
 extern "C" unsigned long long hkbRagdollDriver_getRagdoll(char* a);  // 140ac6cb0
 extern "C" char* hkbContext_ctor(char* a, char* b, char* c, char* d, unsigned long long e);  // 140acae30
-extern "C" long long sub_140acae70(void* a);
+extern "C" long long hkbContext_getWorld(void* a);  // 140acae70
 extern "C" long long* hkpWorld_addEntity(long long param_1, long long* param_2, unsigned int param_3);  // 140b54b70
 extern "C" bool sub_140bda2c0(void* a, unsigned int b);
 extern "C" void hkbRagdollDriver_driveToPose_PoweredController(char* a, float b, void* c, void* d);  // 140ac8590
@@ -144,8 +144,8 @@ extern "C" void sub_140bca840(BShkbAnimationGraph* self, float interpolation /* 
         long long* entity = *(long long**)(i + ((Struct_140bca840_r2*)r2)->unk10);
         if (entity) {
             long long currentWorld = entity[2];
-            if (currentWorld != sub_140acae70(context)) {
-                long long targetWorld = sub_140acae70(context);
+            if (currentWorld != hkbContext_getWorld(context)) {
+                long long targetWorld = hkbContext_getWorld(context);
                 hkpWorld_addEntity(targetWorld, entity, 1);
                 wasAddedHere = true;
             }

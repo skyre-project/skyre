@@ -32,7 +32,7 @@ static_assert(sizeof(Struct_1407556a0_handleList) == 0x28, "Struct_1407556a0_han
 // Locks g+0x88, walks the handle array at g+0x70 invoking callbacks, releases refcounts, unlocks.
 extern "C" PlayerCharacter* DAT_143230778;  // class: PlayerCharacter (te: singleton (methods retail calls on it + heap scan))
 extern "C" void ExtraDataList_GetFollowerExtra(void* owner /* src: GUESS (low) */);  // 140162d00
-extern "C" bool sub_14018ff80(void* handle, void* out);
+extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_8ff80(void* handle, void* out);  // 14018ff80
 extern "C" bool AIProcess_CheckforNewPackage(AIProcess* self, Actor* a, unsigned char force);  // 1406e8240
 extern "C" void BSReadWriteLock_LockForWrite(void* lock);  // 140ce32d0
 extern "C" void BSReadWriteLock_UnlockForWrite(void* lock);  // 140ce3520
@@ -59,7 +59,7 @@ extern "C" int sub_1407556a0() {
             do {
                 char** entries = (char**)handleList->unk10;  // src: GUESS (medium) entry array
                 Actor* entry = 0;  // src: GUESS (medium) object resolved from handle [retyped entry -> Actor: GUESS (confidence: medium), read off the code]
-                result = sub_14018ff80(&entries[index], &entry);  // src: GUESS (low)
+                result = BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&entries[index], &entry);  // src: GUESS (low)
                 Struct_1407556a0_entryRef* entryRef = (Struct_1407556a0_entryRef*)entry;  // src: GUESS (medium) keeps refcount target after callbacks
                 if (entry) {
                     Struct_1406e8240* target = (Struct_1406e8240*)entry->currentProcess;  // src: GUESS (low) callback target

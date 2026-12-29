@@ -32,7 +32,7 @@ static_assert(sizeof(Struct_140220bd0_ctlr) == 0x4C, "Struct_140220bd0_ctlr layo
 }
 extern "C" char vtbl_1418031c0[];
 extern "C" void BSTArrayBase_ClearAndDeallocate(char* self);  // 14020aea0
-extern "C" void sub_14020ade0(char* self) noexcept;
+extern "C" void NiCloningProcess_TableType_NiObject_NiObject_dtor(char* self) noexcept;  // 14020ade0
 extern "C" char** BSFixedString_assign_b11e0(char** self, char** other);  // 140eb11e0
 extern "C" char DAT_1418031c0[];
 extern "C" char DAT_142079518[];
@@ -92,18 +92,18 @@ struct Struct_1402205f0_r {
 static_assert(sizeof(Struct_1402205f0_r) == 0xB0, "Struct_1402205f0_r layout");
 }
 extern "C" __declspec(dllimport) int _strnicmp(const char*, const char*, unsigned long long);
-extern "C" char* crt_strchr_a97e0(const char*, int);
-extern "C" void* BSFixedString_ctor_b0f90(void* out, const char* s);
-extern "C" void BSFixedString_Release(void* h);
-extern "C" FixedStrings* FixedStrings_GetSingleton();
-extern "C" void PlayerCharacter_PlayImpactBasedHitShader(void*, void*);
-extern "C" BGSSoundDescriptorForm* BGSAudio_GetSoundDescriptor_59a70(const char*);
-extern "C" char BGSAudio_SoundDistanceTest(BGSSoundDescriptorForm*, float*);
-extern "C" void* BSAudioManager_GetSingleton_ca610();
-extern "C" void BSAudioManager_GetSoundHandle(void* mgr, void* snd, void* desc, int flags);
-extern "C" void BSSoundHandle_SetObjectToFollow(void* snd, void* node);
-extern "C" void BSSoundHandle_SetPosition_c99c0(void* snd, float x, float y, float z);
-extern "C" void BSSoundHandle_Play(void* snd);
+extern "C" char* crt_strchr_a97e0(const char*, int);  // 1415a97e0
+extern "C" void* BSFixedString_ctor_b0f90(void* out, const char* s);  // 140eb0f90
+extern "C" void BSFixedString_Release(void* h);  // 140eb1100
+extern "C" FixedStrings* FixedStrings_GetSingleton();  // 1401544f0
+extern "C" void PlayerCharacter_PlayImpactBasedHitShader(void*, void*);  // 140754870
+extern "C" BGSSoundDescriptorForm* BGSAudio_GetSoundDescriptor_59a70(const char*);  // 140559a70
+extern "C" char BGSAudio_SoundDistanceTest(BGSSoundDescriptorForm*, float*);  // 140559c60
+extern "C" void* BSAudioManager_GetSingleton_ca610();  // 140cca610
+extern "C" void BSAudioManager_GetSoundHandle(void* mgr, void* snd, void* desc, int flags);  // 140ccb320
+extern "C" void BSSoundHandle_SetObjectToFollow(void* snd, void* node);  // 140cc9bb0
+extern "C" void BSSoundHandle_SetPosition_c99c0(void* snd, float x, float y, float z);  // 140cc99c0
+extern "C" void BSSoundHandle_Play(void* snd);  // 140cc95d0
 extern "C" PlayerCharacter* DAT_143230778;
 extern "C" float DAT_14331c458;
 extern "C" float DAT_14331c45c;
@@ -126,9 +126,9 @@ __forceinline bool Tail(char* a1) {
 }
 }
 struct BGSSaveGameBuffer;
-extern "C" void BGSSaveGameBuffer_SaveDataEndian(BGSSaveGameBuffer* buf, const void* src, unsigned int n, int n2, int flag);
+extern "C" void BGSSaveGameBuffer_SaveDataEndian(BGSSaveGameBuffer* buf, const void* src, unsigned int n, int n2, int flag);  // 140639f00
 struct BGSLoadGameBuffer;
-extern "C" void BGSLoadGameBuffer_LoadDataEndian(BGSLoadGameBuffer*, void*, unsigned int, int);
+extern "C" void BGSLoadGameBuffer_LoadDataEndian(BGSLoadGameBuffer*, void*, unsigned int, int);  // 140637e70
 namespace {
 // Struct_14021fea0_src: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14021fea0_src {
@@ -139,7 +139,7 @@ static_assert(sizeof(Struct_14021fea0_src) == 0xC0, "Struct_14021fea0_src layout
 }
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
-extern "C" long long NiControllerSequence_CreateSequenceFromFile_55750(const NiStream* a1, unsigned int a2, void* out);
+extern "C" long long NiControllerSequence_CreateSequenceFromFile_55750(const NiStream* a1, unsigned int a2, void* out);  // 140f55750
 struct MemoryManager;
 struct NiStream;
 namespace {
@@ -183,7 +183,7 @@ struct Struct_140220120_initBlob {
 };
 static_assert(sizeof(Struct_140220120_initBlob) == 0x78, "Struct_140220120_initBlob layout");
 }
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
+extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 
 // sub_14021ff10  name: BSAnimGroupSequence::BSAnimGroupSequence  // src: LE_MAP (??0BSAnimGroupSequence@@QAE@XZ, best candidate within its source file (tools: small pool), confidence: medium: score 13.1, 2.1 above the next one)
 // sub_14021ff10 -- BSAnimGroupSequence ctor.
@@ -291,7 +291,7 @@ BSAnimGroupSequence* BSAnimGroupSequence::Construct_14021ff50(long long sharedRe
     v22 = 0x3F800000;
     src->Destruct_140f59170(this, slf_v10);
     BSTArrayBase_ClearAndDeallocate(v15);
-    sub_14020ade0(v10);
+    NiCloningProcess_TableType_NiObject_NiObject_dtor(v10);
     return this;
 }
 
@@ -595,7 +595,7 @@ long long BSAnimGroupSequence::Create_140220120(char* srcName /* src: GUESS (low
         ((Struct_140220120_initBlob*)initBlob)->unk68 = 0x3F800000;
         src->Destruct_140f59170(newSeq, initBlob);  // src: GUESS (low)
         ((void (*)(void* self))BSTArrayBase_ClearAndDeallocate)(initBlob + 0x38);
-        ((void (*)(void* self))sub_14020ade0)(initBlob + 0x8);
+        ((void (*)(void* self))NiCloningProcess_TableType_NiObject_NiObject_dtor)(initBlob + 0x8);
     } else {
         newSeq = 0;
     }

@@ -346,7 +346,7 @@ extern "C" char* hkStringPtr_ctor_a76c0(void** a);  // 140aa76c0
 extern "C" void hkStringPtr_dtor(void** self, unsigned long long a2, int a3);  // 140aa77d0
 extern "C" char hkbFootIkDriverInfo_isValid(Struct_140ad2300* legSetup, void* skeleton, void** a3);  // 140af9710
 extern "C" void hkbFootIkDriver_disableFootIk(char* self);  // 140ad42a0
-extern "C" void* sub_140ad7f70(void* a1);
+extern "C" void* hkbCharacter_getRaycastInterface(void* a1);  // 140ad7f70
 extern "C" void hkString_memCpy(void* dst, const void* src, unsigned n);  // 140aa5f70
 extern "C" float sub_140af0820(float a1, float a2);
 extern "C" void hkaSampleAndCombineUtils_scaleTranslations(float scale, char* arr, int count);  // 140bf06e0
@@ -356,7 +356,7 @@ extern "C" void* hkLifoAllocator_allocateFromNewSlab(void* lifo, int n);  // 140
 extern "C" void hkLifoAllocator_slowBlockFree(void* lifo, char* ptr, int size);  // 140aa3430
 extern "C" char** hkaPose_accessUnsyncedPoseLocalSpace(void* pose);  // 140aa00d0
 extern "C" void* hkbGeneratorOutputUtils_getPoseLocalSpace(char** a1, Struct_140bb8930* skeleton, void* localPose);  // 140ad87b0
-extern "C" __m128* sub_140acaea0(char** a1);
+extern "C" __m128* hkbContext_getWorldUpWS(char** a1);  // 140acaea0
 extern "C" __m128* hkaPose_accessBoneLocalSpace(void* pose, long long idx);  // 140a9f6c0
 extern "C" void hkbFootIkDriver_alignWorldFromModelUpWithGroundNormal(char* self, char** a2, __m128* up, char** a3, float* gains);  // 140ad4a90
 extern "C" __m128* hkaPose_calculateBoneModelSpace(void* pose, int idx);  // 140aa0650
@@ -621,7 +621,7 @@ extern "C" void sub_140ad2300(Struct_140ad42b0* self, RagdollContactModifierHold
             if (rc)
                 ray = (*(void* (**)(char*, char*))(*(char**)rc + 8))(rc, (char*)a2->character);
             if (!ray) {
-                ray = sub_140ad7f70((char*)a2->character);
+                ray = hkbCharacter_getRaycastInterface((char*)a2->character);
                 if (!ray) {
                     hkStringPtr_dtor(&holder, 0, 0);
                     return;
@@ -729,7 +729,7 @@ extern "C" void sub_140ad2300(Struct_140ad42b0* self, RagdollContactModifierHold
                 __m128 rq = *(__m128*)&((Struct_140ad2300_a3_b*)((char*)(*a3) + ((Struct_140ad2300_a3_c*)(*a3))->unk14))->unk10[0];
                 up = Rot(rq, axis);
             } else {
-                up = *sub_140acaea0((char**)a2);
+                up = *hkbContext_getWorldUpWS((char**)a2);
             }
             upMem = up;
             {

@@ -36,7 +36,7 @@ extern "C" int DAT_143337a68;
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void SpinLock_Acquire(void);  // 141082bf0
 extern "C" void SpinLock_Release(void);  // 141082ca0
-extern "C" void sub_141091ca0(bhkSerializable* owner /* src: GUESS (low) */, bhkConstraint* refObj /* src: GUESS (low) */, void* group /* src: GUESS (low) */);
+extern "C" void bhkConstraint_CopyMembers(bhkSerializable* owner /* src: GUESS (low) */, bhkConstraint* refObj /* src: GUESS (low) */, void* group /* src: GUESS (low) */);  // 141091ca0
 namespace {
 struct TagScope {
     unsigned* slot;
@@ -52,7 +52,7 @@ struct TagScope {
 }
 typedef unsigned long long u64;
 extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
-extern "C" void sub_141092320(bhkRefObject* self, char* p);
+extern "C" void bhkConstraint_GetCinfo(bhkRefObject* self, char* p);  // 141092320
 extern "C" char DAT_141a8fc88[];
 namespace {
 struct TagGuard {
@@ -130,7 +130,7 @@ bhkSerializable* bhkWheelConstraint::CreateRefObject(void* group /* src: GUESS (
     }
     SpinLock_Acquire();
     // register the new ref object with the constraint's entity (bhkConstraint::ResolveEntityLinks)
-    sub_141091ca0(this, obj, group);
+    bhkConstraint_CopyMembers(this, obj, group);
     SpinLock_Release();
     return obj;
 }
@@ -158,7 +158,7 @@ __int64 bhkWheelConstraint::GetOrCreateCinfo(bool* wasEmpty /* src: GUESS (mediu
         if (this->referencedObject) {
             u64 cinfoRef = (u64)&prism->unk08;  // src: GUESS (low)
             char* cinfo = cinfoRef ? (char*)(cinfoRef - 8) : 0;  // src: GUESS (low)
-            sub_141092320(this, cinfo);
+            bhkConstraint_GetCinfo(this, cinfo);
         }
     }
     return (long long)this->serializable;

@@ -284,7 +284,7 @@ struct Rec_1414b2de0;
 }
 extern "C" void BSScript_Object_Dtor(BSScript__Object* self);  // 14148e1a0
 extern "C" int BSScript_Object_DecRef(BSScript__Object* self);  // 14148ef60
-extern "C" unsigned* sub_141490780(unsigned* p);
+extern "C" unsigned* BSScript_Variable_AsObjectReference(unsigned* p);  // 141490780
 extern "C" void BSScript_Variable_FromObject_908f0(long long* a1, long long* a2, long long* a3);  // 1414908f0
 namespace {
 struct Variant_1414b2de0;
@@ -737,7 +737,7 @@ unsigned int BSScript__Internal__VirtualMachine::SetPropertyValue_1414b2de0(unsi
             VarHolder var(valueIn);
 
             if (srcType != propType && BSScript_GetBaseTypeId(&propTypeCopy) == 1 && BSScript_GetBaseTypeId(valueIn) == 1) {
-                unsigned* srcObj = sub_141490780(reinterpret_cast<unsigned int*>(valueIn));  // src: GUESS (low)
+                unsigned* srcObj = BSScript_Variable_AsObjectReference(reinterpret_cast<unsigned int*>(valueIn));  // src: GUESS (low)
                 ScriptObjPtr targetObj;
                 Owner_1414b2de0* targetType = (Owner_1414b2de0*)propType;  // src: GUESS (low)
                 if ((unsigned)propType < 0x10 || ((unsigned)propType - 0xB) <= 4 || (propType & 1) != 0) {
@@ -1258,7 +1258,7 @@ unsigned int BSScript__Internal__VirtualMachine::InitObjectProperties_1414b5fc0(
                         reloadedType = isOdd ? 0xB : 1;
                     }
                     if (reloadedType == 1) {
-                        unsigned* variantPayloadPointer = sub_141490780((unsigned*)&propVal);
+                        unsigned* variantPayloadPointer = BSScript_Variable_AsObjectReference((unsigned*)&propVal);
                         BSScript__Object* scriptObject = nullptr;
                         volatile long* v23_ptr = (volatile long*)type;
                         if ((unsigned int)type < 0x10 || ((unsigned int)type - 0xB <= 4) || ((type & 1) != 0)) {

@@ -26,7 +26,7 @@ extern "C" void* GFxValue_Release;
 extern "C" void __cdecl EHVectorConstructorIterator(void* ptr, unsigned long long size, unsigned long long count, void(__cdecl* ctor)(void*), void(__cdecl* dtor)(void*));  // 1415a7fc4
 extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));  // 1415a7e5c
 extern "C" unsigned char GFxValue_ObjectInterface_Invoke(void* self, void* slot2, long long extra, const char* name, void* recs, unsigned int count, char resolve);  // 140cf6160
-extern "C" long long sub_140909030(GFxValue* self, double v);
+extern "C" long long GFxValue_SetNumber(GFxValue* self, double v);  // 140909030
 extern "C" void HUDMeter_SetPercent(HUDMeter* self, char b);  // 140937c30
 struct BSStringPool__Entry;
 namespace {
@@ -77,7 +77,7 @@ unsigned int ActorValueMeter::ProcessMessage_140937e70(UIMessage* message /* src
                     if (this->fadeOutName.data) {
                         this->fillPct = recValue;
                         ArrGuard guard;  // src: GUESS (low)
-                        sub_140909030((GFxValue*)guard.d, this->fillPct);
+                        GFxValue_SetNumber((GFxValue*)guard.d, this->fillPct);
                         GFxValue_ObjectInterface_Invoke(this->root.objectInterface, (char*)this->root.value, 0,
                                                         this->fadeOutName.data, guard.d, 1,
                                                         (this->root.type & 0x8f) == 8);

@@ -152,9 +152,9 @@ struct Struct_14071edf0_soundInfo {
 };
 static_assert(sizeof(Struct_14071edf0_soundInfo) == 0x40, "Struct_14071edf0_soundInfo layout");
 }
-extern "C" void sub_1405ec640(char* self);
+extern "C" void DialogueItem_dtor(char* self);  // 1405ec640
 extern "C" void DialogueItem_RunResult(char* self, unsigned a, bool b);  // 1405ec7b0
-extern "C" void sub_1405ec770(char* self);
+extern "C" void DialogueItem_NextResponse(char* self);  // 1405ec770
 extern "C" void operator_delete_sized(void* p, unsigned n);  // 1415a743c
 // Opaque_14071f010_item: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14071f010_item;
@@ -504,7 +504,7 @@ __forceinline void ReleaseShared(void* pointer) {
 __forceinline void Release(DialogueItem* topic) {
     if (_InterlockedExchangeAdd((volatile long*)topic, -1) != 1)
         return;
-    ((void (*)(DialogueItem* self))sub_1405ec640)(topic);
+    ((void (*)(DialogueItem* self))DialogueItem_dtor)(topic);
     ((void (*)(void* p, unsigned long long size))operator_delete_sized)(topic, 0x48);
 }
 
@@ -764,9 +764,9 @@ void HighProcessData::StartSpeech(void* soundInfo__p, Actor* actor /* src: GUESS
                 if (greetTopicRef) {
                     _InterlockedIncrement(greetTopicRef);
                     DialogueItem_RunResult((char*)greetTopicRef, 1u, false);
-                    sub_1405ec770((char*)greetTopicRef);
+                    DialogueItem_NextResponse((char*)greetTopicRef);
                     if (_InterlockedExchangeAdd(greetTopicRef, -1) == 1) {
-                        sub_1405ec640((char*)greetTopicRef);
+                        DialogueItem_dtor((char*)greetTopicRef);
                         operator_delete_sized((void*)greetTopicRef, 0x48u);
                     }
                 }

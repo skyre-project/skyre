@@ -32,8 +32,8 @@ static_assert(sizeof(Struct_140441af0_cur) == 0x10, "Struct_140441af0_cur layout
 }
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId(void);
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long);
-extern "C" void BSSimpleList_Clear_42c60(void*);
-extern "C" void operator_delete_sized(void*, unsigned long long);
+extern "C" void BSSimpleList_Clear_42c60(void*);  // 140442c60
+extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 extern "C" BGSSaveLoadGame* DAT_143223e18;
 extern "C" volatile unsigned DAT_1431e7750;
 extern "C" volatile long DAT_1431e7754;
@@ -46,7 +46,7 @@ static __forceinline bool TryAcq() {
     return ok;
 }
 }
-extern "C" bool sub_14018ff80(void* handle, void* out);
+extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_8ff80(void* handle, void* out);  // 14018ff80
 // BGSSaveGameBuffer::SaveFormID
 // BGSSaveGameBuffer::SaveDataEndian
 namespace {
@@ -148,7 +148,7 @@ long long ActorCause::SaveGame(BGSSaveGameBuffer* dest /* src: GUESS (medium) */
         dest->SaveDataEndian(source->unk10, 4);
         int handle = source->handle;  // src: GUESS (medium) handle key read from *source
         ptrOut = 0;
-        sub_14018ff80(&handle, &ptrOut);
+        BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&handle, &ptrOut);
         TESObjectREFR* refObj = ptrOut;  // src: GUESS (medium) object returned by the lookup
         dest->WriteTag3((unsigned long long)ptrOut);
         if (refObj) {

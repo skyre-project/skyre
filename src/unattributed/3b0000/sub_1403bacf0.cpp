@@ -1,7 +1,7 @@
 // name: BSString::Append  // src: GUESS (confidence: medium) (appends a C string into a heap buffer with length/capacity fields, growing it when needed)
 // sub_1403bacf0: string append/assign into a small-string object (len u16 at +0x110, cap u16 at +0x112, buf ptr at +0x108).
 #include "types/Struct_140be0b90.h"
-extern "C" unsigned int sub_1403bb1e0(Struct_140be0b90* self);
+extern "C" unsigned int BSStringT_char_260_FixedLengthMemoryManagementPol_QLength(Struct_140be0b90* self);  // 1403bb1e0
 extern "C" bool BSString_Assign_9ebc0(void* self, const char* src, unsigned int n);  // 14019ebc0: BSString::Assign
 extern "C" int crt_memmove_s_0c1d0(void* dest, unsigned long long destSize, const void* src, unsigned long long count);  // 14010c1d0: memmove_s
 extern "C" void crt_memcpy_s_0c240(void* dst, unsigned long long n1, const void* src, unsigned long long n2);  // 14010c240: memcpy_s
@@ -36,8 +36,8 @@ extern "C" Struct_140be0b90* sub_1403bacf0(Struct_140be0b90* self /* src: GUESS 
     unsigned long long bufLen = (storedLen16 == 0xffff) ? nul_index(heapBuf) : (unsigned long long)storedLen16;  // src: GUESS (medium)
     if ((unsigned long long)src < (unsigned int)bufLen + (unsigned long long)heapBuf) {
         if ((unsigned int)bufLen + (unsigned long long)heapBuf <= (unsigned int)srcLen + (unsigned long long)src) {
-            unsigned int firstOff = sub_1403bb1e0(self);  // src: GUESS (low)
-            unsigned int secondOff = sub_1403bb1e0(self);  // src: GUESS (low)
+            unsigned int firstOff = BSStringT_char_260_FixedLengthMemoryManagementPol_QLength(self);  // src: GUESS (low)
+            unsigned int secondOff = BSStringT_char_260_FixedLengthMemoryManagementPol_QLength(self);  // src: GUESS (low)
             crt_memmove_s_0c1d0(heapBuf + secondOff, (unsigned int)capacity - firstOff, src, (unsigned int)srcLen);
             goto done;
         }

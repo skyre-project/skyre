@@ -125,7 +125,7 @@ extern "C" void sub_140978140(char a1);
 extern "C" char sub_140988600();
 extern "C" long long ShowFaderMenu(char a1, char a2, float a3, char a4, float a5);  // 14098dd00
 extern "C" void SendHUDMessage_ShowHUDMessage(const char* text, void* ctx, bool dedupe);  // 140991a30
-extern "C" long long sub_1409acff0(unsigned char a1);
+extern "C" long long JournalMenu_ToggleOpenJournal(unsigned char a1);  // 1409acff0
 extern "C" bool UI_GetMenuOpen_69530(char* self, Struct_141169d20* lookupKey);  // 141169530
 extern "C" float DAT_141b5be28;
 extern "C" const char* DAT_1420af4a0;
@@ -215,7 +215,7 @@ __forceinline bool OpenMenuFor(ButtonEvent* event, bool mayOpenMenus) {
 
     if ((IsEvent(event, g_pUserEvents->pause) || IsEvent(event, g_pUserEvents->journal)) && !IsMenuOpen(g_pInterfaceStrings->console) && !IsMenuOpen(g_pInterfaceStrings->mainMenu) && !IsMenuOpen(g_pInterfaceStrings->sleepWaitMenu) && !IsMenuOpen(g_pInterfaceStrings->mapMenu)) {
         const bool onQuestPage = IsEvent(event, g_pUserEvents->journal) && event->device != kGamepad;  // otherwise it opens on the system page
-        sub_1409acff0(!onQuestPage);
+        JournalMenu_ToggleOpenJournal(!onQuestPage);
         return true;
     }
 
@@ -357,7 +357,7 @@ unsigned long long MenuOpenHandler::ProcessKinect(Opaque_140961a90_event* event 
                 !UI_GetMenuOpen_69530(UI_pInstance, (Struct_141169d20*)&g_pInterfaceStrings->mainMenu) &&
                 !UI_GetMenuOpen_69530(UI_pInstance, (Struct_141169d20*)&g_pInterfaceStrings->sleepWaitMenu)) {
                 Menu_SendUserEvent(((Struct_140961a90_event*)event)->unk28, 1);
-                sub_1409acff0(0);
+                JournalMenu_ToggleOpenJournal(0);
                 handled = 1;
             }
         }

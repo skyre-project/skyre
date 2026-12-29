@@ -12,7 +12,7 @@ extern "C" {
 extern int* DAT_1420b7dc0[];
 extern long long DAT_143230778;
 extern float DAT_1420a02f8;
-char* sub_1407220d0(void*);
+char* AIProcess_GetActorPackage(void*);
 bool Actor_GetCommandState(void*);
 bool Actor_IsInSittingSleepingState(void*, int);
 char* TESPackage_CreatePackage(unsigned);
@@ -37,7 +37,7 @@ extern "C" void sub_1406f3370(AIProcess* process /* src: GUESS (high) */, Actor*
     if (!skipChecks && curPackage && !Actor_GetCommandState(actorRef)) {
         HighProcessData* highData = process->high;  // src: GUESS (medium)
         if (!highData || (!highData->greetingPlayer && !highData->talkingToPC)) {
-            PackageProcedureNodeState* taskInfo = (PackageProcedureNodeState*)sub_1407220d0(process);  // src: GUESS (low)
+            PackageProcedureNodeState* taskInfo = (PackageProcedureNodeState*)AIProcess_GetActorPackage(process);  // src: GUESS (low)
             if (!taskInfo || (taskInfo->stateId & 0x201) != 0x201) {
                 unsigned char pkgType = curPackage->packData.packType;  // src: GUESS (medium)
                 bool typeOk;  // src: GUESS (low)

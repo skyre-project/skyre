@@ -789,7 +789,7 @@ struct Struct_1402e5fe0_slot {
 };
 }
 extern "C" char TESObjectREFR_RemoveAddonNodes(void* a1);  // 1402e5fe0
-extern "C" char sub_14104ca70(void* obj, unsigned char b, unsigned char force);
+extern "C" char bhkWorld_RemoveObjects(void* obj, unsigned char b, unsigned char force);  // 14104ca70
 extern "C" BGSAddonNode* TESDataHandler_GetAddonNode(void* mgr, unsigned int id);  // 1401ba9d0
 extern "C" long long BSFixedString_length(char* const* self);  // 140eb1380
 extern "C" TESDataHandler* DAT_14219ded8;
@@ -2127,7 +2127,7 @@ char TESObjectREFR::RemoveAddonNodes(BSFadeNode* self) {
             if (!node)
                 goto LABEL_20;
         }
-        ::sub_14104ca70(self, 1, 1);
+        ::bhkWorld_RemoveObjects(self, 1, 1);
         BGSAddonNode* found = TESDataHandler_GetAddonNode(g_pTESDataHandler, (*(unsigned int*)&self->farDistSqr));  // src: GUESS (low)
         BGSAddonNode* target = found;  // src: GUESS (low)
         if (found && (int)BSFixedString_length((char* const*)(&found->model)) && self->children.size) {

@@ -77,7 +77,7 @@ extern "C" void* MemoryManager_Allocate_0b9f0(unsigned long long size);  // 1401
 extern "C" void* GFxValue_ctor_75550(char* self);  // 140575550
 extern "C" unsigned GFxValue_Release(char* a1);  // 140575960
 extern "C" void sub_1405b9680(char* a1, char* a2);
-extern "C" void sub_1405b9a40(char* a1, void* a2);
+extern "C" void BSTEventSource_UnregisterSink_b9a40(char* a1, void* a2);  // 1405b9a40
 extern "C" void sub_14095f6f0(char* a, char* b, char* c);
 extern "C" void sub_14095f710(char* a, float b, float c);
 extern "C" void TutorialMenu_OpenTutorialMenu(int a1);  // 140987240
@@ -297,7 +297,7 @@ extern "C" Journal_QuestsTab* Journal_QuestsTab_ctor(Journal_QuestsTab* self);  
 extern "C" Journal_SystemTab* Journal_SystemTab_ctor(Journal_SystemTab* self);  // 1409a5d20
 extern "C" long long JournalTab_InitTab(JournalTab* a, void* b, void* c);  // 1409ad7b0
 extern "C" void MenuControls_RegisterHandler(MenuControls* a, MenuEventHandler* b);  // 14095f4b0
-extern "C" void sub_1401b5440(void* self, void* sink);
+extern "C" void BSTEventSource_AddEventSink(void* self, void* sink);  // 1401b5440
 extern "C" void SendHUDMessage_PushHUDMode(const void* a);  // 140935090
 extern "C" bool UI_QPauseMenuDisabled(void* a);  // 1411696e0
 extern "C" BSScaleformManager* DAT_14369b060;
@@ -458,7 +458,7 @@ unsigned int JournalMenu::ProcessMessage_1409abe30(UIMessage* a2) {
             result = 1;
         }
         char* p140 = UISaveLoadManager_pInstance;
-        sub_1405b9a40((char*)&pSaveLoadManager->sinks, p140 ? (p140 + 8) : nullptr);
+        BSTEventSource_UnregisterSink_b9a40((char*)&pSaveLoadManager->sinks, p140 ? (p140 + 8) : nullptr);
         return result;
     }
     case 7:
@@ -558,7 +558,7 @@ __int64 JournalMenu::Create() {
             journalMenu->inputContext = 0xC;
             journalMenu->depthPriority = 5;
             BSWin32SystemUtility* utility = BSWin32SystemUtility_func();  // src: GUESS (medium) return value of sub_141598ef0
-            sub_1401b5440(&utility->sinks, &static_cast<BSTEventSinkT<BSSystemEvent>&>(*journalMenu));
+            BSTEventSource_AddEventSink(&utility->sinks, &static_cast<BSTEventSinkT<BSSystemEvent>&>(*journalMenu));
             g_pUIBlurManager->IncrementBlurCount();
         }
     } else {

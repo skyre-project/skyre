@@ -5,7 +5,7 @@ extern "C" char* BGSPackageDataList_ctor(void* a);  // 14044b560
 extern "C" void BGSPackageDataList_DeleteData(void* self);  // 14044c300: ClearPointerArray
 extern "C" void* sub_1404508f0(void* g);  // hash-bucket lookup
 extern "C" unsigned int BGSPackageDataList_Add(void* self, void* p, unsigned char f);  // 14044bf20: TagTable::AddEntry
-extern "C" long long sub_14044b580(char* self);  // TESCustomPackageData::ReleaseMembers
+extern "C" long long BGSPackageDataList_dtor(char* self);  // 14044b580: TESCustomPackageData::ReleaseMembers
 extern "C" char DAT_1431e9190[];
 extern "C" char DAT_1431e91a8[];
 extern "C" char DAT_1431e9198[];
@@ -26,5 +26,5 @@ extern "C" long long sub_14044e5a0() {
     void* fourthEntry = sub_1404508f0(kPackageDataBoolTypeName);  // src: GUESS (medium) entry looked up from global
     BGSPackageDataList_Add(buf, fourthEntry, 0xFF);
     BGSPackageDataList_DeleteData(buf);  // flush the assembled buffer
-    return sub_14044b580(buf);
+    return BGSPackageDataList_dtor(buf);
 }

@@ -17,11 +17,11 @@ static_assert(sizeof(Struct_1404904d0_scriptHolder) == 0xE20, "Struct_1404904d0_
 // Opaque_1404904d0_scriptHolder: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1404904d0_scriptHolder;
 typedef unsigned long long u64;
-extern "C" void* sub_140449860(void);
+extern "C" void* BSTSingletonImplicit_QInstance(void);  // 140449860
 extern "C" void* sub_14045adc0(void);
 extern "C" unsigned long long BSTScatterTable_Lookup_5d070(void* self, void* keyPtr);  // 14045d070
-extern "C" unsigned long long sub_140461a70(void* self, void* pkey);
-extern "C" void sub_140485830(void* a, void* b);
+extern "C" unsigned long long BSTFactoryManager_GetFactory(void* self, void* pkey);  // 140461a70
+extern "C" void BSTEventSource_RemoveListener(void* a, void* b);  // 140485830
 extern "C" char DAT_1418d1d60[];
 extern "C" char DAT_1418d1db0[];
 extern "C" char DAT_1418d0280[];
@@ -49,7 +49,7 @@ void** BGSProcedureUseMagicExecState::Destruct() {
     held20 = (char*)this->location;
     if (held20) {
         key20 = (*(u64(**)(char*))(*(char**)held20 + 0x98))(held20);
-        handler20 = (char*)sub_140461a70(sub_140449860(), (u64*)key20);
+        handler20 = (char*)BSTFactoryManager_GetFactory(BSTSingletonImplicit_QInstance(), (u64*)key20);
         if (handler20)
             (*(void (**)(char*, char*))(*(char**)handler20 + 0x10))(handler20, held20);
     }
@@ -59,7 +59,7 @@ void** BGSProcedureUseMagicExecState::Destruct() {
     held28 = (char*)this->targetLocation;
     if (held28) {
         key28 = (*(u64(**)(char*))(*(char**)held28 + 0x98))(held28);
-        handler28 = (char*)sub_140461a70(sub_140449860(), (u64*)key28);
+        handler28 = (char*)BSTFactoryManager_GetFactory(BSTSingletonImplicit_QInstance(), (u64*)key28);
         if (handler28)
             (*(void (**)(char*, char*))(*(char**)handler28 + 0x10))(handler28, held28);
     }
@@ -77,7 +77,7 @@ void** BGSProcedureUseMagicExecState::Destruct() {
 
     scriptHolder = (Opaque_1404904d0_scriptHolder*)ScriptEventSourceHolder::GetSingleton();
     /* rebind the event sink before the vptr swap below */
-    sub_140485830(((Struct_1404904d0_scriptHolder*)scriptHolder)->unkE18, &static_cast<BSTEventSinkT<TESSpellCastEvent>&>(*this));
+    BSTEventSource_RemoveListener(((Struct_1404904d0_scriptHolder*)scriptHolder)->unkE18, &static_cast<BSTEventSinkT<TESSpellCastEvent>&>(*this));
     (*(void**)((char*)(this) + 0x8)) = BSTEventSink_TESSpellCastEvent_vftable;
     (*(void**)this) = IProcedureTreeExecState_vftable;
     return (void**)IProcedureTreeExecState_vftable;

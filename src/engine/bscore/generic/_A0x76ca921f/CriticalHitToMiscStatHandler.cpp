@@ -25,7 +25,7 @@ struct Struct_14066dfa0_ctx {
 };
 static_assert(sizeof(Struct_14066dfa0_ctx) == 0x18, "Struct_14066dfa0_ctx layout");
 }
-extern "C" int sub_14024a2a0(void* key, char notify);
+extern "C" int MiscStatManager_Increment(void* key, char notify);  // 14024a2a0
 extern "C" long long DAT_1431a5190;
 extern "C" long long DAT_1431a5198;
 extern "C" long long DAT_1431a51a0;
@@ -37,9 +37,9 @@ BSEventNotifyControl CriticalHitToMiscStatHandler::ProcessEvent(void* ctx__p) {
     _A0x76ca921f__CriticalHitToMiscStatHandler* self /* src: GUESS (high) */ = (_A0x76ca921f__CriticalHitToMiscStatHandler*)this;
     Struct_14066dfa0_ctx* ctx /* src: GUESS (medium) */ = (Struct_14066dfa0_ctx*)ctx__p;
     (void)((void*)self);
-    sub_14024a2a0(&TESTrackedEvents_strCriticalStrikes, 0);
+    MiscStatManager_Increment(&TESTrackedEvents_strCriticalStrikes, 0);
     if (ctx->unk10)
-        sub_14024a2a0(&TESTrackedEvents_strSneakAttacks, 0);
+        MiscStatManager_Increment(&TESTrackedEvents_strSneakAttacks, 0);
     if (ctx->unk00) {
         Actor* obj = (Actor*)ctx->unk00;  // src: GUESS (medium)
         if (obj->HasPerkEntries(0x12)) {
@@ -47,7 +47,7 @@ BSEventNotifyControl CriticalHitToMiscStatHandler::ProcessEvent(void* ctx__p) {
             if (item) {
                 unsigned char level = item->unk19D;  // src: GUESS (low)
                 if (level <= 4u || level == 8)
-                    sub_14024a2a0(&TESTrackedEvents_strBackstabs, 0);
+                    MiscStatManager_Increment(&TESTrackedEvents_strBackstabs, 0);
             }
         }
     }

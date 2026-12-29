@@ -140,7 +140,7 @@ extern "C" void TESFaction_SetPCAnEnemy(TESFaction*, int);  // 1403b4b40
 extern "C" void AIProcess_SetEndAlarm(void*, int);  // 1406eb4f0
 extern "C" void AIProcess_SetArrested(void*, int);  // 1406fdd60
 extern "C" void TESFaction_RemoveResistArrestTimeStamp(void*);  // 1403b5570
-extern "C" char sub_140285a30(Actor* self);
+extern "C" char Actor_IsOnHorse(Actor* self);  // 140285a30
 extern "C" char TESObjectREFR_GetInteraction(Actor* self, void* out);  // 1402e6710
 extern "C" unsigned char RefrInteraction_EndInteraction(void* holder, unsigned n);  // 14078cce0
 namespace {
@@ -321,7 +321,7 @@ extern "C" float DAT_143244c94;
 extern "C" float DAT_143244c98;
 extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char* fmt, ...);  // 140118990
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(unsigned* handle, char** out);  // 14017ed00
-extern "C" bool sub_14018ff80(unsigned* handle, char** out);
+extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_8ff80(unsigned* handle, char** out);  // 14018ff80
 extern "C" u64 TES_ShowLoadingMenu(char freeze, BGSLocation* arg, u8 arg3, char flag4);  // 1401a6540
 extern "C" void TES_SetAllowUnusedPurge(char* a, unsigned char b);  // 1401a9280
 extern "C" void TESObjectREFR_MoveRefToNewSpace(long long* param_1, long long* param_2, long long* param_3);  // 1402f1e50
@@ -1072,7 +1072,7 @@ static_assert(sizeof(Struct_140758740_object) == 0x38, "Struct_140758740_object 
 }
 extern "C" char DAT_141b5be68[];
 extern "C" int Calendar_GetYear(void* p);  // 140645ef0
-extern "C" int sub_140645fa0(void* p);
+extern "C" int Calendar_GetMonth(void* p);  // 140645fa0
 extern "C" char Calendar_GetDay(void* p);  // 140645fc0
 extern "C" float Calendar_GetHour(void* p);  // 140645fe0
 extern "C" float sub_140758740(void* self);
@@ -1371,7 +1371,7 @@ extern "C" void ActorEquipManager_UnequipObject(long long, long long, TESBoundOb
 extern "C" void HUDMenu_ShowArrowCount(const char*, int, int);  // 140935800
 extern "C" void InventoryEntryData_dtor(long long*);  // 140228110
 extern "C" void ActionInput_ctor(void*, int, long long, long long, long long);  // 1401f3a20
-extern "C" void sub_14023fea0(void*);
+extern "C" void ActionOutput_ctor(void*);  // 14023fea0
 extern "C" void TESActionData_Process(void*);  // 14078db80
 extern "C" void BSFixedString_Release(void*);  // 140eb1100
 extern "C" void ActionInput_dtor_f3900(void*);  // 1401f3900
@@ -1388,7 +1388,7 @@ struct ActionData {
     char pad[0x60 - 0x5c];
     ActionData(long long owner /* src: GUESS (medium) */) {
         ActionInput_ctor(this, 2, owner, ((long long (*)(int))BGSDefaultObjectManager_GetDefaultObject)(0x70), 0);
-        sub_14023fea0(m1);
+        ActionOutput_ctor(m1);
         f58 = 0;
         vt = vtbl_1418058f8;
         TESActionData_Process(this);
@@ -1809,7 +1809,7 @@ void PlayerCharacter::FastTravel(TESObjectREFR* apRef /* name src: FO4_PDB */, b
     TESWorldSpace* targetKey = apRef->GetWorldSpace();  // src: GUESS (low)
 
     char* handleRef = nullptr;  // src: GUESS (low)
-    sub_14018ff80(&this->lastRiddenMount, &handleRef);
+    BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&this->lastRiddenMount, &handleRef);
     char* handleObj = handleRef;  // src: GUESS (low)
     if (handleObj) {
         if (!TESObjectREFR_IsAnOwner((long long)handleObj, (long long*)(g_pPlayer), 1, 0) ||
@@ -2565,7 +2565,7 @@ void** PlayerCharacter::Update3DModel() {
     if ((self->actorState1.lifeState & 0x3c000) == 0 && !self->ShouldBeRagdolled())
         ((FootIKUtils*)self)->ApplyFootIKErrorFeedback();
     self->UpdateActor3DPosition();
-    if (((bool (*)(Actor* self))sub_140285a30)(self)) {
+    if (((bool (*)(Actor* self))Actor_IsOnHorse)(self)) {
         Actor_GetMountHandle(self, &info);
         if (info != (BSUntypedPointerHandle_16_10_hNull)) {
             ProcessLists_UpdateActorAnimScenegraph(&info, true);
@@ -2878,7 +2878,7 @@ unsigned short PlayerCharacter::GetHeadingAdjustedValue(float heading /* src: GU
     TESObjectREFR* ref /* src: GUESS (low) */ = this;
     Struct_140645ef0* keyObj = (Struct_140645ef0*)(*(void**)&Calendar_pInstance);  // global lookup object for the sub_140645xxx accessors (src: GUESS (low))
     int hiPart = 0x10 * Calendar_GetYear(keyObj);  // src: GUESS (low)
-    unsigned int packed = (unsigned int)(hiPart | sub_140645fa0(keyObj)) << 9;  // src: GUESS (low)
+    unsigned int packed = (unsigned int)(hiPart | Calendar_GetMonth(keyObj)) << 9;  // src: GUESS (low)
     int key = packed | (int)Calendar_GetDay(keyObj);  // src: GUESS (medium)
     float angleDelta;  // src: GUESS (low)
     if (heading <= Calendar_GetHour(((void*)Calendar_pInstance)))
@@ -2894,7 +2894,7 @@ unsigned short PlayerCharacter::GetHeadingAdjustedValue(float heading /* src: GU
             scale = (*(float*)&kFloat_4);
         return baseValue - (int)((angleDelta * 0.041666668f) * scale);
     }
-    if (((packedKey >> 0xD) & 0x3FFF) != (unsigned int)Calendar_GetYear(((void*)Calendar_pInstance)) || ((packedKey >> 9) & 0xF) != (unsigned int)sub_140645fa0(((void*)Calendar_pInstance)) || key - packedKey > 1)
+    if (((packedKey >> 0xD) & 0x3FFF) != (unsigned int)Calendar_GetYear(((void*)Calendar_pInstance)) || ((packedKey >> 9) & 0xF) != (unsigned int)Calendar_GetMonth(((void*)Calendar_pInstance)) || key - packedKey > 1)
         return 0;
     return baseValue - (int)(sub_140758740(ref) * (angleDelta * 0.041666668f));
 }
@@ -3037,7 +3037,7 @@ char PlayerCharacter::GoToInteriorPrison() {
         BSPointerHandleManagerInterface_GetSmartPointer_7ed00:
             BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&handle, (char**)&smartPtr);
             ProcessLists_MoveActorsToJailMarker(ProcessLists_pInstance, subRef, 0, 1);
-            if (((bool (*)(Actor* self))sub_140285a30)(this))
+            if (((bool (*)(Actor* self))Actor_IsOnHorse)(this))
                 Actor_Dismount(this, 2);
             Actor* smartPtr2 = 0;  // src: GUESS (low)
             char outBuf;  // src: GUESS (low)

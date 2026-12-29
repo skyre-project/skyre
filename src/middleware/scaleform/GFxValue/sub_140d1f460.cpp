@@ -43,7 +43,7 @@ extern "C" ActionStringNode* GASStringManager_CreateStringNode_0a300(void* strin
 extern "C" int GASString_GetCharAt(ActionStringNode* const* text, int index);  // 140d0a410: GASString::GetCharAt
 extern "C" unsigned GASString_GetLength(ActionStringNode* const* text);  // 140d0a470: GASString::GetLength
 extern "C" double GASNumberUtil_NEGATIVE_INFINITY();  // 140d0b1d0: -Infinity
-extern "C" double sub_140d0b210();  // NaN
+extern "C" double GASNumberUtil_NaN();  // 140d0b210: NaN
 extern "C" double GASNumberUtil_POSITIVE_INFINITY();  // 140d0b230: Infinity
 extern "C" Value* GASValue_ctor_0baa0(Value* value, const FunctionRef* function);  // 140d0baa0: GASValue::GASValue
 extern "C" Value* GASValue_ctor_0bb00(Value* value, void* object);  // 140d0bb00: GASValue::GASValue
@@ -1085,7 +1085,7 @@ private:
     __forceinline void Modulo() {
         const double divisor = GASValue_ToNumber(Top(), env);
         const double dividend = GASValue_ToNumber(Second(), env);
-        const double rest = divisor == 0.0 ? sub_140d0b210() : crt_fmod(dividend, divisor);
+        const double rest = divisor == 0.0 ? GASNumberUtil_NaN() : crt_fmod(dividend, divisor);
         PopTwo();
         PushNumber(rest);
     }
@@ -1275,7 +1275,7 @@ private:
         Value* value = Top();
         const TextOfValue name(value, env);
         if (IsBuiltin(&name.node, kNaNName)) {
-            GASValue_SetNumber(value, sub_140d0b210());
+            GASValue_SetNumber(value, GASNumberUtil_NaN());
         } else if (IsBuiltin(&name.node, kInfinityName)) {
             GASValue_SetNumber(value, GASNumberUtil_POSITIVE_INFINITY());
         } else if (IsBuiltin(&name.node, kNegativeInfinityName)) {

@@ -109,7 +109,7 @@ extern "C" int DAT_14369ac98;
 extern "C" bool TESDataHandler_IsFormIDCreated(void* a, unsigned key);  // 1401c3680
 extern "C" char* TESForm_GetFormByNumericID(unsigned key);  // 1401e5860
 extern "C" void BGSConstructFormsInAllFilesMap_AddForm(char* a1, char* a2, int a3);  // 1401fb790
-extern "C" unsigned* sub_140612e20(unsigned* a1, unsigned a2, unsigned a3, int a4, bool a5);
+extern "C" unsigned* BGSChangeFlags_GetUnrevertibleChanges(unsigned* a1, unsigned a2, unsigned a3, int a4, bool a5);  // 140612e20
 extern "C" void* BGSSaveLoadChangesMap_ctor(void* a1);  // 140613000
 extern "C" unsigned* BGSSaveLoadChangesMap_GetChangeFlags(char* self, unsigned* out, unsigned key);  // 140613330
 extern "C" void BGSSaveLoadChangesMap_SetChangeFlags(char* self, unsigned key, unsigned a3);  // 1406136a0
@@ -169,7 +169,7 @@ extern "C" void BSTArrayHeapAllocator_dtor(void* a);  // 140ce0f30
 extern "C" void BSFixedString_Release(char** str);  // 140eb1100
 extern "C" void IOManager_Pause(char* self);  // 140fc7090
 extern "C" void ShadowSceneNode_ProcessQueuedRemovals(char* self, void* light);  // 14150dbf0
-extern "C" int sub_14159aa60(void* a1, const char* a2, char* a3);
+extern "C" int BGSSaveLoadManager_GetFullFileName(void* a1, const char* a2, char* a3);  // 14159aa60
 extern "C" void operator_delete_sized(void* p, unsigned long long size);  // 1415a743c
 
 namespace {
@@ -255,7 +255,7 @@ extern "C" unsigned char sub_140618970(BGSSaveLoadGame* a1, BSSaveDataSystemUtil
     {
         const char* n = ((Struct_140618970_a2*)a2)->unkBB0;
         if (!n) n = "";
-        sub_14159aa60(BSWin32SaveDataSystemUtility::GetSingleton(), n, name);
+        BGSSaveLoadManager_GetFullFileName(BSWin32SaveDataSystemUtility::GetSingleton(), n, name);
     }
     BGSSaveLoadManager_GetVersionInfo(pSaveLoadManager, path, 0x104);
     sub_14061f980(logs, "***Loading game: %s (%s)", name, path);
@@ -373,7 +373,7 @@ extern "C" unsigned char sub_140618970(BGSSaveLoadGame* a1, BSSaveDataSystemUtil
                     ((Struct_140618970_b*)buf.b)->unk24 = 0;
                     ((TESForm*)form)->Revert((BGSLoadFormBuffer*)buf.b);
                     unsigned iunrevertibleChanges /* name src: FO4_PDB */;
-                    sub_140612e20(&iunrevertibleChanges, cur.d, flags, type, true);
+                    BGSChangeFlags_GetUnrevertibleChanges(&iunrevertibleChanges, cur.d, flags, type, true);
                     if (iunrevertibleChanges && !BGSSaveLoadGame_HandleUnrevertibleChanges((long long)a1, (char**)&pform, iunrevertibleChanges, false)) {
                         BGSConstructFormsInAllFilesMap_AddForm((char*)&a1->reconstructFormsMap, (char*)pform, 0);
                         rec->unk20 |= 8;

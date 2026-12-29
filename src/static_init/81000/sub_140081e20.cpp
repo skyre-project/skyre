@@ -5,7 +5,7 @@
 // final creator vftable into the object, then atexit()s its destructor stub.
 // VA 0x140081e20, 87 bytes. Template family: only the three addresses + dtor differ.
 extern "C" {
-char* sub_140450ac0();                                            // BSTCreateFactoryManager<> singleton accessor
+char* BSTSingletonImplicit_QInstance_50ac0();                                            // BSTCreateFactoryManager<> singleton accessor
 void  BSTScatterTable_Insert_502c0(void* table, const void* key, void** creator, char* out);   // register (key,&creator)
 int   crt_atexit(void (*)());                                  // atexit
 void  dtor_14178b040();
@@ -19,7 +19,7 @@ extern "C" void sub_140081e20()
     {
         char out;                                                  // 1-byte out slot: lands below 'creator' like retail
         void* creator = &DAT_1420b0f20;
-        try { BSTScatterTable_Insert_502c0(sub_140450ac0() + 8, DAT_1431e91b8, &creator, &out); } catch (...) { throw; }
+        try { BSTScatterTable_Insert_502c0(BSTSingletonImplicit_QInstance_50ac0() + 8, DAT_1431e91b8, &creator, &out); } catch (...) { throw; }
         DAT_1420b0f20 = (void*)vtbl_1418c50f8;
     }                                                              // locals scoped so atexit stays a tail call
     crt_atexit(dtor_14178b040);

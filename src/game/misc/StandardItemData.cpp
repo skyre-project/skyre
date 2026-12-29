@@ -170,7 +170,7 @@ extern "C" char DAT_14196f3c8[];
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(unsigned* handle, char** out);  // 14017ed00
 extern "C" long long BGSEquipType_GetFormAsEquipType(TESBoundObject* param_1);  // 1401d7310
-extern "C" void* sub_140228e10(InventoryEntryData* s, char flag);
+extern "C" void* InventoryEntryData_GetWornExtra(InventoryEntryData* s, char flag);  // 140228e10
 extern "C" void* BGSEquipSlot_GetLeftHandSlot();  // 14038fa30
 extern "C" void* BGSEquipSlot_GetRightHandSlot();  // 14038fa40
 extern "C" unsigned long long Actor_GetEquippedShout(char* a);  // 1406d7070
@@ -189,8 +189,8 @@ struct RefRel {
 extern "C" TESForm* BGSDefaultObjectManager_GetDefaultObject(int index);  // 140154440
 extern "C" unsigned* TESObjectREFR_GetHandle_f60c0(char* src, unsigned* out);  // 1402f60c0
 extern "C" PlayerCharacter* DAT_143230778;
-extern "C" unsigned int InventoryEntryData_GetCountDelta(void*);
-extern "C" void* InventoryEntryData_GetFavoriteExtraList(void* self);
+extern "C" unsigned int InventoryEntryData_GetCountDelta(void*);  // 140228e80
+extern "C" void* InventoryEntryData_GetFavoriteExtraList(void* self);  // 140228c60
 
 // sub_140903e60  name: StandardItemData::StandardItemData  // src: GUESS (confidence: high) (placement-new wrapper constructing StandardItemData, which populates GFxValue members via SetMember)
 // sub_140903e60: StandardItemData constructor populating GFxValue members
@@ -243,8 +243,8 @@ unsigned int StandardItemData::GetEquipState() {
         if (target) {
             InventoryEntryData* holder = this->objDesc;  // src: GUESS (medium) pointer stored at +8
             TESBoundObject* form = (TESBoundObject*)(*(char**)holder);  // src: GUESS (medium) form whose type byte is switched on
-            BaseExtraList* flagA = (BaseExtraList*)sub_140228e10(holder, 1);  // src: GUESS (low) first query result
-            BaseExtraList* flagB = (BaseExtraList*)sub_140228e10(this->objDesc, 0);  // src: GUESS (low) second query result
+            BaseExtraList* flagA = (BaseExtraList*)InventoryEntryData_GetWornExtra(holder, 1);  // src: GUESS (low) first query result
+            BaseExtraList* flagB = (BaseExtraList*)InventoryEntryData_GetWornExtra(this->objDesc, 0);  // src: GUESS (low) second query result
             if (lookedUp->unkF8) {
                 switch ((unsigned char)form->formType) {
                 case 0x16: {

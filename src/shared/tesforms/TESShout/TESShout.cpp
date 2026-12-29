@@ -58,7 +58,7 @@ struct Holder {
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" Holder* TESFileChunkBuffer_ctor(Holder* self, TESFile* rec);  // 1401ceac0
 extern "C" void TESFileChunkBuffer_dtor(void** p) noexcept;  // 1401cec10
-extern "C" void sub_1401e12f0(char* self, TESFile* rec);
+extern "C" void TESDescription_LoadDescriptionData(char* self, TESFile* rec);  // 1401e12f0
 extern "C" void TESForm_LoadForm(char* a, char* b);  // 1401e6900
 extern "C" void TESFullName_LoadFullNameChunk(char* self, TESFile* rec);  // 1401e83d0
 extern "C" unsigned long long* MemoryManager_AutoScrapBuffer_ctor(unsigned long long* out, unsigned long long size, unsigned long long align);  // 140cddf40
@@ -139,7 +139,7 @@ struct Entry {
     void* pad;
 };
 }
-extern "C" void Rumble_AddDiscreteRumble(int which, float x, float y);
+extern "C" void Rumble_AddDiscreteRumble(int which, float x, float y);  // 140cee260
 extern "C" float DAT_141b5be28;
 extern "C" float DAT_142099128;
 extern "C" float DAT_142099140;
@@ -195,7 +195,7 @@ bool TESShout::Load(TESFile* mod /* src: GUESS (high) */) {
             this->LoadVMData(mod);
             break;
         case 0x43534544:  // 'DESC'
-            ::sub_1401e12f0(this ? ((char*)&static_cast<TESDescription&>(*this)) : nullptr, mod);
+            ::TESDescription_LoadDescriptionData(this ? ((char*)&static_cast<TESDescription&>(*this)) : nullptr, mod);
             break;
         case 0x424F444D: {  // 'MDOB'
             unsigned int menuDispValue = 0;  // src: GUESS (medium) -- read from MDOB subrecord

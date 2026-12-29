@@ -404,7 +404,7 @@ extern "C" void GFxResource_Release_2b2b0(void* p);  // 140e2b2b0
 extern "C" void GMatrix2D_Prepend(float* m, const float* other);  // 140d039e0
 extern "C" void GFxShapeBase_Display_271e0(char* shape, void* params, unsigned long long a3, unsigned long long a4);  // 140e271e0
 extern "C" void GRenderer_Cxform_ctor(void* cx);  // 140d6dcf0
-extern "C" void sub_140d6e3e0(float* cx, const float* other);
+extern "C" void GRenderer_Cxform_Concatenate(float* cx, const float* other);  // 140d6e3e0
 extern "C" void GRenderer_Cxform_Transform(const char* cx, unsigned* out, const unsigned* color);  // 140d6ea60
 extern "C" void GFxMatrix2D_SetIdentity(void* m);  // 140d03aa0
 extern "C" void sub_140e2f7d0(char* line, void* it, char* hl);
@@ -1062,7 +1062,7 @@ extern "C" void sub_140e2fcd0(Struct_140e2fcd0_self* self, Struct_140e323a0* ctx
                                 cc[4] = (float)(color & 0xff) * 0.0039215689f;
                                 cc[6] = (float)(color >> 24) * 0.0039215689f;
                                 memcpy(finalCx, cxform, 0x20);
-                                sub_140d6e3e0(finalCx, cc);
+                                GRenderer_Cxform_Concatenate(finalCx, cc);
                             }
                             float sm[6] = {scale, 0.0f, 0.0f, 0.0f, scale, 0.0f};
                             GMatrix2D_Prepend(m, sm);

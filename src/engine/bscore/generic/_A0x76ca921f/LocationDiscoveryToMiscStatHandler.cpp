@@ -7,8 +7,8 @@
 #include <string.h>
 #include "skd.h"
 #include "global_names.h"  // global names
-extern "C" int sub_14024a2a0(void* key, char notify);
-extern "C" int crt_strcmp(const char* a, const char* b);
+extern "C" int MiscStatManager_Increment(void* key, char notify);  // 14024a2a0
+extern "C" int crt_strcmp(const char* a, const char* b);  // 1415a990c
 extern "C" char DAT_1431a5010[];
 extern "C" char DAT_1431a5360[];
 extern "C" char DAT_141915ae8[];
@@ -19,8 +19,8 @@ extern "C" char DAT_141915ae8[];
 BSEventNotifyControl LocationDiscoveryToMiscStatHandler::ProcessEvent(LocationDiscovery__Event* info /* src: GUESS (low) */) {
     SKD_FN(14066e330);
     _A0x76ca921f__LocationDiscoveryToMiscStatHandler* self /* src: GUESS (low) */ = (_A0x76ca921f__LocationDiscoveryToMiscStatHandler*)this;
-    sub_14024a2a0(TESTrackedEvents_strLocationsDiscovered, 1);
+    MiscStatManager_Increment(TESTrackedEvents_strLocationsDiscovered, 1);
     if (!crt_strcmp(info->worldspaceID, str_DLC2SolstheimWorld))
-        sub_14024a2a0(g_strSolstheimLocationsDiscovered, 1);
+        MiscStatManager_Increment(g_strSolstheimLocationsDiscovered, 1);
     return BSEventNotifyControl::kContinue;
 }

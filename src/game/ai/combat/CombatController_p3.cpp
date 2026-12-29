@@ -14,7 +14,7 @@
 #include <math.h>
 #include "global_names.h"  // global names
 #include "types/TESObjectREFR.h"
-extern "C" bool sub_14018ff80(unsigned* handle, char** out);
+extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_8ff80(unsigned* handle, char** out);  // 14018ff80
 struct Opaque_140560e30_listData;
 extern "C" void CombatController_SetInactive(Actor*, int);  // 140562740
 extern "C" void sub_140856160(void*, void*, float);
@@ -35,8 +35,8 @@ char CombatController::CacheActorHandles() {
         *(unsigned*)&(*(clib::ActorState__ActorState1*)&this->cacheCount) = counter;
         return counter;
     }
-    ::sub_14018ff80(&(this->attackerHandle), (char**)&(*(void**)&this->cachedAttacker));
-    bool initOk = ::sub_14018ff80((unsigned*)&((*(float*)&this->targetHandle)), (char**)&(*(void**)&this->cachedTarget));  // src: GUESS (medium) (result of second init)
+    ::BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&(this->attackerHandle), (char**)&(*(void**)&this->cachedAttacker));
+    bool initOk = ::BSPointerHandleManagerInterface_GetSmartPointer_8ff80((unsigned*)&((*(float*)&this->targetHandle)), (char**)&(*(void**)&this->cachedTarget));  // src: GUESS (medium) (result of second init)
     ++*(unsigned*)&(*(clib::ActorState__ActorState1*)&this->cacheCount);
     return initOk;
 }

@@ -1603,7 +1603,7 @@ struct LockGuard_1414b4770 {
 namespace {
 struct Rec_1414b4840;
 }
-extern "C" unsigned* sub_141490780(unsigned* p);
+extern "C" unsigned* BSScript_Variable_AsObjectReference(unsigned* p);  // 141490780
 extern "C" void BSTScatterTable_Remove_ccc00(char* a1, int* a2);  // 1414ccc00
 namespace {
 
@@ -3603,8 +3603,8 @@ void BSScript__Internal__VirtualMachine::ReceiveLatentReturn(int stackId /* src:
             Struct_1414b4840_waitedOn* waitedOn = (Struct_1414b4840_waitedOn*)*(char**)&waitFrame->previousFrame;  // src: GUESS (low)
             if (waitedOn) {
                 unsigned* ownerSlot = &((Struct_1414b4840_waitFrame*)waitFrame)->unk28;  // src: GUESS (low)
-                ObjPtr_1414b4840 p1(*(char**)sub_141490780(ownerSlot));
-                ObjPtr_1414b4840 p2(*(char**)sub_141490780(&waitedOn->unk28));
+                ObjPtr_1414b4840 p1(*(char**)BSScript_Variable_AsObjectReference(ownerSlot));
+                ObjPtr_1414b4840 p2(*(char**)BSScript_Variable_AsObjectReference(&waitedOn->unk28));
                 if (p1.p && p2.p && p1.p == p2.p) {
                     BSScript_Variable_Assign((unsigned long long*)ownerSlot, (unsigned long long*)BSScript_GetNoneVariable());
                 }

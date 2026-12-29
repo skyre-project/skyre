@@ -21,7 +21,7 @@
 #include "types/GFxMovieView.h"
 struct Opaque_140975640_heap;
 extern "C" void SendHUDMessage_PushHUDMode(char* hudMode /* src: GUESS (low) */);  // 140935090
-extern "C" bool sub_140cf97b0(char* self);
+extern "C" bool BSInputManager_QUsingGamepad(char* self);  // 140cf97b0
 extern "C" char DAT_14197f4e8[];
 extern "C" char DAT_14197f530[];
 extern "C" char DAT_14197f540[];
@@ -100,14 +100,14 @@ struct Source;
 struct IMenu;
 extern "C" void sub_140665f80();
 extern "C" long long sub_140741580(PlayerCharacter* a1);
-extern "C" HUDData* UIMessageQueue_CreateAndQueueMessage_354b0(void);
-extern "C" void BSTEventSource_Event_SendEvent_75900(void* src, void* evt);
+extern "C" HUDData* UIMessageQueue_CreateAndQueueMessage_354b0(void);  // 1409354b0
+extern "C" void BSTEventSource_Event_SendEvent_75900(void* src, void* evt);  // 140975900
 extern "C" char* sub_140975b40();
-extern "C" long long ShowFaderMenu(char a1, char a2, float a3, char a4, float a5);
-extern "C" void UIUtils_PlayMenuSound_920a0(const void* arg);
-extern "C" unsigned char GFxValue_ObjectInterface_Invoke(void* self, void* slot2, long long extra, const char* name, void* recs, unsigned int count, char resolve);
-extern "C" bool UI_GetMenuOpen_69530(void* self, void* p2);
-extern "C" long long UIMessageQueue_HasMessage(void* a1, void* a2, int a3);
+extern "C" long long ShowFaderMenu(char a1, char a2, float a3, char a4, float a5);  // 14098dd00
+extern "C" void UIUtils_PlayMenuSound_920a0(const void* arg);  // 1409920a0
+extern "C" unsigned char GFxValue_ObjectInterface_Invoke(void* self, void* slot2, long long extra, const char* name, void* recs, unsigned int count, char resolve);  // 140cf6160
+extern "C" bool UI_GetMenuOpen_69530(void* self, void* p2);  // 141169530
+extern "C" long long UIMessageQueue_HasMessage(void* a1, void* a2, int a3);  // 14116e0d0
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" double DAT_141839ea8;
 extern "C" float DAT_141b5be28;
@@ -153,7 +153,7 @@ struct TagScope {
 };
 
 }
-extern "C" long long SendUIMessage_6eb60(char* self, int a, unsigned char b);
+extern "C" long long SendUIMessage_6eb60(char* self, int a, unsigned char b);  // 14116eb60
 // 14116eb60
 namespace {
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;  // module TLS +0x768
@@ -193,7 +193,7 @@ SleepWaitMenu* SleepWaitMenu::Construct() {
     *(unsigned short*)&this->isSleeping = 0;
     BSScaleformManager_pInstance->LoadMovie(this, &this->uiMovie, str_SleepWaitMenu, 2, 0.0f);
     this->menuFlags = 0x20901u;
-    if (!sub_140cf97b0(g_Main_ctor_ptr)) {
+    if (!BSInputManager_QUsingGamepad(g_Main_ctor_ptr)) {
         this->menuFlags |= 4u;
         // slot 0x1C0 on the movie view vtable
         (*(void (**)(void*, int))(*(char**)this->uiMovie + 0x1C0))(this->uiMovie, 1);
@@ -391,7 +391,7 @@ SleepWaitMenu* SleepWaitMenu::Construct_1409757b0() {
         *(unsigned short*)&obj->isSleeping = 0;
         BSScaleformManager_pInstance->LoadMovie(obj, &obj->uiMovie, str_SleepWaitMenu, 2, 0.0f);
         obj->menuFlags = 0x20901;
-        if (!((bool (*)(void* self))sub_140cf97b0)(g_Main_ctor_ptr)) {
+        if (!((bool (*)(void* self))BSInputManager_QUsingGamepad)(g_Main_ctor_ptr)) {
             // Fallback path: set flag 4 and call the movie's vtable slot 0x1C0 with 1.
             obj->menuFlags |= 4u;
             char* movie = (char*)obj->uiMovie;  // src: GUESS (low)

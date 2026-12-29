@@ -91,7 +91,7 @@ extern "C" void* sub_14045adc0(void);
 extern "C" u64 BSTScatterTable_Lookup_5d070(char* self, u64* keyPtr);  // 14045d070
 extern "C" char DAT_1431ec700[];
 extern "C" unsigned DAT_143230774;
-extern "C" bool sub_14018ff80(unsigned* handle, char** out);
+extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_8ff80(unsigned* handle, char** out);  // 14018ff80
 extern "C" int sub_140463150(BGSProcedureDialogueActivateExecState* self, char*** handleSlot);
 extern "C" void* BGSProcedureBase_ParameterArray_GetParam(void*, unsigned, void*);  // 14045c380
 namespace {
@@ -168,7 +168,7 @@ void* BGSProcedureForceGreet::InitExecState(void* request /* src: GUESS (low) */
     if (resultVtbl->currentProcess != nullptr) {
         BGSProcedureDialogueActivateExecState* child = (BGSProcedureDialogueActivateExecState*)((Struct_140472cd0_request*)request)->unk08;  // src: GUESS (medium)
         char* handleOut = 0;  // src: GUESS (medium)
-        sub_14018ff80(&child->actorToSpeakToHandle, &handleOut);
+        BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&child->actorToSpeakToHandle, &handleOut);
         char* guardPtr = handleOut;  // src: GUESS (medium)
         guard.ref = guardPtr;
         if (guardPtr) {

@@ -157,7 +157,7 @@ extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
 extern "C" char* BSTArrayBase_ctor(char* self);  // 140ce0970
 extern "C" char vtbl_1417efb40[];
 extern "C" char vtbl_1417e1408[];
-extern "C" __int64 sub_1401e8790(char* a1);
+extern "C" __int64 LEVELED_OBJECT_dtor(char* a1);  // 1401e8790
 extern "C" void LEVELED_OBJECT_ctor(char* a1);  // 1401ea700
 namespace {
 struct Elem {
@@ -171,7 +171,7 @@ struct Elem {
         LEVELED_OBJECT_ctor((char*)this);
     }
     ~Elem() {
-        sub_1401e8790((char*)this);
+        LEVELED_OBJECT_dtor((char*)this);
     }
 
     static void* operator new[](size_t size) {
@@ -200,7 +200,7 @@ struct IAllocatorFunctor_1401e9d60;
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor_1401e9d60* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 struct ScrapArray_1401e9d60;
 extern "C" void ContainerItemExtra_InitItem(void* p, void* ctx);  // 140155dd0
-extern "C" void sub_1401e9610(TESLeveledList* a, void* b);
+extern "C" void TESLeveledList_RemoveArrayIndices(TESLeveledList* a, void* b);  // 1401e9610
 extern "C" void* RTDynamicCast_a97da(void* obj, long from, void* to_r8, void* to_r9, int extra);  // 1415a97da
 extern "C" char DAT_1417efb40[];
 extern "C" char DAT_1417e1408[];
@@ -842,7 +842,7 @@ TESGlobal* TESLeveledList::ResolveEntries(TESLevCharacter* loadCtx /* src: GUESS
                 ++idx;
             } while (idx < (unsigned char)(char)this->numEntries);
         }
-        ::sub_1401e9610(this, &scrap);
+        ::TESLeveledList_RemoveArrayIndices(this, &scrap);
         if (scrap.data) {
             BSScrapArrayAllocator_Deallocate(&scrap);
             scrapSize[0] = 0;
@@ -996,7 +996,7 @@ void TESLeveledList::RemoveAllScriptAddedLeveledObjects() {
             if (mem) {
                 mem->unk00 = keepCount;
                 newArr = (char*)&mem->unk08;
-                EHVectorConstructorIterator(newArr, 0x18, keepCount, (void (*)(void*))LEVELED_OBJECT_ctor, (void (*)(void*))sub_1401e8790);
+                EHVectorConstructorIterator(newArr, 0x18, keepCount, (void (*)(void*))LEVELED_OBJECT_ctor, (void (*)(void*))LEVELED_OBJECT_dtor);
             } else {
                 newArr = 0;
             }
@@ -1025,7 +1025,7 @@ void TESLeveledList::RemoveAllScriptAddedLeveledObjects() {
         char* p = (char*)self->heaps;  // src: GUESS (medium)
         if (p) {
             char* base = p - 8;  // src: GUESS (medium)  -- array cookie
-            CRT_EHVectorDestructorIterator(p, 0x18, *(unsigned long long*)base, (void (*)(void*))sub_1401e8790);
+            CRT_EHVectorDestructorIterator(p, 0x18, *(unsigned long long*)base, (void (*)(void*))LEVELED_OBJECT_dtor);
             ((void (*)(void* p, unsigned long long size))operator_delete_array_sized)(base, 0x18ull * *(unsigned long long*)base + 8);
         }
         *(char**)&self->heaps = newArr;

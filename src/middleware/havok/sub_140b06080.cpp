@@ -12,19 +12,19 @@ struct Struct_140b06080_p {
 };
 static_assert(sizeof(Struct_140b06080_p) == 0x28, "Struct_140b06080_p layout");
 }
-extern "C" void* sub_140acae70(void* a);
+extern "C" void* hkbContext_getWorld(void* a);  // 140acae70
 extern "C" void hkpWorld_lock(void* a);  // 140b58b50
 extern "C" void hkpWorld_unlock(char* a);  // 140b58b80
 
 extern "C" void* sub_140b06080(hkbCharacterControllerModifier* a1, hkbContext* context /* src: FO4_PDB */ /* name src: FO4_PDB */) {
-    void* result = sub_140acae70(context);
+    void* result = hkbContext_getWorld(context);
     if (result) {
-        void* v5 = sub_140acae70(context);
+        void* v5 = hkbContext_getWorld(context);
         hkpWorld_lock(v5);
-        Struct_140b06080_p* p = (Struct_140b06080_p*)sub_140acae70(context);
+        Struct_140b06080_p* p = (Struct_140b06080_p*)hkbContext_getWorld(context);
         __m128 v = *(__m128*)&p->unk20;
         (*(__m128*)&a1->gravity.x) = v;
-        void* v8 = sub_140acae70(context);
+        void* v8 = hkbContext_getWorld(context);
         hkpWorld_unlock((char*)v8);
     }
     a1->isInitialVelocityAdded = 0;

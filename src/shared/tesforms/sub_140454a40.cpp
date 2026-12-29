@@ -86,7 +86,7 @@ extern "C" void dtor_14178b380();
 extern "C" void dtor_14178b390();
 extern "C" void dtor_14178b3a0();
 extern "C" void dtor_14178b3b0();
-extern "C" char* sub_140449860();
+extern "C" char* BSTSingletonImplicit_QInstance();  // 140449860
 extern "C" char* sub_14045adc0();  // 14045adc0
 extern "C" char* sub_14045ae70();
 extern "C" void BSTScatterTable_Insert_56560(void* mgr, void* key, void** creator, void* out);  // 140456560
@@ -350,7 +350,7 @@ extern "C" void  // The start of the AI packages: registers what makes the parts
         {"Wander", BGSTypedItem_BGSProcedureWanderExecState_IProcedureTreeExecState_TypeName, &BGSPackageProcedureSDM_InitSDM_guard_40, g_AutoRegisterFactory_BGSProcedureWanderExecState_IProcedureTreeExecState_BGSProcedureTr, AutoRegisterCreator_BGSProcedureWanderExecState_BGSProcedureTreeExecStateFactory_vftable, dtor_14178b3b0},
     };
     if (g_BGSPackageProcedureSDM_InitSDM_flag) return;
-    for (const Factory& factory : kLocations) Register(factory, sub_140449860, BSTScatterTable_Insert_56560);
+    for (const Factory& factory : kLocations) Register(factory, BSTSingletonImplicit_QInstance, BSTScatterTable_Insert_56560);
     g_pAutoRegisterCreator = g_AutoRegisterFactory_BGSAIWorldLocationRefRadius_IAIWorldLocation_BGSAIWorldLocationFac;
     g_pAutoRegisterCreator_2 = g_AutoRegisterFactory_BGSAIWorldLocationPointRadius_IAIWorldLocation_BGSAIWorldLocationF;
     BGSAIWorldLocationInteriorCell_LocFactory = g_AutoRegisterFactory_BGSAIWorldLocationInteriorCell_IAIWorldLocation_BGSAIWorldLocation;

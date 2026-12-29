@@ -12,7 +12,7 @@
 #include "skd_ints.h"
 #include "global_names.h"  // global names
 struct BSScript__Object;
-extern "C" unsigned int* sub_141490780(void*);
+extern "C" unsigned int* BSScript_Variable_AsObjectReference(void*);  // 141490780
 extern "C" void* BSScript_Object_GetHandle(BSScript__Object*);  // 14148e250
 extern "C" void* DAT_1433d3750;
 
@@ -34,12 +34,12 @@ typedef long long (*Vfn8)(void*, int, void*);
 extern "C" TESObjectREFR* sub_140a56b20(unsigned* self /* src: GUESS (medium) */) {
     if (KindOf(self) == 1) {
         // slot to the referenced object handle
-        BSScript__Object** refSlot /* src: GUESS (medium) */ = (BSScript__Object**)sub_141490780(self);
+        BSScript__Object** refSlot /* src: GUESS (medium) */ = (BSScript__Object**)BSScript_Variable_AsObjectReference(self);
         if (*refSlot != 0) {
             SkyrimScript__HandlePolicy_vtbl* vtbl /* src: GUESS (medium) (the handle policy at DAT_1433d3750) */ = *(SkyrimScript__HandlePolicy_vtbl**)BSScript_Object_pHandlePolicy;
             u64 objHandle /* src: GUESS (medium) */ = (u64)BSScript_Object_GetHandle(*refSlot);
             if (((char (*)(void*, int, void*))((const BSScript__IObjectHandlePolicy_vtbl*)vtbl)->HandleIsType)(BSScript_Object_pHandlePolicy, 0x3d, (void*)objHandle)) {  // class: GUESS (confidence: medium) (read, not recorded)
-                refSlot = (BSScript__Object**)sub_141490780(self);
+                refSlot = (BSScript__Object**)BSScript_Variable_AsObjectReference(self);
                 if (*refSlot != 0) {
                     u64 objHandle2 /* src: GUESS (medium) */ = (u64)BSScript_Object_GetHandle(*refSlot);
                     if (((Vfn1)(*(SkyrimScript__HandlePolicy_vtbl**)BSScript_Object_pHandlePolicy)->IsHandleLoaded)(BSScript_Object_pHandlePolicy, (void*)objHandle2))  // class: GUESS (confidence: medium) (read, not recorded)

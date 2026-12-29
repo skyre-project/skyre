@@ -22,7 +22,7 @@ extern "C" void PathingRequest_Write();  // 1404e3380
 extern "C" int PathingStreamSaveGame_GetClassType();  // 1407ac310
 extern "C" unsigned int PathingStreamLoadGame_GetClassType();  // 1407abb60
 extern "C" void PathingRequest_Read();  // 1404e3390
-extern "C" bool sub_14018ff80(unsigned* handle, char** out);
+extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_8ff80(unsigned* handle, char** out);  // 14018ff80
 extern "C" void BGSSaveGameBuffer_SaveFormID_39b00(char* s, unsigned long long other, unsigned flags);  // 140639b00
 extern "C" void BGSSaveGameBuffer_SaveDataEndian(char* buf, const void* src, unsigned n, unsigned elementSize, unsigned flags);  // 140639f00
 extern "C" char* PathingStreamSaveGame_ctor(char* a, char* b);  // 1407ac290
@@ -174,7 +174,7 @@ void CombatPathingRequest::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer /* name 
     ((void (*)(char*, void*))PathingRequest_Write)((char*)this, g.v);
     unsigned handleKey = this->actorHandle;  // src: GUESS (medium) key passed to the handle manager
     TESObjectREFR* handleOut = 0;  // src: GUESS (medium) resolved smart pointer
-    sub_14018ff80(&handleKey, (char**)&handleOut);
+    BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&handleKey, (char**)&handleOut);
     TESObjectREFR* refObj = handleOut;  // src: GUESS (medium) refcounted object being saved
     ((void (*)(char*, unsigned long long, unsigned))BGSSaveGameBuffer_SaveFormID_39b00)((char*)apSaveGameBuffer, (unsigned long long)refObj, 0);
     if (refObj) {

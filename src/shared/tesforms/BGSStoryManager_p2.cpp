@@ -56,7 +56,7 @@ extern "C" long long DAT_1421a3700;
 extern "C" void SkyrimScript_Log_Close(void*);  // 140ff9de0
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 extern "C" void TESFormEntryArray_Clear(void*);  // 1405350d0
-extern "C" Struct_1403ba390* sub_1404a6660(char* self, Actor* a, Actor* b, char* p);
+extern "C" Struct_1403ba390* ConditionCheckParams_ctor_a6660(char* self, Actor* a, Actor* b, char* p);  // 1404a6660
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
 extern "C" PlayerCharacter* DAT_143230778;
 namespace {
@@ -98,7 +98,7 @@ struct Struct_140534b50_cur {
 };
 static_assert(sizeof(Struct_140534b50_cur) == 0x18, "Struct_140534b50_cur layout");
 }
-extern "C" long long BGSStoryManagerBranchNode_RemoveChild(void* ctx, void* p, int zero);
+extern "C" long long BGSStoryManagerBranchNode_RemoveChild(void* ctx, void* p, int zero);  // 1405357a0
 extern "C" __declspec(dllimport) int* _errno(void);
 // sub_140534d30: iterate 0x18-byte entries at a1->+0x40 (count a1->+0x24), release non-null slots, store count to +0x28/+0x2c, clear +0x10.
 namespace {
@@ -117,7 +117,7 @@ struct Struct_140534d30_entry {
 };
 static_assert(sizeof(Struct_140534d30_entry) == 0x18, "Struct_140534d30_entry layout");
 }
-extern "C" void EmptyFunction_353d0(void*, void*);
+extern "C" void EmptyFunction_353d0(void*, void*);  // 1405353d0
 
 // sub_1405346c0  name: BGSStoryManager::AddLogEntry  // src: LE_MAP (?AddLogEntry@BGSStoryManager@@QAEXW4LOG_ENTRY_TYPE@1@PBVBGSStoryEvent@@PAVBGSStoryManagerTreeForm@@PAVBGSStoryManagerNodeBase@@_NMM@Z, matched by unique string "Logs/StoryManager")
 // sub_1405346c0: formats a story/quest event log line and writes it to the StoryManager log (lazy-created).
@@ -358,7 +358,7 @@ void BGSStoryManager::GetQuestsForEvent(unsigned int* event /* src: GUESS (high)
     bool& isOutOfTime = *(bool*)handled__p;
     isOutOfTime = false;
     CondParam conditions;
-    sub_1404a6660(conditions.base, g_pPlayer, g_pPlayer, nullptr);
+    ConditionCheckParams_ctor_a6660(conditions.base, g_pPlayer, g_pPlayer, nullptr);
     conditions.ev = event;
     if (!event) return;
     BGSStoryManagerTreeForm* const root = *(BGSStoryManagerTreeForm**)&this->root;

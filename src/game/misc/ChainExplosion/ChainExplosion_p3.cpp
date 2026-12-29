@@ -23,7 +23,7 @@ extern "C" char DAT_14190e828[];
 extern "C" char DAT_14190e8c8[];
 extern "C" char DAT_14190e2b0[];
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_d03f0(unsigned* h, char** out);  // 1405d03f0
-extern "C" void sub_14064ced0(void* a, void* b);
+extern "C" void BSTEventSource_BeamProjectileImpactEvent_UnregisterSink(void* a, void* b);  // 14064ced0
 extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
 extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
 extern "C" void BSTArrayHeapAllocator_dtor(void* self);  // 140ce0f30
@@ -53,7 +53,7 @@ void* ChainExplosion::Destruct() {
         HandleRef guard;  // src: GUESS (low)
         guard.p = (char*)handleRef;
         if (handleRef)
-            ::sub_14064ced0(&handleRef->unk1E8, &(*(void**)((char*)(this) + 0x148)));  // ListenerSet::Remove
+            ::BSTEventSource_BeamProjectileImpactEvent_UnregisterSink(&handleRef->unk1E8, &(*(void**)((char*)(this) + 0x148)));  // ListenerSet::Remove
     }
     if (this->pastTargets.data) {
         BSTArrayHeapAllocator_Deallocate((void**)&this->pastTargets);  // BSTArrayBase::FreeBuffer

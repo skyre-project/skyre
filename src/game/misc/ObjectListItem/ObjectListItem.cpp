@@ -81,7 +81,7 @@ static_assert(sizeof(Struct_140451420_self) == 0x28, "Struct_140451420_self layo
 struct Opaque_140451110_context;
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(unsigned* handle, char** out);  // 14017ed00
 extern "C" float TESObjectREFR_GetRadius(char* self);  // 1402ffd70
-extern "C" __int64 sub_140448940(__int64* slot, float f);
+extern "C" __int64 BGSAIWorldLocationRefRadius_Allocate(__int64* slot, float f);  // 140448940
 extern "C" char DAT_1420a0280[];
 namespace {
 
@@ -212,7 +212,7 @@ __int64 ObjectListItem::AllocateLocation(__int64* handleSlot /* src: GUESS (medi
             score = score + TESObjectREFR_GetRadius(h14.p);
     }
     char** target = h14.p ? &h14.p : &h15.p;  // src: GUESS (medium)
-    __int64 result = sub_140448940((__int64*)target, score);  // src: GUESS (low)
+    __int64 result = BGSAIWorldLocationRefRadius_Allocate((__int64*)target, score);  // src: GUESS (low)
     return result;
 }
 

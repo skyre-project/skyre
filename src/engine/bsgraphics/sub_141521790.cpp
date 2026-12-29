@@ -21,7 +21,7 @@ extern "C" void BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget(void
 extern "C" BSSpinLockState* BSGraphics_GetThreadRenderContext();  // 141555990
 extern "C" void** BSAutoLock_BSSpinLock_ctor(void** guard, volatile unsigned long* lock);  // 140199fa0: known name: BSAutoLock<BSSpinLock>::BSAutoLock
 extern "C" void* BSShader_MakeRenderPass(void* a1, void* a2, void* a3, int a4, unsigned char a5, void* a6);  // 141555820: known name: BSShader::MakeRenderPass
-extern "C" void sub_141560340(BSRenderPass* p, unsigned v, int a, int b);
+extern "C" void BSBatchRenderer_RenderPassImmediately(BSRenderPass* p, unsigned v, int a, int b);  // 141560340
 extern "C" long long BSBatchRenderer_EndPass(int x);  // 1415608d0
 extern "C" char DAT_143335600[];
 extern "C" ImageSpaceManager* DAT_1433d40a0;  // class: ImageSpaceManager (te: EVID1: alloc 0x220 + ctor 0x1414ed370 stored here; COMMONLIB ImageSpaceManager::GetSingleton, sizeof 0x220)
@@ -34,7 +34,7 @@ extern "C" DWORD sub_141521790() {
         Struct_141521790_lockRecord* spinLock;  // src: GUESS (medium) filled by BSAutoLock ctor
         BSAutoLock_BSSpinLock_ctor((void**)&spinLock, (volatile unsigned long*)lockSource);
         BSRenderPass* renderPass = (BSRenderPass*)(BSShader_MakeRenderPass(BSUtilityShader_pInstance, 0, ImageSpaceManager_pInstance->screenTriShape, 0x122d, 0, 0));  // src: GUESS (medium)
-        sub_141560340(renderPass, renderPass->passEnum, 0, 0);
+        BSBatchRenderer_RenderPassImmediately(renderPass, renderPass->passEnum, 0, 0);
         renderPass->ClearRenderPass();
         DWORD status = BSBatchRenderer_EndPass(0);  // src: GUESS (low)
         Struct_141521790_lockRecord* lockRecord = spinLock;  // src: GUESS (medium)

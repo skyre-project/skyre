@@ -101,7 +101,7 @@ extern float DAT_1420a0ec8;
 extern char* DAT_1421a05d0;
 extern char vtbl_14191f630[];  // BGSVisitProceduresProcess::vftable
 void AIProcess_SetProcedureEvalTimer(void*, float);
-char* sub_1407220d0(void*);
+char* AIProcess_GetActorPackage(void*);
 char* TESPackage_GetCustomPackageData(void*);
 bool AIProcess_VisitProcedureTree(void*, void*, char*, void*, float, bool, bool);
 void Actor_GetCurrentPathingRequest(void*, void*);
@@ -179,7 +179,7 @@ extern "C" void* ActionInput_ctor(ActionInput_140722e10* self, unsigned int a2, 
 namespace {
 struct Obj_140722e10;
 }
-extern "C" Obj_140722e10* sub_14023fea0(Obj_140722e10* self);
+extern "C" Obj_140722e10* ActionOutput_ctor(Obj_140722e10* self);  // 14023fea0
 extern "C" void TESFurniture_IsSpecial(void* a);  // 14026e700
 extern "C" unsigned char TESObjectREFR_IsFurniture_ffa40(char* a);  // 1402ffa40
 extern "C" unsigned char TESObjectREFR_IsFurniture_ffa60(char* a);  // 1402ffa60
@@ -224,7 +224,7 @@ struct ActionInput_140722e10 {
 struct Obj_140722e10 {
     char data[8];
     __forceinline Obj_140722e10() {
-        sub_14023fea0(this);
+        ActionOutput_ctor(this);
     }
     __forceinline ~Obj_140722e10() {
         BSFixedString_Release((clib::BSFixedString*)this);
@@ -350,7 +350,7 @@ void AIProcess::ProcessCustom(Actor* actor /* src: GUESS (high) */, bool force /
     Visitor v;  // src: GUESS (medium) (procedure visitor)
     v.vtbl = vtbl_14191f630;
     v.movementFlag = false;
-    PackageProcedureNodeState* procState = (PackageProcedureNodeState*)sub_1407220d0(this);  // src: GUESS (medium) (current package state)
+    PackageProcedureNodeState* procState = (PackageProcedureNodeState*)AIProcess_GetActorPackage(this);  // src: GUESS (medium) (current package state)
     bool done = false;  // src: GUESS (medium) (procedure finished this frame)
     if (this->high && procState->package) {
         TESCustomPackageData* tree = (TESCustomPackageData*)TESPackage_GetCustomPackageData(procState->package);  // src: GUESS (medium) (package procedure tree)
@@ -368,7 +368,7 @@ void AIProcess::ProcessCustom(Actor* actor /* src: GUESS (high) */, bool force /
         if (!keep) speedScale = 0.0f;
         ((Struct_1406ee580_p*)mc.p)->unk90 = speedScale;
     }
-    if (!noAdvance && done && sub_1407220d0(this) == (char*)procState) {
+    if (!noAdvance && done && AIProcess_GetActorPackage(this) == (char*)procState) {
         TESPackage* curPackage = (TESPackage*)AIProcess_GetRunOncePackage(this);  // src: GUESS (medium) (package being advanced)
         if (!curPackage) curPackage = this->currentPackage.package;
         if (curPackage && TESPackage_GetOncePerDay(curPackage) && (!(&curPackage->packSched) || !curPackage->packSched.psData.duration))

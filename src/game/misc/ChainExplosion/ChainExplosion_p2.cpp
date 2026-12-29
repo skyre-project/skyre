@@ -35,7 +35,7 @@ static_assert(sizeof(Struct_14064bc70_self) == 0x60, "Struct_14064bc70_self layo
 struct IAllocatorFunctor;
 extern "C" char DAT_1417e16e8[];
 extern "C" char DAT_1420aaf28[];
-extern "C" void sub_14064ced0(void* a, BSTEventSink* b);
+extern "C" void BSTEventSource_BeamProjectileImpactEvent_UnregisterSink(void* a, BSTEventSink* b);  // 14064ced0
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(void* handle, void* out);  // 1402676c0
 extern "C" unsigned int* BSPointerHandleManager_GetHandle(void* param_1, TESObjectREFR* param_2);  // 14017e4b0
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);  // 140ce0a20
@@ -68,7 +68,7 @@ BSEventNotifyControl ChainExplosion::ProcessEvent(const BeamProjectileImpactEven
     self->unk08 = ((unsigned*)src)[2];
     self->unk0C = ((unsigned*)src)[3];
     self->unk10 = ((unsigned*)src)[4];
-    sub_14064ced0(listenerSet, removeTarget);
+    BSTEventSource_BeamProjectileImpactEvent_UnregisterSink(listenerSet, removeTarget);
     unsigned handleId /* src: GUESS (medium) */ = self->unk30;
     long long refOut /* src: GUESS (medium) */ = 0;
     BSPointerHandleManagerInterface_GetSmartPointer_676c0(&handleId, &refOut);

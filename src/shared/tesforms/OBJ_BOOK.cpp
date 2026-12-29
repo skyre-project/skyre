@@ -11,7 +11,7 @@ struct Struct_140280ea0_flags {
 };
 static_assert(sizeof(Struct_140280ea0_flags) == 0x8, "Struct_140280ea0_flags layout");
 }
-extern "C" void sub_140280ea0(Struct_140280ea0_flags* flags, unsigned int bitIndex, bool setBit);
+extern "C" void OBJ_BOOK_SetFlag(Struct_140280ea0_flags* flags, unsigned int bitIndex, bool setBit);
 
 // sub_140280ea0  name: OBJ_BOOK::SetFlag  // src: LE_MAP (matched by hand, confidence: medium: body, callers; OBJ_BOOK::SetFlag: sets or clears a bit of a book's flags and clears the other kinds of teaching when it sets one; Read clears the bit for the skill with it)
 // sub_140280ea0 -- bit set/clear on a byte flag word: set bit (bit&31); when setting bit 0 or 1 (bit&~2 == 0),
@@ -29,7 +29,7 @@ void OBJ_BOOK::SetFlag(unsigned int bitIndex /* src: GUESS (medium) */, bool set
         unsigned int i = 0;  // src: GUESS (medium)
         do {
             if ((i & 0xfffffffdu) == 0 && i != bitIndex) {
-                sub_140280ea0(flags, i, false);
+                OBJ_BOOK_SetFlag(flags, i, false);
             }
             i++;
         } while ((int)i < 4);

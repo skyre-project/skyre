@@ -5,12 +5,12 @@
 #include "global_names.h"  // global names
 extern "C" void EHVectorConstructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (__cdecl* ctor)(void*), void (__cdecl* dtor)(void*));  // 1415a7fc4
 extern "C" int crt_atexit(void (*)());  // 1415a7930: atexit
-extern "C" void sub_1402a8af0(void*);
+extern "C" void NiLinFloatKey_ctor(void*);  // 1402a8af0
 extern "C" void EmptyFunction_a8bb0(void*);  // 1402a8bb0
 extern "C" void sub_141748160();
 extern "C" char DAT_1431cf0e0[];
 
 extern "C" void sub_140019bc0() {
-  EHVectorConstructorIterator(g_InitGlobalArray_189E_data, 0x8, 0x189e, sub_1402a8af0, EmptyFunction_a8bb0);
+  EHVectorConstructorIterator(g_InitGlobalArray_189E_data, 0x8, 0x189e, NiLinFloatKey_ctor, EmptyFunction_a8bb0);
   crt_atexit(sub_141748160);
 }

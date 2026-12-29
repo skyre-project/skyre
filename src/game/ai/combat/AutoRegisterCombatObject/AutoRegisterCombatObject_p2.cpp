@@ -30,9 +30,9 @@ extern "C" unsigned int CombatInventoryItemMagicT_GetObjectType_4f9a0(void);  //
 extern "C" unsigned int CombatInventoryItemMagicT_GetObjectType_50210(void);  // 140850210
 extern "C" unsigned int CombatInventoryItemMagicT_GetObjectType_4e8c0(void);  // 14084e8c0
 extern "C" unsigned int CombatInventoryItemMagicT_GetObjectType_4f130(void);  // 14084f130
-extern "C" void* sub_14080dc90(void);
+extern "C" void* BSTSingletonImplicit_QInstance_0dc90(void);  // 14080dc90
 extern "C" bool BSScatterTable_Insert_0d6f0(void* m, void* pkey, void* pval, void* hidden);  // 14080d6f0
-#define REG(i) do { try { BSScatterTable_Insert_0d6f0((Map*)((char*)sub_14080dc90() + 8), (int*)&factoryId, (u64*)&slot, &hidden); } catch (...) { throw; } } while (0)
+#define REG(i) do { try { BSScatterTable_Insert_0d6f0((Map*)((char*)BSTSingletonImplicit_QInstance_0dc90() + 8), (int*)&factoryId, (u64*)&slot, &hidden); } catch (...) { throw; } } while (0)
 
 // sub_14084bac0  name: AutoRegisterCombatMagicCaster::AutoRegisterCombatMagicCaster  // src: GUESS (confidence: high) (writes six vtable slots, registers each in factory map, ends with most-derived vtables)
 // sub_14084bac0: constructor of the six-slot AutoRegisterCombatMagicCaster<...> object. Each slot i (a vptr at a1[i]) first

@@ -40,7 +40,7 @@ struct Struct_1408a0ec0_targetInfo {
 static_assert(sizeof(Struct_1408a0ec0_targetInfo) == 0x30, "Struct_1408a0ec0_targetInfo layout");
 }
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(void* handle /* src: GUESS (high) */, void* out /* src: GUESS (high) */);  // 1402676c0
-extern "C" float sub_1408669a0(TESObjectREFR* p1 /* src: GUESS (medium) */, Actor* p2 /* src: GUESS (medium) */);
+extern "C" float CombatUtilities_GetAttackerTargetExtents(TESObjectREFR* p1 /* src: GUESS (medium) */, Actor* p2 /* src: GUESS (medium) */);  // 1408669a0
 extern "C" float CombatUtilities_CalculateAnticipatedDistanceSquared(Character* target1 /* src: GUESS (medium) */, TESObjectREFR* target2 /* src: GUESS (medium) */, float t /* src: GUESS (low) */);  // 14086a530
 extern "C" float CombatUtilities_CalculateDistanceSquared_6a730(const TESObjectREFR* a /* src: GUESS (medium) */, const TESObjectREFR* b /* src: GUESS (medium) */);  // 14086a730
 extern "C" void CombatBehaviorThread_Ascend(void* mgr /* src: GUESS (medium) */);  // 140872fa0
@@ -144,13 +144,13 @@ void CombatBehaviorHide::Update() {
             if (targetInfo->unk09 != 0) {
                 float dist = CombatUtilities_CalculateAnticipatedDistanceSquared(target1, (TESObjectREFR*)target2, fCombatAnticipateTime);  // src: GUESS (medium)
                 float bias = fCombatHideFailedTargetLOSDistance;  // src: GUESS (low)
-                float radius = sub_1408669a0(target1, (Actor*)target2) + bias;  // src: GUESS (medium)
+                float radius = CombatUtilities_GetAttackerTargetExtents(target1, (Actor*)target2) + bias;  // src: GUESS (medium)
                 if (dist < radius * radius) {
                     goto do_update;
                 }
             } else {
                 float bias = fCombatHideFailedTargetDistance;  // src: GUESS (low)
-                float radius = sub_1408669a0(target1, (Actor*)target2);  // src: GUESS (medium)
+                float radius = CombatUtilities_GetAttackerTargetExtents(target1, (Actor*)target2);  // src: GUESS (medium)
                 float dist = CombatUtilities_CalculateDistanceSquared_6a730((const TESObjectREFR*)target1, (const TESObjectREFR*)target2);  // src: GUESS (medium)
                 float radiusSum = bias + radius;  // src: GUESS (low)
                 if (dist < radiusSum * radiusSum) {

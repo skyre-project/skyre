@@ -8,7 +8,7 @@ extern "C" char DAT_141ac4cc0[];
 extern "C" char DAT_141ac4d00[];
 extern "C" char DAT_141ac4d78[];
 extern "C" void sub_1417b6b10(void);
-extern "C" void* sub_1407a6e20(void* a1);
+extern "C" void* BSTSingletonImplicit_QInstance_a6e20(void* a1);  // 1407a6e20
 extern "C" void BSTScatterTable_Insert_a6be0(void* a, unsigned* b, void*** c, char* d, unsigned long long e);  // 1407a6be0
 extern "C" int BSCRC32_GenerateCRC_e2240(unsigned* out, const char* s, int mode);  // 140ce2240
 extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
@@ -23,7 +23,7 @@ extern "C" int sub_1400f2d10(void* a1) {
     DAT_143350ab8 = (void*)DAT_141ac4cc0;
     void** factory = &DAT_143350ab8;
     char inserted;
-    BSTScatterTable_Insert_a6be0((char*)sub_1407a6e20(a1) + 8, (unsigned*)&v5, (void***)&factory, &inserted, 0xFFFFFFFFFFFFFFFEull);
+    BSTScatterTable_Insert_a6be0((char*)BSTSingletonImplicit_QInstance_a6e20(a1) + 8, (unsigned*)&v5, (void***)&factory, &inserted, 0xFFFFFFFFFFFFFFFEull);
     DAT_143350ab8 = (void*)DAT_141ac4d00;
     return crt_atexit(sub_1417b6b10);
 }

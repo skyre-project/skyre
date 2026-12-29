@@ -23,7 +23,7 @@ struct Struct_1408d91d0_owner {
 };
 static_assert(sizeof(Struct_1408d91d0_owner) == 0x100, "Struct_1408d91d0_owner layout");
 }
-extern "C" void sub_14018ff80(void*, void*);
+extern "C" void BSPointerHandleManagerInterface_GetSmartPointer_8ff80(void*, void*);  // 14018ff80
 extern "C" void Actor_StopMoving(void*, float);  // 1406a6050
 extern "C" void*** Actor_QMovementControllerNPC(void*);  // 1406a51b0
 namespace {
@@ -50,7 +50,7 @@ void CombatPath::Stop() {
     if (this->state - 1u < 3) {
         this->state = 4;
         SmartPtr sp;  // src: GUESS (medium)
-        sub_14018ff80(&this->actor, &sp.p);
+        BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&this->actor, &sp.p);
         if (sp.p) {
             Struct_1408d91d0_owner* owner = (Struct_1408d91d0_owner*)(char*)this->GetRequest();  // src: GUESS (medium)
             Struct_1408d91d0_pathObj* speedSource = (Struct_1408d91d0_pathObj*)owner->unkF8;  // src: GUESS (low)

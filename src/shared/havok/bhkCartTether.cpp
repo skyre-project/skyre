@@ -88,7 +88,7 @@ struct TagScope {
 }
 extern "C" void bhkCartTether_Init(bhkCartTether* self, void* a2, void* a3);  // 1403f8790
 extern "C" float DAT_14209e1c8;
-extern "C" char sub_14104ca70(NiAVObject* obj, unsigned char b, unsigned char force);
+extern "C" char bhkWorld_RemoveObjects(NiAVObject* obj, unsigned char b, unsigned char force);  // 14104ca70
 extern "C" long long bhkNiCollisionObject_dtor_6ae50(bhkNiCollisionObject* self);  // 14106ae50
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 // module TLS +0x768
@@ -156,7 +156,7 @@ struct CartTether : Base {
         unsigned savedTag = *tlsSlot;  // src: GUESS (medium)
         *tlsSlot = 0x32;
         if (obj10) {
-            sub_14104ca70(obj10, 1, 1);
+            bhkWorld_RemoveObjects(obj10, 1, 1);
         }
         *tlsSlot = savedTag;
     }
@@ -181,19 +181,19 @@ static_assert(sizeof(Struct_1403f83c0_node2) == 0x78, "Struct_1403f83c0_node2 la
 namespace {
 struct Obj;
 }
-extern "C" void* MemoryManager_Allocate_0b9f0(unsigned long long size);
-extern "C" void* TESObjectREFR_GetOrientation(TESObjectREFR* self, void* out);
-extern "C" void TESObjectREFR_SetAngle(TESObjectREFR* self, void* v);
-extern "C" void TESObjectREFR_SetLocationOnReference(void* self, const void* pos);
-extern "C" void CartTether_SetBodyMass(char* a1);
-extern "C" void* Actor_GetCharController(char* a);
+extern "C" void* MemoryManager_Allocate_0b9f0(unsigned long long size);  // 14010b9f0
+extern "C" void* TESObjectREFR_GetOrientation(TESObjectREFR* self, void* out);  // 1402eedd0
+extern "C" void TESObjectREFR_SetAngle(TESObjectREFR* self, void* v);  // 1402f0c30
+extern "C" void TESObjectREFR_SetLocationOnReference(void* self, const void* pos);  // 1402f0ef0
+extern "C" void CartTether_SetBodyMass(char* a1);  // 1403f90b0
+extern "C" void* Actor_GetCharController(char* a);  // 140675310
 extern "C" void sub_1406af610(char* a, bool b);
-extern "C" void NiAVObject_Update(NiAVObject* self, NiUpdateData* arg);
-extern "C" void NiRefObject_DeleteThis(void* a);
-extern "C" bool bhkWorld_DoObjects(NiAVObject* p1, void* p2, void* p3);
-extern "C" bhkNiCollisionObject* bhkNiCollisionObject_ctor_6add0(bhkNiCollisionObject* self);
-extern "C" void bhkNiCollisionObject_ResetSim(void* p1, unsigned char p2);
-extern "C" __m128 sincosf_a8050(float x, float y, float z);
+extern "C" void NiAVObject_Update(NiAVObject* self, NiUpdateData* arg);  // 140ee0930
+extern "C" void NiRefObject_DeleteThis(void* a);  // 140eebf20
+extern "C" bool bhkWorld_DoObjects(NiAVObject* p1, void* p2, void* p3);  // 14104d6b0
+extern "C" bhkNiCollisionObject* bhkNiCollisionObject_ctor_6add0(bhkNiCollisionObject* self);  // 14106add0
+extern "C" void bhkNiCollisionObject_ResetSim(void* p1, unsigned char p2);  // 14106b550
+extern "C" __m128 sincosf_a8050(float x, float y, float z);  // 1415a8050
 extern "C" float DAT_1417fde5c;
 extern "C" float DAT_14209e048;
 extern "C" float DAT_14209e060;
@@ -339,7 +339,7 @@ void* bhkCartTether::Destruct() {
         TagScope_1403f7ee0 t(0x32);  // src: GUESS (medium) RAII guard for the 0x32 tag over the dispatch
         NiAVObject* sceneObject = this->sceneObject;
         if (sceneObject)
-            sub_14104ca70(sceneObject, 1, 1);
+            bhkWorld_RemoveObjects(sceneObject, 1, 1);
     }
     volatile long* refBlock = (volatile long*)this->node;  // src: GUESS (low) refcounted member at +0x28
     if (refBlock && _InterlockedExchangeAdd(refBlock + 2, -1) == 1) {

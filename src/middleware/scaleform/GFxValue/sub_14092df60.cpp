@@ -24,7 +24,7 @@ extern "C" char DAT_141971bc8[];
 extern "C" unsigned int TESObjectREFR_GetRaceShieldBipedObject(char* a);  // 1402e5ba0
 extern "C" unsigned int sub_1406d9250(char* a);
 extern "C" long long ActorEquipManager_ToggleEquipSpell(char* a1, char* a2, TESBoundObject* a3, char* a4);  // 1406dd410
-extern "C" unsigned long long sub_1406dd510(char* a1, char* a2, TESBoundObject* a3);
+extern "C" unsigned long long ActorEquipManager_ToggleEquipShout(char* a1, char* a2, TESBoundObject* a3);  // 1406dd510
 extern "C" void ActorEquipManager_ToggleEquipItem(void* a, void* b, char* c, long long d, bool e);  // 1406dd100
 extern "C" void AIProcess_Update3DModel_Impl(long long param_1, long long* param_2);  // 1406f6720
 extern "C" unsigned char BGSBipedObjectForm_FillsBipedSlot(char* a, unsigned int b);  // 1401d2170
@@ -70,7 +70,7 @@ extern "C" long long sub_14092df60(FavoritesMenu* self, long long a2) {
                     ActorEquipManager_ToggleEquipSpell((char*)ActorEquipManager_pInstance, (char*)g_pPlayer, boundObject, (char*)a2);
                 } else if (t == 0x77) {
                     if (!sub_1406d9250((char*)g_pPlayer))
-                        sub_1406dd510((char*)ActorEquipManager_pInstance, (char*)g_pPlayer, boundObject);
+                        ActorEquipManager_ToggleEquipShout((char*)ActorEquipManager_pInstance, (char*)g_pPlayer, boundObject);
                 } else {
                     ActorEquipManager_ToggleEquipItem(ActorEquipManager_pInstance, g_pPlayer, ((char**)data)[k + 1], a2, true);
                     long long unkF8 = ((Struct_14092df60_DAT_143230778*)g_pPlayer)->unkF8;

@@ -121,7 +121,7 @@ struct Ev {
 }
 extern "C" long long bhkCollisionObject_func(long long node);  // 1402fa190
 extern "C" long long bhkWorldObject_GetCollidable(bhkRefObject* rec);  // 141047b20
-extern "C" void sub_141047ba0(long long rec);
+extern "C" void bhkWorldObject_UpdateCFilter(long long rec);  // 141047ba0
 extern "C" unsigned long long NiAVObject_SetCollisionFilterInfoRecursive(long long* node, unsigned int* tagBits);  // 1410547e0
 typedef long long (*VF)(void*);
 extern "C" unsigned char ShadowSceneNode_UpdateQueuedObjectLighting_0ee90(void*, ShadowSceneNode*, unsigned char, BSMultiBoundRoom*, void*);  // 14150ee90
@@ -317,7 +317,7 @@ unsigned long long NiAVObject::SetCollisionFilterInfoRecursive(unsigned int* tag
                 HavokCollidableRecord* obj = (HavokCollidableRecord*)bhkWorldObject_GetCollidable(rec);  // src: GUESS (low)
                 if (obj != nullptr)
                     obj->collisionFilterInfo = tag;
-                sub_141047ba0((long long)rec);
+                bhkWorldObject_UpdateCFilter((long long)rec);
             }
         }
     }

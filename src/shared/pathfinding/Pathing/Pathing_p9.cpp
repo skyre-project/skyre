@@ -186,7 +186,7 @@ static_assert(offsetof(CheckSphereVisitor, result) == 0x18, "layout");
 extern "C" char DAT_141abc9f0[];
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" char* sub_141241940(char* a);
-extern "C" unsigned char sub_1411bf0c0(Pathing* a1, long long a2, Struct_1411c7090* a3, IPathSmootherRayCast* a4, void* a5, long long a6, long long a7, long long a8, long long a9, long long a10);
+extern "C" unsigned char BSPathing_PiecewiseSmoothPath_bf0c0(Pathing* a1, long long a2, Struct_1411c7090* a3, IPathSmootherRayCast* a4, void* a5, long long a6, long long a7, long long a8, long long a9, long long a10);  // 1411bf0c0
 extern "C" void** TrianglePathWaterAndLedgeSplitter_dtor(char* self);  // 1411c0890
 namespace {
 // retail object at rsp+0x60, 0x70 bytes: +0 vtbl, +8 a2, +0x10 dword, +0x14 sub_141241940 member,
@@ -272,7 +272,7 @@ extern "C" void BSScrapArrayAllocator_Deallocate(void* arr);  // 140ce11f0
 extern "C" void BSTArrayBase_dtor_e0ca0(void* a);  // 140ce0ca0
 extern "C" unsigned BSTScrapArray_Push_e9760(char* self, char* e);  // 1404e9760
 extern "C" void BSPathingNode_dtor(char* self);  // 141203e30
-extern "C" Struct_1411b6600* sub_141203c80(void* a1, void* a2);
+extern "C" Struct_1411b6600* BSPathingNode_ctor_03c80(void* a1, void* a2);  // 141203c80
 extern "C" void BSPathingNode_SetActionAtNode(void* a1, void* a2);  // 141204030
 extern "C" void* BSPathSmootherPOVSearch_ctor(void* self, unsigned long long a2, unsigned long long a3, unsigned long long a4,
                                               unsigned long long a5, unsigned long long a6, unsigned long long a7,
@@ -280,7 +280,7 @@ extern "C" void* BSPathSmootherPOVSearch_ctor(void* self, unsigned long long a2,
 extern "C" unsigned char BSPathSmootherPOVSearch_SmoothPath(char* a1, char* a2, char* a3);  // 141238340
 extern "C" long long BSPathSmootherPOVSearch_dtor_381e0(void* a1);  // 1412381e0
 extern "C" int MovementMessageJump_GetClassType();  // 14121b360
-extern "C" char* sub_1411c7090(Struct_1411c7090* a);
+extern "C" char* BSPathingSolution_GetLastNode_c7090(Struct_1411c7090* a);
 extern "C" void sub_1411c4a10(char* a1);
 namespace {
 struct ScrapArr {

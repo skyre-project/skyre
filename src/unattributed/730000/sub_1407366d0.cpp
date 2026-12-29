@@ -41,7 +41,7 @@ extern "C" __declspec(thread) int boot_tls2a08;
 
 extern "C" TESForm* BGSDefaultObjectManager_func();  // 1401c8530
 extern "C" ActionInput* ActionInput_ctor(ActionInput* self, int a2, void* a3, BGSKeyword* a4, void* a5);  // 1401f3a20
-extern "C" void* sub_14023fea0(void* self);
+extern "C" void* ActionOutput_ctor(void* self);  // 14023fea0
 extern "C" char Actor_SetupTweenerForNextIdleTargetLocAndOrient(Actor* a1, char* a2, unsigned char a3, void* a4, void* a5);  // 1406af270
 extern "C" void TESObjectREFR_SetLocationOnReference(void* self, const void* pos);  // 1402f0ef0
 extern "C" void* BSFixedString_assign_b11e0(void* self, void* other);  // 140eb11e0
@@ -81,7 +81,7 @@ extern "C" unsigned char sub_1407366d0(AIProcess* actionCtx /* src: GUESS (mediu
     if (defaultObjMgr->unkBF7) idleSource = (BGSKeyword*)defaultObjMgr->unk1D8;
     ActionObj actionObj;  // src: GUESS (medium)
     ActionInput_ctor((ActionInput*)&actionObj, 2, actor, idleSource, 0);
-    sub_14023fea0(actionObj.sub);
+    ActionOutput_ctor(actionObj.sub);
     actionObj.zero = 0;
     actionObj.vtbl = vtbl_1418058f8;
     unsigned char canRun = 0;  // src: GUESS (medium)

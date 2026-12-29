@@ -24,7 +24,7 @@ extern "C" void crt_security_check_cookie(unsigned long long cookie);  // 1415a8
 extern "C" void GArrayDataBase_char_Resize(void* self, unsigned long long n);  // 140e5faa0
 extern "C" void* crt_memset(void* dst, int val, unsigned long long n);  // 1415a97f8
 extern "C" void GStringBuffer_AppendChar(long long* p, unsigned int ch);  // 140cfdcb0
-extern "C" void sub_140d70350(void* a, void* b);
+extern "C" void GMsgFormat_ctor(void* a, void* b);  // 140d70350
 extern "C" void sub_140e57020(void* self, void* q);
 extern "C" void GMsgFormat_FinishFormatD(char* self);  // 140d71e70
 extern "C" long long sub_140e60010(GFxAmpMemItem* a1, GStringBuffer* a2, unsigned char a3);
@@ -73,7 +73,7 @@ extern "C" long long sub_140e60010(GFxAmpMemItem* self, GStringBuffer* report, u
         Scaleform_StringBuffer_AppendString((long long*)report, v7, 0xFFFFFFFFFFFFFFFFULL);
         *(unsigned int*)&v15[0] = 1;
         v15[1] = report;
-        sub_140d70350(formatStorage, v15);
+        GMsgFormat_ctor(formatStorage, v15);
         GMsgFormat_Parse(formatStorage, DAT_141a3fb00);
         sub_140e57020(formatStorage, &self->Value);
         GMsgFormat_FinishFormatD(formatStorage);

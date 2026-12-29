@@ -137,7 +137,7 @@ extern "C" void GMatrix2D_EncloseTransform(float* a1, float* a2, float* a3);  //
 extern "C" double GMatrix2D_GetRotation(const float* a1);  // 140d038e0
 extern "C" long long GFxMatrix2D_SetIdentity(unsigned long long* a1);  // 140d03aa0
 extern "C" void sub_140d4fb80(int* self);
-extern "C" uint64_t sub_140e331c0(uintptr_t a1);
+extern "C" uint64_t GFxTextLineBuffer_Line_GetFormatData(uintptr_t a1);  // 140e331c0
 extern "C" void GFxTextLineBuffer_GlyphIterator_UpdateDesc(char* s);  // 140e33f40
 extern "C" char* GHighlighterPosIterator_add(char* a, char* b);  // 140e76010
 extern "C" char GFxTextHighlighter_IsAnyCharSelected(void* self, unsigned long long a2, unsigned long long a3);  // 140e774e0
@@ -201,7 +201,7 @@ extern "C" void sub_140e0a7e0(Struct_140e0a7e0_a1* textDisplay /* src: GUESS (me
 
             uintptr_t v26 = (uint8_t)flags ? 0x1E : 0x2A;
             uint16_t* v27 = (uint16_t*)((uintptr_t)v21 + v26);
-            uint64_t alignedEnd = sub_140e331c0((uintptr_t)v21);
+            uint64_t alignedEnd = GFxTextLineBuffer_Line_GetFormatData((uintptr_t)v21);
 
             union {
                 IterState iter;

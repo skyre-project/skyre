@@ -124,7 +124,7 @@ extern "C" void GFxPathPacker_CurveToAbs(void* path, int cx, int cy, int ax, int
 extern "C" void sub_140e291b0(void* path, int x, int y);
 extern "C" void GFxPathPacker_Pack(void* path, void* a, void* b);  // 140e29220
 extern "C" void sub_140e2b4b0(void* path);
-extern "C" void sub_140e2b620(void* path, int x, int y, unsigned int flags);
+extern "C" void GFxPathPacker_SetMoveTo(void* path, int x, int y, unsigned int flags);  // 140e2b620
 
 extern "C" Struct_140e171b0_heap* DAT_143275ae0;
 
@@ -179,7 +179,7 @@ extern "C" void* sub_140e171b0(Struct_140e171b0_font* self /* src: GUESS (medium
         int x = reader.x;
         int y = reader.y;
         path.unk00 = 1;
-        sub_140e2b620(&path, (x << 10) / unitsPerEm, (y << 10) / unitsPerEm, 0);
+        GFxPathPacker_SetMoveTo(&path, (x << 10) / unitsPerEm, (y << 10) / unitsPerEm, 0);
 
         int edgesLeft = reader.edgeCount;
         if (edgesLeft) {

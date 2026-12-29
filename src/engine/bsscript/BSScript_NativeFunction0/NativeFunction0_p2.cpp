@@ -13,7 +13,7 @@ struct Opaque_140a41430_getterArg;
 struct Variant;
 extern "C" char DAT_1433d3750[];
 extern "C" unsigned int BSScript_Stack_GetPageForFrame(void* table, const void* addr);  // 14149e7f0
-extern "C" unsigned int* sub_141490780(void* p);
+extern "C" unsigned int* BSScript_Variable_AsObjectReference(void* p);  // 141490780
 extern "C" void BSScript_Variable_Cleanup(void* v);  // 141491a00
 extern "C" void BSScript_Variable_Assign(void* dst, void* src);  // 141491b00
 
@@ -32,14 +32,14 @@ char NativeFunction0::GetFloatResult(int* typeTag /* src: GUESS (medium) */, cha
     // only tag 1 carries a resolvable object handle
     if (tagType != 1)
         return 0;
-    BSScript__Object* handle = (BSScript__Object*)(*(void**)sub_141490780(typeTag));  // src: GUESS (medium)
+    BSScript__Object* handle = (BSScript__Object*)(*(void**)BSScript_Variable_AsObjectReference(typeTag));  // src: GUESS (medium)
     if (!handle)
         return 0;
     char* iface = *(char**)(*(void**)BSScript_Object_pHandlePolicy);  // src: GUESS (medium)
     void* handle2 = handle->GetHandle();  // src: GUESS (medium)
     if (!((unsigned char (*)(void*, unsigned int, void*))((const SkyrimScript__HandlePolicy_vtbl*)iface)->HandleIsType)(*(void**)BSScript_Object_pHandlePolicy, 0x1F, handle2))
         return 0;
-    BSScript__Object* handle3 = (BSScript__Object*)(*(void**)sub_141490780(typeTag));  // src: GUESS (medium)
+    BSScript__Object* handle3 = (BSScript__Object*)(*(void**)BSScript_Variable_AsObjectReference(typeTag));  // src: GUESS (medium)
     if (!handle3)
         return 0;
     void* object = handle3->GetHandle();  // src: GUESS (medium)

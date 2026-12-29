@@ -22,7 +22,7 @@ extern "C" char* BSTArrayBase_ctor(void* a);  // 140ce0970
 extern "C" void BSTArrayBase_dtor_e0ca0(void* a);  // 140ce0ca0
 extern "C" void BSScrapArrayAllocator_Deallocate(void* arr);  // 140ce11f0
 extern "C" char* sub_141241940(void* a);
-extern "C" unsigned char sub_1411bf0c0(void* a1, BSPathingRequest* a2, void* a3, IPathSmootherRayCast* a4, void* a5, void* a6, void* a7, void* a8, void* a9, void* a10);
+extern "C" unsigned char BSPathing_PiecewiseSmoothPath_bf0c0(void* a1, BSPathingRequest* a2, void* a3, IPathSmootherRayCast* a4, void* a5, void* a6, void* a7, void* a8, void* a9, void* a10);  // 1411bf0c0
 extern "C" void* TrianglePathWaterAndLedgeSplitter_dtor(TrianglePathWaterAndLedgeSplitter* self);  // 1411c0890
 
 namespace {
@@ -68,7 +68,7 @@ extern "C" unsigned long long sub_1411bee50(Pathing* self /* src: GUESS (low) */
     splitter.a50 = 0;
     splitter.a58 = 0;
     BSTArrayBase_ctor(splitter.cnt60);
-    unsigned char result = sub_1411bf0c0(self, request, pathSegments, smoother, &splitter, outA, outB, &scratch, stateA, stateB);  // src: GUESS (medium)
+    unsigned char result = BSPathing_PiecewiseSmoothPath_bf0c0(self, request, pathSegments, smoother, &splitter, outA, outB, &scratch, stateA, stateB);  // src: GUESS (medium)
     // Destroy the splitter before the scrap array it may reference.
     TrianglePathWaterAndLedgeSplitter_dtor((TrianglePathWaterAndLedgeSplitter*)&splitter);
     if (scratch.q1) {

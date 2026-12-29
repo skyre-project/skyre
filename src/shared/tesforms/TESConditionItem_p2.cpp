@@ -33,7 +33,7 @@ extern "C" void TESForm_AddCompileIndex(TESForm* hdr, TESFile* ctx);  // 1401e6d
 extern "C" void TESParameters_InitItem(TESForm* a1, void* a2, int a3);  // 1404a8510
 extern "C" unsigned int DAT_14219e55c;
 extern "C" char TESParameters_Compare(void*, void*);  // 1404a8ad0
-extern "C" void* sub_1404a6660(void* self, Actor* a, Actor* b, void* p);
+extern "C" void* ConditionCheckParams_ctor_a6660(void* self, Actor* a, Actor* b, void* p);  // 1404a6660
 extern "C" long long TESConditionItem_IsTrue_a7b10(TESConditionItem* a, void* b);  // 1404a7b10
 
 // sub_1404a7390  name: TESConditionItem::TESConditionItem  // src: LE_MAP (matched by hand, confidence: medium: object order, body, callers; TESConditionItem::TESConditionItem: sets an empty condition: no next item, no function and reference, id -1; the condition's Load and Copy make their items with it)
@@ -134,6 +134,6 @@ bool TESConditionItem::Compare(TESConditionItem* apCompare /* name src: FO4_PDB 
 long long TESConditionItem::IsTrue(Actor* ctx /* src: GUESS (low) */, Actor* param /* src: GUESS (low) */) {
     SKD_FN(1404a7ae0);
     char rec[0x40];  // src: GUESS (medium) local record built from ctx and param
-    sub_1404a6660(rec, ctx, param, 0);
+    ConditionCheckParams_ctor_a6660(rec, ctx, param, 0);
     return TESConditionItem_IsTrue_a7b10(this, rec);
 }

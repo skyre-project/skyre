@@ -70,7 +70,7 @@ static_assert(sizeof(Struct_140e70b50_path) == 0x40, "Struct_140e70b50_path layo
 }
 extern "C" char* sub_140e247a0(char* a);
 extern "C" unsigned int sub_140e2b4b0(char* a);
-extern "C" void sub_140e2b620(char* a, int x, int y, unsigned flag);
+extern "C" void GFxPathPacker_SetMoveTo(char* a, int x, int y, unsigned flag);  // 140e2b620
 extern "C" void sub_140e291b0(char* a, int x, int y);
 extern "C" void GFxPathPacker_CurveToAbs(char* a, int a2, int a3, int a4, int a5);  // 140e27160
 extern "C" void GFxPathPacker_Pack(char* a, char* b, char* c);  // 140e29220
@@ -115,7 +115,7 @@ inline void BuildOutlines(char* a1, char* v13, char* path, bool scaled) {
             float fx = ((Struct_BuildOutlines_pg_el*)pg)[(unsigned char)base].unk00;
             float fy = ((Struct_BuildOutlines_pg_el*)pg)[(unsigned char)base].unk04;
             if (scaled) fy = fy * 0.0010000000474974513f;
-            sub_140e2b620(path, fx, fy, 0);
+            GFxPathPacker_SetMoveTo(path, fx, fy, 0);
             for (unsigned j = 1; j < ((Struct_BuildOutlines_BuildOutlines_2*)e)->unk08; ++j) {
                 unsigned int idx = base + j;
                 char* pg2 = (((Struct_BuildOutlines_BuildOutlines*)(*(char**)e))->unk20)[idx >> 8];
@@ -202,7 +202,7 @@ extern "C" void sub_140e70b50(GFxFontCacheManagerImpl* self, GFxShapeNoStyles* d
                     workPoint[0] = tmp[0];
                     workPoint[1] = tmp[1];
                 }
-                sub_140e2b620(path, movedX, movedY, 0);
+                GFxPathPacker_SetMoveTo(path, movedX, movedY, 0);
             } else if (st.type > 0) {
                 if (st.type <= 2) {
                     if (((Struct_140e70b50_path*)path)->unk38) GFxPathPacker_Pack(path, (char*)&dst->PathAllocator, (char*)&dst->Paths);

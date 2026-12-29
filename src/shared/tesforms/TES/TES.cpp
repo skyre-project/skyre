@@ -180,9 +180,9 @@ extern char vtbl_1417f3ec8[];
 extern char vtbl_1417f3e88[];
 extern char vtbl_1417f3ee0[];
 void* BSWin32SystemUtility_func();
-void sub_1401b5440(void*, void*);
+void BSTEventSource_AddEventSink(void*, void*);
 void sub_140ec7d80(void*);
-extern "C" char TESObjectREFR_FilteredAddObject(char* a1, char* a2);
+extern "C" char TESObjectREFR_FilteredAddObject(char* a1, char* a2);  // 1402e9000
 void TESObjectREFR_TransChangeCallback();
 extern "C" void sub_1401aa030(char* a, char* b);  // 1402e9000
 void BGSGrassManager_UpdateGrassRadius(void*);
@@ -367,7 +367,7 @@ TES* TES::Construct(void* apPathname /* name src: FO4_PDB */, NiNode* apRoot /* 
     *(void**)adapter = vtbl_1417f3e88;
     ((TES__SystemEventAdapter*)adapter)->unk08 = 0;
     // BSWin32SystemUtility::func (sub_141598ef0) supplies the system-event object
-    sub_1401b5440((char*)&((BSSystemUtility*)(BSWin32SystemUtility_func()))->sinks.data, adapter);
+    BSTEventSource_AddEventSink((char*)&((BSSystemUtility*)(BSWin32SystemUtility_func()))->sinks.data, adapter);
     self->placeableWaterCount = 0;
     self->navMeshInfoMap = 0;
     self->loadedAreaBound = 0;

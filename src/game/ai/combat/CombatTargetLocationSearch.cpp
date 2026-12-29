@@ -134,7 +134,7 @@ extern "C" float Actor_GetActorWidthOrRefDiameter(Actor* obj);  // 140685970
 extern "C" void CombatObject_Save(char* stream /* src: GUESS (medium) */, void* obj /* src: GUESS (medium) */);  // 140854fa0
 extern "C" void BGSSaveGameBuffer_SaveVariableSizedValue(BGSSaveGameBuffer* stream /* src: GUESS (medium) */, unsigned value /* src: GUESS (medium) */);  // 140639cd0
 extern "C" void BGSSaveGameBuffer_SaveDataEndian(BGSSaveGameBuffer* stream /* src: GUESS (medium) */, const void* src /* src: GUESS (medium) */, unsigned size /* src: GUESS (medium) */, unsigned align /* src: GUESS (low) */, unsigned flags /* src: GUESS (low) */);  // 140639f00
-extern "C" bool sub_14018ff80(unsigned* handle /* src: GUESS (medium) */, char** out /* src: GUESS (medium) */);
+extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_8ff80(unsigned* handle /* src: GUESS (medium) */, char** out /* src: GUESS (medium) */);  // 14018ff80
 extern "C" unsigned long long BGSSaveGameBuffer_SaveFormID_39b00(BGSSaveGameBuffer* stream /* src: GUESS (medium) */, char* ref /* src: GUESS (medium) */, unsigned flags /* src: GUESS (low) */);  // 140639b00
 extern "C" void BGSSaveGameBuffer_SaveFormID_39a80(BGSSaveGameBuffer* stream /* src: GUESS (medium) */, unsigned formId /* src: GUESS (medium) */, unsigned flags /* src: GUESS (low) */);  // 140639a80
 static void ReleaseRef(char* ref /* src: GUESS (medium) */) {
@@ -147,7 +147,7 @@ static void ReleaseRef(char* ref /* src: GUESS (medium) */) {
 static void WriteHandleRef(char* stream /* src: GUESS (medium) */, unsigned handle /* src: GUESS (medium) */) {
     unsigned handleCopy = handle;  // src: GUESS (low)
     char* ref = 0;
-    sub_14018ff80(&handleCopy, &ref);  // src: GUESS (low)
+    BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&handleCopy, &ref);  // src: GUESS (low)
     BGSSaveGameBuffer_SaveFormID_39b00((BGSSaveGameBuffer*)stream, ref, 0);
     if (ref)
         ReleaseRef(ref);
@@ -1018,7 +1018,7 @@ unsigned int CombatTargetLocationSearch::CalculateGoalLocations(CombatNavmeshSea
     this->targetLocation.z = pos[2];
 
     RefGuard ref;
-    ((bool (*)(unsigned* handle, char** out))sub_14018ff80)(&this->targetHandle, &ref.ptr);
+    ((bool (*)(unsigned* handle, char** out))BSPointerHandleManagerInterface_GetSmartPointer_8ff80)(&this->targetHandle, &ref.ptr);
     TESObjectREFR* refPtr = (TESObjectREFR*)ref.ptr;  // src: GUESS (medium)
 
     if (refPtr && BSPathingLocation_ResolveNavMeshInfo_b70b0((char*)posPtr) && BSPathingLocation_HasNavMeshData((char*)posPtr) && this->targetLocationSearchResult != nullptr) {

@@ -11,7 +11,7 @@
 struct TESFaction;
 struct PlayerCharacter;
 extern "C" bool Script_ParseParameters(char* params, char* data, unsigned* off, TESObjectREFR* a4, long long a5, Script* script, long long ctx, ...);  // 140344ca0
-extern "C" void sub_1403b5710(TESFaction* obj, unsigned int n, bool f);
+extern "C" void TESFaction_SetFlag(TESFaction* obj, unsigned int n, bool f);  // 1403b5710
 extern "C" PlayerCharacter* DAT_143230778;
 
 extern "C" char sub_14035abc0(SCRIPT_PARAMETER* apParameters /* name src: FO4_PDB */, SCRIPT_FUNCTION__ScriptData* apCompiledParams /* name src: FO4_PDB */, TESObjectREFR* apRefObject /* name src: FO4_PDB */ /* src: GUESS (low) */, TESObjectREFR* apContainer /* name src: FO4_PDB */ /* src: GUESS (low) */, Script* apScript /* name src: FO4_PDB */, ScriptLocals* apScriptLocals /* name src: FO4_PDB */, double* afReturnValue /* name src: FO4_PDB */ /* src: GUESS (low) */, unsigned* auiOffset /* name src: FO4_PDB */) {
@@ -21,13 +21,13 @@ extern "C" char sub_14035abc0(SCRIPT_PARAMETER* apParameters /* name src: FO4_PD
     if (!parsed)
         return 0;
     if (outFlag) {
-        sub_1403b5710(pfaction, 4, true);
+        TESFaction_SetFlag(pfaction, 4, true);
         TESObjectREFR* playerRef = (TESObjectREFR*)g_pPlayer;  // src: GUESS (medium) global ref cast
         TESObjectCELL* cell = playerRef->parentCell;  // src: GUESS (low)
         if (cell)
             cell->GetOwner();  // src: GUESS (low) calls TESObjectCELL::GetOwner
     } else {
-        sub_1403b5710(pfaction, 4, false);
+        TESFaction_SetFlag(pfaction, 4, false);
     }
     return 1;
 }

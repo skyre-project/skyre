@@ -839,7 +839,7 @@ struct TagScope_1402e64f0 {
 };
 }
 extern "C" char TESDataHandler_IsFormIDCreated(void* g, unsigned v);  // 1401c3680
-extern "C" char sub_1402410c0(void* p, int a);
+extern "C" char ExtraDataList_HasExtra(void* p, int a);  // 1402410c0
 extern "C" TESDataHandler* DAT_14219ded8;
 extern "C" char DAT_14331c458[];
 // Opaque_1401d45b0_userData: an object the code only passes on; src: SHAPE (class not known)
@@ -2070,7 +2070,7 @@ void TESObjectREFR::EnsureStartingPosition() {
         }
     }
     // extraList sits at 0x70; BaseExtraList::HasExtraData checks it for flag 0xE
-    if (sub_1402410c0(&this->extraList, 0xE) != 0) return;
+    if (ExtraDataList_HasExtra(&this->extraList, 0xE) != 0) return;
     this->SetStartingPosition(NiPoint3_ZERO);
 }
 

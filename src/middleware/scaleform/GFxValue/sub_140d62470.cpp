@@ -59,7 +59,7 @@ struct Struct_140d62470_v21 {
 };
 static_assert(sizeof(Struct_140d62470_v21) == 0x98, "Struct_140d62470_v21 layout");
 }
-extern "C" char sub_140d35f00(char* a1, char a2);
+extern "C" char GFxASCharacter_IsUsedAsMask(char* a1, char a2);  // 140d35f00
 extern "C" long long GFxCharacter_GetPerspective3D(char* a1, char a2);  // 140d33fa0
 extern "C" long long GFxCharacter_GetView3D(char* a1, char a2);  // 140d35730
 extern "C" void GFxCharacter_GetWorldMatrix3D(void* a1, void* a2);  // 140d35810
@@ -121,7 +121,7 @@ extern "C" GFxASCharacter* sub_140d62470(GFxSprite* self, float* a2, GFxCharacte
     M[3] = self->unk64;
     M[4] = self->unk68;
     M[5] = self->unk6C;
-    if (sub_140d35f00((char*)self, 1)) {
+    if (GFxASCharacter_IsUsedAsMask((char*)self, 1)) {
         long long perspective3D = GFxCharacter_GetPerspective3D((char*)self, 1);
         long long view3D = GFxCharacter_GetView3D((char*)self, 1);
         if (perspective3D)
@@ -142,7 +142,7 @@ extern "C" GFxASCharacter* sub_140d62470(GFxSprite* self, float* a2, GFxCharacte
     GFxSprite* mask = GFxSprite_GetMask(self);
     if (mask) {
         if ((*(VfB*)(*(char**)mask + 0x168))(mask) && (*(unsigned char*)&mask->Flags & 0x10) == 0) {
-            if (sub_140d35f00((char*)mask, 1)) {
+            if (GFxASCharacter_IsUsedAsMask((char*)mask, 1)) {
                 long long perspective3D = GFxCharacter_GetPerspective3D((char*)mask, 1);
                 long long view3D = GFxCharacter_GetView3D((char*)mask, 1);
                 if (perspective3D)

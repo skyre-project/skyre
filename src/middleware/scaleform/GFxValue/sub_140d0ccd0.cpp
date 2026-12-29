@@ -20,7 +20,7 @@ static_assert(offsetof(ScriptValue, number) == 8, "ScriptValue layout");
 
 extern "C" double GASNumberUtil_POSITIVE_INFINITY();  // 140d0b230: +infinity
 extern "C" double GASNumberUtil_NEGATIVE_INFINITY();  // 140d0b1d0: -infinity
-extern "C" double sub_140d0b210();  // not a number
+extern "C" double GASNumberUtil_NaN();  // 140d0b210: not a number
 extern "C" double GASValue_ToNumber(ScriptValue* value, GASEnvironment* environment);  // 140d0e090: GASValue::ToNumber
 extern "C" void GASValue_DropRefs(ScriptValue* value);  // 140d0cd70: GASValue::DropRefs
 
@@ -28,7 +28,7 @@ static __forceinline double Divide(double left, double right) {
     if (right != 0.0)
         return left / right;
     if (left == 0.0)
-        return sub_140d0b210();
+        return GASNumberUtil_NaN();
     return left < 0.0 ? GASNumberUtil_NEGATIVE_INFINITY() : GASNumberUtil_POSITIVE_INFINITY();
 }
 

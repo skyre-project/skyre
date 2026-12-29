@@ -44,7 +44,7 @@ extern "C" void* bhkConstraint_dtor_91830(bhkConstraint* self);  // 141091830
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void SpinLock_Acquire(void);  // 141082bf0
 extern "C" void SpinLock_Release(void);  // 141082ca0
-extern "C" void sub_141091ca0(bhkSerializable* a, bhkConstraint* b, long long c);
+extern "C" void bhkConstraint_CopyMembers(bhkSerializable* a, bhkConstraint* b, long long c);  // 141091ca0
 extern "C" MemoryManager DAT_14369a810;
 extern "C" unsigned int DAT_14369a278;
 extern "C" int DAT_14369ac98;
@@ -60,7 +60,7 @@ struct TagScope {
 }
 typedef unsigned long long u64;
 extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
-extern "C" void sub_141092320(bhkRefObject* self, char* p);
+extern "C" void bhkConstraint_GetCinfo(bhkRefObject* self, char* p);  // 141092320
 extern "C" char DAT_141865138[];
 namespace {
 struct TagGuard {
@@ -85,7 +85,7 @@ struct TagScope_141092f20 {
 };
 }
 struct MemoryManager;
-extern "C" bhkRefObject* bhkRefObject_ctor(bhkRefObject* self);
+extern "C" bhkRefObject* bhkRefObject_ctor(bhkRefObject* self);  // 141082510
 namespace {
 struct TagScope_141092c60 {
     unsigned* slot;
@@ -154,7 +154,7 @@ bhkPrismaticConstraint* bhkPrismaticConstraint::CreateClone(long long resolveArg
         clone = nullptr;
     }
     SpinLock_Acquire();
-    sub_141091ca0(this, clone, resolveArg);
+    bhkConstraint_CopyMembers(this, clone, resolveArg);
     SpinLock_Release();
     return clone;
 }
@@ -180,7 +180,7 @@ bhkSerializable* bhkPrismaticConstraint::GetOrCreateCinfo(bool* outIsNull /* src
         if (this->referencedObject) {
             u64 cinfoRef = (u64)&cinfo->unk08;  // src: GUESS (low)
             char* cinfoBase = cinfoRef ? (char*)(cinfoRef - 8) : 0;  // src: GUESS (low)
-            sub_141092320(this, cinfoBase);
+            bhkConstraint_GetCinfo(this, cinfoBase);
         }
     }
     return this->serializable;

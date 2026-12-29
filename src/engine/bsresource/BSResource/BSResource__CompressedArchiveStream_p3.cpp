@@ -18,7 +18,7 @@ static_assert(sizeof(Struct_140ec71d0_ctxBuf) == 0x28, "Struct_140ec71d0_ctxBuf 
 }
 extern "C" {
 unsigned long long Return0x4000000_dbb20();
-void* sub_140edb9b0(unsigned long long size);
+void* BSResource_ReadBuffer_Allocate(unsigned long long size);
 unsigned int Return0x4000000_3bce0();
 #include <stdint.h>
 #include "global_names.h"  // global names
@@ -51,7 +51,7 @@ int BSResource__CompressedArchiveStream::AllocateDecompressBuffer(int baseOffset
     if (wantsPool) {
         unsigned long long poolCap = Return0x4000000_dbb20();  // src: GUESS (medium) pool capacity
         if (totalSize < poolCap) poolCap = totalSize;
-        void* poolBlock = sub_140edb9b0(poolCap);  // src: GUESS (medium) pool allocation
+        void* poolBlock = BSResource_ReadBuffer_Allocate(poolCap);  // src: GUESS (medium) pool allocation
         this->data = poolBlock;
         if (poolBlock) {
             _m_prefetchw(&this->flags);

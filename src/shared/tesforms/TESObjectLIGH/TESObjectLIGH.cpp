@@ -212,7 +212,7 @@ extern "C" char DAT_142079518[];
 extern "C" char DAT_142079514[];
 extern "C" float DAT_141b5be28;
 extern "C" unsigned int TESForm_SetFlag0x10(char* a, char* b);  // 1401e6030
-extern "C" void sub_14020ade0(char* self) noexcept;
+extern "C" void NiCloningProcess_TableType_NiObject_NiObject_dtor(char* self) noexcept;  // 14020ade0
 extern "C" void BSTArrayBase_ClearAndDeallocate(char* self);  // 14020aea0
 extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140eb0f90
 extern "C" long long BSFixedString_length(char* const* self);  // 140eb1380
@@ -609,7 +609,7 @@ NiAVObject* TESObjectLIGH::Clone3D(TESObjectREFR* ref /* src: GUESS (medium) */)
         }
         this->GenDynamic((long long*)ref, (long long*)result, 0, 0, 0);
         BSTArrayBase_ClearAndDeallocate((char*)processMap);
-        sub_14020ade0((char*)cloneMap);
+        NiCloningProcess_TableType_NiObject_NiObject_dtor((char*)cloneMap);
     } else {
         result = 0;
     }

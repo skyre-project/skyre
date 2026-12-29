@@ -77,7 +77,7 @@ extern "C" void BSScript_Object_Dtor(Rec* r);  // 14148e1a0
 extern "C" void* BSScript_Object_GetHandle(BSScript__Object* self);  // 14148e250
 extern "C" unsigned BSScript_Object_IncRef(BSScript__Object* self);  // 14148eeb0
 extern "C" int BSScript_Object_DecRef(BSScript__Object* self);  // 14148ef60
-extern "C" unsigned* sub_141490780(unsigned* p);
+extern "C" unsigned* BSScript_Variable_AsObjectReference(unsigned* p);  // 141490780
 extern "C" void BSScript_Variable_CastToString(unsigned* a1, char* a2, unsigned a3, char a4, unsigned char a5);  // 1414915c0
 extern "C" void BSScript_Variable_Cleanup(Variant* v);  // 141491a00
 extern "C" void BSScript_ObjectTypeInfo_dtor(char* self);  // 141491e00
@@ -198,7 +198,7 @@ extern "C" void sub_1414a0170(Struct_14149e920* a1, Struct_1414a0170_a2* a2, BSS
         GetInfoFn fn = *(GetInfoFn*)(task->unk00)->unk08;
         if (fn(task, &unkInt, &ti, &fnName, &selfVar, &args)) {
             if (selfVar.GetType() == 1) {
-                BSScript__Object* obj = *(BSScript__Object**)sub_141490780((unsigned*)&selfVar);
+                BSScript__Object* obj = *(BSScript__Object**)BSScript_Variable_AsObjectReference((unsigned*)&selfVar);
                 ObjectPtr objGuard(obj);
                 FixedStr handleStr(0);
                 SkyrimScript__HandlePolicy* policy = (SkyrimScript__HandlePolicy*)BSScript_Object_pHandlePolicy;

@@ -71,7 +71,7 @@ extern "C" void GString_Clear(void*);  // 140cfe280
 extern "C" void GString_AppendString_fdd30(void*, const char*, long long);  // 140cfdd30
 extern "C" char* crt_strchr_a97e0(const char*, int);  // 1415a97e0
 extern "C" void GFxTextFormat_SetEnabled(void*, unsigned char);  // 140e00240
-extern "C" void sub_140e00740(void*, unsigned char);
+extern "C" void GFxTextFormat_SetItalic(void*, unsigned char);  // 140e00740
 namespace {
 static __forceinline bool Bit16(u16 v, int n) { return (u16)(v >> n) & 1; }
 static __forceinline const char* StrData(Struct_140dff030_StrData_s* s) { return (const char*)((s->unk00 & ~3ull) + 0xc); }
@@ -294,7 +294,7 @@ void GFxTextFormat::InitByDefaultValues() {
     if (!comma) f = withList;
     self->unk42 = f | 8;
     GFxTextFormat_SetEnabled(self, 0);
-    sub_140e00740(self, 0);
+    GFxTextFormat_SetItalic(self, 0);
     u16 g = self->unk42;  // src: GUESS (medium) (working copy of the flags word)
     self->unk40 &= 0xf3;
     g &= 0xfbfd;

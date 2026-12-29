@@ -41,7 +41,7 @@ struct TESBoundObject;
 struct TESForm;
 struct TESLeveledList;
 struct TESObjectREFR;
-extern "C" bool sub_1402286c0(InventoryEntryData*, unsigned char);
+extern "C" bool InventoryEntryData_HasExtra(InventoryEntryData*, unsigned char);  // 1402286c0
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void ExtraDataList_SetOutfitItemExtra(void*, BGSOutfit*);  // 1401627a0
 extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
@@ -99,7 +99,7 @@ extern "C" int sub_14023fa80(Struct_14023fa80_entries* entries /* src: GUESS (me
                 } else {
                     InventoryEntryData* obj = (InventoryEntryData*)InventoryChanges_GetInventoryItem((InventoryChanges*)request->data, (TESBoundObject*)entry, 0);  // src: GUESS (medium) existing matching helper
                     int want;  // src: GUESS (low) expected value from request
-                    if (!obj || !obj->extraLists || !sub_1402286c0(obj, 0x8e) ||
+                    if (!obj || !obj->extraLists || !InventoryEntryData_HasExtra(obj, 0x8e) ||
                         (want = ((Struct_14023fa80___vftable*)request->__vftable)->unk14, sub_140228760(obj) != (unsigned)want)) {
                         if (MemoryManager_Instance_uiinitFence != 2)
                             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);

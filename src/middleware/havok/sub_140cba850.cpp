@@ -61,7 +61,7 @@ extern "C" unsigned int hkClass_getObjectSize(char* a);  // 140ab1cb0
 extern "C" unsigned int hkClass_getDescribedVersion(char* a);  // 140ab2140
 extern "C" char* hkDataObject_getClass(char** a1, char* a2);  // 140c5ae00
 extern "C" void hkDataClass_dtor();  // 140c5b3e0
-extern "C" unsigned int sub_140c5b3f0(char* a);
+extern "C" unsigned int hkDataClass_isNull(char* a);  // 140c5b3f0
 extern "C" void hkDataClass_getName(char* a);  // 140c5b400
 extern "C" void sub_140c5b410(char* a);
 extern "C" unsigned int sub_140c66110(char* a1, void* a2);
@@ -76,7 +76,7 @@ extern "C" OutPair* sub_140cba850(void*** a1, OutPair* a2, char** a3, Struct_140
     uint8_t flags = 1;
     char* r1 = hkDataObject_getClass(a3, (char*)&v25);
     bool fail = true;
-    if (!sub_140c5b3f0(r1)) {
+    if (!hkDataClass_isNull(r1)) {
         flags = 3;
         char* r2 = hkDataObject_getClass(a3, (char*)&v24);
         auto fn400 = reinterpret_cast<void* (*)(char*)>(&hkDataClass_getName);

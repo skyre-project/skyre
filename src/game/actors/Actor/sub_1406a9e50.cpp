@@ -367,7 +367,7 @@ unsigned* TESObjectREFR_GetHandle_f60c0(char* ref, unsigned* out);
 bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle, char** out);
 char* BGSDefaultObjectManager_func();
 void* ActionInput_ctor(char* self, int a2, char* actor, char* action, char* target);
-char* sub_14023fea0(char* self);
+char* ActionOutput_ctor(char* self);
 unsigned char TESActionData_Process(char* action);
 unsigned char BSPhysicsHitHandler_Remove(char* a1, char* a2);
 bool AIProcess_GetRagdollPenetrationUtil(char* ai, char** out);
@@ -502,7 +502,7 @@ struct alignas(16) ActionData {
 
 inline void actionCtor(ActionData& a, char* actor, char* action, char* target) {
     ActionInput_ctor(a.b, 2, actor, action, target);
-    sub_14023fea0(a.b + 0x28);
+    ActionOutput_ctor(a.b + 0x28);
 }
 
 inline void actionDtor(ActionData& a) {

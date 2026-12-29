@@ -35,7 +35,7 @@ extern "C" void* DAT_1436939e0;
 extern "C" int DAT_1420cfc9c;
 extern "C" int DAT_1420cfc00;
 
-extern "C" long long sub_141560340(BSRenderPass* obj, unsigned int v, unsigned char f, unsigned int flags);
+extern "C" long long BSBatchRenderer_RenderPassImmediately(BSRenderPass* obj, unsigned int v, unsigned char f, unsigned int flags);  // 141560340
 
 extern "C" __int64 sub_1415614a0(Struct_1415614a0_list* list /* src: GUESS (medium) */, unsigned int flags /* src: GUESS (medium) */) {
     __int64 result = 0;  // src: GUESS (medium)
@@ -69,7 +69,7 @@ extern "C" __int64 sub_1415614a0(Struct_1415614a0_list* list /* src: GUESS (medi
                         flag = true;
                     else
                         flag = false;
-                    result = sub_141560340(node, nodeValue, flag, flags);
+                    result = BSBatchRenderer_RenderPassImmediately(node, nodeValue, flag, flags);
                 }
                 }
                 node = node->passGroupNext;

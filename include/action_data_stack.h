@@ -4,7 +4,7 @@ extern "C" void* vtbl_1418058f8[];     // TESActionData
 extern "C" void* vtbl_1418058c0[];     // BGSActionData
 extern "C" void ActionInput_ctor(void*, int, void*, void*, void*);  // 1401f3a20: ActionInput ctor
 extern "C" void ActionInput_dtor_f3900(void*);  // 1401f3900: ActionInput dtor
-extern "C" void sub_14023fea0(void*);                              // BSFixedString pair ctor
+extern "C" void ActionOutput_ctor(void*);  // 14023fea0: BSFixedString pair ctor
 extern "C" void BSFixedString_Release(void*);  // 140eb1100: BSFixedString dtor
 namespace {
 struct ActionInput {
@@ -16,7 +16,7 @@ struct ActionInput {
 struct StrPair {
   void* a;
   void* b;
-  __forceinline StrPair() { sub_14023fea0(this); }
+  __forceinline StrPair() { ActionOutput_ctor(this); }
 };
 struct ActionData : ActionInput {
   StrPair s;            // +0x28

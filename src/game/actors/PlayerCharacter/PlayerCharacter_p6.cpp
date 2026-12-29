@@ -399,7 +399,7 @@ extern "C" void TESObjectREFR_SetTargeted(TESForm*, bool);  // 1402e4920
 extern "C" void CreateRefHandle(unsigned*, TESObjectREFR*);  // 14017e640
 extern "C" ProcessLists* DAT_14219e570;
 extern "C" float DAT_14209fae8;
-extern "C" void sub_14018ff80(void*, void*);
+extern "C" void BSPointerHandleManagerInterface_GetSmartPointer_8ff80(void*, void*);  // 14018ff80
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long);
 extern "C" void BSCRC32_CRC_4Bytes(int*, unsigned);  // 140ce2570
 extern "C" volatile unsigned DAT_143244cf8;
@@ -546,7 +546,7 @@ extern "C" void ExtraDataList_RemoveTrespassPackage(void* a1);  // 14016ea60
 // 14016ea60
 struct PlayerControls;
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(void* handle, void* out);  // 14017ed00
-extern "C" bool sub_140285a30(Actor* self);
+extern "C" bool Actor_IsOnHorse(Actor* self);  // 140285a30
 extern "C" void* TESObjectREFR_GetTeleport(TESObjectREFR* a);  // 140301090
 extern "C" void* BGSStoryEventManager_func();  // 14036dc90
 extern "C" char* BGSJailEvent_ctor(void* a1, void* a2, int a3, TESForm* a4, BGSLocation* a5);  // 140530c20
@@ -685,7 +685,7 @@ Actor* PlayerCharacter::GetActorDoingPlayerCommand() {
     SKD_FN(14075adf0);
     char* volatile resolved = 0;  // src: GUESS (medium) (out-param filled by handle lookup)
     try {
-        sub_14018ff80(&this->actorDoingPlayerCommand, (void*)&resolved);
+        BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&this->actorDoingPlayerCommand, (void*)&resolved);
     } catch (...) { throw; }
     if (resolved) {
         // release the temporary reference taken by the lookup
@@ -883,7 +883,7 @@ void PlayerCharacter::GoToPrison_140759e50(TESFaction* faction, char removeStole
     AIProcess_SetArrested(this->currentProcess, nullptr);
     (*(unsigned char*)&this->playerFlags.escaping) &= ~0x40u;
 
-    if (sub_140285a30(this)) {
+    if (Actor_IsOnHorse(this)) {
         Actor_Dismount(this, 2);
         sub_14066fe00(this);
     }

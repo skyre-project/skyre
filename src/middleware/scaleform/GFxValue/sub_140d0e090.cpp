@@ -38,7 +38,7 @@ struct Struct_140d0e090_obj {
 static_assert(sizeof(Struct_140d0e090_obj) == 0x18, "Struct_140d0e090_obj layout");
 }
 extern "C" {
-double sub_140d0b210();  // returns NaN
+double GASNumberUtil_NaN();  // returns NaN
 void* GASValue_ToObjectInterface(void* v, void* env);  // object interface for the value (rcx/rdx passed through)
 char StringToNumber(void* out, const char* s);  // string -> double parse
 void GASValue_ResolveFunctionName(void* val, void* hold, void* env);
@@ -82,11 +82,11 @@ extern "C" double sub_140d0e090(Val* v, GASEnvironment* env) {
         double d;
         if (StringToNumber(&d, **(char***)&((Struct_140d0e090_v*)v)->unk08) != 0)
             return d;
-        return sub_140d0b210();
+        return GASNumberUtil_NaN();
     }
     if (t == 1) {
         if (env->StringContext_SWFVersion > 6)
-            return sub_140d0b210();
+            return GASNumberUtil_NaN();
         return 0.0;
     }
     if (t == 2) {
@@ -95,7 +95,7 @@ extern "C" double sub_140d0e090(Val* v, GASEnvironment* env) {
         return 0.0;
     }
     if (t == 7)
-        return sub_140d0b210();
+        return GASNumberUtil_NaN();
     if (t == 6) {
         if (*(long long*)&((Struct_140d0e090_v*)v)->unk08 == 0)
             return 0.0;
@@ -104,7 +104,7 @@ extern "C" double sub_140d0e090(Val* v, GASEnvironment* env) {
             return 0.0;
         if ((unsigned char)(env->StringContext_SWFVersion - 1) <= 5)
             return 0.0;
-        return sub_140d0b210();
+        return GASNumberUtil_NaN();
     }
 
     // object path
@@ -158,7 +158,7 @@ extern "C" double sub_140d0e090(Val* v, GASEnvironment* env) {
             if (run && (unsigned char)(ret.type - 1) <= 4)
                 result = sub_140d0e090(&ret, env);
             else
-                result = sub_140d0b210();
+                result = GASNumberUtil_NaN();
             if (!(hold.flags & 2) && hold.obj != 0) {
                 unsigned* rc = (unsigned*)((Struct_140d0e090_obj*)hold.obj)->unk10;
                 if ((*rc & 0x3ffffffu) != 0) {
@@ -178,11 +178,11 @@ extern "C" double sub_140d0e090(Val* v, GASEnvironment* env) {
             if (ret.type >= 5)
                 GASValue_DropRefs(&ret);
         } else {
-            result = sub_140d0b210();
+            result = GASNumberUtil_NaN();
         }
         env->FuncCallNestingLevel = env->FuncCallNestingLevel - 1;
     } else if (v->type == 7) {
-        result = sub_140d0b210();
+        result = GASNumberUtil_NaN();
     } else {
         const char* s = (const char*)(*(void* (**)(void*, void*))((char*)*iface + 8))(iface, env);
         if (s != 0)

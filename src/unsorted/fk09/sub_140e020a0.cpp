@@ -13,7 +13,7 @@
 extern "C" char* GRenderer_Cxform_ctor(char* a);  // 140d6dcf0
 extern "C" void GFxStream_PopulateBuffer1(char* a);  // 140d78530
 extern "C" bool GFxStream_PopulateBuffer(char* self, int need);  // 140d78540
-extern "C" __int64 sub_140d79300(Struct_140d271d0* a1, char* a2);
+extern "C" __int64 GFxStream_ReadRgba(Struct_140d271d0* a1, char* a2);  // 140d79300
 extern "C" char* GASFilterParams_Copy(char* a, char* b);  // 140dde680
 
 extern "C" const __m128 DAT_141810f20;
@@ -126,7 +126,7 @@ extern "C" uint64_t sub_140e020a0(Struct_140d271d0* a1, char* a2, u64 a3) {  // 
 
             switch (filterId) {
             case 0: {
-                sub_140d79300(a1, (char*)&desc.color1);
+                GFxStream_ReadRgba(a1, (char*)&desc.color1);
                 desc.blurX = (float)(unsigned int)ReadS32((char*)a1) * 0.000015258789f;
                 desc.blurY = (float)(unsigned int)ReadS32((char*)a1) * 0.000015258789f;
                 float ang = fmodf(((float)ReadS32((char*)a1) * 0.000015258789f * 1800.0f) / 3.1415927f, 3600.0f);
@@ -166,7 +166,7 @@ extern "C" uint64_t sub_140e020a0(Struct_140d271d0* a1, char* a2, u64 a3) {  // 
                 break;
             }
             case 2: {
-                sub_140d79300(a1, (char*)&desc.color1);
+                GFxStream_ReadRgba(a1, (char*)&desc.color1);
                 desc.blurX = (float)(unsigned int)ReadS32((char*)a1) * 0.000015258789f;
                 desc.blurY = (float)(unsigned int)ReadS32((char*)a1) * 0.000015258789f;
                 desc.strength = (float)(int)ReadU16((char*)a1) * 0.00390625f;
@@ -189,8 +189,8 @@ extern "C" uint64_t sub_140e020a0(Struct_140d271d0* a1, char* a2, u64 a3) {  // 
                 break;
             }
             case 3: {
-                sub_140d79300(a1, (char*)&desc.color1);
-                sub_140d79300(a1, (char*)&desc.color2);
+                GFxStream_ReadRgba(a1, (char*)&desc.color1);
+                GFxStream_ReadRgba(a1, (char*)&desc.color2);
                 desc.blurX = (float)(unsigned int)ReadS32((char*)a1) * 0.000015258789f;
                 desc.blurY = (float)(unsigned int)ReadS32((char*)a1) * 0.000015258789f;
                 float ang = fmodf(((float)ReadS32((char*)a1) * 0.000015258789f * 1800.0f) / 3.1415927f, 3600.0f);

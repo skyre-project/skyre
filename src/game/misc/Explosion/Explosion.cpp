@@ -999,7 +999,7 @@ struct ListNode_1407e86d0 {
 extern "C" unsigned long long TESObjectCELL_GetPortalGraph(char* a);  // 1402caec0
 extern "C" unsigned char TESObjectREFR_RemoveMasterParticleAddonNodes(NiNode* self);  // 1402e5f10
 extern "C" void BSPortalGraph_DetachAlwaysRenderChild(BSPortalGraph* self, char* p);  // 140fda4e0
-extern "C" char sub_14104ca70(void* obj, unsigned char b, unsigned char force);
+extern "C" char bhkWorld_RemoveObjects(void* obj, unsigned char b, unsigned char force);  // 14104ca70
 extern "C" ShadowSceneNode* DAT_1420d68b0;
 extern "C" unsigned int DAT_14369a278;
 namespace {
@@ -2408,7 +2408,7 @@ long long Explosion::Release3DRelatedData() {
             if (cellTarget)
                 BSPortalGraph_DetachAlwaysRenderChild(cellTarget, (char*)obj3D);
             if (cell->GetbhkWorld())
-                sub_14104ca70(obj3D, 1, 0);
+                bhkWorld_RemoveObjects(obj3D, 1, 0);
         }
         *tlsTag = 0x34;
         bhkSerializable* unkC0Obj = (bhkSerializable*)*(char**)&(*(uint64_t*)&this->phantom);  // src: GUESS (low)

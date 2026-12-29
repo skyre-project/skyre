@@ -258,12 +258,12 @@ extern "C" BSMusicManager* DAT_1431a57a0;
 extern "C" void* DAT_143204b30;
 extern "C" char DAT_141b58020[];
 extern "C" void sub_14173c080(void);
-extern "C" BGSDefaultObjectManager* BGSDefaultObjectManager_ctor(void* self);
-extern "C" int crt_atexit(void (*func)(void));
-extern "C" void crt_Init_thread_footer(void* guard);
-extern "C" void crt_Init_thread_header(void* guard);
-extern "C" bool sub_140cf97b0(void* self);
-extern "C" void GFxMovieView_Invoke(void* self, const char* name, void* def);
+extern "C" BGSDefaultObjectManager* BGSDefaultObjectManager_ctor(void* self);  // 14031b830
+extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
+extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
+extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
+extern "C" bool BSInputManager_QUsingGamepad(void* self);  // 140cf97b0
+extern "C" void GFxMovieView_Invoke(void* self, const char* name, void* def);  // 140d00200
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 namespace {
 struct TagScope {
@@ -341,7 +341,7 @@ IMenu* LevelUpMenu::Construct_14094af20() {
         focusFlags = 0;
         (*(void (**)(void*, void*))(*(char**)g_pBSMusicManager + 8))(g_pBSMusicManager, &focusArg);
         menu->menuFlags = 0x91;
-        if (sub_140cf97b0(g_Main_ctor_ptr)) {
+        if (BSInputManager_QUsingGamepad(g_Main_ctor_ptr)) {
             GFxMovieRoot* child = (GFxMovieRoot*)*(char**)&menu->uiMovie;  // src: GUESS (medium) (movie handle stored by LoadMovie)
             if (child)
                 GFxMovieView_Invoke(child, "Selection.captureFocus", str_Empty_19);

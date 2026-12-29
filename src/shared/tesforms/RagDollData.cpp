@@ -205,7 +205,7 @@ extern "C" void NiAVObject_Update(NiAVObject* node, void* arg);  // 140ee0930
 extern "C" void** BSAutoLock_BSSpinLock_ctor(void** guard, volatile unsigned long* lock);  // 140199fa0
 extern "C" unsigned long long AnimationSystemUtils_SyncFromTargetFunctor_call(unsigned char* param_1, long long* param_2);  // 1405492f0
 extern "C" unsigned long long RagdollSystemUtils_ResetRagdollFunctor_call(unsigned char* param_1, long long* param_2);  // 140556080
-extern "C" int sub_140555f30(char* flag, long long** pobj);
+extern "C" int RagdollSystemUtils_HasRagdollFunctor_call(char* flag, long long** pobj);  // 140555f30
 extern "C" void sub_14024c340(void* node, void* out);
 extern "C" void sub_14024c450(NiObject* obj, void* arg);
 extern "C" float DAT_14331c458[3];
@@ -729,7 +729,7 @@ bool RagDollData::UpdateReferenceFromData(TESObjectREFR* ref /* src: GUESS (high
 
             visitChildren((char*)ref, (VisitFn)AnimationSystemUtils_SyncFromTargetFunctor_call);
             visitChildren((char*)ref, (VisitFn)RagdollSystemUtils_ResetRagdollFunctor_call);
-            char flag3 = visitChildren((char*)ref, (VisitFn)sub_140555f30);  // src: GUESS (medium) (accumulated visitor flag)
+            char flag3 = visitChildren((char*)ref, (VisitFn)RagdollSystemUtils_HasRagdollFunctor_call);  // src: GUESS (medium) (accumulated visitor flag)
             if (flag3) {
                 char scratch[4];  // src: GUESS (low) (out buffer for sub_14024c340)
                 sub_14024c340(TESObjectREFR_Get3D2(ref), scratch);

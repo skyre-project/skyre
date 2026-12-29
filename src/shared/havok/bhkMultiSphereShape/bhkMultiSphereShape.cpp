@@ -204,7 +204,7 @@ struct Struct_1410b0660_shape {
 };
 static_assert(sizeof(Struct_1410b0660_shape) == 0x24, "Struct_1410b0660_shape layout");
 }
-extern "C" bhkRefObject* bhkRefObject_ctor(bhkRefObject* self);
+extern "C" bhkRefObject* bhkRefObject_ctor(bhkRefObject* self);  // 141082510
 extern "C" __declspec(thread) unsigned tls_tag_768;
 namespace {
 struct TagScope_1410b0660 {
@@ -244,8 +244,8 @@ struct ArrData {
     uint32_t cap;
 };
 }
-extern "C" unsigned long long sub_141082fb0(bhkRefObject* self /* src: GUESS (low) */, void* owner /* src: GUESS (low) */);
-extern "C" void hkArrayUtil_reserve(void* alloc, void* d, int count, int elemSize);
+extern "C" unsigned long long bhkShape_GetCinfo(bhkRefObject* self /* src: GUESS (low) */, void* owner /* src: GUESS (low) */);  // 141082fb0
+extern "C" void hkArrayUtil_reserve(void* alloc, void* d, int count, int elemSize);  // 140aa36f0
 // 140aa36f0
 namespace {
 struct TagScope_1410b0e40 {
@@ -524,7 +524,7 @@ void bhkMultiSphereShape::CopySphereArray(void* owner__p) {
     bhkRefObject* self = (bhkRefObject*)this;
     Struct_1410b0e40_owner* owner /* src: GUESS (low) */ = (Struct_1410b0e40_owner*)owner__p;
     TagScope_1410b0e40 scope(0x35);  // src: GUESS (low) (RAII tag for core1 allocations)
-    sub_141082fb0(self, owner);
+    bhkShape_GetCinfo(self, owner);
     Struct_1410b0e40_refObj* refObj = (Struct_1410b0e40_refObj*)self->referencedObject;  // src: GUESS (medium)
     int count = refObj ? refObj->unk20 : 0;  // src: GUESS (medium)
     ArrData* arr = (ArrData*)&owner->unk08;  // src: GUESS (medium)

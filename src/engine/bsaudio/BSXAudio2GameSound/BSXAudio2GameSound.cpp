@@ -241,7 +241,7 @@ struct Frame {
 extern "C" char byte_1420cc908;
 extern "C" char DAT_141a21218[];
 extern "C" unsigned long long BSGameSound_OpenResult(BSGameSound* self, unsigned char on);  // 140cd53d0
-extern "C" void* sub_140cdb420(void);
+extern "C" void* BSFixedString_QEmptyString(void);  // 140cdb420
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" unsigned char BSXAudio2DataSrc_DoQueuedSyncOpen(void* obj, void* out);  // 140cdb780
 extern "C" void DebugPrint_Stripped_c9850(int a, const char* b, ...);  // 1401c9850
@@ -580,7 +580,7 @@ unsigned long long BSXAudio2GameSound::SyncOpen_140cd9220() {
         if ((dataSrc->flags & 0x2000000u) != 0)
             this->soundType |= 0x80u;
     } else if (byte_1420cc908) {
-        Struct_140cd9220_q* q = (Struct_140cd9220_q*)sub_140cdb420();  // src: GUESS (low) (static string lookup for the log message)
+        Struct_140cd9220_q* q = (Struct_140cd9220_q*)BSFixedString_QEmptyString();  // src: GUESS (low) (static string lookup for the log message)
         DebugPrint_Stripped_c9850(0x14, str_UnableToOpenAudioFileS, q->unk00);
     }
     return BSGameSound_OpenResult(this, playFlag);
@@ -615,7 +615,7 @@ unsigned int BSXAudio2GameSound::StartAsyncOpen_140cd9380() {
         linked = 1;
     } else {
         if ((byte_1420cc908)) {
-            u64* payload = (u64*)((void* (*)(void* self))sub_140cdb420)(this);  // src: GUESS (low) (debug log payload pointer)
+            u64* payload = (u64*)((void* (*)(void* self))BSFixedString_QEmptyString)(this);  // src: GUESS (low) (debug log payload pointer)
             ((void (*)(unsigned int, const char* fmt, unsigned long long v))DebugPrint_Stripped_c9850)(0x14, str_UnableToTriggerAsyncReadS, *payload);
         }
         BSGameSound_OpenResult(this, 0);
@@ -654,7 +654,7 @@ unsigned long long BSXAudio2GameSound::FinishAsyncOpen_140cd9510() {
             this->soundType |= 0x80u;
     } else if (bShowMissingAudioWarnings_MESSAGES) {
         // error report: fetch the name slot for the failure message
-        Struct_140cd9220_q* nameSlot = (Struct_140cd9220_q*)((void** (*)(void* self))sub_140cdb420)(this);  // src: GUESS (low) error-report helper result
+        Struct_140cd9220_q* nameSlot = (Struct_140cd9220_q*)((void** (*)(void* self))BSFixedString_QEmptyString)(this);  // src: GUESS (low) error-report helper result
         ((long long (*)(unsigned int, const char*, unsigned long long))DebugPrint_Stripped_c9850)(0x14, str_UnableToOpenAudioFileS, (unsigned long long)nameSlot->unk00);
     }
     return BSGameSound_OpenResult(this, on);
@@ -699,12 +699,12 @@ unsigned long long BSXAudio2GameSound::HandleExternalOpen_140cd95f0() {
             }
         }
         if ((bShowMissingAudioWarnings_MESSAGES) && !loaded && openResult != 6) {
-            logObj = (char*)((void* (*)(char* self))sub_140cdb420)((char*)this);
+            logObj = (char*)((void* (*)(char* self))BSFixedString_QEmptyString)((char*)this);
             logFmt = str_UnableToOpenAudioFileS;
             goto LABEL_20;
         }
     } else if ((bShowMissingAudioWarnings_MESSAGES)) {
-        logObj = (char*)((void* (*)(char* self))sub_140cdb420)((char*)this);
+        logObj = (char*)((void* (*)(char* self))BSFixedString_QEmptyString)((char*)this);
         logFmt = str_UnableToOpenAudioFileSBecause;
     LABEL_20:
         ((void (*)(int ecx, const char* fmt, void* r8))DebugPrint_Stripped_c9850)(0x14, logFmt, *(void**)logObj);
@@ -1129,7 +1129,7 @@ void BSXAudio2GameSound::PlayImpl() {
         // Log once when the emitter/output path is active and the flag bit 0x14 is not yet set.
         if ((this->Is2DRadiusSound() || this->Is3DSound()) &&
             !test_bit(this->flags, 0x14)) {
-            Struct_140cd9220_q* slot = (Struct_140cd9220_q*)((void* (*)(void* self))sub_140cdb420)(this);  // src: GUESS (low)
+            Struct_140cd9220_q* slot = (Struct_140cd9220_q*)((void* (*)(void* self))BSFixedString_QEmptyString)(this);  // src: GUESS (low)
             ((void (*)(unsigned int a1, const char* a2, ...))DebugPrint_Stripped_c9850)(0x14, str_SoundOutputSetToAttenuateOverDistanceButNo, slot->unk00);
         }
         if (this->buffersQueued == 0)

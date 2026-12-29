@@ -31,7 +31,7 @@ extern "C" char DAT_1418d5930[];
 extern "C" char DAT_1418d5730[];
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 extern "C" long long BSTArray_dtor_9fd40(void*);  // 14049fd40
-extern "C" void sub_14044b580(void*);
+extern "C" void BGSPackageDataList_dtor(void*);  // 14044b580
 extern "C" char* BSTArrayBase_ctor(void* a);  // 140ce0970
 extern "C" char* BSTArrayHeapAllocator_ctor(void* a);  // 140ce0cb0
 struct MemoryManager;
@@ -67,11 +67,11 @@ extern "C" char DAT_1431e91b0[];
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 extern "C" long long sub_1404508f0(void* g);
-extern "C" void PackageLocation_SetLocType(PackageLocation* p, int v);
-extern "C" long long BGSPackageDataList_Add(char* self, void* p, unsigned char mode);
-extern "C" void BGSPackageDataList_DeleteData(void* self);
-extern "C" PackageLocation* PackageLocation_ctor_a3370(void* a);
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
+extern "C" void PackageLocation_SetLocType(PackageLocation* p, int v);  // 1404a3490
+extern "C" long long BGSPackageDataList_Add(char* self, void* p, unsigned char mode);  // 14044bf20
+extern "C" void BGSPackageDataList_DeleteData(void* self);  // 14044c300
+extern "C" PackageLocation* PackageLocation_ctor_a3370(void* a);  // 1404a3370
+extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 
 // sub_14049ee70  name: TESCustomPackageData::~TESCustomPackageData  // src: LE_MAP (??1TESCustomPackageData@@UAE@XZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 void* TESCustomPackageData::Destruct() {
@@ -89,7 +89,7 @@ void* TESCustomPackageData::Destruct() {
         BSTArray_dtor_9fd40((void*)&nameMapRefCount->unk08);
         operator_delete_sized((void*)nameMapRefCount, 0x20);
     }
-    sub_14044b580(&this->data);
+    BGSPackageDataList_dtor(&this->data);
     (*(void**)this) = TESPackageData_vftable;
     return TESPackageData_vftable;
 }

@@ -307,7 +307,7 @@ struct Struct_1408b89a0_ptr_tls6a0 {
 };
 static_assert(sizeof(Struct_1408b89a0_ptr_tls6a0) == 0x160, "Struct_1408b89a0_ptr_tls6a0 layout");
 }
-extern "C" float sub_1408669a0(TESObjectREFR* p1, Actor* p2);
+extern "C" float CombatUtilities_GetAttackerTargetExtents(TESObjectREFR* p1, Actor* p2);  // 1408669a0
 extern "C" float CombatUtilities_CalculateDistanceSquared_6a730(const TESObjectREFR* a, const TESObjectREFR* b);  // 14086a730
 // 14086a730
 namespace {
@@ -1192,7 +1192,7 @@ bool CombatBehaviorContextMelee::CheckAttackRange() {
         g2.ptr = p2;
     }
 
-    float r = sub_1408669a0(p1, (Actor*)p2);  // src: GUESS (medium)
+    float r = CombatUtilities_GetAttackerTargetExtents(p1, (Actor*)p2);  // src: GUESS (medium)
     float d2 = CombatUtilities_CalculateDistanceSquared_6a730((const TESObjectREFR*)p1, (const TESObjectREFR*)p2);  // src: GUESS (medium)
     float sum = r + *radius;  // src: GUESS (medium)
     return (sum * sum) >= d2;

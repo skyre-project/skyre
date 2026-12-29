@@ -106,7 +106,7 @@ extern "C" float DAT_1420a0280;
 extern "C" unsigned* PackageTarget_GetRef(char* h, unsigned* out, void** ctx);  // 1404a5a30
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(unsigned* handle, char** out);  // 14017ed00
 extern "C" float TESObjectREFR_GetRadius(char* self);  // 1402ffd70
-extern "C" __int64 sub_140448940(void** p, float f);
+extern "C" __int64 BGSAIWorldLocationRefRadius_Allocate(void** p, float f);  // 140448940
 namespace {
 struct TlsTagGuard {
     char* base;
@@ -175,7 +175,7 @@ struct RefGuard_140453db0 {
 extern "C" void PackageTarget_dtor(void* self);  // 1404a5a20
 extern "C" void ByteSwapWordPair(void* p);  // 1404a5800
 extern "C" void sub_1404a57e0(void* p);
-extern "C" void* sub_1404a5930(void* a, void* b);
+extern "C" void* PackageTarget_ctor_a5930(void* a, void* b);  // 1404a5930
 extern "C" void* TESPackage_CopyPackageTarget(void* a, void* b);  // 1404a5840
 namespace {
 struct B12 {
@@ -198,17 +198,17 @@ struct Struct_140454090_node {
 static_assert(sizeof(Struct_140454090_node) == 0x18, "Struct_140454090_node layout");
 }
 extern "C" char* BGSPackageDataList_ctor(char* a);  // 14044b560
-extern "C" __int64 sub_14044b580(char* a);
+extern "C" __int64 BGSPackageDataList_dtor(char* a);  // 14044b580
 extern "C" void BGSPackageDataList_DeleteData(char* self);  // 14044c300
 extern "C" void BGSPackageDataList_Add(char* self, char* p, unsigned char b);  // 14044bf20
-extern "C" Struct_1404524f0* sub_140450ac0();
+extern "C" Struct_1404524f0* BSTSingletonImplicit_QInstance_50ac0();  // 140450ac0
 extern "C" void BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
 extern "C" unsigned long long DAT_1431e91d8;
 namespace {
 struct Scope {
     char d[0x20];
     Scope() { BGSPackageDataList_ctor(d); }
-    ~Scope() { sub_14044b580(d); }
+    ~Scope() { BGSPackageDataList_dtor(d); }
 };
 }
 
@@ -248,7 +248,7 @@ __int64 BGSPackageDataRef::AllocateLocation(Struct_1404539e0* refs /* src: GUESS
         }
     }
     Opaque_1404539e0_dataPtr* dataPtr = (Opaque_1404539e0_dataPtr*)(chosen ? (void**)&target : (void**)&ref0);  // src: GUESS (low)
-    __int64 result = sub_140448940((void**)dataPtr, value);
+    __int64 result = BGSAIWorldLocationRefRadius_Allocate((void**)dataPtr, value);
 
     if (target) {
         char* o = (char*)&static_cast<BSHandleRefObject&>(*target);
@@ -394,7 +394,7 @@ long long BGSPackageDataRef::InternalLoad(TESFile* tesFile /* src: GUESS (medium
         if (*((char*)&tesFile->isBigEndian))
             ByteSwapWordPair(&ptdaChunk);
         tesFile->NextChunk();
-        recordData = (Struct_140453f60_recordData*)sub_1404a5930(resultBuf, &ptdaChunk);
+        recordData = (Struct_140453f60_recordData*)PackageTarget_ctor_a5930(resultBuf, &ptdaChunk);
     } else {
         if (subRecordType != 0x54445450)
             return subRecordType;  // src: GUESS (low)
@@ -436,7 +436,7 @@ void BGSPackageDataRef::AddTagEntry() {
     unsigned long long getterResult = 0;  // src: GUESS (medium) value returned by the virtual getter
     u64 adjusted = 0;  // src: GUESS (low) getter result minus header size
     Struct_140454090_node* node = 0;  // src: GUESS (medium) current hash-table node
-    Struct_1404524f0* manager = sub_140450ac0();  // src: GUESS (low) global manager singleton
+    Struct_1404524f0* manager = BSTSingletonImplicit_QInstance_50ac0();  // src: GUESS (low) global manager singleton
     unsigned hash;  // src: GUESS (medium) low 32 bits of the CRC of the key
     BSCRC32_CRC_8Bytes(&hash, kPackageDataRef2TypeName);
     char* buckets = (char*)manager->unk1820;  // src: GUESS (medium) bucket array

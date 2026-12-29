@@ -178,7 +178,7 @@ struct RefHold {
     }
 };
 }
-extern "C" bool sub_14018ff80(unsigned* handle, char** out);
+extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_8ff80(unsigned* handle, char** out);  // 14018ff80
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_d03f0(unsigned* h, char** out);  // 1405d03f0
 extern "C" void BGSSaveGameBuffer_SaveVariableSizedValue(BGSSaveGameBuffer* buf, unsigned v);  // 140639cd0
 namespace {
@@ -353,7 +353,7 @@ struct NiPoint3 {
 struct IAllocatorFunctor_14064c130;
 extern "C" char DAT_1417e16e8[];
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
-extern "C" void sub_14064ced0(void* a, void* b);
+extern "C" void BSTEventSource_BeamProjectileImpactEvent_UnregisterSink(void* a, void* b);  // 14064ced0
 extern "C" char DAT_14190e2c8[];
 extern "C" char DAT_14190e7f8[];
 extern "C" char DAT_14190e810[];
@@ -593,7 +593,7 @@ long long ChainExplosion::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer /* name s
         do {
             unsigned entryHandle = *(unsigned*)((char*)*targetArray + offset);  // src: GUESS (medium)
             char* entryPtr = 0;  // src: GUESS (medium)
-            sub_14018ff80(&entryHandle, &entryPtr);
+            BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&entryHandle, &entryPtr);
             char* entryRef = entryPtr;  // src: GUESS (medium)
             apSaveGameBuffer->WriteTag3((unsigned long long)entryRef);
             {
@@ -796,7 +796,7 @@ ChainExplosion* ChainExplosion::DeletingDtor(unsigned int deleteFlag /* src: GUE
         HandleRef g;
         g.p = refPtr;
         if (g.p)
-            sub_14064ced0(g.p + 0x1e8, &static_cast<BSTEventSinkT<BeamProjectileImpactEvent>&>(*this));
+            BSTEventSource_BeamProjectileImpactEvent_UnregisterSink(g.p + 0x1e8, &static_cast<BSTEventSinkT<BeamProjectileImpactEvent>&>(*this));
     }
     // 0x160 is the data pointer of the pastTargets BSTArray (0x158..0x168).
     if (this->pastTargets.data) {

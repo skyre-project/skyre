@@ -20,8 +20,8 @@ struct Struct_140462f70_owner {
 };
 static_assert(sizeof(Struct_140462f70_owner) == 0x10, "Struct_140462f70_owner layout");
 }
-extern "C" bool sub_14018ff80(void* handle, void* out);
-extern "C" BGSAIWorldLocationRefRadius* sub_140448940(void* a1, float a2);
+extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_8ff80(void* handle, void* out);  // 14018ff80
+extern "C" BGSAIWorldLocationRefRadius* BGSAIWorldLocationRefRadius_Allocate(void* a1, float a2);  // 140448940
 extern "C" float DAT_141820e34;
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 namespace {
@@ -71,12 +71,12 @@ void BGSProcedureDialogueActivateExecState::Init(unsigned* handle /* src: GUESS 
     this->waitLocation = nullptr;
 
     HandlePtr resolved;  // src: GUESS (medium)
-    sub_14018ff80(handle, &resolved.p);
+    BSPointerHandleManagerInterface_GetSmartPointer_8ff80(handle, &resolved.p);
     if (resolved.p) {
         TagScope tag(0x73);
         {
             HandlePtr objRef(resolved.p);  // src: GUESS (medium)
-            this->waitLocation = (IAIWorldLocation*)sub_140448940(&objRef.p, kFloat_128);
+            this->waitLocation = (IAIWorldLocation*)BGSAIWorldLocationRefRadius_Allocate(&objRef.p, kFloat_128);
         }
     }
 }

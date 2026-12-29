@@ -18,7 +18,7 @@ extern "C" void* DAT_1431dfb70;
 extern "C" unsigned int DAT_14369a278;
 extern "C" char DAT_141838ea8[];
 
-extern "C" int sub_14068be50(TESObjectREFR* p1);
+extern "C" int TESObjectREFR_GetGoldAmount(TESObjectREFR* p1);  // 14068be50
 extern "C" TESFaction* Actor_GetCrimeTrackingFaction(Actor* actor /* src: GUESS (medium) */);  // 14067ea40
 extern "C" void ConsoleLog_PrintLine(void* a, void* b, ...);  // 14090f1b0
 
@@ -29,7 +29,7 @@ extern "C" char sub_14033cae0(TESObjectREFR* self /* src: GUESS (high) */, TESFa
         if ((self->formType) == 0x3e)
             validFaction = (TESFaction*)self;
         if (validFaction) {
-            unsigned int threshold = sub_14068be50(g_pPlayer);  // src: GUESS (medium)
+            unsigned int threshold = TESObjectREFR_GetGoldAmount(g_pPlayer);  // src: GUESS (medium)
             if (!ownerRef)
                 ownerRef = Actor_GetCrimeTrackingFaction((Actor*)validFaction);  // src: GUESS (low)
             if (threshold >= (unsigned)g_pPlayer->GetCrimeGoldValue(ownerRef))

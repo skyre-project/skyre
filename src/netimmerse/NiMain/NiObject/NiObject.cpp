@@ -444,7 +444,7 @@ extern "C" void BGSWaterAudio_RegisterWaterAudioEmitter(void* mgr, void* obj, vo
 extern "C" void TESWaterSystem_AddWater(void* mgr, BSGeometry* obj, void* a, int b, void* c, unsigned char d, unsigned char e);  // 14052afb0
 extern "C" unsigned long long DoAddWater_call(BSFadeNode*, void** p2);  // 14052e640
 extern "C" void BGSWaterAudio_UnRegisterWaterAudioEmitter(void* mgr, void* obj);  // 140523d60
-extern "C" unsigned int sub_14052e790(BSFadeNode*, void* p2);
+extern "C" unsigned int BSVisit_TraverseScenegraphAVObjects_DoRemoveWater(BSFadeNode*, void* p2);  // 14052e790
 extern "C" long long NiAVObject_ReleaseCollisionObject(char* a1, NiAVObject* a2);  // 1406bbab0
 extern "C" unsigned int BSVisit_TraverseScenegraphObjects_b8b20(NiNode*, void* a2);  // 1406b8b20
 extern "C" void ScatterMapU8_Set(void* map, void* pkey, void* pflag, void* pout);  // 140edcdd0
@@ -1189,7 +1189,7 @@ unsigned int NiObject::UnregisterRecursive(void* p2) {
         do {
             if (ret == 1) return ret;
             BSFadeNode* child = (BSFadeNode*)*(void**)((char*)node->unk118 + off);
-            ret = sub_14052e790(child, p2);
+            ret = BSVisit_TraverseScenegraphAVObjects_DoRemoveWater(child, p2);
             off += 8;
             ++i;
         } while (i < n);

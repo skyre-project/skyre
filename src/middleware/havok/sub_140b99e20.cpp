@@ -56,7 +56,7 @@ extern "C" __declspec(align(16)) char DAT_141864da0[];  // sign mask
 extern "C" float bhkRigidBody_GetInverseMass(void* self);  // 140b4f4b0: hkpMotion::getMass
 extern "C" void hkMatrix3_setCrossSkewSymmetric(__m128* out3, const __m128* v);  // 140aaab20: hkMatrix3::setCrossSkewSymmetric
 extern "C" void hkVector4_setTransformedPos_a71c0(void* out, void* a, void* b);  // 140aa71c0: hkVector4::setTransformedPos
-extern "C" void* sub_140b4d460(void* p);  // stored motion (deactivated bodies)
+extern "C" void* hkpRigidBody_getStoredDynamicMotion(void* p);  // 140b4d460: stored motion (deactivated bodies)
 extern "C" void hkMatrix3_sub(void* self, void* m);  // 140aab170: hkMatrix3::sub
 extern "C" void hkMatrix3_TransformVector(void* out, void* p, void* q);  // 140aa7140: hkVector4::setMul3(matrix, v)
 extern "C" void hkMatrix3_setMul(void* out, void* a, void* b);  // 140aaae50: hkMatrix3::setMul
@@ -80,8 +80,8 @@ extern "C" void sub_140b99e20(hkpMouseSpringAction* self, hkStepInfo* stepInfo) 
     __m128 ptDif = _mm_sub_ps(pRb, (*(__m128*)&self->mousePositionInWorld.x));
 
     Struct_140b99e20_motion* motion;
-    if (sub_140b4d460(body))
-        motion = (Struct_140b99e20_motion*)sub_140b4d460(body);
+    if (hkpRigidBody_getStoredDynamicMotion(body))
+        motion = (Struct_140b99e20_motion*)hkpRigidBody_getStoredDynamicMotion(body);
     else
         motion = (Struct_140b99e20_motion*)&body->motion;
     float invMass = motion->unkDC;

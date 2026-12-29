@@ -9,7 +9,7 @@ extern "C" char vtbl_14196f5d8[];
 extern "C" char vtbl_14196f398[];
 extern "C" void GFxValue_ctor_75550(void*);  // 140575550
 extern "C" void GFxValue_Release(void*);  // 140575960
-extern "C" bool sub_140cf97b0(char* self);
+extern "C" bool BSInputManager_QUsingGamepad(char* self);  // 140cf97b0
 extern "C" void GFxValue_ObjectInterface_ObjectAddRef(void* a, void* tag, int* obj);  // 140cf6830
 extern "C" long long GFxValue_ObjectInterface_ObjectRelease(void* a, void* tag, int* obj);  // 140cf6890
 extern "C" void sub_14117ba40(void* a, void* b);
@@ -46,7 +46,7 @@ extern "C" long long sub_14117b8c0(unsigned long long* a1) {
     o.v5 = 0;
     o.v6 = 0;
     (*(void (**)(void*, void*))(*(char**)a1 + 0x70))(a1, &o);
-    bool ok = sub_140cf97b0((char*)g_Main_ctor_ptr);
+    bool ok = BSInputManager_QUsingGamepad((char*)g_Main_ctor_ptr);
     Guard g;
     g.self = a1;
     g.out = &o;

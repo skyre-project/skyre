@@ -50,14 +50,14 @@ struct Struct_141599310_self {
 };
 static_assert(sizeof(Struct_141599310_self) == 0x120, "Struct_141599310_self layout");
 }
-extern "C" BSSysInfoSystemUtility* sub_14159dfc0(int a);
-extern "C" void BSSysInfoSystemUtility_Destroy(BSSysInfoSystemUtility* a);
+extern "C" BSSysInfoSystemUtility* BSSysInfoSystemUtility_QInstance(int a);  // 14159dfc0
+extern "C" void BSSysInfoSystemUtility_Destroy(BSSysInfoSystemUtility* a);  // 14159e080
 extern "C" BSDiscBootSystemUtility* sub_14159efb0(void);
 extern "C" void* sub_14159db80(void);
-extern "C" BSGameDataSystemUtility* sub_1415999d0(void);
+extern "C" BSGameDataSystemUtility* BSGameDataSystemUtility_QInstance(void);  // 1415999d0
 extern "C" void sub_141599b80(BSGameDataSystemUtility* a);
 extern "C" BSCacheDriveSystemUtility* sub_14159edf0(void);
-extern "C" void BSCacheDriveSystemUtility_Destroy(BSCacheDriveSystemUtility* a);
+extern "C" void BSCacheDriveSystemUtility_Destroy(BSCacheDriveSystemUtility* a);  // 14159ef00
 struct BSCacheDriveSystemUtility_141599110;
 struct BSGameDataSystemUtility;
 namespace {
@@ -80,8 +80,8 @@ static_assert(sizeof(Struct_141599110_self) == 0x120, "Struct_141599110_self lay
 }
 extern "C" __declspec(dllimport) int strncpy_s(char*, unsigned long long, const char*, unsigned long long);
 extern "C" unsigned int DAT_14369a278;
-extern "C" void BSSysInfoSystemUtility_Initialize(BSSysInfoSystemUtility* a);
-extern "C" void BSCacheDriveSystemUtility_Initialize(BSCacheDriveSystemUtility_141599110*, unsigned char);
+extern "C" void BSSysInfoSystemUtility_Initialize(BSSysInfoSystemUtility* a);  // 14159e070
+extern "C" void BSCacheDriveSystemUtility_Initialize(BSCacheDriveSystemUtility_141599110*, unsigned char);  // 14159eea0
 // 14159eea0
 namespace {
 struct TagScope_141599110 {
@@ -120,9 +120,9 @@ struct Struct_141599770_base {
 };
 static_assert(sizeof(Struct_141599770_base) == 0x48, "Struct_141599770_base layout");
 }
-extern "C" void BSTArrayBase_dtor_e0ca0(void* self);
-extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);
-extern "C" void BSTArrayHeapAllocator_dtor(void* self);
+extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
+extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0
+extern "C" void BSTArrayHeapAllocator_dtor(void* self);  // 140ce0f30
 
 // sub_141599550  name: BSSystemUtility::Destroy  // src: LE_MAP (?Destroy@BSSystemUtility@@QAEXXZ, best candidate within its source file (tools: small pool), confidence: medium: score 8.4, 3.2 above the next one)
 // sub_141599550 -- BSSystemUtility ctor: 3 array members (+8,+0x20,+0x38), vtbl, zero fields, memset 0x80 at +0x60
@@ -170,7 +170,7 @@ BSSystemUtility* BSSystemUtility::DeletingDtor(unsigned int flags /* src: GUESS 
 long long BSSystemUtility::Destroy_141599310() {
     SKD_FN(141599310);
     Struct_141599310_self* self /* src: GUESS (medium) */ = (Struct_141599310_self*)this;
-    BSSysInfoSystemUtility* ctx = sub_14159dfc0((int)self);  // src: GUESS (low)
+    BSSysInfoSystemUtility* ctx = BSSysInfoSystemUtility_QInstance((int)self);  // src: GUESS (low)
     BSSysInfoSystemUtility_Destroy(ctx);
     BSDiscBootSystemUtility* step3 = sub_14159efb0();  // src: GUESS (low)
     step3->Destroy();
@@ -178,7 +178,7 @@ long long BSSystemUtility::Destroy_141599310() {
     utility->Unk_04();
     void* step6 = sub_14159db80();  // src: GUESS (low)
     (*(void (**)(void*))(*(char**)step6 + 0x10))(step6);
-    BSGameDataSystemUtility* step8 = sub_1415999d0();  // src: GUESS (low)
+    BSGameDataSystemUtility* step8 = BSGameDataSystemUtility_QInstance();  // src: GUESS (low)
     sub_141599b80(step8);
     BSCacheDriveSystemUtility* step9 = sub_14159edf0();  // src: GUESS (low)
     BSCacheDriveSystemUtility_Destroy(step9);
@@ -201,14 +201,14 @@ __int64 BSSystemUtility::Initialize(const char* name /* src: GUESS (medium) */, 
     TagScope_141599110 tag((unsigned int*)((char*)((char**)__readgsqword(0x58))[g_tls_index] + 0x768));
     Struct_141599110_self* self = (Struct_141599110_self*)objectAddr;
     void* obj;
-    BSSysInfoSystemUtility_Destroy(sub_14159dfc0(0x768));
+    BSSysInfoSystemUtility_Destroy(BSSysInfoSystemUtility_QInstance(0x768));
     obj = sub_14159efb0();
     ((BSDiscBootSystemUtility*)obj)->Destroy();  // class: GUESS (confidence: medium) (read, not recorded)
     obj = BSWin32SaveDataSystemUtility::GetSingleton();
     ((BSSaveDataSystemUtility*)obj)->Unk_04();  // class: GUESS (confidence: medium) (read, not recorded)
     obj = sub_14159db80();
     ((BSSystemUtilitiesStrings*)obj)->Destroy();  // class: GUESS (confidence: medium) (read, not recorded)
-    sub_141599b80(sub_1415999d0());
+    sub_141599b80(BSGameDataSystemUtility_QInstance());
     ((void (*)(BSCacheDriveSystemUtility_141599110* a))BSCacheDriveSystemUtility_Destroy)(((BSCacheDriveSystemUtility_141599110 * (*)()) sub_14159edf0)());
     ((void* (*)(void*, int, unsigned long long))crt_memset)(&self->unk60, 0, 0x80);
     self->unk11C = 0;
@@ -230,8 +230,8 @@ __int64 BSSystemUtility::Initialize(const char* name /* src: GUESS (medium) */, 
     }
     self->unkE0 = ctx7;
     self->unkE8 = ctx8;
-    BSSysInfoSystemUtility_Initialize((BSSysInfoSystemUtility*)((void* (*)(void))sub_14159dfc0)());
-    sub_1415999d0()->PreReleaseAndRelease();
+    BSSysInfoSystemUtility_Initialize((BSSysInfoSystemUtility*)((void* (*)(void))BSSysInfoSystemUtility_QInstance)());
+    BSGameDataSystemUtility_QInstance()->PreReleaseAndRelease();
     obj = sub_14159efb0();
     ((void (*)(void*, long long, unsigned int, unsigned int))(*(const BSDiscBootSystemUtility_vtbl**)obj)->Initialize)(obj, extra3, flags, mode);  // class: GUESS (confidence: medium) (read, not recorded)
     obj = BSWin32SaveDataSystemUtility::GetSingleton();

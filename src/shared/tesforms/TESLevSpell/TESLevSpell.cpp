@@ -61,9 +61,9 @@ extern "C" void TESObject_dtor_76980(void** a);  // 140276980
 extern "C" char* ContainerItemExtra_ctor(char* a);  // 140155d10
 extern "C" bool ContainerItemExtra_Load(char* a1, TESFile* a2);  // 140155d30
 extern "C" void TESForm_LoadForm(char* a, char* b);  // 1401e6900
-extern "C" __int64 sub_1401e8790(char* a1);
+extern "C" __int64 LEVELED_OBJECT_dtor(char* a1);  // 1401e8790
 extern "C" void TESLeveledList_SetChanceNone(char* a, unsigned char b);  // 1401e88a0
-extern "C" char* sub_1401e8a60(char* a1, unsigned short a2, unsigned short a3, long long a4, long long a5);
+extern "C" char* TESLeveledList_AddLeveledObject(char* a1, unsigned short a2, unsigned short a3, long long a4, long long a5);  // 1401e8a60
 extern "C" void LEVELED_OBJECT_ctor(char* a1);  // 1401ea700
 extern "C" unsigned long long* MemoryManager_AutoScrapBuffer_ctor(unsigned long long* out, unsigned long long size, unsigned long long align);  // 140cddf40
 extern "C" void MemoryManager_AutoScrapBuffer_dtor(unsigned long long* pp);  // 140cddfd0
@@ -98,7 +98,7 @@ struct ScrapBuf {
 struct LeveledObj {
     char pad[0x18];
     LeveledObj() { LEVELED_OBJECT_ctor((char*)this); }
-    ~LeveledObj() { sub_1401e8790((char*)this); }
+    ~LeveledObj() { LEVELED_OBJECT_dtor((char*)this); }
     static void* operator new[](size_t sz) {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
@@ -249,7 +249,7 @@ bool TESLevSpell::Load(TESFile* mod) {
                     data.formid = _byteswap_ulong(data.formid);
                     data.count = _rotr16(data.count, 8);
                 }
-                TESLevSpell_Load_plastload = ::sub_1401e8a60((char*)&static_cast<TESLeveledList&>(*this), data.level, data.count, data.formid, 0);
+                TESLevSpell_Load_plastload = ::TESLeveledList_AddLeveledObject((char*)&static_cast<TESLeveledList&>(*this), data.level, data.count, data.formid, 0);
                 break;
             }
             case 0x44454F43:  // 'COED'

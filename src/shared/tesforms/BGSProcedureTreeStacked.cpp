@@ -73,7 +73,7 @@ extern "C" void BGSProcessContext_SetNodeFailed(void* a);  // 140496600
 extern "C" char* ConditionCheckParams_ctor(void* a);  // 1404a6630
 extern "C" void ConditionCheckParams_InitFromForm(ConditionEvalContext* self, const TESForm* form);  // 1404a6710
 extern "C" bool TESCondition_IsTrue_a6e70(TESCondition* a1, ConditionEvalContext* a2);  // 1404a6e70
-extern "C" PackageProcedureNodeState* sub_1407220d0(AIProcess* a1);
+extern "C" PackageProcedureNodeState* AIProcess_GetActorPackage(AIProcess* a1);  // 1407220d0
 namespace {
 struct CondParam {
     u64 f0;
@@ -111,7 +111,7 @@ void BGSProcedureTreeStacked::Process(uint64_t** arContext /* name src: FO4_PDB 
     Struct_14048b6a0_state* state = (Struct_14048b6a0_state*)arContext[1];  // src: GUESS (low)
     BGSProcedureTreeProcedure* item = nullptr;  // src: GUESS (medium)
 
-    PackageProcedureNodeState* targetObj = sub_1407220d0((AIProcess*)((Struct_14048b6a0_arContext*)(**arContext))->unkF8);  // src: GUESS (low)
+    PackageProcedureNodeState* targetObj = AIProcess_GetActorPackage((AIProcess*)((Struct_14048b6a0_arContext*)(**arContext))->unkF8);  // src: GUESS (low)
     u64 targetVal = targetObj ? (u64)targetObj->package : 0;  // src: GUESS (low)
 
     if ((u64)state->unk08 != 0 && ((Struct_14048b6a0_arContext_b*)(*arContext))->unk21 == 0) {
@@ -178,7 +178,7 @@ void BGSProcedureTreeStacked::Process(uint64_t** arContext /* name src: FO4_PDB 
         actionParam.f10 = 0;
         ((void(__fastcall*)(char*, ActionParam*))(*(const IProcedureTreeItem_vtbl**)item)->Process)((char*)item, &actionParam);  // class: GUESS (confidence: medium) (read, not recorded)
 
-        PackageProcedureNodeState* obj2 = sub_1407220d0((AIProcess*)((Struct_14048b6a0_arContext*)(**arContext))->unkF8);  // src: GUESS (low)
+        PackageProcedureNodeState* obj2 = AIProcess_GetActorPackage((AIProcess*)((Struct_14048b6a0_arContext*)(**arContext))->unkF8);  // src: GUESS (low)
         u64 val2 = obj2 ? (u64)obj2->package : 0;  // src: GUESS (low)
 
         if (obj2 == targetObj && val2 == targetVal && (char)actionParam.f10 != 0) {

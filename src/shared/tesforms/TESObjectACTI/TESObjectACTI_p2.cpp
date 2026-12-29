@@ -19,7 +19,7 @@ extern "C" void TESModel_LoadModelChunk(TESModel* model, TESFile* file);  // 140
 extern "C" bool TESModelTextureSwap_UnpackTextureSwapChunkData(TESModelTextureSwap* model, void* buf, unsigned int size, unsigned int);  // 1401ecdc0
 extern "C" void BGSDestructibleObjectForm_LoadChunk(BGSDestructibleObjectForm* dest, TESFile* file);  // 1401d2790
 extern "C" unsigned int* BGSKeywordForm_Load(BGSKeywordForm* p, TESFile* file);  // 1401d87b0
-extern "C" void* sub_14020d030(void* str);
+extern "C" void* BGSLocalizedString_ctor(void* str);  // 14020d030
 extern "C" long long BGSLocalizedString_LoadChunk(void* str, TESFile* file);  // 14020d450
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
 extern "C" unsigned long long* MemoryManager_AutoScrapBuffer_ctor(void* out, unsigned long long size, unsigned long long);  // 140cddf40
@@ -113,7 +113,7 @@ void TESObjectACTI::LoadActivatorData(TESFile* file /* src: GUESS (high) */) {
     }
     case 0x4D414E52: {  // RNAM
         char str[8];  // src: GUESS (medium) (string temp, 8 bytes)
-        sub_14020d030(str);
+        BGSLocalizedString_ctor(str);
         BGSLocalizedString_LoadChunk(str, file);
         int key = this->formID;  // src: GUESS (medium) (form ID used as table key)
         unsigned long long scratch;

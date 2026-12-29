@@ -133,7 +133,7 @@ extern "C" unsigned int BSTArrayBase_AddUninitialized(void*, void*, unsigned int
 extern "C" char DAT_1417e16e8[];
 extern "C" unsigned int DAT_1421a3e38;
 extern "C" long long DAT_14219e5d0;
-extern "C" bool sub_14018ff80(unsigned* handle, char** out);
+extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_8ff80(unsigned* handle, char** out);  // 14018ff80
 namespace {
 // Struct_140205510_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140205510_entry {
@@ -582,7 +582,7 @@ void BGSDynamicPersistenceManager::DemoteQueuedActors() {
             TESObjectREFR* entryObj = 0;  // src: GUESS (medium)
             u64 entryOffset = (unsigned long long)entryIndex << 4;  // src: GUESS (high) [retyped entryOffset -> u64: GUESS (confidence: low), read off the code]
             // BSPointerHandleManagerInterface::GetSmartPointer
-            sub_14018ff80((unsigned*)((char*)(*(void**)&g_BGSDynamicPersistenceManager_BSTArrayHeapAllocator) + entryOffset), (char**)&entryObj);
+            BSPointerHandleManagerInterface_GetSmartPointer_8ff80((unsigned*)((char*)(*(void**)&g_BGSDynamicPersistenceManager_BSTArrayHeapAllocator) + entryOffset), (char**)&entryObj);
             TESObjectREFR* refObj = entryObj;  // src: GUESS (medium)
             if (entryObj) {
                 // BGSDynamicPersistenceManager::DemoteReference

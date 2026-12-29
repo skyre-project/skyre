@@ -48,7 +48,7 @@ static_assert(sizeof(Struct_140805bb0_nodeB0) == 0x28, "Struct_140805bb0_nodeB0 
 struct RefObj;
 extern "C" void sub_1402a33f0(ImageSpaceModifierInstanceDOF* obj /* src: GUESS (medium) */);
 extern "C" void BGSCameraShot_FreeCamera(BGSCameraShot* self /* src: GUESS (medium) */);  // 140319370
-extern "C" void sub_140808760(VATS* obj /* src: GUESS (medium) */);
+extern "C" void VATS_ClearCommandList(VATS* obj /* src: GUESS (medium) */);  // 140808760
 extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
 extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder /* src: GUESS (medium) */);  // 140ce0ed0
 extern "C" void BSTArrayHeapAllocator_dtor(void* self);  // 140ce0f30
@@ -383,7 +383,7 @@ struct Struct_140806d20_self {
 };
 static_assert(sizeof(Struct_140806d20_self) == 0x40, "Struct_140806d20_self layout");
 }
-extern "C" unsigned long long GetGlobal_18010();
+extern "C" unsigned long long GetGlobal_18010();  // 140318010
 namespace {
 // Struct_140808760_element: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140808760_element {
@@ -419,7 +419,7 @@ void VATS::SetMagicTimeSlowdown(float timeScale /* src: GUESS (medium) */, float
 void VATS::Destruct_140805bb0() {
     SKD_FN(140805bb0);
     Struct_1405574f0* self /* src: GUESS (medium) */ = (Struct_1405574f0*)this;
-    sub_140808760((VATS*)self);
+    VATS_ClearCommandList((VATS*)self);
     BGSCameraShot* child30 = (BGSCameraShot*)self->unk30;  // src: GUESS (low)
     if (child30)
         BGSCameraShot_FreeCamera(child30);

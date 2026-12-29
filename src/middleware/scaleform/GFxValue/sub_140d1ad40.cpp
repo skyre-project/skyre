@@ -10,9 +10,9 @@
 #include "global_names.h"  // global names
 
 extern "C" GMemoryHeap* DAT_143275ae0;
-extern "C" void sub_140d70350(char* self, void* a);
+extern "C" void GMsgFormat_ctor(char* self, void* a);  // 140d70350
 extern "C" void GMsgFormat_Parse(char* p, const char* s);  // 140d73800
-extern "C" unsigned char sub_140d72dd0(char* self);
+extern "C" unsigned char GMsgFormat_NextFormatter(char* self);  // 140d72dd0
 extern "C" char* sub_140d70550(char* obj, char* self, long long a);
 extern "C" char* GStrFormatter_ctor(char* obj, char* self, unsigned long long a);  // 140d70580
 extern "C" void GMsgFormat_AddFormatter(char* self, char* obj, unsigned char flag);  // 140d70d40
@@ -59,15 +59,15 @@ extern "C" long long sub_140d1ad40(void* a1, const char* a2, long long a3, unsig
     static_assert(offsetof(decltype(fm), ar) == 0x1e0 && sizeof(fm) == 0x3f8, "formatter layout");
     Iter& it = fm.it;
     Arena& ar = fm.ar;
-    sub_140d70350((char*)&it, a1);
+    GMsgFormat_ctor((char*)&it, a1);
     GMsgFormat_Parse((char*)&it, a2);
-    while (sub_140d72dd0((char*)&it)) {
+    while (GMsgFormat_NextFormatter((char*)&it)) {
         char* p = Take(&ar);
         char* obj = p ? sub_140d70550(p, (char*)&it, a3) : 0;
         GMsgFormat_AddFormatter((char*)&it, obj, 1);
     }
     ++it.flag;
-    while (sub_140d72dd0((char*)&it)) {
+    while (GMsgFormat_NextFormatter((char*)&it)) {
         char* p = Take(&ar);
         char* obj = p ? GStrFormatter_ctor(p, (char*)&it, *a4) : 0;
         GMsgFormat_AddFormatter((char*)&it, obj, 1);

@@ -32,7 +32,7 @@ struct Struct_14071ccf0_actorRef {
 static_assert(sizeof(Struct_14071ccf0_actorRef) == 0x8, "Struct_14071ccf0_actorRef layout");
 }
 
-extern "C" bool sub_14018ff80(unsigned* handle, char** out);
+extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_8ff80(unsigned* handle, char** out);  // 14018ff80
 extern "C" void** BSAutoLock_BSSpinLock_ctor(void** guard, volatile unsigned long* lock);  // 140199fa0
 extern "C" long long* BGSDialogueEvent_ctor(long long* s, BGSLocation* a, TESObjectREFR* o1, char* o2);  // 140530450
 extern "C" BGSStoryEventManager* BGSStoryEventManager_ctor_32f90(char* self);  // 140532f90
@@ -106,7 +106,7 @@ struct Arr {
 
 extern "C" unsigned sub_14071ccf0(Struct_14071ccf0_actorRef* actorRef /* src: GUESS (medium) */, unsigned* handle /* src: GUESS (medium) */) {
     RefGuard ref;
-    sub_14018ff80(handle, &ref.p);
+    BSPointerHandleManagerInterface_GetSmartPointer_8ff80(handle, &ref.p);
     Actor* actor = (Actor*)(actorRef->unk00);  // src: GUESS (medium)
     unsigned result = 1;  // src: GUESS (high)
     Actor* target = (Actor*)ref.p;  // src: GUESS (medium)

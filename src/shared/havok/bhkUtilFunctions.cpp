@@ -116,8 +116,8 @@ struct Struct_1410527f0_v44 {
 };
 }
 struct IAllocatorFunctor;
-extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);
-extern "C" void* bhkCollisionObject_func(bhkCollisionObject* self);
+extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
+extern "C" void* bhkCollisionObject_func(bhkCollisionObject* self);  // 1402fa190
 namespace {
 struct Node1402fa190_1410527f0 {
     Struct_1410527f0_vftable* vftable;
@@ -143,19 +143,19 @@ struct ScrapArray {
     unsigned int pad1C;
 };
 }
-extern "C" void* MemoryManager_Allocate_0b9f0(unsigned long long size);
-extern "C" unsigned long long hkpMalleableConstraintData_getWrappedConstraintData(char* a);
-extern "C" void hkpResponseModifier_disableConstraint(hkpConstraintInstance* ctx, void** obj);
-extern "C" char* BSTArrayBase_ctor(char* a);
-extern "C" char BSTArrayBase_InitialReserve(void* /*unused*/, void*** obj, unsigned int n, unsigned int a);
-extern "C" void BSTArrayBase_dtor_e0ca0(void* self);
-extern "C" void BSScrapArrayAllocator_Deallocate(ScrapArray* arr);
-extern "C" void bhkRigidBody_AddLinkedObject(char* self, char* obj);
-extern "C" void** bhkRefObject_ctor(void** self);
-extern "C" void hkConstraintCinfo_SetData(char* a, char* b);
-extern "C" void bhkConstraint_Init(void** self, char* p);
-extern "C" void hkStiffSpringConstraintCinfo_CreateData(void* self);
-extern "C" void hkVector4_setTransformedPos_a71c0(__m128* out, void* mat, __m128* pt);
+extern "C" void* MemoryManager_Allocate_0b9f0(unsigned long long size);  // 14010b9f0
+extern "C" unsigned long long hkpMalleableConstraintData_getWrappedConstraintData(char* a);  // 140b79bc0
+extern "C" void hkpResponseModifier_disableConstraint(hkpConstraintInstance* ctx, void** obj);  // 140b87470
+extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
+extern "C" char BSTArrayBase_InitialReserve(void* /*unused*/, void*** obj, unsigned int n, unsigned int a);  // 140ce09f0
+extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
+extern "C" void BSScrapArrayAllocator_Deallocate(ScrapArray* arr);  // 140ce11f0
+extern "C" void bhkRigidBody_AddLinkedObject(char* self, char* obj);  // 141059220
+extern "C" void** bhkRefObject_ctor(void** self);  // 141082510
+extern "C" void hkConstraintCinfo_SetData(char* a, char* b);  // 141091250
+extern "C" void bhkConstraint_Init(void** self, char* p);  // 141092200
+extern "C" void hkStiffSpringConstraintCinfo_CreateData(void* self);  // 1410babd0
+extern "C" void hkVector4_setTransformedPos_a71c0(__m128* out, void* mat, __m128* pt);  // 140aa71c0
 extern "C" char vtbl_1417e1408[];
 extern "C" char vtbl_1417efb40[];
 extern "C" char vtbl_141864f48[];
@@ -300,7 +300,7 @@ struct bhkStiffSpringObj : bhkConstraintObj {
     }
 };
 }
-extern "C" unsigned int sub_1410527f0(NiAVObject* self, int kind);
+extern "C" unsigned int bhkUtilFunctions_ReplaceConstraints(NiAVObject* self, int kind);  // 1410527f0
 namespace {
 // Struct_141053180_l: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141053180_l {
@@ -311,9 +311,9 @@ struct Struct_141053180_l {
 };
 }
 extern "C" float DAT_1419ba670[];
-extern "C" bhkNiCollisionObject* bhkCollisionObject_GetbhkCollisionObject(void* self);
-extern "C" void bhkRigidBody_SetLinearVelocity(bhkRigidBody* obj, void* v);
-extern "C" void bhkRigidBody_SetAngularVelocity(bhkRigidBody* obj, void* v);
+extern "C" bhkNiCollisionObject* bhkCollisionObject_GetbhkCollisionObject(void* self);  // 1401900a0
+extern "C" void bhkRigidBody_SetLinearVelocity(bhkRigidBody* obj, void* v);  // 141058d70
+extern "C" void bhkRigidBody_SetAngularVelocity(bhkRigidBody* obj, void* v);  // 141058e40
 namespace {
 // Struct_141051b70_unk20: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141051b70_unk20 {
@@ -340,7 +340,7 @@ struct Struct_141051de0_owner {
 };
 static_assert(sizeof(Struct_141051de0_owner) == 0x21, "Struct_141051de0_owner layout");
 }
-extern "C" unsigned long long* hkpWorldObject_GetProperty_47d80(void* tmp, hkpWorldObject* self, int mode /* src: GUESS (low) */);
+extern "C" unsigned long long* hkpWorldObject_GetProperty_47d80(void* tmp, hkpWorldObject* self, int mode /* src: GUESS (low) */);  // 141047d80
 extern "C" void* sub_141048090(void* p, int a);
 extern "C" void sub_141054670(void* ctx, float* buf);
 namespace {
@@ -515,7 +515,7 @@ unsigned int bhkUtilFunctions::ReplaceConstraints(NiAVObject* self, int kind /* 
         if (v52 && v52->children.freeIdx > 0) {
             do {
                 char** children = (char**)v52->children.data;
-                ::sub_1410527f0((NiAVObject*)(children[childIdx++]), 8);
+                ::bhkUtilFunctions_ReplaceConstraints((NiAVObject*)(children[childIdx++]), 8);
             } while (childIdx < v52->children.freeIdx);
         }
     }

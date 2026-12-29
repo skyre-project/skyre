@@ -55,8 +55,8 @@ extern "C" float DAT_14331c458[3];
 extern "C" float DAT_1417ed6a8;
 extern "C" float DAT_141b5be28;
 extern "C" float DAT_141b5be80;
-extern "C" void BSPathingSpline_SetKeys(void* out, void* p0, void* p1, void* p2, void* p3);
-extern "C" float PathCurve_GetSegmentLength(void* seg, float t, float one, int n);
+extern "C" void BSPathingSpline_SetKeys(void* out, void* p0, void* p1, void* p2, void* p3);  // 140190410
+extern "C" float PathCurve_GetSegmentLength(void* seg, float t, float one, int n);  // 1411b5560
 extern "C" bool sub_1411b52c0(Seg* seg, float t, float len, bool flag, float* outT, int* outPt, float tol);
 // Opaque_1411d8080_vertices: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1411d8080_vertices;
@@ -89,15 +89,15 @@ namespace {
 struct ScrapArr;
 typedef ScrapArr ScrapArray;
 }
-extern "C" bool BSScrapArrayAllocator_Allocate(ScrapArr* a, int count, int elemSize);
-extern "C" bool BSScrapArrayAllocator_Reallocate(ScrapArr* a, unsigned minCap, unsigned n1, unsigned gap, unsigned n2, unsigned elemSize);
-extern "C" void BSScrapArrayAllocator_Deallocate(ScrapArray* arr);
-extern "C" bool BSTArray_SetCount_dcf10(char* a1, unsigned a2);
-extern "C" bool BSTSmallArray_SetSize_dd000(char* a1, unsigned a2);
-extern "C" char BSVirtualPathingNode_Read(char* a1, PathingStreamLoadGame* a2);
-extern "C" void* sub_141203c50(void* self);
-extern "C" void BSPathingNode_dtor(char* self);
-extern "C" void BSPathingNode_Read(char* a1, PathingStreamLoadGame* a2);
+extern "C" bool BSScrapArrayAllocator_Allocate(ScrapArr* a, int count, int elemSize);  // 140ce1010
+extern "C" bool BSScrapArrayAllocator_Reallocate(ScrapArr* a, unsigned minCap, unsigned n1, unsigned gap, unsigned n2, unsigned elemSize);  // 140ce10a0
+extern "C" void BSScrapArrayAllocator_Deallocate(ScrapArray* arr);  // 140ce11f0
+extern "C" bool BSTArray_SetCount_dcf10(char* a1, unsigned a2);  // 1411dcf10
+extern "C" bool BSTSmallArray_SetSize_dd000(char* a1, unsigned a2);  // 1411dd000
+extern "C" char BSVirtualPathingNode_Read(char* a1, PathingStreamLoadGame* a2);  // 1412039f0
+extern "C" void* BSPathingNode_ctor(void* self);  // 141203c50
+extern "C" void BSPathingNode_dtor(char* self);  // 141203e30
+extern "C" void BSPathingNode_Read(char* a1, PathingStreamLoadGame* a2);  // 141203e70
 // 141203e70
 namespace {
 
@@ -181,7 +181,7 @@ struct ScrapArr {
                     if (diff) {
                         uint64_t cnt = diff;
                         do {
-                            sub_141203c50(p);
+                            BSPathingNode_ctor(p);
                             p += 0x48;
                             --cnt;
                         } while (cnt);
@@ -205,7 +205,7 @@ struct ScrapArr {
                         if (diff) {
                             uint64_t cnt = diff;
                             do {
-                                sub_141203c50(p);
+                                BSPathingNode_ctor(p);
                                 p += 0x48;
                                 --cnt;
                             } while (cnt);
@@ -256,8 +256,8 @@ static_assert(sizeof(Struct_1411d7a50_obj) == 0x8, "Struct_1411d7a50_obj layout"
 }
 // Opaque_1411d7a50_other: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1411d7a50_other;
-extern "C" unsigned char BSVirtualPathingNode_IsVirtualTeleportDoorNode(void*);
-extern "C" void** BSPathingLocation_GetCell(void*);
+extern "C" unsigned char BSVirtualPathingNode_IsVirtualTeleportDoorNode(void*);  // 141203bc0
+extern "C" void** BSPathingLocation_GetCell(void*);  // 1411b7070
 // 1411b7070
 namespace {
 static __forceinline char* Data(Struct_1411d7a50_Data_base* base /* src: GUESS (medium) */) {
@@ -293,14 +293,14 @@ struct Struct_1411d8b00_out {
 };
 static_assert(sizeof(Struct_1411d8b00_out) == 0xC, "Struct_1411d8b00_out layout");
 }
-extern "C" float* BSPathingSpline_ctor(void* p);
-extern "C" void PathCurve_EvaluateSegmentPoint(void* p, float t, void* out);
+extern "C" float* BSPathingSpline_ctor(void* p);  // 1411dc620
+extern "C" void PathCurve_EvaluateSegmentPoint(void* p, float t, void* out);  // 1411b6510
 struct MovementAgentPathFollowerStandard;
 struct NiPoint3;
 // Opaque_1411d8c20_outPtr: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1411d8c20_outPtr;
-extern "C" bool BSPathingSolution_ComputeLocationFromParameter(void* self, float f, void* out);
-extern "C" unsigned int BSPathingSolution_FindPointOnPathImpl_dae00(MovementAgentPathFollowerStandard* self, void* pp, float f2, float f3, bool b, void* a5, NiPoint3* a6, float a7);
+extern "C" bool BSPathingSolution_ComputeLocationFromParameter(void* self, float f, void* out);  // 1411d8b00
+extern "C" unsigned int BSPathingSolution_FindPointOnPathImpl_dae00(MovementAgentPathFollowerStandard* self, void* pp, float f2, float f3, bool b, void* a5, NiPoint3* a6, float a7);  // 1411dae00
 namespace {
 // Struct_p_p_4: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_p_p_4 {
@@ -343,9 +343,9 @@ struct Struct_1411d9b70_self {
 };
 static_assert(sizeof(Struct_1411d9b70_self) == 0x88, "Struct_1411d9b70_self layout");
 }
-extern "C" unsigned int* BSPathingLocation_ctor_b6950(void* param_1, void* param_2, void* param_3, long long param_4);
-extern "C" void BSPathingLocation_dtor_b6ab0(void* p);
-extern "C" void* BSPathingLocation_assign(void* self, const void* src);
+extern "C" unsigned int* BSPathingLocation_ctor_b6950(void* param_1, void* param_2, void* param_3, long long param_4);  // 1411b6950
+extern "C" void BSPathingLocation_dtor_b6ab0(void* p);  // 1411b6ab0
+extern "C" void* BSPathingLocation_assign(void* self, const void* src);  // 1411b6ae0
 // 1411b6ae0
 namespace {
 struct Ref {
@@ -373,8 +373,8 @@ struct Struct_1411d9f40_dst {
 };
 static_assert(sizeof(Struct_1411d9f40_dst) == 0xB0, "Struct_1411d9f40_dst layout");
 }
-extern "C" void BSTSmallArray_PathFollowerRecord_Assign(void* dst, void* src);
-extern "C" long long MovementAgentPathFollowerStandard_CopyRecArray(void* dst, void* src) throw(...);
+extern "C" void BSTSmallArray_PathFollowerRecord_Assign(void* dst, void* src);  // 1411da590
+extern "C" long long MovementAgentPathFollowerStandard_CopyRecArray(void* dst, void* src) throw(...);  // 1411da3c0
 // 1411da3c0
 namespace {
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;  // module TLS +0x768

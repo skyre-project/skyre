@@ -43,7 +43,7 @@ extern "C" Actor* MagicTarget_GetTargetAsActor(MagicTarget* p);  // 1405d26e0
 extern "C" unsigned int* BSPointerHandleManager_GetHandle(void* param_1, TESObjectREFR* param_2);  // 14017e4b0
 extern "C" char DAT_1418f7160[];
 extern "C" int DAT_14219e55c;
-extern "C" bool sub_14018ff80(void* handle, void* out);
+extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_8ff80(void* handle, void* out);  // 14018ff80
 extern "C" void ActiveEffect_Dispel(ActiveEffect* self, char force);  // 1405bb3b0
 extern "C" char* MagicTarget_FindEffect_d2da0(void* self, int kind, bool flag);  // 1405d2da0
 extern "C" PlayerCharacter* DAT_143230778;
@@ -98,7 +98,7 @@ void DisguiseEffect__DetectionChecker::UpdateDetectionState() {
     if (!this->disguiseEffect) {
         Struct_1405c61e0_refPtr* refPtr = nullptr;  // src: GUESS (medium)
         // BSPointerHandleManagerInterface::GetSmartPointer resolves the handle at +0x38
-        sub_14018ff80(&this->effectTarget, &refPtr);
+        BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&this->effectTarget, &refPtr);
         RefGuard g{(char*)refPtr};  // src: GUESS (medium)
         if (refPtr)
             this->disguiseEffect = MagicTarget_FindEffect_d2da0(&refPtr->unkA0, 0x2c, true);

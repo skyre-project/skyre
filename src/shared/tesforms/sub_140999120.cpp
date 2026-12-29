@@ -26,7 +26,7 @@ struct Struct_140999120_record {
 static_assert(sizeof(Struct_140999120_record) == 0x38, "Struct_140999120_record layout");
 }
 
-extern "C" void* sub_14020d030(void* self);
+extern "C" void* BGSLocalizedString_ctor(void* self);  // 14020d030
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 
 extern "C" MemoryManager DAT_14369a810;
@@ -45,7 +45,7 @@ struct TagScope {
 // init record {vptr-slot@0, +8 int, +0x10 sub-object, +0x18 int, +0x1c, +0x20, +0x28 qword, +0x30 byte}
 extern "C" char* sub_140999120(Struct_140999120_record* record /* src: GUESS (medium) */, int* srcId /* src: GUESS (medium) */, TESFullName* owner /* src: GUESS (low) */, int value /* src: GUESS (medium) */) {
     record->unk08 = *srcId;
-    sub_14020d030(&record->unk10);  // embedded sub-object constructor (TESBoundObject)
+    BGSLocalizedString_ctor(&record->unk10);  // embedded sub-object constructor (TESBoundObject)
     record->unk18 = value;
     TESFullName* result = 0;  // src: GUESS (medium)
     record->unk1C = 0;

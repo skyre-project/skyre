@@ -19,7 +19,7 @@ extern "C" int BSString_Format_c9390(char* self0, const char* fmt, ...);  // 140
 extern "C" void FreeBlockAndNull_Member08(void* a);  // 140ce7b10
 extern "C" unsigned long long* BSFixedString_write(void* self, const char* str);  // 140eb1120
 extern "C" void BSPlatform_ContentId_dtor(void* self);  // 14125ad10
-extern "C" BSGameDataSystemUtility* sub_1415999d0(void);
+extern "C" BSGameDataSystemUtility* BSGameDataSystemUtility_QInstance(void);  // 1415999d0
 
 namespace {
 struct Frame {
@@ -43,7 +43,7 @@ extern "C" void sub_140647570(Struct_140647570_owner* owner /* src: GUESS (low) 
     const char* nameStr = (const char*)owner->unk18;  // src: GUESS (medium) name from owner
     if (nameStr)
         name = nameStr;
-    BSGameDataSystemUtility* root = (BSGameDataSystemUtility*)((void* (*)(char*))sub_1415999d0)((char*)owner);  // src: GUESS (medium) directory root object
+    BSGameDataSystemUtility* root = (BSGameDataSystemUtility*)((void* (*)(char*))BSGameDataSystemUtility_QInstance)((char*)owner);  // src: GUESS (medium) directory root object
     BSString_Format_c9390(f.buf, "%s%s/%s-%d.%s.manifest", (char*)&root->modsStagingDirectory, subPath, name, index, ext);
     if (f.sinkStr)
         manifestPath = f.sinkStr;

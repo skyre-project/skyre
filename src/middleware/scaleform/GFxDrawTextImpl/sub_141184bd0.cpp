@@ -44,7 +44,7 @@ extern "C" void GFxTextDocView_SetTextFormat(char* self, char* obj, unsigned lon
 extern "C" unsigned int* GFxTextFormat_Merge(long long param_1, unsigned int* param_2, long long param_3);  // 140dffb60
 extern "C" void GFxStyledText_SetDefaultTextFormat_45180(char* self, void* src);  // 140e45180
 extern "C" void sub_140d4fb80(int* self);
-extern "C" void sub_140e00970(void* self, unsigned char b);
+extern "C" void GFxTextFormat_SetUnderline(void* self, unsigned char b);  // 140e00970
 namespace {
 struct Blk {
     int v8;
@@ -86,7 +86,7 @@ extern "C" long long sub_141184bd0(GFxDrawTextImpl* self, unsigned char mode /* 
     b.v14 = 0;
     b.v15 = 0;
     b.v16 = 0;
-    sub_140e00970(&b, mode);
+    GFxTextFormat_SetUnderline(&b, mode);
     ((void (*)(char*, void*, void*, void*))GFxTextDocView_SetTextFormat)((char*)self->unk18, &b, arg3, arg4);
     BSScaleformTextFieldData* owner = ((BSScaleformTextFieldData*)self->unk18);  // src: GUESS (low)
     GFxTextFormatRecord* resultObj = (GFxTextFormatRecord*)GFxTextFormat_Merge(owner->owner->unk38, (unsigned int*)b.o70, (long long)&b);  // src: GUESS (low)

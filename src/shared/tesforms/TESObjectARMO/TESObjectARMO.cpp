@@ -42,7 +42,7 @@ struct Opaque_14027e780_lVar3;
 // Opaque_14027ed60_keyword: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14027ed60_keyword;
 extern "C" TESBoundObject* TESBoundObject_ctor(char* self);  // 140276920
-extern "C" void* sub_14020d030(void* self);
+extern "C" void* BGSLocalizedString_ctor(void* self);  // 14020d030
 extern "C" char* TESRaceForm_ctor(char* a);  // 1401ef710
 extern "C" char* TESEnchantableForm_ctor(char* a);  // 1401e1e30
 extern "C" char* TESValueForm_ctor(char* a);  // 1401f3480
@@ -86,7 +86,7 @@ MAKE_SUB(B000, 0x30, TESBoundObject_ctor);
 
 struct B030_Str {
     char pad[0x08];
-    __forceinline B030_Str() { sub_14020d030(this); }
+    __forceinline B030_Str() { BGSLocalizedString_ctor(this); }
     __forceinline ~B030_Str() { dtor_14027d710(this); }
 };
 
@@ -195,9 +195,9 @@ extern "C" void TESBipedModelForm_InitComponent(void* a, TESObjectARMO* b);  // 
 extern "C" void BGSBipedObjectForm_InitComponent(void* a, void* b);  // 1401d2100
 extern "C" void BGSPickupPutdownSounds_InitComponent(void* a, void* b);  // 1401db770
 extern "C" void BGSEquipType_InitComponent(void* a, void* b);  // 1401d7240
-extern "C" void sub_1401d2270(void* a, TESObjectARMO* b);
+extern "C" void BGSBlockBashData_InitComponent(void* a, TESObjectARMO* b);  // 1401d2270
 extern "C" void BGSKeywordForm_InitComponent(void* a, void* b);  // 1401d89d0
-extern "C" void sub_1401ef7a0(void* a, TESForm* b);
+extern "C" void TESRaceForm_InitComponent(void* a, TESForm* b);  // 1401ef7a0
 extern "C" void TESRaceForm_CopyComponent(void* a, void* b);  // 1401ef750
 extern "C" void TESWeightForm_CopyComponent(void* a, void* b);  // 1401f3760
 extern "C" void BGSDestructibleObjectForm_CopyComponent(void* a, void* b);  // 1401d2af0
@@ -297,14 +297,14 @@ void TESObjectARMO::Destruct() {
 extern "C" void TESForm_LoadForm(TESForm* form, TESFile* file);  // 1401e6900: what all forms do first
 extern "C" unsigned int TESForm_SetInitialized(TESForm* form, bool value);  // 1401e60b0: sets or clears the flag "is initialized"
 extern "C" void TESFullName_LoadFullNameChunk(TESFullName* name, TESFile* file);  // 1401e83d0
-extern "C" void sub_1401e12f0(TESDescription* description, TESFile* file);
+extern "C" void TESDescription_LoadDescriptionData(TESDescription* description, TESFile* file);  // 1401e12f0
 extern "C" void TESForm_LoadData(TESForm* form, TESFile* file, char* data, unsigned short size);  // 1401e37d0: value and weight
 extern "C" void TESModel_LoadModelChildDataChunk(clib::TESModelTextureSwap* model, TESFile* file);  // 1401eaf00: hashes of the model's textures
 extern "C" void TESModelTextureSwap_LoadModelTextureSwapChunk(clib::TESModelTextureSwap* model, TESFile* file);  // 1401ecf20: other textures
 extern "C" void BGSDestructibleObjectForm_LoadChunk(BGSDestructibleObjectForm* destructible, TESFile* file);  // 1401d2790
 extern "C" void BGSKeywordForm_Load(BGSKeywordForm* keywords, TESFile* file);  // 1401d87b0
 extern "C" void BGSMessageIcon_SetMessageIconTextureName(clib::BGSMessageIcon* icon, const char* path);  // 1401d92f0
-extern "C" void sub_1401f3420(void* icon, const char* path);  // TESIcon: sets the path
+extern "C" void TESTexture_SetTextureName(void* icon, const char* path);  // 1401f3420: TESIcon: sets the path
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, BSTArrayAllocatorFunctorImage* allocator, unsigned capacity, unsigned itemSize);  // 140ce0a20
 
 namespace {
@@ -379,7 +379,7 @@ __forceinline void LoadSubRecord(TESObjectARMO* armor, TESFile* file, unsigned i
         TESFullName_LoadFullNameChunk(armor, file);
         break;
     case Tag("DESC"):
-        sub_1401e12f0(armor, file);
+        TESDescription_LoadDescriptionData(armor, file);
         break;
     case Tag("KSIZ"):
         BGSKeywordForm_Load(armor, file);
@@ -466,10 +466,10 @@ __forceinline void LoadSubRecord(TESObjectARMO* armor, TESFile* file, unsigned i
         TESModelTextureSwap_LoadModelTextureSwapChunk(&armor->worldModels[1], file);
         break;
     case Tag("ICON"):
-        sub_1401f3420(&armor->inventoryIcons[0], Text(file).data);
+        TESTexture_SetTextureName(&armor->inventoryIcons[0], Text(file).data);
         break;
     case Tag("ICO2"):
-        sub_1401f3420(&armor->inventoryIcons[sizeof(armor->inventoryIcons) / 2], Text(file).data);
+        TESTexture_SetTextureName(&armor->inventoryIcons[sizeof(armor->inventoryIcons) / 2], Text(file).data);
         break;
     case Tag("MICO"):
         BGSMessageIcon_SetMessageIconTextureName(&armor->messageIcons[0], Text(file).data);
@@ -549,9 +549,9 @@ void TESObjectARMO::InitItemImpl() {
         BGSBipedObjectForm_InitComponent(&static_cast<BGSBipedObjectForm&>(*this), this);
         BGSPickupPutdownSounds_InitComponent(&static_cast<BGSPickupPutdownSounds&>(*this), this);
         BGSEquipType_InitComponent(&static_cast<BGSEquipType&>(*this), this);
-        ::sub_1401d2270(&static_cast<BGSBlockBashData&>(*this), this);
+        ::BGSBlockBashData_InitComponent(&static_cast<BGSBlockBashData&>(*this), this);
         BGSKeywordForm_InitComponent(&static_cast<BGSKeywordForm&>(*this), this);
-        ::sub_1401ef7a0(&static_cast<TESRaceForm&>(*this), this);
+        ::TESRaceForm_InitComponent(&static_cast<TESRaceForm&>(*this), this);
         if ((int)this->armorAddons.size != 0) {
             int iVar7 = 0;
             do {

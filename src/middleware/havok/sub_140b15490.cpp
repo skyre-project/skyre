@@ -30,9 +30,9 @@ static_assert(sizeof(Struct_140b15490_a1) == 0x118, "Struct_140b15490_a1 layout"
 
 extern "C" void hkpCharacterProxy_setLinearVelocity(void* a1, void* a2);  // 140b9dde0
 extern "C" char* sub_140b9dd80(char* a);
-extern "C" char* sub_140acae70(void* a);
+extern "C" char* hkbContext_getWorld(void* a);  // 140acae70
 extern "C" void hkpCharacterProxy_integrate(int a1, int a2, int a3);  // 140b9d140
-extern "C" __m128* sub_140acaea0(void* a);
+extern "C" __m128* hkbContext_getWorldUpWS(void* a);  // 140acaea0
 
 extern "C" float DAT_141b5be28;
 extern "C" __m128 DAT_1419ba4b0;
@@ -65,10 +65,10 @@ extern "C" char* sub_140b15490(__m128* self /* src: GUESS (medium) */, Opaque_14
     step.invDt = kFloat_1_copy10 / dt;
     step.dt = dt;
 
-    Struct_140b15490_v11* worldNode = (Struct_140b15490_v11*)sub_140acae70(a2);
+    Struct_140b15490_v11* worldNode = (Struct_140b15490_v11*)hkbContext_getWorld(a2);
     ((void (*)(void*, void*, void*))hkpCharacterProxy_integrate)(((Struct_140b15490_a1*)self)->unkE8, &step, &worldNode->unk20);
 
-    __m128* alignedOwnerBlock = sub_140acaea0(a2);
+    __m128* alignedOwnerBlock = hkbContext_getWorldUpWS(a2);
     char* result = sub_140b9dd80((char*)((Struct_140b15490_a1*)self)->unkE8);
 
     __m128 upVector = *alignedOwnerBlock;

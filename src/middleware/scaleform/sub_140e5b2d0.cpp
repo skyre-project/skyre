@@ -30,7 +30,7 @@ static_assert(sizeof(Struct_140e5b2d0_entry) == 0x10, "Struct_140e5b2d0_entry la
 
 extern "C" void GString_ctor_fc9d0(unsigned long long* self);  // 140cfc9d0
 extern "C" void GString_assign_fd1f0(unsigned long long* self, unsigned long long* src);  // 140cfd1f0
-extern "C" void sub_140d70350(char* self, void* arg);
+extern "C" void GMsgFormat_ctor(char* self, void* arg);  // 140d70350
 extern "C" void GMsgFormat_dtor(char* self);  // 140d70780
 extern "C" void GMsgFormat_FinishFormatD(char* self);  // 140d71e70
 extern "C" void GMsgFormat_Parse(char* p, const char* s);  // 140d73800
@@ -148,7 +148,7 @@ extern "C" void sub_140e5b2d0(GFxAmpMovieFunctionStats* a1) {
         initArg.strPtr = &s_out;
 
         char fmtBuf[1024];
-        sub_140d70350(fmtBuf, &initArg);
+        GMsgFormat_ctor(fmtBuf, &initArg);
         GMsgFormat_Parse(fmtBuf, "{0} ({1}) from {2} ({3}): {4} times\n");
         GMsgFormat_FormatD1_char_const((long long)fmtBuf, &cstr_first);
         GMsgFormat_FormatD1_unsigned_int64(fmtBuf, (long long*)entryPtr);

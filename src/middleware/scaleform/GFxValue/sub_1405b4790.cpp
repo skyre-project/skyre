@@ -33,7 +33,7 @@ extern "C" const char* DAT_142077c98;
 extern "C" void TESFile_SetChecked(TESFile* self, bool isActive);  // 1401ce4e0: SetActive
 extern "C" void TESDataHandler_CloseRegisteredArchive(TESDataHandler* self, const char* const* fileName);  // 1401c2e00: closes an archive
 extern "C" void ModManager_DisableAllMods();  // 1405b6ed0: switches off what depends on missing files
-extern "C" GamePaths* sub_1415999d0();
+extern "C" GamePaths* BSGameDataSystemUtility_QInstance();  // 1415999d0
 extern "C" void BSString_Format_c9390(PathText* self, const char* format, ...);  // 1401c9390
 extern "C" bool SplitPathExtension(const char* name, PathText* stem, PathText* extension);  // 140ec10e0: takes the extension off
 extern "C" unsigned BSResource_DeleteFile(const char* path);  // 140ec0250: deletes a file
@@ -58,7 +58,7 @@ extern "C" void sub_1405b4790(const char* pluginName) {
     ModManager_DisableAllMods();
 
     PathText path;
-    BSString_Format_c9390(&path, "%sdata/%s", sub_1415999d0()->gameFolder, pluginName);
+    BSString_Format_c9390(&path, "%sdata/%s", BSGameDataSystemUtility_QInstance()->gameFolder, pluginName);
     BSResource_DeleteFile(path.Text());
 
     PathText stem;
@@ -72,7 +72,7 @@ extern "C" void sub_1405b4790(const char* pluginName) {
     BSFixedString_write(&archive.text, archiveName.Text());
     TESDataHandler_CloseRegisteredArchive(g_pTESDataHandler, &archive.text);
 
-    const char* gameFolder = sub_1415999d0()->gameFolder;
+    const char* gameFolder = BSGameDataSystemUtility_QInstance()->gameFolder;
     BSString_Format_c9390(&path, "%sdata/%s%s", gameFolder, stem.Text(), g_pszBsa);
     BSResource_DeleteFile(path.Text());
     BSString_Format_c9390(&path, "%sdata/%s%s", gameFolder, stem.Text(), g_pszTexturesBsa);

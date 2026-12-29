@@ -7,7 +7,7 @@
 struct TESFile;
 struct TESTexture;
 extern "C" void TESFile_GetChunkData(TESFile*, void*);  // 1401cdf30
-extern "C" void* sub_1401f3420(TESTexture*, const char*);
+extern "C" void* TESTexture_SetTextureName(TESTexture*, const char*);  // 1401f3420
 
 // sub_1401f3100  name: TESTexture::LoadTextureChunk  // src: LE_MAP (?LoadTextureChunk@TESTexture@@SAXPAV1@PAVTESFile@@@Z, LE matcher callgraph_seq candidate, its LE name = the FO4 name (exact key); FO4 side agrees: FO4 candidate rank 1)
 // sub_1401f3100 -- TESTexture::LoadTextureChunk(record): read the record's string payload (record+0x2a0 bytes) into a stack
@@ -41,9 +41,9 @@ void TESTexture::LoadTextureChunk(TESFile* rec /* src: GUESS (medium) */) {
                     } while (i < len);
                 }
             }
-            ::sub_1401f3420(this, buf);
+            ::TESTexture_SetTextureName(this, buf);
         } else {
-            ::sub_1401f3420(this, 0);
+            ::TESTexture_SetTextureName(this, 0);
         }
     }
 }

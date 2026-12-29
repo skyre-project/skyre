@@ -690,7 +690,7 @@ extern "C" __int64 hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* a2
 extern "C" void hkpEntity_Activate(char* self);  // 140b4aff0
 extern "C" void sub_140bf3c40(char* a, char* b);
 extern "C" HavokCollidableRecord* bhkWorldObject_GetCollidable(bhkRefObject* self);  // 141047b20
-extern "C" void sub_141047ba0(void* self);
+extern "C" void bhkWorldObject_UpdateCFilter(void* self);  // 141047ba0
 extern "C" void bhkWorld_LockForWrite(char* a);  // 14104fce0
 extern "C" void bhkWorld_UnlockForWrite(char* a);  // 14104fd00
 extern "C" char** hkaPose_accessUnsyncedPoseModelSpace(void* pose);  // 140aa0110
@@ -1275,7 +1275,7 @@ void bhkRagdollPenetrationUtil::Update() {
                         HavokCollidableRecord* p = bhkWorldObject_GetCollidable(wrapper);
                         if (p)
                             p->collisionFilterInfo = curBits;
-                        sub_141047ba0(wrapper);
+                        bhkWorldObject_UpdateCFilter(wrapper);
                         boneFlags = (int*)flagArrPtr->unk00;
                     }
                     if (boneFlags[bIdx] != 1)
@@ -1351,7 +1351,7 @@ void bhkRagdollPenetrationUtil::Update() {
                         HavokCollidableRecord* p = bhkWorldObject_GetCollidable(wrapper);
                         if (p)
                             p->collisionFilterInfo = curBits;
-                        sub_141047ba0(wrapper);
+                        bhkWorldObject_UpdateCFilter(wrapper);
                     }
                 }
             }

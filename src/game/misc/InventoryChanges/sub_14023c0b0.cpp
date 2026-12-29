@@ -44,7 +44,7 @@ struct InventoryEntryData;
 struct MemoryManager;
 struct TESBoundObject;
 struct TESForm;
-extern "C" bool sub_1402286c0(InventoryEntryData*, unsigned char);
+extern "C" bool InventoryEntryData_HasExtra(InventoryEntryData*, unsigned char);  // 1402286c0
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void ExtraDataList_SetOutfitItemExtra(void*, BGSOutfit*);  // 1401627a0
 extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
@@ -83,7 +83,7 @@ extern "C" void sub_14023c0b0(InventoryChanges* self /* src: GUESS (high) */, St
             if (srcForm) {
                 long long recOffset = 0x28ull * idx;  // src: GUESS (medium)
                 InventoryEntryData* existing = (InventoryEntryData*)self->GetInventoryItem((TESBoundObject*)*(long long*)(recOffset + recordList->unk08), 0);  // src: GUESS (medium)
-                if (!existing || !existing->extraLists || !sub_1402286c0(existing, 0x8e) ||
+                if (!existing || !existing->extraLists || !InventoryEntryData_HasExtra(existing, 0x8e) ||
                     sub_140228760(existing) != (unsigned)*(int*)&srcForm->formID) {
                     if (!ContainerItemExtra_IsDefault((const void*)(recOffset + recordList->unk08 + 0x10)))
                         ContainerItemExtra_AddToExtraDataList((void*)(recOffset + recordList->unk08 + 0x10), 0,

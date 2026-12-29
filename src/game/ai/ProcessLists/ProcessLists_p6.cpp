@@ -32,7 +32,7 @@ struct Struct_HitAndRemove_proc {
     void* unk40;  // 40
 };
 }
-extern "C" bool sub_14018ff80(unsigned* h, void* outPtr);
+extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_8ff80(unsigned* h, void* outPtr);  // 14018ff80
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(void* h, void* outPtr);  // 14017ebe0
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(void* h, void* outPtr);  // 1402676c0
 extern "C" void BSReadWriteLock_LockForWrite(void* lock);  // 140ce32d0
@@ -43,7 +43,7 @@ extern "C" char* ExtraDataList_GetFollowerExtra(void* p);  // 140162d00
 extern "C" int Actor_GetProcessLevel_af250(void* ref);  // 1406af250
 extern "C" void sub_1406f44c0(AIProcess* proc, void* who);
 extern "C" TESPackage* AIProcess_GetRunOncePackage(void* proc);  // 140721f50
-extern "C" char* sub_1407220d0(AIProcess* proc);
+extern "C" char* AIProcess_GetActorPackage(AIProcess* proc);  // 1407220d0
 extern "C" unsigned* DialoguePackage_GetTargetOfConversation(void* a, void* tmp);  // 1407b9450
 extern "C" char* Actor_GetCurrentPackage_a15c0(void* ref);  // 1406a15c0
 extern "C" void PackageLocation_SetLocReference(void* c, char*);  // 1404a36b0
@@ -155,7 +155,7 @@ __forceinline void StopHighProcess(Actor* actor, AIProcess* process, TESForm* go
     if (!package) return;
     const unsigned char kDialogue = 0x1C;  // src: GUESS (medium)
     ReferencePointer target;
-    if (const PackageProcedureNodeState* const state = (const PackageProcedureNodeState*)sub_1407220d0(process)) {
+    if (const PackageProcedureNodeState* const state = (const PackageProcedureNodeState*)AIProcess_GetActorPackage(process)) {
         unsigned handle = state->targetHandle;
         BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&handle, &target.object);
         if (Is(target.object, gone)) actor->EndInterruptPackage(0);
@@ -345,7 +345,7 @@ static_assert(sizeof(Struct_1406b8570_outArr) == 0x20, "Struct_1406b8570_outArr 
 }
 extern "C" extern char vtbl_1417efb40[];  // BSTArrayAllocatorFunctor<BSScrapArrayAllocator>
 extern "C" extern char vtbl_1417e1408[];  // BSTArrayBase::IAllocatorFunctor
-extern "C" bool sub_1406be200(void*);
+extern "C" bool Actor_IsBeingRidden(void*);  // 1406be200
 extern "C" unsigned BSTArrayBase_AddUninitialized(void*, void*, unsigned, unsigned);  // 140ce0a20
 namespace {
 template <int B>
@@ -401,7 +401,7 @@ void ProcessLists::NullOutTargetRef(TESForm* gone /* src: GUESS (high) */, bool 
         for (unsigned i = 0; i < list->count; ++i) {
             ReferencePointer reference;
             unsigned handle = list->items[i];
-            sub_14018ff80(&handle, &reference.object);
+            BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&handle, &reference.object);
             if (IsUnusable(reference.object)) continue;
             const WriteLock writeLock(&g_pPlayer->extraList._lock);
             const ReadLock readLock(&g_pPlayer->extraList._lock);
@@ -746,7 +746,7 @@ void ProcessLists::AlertWitnesses(void* ctx__p) {
         ActorPtr actorRef;  // src: GUESS (medium) resolved handle, released on scope exit
         ((void (*)(void*, void*))BSPointerHandleManagerInterface_GetSmartPointer_676c0)(handle, &actorRef);
         Actor* actor = (Actor*)(actorRef.p);  // src: GUESS (medium) resolved actor
-        if (actor && !sub_1406be200(actor) && (actor->actorState1.lifeState & 0x1e00000) != 0x600000 &&
+        if (actor && !Actor_IsBeingRidden(actor) && (actor->actorState1.lifeState & 0x1e00000) != 0x600000 &&
             !Bit<31>(&actor->boolBits) && ((char*)actor) != ctx->attacker &&
             !actor->IsDead(false) && !Bit<11>(&actor->formFlags)) {
             unsigned targetHandle;  // src: GUESS (medium) current target handle of process

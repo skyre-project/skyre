@@ -35,8 +35,8 @@ static_assert(sizeof(Struct_14155dd70_self) == 0x28, "Struct_14155dd70_self layo
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
-extern "C" BSBatchRenderer* BSBatchRenderer_ctor(void* a1, int a2);
+extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
+extern "C" BSBatchRenderer* BSBatchRenderer_ctor(void* a1, int a2);  // 14155e1c0
 // 14155e1c0
 namespace {
 struct TagScope {
@@ -101,8 +101,8 @@ struct Struct_14155df50_target {
 };
 static_assert(sizeof(Struct_14155df50_target) == 0x38, "Struct_14155df50_target layout");
 }
-extern "C" void sub_141560340(void* node, unsigned id, unsigned flag, unsigned a2);
-extern "C" void* BSAutoLock_BSSpinLock_ctor(void* guard, void* lock);
+extern "C" void BSBatchRenderer_RenderPassImmediately(void* node, unsigned id, unsigned flag, unsigned a2);  // 141560340
+extern "C" void* BSAutoLock_BSSpinLock_ctor(void* guard, void* lock);  // 140199fa0
 extern "C" void* DAT_1436939d8;
 extern "C" unsigned int DAT_1436939d4;
 extern "C" unsigned long long DAT_1436939e0;
@@ -223,7 +223,7 @@ void BSBatchRenderer__GeometryGroup::Render(unsigned mask /* src: GUESS (medium)
                         unsigned needsFlag = 0;  // src: GUESS (low) (flag from target bit 9)
                         if (target && ((target->unk30 >> 9) & 1))
                             needsFlag = 1;
-                        sub_141560340(node, nodeId, needsFlag, mask);
+                        BSBatchRenderer_RenderPassImmediately(node, nodeId, needsFlag, mask);
                     }
                     node = node->passGroupNext;
                 } while (node);

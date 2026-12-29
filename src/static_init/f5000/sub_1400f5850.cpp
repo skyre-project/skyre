@@ -9,7 +9,7 @@ extern "C" char DAT_141aca118[];
 extern "C" char DAT_141aca158[];
 extern "C" char DAT_1417b7990[];
 
-extern "C" void* sub_1407a6e20(void);
+extern "C" void* BSTSingletonImplicit_QInstance_a6e20(void);  // 1407a6e20
 extern "C" void BSTScatterTable_Insert_a6be0(void* rcx, unsigned* rdx, void** r8, char* r9);  // 1407a6be0
 extern "C" int BSCRC32_GenerateCRC_e2240(unsigned* out, const char* s, int mode);  // 140ce2240
 extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
@@ -26,7 +26,7 @@ extern "C" int sub_1400f5850(void* unusedArg /* src: GUESS (low) */) {
         v5 = MovementMessageNewPath_GetClassType_icrc;
         *(void**)&DAT_1433511c8 = (void*)DAT_141aca118;
         factory = (void*)&DAT_1433511c8;
-        BSTScatterTable_Insert_a6be0((char*)sub_1407a6e20() + 8, &v5, (void**)&factory, &inserted);
+        BSTScatterTable_Insert_a6be0((char*)BSTSingletonImplicit_QInstance_a6e20() + 8, &v5, (void**)&factory, &inserted);
         *(void**)&DAT_1433511c8 = (void*)DAT_141aca158;
     } catch (...) {
         throw;

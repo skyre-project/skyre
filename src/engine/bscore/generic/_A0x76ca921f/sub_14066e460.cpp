@@ -3,10 +3,10 @@
 #include "types/MiscStatIncrementer.h"
 #include "skd.h"
 // sub_14024a2a0 is ScriptEventSourceHolder::BumpEventCounter (known name, comment only)
-extern "C" int sub_14024a2a0(void* key /* src: GUESS (low) */, char notify /* src: GUESS (low) */);
+extern "C" int MiscStatManager_Increment(void* key /* src: GUESS (low) */, char notify /* src: GUESS (low) */);  // 14024a2a0
 
 extern "C" BSEventNotifyControl sub_14066e460(MiscStatIncrementer* self) {
     // Header has no members at +0x8 / +0x10, so the offsets stay as raw casts.
-    sub_14024a2a0(self->statID, self->shouldSendUpdateEvent);
+    MiscStatManager_Increment(self->statID, self->shouldSendUpdateEvent);
     return BSEventNotifyControl::kContinue;
 }

@@ -1104,7 +1104,7 @@ extern "C" char vtbl_1418058c0[];
 extern "C" void AIProcess_SetForceNextUpdate(char* rec, unsigned char flag);  // 140727240
 extern "C" TESForm* BGSDefaultObjectManager_GetDefaultObject(int index);  // 140154440
 extern "C" void* ActionInput_ctor(void* obj, int type, Actor* self, void* action, void* extra);  // 1401f3a20
-extern "C" void* sub_14023fea0(void* self);
+extern "C" void* ActionOutput_ctor(void* self);  // 14023fea0
 struct BGSDefaultObjectManager;
 struct BSAudioManager;
 struct Struct_1404a5840;
@@ -1138,7 +1138,7 @@ extern "C" void ExtraDataList_SetWeaponAttackSound(char* list, const void* p);  
 extern "C" void ExtraDataList_SetSoundHandle(char* list, const void* p);  // 140160da0
 extern "C" TESPackage* AIProcess_GetPackageThatIsRunning(AIProcess* self);  // 1406e9a80
 extern "C" void AIProcess_GetAnimAction(void* rec, int a);  // 1406f6470
-extern "C" void* sub_1407220d0(AIProcess* a1);
+extern "C" void* AIProcess_GetActorPackage(AIProcess* a1);  // 1407220d0
 extern "C" bool PlayerCharacter_IsActorFollowingEscortingPlayer(Actor* self, Actor* actor);  // 140749bd0
 extern "C" BGSDefaultObjectManager* BGSDefaultObjectManager_func();  // 1401c8530
 extern "C" void sub_140724370(AIProcess* rec, void* self);
@@ -1192,7 +1192,7 @@ inline void* vf(void* obj, unsigned byteOfs) { return *(void**)(*(char**)obj + b
 inline void fireAction(char* actArg, int type, char* self, void* action) {
     TESActionData* act = (TESActionData*)actArg;
     ActionInput_ctor(act, type, (Actor*)self, action, 0);
-    sub_14023fea0(&act->animEvent);
+    ActionOutput_ctor(&act->animEvent);
     act->flags = 0;
     *(void**)act = vtbl_1418058f8;
     TESActionData_Process(act);
@@ -1254,7 +1254,7 @@ extern "C" void bhkWorld_UnlockForWrite(void* a);  // 14104fd00
 extern "C" void hkpCharacterRigidBody_setListener(char* self, char* obj);  // 140b98880
 extern "C" char* hkpCharacterRigidBody_getRigidBody(char* a);  // 140b98910
 extern "C" void hkpEntity_Activate(char* self);  // 140b4aff0
-extern "C" void sub_14066cea0(void* a, unsigned v);
+extern "C" void bhkWorldObject_SetCollisionFilter(void* a, unsigned v);  // 14066cea0
 extern "C" char Actor_ShouldBeRagdolled(Actor* self);  // 140687c20
 extern "C" char* Main_WorldRootCamera();  // 14065c480
 extern "C" long long bhkCharacterController_MoveImmobile(char* a1, char* a2, bool a3);  // 141065c60
@@ -1356,8 +1356,8 @@ extern "C" DWORD BSFaceGenAnimationData_Reset(long long param_1, float param_2, 
 extern "C" unsigned int BSFaceGenAnimationData_SetExpressionOverride(char* a1, int a2, float a3);  // 1404248d0
 extern "C" long long sub_140424950(char* a1, unsigned a2, float a3);
 extern "C" int sub_14043d3b0(int a1);
-extern "C" void sub_1405ec640(char* self);
-extern "C" void* sub_1405ec790(void* self);
+extern "C" void DialogueItem_dtor(char* self);  // 1405ec640
+extern "C" void* DialogueItem_GetCurrentResponse(void* self);  // 1405ec790
 extern "C" void DialogueItem_RunResult(char* self, unsigned a, bool b);  // 1405ec7b0
 extern "C" void* sub_1405edf10(void* self);
 extern "C" long long sub_1405efdf0(MenuTopicManager* a1, char a2);
@@ -1376,7 +1376,7 @@ extern "C" void AIProcess_ClearActionHeadtrackTarget(char* a, char b);  // 1406f
 extern "C" void AIProcess_ClearDialogHeadTrackTarget(AIProcess* self, unsigned char a2);  // 1406fe850
 extern "C" void sub_14074c2f0(char* a);
 extern "C" char* sub_140757da0(int a1, unsigned char a2);
-extern "C" void sub_140983e80(char* self, Actor* ref, const char* name, bool flag);
+extern "C" void SubtitleManager_ShowSubtitle(char* self, Actor* ref, const char* name, bool flag);  // 140983e80
 extern "C" __int64 SubtitleManager_HideSubtitle(__int64 a1, Actor* a2);  // 140984080
 extern "C" void SendDialogueMenuUpdate();  // 14098e5a0
 extern "C" void operator_delete_sized(void* p, size_t sz) noexcept;  // 1415a743c
@@ -1401,7 +1401,7 @@ struct RefObj48 {
     }
     __forceinline void DecRef() {
         if (_InterlockedExchangeAdd(&refCount, -1) == 1) {
-            sub_1405ec640((char*)this);
+            DialogueItem_dtor((char*)this);
             operator_delete_sized(this, 0x48);
         }
     }
@@ -1435,7 +1435,7 @@ struct RefHandlePtr {
 extern "C" unsigned DAT_14209f908;
 extern "C" unsigned DAT_14209f920;
 extern "C" float DAT_1420a08f8;
-extern "C" bool sub_140285a30(Actor* self);
+extern "C" bool Actor_IsOnHorse(Actor* self);  // 140285a30
 extern "C" bool TESObjectREFR_SetMarkerReserved(TESObjectREFR* self, unsigned int p2, Actor* p3, char p4, char p5);  // 1402ff520
 extern "C" void TESPackage_CopyAllFlags(TESPackage* self, TESPackage* p);  // 140496fb0
 extern "C" void TESPackage_SetPackageSecondLocation(TESPackage* self, void* item);  // 140497e90
@@ -1788,7 +1788,7 @@ extern "C" void* MovementMessageMovementTypeChange_ctor(void* self, void* a2, vo
 extern "C" void MovementMessageMovementTypeChange_dtor(void** a1);  // 1407a73a0
 extern "C" int MovementMessageMovementTypeChange_GetType_a73f0();  // 1407a73f0
 extern "C" void NiAVObject_Update(NiAVObject* self, void* arg);  // 140ee0930
-extern "C" char sub_14104ca70(void* obj, unsigned char b, unsigned char force);
+extern "C" char bhkWorld_RemoveObjects(void* obj, unsigned char b, unsigned char force);  // 14104ca70
 extern "C" bool bhkWorld_SetMotion(void* obj, int value, unsigned char b, char force, unsigned char extra);  // 14104cb90
 extern "C" void bhkWorld_IncRefCount(char* a);  // 14104df50
 extern "C" void bhkWorld_StopBatchingAdds(bhkWorld* self, char a2);  // 14104df60
@@ -1930,7 +1930,7 @@ struct LockGuard_1406b1ab0 {
     }
 };
 }
-extern "C" float sub_1406bd530(TESObjectREFR* self, float a, float b);
+extern "C" float CalcFallingDamage(TESObjectREFR* self, float a, float b);  // 1406bd530
 extern "C" float bhkCharacterController_GetFallDistance(bhkCharacterController* self);  // 141064a70
 extern "C" void FootIKUtils_SetPositionUsingCastResults(char* self, void* a);  // 1407dd840
 extern "C" float DAT_1420b6b80;
@@ -1963,7 +1963,7 @@ extern "C" void AIProcess_RemoveHeadTrackTarget(AIProcess* a1, long long a2);  /
 extern "C" unsigned char sub_1406fefa0(AIProcess* a);
 extern "C" unsigned* AIProcess_GetHeadtrackTarget(AIProcess* a, unsigned* out);  // 1406ff050
 extern "C" unsigned* AIProcess_GetCurrentHeadTrackTarget(AIProcess* a, unsigned* out, unsigned idx);  // 1406ff0a0
-extern "C" unsigned sub_1406ff0e0(AIProcess* a);
+extern "C" unsigned AIProcess_GetCurrentHeadTrackType(AIProcess* a);  // 1406ff0e0
 extern "C" unsigned char sub_140723560(char* a);
 extern "C" void sub_140723580(char* a);
 extern "C" float DAT_14209eb40;
@@ -2026,7 +2026,7 @@ struct TagScope_1406c4cb0 {
 }
 extern "C" bool CombatGroup_IsTarget_18c50(Struct_140818870* self, Character* key);  // 140818c50
 extern "C" char DAT_1431e7950[];
-extern "C" void* sub_140700c60(AIProcess*);
+extern "C" void* AIProcess_GetAttackData(AIProcess*);  // 140700c60
 struct ActionInput;
 struct Obj_1406cbdb0;
 extern "C" char Actor_IsBlocking(Actor* self);  // 1406aef60
@@ -2420,7 +2420,7 @@ L4af:
                 if (r1) AIProcess_GetAnimAction(r1, 1);
             }
             {
-                PackageProcedureNodeState* u = (PackageProcedureNodeState*)sub_1407220d0(this->currentProcess);
+                PackageProcedureNodeState* u = (PackageProcedureNodeState*)AIProcess_GetActorPackage(this->currentProcess);
                 if ((this->actorState2.weaponState >> 2) & 1) {
                     bll = true;
                 } else if (u && ((u->stateId >> 0x11) & 1)) {
@@ -3125,7 +3125,7 @@ L394:
             Struct_140689370_a49* a49 = (Struct_140689370_a49*)(a48 ? (char*)&a48->unk20 : 0);
             unsigned v50 = 0;
             if (a48 && a49) v50 = a49->unk2C;
-            if ((v50 & 0x7f) == 0x1e && ((v50 >> 0xf) & 1)) sub_14066cea0(r8p, v50 & 0xffff7fffu);
+            if ((v50 & 0x7f) == 0x1e && ((v50 >> 0xf) & 1)) bhkWorldObject_SetCollisionFilter(r8p, v50 & 0xffff7fffu);
         }
         goto L5b1;
     }
@@ -3246,7 +3246,7 @@ L5b1:
                     void* a9 = sing->unkBFA ? sing->unk1F0 : 0;
                     ActionInput_ctor(act, 2, this, a9, 0);
                 }
-                sub_14023fea0((char*)&((Struct_140689370_act*)act)->unk28[0]);
+                ActionOutput_ctor((char*)&((Struct_140689370_act*)act)->unk28[0]);
                 ((Struct_140689370_act*)act)->unk58 = 0;
                 *(void**)act = vtbl_1418058f8;
                 TESActionData_Process(act);
@@ -3882,7 +3882,7 @@ void Actor::UpdateSoundCallBack() {
         this->SetSayToTopic(0);
         DialogueItem* v6 = (DialogueItem*)sub_14016e0c0(&this->extraList);
         if (v6) {
-            sub_1405ec640((char*)v6);
+            DialogueItem_dtor((char*)v6);
             operator_delete_sized(v6, 0x48);
         }
         sub_14016edb0((char*)&this->extraList);
@@ -3924,11 +3924,11 @@ void Actor::UpdateSoundCallBack() {
             tmp1.p = nullptr;
 
             if (v63.p) {
-                if (!sub_1405ec790(v63.p)) {
+                if (!DialogueItem_GetCurrentResponse(v63.p)) {
                     DialogueItem_RunResult((char*)v63.p, 1, false);
                 }
             }
-            if (!v63.p || !sub_1405ec790(v63.p)) {
+            if (!v63.p || !DialogueItem_GetCurrentResponse(v63.p)) {
                 TESObjectREFR_SetCurrentSceneActionComplete(this, 0);
                 int v73;
                 int* v14 = this->GetHeadingTarget(&v73);
@@ -4011,7 +4011,7 @@ void Actor::UpdateSoundCallBack() {
             tmp2.p = nullptr;
 
             if (v64.p) {
-                if (!sub_1405ec790(v64.p)) {
+                if (!DialogueItem_GetCurrentResponse(v64.p)) {
                     DialogueItem_RunResult((char*)v64.p, 1, false);
                 }
                 TESObjectREFR_SetCurrentSceneActionComplete(this, 0);
@@ -4069,8 +4069,8 @@ void Actor::UpdateSoundCallBack() {
                 tmp3.p = nullptr;
 
                 int durationTicks = 0x14;  // src: GUESS (low) default duration when no voice data
-                if (v65.p && sub_1405ec790(v65.p)) {
-                    durationTicks = BSString_GetLength_49ae0(sub_1405ec790(v65.p));
+                if (v65.p && DialogueItem_GetCurrentResponse(v65.p)) {
+                    durationTicks = BSString_GetLength_49ae0(DialogueItem_GetCurrentResponse(v65.p));
                 } else {
                     DialogueSpeakerRecord* v42 = (MenuTopicManager_pInstance)->lastSelectedDialogue;
                     if (v42) {
@@ -4096,7 +4096,7 @@ void Actor::UpdateSoundCallBack() {
                 if (res) {
                     const char* v50 = *res;
                     const char* v51 = v50 ? v50 : str_Empty_19;
-                    sub_140983e80(SubtitleManager_pInstance, this, v51, true);
+                    SubtitleManager_ShowSubtitle(SubtitleManager_pInstance, this, v51, true);
                 }
             } else if (AIProcess_GetGreetingFlag((char*)this->currentProcess)) {
                 if (v44) {
@@ -4125,7 +4125,7 @@ void Actor::UpdateSoundCallBack() {
                 bool v59 = v3 && (((v3->unk3C >> 9) & 1) != 0);
                 Opaque_1402e0660_soundList* v60 = (Opaque_1402e0660_soundList*)SubtitleManager_pInstance;
                 const DialogueSoundQueueNode* v61 = (DialogueSoundQueueNode*)sub_1406f4030(this->currentProcess);
-                sub_140983e80((char*)v60, this, (const char*)v61, v59);
+                SubtitleManager_ShowSubtitle((char*)v60, this, (const char*)v61, v59);
             }
             this->soundCallBackSet = 0xFF;
         }
@@ -4192,7 +4192,7 @@ unsigned int Actor::InitiateDialogue(Actor* target, PackageLocation* loc1, Packa
             DetectionState* v21;
             unsigned v22;
             unsigned v23;
-            if ((v19 && !v19->processLevel && (v20 = (ActorKnowledge*)v19->CreateActorKnowledge(this, target)) != nullptr && (v21 = v20->GetValidDetectionTarget(3)) != nullptr && v21->has360LOS != 0) || (!sub_140285a30(this) && (v22 = this->actorState1.lifeState, (v22 & 0x3C000) != 0) && ((v22 & 0x3C000) == 0xC000 || (v22 & 0x3C000) == 0x1C000) && !sub_140285a30(target) && (v23 = target->actorState1.lifeState, (v23 & 0x3C000) != 0) && ((v23 & 0x3C000) == 0xC000 || (v23 & 0x3C000) == 0x1C000))) {
+            if ((v19 && !v19->processLevel && (v20 = (ActorKnowledge*)v19->CreateActorKnowledge(this, target)) != nullptr && (v21 = v20->GetValidDetectionTarget(3)) != nullptr && v21->has360LOS != 0) || (!Actor_IsOnHorse(this) && (v22 = this->actorState1.lifeState, (v22 & 0x3C000) != 0) && ((v22 & 0x3C000) == 0xC000 || (v22 & 0x3C000) == 0x1C000) && !Actor_IsOnHorse(target) && (v23 = target->actorState1.lifeState, (v23 & 0x3C000) != 0) && ((v23 & 0x3C000) == 0xC000 || (v23 & 0x3C000) == 0x1C000))) {
                 procFlags = iAIMaxSocialDistanceToTriggerEvent;
             }
         }
@@ -4798,7 +4798,7 @@ unsigned int Actor::MoveToMiddleHigh() {
         this->boolFlags &= ~0x40u;
     }
 
-    if (sub_1407220d0(this->currentProcess)) {
+    if (AIProcess_GetActorPackage(this->currentProcess)) {
         this->IsFollowing(g_pPlayer);
     }
 
@@ -5231,7 +5231,7 @@ void Actor::FinishLoadGame(BGSLoadFormBuffer* a2__p) {
                         ReleaseRef(v143);
                     }
                 } else {
-                    sub_14104ca70(root3D, 1, 0);
+                    bhkWorld_RemoveObjects(root3D, 1, 0);
                 }
 
                 if (v128) {
@@ -5287,7 +5287,7 @@ void Actor::FinishLoadGame(BGSLoadFormBuffer* a2__p) {
             }
         }
     } else if (self_->currentProcess) {
-        if (!sub_140285a30((Actor*)a1)) {
+        if (!Actor_IsOnHorse((Actor*)a1)) {
             uint32_t f = a1->unkC8;
             if ((f & 0x3C000) != 0 && ((f & 0x3C000) == 0xC000 || (f & 0x3C000) == 0x1C000)) {
                 if (self_->currentProcess->GetCurrentFurnitureMarkerID_1407253c0() == 0xFFFFFFFF) {
@@ -5639,7 +5639,7 @@ long long Actor::ProcessEvent(Opaque_1406b21b0_hitData* hitData /* src: GUESS (l
                 if (actor->flags & 0x80) {
                     if (!(((Struct_1406b21b0_unk120*)refPart->unk120)->unk108 & 0x80)) {
                         float landSpeed = bhkCharacterController_GetFallDistance(actor);  // src: GUESS (low)
-                        float damage = sub_1406bd530(self, landSpeed, kFloat_1_copy10);  // src: GUESS (low)
+                        float damage = CalcFallingDamage(self, landSpeed, kFloat_1_copy10);  // src: GUESS (low)
                         if (damage > 0.0f) {
                             Actor_DoDamage(self, damage, 0, 1);
                             if ((void*)self == ((void*)TESObjectREFR_pPlayerRefr)) {
@@ -5709,7 +5709,7 @@ void Actor::ProcessTracking(float dt) {
     unsigned hSlot = handle;
 
     BGSScene* scene = this->GetCurrentScene();  // src: GUESS (confidence: high)
-    if ((g_pPlayer->byCharGenFlag & 4) == 0 && scene && sub_1406ff0e0(this->currentProcess) == 2) {
+    if ((g_pPlayer->byCharGenFlag & 4) == 0 && scene && AIProcess_GetCurrentHeadTrackType(this->currentProcess) == 2) {
         unsigned tmp44;
         AIProcess_GetCurrentHeadTrackTarget(this->currentProcess, &tmp44, 2);
         if (tmp44 == BSUntypedPointerHandle_16_10_hNull ||
@@ -6034,7 +6034,7 @@ bool Actor::IsPowerAttacking() {
     AIProcess* process = this->currentProcess;  // src: GUESS (medium)
     Struct_1406cb980_obj** slot;  // src: GUESS (medium) (points at the object whose flags are tested)
     if (process)
-        slot = (Struct_1406cb980_obj**)sub_140700c60(process);
+        slot = (Struct_1406cb980_obj**)AIProcess_GetAttackData(process);
     else
         slot = (Struct_1406cb980_obj**)g_Actor_pNiRefObject;
     if (*slot && (((*slot)->unk28 >> 2) & 1))
@@ -6082,7 +6082,7 @@ long long Actor::TryShieldBash(unsigned char flag /* src: GUESS (low) */) {
                 if (passed) {
                     actionForm = BGSDefaultObjectManager_GetDefaultObject(0x4A);
                     ActionInput_ctor(&req, 2, targetPtr, actionForm, 0);
-                    sub_14023fea0(reqName);
+                    ActionOutput_ctor(reqName);
                     reqF58 = 0;
                     reqBase[0] = TESActionData_vftable;
                     TESActionData_Process(&req);

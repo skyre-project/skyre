@@ -67,7 +67,7 @@ static_assert(sizeof(Struct_14054ac90_this) == 0x20, "Struct_14054ac90_this layo
 
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
 extern "C" bool BSTArray_CachedRaycastData_BSTArrayHeapAllocator_SetSize(void* arr, unsigned want);  // 14054c6f0
-extern "C" void sub_14054b280(char* a1, unsigned* a2);
+extern "C" void CachedRaycastData_ExtractCastInfo(char* a1, unsigned* a2);  // 14054b280
 extern "C" void BSScatterTable_Insert_4bf10(char* a1, uint64_t* a2, uint64_t* a3, char* a4);  // 14054bf10
 extern "C" volatile long DAT_1432047d8;
 extern "C" volatile long DAT_1432047dc;
@@ -162,9 +162,9 @@ extern "C" char DAT_1418e9d20[];
 extern "C" char DAT_1420b3bd0[];
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
-extern "C" char* BSTArrayBase_ctor(void* a);
-extern "C" char* BSTArrayHeapAllocator_ctor(void* a);
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
+extern "C" char* BSTArrayBase_ctor(void* a);  // 140ce0970
+extern "C" char* BSTArrayHeapAllocator_ctor(void* a);  // 140ce0cb0
+extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void dtor_14054a290(void*);
 namespace {
 struct Guard {
@@ -277,7 +277,7 @@ char* BGSFootIkRaycastInterfaceDB::RequestImpl(uint64_t apCharacterC /* name src
                         ((Struct_14054ac90_base*)((char*)base + off))->unk20 = 0;
                         ((Struct_14054ac90_base*)((char*)base + off))->unk28 = 0;
                         unsigned tmpVal = valLo;
-                        sub_14054b280((char*)*arrPtr + off, &tmpVal);
+                        CachedRaycastData_ExtractCastInfo((char*)*arrPtr + off, &tmpVal);
                         pairVal = (pairVal & 0xFFFFFFFFULL) | ((uint64_t)chosen << 32);
                         char dummy;
                         BSScatterTable_Insert_4bf10(tablePtr, &apCharacterC, &pairVal, &dummy);

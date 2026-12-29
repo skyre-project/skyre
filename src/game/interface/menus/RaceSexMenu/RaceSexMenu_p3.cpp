@@ -546,7 +546,7 @@ extern "C" void TESNPC_SetMorphPreset(TESNPC* a, unsigned int b, unsigned int c)
 extern "C" void FormatIndexedName(char* buf, unsigned int size, unsigned int id, unsigned int x, bool flag);  // 1403bf4b0
 extern "C" void sub_14043d460(TESObjectREFR* ref /* src: GUESS (medium) */, float* rgb /* src: GUESS (medium) */);
 extern "C" unsigned long long TESRace_GetFaceDetailsTextureSet(char* a, char* b, char* c);  // 1403e8610
-extern "C" void sub_14096c020(char* a, BGSTextureSet* b);
+extern "C" void RaceSexMenu_OnFaceDetailsChanged(char* a, BGSTextureSet* b);  // 14096c020
 extern "C" unsigned char DAT_143258470;
 extern "C" char DAT_141b58020[];
 extern "C" const char* DAT_1420ae1f8;
@@ -1388,7 +1388,7 @@ void RaceSexMenu::SetSliderValue_14096cf10(float value /* src: GUESS (medium) */
     unsigned int entryIndex = *(unsigned int*)&this->raceIndex;  // src: GUESS (low)
     char* entry = ((Struct_14096cf10_subTable_el*)subTable)[entryIndex].unk08;  // src: GUESS (low)
     ((Struct_14096ca90_entryData_el*)entry)[slot].unk130 = value;
-    ::sub_14096c020((char*)this, raceResult);
+    ::RaceSexMenu_OnFaceDetailsChanged((char*)this, raceResult);
 }
 
 // sub_14096cfe0  name: RaceSexMenu::SetUpCategories  // src: LE_MAP (?SetUpCategories@RaceSexMenu@@IAEXXZ, matched within its source file (tools: small pool), confidence: medium: score 12.4, gap 7.9)

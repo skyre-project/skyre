@@ -188,7 +188,7 @@ static_assert(sizeof(Struct_140bcc7e0_v47) == 0x40, "Struct_140bcc7e0_v47 layout
 extern "C" void hkMemoryAllocator_SizedHeaderFree(void* a1, void* a2);  // 140aa3a70
 extern "C" void hkString_memCpy(char* a, char* b, char* c);  // 140aa5f70
 extern "C" char* hkbContext_ctor(char* a, char* b, char* c, char* d, unsigned long long e);  // 140acae30
-extern "C" char* sub_140acae70(char* a1);
+extern "C" char* hkbContext_getWorld(char* a1);  // 140acae70
 extern "C" void hkbFootIkDriver_doFootIk(char* a1, char* a2, void* a3);  // 140ad2300
 extern "C" __int64 hkbFootIkDriver_reset(char* a1);  // 140ad41c0
 extern "C" void* hkbCharacter_accessPoseLocal(char* self);  // 140ad7d00
@@ -330,7 +330,7 @@ extern "C" void sub_140bcc7e0(BShkbAnimationGraph* self, unsigned short interpol
                                     _mm_storeu_ps((float*)&((Struct_140bcc7e0_ptr*)((char*)ptr + transformOffset))->unk10[0], _mm_loadu_ps(unk88 + 4));
                                     _mm_storeu_ps((float*)&((Struct_140bcc7e0_ptr*)((char*)ptr + transformOffset))->unk20[0], _mm_loadu_ps(unk88 + 8));
 
-                                    char* v25 = sub_140acae70(context);
+                                    char* v25 = hkbContext_getWorld(context);
                                     {
                                         LockGuard lg(v25);
                                         if (*(unsigned short*)&self->unk240 > 0 && (((Struct_140bcc7e0_a1_2*)self)->unk249) != 0 && bFootIK_Animation != 0 && (void*)self->rootNode != 0) {
@@ -359,7 +359,7 @@ extern "C" void sub_140bcc7e0(BShkbAnimationGraph* self, unsigned short interpol
         Struct_140bcc7e0_v35_base* v35_base = (Struct_140bcc7e0_v35_base*)self->characterInstance.unk50;
         Struct_140bcc7e0_v35* mirroredPoseData = (Struct_140bcc7e0_v35*)v35_base->unk40;
         if (mirroredPoseData && mirroredPoseData->unk88 && (void*)self->characterInstance.unk40) {
-            char* v36 = sub_140acae70(context);
+            char* v36 = hkbContext_getWorld(context);
             {
                 LockGuard lg(v36);
                 if ((((Struct_140bcc7e0_a1_2*)self)->unk249) != 0 && bFootIK_Animation != 0 && (void*)self->rootNode != 0) {

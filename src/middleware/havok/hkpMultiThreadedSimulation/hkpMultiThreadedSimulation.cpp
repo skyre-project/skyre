@@ -448,7 +448,7 @@ struct ArrData_1410dcc30 {
     int count;
     unsigned cap;
 };
-extern "C" void* sub_140c07010(void* a, void* b);
+extern "C" void* hkAgentNnMachine_FindAgent(void* a, void* b);  // 140c07010
 extern "C" void* hkpWorldAgentUtil_removeAgent(void* a);  // 140b7ef10
 // sub_1410dcd90: conditional vtable dispatch on two object-pair slots (vfunc+0x50), tail-calls the second.
 typedef long long (*VF50)(void*, void*);
@@ -758,15 +758,15 @@ struct Struct_1410da2e0_src {
 static_assert(sizeof(Struct_1410da2e0_src) == 0x98, "Struct_1410da2e0_src layout");
 }
 extern "C" char DAT_143262a70[];
-extern "C" unsigned long long hkMemorySystem_getInstance();
-extern "C" int hkpWorld_calcRequiredSolverBufferSize(char* a1, char* a2, void* a3, void* a4);
-extern "C" void EmptyFunction_58ae0();
-extern "C" unsigned long long hkpWorld_GetMemoryWatchDog(char* a);
-extern "C" void hkpSimulation_applyActions(char* a1);
-extern "C" void hkpWorldMemoryUtil_checkMemoryForIntegration(char* a1);
-extern "C" void hkJobQueue_setQueueCapacityForJobType(void* rcx, unsigned int edx, unsigned int r8d);
-extern "C" void hkJobQueue_addJob_f96b0(void* rcx, unsigned short* rdx, unsigned int r8d);
-extern "C" void EmptyFunction_1ab50();
+extern "C" unsigned long long hkMemorySystem_getInstance();  // 140abfb50
+extern "C" int hkpWorld_calcRequiredSolverBufferSize(char* a1, char* a2, void* a3, void* a4);  // 140b58080
+extern "C" void EmptyFunction_58ae0();  // 140b58ae0
+extern "C" unsigned long long hkpWorld_GetMemoryWatchDog(char* a);  // 140b58b00
+extern "C" void hkpSimulation_applyActions(char* a1);  // 140b6e800
+extern "C" void hkpWorldMemoryUtil_checkMemoryForIntegration(char* a1);  // 140b7c320
+extern "C" void hkJobQueue_setQueueCapacityForJobType(void* rcx, unsigned int edx, unsigned int r8d);  // 140bf9120
+extern "C" void hkJobQueue_addJob_f96b0(void* rcx, unsigned short* rdx, unsigned int r8d);  // 140bf96b0
+extern "C" void EmptyFunction_1ab50();  // 140c1ab50
 // 140c1ab50
 namespace {
 struct StepJob {
@@ -1048,7 +1048,7 @@ void* hkpMultiThreadedSimulation::removeCollisionPair(void** a2) {
     long long ownerOffsetB = collidableB->unk20;
     void* result;
     if (!unk08->unkA0 || *(char*)(unk20 + (char*)&collidableA->unk160) == 5 || *(char*)(ownerOffsetB + (char*)&collidableB->unk160) == 5 || *(unsigned long long*)(unk20 + (char*)&collidableA->unk130) == *(unsigned long long*)(ownerOffsetB + (char*)&collidableB->unk130)) {
-        void* r = sub_140c07010(collidableA, collidableB);
+        void* r = hkAgentNnMachine_FindAgent(collidableA, collidableB);
         if (r)
             return hkpWorldAgentUtil_removeAgent(r);
         return r;

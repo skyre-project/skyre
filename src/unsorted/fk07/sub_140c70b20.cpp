@@ -62,10 +62,10 @@ extern "C" void hkArrayUtil_reserve(void* alloc, void* d, int count, int elemSiz
 extern "C" int hkArrayUtil_reserveMore(void* alloc, void* d, int elemSize);  // 140aa3780
 extern "C" __int64 hkContainerTempAllocator_Allocator_bufFree(__int64 a1, __int64 a2, unsigned int a3);  // 140aa3b30
 extern "C" void* hkCachedHashMap_getWithDefault(void* a, void* b, void* c);  // 140ab5ab0
-extern "C" void hkCachedHashMap_insert_b5b10(void* t, const char* key, void* val);
+extern "C" void hkCachedHashMap_insert_b5b10(void* t, const char* key, void* val);  // 140ab5b10
 extern "C" char* hkDataClass_ctor(char* a, char* b);  // 140c5b3d0
 extern "C" void hkDataClass_dtor(void* a);  // 140c5b3e0
-extern "C" bool sub_140c5b3f0(void* a);
+extern "C" bool hkDataClass_isNull(void* a);  // 140c5b3f0
 extern "C" const char* hkDataClass_getName(char* a);  // 140c5b400
 extern "C" char* hkDataClass_getParent(char** a1, char* a2);  // 140c5b420
 extern "C" int sub_140c5b490(char* a);
@@ -87,7 +87,7 @@ extern "C" void sub_140c70b20(char* a1, Struct_140c70b20_a2* a2) {
         {
             NodeHandle tmp;
             char* parent = hkDataClass_getParent((char**)a2, (char*)&tmp);
-            hasParent = !sub_140c5b3f0(parent);
+            hasParent = !hkDataClass_isNull(parent);
         }
         if (hasParent) {
             NodeHandle tmp;

@@ -577,8 +577,8 @@ struct ActionInput_140745200;
 }
 extern "C" void ActionInput_dtor_f3900(ActionInput_140745200* self);  // 1401f3900
 extern "C" void ActionInput_ctor(ActionInput_140745200* self, unsigned int a2, Actor* a3, BGSKeyword* a4, long long a5);  // 1401f3a20
-extern "C" Obj* sub_14023fea0(Obj* self);
-extern "C" bool sub_140285a30(Actor* self);
+extern "C" Obj* ActionOutput_ctor(Obj* self);  // 14023fea0
+extern "C" bool Actor_IsOnHorse(Actor* self);  // 140285a30
 extern "C" void TESObjectCELL_UpdateSeenDataForPlayerLoc(float* a1, long long a2);  // 1402c8720
 extern "C" P TESObjectREFR_FindReferenceFor3D(P node);  // 1402eece0
 extern "C" unsigned char TESObjectREFR_IsFurniture_ffa40(char* a);  // 1402ffa40
@@ -604,7 +604,7 @@ extern "C" void AIProcess_Update3DModel_Impl(long long param_1, long long* param
 extern "C" unsigned int AIProcess_GetFadeState(long long a1);  // 1406fe000
 extern "C" bool AIProcess_FadeUpdate(long long a1, Actor* a2, float a3);  // 1406fe1f0
 extern "C" char* AIProcess_GetMuzzleFlash(long long a1);  // 1406ff360
-extern "C" void sub_1407001c0(long long a1, int a2, float a3);
+extern "C" void AIProcess_SetRegenDelay(long long a1, int a2, float a3);  // 1407001c0
 extern "C" void** sub_140720700(long long a1);
 extern "C" void** sub_140720720(long long a1);
 extern "C" void* AIProcess_GetRunOncePackage(long long a1);  // 140721f50
@@ -622,7 +622,7 @@ extern "C" void sub_1407651c0(void* a1, void* a2);
 extern "C" void PlayerCharacter_CollectFlaggedRefsSortedByDistance(void* a1, void* a2);  // 140765490
 extern "C" unsigned char PlayerRegionState_TestPointInRegions(PlayerRegionState* a1, void* a2);  // 1407798f0
 extern "C" unsigned char TESActionData_Process(char* a);  // 14078db80
-extern "C" void sub_1407f5c70(ReferenceEffectLightAttachment* a1, float a2, char* a3);
+extern "C" void MuzzleFlash_Update(ReferenceEffectLightAttachment* a1, float a2, char* a3);  // 1407f5c70
 extern "C" void VATS_Update(char* a1);  // 140806f80
 extern "C" float VATS_GetPlayerUpdateMult(char* self);  // 1408082d0
 extern "C" void PlayerCamera_SetSittingRotation(char* a, float b);  // 1408f8eb0
@@ -640,7 +640,7 @@ struct ScrapArray_140745200;
 extern "C" void BSScrapArrayAllocator_Deallocate(ScrapArray_140745200* arr);  // 140ce11f0
 extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
 extern "C" void NiAVObject_Update(void** self, void* arg);  // 140ee0930
-extern "C" long long sub_141048140(Table* t, int key);
+extern "C" long long bhkWorldObject_GetAVObject(Table* t, int key);  // 141048140
 extern "C" bool bhkWorld_EnableCollision(void* target, unsigned char val, unsigned char flag, char force);  // 14104d120
 extern "C" void bhkRagdollPenetrationUtil_Update(long long a1);  // 14105f590
 extern "C" char* sub_141066160(bhkCharacterController* a1);
@@ -824,7 +824,7 @@ struct Functor {
 }
 struct BGSSaveGameBuffer;
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle, char** out);  // 14017ebe0
-extern "C" bool sub_14018ff80(unsigned* handle, long long* out);
+extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_8ff80(unsigned* handle, long long* out);  // 14018ff80
 extern "C" void BGSInstancedQuestObjective_SaveGame(int* a1, char* a2);  // 140391c40
 extern "C" __int64 TESQuest_GetStageIndexForStageItem(TESQuest* a1, __int64 a2);  // 1403d0aa0
 extern "C" float GetGlobal_58c30();  // 140558c30
@@ -875,7 +875,7 @@ __forceinline void SaveRefHandle(BGSSaveGameBuffer* buf, unsigned handleVal) {
 __forceinline void SaveCellHandle(BGSSaveGameBuffer* buf, unsigned handleVal) {
     unsigned h = handleVal;
     RefHandlePtr ref;
-    sub_14018ff80(&h, (long long*)&ref.p);
+    BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&h, (long long*)&ref.p);
     BGSSaveGameBuffer_SaveFormID_39b00(buf, (unsigned long long)ref.p, 0);
 }
 
@@ -889,7 +889,7 @@ extern "C" unsigned char Actor_Dismount(PlayerCharacter* self, unsigned n);  // 
 extern "C" void AIProcess_Set3DUpdateFlag(char* a, char* b);  // 140724600
 extern "C" void Character_FinishLoadGame();  // 14073a8a0
 extern "C" void PlayerCharacter_Show1stPerson(PlayerCharacter* self, unsigned char b);  // 140748d10
-extern "C" void sub_140752630(char* self, char* ref, int a3, float a4, bool a5);
+extern "C" void PlayerCharacter_CreateMouseSpring(char* self, char* ref, int a3, float a4, bool a5);  // 140752630
 extern "C" unsigned int SetCollisionOwnerRecursive(NiAVObject* a1, void* a2);  // 140766a90
 extern "C" char PlayerCharacter_UpdatePlayerCombat(char* a1, float a2);  // 140776910
 extern "C" float DAT_141b5bdd0;
@@ -1287,7 +1287,7 @@ void PlayerCharacter::Update(float a2) {
         long long w = sub_141066240(cell);
         if (w) {
             Table* tbl = (Table*)((bhkCharacterController*)w)->GetBodyImpl();
-            TESObjectREFR* entry = (TESObjectREFR*)sub_141048140(tbl, 0);
+            TESObjectREFR* entry = (TESObjectREFR*)bhkWorldObject_GetAVObject(tbl, 0);
             TESForm* ref = (TESForm*)TESObjectREFR_FindReferenceFor3D((P)entry);
             Struct_140745200_matched* matched = nullptr;
             if (ref) {
@@ -1359,7 +1359,7 @@ void PlayerCharacter::Update(float a2) {
         PlayerCharacter_RemovePlayerAction(this, 7, 0);
     }
 
-    if (!sub_140285a30(this) && (this->actorState1.lifeState & 0x3c000) == 0xc000 &&
+    if (!Actor_IsOnHorse(this) && (this->actorState1.lifeState & 0x3c000) == 0xc000 &&
         (NiPoint2_ZERO != PlayerControls_pInstance->data.moveInputVec.x ||
          g_PlayerControls_Ctor_float != PlayerControls_pInstance->data.moveInputVec.y)) {
         int tmpHandle = 0;
@@ -1537,7 +1537,7 @@ void PlayerCharacter::Update(float a2) {
                 float delta = (kFloat_Neg1 / BSTimer_fGlobalTimeMultiplierTarget) * a2 * val180;
                 av->ModActorValue(2, 0x1a, delta);
                 if (oldAv > 0.0f && av->GetActorValue(0x1a) <= 0.0f) {
-                    sub_1407001c0((long long)this->currentProcess, 0x1a, fBowZoomStaminaRegenDelay);
+                    AIProcess_SetRegenDelay((long long)this->currentProcess, 0x1a, fBowZoomStaminaRegenDelay);
                     HUDMenu_FlashMeter(0x1a);
                     this->actorState2.weaponState &= ~0x100u;
                 }
@@ -1662,7 +1662,7 @@ void PlayerCharacter::Update(float a2) {
 
         if (AIProcess_GetMuzzleFlash((long long)this->currentProcess)) {
             ReferenceEffectLightAttachment* f360 = (ReferenceEffectLightAttachment*)AIProcess_GetMuzzleFlash((long long)this->currentProcess);
-            sub_1407f5c70(f360, a2, (char*)this);
+            MuzzleFlash_Update(f360, a2, (char*)this);
         }
         TESObjectCELL_UpdateSeenDataForPlayerLoc((float*)&this->data.location, (long long)this->parentCell);
         if (this->currentProcess) {
@@ -1736,7 +1736,7 @@ void PlayerCharacter::Update(float a2) {
                 BGSKeyword* act = (BGSKeyword*)BGSDefaultObjectManager_GetDefaultObject(0x51);
                 ActionInput_140745200 actData;
                 ActionInput_ctor(&actData, 1, this, act, 0);
-                sub_14023fea0((Obj*)actData.str28);
+                ActionOutput_ctor((Obj*)actData.str28);
                 actData.field58 = 0;
                 actData.vftable = vtbl_1418058f8;
                 if (!TESActionData_Process((char*)&actData)) {
@@ -2754,7 +2754,7 @@ void PlayerCharacter::FinishLoadGame(BGSLoadFormBuffer* a2__p) {
     if (ref1.p) {
         int st = this->grabType;
         if (st != 2) {
-            ::sub_140752630((char*)this, ref1.p, st, this->grabDistance, false);
+            ::PlayerCharacter_CreateMouseSpring((char*)this, ref1.p, st, this->grabDistance, false);
         }
     }
 
@@ -2879,7 +2879,7 @@ unsigned long long PlayerCharacter::GetNumberOfFollowers() {
             if (cursor == endPtr) break;
 
             long long refObj = 0;  // src: GUESS (medium) (smart pointer resolved from the handle)
-            sub_14018ff80((unsigned*)cursor, &refObj);
+            BSPointerHandleManagerInterface_GetSmartPointer_8ff80((unsigned*)cursor, &refObj);
             heldRef = (Struct_1407553e0_heldRef*)refObj;
             char keep;  // src: GUESS (high) (filter result; 0 means drop)
             if (refObj == 0 || (keep = Actor_IsFollowing_9ff80(refObj, self)) == '\0') {
@@ -3026,7 +3026,7 @@ long long PlayerCharacter::ProcessEvent(MenuOpenCloseEvent* state /* src: GUESS 
     InterfaceStrings* formTable;  // src: GUESS (medium) global table, compared against form vtbl slots
     char* stateForm;  // src: GUESS (low)
     // 0x8a4 is the smart-pointer slot inside the global manager at (*(char**)&DAT_143230778)
-    sub_14018ff80((unsigned*)&((PlayerCharacter*)g_pPlayer)->actorDoingPlayerCommand, (long long*)&smartRef);
+    BSPointerHandleManagerInterface_GetSmartPointer_8ff80((unsigned*)&((PlayerCharacter*)g_pPlayer)->actorDoingPlayerCommand, (long long*)&smartRef);
     {
         // releases the smart reference when the scope ends
         RefRel g;

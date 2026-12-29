@@ -2,9 +2,9 @@
 // sub_14066eae0: forwards (ptr at +0x8, byte at +0x10) to sub_14024a2a0 and returns 0
 #include "types/MiscStatIncrementer.h"
 #include "skd.h"
-extern "C" int sub_14024a2a0(void* key, char notify);
+extern "C" int MiscStatManager_Increment(void* key, char notify);  // 14024a2a0
 
 extern "C" BSEventNotifyControl sub_14066eae0(MiscStatIncrementer* self) {
-    sub_14024a2a0(self->statID, self->shouldSendUpdateEvent);
+    MiscStatManager_Increment(self->statID, self->shouldSendUpdateEvent);
     return BSEventNotifyControl::kContinue;
 }

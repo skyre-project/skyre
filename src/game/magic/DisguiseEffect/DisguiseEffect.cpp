@@ -58,7 +58,7 @@ extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memory
 extern "C" void DetectionCollector_ctor(void* p, unsigned n);  // 1407c4d10
 extern "C" Actor* MagicTarget_GetTargetAsActor(Obj* p);  // 1405d26e0
 extern "C" unsigned* BSPointerHandleManager_GetHandle(unsigned* param_1, TESObjectREFR* param_2);  // 14017e4b0
-extern "C" bool sub_14018ff80(unsigned* handle, char** out);
+extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_8ff80(unsigned* handle, char** out);  // 14018ff80
 extern "C" bool Actor_AddDetectionListener(char* self, void* a, void* b, int c);  // 1406a2350
 extern "C" void DetectionCollector_Start(void* p);  // 1407c4de0
 extern "C" long long MagicTarget_Dispel_d0ff0(char* a1, char* a2, char* a3, char* a4, bool a5);  // 1405d0ff0
@@ -183,7 +183,7 @@ long long DisguiseEffect::InitiateDetectionCheck() {
     for (unsigned idx = 0; idx < registry->highActorHandles.size; ++idx) {  // src: GUESS (medium)
         unsigned handle = ((unsigned*)registry->highActorHandles.data)[idx];  // src: GUESS (medium)
         Struct_1405c5d70_obj* obj = 0;  // src: GUESS (medium)
-        sub_14018ff80(&handle, (char**)&obj);
+        BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&handle, (char**)&obj);
         if (obj && !((TESObjectREFR*)obj)->IsDead(0))
             Actor_AddDetectionListener((char*)obj, g_pPlayer, rec, 3);
         if (obj) {

@@ -29,7 +29,7 @@ struct Frame {
 }
 
 extern "C" char NodeAndTangentFunctor_GroundNodeAndTangentModifyFunctor_call(long long a1, void* a2, int a3, void* a4, void* a5);  // 1412437f0
-extern "C" float sub_141244080(void* a1);
+extern "C" float AngleSinCosArc_GetAngleLength(void* a1);  // 141244080
 extern "C" __m128 sincosf_a8050(float x);  // 1415a8050
 extern "C" unsigned char BSPathSmootherRayCast_SimpleCheckArcAgainstNavMesh(void* tr, void* a2, void* pt, void* out);  // 14120b960
 
@@ -37,7 +37,7 @@ extern "C" unsigned char sub_1412431f0(long long a1, char* ctx /* src: GUESS (lo
     unsigned char keepGoing = 1;  // src: GUESS (medium) loop flag returned by sub_14120b960
     Frame frame;  // src: GUESS (low) stack-local working copy of the point pair and transform
     NodeAndTangentFunctor_GroundNodeAndTangentModifyFunctor_call(a1, pt, pt->n, ctx, xf);
-    float arcLen = sub_141244080(pt);  // src: GUESS (medium) total arc length
+    float arcLen = AngleSinCosArc_GetAngleLength(pt);  // src: GUESS (medium) total arc length
     if (arcLen <= maxSeg)
         goto L8;
     {

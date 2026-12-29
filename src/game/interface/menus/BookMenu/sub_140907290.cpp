@@ -43,7 +43,7 @@ extern "C" ExtraTextDisplayData* ExtraDataList_GetTextData(void* self);  // 1401
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(void* handle, void* out);  // 14017ed00
 struct TESObjectREFR;
 extern "C" unsigned char TESObjectBOOK_Read(char* a1, char* a2);  // 140280290
-extern "C" BSSysInfoSystemUtility* sub_14159dfc0(void);
+extern "C" BSSysInfoSystemUtility* BSSysInfoSystemUtility_QInstance(void);  // 14159dfc0
 extern "C" long long Localization_ResolveLanguageId(BSSysInfoSystemUtility* a1);  // 14159e110
 
 extern "C" float DAT_14191f660;
@@ -98,7 +98,7 @@ struct PtrGuard {
 extern "C" void sub_140907290(const char** name /* src: GUESS (low) */, BaseExtraList* extraList /* src: GUESS (low) */, TESForm* form /* src: GUESS (medium) */, char* textPtr /* src: GUESS (low) */, const float* offsets /* src: GUESS (low) */, const ::Matrix3x4* transform /* src: GUESS (low) */, float scale /* src: GUESS (low) */, bool useDefaults /* src: GUESS (low) */) {
     TagScope tag(0x46);  // src: GUESS (low)
 
-    int sceneType = Localization_ResolveLanguageId(sub_14159dfc0());  // src: GUESS (low)
+    int sceneType = Localization_ResolveLanguageId(BSSysInfoSystemUtility_QInstance());  // src: GUESS (low)
     if (!form || form->formID != 0xFE02E81Cu || (g_BookMenu_OpenBookMenu_flag = true, sceneType != 4)) {
         g_BookMenu_OpenBookMenu_flag = false;
     }

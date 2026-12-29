@@ -5,7 +5,7 @@
 extern "C" void GMsgFormat_dtor(char* self);  // 140d70780
 extern "C" void GMsgFormat_Parse(char* p, const char* s);  // 140d73800
 extern "C" void crt_security_check_cookie(unsigned long long cookie);  // 1415a89e0
-extern "C" void sub_140d70350(char* p, int* arg);
+extern "C" void GMsgFormat_ctor(char* p, int* arg);  // 140d70350
 extern "C" void GMsgFormat_FormatD1_int(char* p, int* arg);  // 140dbc910
 extern "C" void GMsgFormat_FinishFormatD(char* self);  // 140d71e70
 extern "C" unsigned long long DAT_1420da488;
@@ -31,7 +31,7 @@ extern "C" void sub_140e75140(GColor* self, __int64 pbuffer) {
     f.v11 = pbuffer;
     f.v10 = 2;
     f.v12 = 0x200;
-    sub_140d70350(f.buf, &f.v10);
+    GMsgFormat_ctor(f.buf, &f.v10);
     GMsgFormat_Parse(f.buf, str_141a3fe88);
     GMsgFormat_FormatD1_int(f.buf, &f.v6);
     GMsgFormat_FormatD1_int(f.buf, &f.v7);

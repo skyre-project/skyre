@@ -120,16 +120,16 @@ struct Struct_140866600_charA {
     unsigned char unkC0[0x8];  // C0  src: SHAPE (embedded object: address only)
 };
 }
-extern "C" void BSFixedString_Release(void* self);
-extern "C" char* BSTArrayBase_ctor(char* self);
-extern "C" void BSTArrayBase_dtor_e0ca0(void* self);
-extern "C" void BSScrapArrayAllocator_Deallocate(void* arr);
-extern "C" unsigned BSTArrayBase_AddUninitialized(void*, void*, unsigned, int);
-extern "C" char BSTArrayBase_InitialReserve(void*, void*** obj, unsigned int n, unsigned int a);
-extern "C" void** BSFixedString_ctor_b1040(void** dst, void* const* src);
-extern "C" void AnimationSystemUtils_UtilsClipData_dtor(void*);
+extern "C" void BSFixedString_Release(void* self);  // 140eb1100
+extern "C" char* BSTArrayBase_ctor(char* self);  // 140ce0970
+extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
+extern "C" void BSScrapArrayAllocator_Deallocate(void* arr);  // 140ce11f0
+extern "C" unsigned BSTArrayBase_AddUninitialized(void*, void*, unsigned, int);  // 140ce0a20
+extern "C" char BSTArrayBase_InitialReserve(void*, void*** obj, unsigned int n, unsigned int a);  // 140ce09f0
+extern "C" void** BSFixedString_ctor_b1040(void** dst, void* const* src);  // 140eb1040
+extern "C" void AnimationSystemUtils_UtilsClipData_dtor(void*);  // 140547760
 extern "C" char sub_140547910(void*, void*, unsigned, void*);
-extern "C" float AnimationSystemUtils_GetAnimationEndTime(void*);
+extern "C" float AnimationSystemUtils_GetAnimationEndTime(void*);  // 140548290
 extern "C" extern "C" long long AnimationSystemUtils_GetAnimationDataAtTime(void*, float, float*, void*);  // 140547cf0
 extern "C" extern char vtbl_1417efb40[];
 extern "C" extern char vtbl_1417e1408[];
@@ -166,8 +166,8 @@ struct ScrapArr {
     }
 };
 }
-extern "C" bool ActorState_DoGetMoveModeBits(void*, int);
-extern "C" float sub_1408669a0(Actor*, Actor*);
+extern "C" bool ActorState_DoGetMoveModeBits(void*, int);  // 1406e1530
+extern "C" float CombatUtilities_GetAttackerTargetExtents(Actor*, Actor*);  // 1408669a0
 extern "C" float DAT_1420a6ab8;
 
 // sub_140866600  name: CombatUtilities::GetDistanceBetweenFacingActors  // src: LE_MAP (?GetDistanceBetweenFacingActors@CombatUtilities@@SAMPAVTESObjectREFR@@0_N@Z, matched within its source file (tools: small pool), confidence: medium: score 10.3, gap 6.1)
@@ -211,7 +211,7 @@ float CombatUtilities::GetDistanceBetweenFacingActors(TESObjectREFR* self, Actor
                     }
                 }
             }
-            distance = distance - ::sub_1408669a0(((Actor*)self), refB);  // subtract combined radii (src: GUESS (low))
+            distance = distance - ::CombatUtilities_GetAttackerTargetExtents(((Actor*)self), refB);  // subtract combined radii (src: GUESS (low))
         }
     }
     return distance;  // src: GUESS (low)

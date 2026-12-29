@@ -106,7 +106,7 @@ struct Rec {
     volatile long* p;
     char* q;
 };
-extern "C" void sub_1414c7950(void* p);
+extern "C" void BSScript_Internal_FunctionMessage_dtor(void* p);  // 1414c7950
 
 }
 struct BSScript__Internal__IFuncCallQuery;
@@ -159,8 +159,8 @@ struct Struct_1414c39f0_out {
 static_assert(sizeof(Struct_1414c39f0_out) == 0x18, "Struct_1414c39f0_out layout");
 }
 struct Stream;
-extern "C" int BSStorage_PrepareStreamBuffer(void* s, unsigned long long n);
-extern "C" bool BSScript_Internal_IFuncCallQuery_WriteQuery(BSScript__Internal__IFuncCallQuery* a, void* b, void* c);
+extern "C" int BSStorage_PrepareStreamBuffer(void* s, unsigned long long n);  // 1402fec00
+extern "C" bool BSScript_Internal_IFuncCallQuery_WriteQuery(BSScript__Internal__IFuncCallQuery* a, void* b, void* c);  // 1414dd8f0
 
 // sub_1409ec440  name: BSTCommonLLMessageQueue<BSTSmartPointer<SkyrimScript::DelayFunctor,BSTSmartPointerIntrusiveRefCount> >::~DelayFunctor,BSTSmartPointerIntrusiveRefCount> >  // src: EXE (stores the vtables BSTCommonLLMessageQueue<BSTSmartPointer<SkyrimScript::DelayFunctor,BSTSmartPointerIntrusiveRefCount> > -> BSTMessageQueue<BSTSmartPointer<SkyrimScript::DelayFunctor,BSTSmartPointerIntrusiveRefCount> > into its object in this order (RTTI))
 // BSTCommonLLMessageQueue<BSTSmartPointer<DelayFunctor>> dtor: lock, pop-cleanup, release node, retag vtable to BSTMessageQueue.
@@ -361,12 +361,12 @@ char BSTCommonLLMessageQueue::PushInternal(int* srcIn /* src: GUESS (medium) */)
         nodeRec->q = local.q;
         if (local.q)
             _InterlockedIncrement((volatile long*)&((Struct_1414c9d60_q*)local.q)->unk08[0]);
-        sub_1414c7950(&copy);
+        BSScript_Internal_FunctionMessage_dtor(&copy);
         copied = 1;
     } else {
         copied = 0;
     }
-    sub_1414c7950(&local);
+    BSScript_Internal_FunctionMessage_dtor(&local);
     if (!copied)
         return 0;
     void** slot = (void**)this + 3;  // src: GUESS (medium) append position in list

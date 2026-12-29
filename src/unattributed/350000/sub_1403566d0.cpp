@@ -26,8 +26,8 @@ extern "C" unsigned int* BSPointerHandleManager_GetHandle(void* outHandle, TESOb
 extern "C" void TESObjectREFR_VoiceSoundFunction(TESObjectREFR* self, void* out, TESTopic* p3, Actor* p4, BGSSoundOutput* p5);  // 1402dfef0
 extern "C" bool Script_ParseParameters(char* params, char* data, unsigned* off, TESObjectREFR* a4, long long a5, Script* script, long long ctx, ...);  // 140344ca0
 extern "C" int* TESObjectREFR_GetHandle_6d8a0(void* out, void* obj);  // 14036d8a0
-extern "C" void sub_1405ec640(DialogueItem* self);
-extern "C" bool sub_1405ec750(DialogueItem* self);
+extern "C" void DialogueItem_dtor(DialogueItem* self);  // 1405ec640
+extern "C" bool DialogueItem_FirstResponse(DialogueItem* self);  // 1405ec750
 extern "C" void DialogueItem_RunResult(DialogueItem* self, unsigned int a, bool b);  // 1405ec7b0
 extern "C" bool Actor_GetEssential(Actor* self, bool alt);  // 140674000
 extern "C" int Actor_GetCurrentProcessType(Actor* self);  // 140675520
@@ -87,10 +87,10 @@ extern "C" bool sub_1403566d0(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, 
                     (Actor_GetEssential(actor, true) && (actor->actorState1.lifeState & 0x1E00000) == 0xE00000)) {
                     DialogueItem* pkg = loc->CreateDialogueItem(actor, ptarget, nullptr, nullptr, nullptr);  // src: GUESS (medium)
                     if (pkg) {
-                        sub_1405ec750(pkg);
+                        DialogueItem_FirstResponse(pkg);
                         DialogueItem_RunResult(pkg, 0, false);
                         DialogueItem_RunResult(pkg, 1, false);
-                        sub_1405ec640(pkg);
+                        DialogueItem_dtor(pkg);
                         operator_delete_sized(pkg, 0x48);
                     }
                 } else {

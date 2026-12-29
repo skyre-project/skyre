@@ -98,7 +98,7 @@ void VGuard::sub_141491a00_(Variant* p) { BSScript_Variable_Cleanup(p); }
 }
 struct Variant_140a22430;
 extern "C" void* InputEvent_QUserEvent_7eed0(void);  // 14017eed0
-extern "C" void* sub_141490600(Variant_140a22430* variant);
+extern "C" void* BSScript_Variable_AsStringReference(Variant_140a22430* variant);  // 141490600
 // (table, addr): addr was missing
 typedef char (*CbFn)(void*, unsigned, int, void*, void*, int);
 namespace {
@@ -149,7 +149,7 @@ struct RawVar {
 
 }
 struct Variant_140a33d40;
-extern "C" unsigned* sub_141490780(unsigned* p);
+extern "C" unsigned* BSScript_Variable_AsObjectReference(unsigned* p);  // 141490780
 extern "C" void* BSScript_TypeTraits_SpellItem_ExtractFromVariable(void* a, void* b);  // 140a339a0
 extern "C" void* DAT_1433d3750;
 struct Variant_140a374a0;
@@ -342,13 +342,13 @@ char NativeFunction3::MarshallAndDispatch(void* ignored /* src: GUESS (low) */, 
     int arg3 = 0;  // src: GUESS (medium)
     if (argList->size) {
         long long frameVar = ((BSScript__Stack*)argList->parent)->GetStackFrameVariable(argList, nullptr, slot);
-        arg0 = sub_141490600((Variant_140a22430*)frameVar);
+        arg0 = BSScript_Variable_AsStringReference((Variant_140a22430*)frameVar);
     } else {
         arg0 = InputEvent_QUserEvent_7eed0();
     }
     if ((int)argList->size > 1) {
         long long frameVar = ((BSScript__Stack*)argList->parent)->GetStackFrameVariable(argList, (void*)1, slot);
-        arg1 = sub_141490600((Variant_140a22430*)frameVar);
+        arg1 = BSScript_Variable_AsStringReference((Variant_140a22430*)frameVar);
     } else {
         arg1 = InputEvent_QUserEvent_7eed0();
     }
@@ -465,13 +465,13 @@ char NativeFunction3::MarshallAndDispatch_SpellItem(int* args /* src: GUESS (low
             tag = isPacked ? 0xb : 1;
         }
         if (tag == 1) {
-            BSScript__Object* objRaw = (BSScript__Object*)(*(unsigned long long*)sub_141490780((unsigned*)typed));  // src: GUESS (medium)
+            BSScript__Object* objRaw = (BSScript__Object*)(*(unsigned long long*)BSScript_Variable_AsObjectReference((unsigned*)typed));  // src: GUESS (medium)
             if (objRaw) {
                 SkyrimScript__HandlePolicy* g = (SkyrimScript__HandlePolicy*)BSScript_Object_pHandlePolicy;  // src: GUESS (medium)
                 char* vt = *(char**)g;  // src: GUESS (medium)
                 void* objHandle = objRaw->GetHandle();  // src: GUESS (medium)
                 if (((unsigned char (*)(void*, unsigned, void*))((const BSScript__IObjectHandlePolicy_vtbl*)(vt))->HandleIsType)(g, 0x3e, objHandle)) {  // class: GUESS (confidence: medium) (read, not recorded)
-                    BSScript__Object* objRaw2 = (BSScript__Object*)(*(unsigned long long*)sub_141490780((unsigned*)typed));  // src: GUESS (medium)
+                    BSScript__Object* objRaw2 = (BSScript__Object*)(*(unsigned long long*)BSScript_Variable_AsObjectReference((unsigned*)typed));  // src: GUESS (medium)
                     if (objRaw2) {
                         void* handle2 = objRaw2->GetHandle();  // src: GUESS (medium)
                         g = (SkyrimScript__HandlePolicy*)BSScript_Object_pHandlePolicy;
@@ -593,13 +593,13 @@ unsigned int NativeFunction3::MarshallAndDispatch(int* scriptObj /* src: GUESS (
                 t0 = 0xB;
         }
         if (t0 == 1) {
-            BSScript__Object* s1 = (BSScript__Object*)*(char**)sub_141490780(v0);  // src: GUESS (medium)
+            BSScript__Object* s1 = (BSScript__Object*)*(char**)BSScript_Variable_AsObjectReference(v0);  // src: GUESS (medium)
             if (s1) {
                 SkyrimScript__HandlePolicy* mgr = (SkyrimScript__HandlePolicy*)BSScript_Object_pHandlePolicy;  // src: GUESS (medium)
                 char* vtbl = *(char**)mgr;  // src: GUESS (medium)
                 void* k1 = s1->GetHandle();  // src: GUESS (medium)
                 if (((unsigned char (*)(void*, unsigned int, void*))((const SkyrimScript__HandlePolicy_vtbl*)vtbl)->HandleIsType)(BSScript_Object_pHandlePolicy, 0, k1)) {
-                    BSScript__Object* s2 = (BSScript__Object*)*(char**)sub_141490780(v0);  // src: GUESS (medium)
+                    BSScript__Object* s2 = (BSScript__Object*)*(char**)BSScript_Variable_AsObjectReference(v0);  // src: GUESS (medium)
                     if (s2) {
                         void* k2 = s2->GetHandle();  // src: GUESS (medium)
                         SkyrimScript__HandlePolicy* mgr2 = (SkyrimScript__HandlePolicy*)BSScript_Object_pHandlePolicy;  // src: GUESS (medium)
@@ -771,11 +771,11 @@ char NativeFunction3::MarshallAndDispatch(unsigned* ctx /* src: GUESS (low) */, 
                     tagBType = 0xB;
             }
             if (tagBType == 1) {
-                BSScript__Object* formId = (BSScript__Object*)(*(unsigned long long*)sub_141490780((unsigned*)tagB));  // src: GUESS (low)
+                BSScript__Object* formId = (BSScript__Object*)(*(unsigned long long*)BSScript_Variable_AsObjectReference((unsigned*)tagB));  // src: GUESS (low)
                 if (formId) {
                     void* obj = formId->GetHandle();  // src: GUESS (low)
                     if (((SkyrimScript__HandlePolicy*)BSScript_Object_pHandlePolicy)->HandleIsType(0x67, (uint64_t)obj)) {
-                        BSScript__Object* formId2 = (BSScript__Object*)(*(unsigned long long*)sub_141490780((unsigned*)tagB));  // src: GUESS (low)
+                        BSScript__Object* formId2 = (BSScript__Object*)(*(unsigned long long*)BSScript_Variable_AsObjectReference((unsigned*)tagB));  // src: GUESS (low)
                         if (formId2) {
                             void* obj2 = formId2->GetHandle();  // src: GUESS (low)
                             if (((SkyrimScript__HandlePolicy*)BSScript_Object_pHandlePolicy)->IsHandleLoaded((uint64_t)obj2))  // class: GUESS (confidence: medium) (read, not recorded)
@@ -869,7 +869,7 @@ char NativeFunction3::MarshallAndDispatch(int* lhs /* src: GUESS (low) */, void*
     void* arg0;  // src: GUESS (low)
     if (operands->size) {
         long long variant = ((BSScript__Stack*)operands->parent)->GetStackFrameVariable(operands, nullptr, firstIdx);  // src: GUESS (low)
-        arg0 = sub_141490600((Variant_140a22430*)variant);
+        arg0 = BSScript_Variable_AsStringReference((Variant_140a22430*)variant);
     } else {
         arg0 = InputEvent_QUserEvent_7eed0();
     }
@@ -886,7 +886,7 @@ char NativeFunction3::MarshallAndDispatch(int* lhs /* src: GUESS (low) */, void*
     if (count <= 2) {
         arg2 = InputEvent_QUserEvent_7eed0();
     } else {
-        arg2 = sub_141490600((Variant_140a22430*)((BSScript__Stack*)operands->parent)->GetStackFrameVariable(operands, (void*)(unsigned long long)2, baseIdx));
+        arg2 = BSScript_Variable_AsStringReference((Variant_140a22430*)((BSScript__Stack*)operands->parent)->GetStackFrameVariable(operands, (void*)(unsigned long long)2, baseIdx));
     }
     Opaque_140a5b120_arg2Val* arg2Val = (Opaque_140a5b120_arg2Val*)arg2;  // src: GUESS (low)
     Fn callback = (Fn)this->stub;  // src: GUESS (medium)
@@ -911,7 +911,7 @@ char NativeFunction3::MarshallAndDispatch_TESObjectREFR_StringBoolFloat_ToBool(i
     char* objValue;  // src: GUESS (low)
     if (argList->size) {
         char* arg0Var = (char*)((BSScript__Stack*)argList->parent)->GetStackFrameVariable(argList, 0, frameIdx);  // src: GUESS (low)
-        objValue = (char*)sub_141490600((Variant_140a22430*)arg0Var);
+        objValue = (char*)BSScript_Variable_AsStringReference((Variant_140a22430*)arg0Var);
     } else {
         objValue = (char*)InputEvent_QUserEvent_7eed0();
     }

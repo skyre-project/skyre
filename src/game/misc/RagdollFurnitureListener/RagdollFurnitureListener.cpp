@@ -31,7 +31,7 @@ extern "C" __m128 DAT_1417f3db0;
 extern "C" __m128 DAT_141867590;
 extern "C" __m128 DAT_1418675a0;
 extern "C" void* hkpEntity_getEntityListeners(hkpRigidBody* self);  // 1404041b0
-extern "C" unsigned char* sub_140b4b240(hkpEntity* rcx, void* rdx);
+extern "C" unsigned char* hkpEntity_isActive(hkpEntity* rcx, void* rdx);  // 140b4b240
 namespace {
 struct ArrayHeader {
     uintptr_t* data;
@@ -82,7 +82,7 @@ void RagdollFurnitureListener::contactPointCallback(Struct_140403a50* ctx /* src
         candidate = (Struct_140403a50_candidate*)rootEntity;
 
     char temp;  // src: GUESS (low)
-    if (!*sub_140b4b240((hkpEntity*)candidate, &temp) ||
+    if (!*hkpEntity_isActive((hkpEntity*)candidate, &temp) ||
         ((_mm_movemask_ps(_mm_cmple_ps(_mm_and_ps(_mm_sub_ps(_mm_loadu_ps(&candidate->unk230), kVec4_Zero_copy2), kMask_AllA_copy2), kVec4_0p1)) & 7) == 7 &&
          (_mm_movemask_ps(_mm_cmple_ps(_mm_and_ps(_mm_sub_ps(_mm_loadu_ps(&candidate->unk240), kVec4_Zero_copy2), kMask_AllA_copy2), kVec4_2)) & 7) == 7)) {
         ((Struct_140403a50_unk30*)ctx->unk30)->unk13 |= 8u;

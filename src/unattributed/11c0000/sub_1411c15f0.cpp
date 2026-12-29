@@ -23,7 +23,7 @@ struct IAllocatorFunctor {
 
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size /* src: GUESS (low) */, void* alloc /* src: GUESS (low) */, unsigned int cap /* src: GUESS (low) */, unsigned int arg /* src: GUESS (low) */);  // 140ce0a20
 extern "C" unsigned char BSTArrayBase_SetAllocSize(void* minp /* src: GUESS (low) */, void* alloc /* src: GUESS (low) */, unsigned int cur /* src: GUESS (low) */, unsigned int req /* src: GUESS (low) */, int extra /* src: GUESS (low) */);  // 140ce0c10
-extern "C" void* sub_141203c80(void* dst /* src: GUESS (low) */, void* src /* src: GUESS (low) */);
+extern "C" void* BSPathingNode_ctor_03c80(void* dst /* src: GUESS (low) */, void* src /* src: GUESS (low) */);  // 141203c80
 
 extern "C" void* vtbl_1417e1408;
 extern "C" void* vtbl_1417e16e8;
@@ -65,7 +65,7 @@ extern "C" unsigned char sub_1411c15f0(Struct_1411c15f0_scrap* scrap /* src: GUE
             }
             if (idx != 0xFFFFFFFF) {
                 Struct_1411b6600* dst = (Struct_1411b6600*)(*(char**)dstArray + (uintptr_t)idx * 0x48);  // src: GUESS (medium)
-                sub_141203c80(dst, curElem);
+                BSPathingNode_ctor_03c80(dst, curElem);
             }
         }
     }

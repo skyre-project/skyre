@@ -25,7 +25,7 @@ struct Struct_140447bb0_node {
 };
 static_assert(sizeof(Struct_140447bb0_node) == 0x18, "Struct_140447bb0_node layout");
 }
-extern "C" void* sub_140449860(void*);
+extern "C" void* BSTSingletonImplicit_QInstance(void*);  // 140449860
 struct BSStringPool__Entry;
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(void* out, unsigned long long key);  // 140ce25f0
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
@@ -41,7 +41,7 @@ extern "C" IAIWorldLocation* /* src: FO4_PDB */ sub_140447bb0(BGSLoadGameBuffer*
         } keyGuard;  // src: GUESS (medium) RAII wrapper that runs sub_140eb1100 on exit
         keyGuard.v = 0;
         source->LoadStringA_140637c30(&keyGuard.v);
-        Struct_140447bb0_owner* owner = (Struct_140447bb0_owner*)sub_140449860(source);  // src: GUESS (medium) object owning the bucket table
+        Struct_140447bb0_owner* owner = (Struct_140447bb0_owner*)BSTSingletonImplicit_QInstance(source);  // src: GUESS (medium) object owning the bucket table
         unsigned hashLow;  // src: GUESS (medium) 32-bit hash of the key
         BSCRC32_CRC_8Bytes(&hashLow, keyGuard.v);
         char* bucketTable = (char*)owner->unk1A0;  // src: GUESS (medium) bucket array base

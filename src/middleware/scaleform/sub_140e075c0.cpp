@@ -152,7 +152,7 @@ extern "C" void* GFxTextLineBuffer_ctor(void* lineBuffer);  // 140e2f610: GFxTex
 extern "C" void GMatrix2D_SetInverse(gfx::Matrix2D* result, const gfx::Matrix2D* matrix);  // 140d03ac0: GMatrix2D::SetInverse
 extern "C" void GMatrix2D_EncloseTransform(const gfx::Matrix2D* matrix, gfx::Rect* result, const gfx::Rect* rect);  // 140d035f0: EncloseTransform
 extern "C" unsigned* sub_140e33360(void* lineBuffer, unsigned index, unsigned glyphCount, unsigned formatDataCount, int longFormat);  // InsertNewLine
-extern "C" FormatDataEntry* sub_140e331c0(const unsigned* line);  // Line::GetFormatData
+extern "C" FormatDataEntry* GFxTextLineBuffer_Line_GetFormatData(const unsigned* line);  // 140e331c0: Line::GetFormatData
 extern "C" uintptr_t* GStringLH_ctor_fd1b0(gfx::String* text);  // 140cfd1b0: GString::GString
 extern "C" void GFxLogBase_GFxLog_LogWarning(void* logBase, const char* format, ...);  // 140d816c0: GFxLogBase::LogWarning
 extern "C" void GFxLogBase_LogError_FromSubobject(void* logBase, const char* format, ...);  // 140d4c270: GFxLogBase::LogError
@@ -330,7 +330,7 @@ extern "C" StaticTextCharacter* sub_140e075c0(StaticTextCharacter* self, StaticT
         }
 
         GlyphEntry* const glyphs = isData8 ? line8->glyphs : line32->glyphs;
-        FormatDataEntry* const formatData = sub_140e331c0(line);
+        FormatDataEntry* const formatData = GFxTextLineBuffer_Line_GetFormatData(line);
         int width = 0;
         for (unsigned i = 0; i < glyphCount; ++i) {
             const StaticTextRecord::GlyphEntry& source = record->glyphs[i];

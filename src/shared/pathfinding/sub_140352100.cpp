@@ -111,8 +111,8 @@ extern "C" void* Pathing_MakePathingLocation_d75a0(void* a, void* out, void* c, 
 extern "C" bool Pathing_BuildLowPath(void* self, Loc* from, Loc* to, Path* out, void* actor, int flags, bool allowFallback);  // 1404d9c30
 extern "C" PathingLockData* PathingLockData_ctor_e2480(char* self, unsigned* idp, unsigned char flag);  // 1404e2480
 extern "C" void PathingLockData_dtor(char** s);  // 1404e2550
-extern "C" Struct_1404e6a50* sub_1404e6a50(char* self);
-extern "C" void sub_1404e6b80(char* self);
+extern "C" Struct_1404e6a50* TeleportPath_ctor(char* self);
+extern "C" void TeleportPath_dtor(char* self);  // 1404e6b80
 extern "C" float PathingRoute_GetLength(void* self);  // 1404e6cb0
 extern "C" float Actor_GetCurrentSpeed(char* a1);  // 140685d70
 struct MemoryManager;
@@ -140,8 +140,8 @@ __forceinline Loc::~Loc() { BSPathingLocation_dtor_b6ab0(buf); }
 
 struct PathGuard {
     Path p;
-    PathGuard() { sub_1404e6a50((char*)&p); }
-    ~PathGuard() { sub_1404e6b80((char*)&p); }
+    PathGuard() { TeleportPath_ctor((char*)&p); }
+    ~PathGuard() { TeleportPath_dtor((char*)&p); }
 };
 
 struct ActorDataGuard {

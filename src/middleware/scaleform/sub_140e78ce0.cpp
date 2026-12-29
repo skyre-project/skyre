@@ -273,7 +273,7 @@ extern "C" void GFxFillStyle_SetLerp(FillStyle* fill, const FillStyle* from, con
 extern "C" FillStyle* GFxFillStyle_ctor_037f0(void* memory);  // 140e037f0: GFxFillStyle::GFxFillStyle
 extern "C" Color* Scaleform_Render_Color_Blend(Color* result, const Color* from, const Color* to, float ratio);  // 140e74cc0: GColor::Blend
 extern "C" void GMatrix2D_Prepend(gfx::Matrix2D* matrix, const gfx::Matrix2D* other);  // 140d039e0: GMatrix2D::Prepend
-extern "C" void sub_140d6e3e0(gfx::ColorTransform* cxform, const gfx::ColorTransform* other);  // GRenderer::Cxform::Concatenate
+extern "C" void GRenderer_Cxform_Concatenate(gfx::ColorTransform* cxform, const gfx::ColorTransform* other);  // 140d6e3e0: GRenderer::Cxform::Concatenate
 extern "C" float sub_140d038a0(const gfx::Matrix2D* matrix);  // GMatrix2D::GetMaxScale
 extern "C" GridInfo* GFxCharacter_CreateScale9Grid(Character* character, float pixelScale);  // 140d31ec0: GFxCharacter::CreateScale9Grid
 extern "C" MeshSet* GFxMeshCache_GetMeshSet(MeshCacheManager* cache, ShapeWithStyles* shape, Character* character, unsigned keyType,
@@ -443,7 +443,7 @@ extern "C" void sub_140e78ce0(MorphCharacterDef* self /* src: GUESS (high) */, D
     gfx::Matrix2D matrix = *context->parentMatrix;  // src: GUESS (high)
     GMatrix2D_Prepend(&matrix, &character->matrix);
     gfx::ColorTransform cxform = *context->parentCxform;  // src: GUESS (high)
-    sub_140d6e3e0(&cxform, &character->cxform);
+    GRenderer_Cxform_Concatenate(&cxform, &character->cxform);
     const float scale = sub_140d038a0(&matrix) * context->pixelScale;  // src: GUESS (high)
     const float screenPixelSize = kTwipsPerPixel / scale;  // src: GUESS (high)
     GridInfo* grid = nullptr;  // src: GUESS (high)

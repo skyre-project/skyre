@@ -82,7 +82,7 @@ struct Struct_1403e1f60_holder2 {
 static_assert(sizeof(Struct_1403e1f60_holder2) == 0xAB0, "Struct_1403e1f60_holder2 layout");
 }
 struct PlayerCharacter;
-extern "C" Struct_1403ba390* sub_1404a6660(char* self, void* a, void* b, char* p);
+extern "C" Struct_1403ba390* ConditionCheckParams_ctor_a6660(char* self, void* a, void* b, char* p);  // 1404a6660
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" bool TESCondition_IsTrue_a6e70(char* self, void* p);  // 1404a6e70
 extern "C" void PlayerCharacter_AddQuestStageItem(void* a, Struct_1403e1f60* b);  // 14074a750
@@ -220,7 +220,7 @@ long long TESQuestStageItem::Resolve(bool skipCheck /* src: GUESS (medium) (call
     Struct_1403e1f60_holder* holder;  // src: GUESS (medium) (ScriptEventSourceHolder singleton)
     long long eventResult = 0;  // src: GUESS (medium) (return value of the event sink)
     if (!skipCheck) {
-        sub_1404a6660(keyBuf, g_pPlayer, 0, *heldSlot);
+        ConditionCheckParams_ctor_a6660(keyBuf, g_pPlayer, 0, *heldSlot);
         if (!TESCondition_IsTrue_a6e70((char*)self, keyBuf))
             goto L28;
     }

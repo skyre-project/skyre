@@ -16,7 +16,7 @@ extern "C" void GFxValue_ObjectInterface_ObjectAddRef(void* unused, char* tag, i
 extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, char* t, int* p);  // 140cf6890
 extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));  // 1415a7e5c
 extern "C" void __cdecl EHVectorConstructorIterator(void* ptr, unsigned long long size, unsigned long long count, void(__cdecl* ctor)(void*), void(__cdecl* dtor)(void*));  // 1415a7fc4
-extern "C" bool sub_140cf97b0(char* self);
+extern "C" bool BSInputManager_QUsingGamepad(char* self);  // 140cf97b0
 extern "C" void Journal_InputMapping_FillButtons(void* a1, void* a2, void* a3);  // 1409a83c0
 extern "C" void RemapHandler_Finish(char* a1);  // 1409a8d00
 extern "C" unsigned char sub_140ceee40(void* a1, void* a2, unsigned a3, int a4);
@@ -62,14 +62,14 @@ extern "C" long long sub_1409a8af0(RemapHandler* a1, InputEvent** a2) {
     InputEvent* ev = *a2;
     if (ev && ev->eventType == 0) {
         bool validDevice = false;
-        if (sub_140cf97b0(g_Main_ctor_ptr)) {
+        if (BSInputManager_QUsingGamepad(g_Main_ctor_ptr)) {
             ev = *a2;
             if (ev->deviceType == 2) {
                 validDevice = true;
             }
         }
         if (!validDevice) {
-            if (sub_140cf97b0(g_Main_ctor_ptr)) {
+            if (BSInputManager_QUsingGamepad(g_Main_ctor_ptr)) {
                 return 0;
             }
             ev = *a2;

@@ -98,7 +98,7 @@ extern "C" const char* TESModel_GetModel_eb3f0(TESObjectACTI* form);  // 1401eb3
 extern "C" void* TESBoundAnimObject_ctor(void*);  // 1402790a0
 struct BSStringPool__Entry;
 extern "C" void TESBoundObject_dtor_79110(void*);  // 140279110
-extern "C" void* sub_14020d030(void* self);
+extern "C" void* BGSLocalizedString_ctor(void* self);  // 14020d030
 extern "C" void BaseFormComponent_dtor_46400(void*);  // 140146400
 extern "C" void TESFullName_ctor_4c680(void*);  // 14014c680
 struct BGSDestructibleObjectForm;
@@ -130,7 +130,7 @@ struct TFB {
 };
 struct TF : TFB {
     char m[8];
-    TF() { sub_14020d030(m); }
+    TF() { BGSLocalizedString_ctor(m); }
     ~TF() { TESFullName_ctor_4c680(this); }
 };
 struct C {
@@ -262,7 +262,7 @@ extern "C" InterfaceStrings* DAT_1421a05c8;  // class: InterfaceStrings (src: CO
 namespace {
 struct FixedStr {
     char* data;
-    __forceinline FixedStr() { sub_14020d030(this); }
+    __forceinline FixedStr() { BGSLocalizedString_ctor(this); }
     __forceinline ~FixedStr() { BSFixedString_Release((clib::BSFixedString*)this); }
 };
 }

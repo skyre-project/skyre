@@ -136,7 +136,7 @@ struct Struct_1407af9b0_handler {
 };
 static_assert(sizeof(Struct_1407af9b0_handler) == 0x18, "Struct_1407af9b0_handler layout");
 }
-extern "C" bool sub_140cf97b0(char* self);
+extern "C" bool BSInputManager_QUsingGamepad(char* self);  // 140cf97b0
 extern "C" bool UI_GetMenuOpen_69530(char* self, Struct_141169d20* lookupKey);  // 141169530
 extern "C" MagicCaster* Actor_GetMagicCasterAt(Actor* self, int idx);  // 1406d4d20
 extern "C" PlayerCharacter* DAT_143230778;
@@ -201,7 +201,7 @@ extern "C" float Actor_GetMoveDirectionRelativeToFacing(char* a);  // 1406af1b0
 extern "C" void ActorState_DoSetMoveMode(char* a, unsigned short b);  // 1406e1490
 extern "C" unsigned short ActorState_DoGetMoveMode(char* a);  // 1406e14f0
 extern "C" bool ActorState_DoGetMoveModeBits(char* a, char* b);  // 1406e1530
-extern "C" bool sub_140cf9840(char* a1);
+extern "C" bool BSInputManager_IsGamepadConnected(char* a1);  // 140cf9840
 extern "C" float DAT_1420b82c8;
 extern "C" void PlayerControls_RegisterHandler(PlayerControls* controls /* src: GUESS (medium) */, PlayerInputHandler* handler /* src: GUESS (medium) */, bool attach /* src: GUESS (low) */);  // 1407af240
 extern "C" SixaxisEvent* AttackBlockHandler_ctor(char* lookState /* src: GUESS (low) */);  // 1407b1380
@@ -584,7 +584,7 @@ char PlayerControls::PostLoad() {
         ((void (*)(void*, unsigned))(*(AttackBlockHandler_vtbl**)(blockHandler))->SetHeldStateActive_8)(blockHandler, 0);
     char result = UI_GetMenuOpen_69530(UI_pInstance, (Struct_141169d20*)&g_pInterfaceStrings->dialogueMenu);  // src: GUESS (medium) status of the check
     if (result) {
-        result = !sub_140cf97b0(g_Main_ctor_ptr);
+        result = !BSInputManager_QUsingGamepad(g_Main_ctor_ptr);
         ((char*)this)[0x1d8] = result;
     }
     return result;
@@ -710,7 +710,7 @@ void PlayerControls::HandleMovementInput() {
             altFlag = 0x60;
         }
 
-        bool cond = sub_140cf9840(g_Main_ctor_ptr) || this->data.running;  // src: GUESS (medium) run-state check
+        bool cond = BSInputManager_IsGamepadConnected(g_Main_ctor_ptr) || this->data.running;  // src: GUESS (medium) run-state check
         if (!cond) {
             moveFlag = altFlag;
         }

@@ -76,8 +76,8 @@ extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memory
 extern "C" int sub_141015790();
 extern "C" void* ImageSpaceShaderParam_ctor(char* self);  // 14152ae10
 extern "C" long long sub_141553df0(ImageSpaceEffect* a1, unsigned n);
-extern "C" void sub_141554f40(void* self, int a2);
-extern "C" unsigned long long sub_141554f90(void* self, unsigned a2);
+extern "C" void ImageSpaceTexture_SetTextureRenderTarget(void* self, int a2);  // 141554f40
+extern "C" unsigned long long ImageSpaceTexture_SetTextureDepthBuffer(void* self, unsigned a2);  // 141554f90
 extern "C" void sub_141555130(char* a, unsigned int b);
 namespace {
 
@@ -257,17 +257,17 @@ __int64 ImageSpaceEffectVolumetricLighting::Init(char* ctx__p /* src: GUESS (low
     PassSlot* slot1 = new PassSlot();  // src: GUESS (medium)
     this->SetEffectTexture(1, (char*)slot1, 0);
     unsigned int fmt = sub_141015790();  // src: GUESS (medium)
-    sub_141554f90(slot1, fmt);
+    ImageSpaceTexture_SetTextureDepthBuffer(slot1, fmt);
     sub_141555130((char*)slot1, 0);
 
     PassSlot* slot2 = new PassSlot();  // src: GUESS (medium)
     this->SetEffectTexture(2, (char*)slot2, 0);
-    sub_141554f90(slot2, 2);
+    ImageSpaceTexture_SetTextureDepthBuffer(slot2, 2);
     sub_141555130((char*)slot2, 0);
 
     PassSlot* slot3 = new PassSlot();  // src: GUESS (medium)
     this->SetEffectTexture(0, (char*)slot3, 0);
-    sub_141554f40(slot3, g_Main_Swap_int ? 0x4F : 0x4D);
+    ImageSpaceTexture_SetTextureRenderTarget(slot3, g_Main_Swap_int ? 0x4F : 0x4D);
 
     ImageSpaceShaderParam* buf = (ImageSpaceShaderParam*)((new PassBuffer()));  // src: GUESS (medium)
 

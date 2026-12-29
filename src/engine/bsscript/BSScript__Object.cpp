@@ -107,7 +107,7 @@ struct Struct_14148e2d0_owner {
 };
 static_assert(sizeof(Struct_14148e2d0_owner) == 0x10, "Struct_14148e2d0_owner layout");
 }
-extern "C" void sub_1414ab2b0(void* a, void* b);
+extern "C" void BSScript_Internal_WritableStringTable_AddToStringTableCI(void* a, void* b);  // 1414ab2b0
 extern "C" long long BSScript_Internal_WritableTypeTable_AddToTypeTable(void* a, void* b, BSScript__IVMSaveLoadInterface* c);  // 1414ac720
 extern "C" long long BSScript_Variable_PreSave(void* a, void* b);  // 141490ac0
 namespace {
@@ -462,14 +462,14 @@ struct Struct_14148f770_obj {
 };
 static_assert(sizeof(Struct_14148f770_obj) == 0x8, "Struct_14148f770_obj layout");
 }
-extern "C" void* MemoryManager_GetThreadScrapHeap_e3f00(void* out);
-extern "C" char* AllocateFromScrapHeap(char* a, char* b);
-extern "C" unsigned int BSScript_Object_CountReferencesToTarget(void* a1, const void* a2, void* a3, int a4);
+extern "C" void* MemoryManager_GetThreadScrapHeap_e3f00(void* out);  // 140ce3f00
+extern "C" char* AllocateFromScrapHeap(char* a, char* b);  // 140ce3f70
+extern "C" unsigned int BSScript_Object_CountReferencesToTarget(void* a1, const void* a2, void* a3, int a4);  // 14148f100
 extern "C" void sub_14148ff60(void* a1);
-extern "C" unsigned int* sub_141490780(void* p);
-extern "C" void* BSScript_Variable_FromArray(void* a1, void* a2);
-extern "C" void BSScript_Array_dtor(void* a1);
-extern "C" unsigned int BSScript_Array_CountReferencesToTarget(const void* a1, const void* a2, void* a3, int a4);
+extern "C" unsigned int* BSScript_Variable_AsObjectReference(void* p);  // 141490780
+extern "C" void* BSScript_Variable_FromArray(void* a1, void* a2);  // 141490a30
+extern "C" void BSScript_Array_dtor(void* a1);  // 14149bce0
+extern "C" unsigned int BSScript_Array_CountReferencesToTarget(const void* a1, const void* a2, void* a3, int a4);  // 14149c4c0
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 namespace {
@@ -709,7 +709,7 @@ long long BSScript__Object::PreSave(BSScript__IVMSaveLoadInterface* akSaveLoadIn
     Struct_14148e2d0_owner* owner /* src: GUESS (low) */ = (Struct_14148e2d0_owner*)this;
     Struct_14148e2d0_self* self = (Struct_14148e2d0_self*)owner;
     Struct_1414aafe0* child = (Struct_1414aafe0*)((void* (*)(void*))(*(BSScript__IVMSaveLoadInterface_vtbl**)akSaveLoadInterface)->GetWritableStringTable2)(akSaveLoadInterface);  // src: GUESS (low)
-    sub_1414ab2b0(child, &self->unk10);
+    BSScript_Internal_WritableStringTable_AddToStringTableCI(child, &self->unk10);
     Opaque_14148e2d0_other* other = (Opaque_14148e2d0_other*)akSaveLoadInterface->GetWritableTypeTable2();  // src: GUESS (low)
     long long status = BSScript_Internal_WritableTypeTable_AddToTypeTable(other, &self->unk08, akSaveLoadInterface);  // src: GUESS (low)
     // Bit 0 of the owner's flag byte gates the record loop.

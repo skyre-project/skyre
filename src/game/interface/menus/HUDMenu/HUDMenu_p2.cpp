@@ -163,7 +163,7 @@ void __cdecl GFxValue_ctor_75550(void* v);
 void __cdecl GFxValue_Release(void* v);
 __int64 GFxValue_SetString(void* gfx, const char* str);
 void GFxValue_SetNull(void* gfx, char b);
-long long sub_140909030(void* gfx, double v);
+long long GFxValue_SetNumber(void* gfx, double v);
 long long GFxValue_Clear(void* gfx);
 unsigned char GFxValue_ObjectInterface_Invoke(void* obj, void* value, void* result, const char* name, void* args,
                                               unsigned long long count, unsigned char isDisplayObj);
@@ -268,7 +268,7 @@ inline void initDisplayInfo(DisplayInfo* d) {
 }
 extern "C" const char* DAT_1420abd38;
 extern "C" char DAT_141b58020[];
-extern "C" BSSysInfoSystemUtility* sub_14159dfc0(void);
+extern "C" BSSysInfoSystemUtility* BSSysInfoSystemUtility_QInstance(void);  // 14159dfc0
 extern "C" int Localization_ResolveLanguageId(void* settings);  // 14159e110
 extern "C" int crt_sprintf_s_18990(char* buf, unsigned size, const char* fmt, ...);  // 140118990
 extern "C" bool BSString_Set_0d710(void* str, const char* src, unsigned int reserve);  // 14010d710
@@ -446,7 +446,7 @@ unsigned HUDMenu::ProcessMessage_140933180(UIMessage* msg) {
         if (ref && TESObjectREFR_CallObjectReference_00ed0(ref) >= 0) {
             float w = TESObjectREFR_GetWeight(ref);
             w = _mm_cvtss_f32(_mm_max_ss(_mm_set_ss(w), _mm_setzero_ps()));
-            sub_140909030(&a[6], w);
+            GFxValue_SetNumber(&a[6], w);
             struct {  // rbp-0x48, InventoryEntryData
                 char* object;
                 void* extraLists;
@@ -456,17 +456,17 @@ unsigned HUDMenu::ProcessMessage_140933180(UIMessage* msg) {
             InventoryEntryData_ctor(&ied, (char*)((TESObjectREFR*)ref)->data.objectReference, 0);
             if (&((TESObjectREFR*)ref)->extraList)
                 ItemChange_AddExtraDataHead(&ied, (char*)&((TESObjectREFR*)ref)->extraList, true);
-            sub_140909030(&a[7], InventoryEntryData_GetValue(&ied));
+            GFxValue_SetNumber(&a[7], InventoryEntryData_GetValue(&ied));
             unsigned char ft = ((TESForm*)ied.object)->formType;
             if (ft == 0x1a) {
-                sub_140909030(&a[8], g_pPlayer->GetArmorValue((InventoryEntryData*)&ied));
+                GFxValue_SetNumber(&a[8], g_pPlayer->GetArmorValue((InventoryEntryData*)&ied));
                 GFxValue_SetString(&a[9], ((Struct_140933180_DAT_1420aeee0*)Setting_sHUDArmorRating)->unk08);
             } else if (ft == 0x29 || ft == 0x2a) {
-                sub_140909030(&a[8], g_pPlayer->GetDamage((void**)&ied));
+                GFxValue_SetNumber(&a[8], g_pPlayer->GetDamage((void**)&ied));
                 GFxValue_SetString(&a[9], ((Struct_140933180_DAT_1420aeee0*)Setting_sHUDDamage)->unk08);
             } else {
                 if (ft == 0x17 || ft == 0x2e) {
-                    sub_140909030(&a[7], InventoryEntryData_GetValue(&ied));
+                    GFxValue_SetNumber(&a[7], InventoryEntryData_GetValue(&ied));
                     GFxValue_Clear(&a[8]);
                     GFxValue_Clear(&a[9]);
                 }
@@ -514,7 +514,7 @@ unsigned HUDMenu::ProcessMessage_140933180(UIMessage* msg) {
             return 2;
         GFxValue a[3];  // rbp+0x2f0
         arrCtor(a, 3);
-        sub_140909030(&a[0], (double)(unsigned long long)data->typeData);
+        GFxValue_SetNumber(&a[0], (double)(unsigned long long)data->typeData);
         GFxValue_SetNull(&a[1], (char)(unsigned char)data->show);
         GFxValue_SetString(&a[2], msgText((char*)data));
         invoke((char*)this, "ShowArrowCount", a, 3);
@@ -789,7 +789,7 @@ long long HUDMenu::ShowAutoLoadDoorText(bool show /* src: GUESS (high) */, const
         msg->show = show;
         if (show) {
             char buf[0x110];  // src: GUESS (medium) (text scratch buffer)
-            BSSysInfoSystemUtility* s = sub_14159dfc0();  // src: GUESS (low) (settings object)
+            BSSysInfoSystemUtility* s = BSSysInfoSystemUtility_QInstance();  // src: GUESS (low) (settings object)
             // language 8 puts the name first
             if (Localization_ResolveLanguageId(s) == 8)
                 crt_sprintf_s_18990(buf, 0x104, "%s %s", name, sTo);

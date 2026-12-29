@@ -111,20 +111,20 @@ struct NiTObjectArray;
 struct Struct_1403fa6a0_hfData;
 }
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
-extern "C" long long bhkRigidBodyCinfo_ctor(char* a1);
-extern "C" char BSTaskletManager_CreateTaskGroup(char* self, void** out);
-extern "C" unsigned char BSTaskletManager_OpenTaskGroup(char* a, char* b);
-extern "C" unsigned char BSTaskletManager_AttachTask(char* a, char* b, void* c, int z);
-extern "C" unsigned char BSTaskletManager_CloseTaskGroup(char* a, char* b);
-extern "C" void BSTasklet_dtor(void* tasklet);
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);
-extern "C" void hkReferencedObject_RemoveReference(char* obj);
-extern "C" char* BSTArrayHeapAllocator_ctor(char* a);
-extern "C" char* BSTArrayBase_ctor(char* a);
-extern "C" void sub_141047f70(bhkRefObject* self, NiAVObject* target, int id);
-extern "C" float* hkpSampledHeightFieldShape_ComputeHeightRange(char* a1);
-extern "C" long long RefPtrArray_Resize(NiTObjectArray* a1, unsigned a2);
-extern "C" void ReleaseGlobalRefCountedObject_4dab0();
+extern "C" long long bhkRigidBodyCinfo_ctor(char* a1);  // 141055d90
+extern "C" char BSTaskletManager_CreateTaskGroup(char* self, void** out);  // 140ec39f0
+extern "C" unsigned char BSTaskletManager_OpenTaskGroup(char* a, char* b);  // 140ec3a30
+extern "C" unsigned char BSTaskletManager_AttachTask(char* a, char* b, void* c, int z);  // 140ec3a50
+extern "C" unsigned char BSTaskletManager_CloseTaskGroup(char* a, char* b);  // 140ec3a80
+extern "C" void BSTasklet_dtor(void* tasklet);  // 140ec3ce0
+extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
+extern "C" void hkReferencedObject_RemoveReference(char* obj);  // 140aa2770
+extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
+extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
+extern "C" void bhkWorldObject_SetAVObject(bhkRefObject* self, NiAVObject* target, int id);  // 141047f70
+extern "C" float* hkpSampledHeightFieldShape_ComputeHeightRange(char* a1);  // 141093390
+extern "C" long long RefPtrArray_Resize(NiTObjectArray* a1, unsigned a2);  // 1403fb9e0
+extern "C" void ReleaseGlobalRefCountedObject_4dab0();  // 14174dab0
 extern "C" char vtbl_141826ec8[];
 extern "C" char vtbl_141865eb0[];
 extern "C" char vtbl_141866068[];
@@ -301,7 +301,7 @@ __forceinline void AddQuarter(CellMopp* cell, const HeightFields& fields, unsign
 
     const MemoryTag tag(kBodyTag);
     bhkRigidBody* const body = MakeBody(bodyInfo);
-    sub_141047f70((bhkRefObject*)body, fields.shapes[index], 0);
+    bhkWorldObject_SetAVObject((bhkRefObject*)body, fields.shapes[index], 0);
     Keep(cell, ni::Pointer<bhkRigidBody>(body));
 }
 
@@ -318,8 +318,8 @@ struct Struct_1403faf70_firstRec {
 };
 static_assert(sizeof(Struct_1403faf70_firstRec) == 0x438, "Struct_1403faf70_firstRec layout");
 }
-extern "C" unsigned int hkColor_rgbFromChars(void* a, void* b, void* c, void* d);
-extern "C" void EmptyFunction_824a0(void* a, unsigned int b);
+extern "C" unsigned int hkColor_rgbFromChars(void* a, void* b, void* c, void* d);  // 140aa53f0
+extern "C" void EmptyFunction_824a0(void* a, unsigned int b);  // 1410824a0
 extern "C" char DAT_141866290[];
 extern "C" char DAT_1418662a0[];
 namespace {

@@ -73,7 +73,7 @@ extern "C" float DAT_141b5be8c;  // 20.0f: twips per pixel
 extern "C" gfx::ActionStringNode* GASStringManager_CreateStringNode_09c80(void* stringManager, const char* text);  // 140d09c80: CreateStringNode
 extern "C" gfx::ActionStringNode* GASStringManager_CreateStringNode_0a130(void* stringManager, const char* text, size_t length);  // 140d0a130: CreateStringNode with a length
 extern "C" Style* GFxTextStyleManager_GetStyle_35360(void* styles, int keyType, const char* name, size_t length);  // 140e35360: GFxTextStyleManager::GetStyle
-extern "C" gfx::String* sub_140dfebb0(const gfx::TextFormat* self);  // the font name (an empty one if it is not set)
+extern "C" gfx::String* GFxTextFormat_GetFontList(const gfx::TextFormat* self);  // 140dfebb0: the font name (an empty one if it is not set)
 extern "C" void GString_AppendChar(gfx::String* self, unsigned character);  // 140cfdb70: GString::AppendChar
 extern "C" Object* GASObject_ctor_10f50(void* memory, void* environment);  // 140d10f50: GASObject::GASObject
 
@@ -138,7 +138,7 @@ __forceinline void SetTextFormatMembers(Object* object, const gfx::FunctionCall*
         SetTextMember(object, call, strings, "color", Text(GASStringManager_CreateStringNode_0a130(StringManager(strings), data->text, data->Size())));
     }
     if (format->presence & kHasFont) {
-        const gfx::StringData* data = sub_140dfebb0(format)->Data();
+        const gfx::StringData* data = GFxTextFormat_GetFontList(format)->Data();
         SetTextMember(object, call, strings, "fontFamily", Text(GASStringManager_CreateStringNode_0a130(StringManager(strings), data->text, data->Size())));
     }
     if (format->presence & kHasFontSize)

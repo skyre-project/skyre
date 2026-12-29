@@ -77,7 +77,7 @@ extern "C" __int64 hkContainerTempAllocator_Allocator_bufFree(__int64 a1, __int6
 extern "C" __int64 hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* a2, unsigned int a3);  // 140aa3c80
 extern "C" char* hkDataClass_ctor(char* a, char* b);  // 140c5b3d0
 extern "C" void hkDataClass_dtor(...);  // 140c5b3e0
-extern "C" unsigned char sub_140c5b3f0(void* a);
+extern "C" unsigned char hkDataClass_isNull(void* a);  // 140c5b3f0
 extern "C" void hkDataClass_getName(char* a);  // 140c5b400
 extern "C" char* hkDataClass_getParent(char** a1, char* a2);  // 140c5b420
 extern "C" long long hkDataClass_getCinfo(void** a1, char* a2);  // 140c5b5d0
@@ -130,7 +130,7 @@ extern "C" hkDataClassImpl* /* src: FO4_PDB */ sub_140cbe460(Struct_140cbe460_a1
             char* v33;
             char* v32;
             char* t1 = hkDataClass_getParent((char**)&v30, (char*)&v33);
-            if (sub_140c5b3f0(t1)) {
+            if (hkDataClass_isNull(t1)) {
                 cur = nullptr;
             } else {
                 flags |= 1u;

@@ -133,7 +133,7 @@ struct HdrGuard {
     }
 };
 }
-extern "C" bool sub_14018ff80(unsigned* handle, char** out);
+extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_8ff80(unsigned* handle, char** out);  // 14018ff80
 extern "C" void BGSSaveGameBuffer_SaveDataEndian(BGSSaveGameBuffer* buf, const void* src, unsigned n, unsigned elementSize, unsigned flags);  // 140639f00
 extern "C" char DAT_1431e7738[];
 extern "C" char DAT_1431e7740[];
@@ -174,7 +174,7 @@ extern "C" void BGSSaveGameBuffer_SaveString(BGSSaveGameBuffer* buf, const char*
 extern "C" unsigned int DAT_14369a278;
 extern "C" void TutorialMenu_SaveGame(BGSSaveGameBuffer*);  // 1409873a0
 extern "C" void JournalMenu_SaveLastTab(BGSSaveGameBuffer*);  // 1409a2950
-extern "C" void sub_1409a3a80(BGSSaveGameBuffer*);
+extern "C" void Journal_StatsTab_SaveGame(BGSSaveGameBuffer*);  // 1409a3a80
 extern "C" void* JournalMenu_SaveGame(BGSSaveGameBuffer*);  // 1409ad0e0
 extern "C" void* sub_140931940(void*, void*);
 extern "C" void* DAT_143245338;
@@ -318,7 +318,7 @@ unsigned long BGSSaveGameBuffer::sub_140442410() {
             this->SaveDataEndian(&item->unk10, 4);
             handle = item->unk00;
             smartPtr = 0;
-            sub_14018ff80(&handle, (char**)&smartPtr);
+            BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&handle, (char**)&smartPtr);
             ref = smartPtr;
             this->WriteTag3((unsigned long long)smartPtr);
             if (ref) {

@@ -26,7 +26,7 @@ extern "C" unsigned int sub_1406d9250(void* a);
 extern "C" unsigned char MessageBoxMenu_Create_625f0(long long param_1, long long param_2, unsigned char param_3, unsigned param_4, unsigned param_5, long long param_6, ...);  // 1409625f0
 extern "C" void SendHUDMessage_ShowHUDMessage(const char* text, void* ctx, bool dedupe);  // 140991a30
 extern "C" long long ActorEquipManager_ToggleEquipSpell(char* a1, char* a2, TESBoundObject* a3, char* a4);  // 1406dd410
-extern "C" unsigned long long sub_1406dd510(char* a1, char* a2, TESBoundObject* a3);
+extern "C" unsigned long long ActorEquipManager_ToggleEquipShout(char* a1, char* a2, TESBoundObject* a3);  // 1406dd510
 
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" char* DAT_143230778;
@@ -107,7 +107,7 @@ extern "C" void sub_140954550(Struct_140954550_menu* menu /* src: GUESS (low) */
                 if (formType == 0x16) {
                     ActorEquipManager_ToggleEquipSpell(ActorEquipManager_pInstance, g_pPlayer, form, extra);
                 } else if (formType == 0x77) {
-                    sub_1406dd510(ActorEquipManager_pInstance, g_pPlayer, form);
+                    ActorEquipManager_ToggleEquipShout(ActorEquipManager_pInstance, g_pPlayer, form);
                 }
                 MagicItemList_Update_Impl(menu->unk30, (TESObjectREFR*)g_pPlayer);
             }

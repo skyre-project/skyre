@@ -668,7 +668,7 @@ struct Opaque_1406cb840_arg;
 struct Opaque_140727990_helper;
 // Opaque_140727990_mem: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140727990_mem;
-extern "C" void* sub_1407ef890(void*, void*);
+extern "C" void* HitData_ctor(void*, void*);  // 1407ef890
 extern "C" void HitData_Copy(void*, void*);  // 1407f08a0
 extern "C" __declspec(dllimport) unsigned long __stdcall GetTickCount(void);
 extern "C" void Actor_UpdateExtraArrows3D(Actor* target /* src: GUESS (low) */, unsigned char flag /* src: GUESS (low) */);  // 1406ac9c0
@@ -718,7 +718,7 @@ extern "C" float TESObjectREFR_GetDistance(char* self, char* o, char a, char b);
 extern "C" TESForm* TESObjectREFR_GetOwner(char* self);  // 140300440
 extern "C" void* TESObjectREFR_GetLock(char* self);  // 140301360
 extern "C" bool Actor_CalculateSellsBuysObject(char* self, TESForm* obj, char p3, char p4, char p5, char p6);  // 14067eba0
-extern "C" int sub_14068be50(char* p1);
+extern "C" int TESObjectREFR_GetGoldAmount(char* p1);  // 14068be50
 extern "C" unsigned char Actor_HasObjects(char* self, void* a, unsigned b, unsigned c, unsigned d, void* e);  // 14068be80
 extern "C" void SortSimpleListByKey(AIProcess* self);  // 1406eb8f0
 extern "C" long long BSSimpleList_SortByKeyAscending(AIProcess* self);  // 1406eb970
@@ -841,7 +841,7 @@ extern "C" void sub_1406b7e60(void*, void*);
 extern "C" void TaskQueueInterface_QueueHavokMotionChange(void*, BSFadeNode*, int, unsigned char);  // 1406684c0
 extern "C" void bhkWorld_SetMotion(NiAVObject*, int, int, int, int);  // 14104cb90
 extern "C" void* bhkWorldObject_GetCollidable(void*);  // 141047b20
-extern "C" void sub_141047ba0(void*);
+extern "C" void bhkWorldObject_UpdateCFilter(void*);  // 141047ba0
 extern "C" void TaskQueueInterface_QueueHavokCollisionFilterChange(void*, void*, unsigned);  // 140668580
 extern "C" void TaskQueueInterface_QueueHavokCollisionLayerGroupChange(void*, BSFadeNode*, int, unsigned);  // 1406685c0
 extern "C" void TaskQueueInterface_QueueHavokAdd(void*, BSFadeNode*, void*, int);  // 1406683f0
@@ -1819,7 +1819,7 @@ void AIProcess::SetLastHitData(void* ctorArg__p) {
             if (mem == 0)
                 helper = 0;
             else
-                helper = (Opaque_140727990_helper*)sub_1407ef890(mem, ctorArg);  // src: GUESS (low)
+                helper = (Opaque_140727990_helper*)HitData_ctor(mem, ctorArg);  // src: GUESS (low)
             *(void**)&this->middleHigh->lastHitData = helper;
             return;
         }
@@ -1924,7 +1924,7 @@ long long AIProcess::EvaluateOrderAcquireList_MiddleHigh(void* targets__p) {
 
                 int req = TESValueForm::GetFormValue(obj);
                 if (!((bool (*)(char*, void*))(*(TESObjectREFR_vtbl**)target)->IsDead)((char*)target, nullptr) &&
-                    sub_14068be50((char*)targets->actor) >= req) {
+                    TESObjectREFR_GetGoldAmount((char*)targets->actor) >= req) {
                     char* actor = nullptr;
                     if (target->formType == 0x3E) {
                         actor = (char*)target;
@@ -1948,7 +1948,7 @@ long long AIProcess::EvaluateOrderAcquireList_MiddleHigh(void* targets__p) {
                         }
                     }
                     if (flag0 && Actor_CalculateSellsBuysObject(actor, obj, 0, 0, 0, 0)) {
-                        int val = sub_14068be50((char*)targets->actor);
+                        int val = TESObjectREFR_GetGoldAmount((char*)targets->actor);
                         if (val >= TESValueForm::GetFormValue(((TESObjectWEAP*)entry->f8))) {
                             if (!((Actor*)(targets->actor))->IsInCombat()) {
                                 entry->f20 = 3;
@@ -2168,7 +2168,7 @@ L45d:
         if (altPath != 0) {
             HavokCollidableRecord* l10p = (HavokCollidableRecord*)bhkWorldObject_GetCollidable(l6);
             if (l10p != 0) l10p->collisionFilterInfo = u1;
-            sub_141047ba0(l6);
+            bhkWorldObject_UpdateCFilter(l6);
             goto L6cd;
         }
         TaskQueueInterface_QueueHavokCollisionFilterChange(TaskQueueInterface_pInstance, l6, u1);

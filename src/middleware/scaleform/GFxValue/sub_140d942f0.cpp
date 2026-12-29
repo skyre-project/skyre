@@ -52,7 +52,7 @@ struct Struct_140d942f0_a3 {
 static_assert(sizeof(Struct_140d942f0_a3) == 0x18, "Struct_140d942f0_a3 layout");
 }
 
-extern "C" unsigned char sub_140d35f00(void*, unsigned char);
+extern "C" unsigned char GFxASCharacter_IsUsedAsMask(void*, unsigned char);  // 140d35f00
 extern "C" char* GFxCharacter_GetPerspective3D(void*, unsigned char);  // 140d33fa0
 extern "C" char* GFxCharacter_GetView3D(void*, unsigned char);  // 140d35730
 extern "C" void NiMatrix4_SetIdentity(void*);  // 140d02350
@@ -60,7 +60,7 @@ extern "C" void GFxCharacter_GetWorldMatrix3D(void*, void*);  // 140d35810
 extern "C" void GScreenToWorld_GetWorldPoint(void*, void*);  // 140def570
 extern "C" void GMatrix2D_TransformByInverse(void*, void*, void*);  // 140d03ee0
 extern "C" unsigned char Scaleform_Render_Text_DocView_IsUrlAtPoint(void*, float, float, int);  // 140e4f0b0
-extern "C" unsigned char sub_140d94d60(void*);
+extern "C" unsigned char GFxEditTextCharacter_IsSelectable(void*);  // 140d94d60
 extern "C" unsigned char GFxSprite_ActsAsButton(void*);  // 140d5b700
 
 extern "C" GFxEditTextCharacter* sub_140d942f0(GFxEditTextCharacter* self, float* a2, GFxCharacter__TopMostParams* characterTopMostParams) {
@@ -94,7 +94,7 @@ extern "C" GFxEditTextCharacter* sub_140d942f0(GFxEditTextCharacter* self, float
     unk68 = self->unk68;
     unk6C = self->unk6C;
 
-    if (sub_140d35f00(self, 1)) {
+    if (GFxASCharacter_IsUsedAsMask(self, 1)) {
         perspective3D = GFxCharacter_GetPerspective3D(self, 1);
         view3D = GFxCharacter_GetView3D(self, 1);
         if (perspective3D)
@@ -114,8 +114,8 @@ extern "C" GFxEditTextCharacter* sub_140d942f0(GFxEditTextCharacter* self, float
     if (!((unsigned char (*)(void*, void*, unsigned char))((const GFxEditTextCharacter_vtbl*)self->__vftable)->PointTestLocal)(self, ptOut, 1))
         return 0;
 
-    if (!characterTopMostParams->TestAll && !sub_140d94d60(self)) {
-        if (sub_140d94d60(self) || !(*(unsigned char*)&self->unk160 & 2) || !(((Struct_140d942f0_unk10*)(((Struct_140d942f0_unk118*)self->unk118)->unk10))->unk40 & 1) || !Scaleform_Render_Text_DocView_IsUrlAtPoint(self->unk118, ptOut[0], ptOut[1], 0)) {
+    if (!characterTopMostParams->TestAll && !GFxEditTextCharacter_IsSelectable(self)) {
+        if (GFxEditTextCharacter_IsSelectable(self) || !(*(unsigned char*)&self->unk160 & 2) || !(((Struct_140d942f0_unk10*)(((Struct_140d942f0_unk118*)self->unk118)->unk10))->unk40 & 1) || !Scaleform_Render_Text_DocView_IsUrlAtPoint(self->unk118, ptOut[0], ptOut[1], 0)) {
             parent = (GFxEditTextCharacter*)parent->pParent;
             if (!parent)
                 return 0;

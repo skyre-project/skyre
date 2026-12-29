@@ -45,7 +45,7 @@ static_assert(sizeof(Struct_14036c9d0_target) == 0x18, "Struct_14036c9d0_target 
 }
 extern "C" char DAT_143337678[];
 extern "C" void hkpRigidBody_setMass(void* a, float b);  // 140b4cdd0
-extern "C" hkpMotion* sub_140b4d460(const void* a);
+extern "C" hkpMotion* hkpRigidBody_getStoredDynamicMotion(const void* a);  // 140b4d460
 
 extern "C" void sub_14036c9d0(Struct_14036c9d0_self* self /* src: GUESS (medium) */, Struct_14036c9d0_params* params /* src: GUESS (low) */) {
     char* head = (char*)self->unk20;  // src: GUESS (medium)
@@ -71,7 +71,7 @@ extern "C" void sub_14036c9d0(Struct_14036c9d0_self* self /* src: GUESS (medium)
                 hkpRigidBody_setMass(target->unk10, params->unk10);
                 Opaque_14036c9d0_node* node = (Opaque_14036c9d0_node*)target->unk10;  // src: GUESS (medium)
                 if (node) {
-                    hkpMotion* handle = sub_140b4d460(node);  // src: GUESS (low)
+                    hkpMotion* handle = hkpRigidBody_getStoredDynamicMotion(node);  // src: GUESS (low)
                     if (handle)
                         handle->setMass(params->unk10);
                 }

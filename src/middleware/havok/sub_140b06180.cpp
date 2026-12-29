@@ -135,7 +135,7 @@ extern "C" __m128 DAT_1418ea790;
 extern "C" __m128 DAT_141864da0;
 extern "C" float DAT_141b5be28;
 
-extern "C" __m128* sub_140acaea0(void* a1);
+extern "C" __m128* hkbContext_getWorldUpWS(void* a1);  // 140acaea0
 
 namespace {
 
@@ -238,7 +238,7 @@ extern "C" void sub_140b06180(Struct_140b06180_self* self, void** context /* nam
                     *(__m128*)&self->unk50 = _mm_mul_ps(rot2, _mm_shuffle_ps(invDt, invDt, 0x00));
 
                     if (self->unk82 != 0) {
-                        __m128* upPtr = sub_140acaea0(context);
+                        __m128* upPtr = hkbContext_getWorldUpWS(context);
                         __m128 up = *upPtr;
                         __m128 vp = _mm_mul_ps(*velPtr, up);
                         __m128 vpy = _mm_shuffle_ps(vp, vp, 0x55);

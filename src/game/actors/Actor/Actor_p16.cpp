@@ -832,7 +832,7 @@ extern "C" float NiPoint3_GetZAngleFromVector(float*);  // 140edbdc0
 extern "C" float NormalizeAngle_40620(float);  // 140340620
 extern "C" char* BGSDefaultObjectManager_func();  // 1401c8530
 extern "C" void ActionInput_ctor(void*, int, void*, void*, void*);  // 1401f3a20
-extern "C" void sub_14023fea0(void*);
+extern "C" void ActionOutput_ctor(void*);  // 14023fea0
 extern "C" bool TESActionData_Process(void*);  // 14078db80
 extern "C" void sub_1407286f0(void*);
 extern "C" void ActionInput_dtor_f3900(void*);  // 1401f3900
@@ -845,7 +845,7 @@ struct ActionData {
     int f58;
     ActionData(void* actor, void* target) {
         ActionInput_ctor(this, 2, actor, target, 0);
-        sub_14023fea0(sub28);
+        ActionOutput_ctor(sub28);
         f58 = 0;
         vtbl = vtbl_1418058f8;
     }

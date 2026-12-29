@@ -173,30 +173,30 @@ static_assert(sizeof(Struct_140e3ea10_styledText) == 0x48, "Struct_140e3ea10_sty
 }
 typedef uint64_t u64;
 extern "C" char DAT_143275ae0[];
-extern "C" void** GString_ctor_fc6f0(void** a1, void* a2);
-extern "C" char* GStringBuffer_ctor_fcaa0(char* a, char* b);
+extern "C" void** GString_ctor_fc6f0(void** a1, void* a2);  // 140cfc6f0
+extern "C" char* GStringBuffer_ctor_fcaa0(char* a, char* b);  // 140cfcaa0
 extern "C" void sub_140cfd1d0(char* a);
-extern "C" void* GStringBuffer_AppendChar(unsigned long long* a1, unsigned int a2);
-extern "C" void Scaleform_StringBuffer_AppendString(long long* p1, const void* p2, unsigned long long p3);
-extern "C" unsigned long long GString_GetLength(unsigned long long* p);
-extern "C" void GRefCountNTSImpl_Release(void* self);
-extern "C" void GFxTextFormat_dtor(void* self);
+extern "C" void* GStringBuffer_AppendChar(unsigned long long* a1, unsigned int a2);  // 140cfdcb0
+extern "C" void Scaleform_StringBuffer_AppendString(long long* p1, const void* p2, unsigned long long p3);  // 140cfdf30
+extern "C" unsigned long long GString_GetLength(unsigned long long* p);  // 140cfeb40
+extern "C" void GRefCountNTSImpl_Release(void* self);  // 140cf3270
+extern "C" void GFxTextFormat_dtor(void* self);  // 140d403b0
 extern "C" void* sub_140d6fc90(void* mem, char* f, double v);
-extern "C" void* GLongFormatter_GLongFormatter_Int(char* mem, void* f, int v);
-extern "C" void* GLongFormatter_GLongFormatter_UInt(char* mem, void* f, unsigned int v);
-extern "C" char* sub_140d70350(char* f, void* sink);
+extern "C" void* GLongFormatter_GLongFormatter_Int(char* mem, void* f, int v);  // 140d6fd70
+extern "C" void* GLongFormatter_GLongFormatter_UInt(char* mem, void* f, unsigned int v);  // 140d6fef0
+extern "C" char* GMsgFormat_ctor(char* f, void* sink);  // 140d70350
 extern "C" char* sub_140d70510(char* mem, char* f, char* str);
-extern "C" void GMsgFormat_dtor(char* self);
-extern "C" void GMsgFormat_AddFormatter(char* self, char* obj, unsigned char flag);
-extern "C" void GMsgFormat_FinishFormatD(char* f);
-extern "C" char sub_140d72dd0(char* f);
-extern "C" void GMsgFormat_Parse(char* f, const char* s);
-extern "C" char* sub_140dfebb0(char* self);
-extern "C" uint32_t* sub_140dff010(void* a1, uint32_t* a2);
-extern "C" bool GFxTextFormat_IsHTMLFontTagSame(void* a1, void* a2);
-extern "C" char GMsgFormat_FormatD1_GStringLH(char* self, unsigned int* a2);
-extern "C" char GMsgFormat_FormatD1_bool(char* a1, char* a2);
-extern "C" long long* GFxTextParagraph_StyledTextRun_Set(long long* out, long long a, long long b, long long c, void* d);
+extern "C" void GMsgFormat_dtor(char* self);  // 140d70780
+extern "C" void GMsgFormat_AddFormatter(char* self, char* obj, unsigned char flag);  // 140d70d40
+extern "C" void GMsgFormat_FinishFormatD(char* f);  // 140d71e70
+extern "C" char GMsgFormat_NextFormatter(char* f);  // 140d72dd0
+extern "C" void GMsgFormat_Parse(char* f, const char* s);  // 140d73800
+extern "C" char* GFxTextFormat_GetFontList(char* self);  // 140dfebb0
+extern "C" uint32_t* GFxTextParagraphFormat_GetTabStops(void* a1, uint32_t* a2);  // 140dff010
+extern "C" bool GFxTextFormat_IsHTMLFontTagSame(void* a1, void* a2);  // 140dffa50
+extern "C" char GMsgFormat_FormatD1_GStringLH(char* self, unsigned int* a2);  // 140e37ca0
+extern "C" char GMsgFormat_FormatD1_bool(char* a1, char* a2);  // 140e37d90
+extern "C" long long* GFxTextParagraph_StyledTextRun_Set(long long* out, long long a, long long b, long long c, void* d);  // 140e45020
 // 140e45020
 namespace {
 
@@ -232,7 +232,7 @@ __forceinline char* MfAlloc(MsgFmt& f, u64 size) {
 __forceinline void MfBegin(MsgFmt& f, Sink& s, char* sb, const char* fmt) {
     s.sb = sb;
     s.type = 1;
-    sub_140d70350(f.raw, &s);
+    GMsgFormat_ctor(f.raw, &s);
     GMsgFormat_Parse(f.raw, fmt);
 }
 __forceinline void MfEnd(MsgFmt& f) {
@@ -248,7 +248,7 @@ __forceinline void FmtLong(char* sb, const char* fmt, int v) {
     Sink s;
     MsgFmt f;
     MfBegin(f, s, sb, fmt);
-    while (sub_140d72dd0(f.raw)) {
+    while (GMsgFormat_NextFormatter(f.raw)) {
         char* mem = MfAlloc(f, 0x60);
         char* o = mem ? (char*)GLongFormatter_GLongFormatter_Int(mem, f.raw, v) : nullptr;
         GMsgFormat_AddFormatter(f.raw, o, 1);
@@ -259,7 +259,7 @@ __forceinline void FmtHex(char* sb, const char* fmt, unsigned v) {
     Sink s;
     MsgFmt f;
     MfBegin(f, s, sb, fmt);
-    while (sub_140d72dd0(f.raw)) {
+    while (GMsgFormat_NextFormatter(f.raw)) {
         char* mem = MfAlloc(f, 0x60);
         char* o = mem ? (char*)GLongFormatter_GLongFormatter_UInt(mem, f.raw, v) : nullptr;
         GMsgFormat_AddFormatter(f.raw, o, 1);
@@ -270,7 +270,7 @@ __forceinline void FmtStr(char* sb, const char* fmt, char* str) {
     Sink s;
     MsgFmt f;
     MfBegin(f, s, sb, fmt);
-    while (sub_140d72dd0(f.raw)) {
+    while (GMsgFormat_NextFormatter(f.raw)) {
         char* mem = MfAlloc(f, 0x28);
         char* o = mem ? sub_140d70510(mem, f.raw, str) : nullptr;
         GMsgFormat_AddFormatter(f.raw, o, 1);
@@ -281,7 +281,7 @@ __forceinline void FmtDouble(char* sb, const char* fmt, float v) {
     Sink s;
     MsgFmt f;
     MfBegin(f, s, sb, fmt);
-    while (sub_140d72dd0(f.raw)) {
+    while (GMsgFormat_NextFormatter(f.raw)) {
         char* mem = MfAlloc(f, 0x1a8);
         char* o = mem ? (char*)sub_140d6fc90(mem, f.raw, v) : nullptr;
         GMsgFormat_AddFormatter(f.raw, o, 1);
@@ -332,8 +332,8 @@ __forceinline bool HasUrl(char* fmtArg) {
 struct Opaque_140e45dd0_ctxA;
 // Opaque_140e45dd0_ctxB: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140e45dd0_ctxB;
-extern "C" void Reset_3ccc0(GFxStyledText*, void*, void*);
-extern "C" long long GFxStyledText_AppendString(void*, const char*, long long, int, void*, void*);
+extern "C" void Reset_3ccc0(GFxStyledText*, void*, void*);  // 140e3ccc0
+extern "C" long long GFxStyledText_AppendString(void*, const char*, long long, int, void*, void*);  // 140e3c400
 // sub_140e405e0 -- range-table iterator init: clear, bind to container+0x20, position at the range
 // containing 'target' (or the following one) and set the current value.
 namespace {
@@ -417,11 +417,11 @@ struct Struct_140e426f0_prevEntry {
 };
 static_assert(sizeof(Struct_140e426f0_prevEntry) == 0x40, "Struct_140e426f0_prevEntry layout");
 }
-extern "C" StyledTextContextRecord* sub_140e3e8f0(void* p1);
-extern "C" void GArrayDataBase_ResizeNoConstruct(void* v, void* a, unsigned long long n);
-extern "C" long long AppendNode_3c060(GFxStyledText* a, char* b);
-extern "C" long long Scaleform_Render_Text_Paragraph_ctor(void* a, void* b, StyledTextContextRecord* c);
-extern "C" void* crt_memmove(void* d, const void* s, size_t n);
+extern "C" StyledTextContextRecord* GFxStyledText_GetAllocator(void* p1);  // 140e3e8f0
+extern "C" void GArrayDataBase_ResizeNoConstruct(void* v, void* a, unsigned long long n);  // 140e44f80
+extern "C" long long AppendNode_3c060(GFxStyledText* a, char* b);  // 140e3c060
+extern "C" long long Scaleform_Render_Text_Paragraph_ctor(void* a, void* b, StyledTextContextRecord* c);  // 140e3b390
+extern "C" void* crt_memmove(void* d, const void* s, size_t n);  // 1415a97f2
 
 // sub_140e3ea10  name: GFxStyledText::GetHtml  // src: LE_MAP (?GetHtml@GFxStyledText@@QBE?AVGString@@XZ, matched by unique string " KERNING="{0:sw:1:0}"")
 // sub_140e3ea10: Scaleform StyledText -> HTML (GetHtml). Walks the paragraphs at a1+0x18 and their format runs,
@@ -478,7 +478,7 @@ void** GFxStyledText::GetHtml(void** outStr /* src: GUESS (medium) */) {
             if (pf->unk1A & 0x40) {
                 Put(sb, " TABSTOPS=\"");
                 uint32_t cnt;
-                uint32_t* stops = sub_140dff010(pf, &cnt);
+                uint32_t* stops = GFxTextParagraphFormat_GetTabStops(pf, &cnt);
                 for (uint32_t i = 0; i < cnt; ++i) {
                     char sep = i != 0;
                     Sink s;
@@ -625,7 +625,7 @@ void** GFxStyledText::GetHtml(void** outStr /* src: GUESS (medium) */) {
                         if (emit) {
                             Put(sb, "<FONT");
                             if (((Struct_140e3ea10_fmt_2*)r->fmt)->unk42 & 4) {
-                                Struct_140cfea00* face = (Struct_140cfea00*)sub_140dfebb0((char*)r->fmt);
+                                Struct_140cfea00* face = (Struct_140cfea00*)GFxTextFormat_GetFontList((char*)r->fmt);
                                 FmtStr(sb, " FACE=\"{0}\"", (char*)face);
                             }
                             if (((Struct_140e3ea10_fmt_2*)r->fmt)->unk42 & 8) {
@@ -815,7 +815,7 @@ long long GFxStyledText::InsertStyledTextEntry(void* indexPair__p, Struct_140e42
         }
         endOffset = prevLen + prevBase;
     }
-    StyledTextContextRecord* owner = sub_140e3e8f0(this);  // src: GUESS (medium)
+    StyledTextContextRecord* owner = GFxStyledText_GetAllocator(this);  // src: GUESS (medium)
     void* obj = owner->textBuffer;  // src: GUESS (low)
     long long alloc = (*(long long (**)(void*, long long))(*(char**)obj + 0x50))(obj, 0x48);  // src: GUESS (low)
     long long newEntryInit;  // src: GUESS (low)

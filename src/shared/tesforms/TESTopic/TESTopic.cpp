@@ -67,7 +67,7 @@ struct Struct_1403eddf0_topicInfoPtr {
 static_assert(sizeof(Struct_1403eddf0_topicInfoPtr) == 0x28, "Struct_1403eddf0_topicInfoPtr layout");
 }
 extern "C" long long* TESForm_ctor(long long* self);  // 1401e3020
-extern "C" void* sub_14020d030(void* self);
+extern "C" void* BGSLocalizedString_ctor(void* self);  // 14020d030
 extern "C" char DAT_1417e1430[];
 extern "C" char DAT_141862fe0[];
 extern "C" char DAT_1418631c0[];
@@ -173,7 +173,7 @@ TESTopic* TESTopic::Construct(char type /* name src: FO4_PDB */) {
     try {
         TESForm_ctor((long long*)self);
         self->unk20 = TESFullName_vftable;
-        sub_14020d030(&base->fullName);
+        BGSLocalizedString_ctor(&base->fullName);
     } catch (...) {
         throw;
     }

@@ -3,7 +3,7 @@
 #include <intrin.h>
 #include "skd_ints.h"
 struct DialogueItem;
-extern "C" void sub_1405ec640(DialogueItem* self);
+extern "C" void DialogueItem_dtor(DialogueItem* self);  // 1405ec640
 extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 extern "C" __int64 sub_1406bab20(volatile signed __int32** refHandle /* src: GUESS (medium) */) {
     volatile signed __int32* refObj = *refHandle;  // src: GUESS (medium) refcounted object loaded from the handle
@@ -12,7 +12,7 @@ extern "C" __int64 sub_1406bab20(volatile signed __int32** refHandle /* src: GUE
         prevRefCount = (unsigned int)_InterlockedExchangeAdd((volatile long*)refObj, -1);
         if ((int)prevRefCount == 1) {
             // last reference: destroy the object, then free it
-            sub_1405ec640((DialogueItem*)refObj);
+            DialogueItem_dtor((DialogueItem*)refObj);
             typedef __int64 (*Fn)(char*, unsigned int);
             return ((Fn)operator_delete_sized)((char*)refObj, 0x48);
         }

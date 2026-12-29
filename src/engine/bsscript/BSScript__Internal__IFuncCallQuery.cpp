@@ -78,7 +78,7 @@ struct BSScript__ObjectTypeInfo;
 extern "C" void* BSFixedString_ctor_b1040(void* dst, void* src);  // 140eb1040
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
 extern "C" void BSScript_Variable_Cleanup(void* variant);  // 141491a00
-extern "C" void sub_1414ab2b0(void* a1, void* a2);
+extern "C" void BSScript_Internal_WritableStringTable_AddToStringTableCI(void* a1, void* a2);  // 1414ab2b0
 extern "C" void BSScript_Variable_PreSave(void* dst, BSScript__IVMSaveLoadInterface* src);  // 141490ac0
 extern "C" int BSStorage_PrepareStreamBuffer(void* stream, unsigned long long n);  // 1402fec00
 extern "C" bool BSScript_Internal_WritableStringTable_WriteStringCI(void* helper, void* stream, void* item);  // 1414ab680
@@ -316,8 +316,8 @@ __int64 BSScript__Internal__IFuncCallQuery::PreSave(char* obj /* src: GUESS (low
     Struct_1414aafe0* dstList = (Struct_1414aafe0*)((void* (*)(void*))(*(const BSScript__IVMSaveLoadInterface_vtbl**)obj)->GetWritableStringTable2)(obj);  // src: GUESS (medium)
     char ok = ((char (*)(void*, int*, volatile long**, void*, void*, void*, void*))(*(const BSScript__Internal__IFuncCallQuery_vtbl**)this)->GetFunctionCallInfo)(this, &entryCount, (volatile long**)&refCounted, &srcList, tmp, scrap, 0);  // src: GUESS (medium)
     if (refCounted)
-        sub_1414ab2b0(dstList, (void*)&refCounted->unk08);
-    sub_1414ab2b0(dstList, &srcList);
+        BSScript_Internal_WritableStringTable_AddToStringTableCI(dstList, (void*)&refCounted->unk08);
+    BSScript_Internal_WritableStringTable_AddToStringTableCI(dstList, &srcList);
     BSScript_Variable_PreSave(tmp, (BSScript__IVMSaveLoadInterface*)obj);
     idx = 0;
     // copy out each gathered entry while the query reported success

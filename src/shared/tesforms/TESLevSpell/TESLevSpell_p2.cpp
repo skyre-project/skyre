@@ -36,7 +36,7 @@ extern "C" char desc_1420db9f8[];
 extern "C" char desc_1420dba18[];
 extern "C" bool TESLeveledList_GetUseAll(void*);  // 1401e8930
 extern "C" void TESLevSpell_CalculateCurrentForm(TESLevSpell*, unsigned, unsigned, void**, void*, char);  // 140272fa0
-extern "C" void* sub_140272950(TESLevSpell*, unsigned int, unsigned int);
+extern "C" void* TESLevSpell_GetLeveledSpell(TESLevSpell*, unsigned int, unsigned int);  // 140272950
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct MemoryManager;
@@ -116,7 +116,7 @@ void* TESLevSpell::GetLeveledSpells(unsigned formID /* src: GUESS (medium) */, u
             if (sp == 0) {
                 TESLevSpell* lv = (TESLevSpell*)RTDynamicCast_a97da(e->unk00, 0, desc_1420db9f8, desc_1420e0570, 0);  // src: GUESS (medium) leveled-spell cast
                 if (lv == 0) goto next;
-                sp = (SpellItem*)::sub_140272950(lv, formID, cc);
+                sp = (SpellItem*)::TESLevSpell_GetLeveledSpell(lv, formID, cc);
                 if (sp == 0) goto next;
             }
             if (head->v != 0) {

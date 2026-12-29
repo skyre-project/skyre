@@ -237,11 +237,11 @@ __forceinline void vmerr(char* vm, const char* msg) {
 }
 }
 extern "C" {
-long long sub_1414c7950(char* message);  // ~FunctionMessage
-long long sub_1414c7a60(char* suspended);  // ~SuspendedStack
+long long BSScript_Internal_FunctionMessage_dtor(char* message);  // ~FunctionMessage
+long long BSScript_Internal_SuspendedStack_dtor(char* suspended);  // ~SuspendedStack
 void BSTArrayHeapAllocator_Deallocate(void** allocator);  // BSTArrayHeapAllocator::Deallocate
 char BSScript_Stack_PopFrame(void* stack);  // BSScript::Stack::PopFrame
-unsigned long long* sub_141490780(void* self);  // the object in a variable, or an empty one
+unsigned long long* BSScript_Variable_AsObjectReference(void* self);  // the object in a variable, or an empty one
 void BSScript_Object_UnlockForRunning(void* object, volatile long* stack);  // gives up the object's lock if this stack holds it
 int* sub_1414c7d60(int* target, int* source);  // BSTSmallSharedArray<AttachedScript>::operator=
 void BSScript_Object_ClearObjectVariables(unsigned long long object);  // BSScript::Object::ReleaseVariables
@@ -428,7 +428,7 @@ __forceinline void DropScripts(AttachedScripts& scripts) {
 __forceinline void Unwind(BSScript__Stack* stack) {
     StackFrame* frame = (StackFrame*)stack->top;
     while (frame) {
-        if (void* object = (void*)*sub_141490780(&frame->self))
+        if (void* object = (void*)*BSScript_Variable_AsObjectReference(&frame->self))
             BSScript_Object_UnlockForRunning(object, (volatile long*)stack);
         frame = frame->previous;
         BSScript_Stack_PopFrame(stack);
@@ -792,13 +792,13 @@ unsigned BSScript__Internal__VirtualMachine::ClearRuntimeState() {
         SpinLockGuard guard((unsigned*)&machine.funcQueueLock);
         FunctionMessage message;
         Drain((BSTMessageQueue*)&machine.funcMsgQueue, &message);
-        ClearArray<FunctionMessage>(machine.overflowFuncMsgs, [](FunctionMessage* item) { sub_1414c7950((char*)item); });
+        ClearArray<FunctionMessage>(machine.overflowFuncMsgs, [](FunctionMessage* item) { BSScript_Internal_FunctionMessage_dtor((char*)item); });
         machine.uiWaitingFunctionMessages = 0;
     }
     {
         SpinLockGuard guard((unsigned*)&machine.suspendQueueLock);
         SuspendedStack suspended;
-        auto destroy = [](SuspendedStack* item) { sub_1414c7a60((char*)item); };
+        auto destroy = [](SuspendedStack* item) { BSScript_Internal_SuspendedStack_dtor((char*)item); };
         Drain(machine.stacksToResume, &suspended);
         ClearArray<SuspendedStack>(*machine.stacksToResumeOverflow, destroy);
         Drain(machine.stacksToSuspend, &suspended);

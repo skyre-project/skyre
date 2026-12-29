@@ -33,7 +33,7 @@ extern "C" int DAT_1433389c8;
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void SpinLock_Acquire(void);  // 141082bf0
 extern "C" void SpinLock_Release(void);  // 141082ca0
-extern "C" void sub_141091ca0(bhkSerializable* a, bhkConstraint* b, void* c);
+extern "C" void bhkConstraint_CopyMembers(bhkSerializable* a, bhkConstraint* b, void* c);  // 141091ca0
 extern "C" int DAT_14369a278;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
@@ -50,7 +50,7 @@ struct TagScope {
 }
 typedef unsigned long long u64;
 extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name) throw(...);  // 140cdd7e0
-extern "C" void sub_141092320(bhkRefObject* self, char* p);
+extern "C" void bhkConstraint_GetCinfo(bhkRefObject* self, char* p);  // 141092320
 extern "C" char DAT_141a8a4f8[];
 namespace {
 struct TagGuard {
@@ -74,7 +74,7 @@ struct TagScope_1410b9b00 {
 };
 }
 struct MemoryManager;
-extern "C" bhkRefObject* bhkRefObject_ctor(bhkRefObject* self /* src: GUESS (medium) */) throw(...);
+extern "C" bhkRefObject* bhkRefObject_ctor(bhkRefObject* self /* src: GUESS (medium) */) throw(...);  // 141082510
 namespace {
 struct TagScope_1410b9840 {
     unsigned* slot;
@@ -132,7 +132,7 @@ bhkRagdollConstraint* bhkRagdollConstraint::Create(void* arg /* src: GUESS (medi
         obj = 0;
     }
     SpinLock_Acquire();
-    sub_141091ca0(this, obj, arg);
+    bhkConstraint_CopyMembers(this, obj, arg);
     SpinLock_Release();
     return obj;
 }
@@ -159,7 +159,7 @@ __int64 bhkRagdollConstraint::GetOrCreateCinfo(bool* outWasNull /* src: GUESS (m
         if (this->referencedObject) {
             u64 cinfoPtr = (u64)&cinfo->unk08;  // src: GUESS (low)
             char* cinfoBase = cinfoPtr ? (char*)(cinfoPtr - 8) : 0;  // src: GUESS (low)
-            sub_141092320(this, cinfoBase);
+            bhkConstraint_GetCinfo(this, cinfoBase);
         }
     }
     return (long long)this->serializable;

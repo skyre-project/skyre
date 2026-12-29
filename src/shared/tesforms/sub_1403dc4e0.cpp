@@ -69,7 +69,7 @@ extern "C" bool TESQuest_IsFormReserved(unsigned a1);  // 1403d5810
 extern "C" unsigned Calendar_GetHoursPassed(void* g);  // 140646040
 extern "C" void ExtraDataList_SetLocation(char* self, BGSLocation* p);  // 14016a220
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(unsigned* handle, char** out);  // 14017ed00
-extern "C" Struct_1403ba390* sub_1404a6660(char* self, void* a, void* b, char* p);
+extern "C" Struct_1403ba390* ConditionCheckParams_ctor_a6660(char* self, void* a, void* b, char* p);  // 1404a6660
 extern "C" bool TESCondition_IsTrue_a6e70(void* self, void* p);  // 1404a6e70
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 
@@ -120,7 +120,7 @@ extern "C" long long sub_1403dc4e0(char* bucketBase /* src: GUESS (low) */,
                     }
                     RcHold hold(((char*)ref));
                     char buf[112];  // src: GUESS (low) scratch buffer filled by sub_1404a6660
-                    sub_1404a6660(buf, dst, 0, (char*)ctx->unk20);
+                    ConditionCheckParams_ctor_a6660(buf, dst, 0, (char*)ctx->unk20);
                     if (TESCondition_IsTrue_a6e70(ctx->unk00->unk58, buf)) {
                         unsigned bucketSlot;  // src: GUESS (medium) index returned by the allocator
                         Struct_1403dc4e0_bucket* bucket;  // src: GUESS (medium) target scrap-array bucket

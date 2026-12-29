@@ -142,7 +142,7 @@ extern "C" long long Projectile_dtor_f8e30(Projectile* self);  // 1407f8e30
 namespace {
 struct Node;
 }
-extern "C" void sub_14020ade0(char* self) noexcept;
+extern "C" void NiCloningProcess_TableType_NiObject_NiObject_dtor(char* self) noexcept;  // 14020ade0
 extern "C" void BSTArrayBase_ClearAndDeallocate(char* self);  // 14020aea0
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" NiAVObject* NiObject_Clone_dc920(void* self, void* x);  // 140edc920
@@ -213,7 +213,7 @@ struct Map1 {
 
     __forceinline Map1() : unk4(0), unkC(0), tbl(g_TESBoundObject_Clone3D_77e20_data_2), unk20(0) {}  // retail zeroes +0x20 (the entries)
     __forceinline ~Map1() noexcept {
-        sub_14020ade0((char*)this);
+        NiCloningProcess_TableType_NiObject_NiObject_dtor((char*)this);
     }
 };
 #pragma pack(pop)
@@ -277,7 +277,7 @@ struct Vec3 {
 extern "C" char* hkpBoxShape_ctor(hkpBoxShape* self, const __m128* halfExtents, float radius);  // 140b36fe0
 extern "C" void hkReferencedObject_RemoveReference(void*);  // 140aa2770
 extern "C" void NiObjectNET_AddExtraData_ead40(NiObjectNET* root, void* obj);  // 140eead40
-extern "C" void sub_141047f70(char* self, char* target, int id);
+extern "C" void bhkWorldObject_SetAVObject(char* self, char* target, int id);  // 141047f70
 extern "C" __declspec(dllimport) void* TlsGetValue(unsigned long);
 extern "C" float DAT_141b5be14;
 extern "C" float DAT_1417fde5c;
@@ -670,7 +670,7 @@ void BarrierProjectile::InitHavok() {
                         co = 0;
                     }
                     co->SetBody(ph);
-                    sub_141047f70((char*)ph, child.p, 0);
+                    bhkWorldObject_SetAVObject((char*)ph, child.p, 0);
                     if (ph)
                         ((void (*)(char*, void*))(*(const bhkSimpleShapePhantom_vtbl**)ph)->MoveToWorld)((char*)ph, world);
                     core1_tlsAllocTag = tag3;

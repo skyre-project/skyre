@@ -19,12 +19,12 @@ struct Struct_141048340_sub {
 };
 static_assert(sizeof(Struct_141048340_sub) == 0x30, "Struct_141048340_sub layout");
 }
-extern "C" void sub_14066cea0(bhkRefObject* a, int v);
+extern "C" void bhkWorldObject_SetCollisionFilter(bhkRefObject* a, int v);  // 14066cea0
 
 extern "C" void sub_141048340(bhkRefObject* self, bool clearBit) {
     Struct_141048340_p* p = (Struct_141048340_p*)self->referencedObject;
     Struct_141048340_sub* sub = (Struct_141048340_sub*)(p ? (char*)&p->unk20 : nullptr);
     unsigned int flags = (p && sub) ? sub->unk2C : 0;
     unsigned int v = clearBit ? (flags & ~0x4000u) : (flags | 0x4000u);
-    sub_14066cea0(self, v);
+    bhkWorldObject_SetCollisionFilter(self, v);
 }

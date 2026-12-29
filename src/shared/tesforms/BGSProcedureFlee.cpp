@@ -168,10 +168,10 @@ struct Struct_140469970_node_c {
 static_assert(sizeof(Struct_140469970_node_c) == 0x18, "Struct_140469970_node_c layout");
 }
 extern "C" unsigned* CreateRefHandle(unsigned* param_1, TESObjectREFR* param_2);  // 14017e640
-extern "C" void* sub_140449860(void);
+extern "C" void* BSTSingletonImplicit_QInstance(void);  // 140449860
 extern "C" void* ObjectListIterInterface_Begin(void* a1, void* a2);  // 140451650
 extern "C" void* ObjectListIterInterface_End(void* a1, void* a2);  // 140451680
-extern "C" unsigned long long sub_140461a70(char* self, unsigned long long* pkey);
+extern "C" unsigned long long BSTFactoryManager_GetFactory(char* self, unsigned long long* pkey);  // 140461a70
 extern "C" void BGSProcedureFleeExecState_AddAvoidedRef(void* a1, void* a2);  // 14046bb40
 extern "C" float DAT_1420a0280;
 namespace {
@@ -420,8 +420,8 @@ void BGSProcedureFlee::UpdateExecState(Struct_1404696e0* params /* src: GUESS (m
     if (!is_zero) {
         if (ref_obj) {
             Opaque_140469970_key_out* key_out = (Opaque_140469970_key_out*)((unsigned long long*(__fastcall*)(void*))(*(const IAIWorldLocation_vtbl**)ref_obj)->QType)(ref_obj);  // src: GUESS (low); class: GUESS (confidence: medium) (read, not recorded)
-            Opaque_140469970_mgr* mgr = (Opaque_140469970_mgr*)sub_140449860();  // src: GUESS (low) manager singleton
-            void* found_ptr = (void*)sub_140461a70((char*)mgr, (unsigned long long*)key_out);  // src: GUESS (low) lookup result
+            Opaque_140469970_mgr* mgr = (Opaque_140469970_mgr*)BSTSingletonImplicit_QInstance();  // src: GUESS (low) manager singleton
+            void* found_ptr = (void*)BSTFactoryManager_GetFactory((char*)mgr, (unsigned long long*)key_out);  // src: GUESS (low) lookup result
             if (found_ptr) {
                 ((void(__fastcall*)(void*, void*))(*(const FollowTarget_vtbl**)found_ptr)->Slot_02)(found_ptr, ref_obj);  // class: GUESS (confidence: low) (placeholder: class not known)
             }

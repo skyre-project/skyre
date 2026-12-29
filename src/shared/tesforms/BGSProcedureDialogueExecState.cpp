@@ -40,7 +40,7 @@ struct Struct_1404620b0_state {
 };
 static_assert(sizeof(Struct_1404620b0_state) == 0x30, "Struct_1404620b0_state layout");
 }
-extern "C" bool sub_14018ff80(void* handle, void* out);
+extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_8ff80(void* handle, void* out);  // 14018ff80
 extern "C" TESTopicInfo* BGSTopicSubtypeUnion_GetTopicInfo(void* a1, TESObjectREFR* a2, TESObjectREFR* a3, void* a4);  // 1403ae570
 extern "C" void BGSProcessContext_SetNodeSucceeded(void* a1);  // 1404965e0
 extern "C" float AIProcess_GetEssentialDownTimer(void* a);  // 1406e9690
@@ -160,9 +160,9 @@ void BGSProcedureDialogueExecState::ProcessHigh(char*** procRef /* src: GUESS (m
         bool needsEnd = false;  // src: GUESS (medium)
         if (0.0f <= state->unk08) {
             RefGuard g1;
-            sub_14018ff80(&state->unk0C, &g1.p);
+            BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&state->unk0C, &g1.p);
             RefGuard g2;
-            sub_14018ff80(&state->unk10, &g2.p);
+            BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&state->unk10, &g2.p);
             if (g1.p && g2.p) {
                 if (!actor->GetCurrentScene()) {
                     state->unk08 -= *(float*)((char*)(*procRef) + 0x30);
@@ -225,12 +225,12 @@ void BGSProcedureDialogueExecState::ProcessLow(Struct_14045c070* ctx /* src: GUE
     Struct_140462340_vtbl* vtbl = (Struct_140462340_vtbl*)obj->processingActor;  // src: GUESS (medium) vtable pointer
     if (vtbl->unkF8) {
         char* rawC = 0;  // src: GUESS (medium) out-param of GetSmartPointer for +0xC handle
-        sub_14018ff80(&self->initiatingActorHandle, &rawC);
+        BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&self->initiatingActorHandle, &rawC);
         Struct_140462340_childC* childC = (Struct_140462340_childC*)rawC;  // src: GUESS (medium)
         if (childC)
             Actor_EndInterruptPackage((Actor*)childC, 0);
         char* rawD = 0;  // src: GUESS (medium) out-param of GetSmartPointer for +0x10 handle
-        sub_14018ff80(&self->targetActorHandle, &rawD);
+        BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&self->targetActorHandle, &rawD);
         Struct_140462340_childD* childD = (Struct_140462340_childD*)rawD;  // src: GUESS (medium)
         if (childD)
             Actor_EndInterruptPackage((Actor*)childD, 0);

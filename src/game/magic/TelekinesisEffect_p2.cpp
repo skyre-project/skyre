@@ -104,7 +104,7 @@ extern "C" void BaseExtraList_RemoveExtraByType(long long param_1, unsigned long
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(unsigned* handle, char** out);  // 1402676c0
 extern "C" TESObjectREFR* TESHavokUtilities_FindCollidableRef(char* a1);  // 140404740
 extern "C" bool MagicUtilities_IsValidTelekinesisRef(void* a1);  // 1405d54b0
-extern "C" char* sub_140752630(PlayerCharacter* a1, void* a2, int a3, float a4, char a5);
+extern "C" char* PlayerCharacter_CreateMouseSpring(PlayerCharacter* a1, void* a2, int a3, float a4, char a5);  // 140752630
 extern "C" __int64 hkContainerTempAllocator_Allocator_bufFree(__int64 a1, __int64 a2, unsigned int a3);  // 140aa3b30
 extern "C" char* hkpSphereShape_ctor(char* self, float radius);  // 140b3a8f0
 extern "C" void hkpWorld_getPenetrations(void* a1, void* a2, hkpCollisionInput* a3, void* a4);  // 140b5a960
@@ -473,7 +473,7 @@ unsigned char TelekinesisEffect::TryGrabTarget() {
 
         g_pPlayer->DestroyMouseSprings();
         float dist = 0.0f;
-        bhkRefObject* grabData = (bhkRefObject*)sub_140752630(g_pPlayer, obj, 2, 0.0f, 0);
+        bhkRefObject* grabData = (bhkRefObject*)PlayerCharacter_CreateMouseSpring(g_pPlayer, obj, 2, 0.0f, 0);
         if (grabData) {
             ((void (*)(void*, int))(*(TESObjectREFR_vtbl**)obj)->AddChange)(obj, 4);
             ExtraDataList_NotifyGuardsAboutActivation((char*)&obj->extraList, obj, g_pPlayer);
@@ -521,7 +521,7 @@ unsigned char TelekinesisEffect::TryGrabTarget() {
                                 Opaque_1405e6450_userData* userData = (Opaque_1405e6450_userData*)rootBody->unk18;
                                 TESObjectREFR* otherRef = TESHavokUtilities_FindCollidableRef((char*)&rootBody->unk20);  // src: GUESS (confidence: medium) (read off the code: member TESObjectREFR)
                                 if (userData && ((char*)otherRef) != (char*)obj && MagicUtilities_IsValidTelekinesisRef(otherRef)) {
-                                    if (sub_140752630(g_pPlayer, otherRef, 2, dist, 0)) {
+                                    if (PlayerCharacter_CreateMouseSpring(g_pPlayer, otherRef, 2, dist, 0)) {
                                         otherRef->AddChange(4);
                                         ExtraDataList_NotifyGuardsAboutActivation((char*)&otherRef->extraList, otherRef, g_pPlayer);
                                         BaseExtraList_RemoveExtraByType((long long)(&otherRef->extraList), 0x78);

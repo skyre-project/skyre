@@ -326,8 +326,8 @@ struct ListShape {
 extern "C" unsigned char bhkShape_CanShare(bhkShape* a1, float* a2);  // 141082ee0
 extern "C" void bhkShape_AdjustRefCount(char* a, char* b);  // 141082f90
 struct MemoryManager;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
-extern "C" bhkRefObject* bhkRefObject_ctor(bhkRefObject* self) throw(...);
+extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
+extern "C" bhkRefObject* bhkRefObject_ctor(bhkRefObject* self) throw(...);  // 141082510
 // module TLS +0x768
 namespace {
 
@@ -395,7 +395,7 @@ struct ArrData_1410b5490 {
     int cap;
 };
 }
-extern "C" unsigned long long sub_141082fb0(bhkRefObject* a, void* b);
+extern "C" unsigned long long bhkShape_GetCinfo(bhkRefObject* a, void* b);  // 141082fb0
 typedef unsigned (*IterFn)(void* it);
 typedef unsigned (*IterFn1)(void* it, unsigned a);
 namespace {
@@ -955,7 +955,7 @@ void* bhkListShape::Create() {
 void bhkListShape::BuildChildArrays(Struct_1410b5490* out /* src: GUESS (medium) */) {
     SKD_FN(1410b5490);
     bhkRefObject* self = (bhkRefObject*)this;
-    sub_141082fb0(self, out);
+    bhkShape_GetCinfo(self, out);
     hkpListShape* owner = (hkpListShape*)self->referencedObject;  // src: GUESS (medium)
     int count = owner ? owner->childInfo.size : 0;  // src: GUESS (medium)
 

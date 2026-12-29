@@ -87,7 +87,7 @@ extern "C" void sub_1404973e0(TESPackage* a, bool b);
 extern "C" TESPackage* Actor_GetCurrentEditorPackage(char* self);  // 14067f5b0
 extern "C" unsigned int AIProcess_ComputeLastTimeProcessed(char* a);  // 1406e8370
 extern "C" void AIProcess_SetActionHeadtrackTarget(char* a, char* b);  // 1406fe6b0
-extern "C" PackageProcedureNodeState* sub_1407220d0(AIProcess* a);
+extern "C" PackageProcedureNodeState* AIProcess_GetActorPackage(AIProcess* a);  // 1407220d0
 namespace {
 struct TagScope_14067ff40 {
     unsigned int oldTag;
@@ -289,7 +289,7 @@ void Actor::InitiateSummonCreatureDefendPackage(TESForm* form /* src: GUESS (hig
         }
     }
 
-    PackageProcedureNodeState* procFlags = sub_1407220d0(this->currentProcess);  // src: GUESS (low) process flag block
+    PackageProcedureNodeState* procFlags = AIProcess_GetActorPackage(this->currentProcess);  // src: GUESS (low) process flag block
     if (procFlags && procedure) {
         sub_1404973e0(procedure, true);
         uint16_t flags = procFlags->unk28;
@@ -399,7 +399,7 @@ void Actor::InitiateImmediateWarningGuardPackage(unsigned* formId /* src: GUESS 
         AIProcess_ComputeLastTimeProcessed((char*)this->currentProcess);
         this->PutCreatedPackage(package, true, true);
 
-        PackageProcedureNodeState* procEntry = sub_1407220d0(this->currentProcess);  // src: GUESS (low)
+        PackageProcedureNodeState* procEntry = AIProcess_GetActorPackage(this->currentProcess);  // src: GUESS (low)
         TESPackage* procPackage;  // src: GUESS (low)
         if (procEntry && (procPackage = (TESPackage*)procEntry->package) != nullptr && procPackage->packData.packType == 0xE) {
             Struct_1406804d0_packDataPtr* packDataPtr = (Struct_1406804d0_packDataPtr*)procEntry->ownerNode;  // src: GUESS (low)

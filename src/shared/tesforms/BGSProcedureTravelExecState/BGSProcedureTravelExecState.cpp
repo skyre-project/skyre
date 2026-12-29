@@ -142,8 +142,8 @@ static_assert(sizeof(Struct_140488760_node) == 0x18, "Struct_140488760_node layo
 }
 extern "C" char DAT_1418d0f20[];
 extern "C" char DAT_1418c6910[];
-extern "C" void* sub_140449860(void);
-extern "C" unsigned long long sub_140461a70(char* self, unsigned long long* pkey);
+extern "C" void* BSTSingletonImplicit_QInstance(void);  // 140449860
+extern "C" unsigned long long BSTFactoryManager_GetFactory(char* self, unsigned long long* pkey);  // 140461a70
 extern "C" void BGSSaveGameBuffer_SaveString(char* buf, const char* s, unsigned flags);  // 140639b90
 extern "C" void BGSSaveGameBuffer_SaveDataEndian(char* buf, const void* src, unsigned n, unsigned elementSize, unsigned flags);  // 140639f00
 extern "C" char* PathingStreamSaveGame_ctor(char* a, char* b);  // 1407ac290
@@ -198,7 +198,7 @@ extern "C" bool AIProcess_TestLowProcessFlagsBit6(char* a);  // 1406ea050
 extern "C" void AIProcess_SetLastSeenLocation(char* a, char* b);  // 1406f1360
 extern "C" float* AIProcess_GetLastSeenLocation(AIProcess* a);  // 1406f1390
 extern "C" void AIProcess_SetHigh_EvaluatePackageTimer(char* a, float b);  // 1406f5e20
-extern "C" unsigned int sub_1406ff0e0(char* a);
+extern "C" unsigned int AIProcess_GetCurrentHeadTrackType(char* a);  // 1406ff0e0
 extern "C" unsigned char AIProcess_GetForceRotate(char* a);  // 1406ff190
 extern "C" void* AIProcess_GetBothHands(AIProcess* a);  // 1407206a0
 extern "C" void sub_1407231c0(char* a);
@@ -319,7 +319,7 @@ struct Functor {
 
 }
 extern "C" float DAT_141b5be68;
-extern "C" void* sub_1407220d0(AIProcess*);
+extern "C" void* AIProcess_GetActorPackage(AIProcess*);  // 1407220d0
 extern "C" unsigned short ActorState_GetMoveModeForMaxSpeed(void*, unsigned char);  // 1406e1410
 extern "C" unsigned short AIProcess_CalculateMoveMode(long long param_1, long long* param_2, float param_3, float param_4, float param_5, char param_6, char param_7);  // 1406f59a0
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
@@ -332,8 +332,8 @@ char* BGSProcedureTravelExecState::Destruct() {
     if (child) {
         // child's +0x98 slot yields the key used to look up the child in the manager
         Opaque_1404883c0_key* key = (Opaque_1404883c0_key*)((void* (*)(void*))(*(IAIWorldLocation_vtbl**)child)->QType)(child);
-        Opaque_1404883c0_manager* manager = (Opaque_1404883c0_manager*)sub_140449860();  // BGSProcedureManager::GetSingleton  // src: GUESS (low)
-        char* found = (char*)sub_140461a70((char*)manager, (unsigned long long*)key);  // BSTHashMap::Find  // src: GUESS (low)
+        Opaque_1404883c0_manager* manager = (Opaque_1404883c0_manager*)BSTSingletonImplicit_QInstance();  // BGSProcedureManager::GetSingleton  // src: GUESS (low)
+        char* found = (char*)BSTFactoryManager_GetFactory((char*)manager, (unsigned long long*)key);  // BSTHashMap::Find  // src: GUESS (low)
         if (found)
             (*(void (**)(void*, void*))(*(char**)found + 0x10))(found, child);
     }
@@ -352,8 +352,8 @@ void BGSProcedureTravelExecState::RecycleChildren() {
     IAIWorldLocation* owned = this->destination;  // src: GUESS (low) -- object held at unk08
     if (owned) {
         Opaque_140488470_key* key = (Opaque_140488470_key*)((void* (*)(void*))(*(IAIWorldLocation_vtbl**)owned)->QType)(owned);  // src: GUESS (medium) -- key from owned's slot 0x98
-        Opaque_140488470_manager* manager = (Opaque_140488470_manager*)sub_140449860();  // src: GUESS (low) -- global lookup result
-        unsigned long long found = sub_140461a70((char*)manager, (unsigned long long*)key);  // src: GUESS (low) -- lookup by key
+        Opaque_140488470_manager* manager = (Opaque_140488470_manager*)BSTSingletonImplicit_QInstance();  // src: GUESS (low) -- global lookup result
+        unsigned long long found = BSTFactoryManager_GetFactory((char*)manager, (unsigned long long*)key);  // src: GUESS (low) -- lookup by key
         if (found)
             (*(void (**)(void*, void*))(*(char**)found + 0x10))((void*)found, owned);
         this->destination = nullptr;  // release the owned object
@@ -416,7 +416,7 @@ void BGSProcedureTravelExecState::LoadGame(BGSLoadGameBuffer* buf /* src: GUESS 
         refKey = 0;
         buf->LoadStringA_140637c30(&refKey);
         char* resolved = 0;  // src: GUESS (medium) resolved object
-        Struct_140488760_table* table = (Struct_140488760_table*)sub_140449860();  // src: GUESS (low) lookup table owner
+        Struct_140488760_table* table = (Struct_140488760_table*)BSTSingletonImplicit_QInstance();  // src: GUESS (low) lookup table owner
         BSCRC32_CRC_8Bytes(&hashKey, refKey);
         char* bucket = (char*)table->unk1A0;  // src: GUESS (low) hash bucket array
         if (bucket) {
@@ -521,7 +521,7 @@ void BGSProcedureTravelExecState::ProcessHigh(long long** actorCtx /* src: GUESS
         if (((bool (*)(void*))(*(IAIWorldLocation_vtbl**)c1)->GetPathingShouldOrientAtEnd)(c1) &&
             (actorFlags & 0x3C000) == 0 &&
             !AIProcess_GetForceRotate((char*)aiProcess) &&
-            !sub_1406ff0e0((char*)actor->currentProcess)) {
+            !AIProcess_GetCurrentHeadTrackType((char*)actor->currentProcess)) {
             IAIWorldLocation* c2 = this->destination;
             float f70 = ((float (*)(void*))(*(IAIWorldLocation_vtbl**)c2)->GetPathingOrientAtEndTolerance)(c2);
             float f30 = ((float (*)(void*))(*(IAIWorldLocation_vtbl**)c2)->GetOrientation)(c2);
@@ -859,7 +859,7 @@ void BGSProcedureTravelExecState::UpdateActorSpeed(long long** refHandle /* src:
     Actor* entity = (Actor*)(**refHandle);  // src: GUESS (medium)
     if (((long long)entity) != ((long long)TESObjectREFR_pPlayerRefr)) {
         AIProcess* navHandle = (AIProcess*)(*(long long*)&entity->currentProcess);  // src: GUESS (low)
-        PackageProcedureNodeState* navInfo = (PackageProcedureNodeState*)sub_1407220d0(navHandle);  // src: GUESS (low)
+        PackageProcedureNodeState* navInfo = (PackageProcedureNodeState*)AIProcess_GetActorPackage(navHandle);  // src: GUESS (low)
         unsigned short updateFlags;  // src: GUESS (low)
         // when nav info has flag bit 13 set, use the entity's cached table
         if (navInfo && ((navInfo->stateId >> 13) & 1)) {
@@ -882,8 +882,8 @@ BGSProcedureTravelExecState* BGSProcedureTravelExecState::DeletingDtor(unsigned 
     if (ownedObj) {
         // unregister the owned object from the procedure manager before releasing it
         unsigned long long key = ((unsigned long long (*)(char*))(*(IAIWorldLocation_vtbl**)ownedObj)->QType)((char*)ownedObj);  // src: GUESS (medium)
-        Opaque_140489fe0_mgr* mgr = (Opaque_140489fe0_mgr*)sub_140449860();  // src: GUESS (low)
-        BSTDerivedCreator* entry = (BSTDerivedCreator*)sub_140461a70((char*)mgr, (unsigned long long*)key);  // src: GUESS (low)
+        Opaque_140489fe0_mgr* mgr = (Opaque_140489fe0_mgr*)BSTSingletonImplicit_QInstance();  // src: GUESS (low)
+        BSTDerivedCreator* entry = (BSTDerivedCreator*)BSTFactoryManager_GetFactory((char*)mgr, (unsigned long long*)key);  // src: GUESS (low)
         if (entry)
             entry->Destroy(ownedObj);
     }

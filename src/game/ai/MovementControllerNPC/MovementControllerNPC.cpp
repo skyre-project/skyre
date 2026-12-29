@@ -689,7 +689,7 @@ extern "C" long long MovementControllerNPC_DoSetMotionDrivenControls(MovementCon
 extern "C" long long MovementControllerNPC_DoSetStaticPathing(MovementControllerNPC* self);  // 140798880
 extern "C" __int64 MovementControllerNPC_DoSetKeepOffsetFromActor(MovementControllerNPC* self);  // 140798900
 extern "C" long long MovementControllerNPC_DoSetMotionDrivenLand(MovementControllerNPC* self);  // 140798450
-extern "C" bool sub_1411d69f0(IMovementInterface* self);
+extern "C" bool IMovementState_CanStrafe(IMovementInterface* self);  // 1411d69f0
 extern "C" long long DAT_143242398;
 extern "C" long long DAT_143242378;
 extern "C" long long DAT_143242370;
@@ -1681,7 +1681,7 @@ long long MovementControllerNPC::Unk_04_140796550() {
             result = MovementControllerAI_ActivateSet((MovementControllerAI*)ctrl, g_Main_Shutdown_ptr_8);
             if ((char)result) {
                 IMovementState* query = (IMovementState*)(((long long (*)(void*))(*(const MovementControllerNPC_vtbl**)ctrl)->QCurrentState)(ctrl));  // src: GUESS (low); class: GUESS (confidence: medium) (read, not recorded)
-                unsigned char validated = sub_1411d69f0(query);  // src: GUESS (low)
+                unsigned char validated = IMovementState_CanStrafe(query);  // src: GUESS (low)
                 result = validated;
                 if ((ctrl->movementType) != 0xE) {
                     result = ((long long (*)(void*, void*))(*(const MovementControllerAI_vtbl**)ctrl)->GetInterface_3)(ctrl, DAT_143350F88);  // class: GUESS (confidence: medium) (read, not recorded)
@@ -1966,7 +1966,7 @@ void MovementControllerNPC::LoadGame(BGSLoadGameBuffer* buffer /* src: GUESS (lo
     int curState = this->movementType;  // src: GUESS (medium) (state after dispatch)
     if (curState == 2 || curState == 8 || (unsigned int)(curState - 12) <= 1) {
         Opaque_1407972f0_arg* arg = (Opaque_1407972f0_arg*)((long long* (*)(char*))(*(MovementControllerNPC_vtbl**)(this))->QCurrentState)((char*)this);  // src: GUESS (low) (result of slot 5)
-        bool res = sub_1411d69f0((IMovementInterface*)arg);  // src: GUESS (low) (result flag)
+        bool res = IMovementState_CanStrafe((IMovementInterface*)arg);  // src: GUESS (low) (result flag)
         if ((int)this->movementType != 14) {
             void* obj = ((void* (*)(char*, char*))(*(MovementControllerNPC_vtbl**)(this))->GetInterface_3)((char*)this, IMovementSetTranslationControllerType_TypeString);  // src: GUESS (medium) (sub-object from slot 3)
             if (obj)
@@ -2686,7 +2686,7 @@ long long MovementControllerNPC::DoSetPlannerDirectControl() {
     if ((unsigned char)result) {
         IMovementState* driver = (IMovementState*)(((void* (*)(void*))(*(MovementControllerNPC_vtbl**)(this))->QCurrentState)(this));  // src: GUESS (low)
         // callee sub_1411d69f0 is MovementControllerNPC_QueryAndValidate
-        unsigned char flag = ((unsigned char (*)(IMovementState* p))sub_1411d69f0)(driver);  // src: GUESS (low)
+        unsigned char flag = ((unsigned char (*)(IMovementState* p))IMovementState_CanStrafe)(driver);  // src: GUESS (low)
         // +0x1c0 is an int in the original code; keep the signed access
         if ((int)this->movementType != 0xE) {
             result = ((long long (*)(void*, void*))(*(MovementControllerNPC_vtbl**)(this))->GetInterface_3)(this, IMovementSetTranslationControllerType_TypeString);

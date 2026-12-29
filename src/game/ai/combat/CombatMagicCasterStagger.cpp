@@ -52,7 +52,7 @@ extern "C" bool CombatMagicCaster_CheckStartCast_339f0(char* a, char* b);  // 14
 extern "C" unsigned char CombatMagicCaster_CheckAlreadyCast_33bb0(void* a1, long long a2);  // 140833bb0
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(unsigned* handle, char** out);  // 1402676c0
 extern "C" bool Actor_IsAttacking_cb920(char* a);  // 1406cb920
-extern "C" float sub_1408669a0(char* p1, char* p2);
+extern "C" float CombatUtilities_GetAttackerTargetExtents(char* p1, char* p2);  // 1408669a0
 extern "C" float CombatUtilities_CalculateDistanceSquared_6a730(char* a, char* b);  // 14086a730
 extern "C" float DAT_1420a2de8;
 namespace {
@@ -144,7 +144,7 @@ long long CombatMagicCasterStagger::CheckStartCast_140835ac0(CombatController* a
                 result = 1;
             } else {
                 float baseDist /* src: GUESS (low) */ = fCombatMagicStaggerDistance_value;
-                float distA /* src: GUESS (low) */ = sub_1408669a0(targetRef, (char*)threatRef);
+                float distA /* src: GUESS (low) */ = CombatUtilities_GetAttackerTargetExtents(targetRef, (char*)threatRef);
                 float limit /* src: GUESS (low) */ = CombatUtilities_CalculateDistanceSquared_6a730(targetRef, (char*)threatRef);
                 float sumSq /* src: GUESS (low) */ = baseDist + distA;
                 sumSq = sumSq * sumSq;

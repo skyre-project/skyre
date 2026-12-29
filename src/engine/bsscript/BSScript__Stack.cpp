@@ -194,7 +194,7 @@ extern "C" void BSFixedString_Release(void*);  // 140eb1100
 extern "C" void BSScript_Variable_PreSave(void* a1, BSScript__IVMSaveLoadInterface* a2);  // 141490ac0
 extern "C" void* BSScript_UnlinkedTypes_Function_ctor(void* self);  // 1414a1170
 extern "C" bool BSScript_BuildUnlinkedFunction(void* a1, void* a2, const BSScript__IVirtualMachine* a3, void* a4);  // 1414a1a00
-extern "C" void sub_1414ab2b0(void* a1, void* a2);
+extern "C" void BSScript_Internal_WritableStringTable_AddToStringTableCI(void* a1, void* a2);  // 1414ab2b0
 extern "C" void BSScript_UnlinkedTypes_InstructionStream_dtor(void* self);  // 1414d7400
 extern "C" void BSScript_UnlinkedTypes_Function_AddToStringTable(void* a1, void* a2);  // 1414da610
 // 1414da610
@@ -839,21 +839,21 @@ void BSScript__Stack::PreSave(BSScript__IVMSaveLoadInterface* akSaveLoadInterfac
     uintptr_t entry = (uintptr_t)node;  // src: GUESS (medium) copy of current node, used before advancing
     do {
         Struct_1414aafe0* out = (Struct_1414aafe0*)(((void*** (*)(void*))(*(BSScript__IVMSaveLoadInterface_vtbl**)akSaveLoadInterface)->GetWritableStringTable2)(akSaveLoadInterface));  // src: GUESS (medium) output buffer from ctx vtbl; class: GUESS (confidence: medium) (read, not recorded)
-        sub_1414ab2b0(out, (void*)((uintptr_t)node->unk18 + 8));
+        BSScript_Internal_WritableStringTable_AddToStringTableCI(out, (void*)((uintptr_t)node->unk18 + 8));
 
         void* obj10 = node->unk10;  // src: GUESS (medium) child object
         void* const* v9 = (*(void* const*(__fastcall**)(void*))(*(uintptr_t*)obj10 + 0x10))(obj10);
-        sub_1414ab2b0(out, (void*)v9);
+        BSScript_Internal_WritableStringTable_AddToStringTableCI(out, (void*)v9);
 
         obj10 = node->unk10;
         void* const* v10 = (*(void* const*(__fastcall**)(void*))(*(uintptr_t*)obj10 + 0x08))(obj10);
-        sub_1414ab2b0(out, (void*)v10);
+        BSScript_Internal_WritableStringTable_AddToStringTableCI(out, (void*)v10);
 
         obj10 = node->unk10;
         if (!(*(uint8_t(__fastcall**)(void*))(*(uintptr_t*)obj10 + 0x48))(obj10)) {
             obj10 = node->unk10;
             void* const* v11 = (*(void* const*(__fastcall**)(void*))(*(uintptr_t*)obj10 + 0x18))(obj10);
-            sub_1414ab2b0(out, (void*)v11);
+            BSScript_Internal_WritableStringTable_AddToStringTableCI(out, (void*)v11);
         }
 
         {

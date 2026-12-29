@@ -230,11 +230,11 @@ struct Struct_14158c1a0_dst {
 };
 static_assert(sizeof(Struct_14158c1a0_dst) == 0x40, "Struct_14158c1a0_dst layout");
 }
-extern "C" void sub_14100f660(void*, int, unsigned long long);
+extern "C" void BSGraphics_Renderer_CSSetStructuredBufferUAV(void*, int, unsigned long long);  // 14100f660
 extern "C" void BSGraphics_State_SetShaderResourceSlot(void*, int, unsigned long long);  // 14100f720
 extern "C" void BSGraphics_UpdateCachedShaderConstant(void*, int, unsigned);  // 14100f8b0
-extern "C" void sub_14100f930(void*, int, unsigned);
-extern "C" void sub_14100f7e0(void*, int, unsigned);
+extern "C" void BSGraphics_Renderer_SetCSUnorderedAccessTarget(void*, int, unsigned);  // 14100f930
+extern "C" void BSGraphics_Renderer_SetCSTextureRenderTarget(void*, int, unsigned);  // 14100f7e0
 extern "C" void BSGraphics_Renderer_SetComputeConstants(void*, void*, unsigned);  // 141010570
 extern "C" void BSImagespaceShader_SetSubRegion(void*, void*);  // 14158b350
 extern "C" void EmptyFunction_0f920();  // 14100f920
@@ -509,7 +509,7 @@ extern "C" void BSGraphics_RenderTargetManager_SetCurrentRenderTarget(void* a, u
 extern "C" void BSGraphics_SetScissorRect(void* a, int b, int c, int d, int e);  // 141010620
 extern "C" void* BSGraphics_GetThreadRenderContext();  // 141555990
 extern "C" void* BSShader_MakeRenderPass(BSShader* a1, void* a2, BSTriShape* a3, int a4, unsigned char a5, void* a6);  // 141555820
-extern "C" void sub_141560340(BSRenderPass* obj, unsigned int a, unsigned int b, unsigned int c);
+extern "C" void BSBatchRenderer_RenderPassImmediately(BSRenderPass* obj, unsigned int a, unsigned int b, unsigned int c);  // 141560340
 extern "C" void BSRenderPass_ClearRenderPass(BSRenderPass* obj);  // 141555920
 extern "C" long long BSBatchRenderer_EndPass(bool a);  // 1415608d0
 extern "C" char DAT_143698ab0[];
@@ -569,18 +569,18 @@ long long BSImagespaceShader::DispatchCopySubRegion() {
             ((void (*)(void*, int, unsigned))EmptyFunction_0f920)(BSGraphics_gRenderer, 0, this->vertexShaders.good);
             BSGraphics_UpdateCachedShaderConstant(BSGraphics_gRenderer, 0, this->vertexShaders.free);
         } else if (state == 2) {
-            sub_14100f930(BSGraphics_gRenderer, 0, this->vertexShaders.capacity);
-            sub_14100f7e0(BSGraphics_gRenderer, 0, this->vertexShaders.pad08);
+            BSGraphics_Renderer_SetCSUnorderedAccessTarget(BSGraphics_gRenderer, 0, this->vertexShaders.capacity);
+            BSGraphics_Renderer_SetCSTextureRenderTarget(BSGraphics_gRenderer, 0, this->vertexShaders.pad08);
         }
     } else {
-        sub_14100f660(BSGraphics_gRenderer, 0, ((Struct_141540db0_this*)this)->unk18);
+        BSGraphics_Renderer_CSSetStructuredBufferUAV(BSGraphics_gRenderer, 0, ((Struct_141540db0_this*)this)->unk18);
         BSGraphics_State_SetShaderResourceSlot(BSGraphics_gRenderer, 0, *(unsigned long long*)&static_cast<NiBoneMatrixSetterI&>(*this));
     }
     BSGraphics_Renderer_SetComputeConstants(BSGraphics_gRenderer, &this->vertexShaders.sentinel, 0x20);
     BSImagespaceShader_SetSubRegion((*(void**)this), &this->vertexShaders.sentinel);
     BSImagespaceShader* obj = (BSImagespaceShader*)((*(void**)this));  // src: GUESS (low) object whose vtable is dispatched
     obj->DispatchComputeShader((*(unsigned int*)&this->vertexShaders.allocPad + 7) >> 3, (((Struct_141540db0_this*)this)->unk4C + 7) >> 3, 1);
-    sub_14100f660(BSGraphics_gRenderer, 0, 0);
+    BSGraphics_Renderer_CSSetStructuredBufferUAV(BSGraphics_gRenderer, 0, 0);
     BSGraphics_State_SetShaderResourceSlot(BSGraphics_gRenderer, 0, 0);
     return 0;
 }
@@ -1469,7 +1469,7 @@ long long BSImagespaceShader::Render(BSTriShape* shape, ImageSpaceShaderParam* p
     Struct_141564e30_guard* guardHandle = 0;  // src: GUESS (low)
     BSAutoLock_BSSpinLock_ctor((void**)&guardHandle, (volatile unsigned long*)passContext);
     BSRenderPass* renderPass = (BSRenderPass*)BSShader_MakeRenderPass(effectBase, 0, shape, 0x5C006076u, 0, 0);  // src: GUESS (medium)
-    sub_141560340(renderPass, 0x5C006076u, 0, 0);
+    BSBatchRenderer_RenderPassImmediately(renderPass, 0x5C006076u, 0, 0);
     BSRenderPass_ClearRenderPass(renderPass);
     Struct_141564e30_guard* guard = guardHandle;  // src: GUESS (low)
     if (guard) {

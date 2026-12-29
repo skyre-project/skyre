@@ -17,7 +17,7 @@ struct Variant {
 };
 }
 
-extern "C" unsigned int* sub_141490780(void* packed /* src: GUESS (medium) */);
+extern "C" unsigned int* BSScript_Variable_AsObjectReference(void* packed /* src: GUESS (medium) */);  // 141490780
 extern "C" void BSScript_Variable_Cleanup(void* var /* src: GUESS (medium) */);  // 141491a00
 extern "C" void BSScript_Variable_Assign(void* dst /* src: GUESS (medium) */, void* src /* src: GUESS (medium) */);  // 141491b00
 extern "C" int crt_atexit(void (*func)(void) /* src: GUESS (medium) */);  // 1415a7930
@@ -59,9 +59,9 @@ extern "C" unsigned int sub_140a1b250(
     void* unpacked;  // src: GUESS (medium)
 
     if (GetType(packed) == 1 &&
-        (srcObj = (BSScript__Object*)*(char**)sub_141490780(packed)) != 0 &&
+        (srcObj = (BSScript__Object*)*(char**)BSScript_Variable_AsObjectReference(packed)) != 0 &&
         BSScript_Object_pHandlePolicy->HandleIsType(0x6d, (uint64_t)(srcObj->GetHandle())) &&
-        (handleObj = (BSScript__Object*)*(char**)sub_141490780(packed)) != 0 &&
+        (handleObj = (BSScript__Object*)*(char**)BSScript_Variable_AsObjectReference(packed)) != 0 &&
         (handle = handleObj->GetHandle(),
          BSScript_Object_pHandlePolicy->IsHandleLoaded((uint64_t)handle)) &&
         (unpacked = BSScript_Object_pHandlePolicy->GetObjectForHandle(0x6d, (uint64_t)handle)) != 0) {

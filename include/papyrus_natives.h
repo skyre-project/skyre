@@ -33,8 +33,8 @@ extern "C" papyrus::ClassLookup
     BSScript_TypeTraits_TESFaction_QTypeInfo,  // faction
     BSScript_TypeTraits_TESRace_QTypeInfo,  // race
     BSScript_TypeTraits_SpellItem_QTypeInfo,  // spell
-    sub_140a132c0,  // armor
-    sub_140a411b0,  // actor base
+    BSScript_TypeTraits_TESObjectARMO_const_QTypeInfo,  // armor
+    BSScript_TypeTraits_TESNPC_QTypeInfo,  // actor base
     BSScript_TypeTraits_TESObjectREFR_QTypeInfo,  // reference
     BSScript_TypeTraits_Actor_QTypeInfo,  // actor
     BSScript_TypeTraits_TESIdleForm_QTypeInfo,  // idle
@@ -67,8 +67,8 @@ constexpr Type kLocationRefType = {0, BSScript_TypeTraits_BGSLocationRefType_QTy
 constexpr Type kFaction = {0, BSScript_TypeTraits_TESFaction_QTypeInfo, 0};
 constexpr Type kRace = {0, BSScript_TypeTraits_TESRace_QTypeInfo, 0};
 constexpr Type kSpell = {0, BSScript_TypeTraits_SpellItem_QTypeInfo, 0};
-constexpr Type kArmor = {0, sub_140a132c0, 0};
-constexpr Type kActorBase = {0, sub_140a411b0, 0};
+constexpr Type kArmor = {0, BSScript_TypeTraits_TESObjectARMO_const_QTypeInfo, 0};
+constexpr Type kActorBase = {0, BSScript_TypeTraits_TESNPC_QTypeInfo, 0};
 constexpr Type kReference = {0, BSScript_TypeTraits_TESObjectREFR_QTypeInfo, 0};
 constexpr Type kActor = {0, BSScript_TypeTraits_Actor_QTypeInfo, 0};
 constexpr Type kIdle = {0, BSScript_TypeTraits_TESIdleForm_QTypeInfo, 0};

@@ -14,7 +14,7 @@ struct Struct_140c6d670_unk78_el {
 static_assert(sizeof(Struct_140c6d670_unk78_el) == 0x18, "Struct_140c6d670_unk78_el layout");
 }
 
-extern "C" int sub_140c5ae30(void* a);
+extern "C" int hkDataObject_isNull(void* a);  // 140c5ae30
 extern "C" char* hkDataObject_getHandle(void* a, char* b);  // 140c5adb0
 extern "C" int hkMapBase_getWithDefault_6bf10(char* a, char* b, int c);  // 140c6bf10
 extern "C" char* hkRefPtr_ctor(char* a, char* b);  // 140c5a8f0
@@ -27,7 +27,7 @@ extern "C" char* sub_140c6d670(Struct_140c6cf30* object /* src: GUESS (low) */, 
     char* v9;
     __m128i resolvedObject, v8;
     int objectIndex;
-    if (!object->unk88 || sub_140c5ae30(a2) ||
+    if (!object->unk88 || hkDataObject_isNull(a2) ||
         (hkDataObject_getHandle(a2, (char*)&resolvedObject),
          v8 = resolvedObject,
          objectIndex = hkMapBase_getWithDefault_6bf10((char*)&object->unk90, (char*)&v8, -1),

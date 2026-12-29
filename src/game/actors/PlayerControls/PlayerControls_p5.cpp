@@ -25,7 +25,7 @@ extern "C" float AIProcess_GetRegenDelay(long long, int);  // 140700140
 extern "C" void BSAutoLock_BSSpinLock_ctor(void*, long long);  // 140199fa0
 extern "C" void Actor_HeavyBreath(long long, int, unsigned);  // 14068ec90
 extern "C" char Actor_GetControllingActor(long long, long long*);  // 1406d3890
-extern "C" void sub_14023fea0(void*);
+extern "C" void ActionOutput_ctor(void*);  // 14023fea0
 extern "C" void BSFixedString_assign_b11e0(void*, void*);  // 140eb11e0
 extern "C" void ActionInput_Set(void*, int);  // 1401f39d0
 extern "C" void HUDMenu_FlashMeter(int);  // 14098dbe0
@@ -33,7 +33,7 @@ extern "C" char TESActionData_Process(void*);  // 14078db80
 extern "C" float Actor_GetAttackReach(long long);  // 1406c80b0
 extern "C" long long InputEvent_QUserEvent_7eed0();  // 14017eed0
 extern "C" void PlayerCharacter_OnPlayerAction(long long, int, void*);  // 140755200
-extern "C" void sub_14018ff80(long long, long long*);
+extern "C" void BSPointerHandleManagerInterface_GetSmartPointer_8ff80(long long, long long*);  // 14018ff80
 extern "C" void BGSDefaultObjectManager_ctor(void*);  // 14031b830
 extern "C" void ActionInput_dtor_f3900(void*);  // 1401f3900
 extern "C" void dtor_14173c080();
@@ -68,7 +68,7 @@ struct ActionData {  // BGSActionData; src: FO4_PDB (names)
 
     __forceinline ActionData(unsigned itsPriority, TESObjectREFR* itsSource, BGSKeyword* itsAction, TESObjectREFR* itsTarget) {
         ActionInput_ctor(this, itsPriority, (long long)itsSource, itsAction, (long long)itsTarget);
-        sub_14023fea0(&animEvent);
+        ActionOutput_ctor(&animEvent);
         flags = 0;
         vtable = vtbl_1418058f8;
     }
@@ -166,7 +166,7 @@ long long PlayerControls::DoAction(int action /* src: GUESS (high) */, unsigned 
     for (unsigned i = 0; i < this->actionInterestedActor.size; ++i) {
         const auto handle = [&] { return (int*)this->actionInterestedActor.data + i; };
         refhandle::ReferencePointer actor;
-        sub_14018ff80((long long)handle(), (long long*)&actor.object);
+        BSPointerHandleManagerInterface_GetSmartPointer_8ff80((long long)handle(), (long long*)&actor.object);
         AIProcess* const process = actor.object ? ((Actor*)actor.object)->currentProcess : nullptr;
         const bool isFree = !process || !sub_1406f30f0((long long)process);
         ActionData data(priority, actor.object, actionObject, target);

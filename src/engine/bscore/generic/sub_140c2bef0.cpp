@@ -18,7 +18,7 @@ extern "C" char* hkRefPtr_ctor(void*, void*, long long);  // 140c5a8f0
 extern "C" char* hkDataObject_ctor_5a910(void* a, void* b);  // 140c5a910
 extern "C" void hkDataClass_dtor(void*);  // 140c5b3e0
 extern "C" void hkDataClass_getName(char* a);  // 140c5b400
-extern "C" int sub_140c5ae30(void* a);
+extern "C" int hkDataObject_isNull(void* a);  // 140c5ae30
 extern "C" void hkDataObject_getClass(char* a, char* b);  // 140c5ae00
 extern "C" void* hkDataObject_getHandle(void* a, void* out);  // 140c5adb0
 extern "C" long long hkDataWorldNative_wrapObject(char* a, long long b, long long c);  // 140c64520
@@ -48,7 +48,7 @@ extern "C" char* sub_140c2bef0(_A0x4076b7e2__ForwardingPackfileListerer* self /*
     char* holder;  // src: GUESS (medium) pointer stored at self+0x10
 
     // No holder, or key already rejected: fall back to copying the raw key.
-    if (self->forwardingCallback == nullptr || sub_140c5ae30(key))
+    if (self->forwardingCallback == nullptr || hkDataObject_isNull(key))
         goto L8;
     hkDataObject_getClass(key, keyBuf);
     mgr = (Struct_140c2bef0_mgr*)(*(char* (**)(char*))(*(char**)hkSingleton_hkBuiltinTypeRegistry_s_instance + 0x20))(hkSingleton_hkBuiltinTypeRegistry_s_instance);

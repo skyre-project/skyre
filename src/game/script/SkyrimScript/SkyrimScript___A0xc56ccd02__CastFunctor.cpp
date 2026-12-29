@@ -73,7 +73,7 @@ struct VObj {
 };
 }
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle, char** out);  // 14017ebe0
-extern "C" bool sub_14018ff80(unsigned* handle, char** out);
+extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_8ff80(unsigned* handle, char** out);  // 14018ff80
 extern "C" unsigned char TES_IsCellLoaded(long long, TESObjectCELL* obj, unsigned char flag);  // 1401a2200
 extern "C" void SkyrimScript_LogFormError(char* item, void* a2, VObj* obj, int a4, unsigned a5);  // 1409cf6e0
 extern "C" void* BSScript_GetNoneVariable(void);  // 1409f1e30
@@ -96,7 +96,7 @@ struct RefGuard {
 }
 extern "C" bool SkyrimScript_DelayFunctor_Save(SkyrimScript__DelayFunctor* a, void* b);  // 1409b2680
 extern "C" bool GameScript_WriteFormIDToSave(SaveStorageWrapper* a, unsigned v);  // 1409cf9b0
-extern "C" bool sub_1409d1ad0(void* a, int* p);
+extern "C" bool SkyrimScript_SaveObjectReferenceHandle(void* a, int* p);  // 1409d1ad0
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(unsigned* handle, char** out);  // 1402676c0
 namespace {
 struct RefHold {
@@ -125,7 +125,7 @@ unsigned long long* SkyrimScript___A0xc56ccd02__CastFunctor::Execute(unsigned lo
         RefGuard gTarget;
         BSPointerHandleManagerInterface_GetSmartPointer((unsigned*)&this->targetHandle[0], &gTarget.p);
         RefGuard gBlame;
-        sub_14018ff80(&this->blameActorHandle, &gBlame.p);
+        BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&this->blameActorHandle, &gBlame.p);
 
         int stackId = this->stackID;  // src: GUESS (medium) script stack id for log messages
         VObj* logger = (VObj*)this->vm;  // src: GUESS (medium) log sink object
@@ -203,7 +203,7 @@ unsigned int SkyrimScript___A0xc56ccd02__CastFunctor::IsValidFor(SaveStorageWrap
     TESForm* child = (TESForm*)this->spell;  // src: GUESS (medium)
     if (child)
         level = child->formID;
-    bool passedChecks = firstOk && GameScript_WriteFormIDToSave(target, level) && sub_1409d1ad0(target, (int*)&this->casterHandle[0]) && sub_1409d1ad0(target, (int*)&this->targetHandle[0]);  // src: GUESS (medium)
+    bool passedChecks = firstOk && GameScript_WriteFormIDToSave(target, level) && SkyrimScript_SaveObjectReferenceHandle(target, (int*)&this->casterHandle[0]) && SkyrimScript_SaveObjectReferenceHandle(target, (int*)&this->targetHandle[0]);  // src: GUESS (medium)
     Struct_140a32c80_refPtr* refPtr = 0;  // src: GUESS (medium)
     BSPointerHandleManagerInterface_GetSmartPointer_676c0(&this->blameActorHandle, (char**)&refPtr);
     hold.p = (char*)refPtr;

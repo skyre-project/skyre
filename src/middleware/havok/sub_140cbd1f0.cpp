@@ -5,7 +5,7 @@
 #include "types/hkClassMember.h"
 #include "types/hkClass.h"
 
-extern "C" unsigned int sub_140c5ae30(char* a);
+extern "C" unsigned int hkDataObject_isNull(char* a);  // 140c5ae30
 extern "C" char* hkDataObject_getClass(char* a, char* b);  // 140c5ae00
 extern "C" unsigned long long hkClassMember_getClass(char* a);  // 140ab1040
 extern "C" unsigned long long hkClass_getName(char* a);  // 140ab16c0
@@ -20,7 +20,7 @@ extern "C" hkClass* sub_140cbd1f0(void** self, hkClassMember* member /* name src
         char v14;
         char v14_room[0x8];
     };  // stackobj: retail rsp0+0x20 next 0x8 room 0x8; sub_140c5ae00 touches 0x8 through it
-    if (sub_140c5ae30((char*)obj))
+    if (hkDataObject_isNull((char*)obj))
         return nullptr;
     char* result = (char*)hkClassMember_getClass((char*)member);
     char* dataClass = hkDataObject_getClass((char*)obj, &v14);

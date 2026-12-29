@@ -17,9 +17,9 @@ static_assert(sizeof(Struct_14060bb90_raw) == 0x250, "Struct_14060bb90_raw layou
 // Opaque_14060bb90_ctx: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14060bb90_ctx;
 
-extern "C" BSGameDataSystemUtility* sub_1415999d0(void);
+extern "C" BSGameDataSystemUtility* BSGameDataSystemUtility_QInstance(void);  // 1415999d0
 extern "C" int BSString_Format_c9390(char* self0, const char* fmt, ...);  // 1401c9390
-extern "C" void* BSSystemDir_ctor(void* self, const char* path);
+extern "C" void* BSSystemDir_ctor(void* self, const char* path);  // 140ec0af0
 extern "C" void BSFindFile_dtor(void* self);  // 140ec0b30
 extern "C" unsigned int BSSystemDir_NextEntry(void* self, void* done);  // 140ec0ce0
 extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char* fmt, ...);  // 140118990
@@ -51,7 +51,7 @@ extern "C" void sub_14060bb90(Opaque_14060bb90_ctx* visitCtx /* src: GUESS (low)
     pb.ptr = nullptr;
     pb.len = 0;
 
-    BSGameDataSystemUtility* base = sub_1415999d0();  // src: GUESS (low) game root object
+    BSGameDataSystemUtility* base = BSGameDataSystemUtility_QInstance();  // src: GUESS (low) game root object
     BSString_Format_c9390(pb.buf, "%sdata", (char*)&base->modsStagingDirectory);
 
     Opaque_14060bb90_ctx* ctx = visitCtx;  // src: GUESS (low) forwarded to per-file callback

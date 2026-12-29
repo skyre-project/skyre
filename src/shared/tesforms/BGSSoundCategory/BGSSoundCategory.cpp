@@ -142,7 +142,7 @@ struct Struct_140329a30_base {
 static_assert(sizeof(Struct_140329a30_base) == 0x20, "Struct_140329a30_base layout");
 }
 extern "C" long long* TESForm_ctor(long long* self);  // 1401e3020
-extern "C" void* sub_14020d030(void* self);
+extern "C" void* BGSLocalizedString_ctor(void* self);  // 14020d030
 struct BSStringPool__Entry;
 extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
 extern "C" char vtbl_1417e1430[];
@@ -161,7 +161,7 @@ struct TESFormBase {
 
 struct FullNameStr {
     char* s;
-    __forceinline FullNameStr() { sub_14020d030(this); }
+    __forceinline FullNameStr() { BGSLocalizedString_ctor(this); }
     __forceinline ~FullNameStr() { BSFixedString_Release((clib::BSFixedString*)(&s)); }
 };
 

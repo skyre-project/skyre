@@ -11,7 +11,7 @@
 
 // Opaque_14025c640_editorId: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14025c640_editorId;
-extern "C" void sub_1402866c0(TESObjectMISC* a);
+extern "C" void TESObjectMISC_ctor(TESObjectMISC* a);  // 1402866c0
 extern "C" void TESDescription_ctor(char* a);  // 1401e1200
 extern "C" char* TESQualityForm_ctor(char* a);  // 1401ef610
 extern "C" unsigned int TESForm_SetInitialized(char* a, char* b);  // 1401e60b0
@@ -30,7 +30,7 @@ extern "C" char DAT_14180b3b8[];
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" void BGSDestructibleObjectForm_LoadChunk(char* self, TESFile* rec);  // 1401d2790
 extern "C" void BGSMessageIcon_LoadMessageIcon(char* a, __int64 aw2);  // 1401d9240
-extern "C" void sub_1401e12f0(char* self, TESFile* rec);
+extern "C" void TESDescription_LoadDescriptionData(char* self, TESFile* rec);  // 1401e12f0
 extern "C" void TESForm_LoadData(char* form, TESFile* rec, char* a3, unsigned short a4);  // 1401e37d0
 extern "C" void TESForm_LoadForm(char* a, char* b);  // 1401e6900
 extern "C" void TESFullName_LoadFullNameChunk(char* self, TESFile* rec);  // 1401e83d0
@@ -66,7 +66,7 @@ extern "C" char DAT_1417df548[];
 // BGSApparatus-style constructor: sub-init calls, vtable stores, flag byte, post-init; returns this.
 BGSApparatus* BGSApparatus::Construct() {
     SKD_FN(14025c440);
-    ::sub_1402866c0(this);
+    ::TESObjectMISC_ctor(this);
     TESQualityForm_ctor((char*)&static_cast<TESQualityForm&>(*this));
     TESDescription_ctor((char*)&static_cast<TESDescription&>(*this));
     (*(void**)this) = BGSApparatus_vftable;
@@ -131,7 +131,7 @@ bool BGSApparatus::Load(TESFile* mod) {
             BGSMessageIcon_LoadMessageIcon(this ? (char*)&static_cast<BGSMessageIcon&>(*this) : nullptr, (__int64)mod);
             break;
         case 0x43534544:  // 'DESC'
-            ::sub_1401e12f0(this ? (char*)&static_cast<TESDescription&>(*this) : nullptr, mod);
+            ::TESDescription_LoadDescriptionData(this ? (char*)&static_cast<TESDescription&>(*this) : nullptr, mod);
             break;
         case 0x44545344:  // 'DSTD'
         case 0x54534544:  // 'DEST'

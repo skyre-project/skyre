@@ -230,7 +230,7 @@ extern "C" void BSReadWriteLock_LockForWrite(volatile unsigned long* lock);  // 
 extern "C" void BSReadWriteLock_UnlockForWrite(char* lock);  // 140ce3520
 extern "C" long long IMovementState_GetDirectionVector(void* a1, long long a2, unsigned char a3);  // 1411d5f80
 extern "C" float IMovementState_DenormalizeSpeed(void** obj, float scale);  // 1411d6ac0
-extern "C" float sub_1411d6c80(char* a1, float a2);
+extern "C" float IMovementState_DenormalizeAcceleration(char* a1, float a2);  // 1411d6c80
 extern "C" void MovementUtils_ComputeTimeAndDistanceToStop(float a1, float a2, float* a3, float* a4);  // 14120ff20
 extern "C" void MovementPlannerAgentNavmeshBounds_RequestObstacleSet(char* a1, void* a2, float a3);  // 14122de40
 extern "C" bool MovementPlannerAgentNavmeshBounds_CheckVelocity(char* a1, void* a2, void* a3, float a4, float a5, float a6);  // 14122df60
@@ -272,10 +272,10 @@ extern "C" void MovementPlannerAgentNavmeshBounds_SyncBoundsArray(void* a, void*
 struct Opaque_14122e3c0_out;
 // sub_14122e3c0: if this->+0x308 is set, sample a float triple into a scratch object, run the vtable-0x48 callback, build the result object, and return its flag byte.
 struct ScrapArray;
-extern "C" void BSTArrayBase_dtor_e0ca0();
-extern "C" void BSScrapArrayAllocator_Deallocate(void* arr);
-extern "C" long long BSPathingSolution_FindClosestPointOnPath(void* a, void* b, float c, void* d, void* e);
-extern "C" char* CheckPathAgainstPolygonFunctor_ctor(void* out, void* p, float f2, float f3, float f4);
+extern "C" void BSTArrayBase_dtor_e0ca0();  // 140ce0ca0
+extern "C" void BSScrapArrayAllocator_Deallocate(void* arr);  // 140ce11f0
+extern "C" long long BSPathingSolution_FindClosestPointOnPath(void* a, void* b, float c, void* d, void* e);  // 1411d9020
+extern "C" char* CheckPathAgainstPolygonFunctor_ctor(void* out, void* p, float f2, float f3, float f4);  // 14122e8c0
 extern "C" long long sub_14122e6e0(void* a, void* o);
 // MovementPlannerAgentNavmeshBounds::TestPathAgainstBounds
 namespace {
@@ -303,10 +303,10 @@ extern "C" char DAT_143351138[];
 extern "C" int DAT_143351140;
 extern "C" __declspec(thread) int boot_tls2a08;
 extern "C" void dtor_1417b76f0(void);
-extern "C" void* BSFixedString_ctor_b0f90(void* out, const char* str);
-extern "C" int crt_atexit(void (*func)(void));
-extern "C" void crt_Init_thread_footer(void* guard);
-extern "C" void crt_Init_thread_header(void* guard);
+extern "C" void* BSFixedString_ctor_b0f90(void* out, const char* str);  // 140eb0f90
+extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
+extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
+extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
 
 // sub_14122d340  name: MovementPlannerAgentNavmeshBounds::MovementPlannerAgentNavmeshBounds  // src: GUESS (confidence: high) (writes three vtables into self, initializes fields to defaults, then swaps a refcounted child)
 // MovementPlannerAgentNavmeshBounds ctor: init fields, allocate/attach refcounted child, release old child.
@@ -506,7 +506,7 @@ void MovementPlannerAgentNavmeshBounds::PathManagerUpdate(float* dt /* src: GUES
     ((void (*)(void *, PosObj *))(*(const IMovementState_vtbl**)ownerObj)->DoGetPathingLocation)(ownerObj, &pos);
 
     float speed = IMovementState_DenormalizeSpeed(*(void***)&((Struct_14122d980_this*)this)[-1].unk00, ((Struct_14122d980_a0*)this)->unk2F0);  // src: GUESS (low) speed scale
-    float queryDelta = sub_1411d6c80(*(char**)&((Struct_14122d980_this*)this)[-1].unk00, ((Struct_14122d980_a0*)this)->unk24);  // src: GUESS (low) query delta
+    float queryDelta = IMovementState_DenormalizeAcceleration(*(char**)&((Struct_14122d980_this*)this)[-1].unk00, ((Struct_14122d980_a0*)this)->unk24);  // src: GUESS (low) query delta
 
     float outA = 0.0f;  // src: GUESS (low) out component
     float dispLen = 0.0f;  // src: GUESS (low) displacement length

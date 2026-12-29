@@ -8,7 +8,7 @@
 #include "types/MountInteraction.h"
 #include "types/_enums.h"
 
-extern "C" bool sub_140285a30(Actor* actor);  // Actor::IsOnHorse (true: the actor is busy)
+extern "C" bool Actor_IsOnHorse(Actor* actor);  // 140285a30: Actor::IsOnHorse (true: the actor is busy)
 extern "C" int* ExtraDataList_GetHorse(void* extraList, void* handle);  // 140172130: ExtraDataList::GetHorse
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(void* handle, void* reference);  // 14017ed00: the reference of a handle, with one count added
 extern "C" Actor* sub_1406b5f30(Actor* actor, bool skipOwn);  // the nearest actor that can be mounted
@@ -31,7 +31,7 @@ __forceinline void StartMounting(Actor* rider, Actor* mount) {
 }
 
 extern "C" void sub_1406abc90(Actor* rider) {
-    if (sub_140285a30(rider))
+    if (Actor_IsOnHorse(rider))
         return;
     unsigned int handle;
     const unsigned int* horseHandle = (const unsigned int*)ExtraDataList_GetHorse(&rider->extraList, &handle);

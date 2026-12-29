@@ -120,7 +120,7 @@ static __forceinline unsigned long long Sat4(long long cnt) {
         } \
         ((long long*)(((ImageSpaceEffect*)obj)->effectParams.data))[(K)] = 0; \
     }
-extern "C" void sub_141554f40(void* p, unsigned int v);
+extern "C" void ImageSpaceTexture_SetTextureRenderTarget(void* p, unsigned int v);  // 141554f40
 extern "C" __m128 sincosf_a8050(float x);  // 1415a8050
 extern "C" float DAT_143698f00;
 extern "C" float DAT_143698f0c;
@@ -293,7 +293,7 @@ void ImageSpaceEffectGetHit::Setup(ImageSpaceManager* mgr__p /* src: GUESS (medi
 void ImageSpaceEffectGetHit::BorrowTextures(ImageSpaceEffectParam* param) {
     SKD_FN(141582fc0);
     Struct_141554f40* slot = (Struct_141554f40*)&this->buffers[0];  // src: GUESS (medium) [retyped slot -> Struct_141554f40: GUESS (confidence: low), read off the code]
-    sub_141554f40(slot, 0x13);  // BSTextureRef::Reset on the slot before relinking
+    ImageSpaceTexture_SetTextureRenderTarget(slot, 0x13);  // BSTextureRef::Reset on the slot before relinking
     ImageSpaceEffectTextureSlotBlock* data;  // src: GUESS (medium)
     if (this->effectTextures.freeIdx > 2) {
         data = (ImageSpaceEffectTextureSlotBlock*)this->effectTextures.data;
@@ -311,7 +311,7 @@ void ImageSpaceEffectGetHit::BorrowTextures(ImageSpaceEffectParam* param) {
     data->data = slot;
 
     slot = (Struct_141554f40*)&this->buffers[1];
-    sub_141554f40(slot, 0x13);
+    ImageSpaceTexture_SetTextureRenderTarget(slot, 0x13);
     if (this->effectTextures.freeIdx > 3) {
         char* linked = ((Struct_141582fc0_data*)this->effectTextures.data)->unk18;  // src: GUESS (low)
         if (slot) {
@@ -326,7 +326,7 @@ void ImageSpaceEffectGetHit::BorrowTextures(ImageSpaceEffectParam* param) {
     ((Struct_141582fc0_data*)this->effectTextures.data)->unk18 = (char*)slot;
 
     slot = (Struct_141554f40*)&this->buffers[2];
-    sub_141554f40(slot, 0x14);
+    ImageSpaceTexture_SetTextureRenderTarget(slot, 0x14);
     if (this->effectTextures.freeIdx > 4) {
         char* linked = ((Struct_141582fc0_data*)this->effectTextures.data)->unk20;  // src: GUESS (low)
         if (slot) {

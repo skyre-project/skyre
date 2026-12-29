@@ -122,12 +122,12 @@ extern "C" float DAT_14331c45c;
 extern "C" float DAT_14331c460;
 extern "C" unsigned int DAT_14219e55c;
 typedef unsigned long long u64;
-extern "C" void* sub_140449860(void);
+extern "C" void* BSTSingletonImplicit_QInstance(void);  // 140449860
 #include "skd_ints.h"
 #include "types/BGSProcessContext.h"
 extern "C" void* sub_14045adc0(void);
 extern "C" u64 BSTScatterTable_Lookup_5d070(char* self, u64* keyPtr);  // 14045d070
-extern "C" unsigned long long sub_140461a70(char* self, unsigned long long* pkey);
+extern "C" unsigned long long BSTFactoryManager_GetFactory(char* self, unsigned long long* pkey);  // 140461a70
 extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
 extern "C" void AIProcess_SetFleeing(char* a, char* b);  // 1407235e0
 typedef uint64_t u64;
@@ -627,8 +627,8 @@ void BGSProcedureFleeExecState::RecycleChildren() {
     char* ownedA = (char*)this->location;  // src: GUESS (medium)
     if (ownedA) {
         Opaque_14046a870_keyA* keyA = (Opaque_14046a870_keyA*)(*(void* (**)(void*))(*(char**)ownedA + 0x98))(ownedA);  // src: GUESS (low)
-        Opaque_14046a870_mgrA* mgrA = (Opaque_14046a870_mgrA*)sub_140449860();  // src: GUESS (low)
-        char* regA = (char*)sub_140461a70((char*)mgrA, (u64*)keyA);  // src: GUESS (low)
+        Opaque_14046a870_mgrA* mgrA = (Opaque_14046a870_mgrA*)BSTSingletonImplicit_QInstance();  // src: GUESS (low)
+        char* regA = (char*)BSTFactoryManager_GetFactory((char*)mgrA, (u64*)keyA);  // src: GUESS (low)
         if (regA)
             (*(void (**)(void*, void*))(*(char**)regA + 0x10))(regA, ownedA);
     }
@@ -675,7 +675,7 @@ void BGSProcedureFleeExecState::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS
         FixedStringGuard fs;
         stream->LoadStringA_140637c30(&fs.data);
         void* created = nullptr;  // src: GUESS (high)
-        Struct_14046acf0_scatterTable* scatterTable = (Struct_14046acf0_scatterTable*)sub_140449860();  // src: GUESS (medium)
+        Struct_14046acf0_scatterTable* scatterTable = (Struct_14046acf0_scatterTable*)BSTSingletonImplicit_QInstance();  // src: GUESS (medium)
         unsigned hash;  // src: GUESS (medium)
         BSCRC32_CRC_8Bytes(&hash, fs.data);
         ScatterEntry* entries = (ScatterEntry*)scatterTable->unk1A0;  // src: GUESS (medium)
@@ -782,8 +782,8 @@ BGSProcedureFleeExecState* BGSProcedureFleeExecState::DeletingDtor(unsigned int 
     char* primaryProc = (char*)this->location;  // src: GUESS (low)
     if (primaryProc) {
         char* primaryKey = (char*)(*(void* (**)(void*))(*(char**)primaryProc + 0x98))(primaryProc);  // src: GUESS (low)
-        Opaque_14046d190_primaryMgr* primaryMgr = (Opaque_14046d190_primaryMgr*)sub_140449860();  // src: GUESS (low)
-        unsigned long long primaryEntry = sub_140461a70((char*)primaryMgr, (unsigned long long*)primaryKey);  // src: GUESS (low)
+        Opaque_14046d190_primaryMgr* primaryMgr = (Opaque_14046d190_primaryMgr*)BSTSingletonImplicit_QInstance();  // src: GUESS (low)
+        unsigned long long primaryEntry = BSTFactoryManager_GetFactory((char*)primaryMgr, (unsigned long long*)primaryKey);  // src: GUESS (low)
         if (primaryEntry)
             (*(void (**)(void*, void*))(*(char**)primaryEntry + 0x10))((void*)primaryEntry, primaryProc);
     }

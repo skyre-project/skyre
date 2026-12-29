@@ -342,7 +342,7 @@ extern "C" PathSmootherRayCastUsePreferredTris* PathSmootherRayCastUsePreferredT
 extern "C" void IPathSmootherRayCast_dtor_0aaa0(void* a);  // 14120aaa0
 extern "C" char* sub_141241940(void* a);
 extern "C" void* TrianglePathWaterAndLedgeSplitter_dtor(TrianglePathWaterAndLedgeSplitter* self);  // 1411c0890
-extern "C" unsigned char sub_1411bf0c0(void* a1, BSPathingRequest* a2, void* a3, IPathSmootherRayCast* a4, void* a5, void* a6, void* a7, void* a8, void* a9, void* a10);
+extern "C" unsigned char BSPathing_PiecewiseSmoothPath_bf0c0(void* a1, BSPathingRequest* a2, void* a3, IPathSmootherRayCast* a4, void* a5, void* a6, void* a7, void* a8, void* a9, void* a10);  // 1411bf0c0
 namespace {
 struct ScrapArray_1411becf0 {
     void* allocator;
@@ -1076,7 +1076,7 @@ unsigned char BSPathing::BSPathing_PathSmoother_SplitWaterAndLedges(BSPathingReq
     sp.b50 = 0;
     sp.b58 = 0;
     ((char* (*)(void* a))BSTArrayBase_ctor)(&sp.b60);
-    unsigned char result = sub_1411bf0c0(pathCtx, owner, arg3, (IPathSmootherRayCast*)tri, &sp, arg4, arg5, &arr, arg6, arg7);  // src: GUESS (high)
+    unsigned char result = BSPathing_PiecewiseSmoothPath_bf0c0(pathCtx, owner, arg3, (IPathSmootherRayCast*)tri, &sp, arg4, arg5, &arr, arg6, arg7);  // src: GUESS (high)
     TrianglePathWaterAndLedgeSplitter_dtor((TrianglePathWaterAndLedgeSplitter*)&sp);
     if (arr.data) {
         BSScrapArrayAllocator_Deallocate(&arr);

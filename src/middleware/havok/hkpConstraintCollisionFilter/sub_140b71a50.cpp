@@ -31,7 +31,7 @@ static_assert(sizeof(Struct_140b71a50_v4) == 0x28, "Struct_140b71a50_v4 layout")
 }
 
 extern "C" int hkpPairCollisionFilter_disableCollisionsBetween(char* a, char* b, char* c);  // 140b70bb0
-extern "C" char* sub_140c07010(char* a, char* b);
+extern "C" char* hkAgentNnMachine_FindAgent(char* a, char* b);  // 140c07010
 extern "C" void hkpWorldAgentUtil_removeAgentAndItsToiEvents(char* self);  // 140b7eff0
 extern "C" void hkpWorld_executePendingOperations(char* a);  // 140b5c3e0
 extern "C" void hkpWorld_executePendingBodyOperations(char* a);  // 140b5c400
@@ -50,7 +50,7 @@ extern "C" void sub_140b71a50(char* self, hkpConstraintInstance* constraint) {
         return;
     if (hkpPairCollisionFilter_disableCollisionsBetween(self - 0x60, (char*)constraint->entities[0], (char*)entityB) != 1)
         return;
-    char* agent = sub_140c07010((char*)&((hkpEntity*)constraint->entities[0])->collidable.shape, (char*)&((hkpEntity*)constraint->entities[1])->collidable.shape);
+    char* agent = hkAgentNnMachine_FindAgent((char*)&((hkpEntity*)constraint->entities[0])->collidable.shape, (char*)&((hkpEntity*)constraint->entities[1])->collidable.shape);
     if (!agent)
         return;
     hkpWorld* world = entity->world;

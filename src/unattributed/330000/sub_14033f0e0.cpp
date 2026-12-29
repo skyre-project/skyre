@@ -13,7 +13,7 @@ struct PackageProcedureNodeState;
 struct Opaque_14033f0e0_a3;
 extern "C" char* BGSVisitProceduresCheckGuardWarnTarget_ctor(char* a, char* b);  // 140496580
 extern "C" bool AIProcess_VisitProcedureTree(AIProcess* actor, Actor* arg, void* state, void* extra, float time, bool flag, bool done);  // 1406e7dd0
-extern "C" PackageProcedureNodeState* sub_1407220d0(AIProcess* p);
+extern "C" PackageProcedureNodeState* AIProcess_GetActorPackage(AIProcess* p);  // 1407220d0
 extern "C" float DAT_143275608;
 extern "C" double DAT_141b5be38;
 
@@ -27,7 +27,7 @@ extern "C" char sub_14033f0e0(TESObjectREFR* self /* src: GUESS (medium) */, cha
         BGSVisitProceduresCheckGuardWarnTarget_ctor(probe, key);
         AIProcess* manager = target->currentProcess;  // src: GUESS (medium)
         if (manager) {
-            PackageProcedureNodeState* state = sub_1407220d0(manager);  // src: GUESS (medium)
+            PackageProcedureNodeState* state = AIProcess_GetActorPackage(manager);  // src: GUESS (medium)
             if (state) {
                 AIProcess_VisitProcedureTree(manager, target, state, probe, appTimer_2, false, false);
                 double value;  // src: GUESS (medium)

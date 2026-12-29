@@ -26,7 +26,7 @@ static_assert(sizeof(Struct_140a3c830_frame) == 0x40, "Struct_140a3c830_frame la
 struct Opaque_140a59fe0_tempVariant;
 struct Variant;
 extern "C" long long BSScript_TypeTraits_TESLevSpell_ExtractFromVariable(int* a1);  // 140a3c5f0
-extern "C" unsigned* sub_141490780(unsigned* p);
+extern "C" unsigned* BSScript_Variable_AsObjectReference(unsigned* p);  // 141490780
 extern "C" void BSScript_Variable_Cleanup(Variant* v);  // 141491a00
 struct Struct_14149c7d0;
 extern "C" void BSScript_Variable_Assign(unsigned long long* dst, unsigned long long* src);  // 141491b00
@@ -95,13 +95,13 @@ unsigned int NativeFunction2::MarshallAndDispatch_TESLevSpell(int* parsed /* src
         unsigned int* arg0Var = (unsigned int*)BSScript_Stack_GetStackFrameVariable((char*)*stackArgs, stackArgs, nullptr, argIndex);  // src: GUESS (medium)
         arg0Obj = nullptr;
         if (GetVarType(*arg0Var) == 1) {
-            BSScript__Object* name0 = (BSScript__Object*)*(char**)sub_141490780(arg0Var);  // src: GUESS (low)
+            BSScript__Object* name0 = (BSScript__Object*)*(char**)BSScript_Variable_AsObjectReference(arg0Var);  // src: GUESS (low)
             if (name0 != nullptr) {
                 SkyrimScript__HandlePolicy* mgr = (SkyrimScript__HandlePolicy*)BSScript_Object_pHandlePolicy;  // src: GUESS (low)
                 SkyrimScript__HandlePolicy_vtbl* vtbl = *(SkyrimScript__HandlePolicy_vtbl**)mgr;  // src: GUESS (low)
                 u64 p0 = (u64)name0->GetHandle();  // src: GUESS (low) (the object's handle)
                 if (((bool (*)(void*, void*, u64))vtbl->HandleIsType)(BSScript_Object_pHandlePolicy, nullptr, p0)) {
-                    BSScript__Object* name1 = (BSScript__Object*)*(char**)sub_141490780(arg0Var);  // src: GUESS (low)
+                    BSScript__Object* name1 = (BSScript__Object*)*(char**)BSScript_Variable_AsObjectReference(arg0Var);  // src: GUESS (low)
                     if (name1 != nullptr) {
                         u64 p1 = (u64)name1->GetHandle();  // src: GUESS (low) (the object's handle)
                         SkyrimScript__HandlePolicy* mgr2 = (SkyrimScript__HandlePolicy*)BSScript_Object_pHandlePolicy;  // src: GUESS (low)

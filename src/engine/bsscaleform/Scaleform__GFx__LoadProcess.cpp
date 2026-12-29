@@ -14,8 +14,8 @@ static_assert(sizeof(Struct_140df97a0_self_2) == 0x50, "Struct_140df97a0_self_2 
 }
 namespace {
 }
-extern "C" long long sub_140d79300(void* a1, void* a2);
-extern "C" int64_t GFxStream_ReadRgb(char* s, unsigned char* out);
+extern "C" long long GFxStream_ReadRgba(void* a1, void* a2);  // 140d79300
+extern "C" int64_t GFxStream_ReadRgb(char* s, unsigned char* out);  // 140d79230
 
 // sub_140df97a0  name: Scaleform::GFx::LoadProcess::ReadRgbaTag  // src: FO4_PDB (Scaleform::GFx::LoadProcess::ReadRgbaTag, Diaphora partial match (Same rare KOKA hash, ratio 0.710), agrees with candidate rank 1)
 // sub_140df97a0: picks the object at +0x3e8 (or the embedded one at +0x48) and forwards to sub_140d79230 (a3 <= 0x16) or sub_140d79300
@@ -27,7 +27,7 @@ int64_t Scaleform__GFx__LoadProcess::ReadRgbaTag(Struct_140d79230* data /* src: 
     if (kind > 0x16) {
         if (!obj)
             obj = (Struct_140d271d0*)((Struct_140df97a0_self_2*)self)->unk48;
-        return sub_140d79300(obj, data);
+        return GFxStream_ReadRgba(obj, data);
     }
     if (!obj)
         obj = (Struct_140d271d0*)((Struct_140df97a0_self_2*)self)->unk48;

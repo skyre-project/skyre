@@ -37,7 +37,7 @@ struct Map;
 extern "C" unsigned long long BSTScatterTable_int_InsertOrAssign(void* map, void* pkey, void* pval, void* hidden);  // 1404e33a0
 extern "C" bool BSTScatterTable_Insert_f34a0(void* map, void* pkey, void* pval, void* hidden);  // 1404f34a0
 extern "C" bool BSScatterTable_Insert_0d6f0(void* m, void* pkey, void* pval, void* hidden);  // 14080d6f0
-extern "C" void* sub_14080dc90(void);
+extern "C" void* BSTSingletonImplicit_QInstance_0dc90(void);  // 14080dc90
 extern "C" void* crt_memset(void*, int, unsigned long long);  // 1415a97f8
 extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
 extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
@@ -104,7 +104,7 @@ extern "C" u64* sub_1408ee790(u64* slots /* src: GUESS (high) */) {
         keyHash = CombatPathT::GetTypeHash();
         slots[2] = (u64)AutoRegisterFactory_int_CombatObject_256_vftable_94;
         slotPtr = slots + 2;
-        BSScatterTable_Insert_0d6f0((char*)sub_14080dc90() + 8, &keyHash, &slotPtr, hiddenOut);
+        BSScatterTable_Insert_0d6f0((char*)BSTSingletonImplicit_QInstance_0dc90() + 8, &keyHash, &slotPtr, hiddenOut);
         // final vtable install for all three slots
         slots[0] = (u64)AutoRegisterCombatPathingRequestGeneric_CombatPathingGoalPolicyRetreat_CombatPathingSearchPolicyStandard_C_vft;
         slots[1] = (u64)AutoRegisterCombatPathingRequestGeneric_CombatPathingGoalPolicyRetreat_CombatPathingSearchPolicyStandard_C_vft_2;

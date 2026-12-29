@@ -12,9 +12,9 @@ extern "C" {
 unsigned int CombatPathingRequestGeneric_GetType_a7c10();
 unsigned int CombatPathingRequestGeneric_GetType_a7c10();
 unsigned int CombatPathT_GetObjectType_a7a60();
-char* sub_14089e370();
-char* sub_1404fa1b0();
-char* sub_14080dc90();
+char* BSTSingletonImplicit_QInstance_9e370();
+char* BSTSingletonImplicit_QInstance_fa1b0();
+char* BSTSingletonImplicit_QInstance_0dc90();
 void BSTScatterTable_int_InsertOrAssign(void* table, unsigned int* id, void** creator, void* out);
 void BSTScatterTable_Insert_f34a0(void* table, unsigned int* id, void** creator, void* out);
 void BSScatterTable_Insert_0d6f0(void* table, unsigned int* id, void** creator, void* out);
@@ -37,21 +37,21 @@ extern "C" void sub_1400af860() {
     unsigned int id = CombatPathingRequestGeneric_GetType_a7c10();
     DAT_143255218 = vtbl_14195e0c8;
     void* creator = &DAT_143255218;
-    try { BSTScatterTable_int_InsertOrAssign(sub_14089e370() + 8, &id, &creator, out); } catch (...) { throw; }
+    try { BSTScatterTable_int_InsertOrAssign(BSTSingletonImplicit_QInstance_9e370() + 8, &id, &creator, out); } catch (...) { throw; }
   }
   DAT_143255218 = vtbl_14195e108;
   {
     unsigned int id = CombatPathingRequestGeneric_GetType_a7c10();
     DAT_143255220 = vtbl_14195e128;
     void* creator = &DAT_143255220;
-    try { BSTScatterTable_Insert_f34a0(sub_1404fa1b0() + 8, &id, &creator, out); } catch (...) { throw; }
+    try { BSTScatterTable_Insert_f34a0(BSTSingletonImplicit_QInstance_fa1b0() + 8, &id, &creator, out); } catch (...) { throw; }
   }
   {
     CreatorGuard cg; cg.p = &DAT_143255228;
     unsigned int id = CombatPathT_GetObjectType_a7a60();
     DAT_143255228 = vtbl_14195e160;
     void* creator = &DAT_143255228;
-    try { BSScatterTable_Insert_0d6f0(sub_14080dc90() + 8, &id, &creator, out); } catch (...) { throw; }
+    try { BSScatterTable_Insert_0d6f0(BSTSingletonImplicit_QInstance_0dc90() + 8, &id, &creator, out); } catch (...) { throw; }
   }
   DAT_143255218 = vtbl_14195e1c0;
   DAT_143255220 = vtbl_14195e1e0;

@@ -252,7 +252,7 @@ struct ReqData {
 struct Opaque_141028190_handle;
 // Opaque_141028190_out: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_141028190_out;
-extern "C" unsigned int sub_141028d40(int v);
+extern "C" unsigned int DirectX_DefaultDecompress(int v);  // 141028d40
 extern "C" long DecompressBCImage(const void* a, const void* b);  // 141028970
 namespace {
 // Struct_1410282a0_dstImages: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -1764,7 +1764,7 @@ int DirectX::Decompress(Struct_141028970* desc /* src: GUESS (low) */, int code 
         if (storedCode < 0x46 || (storedCode > 0x54 && (unsigned)(storedCode - 0x5E) > 5) || (unsigned)(resolvedCode - 1) > 0x62)
             return 0x80070057;
     } else {
-        resolvedCode = sub_141028d40(storedCode);
+        resolvedCode = DirectX_DefaultDecompress(storedCode);
         if (!resolvedCode)
             return 0x80070057;
     }
@@ -1801,7 +1801,7 @@ int32_t DirectX::Decompress_1410282a0(void* srcImages__p, uint64_t nimages /* sr
     }
 
     if (fmt == 0) {
-        fmt = sub_141028d40(srcImages->unk10);
+        fmt = DirectX_DefaultDecompress(srcImages->unk10);
         if (!fmt)
             return 0x80004005;
     } else if ((unsigned int)(fmt - 1) > 0x62) {

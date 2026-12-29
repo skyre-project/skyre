@@ -12,7 +12,7 @@ struct Struct_14066cf00_pair {
 };
 static_assert(sizeof(Struct_14066cf00_pair) == 0x10, "Struct_14066cf00_pair layout");
 }
-extern "C" int sub_14024a2a0(long long* key, char notify);
+extern "C" int MiscStatManager_Increment(long long* key, char notify);  // 14024a2a0
 extern "C" long long DAT_1431df300;
 extern "C" long long DAT_1431a5270[];
 
@@ -25,6 +25,6 @@ BSEventNotifyControl HarvestToMiscStatHandler::ProcessEvent(void* pair__p) {
     // Both slots must be set and pair[1] must match the global sentinel before flushing.
     long long second = pair->unk08;  // src: GUESS (medium)
     if (second && second == TESObjectREFR_pPlayerRefr && pair->unk00)
-        sub_14024a2a0(TESTrackedEvents_strIngredientsHarvested, 0);
+        MiscStatManager_Increment(TESTrackedEvents_strIngredientsHarvested, 0);
     return BSEventNotifyControl::kContinue;
 }

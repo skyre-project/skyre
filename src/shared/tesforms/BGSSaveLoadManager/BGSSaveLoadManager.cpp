@@ -204,7 +204,7 @@ static_assert(sizeof(Struct_140626ab0_self) == 0x340, "Struct_140626ab0_self lay
 namespace {
 struct EventSource;
 }
-extern "C" void sub_1401b5440(EventSource* self, void* sink);
+extern "C" void BSTEventSource_AddEventSink(EventSource* self, void* sink);  // 1401b5440
 extern "C" void BSScaleformTranslator_TranslateString(void* self, const char* name, void* outStr);  // 140629c20
 extern "C" void sub_14062f900(char* a1, void* a2);
 extern "C" void* sub_140967650(void* a1);
@@ -478,7 +478,7 @@ extern "C" void BSTEventSource_Event_SendEvent_2f530(void* p1, int* p2);  // 140
 extern "C" unsigned long GarbageCollector_ClearAll(long long param_1, char param_2);  // 14064eb80
 extern "C" void EmptyFunction_6f6b0(char flag);  // 14066f6b0
 extern "C" long long ProcessLists_RebuildActorsCloseToPlayer(char* a1);  // 14077e220
-extern "C" void sub_140808760(char* p1);
+extern "C" void VATS_ClearCommandList(char* p1);  // 140808760
 extern "C" long long* BSWin32GamerProfile_GetSingleton();  // 140cfac80
 extern "C" void sub_140eec730(char flag);
 extern "C" long long* ShadowSceneNode_ProcessQueuedLights(long long param_1, long long param_2);  // 14150d410
@@ -791,7 +791,7 @@ BGSSaveLoadManager* BGSSaveLoadManager::Construct() {
     this->tickCount = GetTickCount();
 
     sub_14062f900((char*)&BSWin32SaveDataSystemUtility::GetSingleton()->sinks, &vtables[0]);
-    sub_1401b5440((EventSource*)&BSWin32SystemUtility_func()->sinks, &((Struct_140621be0_a0*)vtables)->unk10);
+    BSTEventSource_AddEventSink((EventSource*)&BSWin32SystemUtility_func()->sinks, &((Struct_140621be0_a0*)vtables)->unk10);
     sub_140967650(&((Struct_140621be0_a0*)vtables)->unk08);
     BSThread_Initialize(thread, 0x8000);
     BSThread_SetPriority(thread, -1);
@@ -1690,7 +1690,7 @@ long long BGSSaveLoadManager::EndLoadGame() {
     g_tes->UpdateFadeNodesForAttachedCells();
     EmptyFunction_6f6b0(1);
     GridCellArray_UpdateDistantLandBlending((char*)g_tes->gridCells);
-    sub_140808760(VATS_pInstance);
+    VATS_ClearCommandList(VATS_pInstance);
 
     TESWorldSpace* worldSpace = ((TESWorldSpace * (*)(void** self)) TESObjectREFR_GetWorldSpace)((void**)(*(char**)&g_pPlayer));  // src: GUESS (confidence: high)
     if (worldSpace) {

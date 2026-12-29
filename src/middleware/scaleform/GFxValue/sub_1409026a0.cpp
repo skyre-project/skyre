@@ -47,7 +47,7 @@ extern "C" char* DAT_143230778;
 extern "C" char* DAT_14219ded8;
 extern "C" unsigned int DAT_143255bc4;
 
-extern "C" bool sub_14018ff80(unsigned* handle, char** out);
+extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_8ff80(unsigned* handle, char** out);  // 14018ff80
 extern "C" void TESDataHandler_CreateBarterContainer(char* mgr, char* ref);  // 1401c22f0
 extern "C" unsigned long long TESObjectREFR_GetInventoryChanges(char* a);  // 14022b2c0
 extern "C" void ItemList_AddItemsOfContainer(char* a1, char* a2, char* a3);  // 140902cf0
@@ -78,7 +78,7 @@ struct RefCtx {
     __forceinline RefCtx(unsigned handle) {
         char** out = &ref;
         ref = nullptr;
-        sub_14018ff80(&handle, out);
+        BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&handle, out);
         flag0 = false;
         using GetFloatFn = float (*)(char*, unsigned int);
         char* subObj1 = g_pPlayer + 0xb8;
@@ -111,7 +111,7 @@ extern "C" void sub_1409026a0(BarterMenu* a1) {
     ItemList_AddItemsOfContainer((char*)a1->itemList, (char*)v2, reinterpret_cast<char*>(&ctx));
 
     RefPtr tmp;
-    sub_14018ff80(&BarterMenu_hVendorRef, &tmp.p);
+    BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&BarterMenu_hVendorRef, &tmp.p);
     Opaque_1409026a0_rbx* rbx = (Opaque_1409026a0_rbx*)(tmp.p);
     TESDataHandler_CreateBarterContainer(g_pTESDataHandler, (char*)rbx);
     ctx.flag0 = true;

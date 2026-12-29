@@ -20,13 +20,13 @@ struct Struct_140dbca00_param_1 {
 };
 static_assert(sizeof(Struct_140dbca00_param_1) == 0x3F8, "Struct_140dbca00_param_1 layout");
 }
-extern "C" bool sub_140d72dd0(void* self);
+extern "C" bool GMsgFormat_NextFormatter(void* self);  // 140d72dd0
 extern "C" unsigned long long GStrFormatter_ctor(long long node, void* owner, unsigned long long arg);  // 140d70580
 extern "C" void GMsgFormat_AddFormatter(void* self, unsigned long long node, bool flag);  // 140d70d40
 extern "C" char* DAT_143275ae0;  // default allocator object pointer
 
 extern "C" void sub_140dbca00(Struct_140dbca00_param_1* self, unsigned long long* v /* name src: FO4_PDB */) {
-    if (!sub_140d72dd0(self)) {
+    if (!GMsgFormat_NextFormatter(self)) {
         self->unk09 = self->unk09 + 1;
         return;
     }
@@ -54,7 +54,7 @@ extern "C" void sub_140dbca00(Struct_140dbca00_param_1* self, unsigned long long
         if (unk3E8 != 0)
             strFormatter = GStrFormatter_ctor(unk3E8, self, *v);
         GMsgFormat_AddFormatter(self, strFormatter, true);
-        more = sub_140d72dd0(self);
+        more = GMsgFormat_NextFormatter(self);
     } while (more);
 
     self->unk09 = self->unk09 + 1;

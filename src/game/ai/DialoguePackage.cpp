@@ -51,7 +51,7 @@ static_assert(sizeof(Struct_1407b8f70_refObj) == 0x30, "Struct_1407b8f70_refObj 
 extern "C" void DialoguePackage_dtor_b8f10(DialoguePackage*);  // 1407b8f10
 extern "C" void operator_delete_sized();  // 1415a743c
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(unsigned* handle, char** out);  // 14017ed00
-extern "C" bool sub_14018ff80(unsigned* handle, void* out);
+extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_8ff80(unsigned* handle, void* out);  // 14018ff80
 extern "C" char* PlayerCharacter_CheckForClosestConversation(char* a1, char* a2, char* a3, DialoguePackage* a4);  // 1407429c0
 extern "C" char vtbl_1418d5468[];
 extern "C" PlayerCharacter* DAT_143230778;
@@ -81,7 +81,7 @@ extern "C" void BSPointerHandleManagerInterface_GetSmartPointer_676c0(void*, voi
 extern "C" void Actor_StopMoving(void*, float);  // 1406a6050
 namespace {
 struct LookA : Ref28 {
-    __forceinline LookA(char* h) : Ref28(0) { sub_14018ff80((unsigned*)h, &p); }
+    __forceinline LookA(char* h) : Ref28(0) { BSPointerHandleManagerInterface_GetSmartPointer_8ff80((unsigned*)h, &p); }
 };
 struct LookB : Ref28 {
     __forceinline LookB(unsigned* h) : Ref28(0) { BSPointerHandleManagerInterface_GetSmartPointer_676c0(h, &p); }
@@ -150,9 +150,9 @@ DialoguePackage* DialoguePackage::Construct(unsigned* speaker /* src: GUESS (med
     this->sceneGenerated = 0;
 
     RefPtr tgt;  // src: GUESS (medium) target as Actor
-    sub_14018ff80(target, &tgt.p);
+    BSPointerHandleManagerInterface_GetSmartPointer_8ff80(target, &tgt.p);
     RefPtr spk;  // src: GUESS (medium) speaker as Actor
-    sub_14018ff80(speaker, &spk.p);
+    BSPointerHandleManagerInterface_GetSmartPointer_8ff80(speaker, &spk.p);
     PlayerCharacter_CheckForClosestConversation((char*)g_pPlayer, spk.p, tgt.p, this);
     // destructors run spk, tgt, ref -- retail release order
     return this;
@@ -216,7 +216,7 @@ void DialoguePackage::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer /* name src: 
 unsigned int DialoguePackage::IsPackageOwner_1407b9160(Actor* actor /* src: GUESS (high) */) {
     SKD_FN(1407b9160);
     TESObjectREFR* lookedUp = 0;  // src: GUESS (medium) (object resolved from the actor handle at +0xE8)
-    sub_14018ff80(&this->actorHandle, &lookedUp);
+    BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&this->actorHandle, &lookedUp);
     bool matches = ((char*)lookedUp == (char*)actor);  // src: GUESS (medium) (result of the pointer compare)
     if (lookedUp) {
         // release the reference taken by the handle lookup; the refcount is at +0x28 of the wrapper
@@ -251,10 +251,10 @@ bool DialoguePackage::Update() {
     bool failed = false;  // src: GUESS (high)
     Rel handleA_ref;  // src: GUESS (low)
     handleA_ref.p = 0;
-    ((bool (*)(void* handle, void* out))sub_14018ff80)(&self->actorHandle, &handleA_ref.p);  // src: GUESS (low)
+    ((bool (*)(void* handle, void* out))BSPointerHandleManagerInterface_GetSmartPointer_8ff80)(&self->actorHandle, &handleA_ref.p);  // src: GUESS (low)
     Rel handleB_ref;  // src: GUESS (low)
     handleB_ref.p = 0;
-    ((bool (*)(void* handle, void* out))sub_14018ff80)(&self->targetActorHandle, &handleB_ref.p);  // src: GUESS (low)
+    ((bool (*)(void* handle, void* out))BSPointerHandleManagerInterface_GetSmartPointer_8ff80)(&self->targetActorHandle, &handleB_ref.p);  // src: GUESS (low)
     Struct_1407b91d0_objA* objB = (Struct_1407b91d0_objA*)handleB_ref.p;  // src: GUESS (medium)
     Struct_1407b91d0_objA* objA = (Struct_1407b91d0_objA*)handleA_ref.p;  // src: GUESS (medium)
     if (objA && objB && ((objA->unk204 >> 4) & 1) && ((objB->unk204 >> 4) & 1) && ((*(float*)&self->eventWaitTimer) >= 0.0f || (vcall((char*)objA) != 0 && vcall((char*)objB) == vcall((char*)objA))) && (!vcall((char*)objA) || !vcall((char*)objB))) {

@@ -10,7 +10,7 @@ struct BSFadeNode;
 struct NiAVObject;
 extern "C" bool TaskQueueInterface_ShouldUseTaskQueue();  // 1406e49e0
 extern "C" void TaskQueueInterface_QueueHavokRemove(void* target, BSFadeNode* obj);  // 140668480
-extern "C" char sub_14104ca70(NiAVObject* obj, unsigned char b, unsigned char force);
+extern "C" char bhkWorld_RemoveObjects(NiAVObject* obj, unsigned char b, unsigned char force);  // 14104ca70
 extern "C" void* DAT_143242650;
 extern "C" char DAT_141937e30[];
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
@@ -33,7 +33,7 @@ char RemoveRagdollHandler::executeHandler(TESObjectREFR* ref__p /* src: GUESS (l
             TaskQueueInterface_QueueHavokRemove(TaskQueueInterface_pInstance, obj);
             return 1;
         }
-        sub_14104ca70(obj, 1, 0);
+        bhkWorld_RemoveObjects(obj, 1, 0);
     }
     return 1;
 }

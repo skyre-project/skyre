@@ -36,7 +36,7 @@ struct Struct_1412419a0_a2 {
 };
 static_assert(sizeof(Struct_1412419a0_a2) == 0x14, "Struct_1412419a0_a2 layout");
 }
-extern "C" float sub_141244080(char* a1);
+extern "C" float AngleSinCosArc_GetAngleLength(char* a1);  // 141244080
 extern "C" long long sub_1412431f0(void* ctx, char* a3, char* a2, long long a4, long long a5, float lim);
 extern "C" long long FindArcMidPoint(char* a3, char* a2, long long a4, void* vec, void* loc);  // 141243d70
 extern "C" char* sub_1411b6760(char* a1, char* a2);
@@ -132,7 +132,7 @@ long long GroundPathPathingNodeGenerator::GenerateNodesForArc(char* a2, char* a3
     char vecBuf[16];  // src: GUESS (medium) {ctx, &((char*)this)-homeslot} / out vector {x, y, z}
     *(char**)(vecBuf) = (char*)ctx;
     ((Struct_1412419a0_vecBuf*)vecBuf)->unk08 = (char*)&((char*)this);
-    float dist = sub_141244080(a2);  // src: GUESS (medium)
+    float dist = AngleSinCosArc_GetAngleLength(a2);  // src: GUESS (medium)
     if ((dist > limits[0] && limits[1] < ((Struct_1412419a0_a3*)a3)->unk10) || dist > limits[2])
         return sub_1412431f0(vecBuf, a3, a2, (long long)a4, a5, limits[3]);
     Loc loc;  // src: GUESS (medium)

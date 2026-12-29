@@ -69,7 +69,7 @@ extern "C" void TESCondition_dtor(Node** list);  // 1404a6810
 extern "C" bool TESFile_GetOptimizedFile(char* a);  // 1401ce4c0
 extern "C" void TESForm_LoadForm(char* a, char* b);  // 1401e6900
 extern "C" void TESForm_AddCompileIndex(unsigned* hdr, TESFile* ctx);  // 1401e6d00
-extern "C" void* sub_14020d030(void* self);
+extern "C" void* BGSLocalizedString_ctor(void* self);  // 14020d030
 extern "C" long long BGSLocalizedString_LoadChunk(char** out, TESFile* file);  // 14020d450
 extern "C" char BSTHashMap_ULong64_BSFixedString_Insert(clib::BSTScatterTableBody* a1, unsigned long long* a2, void* const* a3);  // 1403f3f40
 extern "C" unsigned long long sub_1403f4a40(TESTopicInfo* a1);
@@ -99,7 +99,7 @@ struct TagScope {
 struct RNAMStr {
     char* data;
     __forceinline RNAMStr() {
-        sub_14020d030(this);
+        BGSLocalizedString_ctor(this);
     }
     __forceinline ~RNAMStr() {
         BSFixedString_Release((clib::BSFixedString*)this);

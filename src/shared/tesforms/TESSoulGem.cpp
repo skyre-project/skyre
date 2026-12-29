@@ -19,7 +19,7 @@ struct Struct_14028ee70_tlsBlock {
 };
 static_assert(sizeof(Struct_14028ee70_tlsBlock) == 0x2A10, "Struct_14028ee70_tlsBlock layout");
 }
-extern "C" void sub_1402866c0(TESObjectMISC* self);
+extern "C" void TESObjectMISC_ctor(TESObjectMISC* self);  // 1402866c0
 extern "C" void TESForm_InitializeData(void* self);  // 1401e35b0
 extern "C" char DAT_14181b240[];
 extern "C" char DAT_14181b4f8[];
@@ -67,7 +67,7 @@ extern "C" uint32_t DAT_14207b5c0;
 TESSoulGem* TESSoulGem::Construct() {
     SKD_FN(14028ecd0);
     try {
-        ::sub_1402866c0(this);
+        ::TESObjectMISC_ctor(this);
         (*(void**)this) = TESSoulGem_vftable;
         (*(void**)&static_cast<TESFullName&>(*this)) = TESSoulGem_vftable_TESFullName;
         (*(void**)&static_cast<TESModelTextureSwap&>(*this)) = TESSoulGem_vftable_TESModelTextureSwap;

@@ -6,8 +6,8 @@ extern "C" unsigned int hkDataObject_Value_getType(long long* a1);  // 140c5acb0
 extern "C" char* hkDataObject_Value_asArray(char* a1, char* a2);  // 140c5ac30
 extern "C" char* hkDataObject_Value_asObject(char** a1, char* a2);  // 140c5ac60
 extern "C" void hkRefPtr_Release(char* a);  // 140c5aa10
-extern "C" void sub_140c5b120(char* a);
-extern "C" unsigned int sub_140c5ae30(char* a);
+extern "C" void hkDataArray_dtor(char* a);  // 140c5b120
+extern "C" unsigned int hkDataObject_isNull(char* a);  // 140c5ae30
 extern "C" unsigned int hkXmlTagfileWriter_IsArrayItemComplex(unsigned int* a1);  // 140c6fc70
 extern "C" void hkDataObject_Value_asInt(char* a);  // 140c5abd0
 extern "C" void hkDataObject_Value_asReal(char* a);  // 140c5abf0
@@ -21,7 +21,7 @@ extern "C" int sub_140c6fe10(long long* object /* src: GUESS (low) */) {
     if (hkDataObject_Value_getType(object) & 0x10) {
         char* v3 = hkDataObject_Value_asArray((char*)object, (char*)&v13);
         int isNonEmptyArray = ((unsigned (*)(char*))hkDataArray_getSize)(v3);
-        sub_140c5b120((char*)&v13);
+        hkDataArray_dtor((char*)&v13);
         return isNonEmptyArray;
     } else if (hkDataObject_Value_getType(object) & 0x20) {
         hkDataObject_Value_asArray((char*)object, (char*)&v13);
@@ -39,7 +39,7 @@ extern "C" int sub_140c6fe10(long long* object /* src: GUESS (low) */) {
                     break;
             }
         }
-        sub_140c5b120((char*)&v13);
+        hkDataArray_dtor((char*)&v13);
         return isComplex;
     } else {
         int result;
@@ -61,7 +61,7 @@ extern "C" int sub_140c6fe10(long long* object /* src: GUESS (low) */) {
         case 8u:
         case 9u: {
             char* objectHandle = hkDataObject_Value_asObject((char**)object, (char*)&v13);
-            int isNonNull = (sub_140c5ae30(objectHandle) == 0);
+            int isNonNull = (hkDataObject_isNull(objectHandle) == 0);
             hkRefPtr_Release((char*)&v13);
             result = isNonNull;
             break;

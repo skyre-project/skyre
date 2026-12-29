@@ -26,11 +26,11 @@ static_assert(sizeof(Struct_14066d520_owner) == 0xC0, "Struct_14066d520_owner la
 }
 // Opaque_14066d520_holder: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14066d520_holder;
-extern "C" int sub_14024a2a0(void* key, char notify);
+extern "C" int MiscStatManager_Increment(void* key, char notify);  // 14024a2a0
 struct BSStringPool__Entry;
-extern "C" void* BSFixedString_ctor_b1040(void* dst, void* src);
-extern "C" void BSFixedString_Release(void* str);
-extern "C" void BSTEventSource_Event_SendEvent_4aa30(void* self, void* arg);
+extern "C" void* BSFixedString_ctor_b1040(void* dst, void* src);  // 140eb1040
+extern "C" void BSFixedString_Release(void* str);  // 140eb1100
+extern "C" void BSTEventSource_Event_SendEvent_4aa30(void* self, void* arg);  // 14024aa30
 extern "C" long long DAT_1431df300;
 extern "C" long long DAT_1431a5058;
 namespace {
@@ -52,7 +52,7 @@ BSEventNotifyControl SkillIncreaseToMiscStatHandler::ProcessEvent(SkillIncrease_
     SKD_FN(14066d520);
     Struct_14066d520_owner* owner = (Struct_14066d520_owner*)args->player;  // src: GUESS (medium) (first qword of args, compared to a global)
     if (owner && (long long)owner == TESObjectREFR_pPlayerRefr) {
-        sub_14024a2a0(&TESTrackedEvents_strSkillIncreases, 0);
+        MiscStatManager_Increment(&TESTrackedEvents_strSkillIncreases, 0);
         Tmp8 tmpKey;  // src: GUESS (low) (temp copy of the key)
         BSFixedString_ctor_b1040(&tmpKey, &TESTrackedEvents_strSkillIncreases);  // copy key into temp
         ActorValueOwner* vcallObj = (ActorValueOwner*)&owner->unkB8;  // src: GUESS (medium) (object at +0xB8 of owner)

@@ -64,7 +64,7 @@ extern "C" void* InputEvent_QUserEvent_7eed0(void);  // 14017eed0
 extern "C" void* BSScript_GetNoneVariable(void);  // 1409f1e30
 extern "C" long long BSScript_TypeTraits_Actor_ExtractFromVariable(unsigned* self);  // 140a0d920
 struct Struct_14149c7d0;
-extern "C" void* sub_141490600(Variant* v);
+extern "C" void* BSScript_Variable_AsStringReference(Variant* v);  // 141490600
 extern "C" void BSScript_Variable_Cleanup(Variant* variant);  // 141491a00
 extern "C" void BSScript_Variable_Assign(unsigned long long* dst, unsigned long long* src);  // 141491b00
 extern "C" long long BSScript_Stack_GetStackFrameVariable(char* self, void* a, void* b, unsigned idx);  // 14149e860
@@ -237,7 +237,7 @@ long long NativeFunction2::Invoke(void* ctx /* src: GUESS (low) */, long long ha
     char* strArg;  // src: GUESS (medium)
     if (args->size != 0) {
         Variant* r = (Variant*)BSScript_Stack_GetStackFrameVariable((char*)args->parent, args, nullptr, idx);  // src: GUESS (low) [retyped r -> Variant: GUESS (confidence: low), read off the code]
-        strArg = (char*)sub_141490600(r);
+        strArg = (char*)BSScript_Variable_AsStringReference(r);
     } else {
         strArg = (char*)InputEvent_QUserEvent_7eed0();
     }
@@ -387,7 +387,7 @@ char NativeFunction2::MarshallAndDispatch_StaticFunctionTag(void* arg2 /* src: G
     void* valueObj;  // src: GUESS (medium)
     if (stackFrame->size) {
         Variant* varRet = (Variant*)BSScript_Stack_GetStackFrameVariable((char*)stackFrame->parent, stackFrame, nullptr, kind);  // src: GUESS (medium) [retyped varRet -> Variant: GUESS (confidence: low), read off the code]
-        valueObj = sub_141490600(varRet);
+        valueObj = BSScript_Variable_AsStringReference(varRet);
     } else {
         valueObj = InputEvent_QUserEvent_7eed0();
     }
@@ -576,7 +576,7 @@ unsigned int NativeFunction2::MarshallAndDispatch_TESObjectREFR_StringFloat(int*
     void* resolved;  // src: GUESS (low)
     if (((Struct_140a59b80_argRef*)argRef)->unk38) {
         long long handle = BSScript_Stack_GetStackFrameVariable((char*)*argRef, argRef, nullptr, idx);  // src: GUESS (low)
-        resolved = sub_141490600((Variant*)handle);
+        resolved = BSScript_Variable_AsStringReference((Variant*)handle);
     } else {
         resolved = InputEvent_QUserEvent_7eed0();
     }

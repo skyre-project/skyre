@@ -29,13 +29,13 @@ struct Struct_140494e30_handle {
 static_assert(sizeof(Struct_140494e30_handle) == 0x28, "Struct_140494e30_handle layout");
 }
 // Copies a ref-counted pointer into handle; callee sub_140448940 is PackageLocation::CreateLocationRecord.
-extern "C" BGSAIWorldLocationRefRadius* sub_140448940(void* ref, float f);
+extern "C" BGSAIWorldLocationRefRadius* BGSAIWorldLocationRefRadius_Allocate(void* ref, float f);  // 140448940
 
 extern "C" long long sub_140494e30(BGSProcedureWanderExecState* handle /* src: GUESS (medium) */, TESObjectREFR* obj /* src: GUESS (medium) */, bool flag /* src: GUESS (low) */, float scale /* src: GUESS (low) */) {
     TESObjectREFR* ptr = obj;  // src: GUESS (high)
     if (obj)
         _InterlockedIncrement((volatile long*)&obj->_refCount);
-    handle->location = (IAIWorldLocation*)sub_140448940(&ptr, scale);
+    handle->location = (IAIWorldLocation*)BGSAIWorldLocationRefRadius_Allocate(&ptr, scale);
     long long ret = (long long)ptr;  // src: GUESS (medium)
     if (ptr) {
         BSHandleRefObject* vtblHolder = &static_cast<BSHandleRefObject&>(*ptr);  // src: GUESS (medium)

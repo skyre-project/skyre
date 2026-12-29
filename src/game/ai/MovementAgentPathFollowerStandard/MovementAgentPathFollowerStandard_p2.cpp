@@ -223,7 +223,7 @@ extern "C" void BSReadWriteLock_UnlockForWrite(char* lock);  // 140ce3520
 extern "C" long long BSPathingSolution_FindClosestPointOnPath(void* a1, void* a2, float a3, void* a4, void* a5);  // 1411d9020
 extern "C" void* BSPathingSolution_FindClosestPointOnPathXY(void* a1, void* a2, float a3, void* a4, void* a5);  // 1411d9050
 extern "C" void* PathFollowerStateUpdateData_ctor(void* a1, void* a2, void* a3, void* a4, void* a5, void* a6, float a7, float a8);  // 1412455b0
-extern "C" bool sub_1411d69f0(long long* a1);
+extern "C" bool IMovementState_CanStrafe(long long* a1);  // 1411d69f0
 extern "C" bool MovementAgentPathFollowerStandard_ShouldRotateAtGoal(MovementAgentPathFollowerStandard* a1);  // 1411d16a0
 extern "C" unsigned long long sub_141245e50(char* a, char* b, float c, float d, float e, char* f);
 extern "C" unsigned long long PathFollower_SetTargetLocation(char* a, char* b, char* c, float d, unsigned long long e);  // 141246b70
@@ -249,7 +249,7 @@ extern "C" bool MovementAgentPathFollowerStandard_PickPathStartIdle(MovementAgen
 extern "C" long long MovementAgentPathFollowerStandard_StartPlayStartIdleState(MovementAgentPathFollowerStandard* a1, long long a2);  // 1411d0380
 extern "C" unsigned long long MovementAgentPathFollowerStandard_StartMovingTowardsHalfwayPoint(MovementAgentPathFollowerStandard* a1, char* a2);  // 1411d0080
 extern "C" void sub_1411d1c80(MovementAgentPathFollowerStandard* a1, void* a2, unsigned int a3);
-extern "C" long long sub_1411d1e20(MovementAgentPathFollowerStandard* a1, char* a2, unsigned int a3);
+extern "C" long long MovementAgentPathFollowerStandard_PlayActionAtNode(MovementAgentPathFollowerStandard* a1, char* a2, unsigned int a3);  // 1411d1e20
 extern "C" long long MovementAgentPathFollowerStandard_SetNextActionParameter(MovementAgentPathFollowerStandard* a1);  // 1411d2230
 extern "C" void MovementAgentPathFollowerStandard_FlushStoredIdle(MovementAgentPathFollowerStandard* self);  // 1411d2350
 extern "C" long long MovementAgentPathFollowerStandard_StartPlayingEndIdle(MovementAgentPathFollowerStandard* a1, char* a2);  // 1411cfef0
@@ -462,7 +462,7 @@ void MovementAgentPathFollowerStandard::UpdateSmallDelta(float* a2, float* a3) {
             if (!((unsigned char (*)(char*, char*))(*(const ICheckEndReachedFunctor_vtbl**)o)->IsEndReached)(o, req)) {
                 float v64 = 0.0f;  // src: GUESS (low) out value
                 float k = ((Struct_1411cd150_DAT_1420d3e40*)Setting_fShortPathRadiusMult_Pathfinding)->unk08;  // src: GUESS (medium) setting scale
-                if (sub_1411d69f0(*(long long**)&((Struct_1411cd150_a1_b*)a1)[-1].unk00) &&
+                if (IMovementState_CanStrafe(*(long long**)&((Struct_1411cd150_a1_b*)a1)[-1].unk00) &&
                     ((IMovementQueryPathFollowing*)&*(char**)&a1->movementState)->GetDistanceToStoppingPoint(&v64) &&
                     v64 < ((Struct_MovementAgentPathFollowerStandard_registerInterface*)(*(long long*)&a1->registerInterface))->unkC0 * k) {
                     char* v31;  // src: GUESS (low) chosen sub-controller
@@ -596,7 +596,7 @@ void MovementAgentPathFollowerStandard::UpdateSmallDelta(float* a2, float* a3) {
         case 8:
             goto label69;
         case 0xa: {
-            sub_1411d1e20(agent, req, ((MovementPathRecord*)agent->path)->pathNodes.size - 1);
+            MovementAgentPathFollowerStandard_PlayActionAtNode(agent, req, ((MovementPathRecord*)agent->path)->pathNodes.size - 1);
             Struct_1411cd150_p* p = (Struct_1411cd150_p*)*pathPtrAddr;  // src: GUESS (medium) current path
             if (p->unkA8) {
                 PathFollower_SetTargetLocation((char*)&a1->unk88, req, (char*)&(*(unsigned int*)&a1->goalReachedFunctor), zero, (unsigned long long)&a1->parameterReachedFunctorParameter);
@@ -617,7 +617,7 @@ void MovementAgentPathFollowerStandard::UpdateSmallDelta(float* a2, float* a3) {
             if (p) {
                 unsigned int idx = (((Struct_1411cd150_a1_2*)a1)->unk144);  // src: GUESS (medium) segment index
                 if (idx < (unsigned int)(p->unkA0 - 1)) {
-                    sub_1411d1e20(agent, req, idx);
+                    MovementAgentPathFollowerStandard_PlayActionAtNode(agent, req, idx);
                     MovementAgentPathFollowerStandard_SetNextActionParameter(agent);
                     goto label50;
                 }

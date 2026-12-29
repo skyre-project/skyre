@@ -26,13 +26,13 @@ struct Struct_140901a30_args {
 static_assert(sizeof(Struct_140901a30_args) == 0x30, "Struct_140901a30_args layout");
 }
 struct Provider;
-extern "C" void* GFxValue_ctor_75550(void* self);
-extern "C" unsigned GFxValue_Release(char* a1);
-extern "C" bool Inventory3DManager_ToggleItemZoom(void* self);
-extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, void* t, void* p);
-extern "C" void FxValue_AssignAndInvokeCall(void* ctx, void* val, Provider* prov, void* unused);
-extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));
-extern "C" void __cdecl EHVectorConstructorIterator(void* ptr, unsigned long long size, unsigned long long count, void(__cdecl* ctor)(void*), void(__cdecl* dtor)(void*));
+extern "C" void* GFxValue_ctor_75550(void* self);  // 140575550
+extern "C" unsigned GFxValue_Release(char* a1);  // 140575960
+extern "C" bool Inventory3DManager_ToggleItemZoom(void* self);  // 14093e2a0
+extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, void* t, void* p);  // 140cf6890
+extern "C" void FxValue_AssignAndInvokeCall(void* ctx, void* val, Provider* prov, void* unused);  // 14117a9d0
+extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));  // 1415a7e5c
+extern "C" void __cdecl EHVectorConstructorIterator(void* ptr, unsigned long long size, unsigned long long count, void(__cdecl* ctor)(void*), void(__cdecl* dtor)(void*));  // 1415a7fc4
 extern "C" void* vtbl_14196f560[];
 namespace {
 
@@ -106,9 +106,9 @@ struct Struct_140901c20_ctx {
 };
 static_assert(sizeof(Struct_140901c20_ctx) == 0xA5, "Struct_140901c20_ctx layout");
 }
-extern "C" bool sub_140cf97b0(void* self);
-extern "C" long long ControlMap_PopInputContext(void* self, int id);
-extern "C" long long ControlMap_PushInputContext(void* self, int id);
+extern "C" bool BSInputManager_QUsingGamepad(void* self);  // 140cf97b0
+extern "C" long long ControlMap_PopInputContext(void* self, int id);  // 140cef980
+extern "C" long long ControlMap_PushInputContext(void* self, int id);  // 140cef8a0
 extern "C" ControlMap* DAT_1431a5690;
 extern "C" void* DAT_143204b30;
 
@@ -150,13 +150,13 @@ long long BarterMenu::QuantitySliderOpen() {
     if (*(((GFxValue*)self->_args)[0].Value)) {
         callResult = ControlMap_PopInputContext(ControlMap_pInstance, 3);  // src: GUESS (low)
         if (ctx->unkA4) {
-            callResult = sub_140cf97b0(g_Main_ctor_ptr);  // src: GUESS (low)
+            callResult = BSInputManager_QUsingGamepad(g_Main_ctor_ptr);  // src: GUESS (low)
             if (!(char)callResult)
                 return ControlMap_PushInputContext(ControlMap_pInstance, 9);
         }
         return callResult;  // src: GUESS (low)
     } else {
-        if (ctx->unkA4 && !sub_140cf97b0(g_Main_ctor_ptr))
+        if (ctx->unkA4 && !BSInputManager_QUsingGamepad(g_Main_ctor_ptr))
             ControlMap_pInstance->PopInputContext(9);
         return ControlMap_PushInputContext(ControlMap_pInstance, 3);
     }

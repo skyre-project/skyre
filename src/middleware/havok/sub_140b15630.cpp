@@ -7,7 +7,7 @@
 
 using namespace hksimd;
 
-extern "C" const __m128* sub_140acaea0(void* context);  // the up direction of the character's world  // src: GUESS (medium)
+extern "C" const __m128* hkbContext_getWorldUpWS(void* context);  // 140acaea0: the up direction of the character's world  // src: GUESS (medium)
 extern "C" const __m128* sub_140b9dd80(void* characterProxy);  // the proxy's position  // src: GUESS (medium)
 
 extern "C" void sub_140b15630(hkbProxyModifier* self /* src: GUESS (high) */, void* context /* src: GUESS (high) */, __m128* translation /* src: GUESS (high) */) {
@@ -20,7 +20,7 @@ extern "C" void sub_140b15630(hkbProxyModifier* self /* src: GUESS (high) */, vo
         displacement = self->maxVerticalDisplacement < displacement ? self->maxVerticalDisplacement : displacement;
     self->verticalDisplacement = displacement;
 
-    const __m128 up = *sub_140acaea0(context);
+    const __m128 up = *hkbContext_getWorldUpWS(context);
     const __m128 proxyPosition = *sub_140b9dd80(self->characterProxy);
     const float current = Dot3(up, *translation);
     const __m128 target = _mm_add_ps(_mm_add_ps(_mm_mul_ps(_mm_set1_ps(self->verticalDisplacement), up), proxyPosition), Vec(self->horizontalDisplacement));

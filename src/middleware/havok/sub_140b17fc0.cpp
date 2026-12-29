@@ -96,7 +96,7 @@ extern "C" __int64 hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* a2
 extern "C" unsigned long long hkString_strLen(const char* s);  // 140aa5a90
 extern "C" void hkVector4_setTransformedInversePos(__m128* out, const __m128* M, const __m128* v);  // 140aa7200
 extern "C" unsigned long long hkbRagdollDriver_getRagdoll(char* a);  // 140ac6cb0
-extern "C" char* sub_140acae70(void* a1);
+extern "C" char* hkbContext_getWorld(void* a1);  // 140acae70
 extern "C" void hkbSenseHandleModifier_filterCandidates(void* a1, void* a2, unsigned a3, void* a4);  // 140b18c60
 extern "C" void hkbClosestLocalFrameCollector_ctor(void* a1, const char* a2);  // 140b279a0
 extern "C" void sub_140b27b50(void* a1, void* a2);
@@ -146,7 +146,7 @@ extern "C" void sub_140b17fc0(hkbSenseHandleModifier* a1, const __m128* a2, floa
     case 0: {
         void* obj = *a5;
         Struct_140b17fc0_vtbl* vtbl = (Struct_140b17fc0_vtbl*)*(void**)obj;
-        char* ctx = sub_140acae70(a5);
+        char* ctx = hkbContext_getWorld(a5);
         (*(void(__fastcall**)(void*, const __m128*, float, char*, ArrayBuf*, unsigned int, bool, bool))vtbl->unk18)(
             obj, a2, a4, ctx, &arr, a1->collisionFilterInfo, false, false);
         list = arr.data;
@@ -156,7 +156,7 @@ extern "C" void sub_140b17fc0(hkbSenseHandleModifier* a1, const __m128* a2, floa
     case 1: {
         void* obj = *a5;
         Struct_140b17fc0_vtbl* vtbl = (Struct_140b17fc0_vtbl*)*(void**)obj;
-        char* ctx = sub_140acae70(a5);
+        char* ctx = hkbContext_getWorld(a5);
         (*(void(__fastcall**)(void*, const __m128*, float, char*, ArrayBuf*, unsigned int, bool, bool))vtbl->unk18)(
             obj, a2, a4, ctx, &arr, a1->collisionFilterInfo, true, false);
         list = arr.data;
@@ -166,7 +166,7 @@ extern "C" void sub_140b17fc0(hkbSenseHandleModifier* a1, const __m128* a2, floa
     case 2: {
         void* obj = *a5;
         Struct_140b17fc0_vtbl* vtbl = (Struct_140b17fc0_vtbl*)*(void**)obj;
-        char* ctx = sub_140acae70(a5);
+        char* ctx = hkbContext_getWorld(a5);
         (*(void(__fastcall**)(void*, const __m128*, float, char*, ArrayBuf*, unsigned int, bool, bool))vtbl->unk18)(
             obj, a2, a4, ctx, &arr, a1->collisionFilterInfo, true, true);
         list = arr.data;
@@ -180,9 +180,9 @@ extern "C" void sub_140b17fc0(hkbSenseHandleModifier* a1, const __m128* a2, floa
         Struct_140b17fc0_res* res = (Struct_140b17fc0_res*)hkbRagdollDriver_getRagdoll(p);
         if (!res)
             break;
-        if (*(void**)&((hkpWorld*)(sub_140acae70(a5)))->collisionFilter != nullptr &&
-            ((Struct_140b17fc0_xD0*)(((Struct_140b17fc0_a5*)(sub_140acae70(a5)))->unkD0))->unk38 == 2) {
-            Struct_140b17fc0_ctx* ctx = (Struct_140b17fc0_ctx*)sub_140acae70(a5);
+        if (*(void**)&((hkpWorld*)(hkbContext_getWorld(a5)))->collisionFilter != nullptr &&
+            ((Struct_140b17fc0_xD0*)(((Struct_140b17fc0_a5*)(hkbContext_getWorld(a5)))->unkD0))->unk38 == 2) {
+            Struct_140b17fc0_ctx* ctx = (Struct_140b17fc0_ctx*)hkbContext_getWorld(a5);
             hkbSenseHandleModifier_filterCandidates(ctx->unkD0, res, a1->collisionFilterInfo, &arr);
             list = arr.data;
             count = arr.size;
@@ -205,9 +205,9 @@ extern "C" void sub_140b17fc0(hkbSenseHandleModifier* a1, const __m128* a2, floa
         Struct_140b17fc0_res* res = (Struct_140b17fc0_res*)hkbRagdollDriver_getRagdoll(p3);
         if (!res)
             break;
-        if (*(void**)&((hkpWorld*)(sub_140acae70(a5)))->collisionFilter != nullptr &&
-            ((Struct_140b17fc0_xD0*)(((Struct_140b17fc0_a5*)(sub_140acae70(a5)))->unkD0))->unk38 == 2) {
-            Struct_140b17fc0_ctx* ctx = (Struct_140b17fc0_ctx*)sub_140acae70(a5);
+        if (*(void**)&((hkpWorld*)(hkbContext_getWorld(a5)))->collisionFilter != nullptr &&
+            ((Struct_140b17fc0_xD0*)(((Struct_140b17fc0_a5*)(hkbContext_getWorld(a5)))->unkD0))->unk38 == 2) {
+            Struct_140b17fc0_ctx* ctx = (Struct_140b17fc0_ctx*)hkbContext_getWorld(a5);
             hkbSenseHandleModifier_filterCandidates(ctx->unkD0, res, a1->collisionFilterInfo, &arr);
             list = arr.data;
             count = arr.size;
@@ -287,7 +287,7 @@ extern "C" void sub_140b17fc0(hkbSenseHandleModifier* a1, const __m128* a2, floa
     }
 
     if (a1->handle.rigidBody != nullptr) {
-        char* ctx1 = sub_140acae70(a5);
+        char* ctx1 = hkbContext_getWorld(a5);
         hkpWorld_lock((__int64)ctx1);
         hkpRigidBody* chosen = a1->handle.rigidBody;
         int idx2 = 0;
@@ -307,7 +307,7 @@ extern "C" void sub_140b17fc0(hkbSenseHandleModifier* a1, const __m128* a2, floa
             foundVal = props[idx2].val;
         }
     not_found:
-        char* ctx2 = sub_140acae70(a5);
+        char* ctx2 = hkbContext_getWorld(a5);
         hkpWorld_unlock(ctx2);
         *(void**)&a1->handle.character = foundVal;
     }

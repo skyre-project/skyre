@@ -153,7 +153,7 @@ extern "C" void GFxCharacter_SetPerspectiveFOV(void* a1, float a2);  // 140d383a
 extern "C" double GMatrix2D_GetRotation(const void* a1);  // 140d038e0
 extern "C" double GMatrix2D_GetXScale(const void* a1);  // 140d03910
 extern "C" double GMatrix2D_GetYScale(const void* a1);  // 140d03940
-extern "C" double sub_140d0b210();
+extern "C" double GASNumberUtil_NaN();  // 140d0b210
 extern "C" void GFxASCharacter_MatrixScaleAndRotate2x2(float* a1, float a2, float a3, float a4);  // 140d33270
 extern "C" bool GMatrix2D_IsValid(const void* a1);  // 140d03970
 
@@ -424,7 +424,7 @@ extern "C" bool sub_140cf7330(void** self, void* pdata, Struct_140cf7330_a3* inf
             double currentScaleX = geometryData->unk08 / kDouble_100;
             double currentScaleY = geometryData->unk10 / kDouble_100;
 
-            double newRotation = ((*(uint8_t*)&info->unkE0 & 4) != 0) ? info->unk10 : sub_140d0b210();
+            double newRotation = ((*(uint8_t*)&info->unkE0 & 4) != 0) ? info->unk10 : GASNumberUtil_NaN();
             if (!is_nan_bits(newRotation)) {
                 double wrappedRotation = fmod(newRotation, DAT_141a23800);
                 double unk18 = wrappedRotation;
@@ -437,7 +437,7 @@ extern "C" bool sub_140cf7330(void** self, void* pdata, Struct_140cf7330_a3* inf
                 v50_rad = unk18 * DAT_141a237f8 / DAT_141987510;
             }
 
-            double newScaleX = ((*(uint8_t*)&info->unkE0 & 8) != 0) ? (info->unk18 / kDouble_100) : sub_140d0b210();
+            double newScaleX = ((*(uint8_t*)&info->unkE0 & 8) != 0) ? (info->unk18 / kDouble_100) : GASNumberUtil_NaN();
             if (!is_nan_bits(newScaleX) && !is_inf_bits(newScaleX) && newScaleX != currentScaleX) {
                 Struct_140cf7330_d8* d8 = (Struct_140cf7330_d8*)character->unkD8;
                 d8->unk08 = *(uint64_t*)&info->unk18;
@@ -449,7 +449,7 @@ extern "C" bool sub_140cf7330(void** self, void* pdata, Struct_140cf7330_a3* inf
                 currentScaleX = newScaleX;
             }
 
-            double newScaleY = ((*(uint8_t*)&info->unkE0 & 0x10) != 0) ? (info->unk20 / kDouble_100) : sub_140d0b210();
+            double newScaleY = ((*(uint8_t*)&info->unkE0 & 0x10) != 0) ? (info->unk20 / kDouble_100) : GASNumberUtil_NaN();
             if (!is_nan_bits(newScaleY) && !is_inf_bits(newScaleY) && newScaleY != currentScaleY) {
                 Struct_140cf7330_d8* d8 = (Struct_140cf7330_d8*)character->unkD8;
                 d8->unk10 = *(uint64_t*)&info->unk20;
@@ -474,7 +474,7 @@ extern "C" bool sub_140cf7330(void** self, void* pdata, Struct_140cf7330_a3* inf
             m65.m[5] = m67_2d.m[5];
         }
 
-        double positionValue = ((*(uint8_t*)&info->unkE0 & 1) != 0) ? unk00 : sub_140d0b210();
+        double positionValue = ((*(uint8_t*)&info->unkE0 & 1) != 0) ? unk00 : GASNumberUtil_NaN();
         if (!is_nan_bits(positionValue)) {
             if (is_inf_bits(positionValue))
                 positionValue = 0.0;
@@ -483,7 +483,7 @@ extern "C" bool sub_140cf7330(void** self, void* pdata, Struct_140cf7330_a3* inf
             m65.m[2] = *(int32_t*)character->unkD8;
         }
 
-        double newY = ((*(uint8_t*)&info->unkE0 & 2) != 0) ? unk08 : sub_140d0b210();
+        double newY = ((*(uint8_t*)&info->unkE0 & 2) != 0) ? unk08 : GASNumberUtil_NaN();
         if (!is_nan_bits(newY)) {
             if (is_inf_bits(newY))
                 newY = 0.0;

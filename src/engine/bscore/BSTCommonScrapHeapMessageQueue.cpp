@@ -51,7 +51,7 @@ static_assert(sizeof(Struct_140662920_node) == 0x80, "Struct_140662920_node layo
 }
 extern "C" char DAT_141914118[];
 extern "C" char DAT_1419140a8[];
-extern "C" void* sub_140660360(BSTCommonScrapHeapMessageQueue*);
+extern "C" void* BSTCommonScrapHeapMessageQueue_BSPackedTask_dtor(BSTCommonScrapHeapMessageQueue*);  // 140660360
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 typedef unsigned long long u64;
 extern "C" unsigned long long* ScrapHeap_Allocate(ScrapHeap* heap, unsigned long long size, unsigned long long align);  // 140cdf660
@@ -81,7 +81,7 @@ void** BSTCommonScrapHeapMessageQueue::Destruct() {
 volatile signed __int32* BSTCommonScrapHeapMessageQueue::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140661ad0);
     volatile signed __int32* obj /* src: GUESS (low) */ = (volatile signed __int32*)this;
-    ::sub_140660360((BSTCommonScrapHeapMessageQueue*)obj);  // src: GUESS (low)
+    ::BSTCommonScrapHeapMessageQueue_BSPackedTask_dtor((BSTCommonScrapHeapMessageQueue*)obj);  // src: GUESS (low)
     if ((flags & 1) != 0)
         operator_delete_sized((void*)obj, 0x28);
     return obj;  // src: GUESS (low)

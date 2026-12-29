@@ -26,13 +26,13 @@ struct Struct_140e16400_arena {
 static_assert(sizeof(Struct_140e16400_arena) == 0x218, "Struct_140e16400_arena layout");
 }
 
-extern "C" unsigned char sub_140d72dd0(char* self);
+extern "C" unsigned char GMsgFormat_NextFormatter(char* self);  // 140d72dd0
 extern "C" char* GLongFormatter_GLongFormatter_Int(void* mem, char* self, unsigned int tag);  // 140d6fd70
 extern "C" void GMsgFormat_AddFormatter(char* self, char* obj, unsigned char flag);  // 140d70d40
 extern "C" GMemoryHeap* DAT_143275ae0;
 
 extern "C" unsigned int sub_140e16400(Struct_140e16400_self* self, uint16_t* v /* name src: FO4_PDB */) {
-    unsigned char res = sub_140d72dd0((char*)self);
+    unsigned char res = GMsgFormat_NextFormatter((char*)self);
     if (res) {
         Struct_140e16400_arena* arena = (Struct_140e16400_arena*)&self->unk1E0;
         do {
@@ -55,7 +55,7 @@ extern "C" unsigned int sub_140e16400(Struct_140e16400_self* self, uint16_t* v /
             }
             char* obj = mem ? GLongFormatter_GLongFormatter_Int(mem, (char*)self, *v) : 0;
             GMsgFormat_AddFormatter((char*)self, obj, 1);
-            res = sub_140d72dd0((char*)self);
+            res = GMsgFormat_NextFormatter((char*)self);
         } while (res);
     }
     ++self->unk09;

@@ -74,7 +74,7 @@ extern "C" char DAT_142079514[];
 extern "C" unsigned int DAT_14331c600;
 extern "C" unsigned char DAT_1420cedf4;
 extern "C" char* DAT_1431e1180;
-extern "C" void sub_14020ade0(char* self) noexcept;
+extern "C" void NiCloningProcess_TableType_NiObject_NiObject_dtor(char* self) noexcept;  // 14020ade0
 extern "C" void BSTArrayBase_ClearAndDeallocate(char* self);  // 14020aea0
 extern "C" unsigned long long BSFaceGenDB_TRI_Demand(const char* path, long long* pout, long long p3);  // 140427dc0
 extern "C" void sub_14042ee60(char* base, char* val, unsigned int param3);
@@ -149,7 +149,7 @@ struct SubA {
         f20 = 0;
     }
     __forceinline ~SubA() noexcept {
-        sub_14020ade0((char*)this);
+        NiCloningProcess_TableType_NiObject_NiObject_dtor((char*)this);
     }
 };
 

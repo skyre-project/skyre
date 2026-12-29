@@ -20,8 +20,8 @@ struct Variant {
     unsigned long long d[2];
 };
 extern "C" void* InputEvent_QUserEvent_7eed0(void);  // 14017eed0
-extern "C" void* sub_141490600(void* v);
-extern "C" unsigned int* sub_141490780(void* p);
+extern "C" void* BSScript_Variable_AsStringReference(void* v);  // 141490600
+extern "C" unsigned int* BSScript_Variable_AsObjectReference(void* p);  // 141490780
 extern "C" void BSScript_Variable_Cleanup(void* v);  // 141491a00
 extern "C" void BSScript_Variable_Assign(void* dst, void* src);  // 141491b00
 extern "C" unsigned int BSScript_Stack_GetPageForFrame(void* a, const void* b);  // 14149e7f0
@@ -68,13 +68,13 @@ bool NativeFunction2::MarshallAndDispatch_140a22200(void* unusedArg /* src: GUES
                 typeTag = 0xB;
         }
         if (typeTag == 1) {
-            BSScript__Object* handle = (BSScript__Object*)*(char**)sub_141490780(varPtr);  // src: GUESS (low)
+            BSScript__Object* handle = (BSScript__Object*)*(char**)BSScript_Variable_AsObjectReference(varPtr);  // src: GUESS (low)
             if (handle) {
                 SkyrimScript__HandlePolicy* vm = (SkyrimScript__HandlePolicy*)BSScript_Object_pHandlePolicy;  // src: GUESS (low)
                 char* vmVtbl = *(char**)vm;  // src: GUESS (low)
                 void* handleObj = handle->GetHandle();  // src: GUESS (low)
                 if (((bool (*)(void*, unsigned int, void*))((const SkyrimScript__HandlePolicy_vtbl*)vmVtbl)->HandleIsType)(vm, 0x3D, handleObj)) {
-                    BSScript__Object* handle2 = (BSScript__Object*)*(char**)sub_141490780(varPtr);  // src: GUESS (low)
+                    BSScript__Object* handle2 = (BSScript__Object*)*(char**)BSScript_Variable_AsObjectReference(varPtr);  // src: GUESS (low)
                     if (handle2) {
                         void* obj2 = handle2->GetHandle();  // src: GUESS (low)
                         SkyrimScript__HandlePolicy* vm2 = (SkyrimScript__HandlePolicy*)BSScript_Object_pHandlePolicy;  // src: GUESS (low)
@@ -92,7 +92,7 @@ bool NativeFunction2::MarshallAndDispatch_140a22200(void* unusedArg /* src: GUES
     void* defaultVal;  // src: GUESS (low)
     if (argCount > 1) {
         Variant* argVar = (Variant*)BSScript_Stack_GetStackFrameVariable((BSScript__Stack*)*frameRef, frameRef, (void*)1, slot);  // src: GUESS (low)
-        defaultVal = sub_141490600(argVar);  // src: GUESS (low)
+        defaultVal = BSScript_Variable_AsStringReference(argVar);  // src: GUESS (low)
     } else {
         defaultVal = InputEvent_QUserEvent_7eed0();  // src: GUESS (low)
     }

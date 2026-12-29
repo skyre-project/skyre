@@ -98,7 +98,7 @@ struct BSTCommonScrapHeapMessageQueue;
 struct FileObj;
 extern "C" void BSTArray_BSFixedString_dtor(void* self);  // 1401c6510
 extern "C" void sub_1405b9bd0(void* a1, void* a2);
-extern "C" void* sub_140660360(BSTCommonScrapHeapMessageQueue* a1);
+extern "C" void* BSTCommonScrapHeapMessageQueue_BSPackedTask_dtor(BSTCommonScrapHeapMessageQueue* a1);  // 140660360
 extern "C" void sub_140660460(void* a1);
 extern "C" void BSTEventSource_RemoveEventSink_64370(void* a1, void* a2);  // 140664370
 extern "C" void TaskQueueInterface_Shutdown();  // 140669850
@@ -165,7 +165,7 @@ struct SubMemberB {
         while (((bool (*)(SubMemberB*, char*))((const BSTCommonScrapHeapMessageQueue_vtbl*)vtbl)->TryPop)(this, buf)) {  // class: GUESS (confidence: medium) (read, not recorded)
         }
         CloseHandle(hSemaphore);
-        sub_140660360((BSTCommonScrapHeapMessageQueue*)this);
+        BSTCommonScrapHeapMessageQueue_BSPackedTask_dtor((BSTCommonScrapHeapMessageQueue*)this);
     }
 };
 
@@ -473,7 +473,7 @@ extern "C" void* Actor_MessageMapKillSDM();  // 1406a7f30
 extern "C" void ProcessLists_dtor(FullObj* self);  // 14077a3d0
 extern "C" char sub_140782fa0(char* a1);
 extern "C" int ProcessLists_DetachTempEffects(char* a1);  // 140785670
-extern "C" void sub_140787b00();
+extern "C" void ProcessListJobs_Clear();  // 140787b00
 extern "C" void DestroyGlobalSingleton();  // 1407c51d0
 extern "C" void sub_1407d7d40(char* a1);
 extern "C" void BGSAnimationSystemUtils_KillSDM();  // 1407d9aa0
@@ -1093,7 +1093,7 @@ extern "C" void TES_UnloadDefaultModels(TES* self);  // 1401a8a30
 extern "C" void TES_UnPreloadForms(TES* self);  // 1401a8ca0
 extern "C" long long TES_CleanupTemporaryParticleCache(TES* a1);  // 1401a9160
 extern "C" unsigned int sub_1401a9770();
-extern "C" void sub_1401b5440(EventSource* self, void* sink);
+extern "C" void BSTEventSource_AddEventSink(EventSource* self, void* sink);  // 1401b5440
 extern "C" void BSTEventSource_RemoveEventSink_b5f10(EventSource* self, void* sink);  // 1401b5f10
 extern "C" long long TESDataHandler_UpdateAutoCalcNPCs(char* a1);  // 1401b7260
 extern "C" undefined8 TESDataHandler_CompileFiles(longlong param_1, char param_2);  // 1401bec90
@@ -1158,7 +1158,7 @@ struct DetectSignOut {
         void*** mgr = (void***)BSWin32SystemUtility_func();
         flag = !BSSystemUtility_CallVirtualSlot8(mgr);
         char* mgr2 = (char*)BSWin32SystemUtility_func();
-        sub_1401b5440((EventSource*)(mgr2 + 8), this);
+        BSTEventSource_AddEventSink((EventSource*)(mgr2 + 8), this);
     }
 
     __forceinline ~DetectSignOut() {
@@ -1424,7 +1424,7 @@ void Main::Shutdown() {
     MiscStatManager_KillSDM();
     sub_1409a0020(0);
     ReleaseSharedSingleton_a0890();
-    sub_140787b00();
+    ProcessListJobs_Clear();
     JobListManager_Kill();
     ShutdownWorkerSlots();
     sub_140782fa0(ProcessLists_pInstance);
@@ -2700,7 +2700,7 @@ void Main::PerformGameReset() {
     sub_14095a8f0(signOut.flag);
     PostUIMessage(&(*(InterfaceStrings**)&g_pInterfaceStrings)->loadWaitSpinner, 0, 2);
     TES_ShowLoadingMenu(0, 0, 0, 1);
-    sub_140787b00();
+    ProcessListJobs_Clear();
     sub_14060ebd0();
 
     if (BGSTerrainManager_pActiveManager) {
@@ -2993,7 +2993,7 @@ void Main::CleanUpWorld(void* param2__p) {
     SKD_FN(14065d070);
     Opaque_14065d070_context* context /* src: GUESS (low) */ = (Opaque_14065d070_context*)this;
     Opaque_14065d070_param2* param2 /* src: GUESS (low) */ = (Opaque_14065d070_param2*)param2__p;
-    ((void (*)(void* a, void* b))sub_140787b00)(context, param2);
+    ((void (*)(void* a, void* b))ProcessListJobs_Clear)(context, param2);
     sub_14060ebd0();
     // Known as BGSTerrainManager::UnloadAll (called with a true flag)
     BGSTerrainManager* terrainManager = (BGSTerrainManager*)(*(void**)&BGSTerrainManager_pActiveManager);  // src: GUESS (medium)

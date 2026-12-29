@@ -199,7 +199,7 @@ static_assert(sizeof(Struct_1401a6980_slot) == 0x8, "Struct_1401a6980_slot layou
 }
 extern "C" TES* DAT_1432303b8;
 extern "C" NiNode* TESObjectCELL_Get3D(TESObjectCELL* obj);  // 1402be360
-extern "C" void sub_1402c72b0(TESObjectCELL* obj, unsigned char flag);
+extern "C" void TESObjectCELL_CullNonMarkerNodeMarkers(TESObjectCELL* obj, unsigned char flag);  // 1402c72b0
 extern "C" void NiAVObject_Update(NiAVObject* obj, void* out);  // 140ee0930
 namespace {
 // Struct_1401a6af0_cellSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -722,7 +722,7 @@ void TES::SetGridCellFlag0(unsigned char flag /* src: GUESS (medium) */) {
                             rec->flags = f;
                         }
                     }
-                    sub_1402c72b0(e, flag);
+                    TESObjectCELL_CullNonMarkerNodeMarkers(e, flag);
                     unsigned char tmp = flag;  // src: GUESS (low)
                     e->SetReferencesFlag((char*)&tmp);
                 }

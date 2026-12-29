@@ -11,7 +11,7 @@ extern "C" char vtbl_141b41758[];
 extern "C" char vtbl_141b41768[];
 extern "C" void NiTArray_SetSize(void* p, unsigned int n);  // 14150b8f0
 extern "C" void ImageSpaceEffect_SetEffectTexture(ImageSpaceEffect* p, unsigned int a, void* q, unsigned int b);  // 141554640
-extern "C" void sub_141554f40(void* p, int n);
+extern "C" void ImageSpaceTexture_SetTextureRenderTarget(void* p, int n);  // 141554f40
 namespace {
 struct AllocFunctor {
     void* vt;
@@ -85,7 +85,7 @@ BSImagespaceShaderLensFlareVisibility* BSImagespaceShaderLensFlareVisibility::BS
         PUSH_NAME((char*)&this->psConstantNames, "ScreenSpaceLightPos[14]");
         PUSH_NAME((char*)&this->psConstantNames, "ScreenSpaceLightPos[15]");
         PUSH_NAME((char*)&this->samplerNames, "DepthSampler");
-        sub_141554f40(&this->depthTexture, 0x28);
+        ImageSpaceTexture_SetTextureRenderTarget(&this->depthTexture, 0x28);
         ImageSpaceEffect_SetEffectTexture((ImageSpaceEffect*)&(*(void**)&static_cast<ImageSpaceEffect&>(*this)), 0, &this->depthTexture, 0);
         this->version = 1;
         // loads shader programs (BSImagespaceShader::LoadShaders)

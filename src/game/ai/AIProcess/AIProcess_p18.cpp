@@ -135,7 +135,7 @@ void AIProcess_AddToProcedureIndexRunning(void* self, void* actor, int n);
 void AIProcess_ProcessAcquire_Low(void* self, void* actor);
 void AIProcess_ProcessFollow_Low(void* self, void* actor);
 void AIProcess_ProcessEscort_Low(void* self, void* actor);
-void sub_1406eddf0(void* self, void* actor);
+void AIProcess_ProcessAlarm_Low(void* self, void* actor);
 void AIProcess_ProcessFlee(void* self, void* actor);
 bool AIProcess_SetTargetForPackage(AIProcess* self, Actor* arg);
 bool PlayerCharacter_IsPlayerFollower(void* unused, void* form);
@@ -404,7 +404,7 @@ void AIProcess::UpdateMiddleLow(Actor* actor) {
             case 6:
             case 0x1a: this->ProcessFollow_Low(actor); break;
             case 7: this->ProcessEscort_Low(actor); break;
-            case 8: ::sub_1406eddf0(this, actor); break;
+            case 8: ::AIProcess_ProcessAlarm_Low(this, actor); break;
             case 9: this->ProcessFlee(actor); break;
             case 0xb: actor->EndInterruptPackage(0); break;
             case 0xc:

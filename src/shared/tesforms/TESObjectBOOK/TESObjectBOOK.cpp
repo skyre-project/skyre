@@ -86,14 +86,14 @@ struct Opaque_14027f870_chunkData;
 struct Opaque_140280290_handler;
 extern "C" char* BGSDestructibleObjectForm_ctor(char* a);  // 1401d26d0
 extern "C" char* BGSKeywordForm_ctor(char* a);  // 1401d85e0
-extern "C" BGSMessageIcon* sub_1401d9150(char* a);
+extern "C" BGSMessageIcon* BGSMessageIcon_ctor(char* a);  // 1401d9150
 extern "C" char* BGSPickupPutdownSounds_ctor(char* a);  // 1401db6b0
 extern "C" void TESForm_InitializeData();  // 1401e35b0
 extern "C" void* TESIcon_ctor(void** p);  // 1401e85b0
 extern "C" void* BGSModelMaterialSwap_ctor(void* self);  // 1401ecce0
 extern "C" char* TESValueForm_ctor(char* a);  // 1401f3480
 extern "C" char* TESWeightForm_ctor(char* a);  // 1401f3700
-extern "C" void* sub_14020d030(void* self);
+extern "C" void* BGSLocalizedString_ctor(void* self);  // 14020d030
 extern "C" void TESDescription_ctor(char* a);  // 1401e1200
 extern "C" char DAT_1417e1430[];
 extern "C" char DAT_141816de0[];
@@ -123,7 +123,7 @@ extern "C" void TESForm_LoadForm(char* a, char* b);  // 1401e6900
 extern "C" unsigned int TESForm_SetInitialized(char* a, char* b);  // 1401e60b0
 extern "C" unsigned long long* MemoryManager_AutoScrapBuffer_ctor(unsigned long long* out, unsigned long long size, unsigned long long align);  // 140cddf40
 extern "C" void MemoryManager_AutoScrapBuffer_dtor(unsigned long long* pp);  // 140cddfd0
-extern "C" void sub_1401e12f0(char* self, TESFile* rec);
+extern "C" void TESDescription_LoadDescriptionData(char* self, TESFile* rec);  // 1401e12f0
 extern "C" void TESForm_LoadData(char* form, TESFile* rec, char* a3, unsigned short a4);  // 1401e37d0
 extern "C" void TESFullName_LoadFullNameChunk(char* self, TESFile* rec);  // 1401e83d0
 extern "C" void TESTexture_LoadTextureChunk(void* self, TESFile* rec);  // 1401f3100
@@ -204,7 +204,7 @@ extern "C" char DAT_1420ad268[];
 extern "C" char DAT_1420aed50[];
 extern "C" char str_14180ed34[];
 struct Obj;
-extern "C" void sub_140280ea0(unsigned char* p, unsigned int bit, bool set);
+extern "C" void OBJ_BOOK_SetFlag(unsigned char* p, unsigned int bit, bool set);  // 140280ea0
 extern "C" void BGSEntryPoint_HandleEntryPoint(int id_, Obj* obj, ...);  // 14038cff0
 extern "C" void sub_140749a20(char* a, char* b, char* c);
 extern "C" void SendHUDMessage_ShowHUDMessage(const char* text, void* ctx, bool dedupe);  // 140991a30
@@ -257,14 +257,14 @@ TESObjectBOOK* TESObjectBOOK::Construct() {
     this->TESBoundObject::Construct();
     Struct_14027f520_subobj* subobj = (Struct_14027f520_subobj*)&static_cast<TESFullName&>(*this);  // src: GUESS (medium) embedded sub-object at +0x30
     subobj->unk00 = TESFullName_vftable;
-    sub_14020d030(&subobj->unk08);
+    BGSLocalizedString_ctor(&subobj->unk08);
     BGSModelMaterialSwap_ctor(&static_cast<TESModelTextureSwap&>(*this));
     TESIcon_ctor((void**)&static_cast<TESIcon&>(*this));
     TESValueForm_ctor((char*)&static_cast<TESValueForm&>(*this));
     TESWeightForm_ctor((char*)&static_cast<TESWeightForm&>(*this));
     TESDescription_ctor((char*)&static_cast<TESDescription&>(*this));
     BGSDestructibleObjectForm_ctor((char*)&static_cast<BGSDestructibleObjectForm&>(*this));
-    ::sub_1401d9150((char*)&static_cast<BGSMessageIcon&>(*this));
+    ::BGSMessageIcon_ctor((char*)&static_cast<BGSMessageIcon&>(*this));
     BGSPickupPutdownSounds_ctor((char*)&static_cast<BGSPickupPutdownSounds&>(*this));
     BGSKeywordForm_ctor((char*)&static_cast<BGSKeywordForm&>(*this));
 
@@ -338,7 +338,7 @@ bool TESObjectBOOK::Load(TESFile* mod /* src: COMMONLIB (vtable slot 0x6 a_mod) 
     do {
         if ((int)sig <= 0x4D414E43) {
             if (sig == 0x4D414E43) {
-                ::sub_1401e12f0((char*)&this->itemCardDescription, mod);
+                ::TESDescription_LoadDescriptionData((char*)&this->itemCardDescription, mod);
             } else if ((int)sig > 0x444E424F) {
                 if (sig == 0x44534F4D || sig == 0x4C444F4D) {
                     goto load_model;
@@ -356,7 +356,7 @@ bool TESObjectBOOK::Load(TESFile* mod /* src: COMMONLIB (vtable slot 0x6 a_mod) 
                     TESForm_LoadData((char*)this, mod, (char*)&this->data_110, 0x10);
                     break;
                 case 0x43534544:
-                    ::sub_1401e12f0(this ? ((char*)&static_cast<TESDescription&>(*this)) : nullptr, mod);
+                    ::TESDescription_LoadDescriptionData(this ? ((char*)&static_cast<TESDescription&>(*this)) : nullptr, mod);
                     break;
                 case 0x44414D56:
                     ((TESForm*)this)->LoadVMData(mod);
@@ -627,7 +627,7 @@ unsigned char TESObjectBOOK::Read(char* playerRef /* src: GUESS (high) */, bool 
             sub_140749a20(g_pPlayer, (char*)(unsigned long long)learnIndex, (char*)(long long)fdelta);
             for (bitIndex = 0; bitIndex < 4; ++bitIndex) {
                 if (((unsigned int)bitIndex & 0xFFFFFFFDu) == 0)
-                    sub_140280ea0((unsigned char*)&this->data_110, bitIndex, false);
+                    OBJ_BOOK_SetFlag((unsigned char*)&this->data_110, bitIndex, false);
             }
             this->AddChange(0x20);
             learned = 1;
@@ -753,7 +753,7 @@ void TESObjectBOOK::SetActorValueToAdvance(int cachedValue /* src: GUESS (low) *
         int i = 0;  // src: GUESS (low) -- loop counter
         do {
             if (i == 2) {
-                ((void (*)(void* p, int a, unsigned int b))sub_140280ea0)(flag, 2, 0);
+                ((void (*)(void* p, int a, unsigned int b))OBJ_BOOK_SetFlag)(flag, 2, 0);
             }
             i++;
         } while (i < 4);
@@ -776,7 +776,7 @@ void TESObjectBOOK::SetTeaches(SpellItem* spell) {
     if (spell) {
         taughtSpell = spell;
         book.flags |= kTeachesSpell;
-        sub_140280ea0(&book.flags, kTeachesSkillBit, false);
+        OBJ_BOOK_SetFlag(&book.flags, kTeachesSkillBit, false);
     } else if (book.flags & kTeachesSpell) {
         taughtSpell = nullptr;
         book.flags &= ~kTeachesSpell;

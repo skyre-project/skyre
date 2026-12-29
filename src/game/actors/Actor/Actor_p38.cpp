@@ -672,7 +672,7 @@ extern "C" float sub_1406e29f0(void* a);
 struct Opaque_1406c6f20_arg2;
 // Opaque_1406c6f20_arg3: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1406c6f20_arg3;
-extern "C" void sub_1407001c0(AIProcess* a1, int a2, float a3);
+extern "C" void AIProcess_SetRegenDelay(AIProcess* a1, int a2, float a3);  // 1407001c0
 namespace {
 // Struct_1406c8690_root3D: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1406c8690_root3D {
@@ -850,7 +850,7 @@ struct Struct_1407dc760_owner {
 static_assert(sizeof(Struct_1407dc760_owner) == 0xA8, "Struct_1407dc760_owner layout");
 }
 extern "C" NiNode* TESObjectREFR_Get3D2(void* ref);  // 1402ebce0
-extern "C" unsigned long long sub_140555f80(void* flag, void* pobj);
+extern "C" unsigned long long RagdollSystemUtils_RemoveRagdollFromWorldFunctor_call(void* flag, void* pobj);  // 140555f80
 extern "C" void sub_1406b7c40(IAnimationGraphManagerHolder* self, void* arg);
 extern "C" void sub_1406b8190(IAnimationGraphManagerHolder* self, void* arg);
 extern "C" unsigned int DAT_14369a278;
@@ -1372,7 +1372,7 @@ void Actor::ResetAIProcessState(void* arg2__p, void* arg3__p, float deltaTime /*
     Opaque_1406c6f20_arg3* arg3 /* src: GUESS (low) */ = (Opaque_1406c6f20_arg3*)arg3__p;
     AIProcess* process = this->currentProcess;  // src: GUESS (medium) -- current AI process
     if (process && deltaTime > 0.0f)
-        sub_1407001c0(process, 0x18, 0.0f);
+        AIProcess_SetRegenDelay(process, 0x18, 0.0f);
 }
 
 // sub_1406c8690  name: Actor::AdjustArrowsInQuiver  // src: FO4_PDB (Actor::AdjustArrowsInQuiver, Diaphora partial match (Local affinity, ratio 0.509) below 0.7, agrees with candidate rank 1+Haiku, and the LE name triangle closes (SE -> LE -> FO4 by Bethesda name))
@@ -1590,7 +1590,7 @@ unsigned long long Actor::UpdateRagdollConstraints() {
                     LockHold hold((char*)&owner->unkA0);  // src: GUESS (medium) scoped lock guard
                     int walkResult = 1;  // src: GUESS (medium) result of last step
                     char* entry = 0;  // src: GUESS (medium) current list entry
-                    for (unsigned int idx = 0; idx < owner->unk50; walkResult = sub_140555f80(&walkFlag, entry + 8 * (unsigned long long)idx++)) {  // src: GUESS (medium) loop index
+                    for (unsigned int idx = 0; idx < owner->unk50; walkResult = RagdollSystemUtils_RemoveRagdollFromWorldFunctor_call(&walkFlag, entry + 8 * (unsigned long long)idx++)) {  // src: GUESS (medium) loop index
                         if (walkResult != 1)
                             break;
                         entry = (char*)&owner->unk48;

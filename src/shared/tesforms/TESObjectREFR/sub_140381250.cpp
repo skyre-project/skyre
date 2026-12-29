@@ -76,7 +76,7 @@ extern "C" char* ItemChange_GetDisplayFullName(void** param_1);  // 140229670
 extern "C" float TESObjectREFR_GetDistanceFromPoint(void* a1, void* a2);  // 1402f40a0
 extern "C" bool Script_ParseParameters(char* params, char* data, unsigned* off, TESObjectREFR* a4, long long a5, Script* script, long long ctx, ...);  // 140344ca0
 extern "C" const char* Actor_GetRaceFullName(char* a1);  // 140676760
-extern "C" int sub_14068be50(char* p1);
+extern "C" int TESObjectREFR_GetGoldAmount(char* p1);  // 14068be50
 extern "C" float ConsoleLog_PrintLine(ConsoleLog* a, void* b, ...);  // 14090f1b0
 extern "C" unsigned char BSTimer_SetGlobalTimeMultiplier(char* self, float scale, bool force);  // 140ce3970
 extern "C" BSWin32AwardsSystemUtility* sub_14159a840(void);
@@ -232,7 +232,7 @@ extern "C" char sub_140381250(SCRIPT_PARAMETER* params, SCRIPT_FUNCTION__ScriptD
 
         int count = pl->GetInventoryItemCount(0, 1);
         ConsoleLog* log2 = (ConsoleLog*)g_pConsoleLog;
-        int gold = sub_14068be50((char*)g_pPlayer);
+        int gold = TESObjectREFR_GetGoldAmount((char*)g_pPlayer);
         ConsoleLog_PrintLine(log2, "%d items and %d gold in inventory, wearing:", count, gold);
 
         for (int i = 0; i < count; ++i) {

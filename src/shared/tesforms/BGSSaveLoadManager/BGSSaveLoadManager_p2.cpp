@@ -133,7 +133,7 @@ extern "C" char DAT_14190ac28[];
 extern "C" char DAT_1417f3e70[];
 extern "C" void BSThread_Close(void* self);  // 140ce4190
 extern "C" void sub_140967680(void* self);
-extern "C" void sub_1406309a0(void* a, void* b);
+extern "C" void BSTEventSource_UnregisterSink_309a0(void* a, void* b);  // 1406309a0
 extern "C" void BGSSaveLoadManager_DestroyMembers(void* self);  // 140614570
 extern "C" void sub_14062bb20(void* self);
 extern "C" void BSTScatterTable_BSFixedString_BSFixedString_dtor(void* self);  // 14062c000
@@ -226,7 +226,7 @@ struct ReleaseGuard {
 };
 }
 struct Opaque_1406232f0_unusedArg;
-extern "C" bool BSSaveDataSystemUtility_GetCanSave(void*** a);
+extern "C" bool BSSaveDataSystemUtility_GetCanSave(void*** a);  // 14159ab20
 namespace {
 // Struct_140624650_bucket: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140624650_bucket {
@@ -251,7 +251,7 @@ static_assert(sizeof(Struct_140624650_self) == 0xA0, "Struct_140624650_self layo
 }
 // 140632c40
 struct BSStringPool__Entry;
-extern "C" unsigned long long BSCRC32_CRC_8Bytes(void* out, unsigned long long key);
+extern "C" unsigned long long BSCRC32_CRC_8Bytes(void* out, unsigned long long key);  // 140ce25f0
 extern "C" __declspec(dllimport) int* __cdecl _errno(void);
 extern "C" __declspec(dllimport) void __cdecl _invalid_parameter_noinfo(void);
 struct MemoryManager;
@@ -275,8 +275,8 @@ struct Struct_140624ec0_mgr {
 };
 static_assert(sizeof(Struct_140624ec0_mgr) == 0x268, "Struct_140624ec0_mgr layout");
 }
-extern "C" void MemoryManager_CleanCompactingStore(MemoryManager* self, unsigned char a);
-extern "C" void BSSaveDataRequest_SetField8(void* a, unsigned int b);
+extern "C" void MemoryManager_CleanCompactingStore(MemoryManager* self, unsigned char a);  // 140cdd6d0
+extern "C" void BSSaveDataRequest_SetField8(void* a, unsigned int b);  // 14159b420
 extern "C" void sub_14159b440(void* a, char b);
 extern "C" char DAT_141b58020[];
 extern "C" int DAT_14369ac98;
@@ -350,17 +350,17 @@ extern "C" char* DAT_14322fff0;
 extern "C" unsigned int DAT_143230000;
 extern "C" Main* DAT_143230530;
 extern "C" void sub_14057ebe0(void* a1);
-extern "C" char BSTArray_BSFixedString_assign(BSTArr* a1, BSTArr* a2);
+extern "C" char BSTArray_BSFixedString_assign(BSTArr* a1, BSTArr* a2);  // 140581c10
 extern "C" unsigned sub_140608820(void* a1, char* a2);
 extern "C" char sub_140614900(BGSSaveLoadFileEntry* a1);
-extern "C" void UISaveLoadManager_LoadEntry_Thunk(__int64 aw1, __int64 aw2);
-extern "C" void BGSSaveLoadManager_LoadMostRecentSaveGame_On_PSaveLoadManager();
+extern "C" void UISaveLoadManager_LoadEntry_Thunk(__int64 aw1, __int64 aw2);  // 140990c10
+extern "C" void BGSSaveLoadManager_LoadMostRecentSaveGame_On_PSaveLoadManager();  // 140990c20
 extern "C" unsigned char sub_140a69280(char* a1, char* a2, unsigned char a3);
 extern "C" unsigned char sub_140a69f30(char* a1, char* a2);
-extern "C" char* BSTArrayBase_ctor(char* a);
-extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);
-extern "C" char* BSTArrayHeapAllocator_ctor(char* a);
-extern "C" void** BSFixedString_ctor_b1040(void** dst, void* const* src);
+extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
+extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
+extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
+extern "C" void** BSFixedString_ctor_b1040(void** dst, void* const* src);  // 140eb1040
 // 140eb1100
 namespace {
 struct EHGuard {
@@ -382,7 +382,7 @@ void** BGSSaveLoadManager::Destruct() {
     BSWin32SystemUtility* sysUtil = BSWin32SystemUtility_func();  // src: GUESS (medium)
     BSTEventSource_RemoveEventSink_b5f10((EventSource*)&sysUtil->sinks, &((Struct_1406220c0_this*)this)->unk10);
     BSWin32SaveDataSystemUtility* saveUtil = BSWin32SaveDataSystemUtility::GetSingleton();  // src: GUESS (medium)
-    sub_1406309a0(&saveUtil->sinks, this);
+    BSTEventSource_UnregisterSink_309a0(&saveUtil->sinks, this);
     this->ClearSaveEntries((clib::BSTArray<void>*)&this->saveGameList);
     char* obj2b8 = (char*)this->pendingLoadEntry;  // src: GUESS (low)
     if (obj2b8) {

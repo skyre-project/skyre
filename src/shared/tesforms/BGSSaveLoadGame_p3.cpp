@@ -54,10 +54,10 @@ struct Struct_14061a590_self {
 };
 static_assert(sizeof(Struct_14061a590_self) == 0xC8, "Struct_14061a590_self layout");
 }
-extern "C" bool sub_14018ff80(void* handle, void* out);
+extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_8ff80(void* handle, void* out);  // 14018ff80
 extern "C" unsigned int sub_1406204c0(TESForm* self, unsigned int flags);
-extern "C" void Actor_InitPackageLocations_867d0(Actor* a, void* b);
-extern "C" unsigned int* BGSSaveLoadChangesMap_GetChangeFlags(void* self, void* out, unsigned int id);
+extern "C" void Actor_InitPackageLocations_867d0(Actor* a, void* b);  // 1406867d0
+extern "C" unsigned int* BGSSaveLoadChangesMap_GetChangeFlags(void* self, void* out, unsigned int id);  // 140613330
 extern "C" char DAT_143223e18[];
 
 // sub_14061a590  name: BGSSaveLoadGame::PerformQueuedInitPackageLocations  // src: FO4_PDB (order: between 14061a4a0 and 14061ad20; bytes partly alike, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 263, here 287)
@@ -75,7 +75,7 @@ void BGSSaveLoadGame::PerformQueuedInitPackageLocations() {
                 if (*(char**)entry) {
                     unsigned handle = *(unsigned*)(entry - 4);  // src: GUESS (medium) (handle from entry)
                     Struct_14061a590_form* form = 0;  // src: GUESS (medium) (resolved object from handle)
-                    sub_14018ff80(&handle, &form);
+                    BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&handle, &form);
                     Struct_14061a590_ref* ref = (Struct_14061a590_ref*)form;  // src: GUESS (low) (copy of resolved object)
                     if (form) {
                         if (form->unkF8) {

@@ -51,8 +51,8 @@ extern "C" char DAT_1418cdf28[];
 extern "C" char DAT_1418c6910[];
 #include "skd_ints.h"
 #include "global_names.h"  // global names
-extern "C" void* sub_140449860(void) throw(...);
-extern "C" unsigned long long sub_140461a70(char* self, u64* keyPtr) throw(...);
+extern "C" void* BSTSingletonImplicit_QInstance(void) throw(...);  // 140449860
+extern "C" unsigned long long BSTFactoryManager_GetFactory(char* self, u64* keyPtr) throw(...);  // 140461a70
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
 extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
 namespace {
@@ -93,8 +93,8 @@ void** BGSProcedureLockUnlockExecState::Destruct() {
     if (heldLock) {
         // key is produced by the lock's virtual getter (slot 0x98)
         Opaque_140476ec0_key* key = (Opaque_140476ec0_key*)((void* (*)(void*))(*(IAIWorldLocation_vtbl**)heldLock)->QType)(heldLock);  // src: GUESS (medium)
-        Opaque_140476ec0_manager* manager = (Opaque_140476ec0_manager*)sub_140449860();  // src: GUESS (low)
-        unsigned long long handle = sub_140461a70((char*)manager, (unsigned long long*)key);  // src: GUESS (low)
+        Opaque_140476ec0_manager* manager = (Opaque_140476ec0_manager*)BSTSingletonImplicit_QInstance();  // src: GUESS (low)
+        unsigned long long handle = BSTFactoryManager_GetFactory((char*)manager, (unsigned long long*)key);  // src: GUESS (low)
         if (handle)
             (*(void (**)(void*, void*))(*(char**)handle + 0x10))((void*)handle, heldLock);
     }
@@ -110,8 +110,8 @@ void BGSProcedureLockUnlockExecState::RecycleChildren() {
     IAIWorldLocation* obj = (IAIWorldLocation*)this->location;  // src: GUESS (medium) object stored at +8
     if (obj) {
         Opaque_140476f50_key* key = (Opaque_140476f50_key*)((void* (*)(void*))(*(IAIWorldLocation_vtbl**)obj)->QType)(obj);  // src: GUESS (medium) key from obj vslot 0x98
-        Opaque_140476f50_lookupRoot* lookupRoot = (Opaque_140476f50_lookupRoot*)sub_140449860();  // src: GUESS (low) lookup container
-        unsigned long long keyed = sub_140461a70((char*)lookupRoot, (unsigned long long*)key);  // src: GUESS (medium) object found by key
+        Opaque_140476f50_lookupRoot* lookupRoot = (Opaque_140476f50_lookupRoot*)BSTSingletonImplicit_QInstance();  // src: GUESS (low) lookup container
+        unsigned long long keyed = BSTFactoryManager_GetFactory((char*)lookupRoot, (unsigned long long*)key);  // src: GUESS (medium) object found by key
         if (keyed)
             (*(void (**)(void*, void*))(*(char**)keyed + 0x10))((void*)keyed, obj);
         this->location = nullptr;
@@ -147,7 +147,7 @@ void BGSProcedureLockUnlockExecState::LoadGame(BGSLoadGameBuffer* stream /* src:
         IAIWorldLocation* factoryObj = nullptr;  // src: GUESS (medium) (result of factory lookup)
         FixedStrGuard keyName;  // src: GUESS (medium) (string read from stream, freed by guard)
         stream->LoadStringA_140637c30(&keyName.data);
-        Struct_140477380_factoryMgr* factoryMgr = (Struct_140477380_factoryMgr*)sub_140449860();  // src: GUESS (medium) (manager singleton)
+        Struct_140477380_factoryMgr* factoryMgr = (Struct_140477380_factoryMgr*)BSTSingletonImplicit_QInstance();  // src: GUESS (medium) (manager singleton)
         unsigned hashOut;  // src: GUESS (medium) (hash of key)
         BSCRC32_CRC_8Bytes(&hashOut, (unsigned long long)keyName.data);
         FactoryEntry* bucketTable = (FactoryEntry*)factoryMgr->unk1A0;  // src: GUESS (medium) (hash bucket array)
@@ -200,7 +200,7 @@ unsigned long long* BGSProcedureLockUnlockExecState::DeletingDtor(unsigned int f
         IAIWorldLocation* held = (IAIWorldLocation*)this->location;  // src: GUESS (medium) pointer at +8
         if (held) {
             Opaque_140477940_key* key = (Opaque_140477940_key*)((unsigned long long (*)(void*))(*(IAIWorldLocation_vtbl**)held)->QType)(held);  // src: GUESS (low) vtable slot 0x98 result
-            BSTDerivedCreator* entry = (BSTDerivedCreator*)sub_140461a70((char*)(Opaque_140477940_mgr*)sub_140449860(), (unsigned long long*)key);  // src: GUESS (low) manager lookup, then lookup by key
+            BSTDerivedCreator* entry = (BSTDerivedCreator*)BSTFactoryManager_GetFactory((char*)(Opaque_140477940_mgr*)BSTSingletonImplicit_QInstance(), (unsigned long long*)key);  // src: GUESS (low) manager lookup, then lookup by key
             if (entry)
                 entry->Destroy(held);
         }

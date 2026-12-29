@@ -71,7 +71,7 @@ static_assert(sizeof(Struct_140e08ce0_subData) == 0xB0, "Struct_140e08ce0_subDat
 
 extern "C" void GMatrix2D_EncloseTransform(float* a1, float* a2, float* a3);  // 140d035f0
 extern "C" float* GMatrix2D_Prepend(float* a, const float* b);  // 140d039e0
-extern "C" void sub_140d6e3e0(float* a1, const float* a2);
+extern "C" void GRenderer_Cxform_Concatenate(float* a1, const float* a2);  // 140d6e3e0
 extern "C" char sub_140e06f20(char* a1, void* a2, __m128i* a3, __m128i* a4, int a5, unsigned char a6);
 extern "C" void GFxTextLineBuffer_Display(void* a1, void* a2, void* a3, void* a4, bool a5, void* a6, void* a7);  // 140e2fcd0
 extern "C" void sub_140e763a0(void* a1, void* a2, void* a3, void* a4, void* a5, float a6, float a7);
@@ -133,7 +133,7 @@ extern "C" void sub_140e08ce0(GFxStaticTextCharacter* self /* src: GUESS (medium
     Mat4x2 mat4x2;  // src: GUESS (medium)
     mat4x2.r[0] = _mm_loadu_si128(&matrix4x2Src[0]);
     mat4x2.r[1] = _mm_loadu_si128(&matrix4x2Src[1]);
-    sub_140d6e3e0((float*)&mat4x2, (const float*)((Struct_140e08ce0_self*)self)->unk38);
+    GRenderer_Cxform_Concatenate((float*)&mat4x2, (const float*)((Struct_140e08ce0_self*)self)->unk38);
 
     if (renderState->pParentMatrix3D == nullptr) {
         Bounds4 bounds = {0.0f, 0.0f, 0.0f, 0.0f};  // src: GUESS (medium)

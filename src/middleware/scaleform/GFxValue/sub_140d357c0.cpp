@@ -23,14 +23,14 @@ struct Struct_140d357c0_a2 {
 static_assert(sizeof(Struct_140d357c0_a2) == 0x18, "Struct_140d357c0_a2 layout");
 }
 
-extern "C" long long sub_140d6e3e0(void* dst, void* src);
+extern "C" long long GRenderer_Cxform_Concatenate(void* dst, void* src);  // 140d6e3e0
 
 extern "C" long long sub_140d357c0(Struct_140d357c0_a1* self, Struct_140d357c0_a2* a2) {
     char* result = (char*)self->unk30;
     char* unk38 = (char*)&self->unk38;
     if (result) {
         sub_140d357c0((Struct_140d357c0_a1*)result, a2);
-        return sub_140d6e3e0(a2, unk38);
+        return GRenderer_Cxform_Concatenate(a2, unk38);
     }
     _mm_storeu_si128((__m128i*)a2, _mm_loadu_si128((const __m128i*)unk38));
     _mm_storeu_si128((__m128i*)&a2->unk10, _mm_loadu_si128((const __m128i*)&self->unk48));

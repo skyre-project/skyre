@@ -256,7 +256,7 @@ static_assert(sizeof(Struct_1403e8b50_entry) == 0x18, "Struct_1403e8b50_entry la
 extern "C" __declspec(dllimport) int __cdecl _stricmp(const char* a, const char* b);
 extern "C" {
 void TESForm_ctor(void* self);
-void sub_14020d030(void* self);
+void BGSLocalizedString_ctor(void* self);
 void TESDescription_ctor(void* self);
 void TESSpellList_ctor(void* self);
 void BGSSkinForm_ctor(void* self);
@@ -384,7 +384,7 @@ struct SStr {
 extern "C" long long BGSAttackDataForm_InitItem(long long a1, TESRace* a2);  // 1401d1ba0
 extern "C" void BGSBipedObjectForm_InitComponent(void* a1, void* a2);  // 1401d2100
 extern "C" void BGSKeywordForm_InitComponent(void* a1, void* a2);  // 1401d89d0
-extern "C" long long sub_1401db940(char* a1, TESForm* a2);
+extern "C" long long BGSSkinForm_InitComponent(char* a1, TESForm* a2);  // 1401db940
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned key);  // 1401e5860
 extern "C" TESFile* TESForm_GetFile(TESForm* form, int n);  // 1401e5ae0
 extern "C" unsigned int TESForm_SetInitialized(char* a, bool b);  // 1401e60b0
@@ -1218,7 +1218,7 @@ TESRace* TESRace::Construct() {
     TESRace* const self_ = (TESRace*)self;  // src: GUESS (medium) same object viewed as TESRace
     TESForm_ctor(self);
     self->unk20 = vtbl_1417e1430;
-    sub_14020d030(&self->name28);
+    BGSLocalizedString_ctor(&self->name28);
     TESDescription_ctor(&self->unk30);
     TESSpellList_ctor(&self->unk40);
     BGSSkinForm_ctor(&self->unk50);
@@ -1589,7 +1589,7 @@ void TESRace::InitItemImpl() {
         TESRace_FaceRelatedData_ValidateData(this->faceRelatedData[1], (char*)this, 1);
     }
 
-    ::sub_1401db940((char*)&static_cast<BGSSkinForm&>(*this), this);
+    ::BGSSkinForm_InitComponent((char*)&static_cast<BGSSkinForm&>(*this), this);
     TESSpellList_InitComponent((char*)&static_cast<TESSpellList&>(*this), this);
     BGSKeywordForm_InitComponent((char*)&static_cast<BGSKeywordForm&>(*this), this);
     BGSAttackDataForm_InitItem((long long)&static_cast<BGSAttackDataForm&>(*this), this);

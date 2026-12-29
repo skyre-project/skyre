@@ -33,7 +33,7 @@ void hkVector4_normalize4(__m128* quaternion);  // normalizes it
 void hkMapBase_unsigned_long_long_unsigned_long_long_reserve(void* map, void* allocator, int count);  // hkMap::reserve
 bool* hkpConstraintPivotsUtil_constraintSupportsPivotGetSet(bool* result, const hkpConstraintData* data);  // hkpConstraintPivotsUtil::constraintSupportsPivotGetSet
 void hkpConstraintInstance_getPivotsInWorld(const hkpConstraintInstance* instance, __m128* pivotA, __m128* pivotB);  // getPivotsInWorld
-unsigned char* sub_140b4b240(hkpEntity* entity, unsigned char* result);  // is the body active
+unsigned char* hkpEntity_isActive(hkpEntity* entity, unsigned char* result);  // is the body active
 void hkpRigidBody_setPosition_4cef0(hkpRigidBody* body, const __m128* position, const __m128* rotation);  // sets place and rotation
 void sub_1410a2960(BodyData* self, hkpRigidBody* body, float velocityFactor);  // BodyData::initialize
 void hkAlgorithm_bubbleSort(ConstraintData* items, int count, bool (*isLess)(const ConstraintData*, const ConstraintData*));  // hkAlgorithm::bubbleSort
@@ -481,7 +481,7 @@ extern "C" void sub_1410a2a60(Projector* self, const clib::hkArrayOf<hkpConstrai
         BodyData& body = self->bodies.items[i];
         if (body.invMass == 0.0f) continue;
         unsigned char active;
-        if (!*sub_140b4b240(body.body, &active)) continue;
+        if (!*hkpEntity_isActive(body.body, &active)) continue;
         hkpRigidBody* rigidBody = body.body;
         const __m128 position =
             _mm_sub_ps(body.centerOfMass, RotateBy(body.rotation, Vec(rigidBody->motion.motionState.sweptTransform.centerOfMassLocal)));

@@ -105,7 +105,7 @@ extern "C" void RefCountImpl_Release(RefObj* p);  // 140cf3250
 extern "C" void GRefCountNTSImpl_Release(void* p);  // 140cf3270
 extern "C" unsigned long long GString_GetLength(Struct_140cfea00* p);  // 140cfeb40
 extern "C" void* GString_Substring(unsigned long long* a1, void** a2, unsigned long long a3, unsigned long long a4);  // 140cff530
-extern "C" unsigned long long* sub_140cff5f0(unsigned long long* param_1, unsigned long long* param_2);
+extern "C" unsigned long long* GString_ToLower(unsigned long long* param_1, unsigned long long* param_2);  // 140cff5f0
 extern "C" char* GFxResourceKey_ctor_06980(char* a);  // 140d06980
 extern "C" void GFxResource_AddRef_077d0(void* self);  // 140d077d0
 extern "C" void GFxResource_Release_07fb0(void** self);  // 140d07fb0
@@ -174,7 +174,7 @@ extern "C" void sub_141182f20(Struct_140e4b740* self /* src: GUESS (medium) */, 
 
             if (GString_GetLength(strPtr) && (((*(unsigned char*)((strPtr->unk00 & ~3ULL) + 0xC) - 0x49) & 0xDF) == 0)) {
                 unsigned long long lowerStr = 0;
-                sub_140cff5f0((unsigned long long*)strPtr, &lowerStr);
+                GString_ToLower((unsigned long long*)strPtr, &lowerStr);
 
                 Opaque_141182f20_sub1* sub1 = nullptr;
                 Struct_140cfea00* s1 = (Struct_140cfea00*)GString_Substring(&lowerStr, (void**)&sub1, 0, 6);

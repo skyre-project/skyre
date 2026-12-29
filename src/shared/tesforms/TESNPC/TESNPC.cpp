@@ -591,9 +591,9 @@ extern "C" void BGSAttackDataForm_SetAttackDataMap(char* self, void* next);  // 
 extern "C" int TESActorBase_GetSex(void* a1);  // 1403afeb0
 extern "C" void TESNPC_CalculateBodyTintColor(TESNPC* self, float* out, char* effect, bool recompute, bool arg5);  // 1403bfe40
 extern "C" void sub_1403c39c0(long long param_1, void** param_2, void* param_3, void* param_4);
-extern "C" void sub_1403c5960(void* param_1, long long param_2, unsigned long long param_3, long long* param_4, unsigned* param_5);
+extern "C" void TESNPC_CopyHeadPartsFrom(void* param_1, long long param_2, unsigned long long param_3, long long* param_4, unsigned* param_5);  // 1403c5960
 extern "C" int VisitNodeTreeRecursive_cb8b0(long long* ctx, char* node);  // 1403cb8b0
-extern "C" float sub_1403cc660(char* t);
+extern "C" float RaceTintingTemplateEntry_GetDefaultTintingValue(char* t);  // 1403cc660
 extern "C" bool TESRace_GetIsVampire(char* t);  // 1403e89d0
 extern "C" void BSFaceGenUtils_DuplicateFaceTintData(Struct_1403be3c0* src, char* dest);  // 14043cc90
 extern "C" unsigned long long Actor_GetActorBase(char* a);  // 14069dcd0
@@ -760,12 +760,12 @@ extern "C" void ExtraDataList_SetPackageExtra(char* list, TESPackage* form, int 
 extern "C" void* ExtraDataList_GetPackageExtra(void* self);  // 140164cc0
 extern "C" int* ExtraDataList_GetPackageExtraTarget(void* list, int* out);  // 140164db0
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(unsigned* handle, char** out);  // 14017ed00
-extern "C" void sub_1403ccde0(void* self, void* a2);
+extern "C" void BSTEventSource_MenuOpenCloseEvent_RegisterSink(void* self, void* a2);  // 1403ccde0
 extern "C" bool TESPackage_GetOncePerDay(char* a);  // 140497320
 extern "C" void BGSAudio_PlayOneShot_598c0(BGSSoundDescriptorForm* a1, unsigned a2, float* a3, BSFadeNode* a4);  // 1405598c0
 extern "C" unsigned char CombatController_IsTarget(char* a, ...);  // 1405610d0
-extern "C" bool sub_1405ec750(void* a);
-extern "C" bool sub_1405ec770(void* a);
+extern "C" bool DialogueItem_FirstResponse(void* a);  // 1405ec750
+extern "C" bool DialogueItem_NextResponse(void* a);  // 1405ec770
 extern "C" TESObjectREFR* MenuTopicManager_GetActorIsInDialogue(MenuTopicManager* self);  // 1405f06c0
 extern "C" unsigned char Calendar_GetDay(void* a);  // 140645fc0
 extern "C" float Calendar_GetHour(void* a);  // 140645fe0
@@ -811,11 +811,11 @@ extern "C" TESFaction* Actor_GetCrimeTrackingFaction(TESObjectREFR* self);  // 1
 extern "C" unsigned char AIProcess_ProcessGreet_f45c0(long long p1, Actor* p2, unsigned p3, unsigned p4, long long p5, void* p6, unsigned char p7, unsigned char p8, unsigned char p9, unsigned char p10);  // 1406f45c0
 extern "C" long long TESContainer_InitItem(char* a1, TESBoundObject* a2);  // 1401e01d0
 extern "C" void sub_1401de8d0(char* a, char* b);
-extern "C" void* sub_1401ef7a0(void* a1, TESForm* a2);
+extern "C" void* TESRaceForm_InitComponent(void* a1, TESForm* a2);  // 1401ef7a0
 extern "C" void TESActorBaseData_InitComponent(void* self, TESNPC* ctx);  // 1401dc840
 extern "C" void TESSpellList_InitComponent(char* self, TESForm* form);  // 1401f0e80
 extern "C" void BGSDestructibleObjectForm_ResolveDestructionStages(char* p1, char* p2);  // 1401d2dc0
-extern "C" long long sub_1401db940(char* a1, TESForm* a2);
+extern "C" long long BGSSkinForm_InitComponent(char* a1, TESForm* a2);  // 1401db940
 extern "C" void BGSKeywordForm_InitComponent(char* a1, char* a2);  // 1401d89d0
 extern "C" long long BGSAttackDataForm_InitItem(long long a1, long long a2);  // 1401d1ba0
 extern "C" long long BGSOverridePackCollection_InitItem(unsigned* a1, TESNPC* a2);  // 1401dacd0
@@ -1013,7 +1013,7 @@ extern "C" void* DAT_14209c8d0;
 extern "C" void* DAT_14209c8e0;
 extern "C" char* PTR_DAT_14209c8d0;
 extern "C" void BSSimpleList_Clear_cd740(void* obj, Opaque_1403cd740_callback*, long long);
-extern "C" void sub_1403cd9e0(void* a, void* b);
+extern "C" void BSTEventSource_UnregisterSink(void* a, void* b);  // 1403cd9e0
 extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
 extern "C" void BaseFormComponent_dtor_daab0(void** a);  // 1401daab0
 extern "C" void TESActorBase_dtor_cb6e0(TESNPC* self);  // 1403cb6e0
@@ -1325,7 +1325,7 @@ char TESNPC::SwitchRace(char* a2) {
             unsigned v8 = 0;
             unsigned out_n = 0;
             if (scope.arr.size) {
-                ::sub_1403c5960(this, (long long)scope.arr.data, scope.arr.size, &out_vals, &out_n);
+                ::TESNPC_CopyHeadPartsFrom(this, (long long)scope.arr.data, scope.arr.size, &out_vals, &out_n);
                 v7 = (Opaque_1403be3c0_v7*)out_vals;
                 v8 = out_n;
             }
@@ -1372,7 +1372,7 @@ char TESNPC::SwitchRace(char* a2) {
         unsigned v17 = 0;
         unsigned out_n = 0;
         if (scope.arr.size) {
-            ::sub_1403c5960(this, (long long)scope.arr.data, scope.arr.size, &out_vals, &out_n);
+            ::TESNPC_CopyHeadPartsFrom(this, (long long)scope.arr.data, scope.arr.size, &out_vals, &out_n);
             v16 = (Opaque_1403be3c0_v16*)out_vals;
             v17 = out_n;
         }
@@ -1414,7 +1414,7 @@ char TESNPC::SwitchRace(char* a2) {
             if (v19 && v21) {
                 v19->unk00 = &v21->unk08;
                 v19->unk08 = v21->unk18->unk30;
-                v19->unk0C = sub_1403cc660((char*)v21);
+                v19->unk0C = RaceTintingTemplateEntry_GetDefaultTintingValue((char*)v21);
                 TESNPC* v26 = (TESNPC*)Actor_GetActorBase((char*)g_pPlayer);
                 TESNPC_CalculateBodyTintColor(v26, dummy_out, (char*)v19, true, false);
             }
@@ -1693,7 +1693,7 @@ bool TESNPC::Activate(TESObjectREFR* targetRef, TESObjectREFR* activatorRef, Opa
                     BGSAudio_PlayOneShot_598c0(raceTemplate, 0, (float*)&targetRef->data.location, nullptr);
             }
             ContainerMenu_OpenContainerMenu((char*)target, 0);
-            ::sub_1403ccde0((char*)&((UI*)UI_pInstance)->sinks.data, &(*(void**)&static_cast<BSTEventSink&>(*this)));
+            ::BSTEventSource_MenuOpenCloseEvent_RegisterSink((char*)&((UI*)UI_pInstance)->sinks.data, &(*(void**)&static_cast<BSTEventSink&>(*this)));
             return true;
         }
         if (object && !RTDynamicCast_a97da(object, 0, desc_1420dba80, desc_1420df758, 0)) {
@@ -1778,8 +1778,8 @@ bool TESNPC::Activate(TESObjectREFR* targetRef, TESObjectREFR* activatorRef, Opa
 
     if (packageRef &&
         (*(unsigned char*)&packageRef->info->data.flags & 1) != 0 &&
-        sub_1405ec750(packageRef) &&
-        !sub_1405ec770(packageRef)) {
+        DialogueItem_FirstResponse(packageRef) &&
+        !DialogueItem_NextResponse(packageRef)) {
         if ((char*)target == (char*)g_pPlayer) {
             Actor_StartGreetingPlayer((char*)activator, (char*)packageRef->info);
         } else {
@@ -1895,11 +1895,11 @@ void TESNPC::InitItemImpl() {
     }
     TESContainer_InitItem((char*)&static_cast<TESContainer&>(*this), this);
     sub_1401de8d0((char*)&static_cast<TESAIForm&>(*this), ((char*)this));
-    ::sub_1401ef7a0(&static_cast<TESRaceForm&>(*this), this);
+    ::TESRaceForm_InitComponent(&static_cast<TESRaceForm&>(*this), this);
     TESActorBaseData_InitComponent(&static_cast<TESActorBaseData&>(*this), this);
     TESSpellList_InitComponent((char*)&static_cast<TESSpellList&>(*this), this);
     BGSDestructibleObjectForm_ResolveDestructionStages((char*)&static_cast<BGSDestructibleObjectForm&>(*this), ((char*)this));
-    ::sub_1401db940((char*)&static_cast<BGSSkinForm&>(*this), this);
+    ::BGSSkinForm_InitComponent((char*)&static_cast<BGSSkinForm&>(*this), this);
     BGSKeywordForm_InitComponent((char*)&static_cast<BGSKeywordForm&>(*this), ((char*)this));
     BGSAttackDataForm_InitItem((long long)&static_cast<BGSAttackDataForm&>(*this), (long long)this);
     BGSOverridePackCollection_InitItem((unsigned*)&static_cast<BGSOverridePackCollection&>(*this), this);
@@ -2029,7 +2029,7 @@ void TESNPC::InitItemImpl() {
     this->ClearHeadParts();
     if (scrap.size) {
         unsigned headPartCountOut = *(unsigned char*)&this->numHeadParts;  // src: GUESS (low)
-        ::sub_1403c5960(this, (long long)scrap.p8, scrap.size, (long long*)&this->headParts, &headPartCountOut);
+        ::TESNPC_CopyHeadPartsFrom(this, (long long)scrap.p8, scrap.size, (long long*)&this->headParts, &headPartCountOut);
         this->numHeadParts = (unsigned char)headPartCountOut;
     }
 
@@ -2645,7 +2645,7 @@ void TESNPC::ChangeHeadPart(char* headPart /* src: GUESS (medium) */) {
     this->numHeadParts = newCount;
     if (B.size) {
         unsigned count2 = newCount;  // src: GUESS (low)
-        ::sub_1403c5960(this, (long long)B.data, B.size, listSlot, &count2);
+        ::TESNPC_CopyHeadPartsFrom(this, (long long)B.data, B.size, listSlot, &count2);
         this->numHeadParts = (unsigned char)count2;
     }
     if (B.data) {
@@ -3098,7 +3098,7 @@ TESNPC* TESNPC::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */)
 LABEL_14:
     // Drop the event sink registration, then release the short name string.
     if (UI_pInstance)
-        ::sub_1403cd9e0((char*)(*(void**)&UI_pInstance) + 8, &(*(void**)&static_cast<BSTEventSink&>(*this)));
+        ::BSTEventSource_UnregisterSink((char*)(*(void**)&UI_pInstance) + 8, &(*(void**)&static_cast<BSTEventSink&>(*this)));
     BSFixedString_Release(&this->shortName);
     (*(void**)&static_cast<BSTEventSink&>(*this)) = BSTEventSink_MenuOpenCloseEvent_vftable;
     BaseFormComponent_dtor_daab0(&(*(void**)&static_cast<BGSOverridePackCollection&>(*this)));

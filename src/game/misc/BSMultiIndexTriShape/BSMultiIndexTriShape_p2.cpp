@@ -41,9 +41,9 @@ extern "C" char DAT_143331f40[];
 extern "C" void BSShaderProperty_SetFlags(BSShaderProperty* self, int a, bool b);  // 1414e7ef0
 extern "C" char DAT_1433d49d8[];
 struct BSTriShape;
-extern "C" void sub_14020ade0(char* self) noexcept;
-extern "C" void BSTArrayBase_ClearAndDeallocate(char* self);
-extern "C" BSTriShape* BSTriShape_ctor_f2250(void* a1);
+extern "C" void NiCloningProcess_TableType_NiObject_NiObject_dtor(char* self) noexcept;  // 14020ade0
+extern "C" void BSTArrayBase_ClearAndDeallocate(char* self);  // 14020aea0
+extern "C" BSTriShape* BSTriShape_ctor_f2250(void* a1);  // 140ef2250
 extern "C" char vtbl_141b4c5a0[];
 extern "C" char DAT_142079518[];
 extern "C" char DAT_142079514[];
@@ -74,7 +74,7 @@ struct CloneMap1 {
     __forceinline CloneMap1()
         : zero1(0), zero2(0), zero3(0), sentinel(g_TESBoundObject_Clone3D_77e20_data_2), buckets(0) {}
     __forceinline ~CloneMap1() {
-        sub_14020ade0((char*)this);
+        NiCloningProcess_TableType_NiObject_NiObject_dtor((char*)this);
     }
 };
 

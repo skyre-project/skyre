@@ -203,7 +203,7 @@ extern "C" void ExtraDataList_SetPortal(void* self, long long* param_2);  // 140
 extern "C" char TaskQueueInterface_ShouldUseTaskQueue();  // 1406e49e0
 extern "C" void TaskQueueInterface_QueueHavokDetach(void* g, void* self);  // 1406686c0
 extern "C" void TaskQueueInterface_PostObjectMessage(void* g, TESObjectREFR* self);  // 140668930
-extern "C" void sub_1402ebb20(TESObjectREFR* self, BSFadeNode* a);
+extern "C" void TESObjectREFR_Set3DVerySimple(TESObjectREFR* self, BSFadeNode* a);  // 1402ebb20
 extern "C" TESForm* TESEnchantableForm_GetFormEnchanting(void* a, void* b);  // 1401e1fd0
 extern "C" float ExtraDataList_GetCurrentCharge(void* p);  // 140164950
 extern "C" void* DAT_1431df250;
@@ -219,7 +219,7 @@ struct Struct_1402ebb20_holder {
 };
 static_assert(sizeof(Struct_1402ebb20_holder) == 0x848, "Struct_1402ebb20_holder layout");
 }
-extern "C" char sub_1402410c0(void*, int);
+extern "C" char ExtraDataList_HasExtra(void*, int);  // 1402410c0
 extern "C" void BSTEventSource_SendEvent_b50a0(void*, void*);  // 1401b50a0
 struct Rec {
     unsigned id;
@@ -832,7 +832,7 @@ void TESObjectREFR::Set3DSimple(BSFadeNode* target /* src: GUESS (medium) */) {
             this->DetachHavok();  // vtbl slot 0x65: notify owner change
     }
 skip:
-    ::sub_1402ebb20(this, target);
+    ::TESObjectREFR_Set3DVerySimple(this, target);
     if (TaskQueueInterface_ShouldUseTaskQueue() == 0) {
         if (this->Get3D2() != nullptr) {  // vtbl slot 0x70: has pending entry
             SpellItem* entry = (SpellItem*)TESEnchantableForm_GetFormEnchanting(this->data.objectReference, &this->extraList);  // src: GUESS (medium)
@@ -895,7 +895,7 @@ void TESObjectREFR::Set3DVerySimple(BSFadeNode* newData /* src: GUESS (low) */) 
     if (!skipRecord) {
         if ((((this->formFlags >> 0x16) & 1) != 0) ||
             (((this->data.objectReference->formFlags) >> 0x16) & 1) != 0 ||
-            sub_1402410c0(&this->extraList, 0x88)) {
+            ExtraDataList_HasExtra(&this->extraList, 0x88)) {
             Rec rec;  // src: GUESS (low)
             rec.id = this->formID;
             Struct_1402ebb20_holder* holder = (Struct_1402ebb20_holder*)ScriptEventSourceHolder::GetSingleton();  // src: GUESS (medium) (ScriptEventSourceHolder singleton)
@@ -924,7 +924,7 @@ char TESObjectREFR::TracksLoadEvents() {
     TESBoundObject* baseForm = this->data.objectReference;  // src: GUESS (high)
     if (((baseForm->formFlags) >> 22) & 1)
         return 1;
-    char hasExtra = sub_1402410c0(&this->extraList, 0x88);  // src: GUESS (high)
+    char hasExtra = ExtraDataList_HasExtra(&this->extraList, 0x88);  // src: GUESS (high)
     if (hasExtra)
         return 1;
     return hasExtra;  // src: GUESS (low)

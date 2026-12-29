@@ -143,7 +143,7 @@ struct ActionInput;
 struct Obj;
 extern "C" TESForm* BGSDefaultObjectManager_func();  // 1401c8530
 extern "C" void ActionInput_dtor_f3900(ActionInput* self);  // 1401f3900
-extern "C" void* sub_14023fea0(void* self);
+extern "C" void* ActionOutput_ctor(void* self);  // 14023fea0
 extern "C" void TESActionData_Process(TESActionData* a);  // 14078db80
 // 14078db80
 struct BSStringPool__Entry;
@@ -201,7 +201,7 @@ struct BGSActionData : ActionInput_140675930 {
 
     __forceinline BGSActionData(unsigned int a2, void* a3, void* a4, void* a5)
         : ActionInput_140675930(a2, a3, a4, a5) {
-        ((void* (*)(void* self))sub_14023fea0)(&unk28);
+        ((void* (*)(void* self))ActionOutput_ctor)(&unk28);
         unk58 = 0;
     }
 
@@ -305,7 +305,7 @@ struct BGSActionData_140678560 : ActionInput_140678560 {
     int pad3;
 
     __forceinline BGSActionData_140678560(char* actor, void* target) : ActionInput_140678560(actor, target) {
-        sub_14023fea0(&s1);
+        ActionOutput_ctor(&s1);
         field_58 = 0;
     }
     __forceinline ~BGSActionData_140678560() {
@@ -442,11 +442,11 @@ extern "C" void sub_140723470(void* rec, float v);
 extern "C" void sub_1407234b0(void* rec, float v);
 extern "C" void sub_140723390(void* rec, float v);
 extern "C" char Actor_ShouldBeRagdolled(Actor* self);  // 140687c20
-extern "C" bool sub_140285a30(Actor* self);
+extern "C" bool Actor_IsOnHorse(Actor* self);  // 140285a30
 extern "C" __m128 sincosf_a8050(float x);  // 1415a8050
 extern "C" bool NiPoint3_IsOk(float* v);  // 140edbd10
 extern "C" float TESObjectREFR_GetScale(TESObjectREFR* self);  // 1402e6f30
-extern "C" bool sub_1406be200(Actor* self);
+extern "C" bool Actor_IsBeingRidden(Actor* self);  // 1406be200
 extern "C" long long MovementUtils_ComputeDirectionFromEulerAngles(long long a1, float* a2, float a3);  // 14120e310
 extern "C" float* sub_1407023c0(AIProcess* rec);
 extern "C" float* sub_1407024d0(AIProcess* rec);
@@ -572,7 +572,7 @@ struct BGSActionData_14067e360 : ActionInput_14067e360 {
 
     __forceinline BGSActionData_14067e360(unsigned int a2, char* a3, void* a4, void* a5)
         : ActionInput_14067e360(a2, a3, a4, a5) {
-        sub_14023fea0(&s1);
+        ActionOutput_ctor(&s1);
         unk58 = 0;
     }
     __forceinline ~BGSActionData_14067e360() {
@@ -652,9 +652,9 @@ __forceinline void PutWeaponsAway(Actor* actor) {
         unk.flag = 0;
         AIProcess_MiddleHigh_Forward((char*)process, &unk);
     }
-    if (IsCameraTarget(actor, PlayerCamera_pInstance) || sub_140285a30(actor))
+    if (IsCameraTarget(actor, PlayerCamera_pInstance) || Actor_IsOnHorse(actor))
         PlayerCamera_pInstance->UpdateThirdPerson(0);
-    if ((char*)actor == (*(char**)&TESObjectREFR_pPlayerRefr) && sub_140285a30((Actor*)(*(PlayerCharacter**)&g_pPlayer)))
+    if ((char*)actor == (*(char**)&TESObjectREFR_pPlayerRefr) && Actor_IsOnHorse((Actor*)(*(PlayerCharacter**)&g_pPlayer)))
         SendHUDMessage_PopHUDMode("WarHorseMode");
 }
 
@@ -912,7 +912,7 @@ extern "C" const clib::BSSoundHandle* AIProcess_GetSoundHandle(AIProcess* proces
 extern "C" float AIProcess_GetGreetingTimer(AIProcess* process);  // 1406f6fa0
 extern "C" void AIProcess_SetGreetingTimer(AIProcess* process, float seconds);  // 1406f6fc0
 extern "C" void sub_1406fe710(AIProcess* process, Actor* target);
-extern "C" PackageProcedureNodeState* sub_1407220d0(AIProcess* process);
+extern "C" PackageProcedureNodeState* AIProcess_GetActorPackage(AIProcess* process);  // 1407220d0
 extern "C" bool BSSoundHandle_Play(clib::BSSoundHandle* sound);  // 140cc95d0
 extern "C" bool BSSoundHandle_IsValid(clib::BSSoundHandle* sound);  // 140cc9730
 extern "C" unsigned int BSSoundHandle_GetDuration(clib::BSSoundHandle* sound);  // 140cc9990
@@ -1056,7 +1056,7 @@ __forceinline TESTopicInfo* GreetingOfProcedure(Actor* actor) {
     };
     if (!actor->currentProcess)
         return nullptr;
-    const PackageProcedureNodeState* state = sub_1407220d0(actor->currentProcess);
+    const PackageProcedureNodeState* state = AIProcess_GetActorPackage(actor->currentProcess);
     ActorPackageData* data = state ? state->ownerNode : nullptr;
     if (ActorPackageData* sceneData = ExtraDataList_GetActorPackageData(&actor->extraList))
         data = sceneData;
@@ -1338,7 +1338,7 @@ static_assert(sizeof(Struct_1406a1ef0_rel) == 0x100, "Struct_1406a1ef0_rel layou
 extern "C" bool sub_140791750(ActorMover* a);
 struct IMovementInterface;
 extern "C" bool ActorMover_IsPathing(ActorMover* self);  // 140791c00
-extern "C" bool sub_1411d69f0(IMovementInterface* self);
+extern "C" bool IMovementState_CanStrafe(IMovementInterface* self);  // 1411d69f0
 extern "C" void* ActorMovementMessageMap_ctor(void* p);  // 1406b8fa0
 extern "C" void* DAT_143243328;
 extern "C" char DAT_143243340[];
@@ -1424,7 +1424,7 @@ struct BGSActionData_1406a92a0 : ActionInput_1406a92a0 {
 
     __forceinline BGSActionData_1406a92a0(unsigned int a2, void* a3, void* a4)
         : ActionInput_1406a92a0(a2, a3, a4) {
-        sub_14023fea0(&obj);
+        ActionOutput_ctor(&obj);
         v20 = 0;
     }
     __forceinline ~BGSActionData_1406a92a0() {
@@ -1513,7 +1513,7 @@ struct TESActionData_1406ca540 : ActionInput_1406ca540 {
 
     __forceinline TESActionData_1406ca540(unsigned int a2, char* a3, void* a4)
         : ActionInput_1406ca540(a2, a3, a4, 0) {
-        sub_14023fea0(&s28);
+        ActionOutput_ctor(&s28);
         f58 = 0;
         vftable = vtbl_1418058f8;
     }
@@ -1532,7 +1532,7 @@ extern "C" unsigned char CombatController_IsTarget(char* a, void* b);  // 140561
 extern "C" bool Actor_DoDamage(Actor* self, float amount, Actor* src, unsigned char flag);  // 1406797c0
 extern "C" void Actor_CheckCastWhenStrikesEnchantment(long long* param_1, void** param_2, unsigned char param_3, Actor* param_4);  // 1406d5ab0
 extern "C" void Actor_ApplySpell(Actor* self, void** obj, void* aggr, void* weap);  // 1406d6c50
-extern "C" void** sub_140700c60(AIProcess* a);
+extern "C" void** AIProcess_GetAttackData(AIProcess* a);  // 140700c60
 extern "C" unsigned char AIProcess_GetMiddleHigh_DoNoDamage(char* a);  // 140727d30
 extern "C" void AIProcess_SetMiddleHigh_DoNoDamage(char* a, char* b);  // 140727d50
 extern "C" void HitData_ctor_ef7d0(char* self);  // 1407ef7d0
@@ -1572,7 +1572,7 @@ __forceinline TESForm* ItemOf(const InventoryEntryData* entry) { return entry ? 
 // Which hand hits: as wished, or as the attack says. Without a weapon in the left hand it may be one for both hands in the right one.
 __forceinline InventoryEntryData* FindWeapon(Actor* self, bool wantsLeft, bool* isLeft) {
     AIProcess* const process = self->currentProcess;
-    void** const attackPlace = process ? sub_140700c60(process) : &g_Actor_pNiRefObject;
+    void** const attackPlace = process ? AIProcess_GetAttackData(process) : &g_Actor_pNiRefObject;
     BGSAttackData* const attack = (BGSAttackData*)*attackPlace;  // BGSAttackData
     const unsigned kLeftAttack = 1 << 3;
     *isLeft = wantsLeft || (attack && (attack->data.flags & kLeftAttack));
@@ -1832,7 +1832,7 @@ namespace {
 struct BSFixedString_1406d7f70 {
     char pad[8];
     __forceinline BSFixedString_1406d7f70() {
-        ((Obj_1406d7f70 * (*)(Obj_1406d7f70 * self)) sub_14023fea0)(reinterpret_cast<Obj_1406d7f70*>(this));
+        ((Obj_1406d7f70 * (*)(Obj_1406d7f70 * self)) ActionOutput_ctor)(reinterpret_cast<Obj_1406d7f70*>(this));
     }
     __forceinline ~BSFixedString_1406d7f70() {
         ((float (*)(void* self))BSFixedString_Release)(this);
@@ -2085,7 +2085,7 @@ __int64 Actor::Jump() {
                 objMgr = (Struct_140675110_objMgr*)BGSDefaultObjectManager_func();
                 ownerPtr = (BGSKeyword*)(objMgr->unkBF8 ? objMgr->unk1E0 : 0);
                 ActionInput_ctor((ActionInput*)&req, 2, formOut, ownerPtr, 0);
-                sub_14023fea0(reqSub28);
+                ActionOutput_ctor(reqSub28);
                 reqFlag = 0;
                 reqBase[0] = TESActionData_vftable;
                 actionOk = ((char (*)(char*))TESActionData_Process)((char*)&req);
@@ -2373,7 +2373,7 @@ L149:
     goto La25;
 
 L1c5:
-    if (!sub_140285a30(this)) goto L1e7;
+    if (!Actor_IsOnHorse(this)) goto L1e7;
     if ((this->actorState1.lifeState & 0x3c000) == 0xc000) goto La25;
 L1e7:
     animGraphRef = 0;
@@ -2408,7 +2408,7 @@ L1e7:
         core1_tlsAllocTag = saved;
         AIProcess_SetMiddleHigh_CurrentMovementSpeed(this->currentProcess, C[3]);
         sub_1407233f0(this->currentProcess, C[2]);
-        if (sub_1406be200(this) ||
+        if (Actor_IsBeingRidden(this) ||
             ((this->actorState1.lifeState & 0x1c0000) != 0 && (this->actorState1.lifeState & 0x1c0000) != 0x140000)) {
             AIProcess_SetPitch(this->currentProcess, C[0]);
             AIProcess_SetMiddleHigh_RotationSpeed(this->currentProcess, D[0]);
@@ -2456,7 +2456,7 @@ L476:
     xmm6 = kFloat_1_copy10 / dt;
     AIProcess_SetMiddleHigh_CurrentMovementSpeed(this->currentProcess, NiPoint3_Normalize_c2d40(G) * xmm6);
     sub_1407233f0(this->currentProcess, MovementUtils_ComputeHeadingOffsetBetweenVectors(G, g_Actor_UpdateMovement_Primary_data));
-    if (!sub_1406be200(this) ||
+    if (!Actor_IsBeingRidden(this) ||
         ((this->actorState1.lifeState & 0x1c0000) != 0 && (this->actorState1.lifeState & 0x1c0000) != 0x140000)) {
         AIProcess_SetPitch(this->currentProcess, MovementUtils_ComputePitchOffsetBetweenVectors(G, g_Actor_UpdateMovement_Primary_data));
         AIProcess_SetMiddleHigh_RotationSpeed(this->currentProcess, B[0] * xmm6);
@@ -2856,7 +2856,7 @@ void Actor::OnItemEquipped(bool playAnim /* src: COMMONLIB */) {
     const unsigned int rightBefore = RightHandType(this);
     Actor_UpdateAnimGraphHandVariables(this);
     const unsigned int right = RightHandType(this);
-    if (sub_140285a30(this) && rightBefore <= kLastHandType && right <= kLastHandType && !IsUselessOnHorse(rightBefore) && IsUselessOnHorse(right)) {
+    if (Actor_IsOnHorse(this) && rightBefore <= kLastHandType && right <= kLastHandType && !IsUselessOnHorse(rightBefore) && IsUselessOnHorse(right)) {
         PutWeaponsAway(this);
     } else if (playAnim && Actor_CanMove(this)) {
         if (sub_140700d60((char*)this->currentProcess)) DrawOther(this, leftBefore, rightBefore, right);
@@ -3568,7 +3568,7 @@ char Actor::CanLookAtTarget() {
     ActorMover* mountRoot = this->GetCurrentActorMover();  // src: GUESS (high)
     if (!ActorMover_IsPathing(mountRoot))
         return 1;
-    queryResult = sub_1411d69f0(&static_cast<ActorState&>(*this));  // src: GUESS (low)
+    queryResult = IMovementState_CanStrafe(&static_cast<ActorState&>(*this));  // src: GUESS (low)
     if (queryResult)
         return 1;
     return queryResult;  // src: GUESS (low)

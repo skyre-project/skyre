@@ -27,13 +27,13 @@ struct Struct_140286e20_tlsBlock {
 };
 static_assert(sizeof(Struct_140286e20_tlsBlock) == 0x2A10, "Struct_140286e20_tlsBlock layout");
 }
-extern "C" void* sub_14020d030(void* self);
+extern "C" void* BGSLocalizedString_ctor(void* self);  // 14020d030
 extern "C" void* BGSModelMaterialSwap_ctor(void* self);  // 1401ecce0
 extern "C" void* TESIcon_ctor(void** p);  // 1401e85b0
 extern "C" char* TESValueForm_ctor(char* a);  // 1401f3480
 extern "C" char* TESWeightForm_ctor(char* a);  // 1401f3700
 extern "C" char* BGSDestructibleObjectForm_ctor(char* a);  // 1401d26d0
-extern "C" BGSMessageIcon* sub_1401d9150(char* a);
+extern "C" BGSMessageIcon* BGSMessageIcon_ctor(char* a);  // 1401d9150
 extern "C" char* BGSPickupPutdownSounds_ctor(char* a);  // 1401db6b0
 extern "C" char* BGSKeywordForm_ctor(char* a);  // 1401d85e0
 extern "C" unsigned int TESForm_SetInitialized(char* a, unsigned char b);  // 1401e60b0
@@ -98,13 +98,13 @@ TESObjectMISC* TESObjectMISC::Construct() {
     SKD_FN(1402866c0);
     this->TESBoundObject::Construct();
     (*(void**)&static_cast<TESFullName&>(*this)) = TESFullName_vftable;
-    sub_14020d030(&this->fullName);
+    BGSLocalizedString_ctor(&this->fullName);
     BGSModelMaterialSwap_ctor(&(*(void**)&static_cast<TESModelTextureSwap&>(*this)));
     TESIcon_ctor(&(*(void**)&static_cast<TESIcon&>(*this)));
     TESValueForm_ctor((char*)&(*(void**)&static_cast<TESValueForm&>(*this)));
     TESWeightForm_ctor((char*)&(*(void**)&static_cast<TESWeightForm&>(*this)));
     BGSDestructibleObjectForm_ctor((char*)&(*(void**)&static_cast<BGSDestructibleObjectForm&>(*this)));
-    ::sub_1401d9150((char*)&(*(void**)&static_cast<BGSMessageIcon&>(*this)));
+    ::BGSMessageIcon_ctor((char*)&(*(void**)&static_cast<BGSMessageIcon&>(*this)));
     BGSPickupPutdownSounds_ctor((char*)&(*(void**)&static_cast<BGSPickupPutdownSounds&>(*this)));
     BGSKeywordForm_ctor((char*)&(*(void**)&static_cast<BGSKeywordForm&>(*this)));
     (*(void**)this) = TESObjectMISC_vftable;

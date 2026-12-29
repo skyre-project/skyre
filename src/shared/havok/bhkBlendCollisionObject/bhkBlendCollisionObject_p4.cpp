@@ -23,7 +23,7 @@ struct Struct_14104dac0_info {
 };
 static_assert(sizeof(Struct_14104dac0_info) == 0x18, "Struct_14104dac0_info layout");
 }
-extern "C" unsigned char* sub_140b4b240(hkpEntity* a, void* b);
+extern "C" unsigned char* hkpEntity_isActive(hkpEntity* a, void* b);  // 140b4b240
 
 // sub_14104dac0  name: Havok_AccumulateActiveIslandCount  // src: GUESS (confidence: low) (vcall to child info, calls GetSimulationIslandActiveBits, increments dst+0x10 counter when active, c)
 // sub_14104dac0: vcall chain on a1+0x20; conditional dword++ at a2+0x10; clear byte a2+8
@@ -36,7 +36,7 @@ void bhkBlendCollisionObject::sub_14104dac0(void* dst /* src: GUESS (low) */) {
         if (info) {
             hkpEntity* target = (hkpEntity*)info->referencedObject;  // src: GUESS (medium)
             if (target) {
-                if (*(char*)sub_140b4b240(target, &outByte))
+                if (*(char*)hkpEntity_isActive(target, &outByte))
                     ++((Struct_14104dac0_dst*)dst)->unk10;
             }
             *((char*)((Struct_14104dac0_dst*)dst)->unk08) = 0;

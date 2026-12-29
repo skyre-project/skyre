@@ -289,13 +289,13 @@ extern "C" void ActionInput_dtor_f3900(ActionInput* self);  // 1401f3900
 extern "C" void* ActionInput_ctor(void* self, int a2, Actor* a3, BGSKeyword* a4, char* a5);  // 1401f3a20
 extern "C" void InventoryEntryData_SetCountDelta(char* a, unsigned int b);  // 14022a560
 extern "C" long long* InventoryChanges_GetWornItem(long long* param_1, int param_2, char param_3, char param_4, char param_5);  // 140236bb0
-extern "C" Obj* sub_14023fea0(Obj* self);
+extern "C" Obj* ActionOutput_ctor(Obj* self);  // 14023fea0
 extern "C" void BSResource_EntryRelease(char* entry);  // 140246fe0
 extern "C" void BGSAttackDataMap_Find_AttackDataMap(char* a, __int64 aw2, __int64 aw3);  // 14044ab10
 extern "C" void* GetEmptyUserEvent(void);  // 140545380
 extern "C" void ActiveEffect_LoadActiveEffectList(BGSLoadGameBuffer* a1, ListNode* a2);  // 1405bc3e0
 extern "C" char* DialogueItem_ctor(char* a);  // 1405ec460
-extern "C" void sub_1405ec640(char* self);
+extern "C" void DialogueItem_dtor(char* self);  // 1405ec640
 extern "C" TESObjectREFR* DialogueItem_LoadGame(TargetObj* a1, BGSLoadGameBuffer* a2);  // 1405ecb90
 extern "C" void BGSSaveLoadGame_QueueSubBuffer(char* a, __int64 aw2, __int64 aw3, __int64 aw4);  // 140617dd0
 extern "C" Actor* BGSLoadFormData_GetActor(char* s);  // 140637520
@@ -908,12 +908,12 @@ void AIProcess::LoadGame(Actor* a2, BGSLoadGameBuffer* a3) {
                     _InterlockedIncrement(obj);
                 *(volatile long**)&p10_2->unk360 = obj;
                 if (oldObj && _InterlockedExchangeAdd(oldObj, -1) == 1) {
-                    sub_1405ec640((char*)oldObj);
+                    DialogueItem_dtor((char*)oldObj);
                     operator_delete_sized((void*)oldObj, 0x48);
                 }
             }
             if (obj && _InterlockedExchangeAdd(obj, -1) == 1) {
-                sub_1405ec640((char*)obj);
+                DialogueItem_dtor((char*)obj);
                 operator_delete_sized((void*)obj, 0x48);
             }
             DialogueItem_LoadGame(((TargetObj*)this->high->greetTopic), a3);
@@ -1225,7 +1225,7 @@ void AIProcess::LoadGame(Actor* a2, BGSLoadGameBuffer* a3) {
 
                 ActionDataStack actData;
                 ActionInput_ctor(&actData, 2, a2, actForm, nullptr);
-                sub_14023fea0((Obj*)&actData.str28);
+                ActionOutput_ctor((Obj*)&actData.str28);
                 actData.unk58 = 0;
                 actData.vftable = vtbl_1418058f8;
                 BSFixedString_assign_b11e0(&actData.str28, &str38);

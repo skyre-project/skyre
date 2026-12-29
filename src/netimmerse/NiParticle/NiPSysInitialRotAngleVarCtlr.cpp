@@ -78,7 +78,7 @@ struct Struct_140fb2110_base {
 };
 static_assert(sizeof(Struct_140fb2110_base) == 0x76C, "Struct_140fb2110_base layout");
 }
-extern "C" NiPSysModifierFloatCtlr* sub_140fc0d30(NiPSysModifierFloatCtlr* self);
+extern "C" NiPSysModifierFloatCtlr* NiPSysModifierFloatCtlr_ctor(NiPSysModifierFloatCtlr* self);  // 140fc0d30
 extern "C" int DAT_14369a278;
 namespace {
 struct TagScope_140fb2110 {
@@ -182,7 +182,7 @@ void** NiPSysInitialRotAngleVarCtlr::CreateObject() {
     void** obj = (void**)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x60, 0, false);  // src: GUESS (high) (0x60-byte allocation)
     void** res;  // src: GUESS (medium) (return value: obj or null)
     if (obj) {
-        sub_140fc0d30((NiPSysModifierFloatCtlr*)obj);
+        NiPSysModifierFloatCtlr_ctor((NiPSysModifierFloatCtlr*)obj);
         *obj = &NiPSysInitialRotAngleVarCtlr_vftable;
         res = obj;
     } else {

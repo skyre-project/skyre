@@ -155,7 +155,7 @@ extern "C" void* TESObjectREFR_GetTeleport(char* a);  // 140301090
 extern "C" bool TaskQueueInterface_ShouldUseTaskQueue();  // 1406e49e0
 extern "C" void TaskQueueInterface_QueueHavokRemove(void* target, char* obj);  // 140668480
 extern "C" bool bhkWorld_Activate(void* target, unsigned char val, unsigned char flag, char force);  // 14104cd50
-extern "C" char sub_14104ca70(void* obj, unsigned char b, unsigned char force);
+extern "C" char bhkWorld_RemoveObjects(void* obj, unsigned char b, unsigned char force);  // 14104ca70
 extern "C" void ExtraDataList_SetOpenCloseActivateRef(void* self, unsigned* param_2);  // 140169170
 extern "C" char* sub_1401d93c0(TESForm* form);
 namespace {
@@ -238,7 +238,7 @@ __forceinline void TakeOutOfTheWay(TESObjectREFR* self, TESObjectREFR* activator
         TaskQueueInterface_QueueHavokRemove(TaskQueueInterface_pInstance, model);
     } else {
         bhkWorld_Activate(model, 1, 1, 0);
-        sub_14104ca70(model, 1, 1);
+        bhkWorld_RemoveObjects(model, 1, 1);
     }
 }
 }

@@ -9,7 +9,7 @@
 struct AIProcess;
 struct Actor;
 
-extern "C" bool sub_14018ff80(void* handle, void* out);
+extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_8ff80(void* handle, void* out);  // 14018ff80
 extern "C" void AIProcess_SetEndAlarm(void* a, unsigned char b);  // 1406eb4f0
 extern "C" void AIProcess_SetHigh_NumberGuardsPursuing(AIProcess* a, void* b);  // 1406fd9e0
 extern "C" void CombatManager_StopCombatWithActor(void* self, Actor* arg);  // 1408522a0
@@ -27,7 +27,7 @@ extern "C" int sub_140781090(char* holder)  // src: GUESS (low)
     // holder +0x40 = handle count, +0x30 = handle array
     for (i = 0; i < self_->highActorHandles.size; ++i) {
         char* resolved = 0;  // src: GUESS (medium)
-        r = sub_14018ff80((char*)self_->highActorHandles.data + 4 * i, &resolved);  // src: GUESS (low)
+        r = BSPointerHandleManagerInterface_GetSmartPointer_8ff80((char*)self_->highActorHandles.data + 4 * i, &resolved);  // src: GUESS (low)
         char* refr = resolved;  // src: GUESS (medium)
         if (refr) {
             // flag bit 26 in the object's flags word marks it for teardown

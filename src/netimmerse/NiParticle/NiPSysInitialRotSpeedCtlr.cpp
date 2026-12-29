@@ -60,7 +60,7 @@ static_assert(sizeof(Struct_140fb2620_entry) == 0x18, "Struct_140fb2620_entry la
 }
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void NiPSysModifierFloatCtlr_CopyMembers();  // 140fc0920
-extern "C" void** sub_140fc0d30(void** self);
+extern "C" void** NiPSysModifierFloatCtlr_ctor(void** self);  // 140fc0d30
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 extern "C" unsigned int DAT_14369a278;
@@ -98,7 +98,7 @@ void** NiPSysInitialRotSpeedCtlr::CreateClone(NiCloningProcess* context /* src: 
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     void** obj = (void**)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x60, 0, 0);  // src: GUESS (medium)
     if (obj) {
-        ::sub_140fc0d30(obj);  // src: GUESS (low)
+        ::NiPSysModifierFloatCtlr_ctor(obj);  // src: GUESS (low)
         *obj = NiPSysInitialRotSpeedCtlr_vftable;
     } else {
         obj = nullptr;
@@ -186,7 +186,7 @@ NiPSysInitialRotSpeedCtlr* NiPSysInitialRotSpeedCtlr::CreateObject() {
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     void** ctlr = (void**)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x60, 0, 0);  // src: GUESS (medium) (0x60-byte allocation)
     if (ctlr) {
-        ((NiPSysModifierFloatCtlr * (*)(NiPSysModifierFloatCtlr * self)) sub_140fc0d30)((NiPSysModifierFloatCtlr*)ctlr);  // src: GUESS (low)
+        ((NiPSysModifierFloatCtlr * (*)(NiPSysModifierFloatCtlr * self)) NiPSysModifierFloatCtlr_ctor)((NiPSysModifierFloatCtlr*)ctlr);  // src: GUESS (low)
         *ctlr = NiPSysInitialRotSpeedCtlr_vftable;
     } else {
         ctlr = 0;

@@ -760,7 +760,7 @@ extern "C" void sub_1402be380(TESObjectCELL* self);
 extern "C" void TESObjectCELL_SetWaterObjectsDisabled(TESObjectCELL* self, unsigned char flag);  // 1402c1330
 extern "C" void TESObjectCELL_ClearAcousticSpaceHandles(BGSAcousticSpaceListener* self);  // 1403f6530
 extern "C" void CellMopp_Remove(CellMopp* self);  // 1403faed0
-extern "C" char sub_14104ca70(NiNode* obj, unsigned char b, unsigned char force);
+extern "C" char bhkWorld_RemoveObjects(NiNode* obj, unsigned char b, unsigned char force);  // 14104ca70
 namespace {
 // Struct_1402cfda0_form: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1402cfda0_form {
@@ -2077,7 +2077,7 @@ void TESObjectCELL::DetachHavok() {
                     if (inner->unk124 > 2) {
                         NiNode* target = (NiNode*)((Struct_1402ccce0_unk118*)inner->unk118)->unk10;  // src: GUESS (low)
                         if (target)
-                            sub_14104ca70(target, 1, 0);
+                            bhkWorld_RemoveObjects(target, 1, 0);
                     }
                 }
             }

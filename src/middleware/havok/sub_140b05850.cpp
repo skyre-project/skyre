@@ -102,7 +102,7 @@ static_assert(sizeof(Struct_140b05850_a1) == 0xC8, "Struct_140b05850_a1 layout")
 extern "C" char vtbl_1419dd4b8[];
 
 extern "C" void hkbRagdollDriver_addAttachedRigidBody(char* a1, unsigned long long a2);  // 140ac8f70
-extern "C" void* sub_140acae70(void* a1);
+extern "C" void* hkbContext_getWorld(void* a1);  // 140acae70
 extern "C" void* sub_140acaec0(void* a1);
 extern "C" void hkbSharedEventQueue_Enqueue(char* a1, int* a2, char* a3, char* a4);  // 140acaf90
 extern "C" Struct_140afc150* hkbAttachmentManager_attach(void* a1, void* a2, void* a3, char* a4);
@@ -221,7 +221,7 @@ extern "C" void sub_140b05850(Struct_140b05850_a1* a1, hkbContext* context /* sr
                 filterInfo | ((((oldFilter >> 5) & 0x1F) | ((((oldFilter >> 10) & 0x1F) | ((oldFilter >> 16) << 6)) << 5)) << 5);
         }
 
-        char* world = (char*)sub_140acae70(context);
+        char* world = (char*)hkbContext_getWorld(context);
         hkpWorld_updateCollisionFilterOnEntity(world, (char*)body, 0, 1);
         hkpWorld_unlock(((Struct_140b05850_unkB0*)a1->unkB0)->unk10);
     }
@@ -233,7 +233,7 @@ extern "C" void sub_140b05850(Struct_140b05850_a1* a1, hkbContext* context /* sr
     HkbHandle* srcB = (HkbHandle*)a1->unkA0;
     handles[1].copyFrom(srcB);
 
-    void* arg2 = sub_140acae70(context);
+    void* arg2 = hkbContext_getWorld(context);
     void* arg1 = sub_140acaec0(context);
     Struct_140afc150* inst = hkbAttachmentManager_attach(arg1, arg2, cData, (char*)handles);
     a1->unkC0 = inst;

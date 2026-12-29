@@ -57,7 +57,7 @@ struct RefGuard {
     }
 };
 }
-extern "C" bool sub_1409d1ad0(char* other /* src: GUESS (low) */, char* embedded /* src: GUESS (low) */);
+extern "C" bool SkyrimScript_SaveObjectReferenceHandle(char* other /* src: GUESS (low) */, char* embedded /* src: GUESS (low) */);  // 1409d1ad0
 extern "C" bool SkyrimScript_LoadObjectReferenceHandle(void* a, void* b);  // 1409d1b80
 extern "C" SkyrimVM* DAT_1421a36e0;  // class: SkyrimVM (te: singleton (methods retail calls on it + heap scan))
 extern "C" void SkyrimScript_DelayFunctor_dtor_b2650(void** a);  // 1409b2650
@@ -92,7 +92,7 @@ unsigned long long* SkyrimScript___A0xa72c052e__DeleteFunctor::sub_140a42da0(uns
 // sub_140a42e80: returns sub_1409b2680(a1,a2) && sub_1409d1ad0(a2, a1+0x10)
 bool SkyrimScript___A0xa72c052e__DeleteFunctor::Save(char* other /* src: GUESS (low) */) {
     SKD_FN(140a42e80);
-    return ((SkyrimScript__DelayFunctor*)this)->Save(other) && sub_1409d1ad0(other, (char*)&this->objectToDeleteHandle[0]);
+    return ((SkyrimScript__DelayFunctor*)this)->Save(other) && SkyrimScript_SaveObjectReferenceHandle(other, (char*)&this->objectToDeleteHandle[0]);
 }
 
 // sub_140a42ed0  name: SkyrimScript::`anonymous namespace'::DeleteFunctor::Load  // src: LE_MAP (by vtable slot, confidence: high: slot 0x6 of SkyrimScript::DelayFunctor; the LE vtables of the classes with this slot have it there)

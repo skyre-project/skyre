@@ -32,14 +32,14 @@ struct Struct_141243d70_vec {
 static_assert(sizeof(Struct_141243d70_vec) == 0x14, "Struct_141243d70_vec layout");
 }
 
-extern "C" float sub_141244080(void* p);
+extern "C" float AngleSinCosArc_GetAngleLength(void* p);  // 141244080
 extern "C" __m128 sincosf_a8050(float x);  // 1415a8050
 extern "C" long long BSPathSmootherRayCast_SimpleCheckArcAgainstNavMesh(long long a1, long long a2, long long a3, long long a4);  // 14120b960
 extern "C" float DAT_141b5be14;
 extern "C" float DAT_141b5c098;
 
 extern "C" long long sub_141243d70(char* rec /* src: GUESS (medium) */, Struct_141243d70_vec* vec /* src: GUESS (medium) */, Struct_141243470* ctx /* src: GUESS (low) */, float* outVec /* src: GUESS (medium) */, long long out /* src: GUESS (low) */) {
-    float angle = sub_141244080(vec);  // src: GUESS (medium)
+    float angle = AngleSinCosArc_GetAngleLength(vec);  // src: GUESS (medium)
     float cosA;  // src: GUESS (medium)
     float sinA;  // src: GUESS (medium)
     if (vec->unk10 == 0) {

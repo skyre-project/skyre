@@ -29,7 +29,7 @@ extern "C" void GASValue_DropRefs(unsigned char* self);  // 140d0cd70
 extern "C" long long* GASValue_ToStringImpl(char* v, long long* out, long long ctx, int base, char noMeta);  // 140d0ead0
 extern "C" void* GASFnCall_Arg(char* self, int idx);  // 140d0c7f0
 extern "C" double G_strtod(char* s, char** endp);  // 140cfc330
-extern "C" double sub_140d0b210();
+extern "C" double GASNumberUtil_NaN();  // 140d0b210
 
 extern "C" void sub_140d18b00(GASFnCall* object /* src: GUESS (low) */) {
     if (object->NArgs >= 1) {
@@ -41,7 +41,7 @@ extern "C" void sub_140d18b00(GASFnCall* object /* src: GUESS (low) */) {
         char* EndPtr = 0;
         double quietNaN = G_strtod(unk00, &EndPtr);
         if (unk00 == EndPtr)
-            quietNaN = sub_140d0b210();
+            quietNaN = GASNumberUtil_NaN();
         Struct_140d18b00_v6* unk08 = (Struct_140d18b00_v6*)(char*)object->Result;
         if ((unsigned char)unk08->unk00 >= 5)
             GASValue_DropRefs((unsigned char*)unk08);

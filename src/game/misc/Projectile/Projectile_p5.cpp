@@ -291,7 +291,7 @@ static_assert(sizeof(Struct_1407ffec0_node) == 0x78, "Struct_1407ffec0_node layo
 extern "C" void* MemoryManager_Allocate_0b9f0(unsigned long long n);  // 14010b9f0
 extern "C" Struct_14032f6c0* VATS_GetFirstQueuedCommand(void* st);  // 140806d70
 extern "C" float Actor_GetAngleX(void* o);  // 140692ea0
-extern "C" bool sub_140285a30(Actor* self);
+extern "C" bool Actor_IsOnHorse(Actor* self);  // 140285a30
 extern "C" float Actor_GetAimHeading(void* o);  // 1406add10
 extern "C" void NiMatrix3_FromEulerAnglesZXY(void* out, float a, float b, float c);  // 140edf900
 extern "C" PlayerCamera* DAT_1431a5478;
@@ -1236,7 +1236,7 @@ void Projectile::AimProjectile() {
                     facing = facing + f3PArrowTiltUpAngle_Combat * -0.017453292f;
                 }
                 float yawRate;  // src: GUESS (low) speed value for the singleton call
-                if (sub_140285a30((Actor*)(*(char**)&g_pPlayer))) {
+                if (Actor_IsOnHorse((Actor*)(*(char**)&g_pPlayer))) {
                     yawRate = Actor_GetAimHeading(g_pPlayer);
                 } else {
                     typedef float(__fastcall * FnF)(void*, int);

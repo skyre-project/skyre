@@ -7,7 +7,7 @@
 #include <stdint.h>
 #include "global_names.h"  // global names
 
-extern "C" unsigned int* sub_141490780(void* p);  // the variable's object pointer
+extern "C" unsigned int* BSScript_Variable_AsObjectReference(void* p);  // 141490780: the variable's object pointer
 extern "C" void* DAT_1433d3750;
 
 namespace {
@@ -34,9 +34,9 @@ struct ScriptTypeInfo {
 extern "C" SpellItem* sub_140a339a0(ScriptTypeInfo* variable) {
     SpellItem* result = nullptr;
     if (variable->IsObject()) {
-        BSScript__Object** objectPtr = (BSScript__Object**)sub_141490780(variable);
+        BSScript__Object** objectPtr = (BSScript__Object**)BSScript_Variable_AsObjectReference(variable);
         if (*objectPtr && ((BSScript__IObjectHandlePolicy*)BSScript_Object_pHandlePolicy)->HandleIsType(0x16, (uint64_t)(*objectPtr)->GetHandle())) {
-            BSScript__Object* object = *(BSScript__Object**)sub_141490780(variable);
+            BSScript__Object* object = *(BSScript__Object**)BSScript_Variable_AsObjectReference(variable);
             if (object) {
                 uint64_t handle = (uint64_t)object->GetHandle();
                 if (((BSScript__IObjectHandlePolicy*)BSScript_Object_pHandlePolicy)->IsHandleLoaded(handle))

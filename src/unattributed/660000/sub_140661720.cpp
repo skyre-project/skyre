@@ -14,7 +14,7 @@ struct Opaque_140661720_ctx;
 extern "C" __declspec(dllimport) int __cdecl strcpy_s(char* dst, unsigned long long cap, const char* src);
 extern "C" __declspec(dllimport) int __cdecl tolower(int c);
 extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char* fmt, ...);  // 140118990
-extern "C" BSGameDataSystemUtility* sub_1415999d0();
+extern "C" BSGameDataSystemUtility* BSGameDataSystemUtility_QInstance();  // 1415999d0
 extern "C" void* SettingT_INISettingCollection_InitCollection();  // 14019d780
 extern "C" char DAT_1417f6b84[];  // ".ESP"
 extern "C" char DAT_1417f6b8c[];  // ".ESM"
@@ -76,7 +76,7 @@ extern "C" int sub_140661720(Opaque_140661720_ctx* ctx /* src: GUESS (low) */, c
         }
     }
     *ext = 0;
-    crt_sprintf_s_18990(path, 0x104, str_SDataSIni, ((char*)sub_1415999d0()) + 0x454, name);
+    crt_sprintf_s_18990(path, 0x104, str_SDataSIni, ((char*)BSGameDataSystemUtility_QInstance()) + 0x454, name);
     Settings* s = (Settings*)SettingT_INISettingCollection_InitCollection();  // src: GUESS (medium) INI settings object
     {
         TagScope tag;  // src: GUESS (medium) alloc-tag scope

@@ -52,7 +52,7 @@ static_assert(sizeof(Struct_1407aae50_state) == 0xC, "Struct_1407aae50_state lay
 }
 extern "C" float DAT_14331c458[];
 extern "C" char DAT_1420b8278;
-extern "C" bool sub_14018ff80(unsigned* handle /* src: GUESS (medium) */, char** out /* src: GUESS (medium) */);
+extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_8ff80(unsigned* handle /* src: GUESS (medium) */, char** out /* src: GUESS (medium) */);  // 14018ff80
 extern "C" bool AnimationSystemUtils_GetDeltaTransform(char* actor /* src: GUESS (medium) */, float scale /* src: GUESS (low) */,
                                                        float* outTranslation /* src: GUESS (low) */, float* outEuler /* src: GUESS (low) */,
                                                        bool* hasDelta /* src: GUESS (low) */);
@@ -92,7 +92,7 @@ void MovementTweenerAgentAnimationDriven::Update(char* ctx /* src: GUESS (low) *
     outDelta->unk08 = NiPoint3_ZERO[2];
     Identity((Struct_1407aae50_Identity_outDelta*)outDelta);
     char* actor = 0;  // src: GUESS (medium)
-    sub_14018ff80(&((Struct_1407aae50_state_2*)state)->unk18, &actor);
+    BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&((Struct_1407aae50_state_2*)state)->unk18, &actor);
     if (actor) {
         float vec[3];  // src: GUESS (medium)
         vec[0] = NiPoint3_ZERO[0];
@@ -135,7 +135,7 @@ void MovementTweenerAgentAnimationDriven::Update(char* ctx /* src: GUESS (low) *
         }
         if ((int)state->_refCount == 1 && !hasDelta) {
             Actor* next = 0;  // src: GUESS (low) [retyped next -> Actor: GUESS (confidence: medium), read off the code]
-            sub_14018ff80(&((Struct_1407aae50_state_2*)state)->unk18, (char**)&next);
+            BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&((Struct_1407aae50_state_2*)state)->unk18, (char**)&next);
             if (next) {
                 Actor_FreezeGraphLocomotionChannel((char*)next, 0);
                 state->_refCount = 2;

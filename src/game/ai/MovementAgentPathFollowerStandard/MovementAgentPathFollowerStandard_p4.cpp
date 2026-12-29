@@ -124,7 +124,7 @@ extern "C" int DAT_143350978;
 extern "C" char DAT_141abe460[];
 extern "C" char DAT_1420d3f00[];
 // Setting: float at +8
-extern "C" bool sub_1411d69f0(long long* a1);
+extern "C" bool IMovementState_CanStrafe(long long* a1);  // 1411d69f0
 extern "C" long long MovementPlannerArbiter_CheckVelocityAgainstMovingSpheres(char* a1, float* a2, float* a3, char a4, float* a5);  // 1412250c0
 extern "C" void BSScrapArrayAllocator_Deallocate(void* arr);  // 140ce11f0
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
@@ -314,7 +314,7 @@ bool MovementAgentPathFollowerStandard::ShouldRotateTowardsPath() {
     if (this->path == nullptr)
         return false;
 
-    bool blocked = sub_1411d69f0((long long*)this->movementState);  // src: GUESS (medium)
+    bool blocked = IMovementState_CanStrafe((long long*)this->movementState);  // src: GUESS (medium)
 
     MovementControllerNPC* itf = this->registerInterface;
     IMovementQueryState* query = (IMovementQueryState*)((char* (*)(char*, void*))(*(MovementControllerNPC_vtbl**)(itf))->GetInterface_3)((char*)itf, IMovementQueryState_TypeString);  // src: GUESS (medium)

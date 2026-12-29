@@ -190,7 +190,7 @@ extern "C" uint32_t BSEffectShaderProperty_DetermineTechniqueID(BSShaderProperty
 extern "C" long long BSShaderProperty_RenderPassArray_Add(long long* a1, long long a2, BSShaderProperty* a3, BSGeometry* a4, int a5, char a6, long long a7, long long a8, long long a9, long long a10);  // 1414e78e0
 extern "C" unsigned int sub_141569550(char* a1, void** a2, unsigned int a3, unsigned int* a4, char** a5, char* a6,
                                       char a7, char* a8, char a9, int a10);
-extern "C" void sub_141555390(char* a1, unsigned char a2, char* a3);
+extern "C" void BSRenderPass_SetLights(char* a1, unsigned char a2, char* a3);  // 141555390
 extern "C" void* BSShader_MakeRenderPass(void* a1, BSShaderProperty* a2, void* a3, int a4, unsigned char a5, void* a6);  // 141555820
 extern "C" void BSRenderPass_SetNext(char* a, unsigned long long b);  // 141555420
 namespace {
@@ -241,7 +241,7 @@ struct Struct_14152adf0_material {
 };
 static_assert(sizeof(Struct_14152adf0_material) == 0x58, "Struct_14152adf0_material layout");
 }
-extern "C" void* BSShaderProperty_CopyMembers(BSShaderProperty* a1, void* a2, void* a3);
+extern "C" void* BSShaderProperty_CopyMembers(BSShaderProperty* a1, void* a2, void* a3);  // 1414e72d0
 namespace {
 struct TagScope_141529390 {
     int* slot;
@@ -647,7 +647,7 @@ void* BSEffectShaderProperty::GetRenderPasses(BSGeometry* geometry /* src: GUESS
             char lights[40];
             unsigned char v23 = sub_141569550((char*)this->lightData, (void**)lights, 5, &v34,
                                               (char**)activeShadowSceneNode, (char*)this, v39, (char*)&v39, 0, 0);
-            sub_141555390((char*)pass, v23, lights);  // src: GUESS (low)
+            BSRenderPass_SetLights((char*)pass, v23, lights);  // src: GUESS (low)
             ((Struct_141529cb0_lightData*)this->lightData)->unk20 = 0;
         }
     }
@@ -664,7 +664,7 @@ void* BSEffectShaderProperty::GetRenderPasses(BSGeometry* geometry /* src: GUESS
                 v28->accumulationHint = 9;
                 unsigned char numLights = next->numLights;
                 Struct_14151a160* v30 = (Struct_14151a160*)(numLights ? (char*)next->sceneLights : 0);
-                sub_141555390((char*)v28, numLights, (char*)v30);
+                BSRenderPass_SetLights((char*)v28, numLights, (char*)v30);
                 passToClear = next;
                 if (!renderPass)
                     renderPass = v28;

@@ -1676,7 +1676,7 @@ extern "C" void* TESObjectREFR_GetTeleport(char* a);  // 140301090
 extern "C" bool TaskQueueInterface_ShouldUseTaskQueue();  // 1406e49e0
 extern "C" void TaskQueueInterface_QueueHavokRemove(void* target, char* obj);  // 140668480
 extern "C" bool bhkWorld_Activate(void* target, unsigned char val, unsigned char flag, char force);  // 14104cd50
-extern "C" char sub_14104ca70(void* obj, unsigned char b, unsigned char force);
+extern "C" char bhkWorld_RemoveObjects(void* obj, unsigned char b, unsigned char force);  // 14104ca70
 extern "C" unsigned* TESObjectREFR_GetHandle_f60c0(TESObjectREFR* self, unsigned* out);  // 1402f60c0
 extern "C" void ExtraDataList_SetOpenCloseActivateRef(void* self, unsigned* param_2);  // 140169170
 extern "C" char* sub_1401d93c0(TESForm* form);
@@ -2024,7 +2024,7 @@ extern "C" float TESContainer_GetContainerWeight(char* self);  // 1401e0a80
 extern "C" float Actor_GetMaxCarryWeight(void* self);  // 140685f70
 extern "C" void ExtraDataList_RemoveOwnership(void* a);  // 14016e800
 extern "C" void ProcessLists_GetActorTargetinganObject(void* mgr, unsigned id, void* self, void* arr);  // 14077e770
-extern "C" void sub_14018ff80(void* h, long long* out);
+extern "C" void BSPointerHandleManagerInterface_GetSmartPointer_8ff80(void* h, long long* out);  // 14018ff80
 extern "C" int* Actor_GetCurrentPackageTarget(void* o, char* out);  // 14067f580
 extern "C" void Actor_SetCurrentTarget(Actor* o, TESObjectREFR* owner);  // 14067f510
 extern "C" void ExtraDataList_SetReferenceHandle(void* p, unsigned* key);  // 140161750
@@ -2514,7 +2514,7 @@ extern "C" void ExtraDataList_dtor_57470();  // 140157470
 extern "C" void BSTEventSource_Dispatch_fae10(char* self, void* arg);  // 1402fae10
 extern "C" void IAnimationGraphManagerHolder_dtor_53600(void** a);  // 140553600
 extern "C" char DAT_141829988[];
-extern "C" char sub_140553030(char* self, void* a, unsigned char flag);
+extern "C" char IAnimationGraphManagerHolder_SaveAnimationGraphManager(char* self, void* a, unsigned char flag);  // 140553030
 extern "C" void sub_1402fe050(void* a, void* b);
 extern "C" void TESObjectREFR_SaveControllerManager(void* a, BGSSaveGameBuffer* b, float f);  // 1402e31a0
 extern "C" void* ExtraDataList_GetLastFinishedSequence(void* self);  // 140164eb0
@@ -3065,7 +3065,7 @@ __forceinline void TakeOutOfTheWay(TESObjectREFR* self, TESObjectREFR* activator
         TaskQueueInterface_QueueHavokRemove(TaskQueueInterface_pInstance, model);
     } else {
         bhkWorld_Activate(model, 1, 1, 0);
-        sub_14104ca70(model, 1, 1);
+        bhkWorld_RemoveObjects(model, 1, 1);
     }
 }
 
@@ -4771,7 +4771,7 @@ void TESObjectREFR::AddObjectToContainer(TESBoundObject* object /* src: GUESS (h
         u64 remaining = dependants.size.v;  // src: GUESS (low)
         do {
           long long depHandle = 0;  // src: GUESS (medium)
-          sub_14018ff80(dependants.data + byteOff, &depHandle);
+          BSPointerHandleManagerInterface_GetSmartPointer_8ff80(dependants.data + byteOff, &depHandle);
           Actor* depRef = (Actor*)depHandle;  // src: GUESS (low)
           char scratch[8];  // src: GUESS (low)
           TESObjectREFR* newOwner = (TESObjectREFR*)((depRef && *Actor_GetCurrentPackageTarget(depRef, scratch)) ? (void*)this : nullptr);  // src: GUESS (medium)
@@ -4957,7 +4957,7 @@ unsigned int TESObjectREFR::DetachHavok() {
         TESObjectREFR_DetachWaterfallHavok(self);
         LOADED_REF_DATA* loadedAgain = self->loadedData;  // src: GUESS (medium) re-read after sub_1402e9130
         if (!loadedAgain || !(*(char*)&loadedAgain->flags & 1)) {
-            sub_14104ca70(root3D, 1, 0);
+            bhkWorld_RemoveObjects(root3D, 1, 0);
         }
     }
     LOADED_REF_DATA* loadedNow = self->loadedData;  // src: GUESS (medium) loaded-data block
@@ -4966,7 +4966,7 @@ unsigned int TESObjectREFR::DetachHavok() {
         if (found) ExtraDataList_RemoveExtra((ExtraDataList*)&self->extraList, (ExtraPersistentCell*)found, 1);
         if (root3D) {
             self->ReleaseTriggers();
-            sub_14104ca70(root3D, 1, 0);
+            bhkWorld_RemoveObjects(root3D, 1, 0);
             result = 1;
         }
         ModuleTlsBlock** tls = (ModuleTlsBlock**)__readgsqword(0x58);
@@ -7735,7 +7735,7 @@ char TESObjectREFR::SaveAnimation(BGSSaveGameBuffer* streamBuf /* src: GUESS (lo
     if (streamBuf) {
         SaveGuard guard = { (void*)AnimationStreamSaveGame_vftable, ((char*)streamBuf) };  // src: GUESS (medium)
         unsigned char useFlag = (((BGSSaveLoadGame*)pSaveLoadGame)->globalFlags >> 2) & 1;  // src: GUESS (low)
-        if (!::sub_140553030((char*)&(*(void**)&static_cast<IAnimationGraphManagerHolder&>(*this)), &guard, useFlag)) {
+        if (!::IAnimationGraphManagerHolder_SaveAnimationGraphManager((char*)&(*(void**)&static_cast<IAnimationGraphManagerHolder&>(*this)), &guard, useFlag)) {
             BSDismemberSkinInstance* skinInst = 0;  // src: GUESS (low)
             NiNode* niObj = TESObjectREFR_Get3D2(this);  // src: GUESS (medium)
             if (niObj) {

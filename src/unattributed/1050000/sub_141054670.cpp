@@ -57,7 +57,7 @@ static_assert(sizeof(Struct_141054670_child_container) == 0x128, "Struct_1410546
 }
 extern "C" char DAT_143337690[];
 extern "C" bhkRigidBody* bhkCollisionObject_func(void* p);  // 1402fa190
-extern "C" hkpMotion* sub_140b4d460(const void* obj);
+extern "C" hkpMotion* hkpRigidBody_getStoredDynamicMotion(const void* obj);  // 140b4d460
 extern "C" float bhkRigidBody_GetInverseMass(hkpMotion* p);  // 140b4f4b0
 extern "C" void hkpRigidBody_setMass(void* p, float v);  // 140b4cdd0
 extern "C" unsigned long long sub_141054670(Struct_141054670_owner* owner /* src: GUESS (low) */, float* scale_ptr /* src: GUESS (low) */);
@@ -82,13 +82,13 @@ extern "C" unsigned long long sub_141054670(Struct_141054670_owner* owner /* src
             bhkRefObject* coll_obj = (bhkRefObject*)bhkCollisionObject_func(matched);  // src: GUESS (medium) collision object
             if (coll_obj != 0 && coll_obj->referencedObject != nullptr) {
                 Struct_141054670_ref_target* ref_target = (Struct_141054670_ref_target*)*(char**)&coll_obj->referencedObject;  // src: GUESS (medium) referenced object
-                hkpMotion* override_obj = sub_140b4d460(ref_target);  // retail passes it (Hex-Rays dropped the argument, 2026-11-11) (src: GUESS (low))
+                hkpMotion* override_obj = hkpRigidBody_getStoredDynamicMotion(ref_target);  // retail passes it (Hex-Rays dropped the argument, 2026-11-11) (src: GUESS (low))
                 hkpMotion* payload_owner = (hkpMotion*)((override_obj == 0) ? (char*)&ref_target->unk150 : (char*)override_obj);  // src: GUESS (medium) payload owner
                 float payload_scalar = bhkRigidBody_GetInverseMass(payload_owner);  // src: GUESS (medium) payload scalar
                 if (payload_scalar > 0.0f) {
                     float scale = *scale_ptr;  // src: GUESS (medium) caller-supplied multiplier
                     ref_target = (Struct_141054670_ref_target*)*(char**)&coll_obj->referencedObject;
-                    void* o2 = (ref_target == 0) ? (void*)0 : sub_140b4d460(ref_target);  // src: GUESS (low) override object
+                    void* o2 = (ref_target == 0) ? (void*)0 : hkpRigidBody_getStoredDynamicMotion(ref_target);  // src: GUESS (low) override object
                     if (ref_target == 0 || o2 == 0) {
                         if (ref_target != 0) hkpRigidBody_setMass(ref_target, payload_scalar * scale);
                     } else {

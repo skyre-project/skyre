@@ -547,7 +547,7 @@ extern "C" bool BSPathingQueue_GetFirst(void* res, void* outMesh);  // 1411eaaa0
 extern "C" {
 bool BSTArrayHeapAllocator_Allocate(void* arr, unsigned n, unsigned elemSize);  // BSTArray alloc
 bool BSTArrayHeapAllocator_Reallocate(void* arr, unsigned n, unsigned size, int a4, int a5, unsigned elemSize);  // BSTArray realloc
-void sub_1411b8ac0(void* stream, void* dst);
+void BSTPathingFactoryManager_Read(void* stream, void* dst);
 void BSTArray_ConstructVertexRange(void* arr, unsigned from, unsigned count);
 void BSNavmeshVertex_Read(void* vtx, void* stream);
 void sub_1411fe030(void* tri, void* stream);
@@ -1155,7 +1155,7 @@ void BSNavmesh::Read(PathingStreamMasterFileRead* stream /* src: GUESS (high) */
     TagScope_1411e0480 tag(0x4c);
     int lead = 0;  // src: GUESS (medium) leading u32, read and discarded
     rd32(stream, &lead);
-    sub_1411b8ac0(stream, &this->parentCell);
+    BSTPathingFactoryManager_Read(stream, &this->parentCell);
 
     unsigned nv;  // src: GUESS (high) vertex count
     rd32(stream, &nv);

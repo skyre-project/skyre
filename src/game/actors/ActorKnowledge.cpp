@@ -255,7 +255,7 @@ extern "C" void BSTArrayBase_MoveItems(void*, long long, unsigned, unsigned, uns
 extern "C" float DAT_1417f4248;
 extern "C" void* DAT_143250828;
 extern "C" void Actor_PushNotifyRefLocked(void*, void*);  // 1407c5ee0
-extern "C" void sub_14018ff80(void*, void*);
+extern "C" void BSPointerHandleManagerInterface_GetSmartPointer_8ff80(void*, void*);  // 14018ff80
 extern "C" void sub_1407265a0(void*);
 BSA33_DEFINE_REFG20()
 extern "C" void ActorKnowledge_ReleaseEntries(void*);  // 1407c48b0
@@ -517,7 +517,7 @@ void ActorKnowledge::SetFloatAtF44IfUnsetAndNotifyProcess(unsigned newValue /* s
         Actor_PushNotifyRefLocked(pDetectionManager, this);
         RefG20 ownerRef;  // src: GUESS (medium) owner reference fetched from +0x14
         ownerRef.p = 0;
-        sub_14018ff80(&this->target, &ownerRef.p);
+        BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&this->target, &ownerRef.p);
         if (ownerRef.p != 0 && ((Struct_1407c4580_ownerRef_p*)ownerRef.p)->unkF8 != 0)
             sub_1407265a0((void*)((Struct_1407c4580_ownerRef_p*)ownerRef.p)->unkF8);
     }

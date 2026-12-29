@@ -513,7 +513,7 @@ char* make_collector(int mode /* src: GUESS (medium) */) {
     return nullptr;
 }
 }
-extern "C" void* sub_14020d030(void* self);
+extern "C" void* BGSLocalizedString_ctor(void* self);  // 14020d030
 extern "C" char* TESCondition_ctor(char* a);  // 1404a67f0
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
@@ -984,15 +984,15 @@ struct Rec {
 typedef unsigned int u32;
 typedef unsigned long long u64;
 extern "C" bool sub_1405f1250(void* tbl, TESQuest* obj);
-extern "C" void sub_14018ff80(int* id, long long* out);
+extern "C" void BSPointerHandleManagerInterface_GetSmartPointer_8ff80(int* id, long long* out);  // 14018ff80
 extern "C" void** sub_1406f4be0(AIProcess* a, volatile long** out);
-extern "C" void sub_1405ec640(volatile long* p);
+extern "C" void DialogueItem_dtor(volatile long* p);  // 1405ec640
 extern "C" MenuTopicManager* DAT_1431df408;
 extern "C" ProcessLists* DAT_14219e570;  // class: ProcessLists (te: singleton (methods retail calls on it))
 namespace {
 __forceinline void Release(volatile long* handle /* src: GUESS (medium) refcounted handle */) {
     if (handle && _InterlockedExchangeAdd(handle, -1) == 1) {
-        sub_1405ec640(handle);
+        DialogueItem_dtor(handle);
         ((void (*)(void* p, u32 size))operator_delete_sized)((void*)handle, 0x48);
     }
 }
@@ -1080,7 +1080,7 @@ TESQuest* TESQuest::Construct() {
     this->lastVisitorID = 0;
     Struct_1403cdf70_sub* sub = (Struct_1403cdf70_sub*)&static_cast<TESFullName&>(*obj);  // src: GUESS (low) (reused pointer to a sub-object)
     sub->unk00 = TESFullName_vftable;
-    sub_14020d030(&obj->fullName);  // TESBoundObject ctor; src: GUESS (low)
+    BGSLocalizedString_ctor(&obj->fullName);  // TESBoundObject ctor; src: GUESS (low)
     *(void**)obj = TESQuest_vftable;
     sub->unk00 = TESQuest_vftable_TESFullName;
     sub = (Struct_1403cdf70_sub*)&obj->instanceData;
@@ -2809,7 +2809,7 @@ bool TESQuest::IsNotTargetedByTrackedActors() {
         for (; idIt != idEnd; ++idIt) {
             refId = *idIt;
             Struct_1403da770_ref* ref = 0;  // src: GUESS (medium) resolved reference
-            sub_14018ff80(&refId, (long long*)&ref);
+            BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&refId, (long long*)&ref);
             if (ref) {
                 volatile long* tmp = nullptr;  // src: GUESS (low) extra handle released at end
                 volatile Struct_1403da770_h* h = nullptr;  // src: GUESS (medium) target handle
@@ -2824,7 +2824,7 @@ bool TESQuest::IsNotTargetedByTrackedActors() {
                 }
                 noActiveTarget = !h || !((Struct_1403da770_h_2*)h)->unk20 || *(char**)&h->unk30 != (char*)this;
                 if (h && _InterlockedExchangeAdd(&h->unk00, -1) == 1) {
-                    sub_1405ec640(&h->unk00);
+                    DialogueItem_dtor(&h->unk00);
                     ((void (*)(void* p, u32 size))operator_delete_sized)((void*)h, 0x48);
                 }
             }

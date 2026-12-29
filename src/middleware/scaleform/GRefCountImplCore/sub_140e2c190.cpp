@@ -19,7 +19,7 @@ static_assert(sizeof(Struct_140e2c190_v11) == 0x20, "Struct_140e2c190_v11 layout
 extern "C" char DAT_1418ef390[];
 extern "C" char DAT_141a3ebc8[];
 extern "C" void RefCountImpl_AddRef(void* p);  // 140cf31e0
-extern "C" void sub_140e84800(void* p);
+extern "C" void GRectPacker_ctor(void* p);  // 140e84800
 extern "C" char* sub_140e853c0(char* a);
 
 extern "C" GVClass_141a3ebc8* sub_140e2c190(GVClass_141a3ebc8* self /* src: GUESS (medium) */, void* a2, void* object /* src: GUESS (low) */, void* a4, void* a5, void* a6, void* a7, char a8) {
@@ -43,7 +43,7 @@ extern "C" GVClass_141a3ebc8* sub_140e2c190(GVClass_141a3ebc8* self /* src: GUES
         RefCountImpl_AddRef(a5);
     self->unk40 = a5;
     self->unk48 = a7;
-    sub_140e84800(&self->unk50);
+    GRectPacker_ctor(&self->unk50);
     sub_140e853c0((char*)&self->unk108);
     self->unk1A8 = 0x3F800000;
     self->unk1AC = 0x3D800000;

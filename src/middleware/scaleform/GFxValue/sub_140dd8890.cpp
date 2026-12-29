@@ -51,7 +51,7 @@ extern "C" void GMatrix2D_TransformByInverse(float* a1, float* a2, float* a3);  
 extern "C" long long GFxCharacter_GetPerspective3D(char* a1, char a2);  // 140d33fa0
 extern "C" long long GFxCharacter_GetView3D(char* a1, char a2);  // 140d35730
 extern "C" void GFxCharacter_GetWorldMatrix3D(void* a1, void* a2);  // 140d35810
-extern "C" bool sub_140d35f00(void* a1, bool a2);
+extern "C" bool GFxASCharacter_IsUsedAsMask(void* a1, bool a2);  // 140d35f00
 extern "C" void GScreenToWorld_GetWorldPoint(void* a1, float* a2);  // 140def570
 
 namespace {
@@ -86,7 +86,7 @@ extern "C" GFxButtonCharacter* sub_140dd8890(GFxButtonCharacter* self, float* a2
     char mat3d[64];
 
     mat0 = *(Matrix2D*)&self->Matrix_1;
-    if (sub_140d35f00(self, true)) {
+    if (GFxASCharacter_IsUsedAsMask(self, true)) {
         long long perspective3D = GFxCharacter_GetPerspective3D((char*)self, 1);
         long long view3D = GFxCharacter_GetView3D((char*)self, 1);
         if (perspective3D) {
@@ -119,7 +119,7 @@ extern "C" GFxButtonCharacter* sub_140dd8890(GFxButtonCharacter* self, float* a2
             Struct_140dd8890_v15* v15 = (Struct_140dd8890_v15*)((char**)self->unk120)[wideIndex];
             if (v15) {
                 mat1 = *(Matrix2D*)&v15->unk58;
-                if (sub_140d35f00(v15, true)) {
+                if (GFxASCharacter_IsUsedAsMask(v15, true)) {
                     long long perspective3D = GFxCharacter_GetPerspective3D((char*)v15, 1);
                     long long view3D = GFxCharacter_GetView3D((char*)v15, 1);
                     if (perspective3D) {

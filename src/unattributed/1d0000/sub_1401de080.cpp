@@ -4,8 +4,8 @@
 //   mov r8b,1; mov edx,0x20; jmp sub_1403b5710
 #include "types/TESFaction.h"
 #include "types/TESForm.h"
-extern "C" long long sub_1403b5710(TESForm* obj /* src: GUESS (low) */, int flags /* src: GUESS (low) */, bool enable /* src: GUESS (low) */);
+extern "C" long long TESFaction_SetFlag(TESForm* obj /* src: GUESS (low) */, int flags /* src: GUESS (low) */, bool enable /* src: GUESS (low) */);  // 1403b5710
 
 extern "C" long long sub_1401de080(TESFaction* obj /* src: GUESS (low) */) {
-    return sub_1403b5710(obj, 0x20, true);
+    return TESFaction_SetFlag(obj, 0x20, true);
 }

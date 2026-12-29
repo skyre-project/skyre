@@ -79,7 +79,7 @@ extern "C" void GFxValue_ObjectInterface_ObjectAddRef(void* unused, char* tag, i
 extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, char* t, int* p);  // 140cf6890
 extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));  // 1415a7e5c
 extern "C" void __cdecl EHVectorConstructorIterator(void* ptr, unsigned long long size, unsigned long long count, void(__cdecl* ctor)(void*), void(__cdecl* dtor)(void*));  // 1415a7fc4
-extern "C" bool sub_140cf97b0(char* self);
+extern "C" bool BSInputManager_QUsingGamepad(char* self);  // 140cf97b0
 extern "C" long long FxValue_AssignAndInvokeCall(void* ctx, int* val, Provider* prov);  // 14117a9d0
 extern "C" char* DAT_143204b30;
 extern "C" unsigned int DAT_1420bc9b0;
@@ -199,13 +199,13 @@ struct Struct_1409ac6d0_pendingObj {
 };
 static_assert(sizeof(Struct_1409ac6d0_pendingObj) == 0x20, "Struct_1409ac6d0_pendingObj layout");
 }
-extern "C" void* InputEvent_QUserEvent_7eed0(void);
+extern "C" void* InputEvent_QUserEvent_7eed0(void);  // 14017eed0
 extern "C" void sub_14095f710(char* a, float b, float c);
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);
-extern "C" void** BSFixedString_ctor_b1040(void** dst, void* const* src);
-extern "C" void BSFixedString_Release(clib::BSFixedString* str);
-extern "C" char** BSFixedString_assign_b11e0(char** self, char** other);
-extern "C" void operator_delete_sized(void* block, unsigned int size);
+extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
+extern "C" void** BSFixedString_ctor_b1040(void** dst, void* const* src);  // 140eb1040
+extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
+extern "C" char** BSFixedString_assign_b11e0(char** self, char** other);  // 140eb11e0
+extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 extern "C" MenuControls* DAT_1431dfd78;
 extern "C" int DAT_1420bc678;
 extern "C" int DAT_1420bc67c;
@@ -216,7 +216,7 @@ extern "C" MemoryManager DAT_14369a810;
 extern "C" void* DAT_1420ae738;
 extern "C" void* DAT_1420abc78;
 extern "C" void sub_1409ad290();
-extern "C" unsigned char MessageBoxMenu_Create_625f0(long long param_1, long long param_2, unsigned char param_3, unsigned param_4, unsigned param_5, long long param_6, ...);
+extern "C" unsigned char MessageBoxMenu_Create_625f0(long long param_1, long long param_2, unsigned char param_3, unsigned param_4, unsigned param_5, long long param_6, ...);  // 1409625f0
 
 // sub_1409ac440  name: JournalMenu::AdvanceMovie  // src: COMMONLIB (vtable slot 0x5: void AdvanceMovie(float a_interval, std::uint32_t a_currentTime) override)
 // sub_1409ac440: call sub_14116ee30; if global->+0x61 set, tail-call sub_14098fcc0(global, a1+0x10, true)
@@ -299,7 +299,7 @@ bool JournalMenu::CanProcess(ButtonEvent* event /* src: GUESS (high) */) {
 char JournalMenu::ProcessThumbstick(ButtonEvent* event) {
     SKD_FN(1409acd90);
     Struct_1409acd90_menu* menu /* src: GUESS (low) */ = (Struct_1409acd90_menu*)this;
-    if (!sub_140cf97b0(g_Main_ctor_ptr)) {
+    if (!BSInputManager_QUsingGamepad(g_Main_ctor_ptr)) {
         return 1;
     }
     if (event->value == 0.0f && event->heldDownSecs == 0.0f) {

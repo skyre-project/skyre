@@ -38,11 +38,11 @@ extern "C" unsigned short DAT_141a273a8[];
 
 extern "C" void GRefCountNTSImpl_Release(void* a1);  // 140cf3270
 extern "C" int G_towlower(unsigned short a1);  // 140cfc3e0
-extern "C" int sub_140cfc470(unsigned short a1);
+extern "C" int G_towupper(unsigned short a1);  // 140cfc470
 extern "C" uint64_t crt_wcslen(const unsigned short* a1);  // 140cfc570
 extern "C" GlyphIter* sub_140d92710(void* a1, GlyphIter* out, int64_t ch);
 extern "C" bool sub_140d94d30(GFxEditTextCharacter* a1);
-extern "C" bool sub_140d94d60(void* a1);
+extern "C" bool GFxEditTextCharacter_IsSelectable(void* a1);  // 140d94d60
 extern "C" char* GFxEditTextCharacter_NotifyChanged(GFxEditTextCharacter* a1);  // 140d95550
 extern "C" char GFxEditTextCharacter_UpdateVariable(GFxEditTextCharacter* a1);  // 140d9e690
 extern "C" uint64_t StyledText_GetTextLength(void* a1);  // 140e40800
@@ -100,7 +100,7 @@ extern "C" void sub_140d90240(GFxEditTextCharacter* self /* src: GUESS (high) */
         do {
             int64_t glyph = srcText[idx];  // src: GUESS (medium)
             if (!hasFont || !((Struct_140d90240_unk118*)self->unk118)->unk180 ||
-                (sub_140d94d30(self) && !sub_140d94d60(self))) {
+                (sub_140d94d30(self) && !GFxEditTextCharacter_IsSelectable(self))) {
                 goto insert_char;
             }
             {
@@ -114,7 +114,7 @@ extern "C" void sub_140d90240(GFxEditTextCharacter* self /* src: GUESS (high) */
                     goto insert_char;
 
                 // Glyph missing: retry with the case-swapped variant.
-                int upper = sub_140cfc470(glyph);  // src: GUESS (low)
+                int upper = G_towupper(glyph);  // src: GUESS (low)
                 int lower = G_towlower(glyph);  // src: GUESS (low)
                 if ((int)glyph != upper)
                     lower = upper;

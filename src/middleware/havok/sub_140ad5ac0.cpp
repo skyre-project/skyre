@@ -63,7 +63,7 @@ extern "C" float DAT_141b5bdc4;
 
 extern "C" unsigned hkQuaternionf_setShortestRotation(__m128* outQ, __m128* from, __m128* to);  // 1403fa250
 extern "C" float acosf_a98fa(float x);  // 1415a98fa: acosf
-extern "C" __m128* sub_140acaea0(void* a1);
+extern "C" __m128* hkbContext_getWorldUpWS(void* a1);  // 140acaea0
 extern "C" void hkbFootIkDriver_computeAxis(float angle, __m128* axis, __m128* v);  // 140ad6d00
 
 namespace {
@@ -144,7 +144,7 @@ extern "C" void sub_140ad5ac0(void* a1, void** a2, __m128* a3, __m128* a4) {
     v20 = QuatRotate(*(__m128*)m->unk40, Q);
     __m128 n50 = Normalize3(QuatRotate(*(__m128*)m->unk50, a3[1]));
 
-    __m128 up = *sub_140acaea0(a2);
+    __m128 up = *hkbContext_getWorldUpWS(a2);
     float d = Dot3(up, n50);
     if (!(d >= DAT_1419c0f48) || d > DAT_1419c0f44) {
         *a4 = QuatRotate(*(__m128*)&((Struct_140ad5ac0_ret*)(ModelOf(a2)))->unk30[0], a3[1]);
@@ -153,7 +153,7 @@ extern "C" void sub_140ad5ac0(void* a1, void** a2, __m128* a3, __m128* a4) {
 
     v30 = Normalize3(CrossC9(up, n50));
     hkbFootIkDriver_computeAxis(params->unk34, &v30, &v20);
-    __m128 up2 = *sub_140acaea0(a2);
+    __m128 up2 = *hkbContext_getWorldUpWS(a2);
     v60 = CrossC9(v30, up2);
     hkbFootIkDriver_computeAxis(params->unk38, &v60, &v40);
 

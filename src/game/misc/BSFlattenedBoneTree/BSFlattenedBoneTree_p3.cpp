@@ -44,17 +44,17 @@ extern "C" char DAT_142079518[];
 extern "C" char DAT_142079514[];
 extern "C" unsigned DAT_14331c600;
 extern "C" unsigned char DAT_1420cedf4;
-extern "C" void BSTArrayBase_ctor(void* sizeHolder);
-extern "C" void BSTArrayBase_InitialReserve(void* sizeHolder, void* functor, unsigned cap, unsigned elem);
-extern "C" unsigned BSTArrayBase_AddUninitialized(void* sizeHolder, void* functor, unsigned cap, unsigned elem);
-extern "C" void BSTArrayBase_dtor_e0ca0(void* sizeHolder);
-extern "C" void BSScrapArrayAllocator_Deallocate(void* scrapArr);
-extern "C" void TraverseChildGraph(void* arr, unsigned idx, void* node);
-extern "C" void BSTArrayBase_ClearAndDeallocate(void* p);
-extern "C" void sub_14020ade0(void* p);
-extern "C" void BSFixedString_assign_b11e0(void* dst, void* src);
-extern "C" unsigned long long BSFixedString_length(void* s);
-extern "C" void BSTScatterTable_Insert_f51b0(void* map, void* key, void* idxPtr, void* treePtr);
+extern "C" void BSTArrayBase_ctor(void* sizeHolder);  // 140ce0970
+extern "C" void BSTArrayBase_InitialReserve(void* sizeHolder, void* functor, unsigned cap, unsigned elem);  // 140ce09f0
+extern "C" unsigned BSTArrayBase_AddUninitialized(void* sizeHolder, void* functor, unsigned cap, unsigned elem);  // 140ce0a20
+extern "C" void BSTArrayBase_dtor_e0ca0(void* sizeHolder);  // 140ce0ca0
+extern "C" void BSScrapArrayAllocator_Deallocate(void* scrapArr);  // 140ce11f0
+extern "C" void TraverseChildGraph(void* arr, unsigned idx, void* node);  // 140ef59a0
+extern "C" void BSTArrayBase_ClearAndDeallocate(void* p);  // 14020aea0
+extern "C" void NiCloningProcess_TableType_NiObject_NiObject_dtor(void* p);  // 14020ade0
+extern "C" void BSFixedString_assign_b11e0(void* dst, void* src);  // 140eb11e0
+extern "C" unsigned long long BSFixedString_length(void* s);  // 140eb1380
+extern "C" void BSTScatterTable_Insert_f51b0(void* map, void* key, void* idxPtr, void* treePtr);  // 140ef51b0
 #pragma pack(push, 1)
 #pragma pack(pop)
 namespace flatten_bones {
@@ -192,7 +192,7 @@ struct CloningProcess : NiCloningProcess {
     }
     __forceinline ~CloningProcess() {
         BSTArrayBase_ClearAndDeallocate(SCATTER_BODY(&processMap));
-        sub_14020ade0(SCATTER_BODY(&cloneMap));
+        NiCloningProcess_TableType_NiObject_NiObject_dtor(SCATTER_BODY(&cloneMap));
     }
 };
 }

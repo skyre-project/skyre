@@ -76,7 +76,7 @@ struct Struct_1402cec80_ctx {
 static_assert(sizeof(Struct_1402cec80_ctx) == 0x20, "Struct_1402cec80_ctx layout");
 }
 
-extern "C" bool sub_1402be800(TESObjectCELL* self, TESObjectREFR* other);
+extern "C" bool TESObjectCELL_GetActorInLockList(TESObjectCELL* self, TESObjectREFR* other);  // 1402be800
 extern "C" void* BSPathingLocation_ctor_b65c0(void* a1);  // 1411b65c0
 extern "C" bool Actor_GetCurrentPathfindingGoal_a7020(Actor* a1, void* a2);  // 1406a7020
 extern "C" char* BSPathingLocation_GetCell(void* a);  // 1411b7070
@@ -110,7 +110,7 @@ extern "C" int sub_1402cec80(Struct_1402cec80_self* self, Struct_1402cec80_obj* 
         if (form) {
             Character* typedForm = ((TESForm*)form)->formType == 0x3e ? (Character*)form : nullptr;  // src: GUESS (medium) form of type 0x3e [retyped typedForm -> Character: GUESS (confidence: medium), read off the code]
             if (typedForm && typedForm != (Character*)ctx->unk08) {
-                if (sub_1402be800((TESObjectCELL*)ctx->unk00, typedForm)) {
+                if (TESObjectCELL_GetActorInLockList((TESObjectCELL*)ctx->unk00, typedForm)) {
                     char scratch[56];  // src: GUESS (medium) scratch object for the check
                     BSPathingLocation_ctor_b65c0(scratch);
                     bool clear = !Actor_GetCurrentPathfindingGoal_a7020(typedForm, scratch);  // src: GUESS (medium) failed check clears the flag

@@ -230,10 +230,10 @@ extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
 extern "C" void BSTArrayHeapAllocator_dtor(void* self);  // 140ce0f30
 extern "C" void IMenu_dtor_6ed80(void** self);  // 14116ed80
 extern "C" void crt_global_delete(void* block, unsigned int size);  // 141177a80
-extern "C" void* GString_ctor_fc860(void* out, const char* str);
-extern "C" void FavoritesMenu_FadeDone();
-extern "C" void PlayMenuAcceptSound();
-extern "C" void FavoritesMenu_ItemSelect();
+extern "C" void* GString_ctor_fc860(void* out, const char* str);  // 140cfc860
+extern "C" void FavoritesMenu_FadeDone();  // 14092cc30
+extern "C" void PlayMenuAcceptSound();  // 140991e00
+extern "C" void FavoritesMenu_ItemSelect();  // 14092ccd0
 extern "C" char DAT_141974a38[];
 extern "C" char DAT_14184ce08[];
 extern "C" char DAT_14196f4c0[];
@@ -261,27 +261,27 @@ struct Owner;
 typedef long long ll;
 }
 extern "C" char* DAT_1431a42f8;
-extern "C" unsigned char ExtraDataList_GetHotkeyIndex(ExtraDataList* self);
-extern "C" void InventoryEntryData_dtor(Owner* self);
-extern "C" void* InventoryEntryData_GetFavoriteExtraList(char* self);
-extern "C" BaseExtraList* sub_140228e10(char* s, char flag);
-extern "C" unsigned int InventoryEntryData_GetCountDelta(char* a);
-extern "C" void** TESObjectREFR_GetInventoryChanges(char* a);
-extern "C" unsigned int TESObjectREFR_GetRaceShieldBipedObject(char* a);
-extern "C" unsigned long long Actor_GetEquippedShout(char* a);
+extern "C" unsigned char ExtraDataList_GetHotkeyIndex(ExtraDataList* self);  // 140163960
+extern "C" void InventoryEntryData_dtor(Owner* self);  // 140228110
+extern "C" void* InventoryEntryData_GetFavoriteExtraList(char* self);  // 140228c60
+extern "C" BaseExtraList* InventoryEntryData_GetWornExtra(char* s, char flag);  // 140228e10
+extern "C" unsigned int InventoryEntryData_GetCountDelta(char* a);  // 140228e80
+extern "C" void** TESObjectREFR_GetInventoryChanges(char* a);  // 14022b2c0
+extern "C" unsigned int TESObjectREFR_GetRaceShieldBipedObject(char* a);  // 1402e5ba0
+extern "C" unsigned long long Actor_GetEquippedShout(char* a);  // 1406d7070
 extern "C" unsigned int sub_1406d9250(char* a);
-extern "C" void ActorEquipManager_EquipSpell(void* a, void* b, void* c, long long d);
-extern "C" void ActorEquipManager_EquipShout(void* a, void* b, void* c);
-extern "C" void ActorEquipManager_ToggleEquipItem(char* a1, long long a2, long long* a3, long long a4, bool a5);
+extern "C" void ActorEquipManager_EquipSpell(void* a, void* b, void* c, long long d);  // 1406dc4f0
+extern "C" void ActorEquipManager_EquipShout(void* a, void* b, void* c);  // 1406dc5d0
+extern "C" void ActorEquipManager_ToggleEquipItem(char* a1, long long a2, long long* a3, long long a4, bool a5);  // 1406dd100
 extern "C" void sub_1407416b0(char* a1);
 extern "C" unsigned long long sub_1409512c0(char* a, char* b);
-extern "C" void UIUtils_PlayMenuSound_920a0(void* arg);
-extern "C" void operator_delete_sized(void* p, size_t size);
+extern "C" void UIUtils_PlayMenuSound_920a0(void* arg);  // 1409920a0
+extern "C" void operator_delete_sized(void* p, size_t size);  // 1415a743c
 namespace {
 struct Owner_14092d7a0;
 struct VObj_14092d7a0;
 }
-extern "C" char GFxValue_ObjectInterface_RemoveElements(void* unused, void* o, unsigned int start, int count);
+extern "C" char GFxValue_ObjectInterface_RemoveElements(void* unused, void* o, unsigned int start, int count);  // 140cf6f40
 // 1415a743c
 namespace {
 struct ItemNode {
@@ -654,8 +654,8 @@ bool FavoritesMenu::UseHotkeyItem(unsigned char hotkeySlot /* src: GUESS (medium
         if (handled)
             break;
         if (InventoryEntryData_GetFavoriteExtraList((char*)entry)) {
-            BaseExtraList* leftHand = sub_140228e10((char*)entry, 1);  // src: GUESS (low)
-            BaseExtraList* rightHand = sub_140228e10((char*)entry, 0);  // src: GUESS (low)
+            BaseExtraList* leftHand = InventoryEntryData_GetWornExtra((char*)entry, 1);  // src: GUESS (low)
+            BaseExtraList* rightHand = InventoryEntryData_GetWornExtra((char*)entry, 0);  // src: GUESS (low)
             ExtraDataList* boundForm = (ExtraDataList*)InventoryEntryData_GetFavoriteExtraList((char*)entry);  // src: GUESS (low)
             if (ExtraDataList_GetHotkeyIndex(boundForm) == hotkeySlot && (!leftHand || !rightHand)) {
                 long long equipArg = equipSlot;  // src: GUESS (low)

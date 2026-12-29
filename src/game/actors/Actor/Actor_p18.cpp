@@ -117,7 +117,7 @@ struct Struct_1406801d0_objectReference {
 static_assert(sizeof(Struct_1406801d0_objectReference) == 0xB8, "Struct_1406801d0_objectReference layout");
 }
 extern "C" float DAT_1417e2820;
-extern "C" bool sub_14018ff80(unsigned* handle, char** out);
+extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_8ff80(unsigned* handle, char** out);  // 14018ff80
 extern "C" unsigned int TESAIForm_GetAggroRadius(char* a, char* b);  // 1401dee20
 extern "C" unsigned long long* TESPackage_CreatePackage(unsigned param_1, void* param_2, void* param_3, void* param_4);  // 140496a80
 extern "C" char* PackageLocation_ctor_a3370(char* a);  // 1404a3370
@@ -271,7 +271,7 @@ __forceinline bool test_bit23(unsigned v) {
 }
 }
 extern "C" void Actor_WarpActorAndFollowers_845f0(Actor*, void*, float, float, void*, void*, unsigned char, unsigned char, unsigned char);  // 1406845f0
-extern "C" bool sub_140285a30(Actor* self);
+extern "C" bool Actor_IsOnHorse(Actor* self);  // 140285a30
 struct BGSSaveLoadGame;
 struct TES;
 extern "C" void* DAT_14219e5e8;
@@ -604,7 +604,7 @@ void Actor::InitiateAggroRadiusGuardPackage(unsigned* handle /* src: GUESS (medi
             GuardActorPackageData_SetWarnedActor((char*)pathPos, &idCopy);
 
             RefGuard_1406801d0 refGuard;
-            sub_14018ff80(handle, &refGuard.p);
+            BSPointerHandleManagerInterface_GetSmartPointer_8ff80(handle, &refGuard.p);
             TESObjectREFR* refObj = (TESObjectREFR*)refGuard.p;  // src: GUESS (medium)
 
             AIProcess_SetActionHeadtrackTarget((char*)this->currentProcess, (char*)refObj);
@@ -813,7 +813,7 @@ bool Actor::CanMove() {
     uint32_t typeBits = flags & 0x1e00000;  // src: GUESS (low)
     if (typeBits == 0xc00000 || typeBits == 0x600000) return false;
     if (flags & 0x3c000) {
-        if (!sub_140285a30(this)) return false;
+        if (!Actor_IsOnHorse(this)) return false;
     }
     return true;
 }

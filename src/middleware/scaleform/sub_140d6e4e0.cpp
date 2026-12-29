@@ -21,7 +21,7 @@ struct ColorTransform {  // GRenderer::Cxform
 };
 }  // namespace
 
-extern "C" void sub_140d70350(Formatter* self, const Sink* sink);  // the constructor
+extern "C" void GMsgFormat_ctor(Formatter* self, const Sink* sink);  // 140d70350: the constructor
 extern "C" void GMsgFormat_Parse(Formatter* self, const char* format);  // 140d73800
 extern "C" void GMsgFormat_FormatD1_float(Formatter* self, const float* value);  // 140d033f0: GMsgFormat::FormatD1<float>
 extern "C" void GMsgFormat_FinishFormatD(Formatter* self);  // 140d71e70: writes the text
@@ -33,7 +33,7 @@ extern "C" void sub_140d6e4e0(const ColorTransform* self, char* text) {
     sink.destination = text;
     sink.size = 512;
     Formatter formatter;
-    sub_140d70350(&formatter, &sink);
+    GMsgFormat_ctor(&formatter, &sink);
     GMsgFormat_Parse(&formatter,
                      "    *         +\n"
                      "| {0:4.4} {1:4.4}|\n"

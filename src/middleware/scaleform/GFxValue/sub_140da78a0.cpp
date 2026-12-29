@@ -61,7 +61,7 @@ struct Val;
 }
 
 extern "C" void GRefCountBaseGC_323_ReleaseInternal(char* self);  // 140cf6c80
-extern "C" double sub_140d0b210();
+extern "C" double GASNumberUtil_NaN();  // 140d0b210
 extern "C" void GASValue_dtor(char* a);  // 140d0be30
 extern "C" char* GASFnCall_Arg(void* self, int idx);  // 140d0c7f0
 extern "C" bool GASFnCall_CheckThisPtr(void** self, int id);  // 140d0c840
@@ -120,10 +120,10 @@ extern "C" void sub_140da78a0(Struct_140da78a0_a1* a1) {
     GASValue_SetAsObject((char*)a1->unk08, (char*)v4);
 
     if (a1->unk38 > 0) {
-        double n3 = sub_140d0b210();
-        double n2 = sub_140d0b210();
-        double n1 = sub_140d0b210();
-        double n0 = sub_140d0b210();
+        double n3 = GASNumberUtil_NaN();
+        double n2 = GASNumberUtil_NaN();
+        double n1 = GASNumberUtil_NaN();
+        double n0 = GASNumberUtil_NaN();
 
         Rect r;
         r.x1 = n0;
@@ -153,10 +153,10 @@ extern "C" void sub_140da78a0(Struct_140da78a0_a1* a1) {
             r.y2 = (r2.y2 > bottom) ? r2.y2 : bottom;
 
             if (is_nan(GASValue_ToNumber(&vals[0], (char*)a1->unk30))) {
-                r.x1 = sub_140d0b210();
+                r.x1 = GASNumberUtil_NaN();
             }
             if (is_nan(GASValue_ToNumber(&vals[1], (char*)a1->unk30))) {
-                r.y1 = sub_140d0b210();
+                r.y1 = GASNumberUtil_NaN();
             }
         }
         GASRectangleObject_SetProperties_a9780((char*)v4, (char*)a1->unk30, &r.x1);

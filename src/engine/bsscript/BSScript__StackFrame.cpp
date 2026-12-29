@@ -152,7 +152,7 @@ extern "C" void BSFixedString_Release(BSStringPool__Entry* str);  // 140eb1100
 extern "C" void BSScript_Variable_PreSave(int* a1, void* a2);  // 141490ac0
 extern "C" void* BSScript_UnlinkedTypes_Function_ctor(void* self);  // 1414a1170
 extern "C" bool BSScript_BuildUnlinkedFunction(void* a1, void* a2, void* a3, void* a4);  // 1414a1a00
-extern "C" void sub_1414ab2b0(void** a1, void* const* a2);
+extern "C" void BSScript_Internal_WritableStringTable_AddToStringTableCI(void** a1, void* const* a2);  // 1414ab2b0
 extern "C" void BSScript_UnlinkedTypes_InstructionStream_dtor(char* self);  // 1414d7400
 extern "C" void BSScript_UnlinkedTypes_Function_AddToStringTable(char* a1, void** a2);  // 1414da610
 // 1414da610
@@ -574,21 +574,21 @@ void BSScript__StackFrame::PreSave(BSScript__IVMSaveLoadInterface* akSaveLoadInt
     SKD_FN(14149cc60);
     BSScript__StackFrame* node /* src: GUESS (low) */ = this;
     Struct_1414aafe0* list = (Struct_1414aafe0*)(((void*** (*)(void*))(*(BSScript__IVMSaveLoadInterface_vtbl**)akSaveLoadInterface)->GetWritableStringTable2)(akSaveLoadInterface));  // src: GUESS (medium)
-    sub_1414ab2b0((void**)list, (void* const*)((uintptr_t)node->owningObjectType + 8));
+    BSScript_Internal_WritableStringTable_AddToStringTableCI((void**)list, (void* const*)((uintptr_t)node->owningObjectType + 8));
 
     void* reader = node->owningFunction;  // src: GUESS (medium)
     void* const* pieceA = (*(void* const*(__fastcall**)(void*))(*(uintptr_t*)reader + 0x10))(reader);  // src: GUESS (low)
-    sub_1414ab2b0((void**)list, pieceA);
+    BSScript_Internal_WritableStringTable_AddToStringTableCI((void**)list, pieceA);
 
     reader = node->owningFunction;
     void* const* pieceB = (*(void* const*(__fastcall**)(void*))(*(uintptr_t*)reader + 0x08))(reader);  // src: GUESS (low)
-    sub_1414ab2b0((void**)list, pieceB);
+    BSScript_Internal_WritableStringTable_AddToStringTableCI((void**)list, pieceB);
 
     reader = node->owningFunction;
     if (!(*(bool(__fastcall**)(void*))(*(uintptr_t*)reader + 0x48))(reader)) {
         reader = node->owningFunction;
         void* const* pieceC = (*(void* const*(__fastcall**)(void*))(*(uintptr_t*)reader + 0x18))(reader);  // src: GUESS (low)
-        sub_1414ab2b0((void**)list, pieceC);
+        BSScript_Internal_WritableStringTable_AddToStringTableCI((void**)list, pieceC);
     }
 
     StackObj1414a1170 localObj;

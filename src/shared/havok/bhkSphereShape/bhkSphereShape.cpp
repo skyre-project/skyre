@@ -74,7 +74,7 @@ struct TagScope {
 }
 typedef uint64_t u64;
 extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
-extern "C" void sub_141083d00(bhkRefObject* self, void* rec);
+extern "C" void bhkConvexShape_GetCinfo(bhkRefObject* self, void* rec);  // 141083d00
 extern "C" float DAT_1433378e4;
 namespace {
 extern "C" __declspec(thread) unsigned g_tlsTag;
@@ -220,7 +220,7 @@ bhkSerializable* bhkSphereShape::GetOrCreateSerializable(bool* outCreated /* src
         ((float*)rec)[1] = g_bhkConvexVerticesShape_Create_af070_float;
         *(int**)&this->serializable = rec;
         if (this->referencedObject)
-            sub_141083d00(this, rec);
+            bhkConvexShape_GetCinfo(this, rec);
     }
     // re-read: the field may have been replaced above
     return this->serializable;

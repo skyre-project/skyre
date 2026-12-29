@@ -15,7 +15,7 @@ static_assert(sizeof(Struct_1403f9040_self) == 0x18, "Struct_1403f9040_self layo
 }
 
 extern "C" unsigned int DAT_14369a278;
-extern "C" char sub_14104ca70(NiAVObject* obj, unsigned char b, unsigned char force);
+extern "C" char bhkWorld_RemoveObjects(NiAVObject* obj, unsigned char b, unsigned char force);  // 14104ca70
 
 extern "C" void sub_1403f9040(Struct_1403f9040_self* self /* src: GUESS (medium) (object whose +0x10 child is used) */) {
     try {
@@ -25,7 +25,7 @@ extern "C" void sub_1403f9040(Struct_1403f9040_self* self /* src: GUESS (medium)
         *tag = 0x32;
         NiNode* obj = (NiNode*)self->unk10;  // src: GUESS (medium) (child pointer at +0x10)
         if (obj) {
-            sub_14104ca70(obj, 1, 1);
+            bhkWorld_RemoveObjects(obj, 1, 1);
         }
         *tag = old;
     } catch (...) {

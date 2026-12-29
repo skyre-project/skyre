@@ -6,7 +6,7 @@
 #include "types/BGSListForm.h"
 #include "global_names.h"  // global names
 extern "C" SkyrimScript__HandlePolicy* DAT_1433d3750;
-extern "C" unsigned int* sub_141490780(void* p);
+extern "C" unsigned int* BSScript_Variable_AsObjectReference(void* p);  // 141490780
 
 extern "C" BGSListForm* sub_140a2ffd0(unsigned* obj /* src: GUESS (low) */) {
     unsigned typeId = *obj;  // src: GUESS (medium)
@@ -17,14 +17,14 @@ extern "C" BGSListForm* sub_140a2ffd0(unsigned* obj /* src: GUESS (low) */) {
     }
     if (objClass != 1)
         return nullptr;
-    BSScript__Object* handleA = (BSScript__Object*)*(char**)sub_141490780(obj);  // src: GUESS (medium)
+    BSScript__Object* handleA = (BSScript__Object*)*(char**)BSScript_Variable_AsObjectReference(obj);  // src: GUESS (medium)
     if (!handleA)
         return nullptr;
     char* vtbl = *(char**)BSScript_Object_pHandlePolicy;  // src: GUESS (medium) (vtable of the global query object)
     char* handleAObj = (char*)handleA->GetHandle();  // src: GUESS (medium)
     if (!((unsigned char (*)(void*, int, void*))((const SkyrimScript__HandlePolicy_vtbl*)vtbl)->HandleIsType)(BSScript_Object_pHandlePolicy, 0x5b, handleAObj))
         return nullptr;
-    BSScript__Object* handleB = (BSScript__Object*)*(char**)sub_141490780(obj);  // src: GUESS (medium)
+    BSScript__Object* handleB = (BSScript__Object*)*(char**)BSScript_Variable_AsObjectReference(obj);  // src: GUESS (medium)
     if (!handleB)
         return nullptr;
     char* handleBObj = (char*)handleB->GetHandle();  // src: GUESS (medium)

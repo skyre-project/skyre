@@ -55,8 +55,8 @@ extern "C" char str_141806250[];
 extern "C" long long sub_14016e0c0(void*);
 extern "C" long long BSTHashMap_Find_f2930(TESTopicInfo*);  // 1403f2930
 extern "C" void CreateRefHandle(int*, TESObjectREFR*);  // 14017e640
-extern "C" long long* sub_1405ec790(long long);
-extern "C" void sub_1405ec770(long long);
+extern "C" long long* DialogueItem_GetCurrentResponse(long long);  // 1405ec790
+extern "C" void DialogueItem_NextResponse(long long);  // 1405ec770
 extern "C" long long TESForm_GetFormByNumericID(int);  // 1401e5860
 extern "C" long long ExtraDataList_GetExtraDataByType(void*);  // 1401692e0
 extern "C" long long BGSDefaultObjectManager_GetDefaultObject(int);  // 140154440
@@ -68,7 +68,7 @@ extern "C" void BSSoundHandle_SetObjectToFollow(int*, long long);  // 140cc9bb0
 extern "C" void BSSoundHandle_SetPosition_c99c0(int*, float, float, float);  // 140cc99c0
 extern "C" void BSSoundHandle_SetOutputModel(int*, BSISoundOutputModel*);  // 140cc97e0
 extern "C" void BSSoundHandle_Play(int*);  // 140cc95d0
-extern "C" void sub_140983e80(void*, void*, void*, bool);
+extern "C" void SubtitleManager_ShowSubtitle(void*, void*, void*, bool);  // 140983e80
 extern "C" void sub_1402dfef0(TESObjectREFR* self, int* soundHandle /* src: GUESS (medium) */, TESTopic* sourceForm /* src: GUESS (low) */, Actor* p4 /* src: GUESS (low) */, Struct_1402dfef0_descriptor* descriptor /* src: GUESS (low) */) {
     DialogueItem* entry = (DialogueItem*)sub_14016e0c0((long long*)self + 0xe);  // src: GUESS (medium) entry node for self [retyped entry -> DialogueItem: GUESS (confidence: low), read off the code]
     if (entry == 0) {
@@ -87,7 +87,7 @@ extern "C" void sub_1402dfef0(TESObjectREFR* self, int* soundHandle /* src: GUES
         else
             handle = BSUntypedPointerHandle_16_10_hNull;  // src: GUESS (low)
         topic->NotifyTopicInfoChanged(0, (Opaque_1403f2bb0_topicKey*)&handle, 0);  // src: GUESS (low)
-        Struct_14068ddc0* node = (Struct_14068ddc0*)sub_1405ec790((long long)entry);  // src: GUESS (medium) entry node
+        Struct_14068ddc0* node = (Struct_14068ddc0*)DialogueItem_GetCurrentResponse((long long)entry);  // src: GUESS (medium) entry node
         if (node != 0) {
             long long soundName = (long long)node->unk18;  // src: GUESS (low) sound name id
             if (soundName == 0) {
@@ -137,8 +137,8 @@ extern "C" void sub_1402dfef0(TESObjectREFR* self, int* soundHandle /* src: GUES
                 updateFlag = false;  // src: GUESS (low)
             char* soundPath = str_Empty_19;  // src: GUESS (medium) default path when none resolved
             if (node->unk00 != nullptr) soundPath = (char*)node->unk00;
-            sub_140983e80(SubtitleManager_pInstance, self, soundPath, updateFlag);  // src: GUESS (low)
+            SubtitleManager_ShowSubtitle(SubtitleManager_pInstance, self, soundPath, updateFlag);  // src: GUESS (low)
         }
     }
-    sub_1405ec770((long long)entry);
+    DialogueItem_NextResponse((long long)entry);
 }

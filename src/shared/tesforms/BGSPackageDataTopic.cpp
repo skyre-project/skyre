@@ -52,7 +52,7 @@ extern "C" char* BSFixedString_MoveAssign(char* a, char* b);  // 140eb1250
 extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
 extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
 extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
-extern "C" Struct_1404524f0* sub_140450ac0(void);
+extern "C" Struct_1404524f0* BSTSingletonImplicit_QInstance_50ac0(void);  // 140450ac0
 extern "C" void BSTScatterTable_Insert_502c0(void* a, void* b, void* c, void* d);  // 1404502c0
 extern "C" void dtor_14178b110(void);
 extern "C" char DAT_1431e91e0[];
@@ -177,7 +177,7 @@ void BGSPackageDataTopic::InitSDM() {
             crt_Init_thread_header(&BGSPackageDataTopic_InitSDM_guard);
             if (BGSPackageDataTopic_InitSDM_guard == -1) {
                 Opaque_1404546e0_creatorPtr* creatorPtr = (Opaque_1404546e0_creatorPtr*)&g_AutoRegisterFactory_BSFixedString_IPackageData_256;  // src: GUESS (low) (address passed to registration)
-                Opaque_1404546e0_allocBase* allocBase = (Opaque_1404546e0_allocBase*)(((char*)sub_140450ac0()) + 8);  // src: GUESS (low) (allocation past header)
+                Opaque_1404546e0_allocBase* allocBase = (Opaque_1404546e0_allocBase*)(((char*)BSTSingletonImplicit_QInstance_50ac0()) + 8);  // src: GUESS (low) (allocation past header)
                 BSTScatterTable_Insert_502c0(allocBase, BGSPackageDataTopic_Type, &creatorPtr, &topicName);
                 g_AutoRegisterFactory_BSFixedString_IPackageData_256 = AutoRegisterCreator_BSFixedString_IPackageData_256_vftable;
                 crt_atexit(dtor_14178b110);  // register atexit dtor

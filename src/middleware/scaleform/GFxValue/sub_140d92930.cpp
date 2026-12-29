@@ -303,7 +303,7 @@ extern "C" unsigned long long GFxTextEditorKit_GetCursorPos(char* a);  // 140e51
 extern "C" unsigned int GFxTextDocView_GetLinesCount(long long a1);  // 140e4da50
 extern "C" unsigned long long StyledText_GetTextLength(char* a);  // 140e40800
 extern "C" void GASValue_SetAsObject(char* var, char* obj);  // 140d0d6d0
-extern "C" char sub_140d94d60(char* a);
+extern "C" char GFxEditTextCharacter_IsSelectable(char* a);  // 140d94d60
 extern "C" char DAT_14183f3d0[];
 extern "C" GMemoryHeap* DAT_143275ae0;
 #define VT(obj, off) ((*(void***)(obj))[(off) / 8])
@@ -531,7 +531,7 @@ extern "C" char sub_140d92930(char* self /* src: GUESS (medium) */, char* a2, lo
         return 1;
     }
     case 0x33: {
-        char isEditable = sub_140d94d60(v4);
+        char isEditable = GFxEditTextCharacter_IsSelectable(v4);
         GASValue_DropRefs((unsigned char*)object);
         *(unsigned char*)object = 2;
         ((unsigned char*)object)[8] = isEditable;
@@ -749,7 +749,7 @@ extern "C" char sub_140d92930(char* self /* src: GUESS (medium) */, char* a2, lo
         goto L211;
     case 0x4F: {
         if (((Struct_140d92930_xF0*)(*(char**)&((GASEnvironment*)a2)->StringContext_pContext))->unk558 != 1) goto L211;
-        if (!sub_140d94d60(v4) || !*(unsigned long long*)&((Struct_140d92930_x80*)(((Struct_140d92930_a1*)self)->unk80))->unk180) {
+        if (!GFxEditTextCharacter_IsSelectable(v4) || !*(unsigned long long*)&((Struct_140d92930_x80*)(((Struct_140d92930_a1*)self)->unk80))->unk180) {
             GASValue_SetNumber((unsigned char*)object, -1.0);
             return 1;
         }
@@ -759,7 +759,7 @@ extern "C" char sub_140d92930(char* self /* src: GUESS (medium) */, char* a2, lo
     }
     case 0x50: {
         if (((Struct_140d92930_xF0*)(*(char**)&((GASEnvironment*)a2)->StringContext_pContext))->unk558 != 1) goto L211;
-        if (sub_140d94d60(v4) && *(unsigned long long*)&((Struct_140d92930_x80*)(((Struct_140d92930_a1*)self)->unk80))->unk180) {
+        if (GFxEditTextCharacter_IsSelectable(v4) && *(unsigned long long*)&((Struct_140d92930_x80*)(((Struct_140d92930_a1*)self)->unk80))->unk180) {
             unsigned long long selectionIndex = ((unsigned long long (*)(void*))VT(v4, 0x308))(v4);
             setNumU64((unsigned char*)object, selectionIndex);
         } else {

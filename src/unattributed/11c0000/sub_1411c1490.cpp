@@ -41,7 +41,7 @@ extern "C" char DAT_1417e16e8[];
 
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size /* src: GUESS (low) */, void* functor /* src: GUESS (low) */, unsigned int cap /* src: GUESS (low) */, unsigned int arg /* src: GUESS (low) */);  // 140ce0a20
 extern "C" unsigned char BSTArrayBase_SetAllocSize(void* minp /* src: GUESS (low) */, void* functor /* src: GUESS (low) */, unsigned int cur /* src: GUESS (low) */, unsigned int req /* src: GUESS (low) */, int extra /* src: GUESS (low) */);  // 140ce0c10
-extern "C" void* sub_141203c80(void* dst /* src: GUESS (low) */, void* src /* src: GUESS (low) */);
+extern "C" void* BSPathingNode_ctor_03c80(void* dst /* src: GUESS (low) */, void* src /* src: GUESS (low) */);  // 141203c80
 
 namespace {
 struct HeapFunctor {
@@ -68,7 +68,7 @@ extern "C" unsigned sub_1411c1490(Struct_140502030* self, Struct_1411c1490_src* 
                 HeapFunctor functor = {BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable, (char*)arr};  // src: GUESS (medium) heap allocator functor
                 unsigned newIdx = BSTArrayBase_AddUninitialized(&arr->unk10, &functor, arr->unk08, 0x48);  // src: GUESS (medium) index of appended slot
                 if (newIdx != 0xFFFFFFFFu)
-                    sub_141203c80((char*)&((Struct_1411c1490_arr_el*)(*(char**)arr))[newIdx], elem);
+                    BSPathingNode_ctor_03c80((char*)&((Struct_1411c1490_arr_el*)(*(char**)arr))[newIdx], elem);
             }
         }
     }

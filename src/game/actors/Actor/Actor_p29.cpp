@@ -45,11 +45,11 @@ static_assert(sizeof(Struct_14068ddc0_voiceFile) == 0x18, "Struct_14068ddc0_voic
 }
 extern "C" TESForm* BGSDefaultObjectManager_GetDefaultObject(int index);  // 140154440
 extern "C" BGSSoundOutput* BSTHashMap_Find_f2930(TESTopicInfo* key);  // 1403f2930
-extern "C" void sub_1405ec750(DialogueItem* p);
-extern "C" Struct_14068ddc0* sub_1405ec790(DialogueItem* p);
+extern "C" void DialogueItem_FirstResponse(DialogueItem* p);  // 1405ec750
+extern "C" Struct_14068ddc0* DialogueItem_GetCurrentResponse(DialogueItem* p);  // 1405ec790
 extern "C" void Actor_SayToCallBack(void* a, char set);  // 1406a1d70
 extern "C" void AIProcess_SetSoundHandle(AIProcess* self, int b, int* handle);  // 1406f6bd0
-extern "C" void sub_140983e80(char* self, Actor* ref, const char* name, bool flag);
+extern "C" void SubtitleManager_ShowSubtitle(char* self, Actor* ref, const char* name, bool flag);  // 140983e80
 extern "C" bool BSSoundHandle_Play(int* self);  // 140cc95d0
 extern "C" void BSSoundHandle_SetOutputModel(int* p, void* obj);  // 140cc97e0
 extern "C" void* BSSoundHandle_GetDuration(int* p);  // 140cc9990
@@ -94,8 +94,8 @@ void Actor::VoiceSoundFunctionEx(int* soundHandle /* src: GUESS (medium) */, TES
         }
     }
 
-    sub_1405ec750(voiceCtx);
-    Struct_14068ddc0* voiceInfo = sub_1405ec790(voiceCtx);  // src: GUESS (low)
+    DialogueItem_FirstResponse(voiceCtx);
+    Struct_14068ddc0* voiceInfo = DialogueItem_GetCurrentResponse(voiceCtx);  // src: GUESS (low)
     if (!voiceInfo)
         return;
 
@@ -158,6 +158,6 @@ void Actor::VoiceSoundFunctionEx(int* soundHandle /* src: GUESS (medium) */, TES
     if (!skipNotify) {
         bool flag = (voiceData && ((voiceData->data.flags >> 9) & 1) != 0);  // src: GUESS (low)
         const char* name = voiceInfo->unk00 ? (const char*)voiceInfo->unk00 : str_Empty_19;  // src: GUESS (low)
-        sub_140983e80(SubtitleManager_pInstance, this, name, flag);
+        SubtitleManager_ShowSubtitle(SubtitleManager_pInstance, this, name, flag);
     }
 }

@@ -1344,7 +1344,7 @@ extern "C" void CombatInventory_BuildSortedItemList(void* a1, void* a2, void* a3
 extern "C" void BSTScatterTableHolder_ctor(void* a1, void* a2);  // 14082b1e0
 extern "C" char* sub_14082b370(char* a1);
 extern "C" void sub_14082b850(char* self);
-extern "C" float sub_1408669a0(char* p1, char* p2);
+extern "C" float CombatUtilities_GetAttackerTargetExtents(char* p1, char* p2);  // 1408669a0
 extern "C" float CombatUtilities_GetAttackerTargetExtents_66a70(void* a1, void* a2);  // 140866a70
 extern "C" float CombatUtilities_CalculateAttackRange(char* a1, char* a2);  // 14086b240
 extern "C" float sub_1408f2d80(char* a1);
@@ -3253,7 +3253,7 @@ void CombatInventory::DetermineEquipment() {
         refB = (char*)ref2;
     }
 
-    *((float*)object + 0x6A) = sub_1408669a0(refA, refB);
+    *((float*)object + 0x6A) = CombatUtilities_GetAttackerTargetExtents(refA, refB);
     *((float*)object + 0x6B) = CombatUtilities_GetAttackerTargetExtents_66a70(refA, refB);
     float d80 = sub_1408f2d80(refA);
     float max_b = *((float*)object + 0x6B);

@@ -34,14 +34,14 @@ struct Struct_140dbc910_allocBase {
 static_assert(sizeof(Struct_140dbc910_allocBase) == 0x218, "Struct_140dbc910_allocBase layout");
 }
 
-extern "C" char sub_140d72dd0(char* self);
+extern "C" char GMsgFormat_NextFormatter(char* self);  // 140d72dd0
 extern "C" char* GLongFormatter_GLongFormatter_Int(void* mem, char* self, int val);  // 140d6fd70
 extern "C" void GMsgFormat_AddFormatter(char* self, char* obj, unsigned char flag);  // 140d70d40
 
 extern "C" GMemoryHeap* DAT_143275ae0;
 
 extern "C" int sub_140dbc910(Struct_140dbc910_a1* a1, int* a2) {
-    char res = sub_140d72dd0((char*)a1);
+    char res = GMsgFormat_NextFormatter((char*)a1);
     if (res) {
         Struct_140dbc910_allocBase* allocBase = (Struct_140dbc910_allocBase*)&a1->unk1E0;
         do {
@@ -69,7 +69,7 @@ extern "C" int sub_140dbc910(Struct_140dbc910_a1* a1, int* a2) {
 
             char* obj = mem ? GLongFormatter_GLongFormatter_Int(mem, (char*)a1, *a2) : nullptr;
             GMsgFormat_AddFormatter((char*)a1, obj, 1);
-            res = sub_140d72dd0((char*)a1);
+            res = GMsgFormat_NextFormatter((char*)a1);
         } while (res);
     }
     ++a1->unk09;

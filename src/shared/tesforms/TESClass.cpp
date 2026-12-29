@@ -40,7 +40,7 @@ extern "C" char DAT_1417df548[];
 extern "C" unsigned int TESForm_SetInitialized(char* a, bool b);  // 1401e60b0
 extern "C" void TESForm_LoadForm(char* a, char* b);  // 1401e6900
 extern "C" void TESFullName_LoadFullNameChunk(char* self, TESFile* rec);  // 1401e83d0
-extern "C" void sub_1401e12f0(char* self, TESFile* form);
+extern "C" void TESDescription_LoadDescriptionData(char* self, TESFile* form);  // 1401e12f0
 extern "C" unsigned long long* MemoryManager_AutoScrapBuffer_ctor(unsigned long long* out, unsigned long long size, unsigned long long align);  // 140cddf40
 extern "C" void MemoryManager_AutoScrapBuffer_dtor(unsigned long long* pp);  // 140cddfd0
 extern "C" unsigned int DAT_14369a278;
@@ -124,7 +124,7 @@ bool TESClass::Load(TESFile* mod) {
                     break;
                 }
                 case 0x43534544u:
-                    ::sub_1401e12f0(self ? (char*)&static_cast<TESDescription&>(*self) : 0, mod);
+                    ::TESDescription_LoadDescriptionData(self ? (char*)&static_cast<TESDescription&>(*self) : 0, mod);
                     break;
                 case 0x44414D56u:
                     ((TESForm*)self)->LoadVMData(mod);

@@ -18,7 +18,7 @@ struct Variant {
 extern "C" void* InputEvent_QUserEvent_7eed0(void);  // 14017eed0
 extern "C" void* BSScript_GetNoneVariable(void);  // 1409f1e30
 extern "C" long long BSScript_TypeTraits_TESObjectREFR_ExtractFromVariable(unsigned* self);  // 140a56b20
-extern "C" void* sub_141490600(void* v);
+extern "C" void* BSScript_Variable_AsStringReference(void* v);  // 141490600
 extern "C" void BSScript_Variable_Cleanup(void* v);  // 141491a00
 extern "C" void BSScript_Variable_Assign(void* dst, void* src);  // 141491b00
 extern "C" unsigned int BSScript_Stack_GetPageForFrame(void* self, const void* frame);  // 14149e7f0
@@ -77,7 +77,7 @@ extern "C" unsigned int sub_140a5bed0(
     void* arg1;  // src: GUESS (medium) (second Papyrus arg)
     if (argCount > 1) {
         Variant* argVar = (Variant*)BSScript_Stack_GetStackFrameVariable((BSScript__Stack*)frame->parent, frame, (void*)1, argBase);  // src: GUESS (low)
-        arg1 = sub_141490600(argVar);
+        arg1 = BSScript_Variable_AsStringReference(argVar);
     } else {
         arg1 = InputEvent_QUserEvent_7eed0();
     }

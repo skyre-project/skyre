@@ -92,7 +92,7 @@ extern "C" void* hkLifoAllocator_allocateFromNewSlab(Lifo* self, int n0);  // 14
 extern "C" void hkLifoAllocator_slowBlockFree(Lifo* self, void* p, int n0);  // 140aa3430
 extern "C" void hkbRagdollDriver_scalePose(unsigned char param_1, int param_2, void* param_3, void* param_4, float param_5);  // 140ac9010
 extern "C" void hkbRagdollDriver_scaleTransf(unsigned char param_1, const void* param_2, void* param_3);  // 140ac9090
-extern "C" void* sub_140acae70(void* a1);
+extern "C" void* hkbContext_getWorld(void* a1);  // 140acae70
 extern "C" void sub_140acb120();
 extern "C" void* hkbCharacter_accessPoseLocal(char* self);  // 140ad7d00
 extern "C" void* hkbGeneratorOutput_ComputeBoneModelSpace(void* a1, int a2, hkaSkeleton* a3, void** a4, void* a5);  // 140ad8530
@@ -244,7 +244,7 @@ extern "C" void sub_140ac96d0(hkbRagdollDriver* a1, char** a2, void** a3, float 
         lifoFree(buf58, sz59);
         lifoFree(buf41, sz42);
     } else {
-        if (sub_140acae70(a2)) {
+        if (hkbContext_getWorld(a2)) {
             ((void (*)(void*))sub_140acb120)(a2);
             hkaRagdollInstance_setPoseModelSpace(v4, buf18, &trans78);
             ((void (*)(void*))sub_140acb120)(a2);

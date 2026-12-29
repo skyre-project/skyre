@@ -20,7 +20,7 @@ extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a
 struct Variant;
 extern "C" void* InputEvent_QUserEvent_7eed0(void) throw(...);  // 14017eed0
 extern "C" unsigned long long sub_1409fdfd0(unsigned long long* self, unsigned int idx, unsigned int tag) throw(...);
-extern "C" void* sub_141490600(Variant* v) throw(...);
+extern "C" void* BSScript_Variable_AsStringReference(Variant* v) throw(...);  // 141490600
 extern "C" void BSScript_Variable_Cleanup(Variant* v) throw(...);  // 141491a00
 extern "C" void BSScript_Variable_Assign(unsigned long long* dst, unsigned long long* src) throw(...);  // 141491b00
 struct Struct_14149c7d0;
@@ -114,7 +114,7 @@ unsigned int NativeFunction2::MarshallAndDispatch_ActiveEffect_TESObjectREFRStri
         argVal = InputEvent_QUserEvent_7eed0();
     } else {
         Variant* varTmp = (Variant*)BSScript_Stack_GetStackFrameVariable((char*)frame->parent, frame, (void*)1, tag);  // src: GUESS (low) [retyped varTmp -> Variant: GUESS (confidence: low), read off the code]
-        argVal = sub_141490600(varTmp);
+        argVal = BSScript_Variable_AsStringReference(varTmp);
     }
     Fn fn = (Fn)this->stub;  // src: GUESS (medium)
     bool ok = true;  // src: GUESS (medium)
@@ -152,7 +152,7 @@ char NativeFunction2::MarshallAndDispatch_ActiveEffect_TESObjectREFRString_ToBoo
     void* callArg;  // src: GUESS (low)
     if (frame->size > 1u) {
         Variant* var = (Variant*)BSScript_Stack_GetStackFrameVariable((char*)frame->parent, frame, (void*)1, slot);  // src: GUESS (low) [retyped var -> Variant: GUESS (confidence: low), read off the code]
-        callArg = sub_141490600(var);
+        callArg = BSScript_Variable_AsStringReference(var);
     } else {
         callArg = InputEvent_QUserEvent_7eed0();
     }
@@ -204,7 +204,7 @@ unsigned int NativeFunction2::MarshallAndDispatch_BGSBaseAlias_TESObjectREFRStri
         resolved = (Opaque_140a15c30_resolvedCopy*)(InputEvent_QUserEvent_7eed0());
     } else {
         long long result = BSScript_Stack_GetStackFrameVariable((char*)in->parent, in, (void*)1, tagVal);  // src: GUESS (low)
-        resolved = (Opaque_140a15c30_resolvedCopy*)(sub_141490600((Variant*)result));
+        resolved = (Opaque_140a15c30_resolvedCopy*)(BSScript_Variable_AsStringReference((Variant*)result));
     }
     Opaque_140a15c30_resolvedCopy* resolvedCopy = resolved;  // src: GUESS (low)
     void (*fn)(long long, unsigned, void*, unsigned long long, void*) =  // src: GUESS (medium)
@@ -263,7 +263,7 @@ char NativeFunction2::MarshallAndDispatch_BGSBaseAlias_TESObjectREFRString_ToBoo
     const BSScript__StackFrame* frame = chain;  // src: SHAPE
     if ((const unsigned int)frame->size > 1u) {
         Variant* callResult = (Variant*)BSScript_Stack_GetStackFrameVariable((char*)chain->parent, chain, (void*)1, slot);  // src: GUESS (low)
-        valueRaw = (Opaque_140a15db0_value*)sub_141490600(callResult);
+        valueRaw = (Opaque_140a15db0_value*)BSScript_Variable_AsStringReference(callResult);
     } else {
         valueRaw = (Opaque_140a15db0_value*)InputEvent_QUserEvent_7eed0();
     }
@@ -339,7 +339,7 @@ char NativeFunction2::MarshallAndDispatch_140a39d80(int* key /* src: GUESS (low)
     void* extra;  // src: GUESS (low)
     if (frame->size > 1u) {
         Variant* frameVar = (Variant*)BSScript_Stack_GetStackFrameVariable((char*)frame->parent, frame, (void*)1, slot);  // src: GUESS (low) [retyped frameVar -> Variant: GUESS (confidence: low), read off the code]
-        extra = sub_141490600(frameVar);
+        extra = BSScript_Variable_AsStringReference(frameVar);
     } else {
         extra = InputEvent_QUserEvent_7eed0();
     }
@@ -397,7 +397,7 @@ char NativeFunction2::MarshallAndDispatch_TESObjectREFR_TESObjectREFRString_ToBo
     void* argVar;  // src: GUESS (low)
     if (frame->size > 1u) {
         Variant* slotVar2 = (Variant*)BSScript_Stack_GetStackFrameVariable((char*)frame->parent, frame, (void*)1, varIndex);  // src: GUESS (low) [retyped slotVar2 -> Variant: GUESS (confidence: low), read off the code]
-        argVar = sub_141490600(slotVar2);
+        argVar = BSScript_Variable_AsStringReference(slotVar2);
     } else {
         argVar = InputEvent_QUserEvent_7eed0();
     }

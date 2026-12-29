@@ -8,7 +8,7 @@
 #include "types/MovementPlannerAgentKeepOffset.h"
 struct TESObjectREFR;
 
-extern "C" bool sub_14018ff80(void* handle, void* object);  // BSPointerHandleManagerInterface::GetSmartPointer
+extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_8ff80(void* handle, void* object);  // 14018ff80: BSPointerHandleManagerInterface::GetSmartPointer
 extern "C" void TESObjectREFR_GetTransform(TESObjectREFR* reference, void* transform);  // 1402eee20: TESObjectREFR::GetTransform
 
 namespace {
@@ -90,7 +90,7 @@ extern "C" void sub_1407a8750(Struct_1407a8750_interface* self, const void* /*up
     auto& agent = static_cast<Struct_1407a8750_keepOffset&>(*self);  // src: GUESS (high)
     rwlock::ScopedRead lock(&agent.lock);
     refhandle::ReferencePointer target;  // src: GUESS (high)
-    sub_14018ff80(&agent.target, &target.object);
+    BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&agent.target, &target.object);
     if (!target.object)
         return;
     const clib::NiPoint3 place = PlaceBeside(target.object, agent.offset);  // src: GUESS (high)

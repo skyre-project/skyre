@@ -414,7 +414,7 @@ extern "C" void NiObjectNET_AddExtraData_eac90(void*, void*, void*);  // 140eeac
 extern "C" void BSFadeNode_SetLODMultType(void*, int);  // 1414e6a10
 extern "C" void sub_14021f3b0(void*, void*, void*, void*, int);
 extern "C" void BSTArrayBase_ClearAndDeallocate(void*);  // 14020aea0
-extern "C" void sub_14020ade0(void*);
+extern "C" void NiCloningProcess_TableType_NiObject_NiObject_dtor(void*);  // 14020ade0
 namespace {
 struct TagScope_14021c5f0 {
     unsigned old;
@@ -460,7 +460,7 @@ struct Map1 {
     void* alloc;
     void* entries;
     __forceinline Map1() : cap(0), freeCnt(0), good(0), sentinel(g_TESBoundObject_Clone3D_77e20_data_2), entries(0) {}
-    __forceinline ~Map1() { sub_14020ade0(this); }
+    __forceinline ~Map1() { NiCloningProcess_TableType_NiObject_NiObject_dtor(this); }
 };
 struct Map2 {
     unsigned pad0;

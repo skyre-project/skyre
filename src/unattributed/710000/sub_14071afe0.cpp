@@ -138,7 +138,7 @@ struct Struct_14071afe0_proc0 {
 static_assert(sizeof(Struct_14071afe0_proc0) == 0x18, "Struct_14071afe0_proc0 layout");
 }
 
-extern "C" bool sub_14018ff80(unsigned* handle, char** out);
+extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_8ff80(unsigned* handle, char** out);  // 14018ff80
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(unsigned* handle, char** out);  // 1402676c0
 extern "C" float GetRandomFloatInRange(float a, float b);  // 14041fa20
 extern "C" void DebugLog_Printf(const char* fmt, ...);  // 1401b5300
@@ -182,7 +182,7 @@ extern "C" void sub_14071afe0(ProcessLists* handoffList /* src: GUESS (medium) *
         unsigned int h0 = ((unsigned int*)handoffList->highActorHandles.data)[i];
         cont = true;
         RefGuard g0;
-        sub_14018ff80(&h0, &g0.p);
+        BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&h0, &g0.p);
 
         if (!g0.p)
             continue;

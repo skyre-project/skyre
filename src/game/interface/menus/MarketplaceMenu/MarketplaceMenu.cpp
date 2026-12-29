@@ -13,7 +13,7 @@
 #include "global_names.h"  // global names
 struct MarketplaceDataProducer;
 extern "C" long long sub_1415bb780(float f);
-extern "C" bool sub_140cf9840(void* p);
+extern "C" bool BSInputManager_IsGamepadConnected(void* p);  // 140cf9840
 extern "C" void sub_1415bb500(char v);
 extern "C" void sub_140591050(MarketplaceDataProducer* p);
 extern "C" void FreeBlockAndNull(void* pp);  // 14010d6a0
@@ -93,7 +93,7 @@ extern "C" Struct_1415ef170_input DAT_1420daa60;
 extern "C" bool DAT_1420dac00;
 extern "C" int DAT_1420db898;
 extern "C" float DAT_1420db8b8;
-extern "C" unsigned long long UI_Button3_Activate(UIButtonControl* button);
+extern "C" unsigned long long UI_Button3_Activate(UIButtonControl* button);  // 1415f1da0
 extern "C" unsigned long long sub_141609bc0(UIButtonControl* button);
 // the same for the buttons of the bottom bar
 namespace {
@@ -152,7 +152,7 @@ void MarketplaceMenu::AdvanceMovie_14057f450(float interval /* src: GUESS (mediu
         this->IMenu::AdvanceMovie(interval, currentTime);
         if (!this->unk48) {
             sub_1415bb780(interval);
-            unsigned char flag = sub_140cf9840(g_Main_ctor_ptr);  // src: GUESS (low)
+            unsigned char flag = BSInputManager_IsGamepadConnected(g_Main_ctor_ptr);  // src: GUESS (low)
             sub_1415bb500(flag);
         }
     }

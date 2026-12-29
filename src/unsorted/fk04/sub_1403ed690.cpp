@@ -9,7 +9,7 @@ struct MemoryManager;
 struct TESForm;
 
 extern "C" TESForm* TESForm_ctor(TESForm* self);  // 1401e3020
-extern "C" void* sub_14020d030(void* self);
+extern "C" void* BGSLocalizedString_ctor(void* self);  // 14020d030
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 
 extern "C" void dtor_1401e3090(void* self);
@@ -27,7 +27,7 @@ namespace {
 
 struct BSFixedString {
     void* data;
-    __forceinline BSFixedString() { sub_14020d030(this); }
+    __forceinline BSFixedString() { BGSLocalizedString_ctor(this); }
     __forceinline ~BSFixedString() { dtor_140135f70(this); }
 };
 

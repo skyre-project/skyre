@@ -575,7 +575,7 @@ struct QuestNode : QuestNode0 {
 extern "C" char vtbl_1417e1430[];
 extern "C" char vtbl_14182dcf0[];
 extern "C" char vtbl_14182ded0[];
-extern "C" void* sub_14020d030(void* self);
+extern "C" void* BGSLocalizedString_ctor(void* self);  // 14020d030
 namespace {
 struct Base0 {
     char pad[0x20];
@@ -584,7 +584,7 @@ struct Base0 {
 };
 struct Str08 {
     char pad[0x08];
-    __forceinline Str08() { sub_14020d030(this); }
+    __forceinline Str08() { BGSLocalizedString_ctor(this); }
     __forceinline ~Str08() {}
 };
 struct Base20 {

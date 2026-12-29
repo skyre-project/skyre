@@ -69,7 +69,7 @@ static_assert(sizeof(Struct_140b0f910_tbl) == 0x38, "Struct_140b0f910_tbl layout
 
 extern "C" unsigned long long hkString_strLen(const char* s);  // 140aa5a90
 extern "C" unsigned long long hkbRagdollDriver_getRagdoll(char* a);  // 140ac6cb0
-extern "C" char* sub_140acae70(void* a);
+extern "C" char* hkbContext_getWorld(void* a);  // 140acae70
 extern "C" void hkbClosestLocalFrameCollector_ctor(void* a1, const char* a2);  // 140b279a0
 extern "C" void sub_140b27b50(void* a1, void* a2);
 extern "C" void sub_140b27b70(void* a1, void* a2, uint16_t a3);
@@ -139,7 +139,7 @@ extern "C" void sub_140b0f910(hkbGetHandleOnBoneModifier* a1, void** a2) {
                     dst->unk20 = ctx.f30;
                     dst->unk28 = ctx.f38;
 
-                    hkpWorld_lock((__int64)sub_140acae70(a2));
+                    hkpWorld_lock((__int64)hkbContext_getWorld(a2));
 
                     uint64_t foundVal = 0;
                     int countIdx = 0;
@@ -159,7 +159,7 @@ extern "C" void sub_140b0f910(hkbGetHandleOnBoneModifier* a1, void** a2) {
                         foundVal = arr[countIdx].val;
                     }
                 done_prop:
-                    hkpWorld_unlock(sub_140acae70(a2));
+                    hkpWorld_unlock(hkbContext_getWorld(a2));
                     *(uint64_t*)&a1->handleOut->character = foundVal;
                 }
             }

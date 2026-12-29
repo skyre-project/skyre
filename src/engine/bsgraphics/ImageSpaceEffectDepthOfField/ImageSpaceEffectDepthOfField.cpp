@@ -223,7 +223,7 @@ __forceinline long long Entry(Struct_1415504c0_Entry_a2* a2, unsigned index) {
 }
 }
 extern "C" void ImageSpaceEffectDepthOfField_SetShaderParams(ImageSpaceEffect* a1);  // 141551b90
-extern "C" void sub_141555030(void* a1, int* a2, int* a3);
+extern "C" void ImageSpaceTexture_GetDimensions(void* a1, int* a2, int* a3);  // 141555030
 extern "C" float DAT_141829400;
 extern "C" float DAT_141b48068;
 extern "C" float DAT_141b5be28;
@@ -239,8 +239,8 @@ extern "C" float DAT_1434364a8;
 extern "C" float DAT_143698f10;
 extern "C" int sub_141015790();
 extern "C" unsigned int GetGlobal_3c8f0();  // 14153c8f0
-extern "C" void sub_141554f40(Struct_141554f40* self, int value);
-extern "C" unsigned long long sub_141554f90(void* self, unsigned value /* src: GUESS (low) */);
+extern "C" void ImageSpaceTexture_SetTextureRenderTarget(Struct_141554f40* self, int value);
+extern "C" unsigned long long ImageSpaceTexture_SetTextureDepthBuffer(void* self, unsigned value /* src: GUESS (low) */);  // 141554f90
 namespace {
 
 struct PassObj {
@@ -283,7 +283,7 @@ __forceinline void SetSlot(PassObj* self, uint16_t idx, void* ptr) {
 }
 
 }
-extern "C" void sub_1415550d0(void*);
+extern "C" void ImageSpaceTexture_ClearTexture(void*);  // 1415550d0
 struct ImageSpaceManager;
 namespace {
 // Struct_141551270_sub: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -633,7 +633,7 @@ __forceinline float FloatAt(const unsigned& global) { return *(const float*)&glo
 
 struct TextureSize {
     int width, height;
-    __forceinline explicit TextureSize(void* texture) { sub_141555030(texture, &width, &height); }
+    __forceinline explicit TextureSize(void* texture) { ImageSpaceTexture_GetDimensions(texture, &width, &height); }
     __forceinline float TexelWidth() const { return 1.0f / (float)width; }
     __forceinline float TexelHeight() const { return 1.0f / (float)height; }
 };
@@ -727,17 +727,17 @@ void ImageSpaceEffectDepthOfField::BorrowTextures(ImageSpaceEffectParam* param) 
     SKD_FN(141551820);
     PassObj* pass /* src: GUESS (high) */ = (PassObj*)this;
     Struct_141554f40* texC8Ptr = (Struct_141554f40*)(pass->texC8);  // src: GUESS (medium)
-    sub_141554f40(texC8Ptr, ((ImageSpaceManager*)ImageSpaceManager_pInstance)->usesLDR != 0 ? 25 : 26);
+    ImageSpaceTexture_SetTextureRenderTarget(texC8Ptr, ((ImageSpaceManager*)ImageSpaceManager_pInstance)->usesLDR != 0 ? 25 : 26);
     SetSlot(pass, 2, texC8Ptr);
 
     Struct_141554f40* texE8Ptr = (Struct_141554f40*)(pass->texE8);  // src: GUESS (medium)
-    sub_141554f40(texE8Ptr, (((ImageSpaceManager*)ImageSpaceManager_pInstance)->usesLDR != 0) + 22);
+    ImageSpaceTexture_SetTextureRenderTarget(texE8Ptr, (((ImageSpaceManager*)ImageSpaceManager_pInstance)->usesLDR != 0) + 22);
     SetSlot(pass, 3, texE8Ptr);
 
     // Stage 6 is only bound when the unk98 flag byte is set; otherwise the slot is cleared.
     if (pass->unk98[4] != 0) {
         Struct_141554f40* texA8Ptr = (Struct_141554f40*)(pass->texA8);  // src: GUESS (medium)
-        sub_141554f40(texA8Ptr, 12);
+        ImageSpaceTexture_SetTextureRenderTarget(texA8Ptr, 12);
         SetSlot(pass, 6, texA8Ptr);
     } else {
         SetSlot(pass, 6, nullptr);
@@ -745,12 +745,12 @@ void ImageSpaceEffectDepthOfField::BorrowTextures(ImageSpaceEffectParam* param) 
 
     Opaque_141551820_tex108Ptr* tex108Ptr = (Opaque_141551820_tex108Ptr*)(pass->tex108);  // src: GUESS (medium)
     int seed = sub_141015790();  // src: GUESS (low)
-    sub_141554f90(tex108Ptr, seed);
+    ImageSpaceTexture_SetTextureDepthBuffer(tex108Ptr, seed);
     SetSlot(pass, 4, tex108Ptr);
 
     unsigned int rnd = GetGlobal_3c8f0();  // src: GUESS (low)
     Struct_141554f40* tex128Ptr = (Struct_141554f40*)(pass->tex128);  // src: GUESS (medium)
-    sub_141554f40(tex128Ptr, rnd + 0x31);
+    ImageSpaceTexture_SetTextureRenderTarget(tex128Ptr, rnd + 0x31);
     SetSlot(pass, 5, tex128Ptr);
 }
 
@@ -774,7 +774,7 @@ void ImageSpaceEffectDepthOfField::ReturnTextures() {
     }
     ((Struct_141551aa0_data*)selfBytes->effectTextures.data)->unk18 = 0;
     // Slot at +0x20 is a RefHandle; release it before clearing.
-    sub_1415550d0(((Struct_141551aa0_data*)selfBytes->effectTextures.data)->unk20);
+    ImageSpaceTexture_ClearTexture(((Struct_141551aa0_data*)selfBytes->effectTextures.data)->unk20);
     if (selfBytes->effectTextures.freeIdx > 4) {
         if (((Struct_141551aa0_data*)selfBytes->effectTextures.data)->unk20) --selfBytes->effectTextures.size;
     } else {

@@ -61,12 +61,12 @@ struct HighlighterPosition {
 };
 static_assert(sizeof(HighlighterPosition) == 0x58, "HighlighterPosition layout");
 }
-extern "C" void GString_AppendChar(gfx::String* text, unsigned int character);
-extern "C" GFxTextLineBuffer__GFxFormatDataEntry* sub_140e331c0(Struct_140e08350_line* line);
-extern "C" void GFxTextLineBuffer_GlyphIterator_UpdateDesc(GFxTextLineBuffer__GlyphIterator* iterator);
-extern "C" bool GHighlighterPosIterator_IsFinished(const void* highlighterPosition);
-extern "C" void GHighlighterPosIterator_add(void* highlighterPosition, unsigned long long count);
-extern "C" void GArrayDataBase_Reserve_0a320(gfx::ArrayData* array, void* heapOwner, unsigned long long capacity);
+extern "C" void GString_AppendChar(gfx::String* text, unsigned int character);  // 140cfdb70
+extern "C" GFxTextLineBuffer__GFxFormatDataEntry* GFxTextLineBuffer_Line_GetFormatData(Struct_140e08350_line* line);  // 140e331c0
+extern "C" void GFxTextLineBuffer_GlyphIterator_UpdateDesc(GFxTextLineBuffer__GlyphIterator* iterator);  // 140e33f40
+extern "C" bool GHighlighterPosIterator_IsFinished(const void* highlighterPosition);  // 140e77690
+extern "C" void GHighlighterPosIterator_add(void* highlighterPosition, unsigned long long count);  // 140e76010
+extern "C" void GArrayDataBase_Reserve_0a320(gfx::ArrayData* array, void* heapOwner, unsigned long long capacity);  // 140e0a320
 // 140e0a320: Reserve
 namespace {
 // gfx_text.h declares GRefCountBase::Release for images; it is the same function for every counted object.
@@ -89,7 +89,7 @@ struct GlyphIterator : GFxTextLineBuffer__GlyphIterator {
     __forceinline explicit GlyphIterator(Struct_140e08350_line* line) {
         const unsigned int count = line->GlyphCount();  // src: GUESS (high)
         Glyph* glyphs = line->Glyphs();  // src: GUESS (high)
-        pNextFormatData = sub_140e331c0(line);
+        pNextFormatData = GFxTextLineBuffer_Line_GetFormatData(line);
         auto* position = (HighlighterPosition*)HighlighterIter;  // src: GUESS (high)
         position->unk18 = ~0ull;
         position->unk20 = 0;

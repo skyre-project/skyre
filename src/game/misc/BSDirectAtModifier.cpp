@@ -93,7 +93,7 @@ extern "C" __declspec(dllimport) void* TlsGetValue(unsigned long);
 extern "C" unsigned int DAT_14325a8e0;
 extern "C" char DAT_141a03f80[];
 extern "C" char DAT_1419c09c0[];
-extern "C" __int64 sub_140acaea0(__int64* a2);
+extern "C" __int64 hkbContext_getWorldUpWS(__int64* a2);  // 140acaea0
 extern "C" void BSDirectAtModifierUtils_modifyInternal(long long a1, __int64 a2, __int64 a3, __int64 a4, __int64 a5);  // 140bbdc20
 extern "C" void crt_global_delete(void* block, unsigned int size);  // 141177a80
 extern "C" void BSDirectAtModifier_dtor(void*, unsigned int);  // 140bb6a60
@@ -175,8 +175,8 @@ static_assert(sizeof(Struct_140bb6a60_base) == 0xE0, "Struct_140bb6a60_base layo
 }
 struct Obj;
 extern "C" char DAT_1420bce08[];
-extern "C" void hkStringPtr_dtor(void* self);
-extern "C" void hkbNode_dtor_d1a70(Obj* self);
+extern "C" void hkStringPtr_dtor(void* self);  // 140aa77d0
+extern "C" void hkbNode_dtor_d1a70(Obj* self);  // 140ad1a70
 namespace {
 // Struct_140bb6570_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140bb6570_self {
@@ -227,7 +227,7 @@ struct Struct_140bb6570_self {
 };
 static_assert(sizeof(Struct_140bb6570_self) == 0xE0, "Struct_140bb6570_self layout");
 }
-extern "C" char* hkStringPtr_ctor_a76c0(void* a);
+extern "C" char* hkStringPtr_ctor_a76c0(void* a);  // 140aa76c0
 
 // sub_140bb6680  name: BSDirectAtModifier::BSDirectAtModifier  // src: LE_MAP (??0BSDirectAtModifier@@QAE@VhkFinishLoadedObjectFlag@@@Z, matched within its source file (tools: small pool), confidence: medium: score 12.4, gap 7.5)
 // sub_140bb6680: BSDirectAtModifier ctor (hkbNode base), returns this
@@ -290,7 +290,7 @@ void* BSDirectAtModifier::modify(__int64* ctx /* src: GUESS (low) */, __int64 ex
     }
     __int64 field88 = *(__int64*)&((hkbCharacter*)(*ctx))->worldFromModel;  // src: GUESS (low)
     __int64 field50Ptr = ((Struct_140bb6830_x50*)(*(__int64*)&((hkbCharacter*)(*ctx))->setup))->unk20;  // src: GUESS (low)
-    __int64 ctxResult = sub_140acaea0(ctx);  // src: GUESS (low)
+    __int64 ctxResult = hkbContext_getWorldUpWS(ctx);  // src: GUESS (low)
     BSDirectAtModifierUtils_modifyInternal((long long)this, field50Ptr, field88, ctxResult, extra);
     Struct_140bb6830_result* result = (Struct_140bb6830_result*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140bb6830_traceCursor2* traceCursor2 = (Struct_140bb6830_traceCursor2*)result->unk08;  // src: GUESS (medium)

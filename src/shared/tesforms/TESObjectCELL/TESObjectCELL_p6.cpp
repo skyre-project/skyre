@@ -180,7 +180,7 @@ char* ExtraDataList_GetbhkWorld(void*);
 char* ExtraDataList_GetCellHfCollision(void*);
 void TESObjectCELL_ClearAcousticSpaceHandles(void*, bool);
 void CellMopp_Remove(void*);
-void sub_14104ca70(void*, bool, int);
+void bhkWorld_RemoveObjects(void*, bool, int);
 void TESObjectCELL_SetWaterObjectsDisabled(void*, bool);
 void sub_1402be380(void*);
 void BSTArrayBase_ctor(void*);
@@ -343,8 +343,8 @@ struct Struct_1402d00d0_self {
 };
 static_assert(sizeof(Struct_1402d00d0_self) == 0x98, "Struct_1402d00d0_self layout");
 }
-extern "C" unsigned long long BSCRC32_CRC_8Bytes(void* outHash, unsigned long long key);
-extern "C" long long TESObjectCELL_ProcessAddonNodesForRefs(void* set, void* visitor);
+extern "C" unsigned long long BSCRC32_CRC_8Bytes(void* outHash, unsigned long long key);  // 140ce25f0
+extern "C" long long TESObjectCELL_ProcessAddonNodesForRefs(void* set, void* visitor);  // 1402cf840
 namespace {
 struct RefBase {
     virtual void v00();
@@ -712,7 +712,7 @@ __forceinline void TakeOutOfWorld(TESObjectCELL* cell) {
         bhkWorld* const physics = (bhkWorld*)(IsInterior(cell) ? ExtraDataList_GetbhkWorld(&cell->extraList) : *ExteriorCellSingleton_pInstance);
         if (physics) {
             if (NiAVObject* const land = KindOf(cell, kLand))
-                sub_14104ca70(land, true, 0);
+                bhkWorld_RemoveObjects(land, true, 0);
             physics->acousticSpaceListener->shouldQueueRemovals = false;
         }
     }

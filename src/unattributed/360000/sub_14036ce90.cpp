@@ -39,9 +39,9 @@ extern "C" __int64 TESWorldSpace_BuildMapMarkerList_10ea0(char* a1, char* a2, un
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(void* handle, void* out);  // 14017ed00
 extern "C" TESFullName* TESObjectREFR_GetMapMarkerData(TESObjectREFR* a);  // 140301120
 extern "C" bool MapMarkerData_GetHidden(char* a);  // 140190b80
-extern "C" void sub_140190b10(void* a, char b);
+extern "C" void MapMarkerData_SetVisible(void* a, char b);  // 140190b10
 extern "C" bool MapMarkerData_GetTravelLoc(void* a);  // 140190b40
-extern "C" void sub_140190b50(void* a, char b);
+extern "C" void MapMarkerData_SetTravelLoc(void* a, char b);  // 140190b50
 
 namespace {
 typedef char* (*GetFadeNodeFn)(char*);
@@ -95,14 +95,14 @@ extern "C" void sub_14036ce90(char* owner /* src: GUESS (low) */, unsigned char 
                         if (!scratch->flag20 || !MapMarkerData_GetHidden((char*)node)) {
                             bool bVal;  // src: GUESS (low)
                             if (!scratch->flag24) {
-                                sub_140190b10(node, false);
+                                MapMarkerData_SetVisible(node, false);
                                 bVal = false;
-                                sub_140190b50(node, bVal);
+                                MapMarkerData_SetTravelLoc(node, bVal);
                             } else {
-                                sub_140190b10(node, true);
+                                MapMarkerData_SetVisible(node, true);
                                 if (!MapMarkerData_GetTravelLoc(node)) {
                                     bVal = (scratch->flag28 != 0);
-                                    sub_140190b50(node, bVal);
+                                    MapMarkerData_SetTravelLoc(node, bVal);
                                 }
                             }
                             obj->AddChange(0x80000000u);

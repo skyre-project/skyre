@@ -32,7 +32,7 @@ static_assert(sizeof(Struct_1406c7cb0_owner) == 0xA8, "Struct_1406c7cb0_owner la
 extern "C" int DAT_14207b1b0[];
 extern "C" char DAT_14207b1d8[];
 extern "C" unsigned long long Actor_SetHavokWeapon_c7e50(TESObjectREFR*, bool, unsigned);  // 1406c7e50
-extern "C" int sub_140555f30(void*, void*);
+extern "C" int RagdollSystemUtils_HasRagdollFunctor_call(void*, void*);  // 140555f30
 extern "C" bool Actor_CanKillMe(void*, Actor*);  // 140674030
 extern "C" bool AIProcess_GetMiddleHigh_DoNoDamage(void*);  // 140727d30
 extern "C" void HitData_ctor_ef7d0(void*);  // 1407ef7d0
@@ -79,7 +79,7 @@ extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void* MountInteraction_ctor_3ca00(MountInteraction*, TESObjectREFR*, TESObjectREFR*);  // 14073ca00
-extern "C" bool sub_1406be200(Actor*);
+extern "C" bool Actor_IsBeingRidden(Actor*);  // 1406be200
 extern "C" void TESObjectREFR_GetInteraction(Actor*, void*);  // 1402e6710
 extern "C" unsigned char RefrInteraction_BeginInteraction(Actor*, void*, unsigned char);  // 14078ca60
 extern "C" void Actor_SetMountDismount(Actor*, int);  // 140686420
@@ -117,7 +117,7 @@ unsigned long long Actor::ProcessEntryIndices(unsigned idx) {
             BSAutoLock_BSSpinLock_ctor(&lockGuard.l, &owner->unkA0);
             int visitOk = 1;  // src: GUESS (low) (visitor return; loop stops on 0)
             char* entryBase;  // src: GUESS (medium) (base of owner's entry array)
-            for (unsigned i = 0; i < owner->unk50; visitOk = sub_140555f30(&visitFlag, (char*)&((Struct_1406b7c40_a1_el*)entryBase)[i++])) {
+            for (unsigned i = 0; i < owner->unk50; visitOk = RagdollSystemUtils_HasRagdollFunctor_call(&visitFlag, (char*)&((Struct_1406b7c40_a1_el*)entryBase)[i++])) {
                 if (!visitOk) break;
                 entryBase = (char*)&owner->unk48;
                 if (owner->unk40 >= 0) entryBase = (char*)owner->unk48;
@@ -163,7 +163,7 @@ unsigned char Actor::Mount(Actor* second /* src: GUESS (medium) */, unsigned cha
         Ref ref;  // src: GUESS (medium) holder for the request node
         ref.p = 0;
         if (!immediate) {
-            if (sub_1406be200(second)) handled = 1;  // src: GUESS (low)
+            if (Actor_IsBeingRidden(second)) handled = 1;  // src: GUESS (low)
         }
         handledEarly = handled;
         if (!handled) {

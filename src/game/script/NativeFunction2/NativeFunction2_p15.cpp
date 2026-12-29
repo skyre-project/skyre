@@ -64,7 +64,7 @@ struct Variant {
 };
 }
 extern "C" void* BSScript_TypeTraits_TESNPC_ExtractFromVariable(int* a1);  // 140a3e170
-extern "C" unsigned int* sub_141490780(void* p);
+extern "C" unsigned int* BSScript_Variable_AsObjectReference(void* p);  // 141490780
 extern "C" void BSScript_Variable_Cleanup(void* v);  // 141491a00
 extern "C" void BSScript_Variable_Assign(void* dst, void* src);  // 141491b00
 extern "C" unsigned int BSScript_Stack_GetPageForFrame(void* self, const void* a2);  // 14149e7f0
@@ -111,14 +111,14 @@ unsigned int NativeFunction2::MarshallAndDispatch_TESNPC(int* frameArgs /* src: 
             typeTag = narrowFlag ? 0xB : 1;
         }
         if (typeTag == 1) {
-            BSScript__Object* refPtr = (BSScript__Object*)*(char**)sub_141490780(entry);  // src: GUESS (medium)
+            BSScript__Object* refPtr = (BSScript__Object*)*(char**)BSScript_Variable_AsObjectReference(entry);  // src: GUESS (medium)
             if (refPtr != 0) {
                 SkyrimScript__HandlePolicy* dispatcher = (SkyrimScript__HandlePolicy*)BSScript_Object_pHandlePolicy;  // src: GUESS (medium)
                 Struct_140a3e790_dispatcherVtbl* dispatcherVtbl = (Struct_140a3e790_dispatcherVtbl*)*(char**)dispatcher;  // src: GUESS (medium)
                 void* handle = refPtr->GetHandle();  // src: GUESS (medium)
                 typedef bool(__fastcall * Fn08)(void*, unsigned int, void*);
                 if ((*(Fn08*)dispatcherVtbl->unk08)(dispatcher, 0x7C, handle)) {
-                    BSScript__Object* refPtr2 = (BSScript__Object*)*(char**)sub_141490780(entry);  // src: GUESS (medium)
+                    BSScript__Object* refPtr2 = (BSScript__Object*)*(char**)BSScript_Variable_AsObjectReference(entry);  // src: GUESS (medium)
                     if (refPtr2 != 0) {
                         void* handle2 = refPtr2->GetHandle();  // src: GUESS (medium)
                         SkyrimScript__HandlePolicy* dispatcher2 = (SkyrimScript__HandlePolicy*)BSScript_Object_pHandlePolicy;  // src: GUESS (medium)

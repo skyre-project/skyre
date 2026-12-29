@@ -236,7 +236,7 @@ struct TagScope_14155eec0 {
 }
 extern "C" unsigned long long BSShaderManager_GetCurrentAccumulator();  // 1414ecb90
 extern "C" bool sub_141521170(char* a);
-extern "C" long long sub_141560340(void** a1, unsigned a2, unsigned char a3, unsigned a4);
+extern "C" long long BSBatchRenderer_RenderPassImmediately(void** a1, unsigned a2, unsigned char a3, unsigned a4);  // 141560340
 extern "C" uint8_t DAT_1433d3d17;
 
 namespace {
@@ -414,7 +414,7 @@ struct TagScope_141561650 {
     ~TagScope_141561650() { core1_tlsAllocTag = old; }
 };
 }
-extern "C" void sub_14155df50(char* a1, unsigned a2);
+extern "C" void BSBatchRenderer_GeometryGroup_Render(char* a1, unsigned a2);  // 14155df50
 extern "C" unsigned int DAT_1433d3db0;
 extern "C" char DAT_1433d4dc0[];
 namespace {
@@ -1041,7 +1041,7 @@ void BSBatchRenderer::RenderActivePassRange(uint32_t firstPass /* src: GUESS (hi
                         }
 
                         do {
-                            sub_141560340((void**)cur, key, blendFlag, renderFlags);
+                            BSBatchRenderer_RenderPassImmediately((void**)cur, key, blendFlag, renderFlags);
                             cur = *(void**)((char*)cur + 0x30);
                         } while (cur != nullptr);
 
@@ -1227,7 +1227,7 @@ char BSBatchRenderer::RenderPassBucket(unsigned int* technique /* src: GUESS (hi
     }
 
     PassGroup* const passGroups = (PassGroup*)this->renderPass.data;
-    for (BSRenderPass* pass = passGroups[group].passes[*bucket]; pass; pass = pass->passGroupNext) sub_141560340((void**)pass, *technique, usesAlphaTest,
+    for (BSRenderPass* pass = passGroups[group].passes[*bucket]; pass; pass = pass->passGroupNext) BSBatchRenderer_RenderPassImmediately((void**)pass, *technique, usesAlphaTest,
                                                                                                                  flags);
     if (this->autoClearPasses) {
         PassGroup& drawn = ((PassGroup*)this->renderPass.data)[group];
@@ -1424,7 +1424,7 @@ void BSBatchRenderer::RenderAlphaGroup(const float* viewDir /* src: GUESS (mediu
                 if (threshold > stack[(*(unsigned int*)&g_BSBatchRenderer_int) - 1].dist) {
                     break;
                 }
-                sub_14155df50((char*)&stack[(*(unsigned int*)&g_BSBatchRenderer_int) - 1], renderFlags);
+                BSBatchRenderer_GeometryGroup_Render((char*)&stack[(*(unsigned int*)&g_BSBatchRenderer_int) - 1], renderFlags);
                 --(*(unsigned int*)&g_BSBatchRenderer_int);
             } while ((*(unsigned int*)&g_BSBatchRenderer_int) != 0);
         }
@@ -1450,7 +1450,7 @@ void BSBatchRenderer::RenderAlphaGroup(const float* viewDir /* src: GUESS (mediu
                                 (g_BSGraphics_RenderLocalMap_pStateCache) |= 0x20u;
                             }
                         }
-                        sub_141560340((void**)node, node->passEnum, 1, renderFlags);
+                        BSBatchRenderer_RenderPassImmediately((void**)node, node->passEnum, 1, renderFlags);
                     }
                 }
 

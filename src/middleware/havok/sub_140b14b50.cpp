@@ -26,8 +26,8 @@ static_assert(sizeof(Struct_140b14b50_node) == 0x90, "Struct_140b14b50_node layo
 
 struct RefObj;
 
-extern "C" char* sub_140acae70(void* a1);
-extern "C" __m128* sub_140acaea0(void* a1);
+extern "C" char* hkbContext_getWorld(void* a1);  // 140acae70
+extern "C" __m128* hkbContext_getWorldUpWS(void* a1);  // 140acaea0
 extern "C" RefObj* hkpCapsuleShape_ctor_3b6e0(void* self, __m128* a2, __m128* a3, float radius);  // 140b3b6e0
 extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
 extern "C" char* hkpWorld_AddPhantom(char* self, char* ent);  // 140b56040
@@ -94,7 +94,7 @@ extern "C" void sub_140b14b50(hkbProxyModifier* a1, void** a2) {
     a1->isTouchingGround = 1;
     a1->previousFrameFollowWorldFromModel = 1;
 
-    char* world = sub_140acae70(a2);
+    char* world = hkbContext_getWorld(a2);
     if (world) {
         HkpCharacterProxyCinfo cinfo;
         cinfo.vftable = vtbl_1419e4a80;
@@ -140,11 +140,11 @@ extern "C" void sub_140b14b50(hkbProxyModifier* a1, void** a2) {
         if (!shape) {
             float halfHeight = a1->capsuleHeight;
             float radius = a1->capsuleRadius;
-            __m128* dir1 = sub_140acaea0(a2);
+            __m128* dir1 = hkbContext_getWorldUpWS(a2);
             float diff = halfHeight - radius;
             __m128 vDiff = _mm_set_ss(diff);
             __m128 top = _mm_mul_ps(_mm_shuffle_ps(vDiff, vDiff, 0), *dir1);
-            __m128* dir2 = sub_140acaea0(a2);
+            __m128* dir2 = hkbContext_getWorldUpWS(a2);
             __m128 vRad = _mm_set_ss(radius);
             __m128 bottom = _mm_mul_ps(_mm_shuffle_ps(vRad, vRad, 0), *dir2);
 

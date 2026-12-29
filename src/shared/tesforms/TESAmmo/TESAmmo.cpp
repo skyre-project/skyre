@@ -27,10 +27,10 @@
 
 // Opaque_140268b00_editorId: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140268b00_editorId;
-extern "C" void* sub_14020d030(void* self);
+extern "C" void* BGSLocalizedString_ctor(void* self);  // 14020d030
 extern "C" void* BGSModelMaterialSwap_ctor(void* self);  // 1401ecce0
 extern "C" void* TESIcon_ctor(void** p);  // 1401e85b0
-extern "C" BGSMessageIcon* sub_1401d9150(void** p);
+extern "C" BGSMessageIcon* BGSMessageIcon_ctor(void** p);  // 1401d9150
 extern "C" char* TESValueForm_ctor(char* a);  // 1401f3480
 extern "C" char* TESWeightForm_ctor(char* a);  // 1401f3700
 extern "C" char* BGSDestructibleObjectForm_ctor(char* a);  // 1401d26d0
@@ -62,7 +62,7 @@ extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" void BGSDestructibleObjectForm_LoadChunk(char* self, TESFile* rec);  // 1401d2790
 extern "C" unsigned* BGSKeywordForm_Load(char* self, TESFile* s);  // 1401d87b0
 extern "C" void BGSMessageIcon_LoadMessageIcon(char* a, __int64 aw2);  // 1401d9240
-extern "C" void sub_1401e12f0(char* self, TESFile* rec);
+extern "C" void TESDescription_LoadDescriptionData(char* self, TESFile* rec);  // 1401e12f0
 extern "C" void TESForm_LoadData(char* form, TESFile* rec, char* a3, unsigned short a4);  // 1401e37d0
 extern "C" unsigned int TESForm_SetInitialized(char* a, char* b);  // 1401e60b0
 extern "C" void TESForm_LoadForm(char* a, char* b);  // 1401e6900
@@ -174,10 +174,10 @@ TESAmmo* TESAmmo::Construct() {
     // Base ctor and member ctors run first; vtable pointers are written afterwards.
     this->TESBoundObject::Construct();
     *(void**)&static_cast<TESFullName&>(*this) = TESFullName_vftable;
-    sub_14020d030(&this->fullName);
+    BGSLocalizedString_ctor(&this->fullName);
     BGSModelMaterialSwap_ctor(&static_cast<TESModelTextureSwap&>(*this));
     TESIcon_ctor((void**)&static_cast<TESIcon&>(*this));
-    ::sub_1401d9150((void**)&static_cast<BGSMessageIcon&>(*this));
+    ::BGSMessageIcon_ctor((void**)&static_cast<BGSMessageIcon&>(*this));
     TESValueForm_ctor((char*)&static_cast<TESValueForm&>(*this));
     TESWeightForm_ctor((char*)&static_cast<TESWeightForm&>(*this));
     BGSDestructibleObjectForm_ctor((char*)&static_cast<BGSDestructibleObjectForm&>(*this));
@@ -196,7 +196,7 @@ TESAmmo* TESAmmo::Construct() {
     *(void**)&static_cast<BGSPickupPutdownSounds&>(*this) = TESAmmo_vftable_BGSPickupPutdownSounds;
     *(void**)&static_cast<TESDescription&>(*this) = TESAmmo_vftable_TESDescription;
     *(void**)&static_cast<BGSKeywordForm&>(*this) = TESAmmo_vftable_BGSKeywordForm;
-    sub_14020d030(&this->shortDesc);
+    BGSLocalizedString_ctor(&this->shortDesc);
     // 0x2A: form type byte in the TESBoundObject header.
     ((TESBoundObject*)this)->formType = 0x2A;
     this->data_110.projectile = nullptr;
@@ -265,7 +265,7 @@ bool TESAmmo::Load(TESFile* mod) {
             TESForm_LoadData((char*)this, mod, (char*)&this->data_110, 0x10);
             goto check_data_swap;
         case 0x43534544:  // 'DESC'
-            ::sub_1401e12f0(this ? (char*)&static_cast<TESDescription&>(*this) : nullptr, mod);
+            ::TESDescription_LoadDescriptionData(this ? (char*)&static_cast<TESDescription&>(*this) : nullptr, mod);
             break;
         case 0x44414D56:  // 'VMAD'
             ((TESForm*)this)->LoadVMData(mod);

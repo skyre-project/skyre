@@ -50,8 +50,8 @@ extern "C" void GMsgFormat_dtor(char* self);  // 140d70780
 extern "C" void GMsgFormat_AddFormatter(char* self, char* obj, unsigned char flag);  // 140d70d40
 extern "C" void GMsgFormat_Parse(char* p, const char* s);  // 140d73800
 extern "C" void crt_security_check_cookie(unsigned long long cookie);  // 1415a89e0
-extern "C" void sub_140d70350(char* self, int* p);
-extern "C" unsigned char sub_140d72dd0(char* self);
+extern "C" void GMsgFormat_ctor(char* self, int* p);  // 140d70350
+extern "C" unsigned char GMsgFormat_NextFormatter(char* self);  // 140d72dd0
 extern "C" void GMsgFormat_FinishFormatD(char* self);  // 140d71e70
 extern "C" long long GLongFormatter_GLongFormatter_Int(char* obj, char* ctx, unsigned int v);  // 140d6fd70
 
@@ -85,9 +85,9 @@ extern "C" long long sub_140d33400(GFxSprite* self, GString* ppath) {
         Frame f;
         f.v13 = 0;
         f.v14 = (long long)ppath;
-        sub_140d70350(f.v15, &f.v13);
+        GMsgFormat_ctor(f.v15, &f.v13);
         GMsgFormat_Parse(f.v15, "_level{0}");
-        while (sub_140d72dd0(f.v15)) {
+        while (GMsgFormat_NextFormatter(f.v15)) {
             unsigned long long& unk1E0 = ((Struct_140d33400_v15*)f.v15)->unk1E0;
             unsigned long long& unk3E8 = ((Struct_140d33400_v15*)f.v15)->unk3E8;
             unsigned long long& unk3F0 = ((Struct_140d33400_v15*)f.v15)->unk3F0;

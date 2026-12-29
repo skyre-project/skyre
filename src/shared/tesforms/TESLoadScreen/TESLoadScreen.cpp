@@ -40,7 +40,7 @@ static_assert(sizeof(Struct_1403417e0_base) == 0x28, "Struct_1403417e0_base layo
 // Opaque_1403414c0_castResult: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1403414c0_castResult;
 extern "C" unsigned int TESForm_SetInitialized(char* a, char* b);  // 1401e60b0
-extern "C" void* sub_14020d030(void* self);
+extern "C" void* BGSLocalizedString_ctor(void* self);  // 14020d030
 extern "C" char* TESCondition_ctor(char* a);  // 1404a67f0
 extern "C" char DAT_14183a4c8[];
 struct BSStringPool__Entry;
@@ -73,7 +73,7 @@ long long TESLoadScreen::Construct() {
         (*(void**)this) = TESLoadScreen_vftable;
         TESCondition_ctor((char*)&this->conditions);
         this->loadNIFData = 0;
-        sub_14020d030(&this->loadingText);
+        BGSLocalizedString_ctor(&this->loadingText);
         // state byte at formType (0x1A)
         this->formType = 0x51;
         TESForm_SetInitialized((char*)this, (char*)1);

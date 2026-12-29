@@ -38,7 +38,7 @@ static_assert(sizeof(Struct_14065fda0_node) == 0xF8, "Struct_14065fda0_node layo
 
 struct IAllocatorFunctor;
 
-extern "C" bool sub_14018ff80(void* handle, void* out);
+extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_8ff80(void* handle, void* out);  // 14018ff80
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);  // 140ce0a20
 
 extern "C" char DAT_1417e16e8[];
@@ -69,7 +69,7 @@ extern "C" long long sub_14065fda0(clib::BSTArray<void>* handleList /* src: GUES
             do {
                 unsigned handle = *(unsigned*)cur;  // src: GUESS (high)
                 TESObjectREFR* refPtr = 0;  // src: GUESS (medium)
-                sub_14018ff80(&handle, &refPtr);
+                BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&handle, &refPtr);
                 TESObjectREFR* ref = refPtr;  // src: GUESS (medium)
                 {
                     // keeps the refcounted reference alive for this iteration

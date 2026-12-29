@@ -28,11 +28,11 @@ extern "C" char DAT_142079514[];
 extern "C" unsigned DAT_14331c600;
 extern "C" unsigned char DAT_1420cedf4;
 extern "C" void BSTArrayBase_ClearAndDeallocate(void*);  // 14020aea0
-extern "C" void sub_14020ade0(void*);
+extern "C" void NiCloningProcess_TableType_NiObject_NiObject_dtor(void*);  // 14020ade0
 namespace {
 struct M1 {
     char b[0x30];
-    ~M1() { sub_14020ade0(this); }
+    ~M1() { NiCloningProcess_TableType_NiObject_NiObject_dtor(this); }
 };
 struct M2 {
     char b[0x28];

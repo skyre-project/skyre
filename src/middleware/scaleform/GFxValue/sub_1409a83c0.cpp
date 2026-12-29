@@ -21,7 +21,7 @@ struct ButtonBarOwner {
 
 extern "C" void Journal_InputMapping_AddButton(ButtonBarOwner* self, const char** textPtr, int buttonID, unsigned int sortIndex);  // 1409a8880
 extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, char* t, int* p);  // 140cf6890
-extern "C" bool sub_140cf97b0(char* self);
+extern "C" bool BSInputManager_QUsingGamepad(char* self);  // 140cf97b0
 extern "C" long long sub_14117b8c0(unsigned long long* a1);
 
 extern "C" char* DAT_143204b30;
@@ -59,7 +59,7 @@ struct ControlSub {
 
 extern "C" void sub_1409a83c0(unsigned long long* a1, GFxValue* a2, GFxValue* a3) {
     if ((a2->type & 0x8F) == 7) {
-        bool isGamepad = sub_140cf97b0(g_Main_ctor_ptr);
+        bool isGamepad = BSInputManager_QUsingGamepad(g_Main_ctor_ptr);
         ButtonBarOwner owner;
         owner.unk00 = a1;
         owner.unk10 = a2;

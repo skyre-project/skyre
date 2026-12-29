@@ -19,9 +19,9 @@ extern "C" void GFxValue_ctor_fcc30(void* dst, void* ctx);  // 140cfcc30: pooled
 extern "C" void GString_assign_fd1f0(void* dst, const void* src);  // 140cfd1f0: pooled string assign
 extern "C" void GFxTextParagraphFormat_assign(void* descB, void* extra);  // 140dfd750: seed descriptor B
 extern "C" void GFxTextFormat_SetEnabled(void* descA, unsigned char v);  // 140e00240
-extern "C" void sub_140e00740(void* descA, unsigned char v);
+extern "C" void GFxTextFormat_SetItalic(void* descA, unsigned char v);  // 140e00740
 extern "C" void SetMoviePath_Thunk(void* descA, const void* p);  // 140e005e0
-extern "C" void sub_140e00970(void* descA, unsigned char v);
+extern "C" void GFxTextFormat_SetUnderline(void* descA, unsigned char v);  // 140e00970
 extern "C" void sub_140e50300(GFxTextDocView* field);
 extern "C" void GFxTextDocView_SetTextFormat(GFxTextDocView* field, void* descA, long long a, long long b);  // 140e50030
 extern "C" void GFxTextDocView_SetParagraphFormat(GFxTextDocView* field, void* descB, long long a, long long b);  // 140e4fe00
@@ -150,19 +150,19 @@ extern "C" void sub_141184870(Struct_141181100* self, GFxTextDocView* field, Str
     switch (style->unk0C) {
     case 0:
         GFxTextFormat_SetEnabled(&descA, 0);
-        sub_140e00740(&descA, 0);
+        GFxTextFormat_SetItalic(&descA, 0);
         break;
     case 1:
         GFxTextFormat_SetEnabled(&descA, 1);
-        sub_140e00740(&descA, 0);
+        GFxTextFormat_SetItalic(&descA, 0);
         break;
     case 2:
         GFxTextFormat_SetEnabled(&descA, 0);
-        sub_140e00740(&descA, 1);
+        GFxTextFormat_SetItalic(&descA, 1);
         break;
     case 3:
         GFxTextFormat_SetEnabled(&descA, 1);
-        sub_140e00740(&descA, 1);
+        GFxTextFormat_SetItalic(&descA, 1);
         break;
     }
     SetMoviePath_Thunk(&descA, &style->unk18);
@@ -174,7 +174,7 @@ extern "C" void sub_141184870(Struct_141181100* self, GFxTextDocView* field, Str
         weight16 = (unsigned short)(int)(weightF * 20.0f);  // src: GUESS (low)
     descA.f42 |= 8;
     descA.f3e = weight16;
-    sub_140e00970(&descA, style->unk20);
+    GFxTextFormat_SetUnderline(&descA, style->unk20);
     unsigned short lineCode;  // src: GUESS (medium) (line/space code)
     switch (style->unk04) {
     case 1: lineCode = 0x23d; break;

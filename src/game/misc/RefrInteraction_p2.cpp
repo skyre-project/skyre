@@ -112,7 +112,7 @@ static_assert(sizeof(Struct_14078d190_entry) == 0x18, "Struct_14078d190_entry la
 extern "C" void ExtraDataList_SetInteraction(char* self, long long* p);  // 1401739a0
 extern "C" unsigned* BSPointerHandleManager_GetHandle(unsigned* param_1, TESObjectREFR* param_2);  // 14017e4b0
 extern "C" unsigned* CreateRefHandle(unsigned* param_1, TESObjectREFR* param_2);  // 14017e640
-extern "C" bool sub_14018ff80(unsigned* handle, char** out);
+extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_8ff80(unsigned* handle, char** out);  // 14018ff80
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned key);  // 1401e5860
 extern "C" void BSCRC32_CRC_4Bytes(unsigned* out, unsigned long long key);  // 140ce2570
 extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
@@ -377,7 +377,7 @@ done_lookup: {
             *((unsigned*)obj.p + 4) = h2;
 
             ActorRefGuard actorRef;  // src: GUESS (medium)
-            sub_14018ff80(&handleCopy, &actorRef.p);
+            BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&handleCopy, &actorRef.p);
             if (actorRef.p) {
                 ExtraDataList_SetInteraction(actorRef.p + 0x70, (long long*)&obj.p);
             }
@@ -398,7 +398,7 @@ void RefrInteraction::AssignHelper(unsigned char notify /* src: GUESS (low) */) 
     Struct_14078d720_self* self /* src: GUESS (high) */ = (Struct_14078d720_self*)this;
     HRef handleRef;  // src: GUESS (medium)
     handleRef.p = 0;
-    ((bool (*)(void*, void*))sub_14018ff80)(&self->unk14, &handleRef.p);
+    ((bool (*)(void*, void*))BSPointerHandleManagerInterface_GetSmartPointer_8ff80)(&self->unk14, &handleRef.p);
     Actor* target = (Actor*)handleRef.p;  // src: GUESS (medium)
     if (target) {
         Ref8 oldHolder;  // src: GUESS (medium)

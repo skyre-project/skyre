@@ -125,7 +125,7 @@ extern "C" int PathingCell_GetClassType(void);  // 1404dffe0
 extern "C" TESForm* PathingCell_GetWorldSpace(char* s);  // 1404e0270
 extern "C" TESObjectCELL* PathingCell_GetCell(char* self);  // 1404e0340
 extern "C" unsigned Actor_WarpTo(Actor* param_1, long long param_2, float param_3, float param_4, long long param_5, long long param_6, char param_7);  // 140677370
-extern "C" bool sub_1406be200(Actor* self);
+extern "C" bool Actor_IsBeingRidden(Actor* self);  // 1406be200
 extern "C" long long DAT_1431df300;
 extern "C" void Actor_InitiateMovementBlockedPackage(void** self);  // 140680db0
 namespace {
@@ -162,7 +162,7 @@ static_assert(sizeof(Struct_1406a9600_objMgr) == 0xC00, "Struct_1406a9600_objMgr
 }
 extern "C" TESForm* BGSDefaultObjectManager_func();  // 1401c8530
 extern "C" void ActionInput_ctor(void* self, int, Actor* a, void* b, void* c);  // 1401f3a20
-extern "C" void* sub_14023fea0(void* self);
+extern "C" void* ActionOutput_ctor(void* self);  // 14023fea0
 extern "C" bool TESActionData_Process(char* a);  // 14078db80
 extern "C" bhkCharacterController* AIProcess_GetCharController(AIProcess* a);  // 140722110
 extern "C" void bhkCharacterController_Jump(bhkCharacterController* obj, float f);  // 1410645e0
@@ -402,7 +402,7 @@ struct Dt21 {
 extern "C" char* sub_1403e64a0(char* a, char* b);
 extern "C" bool sub_1406ae3e0(Actor* a, BGSMovementType* b, char* c);
 extern "C" bool sub_1403e6280(TESRace* a, BGSMovementType* b, void* c);
-extern "C" float sub_1406bdda0(Actor* self);
+extern "C" float Actor_GetEquippedWeight(Actor* self);  // 1406bdda0
 extern "C" float sub_1404208a0(float v, bool b);
 namespace {
 // Struct_1406ae890_defaultObjMgr: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -513,7 +513,7 @@ struct IAllocatorFunctor {
 extern "C" char DAT_1417efb40[];
 extern "C" char DAT_1417e1408[];
 extern "C" float PackageSchedule_GetPackageStartTime(char* rec);  // 1404a56d0
-extern "C" unsigned sub_140223420(int idx);
+extern "C" unsigned Date_GetDaysInMonth(int idx);  // 140223420
 extern "C" void TESPackage_RebuildProcedureTypeIfNecessary(char* entry, void* a7);  // 14049e730
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 extern "C" int BGSEquipType_GetEquipTypeID(char* p);  // 1401d74a0
@@ -536,7 +536,7 @@ extern "C" BGSSaveLoadGame* DAT_143223e18;
 extern "C" float DAT_14219e5f0;
 extern "C" char TaskQueueInterface_ShouldUseTaskQueue();  // 1406e49e0
 extern "C" void TaskQueueInterface_EnqueueRefTask(void*, Actor*);  // 140668da0
-extern "C" void sub_1410527f0(NiAVObject*, int);
+extern "C" void bhkUtilFunctions_ReplaceConstraints(NiAVObject*, int);  // 1410527f0
 extern "C" void bhkUtilFunctions_DampBodiesVelocity(void*, float);  // 141053180
 extern "C" void sub_140727b00(void*, char*);
 extern "C" void sub_140728750(void*);
@@ -860,7 +860,7 @@ long long Actor::OnWarpActor(MovementMessageWarpToLocation* warp /* src: GUESS (
                 TESForm* lookupA = PathingCell_GetWorldSpace((char*)ref);  // src: GUESS (low)
                 TESObjectCELL* lookupB = PathingCell_GetCell((char*)ref);  // src: GUESS (low)
                 Actor_WarpTo(this, (long long)buf, heading, pitch, (long long)lookupB, (long long)lookupA, 0);
-                if (sub_1406be200(this)) {
+                if (Actor_IsBeingRidden(this)) {
                     char* ownerOut = 0;  // src: GUESS (low) out-param of sub_1406d33d0
                     char found = this->GetMountedBy(&ownerOut);  // src: GUESS (low)
                     Actor* ownerRef = (Actor*)ownerOut;  // src: GUESS (low)
@@ -946,7 +946,7 @@ long long Actor::ProcessActionRequest(void* actionData__p) {
     char(&reqBuf)[0x28] = actionReq.s30;  // src: GUESS (low)
     unsigned int& reqFlags = actionReq.f58;  // src: GUESS (low)
     ActionInput_ctor(&actionReq, 2, this, candidate, 0);
-    sub_14023fea0(reqName);
+    ActionOutput_ctor(reqName);
     reqFlags = 0;
     reqBase[0] = TESActionData_vftable;
     if (TESActionData_Process((char*)&actionReq)) {
@@ -1569,7 +1569,7 @@ bool Actor::ComputeMovementSpeeds(BGSMovementType* src /* src: GUESS (low) */, u
     }
     if ((unsigned char)this->CanRun()) {
         bool b = (this->actorState2.weaponState & 0xE0u) >= 0x60;  // src: GUESS (low)
-        float v19 = sub_1406bdda0(this);
+        float v19 = Actor_GetEquippedWeight(this);
         float clampScale = sub_1404208a0(v19, b);  // src: GUESS (low)
         if (!(clampScale < 0.0f)) {
             float x1 = clampScale * matrix[1];
@@ -1641,7 +1641,7 @@ char Actor::SetSwimming(char enable /* src: GUESS (medium) */) {
         else
             extraArg = 0;
         ((void (*)(void* self, int k, Actor* a, long long b, long long c))ActionInput_ctor)(&req, 2, this, extraArg, 0);
-        ((Obj * (*)(Obj * self)) sub_14023fea0)((Obj*)reqStr28);
+        ((Obj * (*)(Obj * self)) ActionOutput_ctor)((Obj*)reqStr28);
         reqFlag58 = 0;
         reqBase[0] = (unsigned long long)TESActionData_vftable;
         result = ((unsigned char (*)(char*))TESActionData_Process)((char*)&req);
@@ -1827,7 +1827,7 @@ unsigned Actor::FindMissedPackages(void* refs__p, void* scrap__p, int* cursor /*
         unsigned beforeCount = scrap->unk18;  // src: GUESS (medium) scrap count before this pass
         cursor[1] = cursor[1] + 1;
         int cursor2 = cursor[2];  // src: GUESS (medium) step index into table
-        unsigned tableLimit = (unsigned short)sub_140223420(cursor2);  // src: GUESS (medium) table value for step
+        unsigned tableLimit = (unsigned short)Date_GetDaysInMonth(cursor2);  // src: GUESS (medium) table value for step
         int cursor1 = cursor[1];  // src: GUESS (medium) radius cursor
         if (cursor1 > (int)tableLimit) {
             cursor1 = 0;
@@ -1912,7 +1912,7 @@ void Actor::ApplyCriticalStage() {
         this->IsDead(false);
         switch ((int)this->criticalStage) {
         case 1:
-            sub_1410527f0(root3D, 8);
+            bhkUtilFunctions_ReplaceConstraints(root3D, 8);
             bhkUtilFunctions_DampBodiesVelocity(root3D, 0.0f);
             break;
         case 2:

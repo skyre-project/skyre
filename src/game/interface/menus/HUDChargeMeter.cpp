@@ -24,7 +24,7 @@ struct RefObj;
 extern "C" void* GFxValue_ctor_75550(char* self);  // 140575550
 extern "C" unsigned GFxValue_Release(char* a1);  // 140575960
 extern "C" void GFxValue_SetNull(char* a1, char a2);  // 1405b8130
-extern "C" long long sub_140909030(char* a1, double a2);
+extern "C" long long GFxValue_SetNumber(char* a1, double a2);  // 140909030
 namespace {
 struct RefObj_140938200;
 }
@@ -145,7 +145,7 @@ void HUDChargeMeter::Update() {
                 UI_GetTopMenu(UI_pInstance, reinterpret_cast<__int64*>(&stateObj.p), 6);
                 if (stateObj.p->state == 2) {
                     GFxVal args[4];  // src: GUESS (high) ActionScript call arguments
-                    sub_140909030(reinterpret_cast<char*>(&args[0]), val);
+                    GFxValue_SetNumber(reinterpret_cast<char*>(&args[0]), val);
                     GFxValue_SetNull(reinterpret_cast<char*>(&args[1]), HUDChargeMeter_bHandItemsChanged);
                     GFxValue_SetNull(reinterpret_cast<char*>(&args[2]), i == 0);
                     args[3].SetBoolInline(true);

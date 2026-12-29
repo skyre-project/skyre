@@ -54,7 +54,7 @@ extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
 extern "C" void* BSResourceAssetLoader_dtor(Loader* self);  // 140be14e0
 extern "C" _A0x3d37f7d5__BSResourceAssetLoader* BSResourceAssetLoader_ctor_e2c70(char* self, void* a2);  // 140be2c70
 extern "C" long long BShkbUtils_CollectReferencedBehaviors(void* a1, void* a2, char* a3, char* a4);  // 140be5b10
-extern "C" char* sub_140c01090(void* a, unsigned long long* src, int n);
+extern "C" char* hkbSymbolLinker_link(void* a, unsigned long long* src, int n);  // 140c01090
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" char BSTArrayBase_InitialReserve(void* /*unused*/, void*** obj, unsigned int n, unsigned int a);  // 140ce09f0
 extern "C" void BSTArrayBase_dtor_e0ca0(void* a);  // 140ce0ca0
@@ -144,7 +144,7 @@ extern "C" bool sub_140be0cf0(long long a1, long long* out /* src: GUESS (medium
                     if (unk78) {
                         uint64_t dummy = 0;
                         (void)dummy;
-                        char* v18 = sub_140c01090(a4, (unsigned long long*)unk78->unk10, unk78->unk18);
+                        char* v18 = hkbSymbolLinker_link(a4, (unsigned long long*)unk78->unk10, unk78->unk18);
                         if (v18) {
                             hkReferencedObject_RemoveReference((RefObj*)v18);
                         }

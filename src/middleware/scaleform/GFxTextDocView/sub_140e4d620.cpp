@@ -10,9 +10,9 @@ struct Struct_140e4d620_list {
 };
 static_assert(sizeof(Struct_140e4d620_list) == 0x10, "Struct_140e4d620_list layout");
 }
-extern "C" int sub_140e332c0(void* p);
+extern "C" int GFxTextLineBuffer_GetVScrollOffsetInTwips(void* p);  // 140e332c0
 extern "C" void Scaleform_Render_Text_LineBuffer_FindLineAtYOffset(void* p, void* out, float f);  // 140e32ce0
-extern "C" void Scaleform_Render_Text_DocView_Format(GFxTextDocView* param_1);
+extern "C" void Scaleform_Render_Text_DocView_Format(GFxTextDocView* param_1);  // 140e4b740
 
 namespace {
 struct Out {
@@ -29,7 +29,7 @@ extern "C" long long sub_140e4d620(GFxTextDocView* self /* src: GUESS (medium) *
         Scaleform_Render_Text_DocView_Format(self);
         self->RTFlags &= 0xfc;
     }
-    int index = sub_140e332c0((int64_t*)&self->LineBuffer_Lines);  // src: GUESS (medium)
+    int index = GFxTextLineBuffer_GetVScrollOffsetInTwips((int64_t*)&self->LineBuffer_Lines);  // src: GUESS (medium)
     Out out;  // src: GUESS (medium)
     Scaleform_Render_Text_LineBuffer_FindLineAtYOffset((int64_t*)&self->LineBuffer_Lines, &out, (float)(unsigned int)index + keyOffset);
     if (!out.list)

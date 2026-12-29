@@ -139,7 +139,7 @@ extern "C" int DAT_1433379d0;
 extern "C" long long bhkShapeCollection_dtor_c9b50(bhkShape* self);  // 1410c9b50
 typedef unsigned long long u64;
 extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
-extern "C" void sub_141082fb0(bhkRefObject* self, void* p);
+extern "C" void bhkShape_GetCinfo(bhkRefObject* self, void* p);  // 141082fb0
 extern "C" void sub_141086d10(void* a, void* b);
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
@@ -206,9 +206,9 @@ extern "C" unsigned int DAT_143338b50;
 extern "C" void* vtbl_141826ec8[];
 extern "C" void* vtbl_141a7faf0[];
 extern "C" void* vtbl_141a84f60[];
-extern "C" bhkRefObject* bhkRefObject_ctor(bhkRefObject* self);
-extern "C" void SpinLock_Acquire(void);
-extern "C" void SpinLock_Release(void);
+extern "C" bhkRefObject* bhkRefObject_ctor(bhkRefObject* self);  // 141082510
+extern "C" void SpinLock_Acquire(void);  // 141082bf0
+extern "C" void SpinLock_Release(void);  // 141082ca0
 // 141082ca0
 namespace {
 
@@ -390,7 +390,7 @@ __int64 bhkPackedNiTriStripsShape::GetOrCreateRecord(bool* outIsEmpty /* src: GU
         }
         *(char**)&this->serializable = (char*)record;
         if (this->referencedObject) {
-            sub_141082fb0(this, record);
+            bhkShape_GetCinfo(this, record);
             u64 linked = (u64)this->referencedObject;  // src: GUESS (low)
             if (linked) {
                 sub_141086d10((void*)linked, record);

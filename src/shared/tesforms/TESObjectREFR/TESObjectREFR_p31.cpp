@@ -254,7 +254,7 @@ extern "C" void ExtraDataList_SetSoundHandle(char* list, const SoundHandle* p); 
 extern "C" void ExtraDataList_GetSound(void* list, int* out);  // 140164a40
 extern "C" BGSPrimitiveBox* ExtraDataList_GetPrimitive(void* p1);  // 14016d850
 extern "C" void BaseExtraList_RemoveExtraByType(long long param_1, unsigned long long param_2);  // 14017f8b0
-extern "C" void sub_1402f52b0(TESObjectREFR* a1, char* a2, bool a3);
+extern "C" void TESObjectREFR_UpdateAddonNodeSoundsRecursive(TESObjectREFR* a1, char* a2, bool a3);  // 1402f52b0
 extern "C" bool BSSoundHandle_Play(int* self);  // 140cc95d0
 extern "C" bool BSSoundHandle_Stop(int* self);  // 140cc96a0
 extern "C" bool BSSoundHandle_IsValid(int* self);  // 140cc9730
@@ -283,7 +283,7 @@ extern "C" __declspec(thread) char* game8_tls5f0;
 extern "C" __declspec(thread) char* game8_tls5f8;
 extern "C" void* ExtraDataList_Add(char* self, void* arg);  // 14017e0e0
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
-extern "C" void sub_141047f70(bhkRefObject* self, NiAVObject* target, int id);
+extern "C" void bhkWorldObject_SetAVObject(bhkRefObject* self, NiAVObject* target, int id);  // 141047f70
 extern "C" char DAT_1418290b8[];
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
@@ -588,7 +588,7 @@ void TESObjectREFR::AttachSound(bool attach) {
         if (cell) {
             LOADED_REF_DATA* z = this->loadedData;  // src: GUESS (medium) (loaded ref data)
             if (z && ((*(unsigned char*)&z->flags >> 1) & 1))
-                ::sub_1402f52b0(this, (char*)cell, attach);
+                ::TESObjectREFR_UpdateAddonNodeSoundsRecursive(this, (char*)cell, attach);
         }
     }
 }
@@ -626,7 +626,7 @@ void TESObjectREFR::UpdateAddonNodeSounds(unsigned char flag /* src: GUESS (medi
     if (!loadedAgain) return;
     // bit 1 of byte +0x28 gates the forward call
     if (!((*(unsigned char*)&loadedAgain->flags >> 1) & 1)) return;
-    ((void (*)(TESObjectREFR* ref /* src: GUESS (medium) */, BSFadeNode* owner /* src: GUESS (medium) */, bool flag /* src: GUESS (medium) */))::sub_1402f52b0)(this, owner, flag != 0);
+    ((void (*)(TESObjectREFR* ref /* src: GUESS (medium) */, BSFadeNode* owner /* src: GUESS (medium) */, bool flag /* src: GUESS (medium) */))::TESObjectREFR_UpdateAddonNodeSoundsRecursive)(this, owner, flag != 0);
 }
 
 // sub_1402f6800  name: TESObjectREFR::GetOrCreateHavokLink  // src: GUESS (confidence: medium) (looks up self+0x70 registry, allocates 0x18-byte link if missing, adds it; callers are 3D/physics bu)
@@ -636,7 +636,7 @@ void* TESObjectREFR::GetOrCreateHavokLink(bhkWorldObject* source /* src: GUESS (
     BaseExtraList* registry = (BaseExtraList*)&this->extraList;  // src: GUESS (medium) registry at +0x70
     BSExtraData* existing = registry->GetExtraByType(0xB4);  // src: GUESS (medium) existing link lookup
     if (!existing) {
-        sub_141047f70(source, target, 0);
+        bhkWorldObject_SetAVObject(source, target, 0);
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         void** newLink = (void**)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, 0);  // src: GUESS (medium) 0x18-byte link allocation

@@ -21,12 +21,12 @@ struct Struct_140df9ae0_self {
 static_assert(sizeof(Struct_140df9ae0_self) == 0x3F8, "Struct_140df9ae0_self layout");
 }
 extern "C" GMemoryHeap* DAT_143275ae0;
-extern "C" char sub_140d72dd0(char* self);
+extern "C" char GMsgFormat_NextFormatter(char* self);  // 140d72dd0
 extern "C" void* sub_140d70510(long long rec, char* self, void* a);
 extern "C" void GMsgFormat_AddFormatter(char* self, void* rec, int flag);  // 140d70d40
 
 extern "C" void sub_140df9ae0(Struct_140df9ae0_self* self, GString* a) {
-    char nextMatchingEntry = sub_140d72dd0((char*)self);
+    char nextMatchingEntry = GMsgFormat_NextFormatter((char*)self);
     if (nextMatchingEntry != 0) {
         do {
             long long unk3E8;
@@ -46,7 +46,7 @@ extern "C" void sub_140df9ae0(Struct_140df9ae0_self* self, GString* a) {
             }
             void* rec = (unk3E8 == 0) ? nullptr : sub_140d70510(unk3E8, (char*)self, a);
             GMsgFormat_AddFormatter((char*)self, rec, 1);
-            nextMatchingEntry = sub_140d72dd0((char*)self);
+            nextMatchingEntry = GMsgFormat_NextFormatter((char*)self);
         } while (nextMatchingEntry != 0);
     }
     self->unk09 = self->unk09 + 1;

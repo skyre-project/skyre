@@ -78,7 +78,7 @@ extern "C" void BSTArrayBase_dtor_e0ca0(void* a);  // 140ce0ca0
 extern "C" void BSScrapArrayAllocator_Deallocate(ScrapArray* arr);  // 140ce11f0
 extern "C" void BSCRC32_CRC_4Bytes(unsigned* out, unsigned long long key);  // 140ce2570
 extern "C" void BSScript_Object_UnlockForRunning(void* a1, void* a2);  // 14148f380
-extern "C" unsigned* sub_141490780(unsigned* p);
+extern "C" unsigned* BSScript_Variable_AsObjectReference(unsigned* p);  // 141490780
 extern "C" void BSScript_Stack_Dtor(char* self);  // 14149e350: BSScript::Stack::Dtor
 extern "C" char BSScript_Stack_PopFrame(Struct_14149c7d0* a1);  // 14149e420
 extern "C" bool BSScript_Stack_LoadStack(void* stack, BSMemStorage* stream, char* a3, char* a4, void* a5, bool* outOk);  // 14149f7c0
@@ -289,7 +289,7 @@ extern "C" bool sub_1414c11e0(BSScript__Internal__VirtualMachine* vm /* src: GUE
             remove_stack:
                 Struct_1414c11e0_entryNode* entryNode = (Struct_1414c11e0_entryNode*)*(char**)&stackData->unk60;  // src: GUESS (medium)
                 while (entryNode) {
-                    Opaque_1414c11e0_obj* obj = (Opaque_1414c11e0_obj*)*(void**)sub_141490780((unsigned int*)&entryNode->unk28);  // src: GUESS (low)
+                    Opaque_1414c11e0_obj* obj = (Opaque_1414c11e0_obj*)*(void**)BSScript_Variable_AsObjectReference((unsigned int*)&entryNode->unk28);  // src: GUESS (low)
                     if (obj)
                         BSScript_Object_UnlockForRunning(obj, stackData);
                     entryNode = entryNode->unk08;

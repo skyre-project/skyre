@@ -61,17 +61,17 @@ struct Opaque_1411ef920_ref;
 // Opaque_1411ef920_ref2: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1411ef920_ref2;
 typedef unsigned long long u64;
-extern "C" char AppendToCircularList(u64** a1, u64* a2);
-extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);
-extern "C" void ScrapHeap_Deallocate(char* heap, u64 p);
-extern "C" u64* ScrapHeap_Allocate(char* heap, u64 size, u64 align);
-extern "C" int sub_1411eacf0(int* a1, char* a2, unsigned int a3);
-extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char* fmt, ...);
-extern "C" void* BSPathingLocation_ctor_b65c0(void* a1);
-extern "C" char BSPathingLocation_ResolveNavMeshInfoOnly(char* a1);
-extern "C" unsigned long long BSPathingLocation_GetBestNavMeshInfo(char* a);
-extern "C" void BSPathingLocation_dtor_b6ab0(void* self);
-extern "C" void FreeTeleportLinkList(u64* a1);
+extern "C" char AppendToCircularList(u64** a1, u64* a2);  // 1411f0270
+extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
+extern "C" void ScrapHeap_Deallocate(char* heap, u64 p);  // 140cdfc60
+extern "C" u64* ScrapHeap_Allocate(char* heap, u64 size, u64 align);  // 140cdf660
+extern "C" int BSNavmeshInfo_PrintDebugText(int* a1, char* a2, unsigned int a3);  // 1411eacf0
+extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char* fmt, ...);  // 140118990
+extern "C" void* BSPathingLocation_ctor_b65c0(void* a1);  // 1411b65c0
+extern "C" char BSPathingLocation_ResolveNavMeshInfoOnly(char* a1);  // 1411b7b20
+extern "C" unsigned long long BSPathingLocation_GetBestNavMeshInfo(char* a);  // 1411b6dc0
+extern "C" void BSPathingLocation_dtor_b6ab0(void* self);  // 1411b6ab0
+extern "C" void FreeTeleportLinkList(u64* a1);  // 1411f00c0
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 extern "C" long _InterlockedIncrement(long volatile*);
@@ -145,8 +145,8 @@ struct Opaque_1411eff00_infoArray;
 struct Opaque_1411eff00_userData;
 extern "C" char DAT_1417efb40[];
 extern "C" char DAT_141ac0318[];
-extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);
-extern "C" __int64 BSNavmeshInfoMap_TraverseConnectedNavmeshInfos(BSNavmeshInfoMap* a1, void* a2, void* a3);
+extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);  // 140ce0a20
+extern "C" __int64 BSNavmeshInfoMap_TraverseConnectedNavmeshInfos(BSNavmeshInfoMap* a1, void* a2, void* a3);  // 1411ef920
 // 1411ef920
 namespace {
 struct Arr {
@@ -215,7 +215,7 @@ void BSNavmeshInfoMap::TraverseConnectedNavmeshInfos(void* seed__p, void* visito
                 if (((unsigned int (*)(void*, void*, void*, bool))(*(const BSNavmeshInfoMap__IRecursiveVisitor_vtbl**)visitor)->TraversePortal)(visitor, record, ref, late) == 1)
                     listAppend(&worklist, (u64)ref);
             } else {
-                sub_1411eacf0((int*)record, buf39, 0x104);
+                BSNavmeshInfo_PrintDebugText((int*)record, buf39, 0x104);
             }
         }
 
@@ -259,7 +259,7 @@ void BSNavmeshInfoMap::TraverseConnectedNavmeshInfos(void* seed__p, void* visito
                             listAppend(&worklist, locId);
                     }
                     if (!ok) {
-                        sub_1411eacf0((int*)record, buf40, 0x104);
+                        BSNavmeshInfo_PrintDebugText((int*)record, buf40, 0x104);
                         nameOf(obj, bufName);
                         nameOf(ref2, bufName2);
                     }
@@ -267,7 +267,7 @@ void BSNavmeshInfoMap::TraverseConnectedNavmeshInfos(void* seed__p, void* visito
                     if (ref2)
                         releaseObj1((NiRefObject*)ref2);
                 } else {
-                    sub_1411eacf0((int*)record, buf41, 0x104);
+                    BSNavmeshInfo_PrintDebugText((int*)record, buf41, 0x104);
                     nameOf(obj, bufName3);
                 }
                 if (obj)

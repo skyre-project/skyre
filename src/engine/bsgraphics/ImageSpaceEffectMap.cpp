@@ -58,7 +58,7 @@ static __forceinline void MMFree(void* p) {
     if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     MemoryManager_Instance_cbuffer.Deallocate(p, 0);
 }
-extern "C" void sub_141555030(const void* p, void* a, void* b);
+extern "C" void ImageSpaceTexture_GetDimensions(const void* p, void* a, void* b);  // 141555030
 extern "C" void ImageSpaceShaderParam_SetPixelConstant_2b170(ImageSpaceShaderParam* p, int d, float x, float y, float z, float w);  // 14152b170
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 
@@ -174,7 +174,7 @@ char ImageSpaceEffectMap::UpdateParams() {
     ImageSpaceEffectParam* firstParam = (ImageSpaceEffectParam*)*(void**)this->effectParams.data;  // src: GUESS (medium) first element of effectParams
     int width;  // src: GUESS (low) first int out of sub_141555030, used as a size
     int height;  // src: GUESS (low) second int out of sub_141555030, used as a size
-    sub_141555030(((Struct_1415850e0_data*)this->effectTextures.data)->unk08, &width, &height);
+    ImageSpaceTexture_GetDimensions(((Struct_1415850e0_data*)this->effectTextures.data)->unk08, &width, &height);
     // Pass reciprocals of the queried sizes as the scale terms.
     ImageSpaceShaderParam_SetPixelConstant_2b170((ImageSpaceShaderParam*)firstParam, 0, 1.0f / (float)width, 1.0f / (float)height, 0.0f, 0.0f);
     return 1;

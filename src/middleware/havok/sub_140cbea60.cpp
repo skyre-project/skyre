@@ -13,7 +13,7 @@ extern "C" char* hkDataObject_ctor_5a910(char* a, char* b);  // 140c5a910
 extern "C" char* hkDataClass_ctor(char* a, char* b);  // 140c5b3d0
 extern "C" void hkDataClass_dtor();  // 140c5b3e0
 extern "C" void hkDataClass_getName(char* a);  // 140c5b400
-extern "C" int sub_140c5ae30(char* a);
+extern "C" int hkDataObject_isNull(char* a);  // 140c5ae30
 extern "C" char* hkDataObject_getHandle(char* a, char* b);  // 140c5adb0
 extern "C" int hkMapBase_remove_66e90(char* a, char* b, char* c);  // 140c66e90
 extern "C" char* hkDataObject_getClass(char* a, char* b);  // 140c5ae00
@@ -30,7 +30,7 @@ struct alignas(16) Q16 {
 }
 
 extern "C" long long* sub_140cbea60(long long* object /* src: GUESS (low) */, long long* a2, long long* sourceObject /* src: GUESS (medium) */) {
-    if (sub_140c5ae30((char*)sourceObject)) {
+    if (hkDataObject_isNull((char*)sourceObject)) {
         hkRefPtr_ctor((char*)a2, 0);
         return a2;
     }

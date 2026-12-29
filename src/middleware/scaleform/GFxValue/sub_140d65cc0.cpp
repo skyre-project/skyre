@@ -45,9 +45,9 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 extern "C" unsigned long long DAT_1420da488;
 extern "C" const char DAT_141a2a410[];
 
-extern "C" void sub_140d70350(char* self, InitArg* a);
+extern "C" void GMsgFormat_ctor(char* self, InitArg* a);  // 140d70350
 extern "C" void GMsgFormat_Parse(char* p, const char* s);  // 140d73800
-extern "C" bool sub_140d72dd0(char* self);
+extern "C" bool GMsgFormat_NextFormatter(char* self);  // 140d72dd0
 extern "C" void* GLongFormatter_GLongFormatter_Int(void* node, char* it, unsigned int a2);  // 140d6fd70
 extern "C" void GMsgFormat_AddFormatter(char* self, char* obj, unsigned char flag);  // 140d70d40
 extern "C" void GMsgFormat_FinishFormatD(char* self);  // 140d71e70
@@ -76,9 +76,9 @@ extern "C" unsigned long long sub_140d65cc0(GFxSprite* a1, unsigned int a2) {
     init.kind = 2;
     init.p = f.v21;
     init.n = 0x40;
-    sub_140d70350(it, &init);
+    GMsgFormat_ctor(it, &init);
     GMsgFormat_Parse(it, "_level{0}");
-    while (sub_140d72dd0(it)) {
+    while (GMsgFormat_NextFormatter(it)) {
         void* p;
         if (f.v20 >= 0x60) {
             p = (void*)f.v19;

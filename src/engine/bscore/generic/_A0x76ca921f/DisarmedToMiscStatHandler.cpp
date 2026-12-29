@@ -5,7 +5,7 @@
 #include "types/_A0x76ca921f__DisarmedToMiscStatHandler.h"
 #include "skd.h"
 #include "global_names.h"  // global names
-extern "C" int sub_14024a2a0(void* key, char notify);
+extern "C" int MiscStatManager_Increment(void* key, char notify);  // 14024a2a0
 extern "C" long long DAT_1431df300;
 extern "C" char DAT_1431a51a8[];
 
@@ -17,6 +17,6 @@ BSEventNotifyControl DisarmedToMiscStatHandler::ProcessEvent(DisarmedEvent__Even
     _A0x76ca921f__DisarmedToMiscStatHandler* self /* src: GUESS (low) */ = (_A0x76ca921f__DisarmedToMiscStatHandler*)this;
     // Notify only when the stored value is non-zero and matches the global
     if (stateKey->source && (long long)stateKey->source == TESObjectREFR_pPlayerRefr)
-        sub_14024a2a0(TESTrackedEvents_strWeaponsDisarmed, 0);
+        MiscStatManager_Increment(TESTrackedEvents_strWeaponsDisarmed, 0);
     return BSEventNotifyControl::kContinue;
 }

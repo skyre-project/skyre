@@ -24,11 +24,11 @@ struct Alloc {
 };
 extern "C" Alloc* DAT_143275ae0;
 extern "C" u64* GString_ctor_fc860(u64*, u64);  // 140cfc860
-extern "C" void sub_140cff5f0(u64*, u64*);
+extern "C" void GString_ToLower(u64*, u64*);  // 140cff5f0
 extern "C" u64* GASStringManager_CreateStringNode_0a130(GASStringManager*, const char*, u64);  // 140d0a130
 extern "C" void sub_140d0aa20(u64* self) {
     u64 t10, t8;
-    sub_140cff5f0(GString_ctor_fc860(&t10, *self), &t8);
+    GString_ToLower(GString_ctor_fc860(&t10, *self), &t8);
     {
         char* p = (char*)(t10 & ~3ULL);
         if (_InterlockedExchangeAdd(&((GString__DataDesc*)p)->RefCount, -1) == 1)

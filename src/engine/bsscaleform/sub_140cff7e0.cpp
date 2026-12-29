@@ -50,7 +50,7 @@ static_assert(sizeof(Struct_140cff7e0_strData) == 0x10, "Struct_140cff7e0_strDat
 }
 
 extern "C" int Scaleform_UTF8Util_DecodeNextChar_Advance0(unsigned long long* p);  // 140d048a0
-extern "C" unsigned int sub_140cfc470(unsigned short c);
+extern "C" unsigned int G_towupper(unsigned short c);  // 140cfc470
 extern "C" void GUTF8Util_EncodeChar(void* dst, void* size, unsigned int v);  // 140d05040
 extern "C" void* crt_memcpy(void* d, const void* s, unsigned long long n);  // 1415a97ec
 extern "C" char DAT_1420cce00[];
@@ -76,7 +76,7 @@ extern "C" unsigned long long* sub_140cff7e0(u64* reader /* src: GUESS (low) */,
                 curLen = fragLen;
                 break;
             }
-            unsigned int ch = sub_140cfc470((unsigned short)code);  // src: GUESS (low)
+            unsigned int ch = G_towupper((unsigned short)code);  // src: GUESS (low)
             GUTF8Util_EncodeChar(fragBuf, &fragLen, ch);  // src: GUESS (low)
             curLen = fragLen;
         } while ((long long)fragLen < 0x1F8);

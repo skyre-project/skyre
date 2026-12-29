@@ -17,7 +17,7 @@ struct NiPSysModifierFloatCtlr;
 extern "C" char DAT_141a63a50[];
 
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
-extern "C" NiPSysModifierFloatCtlr* sub_140fc0d30(NiPSysModifierFloatCtlr* self);
+extern "C" NiPSysModifierFloatCtlr* NiPSysModifierFloatCtlr_ctor(NiPSysModifierFloatCtlr* self);  // 140fc0d30
 
 namespace {
 struct TagScope {
@@ -37,7 +37,7 @@ extern "C" NiPSysEmitterPlanarAngleCtlr* sub_140faeee0() {
     // sub_140cde250 is MemoryManager::GetThreadScrapHeap: allocates 0x60 bytes.
     void** obj = (void**)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x60, 0u, false);  // src: GUESS (medium)
     if (obj) {
-        sub_140fc0d30((NiPSysModifierFloatCtlr*)obj);  // src: GUESS (low)
+        NiPSysModifierFloatCtlr_ctor((NiPSysModifierFloatCtlr*)obj);  // src: GUESS (low)
         obj[0] = NiPSysEmitterPlanarAngleCtlr_vftable;
         return (NiPSysEmitterPlanarAngleCtlr*)obj;  // src: GUESS (low)
     }

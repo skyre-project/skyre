@@ -21,7 +21,7 @@ static_assert(sizeof(Struct_140862ad0_obj) == 0x30, "Struct_140862ad0_obj layout
 
 // Opaque_140861d50_ownedObj: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140861d50_ownedObj;
-extern "C" bool sub_14018ff80(void* handle, void* out);
+extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_8ff80(void* handle, void* out);  // 14018ff80
 extern "C" bool CombatGroup_CheckTargetValid(void* a, void* b);  // 14081cce0
 extern "C" char DAT_141955910[];
 extern "C" long long sub_140561970(void*, void*) throw(...);
@@ -32,7 +32,7 @@ extern "C" void* vtbl_1417fffb8[];
 extern "C" void* vtbl_141955910[];
 extern "C" void* vtbl_141955990[];
 extern "C" volatile long DAT_14331c620;
-extern "C" void CombatController_AddTargetSelector(char* self, long long val);
+extern "C" void CombatController_AddTargetSelector(char* self, long long val);  // 140561900
 extern "C" void dtor_140862990(void* self);
 namespace {
 
@@ -82,15 +82,15 @@ struct CombatTargetSelectorFixed_140862a40 : CombatTargetSelectorBase {
 extern "C" int DAT_14369a278;
 extern "C" int DAT_143254b94;
 extern "C" unsigned DAT_143254b90;
-extern "C" unsigned int BSCRC32_Hash(const char* s);
-extern "C" void crt_Init_thread_footer(void* guard);
-extern "C" void crt_Init_thread_header(void* guard);
+extern "C" unsigned int BSCRC32_Hash(const char* s);  // 140854f50
+extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
+extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
 
 // sub_140862ad0  name: CombatTargetSelectorFixed::Update  // src: LE_MAP (?Update@CombatTargetSelectorFixed@@UAEXXZ, matched by vtable slot 0x5 of CombatTargetSelectorFixed)
 int CombatTargetSelectorFixed::ResolveAndValidateTarget() {
     SKD_FN(140862ad0);
     TESObjectREFR* smartPtr = 0;  // src: GUESS (medium) out-param filled by GetSmartPointer
-    sub_14018ff80(&this->target, &smartPtr);
+    BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&this->target, &smartPtr);
     Struct_140862ad0_obj* obj = (Struct_140862ad0_obj*)smartPtr;  // src: GUESS (medium) resolved smart-pointer target
     char status = CombatGroup_CheckTargetValid(*(void**)this->combatController, obj);  // src: GUESS (medium) validation result, reused as refcount low byte
     if (!status)

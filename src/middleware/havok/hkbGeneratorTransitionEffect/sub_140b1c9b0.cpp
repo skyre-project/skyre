@@ -5,7 +5,7 @@
 #include "types/hkbContext.h"
 #include "types/hkbGeneratorTransitionEffect.h"
 
-extern "C" void sub_140b29ef0(void*, float*, float*);
+extern "C" void hkbGeneratorTransitionEffectUtils_getCappedBlendInAndBlendOutDuration(void*, float*, float*);  // 140b29ef0
 
 // retwiden.py: returns a zero-extended 32-bit value like retail (it sets the whole eax on every return path and this is a
 // virtual: its callers may test eax). The value in al is unchanged.
@@ -18,7 +18,7 @@ extern "C" unsigned int sub_140b1c9b0(hkbGeneratorTransitionEffect* self, hkbCon
         p->stage = (p->effectiveBlendInDuration == 0.0f) ? 1 : 0;
     } else {
         float v11, v12;
-        sub_140b29ef0(self, &v12, &v11);
+        hkbGeneratorTransitionEffectUtils_getCappedBlendInAndBlendOutDuration(self, &v12, &v11);
         float timeInTransition = p->timeInTransition;
         char stageAtEnd;
         if (timeInTransition >= v12)

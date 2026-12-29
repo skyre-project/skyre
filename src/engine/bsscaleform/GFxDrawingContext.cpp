@@ -25,7 +25,7 @@ struct Struct_140e06d70_v2 {
 };
 static_assert(sizeof(Struct_140e06d70_v2) == 0x3C, "Struct_140e06d70_v2 layout");
 }
-extern "C" void GFxPathPacker_Pack(void* a1, void* a2, void* a3);
+extern "C" void GFxPathPacker_Pack(void* a1, void* a2, void* a3);  // 140e29220
 namespace {
 // Struct_140e06f20_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140e06f20_unk00 {
@@ -57,8 +57,8 @@ struct Struct_140e06f20_obj {
 };
 static_assert(sizeof(Struct_140e06f20_obj) == 0xB0, "Struct_140e06f20_obj layout");
 }
-extern "C" char GFxDrawingContext_AcquirePath(void* self, char flag);
-extern "C" char GFxShapeBase_Display_271e0(void* obj, void* arg, unsigned char b, char*);
+extern "C" char GFxDrawingContext_AcquirePath(void* self, char flag);  // 140e06ae0
+extern "C" char GFxShapeBase_Display_271e0(void* obj, void* arg, unsigned char b, char*);  // 140e271e0
 // 140e271e0
 namespace {
 // 16 bytes kept at a 4/8-aligned offset by retail: __m128i would force 16-byte alignment and shift the
@@ -75,7 +75,7 @@ struct M128IU {
 };
 }
 extern "C" void sub_140e291b0(char* subObj /* src: GUESS (low) */, char* screenX /* src: GUESS (low) */, char* screenY /* src: GUESS (low) */);
-extern "C" void sub_140e2b620(void* a1, int a2, int a3, unsigned int a4);
+extern "C" void GFxPathPacker_SetMoveTo(void* a1, int a2, int a3, unsigned int a4);  // 140e2b620
 namespace {
 // Struct_140e074e0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e074e0_a1 {
@@ -162,7 +162,7 @@ void GFxDrawingContext::LineTo(float x /* src: GUESS (low) */, float y /* src: G
 void GFxDrawingContext::MoveTo(float x /* src: GUESS (medium) */, float y /* src: GUESS (medium) */) {
     SKD_FN(140e070a0);
     Struct_140e06d70* a1 = (Struct_140e06d70*)this;
-    sub_140e2b620(&a1->unk18, x, y, 0);
+    GFxPathPacker_SetMoveTo(&a1->unk18, x, y, 0);
 }
 
 // sub_140e07220  name: GFxDrawingContext::GRenderer_ClearPointer18_Stub  // src: GUESS (confidence: low) (clears the pointer at +0x18 and returns 0)

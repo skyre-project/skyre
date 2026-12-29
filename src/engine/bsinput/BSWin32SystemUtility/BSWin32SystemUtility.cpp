@@ -100,14 +100,14 @@ struct CbSlot {
 extern "C" char DAT_1420d9860[];
 extern "C" char DAT_141b58508[];
 extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char* fmt, ...);  // 140118990
-extern "C" void* sub_1415999d0(void);
+extern "C" void* BSGameDataSystemUtility_QInstance(void);  // 1415999d0
 extern "C" char DAT_141b51828[];
 extern "C" char DAT_141b51800[];
 extern "C" char DAT_141b517d8[];
 extern "C" __declspec(dllimport) void SteamAPI_UnregisterCallback(void*);
 extern "C" void sub_1415990f0(char* a);
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
-extern "C" void BNETRequester_QueueRequestResponse(void* p1, unsigned int p2, void* p3, unsigned int p4);
+extern "C" void BNETRequester_QueueRequestResponse(void* p1, unsigned int p2, void* p3, unsigned int p4);  // 1405f6f50
 extern "C" void sub_1405fa6f0(int a1, void* a2, void* a3);
 extern "C" void sub_1405f7250(void* p1, unsigned int p2, void* p3, void* p4, int p5);
 extern "C" long long sub_141255d90(void* p1, long long p2, long long p3, long long p4, void* p5);
@@ -410,7 +410,7 @@ char BSWin32SystemUtility::EnumerateActiveControllers() {
                     // sub_140118990 is sprintf_s: formats the entry index into indexText.
                     crt_sprintf_s_18990(indexText, 0xA, str_D_2, entryIndex);
                     // sub_1415999d0 is GetLazyStaticSingleton: the sink that receives the formatted text.
-                    sink = (BSGameDataSystemUtility*)sub_1415999d0();
+                    sink = (BSGameDataSystemUtility*)BSGameDataSystemUtility_QInstance();
                     sink->AddUniqueFixedString(indexText);
                 }
             }

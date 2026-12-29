@@ -28,13 +28,13 @@ struct Struct_1410af210_shape {
 static_assert(sizeof(Struct_1410af210_shape) == 0x28, "Struct_1410af210_shape layout");
 }
 
-extern "C" hkReferencedObject* sub_141083d00(bhkRefObject* a, void* b);
+extern "C" hkReferencedObject* bhkConvexShape_GetCinfo(bhkRefObject* a, void* b);  // 141083d00
 extern "C" void hkpConvexVerticesShape_getOriginalVertices(void* a, void* b);  // 140c3abd0
 extern "C" char* hkpConvexVerticesShape_GetPlaneEquationsAddress(void* a);  // 140c3ac90
 extern "C" char DAT_1420bce08[];
 
 extern "C" void* sub_1410af210(bhkRefObject* self, Struct_1410af210_shape* shape /* src: GUESS (low) */) {
-    __m128i* out = (__m128i*)sub_141083d00(self, shape);  // src: GUESS (medium) return value of base call, written back below
+    __m128i* out = (__m128i*)bhkConvexShape_GetCinfo(self, shape);  // src: GUESS (medium) return value of base call, written back below
     hkReferencedObject* refObj = self->referencedObject;  // src: GUESS (medium) ref-counted object whose data is copied
     if (refObj) {
         hkpConvexVerticesShape_getOriginalVertices(refObj, &shape->unk08);

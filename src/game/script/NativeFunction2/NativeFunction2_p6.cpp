@@ -45,7 +45,7 @@ extern "C" int DAT_143259170;
 extern "C" unsigned long long DAT_143259160;
 extern "C" unsigned long long DAT_143259168;
 extern "C" void* InputEvent_QUserEvent_7eed0(void);  // 14017eed0
-extern "C" void* sub_141490600(Variant_140a22050* v);
+extern "C" void* BSScript_Variable_AsStringReference(Variant_140a22050* v);  // 141490600
 extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
 extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
 extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
@@ -144,7 +144,7 @@ char NativeFunction2::Execute(long long reserved /* src: GUESS (low) */, void* o
     void* resultObj;  // src: GUESS (medium)
     if (((Struct_140a22050_args*)args)->unk38 != 0) {
         long long variant = BSScript_Stack_GetStackFrameVariable((char*)*args, args, nullptr, idx0);  // src: GUESS (medium)
-        resultObj = sub_141490600((Variant_140a22050*)variant);
+        resultObj = BSScript_Variable_AsStringReference((Variant_140a22050*)variant);
     } else {
         resultObj = InputEvent_QUserEvent_7eed0();
     }

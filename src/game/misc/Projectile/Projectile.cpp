@@ -1034,7 +1034,7 @@ __forceinline void DetachRef(char* off /* src: GUESS (high) */) {
 extern "C" unsigned int BGSProjectile_GetCollisionLayer(void* a1);  // 1402660b0
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void** bhkWorldObject_ctor(void** self);  // 141047aa0
-extern "C" void sub_141047f70(bhkRefObject* self, NiAVObject* target, int id);
+extern "C" void bhkWorldObject_SetAVObject(bhkRefObject* self, NiAVObject* target, int id);  // 141047f70
 extern "C" unsigned long long sub_141048090(char* self, int key);
 extern "C" bool bhkWorld_EnableCollision(void* target, unsigned char val, unsigned char flag, char force);  // 14104d120
 extern "C" void bhkSimpleShapePhantom_Init(long long* param_1, unsigned int* param_2);  // 141087dc0
@@ -1235,7 +1235,7 @@ extern "C" void HitData_InitializeHitData_f0030(char* self, char* a2, char* a3, 
 extern "C" void HitData_ctor_ef9e0(char* self);  // 1407ef9e0
 extern "C" void PlayerCharacter_AddPlayerAction(char* self, int idx, char* obj);  // 140756d20
 extern "C" void Projectile_SpawnCollisionEffects(Projectile* a1, TESObjectREFR* a2, char* a3, char* a4, int a5, bool a6);  // 140801a50
-extern "C" void sub_140802310(TESObjectREFR* a1, char* a2, char* a3, char* a4);
+extern "C" void Projectile_ApplyImpactForce(TESObjectREFR* a1, char* a2, char* a3, char* a4);  // 140802310
 extern "C" float DAT_14219e5f0;
 namespace {
 struct FloatPair {
@@ -1965,7 +1965,7 @@ void* Projectile::InitHavok_1407f9fc0() {
 
                     bhkSerializable* phantomObj = (bhkSerializable*)this->collisionObject;  // src: GUESS (medium)
                     phantomObj->MoveToWorld(world);
-                    sub_141047f70(this->collisionObject, node3D, 0);
+                    bhkWorldObject_SetAVObject(this->collisionObject, node3D, 0);
                     bhkWorld_EnableCollision(node3D, 0, 1, 0);
                     bhkWorld::SetMotion(node3D, 4, 1, 0, 1);
 
@@ -1974,7 +1974,7 @@ void* Projectile::InitHavok_1407f9fc0() {
 
                 // rebind the phantom to the node if it points elsewhere
                 if ((unsigned long long)node3D != sub_141048090((char*)phantom, 0)) {
-                    sub_141047f70(this->collisionObject, node3D, 0);
+                    bhkWorldObject_SetAVObject(this->collisionObject, node3D, 0);
                     bhkWorld_EnableCollision(node3D, 0, 1, 0);
                     bhkWorld::SetMotion(node3D, 4, 1, 0, 1);
                     world->AddObjects(node3D, true, 0, collisionGroup, false);
@@ -2004,7 +2004,7 @@ unsigned int Projectile::DetachHavok() {
     if (this->collisionObject) {
         LockGuard lockGuard;  // src: GUESS (medium) scoped spin-lock release
         BSAutoLock_BSSpinLock_ctor(&lockGuard.v, (volatile unsigned long*)&this->phantomLock);
-        sub_141047f70(this->collisionObject, 0, 0);
+        bhkWorldObject_SetAVObject(this->collisionObject, 0, 0);
         ((bhkSerializable*)this->collisionObject)->RemoveFromCurrentWorld();
         bhkRefObject* heldObj = this->collisionObject;  // src: GUESS (medium) object at +0xE8
         if (heldObj) {
@@ -2251,7 +2251,7 @@ __forceinline void ShowHit(Projectile* projectile, Projectile__ImpactData* impac
     char* const collidable = impact->colObj ? (char*)&impact->colObj->collidable : nullptr;
     const int materialId = impact->materialType ? (int)impact->materialType->materialID : 0;
     Projectile_SpawnCollisionEffects(projectile, target, (char*)impact, (char*)&impact->normal, materialId, false);
-    ::sub_140802310(projectile, (char*)impact, (char*)&projectile->velocity, collidable);
+    ::Projectile_ApplyImpactForce(projectile, (char*)impact, (char*)&projectile->velocity, collidable);
 }
 
 }  // namespace

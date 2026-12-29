@@ -153,7 +153,7 @@ struct Opaque_1409d92a0_found;
 // Opaque_1409d92a0_sinkField: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1409d92a0_sinkField;
 extern "C" void BSRecursiveLock_Lock(unsigned* lock, unsigned spins);  // 1401b4d80
-extern "C" unsigned char sub_1409daf60(SkyrimVM* self /* src: GUESS (high) */);
+extern "C" unsigned char SkyrimVM_IsFrozen(SkyrimVM* self /* src: GUESS (high) */);  // 1409daf60
 extern "C" long long SkyrimVM_DispatchFunctors(SkyrimVM* self, char* p1, char* p2, char* lock, float t);  // 1409e7df0
 extern "C" float DAT_1420bca58;
 extern "C" long long BSPrecisionTimer_GetTimer();  // 140ce43d0
@@ -812,7 +812,7 @@ struct AnimationEventArguments : IFunctionArguments {
 }
 struct BSScript__ErrorLogger;
 struct SkyrimScript__ObjectBindPolicy;
-extern "C" unsigned char sub_1409dafe0(SkyrimVM* self);
+extern "C" unsigned char SkyrimVM_IsCompletelyFrozen(SkyrimVM* self);  // 1409dafe0
 extern "C" void BSScript_ErrorLogger_PostError_99d90(BSScript__ErrorLogger* self, void* a, unsigned int kind);  // 141499d90
 extern "C" unsigned long sub_1409bc300(SkyrimScript__ObjectBindPolicy* self);
 extern "C" long long RegisterScriptEventSinks(char* self);  // 1409e2e30
@@ -1370,7 +1370,7 @@ long long SkyrimVM::DispatchRenderSafeCalls(float seconds /* src: GUESS (low) */
             }
         }
     }
-    long long busy = sub_1409daf60(this);  // src: GUESS (low)
+    long long busy = SkyrimVM_IsFrozen(this);  // src: GUESS (low)
     if (!(unsigned char)busy) {
         // non-positive input falls back to a default scaled delay
         if (!(seconds > 0.0f))
@@ -2165,7 +2165,7 @@ long long SkyrimVM::StartSaveLoad() {
     this->Freeze(1);
     long long startTime = BSPrecisionTimer_GetTimer();  // src: GUESS (medium) timestamp before the wait
     long long timeoutTicks = BSPrecisionTimer_fFrequencyMS * kFloat_30000;  // src: GUESS (medium) scaled timeout
-    while (!sub_1409dafe0(this)) {
+    while (!SkyrimVM_IsCompletelyFrozen(this)) {
         if (timedOut)
             break;
         this->Update(0.0f);
@@ -2183,7 +2183,7 @@ long long SkyrimVM::StartSaveLoad() {
 // sub_1409e1b20: Papyrus script save-data gate; warns on unfrozen VM, else saves script data via vtable.
 long long SkyrimVM::SaveGame(SaveStorageWrapper* a2 /* src: GUESS (low) */) {
     SKD_FN(1409e1b20);
-    long long saveResult /* src: GUESS (medium) */ = sub_1409dafe0(this);
+    long long saveResult /* src: GUESS (medium) */ = SkyrimVM_IsCompletelyFrozen(this);
     if ((unsigned char)saveResult) {
         if (this->saveLoadInterface) {
             // simulatedMode on the global save manager selects whether the script data is kept
@@ -2417,7 +2417,7 @@ void SkyrimVM::ReloadScripts(void* reloadList__p, bool saveState /* src: GUESS (
         long long startTime = BSPrecisionTimer_GetTimer();  // src: GUESS (medium) timestamp for freeze timeout
         long long timeout = BSPrecisionTimer_fFrequencyMS * kFloat_30000;  // src: GUESS (medium) freeze timeout
         bool timedOut = false;  // src: GUESS (high) latched once the freeze wait expires
-        if (!sub_1409dafe0(self)) {
+        if (!SkyrimVM_IsCompletelyFrozen(self)) {
             do {
                 if (timedOut)
                     break;
@@ -2428,11 +2428,11 @@ void SkyrimVM::ReloadScripts(void* reloadList__p, bool saveState /* src: GUESS (
                     ((void (*)(char* self, void* a, unsigned kind))BSScript_ErrorLogger_PostError_99d90)((char*)&this->logger, "error: VM timed out while waiting to freeze! Save will be bad.", 2);
                     timedOut = true;
                 }
-            } while (!sub_1409dafe0(self));
+            } while (!SkyrimVM_IsCompletelyFrozen(self));
         }
         ((DWORD(*)(char* a1))sub_1409bc300)((char*)&this->objectBindPolicy);
         ((void (*)(char* a1))RegisterScriptEventSinks)((char*)this);
-        if (!sub_1409dafe0(self) || !self->saveLoadInterface) {
+        if (!SkyrimVM_IsCompletelyFrozen(self) || !self->saveLoadInterface) {
             goto done;
         }
         {

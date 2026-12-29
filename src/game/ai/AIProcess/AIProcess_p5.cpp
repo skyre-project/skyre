@@ -196,7 +196,7 @@ extern "C" unsigned char Actor_SetPathfindingGoal_a57e0(void* actor, void* a, vo
 extern "C" int PackageLocation_GetLocType(char* a);  // 1404a3480
 extern "C" void AIProcess_AddToProcedureIndexRunning(void* self, void* actor, int n);  // 1406e9b70
 extern "C" bool AIProcess_ProcessActivate_Low(void* self, void* actor, bool a3);  // 1406ed650
-extern "C" void sub_1406eddf0(void* self, void* actor);
+extern "C" void AIProcess_ProcessAlarm_Low(void* self, void* actor);  // 1406eddf0
 extern "C" bool PlayerCharacter_IsPlayerFollower(void* unused, void* form);  // 140755560
 extern "C" unsigned long long PlayerCharacter_GetNumberOfFollowers(void* p);  // 1407553e0
 extern "C" void TESPackage_SetWaiting(void* self, char on);  // 140496f30
@@ -387,7 +387,7 @@ struct Obj;
 struct ActionInput;
 extern "C" TESForm* BGSDefaultObjectManager_GetDefaultObject(int index);  // 140154440
 extern "C" void ActionInput_dtor_f3900(ActionInput* self);  // 1401f3900
-extern "C" Obj* sub_14023fea0(Obj* self);
+extern "C" Obj* ActionOutput_ctor(Obj* self);  // 14023fea0
 extern "C" void Actor_StopInteractingQuick(Actor* param_1, unsigned char param_2);  // 1406d2a40
 extern "C" void sub_140725e60(char* a, float b);
 extern "C" bool TESActionData_Process(char* a);  // 14078db80
@@ -607,7 +607,7 @@ static_assert(sizeof(Struct_1406f3d30_tempObj) == 0x2C, "Struct_1406f3d30_tempOb
 }
 extern "C" int RandomDialogueFunctor_call(void* param_1, void* param_2);  // 14071ccf0
 typedef unsigned long long u64;
-extern "C" void sub_1405ec640(char* self);
+extern "C" void DialogueItem_dtor(char* self);  // 1405ec640
 extern "C" u64* BSFixedString_write(u64* self, const char* str);  // 140eb1120
 extern "C" void AIProcess_SetCurrentActionComplete(AIProcess*, int);  // 1406e96b0
 extern "C" void AIProcess_SetTargetActivated(long long, int);  // 1406ea920
@@ -1019,7 +1019,7 @@ void AIProcess::Update(Actor* actor) {
                 if (t <= 0x16 && ((0x400086u >> t) & 1)) this->ProcessEscort_Low(actor);
                 break;
             }
-            case 8: ::sub_1406eddf0(this, actor); break;
+            case 8: ::AIProcess_ProcessAlarm_Low(this, actor); break;
             case 9: this->ProcessFlee(actor); break;
             case 0xb: actor->EndInterruptPackage(0); break;
             case 0xc:
@@ -1849,7 +1849,7 @@ unsigned char AIProcess::PerformInstantInteractionAnimationIfQueued(Actor* targe
             goto LABEL_14;
         BGSKeyword* formObj = (BGSKeyword*)BGSDefaultObjectManager_GetDefaultObject(0x37);  // src: GUESS (medium)
         ActionInput_ctor(&req, 2, target, formObj, ref2);
-        sub_14023fea0((Obj*)s28Obj);
+        ActionOutput_ctor((Obj*)s28Obj);
         f58Field = 0;
         baseSlots[0] = TESActionData_vftable;
         BSFixedString_assign_b11e0((char**)s28Obj, (char**)other);
@@ -2196,7 +2196,7 @@ u64* AIProcess::ClearGreetingInfoData() {
         if (refHolder) {
             high->greetTopic = nullptr;
             if (_InterlockedExchangeAdd(refHolder, -1) == 1) {
-                sub_1405ec640((char*)refHolder);
+                DialogueItem_dtor((char*)refHolder);
                 ((void (*)(void* block, unsigned int size))operator_delete_sized)((void*)refHolder, 0x48);  // retail frees (p, size); this was ((void (*)(void* block, unsigned int size))sub_1415a743c)() with no arguments
             }
         }
@@ -2271,7 +2271,7 @@ HighProcessData* AIProcess::CleanUpGreetingInfo() {
         if (refObject) {
             high->greetTopic = 0;
             if (_InterlockedExchangeAdd(refObject, -1) == 1) {
-                sub_1405ec640((char*)refObject);
+                DialogueItem_dtor((char*)refObject);
                 ((void (*)(void* block, unsigned int size))operator_delete_sized)((void*)refObject, 0x48);
             }
         }
@@ -2314,7 +2314,7 @@ volatile long** AIProcess::GetCurrentDialogueRef(volatile long** outRef /* src: 
     if (refPtr) _InterlockedIncrement(refPtr);
     if (hasTempRef && refPtr) {
         if (_InterlockedExchangeAdd(refPtr, -1) == 1) {
-            sub_1405ec640((char*)refPtr);
+            DialogueItem_dtor((char*)refPtr);
             ((void (*)(char* p, unsigned int size))operator_delete_sized)((char*)refPtr, 0x46);
         }
     }

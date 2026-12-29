@@ -29,7 +29,7 @@ struct Rec;
 struct Variant;
 }
 
-extern "C" long long* sub_140a5f3c0(void* a1, BSScript__IVirtualMachine* a2);
+extern "C" long long* BSScript_TypeTraits_TESPackage_QTypeInfo(void* a1, BSScript__IVirtualMachine* a2);  // 140a5f3c0
 extern "C" void BSScript_Object_Dtor(void* r);  // 14148e1a0
 extern "C" int BSScript_Object_DecRef(BSScript__Object* self);  // 14148ef60
 extern "C" void BSScript_Variable_FromObject_90830(void* dst /* src: GUESS (low) */, void* objRef /* src: GUESS (low) */);  // 141490830
@@ -50,7 +50,7 @@ extern "C" unsigned long long* sub_140a5ebd0(unsigned long long* out /* src: GUE
         return out;  // src: GUESS (low)
 
     s64 lookupSlot;  // src: GUESS (low)
-    long long* lookupResult = sub_140a5f3c0(&lookupSlot, vm);  // src: GUESS (low)
+    long long* lookupResult = BSScript_TypeTraits_TESPackage_QTypeInfo(&lookupSlot, vm);  // src: GUESS (low)
     unsigned int entryTag = *(unsigned int*)lookupResult;  // src: GUESS (medium)
     Struct_140a5ebd0* entry;  // src: GUESS (low)
     if (entryTag < 0x10u || (entryTag - 0xBu) <= 4u || (entry = (Struct_140a5ebd0*)*lookupResult, ((long long)entry & 1) != 0))
